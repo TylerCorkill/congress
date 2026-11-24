@@ -1,0 +1,108 @@
+// Constants and pure formatting helpers shared by every view.
+
+export const TYPE_LABEL: Record<string, string> = {
+  hr: 'H.R.', s: 'S.', hjres: 'H.J.Res.', sjres: 'S.J.Res.',
+  hconres: 'H.Con.Res.', sconres: 'S.Con.Res.', hres: 'H.Res.', sres: 'S.Res.',
+};
+export const BILL_TYPES = ['hr', 's', 'hjres', 'sjres', 'hconres', 'sconres', 'hres', 'sres'] as const;
+export type BillType = (typeof BILL_TYPES)[number];
+export const isBillType = (t: string): t is BillType => (BILL_TYPES as readonly string[]).includes(t);
+
+export const TYPE_NAME: Record<string, string> = {
+  hr: 'House bills', s: 'Senate bills', hjres: 'House joint resolutions', sjres: 'Senate joint resolutions',
+  hconres: 'House concurrent resolutions', sconres: 'Senate concurrent resolutions',
+  hres: 'House simple resolutions', sres: 'Senate simple resolutions',
+};
+
+export const AMDT_LABEL: Record<string, string> = { hamdt: 'H.Amdt.', samdt: 'S.Amdt.', suamdt: 'S.Up.Amdt.' };
+
+export const STATES: Record<string, string> = {
+  AL: 'Alabama', AK: 'Alaska', AS: 'American Samoa', AZ: 'Arizona', AR: 'Arkansas', CA: 'California', CO: 'Colorado',
+  CT: 'Connecticut', DE: 'Delaware', DC: 'District of Columbia', FL: 'Florida', GA: 'Georgia', GU: 'Guam', HI: 'Hawaii',
+  ID: 'Idaho', IL: 'Illinois', IN: 'Indiana', IA: 'Iowa', KS: 'Kansas', KY: 'Kentucky', LA: 'Louisiana', ME: 'Maine',
+  MD: 'Maryland', MA: 'Massachusetts', MI: 'Michigan', MN: 'Minnesota', MS: 'Mississippi', MO: 'Missouri',
+  MT: 'Montana', NE: 'Nebraska', NV: 'Nevada', NH: 'New Hampshire', NJ: 'New Jersey', NM: 'New Mexico',
+  NY: 'New York', NC: 'North Carolina', ND: 'North Dakota', MP: 'Northern Mariana Islands', OH: 'Ohio',
+  OK: 'Oklahoma', OR: 'Oregon', PA: 'Pennsylvania', PR: 'Puerto Rico', RI: 'Rhode Island', SC: 'South Carolina',
+  SD: 'South Dakota', TN: 'Tennessee', TX: 'Texas', UT: 'Utah', VT: 'Vermont', VI: 'U.S. Virgin Islands',
+  VA: 'Virginia', WA: 'Washington', WV: 'West Virginia', WI: 'Wisconsin', WY: 'Wyoming',
+};
+export const stateCode = (name?: string) => Object.keys(STATES).find((k) => STATES[k] === name) || '';
+
+export const CURRENT_CONGRESS = Math.floor((new Date().getFullYear() - 1789) / 2) + 1;
+export const PAGE_SIZE = 50;
+export const congressFirstYear = (c: number) => 1789 + 2 * (c - 1);
+
+export const lc = (s: unknown) => String(s ?? '').toLowerCase();
+export const label = (type: unknown, number: unknown) =>
+  `${TYPE_LABEL[lc(type)] || String(type ?? '').toUpperCase()} ${number ?? ''}`;
+export const amdtLabel = (type: unknown, number: unknown) =>
+  `${AMDT_LABEL[lc(type)] || String(type ?? '').toUpperCase()} ${number ?? ''}`;
+export const legLabel = (type: unknown, number: unknown) => (AMDT_LABEL[lc(type)] ? amdtLabel(type, number) : label(type, number));
+
+export const ordinal = (n: number) => n + (['th', 'st', 'nd', 'rd'][((n % 100) >> 3) ^ 1 && n % 10] || 'th');
+export type PartyKey = 'D' | 'R' | 'I';
+export const partyKey = (p: unknown): PartyKey => {
+  const s = String(p || '').charAt(0).toUpperCase();
+  return s === 'D' || s === 'R' ? s : 'I';
+};
+export const PARTY_NAME: Record<PartyKey, string> = { D: 'Democrats', R: 'Republicans', I: 'Independents' };
+// "Last, First M." -> "First M. Last"
+export const displayName = (n?: string) =>
+  n?.includes(',') ? n.split(',').slice(1).join(',').trim() + ' ' + n.split(',')[0] : n || '';
+export const plural = (n: number, w: string) => `${n.toLocaleString()} ${w}${n === 1 ? '' : 's'}`;
+export const join = (...parts: unknown[]) => parts.filter(Boolean).join(' · ');
+
+export function fmtDate(d?: string | null): string {
+  if (!d) return '';
+  const date = new Date(/^\d{4}-\d{2}-\d{2}$/.test(d) ? d + 'T12:00:00' : d);
+  if (isNaN(date.getTime())) return d;
+  return date.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+}
+// Date-only fields come as midnight-Eastern timestamps; format the calendar day so
+// western time zones don't show the day before.
+export const day = (d?: string | null) => (d ? fmtDate(String(d).slice(0, 10)) : '');
+export const longDay = (d?: string | null) =>
+  d
+    ? new Date(String(d).slice(0, 10) + 'T12:00:00Z').toLocaleDateString(undefined, {
+        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC',
+      })
+    : '';
+export const dateTime = (d?: string | null) => {
+  const t = new Date(d || '');
+  return d && !isNaN(t.getTime())
+    ? t.toLocaleString(undefined, { year: 'numeric', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' }) + ' ET'
+    : '';
+};
+export const clip = (s: unknown, n = 240) => {
+  const t = String(s ?? '').replace(/\s+/g, ' ').trim();
+  return t.length > n ? t.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : t;
+};
+export const stripTags = (html: unknown) => String(html ?? '').replace(/<[^>]*>/g, ' ');
+export const safeUrl = (u: unknown): string | null => (/^https?:\/\//i.test(String(u || '')) ? String(u) : null);
+export function uniqBy<T>(list: T[], key: (x: T) => unknown): T[] {
+  const seen = new Set<unknown>();
+  return list.filter((x) => {
+    const k = key(x);
+    if (seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
+}
+
+// ---------- chart time helpers ----------
+
+export const DAY_MS = 864e5;
+// "YYYY-MM-DD..." -> UTC midnight timestamp.
+export const toT = (d: unknown) => Date.parse(String(d).slice(0, 10) + 'T00:00:00Z');
+const fmtUTC = (t: number, o: Intl.DateTimeFormatOptions) => new Date(t).toLocaleDateString(undefined, { timeZone: 'UTC', ...o });
+export const fmtDay = (t: number) => fmtUTC(t, { year: 'numeric', month: 'short', day: 'numeric' });
+export const fmtMonthDay = (t: number) => fmtUTC(t, { month: 'short', day: 'numeric' });
+export const todayIso = () => new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+export const congressStart = (c: number) => Date.UTC(congressFirstYear(c), 0, 3);
+export const median = (xs: number[]) => {
+  if (!xs.length) return null;
+  const s = [...xs].sort((a, b) => a - b);
+  return s.length % 2 ? s[(s.length - 1) / 2] : Math.round((s[s.length / 2 - 1] + s[s.length / 2]) / 2);
+};
+export const daysBetween = (a: unknown, b: unknown) => Math.round((toT(b) - toT(a)) / DAY_MS);

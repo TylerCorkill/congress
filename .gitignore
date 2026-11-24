@@ -1,0 +1,10 @@
+.claude/
+.idea/
+node_modules/
+.cache/
+.env
+.next/
+next-env.d.ts
+*.tsbuildinfo
+# Built from congress.json + observed.json by `npm run codegen`.
+openapi/congress.patched.json

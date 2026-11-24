@@ -1,0 +1,40 @@
+{
+  "name": "congress-tracker",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Track bills, their status, and which members of Congress support them (api.congress.gov)",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "spec:update": "curl -fsSL https://raw.githubusercontent.com/LibraryOfCongress/api.congress.gov/main/Documentation/openapi.json -o openapi/congress.json",
+    "codegen": "node openapi/patch.mjs && rtk-query-codegen-openapi openapi-config.ts"
+  },
+  "engines": {
+    "node": ">=20.9"
+  },
+  "dependencies": {
+    "@reduxjs/toolkit": "2.15.0",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-redux": "9.3.1",
+    "server-only": "0.0.1"
+  },
+  "devDependencies": {
+    "@rtk-query/codegen-openapi": "2.2.0",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "22.20.5",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "esbuild": "0.28.2",
+    "esbuild-runner": "2.2.2",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.4.6",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3"
+  }
+}
