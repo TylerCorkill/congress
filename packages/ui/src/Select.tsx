@@ -13,7 +13,7 @@ import {
   SelectValue,
 } from 'react-aria-components';
 import { Check, ChevronDown } from './icons';
-import { cx, fieldBox, fieldLabel, focusRing, inputFocus, listItem, popover } from './styles';
+import { cx, fieldBox, fieldBoxFor, fieldLabel, fieldLabelFor, focusRing, inputFocus, listItem, popover, type FieldTone } from './styles';
 
 export type Option<K extends string> = { id: K; label: string; disabled?: boolean };
 
@@ -33,6 +33,8 @@ type PickerProps<K extends string> = {
   placeholder?: string;
   isDisabled?: boolean;
   className?: string;
+  /** "navy": for the masthead (dark field on the navy bar). */
+  tone?: FieldTone;
 };
 
 function OptionList<K extends string>({ options }: { options: Option<K>[] }) {
@@ -58,7 +60,7 @@ const disabledKeys = <K extends string>(options: Option<K>[]) => options.filter(
 
 // A dropdown of fixed options (Congress, bill type, sort, state). Keyboard: Space, Enter or
 // the arrow keys open it, typing jumps to a matching option, Escape closes.
-export function Select<K extends string>({ label, options, value, onChange, placeholder, isDisabled, className, 'aria-label': ariaLabel }: PickerProps<K>) {
+export function Select<K extends string>({ label, options, value, onChange, placeholder, isDisabled, className, tone = 'default', 'aria-label': ariaLabel }: PickerProps<K>) {
   return (
     <RACSelect
       aria-label={ariaLabel}
@@ -69,10 +71,10 @@ export function Select<K extends string>({ label, options, value, onChange, plac
       isDisabled={isDisabled}
       className={cx('flex flex-col gap-1', className)}
     >
-      {label && <Label className={fieldLabel}>{label}</Label>}
-      <Button className={`${fieldBox} flex cursor-pointer items-center gap-2 text-left ${focusRing}`}>
-        <SelectValue className="flex-1 truncate data-placeholder:text-muted" />
-        <ChevronDown className="text-muted" />
+      {label && <Label className={fieldLabelFor(tone)}>{label}</Label>}
+      <Button className={`${fieldBoxFor(tone)} flex cursor-pointer items-center gap-2 text-left ${focusRing}`}>
+        <SelectValue className={cx('flex-1 truncate', tone === 'navy' ? 'data-placeholder:text-on-navy-muted' : 'data-placeholder:text-muted')} />
+        <ChevronDown className={tone === 'navy' ? 'text-on-navy-muted' : 'text-muted'} />
       </Button>
       <OptionList options={options} />
     </RACSelect>

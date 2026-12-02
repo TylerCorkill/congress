@@ -7,6 +7,13 @@ export const billHref = (congress: unknown, type: unknown, number: unknown) => `
 export const memberHref = (id: unknown) => `/member/${id}`;
 export const amendmentHref = (congress: unknown, type: unknown, number: unknown) => `/amendment/${congress}/${lc(type)}/${number}`;
 export const houseVoteHref = (congress: unknown, session: unknown, roll: unknown) => `/house-vote/${congress}/${session}/${roll}`;
+// Senate roll calls come from senate.gov, not the API, so this route has no API twin.
+export const senateVoteHref = (congress: unknown, session: unknown, roll: unknown) => `/vote/senate/${congress}/${session}/${roll}`;
+export const voteHref = (chamber: string, congress: unknown, session: unknown, roll: unknown) =>
+  /senate/i.test(chamber) ? senateVoteHref(congress, session, roll) : houseVoteHref(congress, session, roll);
+export const votesHref = (o: { chamber?: 'house' | 'senate' | ''; congress?: number | string; session?: number | string } = {}) => withParams('/votes', o);
+export const searchHref = (q: string) => withParams('/search', { q });
+export const collectionHref = (key: string, params: Record<string, unknown> = {}) => withParams(`/browse/${key}`, params);
 
 // A bill or amendment reference as a link target (null if it's neither).
 export const legHref = (c: unknown, type: unknown, number: unknown) =>

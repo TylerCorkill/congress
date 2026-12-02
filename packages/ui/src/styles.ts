@@ -20,8 +20,13 @@ export const focusRing =
 export const fieldLabel = 'text-label text-muted uppercase';
 
 // The box of a text input or select trigger. Inputs show the ring on any focus.
-export const fieldBox =
-  'min-h-10 min-w-0 rounded-control border border-line-strong bg-surface px-2.5 py-1.5 font-sans text-control font-normal text-ink outline-hidden placeholder:text-muted data-disabled:opacity-50';
+const fieldShape = 'min-h-10 min-w-0 rounded-control border px-2.5 py-1.5 font-sans text-control font-normal outline-hidden data-disabled:opacity-50';
+export const fieldBox = `${fieldShape} border-line-strong bg-surface text-ink placeholder:text-muted`;
+// The same box on the navy masthead (tone="navy").
+export const fieldBoxNavy = `${fieldShape} border-navy-line bg-navy-field text-on-navy placeholder:text-on-navy-muted`;
+export type FieldTone = 'default' | 'navy';
+export const fieldBoxFor = (tone: FieldTone = 'default') => (tone === 'navy' ? fieldBoxNavy : fieldBox);
+export const fieldLabelFor = (tone: FieldTone = 'default') => (tone === 'navy' ? 'text-label text-on-navy-muted uppercase' : fieldLabel);
 export const inputFocus = 'data-focused:outline-2 data-focused:outline-offset-1 data-focused:outline-solid data-focused:outline-accent';
 
 // Floating panels: select and combo box lists, tooltips.

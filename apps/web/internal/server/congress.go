@@ -60,7 +60,7 @@ var client = &http.Client{Timeout: 2 * time.Minute}
 // CongressAPI GETs an api.congress.gov path as JSON, through the disk cache.
 // format=json is always sent (the API defaults to XML) and the key is added
 // here, server-side. params holds one value per name.
-func CongressAPI(apiPath string, params map[string]string, fresh bool) (json.RawMessage, error) {
+func CongressAPI(apiPath string, params map[string]string, fresh bool) (Fetched, error) {
 	q := map[string]string{}
 	for k, v := range params {
 		q[k] = v
@@ -86,7 +86,7 @@ func CongressAPI(apiPath string, params map[string]string, fresh bool) (json.Raw
 			return nil, fmt.Errorf("reading %s: %w", apiPath, stripURL(err))
 		}
 		if res.StatusCode < 200 || res.StatusCode > 299 {
-			return nil, Errorf(res.StatusCode, upstreamMessage(res.StatusCode, text))
+			return nil, &HttpError{Status: res.StatusCode, Message: upstreamMessage(res.StatusCode, text), RetryAfter: res.Header.Get("Retry-After")}
 		}
 		if !json.Valid(text) {
 			return nil, fmt.Errorf("api.congress.gov returned invalid JSON for %s", apiPath)

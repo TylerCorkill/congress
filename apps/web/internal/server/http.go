@@ -12,23 +12,32 @@ import (
 	"net/http"
 	"strconv"
 	"strings"
+	"time"
 )
 
-// HttpError is an error with the HTTP status to respond with.
+// HttpError is an error with the HTTP status to respond with. RetryAfter (an
+// upstream 429's Retry-After), if set, is passed on as that header.
 type HttpError struct {
-	Status  int
-	Message string
+	Status     int
+	Message    string
+	RetryAfter string
 }
 
 func (e *HttpError) Error() string { return e.Message }
 
-func Errorf(status int, msg string) error { return &HttpError{status, msg} }
+func Errorf(status int, msg string) error { return &HttpError{Status: status, Message: msg} }
 
 // Handle runs fn and writes its value as JSON (Cache-Control: no-store), or an
 // error as {"error": msg} with the HttpError's status (500 for anything else).
-// A json.RawMessage value is sent as is.
+// A json.RawMessage value is sent as is; a Fetched value is sent as its body,
+// with X-Fetched-At (Unix ms) and X-Cache-TTL (seconds) headers.
 func Handle(w http.ResponseWriter, fn func() (any, error)) {
 	v, err := fn()
+	if f, ok := v.(Fetched); ok && err == nil {
+		w.Header().Set("X-Fetched-At", strconv.FormatInt(f.At.UnixMilli(), 10))
+		w.Header().Set("X-Cache-TTL", strconv.FormatInt(int64(f.TTL/time.Second), 10))
+		v = f.Body
+	}
 	var body []byte
 	if err == nil {
 		body, err = marshal(v)
@@ -38,6 +47,9 @@ func Handle(w http.ResponseWriter, fn func() (any, error)) {
 		var he *HttpError
 		if errors.As(err, &he) {
 			status = he.Status
+			if he.RetryAfter != "" {
+				w.Header().Set("Retry-After", he.RetryAfter)
+			}
 		}
 		if status >= 500 {
 			log.Printf("api error: %v", err)
