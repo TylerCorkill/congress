@@ -7,6 +7,7 @@ import { useGetMembersByStateCodeQuery } from '@congress/api/generated';
 import { displayName, STATES } from '@/lib/format';
 import { memberHref, withParams } from '@/lib/routes';
 import type { MemberListItem } from '@congress/api/types';
+import { Button, ComboBox, TextField } from '@congress/ui';
 import { Avatar, ErrorBox, Loading, PageHead, Party, Stack } from '../ui';
 
 const chamberOf = (m: MemberListItem) => {
@@ -46,24 +47,18 @@ export function MembersView({ state }: { state: string }) {
           if (bio.trim()) router.push(memberHref(bio.trim().toUpperCase()));
         }}
       >
-        <label className="field">
-          State
-          <select value={state} onChange={(e) => router.push(withParams('/members', { state: e.target.value }))}>
-            <option value="">Choose a state…</option>
-            {Object.entries(STATES).map(([k, v]) => (
-              <option key={k} value={k}>
-                {v}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="field min-w-[180px] flex-1">
-          Go to member by Bioguide ID
-          <input className="w-full" value={bio} onChange={(e) => setBio(e.target.value)} placeholder="e.g. P000197" autoComplete="off" />
-        </label>
-        <button className="primary" type="submit">
+        <ComboBox
+          label="State"
+          className="min-w-[200px]"
+          options={Object.entries(STATES).map(([id, label]) => ({ id, label }))}
+          value={state || null}
+          onChange={(s) => router.push(withParams('/members', { state: s }))}
+          placeholder="Choose a state…"
+        />
+        <TextField label="Go to member by Bioguide ID" className="min-w-[180px] flex-1" value={bio} onChange={setBio} placeholder="e.g. P000197" autoComplete="off" />
+        <Button variant="primary" type="submit">
           Go
-        </button>
+        </Button>
       </form>
       {!state ? (
         <div className="card px-4 py-10 text-center text-muted">Pick a state to see its delegation.</div>

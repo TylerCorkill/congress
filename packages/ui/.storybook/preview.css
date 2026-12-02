@@ -1,0 +1,37 @@
+/* What apps/web/app/globals.css gives the library in the app: Tailwind, the tokens and
+   the page base. The components style themselves, so nothing else is needed. */
+@import 'tailwindcss';
+@import '../src/tokens.css';
+@source '../src';
+
+@layer base {
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+  a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+  h1,
+  h2,
+  h3 {
+    margin: 0;
+    font-weight: 600;
+  }
+  h1,
+  h2 {
+    font-family: var(--font-serif);
+  }
+  h2 {
+    font-size: var(--text-title);
+    line-height: var(--text-title--line-height);
+  }
+}

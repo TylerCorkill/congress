@@ -7,7 +7,8 @@ import { useAppDispatch, useDemoKey } from '@/store/hooks';
 import { pool, useAsync } from '@/lib/fetching';
 import { CURRENT_CONGRESS, lc, ordinal, PAGE_SIZE } from '@/lib/format';
 import { withParams } from '@/lib/routes';
-import { Crumbs, ErrorBox, Loading, PageHead, Pager, Spacer } from '../ui';
+import { Button, SearchField, Select } from '@congress/ui';
+import { Crumbs, ErrorBox, Loading, PageHead, Pagination, Spacer } from '../ui';
 import { COLLECTIONS, GROUPS, LINKS, type Collection } from './collections';
 import { ItemList, useRowDetails } from './common';
 
@@ -102,33 +103,22 @@ export function CollectionView({ colKey, params }: { colKey: string; params: Rec
       <PageHead title={col.title} sub={`${col.blurb}${congress ? ` ${ordinal(congress)} Congress.` : ''}`} />
       <form className="card mb-4 flex flex-wrap items-end gap-3 px-4 py-3.5" onSubmit={(e) => e.preventDefault()}>
         {!!col.minCongress && (
-          <label className="field">
-            Congress
-            <select value={congress} onChange={(e) => router.push(hrefWith({ congress: e.target.value }))}>
-              {Array.from({ length: CURRENT_CONGRESS - col.minCongress + 1 }, (_, i) => CURRENT_CONGRESS - i).map((c) => (
-                <option key={c} value={c}>
-                  {ordinal(c)} Congress
-                </option>
-              ))}
-            </select>
-          </label>
+          <Select
+            label="Congress"
+            options={Array.from({ length: CURRENT_CONGRESS - col.minCongress + 1 }, (_, i) => CURRENT_CONGRESS - i).map((c) => ({ id: String(c), label: `${ordinal(c)} Congress` }))}
+            value={String(congress)}
+            onChange={(c) => router.push(hrefWith({ congress: c }))}
+          />
         )}
         {col.sub && (
-          <label className="field">
-            {col.sub.name}
-            <select value={sub} onChange={(e) => router.push(hrefWith({ [col.sub!.param]: e.target.value }))}>
-              {col.sub.options.map(([v, n]) => (
-                <option key={v} value={v}>
-                  {n}
-                </option>
-              ))}
-            </select>
-          </label>
+          <Select
+            label={col.sub.name}
+            options={col.sub.options.map(([id, label]) => ({ id, label }))}
+            value={sub}
+            onChange={(v) => router.push(hrefWith({ [col.sub!.param]: v }))}
+          />
         )}
-        <label className="field min-w-[180px] flex-1">
-          Filter this page
-          <input className="w-full" value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="Search this page…" autoComplete="off" />
-        </label>
+        <SearchField label="Filter this page" className="min-w-[180px] flex-1" value={filter} onChange={setFilter} placeholder="Search this page…" autoComplete="off" />
       </form>
       {Viz && q.data && (
         <div className="mb-4 flex flex-col gap-4">
@@ -140,15 +130,14 @@ export function CollectionView({ colKey, params }: { colKey: string; params: Rec
           <div className="flex flex-wrap items-center gap-3 border-b border-line px-[18px] py-4 text-small">
             <span>{subset.note}</span>
             <Spacer />
-            <button
-              type="button"
-              onClick={() => {
+            <Button
+              onPress={() => {
                 setSubset(null);
                 setClearSignal((n) => n + 1);
               }}
             >
               Show this page instead
-            </button>
+            </Button>
           </div>
         )}
         {q.loading ? (
@@ -158,7 +147,7 @@ export function CollectionView({ colKey, params }: { colKey: string; params: Rec
         ) : (
           <>
             <ItemList items={shownItems} cfg={col} details={subset ? details : pageDetails} filter={filter} empty={subset ? 'Nothing here.' : empty} />
-            {!subset && (total > size || offset > 0) && <Pager offset={offset} size={size} total={total} hrefFor={(o) => hrefWith({ offset: o || '' })} />}
+            {!subset && (total > size || offset > 0) && <Pagination offset={offset} size={size} total={total} hrefFor={(o) => hrefWith({ offset: o || '' })} />}
           </>
         )}
       </div>

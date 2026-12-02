@@ -17,7 +17,9 @@
     "typecheck": "turbo run typecheck",
     "codegen": "turbo run codegen",
     "spec:update": "npm run spec:update -w @congress/api",
-    "sample": "npm run sample -w @congress/api"
+    "sample": "npm run sample -w @congress/api",
+    "storybook": "npm run storybook -w @congress/ui",
+    "build-storybook": "turbo run build-storybook"
   },
   "engines": {
     "node": ">=26"

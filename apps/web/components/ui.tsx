@@ -1,39 +1,21 @@
 'use client';
 
 import Link from 'next/link';
-import { useMemo, useState, type ReactNode } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { sanitize } from '@/lib/sanitize';
-import { day, partyKey, safeUrl, uniqBy, join } from '@/lib/format';
+import { day, safeUrl, uniqBy, join } from '@/lib/format';
 import { stageClass } from '@/lib/status';
 import { toError } from '@/lib/fetching';
-import { Empty, Spacer, Stack } from '@congress/ui';
+import { Empty, ErrorBox as ErrorMessage, Facts, LinkButton, Loading, Pill, Section, type PillTone } from '@congress/ui';
 
 // Small building blocks shared by every page. The app-independent ones come from
-// @congress/ui and are re-exported here.
-export { Empty, Spacer, Stack };
+// @congress/ui (components, Storybook) and are re-exported here.
+export { Avatar, Empty, Fact, Facts, Loading, Pagination, Party, Pill, Section, Spacer, Stack } from '@congress/ui';
 
-export function Loading({ msg = 'Loading…' }: { msg?: string }) {
-  return (
-    <div className="px-4 py-10 text-center text-muted">
-      <div className="spinner" />
-      {msg}
-    </div>
-  );
-}
+// A failed request (RTK Query error, thrown Error, ...), in place of the content.
+export const ErrorBox = ({ error }: { error: unknown }) => <ErrorMessage>{toError(error).message}</ErrorMessage>;
 
-export function ErrorBox({ error }: { error: unknown }) {
-  return <div className="px-4 py-10 text-center text-danger">⚠ {toError(error).message}</div>;
-}
-
-export function Pill({ children, cls = '' }: { children?: ReactNode; cls?: string }) {
-  if (!children) return null;
-  return <span className={`pill ${cls}`}>{children}</span>;
-}
-export const StagePill = ({ stage }: { stage: string }) => <Pill cls={stageClass(stage)}>{stage}</Pill>;
-
-export const Party = ({ party, children }: { party?: string; children?: ReactNode }) => (
-  <span className={`party ${partyKey(party)}`}>{children ?? party}</span>
-);
+export const StagePill = ({ stage }: { stage: string }) => <Pill tone={(stageClass(stage) || 'neutral') as PillTone}>{stage}</Pill>;
 
 export function PageHead({ title, sub, children }: { title: string; sub?: ReactNode; children?: ReactNode }) {
   return (
@@ -61,21 +43,6 @@ export function Crumbs({ items }: { items: [ReactNode, string | null][] }) {
 }
 
 
-// A titled card section. Renders nothing when it has no body.
-export function Section({ title, aside, children, id }: { title: ReactNode; aside?: ReactNode; children?: ReactNode; id?: string }) {
-  if (children == null || children === false || children === '') return null;
-  return (
-    <section className="card px-[18px] py-4" id={id}>
-      <div className="mb-3 flex flex-wrap items-center gap-3">
-        <h2>{title}</h2>
-        <Spacer />
-        {aside}
-      </div>
-      {children}
-    </section>
-  );
-}
-
 // A section whose body loads separately: spinner, error, or the body (null hides it).
 export function AsyncSection<T>({
   title,
@@ -94,13 +61,6 @@ export function AsyncSection<T>({
   return <Section title={title} aside={aside}>{children(state.data)}</Section>;
 }
 
-export const Fact = ({ name, children }: { name: string; children?: ReactNode }) =>
-  children || children === 0 ? (
-    <span>
-      {name} <b className="font-semibold text-ink">{children}</b>
-    </span>
-  ) : null;
-
 export const ExtLink = ({ url, text = 'congress.gov' }: { url?: string | null; text?: string }) =>
   safeUrl(url) ? (
     <span>
@@ -109,10 +69,6 @@ export const ExtLink = ({ url, text = 'congress.gov' }: { url?: string | null; t
       </a>
     </span>
   ) : null;
-
-export function Facts({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <div className={`mt-3 flex flex-wrap gap-x-[22px] gap-y-1.5 text-body text-muted ${className}`}>{children}</div>;
-}
 
 // The header card on every detail page.
 export function DetailHead({ kicker, title, facts, links, side }: { kicker?: ReactNode; title: ReactNode; facts?: ReactNode; links?: ReactNode; side?: ReactNode }) {
@@ -140,61 +96,6 @@ export function Latest({ date, text, bare = false }: { date?: string; text?: str
   );
 }
 
-export function Seg<K extends string>({ options, value, onChange, className = '' }: { options: [K, ReactNode][]; value: K; onChange: (k: K) => void; className?: string }) {
-  return (
-    <div className={`seg ${className}`}>
-      {options.map(([k, text]) => (
-        <button type="button" key={k} className={k === value ? 'active' : ''} onClick={() => onChange(k)}>
-          {text}
-        </button>
-      ))}
-    </div>
-  );
-}
-
-// ← Previous | 1–50 of 1,234 | Next →, as links so pages are shareable.
-export function Pager({ offset, size, total, hrefFor, labels = ['← Previous', 'Next →'] }: { offset: number; size: number; total: number; hrefFor: (offset: number) => string; labels?: [string, string] }) {
-  const prev = offset > 0;
-  const next = offset + size < total;
-  const btn = (enabled: boolean, href: string, text: string) =>
-    enabled ? (
-      <Link className="btn" href={href} scroll={false}>
-        {text}
-      </Link>
-    ) : (
-      <button type="button" disabled>
-        {text}
-      </button>
-    );
-  return (
-    <div className="flex items-center justify-between border-t border-line px-4 py-3">
-      {btn(prev, hrefFor(Math.max(0, offset - size)), labels[0])}
-      <span className="text-small text-muted">
-        {total ? `${(offset + 1).toLocaleString()}–${Math.min(offset + size, total).toLocaleString()} of ${total.toLocaleString()}` : ''}
-      </span>
-      {btn(next, hrefFor(offset + size), labels[1])}
-    </div>
-  );
-}
-
-// Member photo, falling back to initials when there's no photo or it fails to load.
-export function Avatar({ url, name, large = false }: { url?: string; name?: string; large?: boolean }) {
-  const [failed, setFailed] = useState(false);
-  const cls = `avatar ${large ? 'lg' : ''}`;
-  if (url && !failed) return <img className={cls} src={url} alt="" loading="lazy" onError={() => setFailed(true)} />;
-  return <div className={`${cls} ph`}>{initials(name)}</div>;
-}
-function initials(name?: string) {
-  const parts = String(name || '')
-    .replace(/^(Rep|Sen|Del|Resident Commissioner)\.?\s+/i, '')
-    .split(/[\s,]+/)
-    .filter(Boolean);
-  return parts
-    .slice(0, 2)
-    .map((p) => p[0])
-    .join('')
-    .toUpperCase();
-}
 // Public-domain member photos from the @unitedstates project, keyed by Bioguide ID.
 export const photoUrl = (bioguideId?: string) => (bioguideId ? `https://unitedstates.github.io/images/congress/225x275/${bioguideId}.jpg` : undefined);
 
@@ -237,9 +138,9 @@ export function ExtLinks({ list = [] }: { list?: { url?: string; type?: string; 
   return (
     <div className="flex flex-wrap gap-2">
       {links.map((f) => (
-        <a key={f.url} className="btn" href={f.url} target="_blank" rel="noopener">
+        <LinkButton key={f.url} href={f.url} target="_blank" rel="noopener">
           {f.label || f.type || f.format || f.name || 'Link'} ↗
-        </a>
+        </LinkButton>
       ))}
     </div>
   );

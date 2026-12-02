@@ -25,7 +25,7 @@ import {
   Latest,
   LinkCard,
   Loading,
-  Pager,
+  Pagination,
   Pill,
   SafeHtml,
   Section,
@@ -34,6 +34,7 @@ import {
 } from '../ui';
 import { VoteBreakdown, VoteList, useRollCall, type VoteRef } from '../votes';
 import { COLLECTIONS, houseCommRows, nominationRows, reportRows, senateCommRows } from './collections';
+import { SearchField, Tab, TabList, TabPanel, Tabs } from '@congress/ui';
 import { amendmentOutcome, CommitteeCards, ItemList, LegCards, MeetingStatusPill, MemberCards, nominationStatus, useRowDetails, voteResultCls, type RowConfig } from './common';
 
 // Detail pages for every Browse record type. Routes mirror the congress.gov API
@@ -162,7 +163,7 @@ export function AmendmentView({ congress, type, number }: { congress: number; ty
                   <>
                     {outcome && (
                       <span>
-                        Status <Pill cls={outcome[1]}>{outcome[0]}</Pill>
+                        Status <Pill tone={outcome[1]}>{outcome[0]}</Pill>
                       </span>
                     )}
                     {sponsor && (
@@ -311,7 +312,7 @@ export function NominationView({ congress, id }: { congress: number; id: string 
                 facts={
                   <>
                     <span>
-                      Status <Pill cls={cls}>{status}</Pill>
+                      Status <Pill tone={cls}>{status}</Pill>
                     </span>
                     <Fact name="Organization">{n.nominees?.[0]?.organization}</Fact>
                     <Fact name="Received">{day(n.receivedDate)}</Fact>
@@ -444,7 +445,7 @@ export function TreatyView({ congress, number, suffix }: { congress: number; num
                   <>
                     {t.inForceDate && (
                       <span>
-                        Status <Pill cls="law">In force</Pill>
+                        Status <Pill tone="law">In force</Pill>
                       </span>
                     )}
                     <Fact name="Topic">{t.topic}</Fact>
@@ -551,7 +552,7 @@ function SubList<T, D>({
   return (
     <>
       <ItemList items={items} cfg={cfg} details={details} empty={empty} />
-      {(q.data?.total ?? 0) > PAGE_SIZE && <Pager offset={offset} size={PAGE_SIZE} total={q.data!.total} hrefFor={hrefFor} />}
+      {(q.data?.total ?? 0) > PAGE_SIZE && <Pagination offset={offset} size={PAGE_SIZE} total={q.data!.total} hrefFor={hrefFor} />}
     </>
   );
 }
@@ -601,7 +602,7 @@ export function CommitteeView({ chamber, code, tab: tabParam, offset }: { chambe
                   <>
                     {m.isCurrent === false && (
                       <span>
-                        <Pill cls="bad">Former committee</Pill>
+                        <Pill tone="bad">Former committee</Pill>
                       </span>
                     )}
                     <Fact name="Type">{m.type || hist[0]?.committeeTypeCode}</Fact>
@@ -641,78 +642,82 @@ export function CommitteeView({ chamber, code, tab: tabParam, offset }: { chambe
                 </Section>
               )}
               {tab && (
-                <section className="card">
-                  <div className="tabs">
+                <Tabs className="card" selectedKey={tab} onSelectionChange={(k) => router.push(hrefFor(String(k)), { scroll: false })}>
+                  <TabList aria-label="Committee activity">
                     {tabs.map(([k, n, count]) => (
-                      <button key={k} type="button" className={k === tab ? 'active' : ''} onClick={() => router.push(hrefFor(k), { scroll: false })}>
-                        {n} <span className="count">{count!.toLocaleString()}</span>
-                      </button>
+                      <Tab key={k} id={k} count={count!.toLocaleString()}>
+                        {n}
+                      </Tab>
                     ))}
-                  </div>
-                  {tab === 'bills' && (
-                    <SubList
-                      key="bills"
-                      oldestFirst
-                      cfg={committeeBillRows}
-                      offset={offset}
-                      hrefFor={(o) => hrefFor('bills', o)}
-                      deps={[chamber, code]}
-                      empty="Nothing here."
-                      fetchPage={async (d, offset, limit) => {
-                        const r = await run<G.GetCommitteeBillsApiResponse>(d, api.endpoints.getCommitteeBills.initiate({ ...base, offset, limit }, sub0));
-                        return { items: r['committee-bills']?.bills || [], total: r.pagination?.count ?? 0 };
-                      }}
-                    />
-                  )}
-                  {tab === 'reports' && (
-                    <SubList
-                      key="reports"
-                      oldestFirst
-                      cfg={reportRows}
-                      offset={offset}
-                      hrefFor={(o) => hrefFor('reports', o)}
-                      deps={[chamber, code]}
-                      empty="Nothing here."
-                      fetchPage={async (d, offset, limit) => {
-                        const r = await run<G.GetCommitteeReportsByCommitteeApiResponse>(d, api.endpoints.getCommitteeReportsByCommittee.initiate({ ...base, offset, limit }, sub0));
-                        return { items: (r.reports || []) as never[], total: r.pagination?.count ?? 0 };
-                      }}
-                    />
-                  )}
-                  {tab === 'nominations' && (
-                    <SubList
-                      key="nominations"
-                      cfg={nominationRows}
-                      offset={offset}
-                      hrefFor={(o) => hrefFor('nominations', o)}
-                      deps={[chamber, code]}
-                      empty="Nothing here."
-                      fetchPage={async (d, offset, limit) => {
-                        const r = await run<G.GetCommitteeNominationsApiResponse>(d, api.endpoints.getCommitteeNominations.initiate({ ...base, offset, limit }, sub0));
-                        return { items: (r.nominations || []) as never[], total: r.pagination?.count ?? 0 };
-                      }}
-                    />
-                  )}
-                  {tab === 'communications' && (
-                    <SubList
-                      key="communications"
-                      oldestFirst
-                      cfg={isSenate ? senateCommRows : houseCommRows}
-                      offset={offset}
-                      hrefFor={(o) => hrefFor('communications', o)}
-                      deps={[chamber, code]}
-                      empty="Nothing here."
-                      fetchPage={async (d, offset, limit) => {
-                        if (isSenate) {
-                          const r = await run<G.GetCommitteeSenateCommunicationsApiResponse>(d, api.endpoints.getCommitteeSenateCommunications.initiate({ ...base, offset, limit }, sub0));
-                          return { items: (r.senateCommunications || []) as never[], total: r.pagination?.count ?? 0 };
-                        }
-                        const r = await run<G.GetCommitteeHouseCommunicationsApiResponse>(d, api.endpoints.getCommitteeHouseCommunications.initiate({ ...base, offset, limit }, sub0));
-                        return { items: (r.houseCommunications || []) as never[], total: r.pagination?.count ?? 0 };
-                      }}
-                    />
-                  )}
-                </section>
+                  </TabList>
+                  {tabs.map(([k]) => (
+                    <TabPanel key={k} id={k}>
+                      {tab === 'bills' && (
+                        <SubList
+                          key="bills"
+                          oldestFirst
+                          cfg={committeeBillRows}
+                          offset={offset}
+                          hrefFor={(o) => hrefFor('bills', o)}
+                          deps={[chamber, code]}
+                          empty="Nothing here."
+                          fetchPage={async (d, offset, limit) => {
+                            const r = await run<G.GetCommitteeBillsApiResponse>(d, api.endpoints.getCommitteeBills.initiate({ ...base, offset, limit }, sub0));
+                            return { items: r['committee-bills']?.bills || [], total: r.pagination?.count ?? 0 };
+                          }}
+                        />
+                      )}
+                      {tab === 'reports' && (
+                        <SubList
+                          key="reports"
+                          oldestFirst
+                          cfg={reportRows}
+                          offset={offset}
+                          hrefFor={(o) => hrefFor('reports', o)}
+                          deps={[chamber, code]}
+                          empty="Nothing here."
+                          fetchPage={async (d, offset, limit) => {
+                            const r = await run<G.GetCommitteeReportsByCommitteeApiResponse>(d, api.endpoints.getCommitteeReportsByCommittee.initiate({ ...base, offset, limit }, sub0));
+                            return { items: (r.reports || []) as never[], total: r.pagination?.count ?? 0 };
+                          }}
+                        />
+                      )}
+                      {tab === 'nominations' && (
+                        <SubList
+                          key="nominations"
+                          cfg={nominationRows}
+                          offset={offset}
+                          hrefFor={(o) => hrefFor('nominations', o)}
+                          deps={[chamber, code]}
+                          empty="Nothing here."
+                          fetchPage={async (d, offset, limit) => {
+                            const r = await run<G.GetCommitteeNominationsApiResponse>(d, api.endpoints.getCommitteeNominations.initiate({ ...base, offset, limit }, sub0));
+                            return { items: (r.nominations || []) as never[], total: r.pagination?.count ?? 0 };
+                          }}
+                        />
+                      )}
+                      {tab === 'communications' && (
+                        <SubList
+                          key="communications"
+                          oldestFirst
+                          cfg={isSenate ? senateCommRows : houseCommRows}
+                          offset={offset}
+                          hrefFor={(o) => hrefFor('communications', o)}
+                          deps={[chamber, code]}
+                          empty="Nothing here."
+                          fetchPage={async (d, offset, limit) => {
+                            if (isSenate) {
+                              const r = await run<G.GetCommitteeSenateCommunicationsApiResponse>(d, api.endpoints.getCommitteeSenateCommunications.initiate({ ...base, offset, limit }, sub0));
+                              return { items: (r.senateCommunications || []) as never[], total: r.pagination?.count ?? 0 };
+                            }
+                            const r = await run<G.GetCommitteeHouseCommunicationsApiResponse>(d, api.endpoints.getCommitteeHouseCommunications.initiate({ ...base, offset, limit }, sub0));
+                            return { items: (r.houseCommunications || []) as never[], total: r.pagination?.count ?? 0 };
+                          }}
+                        />
+                      )}
+                    </TabPanel>
+                  ))}
+                </Tabs>
               )}
             </Stack>
           </>
@@ -745,7 +750,7 @@ export function ReportView({ congress, type, number }: { congress: number; type:
                 <>
                   {r.isConferenceReport && (
                     <span>
-                      <Pill cls="passed">Conference report</Pill>
+                      <Pill tone="passed">Conference report</Pill>
                     </span>
                   )}
                   <Fact name="Chamber">{r.chamber}</Fact>
@@ -1088,7 +1093,7 @@ export function RequirementView({ number, offset }: { number: number; offset: nu
               title={r.nature || `Requirement ${number}`}
               facts={
                 <>
-                  <span>{r.activeRecord ? <Pill cls="law">Active</Pill> : <Pill>Inactive</Pill>}</span>
+                  <span>{r.activeRecord ? <Pill tone="law">Active</Pill> : <Pill>Inactive</Pill>}</span>
                   <Fact name="From">{join(r.submittingOfficial, r.submittingAgency)}</Fact>
                   {r.parentAgency !== r.submittingAgency && <Fact name="Parent agency">{r.parentAgency}</Fact>}
                   <Fact name="Frequency">{r.frequency}</Fact>
@@ -1237,7 +1242,7 @@ export function RecordView({ volume, issue }: { volume: number; issue: number })
                     aside={
                       <>
                         <span className="text-small text-muted">{list.reduce((n, s) => n + (s.sectionArticles?.length || 0), 0)}</span>
-                        <input type="search" value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="Find an article…" />
+                        <SearchField aria-label="Find an article" value={filter} onChange={setFilter} placeholder="Find an article…" />
                       </>
                     }
                   >
@@ -1331,7 +1336,7 @@ export function HouseVoteView({ congress, session, roll }: { congress: number; s
                 facts={
                   <>
                     <span>
-                      Result <Pill cls={voteResultCls(v.result)}>{v.result}</Pill>
+                      Result <Pill tone={voteResultCls(v.result)}>{v.result}</Pill>
                     </span>
                     <Fact name="When">{dateTime(v.startDate)}</Fact>
                     <Fact name="Type">{v.voteType}</Fact>

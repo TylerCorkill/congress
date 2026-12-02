@@ -13,7 +13,8 @@ import { congressStart, DAY_MS, dateTime, daysBetween, fmtDay, join, lc, legLabe
 import { houseVoteHref } from '@/lib/routes';
 import { BarRows, CalendarHeatmap, MarginsChart, PartyMap, RECORD_SECTIONS, RecordChart, ShareBar, type BarRow, type CalendarStrip, type MarginVote, type PartyPoint, type RecordPages } from '../charts/viz';
 import { TipTable } from '../charts/core';
-import { ErrorBox, Loading, Seg, Spacer } from '../ui';
+import { Button, SegmentedControl, Tooltip } from '@congress/ui';
+import { ErrorBox, Loading, Spacer } from '../ui';
 import { MeetingStatusPill } from './common';
 
 // Charts above a Browse collection's list. Each gets the rows' detail records the
@@ -138,9 +139,9 @@ export function HouseVotesViz({ congress, sub, total, details }: VizProps<HouseV
         !demoKey &&
         total > PAGE_SIZE &&
         loadingAll !== 'done' && (
-          <button type="button" className="primary" disabled={loadingAll === 'loading'} onClick={mapAll}>
+          <Button variant="primary" isDisabled={loadingAll === 'loading'} onPress={mapAll}>
             {loadingAll === 'loading' ? 'Loading…' : `Map all ${total.toLocaleString()} votes`}
-          </button>
+          </Button>
         )
       }
     >
@@ -256,7 +257,8 @@ function NominationPipeline({ congress, total, showItems, clearSignal }: Pick<Vi
         <ErrorBox error={q.error} />
       ) : (
         <>
-          <Seg
+          <SegmentedControl
+            aria-label="Group nominations by"
             className="mb-3 flex-wrap"
             options={splits.map(([k, n]) => [k, n] as [string, string])}
             value={current[0]}
@@ -458,9 +460,11 @@ export function MeetingsViz({ congress, sub, details }: VizProps<MeetingItem, Me
       actions={
         !demoKey &&
         fill !== 'done' && (
-          <button type="button" className="primary" disabled={fill === 'loading'} title="Loads the 500 most recently updated meetings (one request each the first time)" onClick={fillIn}>
-            {fill === 'loading' ? 'Loading…' : 'Fill in the calendar'}
-          </button>
+          <Tooltip content="Loads the 500 most recently updated meetings (one request each the first time)">
+            <Button variant="primary" isDisabled={fill === 'loading'} onPress={fillIn}>
+              {fill === 'loading' ? 'Loading…' : 'Fill in the calendar'}
+            </Button>
+          </Tooltip>
         )
       }
     >

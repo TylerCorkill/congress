@@ -12,7 +12,8 @@ import { milestonesFromActions, progressFromActions, SHORT_STAGE, stagesFor, typ
 import type { RollCall } from '@/lib/votes';
 import { AmendmentLegend, ProgressChart, SupportChart, VoteChart, type AmendmentMark, type Outcome, type ProgressRow, type SupportEvent, type VoteChartRow } from '../charts/billCharts';
 import { TrackButton } from '../bills';
-import { Avatar, SafeHtml, Crumbs, Empty, ErrorBox, Fact, Latest, Loading, Party, photoUrl, Pill, Seg, Spacer, Stack, StagePill, Tracker, ActionsList, DetailHead } from '../ui';
+import { SegmentedControl, Tab, TabList, TabPanel, Tabs } from '@congress/ui';
+import { Avatar, SafeHtml, Crumbs, Empty, ErrorBox, Fact, Latest, Loading, Party, photoUrl, Pill, Spacer, Stack, StagePill, Tracker, ActionsList, DetailHead } from '../ui';
 import { VoteCard, type VoteRef } from '../votes';
 
 type TabKey = 'support' | 'votes' | 'timeline' | 'actions' | 'summary';
@@ -150,22 +151,24 @@ function BillPage({
           {bill.latestAction && <Latest date={bill.latestAction.actionDate} text={bill.latestAction.text} />}
         </section>
 
-        <section className="card">
-          <div className="tabs" role="tablist">
+        <Tabs className="card" selectedKey={tab} onSelectionChange={(k) => setTab(k as TabKey)}>
+          <TabList aria-label="Bill details">
             {tabs.map(([k, text, count]) => (
-              <button key={k} type="button" role="tab" aria-selected={tab === k} className={tab === k ? 'active' : ''} onClick={() => setTab(k)}>
-                {text} {count != null && <span className="count">{count}</span>}
-              </button>
+              <Tab key={k} id={k} count={count}>
+                {text}
+              </Tab>
             ))}
-          </div>
-          <div className="px-[18px] py-4">
-            {tab === 'support' && <SupportersTab bill={bill} congress={congress} type={type} number={number} />}
-            {tab === 'votes' && <VotesTab votes={votes} />}
-            {tab === 'timeline' && <TimelineTab bill={bill} congress={congress} type={type} number={number} actions={uniqActions} stages={stages} progress={progress} />}
-            {tab === 'actions' && <ActionsList actions={uniqActions} />}
-            {tab === 'summary' && <SummaryTab congress={congress} type={type} number={number} />}
-          </div>
-        </section>
+          </TabList>
+          {tabs.map(([k]) => (
+            <TabPanel key={k} id={k} className="px-[18px] py-4">
+              {k === 'support' && <SupportersTab bill={bill} congress={congress} type={type} number={number} />}
+              {k === 'votes' && <VotesTab votes={votes} />}
+              {k === 'timeline' && <TimelineTab bill={bill} congress={congress} type={type} number={number} actions={uniqActions} stages={stages} progress={progress} />}
+              {k === 'actions' && <ActionsList actions={uniqActions} />}
+              {k === 'summary' && <SummaryTab congress={congress} type={type} number={number} />}
+            </TabPanel>
+          ))}
+        </Tabs>
       </Stack>
     </>
   );
@@ -278,7 +281,7 @@ function SupportersTab({ bill, congress, type, number }: { bill: BillDetail; con
       <div>
         <div className="flex flex-wrap items-center gap-3">
           <h3>Support by party</h3>
-          {supporters.length > 1 && <Pill cls={bipartisan ? 'passed' : ''}>{bipartisan ? 'Bipartisan' : 'Single-party'}</Pill>}
+          {supporters.length > 1 && <Pill tone={bipartisan ? 'passed' : 'neutral'}>{bipartisan ? 'Bipartisan' : 'Single-party'}</Pill>}
           <Spacer />
           <span className="text-small text-muted">
             Sponsor + {active.length} active cosponsor{active.length === 1 ? '' : 's'}
@@ -300,7 +303,7 @@ function SupportersTab({ bill, congress, type, number }: { bill: BillDetail; con
         <div className="mb-2.5 flex flex-wrap items-center gap-3">
           <h3>Cosponsors</h3>
           <Spacer />
-          <Seg options={filters} value={filter} onChange={setFilter} />
+          <SegmentedControl aria-label="Show cosponsors" options={filters} value={filter} onChange={setFilter} />
         </div>
         {list.length ? (
           <div className="people">

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Public_Sans, Source_Serif_4 } from 'next/font/google';
 import { connection } from 'next/server';
 import './globals.css';
+import { Notice } from '@congress/ui';
 import { Providers } from './providers';
 import { Nav } from '@/components/Nav';
 import { LegacyHashRedirect } from '@/components/LegacyHashRedirect';
@@ -34,13 +35,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <LegacyHashRedirect />
           <Nav />
           {demoKey && (
-            <div className="mx-auto mt-4 w-[calc(100%-32px)] max-w-[1100px] rounded-control bg-warning-soft px-3.5 py-2.5 text-body text-warning">
+            <Notice tone="warning" className="mx-auto mt-4 w-[calc(100%-32px)] max-w-[1100px]">
               Using the shared <code>DEMO_KEY</code>, limited to about 10 requests per hour. Get a free key at{' '}
               <a href="https://api.congress.gov/sign-up/" target="_blank" rel="noopener">
                 api.congress.gov/sign-up
               </a>{' '}
               and add <code>CONGRESS_API_KEY=…</code> to <code>.env</code>.
-            </div>
+            </Notice>
           )}
           <main className="mx-auto w-full max-w-[1100px] flex-1 px-4 pt-6 pb-12" aria-live="polite">
             {children}

@@ -1,4 +1,7 @@
 {
   "extends": "@congress/tsconfig/react-library.json",
-  "include": ["src"]
+  "include": [
+    "src",
+    ".storybook"
+  ]
 }

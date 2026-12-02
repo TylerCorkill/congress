@@ -2,7 +2,7 @@
   "name": "@congress/ui",
   "version": "0.0.0",
   "private": true,
-  "description": "Shared React components and design tokens (the component library and Storybook come in #7)",
+  "description": "The app component library (React Aria Components), its Storybook, and the design tokens",
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
@@ -10,17 +10,33 @@
   },
   "scripts": {
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "storybook": "storybook dev -p 6006 --no-open",
+    "build-storybook": "storybook build"
   },
   "peerDependencies": {
-    "react": "19.3.1"
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@congress/eslint-config": "*",
     "@congress/tsconfig": "*",
+    "@storybook/addon-a11y": "11.0.1",
+    "@storybook/addon-docs": "11.0.1",
+    "@storybook/addon-themes": "11.0.1",
+    "@storybook/react-vite": "11.0.1",
+    "@tailwindcss/vite": "4.3.5",
     "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
     "eslint": "9.39.5",
     "react": "19.3.1",
-    "typescript": "6.0.3"
+    "react-dom": "19.3.1",
+    "storybook": "11.0.1",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3",
+    "vite": "8.4.1"
+  },
+  "dependencies": {
+    "react-aria-components": "1.23.0"
   }
 }

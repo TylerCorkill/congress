@@ -60,7 +60,7 @@ export const nominationRows: RowConfig<NominationItem> = {
       side: (
         <>
           {n.nominationType?.isMilitary && <Pill>Military</Pill>}
-          <Pill cls={cls}>{status}</Pill>
+          <Pill tone={cls}>{status}</Pill>
         </>
       ),
     };
@@ -178,7 +178,7 @@ export const COLLECTIONS: Record<string, Collection> = {
         fallback: `Amendment ${a.number}`,
         meta: <Lines>{[ad?.sponsors?.[0]?.fullName, <LatestLine key="l" a={a.latestAction} />]}</Lines>,
         search: [ad?.sponsors?.[0]?.fullName, a.latestAction?.text],
-        side: outcome ? <Pill cls={outcome[1]}>{outcome[0]}</Pill> : null,
+        side: outcome ? <Pill tone={outcome[1]}>{outcome[0]}</Pill> : null,
       };
     },
   }),
@@ -256,7 +256,7 @@ export const COLLECTIONS: Record<string, Collection> = {
           </>
         ),
         search: [v.legislationType && legLabel(v.legislationType, v.legislationNumber), v.voteType],
-        side: <Pill cls={voteResultCls(v.result)}>{v.result}</Pill>,
+        side: <Pill tone={voteResultCls(v.result)}>{v.result}</Pill>,
       };
     },
   }),
@@ -297,7 +297,7 @@ export const COLLECTIONS: Record<string, Collection> = {
         title: short,
         fallback: t.topic,
         meta: join(t.topic, t.transmittedDate && `transmitted ${day(t.transmittedDate)}`, (td?.countriesParties || []).map((c) => c.name).join(', ')),
-        side: td?.inForceDate ? <Pill cls="law">In force</Pill> : null,
+        side: td?.inForceDate ? <Pill tone="law">In force</Pill> : null,
       };
     },
   }),
