@@ -16,7 +16,7 @@ npm run spec:update    # re-download the official spec to packages/congress-api/
 npm run sample         # re-sample the live API → openapi/observed.json (needs a real key in apps/web/.env, ~600 requests)
 ```
 
-- Next.js 16 (App Router, Turbopack), React 19, TypeScript 5.9 (strict), Tailwind CSS 4, Redux Toolkit + RTK Query. There is no test suite.
+- Next.js 16 (App Router, Turbopack), React 19, TypeScript 6 (strict), Tailwind CSS 4, Redux Toolkit + RTK Query. There is no test suite.
 - Without a key the server uses `DEMO_KEY` (~10 requests/hour). The layout reads it server-side and seeds `state.config.demoKey`; views skip per-item detail lookups (supporter counts, list enrichment, charts) in demo mode.
 - To force fresh upstream data, delete `apps/web/.next/cache/congress-api/`, pass `?fresh=1` to `/api/cg/...`, or use an RTK Query forced refetch (it sends `Cache-Control: no-cache`, which the proxy honors).
 - Next 16 docs ship in `node_modules/next/dist/docs/`; check them for APIs that changed (async `params`/`searchParams`, ESLint flat config, etc.). `next dev` writes `apps/web/AGENTS.md`.

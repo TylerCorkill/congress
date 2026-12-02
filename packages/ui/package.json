@@ -18,9 +18,9 @@
   "devDependencies": {
     "@congress/eslint-config": "*",
     "@congress/tsconfig": "*",
-    "@types/react": "19.3.0",
+    "@types/react": "19.3.3",
     "eslint": "9.39.5",
     "react": "19.3.1",
-    "typescript": "5.9.3"
+    "typescript": "6.0.3"
   }
 }

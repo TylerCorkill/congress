@@ -16,7 +16,7 @@ npm install                              # installs every workspace
 npm run dev                              # http://localhost:3000  (production: npm run build && npm start)
 ```
 
-You need Node 20.9 or newer. To use another port, set it in the environment:
+You need Node 26 or newer (`.nvmrc` pins the current LTS). To use another port, set it in the environment:
 `PORT=4000 npm run dev` (Next.js ignores `PORT` in `.env`).
 
 Other scripts: `npm run lint`, `npm run typecheck`, `npm run codegen`. They run

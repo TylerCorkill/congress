@@ -20,7 +20,7 @@
     "sample": "npm run sample -w @congress/api"
   },
   "engines": {
-    "node": ">=20.9"
+    "node": ">=26"
   },
   "devDependencies": {
     "turbo": "2.11.13"
