@@ -85,7 +85,7 @@ export function ProgressChart({ rows, actions, amendments }: { rows: ProgressRow
           );
           out.push(<line key={`t${i}`} className="track" x1={L} x2={w - R} y1={y} y2={y} />);
           if (r.t == null) return;
-          const color = r.kind === 'law' ? 'var(--law)' : r.kind === 'bad' ? 'var(--no)' : 'var(--accent)';
+          const color = r.kind === 'law' ? 'var(--success)' : r.kind === 'bad' ? 'var(--danger)' : 'var(--accent)';
           if (r.until != null && r.until > r.t) {
             out.push(<rect key={`b${i}`} className="bar" x={x(r.t)} y={y - 3} width={r1(x(r.until) - x(r.t))} height={6} rx={3} style={{ fill: color }} />);
           }

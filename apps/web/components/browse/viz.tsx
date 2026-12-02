@@ -37,17 +37,17 @@ function VizCard({ title, blurb, status, actions, children }: { title: string; b
   return (
     <section className="card px-[18px] py-4">
       <div className="flex flex-wrap items-center gap-3">
-        <h2 className="!text-[1.05rem]">{title}</h2>
+        <h2 className="font-sans text-heading">{title}</h2>
         <Spacer />
-        <span className="text-[0.85rem] text-muted">{status}</span>
+        <span className="text-small text-muted">{status}</span>
         {actions}
       </div>
-      <p className="mt-1 mb-2.5 text-[0.85rem] text-muted">{blurb}</p>
+      <p className="mt-1 mb-2.5 text-small text-muted">{blurb}</p>
       {children}
     </section>
   );
 }
-const NeedKey = () => <div className="px-4 py-10 text-center text-[0.85rem] text-muted">This chart needs its own API key (the shared DEMO_KEY can’t afford the requests).</div>;
+const NeedKey = () => <div className="px-4 py-10 text-center text-small text-muted">This chart needs its own API key (the shared DEMO_KEY can’t afford the requests).</div>;
 
 // ---------- House roll calls: party-line map ----------
 
@@ -157,7 +157,7 @@ const NOM_STATUS: [string, string, string, string][] = [
   ['committee', 'In committee', 'var(--c-other)', 'waiting'],
   ['hearing', 'Hearing held', 'var(--c-I)', 'waiting'],
   ['calendar', 'Reported, awaiting floor', 'var(--accent)', 'waiting'],
-  ['confirmed', 'Confirmed', 'var(--law)', 'to confirm'],
+  ['confirmed', 'Confirmed', 'var(--success)', 'to confirm'],
   ['withdrawn', 'Withdrawn', 'var(--c-fail)', 'until withdrawn'],
   ['returned', 'Returned to the President', 'var(--c-fail)', 'until returned'],
   ['rejected', 'Rejected', 'var(--no)', 'until rejected'],
@@ -335,12 +335,12 @@ function NominationMargins({ congress }: { congress: number }) {
         s1.error && s2.error ? (
           <ErrorBox error={s1.error} />
         ) : (
-          <div className="px-4 py-10 text-center text-[0.85rem] text-muted">No Senate votes on nominations found for the {ordinal(congress)} Congress.</div>
+          <div className="px-4 py-10 text-center text-small text-muted">No Senate votes on nominations found for the {ordinal(congress)} Congress.</div>
         )
       ) : (
         <>
           {conf.length > 0 && m != null && (
-            <p className="mt-0 mb-2 text-[0.85rem]">
+            <p className="mt-0 mb-2 text-small">
               {conf.length.toLocaleString()} confirmation votes · median margin{' '}
               <b>
                 {m > 0 ? '+' : ''}
@@ -367,11 +367,11 @@ const etDay = (iso: string) => new Date(iso).toLocaleDateString('en-CA', { timeZ
 function MeetingLi({ m }: { m: CalMeeting }) {
   return (
     <li>
-      <span className="min-w-[150px] text-[0.85rem] text-muted">{dateTime(m.date)}</span>
+      <span className="min-w-[150px] text-small text-muted">{dateTime(m.date)}</span>
       <Link href={m.href} className="min-w-[220px] flex-1">
         {m.title || 'Untitled meeting'}
       </Link>
-      <span className="text-[0.85rem] text-muted">{join(m.chamber, m.committees)}</span>
+      <span className="text-small text-muted">{join(m.chamber, m.committees)}</span>
       {m.status && m.status !== 'Scheduled' && <MeetingStatusPill s={m.status} />}
     </li>
   );

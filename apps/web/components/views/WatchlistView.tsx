@@ -29,7 +29,7 @@ export function WatchlistView() {
         )}
       </PageHead>
       {wl.errors.length > 0 && (
-        <div className="card mb-4 px-[18px] py-4 text-[0.85rem] text-no">
+        <div className="card mb-4 px-[18px] py-4 text-small text-danger">
           {wl.errors.map((e) => (
             <div key={e}>{e}</div>
           ))}
@@ -58,7 +58,7 @@ function WatchRow({ b, onRead }: { b: WatchItem; onRead: () => void }) {
         <Link className="bill-num" href={href}>
           {label(b.type, b.number)}
         </Link>
-        <span className="text-[0.85rem] text-muted">{ordinal(b.congress)} Congress</span>
+        <span className="text-small text-muted">{ordinal(b.congress)} Congress</span>
         <StagePill stage={c?.stage || 'Introduced'} />
         {b.unread && <span className="badge">updated</span>}
         <Spacer />
@@ -72,7 +72,7 @@ function WatchRow({ b, onRead }: { b: WatchItem; onRead: () => void }) {
       <Link className="bill-title mt-1" href={href}>
         {c?.title}
       </Link>
-      <div className="mt-[3px] text-[0.84rem] text-muted">
+      <div className="mt-[3px] text-small text-muted">
         {c?.sponsor ? c.sponsor + ' · ' : ''}
         {c?.cosponsorCount ?? 0} cosponsors
         {c?.latestAction && (
@@ -83,11 +83,11 @@ function WatchRow({ b, onRead }: { b: WatchItem; onRead: () => void }) {
         )}
       </div>
       {recent.length > 0 && (
-        <div className="mt-2.5 rounded-lg bg-surface-2 px-3 py-2.5 text-[0.86rem]">
+        <div className="mt-2.5 rounded-control bg-surface-2 px-3 py-2.5 text-small">
           <b>Recent changes</b>
           {recent.map((h) => (
             <div key={h.at}>
-              <div className="mt-1.5 text-[0.85rem] text-muted">{new Date(h.at).toLocaleString()}</div>
+              <div className="mt-1.5 text-small text-muted">{new Date(h.at).toLocaleString()}</div>
               <ul className="mt-1 list-disc pl-[18px]">
                 {h.changes.map((x, i) => (
                   <li key={i}>{x}</li>

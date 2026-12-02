@@ -22,7 +22,7 @@ export function Loading({ msg = 'Loading…' }: { msg?: string }) {
 }
 
 export function ErrorBox({ error }: { error: unknown }) {
-  return <div className="px-4 py-10 text-center text-no">⚠ {toError(error).message}</div>;
+  return <div className="px-4 py-10 text-center text-danger">⚠ {toError(error).message}</div>;
 }
 
 export function Pill({ children, cls = '' }: { children?: ReactNode; cls?: string }) {
@@ -49,7 +49,7 @@ export function PageHead({ title, sub, children }: { title: string; sub?: ReactN
 
 export function Crumbs({ items }: { items: [ReactNode, string | null][] }) {
   return (
-    <div className="mb-2.5 text-[0.85rem]">
+    <div className="mb-2.5 text-small">
       {items.map(([text, href], i) => (
         <span key={i}>
           {i > 0 && ' › '}
@@ -111,7 +111,7 @@ export const ExtLink = ({ url, text = 'congress.gov' }: { url?: string | null; t
   ) : null;
 
 export function Facts({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <div className={`mt-3 flex flex-wrap gap-x-[22px] gap-y-1.5 text-[0.88rem] text-muted ${className}`}>{children}</div>;
+  return <div className={`mt-3 flex flex-wrap gap-x-[22px] gap-y-1.5 text-body text-muted ${className}`}>{children}</div>;
 }
 
 // The header card on every detail page.
@@ -120,8 +120,8 @@ export function DetailHead({ kicker, title, facts, links, side }: { kicker?: Rea
     <section className="card px-[18px] py-4">
       <div className="flex flex-wrap items-start gap-4">
         <div className="min-w-[260px] flex-1">
-          {kicker && <div className="mb-1 text-[0.85rem] font-semibold text-accent">{kicker}</div>}
-          <h1 className="text-[1.4rem]">{title}</h1>
+          {kicker && <div className="mb-1 text-small font-semibold text-accent">{kicker}</div>}
+          <h1>{title}</h1>
           {facts && <Facts>{facts}</Facts>}
           {links && <Facts>{links}</Facts>}
         </div>
@@ -133,7 +133,7 @@ export function DetailHead({ kicker, title, facts, links, side }: { kicker?: Rea
 
 export function Latest({ date, text, bare = false }: { date?: string; text?: string; bare?: boolean }) {
   return (
-    <div className={`flex items-baseline gap-3 text-[0.92rem] ${bare ? '' : 'mt-[18px] border-t border-line pt-3.5'}`}>
+    <div className={`flex items-baseline gap-3 text-body ${bare ? '' : 'mt-[18px] border-t border-line pt-3.5'}`}>
       <span className="font-semibold whitespace-nowrap">{day(date)}</span>
       <span>{text}</span>
     </div>
@@ -169,7 +169,7 @@ export function Pager({ offset, size, total, hrefFor, labels = ['← Previous', 
   return (
     <div className="flex items-center justify-between border-t border-line px-4 py-3">
       {btn(prev, hrefFor(Math.max(0, offset - size)), labels[0])}
-      <span className="text-[0.85rem] text-muted">
+      <span className="text-small text-muted">
         {total ? `${(offset + 1).toLocaleString()}–${Math.min(offset + size, total).toLocaleString()} of ${total.toLocaleString()}` : ''}
       </span>
       {btn(next, hrefFor(offset + size), labels[1])}
@@ -209,7 +209,7 @@ export function LinkCard({ href, name, sub, lead }: { href?: string | null; name
         {lines.map((l, i) => (
           <span key={i}>
             <br />
-            <span className="text-[0.78rem] text-muted">{l}</span>
+            <span className="text-small text-muted">{l}</span>
           </span>
         ))}
       </span>
@@ -260,12 +260,12 @@ export function ActionsList({ actions }: { actions: ActionItem[] }) {
     <ol className="timeline">
       {list.map((a, i) => (
         <li key={i}>
-          <div className="text-[0.8rem] font-semibold text-muted">
+          <div className="text-small font-semibold text-muted">
             {day(a.actionDate)}
             {a.actionTime ? ' · ' + a.actionTime.slice(0, 5) : ''}
           </div>
           <div>{a.text}</div>
-          <div className="text-[0.75rem] text-muted">{join(a.type, a.committee?.name, a.sourceSystem?.name)}</div>
+          <div className="text-small text-muted">{join(a.type, a.committee?.name, a.sourceSystem?.name)}</div>
         </li>
       ))}
     </ol>

@@ -216,7 +216,7 @@ function PersonCard({ c }: { c: BillCosponsor }) {
       <span>
         <span className="font-medium">{name}</span>
         <br />
-        <span className="text-[0.78rem] text-muted">{sub}</span>
+        <span className="text-small text-muted">{sub}</span>
       </span>
     </Link>
   );
@@ -268,7 +268,7 @@ function SupportersTab({ bill, congress, type, number }: { bill: BillDetail; con
         <Link className="flex items-center gap-3.5 rounded-card bg-surface-2 p-3.5 text-inherit hover:no-underline" href={memberHref(sponsor.bioguideId)}>
           <Avatar url={photoUrl(sponsor.bioguideId)} name={sponsor.fullName} />
           <div>
-            <div className="text-[0.85rem] text-muted">Sponsor</div>
+            <div className="text-small text-muted">Sponsor</div>
             <div className="font-semibold text-ink">{sponsor.fullName}</div>
           </div>
           <Spacer />
@@ -280,7 +280,7 @@ function SupportersTab({ bill, congress, type, number }: { bill: BillDetail; con
           <h3>Support by party</h3>
           {supporters.length > 1 && <Pill cls={bipartisan ? 'passed' : ''}>{bipartisan ? 'Bipartisan' : 'Single-party'}</Pill>}
           <Spacer />
-          <span className="text-[0.85rem] text-muted">
+          <span className="text-small text-muted">
             Sponsor + {active.length} active cosponsor{active.length === 1 ? '' : 's'}
           </span>
         </div>
@@ -291,7 +291,7 @@ function SupportersTab({ bill, congress, type, number }: { bill: BillDetail; con
           <div className="flex flex-wrap items-center gap-3">
             <h3>Support over time</h3>
             <Spacer />
-            <span className="text-[0.85rem] text-muted">Sponsor and cosponsors by the date they signed on, less withdrawals</span>
+            <span className="text-small text-muted">Sponsor and cosponsors by the date they signed on, less withdrawals</span>
           </div>
           <SupportChart events={events} start={events[0]?.t ?? end} end={end} />
         </div>
@@ -328,7 +328,7 @@ function VotesTab({ votes }: { votes: VoteRef[] }) {
       <Empty>
         No recorded roll-call votes on this bill yet.
         <br />
-        <span className="text-[0.85rem]">Many measures pass by voice vote or unanimous consent, which don&apos;t record individual votes.</span>
+        <span className="text-small">Many measures pass by voice vote or unanimous consent, which don&apos;t record individual votes.</span>
       </Empty>
     );
 
@@ -360,7 +360,7 @@ function VotesTab({ votes }: { votes: VoteRef[] }) {
           <div className="flex flex-wrap items-center gap-3">
             <h3>Yes share by party</h3>
             <Spacer />
-            <span className="text-[0.85rem] text-muted">Of members voting Yes or No, in date order</span>
+            <span className="text-small text-muted">Of members voting Yes or No, in date order</span>
           </div>
           {rows.length >= 2 ? (
             <VoteChart votes={chartRows} onSelect={(k) => document.getElementById(`vote-${rows[k].i}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })} />
@@ -477,15 +477,15 @@ function TimelineTab({
       <div className="flex flex-wrap items-center gap-3">
         <h3>Progress and amendments</h3>
         <Spacer />
-        <span className="text-[0.85rem] text-muted">
+        <span className="text-small text-muted">
           {fmtDay(firstT)} – {fmtDay(lastActionT)} · {spanDays.toLocaleString()} day{spanDays === 1 ? '' : 's'}
         </span>
       </div>
-      <p className="mt-1 mb-2.5 text-[0.85rem] text-muted">Bars show how long the bill sat at each stage. Hover or tap any mark for details.</p>
+      <p className="mt-1 mb-2.5 text-small text-muted">Bars show how long the bill sat at each stage. Hover or tap any mark for details.</p>
       {datedAmdts.length > 0 && <AmendmentLegend />}
       <ProgressChart rows={rows} actions={[...byDay.values()]} amendments={datedAmdts} />
       {amendments.length > 0 && (
-        <p className="mt-2 mb-0 text-[0.85rem] text-muted">
+        <p className="mt-2 mb-0 text-small text-muted">
           Amendments are placed at the date of their latest action.
           {undated ? ` ${undated.toLocaleString()} with no recorded action ${undated === 1 ? 'is' : 'are'} not shown.` : ''}
           {amendments.length < amendmentCount ? ` Showing the first ${amendments.length.toLocaleString()} of ${amendmentCount.toLocaleString()}.` : ''}
@@ -509,7 +509,7 @@ function SummaryTab({ congress, type, number }: { congress: number; type: BillTy
     return <Empty>No CRS summary yet. Summaries are written by the Congressional Research Service and often lag introduction by weeks.</Empty>;
   return (
     <>
-      <div className="mb-2.5 text-[0.85rem] text-muted">
+      <div className="mb-2.5 text-small text-muted">
         {s.actionDesc || 'Summary'} · {day(s.actionDate)} · Congressional Research Service
       </div>
       <SafeHtml html={s.text || ''} />
