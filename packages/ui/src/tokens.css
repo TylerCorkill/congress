@@ -1,94 +1,319 @@
-/* ---------- design tokens (light, then dark); imported by apps/web/app/globals.css ---------- */
+/* ---------- Congress design system tokens; imported by apps/web/app/globals.css ----------
+   Source: the "Congress App Design System" canvas (issue #2). Layers:
+   1. Ramps: seven 11-step OKLCH ramps that replace Tailwind's default palette (bg-blue-700, ...).
+   2. Semantic tokens: CSS variables pointing at ramp steps, light then dark (--accent, --surface, ...).
+   3. The Tailwind theme: semantic colors as utilities (bg-surface, text-muted, border-line, ...),
+      fonts, the type scale (text-display, text-body, ...), weights, tracking, radii and shadows.
+   Components use the semantic tokens; reach for a ramp step only when no token fits. */
+
+/* ---------- 1. ramps (static: the semantic tokens below reference every step) ---------- */
+@theme static {
+  --color-*: initial;
+  --color-white: #fff;
+
+  /* slate with a navy cast: surfaces, borders, text. 850 is an extra dark-mode layer. */
+  --color-neutral-50: oklch(97% 0.003 264.5);
+  --color-neutral-100: oklch(94.5% 0.007 260.7);
+  --color-neutral-200: oklch(88.1% 0.012 259.8);
+  --color-neutral-300: oklch(80% 0.019 261.3);
+  --color-neutral-400: oklch(73.9% 0.024 260.7);
+  --color-neutral-500: oklch(65.1% 0.025 260.7);
+  --color-neutral-600: oklch(52.9% 0.034 262.4);
+  --color-neutral-700: oklch(46.5% 0.03 261);
+  --color-neutral-800: oklch(33.1% 0.035 260.1);
+  --color-neutral-850: oklch(26% 0.033 261.6);
+  --color-neutral-900: oklch(21.8% 0.034 261.5);
+  --color-neutral-950: oklch(17.7% 0.025 262.1);
+
+  /* federal blue: accent, navy masthead, Democrats, passed marks */
+  --color-blue-50: oklch(97.5% 0.012 259.8);
+  --color-blue-100: oklch(94.6% 0.026 259);
+  --color-blue-200: oklch(88.4% 0.055 260.3);
+  --color-blue-300: oklch(81.5% 0.089 260);
+  --color-blue-400: oklch(74.6% 0.128 259.9);
+  --color-blue-500: oklch(66.4% 0.175 260.1);
+  --color-blue-600: oklch(53.4% 0.175 260.2);
+  --color-blue-700: oklch(47% 0.161 260);
+  --color-blue-800: oklch(41.1% 0.131 259.8);
+  --color-blue-900: oklch(30.1% 0.079 259.4);
+  --color-blue-950: oklch(24.6% 0.06 259.5);
+
+  /* Republicans, danger, No votes */
+  --color-red-50: oklch(97.5% 0.012 23.7);
+  --color-red-100: oklch(94.5% 0.028 23.1);
+  --color-red-200: oklch(88.6% 0.06 26);
+  --color-red-300: oklch(81.6% 0.102 25.4);
+  --color-red-400: oklch(74.6% 0.153 25.2);
+  --color-red-500: oklch(66.6% 0.18 24.8);
+  --color-red-600: oklch(53.6% 0.181 24.8);
+  --color-red-700: oklch(47.1% 0.166 25);
+  --color-red-800: oklch(40.9% 0.135 25);
+  --color-red-900: oklch(30.1% 0.08 25.3);
+  --color-red-950: oklch(24.5% 0.063 25.7);
+
+  /* success, Yes votes, became law */
+  --color-green-50: oklch(97.4% 0.021 156.8);
+  --color-green-100: oklch(94.6% 0.037 156.4);
+  --color-green-200: oklch(88.5% 0.062 155.7);
+  --color-green-300: oklch(81.5% 0.094 155.7);
+  --color-green-400: oklch(74.5% 0.114 156.1);
+  --color-green-500: oklch(66.5% 0.13 155.9);
+  --color-green-600: oklch(53.5% 0.126 156.1);
+  --color-green-700: oklch(47.1% 0.113 156);
+  --color-green-800: oklch(40.9% 0.097 156.2);
+  --color-green-900: oklch(29.9% 0.058 156);
+  --color-green-950: oklch(24.6% 0.046 155.7);
+
+  /* ornament only: eyebrows, the masthead rule, the seal, starred */
+  --color-gold-50: oklch(97.5% 0.02 84.6);
+  --color-gold-100: oklch(94.4% 0.035 82.9);
+  --color-gold-200: oklch(88.6% 0.06 84.5);
+  --color-gold-300: oklch(81.5% 0.09 84);
+  --color-gold-400: oklch(74.4% 0.11 83.8);
+  --color-gold-500: oklch(66.5% 0.125 83.8);
+  --color-gold-600: oklch(53.5% 0.107 84.5);
+  --color-gold-700: oklch(47% 0.096 83.8);
+  --color-gold-800: oklch(41% 0.083 84.9);
+  --color-gold-900: oklch(30% 0.056 83.9);
+  --color-gold-950: oklch(24.4% 0.043 83.1);
+
+  /* warning, failed marks, House in chamber charts */
+  --color-orange-50: oklch(97.6% 0.015 61.3);
+  --color-orange-100: oklch(94.5% 0.033 57.1);
+  --color-orange-200: oklch(88.5% 0.072 57.7);
+  --color-orange-300: oklch(81.5% 0.108 58.2);
+  --color-orange-400: oklch(74.6% 0.132 58.1);
+  --color-orange-500: oklch(66.4% 0.15 57.8);
+  --color-orange-600: oklch(53.4% 0.125 57.8);
+  --color-orange-700: oklch(47.1% 0.112 58);
+  --color-orange-800: oklch(41.1% 0.096 58.6);
+  --color-orange-900: oklch(30% 0.067 58.5);
+  --color-orange-950: oklch(24.6% 0.053 56.8);
+
+  /* Independents and the President pill */
+  --color-purple-50: oklch(97.5% 0.013 295.3);
+  --color-purple-100: oklch(94.4% 0.03 296.2);
+  --color-purple-200: oklch(88.4% 0.062 296.3);
+  --color-purple-300: oklch(81.4% 0.102 296.2);
+  --color-purple-400: oklch(74.6% 0.145 295.9);
+  --color-purple-500: oklch(66.6% 0.164 295.9);
+  --color-purple-600: oklch(53.6% 0.164 296);
+  --color-purple-700: oklch(46.9% 0.153 295.8);
+  --color-purple-800: oklch(41.1% 0.124 296.1);
+  --color-purple-900: oklch(30.1% 0.073 296.4);
+  --color-purple-950: oklch(24.6% 0.058 295.2);
+}
+
+/* ---------- 2. semantic tokens (light, then dark) ---------- */
 :root {
-  --bg: #f6f7f9;
-  --surface: #ffffff;
-  --surface-2: #f1f3f6;
-  --border: #e2e5ea;
-  --text: #16191f;
-  --muted: #5f6673;
-  --accent: #1d4ed8;
-  --accent-soft: #e5ecff;
-  --dem: #2563eb;
-  --dem-soft: #e3ecff;
-  --rep: #dc2626;
-  --rep-soft: #fde6e6;
-  --ind: #7c3aed;
-  --ind-soft: #efe7ff;
-  --yes: #15803d;
-  --yes-soft: #dcfce7;
-  --no: #b91c1c;
-  --no-soft: #fee2e2;
-  --warn-bg: #fff7e0;
-  --warn-text: #7a5300;
-  --law: #15803d;
-  --shadow: 0 1px 2px rgb(16 24 40 / 0.06), 0 1px 3px rgb(16 24 40 / 0.06);
-  /* chart marks: party hues validated for CVD separation on each surface */
-  --c-D: #2563eb;
-  --c-R: #dc2626;
-  --c-I: #7c3aed;
-  --c-other: #a3aab5;
-  --c-pass: #1d4ed8;
-  --c-fail: #c2610c;
-  --c-house: #c2610c;
-  --c-ext: #7c3aed;
+  /* neutrals */
+  --bg: var(--color-neutral-50);
+  --surface: var(--color-white);
+  --surface-2: var(--color-neutral-100);
+  --border: var(--color-neutral-200); /* decorative: card edges, dividers, gridlines */
+  --border-strong: var(--color-neutral-500); /* 3:1: input, select, button and segment outlines */
+  --text: var(--color-neutral-900);
+  --muted: var(--color-neutral-700);
+  /* brand and interaction: navy frames, accent acts, gold ornaments */
+  --navy: var(--color-blue-900);
+  --on-navy: var(--color-white);
+  --accent: var(--color-blue-700);
+  --accent-soft: var(--color-blue-100);
+  --on-accent: var(--color-white);
+  --gold: var(--color-gold-700);
+  --gold-soft: var(--color-gold-100);
+  /* semantic: status of the app or the data */
+  --success: var(--color-green-700);
+  --success-soft: var(--color-green-100);
+  --warning: var(--color-orange-700);
+  --warning-soft: var(--color-orange-50);
+  --danger: var(--color-red-700);
+  --danger-soft: var(--color-red-100);
+  /* party and vote: only ever mark party or vote */
+  --dem: var(--color-blue-600);
+  --dem-soft: var(--color-blue-50);
+  --rep: var(--color-red-600);
+  --rep-soft: var(--color-red-50);
+  --ind: var(--color-purple-700);
+  --ind-soft: var(--color-purple-100);
+  --yes: var(--success);
+  --yes-soft: var(--success-soft);
+  --no: var(--danger);
+  --no-soft: var(--danger-soft);
+  /* chart marks (3:1 on --surface) */
+  --c-D: var(--color-blue-600);
+  --c-R: var(--color-red-600);
+  --c-I: var(--color-purple-600);
+  --c-other: var(--color-neutral-500);
+  --c-pass: var(--color-blue-900);
+  --c-fail: var(--color-orange-600);
+  --c-house: var(--c-fail);
+  --c-ext: var(--c-I);
+  /* elevation: gone in dark mode, where --border separates surfaces */
+  --shadow: 0 1px 2px rgb(17 26 43 / 0.06);
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0e1116;
-    --surface: #161a21;
-    --surface-2: #1d222b;
-    --border: #2a303b;
-    --text: #e8eaee;
-    --muted: #9aa3b2;
-    --accent: #7aa2ff;
-    --accent-soft: #1d2a4d;
-    --dem: #6b9bff;
-    --dem-soft: #1b2847;
-    --rep: #ff7070;
-    --rep-soft: #3d1c1f;
-    --ind: #b794ff;
-    --ind-soft: #2c2145;
-    --yes: #4ade80;
-    --yes-soft: #15301f;
-    --no: #f87171;
-    --no-soft: #3a1a1a;
-    --warn-bg: #33290f;
-    --warn-text: #f3d27a;
-    --law: #4ade80;
+    --bg: var(--color-neutral-950);
+    --surface: var(--color-neutral-900);
+    --surface-2: var(--color-neutral-850);
+    --border: var(--color-neutral-800);
+    --border-strong: var(--color-neutral-600);
+    --text: var(--color-neutral-100);
+    --muted: var(--color-neutral-400);
+    --navy: var(--color-blue-950);
+    --on-navy: var(--color-neutral-100);
+    --accent: var(--color-blue-400);
+    --accent-soft: var(--color-blue-900);
+    --on-accent: var(--color-neutral-950);
+    --gold: var(--color-gold-400);
+    --gold-soft: var(--color-gold-950);
+    --success: var(--color-green-400);
+    --success-soft: var(--color-green-950);
+    --warning: var(--color-orange-300);
+    --warning-soft: var(--color-orange-950);
+    --danger: var(--color-red-400);
+    --danger-soft: var(--color-red-950);
+    --dem: var(--color-blue-300);
+    --dem-soft: var(--color-blue-900);
+    --rep: var(--color-red-300);
+    --rep-soft: var(--color-red-950);
+    --ind: var(--color-purple-400);
+    --ind-soft: var(--color-purple-950);
+    --c-D: var(--color-blue-500);
+    --c-R: var(--color-red-500);
+    --c-I: var(--color-purple-500);
+    --c-other: var(--color-neutral-600);
+    --c-pass: var(--color-blue-400);
+    --c-fail: var(--color-orange-500);
     --shadow: none;
-    --c-D: #5288f5;
-    --c-R: #f05a5a;
-    --c-I: #9873ee;
-    --c-other: #5d6573;
-    --c-pass: #7aa2ff;
-    --c-fail: #f59e0b;
-    --c-house: #f59e0b;
-    --c-ext: #a78bfa;
     color-scheme: dark;
   }
 }
 
-/* Tokens as Tailwind colors: bg-surface, text-muted, border-line, text-accent, ... */
+/* ---------- 3. Tailwind theme ---------- */
+/* Semantic colors as utilities: bg-surface, text-muted, border-line, bg-danger-soft text-danger, ... */
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
   --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
   --color-ink: var(--text);
   --color-muted: var(--muted);
+  --color-navy: var(--navy);
+  --color-on-navy: var(--on-navy);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
   --color-dem: var(--dem);
+  --color-dem-soft: var(--dem-soft);
   --color-rep: var(--rep);
+  --color-rep-soft: var(--rep-soft);
   --color-ind: var(--ind);
+  --color-ind-soft: var(--ind-soft);
   --color-yes: var(--yes);
+  --color-yes-soft: var(--yes-soft);
   --color-no: var(--no);
-  --color-law: var(--law);
-  --color-warn-bg: var(--warn-bg);
-  --color-warn-text: var(--warn-text);
-  --radius-card: 10px;
+  --color-no-soft: var(--no-soft);
+
+  --shadow-*: initial;
   --shadow-card: var(--shadow);
-  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+  --shadow-pop: 0 6px 20px rgb(17 26 42 / 0.18); /* tooltips, menus */
+}
+
+/* Type, weights, tracking, radii. Static so the base styles in globals.css can use the
+   variables directly. Kept from Tailwind's defaults on purpose: spacing, breakpoints (md =
+   48rem is the design system's phone/desktop split), containers, leading, blur, easing,
+   animations, drop/inset/text shadows. */
+@theme static {
+  /* Public Sans runs the interface and the data; Source Serif 4 titles the things of
+     Congress. next/font (apps/web/app/layout.tsx) sets the --font-public-sans and
+     --font-source-serif variables. */
+  --font-*: initial;
+  --font-sans: var(--font-public-sans, 'Public Sans'), -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: var(--font-source-serif, 'Source Serif 4'), Georgia, 'Times New Roman', serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --font-weight-*: initial;
+  --font-weight-normal: 400; /* body, summaries */
+  --font-weight-medium: 500; /* list titles, buttons */
+  --font-weight-semibold: 600; /* headings, labels, figures */
+  --font-weight-bold: 700; /* rare: party tags, unread badge */
+
+  --tracking-*: initial;
+  --tracking-tight: -0.01em; /* serif titles */
+  --tracking-caps: 0.08em; /* caps labels */
+
+  /* The scale, phone first (< 48rem); the display sizes step up below. Sizes in rem so they
+     follow the reader's browser setting. Display and title are set in font-serif. */
+  --text-*: initial;
+  --text-display-xl: 2rem; /* 32/40, hub heroes, one per page at most */
+  --text-display-xl--line-height: 2.5rem;
+  --text-display-xl--font-weight: 600;
+  --text-display-xl--letter-spacing: -0.01em;
+  --text-display: 1.625rem; /* 26/34, h1: what the page is about */
+  --text-display--line-height: 2.125rem;
+  --text-display--font-weight: 600;
+  --text-display--letter-spacing: -0.01em;
+  --text-title: 1.375rem; /* 22/30, h2: page sections */
+  --text-title--line-height: 1.875rem;
+  --text-title--font-weight: 600;
+  --text-heading: 1.0625rem; /* 17/24, h3: card, chart and dialog titles (sans) */
+  --text-heading--line-height: 1.5rem;
+  --text-heading--font-weight: 600;
+  --text-body-lg: 1rem; /* 16/26, long reading, max 72ch */
+  --text-body-lg--line-height: 1.625rem;
+  --text-body: 0.9375rem; /* 15/24, default */
+  --text-body--line-height: 1.5rem;
+  --text-small: 0.8125rem; /* 13/20, meta lines, dates, pills, tooltips, legends */
+  --text-small--line-height: 1.25rem;
+  --text-label: 0.75rem; /* 12/16, caps: field labels, table heads, eyebrows */
+  --text-label--line-height: 1rem;
+  --text-label--font-weight: 600;
+  --text-label--letter-spacing: 0.08em;
+  --text-caption: 0.6875rem; /* 11/14, chart ticks and footnotes, never sentences */
+  --text-caption--line-height: 0.875rem;
+  --text-caption--font-weight: 500;
+  --text-figure: 1.625rem; /* 26/30, headline numbers (tabular) */
+  --text-figure--line-height: 1.875rem;
+  --text-figure--font-weight: 600;
+
+  --radius-*: initial;
+  --radius-tag: 3px; /* party tags, vote tags */
+  --radius-control: 4px; /* buttons, inputs, selects, segments, notices */
+  --radius-card: 6px; /* cards, panels */
+}
+
+/* Desktop steps of the display sizes; 15px and under keep their size. */
+@media (width >= 48rem) {
+  :root {
+    --text-display-xl: 2.75rem;
+    --text-display-xl--line-height: 3.25rem;
+    --text-display: 2.125rem;
+    --text-display--line-height: 2.625rem;
+    --text-title: 1.625rem;
+    --text-title--line-height: 2.125rem;
+    --text-heading: 1.1875rem;
+    --text-heading--line-height: 1.75rem;
+    --text-body-lg: 1.0625rem;
+    --text-body-lg--line-height: 1.75rem;
+    --text-figure: 2rem;
+    --text-figure--line-height: 2.25rem;
+  }
+}
+
+/* Tables, tallies, chart text, bill numbers: tabular lining figures. */
+@utility num {
+  font-variant-numeric: tabular-nums lining-nums;
 }

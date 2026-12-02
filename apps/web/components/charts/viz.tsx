@@ -125,8 +125,8 @@ export function BarRows({ rows, selected = null, onPick, max }: { rows: BarRow[]
           <span className="bar-track">
             <span className="bar-fill" style={{ width: `${r.n ? Math.max(0.6, (r.n / top) * 100) : 0}%`, background: r.color }} />
           </span>
-          <span className="text-right text-[0.88rem] font-semibold tabular-nums">{r.n.toLocaleString()}</span>
-          <span className="bar-note text-[0.8rem] text-muted">{r.note || ''}</span>
+          <span className="text-right text-body font-semibold tabular-nums">{r.n.toLocaleString()}</span>
+          <span className="bar-note text-small text-muted">{r.note || ''}</span>
         </div>
       ))}
     </div>

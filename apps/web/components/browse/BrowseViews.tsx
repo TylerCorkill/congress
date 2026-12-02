@@ -36,8 +36,8 @@ export function HubView() {
   const card = (href: string, title: string, blurb: string, n?: string) => (
     <Link key={href} className="card flex flex-col px-4 py-3.5 text-ink hover:border-accent hover:no-underline" href={href}>
       <div className="font-semibold">{title}</div>
-      <p className="mt-1 mb-0 flex-1 text-[0.85rem] text-muted">{blurb}</p>
-      {n !== undefined && <div className="mt-2 min-h-[1em] text-[0.78rem] font-semibold text-accent tabular-nums">{n}</div>}
+      <p className="mt-1 mb-0 flex-1 text-small text-muted">{blurb}</p>
+      {n !== undefined && <div className="mt-2 min-h-[1em] text-small font-semibold text-accent tabular-nums">{n}</div>}
     </Link>
   );
   return (
@@ -137,7 +137,7 @@ export function CollectionView({ colKey, params }: { colKey: string; params: Rec
       )}
       <div className="card" id="items">
         {subset && (
-          <div className="flex flex-wrap items-center gap-3 border-b border-line px-[18px] py-4 text-[0.85rem]">
+          <div className="flex flex-wrap items-center gap-3 border-b border-line px-[18px] py-4 text-small">
             <span>{subset.note}</span>
             <Spacer />
             <button
@@ -162,7 +162,7 @@ export function CollectionView({ colKey, params }: { colKey: string; params: Rec
           </>
         )}
       </div>
-      {col.note && <p className="text-[0.85rem] text-muted">{col.note}</p>}
+      {col.note && <p className="text-small text-muted">{col.note}</p>}
     </>
   );
 }

@@ -25,7 +25,7 @@ export function Nav() {
   const link = (href: string, key: string, text: React.ReactNode) => (
     <Link
       href={href}
-      className={`flex items-center gap-1.5 rounded-lg px-2 py-1.5 font-medium hover:bg-surface-2 hover:no-underline sm:px-3 ${
+      className={`flex items-center gap-1.5 rounded-control px-2 py-1.5 font-medium hover:bg-surface-2 hover:no-underline sm:px-3 ${
         active === key ? 'bg-surface-2 text-ink' : 'text-muted'
       }`}
       aria-current={active === key ? 'page' : undefined}

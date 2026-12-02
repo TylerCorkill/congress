@@ -65,7 +65,7 @@ export function VoteBreakdown({ data }: { data: RollCall }) {
 
   return (
     <>
-      <div className="mb-1.5 flex flex-wrap items-center gap-3 text-[0.85rem]">
+      <div className="mb-1.5 flex flex-wrap items-center gap-3 text-small">
         <Pill cls={/pass|agreed|confirmed/i.test(data.result) ? 'law' : /fail|reject/i.test(data.result) ? 'bad' : ''}>{data.result}</Pill>
         <span className="text-muted">{data.question}</span>
         <Spacer />
@@ -111,7 +111,7 @@ export function VoteBreakdown({ data }: { data: RollCall }) {
                 <span>
                   <span className="font-medium">{m.name}</span>
                   <br />
-                  <span className="text-[0.78rem] text-muted">{STATES[m.state] || m.state}</span>
+                  <span className="text-small text-muted">{STATES[m.state] || m.state}</span>
                 </span>
                 <span className={`vote-tag ${m.vote.split(' ')[0]}`}>{m.vote}</span>
               </>
@@ -128,7 +128,7 @@ export function VoteBreakdown({ data }: { data: RollCall }) {
           })}
         </div>
       ) : (
-        <Empty className="!py-4 text-[0.85rem]">No members.</Empty>
+        <Empty className="!py-4 text-small">No members.</Empty>
       )}
     </>
   );
@@ -144,13 +144,13 @@ export function VoteCard({ vref, id, showPageLink = false, onLoaded }: { vref: V
     <div className="rounded-card border border-line" id={id}>
       <div className="flex flex-wrap items-start gap-3 px-4 py-3.5">
         <div className="min-w-[220px] flex-1">
-          <div className="text-[0.85rem] text-muted">
+          <div className="text-small text-muted">
             {vref.chamber} roll call #{vref.roll} · {day(vref.date)}
           </div>
           <div className="font-semibold">{vref.label}</div>
         </div>
         {showPageLink && vref.chamber === 'House' && (
-          <Link className="text-[0.85rem]" href={houseVoteHref(vref.congress, vref.session, vref.roll)}>
+          <Link className="text-small" href={houseVoteHref(vref.congress, vref.session, vref.roll)}>
             Roll call page →
           </Link>
         )}
@@ -168,7 +168,7 @@ export function VoteCard({ vref, id, showPageLink = false, onLoaded }: { vref: V
               }
             />
             {vref.url && (
-              <p className="text-[0.85rem]">
+              <p className="text-small">
                 <a href={vref.url} target="_blank" rel="noopener">
                   Open the official roll call ↗
                 </a>

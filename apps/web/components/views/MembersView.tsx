@@ -30,7 +30,7 @@ export function MembersView({ state }: { state: string }) {
           <span className="flex-1">
             <span className="font-medium">{displayName(m.name)}</span>
             <br />
-            <span className="text-[0.78rem] text-muted">{chamber === 'Senate' ? 'Senator' : m.district ? `District ${m.district}` : 'At-large'}</span>
+            <span className="text-small text-muted">{chamber === 'Senate' ? 'Senator' : m.district ? `District ${m.district}` : 'At-large'}</span>
           </span>
           <Party party={m.partyName}>{String(m.partyName || '').charAt(0)}</Party>
         </Link>

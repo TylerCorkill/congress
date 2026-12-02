@@ -89,7 +89,7 @@ export function ItemList<T, D>({
             {a('bill-num', r.num)}
             <div>
               {a('bill-title', title)}
-              {r.meta && <div className="mt-[3px] text-[0.84rem] text-muted">{r.meta}</div>}
+              {r.meta && <div className="mt-[3px] text-small text-muted">{r.meta}</div>}
             </div>
             <div className="flex items-center gap-1.5">{r.side}</div>
           </li>

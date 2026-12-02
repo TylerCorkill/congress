@@ -205,7 +205,7 @@ export function AmendmentView({ congress, type, number }: { congress: number; ty
                 )
               )}
               {!!a.cosponsors?.count && (
-                <AsyncSection title="Cosponsors" state={cosponsors} aside={<span className="text-[0.85rem] text-muted">{a.cosponsors.count}</span>}>
+                <AsyncSection title="Cosponsors" state={cosponsors} aside={<span className="text-small text-muted">{a.cosponsors.count}</span>}>
                   {(list) => <MemberCards list={list} />}
                 </AsyncSection>
               )}
@@ -229,7 +229,7 @@ export function AmendmentView({ congress, type, number }: { congress: number; ty
                 <AsyncSection title="Text" state={{ data: text.data?.textVersions, error: text.error, loading: text.isLoading }}>
                   {(list) =>
                     list.map((v, i) => (
-                      <div key={i} className="mb-2 flex flex-wrap items-center gap-3 text-[0.85rem]">
+                      <div key={i} className="mb-2 flex flex-wrap items-center gap-3 text-small">
                         <b>{v.type || 'Text'}</b>
                         <span className="text-muted">{day(v.date)}</span>
                         <ExtLinks list={v.formats || []} />
@@ -343,7 +343,7 @@ export function NominationView({ congress, id }: { congress: number; id: string 
                   {(list) =>
                     list.map((p, i) => (
                       <div key={i} className="mb-3.5">
-                        <div className="mb-2 flex flex-wrap items-center gap-3 text-[0.85rem]">
+                        <div className="mb-2 flex flex-wrap items-center gap-3 text-small">
                           <b>{p.positionTitle || 'Position'}</b>
                           <span className="text-muted">{join(p.organization, Number(p.nomineeCount) > 1 && `${p.nomineeCount} nominees`)}</span>
                         </div>
@@ -358,7 +358,7 @@ export function NominationView({ congress, id }: { congress: number; id: string 
                             ))}
                           </Grid>
                         ) : (
-                          <span className="text-[0.85rem] text-muted">Named in the description above.</span>
+                          <span className="text-small text-muted">Named in the description above.</span>
                         )}
                       </div>
                     ))
@@ -631,7 +631,7 @@ export function CommitteeView({ chamber, code, tab: tabParam, offset }: { chambe
                     {hist.map((h, i) => (
                       <li key={i}>
                         <b>{h.officialName || h.libraryOfCongressName}</b>
-                        <span className="text-[0.85rem] text-muted">
+                        <span className="text-small text-muted">
                           {day(h.startDate)}
                           {h.endDate ? ' – ' + day(h.endDate) : ' – present'}
                         </span>
@@ -902,7 +902,7 @@ export function MeetingView({ congress, chamber, id }: { congress: number; chamb
                         <a href={d.url} target="_blank" rel="noopener">
                           {d.label || 'Document'} ↗
                         </a>
-                        <span className="text-[0.85rem] text-muted">{d.sub}</span>
+                        <span className="text-small text-muted">{d.sub}</span>
                       </li>
                     ))}
                   </ul>
@@ -1236,7 +1236,7 @@ export function RecordView({ volume, issue }: { volume: number; issue: number })
                     title="Articles"
                     aside={
                       <>
-                        <span className="text-[0.85rem] text-muted">{list.reduce((n, s) => n + (s.sectionArticles?.length || 0), 0)}</span>
+                        <span className="text-small text-muted">{list.reduce((n, s) => n + (s.sectionArticles?.length || 0), 0)}</span>
                         <input type="search" value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="Find an article…" />
                       </>
                     }
@@ -1249,14 +1249,14 @@ export function RecordView({ volume, issue }: { volume: number; issue: number })
                             {g.rows.map((a, i) => (
                               <li key={i}>
                                 <span className="min-w-[240px] flex-1">{String(a.title || '').replace(/;\s*Congressional Record Vol\..*$/i, '')}</span>
-                                <span className="text-[0.85rem] text-muted">
+                                <span className="text-small text-muted">
                                   {a.startPage}
                                   {a.endPage && a.endPage !== a.startPage ? '–' + a.endPage : ''}
                                 </span>
                                 {(a.text || [])
                                   .filter((x) => safeUrl(x.url))
                                   .map((x) => (
-                                    <a key={x.url} className="text-[0.85rem]" href={x.url} target="_blank" rel="noopener">
+                                    <a key={x.url} className="text-small" href={x.url} target="_blank" rel="noopener">
                                       {/pdf/i.test(String(x.type)) ? 'PDF' : 'Text'} ↗
                                     </a>
                                   ))}

@@ -114,7 +114,7 @@ export function MemberView({ id, tab, offset }: { id: string; tab: Tab; offset: 
           </div>
           {filtered ? (
             <>
-              <div className="flex flex-wrap items-center gap-3 border-b border-line px-[18px] py-4 text-[0.85rem]">
+              <div className="flex flex-wrap items-center gap-3 border-b border-line px-[18px] py-4 text-small">
                 <span>{filtered.note}</span>
                 <Spacer />
                 <button type="button" onClick={() => (setFiltered(null), setFpPick(null))}>
@@ -153,7 +153,7 @@ export function MemberView({ id, tab, offset }: { id: string; tab: Tab; offset: 
 
 // Where a bill stands, grouped for the fingerprint's "how far they got" bars.
 const REACH: [string, string, string][] = [
-  ['Law', 'Became law', 'var(--law)'],
+  ['Law', 'Became law', 'var(--success)'],
   ['To President', 'Sent to the President', 'var(--c-I)'],
   ['Passed', 'Passed a chamber', 'var(--accent)'],
   ['Committee', 'In committee', 'var(--c-other)'],
@@ -243,10 +243,10 @@ function Fingerprint({
   return (
     <section className="card px-[18px] py-4">
       <div className="flex flex-wrap items-center gap-3">
-        <h2 className="!text-[1.05rem]">Legislative fingerprint</h2>
+        <h2 className="font-sans text-heading">Legislative fingerprint</h2>
         <Spacer />
         {usable.length > 1 ? (
-          <label className="text-[0.85rem] text-muted">
+          <label className="text-small text-muted">
             Congress{' '}
             <select
               value={congress}
@@ -263,10 +263,10 @@ function Fingerprint({
             </select>
           </label>
         ) : (
-          <span className="text-[0.85rem] text-muted">{ordinal(congress)} Congress</span>
+          <span className="text-small text-muted">{ordinal(congress)} Congress</span>
         )}
       </div>
-      <p className="mt-1 mb-3 text-[0.85rem] text-muted">
+      <p className="mt-1 mb-3 text-small text-muted">
         {bills.length.toLocaleString()} bills and resolutions sponsored, by policy area. Click an area to list its bills below.
       </p>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
@@ -279,9 +279,9 @@ function Fingerprint({
           }}
         />
         <div>
-          <h3 className="text-[0.9rem]">Where they stand</h3>
+          <h3 className="text-body">Where they stand</h3>
           <BarRows rows={reach} max={bills.length} />
-          <h3 className="mt-4 text-[0.9rem]">Introduced per month</h3>
+          <h3 className="mt-4 text-body">Introduced per month</h3>
           <MonthBars months={months.slice(0, lastMonth + 1)} />
         </div>
       </div>

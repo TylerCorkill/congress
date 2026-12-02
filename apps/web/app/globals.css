@@ -13,7 +13,9 @@
   body {
     background: var(--bg);
     color: var(--text);
-    font: 15px/1.5 var(--font-sans);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -28,31 +30,42 @@
   h1,
   h2,
   h3 {
-    line-height: 1.25;
     margin: 0;
-    font-weight: 700;
+    font-weight: 600;
+  }
+  /* h1: the thing a page is about; h2: page sections; h3: card and chart titles */
+  h1,
+  h2 {
+    font-family: var(--font-serif);
   }
   h1 {
-    font-size: 1.6rem;
-    letter-spacing: -0.01em;
+    font-size: var(--text-display);
+    line-height: var(--text-display--line-height);
+    letter-spacing: var(--text-display--letter-spacing);
   }
   h2 {
-    font-size: 1.15rem;
+    font-size: var(--text-title);
+    line-height: var(--text-title--line-height);
   }
   h3 {
-    font-size: 1rem;
+    font-size: var(--text-heading);
+    line-height: var(--text-heading--line-height);
+  }
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
   }
   button,
   .btn {
     font: inherit;
-    font-size: 0.9rem;
+    font-size: 0.875rem;
     font-weight: 500;
     cursor: pointer;
-    border: 1px solid var(--border);
+    border: 1px solid var(--border-strong);
     background: var(--surface);
     color: var(--text);
     padding: 7px 14px;
-    border-radius: 8px;
+    border-radius: var(--radius-control);
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -70,11 +83,11 @@
   input,
   select {
     font: inherit;
-    font-size: 0.9rem;
+    font-size: 0.875rem;
     color: var(--text);
     background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-control);
     padding: 7px 10px;
     min-width: 0;
   }
@@ -91,13 +104,13 @@
   .card {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: var(--radius-card);
     box-shadow: var(--shadow);
   }
   button.primary {
     background: var(--accent);
     border-color: var(--accent);
-    color: #fff;
+    color: var(--on-accent);
   }
   button.primary:hover {
     filter: brightness(1.08);
@@ -119,17 +132,25 @@
     background: var(--surface-2);
   }
   button.icon.on {
-    color: #e3a008;
+    color: var(--gold);
   }
   .field {
     display: flex;
     flex-direction: column;
     gap: 4px;
-    font-size: 0.78rem;
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
     color: var(--muted);
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.03em;
+    letter-spacing: var(--tracking-caps);
+  }
+  .field :is(input, select, button) {
+    text-transform: none;
+    letter-spacing: normal;
+  }
+  .field :is(input, select) {
+    font-weight: 400;
   }
   .spinner {
     width: 22px;
@@ -145,15 +166,15 @@
     display: inline-block;
     font-size: 0.75rem;
     font-weight: 600;
-    padding: 2px 9px;
+    padding: 2px 10px;
     border-radius: 999px;
     background: var(--surface-2);
     color: var(--muted);
     white-space: nowrap;
   }
   .pill.law {
-    background: var(--yes-soft);
-    color: var(--law);
+    background: var(--success-soft);
+    color: var(--success);
   }
   .pill.passed {
     background: var(--accent-soft);
@@ -164,15 +185,15 @@
     color: var(--ind);
   }
   .pill.bad {
-    background: var(--no-soft);
-    color: var(--no);
+    background: var(--danger-soft);
+    color: var(--danger);
   }
   .party {
     display: inline-block;
-    font-size: 0.72rem;
+    font-size: 0.6875rem;
     font-weight: 700;
-    padding: 1px 7px;
-    border-radius: 5px;
+    padding: 1px 6px;
+    border-radius: var(--radius-tag);
   }
   .party.D {
     background: var(--dem-soft);
@@ -187,10 +208,10 @@
     color: var(--ind);
   }
   .badge {
-    background: var(--rep);
-    color: #fff;
+    background: var(--danger);
+    color: var(--on-accent);
     border-radius: 999px;
-    font-size: 0.72rem;
+    font-size: 0.6875rem;
     padding: 0 6px;
     min-width: 18px;
     text-align: center;
@@ -199,15 +220,15 @@
 
   .seg {
     display: inline-flex;
-    border: 1px solid var(--border);
-    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-control);
     overflow: hidden;
   }
   .seg button {
     border: none;
     border-radius: 0;
     padding: 5px 12px;
-    border-right: 1px solid var(--border);
+    border-right: 1px solid var(--border-strong);
   }
   .seg button:last-child {
     border-right: none;
@@ -215,6 +236,7 @@
   .seg button.active {
     background: var(--accent-soft);
     color: var(--accent);
+    font-weight: 600;
   }
 
   .tabs {
@@ -239,6 +261,7 @@
   }
   .tabs button.active {
     color: var(--text);
+    font-weight: 600;
     border-bottom-color: var(--accent);
   }
   .tabs .count {
@@ -269,7 +292,7 @@
   }
   .bill-num {
     font-weight: 700;
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: tabular-nums lining-nums;
     color: var(--accent);
   }
   .bill-title {
@@ -284,8 +307,8 @@
     gap: 10px;
     padding: 9px 12px;
     border: 1px solid var(--border);
-    border-radius: 8px;
-    font-size: 0.9rem;
+    border-radius: var(--radius-card);
+    font-size: var(--text-body);
     color: var(--text);
   }
   a.person:hover {
@@ -328,7 +351,7 @@
     flex: 1;
     text-align: center;
     position: relative;
-    font-size: 0.8rem;
+    font-size: var(--text-small);
     color: var(--muted);
     padding-top: 30px;
   }
@@ -342,7 +365,7 @@
     height: 18px;
     border-radius: 50%;
     background: var(--surface);
-    border: 2px solid var(--border);
+    border: 2px solid var(--border-strong);
     z-index: 1;
   }
   .tracker li::after {
@@ -372,12 +395,12 @@
     box-shadow: 0 0 0 5px var(--accent-soft);
   }
   .tracker li.law.done::before {
-    background: var(--law);
-    border-color: var(--law);
+    background: var(--success);
+    border-color: var(--success);
   }
   .tracker li.halted::before {
-    background: var(--no);
-    border-color: var(--no);
+    background: var(--danger);
+    border-color: var(--danger);
   }
   .tracker .short {
     display: none;
@@ -400,7 +423,7 @@
     display: flex;
     gap: 16px;
     flex-wrap: wrap;
-    font-size: 0.85rem;
+    font-size: var(--text-small);
     color: var(--muted);
   }
   .legend i {
@@ -422,8 +445,7 @@
   .tally {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.88rem;
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: tabular-nums lining-nums;
     margin: 4px 0 14px;
   }
   .tally th,
@@ -439,9 +461,10 @@
   .tally th {
     color: var(--muted);
     font-weight: 600;
-    font-size: 0.78rem;
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
     text-transform: uppercase;
-    letter-spacing: 0.03em;
+    letter-spacing: var(--tracking-caps);
   }
   .tally tr:last-child td {
     border-bottom: none;
@@ -451,10 +474,10 @@
     font-weight: inherit;
   }
   .vote-tag {
-    font-size: 0.72rem;
+    font-size: 0.6875rem;
     font-weight: 700;
-    padding: 1px 7px;
-    border-radius: 5px;
+    padding: 1px 6px;
+    border-radius: var(--radius-tag);
     margin-left: auto;
   }
   .vote-tag.Yes {
@@ -522,7 +545,7 @@
     align-items: baseline;
     padding: 8px 0;
     border-top: 1px solid var(--border);
-    font-size: 0.9rem;
+    font-size: var(--text-body);
   }
   .doc-list li:first-child {
     border-top: none;
@@ -537,7 +560,7 @@
     margin-top: 12px;
   }
   .bar-label {
-    font-size: 0.9rem;
+    font-size: var(--text-body);
     text-align: left;
   }
   button.bar-label {
@@ -576,8 +599,9 @@
   .chart svg {
     display: block;
     overflow: visible;
-    font-size: 11px;
-    font-variant-numeric: tabular-nums;
+    font-size: var(--text-caption);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums lining-nums;
     touch-action: pan-y;
   }
   .chart .grid {
@@ -601,7 +625,7 @@
   }
   .chart .lbl {
     fill: var(--text);
-    font-size: 12px;
+    font-size: var(--text-label);
     font-weight: 600;
   }
   .chart .lbl.off {
@@ -656,11 +680,11 @@
     background: var(--surface);
     color: var(--text);
     border: 1px solid var(--border);
-    border-radius: 8px;
-    box-shadow: 0 6px 20px rgb(0 0 0 / 0.18);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-pop);
     padding: 8px 10px;
-    font-size: 0.8rem;
-    line-height: 1.4;
+    font-size: var(--text-small);
+    line-height: var(--text-small--line-height);
   }
   .chart-tip ul {
     margin: 4px 0 0;
@@ -694,7 +718,7 @@
     background: linear-gradient(90deg, var(--accent-soft), transparent 40%);
   }
 
-  @media (max-width: 720px) {
+  @media (width < 48rem) {
     .bill-item,
     .bill-item.doc-item {
       grid-template-columns: 1fr auto;
@@ -714,7 +738,7 @@
       overflow-wrap: anywhere;
     }
     .tracker li {
-      font-size: 0.72rem;
+      font-size: 0.6875rem;
     }
     .tracker .full {
       display: none;
