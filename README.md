@@ -16,7 +16,13 @@ npm install                              # installs every workspace
 npm run dev                              # http://localhost:3000  (production: npm run build && npm start)
 ```
 
-You need Node 26 or newer (`.nvmrc` pins the current LTS). To use another port, set it in the environment:
+You need Node 26 or newer (`.nvmrc` pins the current LTS) and **Go 1.24 or newer**:
+the API endpoints are Go Route Handlers, which `npm run dev` and `npm run build`
+compile. Put `go` on your `PATH` (`brew install go`, or <https://go.dev/dl/>), or
+set `TURBOPACK_GO` to the Go executable. `npm start` runs the compiled server and
+doesn't need Go, but it does need a build made on the same OS and architecture.
+
+To use another port, set it in the environment:
 `PORT=4000 npm run dev` (Next.js ignores `PORT` in `.env`).
 
 Other scripts: `npm run lint`, `npm run typecheck`, `npm run codegen`. They run
@@ -64,7 +70,9 @@ only about 10 requests an hour.
   - `packages/congress-api`: the OpenAPI spec, codegen and generated API client.
   - `packages/ui`: shared components and design tokens.
   - `packages/tsconfig`, `packages/eslint-config`: shared configs.
-- Next.js (App Router) with TypeScript, Tailwind CSS and Redux Toolkit.
+- Next.js (App Router) with TypeScript, Tailwind CSS and Redux Toolkit. The API
+  endpoints (`apps/web/app/api/**/route.go`) are written in Go, using Next.js's
+  experimental Go Route Handlers (`experimental.goRoutes`).
 - **Every congress.gov endpoint and type is generated** by
   [RTK Query codegen](https://redux.js.org/toolkit/rtk-query/usage/code-generation)
   from the official [OpenAPI spec](https://github.com/LibraryOfCongress/api.congress.gov/blob/main/Documentation/openapi.json)
@@ -72,7 +80,7 @@ only about 10 requests an hour.
   describes each response's inner record rather than the JSON the API actually
   returns, so `openapi/sample.mjs` samples the live API and `openapi/patch.mjs`
   corrects the spec before codegen. See `packages/congress-api/openapi/` for details.
-- A route handler (`apps/web/app/api/cg/[...path]`) proxies api.congress.gov so the key
+- A Go route handler (`apps/web/app/api/cg/[...path]/route.go`) proxies api.congress.gov so the key
   never reaches the browser. It always requests JSON and caches responses on disk
   (30 minutes for bills, 24 hours for members, 30 days for roll calls).
 - Charts are hand-written SVG React components (`apps/web/components/charts/`).

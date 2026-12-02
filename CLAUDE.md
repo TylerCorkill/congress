@@ -11,12 +11,14 @@ npm run dev            # turbo run dev → next dev → http://localhost:3000 (P
 npm run build && npm start
 npm run typecheck      # turbo run typecheck (tsc --noEmit in each package)
 npm run lint           # turbo run lint (eslint, shared flat configs)
+(cd apps/web && gofmt -l app internal && go vet ./internal/...)   # Go route handlers (route packages only compile under Next)
 npm run codegen        # turbo run codegen: openapi/patch.mjs, then RTK Query codegen → packages/congress-api/src/congressApi.generated.ts
 npm run spec:update    # re-download the official spec to packages/congress-api/openapi/congress.json
 npm run sample         # re-sample the live API → openapi/observed.json (needs a real key in apps/web/.env, ~600 requests)
 ```
 
-- Next.js 16 (App Router, Turbopack), React 19, TypeScript 6 (strict), Tailwind CSS 4, Redux Toolkit + RTK Query. There is no test suite.
+- Next.js 16.5+ (App Router, Turbopack), React 19, TypeScript 6 (strict), Tailwind CSS 4, Redux Toolkit + RTK Query. There is no test suite.
+- The API endpoints are Go Route Handlers (`experimental.goRoutes`, docs in `node_modules/next/dist/docs/app/api-reference/file-conventions/route-go.md`). `next dev` and `next build` need Go 1.24+ on `PATH` (or `TURBOPACK_GO`); `next start` doesn't. The Go process inherits `apps/web/.env` and runs in `apps/web`.
 - Without a key the server uses `DEMO_KEY` (~10 requests/hour). The layout reads it server-side and seeds `state.config.demoKey`; views skip per-item detail lookups (supporter counts, list enrichment, charts) in demo mode.
 - To force fresh upstream data, delete `apps/web/.next/cache/congress-api/`, pass `?fresh=1` to `/api/cg/...`, or use an RTK Query forced refetch (it sends `Cache-Control: no-cache`, which the proxy honors).
 - Next 16 docs ship in `node_modules/next/dist/docs/`; check them for APIs that changed (async `params`/`searchParams`, ESLint flat config, etc.). `next dev` writes `apps/web/AGENTS.md`.
@@ -38,11 +40,13 @@ Every congress.gov endpoint and type comes from RTK Query codegen (`openapi-conf
 - `openapi/patch.mjs` writes `openapi/congress.patched.json` (gitignored): it drops the `format`/`api_key` params (the proxy sends them) and XML responses, adds `sort` to bill/law lists, makes `nominationNumber` a string (`1272-5`), and replaces every 200 response with the sampled envelope, keeping the spec's component names for the records. Fields too rare for sampling go in `KNOWN_FIELDS`/`NESTED` there, each checked against `Documentation/*Endpoint.md` in the LoC repo. If code needs a field the generated type lacks, confirm it exists in the API (or docs), then add it there and rerun `npm run codegen`.
 - `src/api-types.ts` (`@congress/api/types`) picks record types out of the envelopes by indexed access (`BillDetail`, `BillAction`, ...).
 
-### Server (`app/api/`, `lib/server/`)
-- `app/api/cg/[...path]/route.ts`: proxy to `https://api.congress.gov/v3/<path>`, always `format=json`, key added server-side. Only first segments in `ALLOWED_PREFIXES` (`lib/server/congress.ts`) pass, and each segment must be plain ID characters; add a prefix there before calling a new congress.gov collection.
-- `lib/server/cache.ts`: disk cache in `apps/web/.next/cache/congress-api/<sha1(key)>.json` (from `process.cwd()`, which is `apps/web` under turbo and npm workspaces), keyed by API path plus sorted params (no `api_key`/`fresh`). TTLs in `ttlFor()`: 30 min default, 24 h `member`, 7 days `congress` and Record issues, 30 days roll calls. It must stay out of watched project dirs: writes there make `next dev` rebuild and reload the page in a loop.
-- Senate roll calls aren't in the congress.gov API: `app/api/vote/senate/{congress}/{session}/{roll}` and `app/api/votes/senate/{congress}/{session}` parse senate.gov XML with regexes (`lib/server/senate.ts`). These are the only hand-written endpoints (`store/senateApi.ts`). House roll calls use the generated `house-vote` endpoints; `lib/votes.ts` maps both chambers to one `RollCall` shape.
-- Route handlers wrap with `handle()` (`lib/server/http.ts`): throw `HttpError(status, msg)` → `{error}` JSON.
+### Server (`apps/web/app/api/**/route.go`, `apps/web/internal/server/`): Go
+Each endpoint is a `route.go` (package `route`, `func GET(w, r)`); shared code is the `internal/server` package of the `congress-tracker` Go module (`apps/web/go.mod`). Next compiles each route in dev and all of them into one executable for `next start`. Responses must stay byte-compatible with what the client expects (`@congress/api/base` in `packages/congress-api/src/emptyApi.ts`, `store/senateApi.ts`, `lib/votes.ts` types). Paths below are under `apps/web/`.
+- `app/api/cg/[...path]/route.go`: proxy to `https://api.congress.gov/v3/<path>`, always `format=json`, key added server-side. Only first segments in `AllowedPrefixes` (`internal/server/congress.go`) pass, and each segment must be plain ID characters; add a prefix there before calling a new congress.gov collection.
+- `internal/server/cache.go`: disk cache in `apps/web/.next/cache/congress-api/<sha1(key)>.json` (`{t, key, body}`; relative to the Go process's working directory, which Next sets to `apps/web`), keyed by API path plus sorted params (no `api_key`/`fresh`). Query strings are parsed and serialized like `URLSearchParams` (last value of a repeated name wins), so keys match what the old TypeScript proxy wrote. TTLs in `TTLFor()`: 30 min default, 24 h `member`, 7 days `congress` and Record issues, 30 days roll calls. It must stay out of watched project dirs: writes there make `next dev` rebuild and reload the page in a loop.
+- Senate roll calls aren't in the congress.gov API: `app/api/vote/senate/{congress}/{session}/{roll}` and `app/api/votes/senate/{congress}/{session}` parse senate.gov XML with regexes (`internal/server/senate.go`; its structs mirror `RollCall`/`SenateVoteList` in `lib/votes.ts`, keep them in step). These are the only hand-written endpoints (`store/senateApi.ts`). House roll calls use the generated `house-vote` endpoints; `lib/votes.ts` maps both chambers to one `RollCall` shape.
+- Handlers call `server.Handle(w, func() (any, error))` (`internal/server/http.go`): a value is sent as JSON with `Cache-Control: no-store`; an `Errorf(status, msg)` error becomes `{error}` JSON with that status (anything else 500). `server.Int` parses path numbers like JS `Number()`.
+- `app/api/config/route.go` returns `{demoKey}`; `app/layout.tsx` checks `CONGRESS_API_KEY` itself.
 
 ### Client state (`store/`)
 - `store/store.ts`: `congressApi` (generated) + `senateApi` + `watchlist` + `config`. One store per browser session (`app/providers.tsx`).
