@@ -154,8 +154,10 @@
   color-scheme: light;
 }
 
+/* Dark follows the system unless the page forces a theme: data-theme="dark" or "light" on
+   <html> (Storybook's theme toggle sets it). The two dark blocks must stay identical. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme='light']) {
     --bg: var(--color-neutral-950);
     --surface: var(--color-neutral-900);
     --surface-2: var(--color-neutral-850);
@@ -191,6 +193,42 @@
     --shadow: none;
     color-scheme: dark;
   }
+}
+:root[data-theme='dark'] {
+  --bg: var(--color-neutral-950);
+  --surface: var(--color-neutral-900);
+  --surface-2: var(--color-neutral-850);
+  --border: var(--color-neutral-800);
+  --border-strong: var(--color-neutral-600);
+  --text: var(--color-neutral-100);
+  --muted: var(--color-neutral-400);
+  --navy: var(--color-blue-950);
+  --on-navy: var(--color-neutral-100);
+  --accent: var(--color-blue-400);
+  --accent-soft: var(--color-blue-900);
+  --on-accent: var(--color-neutral-950);
+  --gold: var(--color-gold-400);
+  --gold-soft: var(--color-gold-950);
+  --success: var(--color-green-400);
+  --success-soft: var(--color-green-950);
+  --warning: var(--color-orange-300);
+  --warning-soft: var(--color-orange-950);
+  --danger: var(--color-red-400);
+  --danger-soft: var(--color-red-950);
+  --dem: var(--color-blue-300);
+  --dem-soft: var(--color-blue-900);
+  --rep: var(--color-red-300);
+  --rep-soft: var(--color-red-950);
+  --ind: var(--color-purple-400);
+  --ind-soft: var(--color-purple-950);
+  --c-D: var(--color-blue-500);
+  --c-R: var(--color-red-500);
+  --c-I: var(--color-purple-500);
+  --c-other: var(--color-neutral-600);
+  --c-pass: var(--color-blue-400);
+  --c-fail: var(--color-orange-500);
+  --shadow: none;
+  color-scheme: dark;
 }
 
 /* ---------- 3. Tailwind theme ---------- */
@@ -276,6 +314,8 @@
   --text-body-lg--line-height: 1.625rem;
   --text-body: 0.9375rem; /* 15/24, default */
   --text-body--line-height: 1.5rem;
+  --text-control: 0.875rem; /* 14/20, buttons, inputs, selects, segments, tabs */
+  --text-control--line-height: 1.25rem;
   --text-small: 0.8125rem; /* 13/20, meta lines, dates, pills, tooltips, legends */
   --text-small--line-height: 1.25rem;
   --text-label: 0.75rem; /* 12/16, caps: field labels, table heads, eyebrows */

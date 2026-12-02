@@ -55,10 +55,11 @@
     font-family: var(--font-mono);
     font-size: 0.9em;
   }
-  button,
-  .btn {
+  /* Raw buttons (the chart bar labels). @congress/ui controls carry data-rac and style
+     themselves, so these rules skip them. */
+  button:not([data-rac]) {
     font: inherit;
-    font-size: 0.875rem;
+    font-size: var(--text-control);
     font-weight: 500;
     cursor: pointer;
     border: 1px solid var(--border-strong);
@@ -71,29 +72,10 @@
     gap: 6px;
     white-space: nowrap;
   }
-  button:hover,
-  .btn:hover {
+  button:not([data-rac]):hover {
     background: var(--surface-2);
-    text-decoration: none;
   }
-  button:disabled {
-    opacity: 0.5;
-    cursor: default;
-  }
-  input,
-  select {
-    font: inherit;
-    font-size: 0.875rem;
-    color: var(--text);
-    background: var(--surface);
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius-control);
-    padding: 7px 10px;
-    min-width: 0;
-  }
-  input:focus,
-  select:focus,
-  button:focus-visible {
+  button:not([data-rac]):focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 1px;
   }
@@ -106,170 +88,6 @@
     border: 1px solid var(--border);
     border-radius: var(--radius-card);
     box-shadow: var(--shadow);
-  }
-  button.primary {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--on-accent);
-  }
-  button.primary:hover {
-    filter: brightness(1.08);
-    background: var(--accent);
-  }
-  button.tracked {
-    background: var(--accent-soft);
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-  button.icon {
-    padding: 6px 8px;
-    border: none;
-    background: transparent;
-    color: var(--muted);
-  }
-  button.icon:hover {
-    color: var(--accent);
-    background: var(--surface-2);
-  }
-  button.icon.on {
-    color: var(--gold);
-  }
-  .field {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    font-size: var(--text-label);
-    line-height: var(--text-label--line-height);
-    color: var(--muted);
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: var(--tracking-caps);
-  }
-  .field :is(input, select, button) {
-    text-transform: none;
-    letter-spacing: normal;
-  }
-  .field :is(input, select) {
-    font-weight: 400;
-  }
-  .spinner {
-    width: 22px;
-    height: 22px;
-    border: 3px solid var(--border);
-    border-top-color: var(--accent);
-    border-radius: 50%;
-    animation: spin 0.8s linear infinite;
-    margin: 0 auto 10px;
-  }
-
-  .pill {
-    display: inline-block;
-    font-size: 0.75rem;
-    font-weight: 600;
-    padding: 2px 10px;
-    border-radius: 999px;
-    background: var(--surface-2);
-    color: var(--muted);
-    white-space: nowrap;
-  }
-  .pill.law {
-    background: var(--success-soft);
-    color: var(--success);
-  }
-  .pill.passed {
-    background: var(--accent-soft);
-    color: var(--accent);
-  }
-  .pill.president {
-    background: var(--ind-soft);
-    color: var(--ind);
-  }
-  .pill.bad {
-    background: var(--danger-soft);
-    color: var(--danger);
-  }
-  .party {
-    display: inline-block;
-    font-size: 0.6875rem;
-    font-weight: 700;
-    padding: 1px 6px;
-    border-radius: var(--radius-tag);
-  }
-  .party.D {
-    background: var(--dem-soft);
-    color: var(--dem);
-  }
-  .party.R {
-    background: var(--rep-soft);
-    color: var(--rep);
-  }
-  .party.I {
-    background: var(--ind-soft);
-    color: var(--ind);
-  }
-  .badge {
-    background: var(--danger);
-    color: var(--on-accent);
-    border-radius: 999px;
-    font-size: 0.6875rem;
-    padding: 0 6px;
-    min-width: 18px;
-    text-align: center;
-    font-weight: 700;
-  }
-
-  .seg {
-    display: inline-flex;
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius-control);
-    overflow: hidden;
-  }
-  .seg button {
-    border: none;
-    border-radius: 0;
-    padding: 5px 12px;
-    border-right: 1px solid var(--border-strong);
-  }
-  .seg button:last-child {
-    border-right: none;
-  }
-  .seg button.active {
-    background: var(--accent-soft);
-    color: var(--accent);
-    font-weight: 600;
-  }
-
-  .tabs {
-    display: flex;
-    gap: 2px;
-    border-bottom: 1px solid var(--border);
-    padding: 0 8px;
-    overflow-x: auto;
-  }
-  .tabs button {
-    border: none;
-    background: none;
-    border-radius: 0;
-    padding: 12px 14px;
-    color: var(--muted);
-    border-bottom: 2px solid transparent;
-    margin-bottom: -1px;
-  }
-  .tabs button:hover {
-    color: var(--text);
-    background: none;
-  }
-  .tabs button.active {
-    color: var(--text);
-    font-weight: 600;
-    border-bottom-color: var(--accent);
-  }
-  .tabs .count {
-    font-size: 0.75rem;
-    background: var(--surface-2);
-    padding: 0 7px;
-    border-radius: 999px;
-    color: var(--muted);
   }
 
   /* bill / record list rows */
@@ -319,25 +137,6 @@
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
     gap: 8px;
-  }
-
-  .avatar {
-    width: 52px;
-    height: 52px;
-    border-radius: 50%;
-    object-fit: cover;
-    background: var(--border);
-    flex-shrink: 0;
-  }
-  .avatar.lg {
-    width: 96px;
-    height: 96px;
-  }
-  .avatar.ph {
-    display: grid;
-    place-items: center;
-    color: var(--muted);
-    font-weight: 700;
   }
 
   /* stage tracker */
@@ -472,26 +271,6 @@
   }
   .tally.plain tr:last-child td {
     font-weight: inherit;
-  }
-  .vote-tag {
-    font-size: 0.6875rem;
-    font-weight: 700;
-    padding: 1px 6px;
-    border-radius: var(--radius-tag);
-    margin-left: auto;
-  }
-  .vote-tag.Yes {
-    background: var(--yes-soft);
-    color: var(--yes);
-  }
-  .vote-tag.No {
-    background: var(--no-soft);
-    color: var(--no);
-  }
-  .vote-tag.Present,
-  .vote-tag.Not {
-    background: var(--surface-2);
-    color: var(--muted);
   }
 
   /* actions timeline */
@@ -746,11 +525,5 @@
     .tracker .short {
       display: inline;
     }
-  }
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
   }
 }

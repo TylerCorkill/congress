@@ -28,6 +28,10 @@ To use another port, set it in the environment:
 Other scripts: `npm run lint`, `npm run typecheck`, `npm run codegen`. They run
 through [Turborepo](https://turborepo.com/), so unchanged packages replay from cache.
 
+`npm run storybook` opens the component library's Storybook at <http://localhost:6006>
+(light/dark toggle in the toolbar, accessibility checks in the a11y panel);
+`npm run build-storybook` writes a static copy to `packages/ui/storybook-static/`.
+
 Get a free API key at <https://api.congress.gov/sign-up/>. It allows 5,000 requests
 an hour. Without a key the app falls back to the shared `DEMO_KEY`, which allows
 only about 10 requests an hour.
@@ -68,7 +72,7 @@ only about 10 requests an hour.
 - A Turborepo monorepo on npm workspaces:
   - `apps/web`: the Next.js app.
   - `packages/congress-api`: the OpenAPI spec, codegen and generated API client.
-  - `packages/ui`: shared components and design tokens.
+  - `packages/ui`: the component library (React Aria Components), its Storybook, and the design tokens.
   - `packages/tsconfig`, `packages/eslint-config`: shared configs.
 - Next.js (App Router) with TypeScript, Tailwind CSS and Redux Toolkit. The API
   endpoints (`apps/web/app/api/**/route.go`) are written in Go, using Next.js's

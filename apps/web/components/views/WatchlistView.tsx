@@ -6,6 +6,7 @@ import { markRead, refreshWatchlist, watchId, type WatchItem } from '@/store/wat
 import { fmtDate, label, ordinal } from '@/lib/format';
 import { billHref } from '@/lib/routes';
 import { TrackButton } from '../bills';
+import { Badge, Button, Tooltip } from '@congress/ui';
 import { Loading, PageHead, Spacer, StagePill } from '../ui';
 
 export function WatchlistView() {
@@ -23,9 +24,9 @@ export function WatchlistView() {
       >
         <Spacer />
         {n > 0 && (
-          <button type="button" className="primary" disabled={wl.refreshing} onClick={() => dispatch(refreshWatchlist())}>
+          <Button variant="primary" isDisabled={wl.refreshing} onPress={() => dispatch(refreshWatchlist())}>
             {wl.refreshing ? 'Checking…' : '↻ Check for updates'}
-          </button>
+          </Button>
         )}
       </PageHead>
       {wl.errors.length > 0 && (
@@ -60,12 +61,14 @@ function WatchRow({ b, onRead }: { b: WatchItem; onRead: () => void }) {
         </Link>
         <span className="text-small text-muted">{ordinal(b.congress)} Congress</span>
         <StagePill stage={c?.stage || 'Introduced'} />
-        {b.unread && <span className="badge">updated</span>}
+        {b.unread && <Badge>updated</Badge>}
         <Spacer />
         {b.unread && (
-          <button type="button" className="icon" title="Mark as seen" onClick={onRead}>
-            ✓ Seen
-          </button>
+          <Tooltip content="Mark as seen">
+            <Button variant="quiet" onPress={onRead}>
+              ✓ Seen
+            </Button>
+          </Tooltip>
         )}
         <TrackButton congress={b.congress} type={b.type} number={b.number} compact />
       </div>

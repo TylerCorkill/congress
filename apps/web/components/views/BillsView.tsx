@@ -14,7 +14,8 @@ import { billHref, withParams } from '@/lib/routes';
 import { usePooledDetails } from '@/lib/fetching';
 import type { BillListItem } from '@congress/api/types';
 import { BillRow } from '../bills';
-import { Empty, ErrorBox, Loading, PageHead, Pager } from '../ui';
+import { Button, SearchField, Select, TextField } from '@congress/ui';
+import { Empty, ErrorBox, Loading, PageHead, Pagination } from '../ui';
 
 // congress.gov only sorts lists by updateDate, so the latest-action sorts fetch
 // the most recently updated page and reorder it in the browser.
@@ -108,7 +109,7 @@ export function BillsView({ congress, type, sort: sortParam, offset }: { congres
         ) : (
           <Empty>No bills match.</Empty>
         )}
-        <Pager
+        <Pagination
           offset={offset}
           size={PAGE_SIZE}
           total={total}
@@ -122,48 +123,29 @@ export function BillsView({ congress, type, sort: sortParam, offset }: { congres
     <>
       <PageHead title="Bills" sub={`${cfg.blurb} legislation in the ${ordinal(congress)} Congress.`} />
       <form className="card mb-4 flex flex-wrap items-end gap-3 px-4 py-3.5" onSubmit={onGoto}>
-        <label className="field">
-          Congress
-          <select value={congress} onChange={(e) => go({ congress: e.target.value, offset: '' })}>
-            {Array.from({ length: CURRENT_CONGRESS - 92 }, (_, i) => CURRENT_CONGRESS - i).map((c) => (
-              <option key={c} value={c}>
-                {ordinal(c)} Congress
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="field">
-          Type
-          <select value={type} onChange={(e) => go({ type: e.target.value, offset: '' })}>
-            {[['', 'All bills & resolutions'], ['law', 'Became law'], ...Object.entries(TYPE_NAME)].map(([v, n]) => (
-              <option key={v} value={v}>
-                {n}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="field">
-          Sort
-          <select value={sort} onChange={(e) => go({ sort: e.target.value === 'updated' ? '' : e.target.value, offset: '' })}>
-            {Object.entries(BILL_SORTS).map(([v, o]) => (
-              <option key={v} value={v} disabled={o.needsCounts && demoKey}>
-                {o.label}
-                {o.needsCounts && demoKey ? ' (needs API key)' : ''}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="field min-w-[180px] flex-1">
-          Filter this page
-          <input className="w-full" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search titles, sponsors, actions…" autoComplete="off" />
-        </label>
-        <label className="field">
-          Go to bill
-          <input value={goto} onChange={(e) => setGoto(e.target.value)} placeholder="e.g. HR 1, S. 5" size={12} autoComplete="off" />
-        </label>
-        <button type="submit" className="primary">
+        <Select
+          label="Congress"
+          options={Array.from({ length: CURRENT_CONGRESS - 92 }, (_, i) => CURRENT_CONGRESS - i).map((c) => ({ id: String(c), label: `${ordinal(c)} Congress` }))}
+          value={String(congress)}
+          onChange={(c) => go({ congress: c, offset: '' })}
+        />
+        <Select
+          label="Type"
+          options={[['', 'All bills & resolutions'], ['law', 'Became law'], ...Object.entries(TYPE_NAME)].map(([id, label]) => ({ id, label }))}
+          value={type}
+          onChange={(t) => go({ type: t, offset: '' })}
+        />
+        <Select
+          label="Sort"
+          options={Object.entries(BILL_SORTS).map(([id, o]) => ({ id, label: o.label + (o.needsCounts && demoKey ? ' (needs API key)' : ''), disabled: o.needsCounts && demoKey }))}
+          value={sort}
+          onChange={(s) => go({ sort: s === 'updated' ? '' : s, offset: '' })}
+        />
+        <SearchField label="Filter this page" className="min-w-[180px] flex-1" value={q} onChange={setQ} placeholder="Search titles, sponsors, actions…" autoComplete="off" />
+        <TextField label="Go to bill" value={goto} onChange={setGoto} placeholder="e.g. HR 1, S. 5" size={12} autoComplete="off" />
+        <Button type="submit" variant="primary">
           Go
-        </button>
+        </Button>
       </form>
       <div className="card">{body}</div>
     </>

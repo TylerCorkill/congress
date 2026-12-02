@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { Badge } from '@congress/ui';
 import { useAppSelector } from '@/store/hooks';
 
 const BROWSE_ROOTS = new Set([
@@ -51,7 +52,7 @@ export function Nav() {
             'watchlist',
             <>
               Watchlist
-              {unread > 0 && <span className="badge">{unread}</span>}
+              {unread > 0 && <Badge>{unread}</Badge>}
             </>,
           )}
         </nav>

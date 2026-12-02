@@ -7,7 +7,8 @@ import { useGetSenateVoteQuery } from '@/store/senateApi';
 import { day, partyKey, STATES, type PartyKey } from '@/lib/format';
 import { houseRollCall, type RollCall, type VoteCast } from '@/lib/votes';
 import { houseVoteHref, memberHref } from '@/lib/routes';
-import { Empty, ErrorBox, Loading, Pill, Seg, Spacer } from './ui';
+import { SearchField, SegmentedControl, VoteTag } from '@congress/ui';
+import { Empty, ErrorBox, Loading, Party, Pill, Spacer } from './ui';
 
 export type VoteRef = { chamber: 'House' | 'Senate'; congress: number; session: number; roll: number; label?: string; date?: string; url?: string };
 
@@ -66,7 +67,7 @@ export function VoteBreakdown({ data }: { data: RollCall }) {
   return (
     <>
       <div className="mb-1.5 flex flex-wrap items-center gap-3 text-small">
-        <Pill cls={/pass|agreed|confirmed/i.test(data.result) ? 'law' : /fail|reject/i.test(data.result) ? 'bad' : ''}>{data.result}</Pill>
+        <Pill tone={/pass|agreed|confirmed/i.test(data.result) ? 'law' : /fail|reject/i.test(data.result) ? 'bad' : 'neutral'}>{data.result}</Pill>
         <span className="text-muted">{data.question}</span>
         <Spacer />
         {data.source && (
@@ -98,22 +99,22 @@ export function VoteBreakdown({ data }: { data: RollCall }) {
         </tbody>
       </table>
       <div className="mb-2.5 flex flex-wrap items-center gap-3">
-        <Seg options={CATS.map((c) => [c, `${c} (${t.all[c]})`])} value={filter} onChange={setFilter} />
+        <SegmentedControl aria-label="Show members who voted" options={CATS.map((c) => [c, `${c} (${t.all[c]})`])} value={filter} onChange={setFilter} />
         <Spacer />
-        <input type="search" placeholder="Find a member or state…" value={q} onChange={(e) => setQ(e.target.value)} />
+        <SearchField aria-label="Find a member or state" placeholder="Find a member or state…" value={q} onChange={setQ} />
       </div>
       {list.length ? (
         <div className="people">
           {list.map((m, i) => {
             const inner = (
               <>
-                <span className={`party ${partyKey(m.party)}`}>{m.party}</span>
+                <Party party={m.party} />
                 <span>
                   <span className="font-medium">{m.name}</span>
                   <br />
                   <span className="text-small text-muted">{STATES[m.state] || m.state}</span>
                 </span>
-                <span className={`vote-tag ${m.vote.split(' ')[0]}`}>{m.vote}</span>
+                <VoteTag vote={m.vote} className="ml-auto" />
               </>
             );
             return m.bioguideId ? (

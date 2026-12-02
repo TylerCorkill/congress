@@ -7,6 +7,7 @@ import { trackBill, untrack, watchId } from '@/store/watchlistSlice';
 import { fmtDate, label, lc } from '@/lib/format';
 import { billHref } from '@/lib/routes';
 import { stageFromLatest } from '@/lib/status';
+import { ToggleButton, Tooltip } from '@congress/ui';
 import { StagePill } from './ui';
 
 // ☆ Track / ★ Tracking. Compact = icon only (list rows).
@@ -15,8 +16,7 @@ export function TrackButton({ congress, type, number, compact = false }: { congr
   const id = watchId(congress, type, number);
   const on = useAppSelector((s) => s.watchlist.bills.some((b) => watchId(b.congress, b.type, b.number) === id));
   const [busy, setBusy] = useState(false);
-  const toggle = async (e: React.MouseEvent) => {
-    e.preventDefault();
+  const toggle = async () => {
     if (on) return void dispatch(untrack(id));
     setBusy(true);
     try {
@@ -29,17 +29,18 @@ export function TrackButton({ congress, type, number, compact = false }: { congr
   };
   const star = on ? '★' : '☆';
   if (compact) {
-    const title = on ? 'Stop tracking' : 'Track this bill';
     return (
-      <button type="button" className={`icon${on ? ' on' : ''}`} title={title} aria-label={title} disabled={busy} onClick={toggle}>
-        {star}
-      </button>
+      <Tooltip content={on ? 'Stop tracking' : 'Track this bill'}>
+        <ToggleButton variant="icon" aria-label="Track this bill" isSelected={on} isDisabled={busy} onChange={toggle}>
+          <span aria-hidden="true">{star}</span>
+        </ToggleButton>
+      </Tooltip>
     );
   }
   return (
-    <button type="button" className={on ? 'tracked' : 'primary'} disabled={busy} onClick={toggle}>
+    <ToggleButton isSelected={on} isDisabled={busy} onChange={toggle}>
       {star} {on ? 'Tracking' : 'Track bill'}
-    </button>
+    </ToggleButton>
   );
 }
 

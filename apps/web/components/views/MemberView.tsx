@@ -16,7 +16,8 @@ import { stageFromLatest } from '@/lib/status';
 import type { SponsoredItem } from '@congress/api/types';
 import { BarRows, MonthBars, Treemap } from '../charts/viz';
 import { BillRow } from '../bills';
-import { Avatar, Crumbs, Empty, ErrorBox, Facts, Loading, Pager, Party, Pill, Spacer, Stack } from '../ui';
+import { Button, Select, Tab as TabItem, TabList, TabPanel, Tabs } from '@congress/ui';
+import { Avatar, Crumbs, Empty, ErrorBox, Facts, Loading, Pagination, Party, Pill, Spacer, Stack } from '../ui';
 
 type Tab = 'sponsored' | 'cosponsored';
 
@@ -53,7 +54,7 @@ export function MemberView({ id, tab, offset }: { id: string; tab: Tab; offset: 
       <Crumbs items={[[m.state || 'Members', withParams('/members', { state: stateCode(m.state) })], [name, null]]} />
       <Stack>
         <section className="card flex flex-wrap items-center gap-5 px-[18px] py-4">
-          <Avatar url={m.depiction?.imageUrl} name={name} large />
+          <Avatar url={m.depiction?.imageUrl} name={name} size="lg" />
           <div className="min-w-[220px] flex-1">
             <h1>{name}</h1>
             <Facts className="!mt-1.5">
@@ -95,56 +96,57 @@ export function MemberView({ id, tab, offset }: { id: string; tab: Tab; offset: 
           />
         )}
         <section className="card" ref={tabsRef}>
-          <div className="tabs">
+          <Tabs
+            selectedKey={filtered ? 'sponsored' : tab}
+            onSelectionChange={(k) => {
+              setFiltered(null);
+              setFpPick(null);
+              router.push(tabHref(k as Tab), { scroll: false });
+            }}
+          >
+            <TabList aria-label="Legislation">
+              {(['sponsored', 'cosponsored'] as Tab[]).map((t) => (
+                <TabItem key={t} id={t} count={((t === 'sponsored' ? m.sponsoredLegislation?.count : m.cosponsoredLegislation?.count) ?? 0).toLocaleString()}>
+                  {t === 'sponsored' ? 'Sponsored' : 'Cosponsored'}
+                </TabItem>
+              ))}
+            </TabList>
             {(['sponsored', 'cosponsored'] as Tab[]).map((t) => (
-              <button
-                key={t}
-                type="button"
-                className={(filtered ? t === 'sponsored' : t === tab) ? 'active' : ''}
-                onClick={() => {
-                  setFiltered(null);
-                  setFpPick(null);
-                  router.push(tabHref(t), { scroll: false });
-                }}
-              >
-                {t === 'sponsored' ? 'Sponsored' : 'Cosponsored'}{' '}
-                <span className="count">{((t === 'sponsored' ? m.sponsoredLegislation?.count : m.cosponsoredLegislation?.count) ?? 0).toLocaleString()}</span>
-              </button>
+              <TabPanel key={t} id={t}>
+                {filtered ? (
+                  <>
+                    <div className="flex flex-wrap items-center gap-3 border-b border-line px-[18px] py-4 text-small">
+                      <span>{filtered.note}</span>
+                      <Spacer />
+                      <Button onPress={() => (setFiltered(null), setFpPick(null))}>Show all</Button>
+                    </div>
+                    <ul>
+                      {filtered.bills.map((b) => (
+                        <BillRow key={`${b.congress}-${b.type}-${b.number}`} b={{ ...b, type: b.type ?? undefined, latestAction: b.latestAction ?? undefined }} />
+                      ))}
+                    </ul>
+                  </>
+                ) : listQ.isFetching && !listQ.data ? (
+                  <Loading />
+                ) : listQ.error ? (
+                  <ErrorBox error={listQ.error} />
+                ) : (
+                  <>
+                    {bills.length ? (
+                      <ul>
+                        {bills.map((b) => (
+                          <BillRow key={`${b.congress}-${b.type}-${b.number}`} b={{ ...b, type: b.type ?? undefined, latestAction: b.latestAction ?? undefined }} />
+                        ))}
+                      </ul>
+                    ) : (
+                      <Empty>No legislation.</Empty>
+                    )}
+                    <Pagination offset={offset} size={PAGE_SIZE} total={total} hrefFor={(o) => tabHref(tab, o)} labels={['← Newer', 'Older →']} />
+                  </>
+                )}
+              </TabPanel>
             ))}
-          </div>
-          {filtered ? (
-            <>
-              <div className="flex flex-wrap items-center gap-3 border-b border-line px-[18px] py-4 text-small">
-                <span>{filtered.note}</span>
-                <Spacer />
-                <button type="button" onClick={() => (setFiltered(null), setFpPick(null))}>
-                  Show all
-                </button>
-              </div>
-              <ul>
-                {filtered.bills.map((b) => (
-                  <BillRow key={`${b.congress}-${b.type}-${b.number}`} b={{ ...b, type: b.type ?? undefined, latestAction: b.latestAction ?? undefined }} />
-                ))}
-              </ul>
-            </>
-          ) : listQ.isFetching && !listQ.data ? (
-            <Loading />
-          ) : listQ.error ? (
-            <ErrorBox error={listQ.error} />
-          ) : (
-            <>
-              {bills.length ? (
-                <ul>
-                  {bills.map((b) => (
-                    <BillRow key={`${b.congress}-${b.type}-${b.number}`} b={{ ...b, type: b.type ?? undefined, latestAction: b.latestAction ?? undefined }} />
-                  ))}
-                </ul>
-              ) : (
-                <Empty>No legislation.</Empty>
-              )}
-              <Pager offset={offset} size={PAGE_SIZE} total={total} hrefFor={(o) => tabHref(tab, o)} labels={['← Newer', 'Older →']} />
-            </>
-          )}
+          </Tabs>
         </section>
       </Stack>
     </>
@@ -246,22 +248,15 @@ function Fingerprint({
         <h2 className="font-sans text-heading">Legislative fingerprint</h2>
         <Spacer />
         {usable.length > 1 ? (
-          <label className="text-small text-muted">
-            Congress{' '}
-            <select
-              value={congress}
-              onChange={(e) => {
-                setChosen(Number(e.target.value));
-                onPick(null, [], '');
-              }}
-            >
-              {usable.map((c) => (
-                <option key={c} value={c}>
-                  {ordinal(c)}
-                </option>
-              ))}
-            </select>
-          </label>
+          <Select
+            aria-label="Congress"
+            options={usable.map((c) => ({ id: String(c), label: `${ordinal(c)} Congress` }))}
+            value={String(congress)}
+            onChange={(c) => {
+              setChosen(Number(c));
+              onPick(null, [], '');
+            }}
+          />
         ) : (
           <span className="text-small text-muted">{ordinal(congress)} Congress</span>
         )}

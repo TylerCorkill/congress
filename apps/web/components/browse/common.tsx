@@ -5,9 +5,10 @@ import type { ReactNode } from 'react';
 import type { AppDispatch } from '@/store/store';
 import { useAppDispatch, useDemoKey } from '@/store/hooks';
 import { usePooledDetails } from '@/lib/fetching';
-import { amdtLabel, day, join, label, lc, legLabel, ordinal, partyKey, clip } from '@/lib/format';
+import { amdtLabel, day, join, label, lc, legLabel, ordinal, clip } from '@/lib/format';
 import { apiHref, legHref, memberHref } from '@/lib/routes';
-import { Empty, Grid, LinkCard, Pill } from '../ui';
+import type { PillTone } from '@congress/ui';
+import { Empty, Grid, LinkCard, Party, Pill } from '../ui';
 
 // One list row on a Browse page.
 export type RowModel = {
@@ -167,7 +168,7 @@ export function MemberCards({ list = [] }: { list?: PersonRef[] }) {
             c.state && `${c.state}${c.district ? '-' + c.district : ''}`,
             c.sponsorshipWithdrawnDate ? `withdrew ${day(c.sponsorshipWithdrawnDate)}` : c.sponsorshipDate && `joined ${day(c.sponsorshipDate)}`,
           )}
-          lead={<span className={`party ${partyKey(c.party)}`}>{c.party}</span>}
+          lead={<Party party={c.party} />}
         />
       ))}
     </Grid>
@@ -176,21 +177,21 @@ export function MemberCards({ list = [] }: { list?: PersonRef[] }) {
 
 // ---------- status helpers ----------
 
-export function nominationStatus(n: { latestAction?: { text?: string } | null }): [string, string] {
+export function nominationStatus(n: { latestAction?: { text?: string } | null }): [string, PillTone] {
   const t = n.latestAction?.text || '';
   if (/confirmed/i.test(t)) return ['Confirmed', 'law'];
   if (/withdraw/i.test(t)) return ['Withdrawn', 'bad'];
   if (/returned to the president/i.test(t)) return ['Returned', 'bad'];
   if (/rejected|failed/i.test(t)) return ['Rejected', 'bad'];
   if (/reported|placed on .*calendar|discharged/i.test(t)) return ['On calendar', 'passed'];
-  return ['In committee', ''];
+  return ['In committee', 'neutral'];
 }
 export const nominationId = (n: { url?: string; number?: number | string; partNumber?: string | number }) =>
   String(n.url || '').match(/nomination\/\d+\/([^?/]+)/)?.[1] || `${n.number}${Number(n.partNumber) ? '-' + Number(n.partNumber) : ''}`;
-export const MeetingStatusPill = ({ s }: { s?: string }) => <Pill cls={/cancel|postpone/i.test(s || '') ? 'bad' : /resched/i.test(s || '') ? 'president' : ''}>{s}</Pill>;
-export const amendmentOutcome = (text = ''): [string, string] | null =>
+export const MeetingStatusPill = ({ s }: { s?: string }) => <Pill tone={/cancel|postpone/i.test(s || '') ? 'bad' : /resched/i.test(s || '') ? 'president' : 'neutral'}>{s}</Pill>;
+export const amendmentOutcome = (text = ''): [string, PillTone] | null =>
   /not agreed|failed|rejected|tabled|fell|ruled out of order|withdrawn/i.test(text) ? ['Rejected', 'bad'] : /agreed to|adopted/i.test(text) ? ['Adopted', 'law'] : null;
 export const cmteNames = (list?: { name?: string }[]) => (list || []).map((c) => c.name).filter(Boolean).join(', ');
-export const voteResultCls = (r?: string) => (/pass|agreed/i.test(r || '') ? 'law' : /fail/i.test(r || '') ? 'bad' : '');
+export const voteResultCls = (r?: string): PillTone => (/pass|agreed/i.test(r || '') ? 'law' : /fail/i.test(r || '') ? 'bad' : 'neutral');
 
 export { amdtLabel, label };
