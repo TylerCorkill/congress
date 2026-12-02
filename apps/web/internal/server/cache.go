@@ -1,0 +1,102 @@
+package server
+
+import (
+	"crypto/sha1"
+	"encoding/hex"
+	"encoding/json"
+	"log"
+	"os"
+	"path/filepath"
+	"regexp"
+	"strings"
+	"time"
+)
+
+// Disk cache: <sha1(key)>.json files holding {t, key, body}. It lives under
+// .next/cache (Next's own cache dir, kept across builds) rather than in the
+// project: the dev server watches project files, and a write per API response
+// there would trigger a rebuild and full page reload each time. Next.js starts
+// the Go server in the project directory, so the path is relative to it.
+var cacheDir = filepath.Join(".next", "cache", "congress-api")
+
+const (
+	Hour = time.Hour
+	Day  = 24 * time.Hour
+)
+
+var (
+	rollCallPath = regexp.MustCompile(`^house-vote/\d+/\d+/\d+(/members)?$`)
+	recordPath   = regexp.MustCompile(`^daily-congressional-record/\d+/\d+$`)
+)
+
+// TTLFor is how long a congress.gov response stays fresh, by API path.
+func TTLFor(apiPath string) time.Duration {
+	switch {
+	case strings.HasPrefix(apiPath, "member"):
+		return Day
+	case strings.HasPrefix(apiPath, "congress"):
+		return 7 * Day
+	// A published roll call or Record issue doesn't change; the charts fetch hundreds.
+	case rollCallPath.MatchString(apiPath):
+		return 30 * Day
+	case recordPath.MatchString(apiPath):
+		return 7 * Day
+	}
+	return 30 * time.Minute
+}
+
+type cacheEntry struct {
+	T    float64         `json:"t"` // Unix milliseconds
+	Key  string          `json:"key"`
+	Body json.RawMessage `json:"body"`
+}
+
+// Cached returns the JSON body cached under key if it is younger than ttl
+// (and fresh is false), else produces it and stores it.
+func Cached(key string, ttl time.Duration, fresh bool, produce func() (json.RawMessage, error)) (json.RawMessage, error) {
+	sum := sha1.Sum([]byte(key))
+	file := filepath.Join(cacheDir, hex.EncodeToString(sum[:])+".json")
+	if !fresh {
+		if data, err := os.ReadFile(file); err == nil {
+			var e cacheEntry
+			if json.Unmarshal(data, &e) == nil && e.Body != nil && float64(time.Now().UnixMilli())-e.T < float64(ttl.Milliseconds()) {
+				return e.Body, nil
+			}
+		}
+	}
+	body, err := produce()
+	if err != nil {
+		return nil, err
+	}
+	if err := write(file, cacheEntry{float64(time.Now().UnixMilli()), key, body}); err != nil {
+		log.Printf("cache write %s: %v", key, err) // still serve the response
+	}
+	return body, nil
+}
+
+// write stores the entry through a temporary file, so a concurrent reader never
+// sees a half-written one.
+func write(file string, e cacheEntry) error {
+	data, err := marshal(e)
+	if err != nil {
+		return err
+	}
+	if err := os.MkdirAll(cacheDir, 0o755); err != nil {
+		return err
+	}
+	tmp, err := os.CreateTemp(cacheDir, ".tmp-*")
+	if err != nil {
+		return err
+	}
+	_, err = tmp.Write(data)
+	if cerr := tmp.Close(); err == nil {
+		err = cerr
+	}
+	if err == nil {
+		err = os.Rename(tmp.Name(), file)
+	}
+	if err != nil {
+		os.Remove(tmp.Name())
+	}
+	return err
+}

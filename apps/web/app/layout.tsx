@@ -5,7 +5,9 @@ import { Providers } from './providers';
 import { Nav } from '@/components/Nav';
 import { LegacyHashRedirect } from '@/components/LegacyHashRedirect';
 import { TooltipLayer } from '@/components/charts/tooltip';
-import { isDemoKey } from '@/lib/server/congress';
+
+// The Go API routes (internal/server) read the same variable.
+const isDemoKey = () => !process.env.CONGRESS_API_KEY;
 
 export const metadata: Metadata = {
   title: 'Congress Tracker',
