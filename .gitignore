@@ -2,9 +2,11 @@
 .idea/
 node_modules/
 .cache/
+.turbo/
 .env
 .next/
 next-env.d.ts
 *.tsbuildinfo
+storybook-static/
 # Built from congress.json + observed.json by `npm run codegen`.
-openapi/congress.patched.json
+packages/congress-api/openapi/congress.patched.json

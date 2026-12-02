@@ -11,13 +11,16 @@ which that API doesn't have, come from Senate.gov.
 ## Run it
 
 ```bash
-cp .env.example .env   # then paste your key into CONGRESS_API_KEY
-npm install
-npm run dev            # http://localhost:3000  (production: npm run build && npm start)
+cp apps/web/.env.example apps/web/.env   # then paste your key into CONGRESS_API_KEY
+npm install                              # installs every workspace
+npm run dev                              # http://localhost:3000  (production: npm run build && npm start)
 ```
 
 You need Node 20.9 or newer. To use another port, set it in the environment:
 `PORT=4000 npm run dev` (Next.js ignores `PORT` in `.env`).
+
+Other scripts: `npm run lint`, `npm run typecheck`, `npm run codegen`. They run
+through [Turborepo](https://turborepo.com/), so unchanged packages replay from cache.
 
 Get a free API key at <https://api.congress.gov/sign-up/>. It allows 5,000 requests
 an hour. Without a key the app falls back to the shared `DEMO_KEY`, which allows
@@ -56,19 +59,24 @@ only about 10 requests an hour.
 
 ## How it works
 
+- A Turborepo monorepo on npm workspaces:
+  - `apps/web`: the Next.js app.
+  - `packages/congress-api`: the OpenAPI spec, codegen and generated API client.
+  - `packages/ui`: shared components and design tokens.
+  - `packages/tsconfig`, `packages/eslint-config`: shared configs.
 - Next.js (App Router) with TypeScript, Tailwind CSS and Redux Toolkit.
 - **Every congress.gov endpoint and type is generated** by
   [RTK Query codegen](https://redux.js.org/toolkit/rtk-query/usage/code-generation)
   from the official [OpenAPI spec](https://github.com/LibraryOfCongress/api.congress.gov/blob/main/Documentation/openapi.json)
-  (`npm run codegen` → `store/congressApi.generated.ts`). The official spec
+  (`npm run codegen` → `packages/congress-api/src/congressApi.generated.ts`). The official spec
   describes each response's inner record rather than the JSON the API actually
   returns, so `openapi/sample.mjs` samples the live API and `openapi/patch.mjs`
-  corrects the spec before codegen. See `openapi/` for details.
-- A route handler (`app/api/cg/[...path]`) proxies api.congress.gov so the key
+  corrects the spec before codegen. See `packages/congress-api/openapi/` for details.
+- A route handler (`apps/web/app/api/cg/[...path]`) proxies api.congress.gov so the key
   never reaches the browser. It always requests JSON and caches responses on disk
   (30 minutes for bills, 24 hours for members, 30 days for roll calls).
-- Charts are hand-written SVG React components (`components/charts/`).
-- `lib/status.ts` works out a bill's stage. congress.gov has no single status
+- Charts are hand-written SVG React components (`apps/web/components/charts/`).
+- `apps/web/lib/status.ts` works out a bill's stage. congress.gov has no single status
   field, so the stage comes from Library of Congress action codes and action text.
   It is a best guess, especially in the bill list, which only has each bill's
   latest action.
