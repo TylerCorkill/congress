@@ -53,7 +53,7 @@ export const Badges: Story = {
   render: () => (
     <div className="flex items-center gap-3">
       <span>
-        Watchlist <Badge>3</Badge>
+        Updates <Badge>3</Badge>
       </span>
       <Badge>updated</Badge>
     </div>

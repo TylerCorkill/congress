@@ -11,7 +11,6 @@ import { memberHref, withParams } from '@/lib/routes';
 import { milestonesFromActions, progressFromActions, SHORT_STAGE, stagesFor, type Progress, type Stage } from '@/lib/status';
 import type { RollCall } from '@/lib/votes';
 import { AmendmentLegend, ProgressChart, SupportChart, VoteChart, type AmendmentMark, type Outcome, type ProgressRow, type SupportEvent, type VoteChartRow } from '../charts/billCharts';
-import { TrackButton } from '../bills';
 import { SegmentedControl, Tab, TabList, TabPanel, Tabs } from '@congress/ui';
 import { Avatar, SafeHtml, Crumbs, Empty, ErrorBox, Fact, Latest, Loading, Party, photoUrl, Pill, Spacer, Stack, StagePill, Tracker, ActionsList, DetailHead } from '../ui';
 import { VoteCard, type VoteRef } from '../votes';
@@ -117,7 +116,6 @@ function BillPage({
         <DetailHead
           kicker={`${name} · ${ordinal(congress)} Congress`}
           title={bill.title}
-          side={<TrackButton congress={congress} type={type} number={number} />}
           facts={
             <>
               <span>

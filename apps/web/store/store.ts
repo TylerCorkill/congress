@@ -1,13 +1,11 @@
 import { combineReducers, configureStore } from '@reduxjs/toolkit';
 import { congressApi } from '@congress/api/generated';
 import { senateApi } from './senateApi';
-import watchlist from './watchlistSlice';
 import config, { type ConfigState } from './configSlice';
 
 const rootReducer = combineReducers({
   [congressApi.reducerPath]: congressApi.reducer,
   [senateApi.reducerPath]: senateApi.reducer,
-  watchlist,
   config,
 });
 

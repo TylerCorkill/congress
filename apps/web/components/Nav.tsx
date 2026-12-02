@@ -2,8 +2,6 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Badge } from '@congress/ui';
-import { useAppSelector } from '@/store/hooks';
 
 const BROWSE_ROOTS = new Set([
   'browse', 'amendment', 'nomination', 'treaty', 'committee', 'committee-report', 'committee-print', 'committee-meeting',
@@ -15,15 +13,13 @@ function section(pathname: string) {
   const head = pathname.split('/')[1] || '';
   if (head === '' || head === 'bill') return 'bills';
   if (head === 'members' || head === 'member') return 'members';
-  if (head === 'watchlist') return 'watchlist';
   if (BROWSE_ROOTS.has(head)) return 'browse';
   return '';
 }
 
 export function Nav() {
   const active = section(usePathname());
-  const unread = useAppSelector((s) => s.watchlist.bills.filter((b) => b.unread).length);
-  const link = (href: string, key: string, text: React.ReactNode) => (
+  const link = (href: string, key: string, text: string) => (
     <Link
       href={href}
       className={`flex items-center gap-1.5 rounded-control px-2 py-1.5 font-medium hover:bg-surface-2 hover:no-underline sm:px-3 ${
@@ -47,14 +43,6 @@ export function Nav() {
           {link('/', 'bills', 'Bills')}
           {link('/members', 'members', 'Members')}
           {link('/browse', 'browse', 'Browse')}
-          {link(
-            '/watchlist',
-            'watchlist',
-            <>
-              Watchlist
-              {unread > 0 && <Badge>{unread}</Badge>}
-            </>,
-          )}
         </nav>
       </div>
     </header>

@@ -24,7 +24,7 @@ export const Disabled: Story = { args: { isDisabled: true, defaultSelected: true
 export const Switches: Story = {
   render: () => (
     <div className="flex flex-col gap-3">
-      <Switch>Check the watchlist on open</Switch>
+      <Switch>Show supporter counts</Switch>
       <Switch defaultSelected>Show supporter counts</Switch>
       <Switch isDisabled>Needs an API key</Switch>
     </div>

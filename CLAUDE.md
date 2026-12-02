@@ -51,13 +51,12 @@ Each endpoint is a `route.go` (package `route`, `func GET(w, r)`); shared code i
 - `app/api/config/route.go` returns `{demoKey}`; `app/layout.tsx` checks `CONGRESS_API_KEY` itself.
 
 ### Client state (`store/`)
-- `store/store.ts`: `congressApi` (generated) + `senateApi` + `watchlist` + `config`. One store per browser session (`app/providers.tsx`).
+- `store/store.ts`: `congressApi` (generated) + `senateApi` + `config`. One store per browser session (`app/providers.tsx`). There is no persisted user state: nothing reads or writes `localStorage`.
 - `@congress/api/base` (`packages/congress-api/src/emptyApi.ts`) is the codegen base (`baseUrl: '/api/cg'`, this app's proxy).
-- Watchlist (`store/watchlistSlice.ts`) lives in the browser: localStorage via `store/persist.ts` (loaded after mount, so SSR markup matches). Each item keeps a `current` snapshot; `refreshWatchlist` refetches each bill through the generated `getBill` (forced, so the proxy cache is skipped), records `history` and sets `unread`. It runs on app load if the last check is over 6 hours old, and from the Watchlist page.
 
 ### Pages and views
 - Each `app/**/page.tsx` is a thin server component: it awaits `params`/`searchParams`, validates them (`notFound()`), and renders a `'use client'` view with a `key` so views remount on navigation. Filters and paging are URL query params (`withParams()` in `lib/routes.ts`); views change them with `router.push`/`<Link>`.
-- Bills `/`, bill `/bill/{c}/{type}/{n}`, members `/members?state=`, member `/member/{id}`, watchlist `/watchlist` (`components/views/`). Old `#/...` links are redirected client-side by `components/LegacyHashRedirect.tsx`.
+- Bills `/`, bill `/bill/{c}/{type}/{n}`, members `/members?state=`, member `/member/{id}` (`components/views/`). Old `#/...` links are redirected client-side by `components/LegacyHashRedirect.tsx`.
 - Browse (`components/browse/`): `/browse` hub, `/browse/{key}` collection pages driven by the `COLLECTIONS` registry in `collections.tsx` (list call via generated endpoints, sub-filter, row renderer, optional `enrich` detail call, `keyOf`, optional `Viz` chart component). Detail routes mirror the API path (`/nomination/119/1272-5`, `/committee/senate/ssju00`, ...) so `apiHref()` turns any `api.congress.gov` URL into an in-app link; views are in `details.tsx`. To add a record type: a `COLLECTIONS` entry, a detail view and route, and (if new) the API prefix in `ALLOWED_PREFIXES`. Keep `components/browse/keys.ts` in step with `COLLECTIONS`.
 - Many list endpoints return only IDs, so `useRowDetails`/`usePooledDetails` fetch each row's detail 6 at a time (skipped in demo mode). Some sub-lists come oldest first with no sort option; `SubList` pages them back from the end.
 - Data loading: single requests use the generated hooks (`useGetBillQuery`, ...). Multi-page or composed loads use `useAsync` (`lib/fetching.ts`) with `allPages()` over `dispatch(endpoint.initiate(arg, { subscribe: false })).unwrap()`. `useAsync` tags results with their deps and aborts stale runs, so a late response never lands on the wrong page.
@@ -65,7 +64,7 @@ Each endpoint is a `route.go` (package `route`, `func GET(w, r)`); shared code i
 - Render must stay pure (the React 19 lint rules enforce it): use `useNow()` instead of `Date.now()` in render, and avoid `setState` directly in effects.
 
 ### Shared logic (`lib/`)
-- `lib/status.ts`: congress.gov has no status field, so the bill stage is inferred from Library of Congress action codes plus regexes on action text (`RULES`, in priority order). `stageFromLatest` guesses from a single latest action (lists, watchlist snapshots); `progressFromActions` / `milestonesFromActions` use the full history (bill page); `stagesFor` gives the chamber order.
+- `lib/status.ts`: congress.gov has no status field, so the bill stage is inferred from Library of Congress action codes plus regexes on action text (`RULES`, in priority order). `stageFromLatest` guesses from a single latest action (lists); `progressFromActions` / `milestonesFromActions` use the full history (bill page); `stagesFor` gives the chamber order.
 - `lib/format.ts`: labels, dates, constants. `lib/senateRefs.ts`: Senate nomination/treaty actions only cite roll calls in text ("Record Vote Number: 274"); this parses them and works out the session.
 
 ### Component library (`packages/ui/src`)

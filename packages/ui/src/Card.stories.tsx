@@ -42,8 +42,8 @@ export const Notices: Story = {
         <strong>Demo key.</strong> Detail lookups are off until a CONGRESS_API_KEY is set.
       </Notice>
       <Notice tone="info">Status is inferred from bill actions.</Notice>
-      <Notice tone="success">Watchlist checked: 2 bills updated.</Notice>
-      <Notice tone="danger">Could not update the watchlist.</Notice>
+      <Notice tone="success">Loaded 250 bills.</Notice>
+      <Notice tone="danger">Could not load bills.</Notice>
     </div>
   ),
 };
