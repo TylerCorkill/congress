@@ -1,0 +1,34 @@
+{
+  "name": "@congress/web",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@congress/api": "*",
+    "@congress/ui": "*",
+    "@reduxjs/toolkit": "2.16.0",
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-redux": "9.3.1",
+    "server-only": "0.0.1"
+  },
+  "devDependencies": {
+    "@congress/eslint-config": "*",
+    "@congress/tsconfig": "*",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3"
+  }
+}

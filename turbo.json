@@ -1,0 +1,31 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "ui": "stream",
+  "globalEnv": ["CONGRESS_API_KEY"],
+  "tasks": {
+    "codegen": {
+      "inputs": ["openapi/congress.json", "openapi/observed.json", "openapi/patch.mjs", "openapi-config.ts", "src/emptyApi.ts"],
+      "outputs": ["src/congressApi.generated.ts", "openapi/congress.patched.json"]
+    },
+    "build": {
+      "dependsOn": ["^build", "^codegen"],
+      "inputs": ["$TURBO_DEFAULT$", ".env*"],
+      "outputs": [".next/**", "!.next/cache/**", "storybook-static/**"]
+    },
+    "transit": {
+      "dependsOn": ["^transit"]
+    },
+    "typecheck": {
+      "dependsOn": ["^transit", "^codegen", "codegen"]
+    },
+    "lint": {
+      "dependsOn": ["^transit", "^codegen"]
+    },
+    "dev": {
+      "dependsOn": ["^codegen"],
+      "passThroughEnv": ["PORT"],
+      "cache": false,
+      "persistent": true
+    }
+  }
+}
