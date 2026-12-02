@@ -62,10 +62,6 @@ only about 10 requests an hour.
   record and charts for House roll calls (a party-line map), nominations (where
   they stand, and how close the Senate votes were), committee meetings (a
   calendar) and the Congressional Record (pages per issue).
-- **Watchlist**: star a bill to track it. The list is saved in your browser. It's
-  checked for updates when you open the app (at most every 6 hours) or when you
-  click *Check for updates*, and it records new actions, stage changes and
-  cosponsor changes, and flags updated bills.
 
 ## How it works
 

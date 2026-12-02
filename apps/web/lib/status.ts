@@ -1,6 +1,6 @@
 // Bill status derivation. congress.gov has no single "status" field, so the stage
 // is inferred from action codes (Library of Congress codes) and action text.
-// Pure: used by list rows, the bill page and the watchlist snapshots.
+// Pure: used by list rows and the bill page.
 
 export const STAGES = ['Introduced', 'Committee', 'Passed House', 'Passed Senate', 'To President', 'Law'] as const;
 export type Stage = (typeof STAGES)[number] | 'Vetoed' | 'Failed';

@@ -493,10 +493,6 @@
     color: var(--muted);
   }
 
-  .watch-unread {
-    background: linear-gradient(90deg, var(--accent-soft), transparent 40%);
-  }
-
   @media (width < 48rem) {
     .bill-item,
     .bill-item.doc-item {

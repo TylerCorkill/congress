@@ -47,7 +47,7 @@ export function VoteTag({ vote, children, className }: { vote: VotePosition; chi
   return <span className={cx('inline-block rounded-tag px-tag-x py-tag-y text-caption font-bold', voteTones[vote], className)}>{children ?? vote}</span>;
 }
 
-// Unread count / "updated" marker (nav, watchlist).
+// Small count marker (e.g. a number of new items).
 export function Badge({ children, className }: { children: ReactNode; className?: string }) {
   return <span className={cx('inline-block min-w-4.5 rounded-full bg-danger px-1.5 text-center text-caption font-bold text-on-accent', className)}>{children}</span>;
 }
