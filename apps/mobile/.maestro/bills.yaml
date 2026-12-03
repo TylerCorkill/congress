@@ -26,9 +26,7 @@ tags: [smoke]
       - tapOn:
           text: '[A-Z][A-Za-z.]*( ?[A-Za-z.]+)* \d+: .+'
           index: 0
-- extendedWaitUntil:
-    visible: Navigate up|Back
-    timeout: 20000
+- runFlow: subflows/at-detail.yaml
 - runFlow: subflows/back.yaml
 - assertVisible: .*measures in the \d+(st|nd|rd|th) Congress.*
-- assertNotVisible: Navigate up|Back
+- runFlow: subflows/at-root.yaml

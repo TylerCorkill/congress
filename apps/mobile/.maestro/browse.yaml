@@ -21,9 +21,7 @@ tags: [smoke, pending]
     id: collection-row
     index: 0
 # The record's detail screen: a back button and no list rows.
-- extendedWaitUntil:
-    visible: Navigate up|Back
-    timeout: 30000
+- runFlow: subflows/at-detail.yaml
 - assertNotVisible:
     id: collection-row
 - runFlow: subflows/back.yaml

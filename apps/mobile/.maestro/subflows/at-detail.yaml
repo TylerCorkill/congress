@@ -1,0 +1,17 @@
+# Waits for a pushed screen: the header has a back button (subflows/back.yaml's selectors).
+appId: io.github.tylercorkill.congress
+---
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - extendedWaitUntil:
+          visible: Navigate up
+          timeout: 30000
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - extendedWaitUntil:
+          visible: Back
+          timeout: 30000

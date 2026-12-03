@@ -11,20 +11,16 @@ tags: [smoke]
     file: subflows/open-link.yaml
     env:
       LINK: congress://member/P000197
-- extendedWaitUntil:
-    visible: Navigate up|Back
-    timeout: 20000
+- runFlow: subflows/at-detail.yaml
 - runFlow: subflows/back.yaml
 # Back at the root of a tab (the Members list).
-- assertNotVisible: Navigate up|Back
+- runFlow: subflows/at-root.yaml
 # A legacy hash link to a bill opens in the Bills tab over the list.
 - runFlow:
     file: subflows/open-link.yaml
     env:
       LINK: congress:///#/bill/118/s/5
-- extendedWaitUntil:
-    visible: Navigate up|Back
-    timeout: 20000
+- runFlow: subflows/at-detail.yaml
 - runFlow: subflows/back.yaml
 - extendedWaitUntil:
     visible: .*measures in the \d+(st|nd|rd|th) Congress.*|The \d+(st|nd|rd|th) Congress.*

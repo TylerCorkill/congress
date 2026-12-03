@@ -1,0 +1,13 @@
+# Asserts a tab's root screen: no header back button.
+appId: io.github.tylercorkill.congress
+---
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - assertNotVisible: Navigate up
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - assertNotVisible: Back
