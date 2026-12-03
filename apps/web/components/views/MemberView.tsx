@@ -1,15 +1,16 @@
 'use client';
 
-import { useMemo, useRef, useState, type ReactNode } from 'react';
+import Link from 'next/link';
+import { useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { congressApi, useGetMemberByBioguideIdQuery, useGetMemberCosponsoredLegislationQuery, useGetMemberSponsoredLegislationQuery } from '@congress/api/generated';
 import { useAppDispatch, useDemoKey } from '@/store/hooks';
 import { allPages, useAsync, useNow } from '@/lib/fetching';
-import { congressFirstYear, ordinal, PAGE_SIZE, stateCode } from '@/lib/format';
+import { FIRST_CONGRESS } from '@/lib/fingerprint';
+import { ordinal, PAGE_SIZE, PARTY_NAME, partyKey, stateCode, STATES, type PartyKey } from '@/lib/format';
 import { withParams } from '@/lib/routes';
-import { stageFromLatest } from '@/lib/status';
 import type { MemberDetail, SponsoredItem } from '@congress/api/types';
-import { BarRows, CongressBars, MonthBars, Treemap } from '../charts/viz';
+import { areaOf, FingerprintCharts, itemOf } from '../fingerprint/shared';
 import { BillRow } from '../bills';
 import { Avatar, Button, Select, Tab as TabItem, TabList, TabPanel, Tabs } from '@congress/ui';
 import { AsideCard, Breadcrumbs, DetailHeader, DetailLayout, KeyRequired, LinkedRecords, OpenOn, Panel, PanelHead, SourceCard } from '../page';
@@ -171,6 +172,8 @@ export function MemberView({ id, tab, offset, fp }: { id: string; tab: Tab; offs
             <Fingerprint
               id={id}
               total={sponsoredCount}
+              state={code}
+              party={party ? partyKey(party) : null}
               fp={fp}
               onCongress={(c) => {
                 setFiltered(null);
@@ -262,31 +265,18 @@ export function MemberView({ id, tab, offset, fp }: { id: string; tab: Tab; offs
   );
 }
 
-// Where a bill stands, grouped for the fingerprint's "how far they got" bars.
-const REACH: [string, string, string][] = [
-  ['Law', 'Became law', 'var(--success)'],
-  ['To President', 'Sent to the President', 'var(--c-I)'],
-  ['Passed', 'Passed a chamber', 'var(--accent)'],
-  ['Committee', 'In committee', 'var(--c-other)'],
-  ['Introduced', 'Introduced only', 'var(--c-other)'],
-  ['Stopped', 'Vetoed or failed', 'var(--c-fail)'],
-];
-const reachOf = (b: SponsoredItem) => {
-  const s = stageFromLatest(b.latestAction);
-  return s === 'Passed House' || s === 'Passed Senate' ? 'Passed' : s === 'Vetoed' || s === 'Failed' ? 'Stopped' : s;
-};
-const areaOf = (b: SponsoredItem) => b.policyArea?.name || 'No policy area yet';
-
 // A fingerprint tile's bill list shows this many at a time.
 const FILTER_PAGE = 100;
 // The career view loads the full sponsored list, up to this many 250-item pages.
 const MAX_PAGES = 12;
 
-// Sponsored bills by policy area (treemap), where they stand, and when they were introduced:
-// across the whole career (fp = 0, the default) or for one Congress.
+// Sponsored bills by policy area (treemap), where they stand, and when they were introduced
+// (components/fingerprint): across the whole career (fp = 0, the default) or for one Congress.
 function Fingerprint({
   id,
   total,
+  state,
+  party,
   fp,
   onCongress,
   picked,
@@ -294,6 +284,9 @@ function Fingerprint({
 }: {
   id: string;
   total: number;
+  /** The member's state code and party, for the "Compare with" links. */
+  state: string;
+  party: PartyKey | null;
   fp: number;
   onCongress: (congress: number) => void;
   picked: string | null;
@@ -338,37 +331,11 @@ function Fingerprint({
   const bills = congress == null ? all.filter((b) => usable.includes(b.congress as number)) : all.filter((b) => b.congress === congress);
   const oldest = usable[usable.length - 1];
   const span = usable.length > 1 ? `${ordinal(oldest)}–${ordinal(usable[0])}` : ordinal(oldest);
-  const counts = new Map<string, number>();
-  for (const b of bills) counts.set(areaOf(b), (counts.get(areaOf(b)) || 0) + 1);
-  const tiles = [...counts]
-    .sort((a, b) => b[1] - a[1])
-    .map(([name, n]) => ({
-      key: name,
-      name,
-      n,
-      tip: (
-        <>
-          <b>{name}</b>
-          <div>
-            {n} bill{n === 1 ? '' : 's'} · {Math.round((n / bills.length) * 100)}% of {congress == null ? 'all they sponsored' : 'this Congress’s'}
-          </div>
-          <div className="muted">Click to list them</div>
-        </>
-      ),
-    }));
-  const reach = REACH.map(([k, lbl, color]) => ({ key: k, label: lbl, color, n: bills.filter((b) => reachOf(b) === k).length })).filter(
-    (r) => r.n || ['Law', 'Passed'].includes(r.key),
-  );
+  const items = bills.map(itemOf);
   const nBills = `${bills.length.toLocaleString()} bills and resolutions`;
-
-  let blurb: string;
-  let timeChart: ReactNode;
+  let blurb = `${nBills} sponsored, by policy area. Click a tile to list its bills below.`;
   if (congress == null) {
-    const laws = reach.find((r) => r.key === 'Law')?.n ?? 0;
-    const per = new Map<number, number>();
-    for (const b of bills) per.set(b.congress as number, (per.get(b.congress as number) || 0) + 1);
-    // Every Congress in the span, so gaps in service show as empty slots.
-    const rows = Array.from({ length: usable[0] - oldest + 1 }, (_, i) => ({ congress: oldest + i, n: per.get(oldest + i) || 0 }));
+    const laws = items.filter((b) => b.stage === 'Law').length;
     blurb =
       (partial
         ? `Partial: the most recent ${nBills} (${loaded.toLocaleString()} of ${total.toLocaleString()} sponsored items loaded, amendments included)`
@@ -376,29 +343,30 @@ function Fingerprint({
       ` across ${usable.length} ${usable.length === 1 ? 'Congress' : 'congresses'}, by policy area.` +
       (laws ? ` ${laws.toLocaleString()} became law (${Math.max(1, Math.round((laws / bills.length) * 100))}%).` : '') +
       ' Click a tile to list its bills below.';
-    timeChart = (
-      <>
-        <h3 className="font-sans text-control font-semibold">Introduced per Congress</h3>
-        <CongressBars rows={rows} onPick={usable.length > 1 ? onCongress : undefined} />
-      </>
-    );
-  } else {
-    const first = congressFirstYear(congress);
-    const months = Array.from({ length: 24 }, (_, i) => ({ t: Date.UTC(first + Math.floor(i / 12), i % 12, 1), n: 0 }));
-    for (const b of bills) {
-      const d = String(b.introducedDate || '');
-      const i = (Number(d.slice(0, 4)) - first) * 12 + Number(d.slice(5, 7)) - 1;
-      if (months[i]) months[i].n++;
-    }
-    const lastMonth = months.findLastIndex((m) => m.t <= now);
-    blurb = `${nBills} sponsored, by policy area. Click a tile to list its bills below.`;
-    timeChart = (
-      <>
-        <h3 className="font-sans text-control font-semibold">Introduced per month</h3>
-        <MonthBars months={months.slice(0, lastMonth + 1)} />
-      </>
-    );
   }
+  // The group fingerprints are per Congress: in the career view, compare with the newest.
+  const fpCongress = congress ?? usable[0];
+  const fpLink = (o: Record<string, unknown>) => withParams(`/fingerprint/${fpCongress}`, o);
+  const stateLabel = STATES[state] || state;
+  // The group fingerprints this member belongs to, in the same Congress.
+  const compare =
+    fpCongress >= FIRST_CONGRESS && state ? (
+      <p className="m-0 text-small text-muted">
+        {congress == null ? `In the ${ordinal(fpCongress)} Congress, compare with ` : 'Compare with '} <Link href={fpLink({ state })}>{stateLabel}</Link>
+        {party && (
+          <>
+            {' / '}
+            <Link href={fpLink({ state, party })}>
+              {stateLabel} {PARTY_NAME[party]}
+            </Link>
+            {' / '}
+            <Link href={fpLink({ party })}>all {PARTY_NAME[party]}</Link>
+          </>
+        )}
+        {' / '}
+        <Link href={fpLink({})}>the whole {ordinal(fpCongress)} Congress</Link>
+      </p>
+    ) : null;
 
   return (
     <Panel className="flex flex-col gap-3">
@@ -418,25 +386,24 @@ function Fingerprint({
           )
         }
       />
-      <Treemap
-        tiles={tiles}
-        selected={picked}
+      <FingerprintCharts
+        items={items}
+        congress={congress}
+        now={now}
+        picked={picked}
+        extra={compare}
+        scopeNote={congress == null ? 'all they sponsored' : undefined}
+        onCongress={usable.length > 1 ? onCongress : undefined}
         onPick={(k) => {
           if (picked === k) return onPick(null, [], '');
+          const list = bills.filter((b) => areaOf(b) === k);
           onPick(
             k,
-            bills.filter((b) => areaOf(b) === k),
-            `${(counts.get(k) ?? 0).toLocaleString()} sponsored ${congress == null ? `across all congresses (${span})` : `in the ${ordinal(congress)} Congress`} · ${k}`,
+            list,
+            `${list.length.toLocaleString()} sponsored ${congress == null ? `across all congresses (${span})` : `in the ${ordinal(congress)} Congress`} · ${k}`,
           );
         }}
       />
-      <div className="mt-2 grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-6">
-        <div className="flex min-w-0 flex-col gap-2">
-          <h3 className="font-sans text-control font-semibold">Where they stand</h3>
-          <BarRows rows={reach} max={bills.length} />
-        </div>
-        <div className="flex min-w-0 flex-col gap-2">{timeChart}</div>
-      </div>
     </Panel>
   );
 }

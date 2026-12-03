@@ -12,7 +12,7 @@ import { ChartFrame, countTicks, Legend, r1, Svg, timeTicks, tipProps } from './
 //   MarginsChart:    Senate nomination votes by date and margin
 //   CalendarHeatmap: committee meetings per day, one strip per chamber
 //   RecordChart:     Congressional Record pages per issue, stacked by section
-//   Treemap:         sponsored bills by policy area
+//   Treemap:         sponsored bills by policy area (optional party strip per tile)
 //   MonthBars:       a small count-per-month bar strip
 // They re-render as their data props grow (the charts fill in as details arrive).
 
@@ -488,7 +488,8 @@ export function RecordChart({ issues, onSelect }: { issues: RecordIssueBar[]; on
 
 // ---------- treemap ----------
 
-export type Tile = { key: string; name: string; n: number; tip: ReactNode };
+// split: the tile's count by sponsor party, drawn as a thin D/R/I strip along its foot.
+export type Tile = { key: string; name: string; n: number; tip: ReactNode; split?: { D: number; R: number; I: number } };
 type Placed = Tile & { a: number; x: number; y: number; w: number; h: number };
 
 // Squarified treemap layout (Bruls et al.): items sorted by value, descending.
@@ -526,7 +527,19 @@ function squarify(items: Tile[], x: number, y: number, w: number, h: number): Pl
   return out;
 }
 
-export function Treemap({ tiles, selected, onPick, height = 240 }: { tiles: Tile[]; selected: string | null; onPick: (key: string) => void; height?: number }) {
+export function Treemap({
+  tiles,
+  selected,
+  onPick,
+  height = 240,
+  label = 'Sponsored bills by policy area',
+}: {
+  tiles: Tile[];
+  selected: string | null;
+  onPick: (key: string) => void;
+  height?: number;
+  label?: string;
+}) {
   return (
     <ChartFrame
       draw={(w) => {
@@ -538,7 +551,7 @@ export function Treemap({ tiles, selected, onPick, height = 240 }: { tiles: Tile
           height,
         );
         return (
-          <Svg w={w} h={height} label="Sponsored bills by policy area">
+          <Svg w={w} h={height} label={label}>
             {rects.map((r, i) => {
               const op = 0.55 - (0.4 * i) / Math.max(1, rects.length - 1);
               const sel = r.key === selected;
@@ -554,6 +567,7 @@ export function Treemap({ tiles, selected, onPick, height = 240 }: { tiles: Tile
                     rx={4}
                     style={{ fill: 'var(--accent)', fillOpacity: r1(op * 100) / 100, ...(sel ? { stroke: 'var(--text)', strokeWidth: 2 } : {}) }}
                   />
+                  {r.split && r.w > 40 && r.h > 52 && <PartyStrip x={r.x + 9} y={r.y + r.h - 12} w={r.w - 18} split={r.split} />}
                   {r.w > 64 && r.h > 34 && (
                     <>
                       <text className="lbl" x={r1(r.x + 9)} y={r1(r.y + 19)}>
@@ -571,6 +585,23 @@ export function Treemap({ tiles, selected, onPick, height = 240 }: { tiles: Tile
         );
       }}
     />
+  );
+}
+
+// A tile's count split by party: D, R, I left to right.
+function PartyStrip({ x, y, w, split }: { x: number; y: number; w: number; split: { D: number; R: number; I: number } }) {
+  const total = split.D + split.R + split.I;
+  if (!total) return null;
+  let at = x;
+  return (
+    <g aria-hidden="true">
+      {(['D', 'R', 'I'] as const).map((p) => {
+        const len = (split[p] / total) * w;
+        const el = len > 0 && <rect key={p} x={r1(at)} y={r1(y)} width={r1(len)} height={4} style={{ fill: `var(--c-${p})` }} />;
+        at += len;
+        return el;
+      })}
+    </g>
   );
 }
 

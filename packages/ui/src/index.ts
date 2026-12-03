@@ -20,6 +20,8 @@ export { Checkbox, Switch } from './Checkbox';
 export { Tooltip } from './Tooltip';
 export { Pagination } from './Pagination';
 export { Loading, ProgressBar, Spinner } from './ProgressBar';
+export { StateTileMap, stepOf } from './StateTileMap';
+export type { StateTile } from './StateTileMap';
 
 // presentational
 export { Card, cardClass, ErrorBox, Fact, Facts, Notice, Section } from './Card';
@@ -27,3 +29,9 @@ export type { NoticeTone } from './Card';
 export { Badge, Party, partyOf, Pill, VoteTag } from './Pill';
 export type { PartyKey, PillTone, VotePosition } from './Pill';
 export { Avatar, initials } from './Avatar';
+
+// charts (HTML, no SVG): presentational
+export { DivergingBars } from './DivergingBars';
+export type { DivergingRow } from './DivergingBars';
+export { ShareBars, sharePct } from './ShareBars';
+export type { ShareRow } from './ShareBars';

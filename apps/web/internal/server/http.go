@@ -59,6 +59,10 @@ func Handle(w http.ResponseWriter, fn func() (any, error)) {
 	}
 	w.Header().Set("Cache-Control", "no-store")
 	w.Header().Set("Content-Type", "application/json")
+	if _, ok := v.(FingerprintPending); ok {
+		// Still building: the client polls until the 200.
+		w.WriteHeader(http.StatusAccepted)
+	}
 	w.Write(body)
 }
 

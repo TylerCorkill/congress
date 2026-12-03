@@ -53,7 +53,7 @@ export const SECTIONS: Section[] = [
     name: 'Members',
     blurb: 'Current and past members by state, chamber and party.',
     tabs: [{ label: 'Members', href: '/members', blurb: 'Current and past members by state, chamber and party.', byCongress: true }],
-    details: ['member'],
+    details: ['member', 'fingerprint'],
   },
   {
     key: 'votes',
