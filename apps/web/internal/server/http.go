@@ -27,6 +27,20 @@ func (e *HttpError) Error() string { return e.Message }
 
 func Errorf(status int, msg string) error { return &HttpError{Status: status, Message: msg} }
 
+// Serve is Handle for an API route: it admits the request under the per-client
+// limits (limit.go), 429 if it's over, and passes fn the request's Visitor, whose
+// Upstream() a route calls before each uncached fetch (CongressAPI does).
+func Serve(w http.ResponseWriter, r *http.Request, fn func(v *Visitor) (any, error)) {
+	v, err := admit(r)
+	defer countRequest(v)
+	Handle(w, func() (any, error) {
+		if err != nil {
+			return nil, err
+		}
+		return fn(v)
+	})
+}
+
 // Handle runs fn and writes its value as JSON (Cache-Control: no-store), or an
 // error as {"error": msg} with the HttpError's status (500 for anything else).
 // A json.RawMessage value is sent as is; a Fetched value is sent as its body,
