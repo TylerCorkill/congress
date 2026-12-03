@@ -134,7 +134,7 @@ var upstream = time.NewTicker(250 * time.Millisecond)
 // throttled is CongressAPI at the upstream pace, retrying a 429 or 5xx twice.
 func throttled(apiPath string, params map[string]string, fresh bool) (Fetched, error) {
 	for attempt := 0; ; attempt++ {
-		f, err := congressAPI(apiPath, params, fresh, func() { <-upstream.C })
+		f, err := congressAPI(apiPath, params, fresh, func() error { <-upstream.C; return nil })
 		var he *HttpError
 		if err == nil || attempt >= 2 || !errors.As(err, &he) || (he.Status != http.StatusTooManyRequests && he.Status < 500) {
 			return f, err

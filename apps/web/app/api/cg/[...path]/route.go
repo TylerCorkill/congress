@@ -14,7 +14,7 @@ var noCache = regexp.MustCompile(`(?i)no-cache`)
 // (@congress/api/generated) call this. ?fresh=1 or Cache-Control: no-cache
 // (sent on a forced RTK Query refetch) skips the cache.
 func GET(w http.ResponseWriter, r *http.Request) {
-	server.Handle(w, func() (any, error) {
+	server.Serve(w, r, func(v *server.Visitor) (any, error) {
 		apiPath, err := server.CheckPath(ParamValues(r, "path"))
 		if err != nil {
 			return nil, err
@@ -22,6 +22,6 @@ func GET(w http.ResponseWriter, r *http.Request) {
 		query := server.ParseQuery(r.URL.RawQuery)
 		fresh := query["fresh"] == "1" || noCache.MatchString(r.Header.Get("Cache-Control"))
 		// Finish the upstream fetch (and fill the cache) even if the client leaves.
-		return server.CongressAPI(apiPath, query, fresh)
+		return server.CongressAPI(v, apiPath, query, fresh)
 	})
 }

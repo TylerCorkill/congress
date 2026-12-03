@@ -14,7 +14,7 @@ import (
 // ignores Cache-Control: no-cache, which browsers send on a hard reload and a rebuild
 // takes minutes.
 func GET(w http.ResponseWriter, r *http.Request) {
-	server.Handle(w, func() (any, error) {
+	server.Serve(w, r, func(_ *server.Visitor) (any, error) {
 		c, err := server.Int(r.PathValue("congress"))
 		if err != nil {
 			return nil, err
