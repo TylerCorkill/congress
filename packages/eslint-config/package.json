@@ -2,12 +2,13 @@
   "name": "@congress/eslint-config",
   "version": "0.0.0",
   "private": true,
-  "description": "Shared ESLint flat configs: next (Next.js core-web-vitals + TypeScript), react-library, and core (react-library plus the platform rules of @congress/core)",
+  "description": "Shared ESLint flat configs: next (Next.js core-web-vitals + TypeScript), react-library, core (react-library plus the platform rules of @congress/core), and react-native (apps/mobile)",
   "type": "module",
   "exports": {
     "./next": "./next.js",
     "./react-library": "./react-library.js",
-    "./core": "./core.js"
+    "./core": "./core.js",
+    "./react-native": "./react-native.js"
   },
   "dependencies": {
     "eslint-config-next": "16.5.0"

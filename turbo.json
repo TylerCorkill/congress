@@ -55,7 +55,8 @@
         "^codegen"
       ],
       "passThroughEnv": [
-        "PORT"
+        "PORT",
+        "EXPO_PUBLIC_*"
       ],
       "cache": false,
       "persistent": true

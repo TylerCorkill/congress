@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "extends": "./base.json",
+  // React Native apps bundled by Metro (apps/mobile): the base rules plus what
+  // expo/tsconfig.base sets for Metro. "dom" stays in base's lib: React Native has fetch,
+  // AbortController, URL and timers, and @congress/core and RTK Query are typed with them.
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "preserve",
+    "moduleDetection": "force",
+    "customConditions": ["react-native"]
+  },
+  "exclude": ["${configDir}/node_modules", "${configDir}/android", "${configDir}/ios", "${configDir}/dist", "${configDir}/*.config.js"]
+}
