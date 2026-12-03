@@ -4,6 +4,8 @@ updates:
     directory: / # the root lockfile covers every workspace
     schedule:
       interval: daily
+      time: "03:00"
+      timezone: America/Los_Angeles
     open-pull-requests-limit: 10
     versioning-strategy: increase # keep exact pins exact
     groups:
