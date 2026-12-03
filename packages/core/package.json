@@ -1,0 +1,47 @@
+{
+  "name": "@congress/core",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Platform-independent domain logic, the Redux store and the view-model hooks shared by the web and native apps",
+  "type": "module",
+  "exports": {
+    "./format": "./src/format.ts",
+    "./status": "./src/status.ts",
+    "./senateRefs": "./src/senateRefs.ts",
+    "./votes": "./src/votes.ts",
+    "./routes": "./src/routes.ts",
+    "./params": "./src/params.ts",
+    "./search": "./src/search.ts",
+    "./sections": "./src/sections.ts",
+    "./fingerprint": "./src/fingerprint.ts",
+    "./fetching": "./src/fetching.ts",
+    "./citations": "./src/citations.ts",
+    "./sanitize": "./src/sanitize.ts",
+    "./nav": "./src/nav.ts",
+    "./store": "./src/store/index.ts",
+    "./views/*": "./src/views/*.ts",
+    "./browse/*": "./src/browse/*.ts"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@congress/api": "*"
+  },
+  "peerDependencies": {
+    "@reduxjs/toolkit": "2.16.0",
+    "react": "19.3.1",
+    "react-redux": "9.3.1"
+  },
+  "devDependencies": {
+    "@congress/eslint-config": "*",
+    "@congress/tsconfig": "*",
+    "@reduxjs/toolkit": "2.16.0",
+    "@types/react": "19.3.3",
+    "eslint": "9.39.5",
+    "react": "19.3.1",
+    "react-redux": "9.3.1",
+    "typescript": "6.0.3"
+  }
+}
