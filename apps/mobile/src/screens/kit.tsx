@@ -1,0 +1,724 @@
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ComponentRef, type ReactNode, type RefObject } from 'react';
+import { Linking, Modal, Pressable, RefreshControl, ScrollView, StyleSheet, Text as RNText, View, type StyleProp, type ViewStyle } from 'react-native';
+import type { ScrollViewInstance } from 'react-native';
+import { Stack, useLocalSearchParams } from 'expo-router';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { citationSegments } from '@congress/core/citations';
+import { useNavigator } from '@congress/core/nav';
+import { CURRENT_CONGRESS, congressFirstYear, ordinal } from '@congress/core/format';
+import { withParams } from '@congress/core/routes';
+import { useDemoKey, useFetchedAt, useLastFetched, useRateLimit } from '@congress/core/store';
+import type { Chip, Crumb, LinkedGroup } from '@congress/core/ui';
+import { Button, Select } from '@congress/ui';
+import { MIN_TOUCH, Screen, Text, useTheme, type TextProps } from '@congress/ui/native';
+import type { ColorToken, TypeToken } from '@congress/ui/tokens';
+import { hideChartTip } from '~/charts';
+import { openExternal } from '~/components/common';
+
+// The native counterparts of the web's page primitives (apps/web/components/page.tsx) and
+// shell pieces (components/shell/Chrome.tsx: the demo / rate-limit banner, the footer's
+// "Fetched N ago"), for the Bills, Members, Votes, Search and fingerprint screens. Styled
+// from the tokens through useTheme(); every piece takes plain data from @congress/core.
+
+// ---------- time ----------
+
+// Re-renders every `ms` so relative times ("4 minutes ago") stay current.
+export function useClock(ms = 30_000) {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const id = setInterval(() => setNow(Date.now()), ms);
+    return () => clearInterval(id);
+  }, [ms]);
+  return now;
+}
+
+export function ago(t: number, now: number) {
+  const m = Math.round((now - t) / 60_000);
+  if (m < 1) return 'just now';
+  if (m < 60) return `${m} minute${m === 1 ? '' : 's'} ago`;
+  const h = Math.round(m / 60);
+  if (h < 48) return `${h} hour${h === 1 ? '' : 's'} ago`;
+  return `${Math.round(h / 24)} days ago`;
+}
+
+// ---------- links in text ----------
+
+/** An in-app path (through the navigator) or an external URL (the in-app browser). */
+export function useOpen() {
+  const nav = useNavigator();
+  return (href: string, opts?: { scroll?: boolean }) => {
+    if (/^https?:/i.test(href)) openExternal(href);
+    else if (/^[a-z]+:/i.test(href)) void Linking.openURL(href).catch(() => {});
+    else nav.push(href, opts);
+  };
+}
+
+/** A link inside running text: accent, medium weight. external adds ↗︎ and opens the browser. */
+export function TextLink({ href, children, token, weight = 500, external = false, testID }: { href: string; children: ReactNode; token?: TypeToken; weight?: TextProps['weight']; external?: boolean; testID?: string }) {
+  const open = useOpen();
+  return (
+    <Text token={token} weight={weight} tone="accent" accessibilityRole="link" onPress={() => open(href)} testID={testID}>
+      {children}
+      {external ? ' ↗︎' : ''}
+    </Text>
+  );
+}
+
+/** Action text with its citations (bills, amendments, roll calls) as in-app links. */
+export function CitedText({ text, congress, date, token = 'control', tone = 'text' }: { text?: string | null; congress: number; date?: string | null; token?: TypeToken; tone?: ColorToken }) {
+  const open = useOpen();
+  return (
+    <Text token={token} tone={tone}>
+      {citationSegments(text, congress, date).map((s, i) =>
+        s.href ? (
+          <Text key={i} token={token} weight={500} tone="accent" accessibilityRole="link" onPress={() => open(s.href)}>
+            {s.text}
+          </Text>
+        ) : (
+          s.text
+        ),
+      )}
+    </Text>
+  );
+}
+
+// ---------- rows ----------
+
+/** One list row: a single accessible link (summarised by `label`) with a pressed state. */
+export function RowLink({ href, label, testID, children, style, onPress }: { href?: string | null; label: string; testID?: string; children: ReactNode; style?: StyleProp<ViewStyle>; onPress?: () => void }) {
+  const t = useTheme();
+  const open = useOpen();
+  const press = onPress ?? (href ? () => open(href) : undefined);
+  return (
+    <Pressable
+      accessible
+      accessibilityRole={press ? 'link' : undefined}
+      accessibilityLabel={label}
+      testID={testID}
+      disabled={!press}
+      onPress={press}
+      style={({ pressed }) => [{ backgroundColor: pressed ? t.colors.surface2 : undefined, minHeight: MIN_TOUCH }, style]}
+    >
+      {children}
+    </Pressable>
+  );
+}
+
+/** Rows in a card: dividers between, the standard inset. */
+export const rowStyle = (t: ReturnType<typeof useTheme>, first: boolean): ViewStyle => ({
+  borderTopWidth: first ? 0 : StyleSheet.hairlineWidth,
+  borderTopColor: t.colors.border,
+  paddingHorizontal: t.wide ? 24 : 20,
+  paddingVertical: 12,
+  gap: 4,
+});
+
+// ---------- headers ----------
+
+// The gold caps line over a title: "119th Congress", "H.R. 3684 · 117th Congress".
+export const Eyebrow = ({ children }: { children: ReactNode }) => (
+  <Text token="label" tone="gold" caps>
+    {children}
+  </Text>
+);
+
+export function PageHeader({ eyebrow, title, blurb, actions }: { eyebrow?: ReactNode; title: string; blurb?: ReactNode; actions?: ReactNode }) {
+  return (
+    <View style={{ gap: 6 }}>
+      {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
+      <Text token="display" family="serif" accessibilityRole="header">
+        {title}
+      </Text>
+      {blurb ? <Text tone="muted">{blurb}</Text> : null}
+      {actions ? <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 12, marginTop: 6 }}>{actions}</View> : null}
+    </View>
+  );
+}
+
+// "Bills / 117th Congress / H.R. 3684": the last item is the current page.
+export function Breadcrumbs({ items }: { items: Crumb[] }) {
+  const open = useOpen();
+  return (
+    <View accessibilityRole="toolbar" accessibilityLabel="Breadcrumb" style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 8, rowGap: 2 }}>
+      {items.map(([text, href], i) => {
+        const last = i === items.length - 1;
+        return (
+          <View key={i} style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
+            {i > 0 && (
+              <Text token="control" tone="muted" hidden>
+                /
+              </Text>
+            )}
+            {href && !last ? (
+              <Pressable accessibilityRole="link" onPress={() => open(href)} hitSlop={10}>
+                <Text token="control" tone="accent">
+                  {text}
+                </Text>
+              </Pressable>
+            ) : (
+              <Text token="control" tone={last ? 'text' : 'muted'}>
+                {text}
+              </Text>
+            )}
+          </View>
+        );
+      })}
+    </View>
+  );
+}
+
+// A detail page's header: eyebrow (+ status pill), serif title, a sub line, actions.
+export function DetailHeader({ eyebrow, status, title, sub, actions, lead, size = 'lg' }: { eyebrow?: ReactNode; status?: ReactNode; title: string; sub?: ReactNode; actions?: ReactNode; lead?: ReactNode; size?: 'lg' | 'md' }) {
+  const t = useTheme();
+  return (
+    <View style={{ flexDirection: t.wide ? 'row' : 'column', gap: t.wide ? 32 : 16, alignItems: 'flex-start' }}>
+      {lead}
+      <View style={{ flex: t.wide ? 1 : undefined, gap: 10, alignSelf: 'stretch' }}>
+        {eyebrow || status ? (
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 10 }}>
+            {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
+            {status}
+          </View>
+        ) : null}
+        <Text token={size === 'md' && !t.wide ? 'title' : 'display'} family="serif" accessibilityRole="header">
+          {title}
+        </Text>
+        {sub ? <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 16, rowGap: 6 }}>{sub}</View> : null}
+        {actions ? <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 6 }}>{actions}</View> : null}
+      </View>
+    </View>
+  );
+}
+
+/** The record's one outbound link (primary): opens in the in-app browser. */
+export function OpenOn({ url, label = 'Open on congress.gov' }: { url?: string | null; label?: string }) {
+  if (!url || !/^https?:\/\//i.test(url)) return null;
+  return (
+    <Button variant="primary" onPress={() => openExternal(url)} accessibilityHint="Opens in the browser">
+      {label}
+    </Button>
+  );
+}
+
+// ---------- layout ----------
+
+// Main column and a rail on tablets; stacked on phones (rail after main), like the web.
+export function DetailLayout({ children, aside }: { children: ReactNode; aside?: ReactNode }) {
+  const t = useTheme();
+  if (!t.wide)
+    return (
+      <View style={{ gap: 24 }}>
+        {children}
+        {aside}
+      </View>
+    );
+  return (
+    <View style={{ flexDirection: 'row', gap: 24, alignItems: 'flex-start' }}>
+      <View style={{ flex: 1, minWidth: 0, gap: 24 }}>{children}</View>
+      {aside ? <View style={{ width: 320, gap: 16 }}>{aside}</View> : null}
+    </View>
+  );
+}
+
+// A card. padded: the standard 20 (24 on tablets) inset.
+export function Panel({ children, padded = true, style, label }: { children: ReactNode; padded?: boolean; style?: StyleProp<ViewStyle>; label?: string }) {
+  const t = useTheme();
+  return (
+    <View
+      accessibilityLabel={label}
+      style={[
+        { backgroundColor: t.colors.surface, borderColor: t.colors.border, borderWidth: StyleSheet.hairlineWidth, borderRadius: t.radii.card, overflow: 'hidden' },
+        t.shadow.card,
+        padded && { padding: t.wide ? 24 : 20, gap: 14 },
+        style,
+      ]}
+    >
+      {children}
+    </View>
+  );
+}
+
+// A card's title row: heading, a muted blurb, and extras.
+export function PanelHead({ title, blurb, aside, level = 2 }: { title: ReactNode; blurb?: ReactNode; aside?: ReactNode; level?: 2 | 3 }) {
+  return (
+    <View style={{ gap: 6 }}>
+      <Text token={level === 2 ? 'heading' : 'control'} weight={level === 3 ? 600 : undefined} accessibilityRole="header">
+        {title}
+      </Text>
+      {blurb ? (
+        <Text token="small" tone="muted">
+          {blurb}
+        </Text>
+      ) : null}
+      {aside ? <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 12 }}>{aside}</View> : null}
+    </View>
+  );
+}
+
+// The caps label strip at the top of a rail card ("LINKED RECORDS").
+export function CapsHead({ children }: { children: ReactNode }) {
+  const t = useTheme();
+  return (
+    <View style={{ backgroundColor: t.colors.surface2, paddingHorizontal: 20, paddingVertical: 14 }}>
+      <Text token="label" tone="muted" caps accessibilityRole="header">
+        {children}
+      </Text>
+    </View>
+  );
+}
+
+export function AsideCard({ title, children }: { title: ReactNode; children: ReactNode }) {
+  return (
+    <Panel padded={false}>
+      <CapsHead>{title}</CapsHead>
+      <View style={{ paddingHorizontal: 20, paddingVertical: 12, gap: 6 }}>{children}</View>
+    </Panel>
+  );
+}
+
+// "Linked records": other records this one cites, grouped by section; empty groups drop.
+export function LinkedRecords({ groups, title = 'Linked records' }: { groups: LinkedGroup[]; title?: string }) {
+  const t = useTheme();
+  const open = useOpen();
+  const shown = groups.map((g) => ({ ...g, items: g.items.filter((i) => i.label) })).filter((g) => g.items.length);
+  if (!shown.length) return null;
+  return (
+    <Panel padded={false}>
+      <CapsHead>{title}</CapsHead>
+      {shown.map((g) => (
+        <View key={g.section} style={{ borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: t.colors.border, paddingHorizontal: 20, paddingVertical: 12, gap: 6 }}>
+          <Text token="label" tone="gold">
+            {g.section}
+          </Text>
+          {g.items.map((it, i) =>
+            it.href ? (
+              <Pressable key={i} accessibilityRole="link" accessibilityHint={it.external ? 'Opens in the browser' : undefined} onPress={() => open(it.href!)} style={{ minHeight: 28, justifyContent: 'center' }}>
+                <Text token="control" tone="accent">
+                  {it.label}
+                  {it.external ? ' ↗︎' : ''}
+                </Text>
+              </Pressable>
+            ) : (
+              <Text key={i} token="control" tone="muted">
+                {it.label}
+              </Text>
+            ),
+          )}
+        </View>
+      ))}
+    </Panel>
+  );
+}
+
+const ttlText = (s: number) => (s >= 86400 ? `${Math.round(s / 86400)} day${s >= 172800 ? 's' : ''}` : s >= 3600 ? `${Math.round(s / 3600)} h` : `${Math.round(s / 60)} min`);
+
+// "Source": the API path a page shows and when it was fetched upstream.
+export function SourceCard({ apiPath, senate = false }: { apiPath: string; senate?: boolean }) {
+  const f = useFetchedAt(apiPath);
+  const now = useClock();
+  return (
+    <Panel style={{ gap: 6 }}>
+      <Text token="label" tone="muted" caps>
+        Source
+      </Text>
+      <Text token="small" tone="muted" selectable>
+        {senate ? `senate.gov roll-call XML · /api/${apiPath}` : `api.congress.gov/v3/${apiPath}`}
+      </Text>
+      {f ? (
+        <Text token="control" tone="muted">
+          Fetched {ago(f.at, now)}
+          {f.ttl ? ` · cached ${ttlText(f.ttl)}` : ''}
+        </Text>
+      ) : null}
+    </Panel>
+  );
+}
+
+// ---------- filters ----------
+
+// "Filtered by [119th Congress ×] [House bills ×]": each chip drops its filter.
+export function FilterChips({ chips, aside }: { chips: Chip[]; aside?: ReactNode }) {
+  const t = useTheme();
+  const nav = useNavigator();
+  if (!chips.length && !aside) return null;
+  return (
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
+      {chips.length > 0 && (
+        <Text token="control" tone="muted">
+          Filtered by
+        </Text>
+      )}
+      {chips.map((c) => (
+        <Pressable
+          key={c.label}
+          accessibilityRole="button"
+          accessibilityLabel={`Remove filter ${c.label}`}
+          onPress={() => nav.push(c.href, { scroll: false })}
+          hitSlop={6}
+          style={({ pressed }) => ({
+            flexDirection: 'row',
+            alignItems: 'center',
+            gap: 6,
+            borderWidth: 1,
+            borderColor: t.colors.borderStrong,
+            backgroundColor: pressed ? t.colors.surface2 : t.colors.surface,
+            borderRadius: 999,
+            paddingLeft: 10,
+            paddingRight: 8,
+            paddingVertical: 5,
+          })}
+        >
+          <Text token="small">{c.label}</Text>
+          <Text token="small" tone="muted" hidden>
+            ✕
+          </Text>
+        </Pressable>
+      ))}
+      {aside ? <View style={{ marginLeft: 'auto' }}>{aside}</View> : null}
+    </View>
+  );
+}
+
+export function FilterGroup({ legend, children }: { legend: string; children: ReactNode }) {
+  return (
+    <View style={{ gap: 8 }} accessibilityLabel={legend}>
+      <Text token="label" tone="muted" caps accessibilityRole="header">
+        {legend}
+      </Text>
+      {children}
+    </View>
+  );
+}
+
+// The filter rail card (tablets) or the sheet's body (phones), with "Clear filters".
+export function FilterPanel({ children, clearHref, onClear }: { children: ReactNode; clearHref?: string; onClear?: () => void }) {
+  const nav = useNavigator();
+  return (
+    <Panel style={{ gap: 22 }}>
+      {children}
+      {clearHref ? (
+        <Pressable
+          accessibilityRole="link"
+          onPress={() => {
+            onClear?.();
+            nav.push(clearHref, { scroll: false });
+          }}
+          style={{ minHeight: MIN_TOUCH, justifyContent: 'center', alignSelf: 'flex-start' }}
+        >
+          <Text token="control" tone="accent">
+            Clear filters
+          </Text>
+        </Pressable>
+      ) : null}
+    </Panel>
+  );
+}
+
+/** "Filters (2)": opens the phone filter sheet. */
+export function FiltersButton({ count, onPress }: { count: number; onPress: () => void }) {
+  return (
+    <Button onPress={onPress} testID="filters-button" aria-label={count ? `Filters, ${count} active` : 'Filters'}>
+      {count ? `Filters · ${count}` : 'Filters'}
+    </Button>
+  );
+}
+
+// The phone's filter sheet: a bottom sheet over the screen with a Done button.
+export function Sheet({ open, onClose, title, children }: { open: boolean; onClose: () => void; title: string; children: ReactNode }) {
+  const t = useTheme();
+  const insets = useSafeAreaInsets();
+  return (
+    <Modal visible={open} transparent animationType="slide" onRequestClose={onClose}>
+      <Pressable accessibilityLabel="Close" style={{ flex: 1, backgroundColor: 'rgba(10, 20, 40, 0.4)' }} onPress={onClose} />
+      <View style={{ maxHeight: '88%', backgroundColor: t.colors.bg, borderTopLeftRadius: t.radii.card * 2, borderTopRightRadius: t.radii.card * 2, paddingBottom: insets.bottom }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingTop: 12, paddingBottom: 4 }}>
+          <Text token="heading" accessibilityRole="header">
+            {title}
+          </Text>
+          <View style={{ marginLeft: 'auto' }}>
+            <Button variant="quiet" onPress={onClose} testID="sheet-done">
+              Done
+            </Button>
+          </View>
+        </View>
+        <ScrollView contentContainerStyle={{ padding: 16, paddingTop: 8, gap: 12 }} keyboardShouldPersistTaps="handled">
+          {children}
+        </ScrollView>
+      </View>
+    </Modal>
+  );
+}
+
+// The web masthead's Congress picker, for the lists that take ?congress= (Bills, Members,
+// Votes) and Search: keeps the other params, drops the paging.
+const CONGRESSES = Array.from({ length: CURRENT_CONGRESS - 92 }, (_, i) => CURRENT_CONGRESS - i);
+export function CongressPicker({ path, congress }: { path: string; congress: number }) {
+  const nav = useNavigator();
+  const sp = useLocalSearchParams<Record<string, string>>();
+  return (
+    <Select
+      label="Congress"
+      options={CONGRESSES.map((c) => ({ id: String(c), label: `${ordinal(c)} (${congressFirstYear(c)}–${congressFirstYear(c) + 2})` }))}
+      value={String(congress)}
+      onChange={(c) => nav.push(withParams(path, { ...sp, offset: '', congress: Number(c) === CURRENT_CONGRESS ? '' : c }), { scroll: false })}
+    />
+  );
+}
+
+// ---------- charts and figures ----------
+
+// A chart in a card: title, blurb, legend, optional "Hide chart".
+export function ChartCard({ title, blurb, legend, hideable = false, children }: { title: ReactNode; blurb?: ReactNode; legend?: ReactNode; hideable?: boolean; children: ReactNode }) {
+  const [hidden, setHidden] = useState(false);
+  return (
+    <Panel>
+      <PanelHead
+        title={title}
+        blurb={blurb}
+        aside={
+          legend || hideable ? (
+            <>
+              {!hidden && legend}
+              {hideable && (
+                <Button variant="quiet" onPress={() => setHidden((h) => !h)}>
+                  {hidden ? 'Show chart' : 'Hide chart'}
+                </Button>
+              )}
+            </>
+          ) : undefined
+        }
+      />
+      {!hidden && children}
+    </Panel>
+  );
+}
+
+// Legend swatches: dot, square, diamond or ring, colored by a CSS variable (var(--c-D)).
+export function LegendItems({ items }: { items: { label: string; color: string; shape?: 'dot' | 'square' | 'diamond' | 'ring' }[] }) {
+  const t = useTheme();
+  return (
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: 16, rowGap: 4 }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+      {items.map((it, i) => {
+        const c = t.color(it.color);
+        const shape: ViewStyle =
+          it.shape === 'ring'
+            ? { borderRadius: 5, borderWidth: 2, borderColor: c }
+            : it.shape === 'square'
+              ? { borderRadius: 2, backgroundColor: c }
+              : it.shape === 'diamond'
+                ? { width: 8, height: 8, borderRadius: 1, backgroundColor: c, transform: [{ rotate: '45deg' }] }
+                : { borderRadius: 5, backgroundColor: c };
+        return (
+          <View key={i} style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+            <View style={[{ width: 10, height: 10 }, shape]} />
+            <Text token="small" tone="muted">
+              {it.label}
+            </Text>
+          </View>
+        );
+      })}
+    </View>
+  );
+}
+
+// In demo mode, in place of a chart or count that needs per-item lookups.
+export function KeyRequired({ what = 'This chart' }: { what?: string }) {
+  const t = useTheme();
+  return (
+    <View testID="key-required" style={{ borderWidth: 1, borderStyle: 'dashed', borderColor: t.colors.borderStrong, backgroundColor: t.colors.bg, borderRadius: t.radii.control, paddingHorizontal: 16, paddingVertical: 20 }}>
+      <Text token="control" tone="muted" style={{ textAlign: 'center' }}>
+        {what} needs a congress.gov API key: the demo key allows about 10 requests an hour.{' '}
+        <Text token="control" tone="accent" accessibilityRole="link" onPress={() => openExternal('https://api.congress.gov/sign-up/')}>
+          Get a free key
+        </Text>
+      </Text>
+    </View>
+  );
+}
+export function NeedsKey({ what, children }: { what?: string; children: ReactNode }) {
+  return useDemoKey() ? <KeyRequired what={what} /> : <>{children}</>;
+}
+
+// Big numbers in tiles (roll-call totals). A tile with href is a link.
+export function StatTiles({ tiles }: { tiles: { n: ReactNode; label: string; tone?: 'yes' | 'no' | 'muted' | 'ink'; href?: string }[] }) {
+  const t = useTheme();
+  const open = useOpen();
+  return (
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
+      {tiles.map((x, i) => {
+        const tone: ColorToken = x.tone === 'yes' ? 'yes' : x.tone === 'no' ? 'no' : x.tone === 'muted' ? 'muted' : 'text';
+        const box: ViewStyle = { flexGrow: 1, flexBasis: t.wide ? 160 : '40%', gap: 2, borderWidth: StyleSheet.hairlineWidth, borderColor: t.colors.border, backgroundColor: t.colors.surface, borderRadius: t.radii.card, paddingHorizontal: 20, paddingVertical: 16 };
+        const inner = (
+          <>
+            <Text token="figure" tone={tone} num>
+              {x.n}
+            </Text>
+            <Text token="control" tone="muted">
+              {x.label}
+            </Text>
+          </>
+        );
+        return x.href ? (
+          <Pressable key={i} accessibilityRole="link" onPress={() => open(x.href!)} style={box}>
+            {inner}
+          </Pressable>
+        ) : (
+          <View key={i} accessible style={box}>
+            {inner}
+          </View>
+        );
+      })}
+    </View>
+  );
+}
+
+// Progress strip of dots (bill): done stages in accent, the final one in success.
+export function ProgressStrip({ steps, label = 'Progress' }: { steps: { label: string; date?: string; done: boolean; final?: boolean; halted?: boolean }[]; label?: string }) {
+  const t = useTheme();
+  const summary = `${label}: ${steps.map((s) => `${s.label}${s.done ? ' done' : s.halted ? ' halted' : ' not yet'}${s.date ? ` ${s.date}` : ''}`).join(', ')}`;
+  return (
+    <View
+      accessible
+      accessibilityLabel={summary}
+      style={{ flexDirection: 'row', gap: 4, borderWidth: StyleSheet.hairlineWidth, borderColor: t.colors.border, backgroundColor: t.colors.surface, borderRadius: t.radii.card, paddingHorizontal: 8, paddingVertical: 16 }}
+    >
+      {steps.map((s, i) => {
+        const dot: ViewStyle = s.halted
+          ? { backgroundColor: t.colors.danger, borderColor: t.colors.danger }
+          : s.done
+            ? { backgroundColor: s.final ? t.colors.success : t.colors.accent, borderColor: s.final ? t.colors.success : t.colors.accent }
+            : { backgroundColor: t.colors.surface, borderColor: t.colors.borderStrong };
+        return (
+          <View key={i} style={{ flex: 1, alignItems: 'center', gap: 6 }}>
+            <View style={[{ width: 16, height: 16, borderRadius: 8, borderWidth: 2 }, dot]} />
+            {/* RN Text: the one-word stage names shrink to fit their column instead of breaking mid-word. */}
+            <RNText
+              numberOfLines={s.label.includes(' ') ? 2 : 1}
+              adjustsFontSizeToFit
+              minimumFontScale={0.7}
+              style={[t.text('caption', { weight: s.done ? 600 : 400 }), { color: s.done ? t.colors.text : t.colors.muted, textAlign: 'center', alignSelf: 'stretch' }]}
+            >
+              {s.label}
+            </RNText>
+            {s.date ? (
+              <Text token="caption" tone="muted" num style={{ textAlign: 'center' }}>
+                {s.date}
+              </Text>
+            ) : null}
+          </View>
+        );
+      })}
+    </View>
+  );
+}
+
+// ---------- the shell: banner and footer ----------
+
+// On every screen in demo mode, and whenever congress.gov answers 429.
+export function DemoBanner() {
+  const t = useTheme();
+  const demoKey = useDemoKey();
+  const until = useRateLimit();
+  const now = useClock(15_000);
+  const limited = until != null && until > now;
+  if (!demoKey && !limited) return null;
+  const retry = limited ? new Date(until).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) : '';
+  const tone = limited ? 'danger' : 'warning';
+  return (
+    <View
+      testID="demo-banner"
+      accessibilityRole={limited ? 'alert' : 'summary'}
+      style={{ backgroundColor: t.colors[limited ? 'dangerSoft' : 'warningSoft'], borderRadius: t.radii.card, paddingHorizontal: 14, paddingVertical: 10, gap: 4 }}
+    >
+      <Text token="control" tone={tone}>
+        {limited ? (
+          <>
+            <Text token="control" weight={700} tone={tone}>
+              Rate limit reached.
+            </Text>{' '}
+            congress.gov is refusing requests until about {retry}; screens show what is cached.
+          </>
+        ) : (
+          <>
+            <Text token="control" weight={700} tone={tone}>
+              Demo key.
+            </Text>{' '}
+            Limited to about 10 requests an hour, so counts and charts are off.
+          </>
+        )}
+        {demoKey ? (
+          <>
+            {' '}
+            <Text token="control" weight={600} tone={tone} accessibilityRole="link" onPress={() => openExternal('https://api.congress.gov/sign-up/')} style={{ textDecorationLine: 'underline' }}>
+              Get a free key
+            </Text>
+          </>
+        ) : null}
+      </Text>
+    </View>
+  );
+}
+
+export function Footer() {
+  const t = useTheme();
+  const last = useLastFetched();
+  const now = useClock();
+  return (
+    <View style={{ borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: t.colors.border, paddingTop: 16, gap: 4 }}>
+      <Text token="small" tone="muted">
+        Data from the congress.gov API and senate.gov roll-call XML.
+        {last != null ? ` Fetched ${ago(last, now)}.` : ''}
+      </Text>
+    </View>
+  );
+}
+
+// Scroll the screen to a view inside it (the web's scrollIntoView): a chart bar to its
+// roll call, a fingerprint tile to its bill list.
+type ScrollTo = (target: RefObject<ComponentRef<typeof View> | null>) => void;
+const ScrollToContext = createContext<ScrollTo>(() => {});
+export const useScrollTo = () => useContext(ScrollToContext);
+
+// A screen: its header title, the banner, content in a scroll view with pull to refresh
+// (a forced refetch), and the footer.
+export function ScreenScroll({
+  title,
+  children,
+  onRefresh,
+  refreshing = false,
+  testID,
+}: {
+  title: string;
+  children: ReactNode;
+  onRefresh?: () => void;
+  refreshing?: boolean;
+  testID?: string;
+}) {
+  const t = useTheme();
+  const ref = useRef<ScrollViewInstance>(null);
+  const scrollTo = useCallback<ScrollTo>((target) => {
+    const sv = ref.current;
+    const inner = sv?.getInnerViewRef();
+    if (!sv || !inner || !target.current) return;
+    target.current.measureLayout(inner, (_x, y) => sv.scrollTo({ y: Math.max(0, y - 8), animated: true }));
+  }, []);
+  return (
+    <Screen>
+      <Stack.Screen options={{ title }} />
+      <ScrollToContext value={scrollTo}>
+      <ScrollView
+        ref={ref}
+        testID={testID}
+        contentContainerStyle={{ padding: t.wide ? 24 : 16, gap: 18, paddingBottom: 32 }}
+        onScrollBeginDrag={() => hideChartTip()}
+        keyboardShouldPersistTaps="handled"
+        refreshControl={onRefresh ? <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={t.colors.accent} colors={[t.colors.accent]} /> : undefined}
+      >
+        <DemoBanner />
+        {children}
+        <Footer />
+      </ScrollView>
+      </ScrollToContext>
+    </Screen>
+  );
+}

@@ -1,8 +1,9 @@
 import { useLocalSearchParams } from 'expo-router';
 import { parseSearchParams } from '@congress/core/routeParams';
-import { RouteStub } from '~/RouteStub';
+import { SearchScreen } from '~/screens/SearchScreen';
 
+// /search?q=&congress=
 export default function SearchRoute() {
-  const params = useLocalSearchParams();
-  return <RouteStub title="Search" parsed={parseSearchParams(params)} issue="#29" />;
+  const p = parseSearchParams(useLocalSearchParams());
+  return <SearchScreen key={`${p.q}|${p.congress}`} {...p} />;
 }

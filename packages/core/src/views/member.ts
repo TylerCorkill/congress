@@ -97,6 +97,12 @@ export function useMember({ id, tab, offset, fp }: MemberParams) {
       clearPick();
       nav.push(tabHref(t), { scroll: false });
     },
+    /** Reload the member and the list past the proxy's cache (pull to refresh). */
+    refresh: () => {
+      void memberQ.refetch();
+      if (!listQ.isUninitialized) void listQ.refetch();
+    },
+    refreshing: (memberQ.isFetching && !!memberQ.data) || (listQ.isFetching && !!listQ.data),
   };
   if (!m) return { ...base, member: null };
 

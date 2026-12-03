@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import { congressApi, useGetMembersByStateCodeQuery } from '@congress/api/generated';
 import type { MemberListItem } from '@congress/api/types';
-import { allPages, useAsync } from '../fetching';
+import { allPages, useAsync, useRefresh } from '../fetching';
 import { FIRST_CONGRESS } from '../fingerprint';
 import { CURRENT_CONGRESS, congressFirstYear, ordinal, PAGE_SIZE, PARTY_NAME, partyKey, STATES } from '../format';
 import { useNavigator } from '../nav';
@@ -51,16 +51,20 @@ export function useMembersView({ state, chamber, party, status: statusParam, con
   // A state's current delegation fits in one page (California: 54). currentMember=false
   // lists current and former members alike; "Former" is filtered below.
   const byState = useGetMembersByStateCodeQuery({ stateCode: state, currentMember: status === 'current', limit: 250 }, { skip: !state });
+  // Pull to refresh (native): reload past the proxy's cache.
+  const [refreshKey, bump] = useRefresh();
   const byCongress = useAsync(
     (signal) =>
       allPages(
         (o, l) =>
           // currentMember=false: without it congress.gov lists only members serving today.
-          dispatch(congressApi.endpoints.getMembersByCongressNumber.initiate({ congress, offset: o, limit: l, currentMember: false }, { subscribe: false })).unwrap(),
+          dispatch(
+            congressApi.endpoints.getMembersByCongressNumber.initiate({ congress, offset: o, limit: l, currentMember: false }, { subscribe: false, forceRefetch: refreshKey > 0 }),
+          ).unwrap(),
         (r) => r.members,
         { maxPages: 4, signal },
       ),
-    [congress],
+    [congress, refreshKey],
     !state,
   );
   const loading = state ? byState.isFetching && !byState.data : byCongress.loading;
@@ -133,6 +137,9 @@ export function useMembersView({ state, chamber, party, status: statusParam, con
     setStatus: (s: string) => go({ current: currentParam(s) }),
     bio,
     setBio,
+    /** Reload the list past the proxy's cache. */
+    refresh: () => (state ? void byState.refetch() : bump()),
+    refreshing: state ? byState.isFetching && !!byState.data : refreshKey > 0 && byCongress.loading,
     /** Open the member with the typed Bioguide ID. */
     goToBioguide: () => {
       if (bio.trim()) nav.push(memberHref(bio.trim().toUpperCase()));

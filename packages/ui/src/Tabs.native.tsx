@@ -94,6 +94,7 @@ export function Tab({ id, count, children }: TabProps) {
     <Pressable
       accessibilityRole="tab"
       accessibilityState={{ selected: on, disabled: off }}
+      testID={`tab-${id}`}
       disabled={off}
       accessibilityLabel={name ? (count != null ? `${name}, ${textOf(count)}` : name) : undefined}
       onPress={() => select(id)}
