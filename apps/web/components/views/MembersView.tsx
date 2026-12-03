@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useMemo, useState } from 'react';
 import { congressApi, useGetMembersByStateCodeQuery } from '@congress/api/generated';
@@ -7,6 +8,7 @@ import type { MemberListItem } from '@congress/api/types';
 import { Avatar, Button, ComboBox, Pagination, Party, SegmentedControl, TextField } from '@congress/ui';
 import { useAppDispatch } from '@/store/hooks';
 import { allPages, useAsync } from '@/lib/fetching';
+import { FIRST_CONGRESS } from '@/lib/fingerprint';
 import { CURRENT_CONGRESS, congressFirstYear, displayName, ordinal, PAGE_SIZE, PARTY_NAME, partyKey, STATES, stateCode } from '@/lib/format';
 import { memberHref, withParams } from '@/lib/routes';
 import { FilterChips, FilterGroup, FilterPanel, PageHeader, ResultRow, ResultsTable } from '../page';
@@ -102,6 +104,14 @@ export function MembersView({ state, chamber, party, status: statusParam, congre
         eyebrow={state ? `${STATES[state]} delegation` : `${ordinal(congress)} Congress`}
         title="Members"
         blurb={state ? 'Senators and representatives from this state.' : 'Everyone who served in this Congress. Pick a state for its delegation.'}
+        actions={
+          congress >= FIRST_CONGRESS && (
+            // The legislative fingerprint of the same scope: what these members sponsored.
+            <Link href={withParams(`/fingerprint/${congress}`, { state, party, chamber })} className="text-control font-medium">
+              {state ? `${STATES[state]}’s fingerprint` : party ? `${PARTY_NAME[party]}’ fingerprint` : 'Legislative fingerprint'}
+            </Link>
+          )
+        }
       />
       <div className="flex flex-wrap items-start gap-6">
         <div className="flex max-w-full flex-[1_1_240px] flex-col gap-4 md:max-w-[300px]">
