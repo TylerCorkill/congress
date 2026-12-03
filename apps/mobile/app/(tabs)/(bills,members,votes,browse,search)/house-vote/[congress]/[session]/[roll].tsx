@@ -1,8 +1,10 @@
 import { useLocalSearchParams } from 'expo-router';
 import { parseHouseVoteRoute } from '@congress/core/routeParams';
-import { RouteStub } from '~/RouteStub';
+import { NotFound } from '~/RouteStub';
+import { HouseVoteScreen } from '~/screens/votes/RollCallScreens';
 
+// /house-vote/{congress}/{session}/{roll}
 export default function HouseVoteRoute() {
-  const params = useLocalSearchParams();
-  return <RouteStub title="House roll call" parsed={parseHouseVoteRoute(params)} issue="#29" />;
+  const p = parseHouseVoteRoute(useLocalSearchParams());
+  return p ? <HouseVoteScreen key={p.key} congress={p.congress} session={p.session} roll={p.roll} /> : <NotFound />;
 }
