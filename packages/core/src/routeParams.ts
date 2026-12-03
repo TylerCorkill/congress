@@ -78,8 +78,16 @@ export function parseVotesParams(sp: SearchParams): VotesParams & { key: string 
   return { ...props, offset: num(sp, 'offset'), key: JSON.stringify(props) };
 }
 
-// /search?q=: "go to a record" (the API has no full-text search).
-export const parseSearchParams = (sp: SearchParams) => ({ q: str(sp, 'q').slice(0, 300) });
+// The Congress a page shows (?congress=, which the masthead picker writes), else the
+// current one.
+export function parseCongressParam(value: string | null | undefined): number {
+  const c = Number(value);
+  return Number.isInteger(c) && c >= FIRST_CONGRESS && c <= CURRENT_CONGRESS ? c : CURRENT_CONGRESS;
+}
+
+// /search?q=&congress=: "go to a record" (the API has no full-text search). congress is the
+// Congress unqualified numbers are read in.
+export const parseSearchParams = (sp: SearchParams) => ({ q: str(sp, 'q').slice(0, 300), congress: parseCongressParam(str(sp, 'congress')) });
 
 export type FingerprintParams = { congress: number; scope: FPScope; area: string; offset: number };
 

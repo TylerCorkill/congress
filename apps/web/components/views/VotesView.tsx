@@ -1,151 +1,32 @@
 'use client';
 
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { useMemo, useState } from 'react';
-import { congressApi, useGetHouseVotesByCongressAndSessionQuery } from '@congress/api/generated';
-import type * as G from '@congress/api/generated';
+import { useMemo } from 'react';
 import { Button, Notice, Pagination, SegmentedControl, Select } from '@congress/ui';
-import { senateApi, useGetSenateVoteListQuery } from '@congress/core/store';
-import { useAppDispatch, useDemoKey } from '@congress/core/store';
-import { allPages, toError, useAsync, useKeyedPool, useNow, useThrottled } from '@congress/core/fetching';
-import { CURRENT_CONGRESS, congressFirstYear, day, join, legLabel, ordinal, partyKey, toT } from '@congress/core/format';
-import { voteHref, withParams } from '@congress/core/routes';
-import { houseShares, houseVoteRow, senateVoteRow, voteKey, voteOutcome, type RollCall, type VoteRow } from '@congress/core/votes';
+import { day, join, legLabel, toT } from '@congress/core/format';
+import { voteHref } from '@congress/core/routes';
+import { measureHref, voteKey, type VoteRow } from '@congress/core/votes';
+import { useVotesView, type PartyLinePoint, type VotesParams } from '@congress/core/views/votes';
 import { MarginBars, PartyMap, type MarginBar, type PartyPoint } from '../charts/viz';
 import { TipTable } from '../charts/core';
 import { ChartCard, KeyRequired, LegendItems, LoadingRow, Panel, PanelHead, PageHeader, ResultRow, ResultsTable } from '../page';
 import { Empty, Loading } from '../ui';
-import { measureHref, ResultPill } from './votes/parts';
+import { ResultPill } from './votes/parts';
 
+// /votes: House and Senate roll calls of one session side by side (#4 "Votes"). The rows,
+// the House details and the Senate splits come from useVotesView
+// (@congress/core/views/votes); this draws the table and the charts.
 
-// /votes: House and Senate roll calls of one session side by side (#4 "Votes").
-// House rows come from the congress.gov house-vote list, which has no question or tally:
-// each row's detail fills them in, 6 at a time, for the rows on screen (every row once
-// "Map every vote" or the margin sort asks for them). Senate rows come whole from
-// senate.gov's vote menu. Demo mode skips the per-vote lookups.
-
-type HouseItem = NonNullable<G.GetHouseVotesByCongressAndSessionApiResponse['houseRollCallVotes']>[number];
-type HouseDetail = NonNullable<G.GetHouseVoteByCongressSessionAndVoteNumberApiResponse['houseRollCallVote']>;
-type PartySplit = { D: [number, number]; R: [number, number] };
-
-const PAGE = 50;
 const CHAMBER_COLOR = { Senate: 'var(--c-pass)', House: 'var(--c-house)' } as const;
 const COLS = 'grid-cols-[104px_72px_60px_minmax(0,1fr)_128px_150px]';
-const sub0 = { subscribe: false } as const;
 
-type Props = { chamber: '' | 'house' | 'senate'; congress: number; session: number; result: string; sort: string; offset: number };
-
-export function VotesView({ chamber, congress, session: sessionParam, result, sort, offset }: Props) {
-  const router = useRouter();
-  const dispatch = useAppDispatch();
-  const demoKey = useDemoKey();
-  const now = useNow();
-  const [mapAll, setMapAll] = useState(false);
-  const [allHouse, setAllHouse] = useState(false);
-  const wantHouse = chamber !== 'senate';
-  const wantSenate = chamber !== 'house';
-
-  // Default session: the later one once its year has begun, unless it has no votes yet.
-  const dflt = congress < CURRENT_CONGRESS || now >= Date.UTC(congressFirstYear(congress) + 1, 0, 3) ? 2 : 1;
-  const probe = sessionParam === 0 && dflt === 2;
-  const senate2 = useGetSenateVoteListQuery({ congress, session: 2 }, { skip: !probe || !wantSenate });
-  const house2 = useGetHouseVotesByCongressAndSessionQuery({ congress, session: 2, limit: 1 }, { skip: !probe || !wantHouse });
-  const settled = (q: { isUninitialized: boolean; isFetching: boolean; data?: unknown; error?: unknown }) => q.isUninitialized || (!q.isFetching && (q.data || q.error));
-  const s2Empty = probe && settled(senate2) && settled(house2) && !senate2.data?.votes.length && !house2.data?.houseRollCallVotes?.length;
-  const session = sessionParam || (s2Empty ? 1 : dflt);
-
-  const senate = useGetSenateVoteListQuery({ congress, session }, { skip: !wantSenate });
-  const house = useAsync(
-    (signal) =>
-      allPages(
-        (o, l) => dispatch(congressApi.endpoints.getHouseVotesByCongressAndSession.initiate({ congress, session: session as 1 | 2, offset: o, limit: l }, sub0)).unwrap(),
-        (r) => r.houseRollCallVotes,
-        // The DEMO_KEY gets the newest page only: about 10 requests an hour.
-        { maxPages: demoKey ? 1 : 6, signal },
-      ),
-    [congress, session, demoKey],
-    wantHouse,
-  );
-  const houseItems = useMemo(() => (house.data || []) as HouseItem[], [house.data]);
-  const houseByKey = useMemo(
-    () => new Map(houseItems.map((h) => [voteKey({ chamber: 'House', session: h.sessionNumber ?? session, roll: h.rollCallNumber ?? 0 }), h])),
-    [houseItems, session],
-  );
-
-  const senateRows = useMemo(() => (senate.data?.votes || []).map((v) => senateVoteRow(congress, session, v)), [senate.data, congress, session]);
-  // Which House details to load: this page's rows (the page order doesn't need them), or
-  // every row for the map and the margin sort.
-  const wantAll = mapAll || allHouse || sort === 'margin';
-  const houseKeys = useMemo(() => {
-    if (!wantHouse) return [];
-    if (wantAll) return [...houseByKey.keys()];
-    const base = [...[...houseByKey.values()].map((h) => houseVoteRow(h)), ...(wantSenate ? senateRows : [])];
-    return arrange(base, result, '', offset)
-      .page.filter((r) => r.chamber === 'House')
-      .map(voteKey);
-  }, [wantHouse, wantSenate, wantAll, houseByKey, senateRows, result, offset]);
-  const houseDetails = useThrottled(
-    useKeyedPool<HouseDetail>(
-      houseKeys,
-      async (k) => {
-        const h = houseByKey.get(k)!;
-        const r = await dispatch(
-          congressApi.endpoints.getHouseVoteByCongressSessionAndVoteNumber.initiate(
-            { congress, session: (h.sessionNumber ?? session) as 1 | 2, voteNumber: h.rollCallNumber ?? 0 },
-            sub0,
-          ),
-        ).unwrap();
-        if (!r.houseRollCallVote) throw new Error('No detail');
-        return r.houseRollCallVote;
-      },
-      !demoKey,
-    ),
-  );
-  const senateSplits = useThrottled(
-    useKeyedPool<PartySplit>(
-      mapAll && !demoKey ? senateRows.map(voteKey) : [],
-      async (k) => {
-        const roll = Number(k.split('-')[1]);
-        const rc: RollCall = await dispatch(senateApi.endpoints.getSenateVote.initiate({ congress, session, roll }, sub0)).unwrap();
-        const s: PartySplit = { D: [0, 0], R: [0, 0] };
-        for (const m of rc.members) {
-          const p = partyKey(m.party);
-          if (p === 'I' || (m.vote !== 'Yes' && m.vote !== 'No')) continue;
-          s[p][m.vote === 'Yes' ? 0 : 1]++;
-        }
-        return s;
-      },
-      !demoKey,
-    ),
-  );
-
-  const rows = useMemo(() => {
-    const out: VoteRow[] = [];
-    if (wantHouse) for (const [k, h] of houseByKey) out.push(houseVoteRow(h, houseDetails.get(k)));
-    if (wantSenate) out.push(...senateRows);
-    return out;
-  }, [wantHouse, wantSenate, houseByKey, houseDetails, senateRows]);
-
-  const { filtered, sorted, page } = arrange(rows, result, sort, offset);
-
-  const go = (o: Record<string, unknown>) =>
-    router.push(withParams('/votes', { chamber, congress: congress === CURRENT_CONGRESS ? '' : congress, session: sessionParam || '', result, sort, ...o }), { scroll: false });
-  const pageHref = (o: number) =>
-    withParams('/votes', { chamber, congress: congress === CURRENT_CONGRESS ? '' : congress, session: sessionParam || '', result, sort, offset: o || '' });
-
-  const loading = (wantHouse && house.loading) || (wantSenate && senate.isLoading);
-  const errors = [
-    wantHouse && house.error && `House roll calls: ${house.error.message}`,
-    wantSenate && senate.error && `Senate roll calls: ${toError(senate.error).message}`,
-  ].filter(Boolean) as string[];
-  const houseTotal = wantHouse ? houseItems.length : 0;
-  const houseLoaded = [...houseByKey.keys()].filter((k) => houseDetails.has(k)).length;
-
+export function VotesView(props: VotesParams) {
+  const v = useVotesView(props);
+  const { sort, offset, demoKey, loading, errors, page, houseTotal, houseLoaded } = v;
   return (
     <>
       <PageHeader
-        eyebrow={`${ordinal(congress)} Congress · ${ordinal(session)} session`}
+        eyebrow={v.eyebrow}
         title="Roll-call votes"
         actions={
           <>
@@ -155,8 +36,8 @@ export function VotesView({ chamber, congress, session: sessionParam, result, so
                 ['1', '1st session'],
                 ['2', '2nd session'],
               ]}
-              value={String(session) as '1' | '2'}
-              onChange={(s) => go({ session: s, offset: '' })}
+              value={String(v.session) as '1' | '2'}
+              onChange={v.setSession}
             />
             <Select
               label="Result"
@@ -165,8 +46,8 @@ export function VotesView({ chamber, congress, session: sessionParam, result, so
                 { id: 'passed', label: 'Passed or agreed to' },
                 { id: 'failed', label: 'Failed or rejected' },
               ]}
-              value={result === 'passed' || result === 'failed' ? result : ''}
-              onChange={(r) => go({ result: r, offset: '' })}
+              value={v.result}
+              onChange={v.setResult}
             />
             <Select
               label="Sort"
@@ -174,8 +55,8 @@ export function VotesView({ chamber, congress, session: sessionParam, result, so
                 { id: '', label: 'Newest first' },
                 { id: 'margin', label: 'Closest margin' },
               ]}
-              value={sort === 'margin' ? 'margin' : ''}
-              onChange={(s) => go({ sort: s, offset: '' })}
+              value={sort}
+              onChange={v.setSort}
             />
           </>
         }
@@ -190,22 +71,15 @@ export function VotesView({ chamber, congress, session: sessionParam, result, so
       ) : (
         <>
           <MarginCard
-            rows={filtered}
+            known={v.marginRows}
+            chambers={v.chambers}
             houseMissing={houseTotal - houseLoaded}
             demoKey={demoKey}
-            wantAll={wantAll}
-            onLoadAll={() => setAllHouse(true)}
-            onSelect={(r) => router.push(voteHref(r.chamber, r.congress, r.session, r.roll))}
+            wantAll={v.wantAll}
+            onLoadAll={v.loadAllHouse}
+            onSelect={v.open}
           />
-          <PartyLineCard
-            houseDetails={houseDetails}
-            houseByKey={houseByKey}
-            senateRows={wantSenate ? senateRows : []}
-            senateSplits={senateSplits}
-            total={rows.length}
-            mapAll={mapAll}
-            onMapAll={() => setMapAll(true)}
-          />
+          <PartyLineCard points={v.points} total={v.rows.length} mapAll={v.mapAll} mapping={v.mapping} demoKey={demoKey} onMapAll={v.mapEveryVote} onSelect={v.openHref} />
           {sort === 'margin' && (demoKey ? houseTotal > 0 : houseLoaded < houseTotal) && (
             <p className="m-0 text-small text-muted">
               {demoKey
@@ -217,14 +91,14 @@ export function VotesView({ chamber, congress, session: sessionParam, result, so
             <div className="flex flex-col gap-3.5">
               <ResultsTable head={['Date', 'Chamber', 'Roll', 'Question · measure', 'Result', 'Tally']} cols={COLS}>
                 {page.map((r) =>
-                  r.chamber === 'House' && !r.question && !demoKey && !houseDetails.has(voteKey(r)) ? (
+                  v.pendingHouse(r) ? (
                     <LoadingRow key={voteKey(r)} cols={COLS} num={`House ${r.roll}`} />
                   ) : (
                     <VoteLine key={voteKey(r)} r={r} demoKey={demoKey} />
                   ),
                 )}
               </ResultsTable>
-              <Pagination offset={offset} size={PAGE} total={sorted.length} hrefFor={pageHref} className="px-0 py-0" />
+              <Pagination offset={offset} size={v.pageSize} total={v.sorted.length} hrefFor={v.pageHref} className="px-0 py-0" />
             </div>
           ) : (
             <Panel>
@@ -239,15 +113,6 @@ export function VotesView({ chamber, congress, session: sessionParam, result, so
       </p>
     </>
   );
-}
-
-// Result filter, sort (newest first or closest margin; unknown tallies last) and the page.
-function arrange(rows: VoteRow[], result: string, sort: string, offset: number) {
-  const filtered = result === 'passed' || result === 'failed' ? rows.filter((r) => voteOutcome(r.result) === result) : rows;
-  const newest = (a: VoteRow, b: VoteRow) => b.date.localeCompare(a.date) || a.chamber.localeCompare(b.chamber) || b.roll - a.roll;
-  const margin = (r: VoteRow) => (r.yes != null && r.no != null ? Math.abs(r.yes - r.no) : Infinity);
-  const sorted = [...filtered].sort(sort === 'margin' ? (a, b) => margin(a) - margin(b) || newest(a, b) : newest);
-  return { filtered, sorted, page: sorted.slice(offset, offset + PAGE) };
 }
 
 // ---------- table row ----------
@@ -318,26 +183,23 @@ const tipFor = (r: VoteRow) => (
 );
 
 function MarginCard({
-  rows,
+  known,
+  chambers,
   houseMissing,
   demoKey,
   wantAll,
   onLoadAll,
   onSelect,
 }: {
-  rows: VoteRow[];
+  known: VoteRow[];
+  chambers: Set<VoteRow['chamber']>;
   houseMissing: number;
   demoKey: boolean;
   wantAll: boolean;
   onLoadAll: () => void;
   onSelect: (r: VoteRow) => void;
 }) {
-  const known = useMemo(
-    () => rows.filter((r) => r.yes != null && r.no != null).sort((a, b) => a.date.localeCompare(b.date) || a.chamber.localeCompare(b.chamber) || a.roll - b.roll),
-    [rows],
-  );
   const bars: MarginBar[] = known.map((r) => ({ t: toT(r.date), margin: (r.yes || 0) - (r.no || 0), color: CHAMBER_COLOR[r.chamber], tip: tipFor(r) }));
-  const chambers = new Set(rows.map((r) => r.chamber));
   return (
     <ChartCard
       title="Margin of each vote"
@@ -369,80 +231,47 @@ function MarginCard({
 }
 
 function PartyLineCard({
-  houseDetails,
-  houseByKey,
-  senateRows,
-  senateSplits,
+  points: data,
   total,
   mapAll,
+  mapping,
+  demoKey,
   onMapAll,
+  onSelect,
 }: {
-  houseDetails: Map<string, HouseDetail | null>;
-  houseByKey: Map<string, HouseItem>;
-  senateRows: VoteRow[];
-  senateSplits: Map<string, PartySplit | null>;
+  points: PartyLinePoint[];
   total: number;
   mapAll: boolean;
+  mapping: boolean;
+  demoKey: boolean;
   onMapAll: () => void;
+  onSelect: (href: string) => void;
 }) {
-  const router = useRouter();
-  const demoKey = useDemoKey();
-  const points = useMemo(() => {
-    const out: (PartyPoint & { href: string })[] = [];
-    const share = ([y, n]: [number, number]) => (y + n ? y / (y + n) : null);
-    for (const k of houseByKey.keys()) {
-      const v = houseDetails.get(k);
-      if (!v) continue;
-      const { D, R, d, r } = houseShares(v.votePartyTotal);
-      if (d == null || r == null) continue; // quorum calls etc.
-      const row = houseVoteRow(houseByKey.get(k)!, v);
-      out.push({
-        d,
-        r,
-        passed: voteOutcome(row.result) !== 'failed',
-        color: CHAMBER_COLOR.House,
-        href: voteHref('House', row.congress, row.session, row.roll),
-        tip: (
-          <>
-            {tipFor(row)}
-            <TipTable
-              rows={[
-                ['var(--c-R)', 'Republicans', `${R?.yeaTotal}–${R?.nayTotal}`, `${Math.round(r * 100)}% yea`],
-                ['var(--c-D)', 'Democrats', `${D?.yeaTotal}–${D?.nayTotal}`, `${Math.round(d * 100)}% yea`],
-              ]}
-            />
-          </>
-        ),
-      });
-    }
-    for (const row of senateRows) {
-      const s = senateSplits.get(voteKey(row));
-      if (!s) continue;
-      const d = share(s.D);
-      const r = share(s.R);
-      if (d == null || r == null) continue;
-      out.push({
-        d,
-        r,
-        passed: voteOutcome(row.result) !== 'failed',
-        color: CHAMBER_COLOR.Senate,
-        href: voteHref('Senate', row.congress, row.session, row.roll),
-        tip: (
-          <>
-            {tipFor(row)}
-            <TipTable
-              rows={[
-                ['var(--c-R)', 'Republicans', `${s.R[0]}–${s.R[1]}`, `${Math.round(r * 100)}% yea`],
-                ['var(--c-D)', 'Democrats', `${s.D[0]}–${s.D[1]}`, `${Math.round(d * 100)}% yea`],
-              ]}
-            />
-          </>
-        ),
-      });
-    }
-    return out;
-  }, [houseDetails, houseByKey, senateRows, senateSplits]);
-  const loadingAll = mapAll && (senateRows.some((r) => !senateSplits.has(voteKey(r))) || [...houseByKey.keys()].some((k) => !houseDetails.has(k)));
+  const points = useMemo(
+    () =>
+      data.map(
+        (p): PartyPoint & { href: string } => ({
+          d: p.d,
+          r: p.r,
+          passed: p.passed,
+          color: CHAMBER_COLOR[p.row.chamber],
+          href: p.href,
+          tip: (
+            <>
+              {tipFor(p.row)}
+              <TipTable
+                rows={[
+                  ['var(--c-R)', 'Republicans', `${p.R[0]}–${p.R[1]}`, `${Math.round(p.r * 100)}% yea`],
+                  ['var(--c-D)', 'Democrats', `${p.D[0]}–${p.D[1]}`, `${Math.round(p.d * 100)}% yea`],
+                ]}
+              />
+            </>
+          ),
+        }),
+      ),
+    [data],
+  );
+  const loadingAll = mapping;
 
   return (
     <Panel className="flex flex-wrap gap-x-8 gap-y-5">
@@ -481,7 +310,7 @@ function PartyLineCard({
             points={points}
             legend={null}
             label={`${points.length} roll calls by the share of Democrats and Republicans voting Yea, colored by chamber`}
-            onSelect={(i) => router.push(points[i].href)}
+            onSelect={(i) => onSelect(points[i].href)}
           />
         ) : (
           <Empty>{mapAll ? 'Mapping…' : 'Map every vote to place each roll call by party.'}</Empty>

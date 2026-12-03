@@ -1,88 +1,41 @@
 'use client';
 
 import Link from 'next/link';
-import { useMemo, useRef, useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { congressApi, useGetMemberByBioguideIdQuery, useGetMemberCosponsoredLegislationQuery, useGetMemberSponsoredLegislationQuery } from '@congress/api/generated';
-import { useAppDispatch, useDemoKey } from '@congress/core/store';
-import { allPages, useAsync, useNow } from '@congress/core/fetching';
-import { FIRST_CONGRESS } from '@congress/core/fingerprint';
-import { ordinal, PAGE_SIZE, PARTY_NAME, partyKey, stateCode, STATES, type PartyKey } from '@congress/core/format';
-import { withParams } from '@congress/core/routes';
-import type { MemberDetail, SponsoredItem } from '@congress/api/types';
-import { areaOf, FingerprintCharts, itemOf } from '../fingerprint/shared';
+import { Fragment, useRef } from 'react';
+import type { SponsoredItem } from '@congress/api/types';
+import { ordinal, type PartyKey } from '@congress/core/format';
+import { FILTER_PAGE, useMember, useMemberFingerprint, type MemberParams, type MemberTab } from '@congress/core/views/member';
+import { FingerprintCharts } from '../fingerprint/shared';
 import { BillRow } from '../bills';
 import { Avatar, Button, Select, Tab as TabItem, TabList, TabPanel, Tabs } from '@congress/ui';
 import { AsideCard, Breadcrumbs, DetailHeader, DetailLayout, KeyRequired, LinkedRecords, OpenOn, Panel, PanelHead, SourceCard } from '../page';
 import { Empty, ErrorBox, Loading, Pagination, Party } from '../ui';
 
-type Tab = 'sponsored' | 'cosponsored';
-type Term = NonNullable<MemberDetail['terms']>[number];
+// A member's page. The member, their lists and the fingerprint's data come from useMember /
+// useMemberFingerprint (@congress/core/views/member); this draws them.
 
-// Consecutive terms in the same seat, merged: "Senate · 2009–present".
-function termSpans(terms: Term[]) {
-  const spans: { chamber: string; district?: number; start?: number; end?: number; first?: number; last?: number }[] = [];
-  for (const t of [...terms].sort((a, b) => (a.startYear || 0) - (b.startYear || 0))) {
-    const prev = spans[spans.length - 1];
-    const chamber = /senate/i.test(t.chamber || '') ? 'Senate' : 'House';
-    if (prev && prev.chamber === chamber && prev.district === t.district && prev.end != null && (t.startYear || 0) <= prev.end + 1) {
-      prev.end = t.endYear;
-      prev.last = t.congress ?? prev.last;
-    } else spans.push({ chamber, district: t.district, start: t.startYear, end: t.endYear, first: t.congress, last: t.congress });
-  }
-  return spans.reverse();
-}
-
-// fp: the Congress the fingerprint shows (0 = all of them).
-export function MemberView({ id, tab, offset, fp }: { id: string; tab: Tab; offset: number; fp: number }) {
-  const demoKey = useDemoKey();
-  const router = useRouter();
-  const memberQ = useGetMemberByBioguideIdQuery({ bioguideId: id });
-  const page = { bioguideId: id, limit: PAGE_SIZE, offset };
-  const sponsoredQ = useGetMemberSponsoredLegislationQuery(page, { skip: tab !== 'sponsored' });
-  const cosponsoredQ = useGetMemberCosponsoredLegislationQuery(page, { skip: tab !== 'cosponsored' });
-  const listQ = tab === 'sponsored' ? sponsoredQ : cosponsoredQ;
-  // A fingerprint tile swaps the list for that policy area's bills.
-  const [filtered, setFiltered] = useState<{ bills: SponsoredItem[]; note: string; shown: number } | null>(null);
-  const [fpPick, setFpPick] = useState<string | null>(null);
+export function MemberView(props: MemberParams) {
+  const v = useMember(props);
+  const { id, tab, offset, fp, demoKey, listQ, filtered } = v;
   const tabsRef = useRef<HTMLElement>(null);
 
-  const m = memberQ.data?.member;
-  const code = stateCode(m?.state);
-  const crumbs = <Breadcrumbs items={[['Members', '/members'], ...(m?.state ? ([[m.state, withParams('/members', { state: code })]] as [string, string][]) : []), [id, null]]} />;
-  if (memberQ.isLoading)
+  const crumbs = <Breadcrumbs items={v.crumbs} />;
+  if (v.status === 'loading')
     return (
       <>
         {crumbs}
         <Loading msg="Loading member…" />
       </>
     );
-  if (memberQ.error || !m)
+  if (!v.member)
     return (
       <>
         {crumbs}
-        <ErrorBox error={memberQ.error || 'Member not found.'} />
+        <ErrorBox error={v.error} />
       </>
     );
 
-  const terms = m.terms || [];
-  const last = [...terms].sort((a, b) => (a.startYear || 0) - (b.startYear || 0)).at(-1) || {};
-  const senator = /senate/i.test(last.chamber || '');
-  const chamberName = senator ? 'Senate' : 'House';
-  const role = last.memberType || (senator ? 'Senator' : 'Representative');
-  // Continuous service in the current chamber: walk back while the terms stay in it.
-  const spans = termSpans(terms);
-  const since = spans[0]?.chamber === chamberName ? spans[0].start : undefined;
-  const party = m.partyHistory?.[m.partyHistory.length - 1]?.partyName || '';
-  const name = m.directOrderName || `${m.firstName} ${m.lastName}`;
-  const listData = tab === 'sponsored' ? sponsoredQ.data?.sponsoredLegislation : cosponsoredQ.data?.cosponsoredLegislation;
-  // Amendments come back with no bill type; leave them out of the bill list.
-  const bills = (listData || []).filter((b) => b.type && b.number);
-  const total = listQ.data?.pagination?.count ?? 0;
-  const tabHref = (t: Tab, o = 0, c = fp) => withParams(`/member/${id}`, { tab: t === 'sponsored' ? '' : t, offset: o || '', fp: c || '' });
-  const sponsoredCount = m.sponsoredLegislation?.count ?? 0;
-  const addr = m.addressInformation;
-  const photo = m.depiction?.imageUrl;
+  const { m, name, last, senator, chamberName, since, party, spans, addr, photo, bills, total, sponsoredCount } = v.member;
 
   return (
     <>
@@ -97,7 +50,7 @@ export function MemberView({ id, tab, offset, fp }: { id: string; tab: Tab; offs
               <Avatar name={name} size="lg" />
             )
           }
-          eyebrow={[role, m.state, m.currentMember ? 'Current member' : 'Former member'].filter(Boolean).join(' · ')}
+          eyebrow={v.member.eyebrow}
           title={name}
           sub={
             <span className="flex flex-wrap items-center gap-x-4 gap-y-2 text-control">
@@ -145,19 +98,7 @@ export function MemberView({ id, tab, offset, fp }: { id: string; tab: Tab; offs
                 </ul>
               </AsideCard>
             )}
-            <LinkedRecords
-              groups={[
-                { section: 'Delegation', items: code ? [{ label: `Members from ${m.state}`, href: withParams('/members', { state: code }) }] : [] },
-                {
-                  section: 'Leadership',
-                  items: (m.leadership || []).map((l) => ({ label: `${l.type}${l.congress ? ` · ${ordinal(l.congress)} Congress` : ''}${l.current ? ' (current)' : ''}` })),
-                },
-                {
-                  section: 'Party history',
-                  items: (m.partyHistory || []).map((p) => ({ label: `${p.partyName}${p.startYear ? ` since ${p.startYear}` : ''}` })),
-                },
-              ]}
-            />
+            <LinkedRecords groups={v.member.linked} />
             <SourceCard apiPath={`member/${id}`} />
           </>
         }
@@ -172,45 +113,33 @@ export function MemberView({ id, tab, offset, fp }: { id: string; tab: Tab; offs
             <Fingerprint
               id={id}
               total={sponsoredCount}
-              state={code}
-              party={party ? partyKey(party) : null}
+              state={v.member.stateCode}
+              party={v.member.partyKey}
               fp={fp}
-              onCongress={(c) => {
-                setFiltered(null);
-                setFpPick(null);
-                router.push(tabHref(tab, offset, c), { scroll: false });
-              }}
-              picked={fpPick}
+              onCongress={v.setFingerprintCongress}
+              picked={v.fpPick}
               onPick={(key, list, note) => {
-                setFpPick(key);
-                setFiltered(key ? { bills: list, note, shown: FILTER_PAGE } : null);
+                v.pick(key, list, note);
                 if (key) tabsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
               }}
             />
           ))}
         <section className="rounded-card border border-line bg-surface shadow-card" ref={tabsRef} aria-label="Legislation">
-          <Tabs
-            selectedKey={filtered ? 'sponsored' : tab}
-            onSelectionChange={(k) => {
-              setFiltered(null);
-              setFpPick(null);
-              router.push(tabHref(k as Tab), { scroll: false });
-            }}
-          >
+          <Tabs selectedKey={filtered ? 'sponsored' : tab} onSelectionChange={(k) => v.setTab(k as MemberTab)}>
             <TabList aria-label="Legislation">
-              {(['sponsored', 'cosponsored'] as Tab[]).map((t) => (
-                <TabItem key={t} id={t} count={((t === 'sponsored' ? m.sponsoredLegislation?.count : m.cosponsoredLegislation?.count) ?? 0).toLocaleString()}>
+              {(['sponsored', 'cosponsored'] as MemberTab[]).map((t) => (
+                <TabItem key={t} id={t} count={v.member!.tabCounts[t].toLocaleString()}>
                   {t === 'sponsored' ? 'Sponsored' : 'Cosponsored'}
                 </TabItem>
               ))}
             </TabList>
-            {(['sponsored', 'cosponsored'] as Tab[]).map((t) => (
+            {(['sponsored', 'cosponsored'] as MemberTab[]).map((t) => (
               <TabPanel key={t} id={t}>
                 {filtered ? (
                   <>
                     <div className="flex flex-wrap items-center gap-3 border-b border-line px-5 py-3.5 text-small">
                       <span>{filtered.note}</span>
-                      <Button className="ml-auto" onPress={() => (setFiltered(null), setFpPick(null))}>
+                      <Button className="ml-auto" onPress={v.clearPick}>
                         Show all
                       </Button>
                     </div>
@@ -224,7 +153,7 @@ export function MemberView({ id, tab, offset, fp }: { id: string; tab: Tab; offs
                         <span className="num">
                           Showing {filtered.shown.toLocaleString()} of {filtered.bills.length.toLocaleString()}
                         </span>
-                        <Button className="ml-auto" onPress={() => setFiltered({ ...filtered, shown: filtered.shown + FILTER_PAGE })}>
+                        <Button className="ml-auto" onPress={v.showMore}>
                           Show {Math.min(FILTER_PAGE, filtered.bills.length - filtered.shown).toLocaleString()} more
                         </Button>
                       </div>
@@ -247,9 +176,9 @@ export function MemberView({ id, tab, offset, fp }: { id: string; tab: Tab; offs
                     )}
                     <Pagination
                       offset={offset}
-                      size={PAGE_SIZE}
+                      size={v.pageSize}
                       total={total}
-                      hrefFor={(o) => tabHref(tab, o)}
+                      hrefFor={(o) => v.tabHref(tab, o)}
                       labels={['Newer', 'Older']}
                       numbered={false}
                       className="border-t border-line"
@@ -264,11 +193,6 @@ export function MemberView({ id, tab, offset, fp }: { id: string; tab: Tab; offs
     </>
   );
 }
-
-// A fingerprint tile's bill list shows this many at a time.
-const FILTER_PAGE = 100;
-// The career view loads the full sponsored list, up to this many 250-item pages.
-const MAX_PAGES = 12;
 
 // Sponsored bills by policy area (treemap), where they stand, and when they were introduced
 // (components/fingerprint): across the whole career (fp = 0, the default) or for one Congress.
@@ -292,27 +216,8 @@ function Fingerprint({
   picked: string | null;
   onPick: (key: string | null, list: SponsoredItem[], note: string) => void;
 }) {
-  const dispatch = useAppDispatch();
-  // total counts amendments too; it only sizes the load, since allPages stops at the last page.
-  const maxPages = Math.min(MAX_PAGES, Math.ceil(total / 250) + 1);
-  const q = useAsync(
-    (signal) =>
-      allPages(
-        (offset, limit) => dispatch(congressApi.endpoints.getMemberSponsoredLegislation.initiate({ bioguideId: id, offset, limit }, { subscribe: false })).unwrap(),
-        (r) => r.sponsoredLegislation,
-        { maxPages, signal },
-      ).then((list) => ({ n: list.length, list: list.filter((b) => b.type && b.number) })),
-    [id, maxPages],
-  );
-  const now = useNow();
-  const all = useMemo(() => q.data?.list || [], [q.data]);
-  const congresses = useMemo(() => [...new Set(all.map((b) => b.congress as number))].sort((a, b) => b - a), [all]);
-  // Cut off only when the load hit the page cap short of the total: then the oldest
-  // Congress we saw is incomplete, so leave it out.
-  const loaded = q.data?.n ?? 0;
-  const partial = loaded >= maxPages * 250 && loaded < total;
-  const usable = partial && congresses.length > 1 ? congresses.slice(0, -1) : congresses;
-  const congress = fp && usable.includes(fp) ? fp : null;
+  const f = useMemberFingerprint({ id, total, state, party, fp });
+  const { q, usable, congress } = f;
 
   if (q.loading)
     return (
@@ -328,80 +233,44 @@ function Fingerprint({
     );
   if (!usable.length) return null;
 
-  const bills = congress == null ? all.filter((b) => usable.includes(b.congress as number)) : all.filter((b) => b.congress === congress);
-  const oldest = usable[usable.length - 1];
-  const span = usable.length > 1 ? `${ordinal(oldest)}–${ordinal(usable[0])}` : ordinal(oldest);
-  const items = bills.map(itemOf);
-  const nBills = `${bills.length.toLocaleString()} bills and resolutions`;
-  let blurb = `${nBills} sponsored, by policy area. Click a tile to list its bills below.`;
-  if (congress == null) {
-    const laws = items.filter((b) => b.stage === 'Law').length;
-    blurb =
-      (partial
-        ? `Partial: the most recent ${nBills} (${loaded.toLocaleString()} of ${total.toLocaleString()} sponsored items loaded, amendments included)`
-        : `${nBills} sponsored`) +
-      ` across ${usable.length} ${usable.length === 1 ? 'Congress' : 'congresses'}, by policy area.` +
-      (laws ? ` ${laws.toLocaleString()} became law (${Math.max(1, Math.round((laws / bills.length) * 100))}%).` : '') +
-      ' Click a tile to list its bills below.';
-  }
-  // The group fingerprints are per Congress: in the career view, compare with the newest.
-  const fpCongress = congress ?? usable[0];
-  const fpLink = (o: Record<string, unknown>) => withParams(`/fingerprint/${fpCongress}`, o);
-  const stateLabel = STATES[state] || state;
   // The group fingerprints this member belongs to, in the same Congress.
-  const compare =
-    fpCongress >= FIRST_CONGRESS && state ? (
-      <p className="m-0 text-small text-muted">
-        {congress == null ? `In the ${ordinal(fpCongress)} Congress, compare with ` : 'Compare with '} <Link href={fpLink({ state })}>{stateLabel}</Link>
-        {party && (
-          <>
-            {' / '}
-            <Link href={fpLink({ state, party })}>
-              {stateLabel} {PARTY_NAME[party]}
-            </Link>
-            {' / '}
-            <Link href={fpLink({ party })}>all {PARTY_NAME[party]}</Link>
-          </>
-        )}
-        {' / '}
-        <Link href={fpLink({})}>the whole {ordinal(fpCongress)} Congress</Link>
-      </p>
-    ) : null;
+  const compare = f.compare && (
+    <p className="m-0 text-small text-muted">
+      {f.compare.lead}{' '}
+      {f.compare.links.map((l, i) => (
+        <Fragment key={l.href}>
+          {i > 0 && ' / '}
+          <Link href={l.href}>{l.label}</Link>
+        </Fragment>
+      ))}
+    </p>
+  );
 
   return (
     <Panel className="flex flex-col gap-3">
       <PanelHead
         title="Legislative fingerprint"
-        blurb={blurb}
+        blurb={f.blurb}
         aside={
           usable.length > 1 ? (
-            <Select
-              aria-label="Congress"
-              options={[{ id: 'all', label: `All congresses (${span})` }, ...usable.map((c) => ({ id: String(c), label: `${ordinal(c)} Congress` }))]}
-              value={congress == null ? 'all' : String(congress)}
-              onChange={(c) => onCongress(c === 'all' ? 0 : Number(c))}
-            />
+            <Select aria-label="Congress" options={f.congressOptions} value={congress == null ? 'all' : String(congress)} onChange={(c) => onCongress(c === 'all' ? 0 : Number(c))} />
           ) : (
-            <span className="text-small text-muted">{ordinal(oldest)} Congress</span>
+            <span className="text-small text-muted">{ordinal(f.oldest)} Congress</span>
           )
         }
       />
       <FingerprintCharts
-        items={items}
+        items={f.items}
         congress={congress}
-        now={now}
+        now={f.now}
         picked={picked}
         extra={compare}
         scopeNote={congress == null ? 'all they sponsored' : undefined}
         onCongress={usable.length > 1 ? onCongress : undefined}
         onPick={(k) => {
           if (picked === k) return onPick(null, [], '');
-          const list = bills.filter((b) => areaOf(b) === k);
-          onPick(
-            k,
-            list,
-            `${list.length.toLocaleString()} sponsored ${congress == null ? `across all congresses (${span})` : `in the ${ordinal(congress)} Congress`} · ${k}`,
-          );
+          const { list, note } = f.areaList(k);
+          onPick(k, list, note);
         }}
       />
     </Panel>
