@@ -332,10 +332,12 @@ export function FilterGroup({ legend, children }: { legend: string; children: Re
 }
 
 // "Filtered by [119th Congress ×] [House bills ×]": each chip is a link that drops it.
-export function FilterChips({ chips, aside }: { chips: { label: string; href: string }[]; aside?: ReactNode }) {
+// List pages put it on its own full-width row above the filter rail and the results, so
+// both columns start with a card and share a top edge.
+export function FilterChips({ chips, aside, className }: { chips: { label: string; href: string }[]; aside?: ReactNode; className?: string }) {
   if (!chips.length && !aside) return null;
   return (
-    <div className="flex flex-wrap items-center gap-2 text-control">
+    <div className={cx('flex flex-wrap items-center gap-2 text-control', className)}>
       {chips.length > 0 && <span className="text-muted">Filtered by</span>}
       {chips.map((c) => (
         <Link

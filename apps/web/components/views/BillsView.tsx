@@ -198,34 +198,37 @@ export function BillsView({ congress, chamber, type, sort: sortParam, offset, fr
         }
       />
 
-      <div className="flex flex-wrap items-start gap-6">
-        <div className="max-w-[280px] flex-[1_1_240px] max-md:hidden">{filters}</div>
+      {/* The chips sit above both columns so the filter card and the results card share a top edge. */}
+      <div className="flex flex-col gap-3.5">
+        <FilterChips
+          chips={chips}
+          aside={
+            <code className="rounded-control bg-surface-2 px-2 py-1 text-small break-all text-muted max-md:hidden" title="This list's URL">
+              {url}
+            </code>
+          }
+        />
+        <div className="flex flex-wrap items-start gap-6">
+          <div className="max-w-[280px] flex-[1_1_240px] max-md:hidden">{filters}</div>
 
-        <section aria-label="Results" className="flex min-w-0 flex-[999_1_560px] flex-col gap-3.5">
-          <FilterChips
-            chips={chips}
-            aside={
-              <code className="rounded-control bg-surface-2 px-2 py-1 text-small break-all text-muted max-md:hidden" title="This list's URL">
-                {url}
-              </code>
-            }
-          />
-          {/* While the next page or filter loads, the previous rows stay, dimmed. */}
-          <div aria-busy={stale || undefined} className={stale ? 'opacity-60' : undefined}>
-            {body}
-          </div>
-          {!query.error && bills.length > 0 && (
-            <Pagination
-              className="px-0"
-              offset={offset}
-              size={limit}
-              total={total}
-              hrefFor={(o) => withParams('/', { ...params, offset: o || '' })}
-              sizes={LIMITS}
-              onSizeChange={(n) => go({ limit: n === PAGE_SIZE ? '' : n })}
-            />
-          )}
-        </section>
+          <section aria-label="Results" className="flex min-w-0 flex-[999_1_560px] flex-col gap-3.5">
+            {/* While the next page or filter loads, the previous rows stay, dimmed. */}
+            <div aria-busy={stale || undefined} className={stale ? 'opacity-60' : undefined}>
+              {body}
+            </div>
+            {!query.error && bills.length > 0 && (
+              <Pagination
+                className="px-0"
+                offset={offset}
+                size={limit}
+                total={total}
+                hrefFor={(o) => withParams('/', { ...params, offset: o || '' })}
+                sizes={LIMITS}
+                onSizeChange={(n) => go({ limit: n === PAGE_SIZE ? '' : n })}
+              />
+            )}
+          </section>
+        </div>
       </div>
 
       <ModalOverlay isOpen={filtersOpen} onOpenChange={setFiltersOpen} isDismissable className="fixed inset-0 z-40 bg-navy/40 md:hidden">
