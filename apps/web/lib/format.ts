@@ -8,6 +8,20 @@ export const BILL_TYPES = ['hr', 's', 'hjres', 'sjres', 'hconres', 'sconres', 'h
 export type BillType = (typeof BILL_TYPES)[number];
 export const isBillType = (t: string): t is BillType => (BILL_TYPES as readonly string[]).includes(t);
 
+// The Bills list's Chamber filter narrows its Type list. A type of another chamber maps
+// to the same kind of measure (hconres → sconres, hr → s); All types and Became law
+// become the chamber's bills, since congress.gov can't list "every House type" as one
+// pageable list.
+export type BillChamber = 'house' | 'senate';
+export const isBillChamber = (c: string): c is BillChamber => c === 'house' || c === 'senate';
+export function typeInChamber(type: string, chamber: BillChamber): BillType {
+  const prefix = chamber === 'house' ? 'h' : 's';
+  if (!isBillType(type)) return chamber === 'house' ? 'hr' : 's';
+  if (type.startsWith(prefix)) return type;
+  const kind = type === 'hr' || type === 's' ? '' : type.slice(1);
+  return (kind ? prefix + kind : chamber === 'house' ? 'hr' : 's') as BillType;
+}
+
 export const TYPE_NAME: Record<string, string> = {
   hr: 'House bills', s: 'Senate bills', hjres: 'House joint resolutions', sjres: 'Senate joint resolutions',
   hconres: 'House concurrent resolutions', sconres: 'Senate concurrent resolutions',
