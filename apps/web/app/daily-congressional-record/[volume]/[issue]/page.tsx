@@ -1,8 +1,10 @@
 import { notFound } from 'next/navigation';
 import { RecordView } from '@/components/browse/details';
+import { parseDailyRecordRoute } from '@congress/core/routeParams';
 
 export default async function RecordPage({ params }: { params: Promise<{ volume: string; issue: string }> }) {
-  const p = await params;
-  if (!/^\d+$/.test(p.volume) || !/^\d+$/.test(p.issue)) notFound();
-  return <RecordView key={`${p.volume}-${p.issue}`} volume={Number(p.volume)} issue={Number(p.issue)} />;
+  const r = parseDailyRecordRoute(await params);
+  if (!r) notFound();
+  const { key, ...props } = r;
+  return <RecordView key={key} {...props} />;
 }

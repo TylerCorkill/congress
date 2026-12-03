@@ -1,0 +1,8 @@
+{
+  "extends": "@congress/tsconfig/react-library.json",
+  // base.json's "dom" lib stays: it types the WHATWG globals core uses and React Native
+  // also provides (fetch, Request/Response, AbortController, URL, URLSearchParams, timers),
+  // and @congress/api's RTK Query base needs it. DOM APIs proper (window, document,
+  // DOMParser, ...) are banned by core's lint config (@congress/eslint-config/core).
+  "include": ["src"]
+}

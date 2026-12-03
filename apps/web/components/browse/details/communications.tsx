@@ -1,8 +1,8 @@
 'use client';
 
 import * as G from '@congress/api/generated';
-import { clip, day, join } from '@/lib/format';
-import { apiHref } from '@/lib/routes';
+import { clip, day, join } from '@congress/core/format';
+import { apiHref } from '@congress/core/routes';
 import { Pill } from '../../ui';
 import { Breadcrumbs, CopyLink, DetailHeader, DetailLayout, FactList, LinkedRecords, Panel, PanelHead, SourceCard } from '../../page';
 import { collectionCrumbs, Main } from './shared';

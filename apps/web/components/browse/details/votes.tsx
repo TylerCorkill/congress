@@ -2,9 +2,9 @@
 
 import Link from 'next/link';
 import * as G from '@congress/api/generated';
-import { useDemoKey } from '@/store/hooks';
-import { dateTime, day, legLabel, ordinal, partyKey } from '@/lib/format';
-import { houseVoteHref, legHref, votesHref } from '@/lib/routes';
+import { useDemoKey } from '@congress/core/store';
+import { dateTime, day, legLabel, ordinal, partyKey } from '@congress/core/format';
+import { houseVoteHref, legHref, votesHref } from '@congress/core/routes';
 import { Breadcrumbs, DetailHeader, OpenOn, Panel, PanelHead, SourceCard, StatTiles } from '../../page';
 import { ErrorBox, Loading } from '../../ui';
 import { VoteBreakdown, useRollCall } from '../../votes';

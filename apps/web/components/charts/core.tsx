@@ -1,7 +1,7 @@
 'use client';
 
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
-import { DAY_MS } from '@/lib/format';
+import { DAY_MS } from '@congress/core/format';
 import { hideTip, showTip } from './tooltip';
 
 // Shared plumbing for the hand-written SVG charts (no chart library). Colors come

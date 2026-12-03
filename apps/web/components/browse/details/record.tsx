@@ -3,10 +3,10 @@
 import { useState } from 'react';
 import * as G from '@congress/api/generated';
 import { congressApi as api } from '@congress/api/generated';
-import { day, join, lc, legLabel, longDay, ordinal, safeUrl, uniqBy } from '@/lib/format';
-import { apiHref, legHref, withParams } from '@/lib/routes';
+import { day, join, lc, legLabel, longDay, ordinal, safeUrl, uniqBy } from '@congress/core/format';
+import { apiHref, legHref, withParams } from '@congress/core/routes';
 import { linkCitations } from '@/lib/citations';
-import { useDemoKey } from '@/store/hooks';
+import { useDemoKey } from '@congress/core/store';
 import { Empty, ErrorBox, ExtLinks, Loading, Pill, SafeHtml } from '../../ui';
 import { Breadcrumbs, CopyLink, DetailHeader, DetailLayout, FactList, LinkedRecords, OpenOn, Panel, PanelHead, SourceCard } from '../../page';
 import { RECORD_SECTIONS } from '../../charts/viz';

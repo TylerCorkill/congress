@@ -1,9 +1,10 @@
 import { notFound } from 'next/navigation';
 import { NominationView } from '@/components/browse/details';
-import { validId } from '@/lib/params';
+import { parseNominationRoute } from '@congress/core/routeParams';
 
 export default async function NominationPage({ params }: { params: Promise<{ congress: string; id: string }> }) {
-  const p = await params;
-  if (!validId(p.congress, p.id)) notFound();
-  return <NominationView key={`${p.congress}-${p.id}`} congress={Number(p.congress)} id={p.id} />;
+  const r = parseNominationRoute(await params);
+  if (!r) notFound();
+  const { key, ...props } = r;
+  return <NominationView key={key} {...props} />;
 }
