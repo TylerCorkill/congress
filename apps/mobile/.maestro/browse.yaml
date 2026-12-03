@@ -1,0 +1,32 @@
+# Browse hub → a collection (nominations) → its first record. Needs the browse screens
+# (#30): remove the "pending" tag when they land.
+appId: io.github.tylercorkill.congress
+name: Browse to a collection to a record
+tags: [smoke, pending]
+---
+- runFlow: subflows/launch.yaml
+- tapOn: Browse
+- scrollUntilVisible:
+    element:
+      id: collection-nominations
+    direction: DOWN
+    timeout: 30000
+- tapOn:
+    id: collection-nominations
+- extendedWaitUntil:
+    visible:
+      id: collection-row
+    timeout: 60000
+- tapOn:
+    id: collection-row
+    index: 0
+# The record's detail screen: a back button and no list rows.
+- extendedWaitUntil:
+    visible: Navigate up|Back
+    timeout: 30000
+- assertNotVisible:
+    id: collection-row
+- runFlow: subflows/back.yaml
+- assertVisible:
+    id: collection-row
+    index: 0

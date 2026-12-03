@@ -1,0 +1,6 @@
+# Maestro workspace: the top-level flows (subflows/ holds shared steps). Flows tagged
+# "pending" wait for screens still being built and are skipped (`npm run mobile:e2e`).
+flows:
+  - '*'
+excludeTags:
+  - pending

@@ -1,0 +1,9 @@
+# Starts the app fresh and waits for the tab bar (the splash stays up until the fonts
+# and /api/config are in).
+appId: io.github.tylercorkill.congress
+---
+- launchApp:
+    stopApp: true
+- extendedWaitUntil:
+    visible: Browse
+    timeout: 120000

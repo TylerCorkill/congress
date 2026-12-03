@@ -1,0 +1,13 @@
+# Opens ${LINK} as a deep link. iOS asks "Open in Congress?" for a custom scheme: accept it.
+appId: io.github.tylercorkill.congress
+---
+- openLink: ${LINK}
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          when:
+            visible: Open
+          commands:
+            - tapOn: Open

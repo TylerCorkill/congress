@@ -1,0 +1,4 @@
+# The header's back button: "Navigate up" on Android, "Back" on iOS.
+appId: io.github.tylercorkill.congress
+---
+- tapOn: Navigate up|Back
