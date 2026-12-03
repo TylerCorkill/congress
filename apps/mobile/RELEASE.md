@@ -99,6 +99,9 @@ npm run mobile:e2e                       # from the root: every flow not tagged 
 maestro --device emulator-5554 test apps/mobile/.maestro/deep-link.yaml
 ```
 
+If a run hangs before the first step (Maestro starting its driver on a slow emulator),
+stop it and run again with `--no-reinstall-driver`.
+
 - `bills.yaml`: Bills list → first bill → Back.
 - `deep-link.yaml`: `congress://member/...` from another tab opens in Members over the list;
   Back returns to the list. A legacy `congress:///#/bill/118/s/5` opens the bill in Bills.
