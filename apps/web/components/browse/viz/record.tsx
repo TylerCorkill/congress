@@ -5,7 +5,8 @@ import { useMemo } from 'react';
 import type * as G from '@congress/api/generated';
 import { useThrottled } from '@congress/core/fetching';
 import { longDay } from '@congress/core/format';
-import { RECORD_SECTIONS, RecordChart, type RecordPages } from '../../charts/viz';
+import { pageNum, recordPages } from '@congress/core/browse/record';
+import { RECORD_SECTIONS, RecordChart } from '../../charts/viz';
 import { TipTable } from '../../charts/core';
 import { Loading } from '../../ui';
 import { ChartCard, NeedsKey } from '../../page';
@@ -15,18 +16,8 @@ import { type VizProps } from './shared';
 
 type DailyItem = NonNullable<G.GetDailyCongressionalRecordsApiResponse['dailyCongressionalRecord']>[number];
 type IssueDetail = G.GetDailyCongressionalRecordIssueApiResponse;
-type Issue = NonNullable<IssueDetail['issue']>;
 
-export const pageNum = (p: unknown) => Number(String(p || '').replace(/^\D+/, '')) || 0;
-export function recordPages(issue: Issue): RecordPages {
-  const pages: RecordPages = { senate: 0, house: 0, ext: 0, digest: 0 };
-  for (const s of issue?.fullIssue?.sections || []) {
-    const name = String(s.name || '');
-    const k = /senate/i.test(name) ? 'senate' : /house/i.test(name) ? 'house' : /extension/i.test(name) ? 'ext' : /digest/i.test(name) ? 'digest' : null;
-    if (k && s.startPage && s.endPage) pages[k] += Math.max(1, pageNum(s.endPage) - pageNum(s.startPage) + 1);
-  }
-  return pages;
-}
+export { pageNum, recordPages };
 
 export function RecordViz({ details }: VizProps<DailyItem, IssueDetail>) {
   const router = useRouter();
