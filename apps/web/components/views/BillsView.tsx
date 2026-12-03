@@ -12,7 +12,7 @@ import {
 import type { BillDetail, BillListItem } from '@congress/api/types';
 import { Button, Empty, Pagination, SearchField, SegmentedControl, Select } from '@congress/ui';
 import { useAppDispatch, useDemoKey } from '@/store/hooks';
-import { CURRENT_CONGRESS, fmtDate, isBillType, label, ordinal, PAGE_SIZE, TYPE_LABEL, TYPE_NAME } from '@/lib/format';
+import { type BillChamber, CURRENT_CONGRESS, fmtDate, isBillChamber, isBillType, label, ordinal, PAGE_SIZE, TYPE_LABEL, TYPE_NAME, typeInChamber } from '@/lib/format';
 import { billHref, withParams } from '@/lib/routes';
 import { usePooledDetails } from '@/lib/fetching';
 import { BillStage, billStage, SponsorLine, SupportersChip, type SponsorLike } from '../bills';
@@ -43,12 +43,12 @@ const BILL_SORTS: Record<
   },
 };
 
-// Chamber narrows the Type list. congress.gov lists one bill type or all of them, so
-// "House" with every House type would take four merged lists that can't be paged;
-// instead the chamber is read from the type (hr… = House, s… = Senate) and picking a
-// chamber picks its bills.
-type Chamber = 'both' | 'house' | 'senate';
-const chamberOf = (type: string): Chamber => (isBillType(type) ? (type.startsWith('h') ? 'house' : 'senate') : 'both');
+// Chamber (?chamber=house|senate, absent = Both) only narrows the Type list; the type
+// drives the query. Picking a type never changes the chamber. Picking a chamber keeps
+// the kind of measure (typeInChamber): congress.gov lists one bill type or all of them,
+// so "House, all types" would take four merged lists that can't be paged, and All types
+// or Became law become that chamber's bills. Both keeps the type.
+type Chamber = 'both' | BillChamber;
 const TYPE_SHORT: Record<string, string> = {
   hr: 'Bills', s: 'Bills', hjres: 'Joint resolutions', sjres: 'Joint resolutions',
   hconres: 'Concurrent resolutions', sconres: 'Concurrent resolutions', hres: 'Simple resolutions', sres: 'Simple resolutions',
@@ -76,9 +76,9 @@ function congressGovList(congress: number, type: string) {
   return `https://www.congress.gov/search?q=${encodeURIComponent(JSON.stringify({ congress: [String(congress)], source: 'legislation' }))}`;
 }
 
-type Props = { congress: number; type: string; sort: string; offset: number; from: string; to: string; limit: number };
+type Props = { congress: number; chamber: '' | BillChamber; type: string; sort: string; offset: number; from: string; to: string; limit: number };
 
-export function BillsView({ congress, type, sort: sortParam, offset, from, to, limit }: Props) {
+export function BillsView({ congress, chamber, type, sort: sortParam, offset, from, to, limit }: Props) {
   const router = useRouter();
   const dispatch = useAppDispatch();
   const demoKey = useDemoKey();
@@ -88,7 +88,7 @@ export function BillsView({ congress, type, sort: sortParam, offset, from, to, l
   const [filtersOpen, setFiltersOpen] = useState(false);
 
   // The current filters as URL params (defaults left out).
-  const params = { congress: congress === CURRENT_CONGRESS ? '' : congress, type, sort: sort === 'updated' ? '' : sort, from, to, limit: limit === PAGE_SIZE ? '' : limit };
+  const params = { congress: congress === CURRENT_CONGRESS ? '' : congress, chamber, type, sort: sort === 'updated' ? '' : sort, from, to, limit: limit === PAGE_SIZE ? '' : limit };
   const hrefWith = (o: Record<string, unknown>) => withParams('/', { ...params, offset: '', ...o });
   const go = (o: Record<string, unknown>) => router.push(hrefWith(o), { scroll: false });
 
@@ -130,7 +130,10 @@ export function BillsView({ congress, type, sort: sortParam, offset, from, to, l
   // Active filters, each a chip that drops it.
   const chips: { label: string; href: string }[] = [];
   if (congress !== CURRENT_CONGRESS) chips.push({ label: `${ordinal(congress)} Congress`, href: hrefWith({ congress: '' }) });
-  if (type) chips.push({ label: type === 'law' ? 'Became law' : `${TYPE_NAME[type] ?? type} (${TYPE_LABEL[type] ?? type})`, href: hrefWith({ type: '' }) });
+  // A chamber always comes with one of its own types, whose chip names the chamber too
+  // ("House joint resolutions"), so it gets no chip of its own; removing the type chip
+  // clears both (House + Bills would just be the House default again).
+  if (type) chips.push({ label: type === 'law' ? 'Became law' : `${TYPE_NAME[type] ?? type} (${TYPE_LABEL[type] ?? type})`, href: hrefWith({ type: '', chamber: '' }) });
   if (from && type !== 'law') chips.push({ label: `Updated since ${fmtDate(from)}`, href: hrefWith({ from: '' }) });
   if (to && type !== 'law') chips.push({ label: `Updated until ${fmtDate(to)}`, href: hrefWith({ to: '' }) });
   const url = withParams('/', { ...params, offset: offset || '' });
@@ -138,6 +141,7 @@ export function BillsView({ congress, type, sort: sortParam, offset, from, to, l
   const filters = (
     <BillFilters
       key={`${from}|${to}`}
+      chamber={chamber || 'both'}
       type={type}
       from={from}
       to={to}
@@ -251,6 +255,7 @@ const dateBox =
   'min-h-10 rounded-control border border-line-strong bg-surface px-2.5 py-1.5 font-sans text-control text-ink outline-hidden focus:outline-2 focus:outline-offset-1 focus:outline-solid focus:outline-accent disabled:opacity-50';
 
 function BillFilters({
+  chamber,
   type,
   from,
   to,
@@ -261,6 +266,7 @@ function BillFilters({
   go,
   clearHref,
 }: {
+  chamber: Chamber;
   type: string;
   from: string;
   to: string;
@@ -271,7 +277,6 @@ function BillFilters({
   go: (o: Record<string, unknown>) => void;
   clearHref?: string;
 }) {
-  const chamber = chamberOf(type);
   // The panel renders twice (aside and phone dialog), so each radio group needs its own name.
   const radioName = useId();
   // Dates apply on blur or Enter: a date input reports every keystroke of the year as a date.
@@ -292,7 +297,7 @@ function BillFilters({
             ['senate', 'Senate'],
           ]}
           value={chamber}
-          onChange={(c) => c !== chamber && go({ type: c === 'house' ? 'hr' : c === 'senate' ? 's' : '' })}
+          onChange={(c) => c !== chamber && go(isBillChamber(c) ? { chamber: c, type: typeInChamber(type, c) } : { chamber: '' })}
         />
       </FilterGroup>
       <FilterGroup legend="Type">
