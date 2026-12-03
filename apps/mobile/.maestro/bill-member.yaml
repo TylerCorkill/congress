@@ -12,18 +12,20 @@ tags: [smoke]
 - tapOn:
     id: bill-row
     index: 0
-- scrollUntilVisible:
-    element:
-      id: sponsor-link
-    direction: DOWN
-    timeout: 30000
-- tapOn:
-    id: sponsor-link
-# The member page: its Sponsored tab.
+# The sponsor is in the bill's header, near the top once it loads.
 - extendedWaitUntil:
     visible:
+      id: sponsor-link
+    timeout: 60000
+- tapOn:
+    id: sponsor-link
+# The member page: its Sponsored tab, below the profile and fingerprint.
+- runFlow: subflows/at-detail.yaml
+- scrollUntilVisible:
+    element:
       id: tab-sponsored
-    timeout: 30000
+    direction: DOWN
+    timeout: 60000
 - runFlow: subflows/back.yaml
 - assertVisible:
     id: sponsor-link

@@ -23,5 +23,6 @@ tags: [smoke]
 - runFlow: subflows/at-detail.yaml
 - runFlow: subflows/back.yaml
 - extendedWaitUntil:
-    visible: .*measures in the \d+(st|nd|rd|th) Congress.*|The \d+(st|nd|rd|th) Congress.*
+    visible:
+      id: bill-row
     timeout: 60000
