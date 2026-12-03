@@ -52,7 +52,7 @@ export function SearchView({ q }: { q: string }) {
         <h1 className="sr-only">Search</h1>
         <form
           role="search"
-          className="flex flex-col gap-2"
+          className="flex flex-col gap-2 rounded-card border border-line bg-surface px-5 py-5 md:px-6"
           onSubmit={(e) => {
             e.preventDefault();
             if (value.trim()) router.push(searchHref(value.trim(), congress));
