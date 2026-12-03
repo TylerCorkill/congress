@@ -2,41 +2,22 @@
 
 import Link from 'next/link';
 import { useMemo, useState, type ReactNode } from 'react';
-import { useAppDispatch, useDemoKey } from '@congress/core/store';
 import type { AppDispatch } from '@congress/core/store';
-import { allPages, useAsync } from '@congress/core/fetching';
-import { day, join, ordinal, PAGE_SIZE, safeUrl, uniqBy } from '@congress/core/format';
+import { day, join, safeUrl, uniqBy } from '@congress/core/format';
+import { useCitedRollCall, useSubList } from '@congress/core/browse/details';
+import type { RowConfig } from '@congress/core/browse/rows';
+import type { VoteRef } from '@congress/core/votes';
 import { linkCitations } from '@/lib/citations';
-import { collectionHref, voteHref } from '@congress/core/routes';
-import { sectionOfCollection } from '@congress/core/sections';
 import { Button } from '@congress/ui';
 import { Empty, ErrorBox, Loading, Pagination } from '../../ui';
-import { Panel, PanelHead, type Crumb } from '../../page';
-import { tallyByParty, useRollCall, VoteBreakdown, type VoteRef } from '../../votes';
-import { COLLECTIONS } from '../collections';
-import { ItemList, useRowDetails, type RowConfig } from '../common';
+import { Panel, PanelHead } from '../../page';
+import { VoteBreakdown } from '../../votes';
+import { ItemList } from '../common';
 
 // Helpers shared by the Browse detail pages: breadcrumbs, load states, panels, paged sub-lists.
 // Routes mirror the congress.gov API path (app/nomination/[congress]/[id], ...), so apiHref() links straight here.
 
-export const sub0 = { subscribe: false } as const;
-export type Unwrappable<R> = { unwrap: () => Promise<R> };
-export const run = <R,>(dispatch: AppDispatch, action: unknown) => (dispatch(action as never) as unknown as Unwrappable<R>).unwrap();
-export type Chamber = 'house' | 'senate' | 'joint';
-
-// The crumbs of a record in a collection: "Senate / Nominations / 119th Congress / PN12".
-// The Congress crumb shows for by-Congress collections when a congress is given.
-export function collectionCrumbs(col: keyof typeof COLLECTIONS, congress?: number | null, tail?: ReactNode): Crumb[] {
-  const section = sectionOfCollection(col);
-  const c = COLLECTIONS[col];
-  const tab = section?.tabs.find((t) => t.collection === col);
-  return [
-    ...(section ? ([[section.name, section.tabs[0].href]] as Crumb[]) : []),
-    [tab?.label || c.title, collectionHref(col)],
-    ...(congress && c.minCongress ? ([[`${ordinal(congress)} Congress`, collectionHref(col, { congress })]] as Crumb[]) : []),
-    ...(tail ? ([[tail, null]] as Crumb[]) : []),
-  ];
-}
+export { collectionCrumbs, run, sub0, useAll, voteItems, type Chamber, type Unwrappable } from '@congress/core/browse/details';
 
 // Loading / error wrapper for the main record of a detail page.
 export function Main<T>({ q, msg, notFound, children }: { q: { data?: T; error?: unknown; isLoading: boolean }; msg: string; notFound: string; children: (d: T) => ReactNode }) {
@@ -53,18 +34,6 @@ export function Main<T>({ q, msg, notFound, children }: { q: { data?: T; error?:
       </Panel>
     );
   return <>{children(q.data)}</>;
-}
-
-// Fetch every page of a sub-list through a generated endpoint.
-export function useAll<R extends { pagination?: { count?: number; next?: string } }, T>(
-  fetchPage: (dispatch: AppDispatch, offset: number, limit: number) => Promise<R>,
-  pick: (r: R) => T[] | undefined,
-  deps: unknown[],
-  enabled = true,
-  maxPages = 8,
-) {
-  const dispatch = useAppDispatch();
-  return useAsync((signal) => allPages((o, l) => fetchPage(dispatch, o, l), pick, { maxPages, signal }), deps, enabled);
 }
 
 // A panel with the title row on a rule, for lists that run edge to edge (Actions, Nominees).
@@ -129,31 +98,18 @@ export function ActionsPanel({ state, congress, title = 'Actions' }: { state: { 
 
 // ---------- roll calls cited by a record ----------
 
-const PARTY_ORDER = ['R', 'D', 'I'] as const;
 const PARTY_VAR = { D: 'var(--c-D)', R: 'var(--c-R)', I: 'var(--c-I)' };
-const PARTY_NAME = { D: 'Democrats', R: 'Republicans', I: 'Independents' };
 
 // One cited roll call (#4 NominationDetail "Confirmation vote"): a link to its page, the
 // Yea/Nay totals, a bar of the votes by party, and on demand how each member voted.
 function RollCallSummary({ vref }: { vref: VoteRef }) {
-  // House roll calls cost a congress.gov request; the DEMO_KEY gets just the link.
-  const skip = useDemoKey() && vref.chamber === 'House';
-  const { data, error, isLoading } = useRollCall(vref, skip);
+  const { skip, data, error, isLoading, tally: t, bar, total, href, title, failure } = useCitedRollCall(vref);
   const [open, setOpen] = useState(false);
-  const t = useMemo(() => (data ? tallyByParty(data) : null), [data]);
-  const href = voteHref(vref.chamber, vref.congress, vref.session, vref.roll);
-  const total = data?.members.length || 1;
-  const bar = t && [
-    ...PARTY_ORDER.map((p) => ({ k: `y${p}`, n: t[p].Yes, color: PARTY_VAR[p], faint: false, label: `${t[p].Yes} ${PARTY_NAME[p]} Yea` })),
-    { k: 'other', n: t.all.Present + t.all['Not Voting'], color: 'transparent', faint: false, label: `${t.all.Present + t.all['Not Voting']} present or not voting` },
-    ...PARTY_ORDER.map((p) => ({ k: `n${p}`, n: t[p].No, color: PARTY_VAR[p], faint: true, label: `${t[p].No} ${PARTY_NAME[p]} Nay` })),
-  ];
   return (
     <div className="flex flex-col gap-2.5 border-t border-line pt-3.5 first:border-t-0 first:pt-0">
       <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
         <Link href={href} className="text-control font-medium">
-          {vref.chamber === 'Senate' ? 'Senate record vote' : 'House roll call'} {vref.roll}
-          {vref.date ? ` · ${day(vref.date)}` : ''}
+          {title}
         </Link>
         {t && (
           <span className="num ml-auto text-control">
@@ -168,7 +124,7 @@ function RollCallSummary({ vref }: { vref: VoteRef }) {
         <Loading msg="Loading the roll call…" />
       ) : error || !data ? (
         <span className="text-small text-muted">
-          {vref.chamber === 'House' && vref.congress < 115 ? 'The congress.gov API has House roll calls from the 115th Congress (2017) on.' : 'The roll call could not be loaded.'}
+          {failure}
           {safeUrl(vref.url) && (
             <>
               {' '}
@@ -180,12 +136,10 @@ function RollCallSummary({ vref }: { vref: VoteRef }) {
         </span>
       ) : (
         <>
-          <span role="img" aria-label={bar!.filter((s) => s.n).map((s) => s.label).join(', ')} className="flex h-3.5 overflow-hidden rounded-tag bg-surface-2">
-            {bar!
-              .filter((s) => s.n)
-              .map((s) => (
-                <span key={s.k} style={{ width: `${(s.n / total) * 100}%`, background: s.color, opacity: s.faint ? 0.35 : 1 }} />
-              ))}
+          <span role="img" aria-label={bar!.map((s) => s.label).join(', ')} className="flex h-3.5 overflow-hidden rounded-tag bg-surface-2">
+            {bar!.map((s) => (
+              <span key={s.k} style={{ width: `${(s.n / total) * 100}%`, background: s.party ? PARTY_VAR[s.party] : 'transparent', opacity: s.faint ? 0.35 : 1 }} />
+            ))}
           </span>
           <span className="text-small text-muted">Yea by party, then present or not voting, then Nay (lighter). {data.result}.</span>
           <Button variant="quiet" className="self-start" onPress={() => setOpen((o) => !o)} aria-expanded={open}>
@@ -213,13 +167,6 @@ export function RollCallsPanel({ title, refs, loading, note }: { title: string; 
   );
 }
 
-// Linked-records items for cited roll calls.
-export const voteItems = (refs: VoteRef[], what?: (v: VoteRef) => string) =>
-  refs.map((v) => ({
-    label: join(`${v.chamber === 'Senate' ? 'Record vote' : 'Roll call'} ${v.roll}`, day(v.date), what?.(v)),
-    href: voteHref(v.chamber, v.congress, v.session, v.roll),
-  }));
-
 // One page of a congress.gov sub-list with a pager. Some of these come oldest
 // first with no sort option, so for those ask for the size, then page back from
 // the end: newest first.
@@ -240,22 +187,13 @@ export function SubList<T, D>({
   deps: unknown[];
   empty: string;
 }) {
-  const dispatch = useAppDispatch();
-  const q = useAsync(async () => {
-    if (!oldestFirst) return fetchPage(dispatch, offset, PAGE_SIZE);
-    const { total } = await fetchPage(dispatch, 0, 1);
-    const limit = Math.max(0, Math.min(PAGE_SIZE, total - offset));
-    const items = limit ? [...(await fetchPage(dispatch, Math.max(0, total - offset - limit), limit)).items].reverse() : [];
-    return { items, total };
-  }, [...deps, offset]);
-  const items = useMemo(() => q.data?.items || [], [q.data]);
-  const details = useRowDetails(items, cfg);
+  const { q, items, details, total, pageSize, paged, pagerLabels } = useSubList({ fetchPage, cfg, oldestFirst, offset, deps });
   if (q.loading) return <Loading />;
   if (q.error) return <ErrorBox error={q.error} />;
   return (
     <>
       <ItemList items={items} cfg={cfg} details={details} empty={empty} />
-      {(q.data?.total ?? 0) > PAGE_SIZE && <Pagination offset={offset} size={PAGE_SIZE} total={q.data!.total} hrefFor={hrefFor} numbered={!oldestFirst} labels={oldestFirst ? ['Newer', 'Older'] : undefined} />}
+      {paged && <Pagination offset={offset} size={pageSize} total={total} hrefFor={hrefFor} numbered={!oldestFirst} labels={pagerLabels} />}
     </>
   );
 }
