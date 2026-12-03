@@ -1,7 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { DAY_MS, fmtDay } from '@/lib/format';
+import { DAY_MS, fmtDay, ordinal } from '@/lib/format';
 import { ChartFrame, countTicks, Legend, r1, Svg, timeTicks, tipProps } from './core';
 
 // Charts for the Browse pages and member pages:
@@ -614,6 +614,65 @@ export function MonthBars({ months }: { months: { t: number; n: number }[] }) {
                 <text className="tick" x={w} y={H - 3} textAnchor="end">
                   {f(months[months.length - 1].t)}
                 </text>
+              </>
+            )}
+          </Svg>
+        );
+      }}
+    />
+  );
+}
+
+// ---------- counts per Congress ----------
+
+// One bar per Congress, oldest to newest (MonthBars' sibling for a whole career). Every
+// Congress gets its label when the bars are wide enough, otherwise only the first and last.
+export function CongressBars({ rows, onPick }: { rows: { congress: number; n: number }[]; onPick?: (congress: number) => void }) {
+  return (
+    <ChartFrame
+      draw={(w) => {
+        const T = 4;
+        const PH = 52;
+        const B = 16;
+        const H = T + PH + B;
+        const max = Math.max(1, ...rows.map((r) => r.n));
+        const band = w / Math.max(1, rows.length);
+        const every = band >= 34;
+        return (
+          <Svg w={w} h={H} label="Bills introduced per Congress">
+            {rows.map((r, i) => {
+              const h = (r.n / max) * PH;
+              const tip = (
+                <>
+                  <b>{ordinal(r.congress)} Congress</b>
+                  <div>
+                    {r.n} bill{r.n === 1 ? '' : 's'} introduced
+                  </div>
+                  {onPick && r.n > 0 && <div className="muted">Click to show this Congress</div>}
+                </>
+              );
+              return (
+                <g key={r.congress}>
+                  <rect x={r1(band * i + 1)} y={r1(T + PH - h)} width={r1(Math.max(1, band - 2))} height={r1(h)} rx={1.5} style={{ fill: 'var(--accent)' }} />
+                  <rect className="hit" x={r1(band * i)} y={T} width={r1(band)} height={PH} {...tipProps(tip, onPick && r.n > 0 ? () => onPick(r.congress) : undefined)} />
+                  {every && (
+                    <text className="tick" x={r1(band * i + band / 2)} y={H - 3} textAnchor="middle">
+                      {ordinal(r.congress)}
+                    </text>
+                  )}
+                </g>
+              );
+            })}
+            {!every && rows.length > 0 && (
+              <>
+                <text className="tick" x={0} y={H - 3}>
+                  {ordinal(rows[0].congress)}
+                </text>
+                {rows.length > 1 && (
+                  <text className="tick" x={w} y={H - 3} textAnchor="end">
+                    {ordinal(rows[rows.length - 1].congress)}
+                  </text>
+                )}
               </>
             )}
           </Svg>

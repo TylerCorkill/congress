@@ -6,5 +6,5 @@ export default async function MemberPage({ params, searchParams }: { params: Pro
   const { id } = await params;
   const sp = await searchParams;
   if (!validId(id)) notFound();
-  return <MemberView key={id} id={id.toUpperCase()} tab={str(sp, 'tab') === 'cosponsored' ? 'cosponsored' : 'sponsored'} offset={num(sp, 'offset')} />;
+  return <MemberView key={id} id={id.toUpperCase()} tab={str(sp, 'tab') === 'cosponsored' ? 'cosponsored' : 'sponsored'} offset={num(sp, 'offset')} fp={num(sp, 'fp')} />;
 }
