@@ -1,0 +1,27 @@
+# Deep links (warm: the app is running) open in the tab of their section with the tab's
+# list beneath them, so Back returns to the list. An old #/... link maps like the web's.
+appId: io.github.tylercorkill.congress
+name: Deep links open over their tab's list
+tags: [smoke]
+---
+- runFlow: subflows/launch.yaml
+# A member opens in the Members tab, from any tab.
+- tapOn: Votes
+- runFlow:
+    file: subflows/open-link.yaml
+    env:
+      LINK: congress://member/P000197
+- runFlow: subflows/at-detail.yaml
+- runFlow: subflows/back.yaml
+# Back at the root of a tab (the Members list).
+- runFlow: subflows/at-root.yaml
+# A legacy hash link to a bill opens in the Bills tab over the list.
+- runFlow:
+    file: subflows/open-link.yaml
+    env:
+      LINK: congress:///#/bill/118/s/5
+- runFlow: subflows/at-detail.yaml
+- runFlow: subflows/back.yaml
+- extendedWaitUntil:
+    visible: .*measures in the \d+(st|nd|rd|th) Congress.*|The \d+(st|nd|rd|th) Congress.*
+    timeout: 60000

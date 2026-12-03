@@ -1,0 +1,66 @@
+{
+  "$schema": "https://raw.githubusercontent.com/expo/eas-cli/main/packages/eas-json/schema/eas.schema.json",
+  "cli": {
+    "version": ">= 16.0.0",
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "base": {
+      "node": "26.14.0"
+    },
+    "development": {
+      "extends": "base",
+      "distribution": "internal",
+      "channel": "development",
+      "env": {
+        "EAS_PROJECT_ID": "REPLACE_WITH_EAS_PROJECT_ID"
+      },
+      "android": {
+        "buildType": "apk",
+        "gradleCommand": ":app:assembleDebug"
+      },
+      "ios": {
+        "simulator": true,
+        "buildConfiguration": "Debug"
+      }
+    },
+    "preview": {
+      "extends": "base",
+      "distribution": "internal",
+      "channel": "preview",
+      "env": {
+        "EAS_PROJECT_ID": "REPLACE_WITH_EAS_PROJECT_ID",
+        "EXPO_PUBLIC_API_ORIGIN": "https://staging.congress.example.org"
+      },
+      "android": {
+        "buildType": "apk"
+      }
+    },
+    "production": {
+      "extends": "base",
+      "distribution": "store",
+      "channel": "production",
+      "autoIncrement": true,
+      "env": {
+        "EAS_PROJECT_ID": "REPLACE_WITH_EAS_PROJECT_ID",
+        "EXPO_PUBLIC_API_ORIGIN": "https://congress.example.org"
+      },
+      "android": {
+        "buildType": "app-bundle"
+      }
+    }
+  },
+  "submit": {
+    "production": {
+      "ios": {
+        "ascAppId": "REPLACE_WITH_APP_STORE_CONNECT_APP_ID",
+        "appleTeamId": "REPLACE_WITH_APPLE_TEAM_ID"
+      },
+      "android": {
+        "serviceAccountKeyPath": "./google-play-service-account.json",
+        "track": "internal",
+        "releaseStatus": "draft"
+      }
+    }
+  }
+}

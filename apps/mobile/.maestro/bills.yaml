@@ -1,0 +1,32 @@
+# Bills list → a bill → Back to the list.
+appId: io.github.tylercorkill.congress
+name: Bills list to a bill and back
+tags: [smoke]
+---
+- runFlow: subflows/launch.yaml
+- tapOn: Bills
+- extendedWaitUntil:
+    visible: .*measures in the \d+(st|nd|rd|th) Congress.*
+    timeout: 60000
+# Contract: each row of the Bills list has testID "bill-row" (#29). Until the rebuilt
+# screen lands, fall back to today's row label ("H.R. 1669: To amend ...").
+- runFlow:
+    when:
+      visible:
+        id: bill-row
+    commands:
+      - tapOn:
+          id: bill-row
+          index: 0
+- runFlow:
+    when:
+      notVisible:
+        id: bill-row
+    commands:
+      - tapOn:
+          text: '[A-Z][A-Za-z.]*( ?[A-Za-z.]+)* \d+: .+'
+          index: 0
+- runFlow: subflows/at-detail.yaml
+- runFlow: subflows/back.yaml
+- assertVisible: .*measures in the \d+(st|nd|rd|th) Congress.*
+- runFlow: subflows/at-root.yaml

@@ -1,0 +1,82 @@
+# Checks on every pull request (and on main): lint and typecheck for every workspace
+# (web, mobile, packages), the Go route handlers, the web build, and the mobile JS bundle.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  lint-typecheck:
+    name: Lint and typecheck (all workspaces)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      # turbo runs codegen first (offline: the spec and samples are committed).
+      - run: npm run lint
+      - run: npm run typecheck
+
+  go:
+    name: Go route handlers
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: apps/web/go.mod
+          cache: false # no module dependencies (no go.sum)
+      - name: gofmt
+        run: |
+          unformatted="$(gofmt -l app internal)"
+          if [ -n "$unformatted" ]; then echo "Not gofmt'd:"; echo "$unformatted"; exit 1; fi
+      - run: go vet ./internal/...
+
+  web-build:
+    name: Web build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      # next build compiles the Go route handlers.
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: apps/web/go.mod
+          cache: false # no module dependencies (no go.sum)
+      - run: npm ci
+      - run: npm run build
+
+  mobile-bundle:
+    name: Mobile JS bundle (iOS and Android)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx turbo run codegen --filter=@congress/mobile^...
+      - name: expo export
+        working-directory: apps/mobile
+        env:
+          EXPO_PUBLIC_API_ORIGIN: https://ci.invalid
+        run: npx expo export --platform ios --platform android --output-dir dist

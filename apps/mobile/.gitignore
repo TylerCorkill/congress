@@ -20,3 +20,5 @@ web-build/
 *.mobileprovision
 *.keystore
 !debug.keystore
+# EAS Submit's Google Play key (eas.json submit.production.android)
+google-play-service-account.json

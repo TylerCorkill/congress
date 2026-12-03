@@ -1,0 +1,30 @@
+# Bills list → a bill → its sponsor's member page. Needs the bill and member screens (#29):
+# remove the "pending" tag when they land.
+appId: io.github.tylercorkill.congress
+name: Bills list to a bill to its sponsor
+tags: [smoke, pending]
+---
+- runFlow: subflows/launch.yaml
+- tapOn: Bills
+- extendedWaitUntil:
+    visible:
+      id: bill-row
+    timeout: 60000
+- tapOn:
+    id: bill-row
+    index: 0
+- scrollUntilVisible:
+    element:
+      id: sponsor-link
+    direction: DOWN
+    timeout: 30000
+- tapOn:
+    id: sponsor-link
+# The member page: its Sponsored tab.
+- extendedWaitUntil:
+    visible:
+      id: tab-sponsored
+    timeout: 30000
+- runFlow: subflows/back.yaml
+- assertVisible:
+    id: sponsor-link
