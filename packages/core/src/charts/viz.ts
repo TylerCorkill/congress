@@ -1,0 +1,502 @@
+import { DAY_MS, fmtDay, ordinal } from '../format';
+import { countTicks, fmtUTC, g, line, pct, r1, rect, text, timeTicks, type Color, type DataTable, type LegendItem, type Mark, type Scene, type Target, type Tip } from './scene';
+
+// The Browse, Votes and member/fingerprint charts as scenes (see ./scene.ts):
+//   partyMapScene:    roll calls by share of each party voting Yea
+//   marginBarsScene:  roll calls in date order, bar height = Yes minus No
+//   barRows:          labelled horizontal bars (nomination pipeline, bill stages): plain layout data
+//   marginsScene:     Senate nomination votes by date and margin
+//   calendarScene:    committee meetings per day, one strip per chamber
+//   recordScene:      Congressional Record pages per issue, stacked by section
+//   treemapScene:     sponsored bills by policy area (optional party strip per tile)
+//   monthBarsScene:   a small count-per-month bar strip
+//   congressBarsScene: the same per Congress
+// Each has a *Table for the data-table fallback.
+
+// ---------- party-line map ----------
+
+// color: a CSS color for this dot (e.g. by chamber); default is by passed/failed.
+export type PartyPoint = { d: number; r: number; passed: boolean; tip: Tip; color?: Color };
+export const QUADRANTS: [string, string, (p: { d: number; r: number }) => boolean][] = [
+  ['consensus', 'Consensus', (p) => p.d >= 0.5 && p.r >= 0.5],
+  ['rep', 'Republican party line', (p) => p.d < 0.5 && p.r >= 0.5],
+  ['dem', 'Democratic party line', (p) => p.d >= 0.5 && p.r < 0.5],
+  ['against', 'Both against', (p) => p.d < 0.5 && p.r < 0.5],
+];
+export const PARTY_MAP_LABEL = 'Each roll call by the share of Democrats and Republicans voting Yea';
+export const PARTY_MAP_LEGEND: LegendItem[] = [
+  { color: 'var(--c-pass)', text: 'Passed or agreed to' },
+  { color: 'var(--c-fail)', text: 'Failed' },
+];
+
+export function partyMapScene({ points, label = PARTY_MAP_LABEL }: { points: PartyPoint[]; label?: string }, w: number): Scene {
+  // Failed votes last so the rarer color stays visible.
+  const order = points.map((_, i) => i).sort((a, b) => Number(points[a].passed === false) - Number(points[b].passed === false));
+  const L = 46;
+  const T = 10;
+  const B = 42;
+  const size = Math.max(200, Math.min(w - L - 12, 440));
+  const H = T + size + B;
+  const x = (f: number) => r1(L + f * size);
+  const y = (f: number) => r1(T + (1 - f) * size);
+  const count = (pred: (p: PartyPoint) => boolean) => points.filter(pred).length;
+  // Label each quadrant at its middle: the dots pile up in the corners.
+  const middle: [number, number, (typeof QUADRANTS)[number]][] = [
+    [0.75, 0.75, QUADRANTS[0]],
+    [0.25, 0.75, QUADRANTS[1]],
+    [0.75, 0.25, QUADRANTS[2]],
+    [0.25, 0.25, QUADRANTS[3]],
+  ];
+  const marks: Mark[] = [
+    ...[0, 0.5, 1].map((f) => {
+      const cls = f === 0.5 ? 'grid mid' : f ? 'grid' : 'grid base';
+      return g([line(x(0), x(1), y(f), y(f), cls), line(x(f), x(f), y(0), y(1), cls), text(L - 8, y(f) + 4, pct(f), 'tick', 'end'), text(x(f), y(0) + 16, pct(f), 'tick', 'middle')]);
+    }),
+    text(x(0.5), H - 6, 'Democrats voting Yea →', 'tick', 'middle'),
+    { kind: 'text', text: 'Republicans voting Yea →', cls: 'tick', transform: `translate(12 ${y(0.5)}) rotate(-90)`, anchor: 'middle' },
+    ...middle.map(([fx, fy, [, name, pred]]) => {
+      const n = count(pred);
+      return g([text(x(fx), y(fy) - 2, name, 'lbl off', 'middle'), text(x(fx), y(fy) + 14, `${n.toLocaleString()} vote${n === 1 ? '' : 's'}`, 'tick', 'middle')]);
+    }),
+  ];
+  const targets: Target[] = [];
+  for (const i of order) {
+    const p = points[i];
+    const t = targets.push({ tip: p.tip, pick: i }) - 1;
+    marks.push({ kind: 'circle', cls: 'dot', r: 5, cx: x(p.d), cy: y(p.r), target: t, style: { fill: p.color || `var(${p.passed === false ? '--c-fail' : '--c-pass'})`, fillOpacity: 0.7 } });
+  }
+  return { w, h: H, label, marks, targets };
+}
+
+export function partyMapTable({ points }: { points: PartyPoint[] }): DataTable {
+  return {
+    caption: 'Roll calls by the share of each party voting Yea, by quadrant',
+    columns: ['Quadrant', 'Votes'],
+    rows: QUADRANTS.map(([, name, pred]) => [name, points.filter(pred).length]),
+    numeric: [false, true],
+  };
+}
+
+// ---------- roll-call margins ----------
+
+// One bar per roll call in date order; height is Yes minus No (failed votes can dip below
+// zero). Bars sit side by side by index, so same-day votes don't overlap; month names
+// mark where each month starts.
+export type MarginBar = { t: number; margin: number; color: Color; tip: Tip };
+export const MARGIN_BARS_LABEL = 'Each roll call by date; bar height is Yes minus No';
+
+export function marginBarsScene({ bars, label = MARGIN_BARS_LABEL }: { bars: MarginBar[]; label?: string }, w: number): Scene {
+  const L = 40;
+  const R = 8;
+  const T = 8;
+  const PH = 200;
+  const B = 22;
+  const H = T + PH + B;
+  const hi = Math.max(10, ...bars.map((b) => b.margin));
+  const lo = Math.min(0, ...bars.map((b) => b.margin));
+  const ticks = countTicks(hi);
+  const max = ticks[ticks.length - 1];
+  const bottom = lo < 0 ? -countTicks(-lo, 2).slice(-1)[0] : 0;
+  const y = (m: number) => r1(T + ((max - m) / (max - bottom)) * PH);
+  const band = (w - L - R) / Math.max(1, bars.length);
+  const bw = Math.max(1, Math.min(10, band * 0.75));
+  const grid = [...(bottom < 0 ? [bottom] : []), ...ticks];
+  // Month labels where the month changes, thinned to fit.
+  const months: { i: number; t: number }[] = [];
+  bars.forEach((b, i) => {
+    const prev = bars[i - 1];
+    if (!prev || new Date(b.t).getUTCMonth() !== new Date(prev.t).getUTCMonth()) months.push({ i, t: b.t });
+  });
+  const minGap = 56 / band;
+  const shown = months.filter((m, k) => k === 0 || m.i - months[k - 1].i >= minGap);
+  const targets: Target[] = [];
+  const marks: Mark[] = [
+    ...grid.map((m) => g([line(L, w - R, y(m), y(m), `grid ${m === 0 ? 'base' : ''}`), text(L - 8, y(m) + 4, `${m > 0 ? '+' : ''}${m}`, 'tick', 'end')])),
+    ...shown.map((m) => text(r1(L + band * m.i), T + PH + 16, fmtUTC(m.t, { month: 'short' }), 'tick')),
+    ...bars.map((b, i) => {
+      const cx = L + band * (i + 0.5);
+      // A tie still gets a 1px sliver above the baseline.
+      const h = Math.max(1, Math.abs(y(b.margin) - y(0)));
+      const top = b.margin >= 0 ? y(0) - h : y(0);
+      const t = targets.push({ tip: b.tip, pick: i }) - 1;
+      return g([rect(r1(cx - bw / 2), r1(top), r1(bw), r1(h), { rx: 1, style: { fill: b.color } }), rect(r1(L + band * i), T, r1(Math.max(band, 1)), PH, { cls: 'hit', target: t })]);
+    }),
+  ];
+  return { w, h: H, label, marks, targets };
+}
+
+export function marginBarsTable({ bars }: { bars: MarginBar[] }): DataTable {
+  return {
+    caption: 'Roll calls by date with the margin (Yes minus No)',
+    columns: ['Date', 'Margin'],
+    rows: bars.map((b) => [fmtDay(b.t), `${b.margin > 0 ? '+' : ''}${b.margin}`]),
+    numeric: [false, true],
+  };
+}
+
+// ---------- labelled bars ----------
+
+export type BarRow = { key: string; label: string; n: number; color: Color; note?: string };
+
+/** BarRows' layout: each row's fill as a fraction of the track (0 when n is 0, else at least 0.6%). */
+export function barRows(rows: BarRow[], max?: number) {
+  const top = max ?? Math.max(1, ...rows.map((r) => r.n));
+  return rows.map((r) => ({ ...r, fill: r.n ? Math.max(0.006, r.n / top) : 0 }));
+}
+/** ShareBar's segments: each row's share of the total. */
+export function shareBar(rows: BarRow[]) {
+  const total = rows.reduce((n, r) => n + r.n, 0) || 1;
+  return rows.map((r) => ({ ...r, share: r.n / total }));
+}
+
+// ---------- Senate vote margins ----------
+
+export type MarginVote = { t: number; margin: number; kind: 'confirm' | 'cloture'; passed: boolean; tip: Tip };
+export const MARGINS_LEGEND: LegendItem[] = [
+  { color: 'var(--c-pass)', text: 'Confirmation vote' },
+  { color: 'var(--c-pass)', text: 'Cloture vote', shape: 'ring' },
+  { color: 'var(--c-fail)', text: 'Failed or rejected' },
+];
+
+export function marginsScene({ votes, start, end }: { votes: MarginVote[]; start: number; end: number }, w: number): Scene {
+  const L = 42;
+  const R = 12;
+  const T = 10;
+  const PH = 220;
+  const B = 24;
+  const H = T + PH + B;
+  const lo = Math.min(-10, Math.floor(Math.min(...votes.map((v) => v.margin), 0) / 10) * 10);
+  const hi = Math.max(60, Math.ceil(Math.max(...votes.map((v) => v.margin), 0) / 10) * 10);
+  const x = (t: number) => r1(L + ((t - start) / Math.max(DAY_MS, end - start)) * (w - L - R));
+  const y = (m: number) => r1(T + (1 - (m - lo) / (hi - lo)) * PH);
+  const step = hi - lo > 80 ? 20 : 10;
+  const grid = [];
+  for (let m = Math.ceil(lo / step) * step; m <= hi; m += step) grid.push(m);
+  const targets: Target[] = [];
+  const marks: Mark[] = [
+    ...grid.map((m) => g([line(L, w - R, y(m), y(m), `grid ${m === 0 ? 'base' : ''}`), text(L - 8, y(m) + 4, `${m > 0 ? '+' : ''}${m}`, 'tick', 'end')])),
+    ...timeTicks(start, end, Math.max(2, Math.floor((w - L) / 80))).map((tk) => text(x(tk.t), T + PH + 16, tk.label, 'tick', 'middle')),
+    ...votes.map((v, i): Mark => {
+      const color = `var(${v.passed ? '--c-pass' : '--c-fail'})`;
+      const t = targets.push({ tip: v.tip, pick: i }) - 1;
+      return { kind: 'circle', r: 4.5, cx: x(v.t), cy: y(v.margin), target: t, style: v.kind === 'cloture' ? { fill: 'var(--surface)', stroke: color, strokeWidth: 2 } : { fill: color } };
+    }),
+  ];
+  return { w, h: H, label: 'Senate nomination votes by date and margin', marks, targets };
+}
+
+export function marginsTable({ votes }: { votes: MarginVote[] }): DataTable {
+  return {
+    caption: 'Senate nomination votes by date and margin',
+    columns: ['Date', 'Vote', 'Margin', 'Outcome'],
+    rows: votes.map((v) => [fmtDay(v.t), v.kind === 'cloture' ? 'Cloture' : 'Confirmation', `${v.margin > 0 ? '+' : ''}${v.margin}`, v.passed ? 'Passed' : 'Failed']),
+  };
+}
+
+// ---------- committee calendar ----------
+
+const LEVELS = [0, 1, 3, 6, 10]; // meetings per day for each shade step
+const SHADE = [0, 0.25, 0.45, 0.7, 1];
+const levelOf = (n: number) => LEVELS.reduce((lv, min, i) => (n >= min ? i : lv), 0);
+const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+/** The calendar's "Fewer … More" key: one swatch per shade step. */
+export const CALENDAR_SHADES: LegendItem[] = LEVELS.map((_, lv) => (lv ? { color: 'var(--accent)', text: '', opacity: SHADE[lv] } : { color: 'var(--surface-2)', text: '' }));
+
+export type CalendarMeeting = { title?: string };
+export type CalendarStrip<M extends CalendarMeeting> = { name: string; days: Map<number, M[]> };
+export type CalendarPick<M> = { t: number; list: M[]; strip: string };
+export type CalendarProps<M extends CalendarMeeting> = { strips: CalendarStrip<M>[]; start: number; weeks: number; today: number };
+
+export function calendarScene<M extends CalendarMeeting>({ strips, start, weeks, today }: CalendarProps<M>, w: number): Scene<CalendarPick<M>> {
+  const L = 34;
+  const cell = Math.max(8, Math.min(22, Math.floor((w - L) / weeks) - 3));
+  const pitch = cell + 3;
+  const stripH = 7 * pitch + 30;
+  const H = strips.length * stripH + 16; // + a row of month labels
+  const months: Mark[] = [];
+  for (let wk = 0; wk < weeks; wk++) {
+    const t0 = start + wk * 7 * DAY_MS;
+    if (wk === 0 || new Date(t0).getUTCMonth() !== new Date(t0 - 7 * DAY_MS).getUTCMonth()) months.push(text(L + wk * pitch, H - 2, fmtUTC(t0, { month: 'short' }), 'tick'));
+  }
+  const targets: Target<CalendarPick<M>>[] = [];
+  const marks: Mark[] = strips.map((strip, si) => {
+    const top = si * stripH;
+    const total = [...strip.days.values()].reduce((n, l) => n + l.length, 0);
+    const cells: Mark[] = [];
+    for (let wk = 0; wk < weeks; wk++) {
+      for (let d = 0; d < 7; d++) {
+        const t = start + (wk * 7 + d) * DAY_MS;
+        const list = strip.days.get(t) || [];
+        const lv = levelOf(list.length);
+        const tip: Tip = [{ head: [{ b: `${strip.name} · ${fmtDay(t)}` }] }, { text: list.length ? `${list.length} meeting${list.length === 1 ? '' : 's'}` : 'No meetings' }];
+        if (list.length) {
+          tip.push({ list: list.slice(0, 5).map((m) => m.title || 'Untitled') });
+          if (list.length > 5) tip.push({ text: `and ${list.length - 5} more`, muted: true });
+          tip.push({ hint: 'Click to list them' });
+        }
+        const ti = targets.push(list.length ? { tip, pick: { t, list, strip: strip.name } } : { tip }) - 1;
+        cells.push(
+          rect(L + wk * pitch, top + 22 + d * pitch, cell, cell, {
+            rx: 2.5,
+            target: ti,
+            style: {
+              ...(lv ? { fill: 'var(--accent)', fillOpacity: SHADE[lv] } : { fill: 'var(--surface-2)' }),
+              ...(t === today ? { stroke: 'var(--text)', strokeWidth: 1.5 } : {}),
+            },
+          }),
+        );
+      }
+    }
+    return g([
+      text(0, top + 13, strip.name, 'lbl'),
+      text(L + 70, top + 13, `${total.toLocaleString()} meeting${total === 1 ? '' : 's'}`, 'tick'),
+      ...[0, 2, 4].map((d) => text(0, top + 22 + d * pitch + cell - 2, DAYS[d], 'tick')),
+      ...cells,
+    ]);
+  });
+  return { w, h: H, label: 'Committee meetings per day', marks: [...marks, ...months], targets };
+}
+
+export function calendarTable<M extends CalendarMeeting>({ strips }: CalendarProps<M>): DataTable {
+  return {
+    caption: 'Committee meetings per day (days with meetings)',
+    columns: ['Chamber', 'Day', 'Meetings'],
+    rows: strips.flatMap((st) =>
+      [...st.days.entries()]
+        .filter(([, l]) => l.length)
+        .sort((a, b) => a[0] - b[0])
+        .map(([t, l]) => [st.name, fmtDay(t), l.length]),
+    ),
+    numeric: [false, false, true],
+  };
+}
+
+// ---------- Congressional Record pages ----------
+
+export const RECORD_SECTIONS = [
+  ['senate', 'Senate', 'var(--accent)'],
+  ['house', 'House', 'var(--c-house)'],
+  ['ext', 'Extensions of Remarks', 'var(--c-ext)'],
+  ['digest', 'Daily Digest', 'var(--c-other)'],
+] as const;
+export const RECORD_LEGEND: LegendItem[] = RECORD_SECTIONS.map(([, n, c]) => ({ color: c, text: n }));
+export type RecordPages = Record<(typeof RECORD_SECTIONS)[number][0], number>;
+export type RecordIssueBar = { label: string; short: string; pages: RecordPages; tip: Tip };
+
+export function recordScene({ issues }: { issues: RecordIssueBar[] }, w: number): Scene {
+  const L = 40;
+  const R = 8;
+  const T = 10;
+  const PH = 200;
+  const B = 34;
+  const H = T + PH + B;
+  const totals = issues.map((d) => RECORD_SECTIONS.reduce((n, [k]) => n + (d.pages[k] || 0), 0));
+  const ticks = countTicks(Math.max(...totals, 10));
+  const top = ticks[ticks.length - 1];
+  const y = (v: number) => r1(T + PH - (v / top) * PH);
+  const band = (w - L - R) / Math.max(1, issues.length);
+  const bw = Math.max(2, Math.min(28, band * 0.72));
+  const every = Math.max(1, Math.ceil((issues.length * 52) / (w - L)));
+  const targets: Target[] = [];
+  const marks: Mark[] = [
+    ...ticks.map((v) => g([line(L, w - R, y(v), y(v), `grid ${v ? '' : 'base'}`), text(L - 8, y(v) + 4, String(v), 'tick', 'end')])),
+    ...issues.map((d, i) => {
+      const cx = L + band * (i + 0.5);
+      let acc = 0;
+      const inner: Mark[] = [];
+      for (const [k, , color] of RECORD_SECTIONS) {
+        const n = d.pages[k] || 0;
+        if (!n) continue;
+        inner.push(rect(r1(cx - bw / 2), y(acc + n), r1(bw), r1(y(acc) - y(acc + n)), { cls: 'seg', style: { fill: color } }));
+        acc += n;
+      }
+      if (i % every === 0) inner.push(text(r1(cx), T + PH + 15, d.label, 'tick', 'middle'), text(r1(cx), T + PH + 29, d.short, 'tick faint', 'middle'));
+      inner.push(rect(r1(L + band * i), T, r1(band), PH, { cls: 'hit', target: targets.push({ tip: d.tip, pick: i }) - 1 }));
+      return g(inner);
+    }),
+  ];
+  return { w, h: H, label: 'Congressional Record pages per issue by section', marks, targets };
+}
+
+export function recordTable({ issues }: { issues: RecordIssueBar[] }): DataTable {
+  return {
+    caption: 'Congressional Record pages per issue by section',
+    columns: ['Issue', 'Date', ...RECORD_SECTIONS.map(([, n]) => n)],
+    rows: issues.map((d) => [d.label, d.short, ...RECORD_SECTIONS.map(([k]) => d.pages[k] || 0)]),
+    numeric: [false, false, ...RECORD_SECTIONS.map(() => true)],
+  };
+}
+
+// ---------- treemap ----------
+
+// split: the tile's count by sponsor party, drawn as a thin D/R/I strip along its foot.
+export type Tile = { key: string; name: string; n: number; tip: Tip; split?: { D: number; R: number; I: number } };
+type Placed = Tile & { a: number; x: number; y: number; w: number; h: number };
+
+// Squarified treemap layout (Bruls et al.): items sorted by value, descending.
+export function squarify(items: Tile[], x: number, y: number, w: number, h: number): Placed[] {
+  const total = items.reduce((n, d) => n + d.n, 0) || 1;
+  let rest = items.map((d) => ({ ...d, a: (d.n / total) * w * h, x: 0, y: 0, w: 0, h: 0 }));
+  const out: Placed[] = [];
+  const worst = (row: Placed[], side: number) => {
+    const sum = row.reduce((n, d) => n + d.a, 0);
+    const max = Math.max(...row.map((d) => d.a));
+    const min = Math.min(...row.map((d) => d.a));
+    return Math.max((side * side * max) / (sum * sum), (sum * sum) / (side * side * min));
+  };
+  while (rest.length) {
+    const side = Math.min(w, h);
+    const row = [rest[0]];
+    let i = 1;
+    while (i < rest.length && worst([...row, rest[i]], side) <= worst(row, side)) row.push(rest[i++]);
+    const thick = row.reduce((n, d) => n + d.a, 0) / side;
+    let off = 0;
+    for (const d of row) {
+      const len = d.a / thick;
+      out.push(w >= h ? { ...d, x, y: y + off, w: thick, h: len } : { ...d, x: x + off, y, w: len, h: thick });
+      off += len;
+    }
+    if (w >= h) {
+      x += thick;
+      w -= thick;
+    } else {
+      y += thick;
+      h -= thick;
+    }
+    rest = rest.slice(i);
+  }
+  return out;
+}
+
+export const TREEMAP_LABEL = 'Sponsored bills by policy area';
+export type TreemapProps = { tiles: Tile[]; selected: string | null; height?: number; label?: string };
+
+// A tile's count split by party: D, R, I left to right.
+function partyStrip(x: number, y: number, w: number, split: { D: number; R: number; I: number }): Mark | null {
+  const total = split.D + split.R + split.I;
+  if (!total) return null;
+  let at = x;
+  const marks: Mark[] = [];
+  for (const p of ['D', 'R', 'I'] as const) {
+    const len = (split[p] / total) * w;
+    if (len > 0) marks.push(rect(r1(at), r1(y), r1(len), 4, { style: { fill: `var(--c-${p})` } }));
+    at += len;
+  }
+  return g(marks, { hidden: true });
+}
+
+/** Tile text: the name cut to fit `w` at ~7px a character (`charW` scales it for larger text). */
+export const fitName = (name: string, w: number, charW = 7) => {
+  const maxChars = Math.floor((w - 16) / charW);
+  return name.length > maxChars ? name.slice(0, maxChars - 1) + '…' : name;
+};
+
+export function treemapScene({ tiles, selected, height = 240, label = TREEMAP_LABEL }: TreemapProps, w: number, charW = 7): Scene<string> {
+  const rects = squarify(
+    tiles.filter((t) => t.n > 0),
+    0,
+    0,
+    w,
+    height,
+  );
+  const targets: Target<string>[] = [];
+  const marks = rects.map((r, i) => {
+    const op = 0.55 - (0.4 * i) / Math.max(1, rects.length - 1);
+    const sel = r.key === selected;
+    const inner: Mark[] = [
+      rect(r1(r.x + 1), r1(r.y + 1), r1(Math.max(0, r.w - 2)), r1(Math.max(0, r.h - 2)), {
+        rx: 4,
+        style: { fill: 'var(--accent)', fillOpacity: r1(op * 100) / 100, ...(sel ? { stroke: 'var(--text)', strokeWidth: 2 } : {}) },
+      }),
+    ];
+    const strip = r.split && r.w > 40 && r.h > 52 ? partyStrip(r.x + 9, r.y + r.h - 12, r.w - 18, r.split) : null;
+    if (strip) inner.push(strip);
+    if (r.w > 64 && r.h > 34) inner.push(text(r1(r.x + 9), r1(r.y + 19), fitName(r.name, r.w, charW), 'lbl'), text(r1(r.x + 9), r1(r.y + 34), String(r.n), 'tick', undefined, { fill: 'var(--text)', opacity: 0.85 }));
+    return g(inner, { target: targets.push({ tip: r.tip, pick: r.key }) - 1 });
+  });
+  return { w, h: height, label, marks, targets };
+}
+
+export function treemapTable({ tiles }: { tiles: Tile[] }): DataTable {
+  const split = tiles.some((t) => t.split);
+  return {
+    caption: 'Bills by policy area',
+    columns: ['Policy area', 'Bills', ...(split ? ['D', 'R', 'I'] : [])],
+    rows: tiles.filter((t) => t.n > 0).map((t) => [t.name, t.n, ...(split && t.split ? [t.split.D, t.split.R, t.split.I] : split ? ['', '', ''] : [])]),
+    numeric: [false, true, ...(split ? [true, true, true] : [])],
+  };
+}
+
+// ---------- monthly counts ----------
+
+export type MonthCount = { t: number; n: number };
+const fmtMonth = (t: number) => fmtUTC(t, { month: 'short', year: 'numeric' });
+
+export function monthBarsScene({ months }: { months: MonthCount[] }, w: number): Scene {
+  const T = 4;
+  const PH = 52;
+  const B = 16;
+  const H = T + PH + B;
+  const max = Math.max(1, ...months.map((m) => m.n));
+  const band = w / Math.max(1, months.length);
+  const targets: Target[] = [];
+  const marks: Mark[] = months.map((m, i) => {
+    const h = (m.n / max) * PH;
+    const tip: Tip = [{ head: [{ b: fmtUTC(m.t, { month: 'long', year: 'numeric' }) }] }, { text: `${m.n} bill${m.n === 1 ? '' : 's'} introduced` }];
+    return g([
+      rect(r1(band * i + 1), r1(T + PH - h), r1(Math.max(1, band - 2)), r1(h), { rx: 1.5, style: { fill: 'var(--accent)' } }),
+      rect(r1(band * i), T, r1(band), PH, { cls: 'hit', target: targets.push({ tip }) - 1 }),
+    ]);
+  });
+  if (months.length) marks.push(text(0, H - 3, fmtMonth(months[0].t), 'tick'), text(w, H - 3, fmtMonth(months[months.length - 1].t), 'tick', 'end'));
+  return { w, h: H, label: 'Bills introduced per month', marks, targets };
+}
+
+export const monthBarsTable = ({ months }: { months: MonthCount[] }): DataTable => ({
+  caption: 'Bills introduced per month',
+  columns: ['Month', 'Bills'],
+  rows: months.map((m) => [fmtMonth(m.t), m.n]),
+  numeric: [false, true],
+});
+
+// ---------- counts per Congress ----------
+
+// One bar per Congress, oldest to newest (MonthBars' sibling for a whole career). Every
+// Congress gets its label when the bars are wide enough, otherwise only the first and last.
+export type CongressCount = { congress: number; n: number };
+
+/** pickable: whether choosing a bar does something (the chart has onPick). */
+export function congressBarsScene({ rows, pickable = false }: { rows: CongressCount[]; pickable?: boolean }, w: number): Scene {
+  const T = 4;
+  const PH = 52;
+  const B = 16;
+  const H = T + PH + B;
+  const max = Math.max(1, ...rows.map((r) => r.n));
+  const band = w / Math.max(1, rows.length);
+  const every = band >= 34;
+  const targets: Target[] = [];
+  const marks: Mark[] = rows.map((r, i) => {
+    const h = (r.n / max) * PH;
+    const tip: Tip = [{ head: [{ b: `${ordinal(r.congress)} Congress` }] }, { text: `${r.n} bill${r.n === 1 ? '' : 's'} introduced` }];
+    if (pickable && r.n > 0) tip.push({ hint: 'Click to show this Congress' });
+    const inner = [
+      rect(r1(band * i + 1), r1(T + PH - h), r1(Math.max(1, band - 2)), r1(h), { rx: 1.5, style: { fill: 'var(--accent)' } }),
+      rect(r1(band * i), T, r1(band), PH, { cls: 'hit', target: targets.push(pickable && r.n > 0 ? { tip, pick: r.congress } : { tip }) - 1 }),
+    ];
+    if (every) inner.push(text(r1(band * i + band / 2), H - 3, ordinal(r.congress), 'tick', 'middle'));
+    return g(inner);
+  });
+  if (!every && rows.length) {
+    marks.push(text(0, H - 3, ordinal(rows[0].congress), 'tick'));
+    if (rows.length > 1) marks.push(text(w, H - 3, ordinal(rows[rows.length - 1].congress), 'tick', 'end'));
+  }
+  return { w, h: H, label: 'Bills introduced per Congress', marks, targets };
+}
+
+export const congressBarsTable = ({ rows }: { rows: CongressCount[] }): DataTable => ({
+  caption: 'Bills introduced per Congress',
+  columns: ['Congress', 'Bills'],
+  rows: rows.map((r) => [`${ordinal(r.congress)}`, r.n]),
+  numeric: [false, true],
+});
+

@@ -2,8 +2,9 @@
 
 import type { ReactNode } from 'react';
 import { ordinal } from '@congress/core/format';
-import { areaCounts, congressBuckets, monthBuckets, reachRows, type FPItem } from '@congress/core/fingerprint';
-import { BarRows, CongressBars, MonthBars, Treemap, type Tile } from '../charts/viz';
+import { congressBuckets, monthBuckets, reachRows, type FPItem } from '@congress/core/fingerprint';
+import { areaTiles } from '@congress/core/charts/fingerprint';
+import { BarRows, CongressBars, MonthBars, Treemap } from '../charts/viz';
 
 // The legislative fingerprint's pieces, shared by a member's page and the group pages
 // (/fingerprint/{congress}): sponsored bills by policy area (treemap), where they stand,
@@ -11,32 +12,6 @@ import { BarRows, CongressBars, MonthBars, Treemap, type Tile } from '../charts/
 // The counting is in @congress/core/fingerprint; this file draws it.
 
 export { areaOf, itemOf, PASSED, REACH, reachOf, type FPItem } from '@congress/core/fingerprint';
-
-const pctOf = (n: number, total: number) => `${Math.round((n / Math.max(1, total)) * 100)}%`;
-
-export function areaTiles(items: FPItem[], { split = false, scopeNote }: { split?: boolean; scopeNote: string }): Tile[] {
-  return areaCounts(items).map(([name, c]) => ({
-    key: name,
-    name,
-    n: c.n,
-    split: split ? { D: c.D, R: c.R, I: c.I } : undefined,
-    tip: (
-      <>
-        <b>{name}</b>
-        <div>
-          {c.n.toLocaleString()} bill{c.n === 1 ? '' : 's'} · {pctOf(c.n, items.length)} of {scopeNote}
-        </div>
-        {split && (
-          <div>
-            D {c.D.toLocaleString()} · R {c.R.toLocaleString()}
-            {c.I ? ` · I ${c.I.toLocaleString()}` : ''}
-          </div>
-        )}
-        <div className="muted">Click to list them</div>
-      </>
-    ),
-  }));
-}
 
 // The treemap, then "Where they stand" and "Introduced per month" side by side. With
 // congress null (a member's whole career), the time chart has one bar per Congress instead,
