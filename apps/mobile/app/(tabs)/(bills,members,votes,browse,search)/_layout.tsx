@@ -5,11 +5,11 @@ import { useTheme } from '~/theme';
 // shared routes), so a detail page opens on top of whichever tab it was opened from; each
 // tab starts at its own list (src/navigation.tsx has the rules).
 export const unstable_settings = {
-  bills: { initialRouteName: 'index' },
-  members: { initialRouteName: 'members' },
-  votes: { initialRouteName: 'votes' },
-  browse: { initialRouteName: 'browse/index' },
-  search: { initialRouteName: 'search' },
+  bills: { anchor: 'index' },
+  members: { anchor: 'members' },
+  votes: { anchor: 'votes' },
+  browse: { anchor: 'browse/index' },
+  search: { anchor: 'search' },
 };
 
 export default function TabStack() {
@@ -22,6 +22,7 @@ export default function TabStack() {
         headerTintColor: t.colors.onNavy,
         headerTitleStyle: { fontFamily: t.text('heading', { family: 'serif' }).fontFamily, fontSize: t.text('heading').fontSize, color: t.colors.onNavy },
         headerBackButtonDisplayMode: 'minimal',
+        statusBarStyle: 'light',
         contentStyle: { backgroundColor: t.colors.bg },
       }}
     />

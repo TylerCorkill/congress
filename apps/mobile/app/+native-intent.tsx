@@ -6,6 +6,8 @@ import { normalizeHref, tabHref, tabOf, splitHref } from '../src/navigation';
 const SCHEME = 'congress://';
 
 export function redirectSystemPath({ path }: { path: string; initial: boolean }): string {
+  // Development launch URLs (expo run:* opens congress://?__expo_url=...): Expo's, not a page.
+  if (path.includes('__expo_url=') || path.includes('expo-development-client')) return path;
   let href: string;
   if (path.startsWith(SCHEME)) href = '/' + path.slice(SCHEME.length);
   else if (/^https?:\/\//.test(path)) {

@@ -2,7 +2,10 @@
   "extends": "@congress/tsconfig/react-native.json",
   "compilerOptions": {
     // The app's own modules (src/); Metro reads the same alias from here.
-    "paths": { "~/*": ["./src/*"] }
+    "paths": {
+      "~/*": ["./src/*"]
+    }
   },
-  "include": ["**/*.ts", "**/*.tsx", "expo-env.d.ts"]
+  // `expo start` rewrites include to exactly this; keep it so.
+  "include": ["**/*.ts", "**/*.tsx"]
 }
