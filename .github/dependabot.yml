@@ -3,9 +3,10 @@ updates:
   - package-ecosystem: npm
     directory: / # the root lockfile covers every workspace
     schedule:
-      interval: daily
-      time: "03:00"
-      timezone: America/Los_Angeles
+      # Every night at 3am Pacific (follows PST/PDT).
+      interval: "cron"
+      cronjob: "0 3 * * *"
+      timezone: "America/Los_Angeles"
     open-pull-requests-limit: 10
     versioning-strategy: increase # keep exact pins exact
     groups:
