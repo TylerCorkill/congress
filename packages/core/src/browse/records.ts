@@ -1,0 +1,281 @@
+'use client';
+
+import { useMemo, useState } from 'react';
+import * as G from '@congress/api/generated';
+import { congressApi as api } from '@congress/api/generated';
+import { RECORD_SECTIONS } from '../charts/viz';
+import { useRefresh } from '../fetching';
+import { day, join, lc, legLabel, longDay, ordinal, safeUrl, uniqBy } from '../format';
+import { apiHref, legHref, withParams } from '../routes';
+import { useDemoKey } from '../store';
+import { houseCommRows } from './collections';
+import { opts, refetchAll, run, sectionCrumbs, useAll, type Fact, type RecordGroup } from './details';
+import { pageNum } from './record';
+
+// The Record section's detail pages: /house-requirement/{n}, /crsreport/{id},
+// /daily-congressional-record/{volume}/{issue} and /bound-congressional-record/{y}/{m}/{d}.
+// Web views: apps/web/components/browse/details/record.tsx.
+
+// ---------- House requirement ----------
+
+export function useRequirement({ number }: { number: number }) {
+  const [n, bump] = useRefresh();
+  const q = G.useGetHouseRequirementByNumberQuery({ requirementNumber: number });
+  const r = q.data?.houseRequirement;
+  const m = useMemo(() => {
+    if (!r) return undefined;
+    return {
+      r,
+      crumbs: sectionCrumbs('requirements', [[`Requirement ${number}`, null]]),
+      eyebrow: `House reporting requirement ${number}`,
+      active: !!r.activeRecord,
+      title: r.nature || `Requirement ${number}`,
+      facts: [
+        { k: 'From', v: join(r.submittingOfficial, r.submittingAgency) },
+        { k: 'Parent agency', v: r.parentAgency !== r.submittingAgency && r.parentAgency },
+        { k: 'Frequency', v: r.frequency },
+        { k: 'Legal authority', v: r.legalAuthority },
+      ] as Fact[],
+      apiPath: `house-requirement/${number}`,
+    };
+  }, [r, number]);
+  /** The matching communications: a SubList, oldest first from the API, so paged back from the end. */
+  const comms = {
+    cfg: houseCommRows,
+    oldestFirst: true,
+    deps: [number, n],
+    empty: 'No communications have been matched to this requirement.',
+    hrefFor: (o: number) => withParams(`/house-requirement/${number}`, { offset: o || '' }),
+    fetchPage: async (d: Parameters<typeof run>[0], offset: number, limit: number) => {
+      const res = await run<G.GetHouseRequirementMatchingCommunicationsApiResponse>(
+        d,
+        api.endpoints.getHouseRequirementMatchingCommunications.initiate({ requirementNumber: number, offset, limit }, opts(n)),
+      );
+      return { items: (res.matchingCommunications || []) as never[], total: res.pagination?.count ?? 0 };
+    },
+  };
+  return {
+    q,
+    m,
+    comms,
+    refreshing: q.isFetching && !q.isLoading,
+    refresh: () => {
+      bump();
+      refetchAll(q);
+    },
+  };
+}
+
+// ---------- CRS report ----------
+
+export function useCrsReport({ id }: { id: string }) {
+  const q = G.useGetCrsReportByNumberQuery({ reportNumber: id });
+  const r = q.data?.CRSReport;
+  const m = useMemo(() => {
+    if (!r) return undefined;
+    const authors = uniqBy(r.authors || [], (a) => a.author).map((a) => a.author);
+    const related = uniqBy(r.relatedMaterials || [], (x) => x.URL || `${x.type}${x.number}`);
+    const isLaw = (x: { type?: string }) => /^pub|^priv/i.test(String(x.type));
+    const formats = (r.formats || []).filter((f) => safeUrl(f.url));
+    const linked: RecordGroup[] = [
+      {
+        section: 'Related legislation',
+        items: related.filter((x) => !isLaw(x)).map((x) => ({ href: apiHref(x.URL) || legHref(x.congress, x.type, x.number), label: legLabel(x.type, x.number), sub: x.title })),
+      },
+      {
+        section: 'Laws',
+        items: related.filter(isLaw).map((x) => ({ label: `${/priv/i.test(String(x.type)) ? 'Private' : 'Public'} Law ${x.number}`, sub: x.title })),
+      },
+    ];
+    return {
+      r,
+      crumbs: sectionCrumbs('crs', [[id, null]]),
+      eyebrow: `CRS ${r.contentType ? lc(r.contentType).replace(/s$/, '') : 'report'} ${id}`,
+      status: r.status && r.status !== 'Active' ? r.status : null,
+      title: r.title || '',
+      facts: [
+        { k: 'Published', v: day(r.publishDate) },
+        { k: 'Updated', v: day(r.updateDate) },
+        { k: 'Version', v: (r as { currentVersion?: number }).currentVersion || r.version },
+        { k: 'Authors', v: authors.join(', ') },
+      ] as Fact[],
+      linked,
+      formats,
+      summary: r.summary || null,
+      /** The summary has markup (else it's one plain paragraph). */
+      summaryHtml: /<\w/.test(r.summary || ''),
+      topics: (r.topics || []).map((x) => x.topic || ''),
+      nothing: !formats.length && !r.summary && !r.topics?.length,
+      apiPath: `crsreport/${id}`,
+    };
+  }, [r, id]);
+  return { q, m, refreshing: q.isFetching && !q.isLoading, refresh: () => refetchAll(q) };
+}
+
+// ---------- Congressional Record ----------
+
+export type RecordSectionKey = (typeof RECORD_SECTIONS)[number][0];
+export const recordSectionKey = (name: unknown): RecordSectionKey | null => {
+  const s = String(name || '');
+  return /senate/i.test(s) ? 'senate' : /house/i.test(s) ? 'house' : /extension/i.test(s) ? 'ext' : /digest/i.test(s) ? 'digest' : null;
+};
+const SECTION_META = Object.fromEntries(RECORD_SECTIONS.map(([k, n, c]) => [k, { name: n, color: c }])) as Record<RecordSectionKey, { name: string; color: string }>;
+export const RECORD_SHORT: Record<RecordSectionKey, string> = { senate: 'Senate', house: 'House', ext: 'Extensions', digest: 'Digest' };
+
+export type RecordTextLink = { type?: string; url?: string; part?: string };
+type SectionRow = { name?: string; startPage?: string | number; endPage?: string | number; text?: RecordTextLink[] | null };
+export const isPdf = (t: RecordTextLink) => /pdf/i.test(String(t.type));
+export const pageRange = (a?: string | number, b?: string | number) => (a ? `${a}${b && b !== a ? '–' + b : ''}` : '');
+
+/** One card per Record section (parts of a section merge): page range, pages, a bar against the longest, and its links. */
+export type RecordSectionCard = {
+  key: RecordSectionKey | null;
+  name: string;
+  range: string;
+  pages: number;
+  /** The bar's length, 0–1 of the longest section. */
+  share: number;
+  color: string;
+  pdf: { url: string; label: string }[];
+  text: { url: string; label: string }[];
+};
+
+export function recordSectionCards(rows: SectionRow[]): RecordSectionCard[] {
+  const groups = new Map<string, { key: RecordSectionKey | null; name: string; start?: string | number; end?: string | number; pages: number; links: RecordTextLink[] }>();
+  for (const s of rows) {
+    const key = recordSectionKey(s.name);
+    const id = key || String(s.name);
+    const g = groups.get(id) || { key, name: key ? SECTION_META[key].name : String(s.name || 'Section'), start: s.startPage, end: s.endPage, pages: 0, links: [] };
+    g.end = s.endPage ?? g.end;
+    if (s.startPage && s.endPage) g.pages += Math.max(1, pageNum(s.endPage) - pageNum(s.startPage) + 1);
+    g.links.push(...(s.text || []).filter((t) => safeUrl(t.url)));
+    groups.set(id, g);
+  }
+  const list = [...groups.values()];
+  const max = Math.max(1, ...list.map((g) => g.pages));
+  return list.map((g) => {
+    const pdf = uniqBy(g.links.filter(isPdf), (t) => t.url);
+    const text = uniqBy(
+      g.links.filter((t) => !isPdf(t)),
+      (t) => t.url,
+    );
+    return {
+      key: g.key,
+      name: g.name,
+      range: pageRange(g.start, g.end),
+      pages: g.pages,
+      share: g.pages / max,
+      color: g.key ? SECTION_META[g.key].color : 'var(--c-other)',
+      pdf: pdf.map((t, i) => ({ url: t.url!, label: `PDF${pdf.length > 1 ? ` ${i + 1}` : ''}` })),
+      text: text.map((t, i) => ({ url: t.url!, label: `Text${text.length > 1 ? ` ${i + 1}` : ''}` })),
+    };
+  });
+}
+
+export function useDailyRecord({ volume, issue }: { volume: number; issue: number }) {
+  const demoKey = useDemoKey();
+  const [n, bump] = useRefresh();
+  const q = G.useGetDailyCongressionalRecordIssueQuery({ volumeNumber: volume, issueNumber: issue });
+  // Only offer "Next issue" once it exists (the latest issue has none); in demo mode it's a plain link.
+  const next = G.useGetDailyCongressionalRecordIssueQuery({ volumeNumber: volume, issueNumber: issue + 1 }, { skip: demoKey });
+  const articles = useAll(
+    (d, offset, limit) =>
+      run<G.GetDailyCongressionalRecordIssueArticlesApiResponse>(d, api.endpoints.getDailyCongressionalRecordIssueArticles.initiate({ volumeNumber: volume, issueNumber: issue, offset, limit }, opts(n))),
+    (r) => r.articles,
+    [volume, issue, n],
+    true,
+    4,
+  );
+  const [filter, setFilter] = useState('');
+  const [section, setSection] = useState<'all' | RecordSectionKey>('all');
+  const r = q.data?.issue;
+  const m = useMemo(() => {
+    if (!r) return undefined;
+    const full = r.fullIssue || {};
+    const entire = (full.entireIssue || []).filter((x) => safeUrl(x.url));
+    const fullPdf = entire.find(isPdf);
+    const congress = Number(r.congress);
+    return {
+      r,
+      crumbs: sectionCrumbs('daily-record', [[`Volume ${volume}, Issue ${issue}`, null]]),
+      eyebrow: `Congressional Record · Volume ${volume}, Issue ${issue}`,
+      title: longDay(r.issueDate),
+      sub: r.congress ? `${ordinal(congress)} Congress, session ${r.sessionNumber}` : undefined,
+      prevHref: issue > 1 ? `/daily-congressional-record/${volume}/${issue - 1}` : null,
+      nextHref: demoKey || !!next.data?.issue ? `/daily-congressional-record/${volume}/${issue + 1}` : null,
+      fullPdf: fullPdf?.url || null,
+      /** The other whole-issue files. */
+      entire: entire.filter((x) => x !== fullPdf).map((x) => ({ url: x.url!, label: `Entire issue (${join(x.type, x.part && `part ${x.part}`)})` })),
+      sections: recordSectionCards(full.sections || []),
+      congress,
+      apiPath: `daily-congressional-record/${volume}/${issue}`,
+    };
+  }, [r, next.data, demoKey, volume, issue]);
+
+  const list = useMemo(() => articles.data || [], [articles.data]);
+  const total = list.reduce((k, s) => k + (s.sectionArticles?.length || 0), 0);
+  const present = RECORD_SECTIONS.map(([k]) => k).filter((k) => list.some((s) => recordSectionKey(s.name) === k && s.sectionArticles?.length));
+  const needle = lc(filter).trim();
+  const groups = list
+    .filter((s) => section === 'all' || recordSectionKey(s.name) === section)
+    .map((s) => ({
+      name: s.name || '',
+      rows: (s.sectionArticles || [])
+        .filter((a) => !needle || lc(a.title).includes(needle))
+        .map((a) => ({
+          title: String(a.title || '').replace(/;\s*Congressional Record Vol\..*$/i, ''),
+          pages: pageRange(a.startPage, a.endPage),
+          links: uniqBy(
+            (a.text || []).filter((x) => safeUrl(x.url)),
+            (x) => x.url,
+          ).map((x) => ({ url: x.url!, label: isPdf(x) ? 'PDF' : 'Text' })),
+        })),
+    }))
+    .filter((g) => g.rows.length);
+  const shown = groups.reduce((k, g) => k + g.rows.length, 0);
+
+  return {
+    q,
+    m,
+    articles,
+    filter,
+    setFilter,
+    section,
+    setSection,
+    /** Sections with articles: the segmented filter (with "All") when more than one. */
+    present,
+    sectionOptions: [['all', 'All'], ...present.map((k) => [k, RECORD_SHORT[k]] as [RecordSectionKey, string])] as ['all' | RecordSectionKey, string][],
+    groups,
+    hasArticles: list.length > 0,
+    count: articles.loading ? undefined : needle || section !== 'all' ? `${shown.toLocaleString()} of ${total.toLocaleString()}` : total.toLocaleString(),
+    empty: list.length ? 'No articles match.' : 'No articles have been published for this issue.',
+    refreshing: q.isFetching && !q.isLoading,
+    refresh: () => {
+      bump();
+      refetchAll(q, ...(demoKey ? [] : [next]));
+    },
+  };
+}
+
+export function useBoundRecord({ year, month, day: dd }: { year: number; month: number; day: number }) {
+  const q = G.useGetBoundCongressionalRecordsByYearMonthAndDayQuery({ year, month, day: dd });
+  const rows = q.data?.boundCongressionalRecord;
+  const first = rows?.[0];
+  const m = useMemo(() => {
+    if (!rows || !first) return undefined;
+    const sections = rows.flatMap((r) =>
+      (r.sections || []).map((s) => ({ ...s, text: (s as { text?: RecordTextLink[] }).text || (/digest/i.test(String(s.name)) ? r.dailyDigest?.text : null) })),
+    );
+    return {
+      first,
+      crumbs: sectionCrumbs('bound-record', [[longDay(first.date), null]]),
+      eyebrow: `Bound Congressional Record · Volume ${first.volumeNumber}`,
+      title: longDay(first.date),
+      sub: first.congress ? `${ordinal(Number(first.congress))} Congress, session ${first.sessionNumber}` : undefined,
+      sections: recordSectionCards(sections),
+      empty: 'No sections have been published for this day yet.',
+      apiPath: `bound-congressional-record/${year}/${month}/${dd}`,
+    };
+  }, [rows, first, year, month, dd]);
+  return { q, m, refreshing: q.isFetching && !q.isLoading, refresh: () => refetchAll(q) };
+}

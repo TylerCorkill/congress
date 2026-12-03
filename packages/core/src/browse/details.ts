@@ -2,8 +2,8 @@
 
 import { useMemo } from 'react';
 import { allPages, useAsync } from '../fetching';
-import { day, join, ordinal, PAGE_SIZE } from '../format';
-import { collectionHref, voteHref } from '../routes';
+import { clip, day, join, legLabel, ordinal, PAGE_SIZE, uniqBy } from '../format';
+import { apiHref, collectionHref, legHref, voteHref } from '../routes';
 import { sectionOfCollection } from '../sections';
 import { useAppDispatch, useDemoKey, type AppDispatch } from '../store';
 import type { Crumb } from '../ui';
@@ -119,3 +119,66 @@ export function useCitedRollCall(vref: VoteRef) {
     failure: vref.chamber === 'House' && vref.congress < 115 ? 'The congress.gov API has House roll calls from the 115th Congress (2017) on.' : 'The roll call could not be loaded.',
   };
 }
+
+// ---------- plain data for the detail pages ----------
+
+/** Request options for a sub-list page: forceRefetch after a pull to refresh (n > 0). */
+export const opts = (n = 0) => ({ subscribe: false, forceRefetch: n > 0 }) as const;
+
+/** A fact in a detail page's fact row; href makes the value a link. Empty values are left out. */
+export type Fact = { k: string; v: string | number | null | undefined | false; href?: string | null };
+/** A linked record: its label, an optional muted second line, and where it goes. */
+export type RecordLink = { label: string; sub?: string | null; href?: string | null };
+export type RecordGroup = { section: string; items: RecordLink[] };
+
+// "Committees / Reports / 119th Congress / H. Rept. 119-12": the section, then the
+// collection's tab (skipped when it has the section's own name), then the rest.
+export function sectionCrumbs(colKey: string, rest: Crumb[]): Crumb[] {
+  const s = sectionOfCollection(colKey);
+  if (!s) return rest;
+  const tab = s.tabs.find((t) => t.collection === colKey);
+  return [[s.name, s.tabs[0].href], ...(tab && tab.label !== s.name ? ([[tab.label, tab.href]] as Crumb[]) : []), ...rest];
+}
+export const congressCrumb = (colKey: string, congress: number): Crumb => [`${ordinal(congress)} Congress`, collectionHref(colKey, { congress })];
+
+type CommitteeRef = { url?: string; name?: string; systemCode?: string; chamber?: string; referralDate?: string; activities?: { name?: string; date?: string }[] };
+export const committeeItems = (list: CommitteeRef[] = []): RecordLink[] =>
+  list.map((c) => ({
+    href: apiHref(c.url),
+    label: c.name || String(c.systemCode || '').toUpperCase(),
+    sub: join(c.chamber, c.referralDate && `referred ${day(c.referralDate)}`, ...(c.activities || []).map((a) => `${a.name} · ${day(a.date)}`)),
+  }));
+
+type LegRef = { url?: string; congress?: number; type?: string; number?: string | number; title?: string };
+export const legItems = (list: LegRef[] = []): RecordLink[] =>
+  list.map((b) => ({
+    href: apiHref(b.url) || legHref(b.congress, b.type, b.number),
+    label: legLabel(b.type, b.number),
+    sub: join(b.title && clip(b.title, 90), b.congress && `${ordinal(b.congress)} Congress`),
+  }));
+
+export const treatyItems = (list: { url?: string; congress?: number; number?: number | string; part?: string }[] = []): RecordLink[] =>
+  list.map((x) => ({ href: apiHref(x.url), label: `Treaty Doc. ${x.congress}-${x.number}${x.part || ''}` }));
+
+// Text versions come as [{formats: [...]}] or flat [{type, url}].
+export type TextFormat = { url?: string; type?: string; isErrata?: string };
+export const textFormats = (list: unknown[] = []) => list.flatMap((x) => ((x as { formats?: TextFormat[] }).formats || [x as TextFormat]) as TextFormat[]);
+
+type ActionLike = { actionDate?: string | null; text?: string | null };
+// A record's actions, each once (the API repeats some), newest first as the API gives them.
+export const uniqActions = <A extends ActionLike>(list: A[] | null | undefined) => uniqBy(list || [], (a) => `${a.actionDate}|${a.text}`);
+
+// The earliest action date whose text passes a test.
+export const firstDate = (actions: { actionDate?: string; text?: string }[], test: (t: string) => boolean) =>
+  actions
+    .filter((a) => a.actionDate && test(a.text || ''))
+    .map((a) => a.actionDate!)
+    .sort()[0];
+
+/** One step of a progress strip (nomination, treaty). */
+export type Step = { label: string; date?: string; done: boolean; final?: boolean; halted?: boolean };
+
+// RTK Query results a page can refetch (forced: past the proxy's disk cache).
+export const refetchAll = (...qs: { isUninitialized?: boolean; refetch: () => unknown }[]) => {
+  for (const q of qs) if (!q.isUninitialized) void q.refetch();
+};

@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useMemo, useState } from 'react';
-import { useAsync } from '../fetching';
+import { useAsync, useRefresh } from '../fetching';
 import { CURRENT_CONGRESS, lc, ordinal, PAGE_SIZE } from '../format';
 import { useNavigator } from '../nav';
 import { withParams } from '../routes';
@@ -64,7 +64,8 @@ export function useCollectionView(colKey: string, params: Record<string, string>
   const hrefWith = (o: Record<string, unknown>) =>
     withParams(`/browse/${colKey}`, { congress: congress && congress !== CURRENT_CONGRESS ? congress : '', ...(col.sub ? { [col.sub.param]: sub } : {}), ...o });
 
-  const q = useAsync(() => col.list(dispatch, { congress, sub, offset, limit: size }), [colKey, congress, sub, offset, size]);
+  const [n, bump] = useRefresh();
+  const q = useAsync(() => col.list(dispatch, { congress, sub, offset, limit: size, force: n > 0 }), [colKey, congress, sub, offset, size, n]);
   const items = useMemo(() => {
     const list = q.data?.items || [];
     return col.sortPage ? [...list].sort(col.sortPage) : list;
@@ -111,5 +112,10 @@ export function useCollectionView(colKey: string, params: Record<string, string>
     pickSub: (v: string) => nav.push(hrefWith({ [col.sub!.param]: v, offset: '' })),
     paged: !subset && (total > size || offset > 0),
     pageHref: (o: number) => hrefWith({ offset: o || '' }),
+    /** Pull to refresh: reload the page past the caches (the rows' details stay). */
+    refresh: () => {
+      setSubset(null);
+      bump();
+    },
   };
 }
