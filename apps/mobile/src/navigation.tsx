@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, type ReactNode } from 'react';
 import { router, usePathname, useSegments } from 'expo-router';
 import { NavigatorProvider, type Navigator } from '@congress/core/nav';
 import { sectionOf, sectionOfCollection } from '@congress/core/sections';
+import { redirectedHref, splitHref } from '@congress/core/legacy';
 
 // Web paths on Expo Router.
 //
@@ -26,25 +27,12 @@ export const TAB_ROOT: Record<TabKey, string> = { bills: '/', members: '/members
 
 const isTab = (s: string | undefined): s is TabKey => !!s && (TABS as readonly string[]).includes(s);
 
-export function splitHref(href: string): { path: string; query: string } {
-  const i = href.search(/[?#]/);
-  const path = (i < 0 ? href : href.slice(0, i)) || '/';
-  const query = i < 0 ? '' : href.slice(i).replace(/#.*$/, '');
-  return { path: path.startsWith('/') ? path : `/${path}`, query };
-}
+// Path helpers and the web's redirects (/watchlist, /browse/house-votes) are shared with
+// the web app: @congress/core/legacy.
+export { splitHref };
 
-// The web app's redirects (apps/web/next.config.ts), for old links.
-export function normalizeHref(href: string): string {
-  const { path, query } = splitHref(href);
-  const p = path.length > 1 ? path.replace(/\/+$/, '') : path;
-  if (p === '/watchlist') return '/';
-  if (p === '/browse/house-votes') {
-    const params = new URLSearchParams(query);
-    params.set('chamber', 'house');
-    return `/votes?${params}`;
-  }
-  return p + query;
-}
+/** A web href with the web app's redirects applied (and no trailing slash). */
+export const normalizeHref = redirectedHref;
 
 /** The tab whose root is this path, if any. */
 export function rootTab(path: string): TabKey | undefined {
@@ -71,6 +59,22 @@ export function tabOf(path: string): TabKey {
 export function tabHref(tab: TabKey, href: string): string {
   const { path, query } = splitHref(href);
   return `/(tabs)/(${tab})${path === '/' ? '' : path}${query}`;
+}
+
+/** The Expo Router href a web href opens at as a deep link: in the tab of its section. */
+export function deepLinkHref(href: string): string {
+  const target = normalizeHref(href);
+  return tabHref(tabOf(splitHref(target).path), target);
+}
+
+/**
+ * Opens a web href as a deep link while the app is running: in the tab of its section,
+ * with that tab's root list beneath it (withAnchor), so Back (and Android's back key)
+ * returns to the list. app/+native-intent.tsx calls this for links that arrive while the
+ * app is open; a cold start gets the same stack from Expo Router's initial state.
+ */
+export function openDeepLink(href: string): void {
+  router.navigate(deepLinkHref(href), { withAnchor: true });
 }
 
 /** The current tab from Expo Router's segments (['(tabs)', '(members)', 'member', '[id]']). */
