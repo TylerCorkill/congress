@@ -178,7 +178,7 @@ export function DailyRecordScreen({ volume, issue }: { volume: number; issue: nu
                 {m.nextHref && <LinkButton href={m.nextHref}>Next issue</LinkButton>}
                 <OpenOn url={m.fullPdf} label="Full issue PDF" />
                 {m.entire.map((x) => (
-                  <Button key={x.url} onPress={() => openExternal(x.url)}>{`${x.label} ↗`}</Button>
+                  <Button key={x.url} onPress={() => openExternal(x.url)}>{`${x.label} \u2197\uFE0E`}</Button>
                 ))}
               </>
             }

@@ -54,13 +54,7 @@ export function AmendmentScreen({ congress, type, number }: { congress: number; 
             {a.latestAction && (
               <Panel>
                 <PanelHead title="Latest action" />
-                <Text>
-                  <Text weight={600} num>
-                    {day(a.latestAction.actionDate)}
-                  </Text>
-                  {' · '}
-                </Text>
-                <CitedText text={a.latestAction.text} congress={congress} date={a.latestAction.actionDate} token="body" />
+                <CitedText text={a.latestAction.text} congress={congress} date={a.latestAction.actionDate} token="body" lead={`${day(a.latestAction.actionDate)} · `} />
               </Panel>
             )}
             <RollCallsPanel title="Roll-call votes" refs={refs} loading={actions.loading} />

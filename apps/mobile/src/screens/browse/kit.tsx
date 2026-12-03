@@ -157,7 +157,7 @@ export function OpenOn({ url, label = 'Open on congress.gov' }: { url?: string |
   if (!href) return null;
   return (
     <Button variant="primary" onPress={() => openExternal(href)} accessibilityHint="Opens outside the app">
-      {`${label} ↗`}
+      {`${label} \u2197\uFE0E`}
     </Button>
   );
 }
@@ -288,7 +288,7 @@ export function LinkText({ href, children, sub, token = 'control' }: { href?: st
       style={({ pressed }) => ({ minHeight: MIN_TOUCH, justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
     >
       <Text token={token} tone="accent">
-        {external ? `${children} ↗` : children}
+        {external ? `${children} \u2197\uFE0E` : children}
       </Text>
       {sub ? (
         <Text token="small" tone="muted">
@@ -492,11 +492,16 @@ export function ChartCard({ title, blurb, legend, hideable = false, children }: 
 // ---------- text ----------
 
 /** Action text with its citations ("H.R. 12", "Record Vote Number: 274") as in-app links. */
-export function CitedText({ text, congress, date, token = 'control' }: { text?: string | null; congress: number; date?: string | null; token?: 'control' | 'body' }) {
+export function CitedText({ text, congress, date, token = 'control', lead }: { text?: string | null; congress: number; date?: string | null; token?: 'control' | 'body'; lead?: string }) {
   const go = useGo();
   const segs = citationSegments(text, congress, date);
   return (
     <Text token={token} selectable>
+      {lead ? (
+        <Text token={token} weight={600} num>
+          {lead}
+        </Text>
+      ) : null}
       {segs.map((s, i) =>
         s.href ? (
           <Text key={i} token={token} tone="accent" accessibilityRole="link" onPress={() => go(s.href)}>

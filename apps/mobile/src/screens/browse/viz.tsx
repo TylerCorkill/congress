@@ -4,7 +4,7 @@ import type { CalMeeting } from '@congress/core/charts/browse';
 import { meetingLine, useHouseVotesViz, useMeetingsViz, useNominationMargins, useNominationPipeline, useRecordViz, type VizProps } from '@congress/core/browse/viz';
 import { meetingStatusTag } from '@congress/core/browse/rows';
 import { useNavigator } from '@congress/core/nav';
-import { Button, Loading, SegmentedControl } from '@congress/ui';
+import { Button, Loading, SegmentedControl, Select } from '@congress/ui';
 import { Text, useTheme } from '@congress/ui/native';
 import { CalendarHeatmap, MarginsChart, PartyMap, RecordChart } from '~/charts';
 import { ErrorBox } from '~/components/common';
@@ -73,7 +73,11 @@ function NominationPipeline({ congress, total, showItems, clearSignal }: Pick<Vi
         <ErrorBox error={q.error} />
       ) : (
         <>
-          <SegmentedControl aria-label="Group nominations by" options={v.splits} value={v.split} onChange={v.setSplit} />
+          {v.splits.length > 3 ? (
+            <Select label="Group nominations by" options={v.splits.map(([id, label]) => ({ id, label }))} value={v.split} onChange={v.setSplit} />
+          ) : (
+            <SegmentedControl aria-label="Group nominations by" options={v.splits} value={v.split} onChange={v.setSplit} />
+          )}
           <View accessibilityLabel="Nominations by stage" style={{ flexDirection: 'row', height: 36, gap: 2, borderRadius: t.radii.control, overflow: 'hidden' }}>
             {stages
               .filter((r) => r.n)

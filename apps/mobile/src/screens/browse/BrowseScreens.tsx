@@ -154,7 +154,7 @@ export function CollectionScreen({ colKey, params }: { colKey: string; params: R
       <SearchField label="Filter this page" value={v.filter} onChange={v.setFilter} placeholder="Search this page…" autoComplete="off" />
       <Pressable accessibilityRole="link" accessibilityHint="Opens outside the app" onPress={() => openExternal(col.site || 'https://www.congress.gov/')} style={{ minHeight: 44, justifyContent: 'center' }}>
         <Text token="control" weight={500} tone="accent">
-          congress.gov ↗
+          {'congress.gov \u2197\uFE0E'}
         </Text>
       </Pressable>
     </View>
