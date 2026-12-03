@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import { MeetingView } from '@/components/browse/details';
-import { validId } from '@/lib/params';
+import { validId } from '@congress/core/params';
 
 export default async function MeetingPage({ params }: { params: Promise<{ congress: string; chamber: string; id: string }> }) {
   const p = await params;

@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import { BillView } from '@/components/views/BillView';
-import { isBillType } from '@/lib/format';
+import { isBillType } from '@congress/core/format';
 
 export default async function BillPage({ params }: { params: Promise<{ congress: string; type: string; number: string }> }) {
   const p = await params;

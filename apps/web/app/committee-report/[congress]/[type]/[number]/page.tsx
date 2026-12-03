@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import { ReportView } from '@/components/browse/details';
-import { validId } from '@/lib/params';
+import { validId } from '@congress/core/params';
 
 export default async function ReportPage({ params }: { params: Promise<{ congress: string; type: string; number: string }> }) {
   const p = await params;

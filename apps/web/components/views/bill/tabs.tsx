@@ -11,10 +11,10 @@ import {
 } from '@congress/api/generated';
 import type { BillAction, BillAmendment, BillCosponsor, BillDetail } from '@congress/api/types';
 import { Avatar, Button, Party, Pill, SegmentedControl } from '@congress/ui';
-import type { AsyncState } from '@/lib/fetching';
+import type { AsyncState } from '@congress/core/fetching';
 import { linkCitations } from '@/lib/citations';
-import { amdtLabel, clip, day, label, ordinal, partyKey, safeUrl } from '@/lib/format';
-import { amendmentHref, apiHref, billHref, memberHref } from '@/lib/routes';
+import { amdtLabel, clip, day, label, ordinal, partyKey, safeUrl } from '@congress/core/format';
+import { amendmentHref, apiHref, billHref, memberHref } from '@congress/core/routes';
 import { sponsorName, sponsorTag } from '../../bills';
 import { Empty, ErrorBox, Loading, photoUrl, SafeHtml } from '../../ui';
 import { amendmentOutcome } from './charts';

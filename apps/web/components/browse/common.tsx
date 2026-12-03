@@ -1,11 +1,11 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import type { AppDispatch } from '@/store/store';
-import { useAppDispatch, useDemoKey } from '@/store/hooks';
-import { usePooledDetails } from '@/lib/fetching';
-import { amdtLabel, day, join, label, lc } from '@/lib/format';
-import { memberHref } from '@/lib/routes';
+import type { AppDispatch } from '@congress/core/store';
+import { useAppDispatch, useDemoKey } from '@congress/core/store';
+import { usePooledDetails } from '@congress/core/fetching';
+import { amdtLabel, day, join, label, lc } from '@congress/core/format';
+import { memberHref } from '@congress/core/routes';
 import type { PillTone } from '@congress/ui';
 import { Empty, Grid, LinkCard, Party, Pill } from '../ui';
 import { LoadingRow, ResultRow, ResultsTable, RowNum } from '../page';

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { pool } from '@/lib/fetching';
+import { pool } from '@congress/core/fetching';
 
 // Load a record per key, 6 at a time, into a Map that only grows (null = failed). Unlike
 // usePooledDetails, a key already loaded or in flight isn't fetched again when the key

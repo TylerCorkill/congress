@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import { AmendmentView } from '@/components/browse/details';
-import { validId } from '@/lib/params';
+import { validId } from '@congress/core/params';
 
 export default async function AmendmentPage({ params }: { params: Promise<{ congress: string; type: string; number: string }> }) {
   const p = await params;

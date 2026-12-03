@@ -2,13 +2,13 @@
 
 import Link from 'next/link';
 import { useMemo, useState, type ReactNode } from 'react';
-import { useAppDispatch, useDemoKey } from '@/store/hooks';
-import type { AppDispatch } from '@/store/store';
-import { allPages, useAsync } from '@/lib/fetching';
-import { day, join, ordinal, PAGE_SIZE, safeUrl, uniqBy } from '@/lib/format';
+import { useAppDispatch, useDemoKey } from '@congress/core/store';
+import type { AppDispatch } from '@congress/core/store';
+import { allPages, useAsync } from '@congress/core/fetching';
+import { day, join, ordinal, PAGE_SIZE, safeUrl, uniqBy } from '@congress/core/format';
 import { linkCitations } from '@/lib/citations';
-import { collectionHref, voteHref } from '@/lib/routes';
-import { sectionOfCollection } from '@/lib/sections';
+import { collectionHref, voteHref } from '@congress/core/routes';
+import { sectionOfCollection } from '@congress/core/sections';
 import { Button } from '@congress/ui';
 import { Empty, ErrorBox, Loading, Pagination } from '../../ui';
 import { Panel, PanelHead, type Crumb } from '../../page';

@@ -4,12 +4,12 @@ import Link from 'next/link';
 import { useMemo, useState, type ReactNode } from 'react';
 import { congressApi } from '@congress/api/generated';
 import { LinkButton, Party, Pill, SegmentedControl, Select, VoteTag, cx, type PillTone } from '@congress/ui';
-import { useAppDispatch } from '@/store/hooks';
-import { allPages, useAsync } from '@/lib/fetching';
-import { PARTY_NAME, partyKey, STATES, stateCode, type PartyKey } from '@/lib/format';
-import { citationHref } from '@/lib/citations';
-import { legHref, memberHref } from '@/lib/routes';
-import { voteOutcome, type RollCall, type VoteCast, type VoteMember, type VoteRow } from '@/lib/votes';
+import { useAppDispatch } from '@congress/core/store';
+import { allPages, useAsync } from '@congress/core/fetching';
+import { PARTY_NAME, partyKey, STATES, stateCode, type PartyKey } from '@congress/core/format';
+import { citationHref } from '@congress/core/citations';
+import { legHref, memberHref } from '@congress/core/routes';
+import { voteOutcome, type RollCall, type VoteCast, type VoteMember, type VoteRow } from '@congress/core/votes';
 import { Panel, PanelHead } from '../../page';
 
 // Pieces shared by the roll-call pages (/vote/senate/..., /house-vote/...) and the Votes list.

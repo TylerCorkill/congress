@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import { CollectionView } from '@/components/browse/BrowseViews';
 import { COLLECTION_KEYS } from '@/components/browse/keys';
-import { str, type SearchParams } from '@/lib/params';
+import { str, type SearchParams } from '@congress/core/params';
 
 export default async function CollectionPage({ params, searchParams }: { params: Promise<{ key: string }>; searchParams: Promise<SearchParams> }) {
   const { key } = await params;

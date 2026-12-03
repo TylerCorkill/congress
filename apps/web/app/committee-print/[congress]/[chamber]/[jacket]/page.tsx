@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import { PrintView } from '@/components/browse/details';
-import { validId } from '@/lib/params';
+import { validId } from '@congress/core/params';
 
 export default async function PrintPage({ params }: { params: Promise<{ congress: string; chamber: string; jacket: string }> }) {
   const p = await params;

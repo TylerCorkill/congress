@@ -1,7 +1,7 @@
 'use client';
 
 import { type ReactNode } from 'react';
-import type { AppDispatch } from '@/store/store';
+import type { AppDispatch } from '@congress/core/store';
 import { KeyRequired, Panel, PanelHead } from '../../page';
 
 // Charts above a Browse collection's list. Each gets the rows' detail records the

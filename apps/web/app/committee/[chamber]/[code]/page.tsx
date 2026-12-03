@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import { CommitteeView } from '@/components/browse/details';
-import { validId, num, str, type SearchParams } from '@/lib/params';
+import { validId, num, str, type SearchParams } from '@congress/core/params';
 
 export default async function CommitteePage({ params, searchParams }: { params: Promise<{ chamber: string; code: string }>; searchParams: Promise<SearchParams> }) {
   const p = await params;

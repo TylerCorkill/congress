@@ -1,8 +1,8 @@
 import { notFound } from 'next/navigation';
 import { FingerprintView } from '@/components/fingerprint/FingerprintView';
-import { FIRST_CONGRESS, type FPChamber, type FPParty } from '@/lib/fingerprint';
-import { CURRENT_CONGRESS, STATES } from '@/lib/format';
-import { num, str, type SearchParams } from '@/lib/params';
+import { FIRST_CONGRESS, type FPChamber, type FPParty } from '@congress/core/fingerprint';
+import { CURRENT_CONGRESS, STATES } from '@congress/core/format';
+import { num, str, type SearchParams } from '@congress/core/params';
 
 // /fingerprint/{congress}?party=D|R|I&state=OR&chamber=house|senate&area=&offset=
 // The legislative fingerprint of a whole Congress, a party, a state's delegation or a

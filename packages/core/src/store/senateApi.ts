@@ -1,6 +1,6 @@
 import { createApi } from '@reduxjs/toolkit/query/react';
 import { apiBaseQuery } from '@congress/api/base';
-import type { RollCall, SenateVoteList } from '@/lib/votes';
+import type { RollCall, SenateVoteList } from '../votes';
 
 // The only hand-written endpoints: Senate roll calls aren't in the congress.gov API
 // (so not in its OpenAPI spec). The server parses senate.gov XML into JSON

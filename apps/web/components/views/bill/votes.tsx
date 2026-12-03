@@ -3,12 +3,12 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Pill } from '@congress/ui';
-import { clip, day, fmtDay, partyKey, PARTY_NAME, toT, type PartyKey } from '@/lib/format';
-import { voteHref } from '@/lib/routes';
-import type { RollCall } from '@/lib/votes';
+import { clip, day, fmtDay, partyKey, PARTY_NAME, toT, type PartyKey } from '@congress/core/format';
+import { voteHref } from '@congress/core/routes';
+import type { RollCall } from '@congress/core/votes';
 import { VoteChart, type VoteChartRow } from '../../charts/billCharts';
 import { KeyRequired, PanelHead } from '../../page';
-import { useDemoKey } from '@/store/hooks';
+import { useDemoKey } from '@congress/core/store';
 import { Empty, ErrorBox, Loading } from '../../ui';
 import { tallyByParty, useRollCall, type VoteRef } from '../../votes';
 

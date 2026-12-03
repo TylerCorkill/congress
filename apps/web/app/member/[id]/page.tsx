@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import { MemberView } from '@/components/views/MemberView';
-import { num, str, validId, type SearchParams } from '@/lib/params';
+import { num, str, validId, type SearchParams } from '@congress/core/params';
 
 export default async function MemberPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<SearchParams> }) {
   const { id } = await params;

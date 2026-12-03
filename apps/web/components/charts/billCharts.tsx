@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, type ReactNode } from 'react';
-import { DAY_MS, fmtDay, PARTY_NAME, plural, type PartyKey } from '@/lib/format';
+import { DAY_MS, fmtDay, PARTY_NAME, plural, type PartyKey } from '@congress/core/format';
 import { ChartFrame, countTicks, Legend, r1, Svg, timeTicks, tipProps, TipTable } from './core';
 import { hideTip, showTip } from './tooltip';
 

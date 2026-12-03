@@ -2,11 +2,11 @@
 
 import Link from 'next/link';
 import { useMemo } from 'react';
-import { useGetSenateVoteListQuery, useGetSenateVoteQuery } from '@/store/senateApi';
-import { useDemoKey } from '@/store/hooks';
-import { day, join, ordinal } from '@/lib/format';
-import { senateVoteHref, votesHref } from '@/lib/routes';
-import { senateVoteRow } from '@/lib/votes';
+import { useGetSenateVoteListQuery, useGetSenateVoteQuery } from '@congress/core/store';
+import { useDemoKey } from '@congress/core/store';
+import { day, join, ordinal } from '@congress/core/format';
+import { senateVoteHref, votesHref } from '@congress/core/routes';
+import { senateVoteRow } from '@congress/core/votes';
 import { Breadcrumbs, DetailHeader, LegendItems, OpenOn, Panel, PanelHead, SourceCard, StatTiles } from '../page';
 import { ErrorBox, Loading } from '../ui';
 import { measureHref, MemberVotes, PartyTable, partyTotalsOf, ResultPill, RollNav, SeatGrid, totalsTiles, useSenateBioguide, withBioguide } from './votes/parts';

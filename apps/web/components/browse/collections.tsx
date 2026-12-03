@@ -3,9 +3,9 @@
 import type { ComponentType } from 'react';
 import { congressApi as api } from '@congress/api/generated';
 import type * as G from '@congress/api/generated';
-import type { AppDispatch } from '@/store/store';
-import { amdtLabel, clip, congressFirstYear, dateTime, day, join, label, lc, legLabel, longDay, ordinal, stripTags, TYPE_LABEL, uniqBy } from '@/lib/format';
-import { billHref, houseVoteHref, withParams } from '@/lib/routes';
+import type { AppDispatch } from '@congress/core/store';
+import { amdtLabel, clip, congressFirstYear, dateTime, day, join, label, lc, legLabel, longDay, ordinal, stripTags, TYPE_LABEL, uniqBy } from '@congress/core/format';
+import { billHref, houseVoteHref, withParams } from '@congress/core/routes';
 import { Pill } from '../ui';
 import { amendmentOutcome, cmteNames, LatestLine, Lines, MeetingStatusPill, nominationId, nominationStatus, voteResultCls, type RowConfig } from './common';
 import type { VizProps } from './viz';

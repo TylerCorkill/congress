@@ -1,6 +1,6 @@
 import { BillsView } from '@/components/views/BillsView';
-import { CURRENT_CONGRESS, isBillChamber, PAGE_SIZE, typeInChamber } from '@/lib/format';
-import { num, str, type SearchParams } from '@/lib/params';
+import { CURRENT_CONGRESS, isBillChamber, PAGE_SIZE, typeInChamber } from '@congress/core/format';
+import { num, str, type SearchParams } from '@congress/core/params';
 
 const day = (v: string) => (/^\d{4}-\d{2}-\d{2}$/.test(v) && !isNaN(Date.parse(v)) ? v : '');
 const LIMITS = [20, 50, 100];

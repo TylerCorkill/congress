@@ -11,10 +11,10 @@ import {
 } from '@congress/api/generated';
 import type { BillDetail, BillListItem } from '@congress/api/types';
 import { Button, Empty, Pagination, SearchField, SegmentedControl, Select } from '@congress/ui';
-import { useAppDispatch, useDemoKey } from '@/store/hooks';
-import { type BillChamber, CURRENT_CONGRESS, fmtDate, isBillChamber, isBillType, label, ordinal, PAGE_SIZE, TYPE_LABEL, TYPE_NAME, typeInChamber } from '@/lib/format';
-import { billHref, withParams } from '@/lib/routes';
-import { usePooledDetails } from '@/lib/fetching';
+import { useAppDispatch, useDemoKey } from '@congress/core/store';
+import { type BillChamber, CURRENT_CONGRESS, fmtDate, isBillChamber, isBillType, label, ordinal, PAGE_SIZE, TYPE_LABEL, TYPE_NAME, typeInChamber } from '@congress/core/format';
+import { billHref, withParams } from '@congress/core/routes';
+import { usePooledDetails } from '@congress/core/fetching';
 import { BillStage, billStage, SponsorLine, SupportersChip, type SponsorLike } from '../bills';
 import { FilterChips, FilterGroup, FilterPanel, PageHeader, ResultRow, ResultsTable, RowNum } from '../page';
 import { ErrorBox, Loading } from '../ui';

@@ -2,8 +2,8 @@
 
 import type { ReactNode } from 'react';
 import type { SponsoredItem } from '@congress/api/types';
-import { congressFirstYear, ordinal, type PartyKey } from '@/lib/format';
-import { stageFromLatest, type Stage } from '@/lib/status';
+import { congressFirstYear, ordinal, type PartyKey } from '@congress/core/format';
+import { stageFromLatest, type Stage } from '@congress/core/status';
 import { BarRows, CongressBars, MonthBars, Treemap, type Tile } from '../charts/viz';
 
 // The legislative fingerprint's pieces, shared by a member's page and the group pages

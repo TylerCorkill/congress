@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import { TreatyView } from '@/components/browse/details';
-import { validId } from '@/lib/params';
+import { validId } from '@congress/core/params';
 
 export default async function TreatyPage({ params }: { params: Promise<{ congress: string; number: string; suffix?: string[] }> }) {
   const p = await params;

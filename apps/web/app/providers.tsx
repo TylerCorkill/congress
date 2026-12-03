@@ -4,8 +4,8 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Provider } from 'react-redux';
 import { RouterProvider } from 'react-aria-components';
-import { makeStore } from '@/store/store';
-import type { ConfigState } from '@/store/configSlice';
+import { makeStore } from '@congress/core/store';
+import type { ConfigState } from '@congress/core/store';
 
 export function Providers({ config, children }: { config: ConfigState; children: React.ReactNode }) {
   const [store] = useState(() => makeStore({ config }));

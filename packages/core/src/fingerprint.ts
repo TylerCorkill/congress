@@ -1,3 +1,4 @@
+import { getApiOrigin } from '@congress/api/base';
 import { STATES, type PartyKey } from './format';
 import type { Stage } from './status';
 
@@ -65,7 +66,7 @@ const loaded = new Map<number, { data: Fingerprint; at: number }>();
 const sleep = (ms: number, signal?: AbortSignal) =>
   new Promise<void>((resolve, reject) => {
     const t = setTimeout(resolve, ms);
-    signal?.addEventListener('abort', () => (clearTimeout(t), reject(new DOMException('Aborted', 'AbortError'))), { once: true });
+    signal?.addEventListener('abort', () => (clearTimeout(t), reject(Object.assign(new Error('Aborted'), { name: 'AbortError' }))), { once: true });
   });
 
 // Load a Congress's aggregate, polling while the server builds it (onProgress gets each
@@ -79,7 +80,7 @@ export async function loadFingerprint(
   for (let first = true; ; first = false) {
     // No cache: 'no-store' here: browsers then send Cache-Control: no-cache. The route
     // answers no-store anyway, and rebuilds only on ?fresh=1.
-    const res = await fetch(`/api/fingerprint/${congress}${fresh && first ? '?fresh=1' : ''}`, { signal });
+    const res = await fetch(`${getApiOrigin()}/api/fingerprint/${congress}${fresh && first ? '?fresh=1' : ''}`, { signal });
     if (res.status === 202) {
       onProgress?.((await res.json()) as FPPending);
       await sleep(2000, signal);

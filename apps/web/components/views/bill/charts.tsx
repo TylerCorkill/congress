@@ -2,10 +2,10 @@
 
 import type { BillAction, BillAmendment, BillCosponsor, BillDetail } from '@congress/api/types';
 import { Pill } from '@congress/ui';
-import { useDemoKey } from '@/store/hooks';
-import type { AsyncState } from '@/lib/fetching';
-import { AMDT_LABEL, DAY_MS, fmtDay, partyKey, PARTY_NAME, toT, type PartyKey } from '@/lib/format';
-import { milestonesFromActions, SHORT_STAGE, type Progress, type Stage } from '@/lib/status';
+import { useDemoKey } from '@congress/core/store';
+import type { AsyncState } from '@congress/core/fetching';
+import { AMDT_LABEL, DAY_MS, fmtDay, partyKey, PARTY_NAME, toT, type PartyKey } from '@congress/core/format';
+import { milestonesFromActions, SHORT_STAGE, type Progress, type Stage } from '@congress/core/status';
 import { AmendmentLegend, ProgressChart, SupportChart, type AmendmentMark, type Outcome, type ProgressRow, type SupportEvent } from '../../charts/billCharts';
 import { ChartCard, NeedsKey, Panel, PanelHead } from '../../page';
 import { Empty, ErrorBox, Loading } from '../../ui';

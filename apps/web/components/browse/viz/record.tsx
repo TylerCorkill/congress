@@ -3,8 +3,8 @@
 import { useRouter } from 'next/navigation';
 import { useMemo } from 'react';
 import type * as G from '@congress/api/generated';
-import { useThrottled } from '@/lib/fetching';
-import { longDay } from '@/lib/format';
+import { useThrottled } from '@congress/core/fetching';
+import { longDay } from '@congress/core/format';
 import { RECORD_SECTIONS, RecordChart, type RecordPages } from '../../charts/viz';
 import { TipTable } from '../../charts/core';
 import { Loading } from '../../ui';

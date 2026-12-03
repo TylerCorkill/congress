@@ -1,6 +1,6 @@
 import { VotesView } from '@/components/views/VotesView';
-import { CURRENT_CONGRESS } from '@/lib/format';
-import { num, str, type SearchParams } from '@/lib/params';
+import { CURRENT_CONGRESS } from '@congress/core/format';
+import { num, str, type SearchParams } from '@congress/core/params';
 
 // /votes?chamber=house|senate&congress=&session=&result=&sort=&offset=
 export default async function VotesPage({ searchParams }: { searchParams: Promise<SearchParams> }) {

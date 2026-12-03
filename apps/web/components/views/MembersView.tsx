@@ -6,11 +6,11 @@ import { useMemo, useState } from 'react';
 import { congressApi, useGetMembersByStateCodeQuery } from '@congress/api/generated';
 import type { MemberListItem } from '@congress/api/types';
 import { Avatar, Button, ComboBox, Pagination, Party, SegmentedControl, TextField } from '@congress/ui';
-import { useAppDispatch } from '@/store/hooks';
-import { allPages, useAsync } from '@/lib/fetching';
-import { FIRST_CONGRESS } from '@/lib/fingerprint';
-import { CURRENT_CONGRESS, congressFirstYear, displayName, ordinal, PAGE_SIZE, PARTY_NAME, partyKey, STATES, stateCode } from '@/lib/format';
-import { memberHref, withParams } from '@/lib/routes';
+import { useAppDispatch } from '@congress/core/store';
+import { allPages, useAsync } from '@congress/core/fetching';
+import { FIRST_CONGRESS } from '@congress/core/fingerprint';
+import { CURRENT_CONGRESS, congressFirstYear, displayName, ordinal, PAGE_SIZE, PARTY_NAME, partyKey, STATES, stateCode } from '@congress/core/format';
+import { memberHref, withParams } from '@congress/core/routes';
 import { FilterChips, FilterGroup, FilterPanel, PageHeader, ResultRow, ResultsTable } from '../page';
 import { Empty, ErrorBox, Loading } from '../ui';
 

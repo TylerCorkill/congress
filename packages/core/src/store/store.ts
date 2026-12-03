@@ -33,7 +33,8 @@ const responseMeta: Middleware = (api) => (next) => (action) => {
   return result;
 };
 
-// One store per browser session, made in app/providers.tsx.
+// One store per app session: apps/web/app/providers.tsx makes it on the web, the native
+// app at its root.
 export function makeStore(preloaded: { config: ConfigState }) {
   return configureStore({
     reducer: rootReducer,

@@ -1,9 +1,9 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { clip, day, join, legLabel, ordinal } from '@/lib/format';
-import { apiHref, collectionHref, legHref } from '@/lib/routes';
-import { sectionOfCollection } from '@/lib/sections';
+import { clip, day, join, legLabel, ordinal } from '@congress/core/format';
+import { apiHref, collectionHref, legHref } from '@congress/core/routes';
+import { sectionOfCollection } from '@congress/core/sections';
 import { Empty } from '../../ui';
 import { Panel, type Crumb, type LinkedItem } from '../../page';
 

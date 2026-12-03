@@ -3,11 +3,11 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCallback, useMemo, useState } from 'react';
-import { useAppDispatch } from '@/store/hooks';
-import { useAsync } from '@/lib/fetching';
-import { CURRENT_CONGRESS, lc, ordinal, PAGE_SIZE } from '@/lib/format';
-import { withParams } from '@/lib/routes';
-import { SECTIONS, sectionOfCollection, type SectionTab } from '@/lib/sections';
+import { useAppDispatch } from '@congress/core/store';
+import { useAsync } from '@congress/core/fetching';
+import { CURRENT_CONGRESS, lc, ordinal, PAGE_SIZE } from '@congress/core/format';
+import { withParams } from '@congress/core/routes';
+import { SECTIONS, sectionOfCollection, type SectionTab } from '@congress/core/sections';
 import { Button, Notice, SearchField, SegmentedControl, Select } from '@congress/ui';
 import { ErrorBox, Loading, Pagination } from '../ui';
 import { PageHeader, Panel } from '../page';

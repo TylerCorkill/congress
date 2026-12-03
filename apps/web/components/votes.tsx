@@ -3,10 +3,10 @@
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { useGetHouseVoteMemberVotesQuery } from '@congress/api/generated';
-import { useGetSenateVoteQuery } from '@/store/senateApi';
-import { day, partyKey, STATES, type PartyKey } from '@/lib/format';
-import { houseRollCall, type RollCall, type VoteCast } from '@/lib/votes';
-import { memberHref, voteHref } from '@/lib/routes';
+import { useGetSenateVoteQuery } from '@congress/core/store';
+import { day, partyKey, STATES, type PartyKey } from '@congress/core/format';
+import { houseRollCall, type RollCall, type VoteCast } from '@congress/core/votes';
+import { memberHref, voteHref } from '@congress/core/routes';
 import { SearchField, SegmentedControl, VoteTag } from '@congress/ui';
 import { Empty, ErrorBox, Loading, Party, Pill, Spacer } from './ui';
 

@@ -3,9 +3,9 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { DivergingBars, Party, SegmentedControl, ShareBars, sharePct, StateTileMap, type StateTile } from '@congress/ui';
-import { NO_AREA, STATE_GRID, stateName, type Fingerprint, type FPBill, type FPMember } from '@/lib/fingerprint';
-import { displayName, PARTY_NAME, type PartyKey } from '@/lib/format';
-import { memberHref } from '@/lib/routes';
+import { NO_AREA, STATE_GRID, stateName, type Fingerprint, type FPBill, type FPMember } from '@congress/core/fingerprint';
+import { displayName, PARTY_NAME, type PartyKey } from '@congress/core/format';
+import { memberHref } from '@congress/core/routes';
 import { LegendItems, Panel, PanelHead } from '../page';
 import { Avatar, photoUrl } from '../ui';
 

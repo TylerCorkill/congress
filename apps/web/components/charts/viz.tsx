@@ -1,7 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { DAY_MS, fmtDay, ordinal } from '@/lib/format';
+import { DAY_MS, fmtDay, ordinal } from '@congress/core/format';
 import { ChartFrame, countTicks, Legend, r1, Svg, timeTicks, tipProps } from './core';
 
 // Charts for the Browse pages and member pages:

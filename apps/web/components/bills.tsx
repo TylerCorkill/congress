@@ -2,9 +2,9 @@
 
 import Link from 'next/link';
 import { Party, Pill, type PillTone } from '@congress/ui';
-import { fmtDate, label, lc } from '@/lib/format';
-import { billHref, memberHref } from '@/lib/routes';
-import { stageClass, stageFromLatest } from '@/lib/status';
+import { fmtDate, label, lc } from '@congress/core/format';
+import { billHref, memberHref } from '@congress/core/routes';
+import { stageClass, stageFromLatest } from '@congress/core/status';
 
 // Bill pieces shared by the Bills list, the bill page, search and member pages.
 
