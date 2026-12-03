@@ -1,0 +1,6 @@
+{
+  // The native side, as Metro sees it: index.ts with ./Button resolving to
+  // Button.native.tsx (moduleSuffixes), the native helpers and the shared *.types.ts.
+  "extends": "@congress/tsconfig/react-native.json",
+  "include": ["src/index.ts", "src/**/*.native.ts", "src/**/*.native.tsx", "src/native", "src/**/*.types.ts"]
+}
