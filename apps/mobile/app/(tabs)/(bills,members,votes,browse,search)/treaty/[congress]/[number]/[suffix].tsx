@@ -1,8 +1,11 @@
 import { useLocalSearchParams } from 'expo-router';
 import { parseTreatyRoute } from '@congress/core/routeParams';
-import { RouteStub } from '~/RouteStub';
+import { NotFound } from '~/RouteStub';
+import { TreatyScreen } from '~/screens/browse/SenateScreens';
 
 export default function TreatyPartRoute() {
   const params = useLocalSearchParams();
-  return <RouteStub title="Treaty" parsed={parseTreatyRoute(params)} issue="#30" />;
+  const r = parseTreatyRoute(params);
+  if (!r) return <NotFound />;
+  return <TreatyScreen key={r.key} congress={r.congress} number={r.number} suffix={r.suffix} />;
 }

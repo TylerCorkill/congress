@@ -1,8 +1,11 @@
 import { useLocalSearchParams } from 'expo-router';
 import { parseRequirementRoute } from '@congress/core/routeParams';
-import { RouteStub } from '~/RouteStub';
+import { NotFound } from '~/RouteStub';
+import { RequirementScreen } from '~/screens/browse/RecordScreens';
 
-export default function RequirementRoute() {
+export default function HouseRequirementRoute() {
   const params = useLocalSearchParams();
-  return <RouteStub title="House requirement" parsed={parseRequirementRoute(params, params)} issue="#30" />;
+  const r = parseRequirementRoute(params, params);
+  if (!r) return <NotFound />;
+  return <RequirementScreen key={r.key} number={r.number} offset={r.offset} />;
 }

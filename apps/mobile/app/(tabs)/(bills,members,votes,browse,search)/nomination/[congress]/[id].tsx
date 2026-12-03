@@ -1,8 +1,11 @@
 import { useLocalSearchParams } from 'expo-router';
 import { parseNominationRoute } from '@congress/core/routeParams';
-import { RouteStub } from '~/RouteStub';
+import { NotFound } from '~/RouteStub';
+import { NominationScreen } from '~/screens/browse/SenateScreens';
 
 export default function NominationRoute() {
   const params = useLocalSearchParams();
-  return <RouteStub title="Nomination" parsed={parseNominationRoute(params)} issue="#30" />;
+  const r = parseNominationRoute(params);
+  if (!r) return <NotFound />;
+  return <NominationScreen key={r.key} congress={r.congress} id={r.id} />;
 }
