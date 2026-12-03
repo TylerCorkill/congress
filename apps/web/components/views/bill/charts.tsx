@@ -4,9 +4,10 @@ import type { BillAction, BillAmendment, BillCosponsor, BillDetail } from '@cong
 import { Pill } from '@congress/ui';
 import { useDemoKey } from '@congress/core/store';
 import type { AsyncState } from '@congress/core/fetching';
+import { billAmendmentOutcome as amendmentOutcome } from '@congress/core/views/bill';
 import { AMDT_LABEL, DAY_MS, fmtDay, partyKey, PARTY_NAME, toT, type PartyKey } from '@congress/core/format';
 import { milestonesFromActions, SHORT_STAGE, type Progress, type Stage } from '@congress/core/status';
-import { AmendmentLegend, ProgressChart, SupportChart, type AmendmentMark, type Outcome, type ProgressRow, type SupportEvent } from '../../charts/billCharts';
+import { AmendmentLegend, ProgressChart, SupportChart, type AmendmentMark, type ProgressRow, type SupportEvent } from '../../charts/billCharts';
 import { ChartCard, NeedsKey, Panel, PanelHead } from '../../page';
 import { Empty, ErrorBox, Loading } from '../../ui';
 
@@ -16,8 +17,7 @@ const STAGE_LABEL: Record<string, string> = {
   Introduced: 'Introduced', Committee: 'Committee', 'Passed House': 'Passed House', 'Passed Senate': 'Passed Senate',
   'To President': 'To President', Law: 'Became law', Vetoed: 'Vetoed', Failed: 'Failed',
 };
-export const amendmentOutcome = (text = ''): Outcome =>
-  /not agreed|failed|rejected|tabled|fell|ruled out of order/i.test(text) ? 'Rejected' : /agreed to|adopted/i.test(text) ? 'Adopted' : 'Other';
+export { amendmentOutcome };
 
 // ---------- progress and amendments ----------
 

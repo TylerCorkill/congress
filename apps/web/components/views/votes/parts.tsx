@@ -2,14 +2,10 @@
 
 import Link from 'next/link';
 import { useMemo, useState, type ReactNode } from 'react';
-import { congressApi } from '@congress/api/generated';
 import { LinkButton, Party, Pill, SegmentedControl, Select, VoteTag, cx, type PillTone } from '@congress/ui';
-import { useAppDispatch } from '@congress/core/store';
-import { allPages, useAsync } from '@congress/core/fetching';
-import { PARTY_NAME, partyKey, STATES, stateCode, type PartyKey } from '@congress/core/format';
-import { citationHref } from '@congress/core/citations';
-import { legHref, memberHref } from '@congress/core/routes';
-import { voteOutcome, type RollCall, type VoteCast, type VoteMember, type VoteRow } from '@congress/core/votes';
+import { PARTY_NAME, partyKey, STATES, type PartyKey } from '@congress/core/format';
+import { memberHref } from '@congress/core/routes';
+import { crossedSet, partyTotalsOf, voteOutcome, VOTE_LABEL, type PartyTotals, type RollCall, type VoteCast, type VoteMember } from '@congress/core/votes';
 import { Panel, PanelHead } from '../../page';
 
 // Pieces shared by the roll-call pages (/vote/senate/..., /house-vote/...) and the Votes list.
@@ -23,45 +19,10 @@ export function ResultPill({ result, strong = false }: { result: string; strong?
   return <Pill tone={tone}>{result}</Pill>;
 }
 
-// The in-app page of a measure a roll call was on: a bill, an amendment or a nomination.
-// House rows carry [type, number]; Senate rows only the cited text ("H.R. 3684", "PN12").
-export function measureHref(row: Pick<VoteRow, 'congress' | 'issue' | 'leg'>): string | null {
-  if (row.leg) return legHref(row.congress, row.leg[0], row.leg[1]);
-  const issue = row.issue.trim();
-  const pn = issue.match(/^PN\s?(\d+(?:-\d+)?)$/i);
-  if (pn) return `/nomination/${row.congress}/${pn[1]}`;
-  const m = issue.match(/^(.*?)\s?(\d+)$/);
-  return m ? citationHref('leg', m[1], m[2], row.congress) : null;
-}
-
 // ---------- totals ----------
 
-export type PartyTotals = { party: PartyKey; yes: number; no: number; present: number; nv: number };
-export const VOTE_LABEL: Record<VoteCast, string> = { Yes: 'Yea', No: 'Nay', Present: 'Present', 'Not Voting': 'Not voting' };
-
-export function partyTotalsOf(members: VoteMember[]): PartyTotals[] {
-  const by = new Map<PartyKey, PartyTotals>();
-  for (const m of members) {
-    const p = partyKey(m.party);
-    const t = by.get(p) || { party: p, yes: 0, no: 0, present: 0, nv: 0 };
-    if (m.vote === 'Yes') t.yes++;
-    else if (m.vote === 'No') t.no++;
-    else if (m.vote === 'Present') t.present++;
-    else t.nv++;
-    by.set(p, t);
-  }
-  return (['D', 'I', 'R'] as PartyKey[]).filter((p) => by.has(p)).map((p) => by.get(p)!);
-}
-
-export function totalsTiles(rows: PartyTotals[]) {
-  const sum = (k: keyof Omit<PartyTotals, 'party'>) => rows.reduce((n, r) => n + r[k], 0);
-  return [
-    { n: sum('yes'), label: 'Yea', tone: 'yes' as const },
-    { n: sum('no'), label: 'Nay', tone: 'no' as const },
-    ...(sum('present') ? [{ n: sum('present'), label: 'Present', tone: 'muted' as const }] : []),
-    { n: sum('nv'), label: 'Not voting', tone: 'muted' as const },
-  ];
-}
+export { measureHref, partyTotalsOf, totalsTiles, VOTE_LABEL, withBioguide, type PartyTotals } from '@congress/core/votes';
+export { useSenateBioguide } from '@congress/core/views/rollCall';
 
 // Party / Yea / Nay / (Present) / Not voting.
 export function PartyTable({ rows }: { rows: PartyTotals[] }) {
@@ -163,18 +124,6 @@ export function SeatGrid({ members }: { members: VoteMember[] }) {
 type Show = 'all' | 'Yes' | 'No' | 'crossed';
 type GroupBy = 'state' | 'party' | 'vote';
 
-// Who voted against most of their own party (Yea/Nay only).
-function crossedSet(members: VoteMember[]) {
-  const maj = new Map<PartyKey, VoteCast>();
-  for (const p of ['D', 'R', 'I'] as PartyKey[]) {
-    const ms = members.filter((m) => partyKey(m.party) === p);
-    const y = ms.filter((m) => m.vote === 'Yes').length;
-    const n = ms.filter((m) => m.vote === 'No').length;
-    if (y !== n) maj.set(p, y > n ? 'Yes' : 'No');
-  }
-  return new Set(members.filter((m) => (m.vote === 'Yes' || m.vote === 'No') && maj.has(partyKey(m.party)) && maj.get(partyKey(m.party)) !== m.vote));
-}
-
 // The member list with a Yea / Nay / Crossed party filter and grouping. Each name links
 // to its member page when the Bioguide ID is known.
 export function MemberVotes({ data, title, note }: { data: RollCall; title: string; note?: ReactNode }) {
@@ -259,55 +208,4 @@ function MemberLine({ m, label }: { m: VoteMember; label: string }) {
       </VoteTag>
     </div>
   );
-}
-
-// ---------- Senate Bioguide IDs ----------
-
-const norm = (s: string) =>
-  s
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .toLowerCase()
-    .replace(/[^a-z]/g, '');
-
-// senate.gov's roll-call XML names senators by LIS ID only. Match them to Bioguide IDs by
-// state and last name against the Congress's member list (one to three requests, cached a
-// day by the proxy). Skipped in demo mode; unmatched senators just don't link.
-export function useSenateBioguide(congress: number, enabled: boolean) {
-  const dispatch = useAppDispatch();
-  const q = useAsync(
-    (signal) =>
-      allPages(
-        (offset, limit) =>
-          // currentMember=false: without it congress.gov lists only members serving today.
-          dispatch(congressApi.endpoints.getMembersByCongressNumber.initiate({ congress, offset, limit, currentMember: false }, { subscribe: false })).unwrap(),
-        (r) => r.members,
-        { maxPages: 4, signal },
-      ),
-    [congress],
-    enabled,
-  );
-  return useMemo(() => {
-    const ids = new Map<string, string>();
-    for (const m of q.data || []) {
-      if (!m.bioguideId || !(m.terms?.item || []).some((t) => /senate/i.test(t.chamber || ''))) continue;
-      const last = String(m.name || '').split(',')[0];
-      ids.set(`${stateCode(m.state)}|${norm(last)}`, m.bioguideId);
-    }
-    return ids;
-  }, [q.data]);
-}
-
-export function withBioguide(data: RollCall, ids: Map<string, string>): RollCall {
-  if (!ids.size) return data;
-  return {
-    ...data,
-    members: data.members.map((m) => {
-      if (m.bioguideId) return m;
-      // "Catherine Cortez Masto": try everything after the first name, then the last word.
-      const words = m.name.split(' ');
-      const id = ids.get(`${m.state}|${norm(words.slice(1).join(' ') || m.name)}`) || ids.get(`${m.state}|${norm(words[words.length - 1])}`);
-      return id ? { ...m, bioguideId: id } : m;
-    }),
-  };
 }

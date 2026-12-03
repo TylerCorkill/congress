@@ -2,16 +2,11 @@
 
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
-import {
-  useGetBillSummariesQuery,
-  useGetBillTextsQuery,
-  type GetBillRelatedBillsApiResponse,
-  type GetBillSummariesApiArg,
-  type GetBillTextsApiArg,
-} from '@congress/api/generated';
+import type { GetBillRelatedBillsApiResponse, GetBillSummariesApiArg, GetBillTextsApiArg } from '@congress/api/generated';
 import type { BillAction, BillAmendment, BillCosponsor, BillDetail } from '@congress/api/types';
 import { Avatar, Button, Party, Pill, SegmentedControl } from '@congress/ui';
 import type { AsyncState } from '@congress/core/fetching';
+import { actionChamber, actionsNewestFirst, useBillSummaries, useBillTexts } from '@congress/core/views/bill';
 import { linkCitations } from '@/lib/citations';
 import { amdtLabel, clip, day, label, ordinal, partyKey, safeUrl } from '@congress/core/format';
 import { amendmentHref, apiHref, billHref, memberHref } from '@congress/core/routes';
@@ -26,21 +21,12 @@ const row = 'border-t border-line px-5 py-3 first:border-t-0 md:px-6';
 
 // ---------- actions ----------
 
-// Which chamber (or the President) an action belongs to, from its source system and type.
-function actionChamber(a: BillAction): string {
-  if (a.type === 'President' || a.type === 'BecameLaw' || a.type === 'Veto') return 'President';
-  const src = a.sourceSystem?.name || '';
-  if (/house/i.test(src)) return 'House';
-  if (/senate/i.test(src)) return 'Senate';
-  return '';
-}
-
 const FIRST_ACTIONS = 25;
 
 export function ActionsTab({ actions, congress }: { actions: BillAction[]; congress: number }) {
   const [all, setAll] = useState(false);
   // Newest first, as congress.gov lists them.
-  const sorted = useMemo(() => [...actions].sort((a, b) => String(b.actionDate).localeCompare(String(a.actionDate)) || String(b.actionTime ?? '').localeCompare(String(a.actionTime ?? ''))), [actions]);
+  const sorted = useMemo(() => actionsNewestFirst(actions), [actions]);
   if (!sorted.length) return <Empty>No actions recorded yet.</Empty>;
   const shown = all ? sorted : sorted.slice(0, FIRST_ACTIONS);
   return (
@@ -194,8 +180,7 @@ export function AmendmentsTab({ count, state: q, congress }: { count: number; st
 // ---------- summaries ----------
 
 export function SummariesTab({ arg }: { arg: GetBillSummariesApiArg }) {
-  const q = useGetBillSummariesQuery(arg);
-  const list = useMemo(() => [...(q.data?.summaries || [])].sort((a, b) => String(b.updateDate).localeCompare(String(a.updateDate))), [q.data]);
+  const { q, list } = useBillSummaries(arg);
   if (q.isLoading) return <Loading msg="Loading summaries…" />;
   if (q.error) return <ErrorBox error={q.error} />;
   if (!list.length) return <Empty>No CRS summary yet. Summaries are written by the Congressional Research Service and often lag introduction by weeks.</Empty>;
@@ -218,8 +203,7 @@ export function SummariesTab({ arg }: { arg: GetBillSummariesApiArg }) {
 // ---------- text ----------
 
 export function TextTab({ arg }: { arg: GetBillTextsApiArg }) {
-  const q = useGetBillTextsQuery(arg);
-  const list = useMemo(() => [...(q.data?.textVersions || [])].sort((a, b) => String(b.date ?? '').localeCompare(String(a.date ?? ''))), [q.data]);
+  const { q, list } = useBillTexts(arg);
   if (q.isLoading) return <Loading msg="Loading text versions…" />;
   if (q.error) return <ErrorBox error={q.error} />;
   if (!list.length) return <Empty>No text published yet.</Empty>;

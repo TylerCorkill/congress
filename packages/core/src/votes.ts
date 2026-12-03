@@ -1,4 +1,7 @@
 import type { HouseVoteMembers } from '@congress/api/generated';
+import { citationHref } from './citations';
+import { partyKey, type PartyKey } from './format';
+import { legHref } from './routes';
 
 // One roll call in the shape the vote breakdown renders, from either chamber:
 // House roll calls come from the generated congress.gov house-vote endpoints
@@ -182,4 +185,103 @@ export function houseShares(totals: HousePartyTotal[] | undefined) {
   const D = find('D');
   const R = find('R');
   return { D, R, d: share(D), r: share(R) };
+}
+
+// ---------- roll calls a record cites ----------
+
+/** A roll call as a record cites it (bill actions, nominations, treaties). */
+export type VoteRef = { chamber: 'House' | 'Senate'; congress: number; session: number; roll: number; label?: string; date?: string; url?: string };
+
+// Yes / No / Present / Not Voting counts by party, and in all.
+export function tallyByParty(data: RollCall) {
+  const t: Record<PartyKey | 'all', Record<VoteCast, number>> = {
+    D: { Yes: 0, No: 0, Present: 0, 'Not Voting': 0 },
+    R: { Yes: 0, No: 0, Present: 0, 'Not Voting': 0 },
+    I: { Yes: 0, No: 0, Present: 0, 'Not Voting': 0 },
+    all: { Yes: 0, No: 0, Present: 0, 'Not Voting': 0 },
+  };
+  for (const m of data.members) {
+    t[partyKey(m.party)][m.vote]++;
+    t.all[m.vote]++;
+  }
+  return t;
+}
+
+// ---------- a roll call's page ----------
+
+// The in-app page of a measure a roll call was on: a bill, an amendment or a nomination.
+// House rows carry [type, number]; Senate rows only the cited text ("H.R. 3684", "PN12").
+export function measureHref(row: Pick<VoteRow, 'congress' | 'issue' | 'leg'>): string | null {
+  if (row.leg) return legHref(row.congress, row.leg[0], row.leg[1]);
+  const issue = row.issue.trim();
+  const pn = issue.match(/^PN\s?(\d+(?:-\d+)?)$/i);
+  if (pn) return `/nomination/${row.congress}/${pn[1]}`;
+  const m = issue.match(/^(.*?)\s?(\d+)$/);
+  return m ? citationHref('leg', m[1], m[2], row.congress) : null;
+}
+
+export type PartyTotals = { party: PartyKey; yes: number; no: number; present: number; nv: number };
+export const VOTE_LABEL: Record<VoteCast, string> = { Yes: 'Yea', No: 'Nay', Present: 'Present', 'Not Voting': 'Not voting' };
+
+export function partyTotalsOf(members: VoteMember[]): PartyTotals[] {
+  const by = new Map<PartyKey, PartyTotals>();
+  for (const m of members) {
+    const p = partyKey(m.party);
+    const t = by.get(p) || { party: p, yes: 0, no: 0, present: 0, nv: 0 };
+    if (m.vote === 'Yes') t.yes++;
+    else if (m.vote === 'No') t.no++;
+    else if (m.vote === 'Present') t.present++;
+    else t.nv++;
+    by.set(p, t);
+  }
+  return (['D', 'I', 'R'] as PartyKey[]).filter((p) => by.has(p)).map((p) => by.get(p)!);
+}
+
+// The totals tiles: Yea, Nay, (Present), Not voting.
+export function totalsTiles(rows: PartyTotals[]) {
+  const sum = (k: keyof Omit<PartyTotals, 'party'>) => rows.reduce((n, r) => n + r[k], 0);
+  return [
+    { n: sum('yes'), label: 'Yea', tone: 'yes' as const },
+    { n: sum('no'), label: 'Nay', tone: 'no' as const },
+    ...(sum('present') ? [{ n: sum('present'), label: 'Present', tone: 'muted' as const }] : []),
+    { n: sum('nv'), label: 'Not voting', tone: 'muted' as const },
+  ];
+}
+
+// Who voted against most of their own party (Yea/Nay only).
+export function crossedSet(members: VoteMember[]) {
+  const maj = new Map<PartyKey, VoteCast>();
+  for (const p of ['D', 'R', 'I'] as PartyKey[]) {
+    const ms = members.filter((m) => partyKey(m.party) === p);
+    const y = ms.filter((m) => m.vote === 'Yes').length;
+    const n = ms.filter((m) => m.vote === 'No').length;
+    if (y !== n) maj.set(p, y > n ? 'Yes' : 'No');
+  }
+  return new Set(members.filter((m) => (m.vote === 'Yes' || m.vote === 'No') && maj.has(partyKey(m.party)) && maj.get(partyKey(m.party)) !== m.vote));
+}
+
+// ---------- Senate Bioguide IDs ----------
+
+// A name folded for matching: no accents, case or punctuation.
+export const normName = (s: string) =>
+  s
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z]/g, '');
+
+// senate.gov's XML names senators by LIS ID only; ids maps "state|lastname" (normName) to
+// Bioguide IDs (useSenateBioguide in views/rollCall builds it from the member list).
+export function withBioguide(data: RollCall, ids: Map<string, string>): RollCall {
+  if (!ids.size) return data;
+  return {
+    ...data,
+    members: data.members.map((m) => {
+      if (m.bioguideId) return m;
+      // "Catherine Cortez Masto": try everything after the first name, then the last word.
+      const words = m.name.split(' ');
+      const id = ids.get(`${m.state}|${normName(words.slice(1).join(' ') || m.name)}`) || ids.get(`${m.state}|${normName(words[words.length - 1])}`);
+      return id ? { ...m, bioguideId: id } : m;
+    }),
+  };
 }

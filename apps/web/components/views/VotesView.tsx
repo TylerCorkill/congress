@@ -8,7 +8,7 @@ import type * as G from '@congress/api/generated';
 import { Button, Notice, Pagination, SegmentedControl, Select } from '@congress/ui';
 import { senateApi, useGetSenateVoteListQuery } from '@congress/core/store';
 import { useAppDispatch, useDemoKey } from '@congress/core/store';
-import { allPages, toError, useAsync, useNow, useThrottled } from '@congress/core/fetching';
+import { allPages, toError, useAsync, useKeyedPool, useNow, useThrottled } from '@congress/core/fetching';
 import { CURRENT_CONGRESS, congressFirstYear, day, join, legLabel, ordinal, partyKey, toT } from '@congress/core/format';
 import { voteHref, withParams } from '@congress/core/routes';
 import { houseShares, houseVoteRow, senateVoteRow, voteKey, voteOutcome, type RollCall, type VoteRow } from '@congress/core/votes';
@@ -17,7 +17,7 @@ import { TipTable } from '../charts/core';
 import { ChartCard, KeyRequired, LegendItems, LoadingRow, Panel, PanelHead, PageHeader, ResultRow, ResultsTable } from '../page';
 import { Empty, Loading } from '../ui';
 import { measureHref, ResultPill } from './votes/parts';
-import { useKeyedPool } from './votes/pool';
+
 
 // /votes: House and Senate roll calls of one session side by side (#4 "Votes").
 // House rows come from the congress.gov house-vote list, which has no question or tally:
