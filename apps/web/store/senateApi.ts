@@ -1,4 +1,5 @@
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { createApi } from '@reduxjs/toolkit/query/react';
+import { apiBaseQuery } from '@congress/api/base';
 import type { RollCall, SenateVoteList } from '@/lib/votes';
 
 // The only hand-written endpoints: Senate roll calls aren't in the congress.gov API
@@ -6,7 +7,7 @@ import type { RollCall, SenateVoteList } from '@/lib/votes';
 // (app/api/vote/senate, app/api/votes/senate).
 export const senateApi = createApi({
   reducerPath: 'senateApi',
-  baseQuery: fetchBaseQuery({ baseUrl: '/api' }),
+  baseQuery: apiBaseQuery('/api'),
   keepUnusedDataFor: 300,
   endpoints: (build) => ({
     getSenateVote: build.query<RollCall, { congress: number; session: number; roll: number }>({
