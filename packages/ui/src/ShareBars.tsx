@@ -1,22 +1,13 @@
-import type { ReactNode } from 'react';
 import { cx } from './cx';
+import { shareAt, sharePct, type ShareBarsProps, type ShareRow } from './ShareBars.types';
 
 // Shares as bars, each with an optional reference tick: a party's share of each policy
 // area against a 50% line, or a state's share of its bills in an area against the
 // national share. `scale` is the share a full-width bar stands for (1 = 100%; 0.2 lets
 // small shares read). Values are fractions, 0 to 1. The numbers are text, so the bars
 // themselves are hidden from screen readers.
-export type ShareRow = {
-  key: string;
-  label: ReactNode;
-  value: number;
-  /** The reference share for this row; omit for none. */
-  mark?: number;
-  /** Shown at the end of the row; defaults to the value as a percentage. */
-  text?: ReactNode;
-};
-
-export const sharePct = (f: number) => `${Math.round(f * 100)}%`;
+export { sharePct };
+export type { ShareBarsProps, ShareRow };
 
 export function ShareBars({
   rows,
@@ -24,16 +15,8 @@ export function ShareBars({
   scale = 1,
   labelWidth = 'md:grid-cols-[minmax(0,15rem)_minmax(0,1fr)_6rem]',
   className,
-}: {
-  rows: ShareRow[];
-  /** CSS color for the bars. */
-  color: string;
-  scale?: number;
-  /** The grid columns at desktop width (label, bar, number). */
-  labelWidth?: string;
-  className?: string;
-}) {
-  const at = (f: number) => `${Math.min(100, (Math.max(0, f) / scale) * 100)}%`;
+}: ShareBarsProps) {
+  const at = (f: number) => `${shareAt(f, scale)}%`;
   return (
     <ul className={cx('m-0 flex list-none flex-col gap-2 p-0', className)}>
       {rows.map((r) => (

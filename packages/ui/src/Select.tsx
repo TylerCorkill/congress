@@ -1,6 +1,6 @@
 'use client';
 
-import type { Key, ReactNode } from 'react';
+import type { Key } from 'react';
 import {
   Button,
   ComboBox as RACComboBox,
@@ -13,29 +13,15 @@ import {
   SelectValue,
 } from 'react-aria-components';
 import { Check, ChevronDown } from './icons';
-import { cx, fieldBox, fieldBoxFor, fieldLabel, fieldLabelFor, focusRing, inputFocus, listItem, popover, type FieldTone } from './styles';
+import type { Option, PickerProps } from './Select.types';
+import { cx, fieldBox, fieldBoxFor, fieldLabel, fieldLabelFor, focusRing, inputFocus, listItem, popover } from './styles';
 
-export type Option<K extends string> = { id: K; label: string; disabled?: boolean };
+export type { Option, PickerProps };
 
 // React Aria keys can't be '' (it reads as "no key"); '' is a common "All" value in URLs.
 const EMPTY = '\u0000';
 const enc = (k: string | null | undefined) => (k == null ? null : k === '' ? EMPTY : k);
 const dec = (k: Key) => (k === EMPTY ? '' : String(k));
-
-type PickerProps<K extends string> = {
-  /** Visible caps label; give aria-label instead when there is none. */
-  label?: ReactNode;
-  'aria-label'?: string;
-  options: Option<K>[];
-  /** The selected id; null shows the placeholder. */
-  value: K | null;
-  onChange: (k: K) => void;
-  placeholder?: string;
-  isDisabled?: boolean;
-  className?: string;
-  /** "navy": for the masthead (dark field on the navy bar). */
-  tone?: FieldTone;
-};
 
 function OptionList<K extends string>({ options }: { options: Option<K>[] }) {
   return (

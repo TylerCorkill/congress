@@ -1,11 +1,11 @@
-import type { ReactNode } from 'react';
 import { cx } from './cx';
+import { barWidth, type DivergingBarsProps, type DivergingRow } from './DivergingBars.types';
 
 // Two counts per row, back to back: the left one grows leftward from the middle column,
 // the right one rightward (bills by policy area, Democrats against Republicans). A real
 // table, so screen readers read each row's label and both numbers. Bars share one scale
 // (the largest count on either side). On narrow screens the table scrolls in its box.
-export type DivergingRow = { key: string; label: ReactNode; left: number; right: number };
+export type { DivergingBarsProps, DivergingRow };
 
 export function DivergingBars({
   rows,
@@ -16,22 +16,10 @@ export function DivergingBars({
   rightColor,
   caption,
   className,
-}: {
-  rows: DivergingRow[];
-  /** Column heads: "Democrats", "Republicans". */
-  leftLabel: ReactNode;
-  rightLabel: ReactNode;
-  middleLabel?: ReactNode;
-  /** CSS colors for the bars: 'var(--c-D)'. */
-  leftColor: string;
-  rightColor: string;
-  /** Visually hidden table caption. */
-  caption?: string;
-  className?: string;
-}) {
+}: DivergingBarsProps) {
   const max = Math.max(1, ...rows.map((r) => Math.max(r.left, r.right)));
   const head = 'pb-2 text-label tracking-caps text-muted uppercase';
-  const w = (n: number) => `${n ? Math.max(0.8, (n / max) * 100) : 0}%`;
+  const w = (n: number) => `${barWidth(n, max)}%`;
   return (
     // A focusable region, so keyboard users can scroll it when it overflows.
     <div

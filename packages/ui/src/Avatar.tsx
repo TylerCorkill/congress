@@ -1,11 +1,15 @@
 'use client';
 
 import { useState } from 'react';
+import { initials, type AvatarProps } from './Avatar.types';
 import { cx } from './cx';
+
+export { initials };
+export type { AvatarProps };
 
 // Member photo, falling back to initials when there's no photo or it fails to load.
 // Decorative (alt=""): the member's name is always next to it.
-export function Avatar({ url, name, size = 'md' }: { url?: string; name?: string; size?: 'md' | 'lg' }) {
+export function Avatar({ url, name, size = 'md' }: AvatarProps) {
   const [failed, setFailed] = useState(false);
   const cls = cx('shrink-0 rounded-full bg-line object-cover', size === 'lg' ? 'size-24' : 'size-13');
   if (url && !failed) return <img className={cls} src={url} alt="" loading="lazy" onError={() => setFailed(true)} />;
@@ -14,15 +18,4 @@ export function Avatar({ url, name, size = 'md' }: { url?: string; name?: string
       {initials(name)}
     </div>
   );
-}
-
-export function initials(name?: string) {
-  return String(name || '')
-    .replace(/^(Rep|Sen|Del|Resident Commissioner)\.?\s+/i, '')
-    .split(/[\s,]+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((p) => p[0])
-    .join('')
-    .toUpperCase();
 }
