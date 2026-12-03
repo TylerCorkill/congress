@@ -1,7 +1,7 @@
 {
+  // The web side: the React Aria components, the stories and Storybook's config. The
+  // native side (*.native.tsx, src/native) is checked by tsconfig.native.json.
   "extends": "@congress/tsconfig/react-library.json",
-  "include": [
-    "src",
-    ".storybook"
-  ]
+  "include": ["src", ".storybook"],
+  "exclude": ["src/**/*.native.ts", "src/**/*.native.tsx", "src/native"]
 }

@@ -1,12 +1,14 @@
 'use client';
 
-import type { ReactNode } from 'react';
 import { Label, ProgressBar as RACProgressBar } from 'react-aria-components';
+import type { LoadingProps, ProgressBarProps, SpinnerProps } from './ProgressBar.types';
 import { cx } from './styles';
+
+export type { LoadingProps, ProgressBarProps, SpinnerProps };
 
 // Indeterminate spinner (role="progressbar"). Give a label when no visible text says
 // what is loading.
-export function Spinner({ label = 'Loading', className }: { label?: string; className?: string }) {
+export function Spinner({ label = 'Loading', className }: SpinnerProps) {
   return (
     <RACProgressBar isIndeterminate aria-label={label} className={cx('inline-block', className)}>
       <span className="block size-6 animate-spin rounded-full border-3 border-line border-t-accent" />
@@ -15,7 +17,7 @@ export function Spinner({ label = 'Loading', className }: { label?: string; clas
 }
 
 // A loading message under a spinner; the message names the progress bar.
-export function Loading({ msg = 'Loading…' }: { msg?: ReactNode }) {
+export function Loading({ msg = 'Loading…' }: LoadingProps) {
   return (
     <RACProgressBar isIndeterminate className="flex flex-col items-center gap-2.5 px-4 py-10 text-center text-muted">
       {() => (
@@ -29,7 +31,7 @@ export function Loading({ msg = 'Loading…' }: { msg?: ReactNode }) {
 }
 
 // Determinate progress: "Counting supporters… 12 of 50".
-export function ProgressBar({ label, value, max = 100, valueLabel, className }: { label: ReactNode; value: number; max?: number; valueLabel?: string; className?: string }) {
+export function ProgressBar({ label, value, max = 100, valueLabel, className }: ProgressBarProps) {
   return (
     <RACProgressBar value={value} maxValue={max} valueLabel={valueLabel} className={cx('flex flex-col gap-1.5', className)}>
       {({ percentage, valueText }) => (

@@ -8,7 +8,10 @@
     "target": "ESNext",
     "module": "preserve",
     "moduleDetection": "force",
-    "customConditions": ["react-native"]
+    "customConditions": ["react-native"],
+    // Metro's platform extensions, for the type checker: ./Button resolves to
+    // Button.native.tsx where there is one (@congress/ui's native components).
+    "moduleSuffixes": [".native", ""]
   },
   "exclude": ["${configDir}/node_modules", "${configDir}/android", "${configDir}/ios", "${configDir}/dist", "${configDir}/*.config.js"]
 }

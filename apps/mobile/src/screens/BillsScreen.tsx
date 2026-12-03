@@ -8,7 +8,8 @@ import { billHref } from '@congress/core/routes';
 import { stageFromLatest } from '@congress/core/status';
 import { billKey, useBillsView, type BillsView } from '@congress/core/views/bills';
 import { useTheme } from '../theme';
-import { Btn, Notice, Screen, Txt } from '../ui';
+import { Button, Notice } from '@congress/ui';
+import { Screen, Text } from '@congress/ui/native';
 
 // The Bills list (/): the shared view-model (useBillsView: the generated list endpoints
 // through the proxy, per-bill sponsor lookups, paging), drawn with plain React Native.
@@ -44,30 +45,30 @@ function BillRow({ bill, view }: { bill: BillListItem; view: BillsView }) {
       })}
     >
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: t.spacing.unit * 2 }}>
-        <Txt token="small" weight={600} tone="accent">
+        <Text token="small" weight={600} tone="accent">
           {name}
-        </Txt>
+        </Text>
         <View style={{ backgroundColor: t.colors.accentSoft, borderRadius: t.radii.tag, paddingHorizontal: t.spacing.tagX, paddingVertical: t.spacing.tagY }}>
-          <Txt token="caption" tone="accent">
+          <Text token="caption" tone="accent">
             {stageFromLatest(action)}
-          </Txt>
+          </Text>
         </View>
-        <Txt token="small" tone="muted" style={{ marginLeft: 'auto' }}>
+        <Text token="small" tone="muted" style={{ marginLeft: 'auto' }}>
           {fmtDate(action?.actionDate)}
-        </Txt>
+        </Text>
       </View>
-      <Txt weight={500} numberOfLines={3}>
+      <Text weight={500} numberOfLines={3}>
         {bill.title}
-      </Txt>
+      </Text>
       {action?.text ? (
-        <Txt token="small" tone="muted" numberOfLines={2}>
+        <Text token="small" tone="muted" numberOfLines={2}>
           {action.text}
-        </Txt>
+        </Text>
       ) : null}
       {sponsor?.fullName ? (
-        <Txt token="small" tone="muted" numberOfLines={1}>
+        <Text token="small" tone="muted" numberOfLines={1}>
           Sponsor: {sponsor.fullName}
-        </Txt>
+        </Text>
       ) : null}
     </Pressable>
   );
@@ -92,12 +93,12 @@ export function BillsScreen({ params }: { params: BillsParams }) {
         refreshControl={<RefreshControl refreshing={query.isFetching && !!query.data} onRefresh={() => void query.refetch()} tintColor={t.colors.accent} />}
         ListHeaderComponent={
           <View style={{ gap: t.spacing.stack, marginBottom: t.spacing.unit }}>
-            <Txt token="display" family="serif" accessibilityRole="header">
+            <Text token="display" family="serif" accessibilityRole="header">
               Bills
-            </Txt>
-            <Txt tone="muted">
+            </Text>
+            <Text tone="muted">
               {query.data ? `${total.toLocaleString('en-US')} measures in the ${ordinal(view.congress)} Congress, recently updated first.` : `The ${ordinal(view.congress)} Congress.`}
-            </Txt>
+            </Text>
             {view.demoKey ? <Notice tone="warning">The server is on the shared DEMO_KEY: sponsors and supporter counts are skipped.</Notice> : null}
           </View>
         }
@@ -107,17 +108,21 @@ export function BillsScreen({ params }: { params: BillsParams }) {
           ) : view.body === 'error' ? (
             <Notice tone="danger">{errorText(query.error)}</Notice>
           ) : view.body === 'empty' ? (
-            <Txt tone="muted">No bills match.</Txt>
+            <Text tone="muted">No bills match.</Text>
           ) : undefined
         }
         ListFooterComponent={
           total > limit ? (
             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: t.spacing.unit * 2 }}>
-              <Btn label="Newer" disabled={offset === 0} onPress={() => nav.push(view.pageHref(Math.max(0, offset - limit)), { scroll: false })} />
-              <Txt token="small" tone="muted">
+              <Button isDisabled={offset === 0} onPress={() => nav.push(view.pageHref(Math.max(0, offset - limit)), { scroll: false })}>
+                Newer
+              </Button>
+              <Text token="small" tone="muted">
                 {offset + 1}–{Math.min(offset + limit, total)} of {total.toLocaleString('en-US')}
-              </Txt>
-              <Btn label="Older" disabled={offset + limit >= total} onPress={() => nav.push(view.pageHref(offset + limit), { scroll: false })} />
+              </Text>
+              <Button isDisabled={offset + limit >= total} onPress={() => nav.push(view.pageHref(offset + limit), { scroll: false })}>
+                Older
+              </Button>
             </View>
           ) : undefined
         }

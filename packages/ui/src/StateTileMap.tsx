@@ -1,7 +1,7 @@
 'use client';
 
-import type { ReactNode } from 'react';
 import { Link } from 'react-aria-components';
+import { stepOf, type StateTile, type StateTileMapProps } from './StateTileMap.types';
 import { cx, focusRing } from './styles';
 
 // A tile-grid map: one equal square per state on a 12 × 8 grid, shaded on the blue ramp
@@ -9,20 +9,8 @@ import { cx, focusRing } from './styles';
 // is a link (through the app's router); a null value is a dash on a plain tile. Each tile
 // reads as its code, number and label, and the whole grid is a list. Below 34rem the grid keeps
 // its size and scrolls in its box.
-export type StateTile = {
-  /** Two-letter code, shown in the tile. */
-  code: string;
-  col: number;
-  row: number;
-  /** null: no data for this state in the scope (shown as a dash). */
-  value: number | null;
-  /** The number shown under the code; defaults to value. */
-  text?: string;
-  /** Read by screen readers after the code and shown number: "Oregon: 12 bills per member". */
-  label: string;
-  href?: string;
-  current?: boolean;
-};
+export { stepOf };
+export type { StateTile, StateTileMapProps };
 
 // Eight steps of the sequential ramp. Text is blue-950 through 500 and white from 600,
 // whichever passes 4.5:1 (500: 5.2:1 dark against 3.1:1 white).
@@ -37,27 +25,12 @@ const STEPS = [
   'bg-blue-800 text-white',
 ];
 
-// The ramp step of v by rank among all values (quantiles: about an eighth of the states
-// per step), so one outlier, such as a lone delegate, doesn't wash out the rest.
-export function stepOf(v: number, sorted: number[]) {
-  if (sorted.length < 2) return STEPS.length - 1;
-  const below = sorted.findIndex((x) => x >= v);
-  const rank = below < 0 ? sorted.length - 1 : below;
-  return Math.min(STEPS.length - 1, Math.floor((rank / (sorted.length - 1)) * STEPS.length));
-}
-
 export function StateTileMap({
   tiles,
   legend = ['Fewer', 'More'],
   className,
   'aria-label': ariaLabel,
-}: {
-  tiles: StateTile[];
-  /** The legend's two ends. */
-  legend?: [ReactNode, ReactNode];
-  className?: string;
-  'aria-label': string;
-}) {
+}: StateTileMapProps) {
   const sorted = tiles
     .map((t) => t.value)
     .filter((v): v is number => v != null)

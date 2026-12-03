@@ -1,6 +1,5 @@
 'use client';
 
-import type { ReactNode } from 'react';
 import {
   Button,
   Input,
@@ -13,20 +12,13 @@ import {
 } from 'react-aria-components';
 import { Close } from './icons';
 import { cx, fieldBox, fieldBoxFor, fieldLabel, fieldLabelFor, focusRing, inputFocus, type FieldTone } from './styles';
+import type { FieldProps } from './TextField.types';
 
-type FieldProps = {
-  /** Visible caps label; give aria-label instead when there is none. */
-  label?: ReactNode;
-  description?: ReactNode;
-  placeholder?: string;
-  /** Width in characters, like <input size>. */
-  size?: number;
-  className?: string;
-  inputClassName?: string;
-};
+export type TextFieldProps = Omit<RACTextFieldProps, 'className' | 'children'> & FieldProps;
+export type SearchFieldProps = Omit<RACSearchFieldProps, 'className' | 'children'> & FieldProps & { tone?: FieldTone };
 
 // A labelled text input (filters, "Go to bill").
-export function TextField({ label, description, placeholder, size, className, inputClassName, ...props }: Omit<RACTextFieldProps, 'className' | 'children'> & FieldProps) {
+export function TextField({ label, description, placeholder, size, className, inputClassName, ...props }: TextFieldProps) {
   return (
     <RACTextField {...props} className={cx('flex flex-col gap-1', className)}>
       {label && <Label className={fieldLabel}>{label}</Label>}
@@ -50,7 +42,7 @@ export function SearchField({
   inputClassName,
   tone = 'default',
   ...props
-}: Omit<RACSearchFieldProps, 'className' | 'children'> & FieldProps & { tone?: FieldTone }) {
+}: SearchFieldProps) {
   return (
     <RACSearchField {...props} className={cx('group flex flex-col gap-1', className)}>
       {label && <Label className={fieldLabelFor(tone)}>{label}</Label>}

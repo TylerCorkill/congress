@@ -1,37 +1,48 @@
-// @congress/ui: the app's component library. Interactive primitives are built on React
-// Aria Components ('use client' files); the presentational ones (Card, Pill, ...) have
-// no hooks and work in server components. Design tokens: ./tokens.css
-// (@congress/ui/tokens.css). Stories: *.stories.tsx, `npm run storybook`.
+// @congress/ui: the app's component library, one API on two platforms. Each component has
+// a web file (X.tsx: React Aria Components for the interactive ones, Tailwind classes) and
+// a native one (X.native.tsx: React Native, styled from the tokens), which Metro picks;
+// their shared props are in X.types.ts. Interactive web files are 'use client'; the
+// presentational ones (Card, Pill, ...) have no hooks and work in server components.
+// Design tokens: ./tokens.css (@congress/ui/tokens.css) and the generated native module
+// (@congress/ui/tokens). Native-only helpers (theme, Text, Screen): @congress/ui/native.
+// Stories: *.stories.tsx, `npm run storybook`.
 import './router';
 
 export type { NavigateOptions } from './router';
 export { cx } from './cx';
 export { Empty, Spacer, Stack } from './layout';
+export type { EmptyProps, StackProps } from './layout';
 
-// interactive (React Aria)
+// interactive (React Aria on the web)
 export { Button, LinkButton, ToggleButton, buttonClass } from './Button';
 export type { ButtonProps, ButtonVariant, LinkButtonProps, ToggleButtonProps, ToggleButtonVariant } from './Button';
 export { SegmentedControl } from './SegmentedControl';
+export type { SegmentedControlProps } from './SegmentedControl';
 export { Tab, TabList, TabPanel, Tabs } from './Tabs';
 export { ComboBox, Select } from './Select';
-export type { Option } from './Select';
+export type { Option, PickerProps } from './Select';
 export { SearchField, TextField } from './TextField';
+export type { SearchFieldProps, TextFieldProps } from './TextField';
 export { Checkbox, Switch } from './Checkbox';
+export type { CheckboxProps, SwitchProps } from './Checkbox';
 export { Tooltip } from './Tooltip';
 export { Pagination } from './Pagination';
+export type { PaginationProps } from './Pagination';
 export { Loading, ProgressBar, Spinner } from './ProgressBar';
+export type { LoadingProps, ProgressBarProps, SpinnerProps } from './ProgressBar';
 export { StateTileMap, stepOf } from './StateTileMap';
-export type { StateTile } from './StateTileMap';
+export type { StateTile, StateTileMapProps } from './StateTileMap';
 
 // presentational
 export { Card, cardClass, ErrorBox, Fact, Facts, Notice, Section } from './Card';
-export type { NoticeTone } from './Card';
+export type { CardProps, NoticeProps, NoticeTone, SectionProps } from './Card';
 export { Badge, Party, partyOf, Pill, VoteTag } from './Pill';
 export type { PartyKey, PillTone, VotePosition } from './Pill';
 export { Avatar, initials } from './Avatar';
+export type { AvatarProps } from './Avatar';
 
-// charts (HTML, no SVG): presentational
+// charts (no SVG): presentational
 export { DivergingBars } from './DivergingBars';
-export type { DivergingRow } from './DivergingBars';
+export type { DivergingBarsProps, DivergingRow } from './DivergingBars';
 export { ShareBars, sharePct } from './ShareBars';
-export type { ShareRow } from './ShareBars';
+export type { ShareBarsProps, ShareRow } from './ShareBars';

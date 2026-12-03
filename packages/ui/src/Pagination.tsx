@@ -3,6 +3,10 @@
 import { LinkButton, buttonClass } from './Button';
 import { Select } from './Select';
 import { cx } from './cx';
+import { pageList, type PaginationProps } from './Pagination.types';
+
+export { pageList };
+export type { PaginationProps };
 
 // Pages, numbers and Next/Previous, as links so every page has a shareable URL. The links
 // go through the app's router and keep the scroll position. A missing page is a disabled
@@ -24,18 +28,7 @@ export function Pagination({
   onSizeChange,
   className,
   'aria-label': ariaLabel = 'Pages',
-}: {
-  offset: number;
-  size: number;
-  total: number;
-  hrefFor: (offset: number) => string;
-  labels?: [string, string];
-  numbered?: boolean;
-  sizes?: number[];
-  onSizeChange?: (size: number) => void;
-  className?: string;
-  'aria-label'?: string;
-}) {
+}: PaginationProps) {
   const prev = offset > 0;
   const next = offset + size < total;
   const page = Math.floor(offset / size) + 1;
@@ -90,17 +83,4 @@ export function Pagination({
       )}
     </nav>
   );
-}
-
-// 1 … 4 5 6 … 62: the first and last page, and the current one with its neighbors. 0 is a gap.
-export function pageList(page: number, pages: number): number[] {
-  const keep = new Set([1, pages, page - 1, page, page + 1].filter((p) => p >= 1 && p <= pages));
-  const sorted = [...keep].sort((a, b) => a - b);
-  const out: number[] = [];
-  sorted.forEach((p, i) => {
-    if (i > 0 && p - sorted[i - 1] === 2) out.push(p - 1);
-    else if (i > 0 && p - sorted[i - 1] > 2) out.push(0);
-    out.push(p);
-  });
-  return out;
 }
