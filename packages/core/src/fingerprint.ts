@@ -1,11 +1,12 @@
-import { getApiOrigin } from '@congress/api/base';
-import { STATES, type PartyKey } from './format';
-import type { Stage } from './status';
+import type { SponsoredItem } from '@congress/api/types';
+import { congressFirstYear, STATES, type PartyKey } from './format';
+import { stageFromLatest, type Stage } from './status';
 
 // The legislative fingerprint of a Congress (/fingerprint/{congress}): one aggregate per
 // Congress, built server-side from every member's sponsored legislation
 // (internal/server/fingerprint.go; its structs mirror these types, keep them in step).
-// Every scope (party, state, party in a state, chamber) is a cut of it, made here.
+// Every scope (party, state, party in a state, chamber) is a cut of it, made here. Pure
+// and server-safe; the loader (loadFingerprint) is in views/fingerprint.ts.
 
 export const FIRST_CONGRESS = 93; // server.FirstFingerprintCongress
 
@@ -59,41 +60,66 @@ export function cut(fp: Fingerprint, s: FPScope) {
   return { members, bills };
 }
 
-// One aggregate per Congress for the session: the views remount on every scope change
-// (they're keyed on it), and the payload is a few MB.
-const loaded = new Map<number, { data: Fingerprint; at: number }>();
+// ---------- counting (shared by a member's fingerprint and the group pages) ----------
 
-const sleep = (ms: number, signal?: AbortSignal) =>
-  new Promise<void>((resolve, reject) => {
-    const t = setTimeout(resolve, ms);
-    signal?.addEventListener('abort', () => (clearTimeout(t), reject(Object.assign(new Error('Aborted'), { name: 'AbortError' }))), { once: true });
-  });
+// One bill, as the fingerprint counts it.
+export type FPItem = { area: string; stage: Stage; introduced: string; party?: PartyKey; congress?: number };
 
-// Load a Congress's aggregate, polling while the server builds it (onProgress gets each
-// 202). fresh asks the server to rebuild it from fresh upstream data.
-export async function loadFingerprint(
-  congress: number,
-  { fresh = false, signal, onProgress }: { fresh?: boolean; signal?: AbortSignal; onProgress?: (p: FPPending) => void } = {},
-): Promise<{ data: Fingerprint; at: number }> {
-  const hit = loaded.get(congress);
-  if (hit && !fresh) return hit;
-  for (let first = true; ; first = false) {
-    // No cache: 'no-store' here: browsers then send Cache-Control: no-cache. The route
-    // answers no-store anyway, and rebuilds only on ?fresh=1.
-    const res = await fetch(`${getApiOrigin()}/api/fingerprint/${congress}${fresh && first ? '?fresh=1' : ''}`, { signal });
-    if (res.status === 202) {
-      onProgress?.((await res.json()) as FPPending);
-      await sleep(2000, signal);
-      continue;
-    }
-    if (!res.ok) {
-      const body = (await res.json().catch(() => ({}))) as { error?: string };
-      throw new Error(body.error || `Request failed (${res.status})`);
-    }
-    const out = { data: (await res.json()) as Fingerprint, at: Number(res.headers.get('X-Fetched-At')) || Date.now() };
-    loaded.set(congress, out);
-    return out;
+// Where a bill stands, grouped for "Where they stand".
+export const REACH: [key: string, label: string, color: string][] = [
+  ['Law', 'Became law', 'var(--success)'],
+  ['To President', 'Sent to the President', 'var(--c-I)'],
+  ['Passed', 'Passed a chamber', 'var(--accent)'],
+  ['Committee', 'In committee', 'var(--c-other)'],
+  ['Introduced', 'Introduced only', 'var(--c-other)'],
+  ['Stopped', 'Vetoed or failed', 'var(--c-fail)'],
+];
+export const reachOf = (stage: Stage) =>
+  stage === 'Passed House' || stage === 'Passed Senate' ? 'Passed' : stage === 'Vetoed' || stage === 'Failed' ? 'Stopped' : stage;
+// Passed at least one chamber (the totals' "Passed a chamber" is these three groups).
+export const PASSED = new Set(['Law', 'To President', 'Passed']);
+
+export const areaOf = (b: SponsoredItem) => b.policyArea?.name || 'No policy area yet';
+export const itemOf = (b: SponsoredItem): FPItem => ({ area: areaOf(b), stage: stageFromLatest(b.latestAction), introduced: String(b.introducedDate || ''), congress: b.congress ?? undefined });
+
+// Counts by policy area, largest first, with the party split when asked for.
+export function areaCounts(items: FPItem[]) {
+  const m = new Map<string, { n: number; D: number; R: number; I: number }>();
+  for (const b of items) {
+    const c = m.get(b.area) || { n: 0, D: 0, R: 0, I: 0 };
+    c.n++;
+    if (b.party) c[b.party]++;
+    m.set(b.area, c);
   }
+  return [...m].sort((a, b) => b[1].n - a[1].n || a[0].localeCompare(b[0]));
+}
+
+// Bills introduced in each month of the Congress, up to now.
+export function monthBuckets(items: FPItem[], congress: number, now: number) {
+  const first = congressFirstYear(congress);
+  const months = Array.from({ length: 24 }, (_, i) => ({ t: Date.UTC(first + Math.floor(i / 12), i % 12, 1), n: 0 }));
+  for (const b of items) {
+    const i = (Number(b.introduced.slice(0, 4)) - first) * 12 + Number(b.introduced.slice(5, 7)) - 1;
+    if (months[i]) months[i].n++;
+  }
+  return months.slice(0, months.findLastIndex((m) => m.t <= now) + 1);
+}
+
+// Bills introduced in each Congress, oldest to newest, with every Congress in the span (so
+// gaps in service show as empty slots).
+export function congressBuckets(items: FPItem[]) {
+  const per = new Map<number, number>();
+  for (const b of items) if (b.congress) per.set(b.congress, (per.get(b.congress) || 0) + 1);
+  if (!per.size) return [];
+  const lo = Math.min(...per.keys());
+  const hi = Math.max(...per.keys());
+  return Array.from({ length: hi - lo + 1 }, (_, i) => ({ congress: lo + i, n: per.get(lo + i) || 0 }));
+}
+
+export function reachRows(items: FPItem[], keepEmpty = false) {
+  const counts = new Map<string, number>();
+  for (const b of items) counts.set(reachOf(b.stage), (counts.get(reachOf(b.stage)) || 0) + 1);
+  return REACH.map(([key, label, color]) => ({ key, label, color, n: counts.get(key) || 0 })).filter((r) => keepEmpty || r.n || ['Law', 'Passed'].includes(r.key));
 }
 
 // ---------- the state tile map ----------

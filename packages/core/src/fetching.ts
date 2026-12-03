@@ -131,3 +131,10 @@ export function useThrottled<T>(value: T, ms = 300): T {
   }, [value, ms]);
   return v;
 }
+
+// A counter for useAsync deps: bump it to reload (with { forceRefetch } where the loader
+// can pass it, which sends Cache-Control: no-cache past the proxy's disk cache).
+export function useRefresh() {
+  const [n, setN] = useState(0);
+  return [n, () => setN((x) => x + 1)] as const;
+}

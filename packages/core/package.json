@@ -5,22 +5,8 @@
   "description": "Platform-independent domain logic, the Redux store and the view-model hooks shared by the web and native apps",
   "type": "module",
   "exports": {
-    "./format": "./src/format.ts",
-    "./status": "./src/status.ts",
-    "./senateRefs": "./src/senateRefs.ts",
-    "./votes": "./src/votes.ts",
-    "./routes": "./src/routes.ts",
-    "./params": "./src/params.ts",
-    "./search": "./src/search.ts",
-    "./sections": "./src/sections.ts",
-    "./fingerprint": "./src/fingerprint.ts",
-    "./fetching": "./src/fetching.ts",
-    "./citations": "./src/citations.ts",
-    "./sanitize": "./src/sanitize.ts",
-    "./nav": "./src/nav.ts",
     "./store": "./src/store/index.ts",
-    "./views/*": "./src/views/*.ts",
-    "./browse/*": "./src/browse/*.ts"
+    "./*": "./src/*.ts"
   },
   "scripts": {
     "lint": "eslint .",

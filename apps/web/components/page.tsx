@@ -138,12 +138,7 @@ export function RefreshButton({ onRefresh, busy }: { onRefresh: () => void; busy
   );
 }
 
-// A counter for useAsync deps: bump it to reload (with { fresh: true } where the loader
-// can pass forceRefetch).
-export function useRefresh() {
-  const [n, setN] = useState(0);
-  return [n, () => setN((x) => x + 1)] as const;
-}
+export { useRefresh } from '@congress/core/fetching';
 
 // ---------- layout ----------
 
