@@ -35,7 +35,7 @@ export function ExtLinks({ list = [] }: { list?: { url?: string; type?: string; 
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
       {links.map((f) => (
         <Button key={f.url} onPress={() => openExternal(f.url)} accessibilityHint="Opens in the browser">
-          {`${f.label || f.type || f.format || f.name || 'Link'} ↗`}
+          {`${f.label || f.type || f.format || f.name || 'Link'} ↗\uFE0E`}
         </Button>
       ))}
     </View>

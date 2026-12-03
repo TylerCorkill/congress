@@ -11,6 +11,7 @@ import type { Crumb, Tag } from '@congress/core/ui';
 import { Button, Loading, Pill } from '@congress/ui';
 import { MIN_TOUCH, Screen, Text, useTheme } from '@congress/ui/native';
 import { ErrorBox, openExternal } from '~/components/common';
+import { ShareButton, useCurrentHref } from '~/share';
 
 // Native page building blocks for the Browse screens: the counterparts of
 // apps/web/components/page.tsx (Breadcrumbs, DetailHeader, Panel, FactList,
@@ -32,9 +33,10 @@ export function useGo() {
 /** A detail screen: header title, a scroll view with pull to refresh (a forced refetch). */
 export function DetailScreen({ title, refreshing = false, onRefresh, children }: { title: string; refreshing?: boolean; onRefresh?: () => void; children: ReactNode }) {
   const t = useTheme();
+  const href = useCurrentHref();
   return (
     <Screen>
-      <Stack.Screen options={{ title }} />
+      <Stack.Screen options={{ title, headerRight: () => <ShareButton href={href} title={title} /> }} />
       <ScrollView
         contentContainerStyle={{ padding: t.spacing.card, gap: t.spacing.card, paddingBottom: t.spacing.section * 2 }}
         refreshControl={onRefresh ? <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={t.colors.accent} /> : undefined}

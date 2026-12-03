@@ -96,11 +96,9 @@ export function CommitteeScreen({ chamber, code, tab: tabParam, offset }: { cham
                 <Tabs selectedKey={tab} onSelectionChange={(k) => pickTab(String(k))}>
                   <TabList aria-label="Committee records">
                     {tabs.map((x) => (
-                      <View key={x.key} testID={`tab-${x.key}`}>
-                        <Tab id={x.key} count={x.count.toLocaleString()}>
-                          {x.label}
-                        </Tab>
-                      </View>
+                      <Tab key={x.key} id={x.key} count={x.count.toLocaleString()}>
+                        {x.label}
+                      </Tab>
                     ))}
                   </TabList>
                   {tabs.map((x) => (
