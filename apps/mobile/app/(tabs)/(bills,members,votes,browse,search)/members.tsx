@@ -1,8 +1,9 @@
 import { useLocalSearchParams } from 'expo-router';
 import { parseMembersParams } from '@congress/core/routeParams';
-import { RouteStub } from '~/RouteStub';
+import { MembersScreen } from '~/screens/MembersScreen';
 
+// /members?state=&chamber=&party=&current=&congress=&offset=
 export default function MembersRoute() {
   const params = useLocalSearchParams();
-  return <RouteStub title="Members" parsed={parseMembersParams(params)} issue="#29" />;
+  return <MembersScreen params={parseMembersParams(params)} />;
 }
