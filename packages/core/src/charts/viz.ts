@@ -35,7 +35,7 @@ export function partyMapScene({ points, label = PARTY_MAP_LABEL }: { points: Par
   const L = 46;
   const T = 10;
   const B = 42;
-  const size = Math.max(200, Math.min(w - L - 12, 440));
+  const size = Math.max(200, Math.min(w - L - 22, 440)); // room for the centred "100%" tick
   const H = T + size + B;
   const x = (f: number) => r1(L + f * size);
   const y = (f: number) => r1(T + (1 - f) * size);
@@ -213,11 +213,14 @@ export function calendarScene<M extends CalendarMeeting>({ strips, start, weeks,
   const pitch = cell + 3;
   const stripH = 7 * pitch + 30;
   const H = strips.length * stripH + 16; // + a row of month labels
-  const months: Mark[] = [];
+  const monthStarts: number[] = [];
   for (let wk = 0; wk < weeks; wk++) {
     const t0 = start + wk * 7 * DAY_MS;
-    if (wk === 0 || new Date(t0).getUTCMonth() !== new Date(t0 - 7 * DAY_MS).getUTCMonth()) months.push(text(L + wk * pitch, H - 2, fmtUTC(t0, { month: 'short' }), 'tick'));
+    if (wk === 0 || new Date(t0).getUTCMonth() !== new Date(t0 - 7 * DAY_MS).getUTCMonth()) monthStarts.push(wk);
   }
+  // The first column's month is partial: drop its name when the next one would collide with it.
+  if (monthStarts.length > 1 && monthStarts[1] < 3) monthStarts.shift();
+  const months: Mark[] = monthStarts.map((wk) => text(L + wk * pitch, H - 2, fmtUTC(start + wk * 7 * DAY_MS, { month: 'short' }), 'tick'));
   const targets: Target<CalendarPick<M>>[] = [];
   const marks: Mark[] = strips.map((strip, si) => {
     const top = si * stripH;

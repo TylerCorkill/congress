@@ -150,11 +150,11 @@ export function StateTileMap({ tiles, legend = ['Fewer', 'More'], 'aria-label': 
           })}
         </View>
       </ScrollView>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 10, rowGap: 4 }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
         <Text style={[t.text('small'), { color: t.colors.muted }]}>{legend[0]}</Text>
         <View style={{ flexDirection: 'row', gap: 2 }}>
           {STATE_STEPS.map(([c]) => (
-            <View key={c} style={{ width: 24, height: 10, backgroundColor: resolveColor(c, t.colors) }} />
+            <View key={c} style={{ width: 20, height: 10, backgroundColor: resolveColor(c, t.colors) }} />
           ))}
         </View>
         <Text style={[t.text('small'), { color: t.colors.muted }]}>{legend[1]}</Text>

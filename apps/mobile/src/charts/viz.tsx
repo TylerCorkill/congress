@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, Text, useWindowDimensions, View } from 'react-native';
 import {
   barRows,
   CALENDAR_SHADES,
@@ -78,6 +78,10 @@ export function MarginBars({ bars, onSelect, label }: { bars: MarginBar[]; onSel
 
 export function BarRows({ rows, selected = null, onPick, max }: { rows: BarRow[]; selected?: string | null; onPick?: (key: string) => void; max?: number }) {
   const t = useTheme();
+  const { fontScale } = useWindowDimensions();
+  // One width for every count, so the tracks line up whatever the number's length.
+  const longest = Math.max(1, ...rows.map((r) => r.n.toLocaleString().length));
+  const valueWidth = Math.max(32, longest * 10.5 * Math.min(fontScale, 1.35));
   return (
     <View style={{ gap: 8, marginTop: 12 }}>
       {barRows(rows, max).map((r) => {
@@ -112,7 +116,7 @@ export function BarRows({ rows, selected = null, onPick, max }: { rows: BarRow[]
               <View style={{ width: '35%', minWidth: 60, height: 12, borderRadius: 6, overflow: 'hidden', backgroundColor: t.colors.surface2 }}>
                 <View style={{ width: `${r.fill * 100}%`, height: '100%', borderRadius: 6, backgroundColor: resolveColor(r.color, t.colors) }} />
               </View>
-              <Text style={[t.text('body', { weight: 600 }), { color: t.colors.text, minWidth: 32, textAlign: 'right', fontVariant: ['tabular-nums'] }]}>{r.n.toLocaleString()}</Text>
+              <Text style={[t.text('body', { weight: 600 }), { color: t.colors.text, width: valueWidth, textAlign: 'right', fontVariant: ['tabular-nums'] }]}>{r.n.toLocaleString()}</Text>
             </View>
             {r.note ? <Text style={[t.text('small'), { color: t.colors.muted }]}>{r.note}</Text> : null}
           </View>

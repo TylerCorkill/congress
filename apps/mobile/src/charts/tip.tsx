@@ -77,14 +77,15 @@ function TipCard({ state }: { state: TipState }) {
   const ref = useRef<ComponentRef<typeof View>>(null);
   useEffect(() => () => void (tipRect = null), []);
 
-  // Below-right of the finger like the web, flipped left/up when it would leave the screen.
+  // Right of the finger like the web's, flipped left when it would leave the screen; above
+  // it (a finger hides what is below), flipped below when there is no room.
   const pos = (() => {
     if (!size) return { left: 0, top: 0 };
     const gap = 14;
     let left = state.x + gap;
-    let top = state.y + gap;
+    let top = state.y - gap - 8 - size.h;
     if (left + size.w > win.width - 8) left = state.x - gap - size.w;
-    if (top + size.h > win.height - insets.bottom - 8) top = state.y - gap - size.h;
+    if (top < insets.top + 8) top = Math.min(state.y + gap + 8, win.height - insets.bottom - 8 - size.h);
     return { left: Math.max(8, Math.min(left, win.width - 8 - size.w)), top: Math.max(insets.top + 8, top) };
   })();
   const muted = { color: t.colors.muted };
