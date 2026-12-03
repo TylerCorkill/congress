@@ -1,0 +1,26 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: / # the root lockfile covers every workspace
+    schedule:
+      interval: daily
+    open-pull-requests-limit: 10
+    versioning-strategy: increase # keep exact pins exact
+    groups:
+      react:
+        patterns: ["react", "react-dom", "@types/react", "@types/react-dom"]
+      next:
+        patterns: ["next", "eslint-config-next", "@next/*"]
+      storybook:
+        patterns: ["storybook", "@storybook/*"]
+      tailwind:
+        patterns: ["tailwindcss", "@tailwindcss/*"]
+      redux:
+        patterns: ["@reduxjs/*", "react-redux", "@rtk-query/*"]
+      dev-minor-patch:
+        dependency-type: development
+        update-types: ["minor", "patch"]
+    labels:
+      - dependabot
+    commit-message:
+      prefix: deps
