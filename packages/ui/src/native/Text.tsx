@@ -77,3 +77,9 @@ export function inText(children: ReactNode, props: Omit<TextProps, 'children'> =
     ),
   );
 }
+
+/** Children of a container (Card, Stack): left as they are unless some are bare strings, which inText() wraps. */
+export function boxChildren(children: ReactNode, props: Omit<TextProps, 'children'> = {}): ReactNode {
+  const parts = Children.toArray(children);
+  return parts.some((c) => typeof c === 'string' || typeof c === 'number') ? inText(children, props) : children;
+}

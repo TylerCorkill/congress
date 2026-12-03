@@ -1,7 +1,7 @@
 import { View, type StyleProp, type ViewStyle } from 'react-native';
 import { cardClass } from './classes';
 import { hasBody, hasValue, type CardProps, type ErrorBoxProps, type FactProps, type FactsProps, type NoticeProps, type NoticeTone, type SectionProps } from './Card.types';
-import { inText, Text } from './native/Text';
+import { boxChildren, inText, Text } from './native/Text';
 import { useTheme } from './native/theme';
 import type { ColorToken } from './tokens.generated';
 
@@ -24,7 +24,7 @@ export function Card({ padded = false, children, style }: CardProps & Styled) {
         style,
       ]}
     >
-      {children}
+      {boxChildren(children)}
     </View>
   );
 }

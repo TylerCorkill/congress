@@ -72,7 +72,6 @@ export function Tooltip({ content, children, placement = 'top', delay = 500 }: T
     <View
       ref={setAnchor}
       collapsable={false}
-      style={{ alignSelf: 'flex-start' }}
       onTouchStart={() => {
         clear();
         timer.current = setTimeout(show, delay);

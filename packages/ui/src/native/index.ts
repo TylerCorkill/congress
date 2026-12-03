@@ -8,7 +8,7 @@
 // React Native only: never import it from web code.
 export { FACES, face, makeTheme, maxScale, MIN_TOUCH, num, resolveColor, slopFor, useTheme } from './theme';
 export type { FontFamily, FontWeight, Theme } from './theme';
-export { inText, Screen, Text, useFocusRing } from './Text';
+export { boxChildren, inText, Screen, Text, useFocusRing } from './Text';
 export type { TextProps } from './Text';
 export { fieldBox, fieldLabel, fieldPlaceholder, fieldText, focusedField } from './field';
 export { buttonLook } from '../Button.native';
