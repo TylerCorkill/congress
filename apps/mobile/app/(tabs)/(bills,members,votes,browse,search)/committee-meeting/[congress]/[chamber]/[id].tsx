@@ -1,8 +1,11 @@
 import { useLocalSearchParams } from 'expo-router';
 import { parseCommitteeMeetingRoute } from '@congress/core/routeParams';
-import { RouteStub } from '~/RouteStub';
+import { NotFound } from '~/RouteStub';
+import { MeetingScreen } from '~/screens/browse/CommitteeScreens';
 
 export default function CommitteeMeetingRoute() {
   const params = useLocalSearchParams();
-  return <RouteStub title="Committee meeting" parsed={parseCommitteeMeetingRoute(params)} issue="#30" />;
+  const r = parseCommitteeMeetingRoute(params);
+  if (!r) return <NotFound />;
+  return <MeetingScreen key={r.key} congress={r.congress} chamber={r.chamber} id={r.id} />;
 }

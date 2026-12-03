@@ -1,8 +1,11 @@
 import { useLocalSearchParams } from 'expo-router';
 import { parseBoundRecordRoute } from '@congress/core/routeParams';
-import { RouteStub } from '~/RouteStub';
+import { NotFound } from '~/RouteStub';
+import { BoundRecordScreen } from '~/screens/browse/RecordScreens';
 
 export default function BoundRecordRoute() {
   const params = useLocalSearchParams();
-  return <RouteStub title="Bound Congressional Record" parsed={parseBoundRecordRoute(params)} issue="#30" />;
+  const r = parseBoundRecordRoute(params);
+  if (!r) return <NotFound />;
+  return <BoundRecordScreen key={r.key} year={r.year} month={r.month} day={r.day} />;
 }

@@ -1,8 +1,11 @@
 import { useLocalSearchParams } from 'expo-router';
 import { parseDailyRecordRoute } from '@congress/core/routeParams';
-import { RouteStub } from '~/RouteStub';
+import { NotFound } from '~/RouteStub';
+import { DailyRecordScreen } from '~/screens/browse/RecordScreens';
 
 export default function DailyRecordRoute() {
   const params = useLocalSearchParams();
-  return <RouteStub title="Daily Congressional Record" parsed={parseDailyRecordRoute(params)} issue="#30" />;
+  const r = parseDailyRecordRoute(params);
+  if (!r) return <NotFound />;
+  return <DailyRecordScreen key={r.key} volume={r.volume} issue={r.issue} />;
 }

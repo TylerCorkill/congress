@@ -15,7 +15,8 @@ type Item<R, K extends keyof NonNullable<R>> = NonNullable<NonNullable<R>[K]> ex
 type Chamber = 'house' | 'senate' | 'joint';
 const chamberOf = (s: unknown) => lc(s) as Chamber;
 
-export type ListArgs = { congress: number; sub: string; offset: number; limit: number };
+/** force: a forced refetch (pull to refresh), past RTK Query's cache and the proxy's. */
+export type ListArgs = { congress: number; sub: string; offset: number; limit: number; force?: boolean };
 export type ListResult<T> = { items: T[]; total: number };
 
 export type Collection<T = unknown, D = unknown> = RowConfig<T, D> & {
@@ -39,6 +40,7 @@ const run = <R>(dispatch: AppDispatch, action: unknown) => (dispatch(action as n
 const page = <R extends { pagination?: { count?: number } }, T>(r: R, items: T[] | undefined): ListResult<T> => ({ items: items || [], total: r.pagination?.count ?? items?.length ?? 0 });
 const chamberSub = (extra: [string, string][] = []) => ({ param: 'chamber', name: 'Chamber', options: [['', 'Both chambers'], ['house', 'House'], ['senate', 'Senate'], ...extra] as [string, string][] });
 const sub0 = { subscribe: false } as const;
+const o = (force?: boolean) => ({ subscribe: false, forceRefetch: !!force }) as const;
 
 // ---------- row configs reused by detail pages ----------
 
@@ -139,12 +141,12 @@ export const COLLECTIONS: Record<string, Collection> = {
     blurb: 'House and Senate amendments to bills, resolutions, treaties and other amendments.',
     minCongress: 97,
     sub: { param: 'type', name: 'Type', options: [['', 'All amendments'], ['hamdt', 'House amendments'], ['samdt', 'Senate amendments'], ['suamdt', 'Senate unprinted']] },
-    list: async (d, { congress, sub, offset, limit }) => {
+    list: async (d, { congress, sub, offset, limit, force }) => {
       const r = await run<G.GetAmendmentsByCongressApiResponse>(
         d,
         sub
-          ? api.endpoints.getAmendmentsByCongressAndType.initiate({ congress, amendmentType: sub, offset, limit }, sub0)
-          : api.endpoints.getAmendmentsByCongress.initiate({ congress, offset, limit }, sub0),
+          ? api.endpoints.getAmendmentsByCongressAndType.initiate({ congress, amendmentType: sub, offset, limit }, o(force))
+          : api.endpoints.getAmendmentsByCongress.initiate({ congress, offset, limit }, o(force)),
       );
       return page(r, r.amendments);
     },
@@ -182,14 +184,14 @@ export const COLLECTIONS: Record<string, Collection> = {
     blurb: 'Congressional Research Service summaries of bills, most recently published or revised first.',
     minCongress: 93,
     sub: { param: 'type', name: 'Type', options: [['', 'All types'], ...Object.entries(TYPE_LABEL)] },
-    list: async (d, { congress, sub, offset, limit }) => {
+    list: async (d, { congress, sub, offset, limit, force }) => {
       // Without fromDateTime this endpoint only returns the last day's updates.
       const extra = { sort: 'updateDate desc', fromDateTime: `${congressFirstYear(congress)}-01-01T00:00:00Z`, offset, limit };
       const r = await run<G.GetSummariesByCongressApiResponse>(
         d,
         sub
-          ? api.endpoints.getSummariesByCongressAndBillType.initiate({ congress, billType: sub as never, ...extra }, sub0)
-          : api.endpoints.getSummariesByCongress.initiate({ congress, ...extra }, sub0),
+          ? api.endpoints.getSummariesByCongressAndBillType.initiate({ congress, billType: sub as never, ...extra }, o(force))
+          : api.endpoints.getSummariesByCongress.initiate({ congress, ...extra }, o(force)),
       );
       return page(r, r.summaries);
     },
@@ -211,12 +213,12 @@ export const COLLECTIONS: Record<string, Collection> = {
     sub: { param: 'session', name: 'Session', options: [['', 'Both sessions'], ['1', '1st session'], ['2', '2nd session']] },
     note: 'Sorted by date within each page.',
     sortPage: (a, b) => String(b.startDate).localeCompare(String(a.startDate)),
-    list: async (d, { congress, sub, offset, limit }) => {
+    list: async (d, { congress, sub, offset, limit, force }) => {
       const r = await run<G.GetHouseVotesByCongressApiResponse>(
         d,
         sub
-          ? api.endpoints.getHouseVotesByCongressAndSession.initiate({ congress, session: Number(sub) as 1 | 2, offset, limit }, sub0)
-          : api.endpoints.getHouseVotesByCongress.initiate({ congress, offset, limit }, sub0),
+          ? api.endpoints.getHouseVotesByCongressAndSession.initiate({ congress, session: Number(sub) as 1 | 2, offset, limit }, o(force))
+          : api.endpoints.getHouseVotesByCongress.initiate({ congress, offset, limit }, o(force)),
       );
       return page(r, r.houseRollCallVotes);
     },
@@ -244,8 +246,8 @@ export const COLLECTIONS: Record<string, Collection> = {
     head: ['Citation', 'Nomination · latest action', 'Status'],
     blurb: 'Presidential nominations sent to the Senate: judges, ambassadors, officials and military promotions.',
     minCongress: 100,
-    list: async (d, { congress, offset, limit }) => {
-      const r = await run<G.GetNominationsByCongressApiResponse>(d, api.endpoints.getNominationsByCongress.initiate({ congress, offset, limit }, sub0));
+    list: async (d, { congress, offset, limit, force }) => {
+      const r = await run<G.GetNominationsByCongressApiResponse>(d, api.endpoints.getNominationsByCongress.initiate({ congress, offset, limit }, o(force)));
       return page(r, r.nominations);
     },
     ...nominationRows,
@@ -256,8 +258,8 @@ export const COLLECTIONS: Record<string, Collection> = {
     head: ['Treaty doc.', 'Title', 'Status'],
     blurb: 'Treaty documents transmitted to the Senate for advice and consent to ratification.',
     minCongress: 90,
-    list: async (d, { congress, offset, limit }) => {
-      const r = await run<G.GetTreatiesByCongressApiResponse>(d, api.endpoints.getTreatiesByCongress.initiate({ congress, offset, limit }, sub0));
+    list: async (d, { congress, offset, limit, force }) => {
+      const r = await run<G.GetTreatiesByCongressApiResponse>(d, api.endpoints.getTreatiesByCongress.initiate({ congress, offset, limit }, o(force)));
       return page(r, r.treaties);
     },
     keyOf: (t) => `${t.congressReceived}-${t.number}-${t.suffix || ''}`,
@@ -287,12 +289,12 @@ export const COLLECTIONS: Record<string, Collection> = {
     minCongress: 113,
     pageSize: 250,
     sub: chamberSub([['joint', 'Joint']]),
-    list: async (d, { congress, sub, offset, limit }) => {
+    list: async (d, { congress, sub, offset, limit, force }) => {
       const r = await run<G.GetCommitteesByCongressApiResponse>(
         d,
         sub
-          ? api.endpoints.getCommitteesByCongressAndChamber.initiate({ congress, chamber: chamberOf(sub), offset, limit }, sub0)
-          : api.endpoints.getCommitteesByCongress.initiate({ congress, offset, limit }, sub0),
+          ? api.endpoints.getCommitteesByCongressAndChamber.initiate({ congress, chamber: chamberOf(sub), offset, limit }, o(force))
+          : api.endpoints.getCommitteesByCongress.initiate({ congress, offset, limit }, o(force)),
       );
       return page(r, r.committees);
     },
@@ -313,12 +315,12 @@ export const COLLECTIONS: Record<string, Collection> = {
     blurb: 'Reports that accompany legislation out of committee, plus Senate executive reports.',
     minCongress: 104,
     sub: { param: 'type', name: 'Type', options: [['', 'All reports'], ['hrpt', 'House reports'], ['srpt', 'Senate reports'], ['erpt', 'Executive reports']] },
-    list: async (d, { congress, sub, offset, limit }) => {
+    list: async (d, { congress, sub, offset, limit, force }) => {
       const r = await run<G.GetCommitteeReportByCongressApiResponse>(
         d,
         sub
-          ? api.endpoints.getCommitteeReportsByCongressAndType.initiate({ congress, reportType: reportType(sub), offset, limit }, sub0)
-          : api.endpoints.getCommitteeReportByCongress.initiate({ congress, offset, limit }, sub0),
+          ? api.endpoints.getCommitteeReportsByCongressAndType.initiate({ congress, reportType: reportType(sub), offset, limit }, o(force))
+          : api.endpoints.getCommitteeReportByCongress.initiate({ congress, offset, limit }, o(force)),
       );
       return page(r, r.reports);
     },
@@ -331,12 +333,12 @@ export const COLLECTIONS: Record<string, Collection> = {
     blurb: 'Committee prints: draft text, staff studies and other committee publications.',
     minCongress: 97,
     sub: chamberSub(),
-    list: async (d, { congress, sub, offset, limit }) => {
+    list: async (d, { congress, sub, offset, limit, force }) => {
       const r = await run<G.GetCommitteePrintsByCongressApiResponse>(
         d,
         sub
-          ? api.endpoints.getCommitteePrintsByCongressAndChamber.initiate({ congress, chamber: chamberOf(sub), offset, limit }, sub0)
-          : api.endpoints.getCommitteePrintsByCongress.initiate({ congress, offset, limit }, sub0),
+          ? api.endpoints.getCommitteePrintsByCongressAndChamber.initiate({ congress, chamber: chamberOf(sub), offset, limit }, o(force))
+          : api.endpoints.getCommitteePrintsByCongress.initiate({ congress, offset, limit }, o(force)),
       );
       return page(r, r.committeePrints);
     },
@@ -361,12 +363,12 @@ export const COLLECTIONS: Record<string, Collection> = {
     blurb: 'Scheduled and past hearings, markups and business meetings, with witnesses and documents.',
     minCongress: 113,
     sub: chamberSub(),
-    list: async (d, { congress, sub, offset, limit }) => {
+    list: async (d, { congress, sub, offset, limit, force }) => {
       const r = await run<G.GetCommitteeMeetingsByCongressApiResponse>(
         d,
         sub
-          ? api.endpoints.getCommitteeMeetingsByCongressAndChamber.initiate({ congress, chamber: chamberOf(sub), offset, limit }, sub0)
-          : api.endpoints.getCommitteeMeetingsByCongress.initiate({ congress, offset, limit }, sub0),
+          ? api.endpoints.getCommitteeMeetingsByCongressAndChamber.initiate({ congress, chamber: chamberOf(sub), offset, limit }, o(force))
+          : api.endpoints.getCommitteeMeetingsByCongress.initiate({ congress, offset, limit }, o(force)),
       );
       return page(r, r.committeeMeetings);
     },
@@ -392,12 +394,12 @@ export const COLLECTIONS: Record<string, Collection> = {
     blurb: 'Published hearing transcripts, with dates, committees and full text.',
     minCongress: 99,
     sub: chamberSub(),
-    list: async (d, { congress, sub, offset, limit }) => {
+    list: async (d, { congress, sub, offset, limit, force }) => {
       const r = await run<G.GetHearingsByCongressApiResponse>(
         d,
         sub
-          ? api.endpoints.getHearingsByCongressAndChamber.initiate({ congress, chamber: chamberOf(sub), offset, limit }, sub0)
-          : api.endpoints.getHearingsByCongress.initiate({ congress, offset, limit }, sub0),
+          ? api.endpoints.getHearingsByCongressAndChamber.initiate({ congress, chamber: chamberOf(sub), offset, limit }, o(force))
+          : api.endpoints.getHearingsByCongress.initiate({ congress, offset, limit }, o(force)),
       );
       return page(r, r.hearings);
     },
@@ -422,12 +424,12 @@ export const COLLECTIONS: Record<string, Collection> = {
     blurb: 'Executive communications, presidential messages, memorials and petitions received by the House.',
     minCongress: 112,
     sub: { param: 'type', name: 'Type', options: [['', 'All types'], ['ec', 'Executive communications'], ['pm', 'Presidential messages'], ['ml', 'Memorials'], ['pt', 'Petitions']] },
-    list: async (d, { congress, sub, offset, limit }) => {
+    list: async (d, { congress, sub, offset, limit, force }) => {
       const r = await run<G.GetHouseCommunicationsByCongressApiResponse>(
         d,
         sub
-          ? api.endpoints.getHouseCommunicationsByCongressAndType.initiate({ congress, communicationType: sub as 'ec', offset, limit }, sub0)
-          : api.endpoints.getHouseCommunicationsByCongress.initiate({ congress, offset, limit }, sub0),
+          ? api.endpoints.getHouseCommunicationsByCongressAndType.initiate({ congress, communicationType: sub as 'ec', offset, limit }, o(force))
+          : api.endpoints.getHouseCommunicationsByCongress.initiate({ congress, offset, limit }, o(force)),
       );
       return page(r, r.houseCommunications);
     },
@@ -440,12 +442,12 @@ export const COLLECTIONS: Record<string, Collection> = {
     blurb: 'Executive communications, presidential messages and petitions or memorials received by the Senate.',
     minCongress: 114,
     sub: { param: 'type', name: 'Type', options: [['', 'All types'], ['ec', 'Executive communications'], ['pm', 'Presidential messages'], ['pom', 'Petitions & memorials']] },
-    list: async (d, { congress, sub, offset, limit }) => {
+    list: async (d, { congress, sub, offset, limit, force }) => {
       const r = await run<G.GetSenateCommunicationsByCongressApiResponse>(
         d,
         sub
-          ? api.endpoints.getSenateCommunicationsByCongressAndType.initiate({ congress, communicationType: sub as 'ec', offset, limit }, sub0)
-          : api.endpoints.getSenateCommunicationsByCongress.initiate({ congress, offset, limit }, sub0),
+          ? api.endpoints.getSenateCommunicationsByCongressAndType.initiate({ congress, communicationType: sub as 'ec', offset, limit }, o(force))
+          : api.endpoints.getSenateCommunicationsByCongress.initiate({ congress, offset, limit }, o(force)),
       );
       return page(r, r.senateCommunications);
     },
@@ -456,8 +458,8 @@ export const COLLECTIONS: Record<string, Collection> = {
     title: 'House requirements',
     head: ['Number', 'Requirement', 'Status'],
     blurb: 'Reports that agencies are required by law to send the House, and how often.',
-    list: async (d, { offset, limit }) => {
-      const r = await run<G.GetHouseRequirementsApiResponse>(d, api.endpoints.getHouseRequirements.initiate({ offset, limit }, sub0));
+    list: async (d, { offset, limit, force }) => {
+      const r = await run<G.GetHouseRequirementsApiResponse>(d, api.endpoints.getHouseRequirements.initiate({ offset, limit }, o(force)));
       return page(r, r.houseRequirements);
     },
     keyOf: (r) => String(r.number),
@@ -479,8 +481,8 @@ export const COLLECTIONS: Record<string, Collection> = {
     site: 'https://www.congress.gov/congressional-record',
     head: ['Issue', 'Date', ''],
     blurb: 'Daily issues of the Congressional Record: floor proceedings, remarks and the Daily Digest.',
-    list: async (d, { offset, limit }) => {
-      const r = await run<G.GetDailyCongressionalRecordsApiResponse>(d, api.endpoints.getDailyCongressionalRecords.initiate({ offset, limit }, sub0));
+    list: async (d, { offset, limit, force }) => {
+      const r = await run<G.GetDailyCongressionalRecordsApiResponse>(d, api.endpoints.getDailyCongressionalRecords.initiate({ offset, limit }, o(force)));
       return page(r, r.dailyCongressionalRecord);
     },
     keyOf: (r) => `${r.volumeNumber}-${r.issueNumber}`,
@@ -506,12 +508,12 @@ export const COLLECTIONS: Record<string, Collection> = {
       name: 'Year',
       options: [['', 'Any year'], ...Array.from({ length: new Date().getFullYear() - 1873 }, (_, i) => String(new Date().getFullYear() - 1 - i)).map((y) => [y, y] as [string, string])],
     },
-    list: async (d, { sub, offset, limit }) => {
+    list: async (d, { sub, offset, limit, force }) => {
       const r = await run<G.GetBoundCongressionalRecordsApiResponse>(
         d,
         sub
-          ? api.endpoints.getBoundCongressionalRecordsByYear.initiate({ year: Number(sub), offset, limit }, sub0)
-          : api.endpoints.getBoundCongressionalRecords.initiate({ offset, limit }, sub0),
+          ? api.endpoints.getBoundCongressionalRecordsByYear.initiate({ year: Number(sub), offset, limit }, o(force))
+          : api.endpoints.getBoundCongressionalRecords.initiate({ offset, limit }, o(force)),
       );
       return page(r, r.boundCongressionalRecord);
     },
@@ -532,8 +534,8 @@ export const COLLECTIONS: Record<string, Collection> = {
     site: 'https://crsreports.congress.gov/',
     head: ['Report', 'Title', 'Status'],
     blurb: 'Nonpartisan research reports and briefs from the Congressional Research Service.',
-    list: async (d, { offset, limit }) => {
-      const r = await run<G.GetCrsReportsApiResponse>(d, api.endpoints.getCrsReports.initiate({ offset, limit }, sub0));
+    list: async (d, { offset, limit, force }) => {
+      const r = await run<G.GetCrsReportsApiResponse>(d, api.endpoints.getCrsReports.initiate({ offset, limit }, o(force)));
       return page(r, r.CRSReports);
     },
     keyOf: (r) => String(r.id),
@@ -551,8 +553,8 @@ export const COLLECTIONS: Record<string, Collection> = {
     head: ['Years', 'Congress', ''],
     blurb: 'Every Congress with its years and session dates.',
     pageSize: 250,
-    list: async (d, { offset, limit }) => {
-      const r = await run<G.GetCongressesApiResponse>(d, api.endpoints.getCongresses.initiate({ offset, limit }, sub0));
+    list: async (d, { offset, limit, force }) => {
+      const r = await run<G.GetCongressesApiResponse>(d, api.endpoints.getCongresses.initiate({ offset, limit }, o(force)));
       return page(r, r.congresses);
     },
     keyOf: (c) => String(c.name),

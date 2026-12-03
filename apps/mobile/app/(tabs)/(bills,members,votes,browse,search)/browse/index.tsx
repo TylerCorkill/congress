@@ -1,5 +1,5 @@
-import { RouteStub } from '~/RouteStub';
+import { HubScreen } from '~/screens/browse/BrowseScreens';
 
 export default function BrowseHubRoute() {
-  return <RouteStub title="All collections" parsed={{}} issue="#30" />;
+  return <HubScreen />;
 }

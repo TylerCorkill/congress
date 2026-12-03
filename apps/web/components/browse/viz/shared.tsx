@@ -1,25 +1,12 @@
 'use client';
 
 import { type ReactNode } from 'react';
-import type { AppDispatch } from '@congress/core/store';
 import { KeyRequired, Panel, PanelHead } from '../../page';
 
-// Charts above a Browse collection's list. Each gets the rows' detail records the
-// list already fetches (`details`), and can swap the list for a subset it loaded
-// itself (`showItems`). `clearSignal` changes when the list asks it to unpick.
+// Charts above a Browse collection's list. Their data (and VizProps) is
+// @congress/core/browse/viz; these draw it.
 
-export type VizProps<T, D> = {
-  congress: number;
-  sub: string;
-  total: number;
-  items: T[];
-  details: Map<string, D | null>;
-  showItems: (subset: T[] | null, note?: string) => void;
-  clearSignal: number;
-};
-
-export const sub0 = { subscribe: false } as const;
-export const run = <R,>(dispatch: AppDispatch, action: unknown) => (dispatch(action as never) as unknown as { unwrap: () => Promise<R> }).unwrap();
+export type { VizProps } from '@congress/core/browse/viz';
 
 // Older chart card, kept for the charts not yet on ChartCard (components/page.tsx): same
 // panel and title row, with a status line on the right.
