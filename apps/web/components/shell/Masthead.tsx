@@ -45,7 +45,8 @@ function useCongressPicker() {
   const pick = (c: string) => {
     const section = sectionOf(pathname);
     const tab = section && activeTab(section, pathname, sp);
-    if (tab?.byCongress) {
+    // /search reads its query in the picked Congress, so it stays put too.
+    if (tab?.byCongress || pathname === '/search') {
       const params = Object.fromEntries(sp);
       delete params.offset;
       delete params.page;
@@ -74,20 +75,15 @@ function CongressSelect({ tone }: { tone: 'navy' | 'default' }) {
   );
 }
 
+// Sends the picked Congress along, so "hr 1" or "roll 369" reads in that Congress.
 function SearchBox({ className = '' }: { className?: string }) {
   const sp = useSearchParams();
   const pathname = usePathname();
+  const congress = sp.get('congress');
   return (
     <Form action="/search" role="search" className={className}>
-      <SearchField
-        key={pathname === '/search' ? sp.get('q') ?? '' : pathname}
-        name="q"
-        aria-label="Search records"
-        tone="navy"
-        defaultValue={pathname === '/search' ? sp.get('q') ?? '' : ''}
-        placeholder="H.R. 3684, a member, or a congress.gov link"
-        autoComplete="off"
-      />
+      <SearchField key={pathname} name="q" aria-label="Search records" tone="navy" placeholder="H.R. 3684, a member, or a congress.gov link" autoComplete="off" />
+      {congress && <input type="hidden" name="congress" value={congress} />}
     </Form>
   );
 }
@@ -120,7 +116,8 @@ export function Masthead() {
             </Link>
           ))}
         </nav>
-        <SearchBox className="ml-auto max-w-[380px] min-w-0 flex-[1_1_280px] max-md:hidden" />
+        {/* /search has its own big search field. */}
+        {pathname === '/search' ? <span className="ml-auto max-md:hidden" /> : <SearchBox className="ml-auto max-w-[380px] min-w-0 flex-[1_1_280px] max-md:hidden" />}
         <div className="flex items-center gap-2 text-small text-on-navy-muted max-md:hidden">
           Congress
           <CongressSelect tone="navy" />

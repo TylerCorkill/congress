@@ -1,12 +1,11 @@
 'use client';
 
-import Link from 'next/link';
 import type { ComponentType } from 'react';
 import { congressApi as api } from '@congress/api/generated';
 import type * as G from '@congress/api/generated';
 import type { AppDispatch } from '@/store/store';
 import { amdtLabel, clip, congressFirstYear, dateTime, day, join, label, lc, legLabel, longDay, ordinal, stripTags, TYPE_LABEL, uniqBy } from '@/lib/format';
-import { billHref, houseVoteHref, legHref, withParams } from '@/lib/routes';
+import { billHref, houseVoteHref, withParams } from '@/lib/routes';
 import { Pill } from '../ui';
 import { amendmentOutcome, cmteNames, LatestLine, Lines, MeetingStatusPill, nominationId, nominationStatus, voteResultCls, type RowConfig } from './common';
 import type { VizProps } from './viz';
@@ -24,8 +23,11 @@ export type ListResult<T> = { items: T[]; total: number };
 
 export type Collection<T = unknown, D = unknown> = RowConfig<T, D> & {
   title: string;
-  group: string;
+  /** Column heads of the results table: number, title, status. */
+  head: [string, string, string];
   blurb: string;
+  /** The matching page on congress.gov (header link); congress.gov's home when unset. */
+  site?: string;
   minCongress?: number; // has a Congress filter, from this Congress on
   sub?: { param: string; name: string; options: [string, string][] };
   pageSize?: number;
@@ -142,7 +144,7 @@ export const treatyHref = (c: unknown, n: unknown, suffix?: string | null) => `/
 export const COLLECTIONS: Record<string, Collection> = {
   amendments: collection<AmendmentItem, G.GetAmendmentApiResponse>({
     title: 'Amendments',
-    group: 'Legislation',
+    head: ['Amendment', 'Purpose · latest action', 'Outcome'],
     blurb: 'House and Senate amendments to bills, resolutions, treaties and other amendments.',
     minCongress: 97,
     sub: { param: 'type', name: 'Type', options: [['', 'All amendments'], ['hamdt', 'House amendments'], ['samdt', 'Senate amendments'], ['suamdt', 'Senate unprinted']] },
@@ -185,7 +187,7 @@ export const COLLECTIONS: Record<string, Collection> = {
 
   summaries: collection<SummaryItem>({
     title: 'Bill summaries',
-    group: 'Legislation',
+    head: ['Bill', 'Summary', ''],
     blurb: 'Congressional Research Service summaries of bills, most recently published or revised first.',
     minCongress: 93,
     sub: { param: 'type', name: 'Type', options: [['', 'All types'], ...Object.entries(TYPE_LABEL)] },
@@ -218,7 +220,7 @@ export const COLLECTIONS: Record<string, Collection> = {
 
   'house-votes': collection<HouseVoteItem, G.GetHouseVoteByCongressSessionAndVoteNumberApiResponse>({
     title: 'House roll-call votes',
-    group: 'Legislation',
+    head: ['Roll call', 'Question', 'Result'],
     Viz: HouseVotesViz,
     blurb: 'Every recorded vote in the House, with how each member voted. Available from the 115th Congress (2017).',
     minCongress: 115,
@@ -239,22 +241,13 @@ export const COLLECTIONS: Record<string, Collection> = {
       run(d, api.endpoints.getHouseVoteByCongressSessionAndVoteNumber.initiate({ congress: Number(v.congress), session: Number(v.sessionNumber) as 1 | 2, voteNumber: Number(v.rollCallNumber) }, sub0)),
     row: (v, d) => {
       const q = d?.houseRollCallVote?.voteQuestion;
-      const leg = v.legislationType && legHref(v.congress, v.legislationType, v.legislationNumber);
       return {
         href: houseVoteHref(v.congress, v.sessionNumber, v.rollCallNumber),
         num: `Roll ${v.rollCallNumber}`,
         title: q,
         fallback: v.voteType,
-        meta: (
-          <>
-            {leg && (
-              <>
-                <Link href={leg}>{legLabel(v.legislationType, v.legislationNumber)}</Link> ·{' '}
-              </>
-            )}
-            {join(dateTime(v.startDate), v.voteType)}
-          </>
-        ),
+        // Plain text: the whole row is already a link.
+        meta: join(v.legislationType && legLabel(v.legislationType, v.legislationNumber), dateTime(v.startDate), v.voteType),
         search: [v.legislationType && legLabel(v.legislationType, v.legislationNumber), v.voteType],
         side: <Pill tone={voteResultCls(v.result)}>{v.result}</Pill>,
       };
@@ -263,7 +256,8 @@ export const COLLECTIONS: Record<string, Collection> = {
 
   nominations: collection<NominationItem, unknown>({
     title: 'Nominations',
-    group: 'Senate business',
+    site: 'https://www.congress.gov/nominations',
+    head: ['Citation', 'Nomination · latest action', 'Status'],
     Viz: NominationsViz,
     blurb: 'Presidential nominations sent to the Senate: judges, ambassadors, officials and military promotions.',
     minCongress: 100,
@@ -276,7 +270,7 @@ export const COLLECTIONS: Record<string, Collection> = {
 
   treaties: collection<TreatyItem, G.GetTreatyByCongressAndNumberApiResponse>({
     title: 'Treaties',
-    group: 'Senate business',
+    head: ['Treaty doc.', 'Title', 'Status'],
     blurb: 'Treaty documents transmitted to the Senate for advice and consent to ratification.',
     minCongress: 90,
     list: async (d, { congress, offset, limit }) => {
@@ -304,7 +298,8 @@ export const COLLECTIONS: Record<string, Collection> = {
 
   committees: collection<CommitteeItem>({
     title: 'Committees',
-    group: 'Committees',
+    site: 'https://www.congress.gov/committees',
+    head: ['Chamber', 'Committee', ''],
     blurb: 'House, Senate and joint committees and subcommittees, with their bills, reports and nominations.',
     minCongress: 113,
     pageSize: 250,
@@ -331,7 +326,7 @@ export const COLLECTIONS: Record<string, Collection> = {
 
   reports: collection<ReportItem, ReportDetail>({
     title: 'Committee reports',
-    group: 'Committees',
+    head: ['Citation', 'Report', ''],
     blurb: 'Reports that accompany legislation out of committee, plus Senate executive reports.',
     minCongress: 104,
     sub: { param: 'type', name: 'Type', options: [['', 'All reports'], ['hrpt', 'House reports'], ['srpt', 'Senate reports'], ['erpt', 'Executive reports']] },
@@ -349,7 +344,7 @@ export const COLLECTIONS: Record<string, Collection> = {
 
   prints: collection<PrintItem, G.GetCommitteePrintByCongressChamberAndJacketNumberApiResponse>({
     title: 'Committee prints',
-    group: 'Committees',
+    head: ['Print', 'Title', ''],
     blurb: 'Committee prints: draft text, staff studies and other committee publications.',
     minCongress: 97,
     sub: chamberSub(),
@@ -379,7 +374,7 @@ export const COLLECTIONS: Record<string, Collection> = {
 
   meetings: collection<MeetingItem, G.GetCommitteeMeetingByCongressChamberAndEventIdApiResponse>({
     title: 'Committee meetings',
-    group: 'Committees',
+    head: ['Chamber', 'Meeting', 'Status'],
     Viz: MeetingsViz,
     blurb: 'Scheduled and past hearings, markups and business meetings, with witnesses and documents.',
     minCongress: 113,
@@ -411,7 +406,7 @@ export const COLLECTIONS: Record<string, Collection> = {
 
   hearings: collection<HearingItem, G.GetHearingByCongressChamberAndJacketNumberApiResponse>({
     title: 'Hearings',
-    group: 'Committees',
+    head: ['Citation', 'Hearing', ''],
     blurb: 'Published hearing transcripts, with dates, committees and full text.',
     minCongress: 99,
     sub: chamberSub(),
@@ -441,7 +436,7 @@ export const COLLECTIONS: Record<string, Collection> = {
 
   'house-communications': collection<CommItem, CommDetail>({
     title: 'House communications',
-    group: 'Communications',
+    head: ['Number', 'Communication', ''],
     blurb: 'Executive communications, presidential messages, memorials and petitions received by the House.',
     minCongress: 112,
     sub: { param: 'type', name: 'Type', options: [['', 'All types'], ['ec', 'Executive communications'], ['pm', 'Presidential messages'], ['ml', 'Memorials'], ['pt', 'Petitions']] },
@@ -459,7 +454,7 @@ export const COLLECTIONS: Record<string, Collection> = {
 
   'senate-communications': collection<CommItem, CommDetail>({
     title: 'Senate communications',
-    group: 'Communications',
+    head: ['Number', 'Communication', ''],
     blurb: 'Executive communications, presidential messages and petitions or memorials received by the Senate.',
     minCongress: 114,
     sub: { param: 'type', name: 'Type', options: [['', 'All types'], ['ec', 'Executive communications'], ['pm', 'Presidential messages'], ['pom', 'Petitions & memorials']] },
@@ -477,7 +472,7 @@ export const COLLECTIONS: Record<string, Collection> = {
 
   requirements: collection<RequirementItem, G.GetHouseRequirementByNumberApiResponse>({
     title: 'House requirements',
-    group: 'Communications',
+    head: ['Number', 'Requirement', 'Status'],
     blurb: 'Reports that agencies are required by law to send the House, and how often.',
     list: async (d, { offset, limit }) => {
       const r = await run<G.GetHouseRequirementsApiResponse>(d, api.endpoints.getHouseRequirements.initiate({ offset, limit }, sub0));
@@ -499,7 +494,8 @@ export const COLLECTIONS: Record<string, Collection> = {
 
   'daily-record': collection<DailyItem, G.GetDailyCongressionalRecordIssueApiResponse>({
     title: 'Congressional Record',
-    group: 'Records & research',
+    site: 'https://www.congress.gov/congressional-record',
+    head: ['Issue', 'Date', ''],
     blurb: 'Daily issues of the Congressional Record: floor proceedings, remarks and the Daily Digest.',
     Viz: RecordViz,
     list: async (d, { offset, limit }) => {
@@ -521,7 +517,8 @@ export const COLLECTIONS: Record<string, Collection> = {
 
   'bound-record': collection<BoundItem>({
     title: 'Bound Congressional Record',
-    group: 'Records & research',
+    site: 'https://www.congress.gov/congressional-record',
+    head: ['Volume', 'Date', ''],
     blurb: 'The permanent, re-paginated edition of the Record, back to 1873.',
     sub: {
       param: 'year',
@@ -551,7 +548,8 @@ export const COLLECTIONS: Record<string, Collection> = {
 
   crs: collection<CrsItem>({
     title: 'CRS reports',
-    group: 'Records & research',
+    site: 'https://crsreports.congress.gov/',
+    head: ['Report', 'Title', 'Status'],
     blurb: 'Nonpartisan research reports and briefs from the Congressional Research Service.',
     list: async (d, { offset, limit }) => {
       const r = await run<G.GetCrsReportsApiResponse>(d, api.endpoints.getCrsReports.initiate({ offset, limit }, sub0));
@@ -569,7 +567,7 @@ export const COLLECTIONS: Record<string, Collection> = {
 
   congresses: collection<CongressItem>({
     title: 'Congresses & sessions',
-    group: 'Records & research',
+    head: ['Years', 'Congress', ''],
     blurb: 'Every Congress with its years and session dates.',
     pageSize: 250,
     list: async (d, { offset, limit }) => {
@@ -591,13 +589,3 @@ export const COLLECTIONS: Record<string, Collection> = {
     },
   }),
 };
-
-// Hub cards that point at existing pages rather than a collection.
-export const LINKS: Record<string, { title: string; blurb: string; href: string }[]> = {
-  Legislation: [
-    { title: 'Bills & resolutions', blurb: 'All bills and resolutions, with status, supporters and votes.', href: '/' },
-    { title: 'Laws', blurb: 'Bills that became public or private law.', href: '/?type=law' },
-  ],
-  People: [{ title: 'Members', blurb: 'Senators and representatives by state, with their sponsored bills.', href: '/members' }],
-};
-export const GROUPS = ['Legislation', 'Senate business', 'Committees', 'Communications', 'Records & research', 'People'];

@@ -260,9 +260,9 @@ export function SourceCard({ apiPath, senate = false }: { apiPath: string; senat
 export function ResultsTable({ head, cols, children, className }: { head: ReactNode[]; cols: string; children: ReactNode; className?: string }) {
   return (
     <div className={cx('overflow-hidden rounded-card border border-line bg-surface shadow-card', className)}>
-      <div role="row" className={cx('grid gap-4 bg-surface-2 px-5 py-2.5 text-label tracking-caps text-muted uppercase max-md:hidden', cols)}>
+      <div aria-hidden="true" className={cx('grid gap-4 bg-surface-2 px-5 py-2.5 text-label tracking-caps text-muted uppercase max-md:hidden', cols)}>
         {head.map((h, i) => (
-          <span key={i} role="columnheader" className={i === head.length - 1 && head.length > 2 ? 'text-right' : undefined}>
+          <span key={i} className={i === head.length - 1 && head.length > 2 ? 'text-right' : undefined}>
             {h}
           </span>
         ))}

@@ -3,13 +3,13 @@
 import { useRouter } from 'next/navigation';
 import { useMemo } from 'react';
 import type * as G from '@congress/api/generated';
-import { useDemoKey } from '@/store/hooks';
 import { useThrottled } from '@/lib/fetching';
 import { longDay } from '@/lib/format';
 import { RECORD_SECTIONS, RecordChart, type RecordPages } from '../../charts/viz';
 import { TipTable } from '../../charts/core';
 import { Loading } from '../../ui';
-import { type VizProps, VizCard, NeedKey } from './shared';
+import { ChartCard, NeedsKey } from '../../page';
+import { type VizProps } from './shared';
 
 // ---------- Congressional Record: pages per issue ----------
 
@@ -17,7 +17,7 @@ type DailyItem = NonNullable<G.GetDailyCongressionalRecordsApiResponse['dailyCon
 type IssueDetail = G.GetDailyCongressionalRecordIssueApiResponse;
 type Issue = NonNullable<IssueDetail['issue']>;
 
-const pageNum = (p: unknown) => Number(String(p || '').replace(/^\D+/, '')) || 0;
+export const pageNum = (p: unknown) => Number(String(p || '').replace(/^\D+/, '')) || 0;
 export function recordPages(issue: Issue): RecordPages {
   const pages: RecordPages = { senate: 0, house: 0, ext: 0, digest: 0 };
   for (const s of issue?.fullIssue?.sections || []) {
@@ -30,7 +30,6 @@ export function recordPages(issue: Issue): RecordPages {
 
 export function RecordViz({ details }: VizProps<DailyItem, IssueDetail>) {
   const router = useRouter();
-  const demoKey = useDemoKey();
   const list = useThrottled(
     useMemo(() => {
       const issues = new Map<string, { date: string; href: string; bar: Parameters<typeof RecordChart>[0]['issues'][number] }>();
@@ -64,17 +63,12 @@ export function RecordViz({ details }: VizProps<DailyItem, IssueDetail>) {
     }, [details]),
   );
   return (
-    <VizCard
+    <ChartCard
+      hideable
       title="Pages per issue"
       blurb="How long each issue on this page ran, by section. A long Senate section usually means a floor fight; a long House section, a big vote series. Click a bar to open the issue."
     >
-      {demoKey ? (
-        <NeedKey />
-      ) : list.length ? (
-        <RecordChart issues={list.map((x) => x.bar)} onSelect={(i) => router.push(list[i].href)} />
-      ) : (
-        <Loading msg="Loading issues…" />
-      )}
-    </VizCard>
+      <NeedsKey>{list.length ? <RecordChart issues={list.map((x) => x.bar)} onSelect={(i) => router.push(list[i].href)} /> : <Loading msg="Loading issues…" />}</NeedsKey>
+    </ChartCard>
   );
 }

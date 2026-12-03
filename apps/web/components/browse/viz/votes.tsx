@@ -8,6 +8,7 @@ import { useAppDispatch, useDemoKey } from '@/store/hooks';
 import { allPages, pool, useThrottled } from '@/lib/fetching';
 import { dateTime, join, legLabel, PAGE_SIZE } from '@/lib/format';
 import { houseVoteHref } from '@/lib/routes';
+import { houseShares, voteOutcome } from '@/lib/votes';
 import { PartyMap, type PartyPoint } from '../../charts/viz';
 import { TipTable } from '../../charts/core';
 import { Button } from '@congress/ui';
@@ -35,18 +36,13 @@ export function HouseVotesViz({ congress, sub, total, details }: VizProps<HouseV
       const k = `${v.sessionNumber}-${v.rollCallNumber}`;
       if (seen.has(k)) continue;
       seen.add(k);
-      const party = (t: string) => (v.votePartyTotal || []).find((p) => (p.party?.type || p.voteParty) === t);
-      const share = (p?: { yeaTotal?: number; nayTotal?: number }) => (p && (p.yeaTotal || 0) + (p.nayTotal || 0) ? (p.yeaTotal || 0) / ((p.yeaTotal || 0) + (p.nayTotal || 0)) : null);
-      const D = party('D');
-      const R = party('R');
-      const sd = share(D);
-      const sr = share(R);
+      const { D, R, d: sd, r: sr } = houseShares(v.votePartyTotal);
       if (sd == null || sr == null) continue; // quorum calls etc.
       const leg = v.legislationType ? legLabel(v.legislationType, v.legislationNumber) : '';
       out.push({
         d: sd,
         r: sr,
-        passed: !/fail|reject|not agreed/i.test(v.result || ''),
+        passed: voteOutcome(v.result) !== 'failed',
         href: houseVoteHref(v.congress, v.sessionNumber, v.rollCallNumber),
         tip: (
           <>
@@ -108,7 +104,7 @@ export function HouseVotesViz({ congress, sub, total, details }: VizProps<HouseV
         )
       }
     >
-      {demoKey ? <NeedKey /> : <PartyMap points={points} onSelect={(i) => router.push(points[i].href)} />}
+      {demoKey ? <NeedKey /> : <PartyMap points={points} label="Each House roll call by the share of Democrats and Republicans voting Yea" onSelect={(i) => router.push(points[i].href)} />}
     </VizCard>
   );
 }

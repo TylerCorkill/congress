@@ -21,7 +21,8 @@ func GET(w http.ResponseWriter, r *http.Request) {
 			n[i] = v
 		}
 		c, s, roll := n[0], n[1], n[2]
-		return server.Cached(fmt.Sprintf("vote/senate/%d/%d/%d", c, s, roll), 30*server.Day, false, func() (json.RawMessage, error) {
+		// v2: entries before document/majority were added lack them.
+		return server.Cached(fmt.Sprintf("vote/senate/v2/%d/%d/%d", c, s, roll), 30*server.Day, false, func() (json.RawMessage, error) {
 			return server.JSON(server.SenateVote(c, s, roll))
 		})
 	})

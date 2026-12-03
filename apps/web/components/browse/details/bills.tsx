@@ -4,12 +4,14 @@ import Link from 'next/link';
 import { useMemo } from 'react';
 import * as G from '@congress/api/generated';
 import { congressApi as api } from '@congress/api/generated';
-import { amdtLabel, clip, day, lc, legLabel, ordinal, uniqBy } from '@/lib/format';
+import { amdtLabel, clip, day, join, lc, legLabel, ordinal, uniqBy } from '@/lib/format';
 import { amendmentHref, apiHref, legHref, memberHref } from '@/lib/routes';
-import { ActionsList, AsyncSection, DetailHead, ExtLink, ExtLinks, Fact, Grid, Latest, LinkCard, Loading, Pill, Section, Stack } from '../../ui';
-import { VoteList, type VoteRef } from '../../votes';
+import { linkCitations } from '@/lib/citations';
+import { ExtLinks, Pill } from '../../ui';
+import { Breadcrumbs, CopyLink, DetailHeader, DetailLayout, FactList, LinkedRecords, OpenOn, Panel, PanelHead, SourceCard } from '../../page';
+import type { VoteRef } from '../../votes';
 import { amendmentOutcome, MemberCards } from '../common';
-import { sub0, run, BrowseCrumbs, Main, useAll } from './shared';
+import { sub0, run, collectionCrumbs, Main, useAll, ActionsPanel, ListPanel, PanelState, RollCallsPanel, voteItems } from './shared';
 
 // Bills section detail pages: amendments.
 // Routes mirror the congress.gov API path (app/nomination/[congress]/[id], ...), so apiHref() links straight here.
@@ -58,102 +60,112 @@ export function AmendmentView({ congress, type, number }: { congress: number; ty
         const chamberPath = lc(type) === 'hamdt' ? 'house-amendment' : lc(type) === 'samdt' ? 'senate-amendment' : null;
         return (
           <>
-            <BrowseCrumbs col="amendments" congress={congress} tail={name} />
-            <Stack>
-              <DetailHead
-                kicker={`${name} · ${ordinal(congress)} Congress`}
-                title={a.purpose || a.description || (target ? `Amendment to ${targetLabel}` : name)}
-                facts={
+            <Breadcrumbs items={collectionCrumbs('amendments', congress, name)} />
+            <DetailHeader
+              size="md"
+              eyebrow={join(name, `${ordinal(congress)} Congress`, a.chamber)}
+              status={outcome && <Pill tone={outcome[1]}>{outcome[0]}</Pill>}
+              title={a.purpose || a.description || (target ? `Amendment to ${targetLabel}` : name)}
+              sub={
+                target && (
                   <>
-                    {outcome && (
-                      <span>
-                        Status <Pill tone={outcome[1]}>{outcome[0]}</Pill>
-                      </span>
-                    )}
-                    {sponsor && (
-                      <Fact name="Sponsor">
-                        <Link href={memberHref(sponsor.bioguideId)}>{sponsor.fullName}</Link>
-                      </Fact>
-                    )}
-                    {target && (
-                      <Fact name="Amends">
-                        {targetHref ? <Link href={targetHref}>{targetLabel}</Link> : targetLabel}
-                        {target.title ? ' · ' + clip(target.title, 90) : ''}
-                      </Fact>
-                    )}
-                    <Fact name="Submitted">{day(a.submittedDate)}</Fact>
-                    <Fact name="Proposed">{day(a.proposedDate)}</Fact>
-                    <Fact name="Chamber">{a.chamber}</Fact>
+                    Amends {targetHref ? <Link href={targetHref}>{targetLabel}</Link> : targetLabel}
+                    {target.title ? ': ' + clip(target.title, 140) : ''}
                   </>
-                }
-                links={chamberPath && <ExtLink url={`https://www.congress.gov/amendment/${ordinal(congress)}-congress/${chamberPath}/${number}`} />}
-              />
+                )
+              }
+              actions={
+                <>
+                  {chamberPath && <OpenOn url={`https://www.congress.gov/amendment/${ordinal(congress)}-congress/${chamberPath}/${number}`} />}
+                  <CopyLink />
+                </>
+              }
+            />
+            <FactList
+              facts={[
+                { k: 'Sponsor', v: sponsor && <Link href={memberHref(sponsor.bioguideId)}>{sponsor.fullName}</Link> },
+                { k: 'Submitted', v: day(a.submittedDate) },
+                { k: 'Proposed', v: day(a.proposedDate) },
+                { k: 'Chamber', v: a.chamber },
+                { k: 'Cosponsors', v: a.cosponsors?.count ? a.cosponsors.count.toLocaleString() : null },
+              ]}
+            />
+            <DetailLayout
+              aside={
+                <>
+                  <LinkedRecords
+                    groups={[
+                      { section: 'Amends', items: target ? [{ label: join(targetLabel, target.title && clip(target.title, 90)), href: targetHref }] : [] },
+                      { section: 'Votes', items: voteItems(refs) },
+                      { section: 'Sponsor', items: sponsor ? [{ label: sponsor.fullName, href: memberHref(sponsor.bioguideId) }] : [] },
+                    ]}
+                  />
+                  <SourceCard apiPath={`amendment/${congress}/${lc(type)}/${number}`} />
+                </>
+              }
+            >
               {a.purpose && a.description && a.purpose !== a.description && (
-                <Section title="Description">
-                  <p className="summary">{a.description}</p>
-                </Section>
+                <Panel className="flex flex-col gap-2.5">
+                  <PanelHead title="Description" />
+                  <p className="m-0 font-serif text-body-lg">{a.description}</p>
+                </Panel>
               )}
               {a.latestAction && (
-                <Section title="Latest action">
-                  <Latest bare date={a.latestAction.actionDate} text={a.latestAction.text} />
-                </Section>
+                <Panel className="flex flex-col gap-2.5">
+                  <PanelHead title="Latest action" />
+                  <p className="m-0 text-body">
+                    <span className="num font-semibold">{day(a.latestAction.actionDate)}</span> · {linkCitations(a.latestAction.text, congress, a.latestAction.actionDate)}
+                  </p>
+                </Panel>
               )}
-              {actions.loading ? (
-                <Section title="Roll-call votes">
-                  <Loading />
-                </Section>
-              ) : (
-                refs.length > 0 && (
-                  <Section title="Roll-call votes">
-                    <VoteList refs={refs} />
-                  </Section>
-                )
-              )}
+              <RollCallsPanel title="Roll-call votes" refs={refs} loading={actions.loading} />
               {!!a.cosponsors?.count && (
-                <AsyncSection title="Cosponsors" state={cosponsors} aside={<span className="text-small text-muted">{a.cosponsors.count}</span>}>
-                  {(list) => <MemberCards list={list} />}
-                </AsyncSection>
+                <Panel className="flex flex-col gap-3.5">
+                  <PanelHead title="Cosponsors" aside={<span className="num text-small text-muted">{a.cosponsors.count.toLocaleString()}</span>} />
+                  <PanelState state={cosponsors}>{() => <MemberCards list={cosponsors.data || []} />}</PanelState>
+                </Panel>
               )}
               {!!a.amendmentsToAmendment?.count && (
-                <AsyncSection title="Amendments to this amendment" state={amendments}>
-                  {(list) => (
-                    <Grid>
-                      {list.map((x) => (
-                        <LinkCard
-                          key={`${x.type}-${x.number}`}
-                          href={amendmentHref(x.congress, x.type, x.number)}
-                          name={amdtLabel(x.type, x.number)}
-                          sub={[x.description || x.purpose, x.latestAction?.text && `${day(x.latestAction.actionDate)} · ${x.latestAction.text}`]}
-                        />
-                      ))}
-                    </Grid>
-                  )}
-                </AsyncSection>
+                <ListPanel title="Amendments to this amendment">
+                  <PanelState state={amendments}>
+                    {() => (
+                      <ul className="m-0 list-none p-0">
+                        {(amendments.data || []).map((x) => (
+                          <li key={`${x.type}-${x.number}`} className="flex flex-col gap-0.5 border-t border-surface-2 px-5 py-3 text-control first:border-t-0">
+                            <Link href={amendmentHref(x.congress, x.type, x.number)} className="font-semibold">
+                              {amdtLabel(x.type, x.number)}
+                            </Link>
+                            {(x.description || x.purpose) && <span>{x.description || x.purpose}</span>}
+                            {x.latestAction?.text && <span className="text-small text-muted">{join(day(x.latestAction.actionDate), x.latestAction.text)}</span>}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </PanelState>
+                </ListPanel>
               )}
               {!!a.textVersions?.count && (
-                <AsyncSection title="Text" state={{ data: text.data?.textVersions, error: text.error, loading: text.isLoading }}>
-                  {(list) =>
-                    list.map((v, i) => (
-                      <div key={i} className="mb-2 flex flex-wrap items-center gap-3 text-small">
-                        <b>{v.type || 'Text'}</b>
-                        <span className="text-muted">{day(v.date)}</span>
-                        <ExtLinks list={v.formats || []} />
-                      </div>
-                    ))
-                  }
-                </AsyncSection>
+                <ListPanel title="Text">
+                  <PanelState state={{ loading: text.isLoading, error: text.error }}>
+                    {() => (
+                      <ul className="m-0 list-none p-0">
+                        {(text.data?.textVersions || []).map((v, i) => (
+                          <li key={i} className="flex flex-wrap items-center gap-3 border-t border-surface-2 px-5 py-3 text-control first:border-t-0">
+                            <b>{v.type || 'Text'}</b>
+                            <span className="num text-muted">{day(v.date)}</span>
+                            <ExtLinks list={v.formats || []} />
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </PanelState>
+                </ListPanel>
               )}
-              {!!a.actions?.count && (
-                <AsyncSection title="Actions" state={actions}>
-                  {(list) => <ActionsList actions={list} />}
-                </AsyncSection>
-              )}
-            </Stack>
+              {!!a.actions?.count && <ActionsPanel state={actions} congress={congress} />}
+            </DetailLayout>
           </>
         );
       }}
     </Main>
   );
 }
-
-// ---------- nomination ----------

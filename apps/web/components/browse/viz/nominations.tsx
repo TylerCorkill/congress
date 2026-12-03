@@ -5,26 +5,29 @@ import { useMemo, useState } from 'react';
 import { congressApi as api } from '@congress/api/generated';
 import type * as G from '@congress/api/generated';
 import { useGetSenateVoteListQuery } from '@/store/senateApi';
-import { useAppDispatch, useDemoKey } from '@/store/hooks';
+import { useAppDispatch } from '@/store/hooks';
 import { allPages, useAsync, useNow } from '@/lib/fetching';
-import { congressStart, daysBetween, fmtDay, median, ordinal, toT, todayIso } from '@/lib/format';
-import { BarRows, MarginsChart, ShareBar, type BarRow, type MarginVote } from '../../charts/viz';
-import { SegmentedControl } from '@congress/ui';
+import { congressStart, daysBetween, fmtDay, median, ordinal, toT } from '@/lib/format';
+import { MarginsChart, type MarginVote } from '../../charts/viz';
+import { cx, SegmentedControl } from '@congress/ui';
 import { ErrorBox, Loading } from '../../ui';
-import { type VizProps, sub0, run, VizCard, NeedKey } from './shared';
+import { ChartCard, NeedsKey } from '../../page';
+import { type VizProps, sub0, run } from './shared';
 
 // ---------- nominations: pipeline + Senate vote margins ----------
 
 type NominationItem = NonNullable<G.GetNominationsByCongressApiResponse['nominations']>[number];
 
+// Stages in pipeline order: key, label, color, how the wait is described. Hearing sits
+// between committee grey and the accent as a light blue step (no token fits).
 const NOM_STATUS: [string, string, string, string][] = [
   ['committee', 'In committee', 'var(--c-other)', 'waiting'],
-  ['hearing', 'Hearing held', 'var(--c-I)', 'waiting'],
+  ['hearing', 'Hearing held', 'var(--color-blue-300)', 'waiting'],
   ['calendar', 'Reported, awaiting floor', 'var(--accent)', 'waiting'],
   ['confirmed', 'Confirmed', 'var(--success)', 'to confirm'],
   ['withdrawn', 'Withdrawn', 'var(--c-fail)', 'until withdrawn'],
-  ['returned', 'Returned to the President', 'var(--c-fail)', 'until returned'],
-  ['rejected', 'Rejected', 'var(--no)', 'until rejected'],
+  ['returned', 'Returned to the President', 'var(--danger)', 'until returned'],
+  ['rejected', 'Rejected', 'var(--danger)', 'until rejected'],
 ];
 function nomStatusKey(n: NominationItem) {
   const t = n.latestAction?.text || '';
@@ -37,24 +40,24 @@ function nomStatusKey(n: NominationItem) {
   return 'committee';
 }
 
+const PIPELINE_TITLE = 'Where nominations stand';
+
 export function NominationsViz({ congress, total, showItems, clearSignal }: VizProps<NominationItem, unknown>) {
-  const demoKey = useDemoKey();
   return (
     <>
-      {demoKey ? (
-        <VizCard title="Where nominations stand" blurb="Every nomination in this Congress by its latest action.">
-          <NeedKey />
-        </VizCard>
-      ) : (
+      <NeedsKey what="This chart">
         <NominationPipeline congress={congress} total={total} showItems={showItems} clearSignal={clearSignal} />
-      )}
+      </NeedsKey>
       <NominationMargins congress={congress} />
     </>
   );
 }
 
+type Stage = { key: string; label: string; n: number; color: string; note: string; list: NominationItem[] };
+
 function NominationPipeline({ congress, total, showItems, clearSignal }: Pick<VizProps<NominationItem, unknown>, 'congress' | 'total' | 'showItems' | 'clearSignal'>) {
   const dispatch = useAppDispatch();
+  const now = useNow();
   const [loaded, setLoaded] = useState(0);
   const q = useAsync(
     (signal) =>
@@ -95,24 +98,36 @@ function NominationPipeline({ congress, total, showItems, clearSignal }: Pick<Vi
   }, [all]);
   const current = splits.find(([k]) => k === split) || splits[0];
   const subset = all.filter(current[2]);
-  const today = todayIso();
-  const rows: (BarRow & { list: NominationItem[] })[] = NOM_STATUS.map(([key, lbl, color, waitWord]) => {
+  const today = new Date(now).toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+  const stages: Stage[] = NOM_STATUS.map(([key, lbl, color, waitWord]) => {
     const list = subset.filter((n) => nomStatusKey(n) === key);
     const end = (n: NominationItem) => (waitWord === 'waiting' ? today : n.latestAction?.actionDate);
     const m = median(list.filter((n) => n.receivedDate && end(n)).map((n) => daysBetween(n.receivedDate, end(n))));
     return { key, label: lbl, n: list.length, color, list, note: m == null ? '' : `median ${m.toLocaleString()} day${m === 1 ? '' : 's'} ${waitWord}` };
   }).filter((r) => r.n || ['committee', 'confirmed'].includes(r.key));
+  const sum = stages.reduce((a, r) => a + r.n, 0) || 1;
 
   const clear = () => {
     setPicked(null);
     showItems(null);
   };
+  const pick = (k: string) => {
+    if (picked === k) return clear();
+    setPicked(k);
+    const r = stages.find((x) => x.key === k)!;
+    showItems(
+      [...r.list].sort((a, b) => String(b.receivedDate).localeCompare(String(a.receivedDate))),
+      `${r.n.toLocaleString()} ${r.label.toLowerCase()} · ${current[1]}`,
+    );
+    document.getElementById('items')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   return (
-    <VizCard
-      title="Where nominations stand"
-      blurb="Every nomination in this Congress by its latest action. Waits run from the day the Senate received it. Click a stage to list those nominations."
-      status={q.loading ? `Loaded ${loaded.toLocaleString()} of ${total.toLocaleString()}` : `${subset.length.toLocaleString()} nominations`}
+    <ChartCard
+      title={PIPELINE_TITLE}
+      blurb="Every nomination in this Congress by its latest action; waits run from the day the Senate received it. Click a stage to list those nominations."
+      legend={<span className="num text-small text-muted">{q.loading ? `Loaded ${loaded.toLocaleString()} of ${total.toLocaleString()}` : `${subset.length.toLocaleString()} nominations`}</span>}
+      hideable
     >
       {q.loading ? (
         <Loading msg={`Loading ${total.toLocaleString()} nominations…`} />
@@ -122,7 +137,7 @@ function NominationPipeline({ congress, total, showItems, clearSignal }: Pick<Vi
         <>
           <SegmentedControl
             aria-label="Group nominations by"
-            className="mb-3 flex-wrap"
+            className="flex-wrap self-start"
             options={splits.map(([k, n]) => [k, n] as [string, string])}
             value={current[0]}
             onChange={(k) => {
@@ -130,24 +145,48 @@ function NominationPipeline({ congress, total, showItems, clearSignal }: Pick<Vi
               clear();
             }}
           />
-          <ShareBar rows={rows} />
-          <BarRows
-            rows={rows}
-            selected={picked}
-            onPick={(k) => {
-              if (picked === k) return clear();
-              setPicked(k);
-              const r = rows.find((x) => x.key === k)!;
-              showItems(
-                [...r.list].sort((a, b) => String(b.receivedDate).localeCompare(String(a.receivedDate))),
-                `${r.n.toLocaleString()} ${r.label.toLowerCase()} · ${current[1]}`,
-              );
-              document.getElementById('items')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }}
-          />
+          {/* One bar split by stage; each segment is a button that lists its nominations. */}
+          <div className="flex h-9 gap-0.5 overflow-hidden rounded-control" role="group" aria-label="Nominations by stage">
+            {stages
+              .filter((r) => r.n)
+              .map((r) => (
+                <button
+                  key={r.key}
+                  type="button"
+                  aria-pressed={picked === r.key}
+                  aria-label={`${r.label}: ${r.n.toLocaleString()}`}
+                  title={`${r.label}: ${r.n.toLocaleString()}`}
+                  onClick={() => pick(r.key)}
+                  className={cx('min-w-1 cursor-pointer border-0 p-0 transition-opacity', picked && picked !== r.key && 'opacity-35')}
+                  style={{ width: `${(r.n / sum) * 100}%`, background: r.color }}
+                />
+              ))}
+          </div>
+          <div className="flex flex-wrap gap-x-5 gap-y-2">
+            {stages.map((r) => (
+              <button
+                key={r.key}
+                type="button"
+                aria-pressed={picked === r.key}
+                disabled={!r.n}
+                onClick={() => pick(r.key)}
+                className={cx(
+                  'flex min-h-11 cursor-pointer flex-col items-start justify-center gap-0.5 rounded-control border-0 bg-transparent px-1.5 py-1 text-left text-small text-ink hover:bg-surface-2 disabled:cursor-default disabled:hover:bg-transparent md:min-h-0',
+                  picked === r.key && 'bg-accent-soft',
+                )}
+              >
+                <span className="flex items-center gap-1.5">
+                  <span aria-hidden="true" className="inline-block size-2.5 rounded-[2px]" style={{ background: r.color }} />
+                  <span className={picked === r.key ? 'font-semibold' : undefined}>{r.label}</span>
+                  <span className="num text-muted">{r.n.toLocaleString()}</span>
+                </span>
+                {r.note && <span className="pl-4 text-muted">{r.note}</span>}
+              </button>
+            ))}
+          </div>
         </>
       )}
-    </VizCard>
+    </ChartCard>
   );
 }
 
@@ -189,10 +228,11 @@ function NominationMargins({ congress }: { congress: number }) {
   const m = median(conf.map((v) => v.margin));
 
   return (
-    <VizCard
+    <ChartCard
       title="How close were the votes?"
-      blurb="Every Senate cloture and confirmation vote on a nomination this Congress, by date and margin (yeas minus nays). Click a dot to open the nomination."
-      status={!loading && votes.length > 0 && `${votes.length.toLocaleString()} votes`}
+      blurb="Senate cloture and confirmation votes on nominations this Congress, by date and margin (yeas minus nays). Click a dot to open the nomination."
+      legend={!loading && votes.length > 0 && <span className="num text-small text-muted">{votes.length.toLocaleString()} votes</span>}
+      hideable={votes.length > 0}
     >
       {loading ? (
         <Loading msg="Loading Senate votes…" />
@@ -200,23 +240,23 @@ function NominationMargins({ congress }: { congress: number }) {
         s1.error && s2.error ? (
           <ErrorBox error={s1.error} />
         ) : (
-          <div className="px-4 py-10 text-center text-small text-muted">No Senate votes on nominations found for the {ordinal(congress)} Congress.</div>
+          <p className="m-0 px-4 py-6 text-center text-control text-muted">No Senate votes on nominations found for the {ordinal(congress)} Congress.</p>
         )
       ) : (
         <>
           {conf.length > 0 && m != null && (
-            <p className="mt-0 mb-2 text-small">
-              {conf.length.toLocaleString()} confirmation votes · median margin{' '}
-              <b>
+            <p className="m-0 text-control">
+              <span className="num">{conf.length.toLocaleString()}</span> confirmation votes · median margin{' '}
+              <b className="num">
                 {m > 0 ? '+' : ''}
                 {m}
               </b>{' '}
-              · <b>{close.toLocaleString()}</b> decided by 10 votes or fewer
+              · <b className="num">{close.toLocaleString()}</b> decided by 10 votes or fewer
             </p>
           )}
           <MarginsChart votes={votes} start={congressStart(congress)} end={Math.min(now, congressStart(congress + 1))} onSelect={(i) => router.push(votes[i].href)} />
         </>
       )}
-    </VizCard>
+    </ChartCard>
   );
 }

@@ -24,16 +24,21 @@ type VoteMember struct {
 }
 
 type RollCall struct {
-	Chamber     string       `json:"chamber"`
-	Congress    int          `json:"congress"`
-	Session     int          `json:"session"`
-	Roll        int          `json:"roll"`
-	Question    string       `json:"question"`
-	Description string       `json:"description"`
-	Result      string       `json:"result"`
-	Date        string       `json:"date"`
-	Source      string       `json:"source"`
-	Members     []VoteMember `json:"members"`
+	Chamber     string `json:"chamber"`
+	Congress    int    `json:"congress"`
+	Session     int    `json:"session"`
+	Roll        int    `json:"roll"`
+	Question    string `json:"question"`
+	Description string `json:"description"`
+	Result      string `json:"result"`
+	Date        string `json:"date"`
+	Source      string `json:"source"`
+	// The measure voted on ("H.R. 3684", "PN1272-5") and its title, and the majority
+	// required ("1/2", "3/5"); empty when the XML has none.
+	Document string       `json:"document,omitempty"`
+	DocTitle string       `json:"documentTitle,omitempty"`
+	Majority string       `json:"majority,omitempty"`
+	Members  []VoteMember `json:"members"`
 }
 
 type SenateVoteListItem struct {
@@ -144,6 +149,9 @@ func SenateVote(congress, session, roll int) (*RollCall, error) {
 		Result:      xmlText(xml, "vote_result_text"),
 		Date:        xmlText(xml, "vote_date"),
 		Source:      u,
+		Document:    spaceRe.ReplaceAllString(strings.TrimSpace(xmlText(xml, "document_name")), " "),
+		DocTitle:    xmlText(xml, "document_title"),
+		Majority:    xmlText(xml, "majority_requirement"),
 		Members:     members,
 	}, nil
 }

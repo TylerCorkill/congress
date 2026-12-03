@@ -1,4 +1,4 @@
-import { AMDT_LABEL, TYPE_LABEL, lc } from './format';
+import { AMDT_LABEL, CURRENT_CONGRESS, TYPE_LABEL, lc } from './format';
 
 // In-app URLs. Detail routes mirror the congress.gov API path, so any
 // api.congress.gov URL in a response maps to a page here (apiHref).
@@ -12,7 +12,8 @@ export const senateVoteHref = (congress: unknown, session: unknown, roll: unknow
 export const voteHref = (chamber: string, congress: unknown, session: unknown, roll: unknown) =>
   /senate/i.test(chamber) ? senateVoteHref(congress, session, roll) : houseVoteHref(congress, session, roll);
 export const votesHref = (o: { chamber?: 'house' | 'senate' | ''; congress?: number | string; session?: number | string } = {}) => withParams('/votes', o);
-export const searchHref = (q: string) => withParams('/search', { q });
+// congress: the Congress the query is read in, when not the current one.
+export const searchHref = (q: string, congress?: number) => withParams('/search', { q, congress: congress && congress !== CURRENT_CONGRESS ? congress : '' });
 export const collectionHref = (key: string, params: Record<string, unknown> = {}) => withParams(`/browse/${key}`, params);
 
 // A bill or amendment reference as a link target (null if it's neither).

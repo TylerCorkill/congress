@@ -2,7 +2,7 @@
 
 import { type ReactNode } from 'react';
 import type { AppDispatch } from '@/store/store';
-import { Spacer } from '../../ui';
+import { KeyRequired, Panel, PanelHead } from '../../page';
 
 // Charts above a Browse collection's list. Each gets the rows' detail records the
 // list already fetches (`details`), and can swap the list for a subset it loaded
@@ -21,18 +21,25 @@ export type VizProps<T, D> = {
 export const sub0 = { subscribe: false } as const;
 export const run = <R,>(dispatch: AppDispatch, action: unknown) => (dispatch(action as never) as unknown as { unwrap: () => Promise<R> }).unwrap();
 
+// Older chart card, kept for the charts not yet on ChartCard (components/page.tsx): same
+// panel and title row, with a status line on the right.
 export function VizCard({ title, blurb, status, actions, children }: { title: string; blurb: string; status?: ReactNode; actions?: ReactNode; children: ReactNode }) {
   return (
-    <section className="card px-[18px] py-4">
-      <div className="flex flex-wrap items-center gap-3">
-        <h2 className="font-sans text-heading">{title}</h2>
-        <Spacer />
-        <span className="text-small text-muted">{status}</span>
-        {actions}
-      </div>
-      <p className="mt-1 mb-2.5 text-small text-muted">{blurb}</p>
+    <Panel className="flex flex-col gap-3.5">
+      <PanelHead
+        title={title}
+        blurb={blurb}
+        aside={
+          (status || actions) && (
+            <>
+              {status && <span className="num text-small text-muted">{status}</span>}
+              {actions}
+            </>
+          )
+        }
+      />
       {children}
-    </section>
+    </Panel>
   );
 }
-export const NeedKey = () => <div className="px-4 py-10 text-center text-small text-muted">This chart needs its own API key (the shared DEMO_KEY can’t afford the requests).</div>;
+export const NeedKey = () => <KeyRequired />;

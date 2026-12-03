@@ -5,7 +5,8 @@ import { DAY_MS, fmtDay } from '@/lib/format';
 import { ChartFrame, countTicks, Legend, r1, Svg, timeTicks, tipProps } from './core';
 
 // Charts for the Browse pages and member pages:
-//   PartyMap:        House roll calls by share of each party voting Yea
+//   PartyMap:        roll calls by share of each party voting Yea
+//   MarginBars:      roll calls in date order, bar height = Yes minus No
 //   BarRows:         labelled horizontal bars (nomination pipeline, bill stages)
 //   ShareBar:        one 100% bar split by row
 //   MarginsChart:    Senate nomination votes by date and margin
@@ -19,7 +20,8 @@ const pct = (f: number) => `${Math.round(f * 100)}%`;
 
 // ---------- party-line map ----------
 
-export type PartyPoint = { d: number; r: number; passed: boolean; tip: ReactNode };
+// color: a CSS color for this dot (e.g. by chamber); default is by passed/failed.
+export type PartyPoint = { d: number; r: number; passed: boolean; tip: ReactNode; color?: string };
 export const QUADRANTS: [string, string, (p: PartyPoint) => boolean][] = [
   ['consensus', 'Consensus', (p) => p.d >= 0.5 && p.r >= 0.5],
   ['rep', 'Republican party line', (p) => p.d < 0.5 && p.r >= 0.5],
@@ -27,12 +29,26 @@ export const QUADRANTS: [string, string, (p: PartyPoint) => boolean][] = [
   ['against', 'Both against', (p) => p.d < 0.5 && p.r < 0.5],
 ];
 
-export function PartyMap({ points, onSelect }: { points: PartyPoint[]; onSelect: (i: number) => void }) {
+export function PartyMap({
+  points,
+  onSelect,
+  label = 'Each roll call by the share of Democrats and Republicans voting Yea',
+  legend = [
+    ['var(--c-pass)', 'Passed or agreed to'],
+    ['var(--c-fail)', 'Failed'],
+  ],
+}: {
+  points: PartyPoint[];
+  onSelect: (i: number) => void;
+  label?: string;
+  /** Legend items; null hides it (when the card shows its own). */
+  legend?: [string, string][] | null;
+}) {
   // Failed votes last so the rarer color stays visible.
   const order = points.map((_, i) => i).sort((a, b) => Number(points[a].passed === false) - Number(points[b].passed === false));
   return (
     <>
-      <Legend items={[['var(--c-pass)', 'Passed or agreed to'], ['var(--c-fail)', 'Failed']]} />
+      {legend && <Legend items={legend} />}
       <ChartFrame
         draw={(w) => {
           const L = 46;
@@ -51,7 +67,7 @@ export function PartyMap({ points, onSelect }: { points: PartyPoint[]; onSelect:
             [0.25, 0.25, QUADRANTS[3]],
           ];
           return (
-            <Svg w={w} h={H} label="Each House roll call by the share of Democrats and Republicans voting Yea">
+            <Svg w={w} h={H} label={label}>
               {[0, 0.5, 1].map((f) => {
                 const cls = f === 0.5 ? 'grid mid' : f ? 'grid' : 'grid base';
                 return (
@@ -93,7 +109,7 @@ export function PartyMap({ points, onSelect }: { points: PartyPoint[]; onSelect:
                     cx={x(p.d)}
                     cy={y(p.r)}
                     {...tipProps(p.tip, () => onSelect(i))}
-                    style={{ fill: `var(${p.passed === false ? '--c-fail' : '--c-pass'})`, fillOpacity: 0.7, cursor: 'pointer' }}
+                    style={{ fill: p.color || `var(${p.passed === false ? '--c-fail' : '--c-pass'})`, fillOpacity: 0.7, cursor: 'pointer' }}
                   />
                 );
               })}
@@ -102,6 +118,75 @@ export function PartyMap({ points, onSelect }: { points: PartyPoint[]; onSelect:
         }}
       />
     </>
+  );
+}
+
+// ---------- roll-call margins ----------
+
+// One bar per roll call in date order; height is Yes minus No (failed votes can dip below
+// zero). Bars sit side by side by index, so same-day votes don't overlap; month names
+// mark where each month starts.
+export type MarginBar = { t: number; margin: number; color: string; tip: ReactNode };
+
+export function MarginBars({ bars, onSelect, label = 'Each roll call by date; bar height is Yes minus No' }: { bars: MarginBar[]; onSelect: (i: number) => void; label?: string }) {
+  return (
+    <ChartFrame
+      draw={(w) => {
+        const L = 40;
+        const R = 8;
+        const T = 8;
+        const PH = 200;
+        const B = 22;
+        const H = T + PH + B;
+        const hi = Math.max(10, ...bars.map((b) => b.margin));
+        const lo = Math.min(0, ...bars.map((b) => b.margin));
+        const ticks = countTicks(hi);
+        const max = ticks[ticks.length - 1];
+        const bottom = lo < 0 ? -countTicks(-lo, 2).slice(-1)[0] : 0;
+        const y = (m: number) => r1(T + ((max - m) / (max - bottom)) * PH);
+        const band = (w - L - R) / Math.max(1, bars.length);
+        const bw = Math.max(1, Math.min(10, band * 0.75));
+        const grid = [...(bottom < 0 ? [bottom] : []), ...ticks];
+        // Month labels where the month changes, thinned to fit.
+        const months: { i: number; t: number }[] = [];
+        bars.forEach((b, i) => {
+          const prev = bars[i - 1];
+          if (!prev || new Date(b.t).getUTCMonth() !== new Date(prev.t).getUTCMonth()) months.push({ i, t: b.t });
+        });
+        const minGap = 56 / band;
+        const shown = months.filter((m, k) => k === 0 || m.i - months[k - 1].i >= minGap);
+        return (
+          <Svg w={w} h={H} label={label}>
+            {grid.map((m) => (
+              <g key={m}>
+                <line className={`grid ${m === 0 ? 'base' : ''}`} x1={L} x2={w - R} y1={y(m)} y2={y(m)} />
+                <text className="tick" x={L - 8} y={y(m) + 4} textAnchor="end">
+                  {m > 0 ? '+' : ''}
+                  {m}
+                </text>
+              </g>
+            ))}
+            {shown.map((m) => (
+              <text key={m.i} className="tick" x={r1(L + band * m.i)} y={T + PH + 16}>
+                {new Date(m.t).toLocaleDateString(undefined, { month: 'short', timeZone: 'UTC' })}
+              </text>
+            ))}
+            {bars.map((b, i) => {
+              const cx = L + band * (i + 0.5);
+              // A tie still gets a 1px sliver above the baseline.
+              const h = Math.max(1, Math.abs(y(b.margin) - y(0)));
+              const top = b.margin >= 0 ? y(0) - h : y(0);
+              return (
+                <g key={i}>
+                  <rect x={r1(cx - bw / 2)} y={r1(top)} width={r1(bw)} height={r1(h)} rx={1} style={{ fill: b.color }} />
+                  <rect className="hit" x={r1(L + band * i)} y={T} width={r1(Math.max(band, 1))} height={PH} {...tipProps(b.tip, () => onSelect(i))} />
+                </g>
+              );
+            })}
+          </Svg>
+        );
+      }}
+    />
   );
 }
 

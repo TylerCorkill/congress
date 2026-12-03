@@ -1,12 +1,14 @@
 'use client';
 
 import * as G from '@congress/api/generated';
-import { clip, day, join, ordinal } from '@/lib/format';
-import { DetailHead, Fact, Grid, LinkCard, Pill, Section, Stack } from '../../ui';
-import { CommitteeCards } from '../common';
-import { BrowseCrumbs, Main } from './shared';
+import { clip, day, join } from '@/lib/format';
+import { apiHref } from '@/lib/routes';
+import { Pill } from '../../ui';
+import { Breadcrumbs, CopyLink, DetailHeader, DetailLayout, FactList, LinkedRecords, Panel, PanelHead, SourceCard } from '../../page';
+import { collectionCrumbs, Main } from './shared';
 
-// House and Senate communications (one view, two routes).
+// House and Senate communications (one view, two routes). Senate ones sit under Senate /
+// Communications, House ones under Record / House comms.
 // Routes mirror the congress.gov API path (app/nomination/[congress]/[id], ...), so apiHref() links straight here.
 
 type CommDetailShape = {
@@ -34,55 +36,53 @@ export function CommunicationView({ prefix, congress, type, number }: { prefix: 
     <Main q={{ ...q, data: m }} msg="Loading communication…" notFound="Communication not found.">
       {(m) => {
         const code = m.communicationType?.code || type.toUpperCase();
+        const rulemaking = String(m.isRulemaking) === 'True' || m.isRulemaking === true;
         return (
           <>
-            <BrowseCrumbs col={isHouse ? 'house-communications' : 'senate-communications'} congress={congress} tail={`${code} ${number}`} />
-            <Stack>
-              <DetailHead
-                kicker={`${code} ${number} · ${m.communicationType?.name || ''} · ${m.chamber} · ${ordinal(congress)} Congress`}
-                title={m.reportNature || clip(m.abstract, 180) || `${code} ${number}`}
-                facts={
-                  <>
-                    <Fact name="From">{join(m.submittingOfficial, m.submittingAgency)}</Fact>
-                    <Fact name="Received">{day(m.congressionalRecordDate)}</Fact>
-                    <Fact name="Legal authority">{m.legalAuthority}</Fact>
-                    {String(m.isRulemaking) === 'True' && (
-                      <span>
-                        <Pill>Rulemaking</Pill>
-                      </span>
-                    )}
-                  </>
-                }
-              />
-              {m.abstract && (
-                <Section title="Abstract">
-                  <p className="summary">{m.abstract}</p>
-                </Section>
+            <Breadcrumbs items={collectionCrumbs(isHouse ? 'house-communications' : 'senate-communications', congress, `${code} ${number}`)} />
+            <DetailHeader
+              size="md"
+              eyebrow={join(`${code} ${number}`, m.communicationType?.name, m.chamber)}
+              status={rulemaking && <Pill>Rulemaking</Pill>}
+              title={m.reportNature || clip(m.abstract, 180) || `${code} ${number}`}
+              actions={<CopyLink />}
+            />
+            <FactList
+              facts={[
+                { k: 'From', v: join(m.submittingOfficial, m.submittingAgency) },
+                { k: 'Received', v: day(m.congressionalRecordDate) },
+                { k: 'Referred', v: day(m.committees?.find((c) => c.referralDate)?.referralDate) },
+                { k: 'Legal authority', v: m.legalAuthority },
+              ]}
+            />
+            <DetailLayout
+              aside={
+                <>
+                  <LinkedRecords
+                    groups={[
+                      {
+                        section: 'Referred to',
+                        items: (m.committees || []).map((c) => ({ label: join(c.name || String(c.systemCode || '').toUpperCase(), c.chamber, c.referralDate && day(c.referralDate)), href: apiHref(c.url) })),
+                      },
+                      { section: 'Reporting requirement', items: (m.matchingRequirements || []).map((r) => ({ label: `Requirement ${r.number}`, href: `/house-requirement/${r.number}` })) },
+                      { section: 'House documents', items: (m.houseDocument || []).map((d) => ({ label: join(d.citation, d.title) })) },
+                    ]}
+                  />
+                  <SourceCard apiPath={`${prefix}/${congress}/${type}/${number}`} />
+                </>
+              }
+            >
+              {m.abstract ? (
+                <Panel className="flex flex-col gap-2.5">
+                  <PanelHead title="Abstract" />
+                  <p className="m-0 font-serif text-body-lg">{m.abstract}</p>
+                </Panel>
+              ) : (
+                <Panel>
+                  <p className="m-0 text-control text-muted">congress.gov has no abstract for this communication.</p>
+                </Panel>
               )}
-              {!!m.committees?.length && (
-                <Section title="Referred to">
-                  <CommitteeCards list={m.committees} />
-                </Section>
-              )}
-              {!!m.matchingRequirements?.length && (
-                <Section title="Reporting requirement">
-                  <Grid>
-                    {m.matchingRequirements.map((r) => (
-                      <LinkCard key={String(r.number)} href={`/house-requirement/${r.number}`} name={`Requirement ${r.number}`} />
-                    ))}
-                  </Grid>
-                </Section>
-              )}
-              {!!m.houseDocument?.length && (
-                <Section title="House documents">
-                  <Grid>
-                    {m.houseDocument.map((d, i) => (
-                      <LinkCard key={i} name={d.citation} sub={d.title} />
-                    ))}
-                  </Grid>
-                </Section>
-              )}
-            </Stack>
+            </DetailLayout>
           </>
         );
       }}
