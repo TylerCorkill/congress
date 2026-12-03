@@ -10,7 +10,10 @@
   ],
   "packageManager": "npm@11.20.0",
   "scripts": {
-    "dev": "turbo run dev",
+    "dev": "turbo run dev --filter=@congress/web",
+    "mobile": "turbo run codegen --filter=@congress/mobile^... --output-logs=errors-only && npm run dev -w @congress/mobile",
+    "ios": "turbo run codegen --filter=@congress/mobile^... --output-logs=errors-only && npm run ios -w @congress/mobile",
+    "android": "turbo run codegen --filter=@congress/mobile^... --output-logs=errors-only && npm run android -w @congress/mobile",
     "build": "turbo run build",
     "start": "npm run start -w @congress/web",
     "lint": "turbo run lint",
@@ -26,5 +29,10 @@
   },
   "devDependencies": {
     "turbo": "2.11.13"
+  },
+  "overrides": {
+    "react-native-gesture-handler": "~3.3.0",
+    "react-native-reanimated": "4.7.1",
+    "react-native-worklets": "0.13.0"
   }
 }

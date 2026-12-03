@@ -1,0 +1,56 @@
+{
+  "name": "@congress/mobile",
+  "version": "1.0.0",
+  "private": true,
+  "main": "expo-router/entry",
+  "scripts": {
+    "dev": "expo start",
+    "ios": "expo run:ios",
+    "android": "expo run:android",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@congress/api": "*",
+    "@congress/core": "*",
+    "@congress/ui": "*",
+    "@expo-google-fonts/public-sans": "0.4.2",
+    "@expo-google-fonts/source-serif-4": "0.4.2",
+    "@reduxjs/toolkit": "2.16.0",
+    "expo": "~58.1.1",
+    "expo-build-properties": "~58.0.12",
+    "expo-constants": "~58.0.16",
+    "expo-font": "~58.0.12",
+    "expo-linking": "~58.0.17",
+    "expo-navigation-bar": "~58.0.4",
+    "expo-router": "~58.0.34",
+    "expo-splash-screen": "~58.0.15",
+    "expo-status-bar": "~58.0.5",
+    "expo-symbols": "~58.0.5",
+    "expo-system-ui": "~58.0.7",
+    "react": "19.3.1",
+    "react-native": "0.88.1",
+    "react-native-gesture-handler": "~3.3.0",
+    "react-native-reanimated": "4.7.1",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-screens": "~4.30.1",
+    "react-native-worklets": "0.13.0",
+    "react-redux": "9.3.1"
+  },
+  "devDependencies": {
+    "@congress/eslint-config": "*",
+    "@congress/tsconfig": "*",
+    "@types/react": "19.3.3",
+    "eslint": "9.39.5",
+    "typescript": "6.0.3"
+  },
+  "expo": {
+    "install": {
+      "exclude": [
+        "react",
+        "@types/react",
+        "typescript"
+      ]
+    }
+  }
+}
