@@ -11,7 +11,7 @@ export function LegacyHashRedirect() {
     const m = location.hash.match(/^#\/([^?]*)(\?.*)?$/);
     if (!m) return;
     const path = m[1].replace(/\/+$/, '');
-    const target = path === '' || path === 'bills' ? '/' : `/${path}`;
+    const target = path === '' || path === 'bills' || path === 'watchlist' ? '/' : `/${path}`;
     router.replace(target + (m[2] || ''));
   }, [router]);
   return null;

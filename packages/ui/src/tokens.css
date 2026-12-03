@@ -117,6 +117,10 @@
   /* brand and interaction: navy frames, accent acts, gold ornaments */
   --navy: var(--color-blue-900);
   --on-navy: var(--color-white);
+  --on-navy-muted: var(--color-blue-200); /* masthead links and labels, 4.5:1 on navy */
+  --navy-field: var(--color-blue-950); /* inputs inside the masthead */
+  --navy-line: var(--color-blue-800); /* their outlines */
+  --gold-rule: var(--color-gold-400); /* the masthead's bottom rule: ornament only */
   --accent: var(--color-blue-700);
   --accent-soft: var(--color-blue-100);
   --on-accent: var(--color-white);
@@ -167,6 +171,10 @@
     --muted: var(--color-neutral-400);
     --navy: var(--color-blue-950);
     --on-navy: var(--color-neutral-100);
+    --on-navy-muted: var(--color-blue-300);
+    --navy-field: var(--color-neutral-950);
+    --navy-line: var(--color-blue-900);
+    --gold-rule: var(--color-gold-500);
     --accent: var(--color-blue-400);
     --accent-soft: var(--color-blue-900);
     --on-accent: var(--color-neutral-950);
@@ -204,6 +212,10 @@
   --muted: var(--color-neutral-400);
   --navy: var(--color-blue-950);
   --on-navy: var(--color-neutral-100);
+  --on-navy-muted: var(--color-blue-300);
+  --navy-field: var(--color-neutral-950);
+  --navy-line: var(--color-blue-900);
+  --gold-rule: var(--color-gold-500);
   --accent: var(--color-blue-400);
   --accent-soft: var(--color-blue-900);
   --on-accent: var(--color-neutral-950);
@@ -243,6 +255,10 @@
   --color-muted: var(--muted);
   --color-navy: var(--navy);
   --color-on-navy: var(--on-navy);
+  --color-on-navy-muted: var(--on-navy-muted);
+  --color-navy-field: var(--navy-field);
+  --color-navy-line: var(--navy-line);
+  --color-gold-rule: var(--gold-rule);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
   --color-on-accent: var(--on-accent);

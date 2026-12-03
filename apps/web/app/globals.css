@@ -83,12 +83,6 @@
 
 /* ---------- reused primitives ---------- */
 @layer components {
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-card);
-    box-shadow: var(--shadow);
-  }
 
   /* bill / record list rows */
   .bill-item {
@@ -137,72 +131,6 @@
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
     gap: 8px;
-  }
-
-  /* stage tracker */
-  .tracker {
-    display: flex;
-    margin: 4px 0 0;
-    padding: 0;
-    list-style: none;
-  }
-  .tracker li {
-    flex: 1;
-    text-align: center;
-    position: relative;
-    font-size: var(--text-small);
-    color: var(--muted);
-    padding-top: 30px;
-  }
-  .tracker li::before {
-    content: '';
-    position: absolute;
-    top: 6px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    background: var(--surface);
-    border: 2px solid var(--border-strong);
-    z-index: 1;
-  }
-  .tracker li::after {
-    content: '';
-    position: absolute;
-    top: 14px;
-    left: -50%;
-    width: 100%;
-    height: 3px;
-    background: var(--border);
-  }
-  .tracker li:first-child::after {
-    display: none;
-  }
-  .tracker li.done {
-    color: var(--text);
-    font-weight: 600;
-  }
-  .tracker li.done::before {
-    background: var(--accent);
-    border-color: var(--accent);
-  }
-  .tracker li.done::after {
-    background: var(--accent);
-  }
-  .tracker li.current::before {
-    box-shadow: 0 0 0 5px var(--accent-soft);
-  }
-  .tracker li.law.done::before {
-    background: var(--success);
-    border-color: var(--success);
-  }
-  .tracker li.halted::before {
-    background: var(--danger);
-    border-color: var(--danger);
-  }
-  .tracker .short {
-    display: none;
   }
 
   /* party breakdown bar + legends */
@@ -273,32 +201,6 @@
     font-weight: inherit;
   }
 
-  /* actions timeline */
-  .timeline {
-    list-style: none;
-    margin: 0;
-    padding: 0 0 0 4px;
-  }
-  .timeline li {
-    position: relative;
-    padding: 0 0 16px 22px;
-    border-left: 2px solid var(--border);
-  }
-  .timeline li:last-child {
-    border-left-color: transparent;
-  }
-  .timeline li::before {
-    content: '';
-    position: absolute;
-    left: -6px;
-    top: 4px;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--surface);
-    border: 2px solid var(--accent);
-  }
-
   .summary {
     max-width: 72ch;
   }
@@ -315,19 +217,6 @@
   }
   .summary ol {
     list-style: decimal;
-  }
-
-  .doc-list li {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 12px;
-    align-items: baseline;
-    padding: 8px 0;
-    border-top: 1px solid var(--border);
-    font-size: var(--text-body);
-  }
-  .doc-list li:first-child {
-    border-top: none;
   }
 
   /* labelled bar rows */
@@ -511,15 +400,6 @@
     .bar-label {
       min-width: 0;
       overflow-wrap: anywhere;
-    }
-    .tracker li {
-      font-size: 0.6875rem;
-    }
-    .tracker .full {
-      display: none;
-    }
-    .tracker .short {
-      display: inline;
     }
   }
 }

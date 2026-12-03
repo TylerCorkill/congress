@@ -8,6 +8,14 @@ const nextConfig: NextConfig = {
   experimental: { goRoutes: true },
   // The old app used hash routes (#/bill/119/hr/1). Those never reach the server,
   // so components/LegacyHashRedirect.tsx rewrites them client-side.
+  async redirects() {
+    return [
+      // The watchlist is gone (#5); old bookmarks land on Bills.
+      { source: '/watchlist', destination: '/', permanent: false },
+      // House roll calls moved to the Votes section (#4). The query string carries over.
+      { source: '/browse/house-votes', destination: '/votes?chamber=house', permanent: false },
+    ];
+  },
 };
 
 export default nextConfig;

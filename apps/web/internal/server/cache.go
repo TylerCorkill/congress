@@ -51,27 +51,37 @@ type cacheEntry struct {
 	Body json.RawMessage `json:"body"`
 }
 
+// Fetched is a JSON body with the time it was produced (fetched upstream) and
+// how long the cache keeps it. Handle sends At and TTL as the X-Fetched-At
+// (Unix milliseconds) and X-Cache-TTL (seconds) headers.
+type Fetched struct {
+	Body json.RawMessage
+	At   time.Time
+	TTL  time.Duration
+}
+
 // Cached returns the JSON body cached under key if it is younger than ttl
 // (and fresh is false), else produces it and stores it.
-func Cached(key string, ttl time.Duration, fresh bool, produce func() (json.RawMessage, error)) (json.RawMessage, error) {
+func Cached(key string, ttl time.Duration, fresh bool, produce func() (json.RawMessage, error)) (Fetched, error) {
 	sum := sha1.Sum([]byte(key))
 	file := filepath.Join(cacheDir, hex.EncodeToString(sum[:])+".json")
 	if !fresh {
 		if data, err := os.ReadFile(file); err == nil {
 			var e cacheEntry
 			if json.Unmarshal(data, &e) == nil && e.Body != nil && float64(time.Now().UnixMilli())-e.T < float64(ttl.Milliseconds()) {
-				return e.Body, nil
+				return Fetched{e.Body, time.UnixMilli(int64(e.T)), ttl}, nil
 			}
 		}
 	}
 	body, err := produce()
 	if err != nil {
-		return nil, err
+		return Fetched{}, err
 	}
-	if err := write(file, cacheEntry{float64(time.Now().UnixMilli()), key, body}); err != nil {
+	now := time.Now()
+	if err := write(file, cacheEntry{float64(now.UnixMilli()), key, body}); err != nil {
 		log.Printf("cache write %s: %v", key, err) // still serve the response
 	}
-	return body, nil
+	return Fetched{body, now, ttl}, nil
 }
 
 // write stores the entry through a temporary file, so a concurrent reader never
