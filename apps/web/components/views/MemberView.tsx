@@ -1,15 +1,16 @@
 'use client';
 
+import Link from 'next/link';
 import { useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { congressApi, useGetMemberByBioguideIdQuery, useGetMemberCosponsoredLegislationQuery, useGetMemberSponsoredLegislationQuery } from '@congress/api/generated';
 import { useAppDispatch, useDemoKey } from '@/store/hooks';
 import { allPages, useAsync, useNow } from '@/lib/fetching';
-import { congressFirstYear, ordinal, PAGE_SIZE, stateCode } from '@/lib/format';
+import { FIRST_CONGRESS } from '@/lib/fingerprint';
+import { ordinal, PAGE_SIZE, PARTY_NAME, partyKey, stateCode, STATES, type PartyKey } from '@/lib/format';
 import { withParams } from '@/lib/routes';
-import { stageFromLatest } from '@/lib/status';
 import type { MemberDetail, SponsoredItem } from '@congress/api/types';
-import { BarRows, MonthBars, Treemap } from '../charts/viz';
+import { areaOf, FingerprintCharts, itemOf } from '../fingerprint/shared';
 import { BillRow } from '../bills';
 import { Avatar, Button, Select, Tab as TabItem, TabList, TabPanel, Tabs } from '@congress/ui';
 import { AsideCard, Breadcrumbs, DetailHeader, DetailLayout, KeyRequired, LinkedRecords, OpenOn, Panel, PanelHead, SourceCard } from '../page';
@@ -170,6 +171,8 @@ export function MemberView({ id, tab, offset }: { id: string; tab: Tab; offset: 
             <Fingerprint
               id={id}
               total={sponsoredCount}
+              state={code}
+              party={party ? partyKey(party) : null}
               picked={fpPick}
               onPick={(key, list, note) => {
                 setFpPick(key);
@@ -245,31 +248,22 @@ export function MemberView({ id, tab, offset }: { id: string; tab: Tab; offset: 
   );
 }
 
-// Where a bill stands, grouped for the fingerprint's "how far they got" bars.
-const REACH: [string, string, string][] = [
-  ['Law', 'Became law', 'var(--success)'],
-  ['To President', 'Sent to the President', 'var(--c-I)'],
-  ['Passed', 'Passed a chamber', 'var(--accent)'],
-  ['Committee', 'In committee', 'var(--c-other)'],
-  ['Introduced', 'Introduced only', 'var(--c-other)'],
-  ['Stopped', 'Vetoed or failed', 'var(--c-fail)'],
-];
-const reachOf = (b: SponsoredItem) => {
-  const s = stageFromLatest(b.latestAction);
-  return s === 'Passed House' || s === 'Passed Senate' ? 'Passed' : s === 'Vetoed' || s === 'Failed' ? 'Stopped' : s;
-};
-const areaOf = (b: SponsoredItem) => b.policyArea?.name || 'No policy area yet';
-
 // Sponsored bills by policy area (treemap), where they stand, and how many were
-// introduced each month, for one Congress at a time. Loads up to 1,000 bills.
+// introduced each month, for one Congress at a time (components/fingerprint). Loads up
+// to 1,000 bills.
 function Fingerprint({
   id,
   total,
+  state,
+  party,
   picked,
   onPick,
 }: {
   id: string;
   total: number;
+  /** The member's state code and party, for the "Compare with" links. */
+  state: string;
+  party: PartyKey | null;
   picked: string | null;
   onPick: (key: string | null, list: SponsoredItem[], note: string) => void;
 }) {
@@ -307,35 +301,27 @@ function Fingerprint({
   if (!all.length || congress == null) return null;
 
   const bills = all.filter((b) => b.congress === congress);
-  const counts = new Map<string, number>();
-  for (const b of bills) counts.set(areaOf(b), (counts.get(areaOf(b)) || 0) + 1);
-  const tiles = [...counts]
-    .sort((a, b) => b[1] - a[1])
-    .map(([name, n]) => ({
-      key: name,
-      name,
-      n,
-      tip: (
-        <>
-          <b>{name}</b>
-          <div>
-            {n} bill{n === 1 ? '' : 's'} · {Math.round((n / bills.length) * 100)}% of this Congress’s
-          </div>
-          <div className="muted">Click to list them</div>
-        </>
-      ),
-    }));
-  const reach = REACH.map(([k, lbl, color]) => ({ key: k, label: lbl, color, n: bills.filter((b) => reachOf(b) === k).length })).filter(
-    (r) => r.n || ['Law', 'Passed'].includes(r.key),
-  );
-  const first = congressFirstYear(congress);
-  const months = Array.from({ length: 24 }, (_, i) => ({ t: Date.UTC(first + Math.floor(i / 12), i % 12, 1), n: 0 }));
-  for (const b of bills) {
-    const d = String(b.introducedDate || '');
-    const i = (Number(d.slice(0, 4)) - first) * 12 + Number(d.slice(5, 7)) - 1;
-    if (months[i]) months[i].n++;
-  }
-  const lastMonth = months.findLastIndex((m) => m.t <= now);
+  const fpLink = (o: Record<string, unknown>) => withParams(`/fingerprint/${congress}`, o);
+  const stateLabel = STATES[state] || state;
+  // The group fingerprints this member belongs to, in the same Congress.
+  const compare =
+    congress >= FIRST_CONGRESS && state ? (
+      <p className="m-0 text-small text-muted">
+        Compare with <Link href={fpLink({ state })}>{stateLabel}</Link>
+        {party && (
+          <>
+            {' / '}
+            <Link href={fpLink({ state, party })}>
+              {stateLabel} {PARTY_NAME[party]}
+            </Link>
+            {' / '}
+            <Link href={fpLink({ party })}>all {PARTY_NAME[party]}</Link>
+          </>
+        )}
+        {' / '}
+        <Link href={fpLink({})}>the whole {ordinal(congress)} Congress</Link>
+      </p>
+    ) : null;
 
   return (
     <Panel className="flex flex-col gap-3">
@@ -358,28 +344,18 @@ function Fingerprint({
           )
         }
       />
-      <Treemap
-        tiles={tiles}
-        selected={picked}
+      <FingerprintCharts
+        items={bills.map(itemOf)}
+        congress={congress}
+        now={now}
+        picked={picked}
+        extra={compare}
         onPick={(k) => {
           if (picked === k) return onPick(null, [], '');
-          onPick(
-            k,
-            bills.filter((b) => areaOf(b) === k),
-            `${counts.get(k)} sponsored in the ${ordinal(congress)} Congress · ${k}`,
-          );
+          const list = bills.filter((b) => areaOf(b) === k);
+          onPick(k, list, `${list.length} sponsored in the ${ordinal(congress)} Congress · ${k}`);
         }}
       />
-      <div className="mt-2 grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-6">
-        <div className="flex min-w-0 flex-col gap-2">
-          <h3 className="font-sans text-control font-semibold">Where they stand</h3>
-          <BarRows rows={reach} max={bills.length} />
-        </div>
-        <div className="flex min-w-0 flex-col gap-2">
-          <h3 className="font-sans text-control font-semibold">Introduced per month</h3>
-          <MonthBars months={months.slice(0, lastMonth + 1)} />
-        </div>
-      </div>
     </Panel>
   );
 }

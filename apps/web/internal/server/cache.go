@@ -8,6 +8,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"strconv"
 	"strings"
 	"time"
 )
@@ -27,10 +28,21 @@ const (
 var (
 	rollCallPath = regexp.MustCompile(`^house-vote/\d+/\d+/\d+(/members)?$`)
 	recordPath   = regexp.MustCompile(`^daily-congressional-record/\d+/\d+$`)
+	fpPath       = regexp.MustCompile(`^fingerprint/v\d+/(\d+)$`)
 )
 
-// TTLFor is how long a congress.gov response stays fresh, by API path.
+// TTLFor is how long a congress.gov response (or an aggregate built from them, keyed
+// by its own path) stays fresh.
 func TTLFor(apiPath string) time.Duration {
+	if m := fpPath.FindStringSubmatch(apiPath); m != nil {
+		// A whole Congress's fingerprint (fingerprint.go): a day while the Congress
+		// sits, 30 days once it's over.
+		c, _ := strconv.Atoi(m[1])
+		if c >= CurrentCongress() {
+			return Day
+		}
+		return 30 * Day
+	}
 	switch {
 	case strings.HasPrefix(apiPath, "member"):
 		return Day
@@ -63,14 +75,10 @@ type Fetched struct {
 // Cached returns the JSON body cached under key if it is younger than ttl
 // (and fresh is false), else produces it and stores it.
 func Cached(key string, ttl time.Duration, fresh bool, produce func() (json.RawMessage, error)) (Fetched, error) {
-	sum := sha1.Sum([]byte(key))
-	file := filepath.Join(cacheDir, hex.EncodeToString(sum[:])+".json")
+	file := cacheFile(key)
 	if !fresh {
-		if data, err := os.ReadFile(file); err == nil {
-			var e cacheEntry
-			if json.Unmarshal(data, &e) == nil && e.Body != nil && float64(time.Now().UnixMilli())-e.T < float64(ttl.Milliseconds()) {
-				return Fetched{e.Body, time.UnixMilli(int64(e.T)), ttl}, nil
-			}
+		if f, ok := readCached(file, ttl); ok {
+			return f, nil
 		}
 	}
 	body, err := produce()
@@ -82,6 +90,29 @@ func Cached(key string, ttl time.Duration, fresh bool, produce func() (json.RawM
 		log.Printf("cache write %s: %v", key, err) // still serve the response
 	}
 	return Fetched{body, now, ttl}, nil
+}
+
+// ReadCached returns the body cached under key if it is younger than ttl, without
+// producing it when it isn't.
+func ReadCached(key string, ttl time.Duration) (Fetched, bool) {
+	return readCached(cacheFile(key), ttl)
+}
+
+func cacheFile(key string) string {
+	sum := sha1.Sum([]byte(key))
+	return filepath.Join(cacheDir, hex.EncodeToString(sum[:])+".json")
+}
+
+func readCached(file string, ttl time.Duration) (Fetched, bool) {
+	data, err := os.ReadFile(file)
+	if err != nil {
+		return Fetched{}, false
+	}
+	var e cacheEntry
+	if json.Unmarshal(data, &e) != nil || e.Body == nil || float64(time.Now().UnixMilli())-e.T >= float64(ttl.Milliseconds()) {
+		return Fetched{}, false
+	}
+	return Fetched{e.Body, time.UnixMilli(int64(e.T)), ttl}, true
 }
 
 // write stores the entry through a temporary file, so a concurrent reader never
