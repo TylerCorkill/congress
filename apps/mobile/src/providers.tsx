@@ -7,6 +7,7 @@ import { NavigationBar } from 'expo-navigation-bar';
 import * as SystemUI from 'expo-system-ui';
 import { fetchServerConfig } from '@congress/api/base';
 import { makeStore, type AppStore } from '@congress/core/store';
+import { ChartTipLayer } from './charts/tip';
 import { API_ORIGIN } from './config';
 import { useAppFonts } from './fonts';
 import { ExpoNavigatorProvider } from './navigation';
@@ -110,7 +111,10 @@ export function AppProviders({ children }: { children: ReactNode }) {
       <NavigationBar style={t.scheme === 'dark' ? 'light' : 'dark'} />
       {'store' in boot ? (
         <Provider store={boot.store}>
-          <ExpoNavigatorProvider>{children}</ExpoNavigatorProvider>
+          <ExpoNavigatorProvider>
+            {/* Charts' tap-to-inspect tips draw above every screen (src/charts/tip.tsx). */}
+            <ChartTipLayer>{children}</ChartTipLayer>
+          </ExpoNavigatorProvider>
         </Provider>
       ) : (
         <Unreachable error={boot.error} onRetry={retry} />
