@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import { congressApi, useGetHouseVotesByCongressAndSessionQuery } from '@congress/api/generated';
 import type * as G from '@congress/api/generated';
-import { allPages, toError, useAsync, useKeyedPool, useNow, useThrottled } from '../fetching';
+import { allPages, toError, useAsync, useKeyedPool, useNow, useRefresh, useThrottled } from '../fetching';
 import { CURRENT_CONGRESS, congressFirstYear, ordinal, partyKey } from '../format';
 import { useNavigator } from '../nav';
 import type { VotesParams } from '../routeParams';
@@ -110,15 +110,20 @@ export function useVotesView({ chamber, congress, session: sessionParam, result,
   const session = sessionParam || (s2Empty ? 1 : dflt);
 
   const senate = useGetSenateVoteListQuery({ congress, session }, { skip: !wantSenate });
+  // Pull to refresh (native): refetch the lists past the proxy's cache.
+  const [refreshKey, bump] = useRefresh();
   const house = useAsync(
     (signal) =>
       allPages(
-        (o, l) => dispatch(congressApi.endpoints.getHouseVotesByCongressAndSession.initiate({ congress, session: session as 1 | 2, offset: o, limit: l }, sub0)).unwrap(),
+        (o, l) =>
+          dispatch(
+            congressApi.endpoints.getHouseVotesByCongressAndSession.initiate({ congress, session: session as 1 | 2, offset: o, limit: l }, { subscribe: false, forceRefetch: refreshKey > 0 }),
+          ).unwrap(),
         (r) => r.houseRollCallVotes,
         // The DEMO_KEY gets the newest page only: about 10 requests an hour.
         { maxPages: demoKey ? 1 : 6, signal },
       ),
-    [congress, session, demoKey],
+    [congress, session, demoKey, refreshKey],
     wantHouse,
   );
   const houseItems = useMemo(() => (house.data || []) as HouseVoteItem[], [house.data]);
@@ -237,5 +242,12 @@ export function useVotesView({ chamber, congress, session: sessionParam, result,
     pageHref,
     open: (r: VoteRow) => nav.push(voteHref(r.chamber, r.congress, r.session, r.roll)),
     openHref: (href: string) => nav.push(href),
+    /** Reload the House and Senate lists past the proxy's cache. */
+    refresh: () => {
+      bump();
+      if (wantSenate) void senate.refetch();
+    },
+    /** A refresh is under way (the lists are loaded and reloading). */
+    refreshing: refreshKey > 0 && ((wantHouse && house.loading) || (wantSenate && senate.isFetching)),
   };
 }
