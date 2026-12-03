@@ -19,7 +19,8 @@ import { areaTiles, PARTY_COLOR, type StateTileData } from '@congress/core/chart
 import { STATE_GRID, stateName } from '@congress/core/fingerprint';
 import type { CalendarPick } from '@congress/core/charts/viz';
 import { useTheme } from '~/theme';
-import { Btn, Card, Screen, Txt } from '~/ui';
+import { Button, Card } from '@congress/ui';
+import { Screen, Text as Txt } from '@congress/ui/native';
 import {
   AmendmentLegend,
   BarRows,
@@ -51,7 +52,7 @@ type SectionKey = 'bill' | 'votes' | 'browse' | 'member' | 'fingerprint';
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <Card style={{ gap: 8 }}>
+    <Card padded style={{ gap: 8 }}>
       <Txt token="heading" accessibilityRole="header">
         {title}
       </Txt>
@@ -179,7 +180,7 @@ function VotesCharts() {
         <Txt token="small" tone="muted">
           {points.length} of {v.rows.length} mapped
         </Txt>
-        {!v.mapAll && <Btn primary label="Map every vote" onPress={v.mapEveryVote} />}
+        {!v.mapAll && <Button variant="primary" onPress={v.mapEveryVote}>Map every vote</Button>}
         {points.length > 0 && <PartyMap points={points} legend={null} onSelect={(i) => v.openHref(points[i].href)} label={`${points.length} roll calls by the share of Democrats and Republicans voting Yea, colored by chamber`} />}
       </Section>
     </>
