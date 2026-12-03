@@ -26,8 +26,12 @@ export function Tabs({ className, ...props }: TabsProps) {
   return <RACTabs {...props} className={withBase(className, 'flex flex-col')} />;
 }
 
+// The strip's bottom line is an inset shadow, not a border: the background layer paints
+// under the tabs, so the selected tab's underline covers it without -mb-px. Pulling the
+// tabs past the box with -mb-px overflowed it vertically, and overflow-x-auto makes
+// overflow-y auto too, so the strip got its own vertical scrollbar (#18).
 export function TabList<T extends object>({ className, ...props }: TabListProps<T>) {
-  return <RACTabList {...props} className={withBase(className, 'flex gap-0.5 overflow-x-auto border-b border-line px-2')} />;
+  return <RACTabList {...props} className={withBase(className, 'flex gap-0.5 overflow-x-auto px-2 shadow-[inset_0_-1px_0_var(--border)]')} />;
 }
 
 export function Tab({ className, count, children, ...props }: Omit<TabProps, 'children'> & { count?: ReactNode; children: ReactNode }) {
@@ -36,7 +40,7 @@ export function Tab({ className, count, children, ...props }: Omit<TabProps, 'ch
       {...props}
       className={withBase(
         className,
-        `-mb-px flex cursor-pointer items-center gap-1.5 border-b-2 border-transparent px-3.5 py-3 text-control whitespace-nowrap text-muted no-underline data-hovered:text-ink data-hovered:no-underline data-selected:border-accent data-selected:font-semibold data-selected:text-ink ${focusRing} data-focus-visible:-outline-offset-2`,
+        `flex cursor-pointer items-center gap-1.5 border-b-2 border-transparent px-3.5 py-3 text-control whitespace-nowrap text-muted no-underline data-hovered:text-ink data-hovered:no-underline data-selected:border-accent data-selected:font-semibold data-selected:text-ink ${focusRing} data-focus-visible:-outline-offset-2`,
       )}
     >
       {children}
