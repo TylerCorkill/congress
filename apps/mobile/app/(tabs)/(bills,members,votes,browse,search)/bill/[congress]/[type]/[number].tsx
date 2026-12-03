@@ -1,8 +1,12 @@
 import { useLocalSearchParams } from 'expo-router';
 import { parseBillRoute } from '@congress/core/routeParams';
-import { RouteStub } from '~/RouteStub';
+import { NotFound } from '~/RouteStub';
+import { BillScreen } from '~/screens/BillScreen';
 
+// /bill/{congress}/{type}/{number}
 export default function BillRoute() {
-  const params = useLocalSearchParams();
-  return <RouteStub title="Bill" parsed={parseBillRoute(params)} issue="#29" />;
+  const p = parseBillRoute(useLocalSearchParams());
+  if (!p) return <NotFound />;
+  const { key, ...props } = p;
+  return <BillScreen key={key} {...props} />;
 }
