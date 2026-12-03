@@ -3,12 +3,12 @@
 import Link from 'next/link';
 import { useMemo } from 'react';
 import { Button, Notice, Pagination, SegmentedControl, Select } from '@congress/ui';
-import { day, join, legLabel, toT } from '@congress/core/format';
+import { day, legLabel } from '@congress/core/format';
 import { voteHref } from '@congress/core/routes';
 import { measureHref, voteKey, type VoteRow } from '@congress/core/votes';
 import { useVotesView, type PartyLinePoint, type VotesParams } from '@congress/core/views/votes';
-import { MarginBars, PartyMap, type MarginBar, type PartyPoint } from '../charts/viz';
-import { TipTable } from '../charts/core';
+import { CHAMBER_COLOR, partyLinePoints, voteMarginBars } from '@congress/core/charts/browse';
+import { MarginBars, PartyMap } from '../charts/viz';
 import { ChartCard, KeyRequired, LegendItems, LoadingRow, Panel, PanelHead, PageHeader, ResultRow, ResultsTable } from '../page';
 import { Empty, Loading } from '../ui';
 import { ResultPill } from './votes/parts';
@@ -17,7 +17,6 @@ import { ResultPill } from './votes/parts';
 // the House details and the Senate splits come from useVotesView
 // (@congress/core/views/votes); this draws the table and the charts.
 
-const CHAMBER_COLOR = { Senate: 'var(--c-pass)', House: 'var(--c-house)' } as const;
 const COLS = 'grid-cols-[104px_72px_60px_minmax(0,1fr)_128px_150px]';
 
 export function VotesView(props: VotesParams) {
@@ -168,20 +167,6 @@ function VoteLine({ r, demoKey }: { r: VoteRow; demoKey: boolean }) {
 
 // ---------- charts ----------
 
-const tipFor = (r: VoteRow) => (
-  <>
-    <b>
-      {r.chamber} roll call {r.roll} · {day(r.date)}
-    </b>
-    <div>{join(r.question, r.leg ? legLabel(r.leg[0], r.leg[1]) : r.issue)}</div>
-    <div className="muted">
-      {r.result}
-      {r.yes != null && ` · ${r.yes}–${r.no}`}
-    </div>
-    <div className="muted">Click to open</div>
-  </>
-);
-
 function MarginCard({
   known,
   chambers,
@@ -199,7 +184,7 @@ function MarginCard({
   onLoadAll: () => void;
   onSelect: (r: VoteRow) => void;
 }) {
-  const bars: MarginBar[] = known.map((r) => ({ t: toT(r.date), margin: (r.yes || 0) - (r.no || 0), color: CHAMBER_COLOR[r.chamber], tip: tipFor(r) }));
+  const bars = voteMarginBars(known);
   return (
     <ChartCard
       title="Margin of each vote"
@@ -247,30 +232,7 @@ function PartyLineCard({
   onMapAll: () => void;
   onSelect: (href: string) => void;
 }) {
-  const points = useMemo(
-    () =>
-      data.map(
-        (p): PartyPoint & { href: string } => ({
-          d: p.d,
-          r: p.r,
-          passed: p.passed,
-          color: CHAMBER_COLOR[p.row.chamber],
-          href: p.href,
-          tip: (
-            <>
-              {tipFor(p.row)}
-              <TipTable
-                rows={[
-                  ['var(--c-R)', 'Republicans', `${p.R[0]}–${p.R[1]}`, `${Math.round(p.r * 100)}% yea`],
-                  ['var(--c-D)', 'Democrats', `${p.D[0]}–${p.D[1]}`, `${Math.round(p.d * 100)}% yea`],
-                ]}
-              />
-            </>
-          ),
-        }),
-      ),
-    [data],
-  );
+  const points = useMemo(() => partyLinePoints(data), [data]);
   const loadingAll = mapping;
 
   return (

@@ -3,9 +3,10 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Pill } from '@congress/ui';
-import { clip, day, fmtDay, partyKey, PARTY_NAME, toT, type PartyKey } from '@congress/core/format';
+import { clip, day, PARTY_NAME, type PartyKey } from '@congress/core/format';
 import { voteHref } from '@congress/core/routes';
 import type { RollCall } from '@congress/core/votes';
+import { voteChartRow } from '@congress/core/charts/bill';
 import { VoteChart, type VoteChartRow } from '../../charts/billCharts';
 import { KeyRequired, PanelHead } from '../../page';
 import { useDemoKey } from '@congress/core/store';
@@ -58,22 +59,7 @@ export function VotesTab({ votes }: { votes: VoteRef[] }) {
   const rows = [...loaded.entries()]
     .map(([i, data]) => ({ i, v: votes[i], data }))
     .sort((a, b) => String(a.v.date).localeCompare(String(b.v.date)) || a.v.roll - b.v.roll);
-  const chartRows: VoteChartRow[] = rows.map(({ v, data }) => {
-    const parties: VoteChartRow['parties'] = {};
-    for (const m of data.members) {
-      const c = (parties[partyKey(m.party)] ??= { yes: 0, no: 0 });
-      if (m.vote === 'Yes') c.yes++;
-      else if (m.vote === 'No') c.no++;
-    }
-    return {
-      label: `${v.chamber} #${v.roll}`,
-      short: new Date(toT(v.date)).toLocaleDateString(undefined, { timeZone: 'UTC', month: 'short', day: 'numeric' }),
-      date: fmtDay(toT(v.date)),
-      question: data.question || v.label || '',
-      result: data.result,
-      parties,
-    };
-  });
+  const chartRows: VoteChartRow[] = rows.map(({ v, data }) => voteChartRow(v, data));
 
   return (
     <div className="flex flex-col gap-5">

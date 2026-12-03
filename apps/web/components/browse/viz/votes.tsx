@@ -6,11 +6,9 @@ import { congressApi as api } from '@congress/api/generated';
 import type * as G from '@congress/api/generated';
 import { useAppDispatch, useDemoKey } from '@congress/core/store';
 import { allPages, pool, useThrottled } from '@congress/core/fetching';
-import { dateTime, join, legLabel, PAGE_SIZE } from '@congress/core/format';
-import { houseVoteHref } from '@congress/core/routes';
-import { houseShares, voteOutcome } from '@congress/core/votes';
-import { PartyMap, type PartyPoint } from '../../charts/viz';
-import { TipTable } from '../../charts/core';
+import { PAGE_SIZE } from '@congress/core/format';
+import { houseVotePoints } from '@congress/core/charts/browse';
+import { PartyMap } from '../../charts/viz';
 import { Button } from '@congress/ui';
 import { type VizProps, sub0, run, VizCard, NeedKey } from './shared';
 
@@ -27,43 +25,7 @@ export function HouseVotesViz({ congress, sub, total, details }: VizProps<HouseV
   const [loadingAll, setLoadingAll] = useState<'idle' | 'loading' | 'done'>('idle');
 
   const all = useThrottled(useMemo(() => [...details.values(), ...extra.values()], [details, extra]));
-  const points = useMemo(() => {
-    const seen = new Set<string>();
-    const out: (PartyPoint & { href: string })[] = [];
-    for (const d of all) {
-      const v = d?.houseRollCallVote;
-      if (!v) continue;
-      const k = `${v.sessionNumber}-${v.rollCallNumber}`;
-      if (seen.has(k)) continue;
-      seen.add(k);
-      const { D, R, d: sd, r: sr } = houseShares(v.votePartyTotal);
-      if (sd == null || sr == null) continue; // quorum calls etc.
-      const leg = v.legislationType ? legLabel(v.legislationType, v.legislationNumber) : '';
-      out.push({
-        d: sd,
-        r: sr,
-        passed: voteOutcome(v.result) !== 'failed',
-        href: houseVoteHref(v.congress, v.sessionNumber, v.rollCallNumber),
-        tip: (
-          <>
-            <b>
-              Roll {v.rollCallNumber} · {dateTime(v.startDate)}
-            </b>
-            <div>{join(v.voteQuestion, leg)}</div>
-            <div className="muted">{v.result}</div>
-            <TipTable
-              rows={[
-                ['var(--c-R)', 'Republicans', `${R?.yeaTotal}–${R?.nayTotal}`, `${Math.round(sr * 100)}% yea`],
-                ['var(--c-D)', 'Democrats', `${D?.yeaTotal}–${D?.nayTotal}`, `${Math.round(sd * 100)}% yea`],
-              ]}
-            />
-            <div className="muted">Click to open</div>
-          </>
-        ),
-      });
-    }
-    return out;
-  }, [all]);
+  const points = useMemo(() => houseVotePoints(all), [all]);
 
   const mapAll = async () => {
     setLoadingAll('loading');

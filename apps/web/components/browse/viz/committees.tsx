@@ -6,8 +6,9 @@ import { congressApi as api } from '@congress/api/generated';
 import type * as G from '@congress/api/generated';
 import { useAppDispatch, useDemoKey } from '@congress/core/store';
 import { allPages, pool, useNow, useThrottled } from '@congress/core/fetching';
-import { DAY_MS, dateTime, fmtDay, join, lc, toT, todayIso } from '@congress/core/format';
-import { CalendarHeatmap, type CalendarStrip } from '../../charts/viz';
+import { dateTime, fmtDay, join, lc, todayIso } from '@congress/core/format';
+import { calMeetings, meetingCalendar, type CalMeeting } from '@congress/core/charts/browse';
+import { CalendarHeatmap } from '../../charts/viz';
 import { Button, Tooltip } from '@congress/ui';
 import { Loading } from '../../ui';
 import { MeetingStatusPill } from '../common';
@@ -18,10 +19,6 @@ import { type VizProps, sub0, run } from './shared';
 
 type MeetingItem = NonNullable<G.GetCommitteeMeetingsByCongressApiResponse['committeeMeetings']>[number];
 type MeetingDetail = G.GetCommitteeMeetingByCongressChamberAndEventIdApiResponse;
-type CalMeeting = { date: string; title?: string; chamber: string; status?: string; committees: string; href: string };
-
-const etDay = (iso: string) => new Date(iso).toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
-
 function MeetingLi({ m }: { m: CalMeeting }) {
   return (
     <li className="grid items-baseline gap-x-4 gap-y-0.5 border-t border-line py-2.5 text-control first:border-t-0 md:grid-cols-[150px_minmax(0,1fr)_auto]">
@@ -46,42 +43,8 @@ export function MeetingsViz({ congress, sub, details }: VizProps<MeetingItem, Me
   const [picked, setPicked] = useState<{ t: number; list: CalMeeting[]; strip: string } | null>(null);
   const all = useThrottled(useMemo(() => [...details.values(), ...extra.values()], [details, extra]));
 
-  const meetings = useMemo(() => {
-    const map = new Map<string, CalMeeting>();
-    for (const d of all) {
-      const m = d?.committeeMeeting;
-      if (!m?.eventId || map.has(String(m.eventId))) continue;
-      map.set(String(m.eventId), {
-        date: String(m.date || ''),
-        title: m.title,
-        chamber: String(m.chamber || ''),
-        status: m.meetingStatus,
-        committees: (m.committees || []).map((c) => c.name).filter(Boolean).join(', '),
-        href: `/committee-meeting/${m.congress}/${lc(m.chamber)}/${m.eventId}`,
-      });
-    }
-    return map;
-  }, [all]);
-
-  const today = toT(todayIso());
-  const monday = today - ((new Date(today).getUTCDay() + 6) % 7) * DAY_MS;
-  const weeks = 16;
-  const start = monday - 13 * 7 * DAY_MS;
-  const live = [...meetings.values()].filter((m) => m.date && !/cancel|postpone/i.test(m.status || ''));
-  const chambers = [...new Set(live.map((m) => m.chamber))].sort((a, b) => (a === 'House' ? -1 : b === 'House' ? 1 : a.localeCompare(b)));
-  const strips: CalendarStrip<CalMeeting>[] = chambers.map((name) => {
-    const days = new Map<number, CalMeeting[]>();
-    for (const m of live.filter((x) => x.chamber === name)) {
-      const t = toT(etDay(m.date));
-      if (!days.has(t)) days.set(t, []);
-      days.get(t)!.push(m);
-    }
-    return { name, days };
-  });
-  const upcoming = live
-    .filter((m) => Date.parse(m.date) >= now - 3 * 3600e3)
-    .sort((a, b) => Date.parse(a.date) - Date.parse(b.date))
-    .slice(0, 6);
+  const meetings = useMemo(() => calMeetings(all), [all]);
+  const { today, start, weeks, strips, upcoming } = meetingCalendar(meetings.values(), todayIso(), now);
 
   const fillIn = async () => {
     setFill('loading');

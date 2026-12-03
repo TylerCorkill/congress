@@ -1,14 +1,14 @@
 'use client';
 
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
-import { DAY_MS } from '@congress/core/format';
+import type { DataTable, LegendItem } from '@congress/core/charts/scene';
 import { hideTip, showTip } from './tooltip';
 
-// Shared plumbing for the hand-written SVG charts (no chart library). Colors come
-// from the --c-D / --c-R / --c-I, --yes / --no tokens in app/globals.css.
+// Shared plumbing for the hand-written SVG charts (no chart library). The geometry is in
+// @congress/core/charts/* (shared with the native app); draw.tsx turns it into <svg>.
+// Colors come from the --c-D / --c-R / --c-I, --yes / --no tokens in app/globals.css.
 
-export const r1 = (n: number) => Math.round(n * 10) / 10;
-const fmt = (t: number, o: Intl.DateTimeFormatOptions) => new Date(t).toLocaleDateString(undefined, { timeZone: 'UTC', ...o });
+export { countTicks, r1, timeTicks } from '@congress/core/charts/scene';
 
 // The container's pixel width, updated on resize. Charts draw at this width.
 export function useWidth<T extends HTMLElement>() {
@@ -32,13 +32,61 @@ export function useWidth<T extends HTMLElement>() {
   return [ref, width] as const;
 }
 
-// A chart frame: a full-width div that renders `draw(width)` once it has a width.
-export function ChartFrame({ draw, className = '' }: { draw: (w: number) => ReactNode; className?: string }) {
+// A chart frame: a full-width div that renders `draw(width)` once it has a width. With
+// `table`, a "Show data table" button follows the chart: visually hidden until it has
+// keyboard focus (so the chart looks as before), and screen readers reach it after the image.
+export function ChartFrame({ draw, table, className = '' }: { draw: (w: number) => ReactNode; table?: () => DataTable; className?: string }) {
   const [ref, w] = useWidth<HTMLDivElement>();
   return (
     <div ref={ref} className={`chart ${className}`}>
       {w > 0 && draw(w)}
+      {w > 0 && table && <DataTableToggle table={table} />}
     </div>
+  );
+}
+
+export function DataTableToggle({ table }: { table: () => DataTable }) {
+  const [open, setOpen] = useState(false);
+  const t = open ? table() : null;
+  return (
+    <>
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen(!open)}
+        className={open ? 'mt-2' : 'sr-only focus-visible:not-sr-only focus-visible:mt-2'}
+      >
+        {open ? 'Hide data table' : 'Show data table'}
+      </button>
+      {t && (
+        <div className="mt-2 max-h-80 overflow-auto rounded-control border border-line" tabIndex={0} role="region" aria-label={t.caption}>
+          <table className="w-full border-collapse text-small">
+            <caption className="sr-only">{t.caption}</caption>
+            <thead>
+              <tr>
+                {t.columns.map((c, i) => (
+                  <th key={i} scope="col" className={`sticky top-0 bg-surface-2 px-3 py-1.5 font-semibold ${t.numeric?.[i] ? 'text-right' : 'text-left'}`}>
+                    {c}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {t.rows.map((r, i) => (
+                <tr key={i} className="border-t border-line">
+                  {r.map((c, j) => (
+                    <td key={j} className={`px-3 py-1 ${t.numeric?.[j] ? 'num text-right' : ''}`}>
+                      {typeof c === 'number' ? c.toLocaleString() : c}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {!t.rows.length && <p className="m-0 px-3 py-2 text-small text-muted">No data.</p>}
+        </div>
+      )}
+    </>
   );
 }
 
@@ -70,44 +118,9 @@ export function Legend({ items }: { items: [color: string, text: string, style?:
   );
 }
 
-// Calendar-aligned ticks: days, weeks, then months/years.
-export function timeTicks(t0: number, t1: number, maxTicks: number): { t: number; label: string }[] {
-  const span = t1 - t0;
-  for (const d of [1, 2, 7, 14]) {
-    if (span / (d * DAY_MS) > maxTicks) continue;
-    const out = [];
-    for (let t = Math.ceil(t0 / DAY_MS) * DAY_MS; t <= t1; t += d * DAY_MS) out.push({ t, label: fmt(t, { month: 'short', day: 'numeric' }) });
-    return out;
-  }
-  for (const m of [1, 2, 3, 6, 12, 24, 48]) {
-    if (span / (m * 30.44 * DAY_MS) > maxTicks) continue;
-    const s = new Date(t0);
-    const out: { t: number; label: string }[] = [];
-    for (let idx = s.getUTCFullYear() * 12 + s.getUTCMonth(); ; idx++) {
-      const t = Date.UTC(Math.floor(idx / 12), idx % 12, 1);
-      if (t > t1) break;
-      if (t < t0 || idx % m) continue;
-      const jan = idx % 12 === 0;
-      out.push({
-        t,
-        label: m >= 12 ? fmt(t, { year: 'numeric' }) : fmt(t, jan || !out.length ? { month: 'short', year: 'numeric' } : { month: 'short' }),
-      });
-    }
-    return out;
-  }
-  return [];
-}
-
-// Integer ticks from 0 with a 1/2/5 step.
-export function countTicks(max: number, n = 4): number[] {
-  const raw = Math.max(1, max) / n;
-  const p = 10 ** Math.floor(Math.log10(raw));
-  const step = Math.max(1, [1, 2, 5, 10].map((k) => k * p).find((s) => s >= raw) as number);
-  const top = Math.max(step, Math.ceil(max / step) * step);
-  const out = [];
-  for (let v = 0; v <= top; v += step) out.push(v);
-  return out;
-}
+/** A core LegendItem list as <Legend> items (a ring is an outlined swatch). */
+export const legendOf = (items: LegendItem[]): [string, string, React.CSSProperties?][] =>
+  items.map((it) => (it.shape === 'ring' ? ['var(--surface)', it.text, { boxShadow: `inset 0 0 0 2px ${it.color}` }] : [it.color, it.text]));
 
 // A small key/value table for tooltips, with a colored dot per row.
 export function TipTable({ rows }: { rows: [color: string | null, ...cells: ReactNode[]][] }) {
