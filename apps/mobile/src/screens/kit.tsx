@@ -14,6 +14,7 @@ import { MIN_TOUCH, Screen, Text, useTheme, type TextProps } from '@congress/ui/
 import type { ColorToken, TypeToken } from '@congress/ui/tokens';
 import { hideChartTip } from '~/charts';
 import { openExternal } from '~/components/common';
+import { ShareButton, useCurrentHref } from '~/share';
 
 // The native counterparts of the web's page primitives (apps/web/components/page.tsx) and
 // shell pieces (components/shell/Chrome.tsx: the demo / rate-limit banner, the footer's
@@ -679,22 +680,25 @@ type ScrollTo = (target: RefObject<ComponentRef<typeof View> | null>) => void;
 const ScrollToContext = createContext<ScrollTo>(() => {});
 export const useScrollTo = () => useContext(ScrollToContext);
 
-// A screen: its header title, the banner, content in a scroll view with pull to refresh
-// (a forced refetch), and the footer.
+// A screen: its header title (with a Share button for the page's web URL), the banner,
+// content in a scroll view with pull to refresh (a forced refetch), and the footer.
 export function ScreenScroll({
   title,
   children,
   onRefresh,
   refreshing = false,
+  share = true,
   testID,
 }: {
   title: string;
   children: ReactNode;
+  share?: boolean;
   onRefresh?: () => void;
   refreshing?: boolean;
   testID?: string;
 }) {
   const t = useTheme();
+  const href = useCurrentHref();
   const ref = useRef<ScrollViewInstance>(null);
   const scrollTo = useCallback<ScrollTo>((target) => {
     const sv = ref.current;
@@ -704,7 +708,7 @@ export function ScreenScroll({
   }, []);
   return (
     <Screen>
-      <Stack.Screen options={{ title }} />
+      <Stack.Screen options={{ title, headerRight: share ? () => <ShareButton href={href} title={title} /> : undefined }} />
       <ScrollToContext value={scrollTo}>
       <ScrollView
         ref={ref}

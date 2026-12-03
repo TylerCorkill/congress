@@ -1,8 +1,7 @@
-# Bills list → a bill → its sponsor's member page. Needs the bill and member screens (#29):
-# remove the "pending" tag when they land.
+# Bills list → a bill → its sponsor's member page.
 appId: io.github.tylercorkill.congress
 name: Bills list to a bill to its sponsor
-tags: [smoke, pending]
+tags: [smoke]
 ---
 - runFlow: subflows/launch.yaml
 - tapOn: Bills
