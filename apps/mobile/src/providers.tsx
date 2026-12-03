@@ -6,12 +6,13 @@ import { StatusBar } from 'expo-status-bar';
 import { NavigationBar } from 'expo-navigation-bar';
 import * as SystemUI from 'expo-system-ui';
 import { fetchServerConfig } from '@congress/api/base';
+import { Button, Notice } from '@congress/ui';
+import { Text } from '@congress/ui/native';
 import { makeStore, type AppStore } from '@congress/core/store';
 import { API_ORIGIN } from './config';
 import { useAppFonts } from './fonts';
 import { ExpoNavigatorProvider } from './navigation';
 import { face, useTheme, type Theme } from './theme';
-import { Btn, Notice, Txt } from './ui';
 
 // Everything above the routes (app/_layout.tsx): fonts, the server's config, the Redux
 // store, the Navigator for @congress/core's view-models, and the theme (navigation colours,
@@ -67,15 +68,17 @@ function Unreachable({ error, onRetry }: { error: string; onRetry: () => void })
   const t = useTheme();
   return (
     <View style={{ flex: 1, justifyContent: 'center', gap: 16, padding: 24, backgroundColor: t.colors.bg }}>
-      <Txt token="title" family="serif" accessibilityRole="header">
+      <Text token="title" family="serif" accessibilityRole="header">
         Can’t reach the server
-      </Txt>
-      <Txt tone="muted">
+      </Text>
+      <Text tone="muted">
         The app reads congress.gov through the web app’s API at {API_ORIGIN || '(not set)'}. Start it with `npm run dev`, or point EXPO_PUBLIC_API_ORIGIN at
         one that is running.
-      </Txt>
+      </Text>
       <Notice tone="danger">{error}</Notice>
-      <Btn primary label="Try again" onPress={onRetry} />
+      <Button variant="primary" onPress={onRetry}>
+        Try again
+      </Button>
     </View>
   );
 }
