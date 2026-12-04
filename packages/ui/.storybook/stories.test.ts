@@ -29,7 +29,9 @@ describe.each(['light', 'dark'])('%s', (theme) => {
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(e.message));
     try {
-      await page.goto(`${URL_BASE}/iframe.html?id=${encodeURIComponent(id)}&viewMode=story&globals=theme:${theme}`);
+      // a11y.manual stops addon-a11y's own axe run after each story, which would race ours
+      // ("Axe is already running"); this test runs the same check itself.
+      await page.goto(`${URL_BASE}/iframe.html?id=${encodeURIComponent(id)}&viewMode=story&globals=theme:${theme};a11y.manual:!true`);
       await page.waitForSelector('body.sb-show-main, body.sb-show-errordisplay', { timeout: 20_000 });
       const shown = await page.evaluate(() => (document.body.classList.contains('sb-show-errordisplay') ? document.body.innerText : ''));
       expect(shown).toBe('');
