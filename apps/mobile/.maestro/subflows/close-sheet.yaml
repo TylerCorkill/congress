@@ -1,0 +1,10 @@
+# Closes the filters sheet if it's still open (choosing a filter usually closes it).
+appId: io.github.tylercorkill.congress
+---
+- runFlow:
+    when:
+      visible:
+        id: sheet-done
+    commands:
+      - tapOn:
+          id: sheet-done

@@ -1,0 +1,22 @@
+# The demo banner: run against an API with no key (CONGRESS_API_KEY=DEMO_KEY), which
+# /api/config reports at launch. Tagged "demo": scripts/e2e.sh runs it after restarting
+# the API that way; the other flows exclude it (config.yaml).
+appId: io.github.tylercorkill.congress
+name: Demo-key banner
+tags: [demo]
+---
+- runFlow: subflows/launch.yaml
+- runFlow:
+    file: subflows/open-link.yaml
+    env:
+      LINK: congress:///?congress=118
+- extendedWaitUntil:
+    visible:
+      id: demo-banner
+    timeout: 60000
+- assertVisible: Demo key.*
+# The list still loads (supporter counts are skipped on the demo key).
+- extendedWaitUntil:
+    visible:
+      id: bill-row
+    timeout: 60000

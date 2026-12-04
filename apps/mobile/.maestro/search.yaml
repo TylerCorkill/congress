@@ -1,0 +1,55 @@
+# Search: a bill with its Congress opens directly; without one the results list it in
+# the recent Congresses (from the 118th), and a result opens the bill.
+appId: io.github.tylercorkill.congress
+name: Search opens a record or lists results
+tags: [smoke]
+---
+- runFlow: subflows/launch.yaml
+# Direct open: "118 hr 2882" names one record, so Go opens H.R. 2882 in place of the search.
+- tapOn: Search
+- extendedWaitUntil:
+    visible:
+      id: search-go
+    timeout: 30000
+- tapOn: H.R. 3684, a member, or a congress.gov link
+- inputText: 118 hr 2882
+- tapOn:
+    id: search-go
+- extendedWaitUntil:
+    visible:
+      id: sponsor-link
+    timeout: 60000
+- assertNotVisible:
+    id: search-go
+# Results: no Congress given, so H.R. 2882 is listed in the 118th and the three before it.
+- runFlow:
+    file: subflows/open-link.yaml
+    env:
+      LINK: congress://search?q=hr%202882&congress=118
+- extendedWaitUntil:
+    visible: Bills · H.R. 2882
+    timeout: 60000
+# Each row is looked up: the 118th's became law, the 117th's is in committee.
+- extendedWaitUntil:
+    visible: .*Further Consolidated Appropriations Act, 2024.*
+    timeout: 60000
+- scrollUntilVisible:
+    element: .*Great Basin National Heritage Area.*
+    direction: DOWN
+    timeout: 30000
+- scrollUntilVisible:
+    element: Bills · H.R. 2882
+    direction: UP
+    timeout: 30000
+- tapOn:
+    id: search-row
+    index: 0
+- runFlow: subflows/at-detail.yaml
+- extendedWaitUntil:
+    visible:
+      id: sponsor-link
+    timeout: 60000
+- runFlow: subflows/back.yaml
+- assertVisible:
+    id: search-row
+    index: 0

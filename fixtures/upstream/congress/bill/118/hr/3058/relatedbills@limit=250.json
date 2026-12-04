@@ -1,0 +1,32 @@
+{
+    "pagination": {
+        "count": 1
+    },
+    "relatedBills": [
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-04-26",
+                "text": "Read twice and referred to the Committee on Finance."
+            },
+            "number": 1313,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Identical bill"
+                }
+            ],
+            "title": "Recruiting Families Using Data Act of 2023",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/1313?format=json"
+        }
+    ],
+    "request": {
+        "billNumber": "3058",
+        "billType": "hr",
+        "billUrl": "https://api.congress.gov/v3/bill/118/hr/3058?format=json",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

@@ -1,0 +1,89 @@
+{
+    "cosponsors": [
+        {
+            "bioguideId": "F000446",
+            "district": 4,
+            "firstName": "Randy",
+            "fullName": "Rep. Feenstra, Randy [R-IA-4]",
+            "isOriginalCosponsor": true,
+            "lastName": "Feenstra",
+            "party": "R",
+            "sponsorshipDate": "2023-05-02",
+            "state": "IA",
+            "url": "https://api.congress.gov/v3/member/F000446?format=json"
+        },
+        {
+            "bioguideId": "C001127",
+            "district": 20,
+            "firstName": "Sheila",
+            "fullName": "Rep. Cherfilus-McCormick, Sheila [D-FL-20]",
+            "isOriginalCosponsor": true,
+            "lastName": "Cherfilus-McCormick",
+            "party": "D",
+            "sponsorshipDate": "2023-05-02",
+            "state": "FL",
+            "url": "https://api.congress.gov/v3/member/C001127?format=json"
+        },
+        {
+            "bioguideId": "B001298",
+            "district": 2,
+            "firstName": "Don",
+            "fullName": "Rep. Bacon, Don [R-NE-2]",
+            "isOriginalCosponsor": true,
+            "lastName": "Bacon",
+            "party": "R",
+            "sponsorshipDate": "2023-05-02",
+            "state": "NE",
+            "url": "https://api.congress.gov/v3/member/B001298?format=json"
+        },
+        {
+            "bioguideId": "M001160",
+            "district": 4,
+            "firstName": "Gwen",
+            "fullName": "Rep. Moore, Gwen [D-WI-4]",
+            "isOriginalCosponsor": false,
+            "lastName": "Moore",
+            "party": "D",
+            "sponsorshipDate": "2023-05-25",
+            "state": "WI",
+            "url": "https://api.congress.gov/v3/member/M001160?format=json"
+        },
+        {
+            "bioguideId": "N000193",
+            "district": 3,
+            "firstName": "Zachary",
+            "fullName": "Rep. Nunn, Zachary [R-IA-3]",
+            "isOriginalCosponsor": false,
+            "lastName": "Nunn",
+            "party": "R",
+            "sponsorshipDate": "2023-11-30",
+            "state": "IA",
+            "url": "https://api.congress.gov/v3/member/N000193?format=json"
+        },
+        {
+            "bioguideId": "M001221",
+            "district": 19,
+            "firstName": "Marcus",
+            "fullName": "Rep. Molinaro, Marcus J. [R-NY-19]",
+            "isOriginalCosponsor": false,
+            "lastName": "Molinaro",
+            "middleName": "J.",
+            "party": "R",
+            "sponsorshipDate": "2023-12-19",
+            "state": "NY",
+            "url": "https://api.congress.gov/v3/member/M001221?format=json"
+        }
+    ],
+    "pagination": {
+        "count": 6,
+        "countIncludingWithdrawnCosponsors": 6
+    },
+    "request": {
+        "billNumber": "3058",
+        "billType": "hr",
+        "billUrl": "https://api.congress.gov/v3/bill/118/hr/3058?format=json",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

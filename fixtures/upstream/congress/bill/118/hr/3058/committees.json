@@ -1,0 +1,49 @@
+{
+    "committees": [
+        {
+            "activities": [
+                {
+                    "date": "2024-01-22T22:41:42Z",
+                    "name": "Referred To"
+                }
+            ],
+            "chamber": "Senate",
+            "name": "Finance Committee",
+            "systemCode": "ssfi00",
+            "type": "Standing",
+            "url": "https://api.congress.gov/v3/committee/senate/ssfi00?format=json"
+        },
+        {
+            "activities": [
+                {
+                    "date": "2024-01-16T18:20:54Z",
+                    "name": "Reported By"
+                },
+                {
+                    "date": "2023-11-30T20:38:00Z",
+                    "name": "Markup By"
+                },
+                {
+                    "date": "2023-05-02T15:00:40Z",
+                    "name": "Referred To"
+                }
+            ],
+            "chamber": "House",
+            "name": "Ways and Means Committee",
+            "systemCode": "hswm00",
+            "type": "Standing",
+            "url": "https://api.congress.gov/v3/committee/house/hswm00?format=json"
+        }
+    ],
+    "pagination": {
+        "count": 2
+    },
+    "request": {
+        "billNumber": "3058",
+        "billType": "hr",
+        "billUrl": "https://api.congress.gov/v3/bill/118/hr/3058?format=json",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

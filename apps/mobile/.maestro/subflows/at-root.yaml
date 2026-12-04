@@ -10,4 +10,5 @@ appId: io.github.tylercorkill.congress
     when:
       platform: iOS
     commands:
-      - assertNotVisible: Back
+      - assertNotVisible:
+          id: BackButton

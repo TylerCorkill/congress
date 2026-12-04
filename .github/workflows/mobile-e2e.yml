@@ -1,0 +1,215 @@
+# Maestro e2e flows (apps/mobile/.maestro) on a release-like build of the app, against the
+# web app's API (`next start`) on the recorded fixtures (fixtures/, the 118th Congress), so
+# no network or key is needed. apps/mobile/scripts/e2e.sh starts the fixture server and the
+# API and runs the three passes (flows, dark mode, demo key).
+#
+# - e2e-android: on pull requests labelled "mobile" (when the label is added and on every
+#   push while it's there), nightly, and by hand. Android emulator on Ubuntu (KVM).
+# - e2e-ios: nightly and by hand only (macOS minutes cost 10x). iOS Simulator.
+#
+# The builds embed the JS bundle (Release / assembleRelease), so no Metro, and point the app
+# at the host's API over plain http (cleartext is allowed for a non-https origin, see
+# apps/mobile/app.config.ts): 10.0.2.2 is the host from the Android emulator.
+name: Mobile e2e
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, labeled]
+  schedule:
+    - cron: '0 10 * * *' # 3am Pacific (PDT)
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: Platform
+        type: choice
+        options: [all, android, ios]
+        default: all
+
+# A newer push cancels a running pass; adding some other label (a run that skips both
+# jobs) gets its own group, so it can't cancel one.
+concurrency:
+  group: mobile-e2e-${{ github.ref }}${{ github.event.action == 'labeled' && github.event.label.name != 'mobile' && format('-{0}', github.run_id) || '' }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  MAESTRO_VERSION: 2.13.0
+  API_PORT: 3000
+  FIXTURES_PORT: 4010
+
+jobs:
+  e2e-android:
+    name: Maestro on Android
+    # PRs: only with the "mobile" label (and, for a "labeled" event, only when that label
+    # is the one added, so other labels don't start a run).
+    if: >-
+      (github.event_name == 'pull_request' &&
+        contains(github.event.pull_request.labels.*.name, 'mobile') &&
+        (github.event.action != 'labeled' || github.event.label.name == 'mobile')) ||
+      github.event_name == 'schedule' ||
+      (github.event_name == 'workflow_dispatch' && inputs.platform != 'ios')
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      API_LEVEL: 34
+      OUT: ${{ github.workspace }}/apps/mobile/.maestro-output
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      # next build compiles the Go route handlers.
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: apps/web/go.mod
+          cache: false # no module dependencies (no go.sum)
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - run: npm ci
+      - name: Build the web app (the API)
+        run: npx turbo run build --filter=@congress/web
+
+      - name: Build the app (release, bundle embedded)
+        working-directory: apps/mobile
+        env:
+          EXPO_PUBLIC_API_ORIGIN: http://10.0.2.2:${{ env.API_PORT }}
+        run: |
+          npx expo prebuild --platform android --no-install
+          cd android
+          ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon
+          cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/app.apk"
+
+      - name: Install Maestro
+        run: |
+          curl -fsSL https://get.maestro.mobile.dev | bash
+          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+
+      - name: AVD cache
+        uses: actions/cache@v4
+        id: avd-cache
+        with:
+          path: |
+            ~/.android/avd/*
+            ~/.android/adb*
+          key: avd-${{ env.API_LEVEL }}-google_apis-x86_64
+      - name: Create the AVD and its snapshot
+        if: steps.avd-cache.outputs.cache-hit != 'true'
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ env.API_LEVEL }}
+          target: google_apis
+          arch: x86_64
+          force-avd-creation: false
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: false
+          script: echo "Created the AVD snapshot."
+
+      - name: Run the flows
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ env.API_LEVEL }}
+          target: google_apis
+          arch: x86_64
+          force-avd-creation: false
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          # Each line runs in its own shell: keep it to one command.
+          script: adb install -r "$RUNNER_TEMP/app.apk" && PLATFORM=android PORT=$API_PORT apps/mobile/scripts/e2e.sh
+
+      - name: Upload Maestro output, screenshots, logcat and server logs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: maestro-android
+          path: apps/mobile/.maestro-output
+          retention-days: 14
+
+  e2e-ios:
+    name: Maestro on iOS
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.platform != 'android')
+    runs-on: macos-26
+    timeout-minutes: 90
+    env:
+      OUT: ${{ github.workspace }}/apps/mobile/.maestro-output
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: apps/web/go.mod
+          cache: false
+      # Maestro runs on the JVM.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: npm ci
+      - name: Build the web app (the API)
+        run: npx turbo run build --filter=@congress/web
+
+      - name: Prebuild
+        working-directory: apps/mobile
+        env:
+          EXPO_PUBLIC_API_ORIGIN: http://localhost:${{ env.API_PORT }}
+        run: npx expo prebuild --platform ios --no-install
+      - uses: actions/cache@v4
+        with:
+          path: apps/mobile/ios/Pods
+          key: pods-${{ runner.os }}-${{ hashFiles('package-lock.json', 'apps/mobile/app.config.ts') }}
+          restore-keys: pods-${{ runner.os }}-
+      - name: pod install
+        working-directory: apps/mobile/ios
+        run: pod install
+      - name: Build the app (Release for the Simulator, bundle embedded)
+        working-directory: apps/mobile/ios
+        env:
+          EXPO_PUBLIC_API_ORIGIN: http://localhost:${{ env.API_PORT }}
+        run: |
+          set -o pipefail
+          xcodebuild -workspace Congress.xcworkspace -scheme Congress -configuration Release \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
+            ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO build | tail -n 200
+
+      - name: Boot a Simulator and install the app
+        id: sim
+        run: |
+          udid=$(xcrun simctl list devices available -j | jq -r '[.devices | to_entries[] | select(.key | contains("iOS")) | .value[] | select(.name | test("^iPhone [0-9]+$"))] | last | .udid')
+          echo "Simulator: $udid"
+          xcrun simctl boot "$udid"
+          xcrun simctl bootstatus "$udid"
+          xcrun simctl install "$udid" apps/mobile/ios/build/Build/Products/Release-iphonesimulator/Congress.app
+          echo "udid=$udid" >> "$GITHUB_OUTPUT"
+
+      - name: Install Maestro
+        run: |
+          curl -fsSL https://get.maestro.mobile.dev | bash
+          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+
+      - name: Run the flows
+        env:
+          PLATFORM: ios
+          DEVICE: ${{ steps.sim.outputs.udid }}
+          PORT: ${{ env.API_PORT }}
+        run: apps/mobile/scripts/e2e.sh
+
+      - name: Upload Maestro output, screenshots and logs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: maestro-ios
+          path: apps/mobile/.maestro-output
+          retention-days: 14

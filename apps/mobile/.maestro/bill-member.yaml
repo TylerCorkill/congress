@@ -1,17 +1,13 @@
-# Bills list → a bill → its sponsor's member page.
+# A bill (H.R. 2882, 118th) → its sponsor's member page → Back to the bill.
 appId: io.github.tylercorkill.congress
-name: Bills list to a bill to its sponsor
+name: A bill to its sponsor and back
 tags: [smoke]
 ---
 - runFlow: subflows/launch.yaml
-- tapOn: Bills
-- extendedWaitUntil:
-    visible:
-      id: bill-row
-    timeout: 60000
-- tapOn:
-    id: bill-row
-    index: 0
+- runFlow:
+    file: subflows/open-link.yaml
+    env:
+      LINK: congress://bill/118/hr/2882
 # The sponsor is in the bill's header, near the top once it loads.
 - extendedWaitUntil:
     visible:

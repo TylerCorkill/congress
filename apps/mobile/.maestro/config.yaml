@@ -1,6 +1,12 @@
-# Maestro workspace: the top-level flows (subflows/ holds shared steps). Flows tagged
-# "pending" wait for screens still being built and are skipped (`npm run mobile:e2e`).
+# Maestro workspace: the top-level flows (subflows/ holds shared steps). They run against
+# the API on the recorded fixtures (118th Congress; apps/mobile/scripts/e2e.sh starts both).
+# Excluded here, run by e2e.sh in their own passes:
+#   pending: waits for screens still being built (skipped);
+#   demo:    needs the API restarted with no key (CONGRESS_API_KEY=DEMO_KEY);
+#   dark:    needs the device switched to dark appearance.
 flows:
   - '*'
 excludeTags:
   - pending
+  - demo
+  - dark

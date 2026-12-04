@@ -10,8 +10,11 @@ tags: [smoke]
 - runFlow:
     file: subflows/open-link.yaml
     env:
-      LINK: congress://member/P000197
+      LINK: congress://member/C001133
 - runFlow: subflows/at-detail.yaml
+- extendedWaitUntil:
+    visible: .*Ciscomani.*
+    timeout: 60000
 - runFlow: subflows/back.yaml
 # Back at the root of a tab (the Members list).
 - runFlow: subflows/at-root.yaml
@@ -19,10 +22,11 @@ tags: [smoke]
 - runFlow:
     file: subflows/open-link.yaml
     env:
-      LINK: congress:///#/bill/118/s/5
+      LINK: congress:///#/bill/118/s/870
 - runFlow: subflows/at-detail.yaml
-- runFlow: subflows/back.yaml
 - extendedWaitUntil:
     visible:
-      id: bill-row
+      id: sponsor-link
     timeout: 60000
+- runFlow: subflows/back.yaml
+- runFlow: subflows/at-root.yaml

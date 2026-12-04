@@ -1,0 +1,14 @@
+{
+    "amendments": [],
+    "pagination": {
+        "count": 0
+    },
+    "request": {
+        "billNumber": "3058",
+        "billType": "hr",
+        "billUrl": "https://api.congress.gov/v3/bill/118/hr/3058?format=json",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

@@ -1,0 +1,39 @@
+# The main screens in the dark scheme. Tagged "dark": scripts/e2e.sh switches the device
+# to dark appearance (simctl ui / adb cmd uimode) before running it; the screenshots land
+# in the Maestro output for review.
+appId: io.github.tylercorkill.congress
+name: Dark mode
+tags: [dark]
+---
+- runFlow: subflows/launch.yaml
+- runFlow:
+    file: subflows/open-link.yaml
+    env:
+      LINK: congress:///?congress=118
+- extendedWaitUntil:
+    visible:
+      id: bill-row
+    timeout: 60000
+- takeScreenshot: dark-bills
+- runFlow:
+    file: subflows/open-link.yaml
+    env:
+      LINK: congress://bill/118/hr/2882
+- extendedWaitUntil:
+    visible:
+      id: sponsor-link
+    timeout: 60000
+- takeScreenshot: dark-bill
+- tapOn:
+    id: sponsor-link
+- scrollUntilVisible:
+    element:
+      id: tab-sponsored
+    direction: DOWN
+    timeout: 60000
+- takeScreenshot: dark-member
+- tapOn: Browse
+- extendedWaitUntil:
+    visible: All collections
+    timeout: 30000
+- takeScreenshot: dark-browse

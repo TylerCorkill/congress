@@ -1,5 +1,6 @@
-# The header's back button: "Navigate up" on Android, "Back" on iOS. (Android's system
-# navigation bar also has a "Back" button, so the platforms can't share one selector.)
+# The header's back button: "Navigate up" on Android; on iOS the UIKit button with id
+# BackButton (its label is the previous screen's title, or "Back"). Android's system
+# navigation bar also has a "Back" button, so the platforms can't share one selector.
 appId: io.github.tylercorkill.congress
 ---
 - runFlow:
@@ -11,4 +12,5 @@ appId: io.github.tylercorkill.congress
     when:
       platform: iOS
     commands:
-      - tapOn: Back
+      - tapOn:
+          id: BackButton

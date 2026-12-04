@@ -1,18 +1,26 @@
-# Bills list → a bill → Back to the list.
+# Bills list (the 118th Congress, recorded in fixtures/) → a bill → Back to the list.
 appId: io.github.tylercorkill.congress
 name: Bills list to a bill and back
 tags: [smoke]
 ---
 - runFlow: subflows/launch.yaml
-- tapOn: Bills
+- runFlow:
+    file: subflows/open-link.yaml
+    env:
+      LINK: congress:///?congress=118
 - extendedWaitUntil:
     visible:
       id: bill-row
     timeout: 60000
+- assertVisible: 118th Congress
 - tapOn:
     id: bill-row
     index: 0
 - runFlow: subflows/at-detail.yaml
+- extendedWaitUntil:
+    visible:
+      id: sponsor-link
+    timeout: 60000
 - runFlow: subflows/back.yaml
 - assertVisible:
     id: bill-row

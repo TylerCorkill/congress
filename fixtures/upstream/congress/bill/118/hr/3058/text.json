@@ -1,0 +1,87 @@
+{
+    "pagination": {
+        "count": 4
+    },
+    "request": {
+        "billNumber": "3058",
+        "billType": "hr",
+        "billUrl": "https://api.congress.gov/v3/bill/118/hr/3058?format=json",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "textVersions": [
+        {
+            "date": "2024-01-22T05:00:00Z",
+            "formats": [
+                {
+                    "type": "Formatted Text",
+                    "url": "https://www.congress.gov/118/bills/hr3058/BILLS-118hr3058rfs.htm"
+                },
+                {
+                    "type": "PDF",
+                    "url": "https://www.congress.gov/118/bills/hr3058/BILLS-118hr3058rfs.pdf"
+                },
+                {
+                    "type": "Formatted XML",
+                    "url": "https://www.congress.gov/118/bills/hr3058/BILLS-118hr3058rfs.xml"
+                }
+            ],
+            "type": "Referred in Senate"
+        },
+        {
+            "date": "2024-01-18T05:00:00Z",
+            "formats": [
+                {
+                    "type": "Formatted Text",
+                    "url": "https://www.congress.gov/118/bills/hr3058/BILLS-118hr3058eh.htm"
+                },
+                {
+                    "type": "PDF",
+                    "url": "https://www.congress.gov/118/bills/hr3058/BILLS-118hr3058eh.pdf"
+                },
+                {
+                    "type": "Formatted XML",
+                    "url": "https://www.congress.gov/118/bills/hr3058/BILLS-118hr3058eh.xml"
+                }
+            ],
+            "type": "Engrossed in House"
+        },
+        {
+            "date": "2024-01-16T05:00:00Z",
+            "formats": [
+                {
+                    "type": "Formatted Text",
+                    "url": "https://www.congress.gov/118/bills/hr3058/BILLS-118hr3058rh.htm"
+                },
+                {
+                    "type": "PDF",
+                    "url": "https://www.congress.gov/118/bills/hr3058/BILLS-118hr3058rh.pdf"
+                },
+                {
+                    "type": "Formatted XML",
+                    "url": "https://www.congress.gov/118/bills/hr3058/BILLS-118hr3058rh.xml"
+                }
+            ],
+            "type": "Reported in House"
+        },
+        {
+            "date": "2023-05-02T04:00:00Z",
+            "formats": [
+                {
+                    "type": "Formatted Text",
+                    "url": "https://www.congress.gov/118/bills/hr3058/BILLS-118hr3058ih.htm"
+                },
+                {
+                    "type": "PDF",
+                    "url": "https://www.congress.gov/118/bills/hr3058/BILLS-118hr3058ih.pdf"
+                },
+                {
+                    "type": "Formatted XML",
+                    "url": "https://www.congress.gov/118/bills/hr3058/BILLS-118hr3058ih.xml"
+                }
+            ],
+            "type": "Introduced in House"
+        }
+    ]
+}

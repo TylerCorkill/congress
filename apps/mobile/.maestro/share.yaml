@@ -1,0 +1,40 @@
+# A bill's header Share button opens the system share sheet with the page's web URL.
+appId: io.github.tylercorkill.congress
+name: Share a bill
+tags: [smoke]
+---
+- runFlow: subflows/launch.yaml
+- runFlow:
+    file: subflows/open-link.yaml
+    env:
+      LINK: congress://bill/118/hr/2882
+- extendedWaitUntil:
+    visible:
+      id: sponsor-link
+    timeout: 60000
+- tapOn:
+    id: share-button
+# The system sheet (its actions differ by OS version; both offer Copy).
+- extendedWaitUntil:
+    visible: Copy
+    timeout: 15000
+- takeScreenshot: share-sheet
+# Dismiss the sheet; the bill is still there.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - back
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      # A tap above the sheet closes it (iOS 26's sheet has no Close button).
+      - tapOn:
+          point: 50%,15%
+- extendedWaitUntil:
+    visible:
+      id: share-button
+    timeout: 15000
+- assertVisible:
+    id: sponsor-link

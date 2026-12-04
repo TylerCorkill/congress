@@ -1,4 +1,5 @@
-# Browse hub → a collection (nominations) → its first record.
+# Browse hub → a collection (nominations) → its 118th-Congress list (a link: the lists
+# open on the current Congress, which isn't recorded) → its first record → Back to the list.
 appId: io.github.tylercorkill.congress
 name: Browse to a collection to a record
 tags: [smoke]
@@ -12,6 +13,14 @@ tags: [smoke]
     timeout: 30000
 - tapOn:
     id: collection-nominations
+- runFlow: subflows/at-detail.yaml
+- extendedWaitUntil:
+    visible: (?i).*119th Congress.*
+    timeout: 30000
+- runFlow:
+    file: subflows/open-link.yaml
+    env:
+      LINK: congress://browse/nominations?congress=118
 - extendedWaitUntil:
     visible:
       id: collection-row
@@ -21,8 +30,10 @@ tags: [smoke]
     index: 0
 # The record's detail screen: a back button and no list rows.
 - runFlow: subflows/at-detail.yaml
-- assertNotVisible:
-    id: collection-row
+- extendedWaitUntil:
+    notVisible:
+      id: collection-row
+    timeout: 10000
 - runFlow: subflows/back.yaml
 - assertVisible:
     id: collection-row

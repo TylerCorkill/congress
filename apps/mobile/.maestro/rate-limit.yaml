@@ -1,0 +1,19 @@
+# congress.gov answering 429 (the fixture server does for any path with 99429) shows the
+# rate-limit banner with the Retry-After time.
+appId: io.github.tylercorkill.congress
+name: Rate-limit banner on a 429
+tags: [smoke]
+---
+- runFlow: subflows/launch.yaml
+- assertNotVisible:
+    id: demo-banner
+- runFlow:
+    file: subflows/open-link.yaml
+    env:
+      LINK: congress://bill/118/hr/99429
+- runFlow: subflows/at-detail.yaml
+- extendedWaitUntil:
+    visible:
+      id: demo-banner
+    timeout: 60000
+- assertVisible: Rate limit reached.*

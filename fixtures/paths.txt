@@ -772,3 +772,14 @@
 /v3/senate-communication/118/ec/7017
 /v3/senate-communication/118/ec/6989
 /v3/senate-communication/118/pom/194
+
+# Maestro flows (apps/mobile/.maestro): the first bill on /?congress=118 (H.R. 3058) and the
+# newest Senate roll call of the 2nd session (339, on H.R. 10545).
+/v3/bill/118/hr/3058/actions?limit=250&offset=0 +pages
+/v3/bill/118/hr/3058/cosponsors?limit=250&offset=0 +pages
+/v3/bill/118/hr/3058/amendments?limit=250&offset=0 +pages
+/v3/bill/118/hr/3058/committees
+/v3/bill/118/hr/3058/relatedbills?limit=250
+/v3/bill/118/hr/3058/summaries
+/v3/bill/118/hr/3058/text
+/legislative/LIS/roll_call_votes/vote1182/vote_118_2_00339.xml

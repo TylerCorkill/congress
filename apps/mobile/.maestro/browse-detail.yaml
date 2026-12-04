@@ -1,0 +1,20 @@
+# A Browse detail page from a deep link: the Joint Committee on the Library, which opens
+# in the Browse tab over the hub.
+appId: io.github.tylercorkill.congress
+name: A Browse detail page
+tags: [smoke]
+---
+- runFlow: subflows/launch.yaml
+- runFlow:
+    file: subflows/open-link.yaml
+    env:
+      LINK: congress://committee/joint/jslc00
+- runFlow: subflows/at-detail.yaml
+- extendedWaitUntil:
+    visible: .*Joint Committee on the Library.*
+    timeout: 60000
+- runFlow: subflows/back.yaml
+- extendedWaitUntil:
+    visible: All collections
+    timeout: 30000
+- runFlow: subflows/at-root.yaml

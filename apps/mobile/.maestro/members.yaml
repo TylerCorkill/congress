@@ -1,0 +1,44 @@
+# Members of the 118th Congress → Filters: Senate (105 members) → Filters: Democrats →
+# chips for both and the narrowed list → a chip removes its filter. Each choice applies
+# at once and closes the sheet (the screen is replaced with the new params).
+appId: io.github.tylercorkill.congress
+name: Members list filters
+tags: [smoke]
+---
+- runFlow: subflows/launch.yaml
+- tapOn: Members
+- runFlow:
+    file: subflows/open-link.yaml
+    env:
+      LINK: congress://members?congress=118
+- extendedWaitUntil:
+    visible:
+      id: member-row
+    timeout: 60000
+# The filters sheet (a rail on tablets: the button is phone-only).
+- tapOn:
+    id: filters-button
+- tapOn: Senate
+- runFlow: subflows/close-sheet.yaml
+- extendedWaitUntil:
+    visible: Remove filter Senate
+    timeout: 30000
+- assertVisible: 105 members
+- tapOn:
+    id: filters-button
+- tapOn: Dem.
+- runFlow: subflows/close-sheet.yaml
+- extendedWaitUntil:
+    visible: Remove filter Democrats
+    timeout: 30000
+- assertVisible: Remove filter Senate
+- assertVisible:
+    id: member-row
+    index: 0
+- assertNotVisible: 105 members
+# A chip drops its filter.
+- tapOn: Remove filter Democrats
+- extendedWaitUntil:
+    visible: 105 members
+    timeout: 30000
+- assertNotVisible: Remove filter Democrats

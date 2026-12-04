@@ -1,0 +1,38 @@
+# Votes list (118th Congress, 2nd session) → the Senate's roll calls → the newest one
+# (Senate roll call 339, H.R. 10545) → Back to the list.
+appId: io.github.tylercorkill.congress
+name: Votes list to a Senate roll call
+tags: [smoke]
+---
+- runFlow: subflows/launch.yaml
+- tapOn: Votes
+- runFlow:
+    file: subflows/open-link.yaml
+    env:
+      LINK: congress://votes?congress=118&session=2
+- extendedWaitUntil:
+    visible: Roll-call votes
+    timeout: 60000
+# The chamber control: only the Senate's roll calls (the rows are below the charts).
+- tapOn: Senate
+- scrollUntilVisible:
+    element: .*Senate roll call 339.*
+    direction: DOWN
+    timeout: 60000
+# Tap the row's top line (date, chamber, roll): its middle holds the measure's own link.
+- tapOn:
+    id: vote-row
+    index: 0
+    point: 50%,12%
+- runFlow: subflows/at-detail.yaml
+- extendedWaitUntil:
+    visible: Senate vote 339
+    timeout: 60000
+- scrollUntilVisible:
+    element: .*H\.R\. 10545.*
+    direction: DOWN
+    timeout: 30000
+- runFlow: subflows/back.yaml
+- assertVisible:
+    id: vote-row
+    index: 0

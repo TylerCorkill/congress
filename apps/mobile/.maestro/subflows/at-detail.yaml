@@ -13,5 +13,6 @@ appId: io.github.tylercorkill.congress
       platform: iOS
     commands:
       - extendedWaitUntil:
-          visible: Back
+          visible:
+            id: BackButton
           timeout: 30000
