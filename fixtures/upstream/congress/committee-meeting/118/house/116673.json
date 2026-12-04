@@ -1,0 +1,189 @@
+{
+    "committeeMeeting": {
+        "chamber": "House",
+        "committees": [
+            {
+                "systemCode": "hlvc00",
+                "url": "https://api.congress.gov/v3/committee/house/hlvc00?format=json"
+            }
+        ],
+        "congress": 118,
+        "date": "2023-12-13T19:00:00Z",
+        "eventId": "116673",
+        "location": {
+            "building": "Rayburn House Office Building",
+            "room": "2154"
+        },
+        "meetingDocuments": [
+            {
+                "description": "Memo",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Memo",
+                "url": "https://www.congress.gov/118/meeting/house/116673/documents/HHRG-118-VC00-20231213-SD002.pdf"
+            },
+            {
+                "description": "QFRs: Pace",
+                "documentType": "Hearing: Questions for the Record",
+                "format": "PDF",
+                "name": "QFRs: Pace",
+                "url": "https://www.congress.gov/118/meeting/house/116673/documents/HHRG-118-VC00-20231213-QFR008.pdf"
+            },
+            {
+                "description": "Notice",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Notice",
+                "url": "https://www.congress.gov/118/meeting/house/116673/documents/HHRG-118-VC00-20231213-SD001.pdf"
+            },
+            {
+                "description": "QFRs: Gawande",
+                "documentType": "Hearing: Questions for the Record",
+                "format": "PDF",
+                "name": "QFRs: Gawande",
+                "url": "https://www.congress.gov/118/meeting/house/116673/documents/HHRG-118-VC00-20231213-QFR007.pdf"
+            },
+            {
+                "description": "UC - Wenstrup - Email from Chinese Embassy",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "UC - Wenstrup - Email from Chinese Embassy",
+                "url": "https://www.congress.gov/118/meeting/house/116673/documents/HHRG-118-VC00-20231213-SD003.pdf"
+            },
+            {
+                "description": "QFR Responses from Hon. Loyce Pace",
+                "documentType": "Hearing: Questions for the Record",
+                "format": "PDF",
+                "name": "QFR Responses from Hon. Loyce Pace",
+                "url": "https://www.congress.gov/118/meeting/house/116673/documents/HHRG-118-VC00-20231213-QFR009.pdf"
+            },
+            {
+                "description": "UC - Mfume - H.R. 79",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "UC - Mfume - H.R. 79",
+                "url": "https://www.congress.gov/118/meeting/house/116673/documents/HHRG-118-VC00-20231213-SD004.pdf"
+            },
+            {
+                "description": "UC - Mfume - H.R. 1546",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "UC - Mfume - H.R. 1546",
+                "url": "https://www.congress.gov/118/meeting/house/116673/documents/HHRG-118-VC00-20231213-SD005.pdf"
+            },
+            {
+                "description": "QFR Responses from Dr. Gawande",
+                "documentType": "Hearing: Questions for the Record",
+                "format": "PDF",
+                "name": "QFR Responses from Dr. Gawande",
+                "url": "https://www.congress.gov/118/meeting/house/116673/documents/HHRG-118-VC00-20231213-QFR005.pdf"
+            },
+            {
+                "description": "Attendance Sheet",
+                "documentType": "Hearing: Member Roster",
+                "format": "PDF",
+                "name": "Attendance Sheet",
+                "url": "https://www.congress.gov/118/meeting/house/116673/documents/HHRG-118-VC00-20231213-MbrRoster.pdf"
+            },
+            {
+                "description": "UC - Mfume - Amendment to Rules committee Print 118-13",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "UC - Mfume - Amendment to Rules committee Print 118-13",
+                "url": "https://www.congress.gov/118/meeting/house/116673/documents/HHRG-118-VC00-20231213-SD006.pdf"
+            },
+            {
+                "description": "Hearing Transcript",
+                "documentType": "Hearing: Transcript",
+                "format": "PDF",
+                "name": "Hearing Transcript",
+                "url": "https://www.congress.gov/118/meeting/house/116673/documents/HHRG-118-VC00-Transcript-20231213.pdf"
+            }
+        ],
+        "meetingStatus": "Scheduled",
+        "title": "“Reforming the WHO: Ensuring Global Health Security and Accountability”",
+        "type": "Hearing",
+        "updateDate": "2026-06-05T16:48:47Z",
+        "videos": [
+            {
+                "name": "Select Subcommittee Hearing",
+                "url": "https://www.congress.gov/event/118th-Congress/house-event/116673"
+            },
+            {
+                "name": "Select Subcommittee Hearing",
+                "url": "https://www.youtube.com/watch?v=USDLyyyY050"
+            }
+        ],
+        "witnessDocuments": [
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116673/witnesses/HHRG-118-VC00-Bio-PaceMPHL-20231213.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116673/witnesses/HHRG-118-VC00-Wstate-PaceMPHL-20231213.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116673/witnesses/HHRG-118-VC00-TTF-PaceMPHL-20231213.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116673/witnesses/HHRG-118-VC00-Wstate-NkengasongMScPhDJ-20231213.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116673/witnesses/HHRG-118-VC00-TTF-NkengasongMScPhDJ-20231213.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116673/witnesses/HHRG-118-VC00-Bio-NkengasongMScPhDJ-20231213.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116673/witnesses/HHRG-118-VC00-Bio-GawandeMDMPHA-20231213.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116673/witnesses/HHRG-118-VC00-Wstate-GawandeMDMPHA-20231213.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116673/witnesses/HHRG-118-VC00-TTF-GawandeMDMPHA-20231213.pdf"
+            }
+        ],
+        "witnesses": [
+            {
+                "name": "Dr. Atul Gawande, M.D., M.P.H.",
+                "organization": "United States Agency for International Development",
+                "position": "Assistant Administrator for Global Health"
+            },
+            {
+                "name": "Dr. John Nkengasong, M.Sc, Ph.D.",
+                "organization": "Bureau of Global Health Security and Diplomacy, U.S. Department of State",
+                "position": "Ambassador-at-Large, Senior Bureau Official for Global Health Security and Diplomacy"
+            },
+            {
+                "name": "Ms. Loyce Pace, M.P.H.",
+                "organization": "Department of Health and Human Services",
+                "position": "Assistant Secretary for Global Affairs"
+            }
+        ]
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "eventId": "116673",
+        "format": "json"
+    }
+}

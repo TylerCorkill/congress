@@ -1,0 +1,312 @@
+{
+    "pagination": {
+        "count": 20
+    },
+    "request": {
+        "bioguideId": "m001229",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-12",
+            "latestAction": {
+                "actionDate": "2026-05-13",
+                "text": "Referred to the Subcommittee on Oversight, Investigations, and Accountability."
+            },
+            "number": "8754",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "No Delay for Immigration Oversight Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8754?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-23",
+            "latestAction": {
+                "actionDate": "2026-04-23",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "8488",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "AI Data Center Site Selection Transparency Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8488?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-14",
+            "latestAction": {
+                "actionDate": "2026-11-12",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Small Business and Entrepreneurship."
+            },
+            "number": "10371",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Ensuring SBA Implementation of GAO Recommendations Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10371?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-21",
+            "latestAction": {
+                "actionDate": "2026-07-21",
+                "text": "Referred to the House Committee on Small Business."
+            },
+            "number": "9810",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Small Business Development Centers Improvement Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9810?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-02",
+            "latestAction": {
+                "actionDate": "2026-07-02",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "9587",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Summer Meals REACH Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9587?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-26",
+            "latestAction": {
+                "actionDate": "2026-05-26",
+                "text": "Referred to the Committee on Transportation and Infrastructure, and in addition to the Committee on Financial Services, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "9032",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "RESTORE Third Spaces Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9032?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-20",
+            "latestAction": {
+                "actionDate": "2026-05-20",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "8939",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Closing the HPV Testing Gap Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8939?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-25",
+            "latestAction": {
+                "actionDate": "2026-03-25",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "80",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Recognizing the duty of Congress to meet the needs of working women.",
+            "type": "HCONRES",
+            "url": "https://api.congress.gov/v3/bill/119/hconres/80?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-18",
+            "latestAction": {
+                "actionDate": "2026-03-18",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "7982",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Protect World Cup Attendees Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7982?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-02",
+            "latestAction": {
+                "actionDate": "2026-03-03",
+                "text": "Referred to the Subcommittee on Highways and Transit."
+            },
+            "number": "7751",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Parks to People Active Transportation Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7751?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-17",
+            "latestAction": {
+                "actionDate": "2026-02-02",
+                "text": "Referred to the Subcommittee on Railroads, Pipelines, and Hazardous Materials."
+            },
+            "number": "6803",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "To designate Newark Penn Station in Newark, New Jersey as the \"Donald M. Payne, Jr. Transit Center at Newark Penn Station\".",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6803?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-16",
+            "latestAction": {
+                "actionDate": "2025-12-16",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "6758",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "UPLIFT Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6758?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-10-17",
+            "latestAction": {
+                "actionDate": "2025-12-17",
+                "text": "Placed on the Union Calendar, Calendar No. 358."
+            },
+            "number": "5778",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Improving SBA Engagement on Employee Ownership Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5778?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-10-08",
+            "latestAction": {
+                "actionDate": "2025-12-02",
+                "text": "Committee Consideration and Mark-up Session Held"
+            },
+            "number": "5717",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To designate the facility of the United States Postal Service located at 514 Frelinghuysen Avenue in Newark, New Jersey, as the \"Mildred Joyce Coleman Crump Post Office Building\".",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5717?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-14",
+            "latestAction": {
+                "actionDate": "2025-07-14",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "578",
+            "policyArea": {
+                "name": "Civil Rights and Liberties, Minority Issues"
+            },
+            "title": "Honoring the memory of the victims of the 1967 Newark riots and acknowledging the enduring impact on the Newark community.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/578?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-17",
+            "latestAction": {
+                "actionDate": "2025-04-17",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "2948",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Safer Neighborhoods Gun Buyback Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2948?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-04",
+            "latestAction": {
+                "actionDate": "2025-03-04",
+                "text": "Referred to the Committee on Oversight and Government Reform, and in addition to the Committee on Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "1835",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "MERIT Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1835?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-28",
+            "latestAction": {
+                "actionDate": "2025-02-28",
+                "text": "Referred to the Subcommittee on Nutrition and Foreign Agriculture."
+            },
+            "number": "793",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "SNAP Benefits Fairness Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/793?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-09",
+            "latestAction": {
+                "actionDate": "2025-01-14",
+                "text": "Sponsor introductory remarks on measure. (CR H122)"
+            },
+            "number": "307",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "ARC Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/307?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-12-06",
+            "latestAction": {
+                "actionDate": "2024-12-06",
+                "text": "Referred to the Subcommittee on Border Security and Enforcement."
+            },
+            "number": "10322",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "DHS Better Ballistic Body Armor Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10322?format=json"
+        }
+    ]
+}

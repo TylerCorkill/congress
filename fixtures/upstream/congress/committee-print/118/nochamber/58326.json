@@ -1,0 +1,34 @@
+{
+    "committeePrint": [
+        {
+            "chamber": "NoChamber",
+            "citation": "118-1-25",
+            "committees": [
+                {
+                    "name": "Joint Committee on Taxation",
+                    "systemCode": "jstx00",
+                    "url": "https://api.congress.gov/v3/committee/joint/jstx00?format=json"
+                }
+            ],
+            "congress": 118,
+            "jacketNumber": 58326,
+            "number": "1-25",
+            "text": {
+                "count": 4,
+                "url": "https://api.congress.gov/v3/committee-print/118/nochamber/58326/text?format=json"
+            },
+            "title": "GENERAL EXPLANATION OF TAX LEGISLATION PASSED BY THE 118TH CONGRESS AND ENACTED INTO LAW",
+            "updateDate": "2025-06-03T15:43:17Z"
+        }
+    ],
+    "pagination": {
+        "count": 1
+    },
+    "request": {
+        "chamber": "nochamber",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "58326"
+    }
+}

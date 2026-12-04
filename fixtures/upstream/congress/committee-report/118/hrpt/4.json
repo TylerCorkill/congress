@@ -1,0 +1,50 @@
+{
+    "committeeReports": [
+        {
+            "associatedBill": [
+                {
+                    "congress": 118,
+                    "number": "166",
+                    "type": "HRES",
+                    "url": "https://api.congress.gov/v3/bill/118/hres/166?format=json"
+                },
+                {
+                    "congress": 118,
+                    "number": "166",
+                    "type": "HRES",
+                    "url": "https://api.congress.gov/v3/bill/118/hres/166?format=json"
+                }
+            ],
+            "chamber": "House",
+            "citation": "H. Rept. 118-4",
+            "committees": [
+                {
+                    "name": "Rules Committee",
+                    "systemCode": "hsru00",
+                    "url": "https://api.congress.gov/v3/committee/house/hsru00?format=json"
+                }
+            ],
+            "congress": 118,
+            "isConferenceReport": false,
+            "issueDate": "2023-02-27T05:00:00Z",
+            "number": 4,
+            "part": 1,
+            "reportType": "H.Rept.",
+            "sessionNumber": 1,
+            "text": {
+                "count": 2,
+                "url": "https://api.congress.gov/v3/committee-report/118/hrpt/4/text?format=json"
+            },
+            "title": "PROVIDING FOR CONSIDERATION OF THE BILL (H.R. 347) TO REQUIRE THE EXECUTIVE OFFICE OF THE PRESIDENT TO PROVIDE AN INFLATION ESTIMATE WITH RESPECT TO EXECUTIVE ORDERS WITH A SIGNIFICANT EFFECT ON THE ANNUAL GROSS BUDGET, AND FOR OTHER PURPOSES, AND PROVIDING FOR CONSIDERATION OF THE JOINT RESOLUTION (H.J. RES. 30) PROVIDING FOR CONGRESSIONAL DISAPPROVAL UNDER CHAPTER 8 OF TITLE 5, UNITED STATES CODE, OF THE RULE SUBMITTED BY THE DEPARTMENT OF LABOR RELATING TO \"PRUDENCE AND LOYALTY IN SELECTING PLAN INVESTMENTS AND EXERCISING SHAREHOLDER RIGHTS\"",
+            "type": "HRPT",
+            "updateDate": "2025-05-27T14:14:56Z"
+        }
+    ],
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "reportNumber": "4",
+        "reportType": "hrpt"
+    }
+}

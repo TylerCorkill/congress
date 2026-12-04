@@ -1,0 +1,46 @@
+{
+    "nomination": {
+        "actions": {
+            "count": 8,
+            "url": "https://api.congress.gov/v3/nomination/118/1329/actions?format=json"
+        },
+        "authorityDate": "2026-10-22",
+        "citation": "PN1329",
+        "committees": {
+            "count": 2,
+            "url": "https://api.congress.gov/v3/nomination/118/1329/committees?format=json"
+        },
+        "congress": 118,
+        "description": "James R. Ives, of Virginia, to be Inspector General, Department of the Treasury, vice Eric M. Thorson.",
+        "hearings": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/nomination/118/1329/hearings?format=json"
+        },
+        "latestAction": {
+            "actionDate": "2025-01-03",
+            "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+        },
+        "nominationType": {
+            "isCivilian": true
+        },
+        "nominees": [
+            {
+                "nomineeCount": 1,
+                "ordinal": 1,
+                "organization": "Department of the Treasury",
+                "positionTitle": "Inspector General, Department of the Treasury",
+                "url": "https://api.congress.gov/v3/nomination/118/1329/1?format=json"
+            }
+        ],
+        "number": 1329,
+        "partNumber": "00",
+        "receivedDate": "2024-01-11",
+        "updateDate": "2026-10-23T11:00:31Z"
+    },
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "number": "1329"
+    }
+}

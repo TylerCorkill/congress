@@ -1,0 +1,53 @@
+{
+    "amendment": {
+        "actions": {
+            "count": 6,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/2/actions?format=json"
+        },
+        "amendedBill": {
+            "congress": 118,
+            "number": "21",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "Strategic Production Response Act",
+            "type": "HR",
+            "updateDateIncludingText": "2026-11-10",
+            "url": "https://api.congress.gov/v3/bill/118/hr/21?format=json"
+        },
+        "chamber": "House of Representatives",
+        "congress": 118,
+        "description": "An amendment numbered 1 printed in the Congressional Record to add a new section stating that nothing in the Act or amendments made by the Act shall affect the Presidential memorandum titled \"Memorandum on the Withdrawal of Certain Areas of the United States Outer Continental Shelf from Leasing Disposition\".",
+        "latestAction": {
+            "actionDate": "2023-01-26",
+            "actionTime": "14:00:19",
+            "text": "On agreeing to the Gaetz amendment (A001) Agreed to by voice vote. "
+        },
+        "number": "2",
+        "sponsors": [
+            {
+                "bioguideId": "G000578",
+                "district": 1,
+                "firstName": "Matt",
+                "fullName": "Rep. Gaetz, Matt [R-FL-1]",
+                "lastName": "Gaetz",
+                "party": "R",
+                "state": "FL",
+                "url": "https://api.congress.gov/v3/member/G000578?format=json"
+            }
+        ],
+        "submittedDate": "2023-01-26T05:00:00Z",
+        "textVersions": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/2/text?format=json"
+        },
+        "type": "HAMDT",
+        "updateDate": "2024-03-18T20:09:21Z"
+    },
+    "request": {
+        "amendmentNumber": "2",
+        "amendmentType": "hamdt",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

@@ -1,0 +1,35 @@
+{
+    "houseCommunication": {
+        "abstract": "A letter from the Assistant Secretary, Energy Installations and Environment, Department of Defense, transmitting the Department's report on \"Best Practices for Community Engagement in Hawai'i\", pursuant to Public Law 117–81, section 587(a); (135 Stat. 1760); to the Committee on Armed Services.",
+        "chamber": "House",
+        "committees": [
+            {
+                "name": "Armed Services Committee",
+                "referralDate": "2023-06-09",
+                "systemCode": "hsas00",
+                "url": "https://api.congress.gov/v3/committee/house/hsas00?format=xml"
+            }
+        ],
+        "communicationType": {
+            "code": "EC",
+            "name": "Executive Communication"
+        },
+        "congress": 118,
+        "congressionalRecordDate": "2023-06-09",
+        "isRulemaking": "False",
+        "legalAuthority": "Public Law 117–81, section 587(a); (135 Stat. 1760)",
+        "number": 1150,
+        "reportNature": "The Department's report on \"Best Practices for Community Engagement in Hawai'i\".",
+        "sessionNumber": 1,
+        "submittingAgency": "Department of Defense",
+        "submittingOfficial": "Assistant Secretary, Energy Installations and Environment",
+        "updateDate": "2026-09-14"
+    },
+    "request": {
+        "communicationNum": "1150",
+        "congress": "118",
+        "contentType": "application/json",
+        "execCommunicationType": "ec",
+        "format": "json"
+    }
+}

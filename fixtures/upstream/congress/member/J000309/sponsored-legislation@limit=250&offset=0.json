@@ -1,0 +1,249 @@
+{
+    "pagination": {
+        "count": 16
+    },
+    "request": {
+        "bioguideId": "j000309",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-28",
+            "latestAction": {
+                "actionDate": "2026-09-28",
+                "text": "Referred to the Committee on Natural Resources, and in addition to the Committee on House Administration, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "10624",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To prohibit the use of Federal funds to carry out Executive Order 14253.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10624?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-15",
+            "latestAction": {
+                "actionDate": "2026-04-15",
+                "text": "Referred to the Committee on Foreign Affairs, and in addition to the Committee on the Judiciary, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "8301",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "RSF Terrorist Designation Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8301?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-30",
+            "latestAction": {
+                "actionDate": "2026-06-30",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "9548",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Blair Holt Firearm Owner Licensing and Record of Sale Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9548?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-11",
+            "latestAction": {
+                "actionDate": "2026-06-11",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "196",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Proposing an amendment to the Constitution of the United States regarding the right to vote.",
+            "type": "HJRES",
+            "url": "https://api.congress.gov/v3/bill/119/hjres/196?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-21",
+            "latestAction": {
+                "actionDate": "2026-05-21",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "105",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Directing the President, pursuant to section 5(c) of the War Powers Resolution, to remove United States Armed Forces from hostilities with Iran.",
+            "type": "HCONRES",
+            "url": "https://api.congress.gov/v3/bill/119/hconres/105?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-10",
+            "latestAction": {
+                "actionDate": "2025-06-24",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Foreign Relations."
+            },
+            "number": "1998",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Sanction Sea Pirates Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1998?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-23",
+            "latestAction": {
+                "actionDate": "2025-06-23",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "4083",
+            "policyArea": {
+                "name": "Sports and Recreation"
+            },
+            "title": "Marshall ‘Major’ Taylor Congressional Gold Medal Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4083?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-03",
+            "latestAction": {
+                "actionDate": "2025-06-03",
+                "text": "Referred to the House Committee on Agriculture."
+            },
+            "number": "3685",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "JUST Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3685?format=json"
+        },
+        {
+            "amendmentNumber": "824",
+            "congress": 118,
+            "introducedDate": "2023-11-30",
+            "latestAction": {
+                "actionDate": "2023-11-30",
+                "actionTime": "16:51:45",
+                "text": "On agreeing to the Jackson (IL) amendment (A012) Failed by recorded vote: 194 - 236, 1 Present (Roll no. 686)."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/824?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-09",
+            "latestAction": {
+                "actionDate": "2025-04-09",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "315",
+            "policyArea": {
+                "name": "Civil Rights and Liberties, Minority Issues"
+            },
+            "title": "Recognizing the 159th anniversary of the Civil Rights Act of 1866.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/315?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-10-11",
+            "latestAction": {
+                "actionDate": "2024-10-12",
+                "text": "Referred to the Subcommittee on Economic Development, Public Buildings, and Emergency Management."
+            },
+            "number": "9973",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "COINTELPRO Full Disclosure Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9973?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-05",
+            "latestAction": {
+                "actionDate": "2024-07-11",
+                "text": "Ordered to be Reported by Voice Vote."
+            },
+            "number": "8934",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Sanction Sea Pirates Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8934?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-10",
+            "latestAction": {
+                "actionDate": "2024-05-10",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "8354",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Blair Holt Firearm Owner Licensing and Record of Sale Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8354?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-09",
+            "latestAction": {
+                "actionDate": "2024-04-09",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "1121",
+            "policyArea": {
+                "name": "Civil Rights and Liberties, Minority Issues"
+            },
+            "title": "Recognizing the 158th anniversary of the Civil Rights Act of 1866.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1121?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-12-07",
+            "latestAction": {
+                "actionDate": "2023-12-07",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "6672",
+            "policyArea": {
+                "name": "Sports and Recreation"
+            },
+            "title": "Marshall ‘Major’ Taylor Congressional Gold Medal Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6672?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-30",
+            "latestAction": {
+                "actionDate": "2023-11-30",
+                "text": "Referred to the House Committee on Agriculture."
+            },
+            "number": "6527",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "JUST Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6527?format=json"
+        }
+    ]
+}

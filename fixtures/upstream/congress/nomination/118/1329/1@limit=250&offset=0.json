@@ -1,0 +1,20 @@
+{
+    "nominees": [
+        {
+            "firstName": "James",
+            "lastName": "Ives",
+            "middleName": "R.",
+            "ordinal": 1,
+            "state": "VA"
+        }
+    ],
+    "pagination": {
+        "count": 1
+    },
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "number": "1329"
+    }
+}

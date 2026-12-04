@@ -1,0 +1,955 @@
+{
+    "pagination": {
+        "count": 63
+    },
+    "request": {
+        "bioguideId": "v000135",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-10-29",
+            "latestAction": {
+                "actionDate": "2026-10-29",
+                "text": "Referred to the House Committee on Veterans' Affairs."
+            },
+            "number": "10948",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Hire Our Heroes Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10948?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-27",
+            "latestAction": {
+                "actionDate": "2026-04-27",
+                "text": "Referred to the House Committee on Veterans' Affairs."
+            },
+            "number": "8532",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "VA Home Loan Affordability Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8532?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-18",
+            "latestAction": {
+                "actionDate": "2026-05-20",
+                "text": "Committee Hearings Held"
+            },
+            "number": "6904",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Veterans Readiness and Employment Improvement and Accountability Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6904?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-08-06",
+            "latestAction": {
+                "actionDate": "2026-08-06",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "10067",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Ride in Freedom Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10067?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-23",
+            "latestAction": {
+                "actionDate": "2026-07-30",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "9942",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "House Our Heroes Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9942?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-23",
+            "latestAction": {
+                "actionDate": "2025-07-23",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "4748",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Agriculture Workforce Reform Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4748?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-14",
+            "latestAction": {
+                "actionDate": "2026-07-14",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "9664",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "K–9 Hero Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9664?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-14",
+            "latestAction": {
+                "actionDate": "2026-07-22",
+                "text": "Referred to the Subcommittee on Oversight and Investigations."
+            },
+            "number": "9665",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "VA Police Security Enhancement Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9665?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-10-28",
+            "latestAction": {
+                "actionDate": "2025-12-02",
+                "text": "Referred to the Subcommittee on Forestry and Horticulture."
+            },
+            "number": "5866",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "To require the Secretary of Agriculture to release a reversionary interest in certain land in the Black River State Forest in Millston, Wisconsin, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5866?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-10-17",
+            "latestAction": {
+                "actionDate": "2025-10-17",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "5789",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Donald J. Trump Congressional Gold Medal Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5789?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-10-03",
+            "latestAction": {
+                "actionDate": "2025-10-03",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "129",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Proposing an amendment to the Constitution of the United States to prohibit Members of Congress from receiving compensation for any period during which a Government shutdown is in effect.",
+            "type": "HJRES",
+            "url": "https://api.congress.gov/v3/bill/119/hjres/129?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-15",
+            "latestAction": {
+                "actionDate": "2025-09-15",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "5352",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To prohibit Federal funding for entities that employ individuals who condone and celebrate political violence and domestic terrorism, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5352?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-02",
+            "latestAction": {
+                "actionDate": "2025-07-02",
+                "text": "Referred to the House Committee on Veterans' Affairs."
+            },
+            "number": "4271",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "VR&E Accountability Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4271?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-15",
+            "latestAction": {
+                "actionDate": "2025-05-15",
+                "text": "Referred to the Committee on Ways and Means, and in addition to the Committee on Energy and Commerce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "3471",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Certified Nursing Assistant Workforce Improvement Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3471?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-14",
+            "latestAction": {
+                "actionDate": "2025-06-23",
+                "text": "Referred to the Subcommittee on Economic Opportunity."
+            },
+            "number": "3384",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Refinancing Relief for Veterans Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3384?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-14",
+            "latestAction": {
+                "actionDate": "2026-02-10",
+                "text": "Forwarded by Subcommittee to Full Committee by Voice Vote."
+            },
+            "number": "3385",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "To direct the Secretary of Transportation to issue certain regulations to update the definition of motorcycle, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3385?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-14",
+            "latestAction": {
+                "actionDate": "2025-06-11",
+                "text": "Subcommittee Hearings Held"
+            },
+            "number": "3386",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Streamlining the Solid Start Communications Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3386?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-14",
+            "latestAction": {
+                "actionDate": "2025-06-11",
+                "text": "Subcommittee Hearings Held"
+            },
+            "number": "3387",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "ETS Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3387?format=json"
+        },
+        {
+            "amendmentNumber": "328",
+            "congress": 118,
+            "introducedDate": "2023-09-27",
+            "latestAction": {
+                "actionDate": "2023-09-27",
+                "actionTime": "01:10:53",
+                "text": "On agreeing to the Van Orden amendment (A025) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/328?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-05",
+            "latestAction": {
+                "actionDate": "2025-03-27",
+                "text": "Referred to the Subcommittee on Economic Opportunity."
+            },
+            "number": "1845",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "TAP Promotion Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1845?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-03",
+            "latestAction": {
+                "actionDate": "2025-07-30",
+                "text": "Became Public Law No: 119-31."
+            },
+            "number": "1815",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "VA Home Loan Program Reform Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1815?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-03",
+            "latestAction": {
+                "actionDate": "2025-03-10",
+                "text": "Subcommittee Hearings Held"
+            },
+            "number": "1814",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Restoring the VA Home Loan Program in Perpetuity Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1814?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-03",
+            "latestAction": {
+                "actionDate": "2025-03-03",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "1813",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "To amend the Child Nutrition Act of 1966 to set maximum monthly allowances for milk under the special supplemental nutrition program for women, infants, and children.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1813?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-18",
+            "latestAction": {
+                "actionDate": "2025-02-18",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "143",
+            "policyArea": {
+                "name": "Law"
+            },
+            "title": "Impeaching Paul Engelmayer, judge of the United States District Court for the Southern District of New York, for high crimes and misdemeanors.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/143?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-12",
+            "latestAction": {
+                "actionDate": "2025-12-19",
+                "text": "Referred to the Subcommittee on Economic Opportunity."
+            },
+            "number": "1230",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "AG VETS Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1230?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-05",
+            "latestAction": {
+                "actionDate": "2025-03-14",
+                "text": "Referred to the Subcommittee on Livestock, Dairy, and Poultry."
+            },
+            "number": "985",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "To amend the Agriculture Improvement Act of 2018 to reauthorize the dairy business innovation initiatives.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/985?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-05",
+            "latestAction": {
+                "actionDate": "2025-04-10",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Veterans' Affairs."
+            },
+            "number": "981",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "VETT Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/981?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-05",
+            "latestAction": {
+                "actionDate": "2026-02-03",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Veterans' Affairs."
+            },
+            "number": "980",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Veterans Readiness and Employment Improvement Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/980?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-05",
+            "latestAction": {
+                "actionDate": "2025-12-12",
+                "text": "Became Public Law No: 119-55."
+            },
+            "number": "983",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Montgomery GI Bill Selected Reserves Tuition Fairness Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/983?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-05",
+            "latestAction": {
+                "actionDate": "2025-06-11",
+                "text": "Subcommittee Hearings Held"
+            },
+            "number": "984",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "To amend title 38, United States Code, to direct the Secretary of Veterans Affairs to provide timely equitable relief to an individual who suffers a loss based on an administrative error by the Secretary, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/984?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-05",
+            "latestAction": {
+                "actionDate": "2026-02-24",
+                "text": "Forwarded by Subcommittee to Full Committee by Voice Vote."
+            },
+            "number": "982",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Warriors to Workforce Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/982?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-23",
+            "latestAction": {
+                "actionDate": "2025-01-23",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "648",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Strengthening our Servicemembers with Milk Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/648?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-20",
+            "latestAction": {
+                "actionDate": "2024-09-20",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "9715",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Strengthening our Servicemembers with Milk Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9715?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-10",
+            "latestAction": {
+                "actionDate": "2024-09-10",
+                "text": "Referred to the House Committee on Veterans' Affairs."
+            },
+            "number": "128",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Expressing support for the designation of September 29, 2024, as \"Veterans of Foreign Wars of the United States Day\".",
+            "type": "HCONRES",
+            "url": "https://api.congress.gov/v3/bill/118/hconres/128?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-05",
+            "latestAction": {
+                "actionDate": "2024-06-27",
+                "text": "Forwarded by Subcommittee to Full Committee (Amended) by Voice Vote."
+            },
+            "number": "8647",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "VA Home Loan Program Reform Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8647?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-05",
+            "latestAction": {
+                "actionDate": "2024-06-27",
+                "text": "Forwarded by Subcommittee to Full Committee (Amended) by Voice Vote."
+            },
+            "number": "8646",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Modernizing the Veterans On-Campus Experience Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8646?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-03",
+            "latestAction": {
+                "actionDate": "2024-06-27",
+                "text": "Forwarded by Subcommittee to Full Committee (Amended) by Voice Vote."
+            },
+            "number": "8592",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Warriors to Workforce Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8592?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-08",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "8294",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Rural Healthcare Revitalization Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8294?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-18",
+            "latestAction": {
+                "actionDate": "2024-04-18",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "8060",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "CALL Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8060?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-12",
+            "latestAction": {
+                "actionDate": "2024-05-03",
+                "text": "Referred to the Subcommittee on Oversight and Investigations."
+            },
+            "number": "7971",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "To amend title 38, United States Code, to direct the Secretary of Veterans Affairs to provide timely equitable relief to an individual who suffers a loss based on an administrative error by the Secretary, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7971?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-10",
+            "latestAction": {
+                "actionDate": "2024-08-30",
+                "text": "Referred to the Subcommittee on Conservation, Research, and Biotechnology."
+            },
+            "number": "7920",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "AG VETS Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7920?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-19",
+            "latestAction": {
+                "actionDate": "2024-04-17",
+                "text": "Forwarded by Subcommittee to Full Committee (Amended) by Voice Vote."
+            },
+            "number": "7732",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "ETS Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7732?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-07",
+            "latestAction": {
+                "actionDate": "2024-03-07",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "7576",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Reserve and National Guard Military Leave Enhancement Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7576?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-29",
+            "latestAction": {
+                "actionDate": "2024-02-29",
+                "text": "Referred to the Committee on Armed Services, and in addition to the Committee on Education and the Workforce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "7477",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Ensuring Military Access to Higher Education Benefits Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7477?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-14",
+            "latestAction": {
+                "actionDate": "2024-09-06",
+                "text": "Placed on the Union Calendar, Calendar No. 544."
+            },
+            "number": "7347",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "To amend title 38, United States Code, to direct the Secretary of Veterans Affairs to report on whether the Secretary will include certain psychedelic drugs in the formulary of the Department of Veterans Affairs.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7347?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-13",
+            "latestAction": {
+                "actionDate": "2024-09-25",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Veterans' Affairs."
+            },
+            "number": "7323",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Montgomery GI Bill Selected Reserves Tuition Fairness Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7323?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-01-09",
+            "latestAction": {
+                "actionDate": "2024-01-30",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "6919",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "To name the Department of Veterans Affairs medical center in Tomah, Wisconsin, as the \"Jason Simcakoski Department of Veterans Affairs Medical Center\".",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6919?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-13",
+            "latestAction": {
+                "actionDate": "2023-11-13",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "101",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Proposing an amendment to the Constitution of the United States to prohibit Members of Congress from receiving compensation for any period during which a Government shutdown is in effect.",
+            "type": "HJRES",
+            "url": "https://api.congress.gov/v3/bill/118/hjres/101?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-07",
+            "latestAction": {
+                "actionDate": "2024-03-12",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Environment and Public Works."
+            },
+            "number": "6254",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Public Buildings Accountability Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6254?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-06",
+            "latestAction": {
+                "actionDate": "2023-11-13",
+                "actionTime": "17:33:08",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "848",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Encouraging the connecting of members of the Armed Forces in the United States to support structures necessary to transition from the battlefield.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/848?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-10-10",
+            "latestAction": {
+                "actionDate": "2023-11-02",
+                "text": "Subcommittee Hearings Held"
+            },
+            "number": "5913",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Consolidating Veteran Employment Services for Improved Performance Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5913?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-10-10",
+            "latestAction": {
+                "actionDate": "2024-04-30",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Veterans' Affairs."
+            },
+            "number": "5914",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "VETT Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5914?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-27",
+            "latestAction": {
+                "actionDate": "2023-08-28",
+                "text": "Referred to the Subcommittee on Conservation, Research, and Biotechnology."
+            },
+            "number": "4959",
+            "policyArea": {
+                "name": "Water Resources Development"
+            },
+            "title": "To require to Comptroller General to submit to Congress a report on the status of dams in the USDA watershed program.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4959?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-25",
+            "latestAction": {
+                "actionDate": "2023-08-28",
+                "text": "Referred to the Subcommittee on Livestock, Dairy, and Poultry."
+            },
+            "number": "4894",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "To amend the Agriculture Improvement Act of 2018 to reauthorize the dairy business innovation initiatives.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4894?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-13",
+            "latestAction": {
+                "actionDate": "2023-07-13",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "4597",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Citizen Vote Protection Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4597?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-21",
+            "latestAction": {
+                "actionDate": "2023-06-29",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "535",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Expressing support for the designation of November 12, 2023, as \"National Warrior Call Day\" and recognizing the importance of connecting warriors in the United States to support structures necessary to transition from the battlefield.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/535?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-13",
+            "latestAction": {
+                "actionDate": "2023-06-13",
+                "text": "Referred to the Subcommittee on Railroads, Pipelines, and Hazardous Materials."
+            },
+            "number": "4085",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Rail Inspector Safety Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4085?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-07",
+            "latestAction": {
+                "actionDate": "2023-07-26",
+                "text": "Ordered to be Reported by Voice Vote."
+            },
+            "number": "3933",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "TAP Promotion Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3933?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-03-24",
+            "latestAction": {
+                "actionDate": "2023-04-18",
+                "text": "Subcommittee Consideration and Mark-up Session Held."
+            },
+            "number": "1798",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Protect Military Dependents Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1798?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-03-24",
+            "latestAction": {
+                "actionDate": "2023-04-18",
+                "text": "Subcommittee Consideration and Mark-up Session Held."
+            },
+            "number": "1799",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "EMPLOY VETS Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1799?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-01-12",
+            "latestAction": {
+                "actionDate": "2023-01-12",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "20",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Proposing an amendment to the Constitution of the United States to limit the number of consecutive terms that a Member of Congress may serve.",
+            "type": "HJRES",
+            "url": "https://api.congress.gov/v3/bill/118/hjres/20?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-01-12",
+            "latestAction": {
+                "actionDate": "2023-01-12",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "351",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Ban Congressmen Lobbyists Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/351?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-01-12",
+            "latestAction": {
+                "actionDate": "2023-01-12",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "21",
+            "policyArea": {
+                "name": "Economics and Public Finance"
+            },
+            "title": "Proposing a balanced budget amendment to the Constitution of the United States.",
+            "type": "HJRES",
+            "url": "https://api.congress.gov/v3/bill/118/hjres/21?format=json"
+        }
+    ]
+}

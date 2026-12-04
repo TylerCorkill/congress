@@ -1,0 +1,77 @@
+{
+    "committees": [
+        {
+            "activities": [
+                {
+                    "name": "Bills of Interest - Exchange of Letters"
+                },
+                {
+                    "date": "2023-04-26T14:05:15Z",
+                    "name": "Referred To"
+                }
+            ],
+            "chamber": "House",
+            "name": "Education and Workforce Committee",
+            "systemCode": "hsed00",
+            "type": "Standing",
+            "url": "https://api.congress.gov/v3/committee/house/hsed00?format=json"
+        },
+        {
+            "activities": [
+                {
+                    "date": "2024-01-30T21:01:34Z",
+                    "name": "Reported By"
+                },
+                {
+                    "date": "2023-11-15T19:14:44Z",
+                    "name": "Markup By"
+                },
+                {
+                    "date": "2023-11-15T19:13:41Z",
+                    "name": "Discharged from"
+                },
+                {
+                    "date": "2023-04-26T14:05:20Z",
+                    "name": "Referred To"
+                }
+            ],
+            "chamber": "House",
+            "name": "Natural Resources Committee",
+            "subcommittees": [
+                {
+                    "activities": [
+                        {
+                            "date": "2023-11-15T19:13:41Z",
+                            "name": "Discharged from"
+                        },
+                        {
+                            "date": "2023-07-12T21:10:11Z",
+                            "name": "Hearings By (subcommittee)"
+                        },
+                        {
+                            "date": "2023-05-22T20:58:45Z",
+                            "name": "Referred to"
+                        }
+                    ],
+                    "name": "Indian and Insular Affairs Subcommittee",
+                    "systemCode": "hsii24",
+                    "url": "https://api.congress.gov/v3/committee/house/hsii24?format=json"
+                }
+            ],
+            "systemCode": "hsii00",
+            "type": "Standing",
+            "url": "https://api.congress.gov/v3/committee/house/hsii00?format=json"
+        }
+    ],
+    "pagination": {
+        "count": 2
+    },
+    "request": {
+        "billNumber": "2882",
+        "billType": "hr",
+        "billUrl": "https://api.congress.gov/v3/bill/118/hr/2882?format=json",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

@@ -1,0 +1,748 @@
+{
+    "pagination": {
+        "count": 49
+    },
+    "request": {
+        "bioguideId": "m001224",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-12-01",
+            "latestAction": {
+                "actionDate": "2026-12-01",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "11182",
+            "policyArea": {
+                "name": null
+            },
+            "title": "To amend the Internal Revenue Code of 1986 to make permanent the temporary special allowance for qualified production property.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/11182?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-11-19",
+            "latestAction": {
+                "actionDate": "2026-11-19",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "11107",
+            "policyArea": {
+                "name": null
+            },
+            "title": "Investing in American Innovation Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/11107?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-11-18",
+            "latestAction": {
+                "actionDate": "2026-11-18",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "11068",
+            "policyArea": {
+                "name": null
+            },
+            "title": "Main Street Health Savings Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/11068?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-24",
+            "latestAction": {
+                "actionDate": "2026-09-24",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "10582",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Motion Picture, Television, and Entertainment Revitalization Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10582?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-13",
+            "latestAction": {
+                "actionDate": "2026-05-13",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "8797",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Army Organic Industrial Base Mineral Partnerships Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8797?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-30",
+            "latestAction": {
+                "actionDate": "2026-04-30",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "8624",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "WAGES Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8624?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-15",
+            "latestAction": {
+                "actionDate": "2025-01-15",
+                "text": "Referred to the Subcommittee on Border Security and Enforcement."
+            },
+            "number": "445",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Border Security Investment Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/445?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-23",
+            "latestAction": {
+                "actionDate": "2026-07-23",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "9921",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "American Shipyard Investment Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9921?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-23",
+            "latestAction": {
+                "actionDate": "2025-07-23",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "110",
+            "policyArea": {
+                "name": "Economics and Public Finance"
+            },
+            "title": "Proposing a balanced budget amendment to the Constitution of the United States.",
+            "type": "HJRES",
+            "url": "https://api.congress.gov/v3/bill/119/hjres/110?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-13",
+            "latestAction": {
+                "actionDate": "2026-07-15",
+                "text": "Ordered to be Reported in the Nature of a Substitute by the Yeas and Nays: 42 - 0."
+            },
+            "number": "9644",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Medicare Advantage MLR Transparency Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9644?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-25",
+            "latestAction": {
+                "actionDate": "2026-06-25",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "9477",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "AI Incident Reporting Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9477?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-04",
+            "latestAction": {
+                "actionDate": "2026-03-04",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "7800",
+            "policyArea": {
+                "name": "Families"
+            },
+            "title": "White House Council on Fathers and Sons Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7800?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-04",
+            "latestAction": {
+                "actionDate": "2026-03-04",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "7799",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "SPONSOR Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7799?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-11",
+            "latestAction": {
+                "actionDate": "2026-02-11",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "7509",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Deterring Adversarial Access to Americans’ Data Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7509?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-15",
+            "latestAction": {
+                "actionDate": "2026-01-15",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "7087",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Grave Injustice Parity Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7087?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-09",
+            "latestAction": {
+                "actionDate": "2026-05-20",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Finance."
+            },
+            "number": "6506",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Taxpayer Due Process Enhancement Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6506?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-19",
+            "latestAction": {
+                "actionDate": "2025-09-19",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "5507",
+            "policyArea": {
+                "name": "Families"
+            },
+            "title": "Hidden Foster Care Transparency Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5507?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-15",
+            "latestAction": {
+                "actionDate": "2026-09-30",
+                "text": "Passed Senate with an amendment and an amendment to the Title by Unanimous Consent."
+            },
+            "number": "5349",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "TAS Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5349?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-04",
+            "latestAction": {
+                "actionDate": "2025-09-04",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "5153",
+            "policyArea": {
+                "name": "Economics and Public Finance"
+            },
+            "title": "TRUST Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5153?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-27",
+            "latestAction": {
+                "actionDate": "2025-06-27",
+                "text": "Referred to the House Committee on Science, Space, and Technology."
+            },
+            "number": "4239",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Rural Weather Monitoring Systems Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4239?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-05",
+            "latestAction": {
+                "actionDate": "2025-06-05",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "3781",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Visa Overstays Penalties Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3781?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-15",
+            "latestAction": {
+                "actionDate": "2025-05-15",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "3458",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Strong Communities Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3458?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-01",
+            "latestAction": {
+                "actionDate": "2025-05-01",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "3160",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "PREVAIL Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3160?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-30",
+            "latestAction": {
+                "actionDate": "2025-04-30",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "3118",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "No Tax on Overtime Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3118?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-27",
+            "latestAction": {
+                "actionDate": "2025-03-27",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "2456",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Orderly Liquidation of the Department of Education Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2456?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-26",
+            "latestAction": {
+                "actionDate": "2025-03-26",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "2380",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Building Youth Workforce Skills Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2380?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-27",
+            "latestAction": {
+                "actionDate": "2025-05-06",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Foreign Relations."
+            },
+            "number": "1724",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "No Dollars to Uyghur Forced Labor Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1724?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-25",
+            "latestAction": {
+                "actionDate": "2025-02-25",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "1574",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "RESTORE Patent Rights Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1574?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-11-14",
+            "latestAction": {
+                "actionDate": "2024-11-14",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "1572",
+            "policyArea": {
+                "name": "Families"
+            },
+            "title": "Honoring the selfless acts of adoption, fostering, and unconditional love by Bishop W.C. Martin, First Lady Donna Martin, and the Bennett Chapel Missionary Baptist Church of Possum Trot, Texas, toward the children in their community, and recognizing families across America who strive to foster, adopt, and better the lives of vulnerable children in the foster care system.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1572?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-08-30",
+            "latestAction": {
+                "actionDate": "2024-08-31",
+                "text": "Referred to the Subcommittee on Coast Guard and Maritime Transportation."
+            },
+            "number": "9440",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "SEAS Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9440?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-30",
+            "latestAction": {
+                "actionDate": "2024-07-30",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "9221",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "RESTORE Patent Rights Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9221?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-07",
+            "latestAction": {
+                "actionDate": "2024-06-07",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "1285",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Condemning the pro-abortion policies of the Biden administration.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1285?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-17",
+            "latestAction": {
+                "actionDate": "2024-04-17",
+                "text": "Referred to the House Committee on Education and the Workforce."
+            },
+            "number": "8050",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Supporting Parents in Education Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8050?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-05",
+            "latestAction": {
+                "actionDate": "2024-11-26",
+                "text": "Placed on the Union Calendar, Calendar No. 633."
+            },
+            "number": "7233",
+            "policyArea": {
+                "name": "Families"
+            },
+            "title": "Jenna Quinn Law of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7233?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-01-11",
+            "latestAction": {
+                "actionDate": "2024-01-17",
+                "actionTime": "17:18:59",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "957",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Denouncing the Biden administration's open-borders policies, condemning the national security and public safety crisis along the southwest border, and urging President Biden to end his administration's open-borders policies.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/957?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-12-05",
+            "latestAction": {
+                "actionDate": "2024-04-17",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+            },
+            "number": "6603",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "No Technology for Terror Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6603?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-21",
+            "latestAction": {
+                "actionDate": "2023-09-21",
+                "text": "Referred to the House Committee on Education and the Workforce."
+            },
+            "number": "5649",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Building Youth Workforce Skills Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5649?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-27",
+            "latestAction": {
+                "actionDate": "2023-07-27",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "5029",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Strong Communities Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5029?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-14",
+            "latestAction": {
+                "actionDate": "2023-07-14",
+                "text": "Referred to the House Committee on Science, Space, and Technology."
+            },
+            "number": "4654",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Rural Weather Monitoring Systems Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4654?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-10",
+            "latestAction": {
+                "actionDate": "2023-07-10",
+                "text": "Referred to the House Committee on House Administration."
+            },
+            "number": "4523",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "American Confidence in Elections: District of Columbia Ballot Security Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4523?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-06",
+            "latestAction": {
+                "actionDate": "2023-07-13",
+                "text": "Sponsor introductory remarks on measure. (CR H3601)"
+            },
+            "number": "80",
+            "policyArea": {
+                "name": "Economics and Public Finance"
+            },
+            "title": "Proposing a balanced budget amendment to the Constitution of the United States.",
+            "type": "HJRES",
+            "url": "https://api.congress.gov/v3/bill/118/hjres/80?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-12",
+            "latestAction": {
+                "actionDate": "2024-02-26",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Foreign Relations."
+            },
+            "number": "4039",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "No Dollars to Uyghur Forced Labor Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4039?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-03-30",
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "2436",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Visa Overstays Penalties Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2436?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-03-24",
+            "latestAction": {
+                "actionDate": "2023-03-24",
+                "text": "Referred to the Committee on Foreign Affairs, and in addition to the Committee on the Judiciary, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "1779",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To direct the President to impose sanctions against foreign persons determined to have knowingly engaged in significant corruption in Mexico, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1779?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-03-10",
+            "latestAction": {
+                "actionDate": "2023-03-22",
+                "text": "Referred to the Subcommittee on Water, Wildlife, and Fisheries."
+            },
+            "number": "1560",
+            "policyArea": {
+                "name": "Water Resources Development"
+            },
+            "title": "Public Water Supply Invasive Species Compliance Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1560?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-03-10",
+            "latestAction": {
+                "actionDate": "2023-03-22",
+                "text": "Referred to the Subcommittee on Water, Wildlife, and Fisheries."
+            },
+            "number": "1558",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "SAVES Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1558?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-03-10",
+            "latestAction": {
+                "actionDate": "2023-03-22",
+                "text": "Referred to the Subcommittee on Energy and Mineral Resources."
+            },
+            "number": "1559",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "More Energy More Jobs Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1559?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-02-09",
+            "latestAction": {
+                "actionDate": "2023-09-12",
+                "text": "Referred to the Subcommittee on Modernization."
+            },
+            "number": "940",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Information Security Investment Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/940?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-01-31",
+            "latestAction": {
+                "actionDate": "2023-02-08",
+                "text": "Referred to the Subcommittee on Border Security and Enforcement."
+            },
+            "number": "672",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Border Security Investment Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/672?format=json"
+        }
+    ]
+}

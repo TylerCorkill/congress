@@ -1,0 +1,75 @@
+{
+    "bill": {
+        "actions": {
+            "count": 3,
+            "url": "https://api.congress.gov/v3/bill/118/hr/7172/actions?format=json"
+        },
+        "committees": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hr/7172/committees?format=json"
+        },
+        "congress": 118,
+        "constitutionalAuthorityStatementText": "<pre>\n[Congressional Record Volume 170, Number 18 (Wednesday, January 31, 2024)]\n[House]\nFrom the Congressional Record Online through the Government Publishing Office [<a href=\"https://www.gpo.gov\">www.gpo.gov</a>]\nBy Mr. LEVIN:\nH.R. 7172.\nCongress has the power to enact this legislation pursuant\nto the following:\nArticle I, Section 8 of the United States Constitution.\nThe single subject of this legislation is:\nSafe storage of spent nuclear fuel.\n[Page H365]\n</pre>",
+        "cosponsors": {
+            "count": 1,
+            "countIncludingWithdrawnCosponsors": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hr/7172/cosponsors?format=json"
+        },
+        "introducedDate": "2024-01-31",
+        "latestAction": {
+            "actionDate": "2024-01-31",
+            "text": "Referred to the House Committee on Energy and Commerce."
+        },
+        "legislationUrl": "https://www.congress.gov/bill/118th-congress/house-bill/7172",
+        "number": "7172",
+        "originChamber": "House",
+        "originChamberCode": "H",
+        "policyArea": {
+            "name": "Energy"
+        },
+        "relatedBills": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hr/7172/relatedbills?format=json"
+        },
+        "sponsors": [
+            {
+                "bioguideId": "L000593",
+                "district": 49,
+                "firstName": "Mike",
+                "fullName": "Rep. Levin, Mike [D-CA-49]",
+                "isByRequest": "N",
+                "lastName": "Levin",
+                "party": "D",
+                "state": "CA",
+                "url": "https://api.congress.gov/v3/member/L000593?format=json"
+            }
+        ],
+        "subjects": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hr/7172/subjects?format=json"
+        },
+        "summaries": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hr/7172/summaries?format=json"
+        },
+        "textVersions": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hr/7172/text?format=json"
+        },
+        "title": "100 Year Canister Life Act",
+        "titles": {
+            "count": 3,
+            "url": "https://api.congress.gov/v3/bill/118/hr/7172/titles?format=json"
+        },
+        "type": "HR",
+        "updateDate": "2026-12-01T04:02:13Z",
+        "updateDateIncludingText": "2026-12-01T04:02:13Z"
+    },
+    "request": {
+        "billNumber": "7172",
+        "billType": "hr",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

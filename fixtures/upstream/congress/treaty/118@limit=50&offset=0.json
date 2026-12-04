@@ -1,0 +1,34 @@
+{
+    "pagination": {
+        "count": 2
+    },
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "treaties": [
+        {
+            "congressConsidered": null,
+            "congressReceived": 118,
+            "number": 2,
+            "parts": {},
+            "suffix": "",
+            "topic": "International Law and Organization",
+            "transmittedDate": "2024-12-18T00:00:00Z",
+            "updateDate": "2024-12-19T00:18:14Z",
+            "url": "https://api.congress.gov/v3/treaty/118/2?format=json"
+        },
+        {
+            "congressConsidered": null,
+            "congressReceived": 118,
+            "number": 1,
+            "parts": {},
+            "suffix": "",
+            "topic": "Maritime Boundaries and Claims",
+            "transmittedDate": "2023-12-18T00:00:00Z",
+            "updateDate": "2023-12-19T04:01:18Z",
+            "url": "https://api.congress.gov/v3/treaty/118/1?format=json"
+        }
+    ]
+}

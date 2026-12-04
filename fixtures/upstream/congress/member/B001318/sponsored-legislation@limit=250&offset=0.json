@@ -1,0 +1,778 @@
+{
+    "pagination": {
+        "count": 51
+    },
+    "request": {
+        "bioguideId": "b001318",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-11-24",
+            "latestAction": {
+                "actionDate": "2026-11-24",
+                "text": "Referred to the Committee on Science, Space, and Technology, and in addition to the Committee on Education and Workforce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "11146",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Education Technology Standards Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/11146?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-10-22",
+            "latestAction": {
+                "actionDate": "2026-10-22",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committee on Education and Workforce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "1634",
+            "policyArea": {
+                "name": "Civil Rights and Liberties, Minority Issues"
+            },
+            "title": "Expressing support for the recognition of October 26, 2026, as Intersex Awareness Day, and supporting the goals and ideals of Intersex Awareness Day.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1634?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-10-05",
+            "latestAction": {
+                "actionDate": "2026-10-05",
+                "text": "Referred to the House Committee on Agriculture."
+            },
+            "number": "1606",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Expressing support for the designation of the week of October 24, 2026, to October 31, 2026, as \"Bat Week\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1606?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-30",
+            "latestAction": {
+                "actionDate": "2026-04-30",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "95",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Directing the President, pursuant to section 5(c) of the War Powers Resolution, to remove United States Armed Forces from hostilities with Iran.",
+            "type": "HCONRES",
+            "url": "https://api.congress.gov/v3/bill/119/hconres/95?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-03",
+            "latestAction": {
+                "actionDate": "2026-09-03",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "10245",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "9–8–8 and 9–1–1 Integration Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10245?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-27",
+            "latestAction": {
+                "actionDate": "2026-07-27",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committee on Education and Workforce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "9948",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Addictive Design Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9948?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-21",
+            "latestAction": {
+                "actionDate": "2026-07-21",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "203",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Directing the Federal Trade Commission to investigate and report on anticompetitive practices and violations of the antitrust laws in the fire truck manufacturing industry.",
+            "type": "HJRES",
+            "url": "https://api.congress.gov/v3/bill/119/hjres/203?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-21",
+            "latestAction": {
+                "actionDate": "2026-07-21",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "9799",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Online Sellers’ Bill of Rights Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9799?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-02",
+            "latestAction": {
+                "actionDate": "2026-07-02",
+                "text": "Referred to the House Committee on Agriculture."
+            },
+            "number": "9572",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "BUFFER Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9572?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-30",
+            "latestAction": {
+                "actionDate": "2026-06-30",
+                "text": "Referred to the Committee on Financial Services, and in addition to the Committee on Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "9540",
+            "policyArea": {
+                "name": "Housing and Community Development"
+            },
+            "title": "Community Housing Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9540?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-26",
+            "latestAction": {
+                "actionDate": "2026-03-26",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "8093",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Privacy Protection Updates Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8093?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-05",
+            "latestAction": {
+                "actionDate": "2026-02-05",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "7394",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Mental Health Career Promotion Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7394?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-30",
+            "latestAction": {
+                "actionDate": "2026-01-30",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committee on Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "7277",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Emergency Medical Services Reimbursement for On-Scene and Support Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7277?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-11",
+            "latestAction": {
+                "actionDate": "2025-12-12",
+                "text": "Referred to the Subcommittee on Economic Development, Public Buildings, and Emergency Management."
+            },
+            "number": "6613",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Nuclear Plant Decommissioning Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6613?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-11",
+            "latestAction": {
+                "actionDate": "2025-12-11",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "945",
+            "policyArea": {
+                "name": "Sports and Recreation"
+            },
+            "title": "Congratulating Vermont Green Football Club on winning the United Soccer League Two National Championship.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/945?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-11-21",
+            "latestAction": {
+                "actionDate": "2025-11-22",
+                "text": "Referred to the Subcommittee on Economic Development, Public Buildings, and Emergency Management."
+            },
+            "number": "6249",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "Addressing Addiction After Disasters Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6249?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-11-19",
+            "latestAction": {
+                "actionDate": "2025-11-19",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "6124",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "End Rent Fixing Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6124?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-10-24",
+            "latestAction": {
+                "actionDate": "2025-10-24",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committee on Education and Workforce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "827",
+            "policyArea": {
+                "name": "Civil Rights and Liberties, Minority Issues"
+            },
+            "title": "Expressing support for the recognition of October 26, 2025, as Intersex Awareness Day, and supporting the goals and ideals of Intersex Awareness Day.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/827?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-10-17",
+            "latestAction": {
+                "actionDate": "2025-10-17",
+                "text": "Referred to the House Committee on Agriculture."
+            },
+            "number": "811",
+            "policyArea": {
+                "name": "Animals"
+            },
+            "title": "Expressing support for the designation of the week of October 24, 2025, to October 31, 2025, as \"Bat Week\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/811?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-26",
+            "latestAction": {
+                "actionDate": "2025-06-26",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "4157",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Equal Dignity for Married Taxpayers Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4157?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-04",
+            "latestAction": {
+                "actionDate": "2025-06-05",
+                "text": "Referred to the Subcommittee on Transportation and Maritime Security."
+            },
+            "number": "3708",
+            "policyArea": {
+                "name": "Civil Rights and Liberties, Minority Issues"
+            },
+            "title": "No Place for LGBTQ+ Hate Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3708?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-05",
+            "latestAction": {
+                "actionDate": "2025-05-05",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "3181",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Nulhegan River and Paul Stream Wild and Scenic River Study Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3181?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-31",
+            "latestAction": {
+                "actionDate": "2025-03-31",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "2487",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Transgender Health Care Access Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2487?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-11",
+            "latestAction": {
+                "actionDate": "2025-03-11",
+                "text": "Referred to the Committee on the Judiciary, and in addition to the Committee on Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "2029",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Stop Comstock Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2029?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-21",
+            "latestAction": {
+                "actionDate": "2025-02-21",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "1448",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "PEER Mental Health Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1448?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-05",
+            "latestAction": {
+                "actionDate": "2025-02-05",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "986",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Marsh-Billings-Rockefeller National Historical Park Establishment Act Amendments Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/986?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-23",
+            "latestAction": {
+                "actionDate": "2025-01-23",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "58",
+            "policyArea": {
+                "name": "Sports and Recreation"
+            },
+            "title": "Congratulating the University of Vermont men's soccer team on winning the 2024 National Collegiate Athletic Association Division I men's soccer national championship.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/58?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-12-17",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committees on Financial Services, Education and the Workforce, and Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "10448",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Combating Loneliness Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10448?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-10-25",
+            "latestAction": {
+                "actionDate": "2024-10-25",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committee on Education and the Workforce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "1552",
+            "policyArea": {
+                "name": "Civil Rights and Liberties, Minority Issues"
+            },
+            "title": "Expressing support for the recognition of October 26, 2024, as Intersex Awareness Day, and supporting the goals and ideals of Intersex Awareness Day.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1552?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-25",
+            "latestAction": {
+                "actionDate": "2024-10-02",
+                "text": "Referred to the Subcommittee on Forestry."
+            },
+            "number": "1501",
+            "policyArea": {
+                "name": "Animals"
+            },
+            "title": "Expressing support for the designation of the week of October 24, 2024, to October 31, 2024, as \"Bat Week\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1501?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-19",
+            "latestAction": {
+                "actionDate": "2024-09-19",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "9683",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Marsh-Billings-Rockefeller National Historical Park Establishment Act Amendments Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9683?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-23",
+            "latestAction": {
+                "actionDate": "2024-07-24",
+                "text": "Referred to the Subcommittee on Water Resources and Environment."
+            },
+            "number": "9097",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Lake Champlain Basin Program Reauthorization Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9097?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-10",
+            "latestAction": {
+                "actionDate": "2024-07-10",
+                "text": "Referred to the House Committee on House Administration."
+            },
+            "number": "8975",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Small Dollar Donor Protection Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8975?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-21",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Trade."
+            },
+            "number": "8796",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Stop Comstock Act.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8796?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-12",
+            "latestAction": {
+                "actionDate": "2024-06-12",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "8707",
+            "policyArea": {
+                "name": "Law"
+            },
+            "title": "Juror Non-Discrimination Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8707?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-05",
+            "latestAction": {
+                "actionDate": "2024-06-05",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "8622",
+            "policyArea": {
+                "name": "Housing and Community Development"
+            },
+            "title": "Preventing the Algorithmic Facilitation of Rental Housing Cartels Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8622?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-16",
+            "latestAction": {
+                "actionDate": "2024-05-17",
+                "text": "Referred to the Subcommittee on Economic Development, Public Buildings, and Emergency Management."
+            },
+            "number": "8422",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "Mental Health Emergency Needs in Disasters Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8422?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-13",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Work and Welfare."
+            },
+            "number": "7325",
+            "policyArea": {
+                "name": "Housing and Community Development"
+            },
+            "title": "Community Housing Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7325?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-13",
+            "latestAction": {
+                "actionDate": "2024-12-04",
+                "text": "Received in the Senate and Read twice and referred to the Committee on the Judiciary."
+            },
+            "number": "7324",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To make improvements in the enactment of title 41, United States Code, into a positive law title and to improve the Code.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7324?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-07",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "6257",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Emergency Medical Services Reimbursement for On-Scene and Support Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6257?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-10-30",
+            "latestAction": {
+                "actionDate": "2023-11-17",
+                "text": "Sponsor introductory remarks on measure. (CR E1112-1113)"
+            },
+            "number": "822",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Commemorating the 80th anniversary of the establishment of the Missisquoi National Wildlife Refuge.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/822?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-10-26",
+            "latestAction": {
+                "actionDate": "2023-11-03",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "815",
+            "policyArea": {
+                "name": "Civil Rights and Liberties, Minority Issues"
+            },
+            "title": "Expressing support for the recognition of October 26, 2023, as \"Intersex Awareness Day\", and supporting the goals and ideals of Intersex Awareness Day.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/815?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-10-24",
+            "latestAction": {
+                "actionDate": "2024-01-18",
+                "text": "Referred to the Subcommittee on Conservation, Research, and Biotechnology."
+            },
+            "number": "805",
+            "policyArea": {
+                "name": "Animals"
+            },
+            "title": "Expressing support for the designation of the week of October 24, 2023, to October 31, 2023, as \"BatWeek\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/805?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-21",
+            "latestAction": {
+                "actionDate": "2024-12-04",
+                "text": "Placed on the Union Calendar, Calendar No. 658."
+            },
+            "number": "5623",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "Addressing Addiction After Disasters Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5623?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-14",
+            "latestAction": {
+                "actionDate": "2023-09-26",
+                "text": "Referred to the Subcommittee on Conservation, Research, and Biotechnology."
+            },
+            "number": "5466",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "BUFFER Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5466?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-25",
+            "latestAction": {
+                "actionDate": "2023-10-26",
+                "actionTime": "16:28:42",
+                "text": "NOTIFICATION OF INTENT TO OFFER RESOLUTION - Ms. Balint notified the House of her intent to offer a privileged resolution pursuant to clause 2(a)(1) of rule IX. The Chair announced that a determination will be made at the time designated for consideration of the resolution."
+            },
+            "number": "610",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Censuring Representative Marjorie Taylor Greene.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/610?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-23",
+            "latestAction": {
+                "actionDate": "2023-06-23",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "4322",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Equal Dignity for Married Taxpayers Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4322?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-22",
+            "latestAction": {
+                "actionDate": "2023-06-22",
+                "text": "Referred to the House Committee on House Administration."
+            },
+            "number": "4273",
+            "policyArea": {
+                "name": "Arts, Culture, Religion"
+            },
+            "title": "LGBTQI+ and Women’s History Education Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4273?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-10",
+            "latestAction": {
+                "actionDate": "2023-06-01",
+                "text": "Referred to the Subcommittee on Conservation, Research, and Biotechnology."
+            },
+            "number": "3174",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Invasive Species Prevention and Forest Restoration Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3174?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-04-17",
+            "latestAction": {
+                "actionDate": "2023-04-17",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "2642",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "PEER Mental Health Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2642?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-02-17",
+            "latestAction": {
+                "actionDate": "2023-03-22",
+                "text": "Referred to the Subcommittee on Federal Lands."
+            },
+            "number": "1063",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Nulhegan River and Paul Stream Wild and Scenic River Study Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1063?format=json"
+        }
+    ]
+}

@@ -1,0 +1,41 @@
+{
+    "hearing": {
+        "chamber": "Senate",
+        "citation": "S.Hrg.118-809",
+        "committees": [
+            {
+                "name": "Senate Finance Committee",
+                "systemCode": "ssfi00",
+                "url": "https://api.congress.gov/v3/committee/senate/ssfi00?format=json"
+            }
+        ],
+        "congress": 118,
+        "dates": [
+            {
+                "date": "2024-05-22"
+            }
+        ],
+        "formats": [
+            {
+                "type": "Formatted Text",
+                "url": "https://congress.gov/118/chrg/CHRG-118shrg64369/generated/CHRG-118shrg64369.htm"
+            },
+            {
+                "type": "PDF",
+                "url": "https://congress.gov/118/chrg/CHRG-118shrg64369/CHRG-118shrg64369.pdf"
+            }
+        ],
+        "jacketNumber": 64369,
+        "libraryOfCongressIdentifier": "LC75997",
+        "number": 809,
+        "title": "THE FAMILY FIRST PREVENTION SERVICES ACT: SUCCESSES, ROADBLOCKS, AND OPPORTUNITIES FOR IMPROVEMENT",
+        "updateDate": "2026-10-31T02:52:07Z"
+    },
+    "request": {
+        "chamber": "senate",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "64369"
+    }
+}

@@ -1,0 +1,56 @@
+{
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "treaty": [
+        {
+            "actions": {
+                "count": 1,
+                "url": "https://api.congress.gov/v3/treaty/118/2/actions?format=json"
+            },
+            "congressConsidered": null,
+            "congressReceived": 118,
+            "countriesParties": [],
+            "inForceDate": null,
+            "indexTerms": [
+                {
+                    "name": "Conservation"
+                },
+                {
+                    "name": "Law of the Sea"
+                },
+                {
+                    "name": "TD 118-2"
+                },
+                {
+                    "name": "Treaty Doc. 118-2"
+                },
+                {
+                    "name": "United Nations Convention"
+                }
+            ],
+            "number": 2,
+            "oldNumber": null,
+            "oldNumberDisplayName": null,
+            "parts": {},
+            "relatedDocs": [],
+            "resolutionText": null,
+            "suffix": "",
+            "titles": [
+                {
+                    "title": "Agreement Under the United Nations Convention on the Law of the Sea on the Conservation and Sustainable Use of Marine Biological Diversity of Areas Beyond National Jurisdiction",
+                    "titleType": "Treaty - Formal Title"
+                },
+                {
+                    "title": "Agreement Under the United Nations Convention on the Law of the Sea on the Conservation and Sustainable Use of Marine Biological Diversity of Areas Beyond National Jurisdiction",
+                    "titleType": "Treaty - Short Title"
+                }
+            ],
+            "topic": "International Law and Organization",
+            "transmittedDate": "2024-12-18T00:00:00Z",
+            "updateDate": "2024-12-19T00:18:14Z"
+        }
+    ]
+}

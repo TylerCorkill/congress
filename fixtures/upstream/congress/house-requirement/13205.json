@@ -1,0 +1,17 @@
+{
+    "houseRequirement": {
+        "activeRecord": true,
+        "frequency": "If specified circumstances arise.",
+        "legalAuthority": "Public Law 116–260, section 6(a); (134 Stat. 1185)",
+        "nature": "Amount designated as being for an emergency requirement pursuant to section 251(b)(2)(A)(i) of the Balanced Budget and Emergency Deficit Control Act of 1985.",
+        "number": 13205,
+        "parentAgency": "President of the United States",
+        "submittingAgency": "President of the United States",
+        "submittingOfficial": "President",
+        "updateDate": "2021-11-05"
+    },
+    "request": {
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

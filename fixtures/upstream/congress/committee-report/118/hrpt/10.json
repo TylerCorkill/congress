@@ -1,0 +1,44 @@
+{
+    "committeeReports": [
+        {
+            "associatedBill": [
+                {
+                    "congress": 118,
+                    "number": "1152",
+                    "type": "HR",
+                    "url": "https://api.congress.gov/v3/bill/118/hr/1152?format=json"
+                }
+            ],
+            "chamber": "House",
+            "citation": "H. Rept. 118-10",
+            "committees": [
+                {
+                    "name": "Transportation and Infrastructure Committee",
+                    "systemCode": "hspw00",
+                    "url": "https://api.congress.gov/v3/committee/house/hspw00?format=json"
+                }
+            ],
+            "congress": 118,
+            "isConferenceReport": false,
+            "issueDate": "2023-03-17T04:00:00Z",
+            "number": 10,
+            "part": 1,
+            "reportType": "H.Rept.",
+            "sessionNumber": 1,
+            "text": {
+                "count": 2,
+                "url": "https://api.congress.gov/v3/committee-report/118/hrpt/10/text?format=json"
+            },
+            "title": "WATER QUALITY CERTIFICATION AND ENERGY PROJECT IMPROVEMENT ACT OF 2023",
+            "type": "HRPT",
+            "updateDate": "2025-05-27T14:15:46Z"
+        }
+    ],
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "reportNumber": "10",
+        "reportType": "hrpt"
+    }
+}

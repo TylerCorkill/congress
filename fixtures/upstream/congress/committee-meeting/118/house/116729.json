@@ -1,0 +1,202 @@
+{
+    "committeeMeeting": {
+        "chamber": "House",
+        "committees": [
+            {
+                "name": "House Energy and Commerce Subcommittee on Communications and Technology",
+                "systemCode": "hsif16",
+                "url": "https://api.congress.gov/v3/committee/house/hsif16?format=json"
+            }
+        ],
+        "congress": 118,
+        "date": "2024-01-11T15:00:00Z",
+        "eventId": "116729",
+        "location": {
+            "building": "Rayburn House Office Building",
+            "room": "2123"
+        },
+        "meetingDocuments": [
+            {
+                "description": "Preliminary Hearing Transcript",
+                "documentType": "Hearing: Transcript",
+                "format": "PDF",
+                "name": "Preliminary Hearing Transcript",
+                "url": "https://www.congress.gov/118/meeting/house/116729/documents/HHRG-118-IF16-Transcript-20240111.pdf"
+            },
+            {
+                "description": "Hearing Notice",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Hearing Notice",
+                "url": "https://www.congress.gov/118/meeting/house/116729/documents/HHRG-118-IF16-20240111-SD16489511.pdf"
+            },
+            {
+                "description": "Hearing Memo",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Hearing Memo",
+                "url": "https://www.congress.gov/118/meeting/house/116729/documents/HHRG-118-IF16-20240111-SD497497654.pdf"
+            },
+            {
+                "description": "Opening Statement: Matsui",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Opening Statement: Matsui",
+                "url": "https://www.congress.gov/118/meeting/house/116729/documents/HHRG-118-IF16-MState-M001163-20240111.pdf"
+            },
+            {
+                "description": "Opening Statement: Rodgers",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Opening Statement: Rodgers",
+                "url": "https://www.congress.gov/118/meeting/house/116729/documents/HHRG-118-IF16-MState-M001159-20240111.pdf"
+            },
+            {
+                "description": "Opening Statement: Latta",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Opening Statement: Latta",
+                "url": "https://www.congress.gov/118/meeting/house/116729/documents/HHRG-118-IF16-MState-L000566-20240111.pdf"
+            },
+            {
+                "description": "Opening Statement: Pallone",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Opening Statement: Pallone",
+                "url": "https://www.congress.gov/118/meeting/house/116729/documents/HHRG-118-IF16-MState-P000034-20240111.pdf"
+            },
+            {
+                "description": "Documents for the Record - 01.11.24",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Documents for the Record - 01.11.24",
+                "url": "https://www.congress.gov/118/meeting/house/116729/documents/HHRG-118-IF16-20240111-SD89412315.pdf"
+            }
+        ],
+        "meetingStatus": "Scheduled",
+        "title": "Safeguarding Americans' Communications: Strengthening Cybersecurity in a Digital Era",
+        "type": "Hearing",
+        "updateDate": "2026-04-20T15:59:09Z",
+        "videos": [
+            {
+                "name": "C&T Hearing: Safeguarding Americans' Communications: Strengthening Cybersecurity in a Digital Era",
+                "url": "https://www.congress.gov/event/118th-Congress/house-event/116729"
+            },
+            {
+                "name": "C&T Hearing: Safeguarding Americans' Communications: Strengthening Cybersecurity in a Digital Era",
+                "url": "https://www.youtube.com/watch?v=_FP2I33Ac74"
+            }
+        ],
+        "witnessDocuments": [
+            {
+                "documentType": "Witness Support Document",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116729/witnesses/HHRG-118-IF16-Wstate-ButlerA-20240111-SD89797.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116729/witnesses/HHRG-118-IF16-TTF-ButlerA-20240111.pdf"
+            },
+            {
+                "documentType": "Witness Support Document",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116729/witnesses/HHRG-118-IF16-Wstate-RichbergJ-20240111-SD14894.pdf"
+            },
+            {
+                "documentType": "Witness Support Document",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116729/witnesses/HHRG-118-IF16-Wstate-JohnsonC-20240111-SD894984.pdf"
+            },
+            {
+                "documentType": "Witness Support Document",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116729/witnesses/HHRG-118-IF16-Wstate-RichardsonT-20240111-SD15949.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116729/witnesses/HHRG-118-IF16-Bio-RichardsonT-20240111.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116729/witnesses/HHRG-118-IF16-Bio-JohnsonC-20240111.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116729/witnesses/HHRG-118-IF16-TTF-JohnsonC-20240111.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116729/witnesses/HHRG-118-IF16-TTF-RichbergJ-20240111.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116729/witnesses/HHRG-118-IF16-TTF-RichardsonT-20240111.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116729/witnesses/HHRG-118-IF16-Wstate-ButlerA-20240111.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116729/witnesses/HHRG-118-IF16-Bio-ButlerA-20240111.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116729/witnesses/HHRG-118-IF16-Wstate-JohnsonC-20240111.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116729/witnesses/HHRG-118-IF16-Bio-RichardsonT-20240111.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116729/witnesses/HHRG-118-IF16-Bio-RichbergJ-20240111.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116729/witnesses/HHRG-118-IF16-Wstate-RichbergJ-20240111.pdf"
+            }
+        ],
+        "witnesses": [
+            {
+                "name": "Jim Richberg",
+                "organization": "Fortinet",
+                "position": "Head of Cyber Policy"
+            },
+            {
+                "name": "Clete Johnson",
+                "organization": "Center for Strategic & International Studies",
+                "position": "Senior Fellow"
+            },
+            {
+                "name": "Alan Butler",
+                "organization": "Electronic Privacy Information Center",
+                "position": "Executive Director and President"
+            },
+            {
+                "name": "Tobin Richardson",
+                "organization": "Connectivity Standards Alliance",
+                "position": "President & CEO"
+            }
+        ]
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "eventId": "116729",
+        "format": "json"
+    }
+}

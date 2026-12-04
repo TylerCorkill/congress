@@ -1,0 +1,73 @@
+{
+    "bill": {
+        "actions": {
+            "count": 2,
+            "url": "https://api.congress.gov/v3/bill/118/s/2503/actions?format=json"
+        },
+        "committees": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/s/2503/committees?format=json"
+        },
+        "congress": 118,
+        "cosponsors": {
+            "count": 1,
+            "countIncludingWithdrawnCosponsors": 1,
+            "url": "https://api.congress.gov/v3/bill/118/s/2503/cosponsors?format=json"
+        },
+        "introducedDate": "2023-07-26",
+        "latestAction": {
+            "actionDate": "2023-07-26",
+            "text": "Read twice and referred to the Committee on the Judiciary."
+        },
+        "legislationUrl": "https://www.congress.gov/bill/118th-congress/senate-bill/2503",
+        "number": "2503",
+        "originChamber": "Senate",
+        "originChamberCode": "S",
+        "policyArea": {
+            "name": "Crime and Law Enforcement"
+        },
+        "relatedBills": {
+            "count": 3,
+            "url": "https://api.congress.gov/v3/bill/118/s/2503/relatedbills?format=json"
+        },
+        "sponsors": [
+            {
+                "bioguideId": "C001113",
+                "firstName": "Catherine",
+                "fullName": "Sen. Cortez Masto, Catherine [D-NV]",
+                "isByRequest": "N",
+                "lastName": "Cortez Masto",
+                "party": "D",
+                "state": "NV",
+                "url": "https://api.congress.gov/v3/member/C001113?format=json"
+            }
+        ],
+        "subjects": {
+            "count": 8,
+            "url": "https://api.congress.gov/v3/bill/118/s/2503/subjects?format=json"
+        },
+        "summaries": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/s/2503/summaries?format=json"
+        },
+        "textVersions": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/s/2503/text?format=json"
+        },
+        "title": "Veterans Protection from Fraud Act",
+        "titles": {
+            "count": 3,
+            "url": "https://api.congress.gov/v3/bill/118/s/2503/titles?format=json"
+        },
+        "type": "S",
+        "updateDate": "2026-11-30T20:46:28Z",
+        "updateDateIncludingText": "2026-11-30T20:46:28Z"
+    },
+    "request": {
+        "billNumber": "2503",
+        "billType": "s",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

@@ -1,0 +1,30 @@
+{
+    "request": {
+        "communicationNum": "5923",
+        "congress": "118",
+        "contentType": "application/json",
+        "execCommunicationType": "ec",
+        "format": "json"
+    },
+    "senateCommunication": {
+        "abstract": "A communication from the Management Analyst, Federal Aviation Administration, Department of Transportation, transmitting, pursuant to law, the report of a rule entitled \"Amendment of Jet Route J-183, United States Area Navigation (RNAV) Routes Q-4 and T-254, and Very High Frequency Omnidirectional Range (VOR) Federal Airways V-76, V-161, V-565, and V-568; Establishment of RNAV Route T-499; and Revocation of VOR Federal Airway V-558 in the Vicinity of Llano, TX\" ((RIN2120-AA66)(Docket No. FAA-2024-0485)) received in the Office of the President of the Senate on September 10, 2024; to the Committee on Commerce, Science, and Transportation.",
+        "chamber": "Senate",
+        "committees": [
+            {
+                "name": "Commerce, Science, and Transportation Committee",
+                "referralDate": "2024-09-18",
+                "systemCode": "sscm00",
+                "url": "https://api.congress.gov/v3/committee/senate/sscm00?format=json"
+            }
+        ],
+        "communicationType": {
+            "code": "EC",
+            "name": "Executive Communication"
+        },
+        "congress": 118,
+        "congressionalRecordDate": "2024-09-18",
+        "number": 5923,
+        "sessionNumber": 2,
+        "updateDate": "2026-08-10T13:14:07Z"
+    }
+}

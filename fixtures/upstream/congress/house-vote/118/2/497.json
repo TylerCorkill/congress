@@ -1,0 +1,58 @@
+{
+    "houseRollCallVote": {
+        "congress": 118,
+        "identifier": 11822024497,
+        "legislationNumber": "7673",
+        "legislationType": "HR",
+        "legislationUrl": "https://www.congress.gov/bill/118/house-bill/7673",
+        "result": "Passed",
+        "rollCallNumber": 497,
+        "sessionNumber": 2,
+        "sourceDataURL": "https://clerk.house.gov/evs/2024/roll497.xml",
+        "startDate": "2024-12-10T17:00:00-05:00",
+        "updateDate": "2025-05-30T23:28:56-04:00",
+        "votePartyTotal": [
+            {
+                "nayTotal": 0,
+                "notVotingTotal": 10,
+                "party": {
+                    "name": "Republican",
+                    "type": "R"
+                },
+                "presentTotal": 0,
+                "voteParty": "R",
+                "yeaTotal": 209
+            },
+            {
+                "nayTotal": 200,
+                "notVotingTotal": 5,
+                "party": {
+                    "name": "Democrat",
+                    "type": "D"
+                },
+                "presentTotal": 0,
+                "voteParty": "D",
+                "yeaTotal": 6
+            },
+            {
+                "nayTotal": 0,
+                "notVotingTotal": 0,
+                "party": {
+                    "name": "Independent",
+                    "type": "I"
+                },
+                "presentTotal": 0,
+                "voteParty": "I",
+                "yeaTotal": 0
+            }
+        ],
+        "voteQuestion": "On Passage",
+        "voteType": "Yea-and-Nay"
+    },
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "session": "2"
+    }
+}

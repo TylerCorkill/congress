@@ -1,0 +1,187 @@
+{
+    "committeeMeeting": {
+        "chamber": "House",
+        "committees": [
+            {
+                "name": "House Energy and Commerce Subcommittee on Communications and Technology",
+                "systemCode": "hsif16",
+                "url": "https://api.congress.gov/v3/committee/house/hsif16?format=json"
+            }
+        ],
+        "congress": 118,
+        "date": "2023-06-06T14:00:00Z",
+        "eventId": "116046",
+        "hearingTranscript": [
+            {
+                "jacketNumber": 56340,
+                "url": "https://api.congress.gov/v3/hearing/118/house/56340?format=json"
+            },
+            {
+                "jacketNumber": 56268,
+                "url": "https://api.congress.gov/v3/hearing/118/house/56268?format=json"
+            }
+        ],
+        "location": {
+            "building": "Rayburn House Office Building",
+            "room": "2123"
+        },
+        "meetingDocuments": [
+            {
+                "description": "Hearing Notice",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Hearing Notice",
+                "url": "https://www.congress.gov/118/meeting/house/116046/documents/HHRG-118-IF16-20230606-SD562.pdf"
+            },
+            {
+                "description": "Hearing Memo",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Hearing Memo",
+                "url": "https://www.congress.gov/118/meeting/house/116046/documents/HHRG-118-IF16-20230606-SD7847.pdf"
+            },
+            {
+                "description": "Opening Statement: Full Committee Ranking Member Pallone",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Opening Statement: Full Committee Ranking Member Pallone",
+                "url": "https://www.congress.gov/118/meeting/house/116046/documents/HHRG-118-IF16-MState-P000034-20230606.pdf"
+            },
+            {
+                "description": "Opening Statement: Full Committee Chair Rodgers",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Opening Statement: Full Committee Chair Rodgers",
+                "url": "https://www.congress.gov/118/meeting/house/116046/documents/HHRG-118-IF16-MState-M001159-20230606.pdf"
+            },
+            {
+                "description": "Opening Statement: Subcommittee Chair Latta",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Opening Statement: Subcommittee Chair Latta",
+                "url": "https://www.congress.gov/118/meeting/house/116046/documents/HHRG-118-IF16-MState-L000566-20230606.pdf"
+            },
+            {
+                "description": "Documents for the Record - 06.06.23",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Documents for the Record - 06.06.23",
+                "url": "https://www.congress.gov/118/meeting/house/116046/documents/HHRG-118-IF16-20230606-SD298191616.pdf"
+            },
+            {
+                "description": "Hearing Transcript",
+                "documentType": "Hearing: Transcript",
+                "format": "PDF",
+                "name": "Hearing Transcript",
+                "url": "https://www.congress.gov/118/meeting/house/116046/documents/HHRG-118-IF16-Transcript-20230606.pdf"
+            },
+            {
+                "description": "Opening Statement: Subcommittee Ranking Member Matsui",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Opening Statement: Subcommittee Ranking Member Matsui",
+                "url": "https://www.congress.gov/118/meeting/house/116046/documents/HHRG-118-IF16-MState-M001163-20230606.pdf"
+            }
+        ],
+        "meetingStatus": "Scheduled",
+        "title": "Listen Here: Why Americans Value AM Radio",
+        "type": "Hearing",
+        "updateDate": "2026-04-20T15:58:21Z",
+        "videos": [
+            {
+                "name": "Listen Here: Why Americans Value AM Radio",
+                "url": "https://www.congress.gov/event/118th-Congress/house-event/116046"
+            },
+            {
+                "name": "Listen Here: Why Americans Value AM Radio",
+                "url": "https://www.youtube.com/watch?v=_NPsxePSEqc"
+            }
+        ],
+        "witnessDocuments": [
+            {
+                "documentType": "Witness Support Document",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116046/witnesses/HHRG-118-IF16-Wstate-ChapmanJ-20230606-SD1919191.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116046/witnesses/HHRG-118-IF16-Bio-ChapmanJ-20230606.pdf"
+            },
+            {
+                "documentType": "Witness Support Document",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116046/witnesses/HHRG-118-IF16-Wstate-DeMaiseC-20230606-SD494949466.pdf"
+            },
+            {
+                "documentType": "Witness Support Document",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116046/witnesses/HHRG-118-IF16-Wstate-SchmidtS-20230606-SD1846899.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116046/witnesses/HHRG-118-IF16-Wstate-DeMaiseC-20230606.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116046/witnesses/HHRG-118-IF16-TTF-DeMaiseC-20230606.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116046/witnesses/HHRG-118-IF16-Wstate-SchmidtS-20230606.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116046/witnesses/HHRG-118-IF16-TTF-ChapmanJ-20230606.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116046/witnesses/HHRG-118-IF16-Bio-DeMaiseC-20230606.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116046/witnesses/HHRG-118-IF16-Wstate-ChapmanJ-20230606.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116046/witnesses/HHRG-118-IF16-Bio-SchmidtS-20230606.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116046/witnesses/HHRG-118-IF16-TTF-SchmidtS-20230606.pdf"
+            }
+        ],
+        "witnesses": [
+            {
+                "name": "Mr. Scott Schmidt",
+                "organization": "Alliance for Automotive Innovation",
+                "position": "Vice President of Safety Policy"
+            },
+            {
+                "name": "Mr. Jerry Chapman",
+                "organization": "Woof Boom Radio",
+                "position": "President"
+            },
+            {
+                "name": "Lieutenant Colonel Christopher DeMaise",
+                "organization": "New Jersey State Police",
+                "position": "Homeland Security Branch Commander"
+            }
+        ]
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "eventId": "116046",
+        "format": "json"
+    }
+}

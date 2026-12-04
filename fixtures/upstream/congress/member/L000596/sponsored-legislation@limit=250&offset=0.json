@@ -1,0 +1,1310 @@
+{
+    "pagination": {
+        "count": 88
+    },
+    "request": {
+        "bioguideId": "l000596",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-11-17",
+            "latestAction": {
+                "actionDate": "2026-11-17",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "222",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Proposing an amendment to the Constitution of the United States to prohibit any person who has citizenship of a country other than the United States from serving as a Representative or Senator in Congress.",
+            "type": "HJRES",
+            "url": "https://api.congress.gov/v3/bill/119/hjres/222?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-11-10",
+            "latestAction": {
+                "actionDate": "2026-11-10",
+                "text": "Referred to the House Committee on Rules."
+            },
+            "number": "1656",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Providing for consideration of the bill (H.R. 6731) to amend chapter 131 of title 5 to prohibit Members of Congress, the President, Vice President, and their spouses and dependents from owning or trading stocks, and for other purposes.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1656?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-13",
+            "latestAction": {
+                "actionDate": "2026-05-13",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "8795",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "American Families Gas Tax Relief Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8795?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-14",
+            "latestAction": {
+                "actionDate": "2025-01-14",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "395",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Justice for Rape Survivors Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/395?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-14",
+            "latestAction": {
+                "actionDate": "2025-01-14",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "393",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "No Repeat Child Sex Offenders Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/393?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-14",
+            "latestAction": {
+                "actionDate": "2025-01-14",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "394",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Holding Child Predators Accountable Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/394?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-14",
+            "latestAction": {
+                "actionDate": "2026-09-14",
+                "text": "Referred to the House Committee on Rules."
+            },
+            "number": "1536",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Recommending that the House of Representatives find Neville Singham in contempt of Congress for refusal to comply with a subpoena duly issued by the Committee on Oversight and Government Reform.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1536?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-01",
+            "latestAction": {
+                "actionDate": "2026-09-01",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "10211",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "To codify Executive Order 14418 (relating to continuing to protect the meaning and value of American citizenship).",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10211?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-08-27",
+            "latestAction": {
+                "actionDate": "2026-08-27",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "10166",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Foreign Propaganda Disclosure Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10166?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-30",
+            "latestAction": {
+                "actionDate": "2026-07-30",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "9988",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "FASTER Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9988?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-23",
+            "latestAction": {
+                "actionDate": "2026-07-23",
+                "text": "Referred to the House Committee on Ethics."
+            },
+            "number": "1453",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Directing the Committee on Ethics to publicly release certain final reports prepared during the One Hundred Nineteenth Congress.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1453?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-21",
+            "latestAction": {
+                "actionDate": "2026-07-21",
+                "text": "Referred to the House Committee on Agriculture."
+            },
+            "number": "9807",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Americans vs. Poisonous Pesticides Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9807?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-24",
+            "latestAction": {
+                "actionDate": "2026-11-10",
+                "text": "Motion to Discharge Committee filed by Mrs. Luna. Petition No: 119-30. (<a href=\"https://clerk.house.gov/DischargePetition/2026111030\">Discharge petition</a> text with signatures.)"
+            },
+            "number": "1386",
+            "policyArea": {
+                "name": null
+            },
+            "title": "Providing for the consideration of the bill (H.R. 2003) to amend the Higher Education Act of 1965 to lower the interest rate on Federal student loans to 2 percent.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1386?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-18",
+            "latestAction": {
+                "actionDate": "2026-06-30",
+                "text": "Referred to the Subcommittee on Conservation, Research, and Biotechnology."
+            },
+            "number": "9357",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Paraquat Prevention Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9357?format=json"
+        },
+        {
+            "amendmentNumber": "196",
+            "congress": 119,
+            "introducedDate": "2026-04-30",
+            "latestAction": {
+                "actionDate": "2026-04-30",
+                "actionTime": "10:45:42",
+                "text": "On agreeing to the Luna amendment (A018) Agreed to by recorded vote: 280 - 142 (Roll no. 148). (consideration: CR H3306-3307)"
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/hamdt/196?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-13",
+            "latestAction": {
+                "actionDate": "2026-04-13",
+                "text": "Referred to the House Committee on Ethics."
+            },
+            "number": "1166",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Providing for the expulsion of Representative Eric Swalwell from the United States House of Representatives.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1166?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-18",
+            "latestAction": {
+                "actionDate": "2026-03-18",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "7981",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Stop Secret Counseling of Students Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7981?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-04",
+            "latestAction": {
+                "actionDate": "2026-03-04",
+                "text": "Referred to the House Committee on Ethics."
+            },
+            "number": "1102",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Removing Representative Tony Gonzalez of Texas from certain standing committees of the House of Representatives.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1102?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-04",
+            "latestAction": {
+                "actionDate": "2026-03-04",
+                "text": "Referred to the House Committee on Ethics."
+            },
+            "number": "1101",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Censuring Representative Tony Gonzales of Texas.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1101?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-13",
+            "latestAction": {
+                "actionDate": "2026-02-13",
+                "text": "Referred to the House Committee on Agriculture."
+            },
+            "number": "7580",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Nutrition First Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7580?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-09",
+            "latestAction": {
+                "actionDate": "2026-02-09",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "7433",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Kids Off Social Media Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7433?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-05",
+            "latestAction": {
+                "actionDate": "2026-02-05",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "7399",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Kids Off Social Media Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7399?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-02",
+            "latestAction": {
+                "actionDate": "2026-02-02",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "7313",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To designate the facility of the United States Postal Service located at 3135 1st Avenue North in St. Petersburg, Florida, as the \"Poul Hornsleth Post Office\".",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7313?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-22",
+            "latestAction": {
+                "actionDate": "2026-01-22",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "7221",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "Stopping Wall Street From Competing With Main Street Homebuyers Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7221?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-22",
+            "latestAction": {
+                "actionDate": "2026-01-22",
+                "text": "Referred to the House Committee on Rules."
+            },
+            "number": "1015",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Recommending that the House of Representatives find William J. Clinton and Hillary R. Clinton in contempt of Congress for refusal to comply with a subpoena duly issued by the Committee on Oversight and Government Reform.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1015?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-16",
+            "latestAction": {
+                "actionDate": "2025-12-17",
+                "text": "Referred to the Subcommittee on Transportation and Maritime Security."
+            },
+            "number": "6754",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "To exempt Members of the House of Representatives and Senators of the Senate from certain Federal passenger and baggage screening, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6754?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-09",
+            "latestAction": {
+                "actionDate": "2025-12-09",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "6534",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "To repeal a restriction on assistance to Azerbaijan.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6534?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-11-20",
+            "latestAction": {
+                "actionDate": "2025-11-20",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "6208",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "No Surrogacy for Sex Offenders Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6208?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-11-17",
+            "latestAction": {
+                "actionDate": "2025-11-17",
+                "text": "Referred to the House Committee on Rules."
+            },
+            "number": "883",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Providing for consideration of the bill (H.R. 2003) to amend the Higher Education Act of 1965 to lower the interest rate on Federal student loans to 2 percent.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/883?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-10-10",
+            "latestAction": {
+                "actionDate": "2026-11-10",
+                "text": "Motion to Discharge Committee filed by Mrs. Luna. Petition No: 119-29. (<a href=\"https://clerk.house.gov/DischargePetition/2026111029\">Discharge petition</a> text with signatures.)"
+            },
+            "number": "801",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Providing for the consideration of the joint resolution (H. J. Res. 12) proposing an amendment to the Constitution of the United States to limit the number of terms that a Member of Congress may serve.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/801?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-16",
+            "latestAction": {
+                "actionDate": "2025-12-02",
+                "text": "Motion to Discharge Committee filed by Mrs. Luna. Petition No: 119-11. (<a href=\"https://clerk.house.gov/DischargePetition/2025120211\">Discharge petition</a> text with signatures.)"
+            },
+            "number": "725",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Providing for consideration of the bill (H.R. 1908) to prohibit stock trading and ownership by Members of Congress and their spouses and dependent children, and for other purposes.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/725?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-08",
+            "latestAction": {
+                "actionDate": "2026-01-13",
+                "text": "Referred to the Subcommittee on Conservation, Research, and Biotechnology."
+            },
+            "number": "5196",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Protect Our Farmers and Families Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5196?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-08-29",
+            "latestAction": {
+                "actionDate": "2025-08-29",
+                "text": "Referred to the House Committee on Rules."
+            },
+            "number": "665",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Providing for consideration of the bill (H.R. 1908) to prohibit stock trading and ownership by Members of Congress and their spouses and dependent children, and for other purposes.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/665?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-08-15",
+            "latestAction": {
+                "actionDate": "2025-08-15",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "114",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Extending the emergency determined by the President on August 11, 2025 in the Executive Order titled \"Declaring a crime emergency in the District of Columbia\".",
+            "type": "HJRES",
+            "url": "https://api.congress.gov/v3/bill/119/hjres/114?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-11",
+            "latestAction": {
+                "actionDate": "2025-06-11",
+                "text": "Referred to the House Committee on Ethics."
+            },
+            "number": "504",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Removing a certain Member from certain standing committees of the House of Representatives.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/504?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-04",
+            "latestAction": {
+                "actionDate": "2025-06-04",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "3722",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Do or Dye Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3722?format=json"
+        },
+        {
+            "amendmentNumber": "835",
+            "congress": 118,
+            "introducedDate": "2023-12-13",
+            "latestAction": {
+                "actionDate": "2023-12-13",
+                "actionTime": "14:57:15",
+                "text": "On agreeing to the Luna amendment (A001) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/835?format=json"
+        },
+        {
+            "amendmentNumber": "513",
+            "congress": 118,
+            "introducedDate": "2023-10-26",
+            "latestAction": {
+                "actionDate": "2023-10-26",
+                "actionTime": "15:34:20",
+                "text": "On agreeing to the Luna amendment (A027) Failed by recorded vote: 120 - 291 (Roll no. 547)."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/513?format=json"
+        },
+        {
+            "amendmentNumber": "514",
+            "congress": 118,
+            "introducedDate": "2023-10-26",
+            "latestAction": {
+                "actionDate": "2023-10-26",
+                "actionTime": "13:19:38",
+                "text": "On agreeing to the Luna amendment (A028) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/514?format=json"
+        },
+        {
+            "amendmentNumber": "221",
+            "congress": 118,
+            "introducedDate": "2023-07-13",
+            "latestAction": {
+                "actionDate": "2023-07-13",
+                "actionTime": "14:31:06",
+                "text": "On agreeing to the Luna amendment (A006) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/221?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-07",
+            "latestAction": {
+                "actionDate": "2025-05-07",
+                "text": "Referred to the Committee on the Judiciary, and in addition to the Committees on Intelligence (Permanent Select), Financial Services, Foreign Affairs, Energy and Commerce, Education and Workforce, Transportation and Infrastructure, and Armed Services, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "3245",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "American Privacy Restoration Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3245?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-29",
+            "latestAction": {
+                "actionDate": "2025-04-29",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "3072",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "DOGE Codification Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3072?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-10",
+            "latestAction": {
+                "actionDate": "2025-04-10",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "2863",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "CRUSADE Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2863?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-07",
+            "latestAction": {
+                "actionDate": "2025-04-08",
+                "actionTime": "15:23:30",
+                "text": "Pursuant to the provisions of H. Res. 294, H. Res. 293 is considered passed House. (consideration: CR H1481; text: CR H1481)"
+            },
+            "number": "293",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Providing for the announcement of pairs from a written list furnished to the Clerk, and for other purposes.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/293?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-14",
+            "latestAction": {
+                "actionDate": "2025-03-14",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "2136",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "SHRED Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2136?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-25",
+            "latestAction": {
+                "actionDate": "2025-04-08",
+                "actionTime": "15:23:31",
+                "text": "Pursuant to the provisions of H. Res. 294, H. Res. 164 is laid on the table."
+            },
+            "number": "164",
+            "policyArea": {
+                "name": "Families"
+            },
+            "title": "Providing for the consideration of the resolution (H. Res. 23) permitting parental remote voting by proxy, and for other purposes.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/164?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-31",
+            "latestAction": {
+                "actionDate": "2025-01-31",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "871",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "RULES Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/871?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-28",
+            "latestAction": {
+                "actionDate": "2025-01-28",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "792",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "To direct the Secretary of the Interior to arrange for the carving of the figure of President Donald J. Trump on Mount Rushmore National Memorial.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/792?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-11-26",
+            "latestAction": {
+                "actionDate": "2024-11-26",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "1599",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Condemning the death threats against Representative Nancy Mace.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1599?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-06",
+            "latestAction": {
+                "actionDate": "2024-09-06",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "9476",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "To condition the availability of Federal funds to Turkey on a formal apology for the attack on September 2, 2024, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9476?format=json"
+        },
+        {
+            "amendmentNumber": "1096",
+            "congress": 118,
+            "introducedDate": "2024-07-23",
+            "latestAction": {
+                "actionDate": "2024-07-23",
+                "actionTime": "12:54:30",
+                "text": "On agreeing to the Luna amendment (A010) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/1096?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-11",
+            "latestAction": {
+                "actionDate": "2024-07-11",
+                "text": "Referred to the House Committee on Rules."
+            },
+            "number": "1357",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Finding that Merrick Garland, Attorney General of the United States, is in contempt of the House of Representatives for disobeying a certain subpoena.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1357?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-09",
+            "latestAction": {
+                "actionDate": "2024-07-11",
+                "actionTime": "11:22:41",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "1344",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Finding that Merrick Garland, Attorney General of the United States, is in contempt of the House of Representatives for disobeying a certain subpoena.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1344?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-28",
+            "latestAction": {
+                "actionDate": "2024-06-28",
+                "text": "Referred to the House Committee on Rules."
+            },
+            "number": "1334",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Finding that Merrick Garland, Attorney General of the United States, is in contempt of the House of Representatives for disobeying a certain subpoena.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1334?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-21",
+            "latestAction": {
+                "actionDate": "2024-06-21",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "8804",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Family Reunification Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8804?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-21",
+            "latestAction": {
+                "actionDate": "2024-06-21",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "8803",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Illegal Labor Accountability Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8803?format=json"
+        },
+        {
+            "amendmentNumber": "981",
+            "congress": 118,
+            "introducedDate": "2024-06-13",
+            "latestAction": {
+                "actionDate": "2024-06-13",
+                "actionTime": "16:04:02",
+                "text": "On agreeing to the Luna amendment (A023) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/981?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-11",
+            "latestAction": {
+                "actionDate": "2024-06-11",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "8687",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Do or Dye Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8687?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-11",
+            "latestAction": {
+                "actionDate": "2024-06-11",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "8688",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Stop Spoonfuls of Fake Sugar Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8688?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-23",
+            "latestAction": {
+                "actionDate": "2024-05-23",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "8541",
+            "policyArea": {
+                "name": "Animals"
+            },
+            "title": "Wild Horse Integrity and Slaughter Prevention Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8541?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-21",
+            "latestAction": {
+                "actionDate": "2024-05-22",
+                "text": "Referred to the Subcommittee on Coast Guard and Maritime Transportation."
+            },
+            "number": "1247",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Recognizing the importance of \"National Safe Boating Week\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1247?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-17",
+            "latestAction": {
+                "actionDate": "2024-05-24",
+                "text": "Referred to the Subcommittee on Communications and Technology."
+            },
+            "number": "8457",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "PROTECT Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8457?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-14",
+            "latestAction": {
+                "actionDate": "2024-05-14",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "8386",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "President Donald J. Trump Congressional Gold Medal Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8386?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-10",
+            "latestAction": {
+                "actionDate": "2024-05-17",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "8360",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "No Toxic Chemicals in Cosmetics Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8360?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-07",
+            "latestAction": {
+                "actionDate": "2024-05-07",
+                "text": "Referred to the House Committee on Rules."
+            },
+            "number": "1205",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Finding that Merrick Garland, Attorney General of the United States, is in contempt of the House of Representatives for disobeying a certain subpoena.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1205?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-11",
+            "latestAction": {
+                "actionDate": "2024-04-11",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "7955",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Holding Child Predators Accountable Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7955?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-11",
+            "latestAction": {
+                "actionDate": "2024-04-11",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "7956",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Justice for Rape Survivors Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7956?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-11",
+            "latestAction": {
+                "actionDate": "2024-04-11",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "7957",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "No Repeat Child Sex Offenders Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7957?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-05",
+            "latestAction": {
+                "actionDate": "2024-09-24",
+                "text": "Motion to Discharge Committee filed by Mrs. Luna. Petition No: 118-17. (<a href=\"https://clerk.house.gov/DischargePetition/2024092417?Page=2&CongressNum=118\">Discharge petition</a> text with signatures.)"
+            },
+            "number": "1115",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Providing for the consideration of the resolution (H. Res. 967) amending the Rules of the House of Representatives to permit Members to vote by proxy in certain cases, and for other purposes.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1115?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-05",
+            "latestAction": {
+                "actionDate": "2024-03-07",
+                "text": "Ordered to be Reported in the Nature of a Substitute (Amended) by the Yeas and Nays: 21 - 19."
+            },
+            "number": "7526",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "D. C. Consumer Vehicle Choice Protection Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7526?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-14",
+            "latestAction": {
+                "actionDate": "2024-02-14",
+                "text": "Referred to the Committee on House Administration, and in addition to the Committee on Armed Services, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "7356",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "SCHUMER Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7356?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-01-16",
+            "latestAction": {
+                "actionDate": "2024-01-16",
+                "text": "Referred to the House Committee on Rules."
+            },
+            "number": "967",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Amending the Rules of the House of Representatives to permit Members to vote by proxy in certain cases, and for other purposes.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/967?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-12-06",
+            "latestAction": {
+                "actionDate": "2025-01-02",
+                "text": "Became Public Law No: 118-221."
+            },
+            "number": "6633",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To designate the facility of the United States Postal Service located at 9355 113th Street in Seminole, Florida, as the \"Army SSG Ryan Christian Knauss Memorial Post Office Building\".",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6633?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-14",
+            "latestAction": {
+                "actionDate": "2023-11-17",
+                "text": "Referred to the Subcommittee on Innovation, Data, and Commerce."
+            },
+            "number": "6410",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "U.S. Data on U.S. Soil Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6410?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-08",
+            "latestAction": {
+                "actionDate": "2023-11-10",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "6305",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Terminate CDC Overreach Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6305?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-10-30",
+            "latestAction": {
+                "actionDate": "2023-10-30",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "6118",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Stand with Israel Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6118?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-26",
+            "latestAction": {
+                "actionDate": "2023-08-24",
+                "text": "Referred to the Subcommittee on Disability Assistance and Memorial Affairs."
+            },
+            "number": "4921",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "To amend title 38, United States Code, to include information relating to certain questionnaire on forms to apply for disability or pension benefits under the laws administered by the Secretary of Veterans Affairs.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4921?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-26",
+            "latestAction": {
+                "actionDate": "2023-07-26",
+                "text": "Referred to the Committee on the Judiciary, and in addition to the Committee on Natural Resources, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "4922",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Lacey Act Amendments of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4922?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-17",
+            "latestAction": {
+                "actionDate": "2023-07-17",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "4686",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "Flood Insurance Affordability Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4686?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-16",
+            "latestAction": {
+                "actionDate": "2023-06-21",
+                "actionTime": "18:47:09",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "521",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Censuring Adam Schiff, Representative of the 30th Congressional District of California.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/521?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-15",
+            "latestAction": {
+                "actionDate": "2023-06-15",
+                "text": "Referred to the House Committee on Ethics."
+            },
+            "number": "512",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Censuring and condemning Adam Schiff, Representative of California's 30th Congressional District.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/512?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-09",
+            "latestAction": {
+                "actionDate": "2023-06-14",
+                "actionTime": "16:25:50",
+                "text": "On motion to table the measure Agreed to by the Yeas and Nays: 225 - 196, 7 Present (Roll no. 269)."
+            },
+            "number": "489",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Censuring and condemning Adam Schiff, Representative of California's 30th Congressional District.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/489?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-23",
+            "latestAction": {
+                "actionDate": "2023-05-23",
+                "text": "Referred to the House Committee on Ethics."
+            },
+            "number": "437",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Censuring and condemning Adam Schiff, Representative of California's 30th Congressional District.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/437?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-17",
+            "latestAction": {
+                "actionDate": "2023-05-17",
+                "text": "Referred to the House Committee on Ethics."
+            },
+            "number": "412",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "In the matter of Adam Schiff.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/412?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-03-08",
+            "latestAction": {
+                "actionDate": "2023-03-08",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "1434",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Stop Our Sexual Assault in the Military Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1434?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-13",
+            "latestAction": {
+                "actionDate": "2024-03-15",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "7669",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Right to Try IVF Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7669?format=json"
+        },
+        {
+            "amendmentNumber": "159",
+            "congress": 118,
+            "introducedDate": "2023-03-29",
+            "latestAction": {
+                "actionDate": "2023-03-29",
+                "actionTime": "20:23:54",
+                "text": "On agreeing to the Luna amendment (A028) Agreed to by voice vote. "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/159?format=json"
+        },
+        {
+            "amendmentNumber": "160",
+            "congress": 118,
+            "introducedDate": "2023-03-29",
+            "latestAction": {
+                "actionDate": "2023-03-29",
+                "actionTime": "20:27:51",
+                "text": "On agreeing to the Luna amendment (A029) Agreed to by voice vote. "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/160?format=json"
+        }
+    ]
+}

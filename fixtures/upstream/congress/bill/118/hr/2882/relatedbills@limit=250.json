@@ -1,0 +1,350 @@
+{
+    "pagination": {
+        "count": 24
+    },
+    "relatedBills": [
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-03-15",
+                "text": "Referred to the Committee on Education and the Workforce, and in addition to the Committee on Natural Resources, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": 7684,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "Udall Foundation Reauthorization Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7684?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-11-02",
+                "text": "Received in the Senate. Read twice. Placed on Senate Legislative Calendar under General Orders. Calendar No. 235."
+            },
+            "number": 4364,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "House",
+                    "type": "Related bill"
+                },
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "Legislative Branch Appropriations Act, 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4364?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-09-28",
+                "actionTime": "23:30:18",
+                "text": "The Clerk was authorized to correct section numbers, punctuation, and cross references, and to make other necessary technical and conforming corrections in the engrossment of H.R. 4367."
+            },
+            "number": 4367,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "House",
+                    "type": "Related bill"
+                },
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "Department of Homeland Security Appropriations Act, 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4367?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-10-03",
+                "text": "Received in the Senate. Read twice. Placed on Senate Legislative Calendar under General Orders. Calendar No. 222."
+            },
+            "number": 4665,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "House",
+                    "type": "Related bill"
+                },
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "Department of State, Foreign Operations, and Related Programs Appropriations Act, 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4665?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-11-15",
+                "actionTime": "12:13:45",
+                "text": "POSTPONED PROCEEDINGS - Pursuant to clause 1(c) of rule XIX, the Chair announced further proceedings on H.R. 5894 would be postponed."
+            },
+            "number": 5894,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "House",
+                    "type": "Related bill"
+                },
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "Making appropriations for the Departments of Labor, Health and Human Services, and Education, and related agencies for the fiscal year ending September 30, 2024, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5894?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-10-16",
+                "text": "Received in the Senate. Read twice. Placed on Senate Legislative Calendar under General Orders. Calendar No. 226."
+            },
+            "number": 4365,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "House",
+                    "type": "Related bill"
+                },
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "Department of Defense Appropriations Act, 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4365?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-11-09",
+                "actionTime": "10:51:03",
+                "text": "POSTPONED PROCEEDINGS - Pursuant to clause 1(c) of rule XIX, the Chair announced further proceedings on H.R. 4664 would be postponed."
+            },
+            "number": 4664,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "House",
+                    "type": "Related bill"
+                },
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "Making appropriations for financial services and general government for the fiscal year ending September 30, 2024, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4664?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-03-23",
+                "text": "Message on Senate action sent to the House."
+            },
+            "number": 100,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "House",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "Directing the Clerk of the House of Representatives to make a correction in the enrollment of H.R. 2882.",
+            "type": "HCONRES",
+            "url": "https://api.congress.gov/v3/bill/118/hconres/100?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-01-09",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": 143,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "To prohibit the transfer or release of individuals detained at United States Naval Station, Guantanamo Bay, Cuba, to the United States.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/143?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-07-13",
+                "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 130."
+            },
+            "number": 2302,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "Legislative Branch Appropriations Act, 2024",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/2302?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-07-13",
+                "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 131."
+            },
+            "number": 2309,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "Financial Services and General Government Appropriations Act, 2024",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/2309?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-07-20",
+                "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 144."
+            },
+            "number": 2438,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "Department of State, Foreign Operations, and Related Programs Appropriations Act, 2024",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/2438?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-07-27",
+                "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 181."
+            },
+            "number": 2587,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "Department of Defense Appropriations Act, 2024",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/2587?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-07-27",
+                "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 187."
+            },
+            "number": 2624,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "Departments of Labor, Health and Human Services, and Education, and Related Agencies Appropriations Act, 2024",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/2624?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-07-27",
+                "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 188."
+            },
+            "number": 2625,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "Department of Homeland Security Appropriations Act, 2024",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/2625?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-03-22",
+                "actionTime": "11:45:43",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": 1102,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "Providing for the concurrence by the House in the Senate amendment to H.R. 2882, with an amendment.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1102?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-01-26",
+                "text": "Became Public Law No: 118-36."
+            },
+            "number": 3222,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "A bill to ensure the security of office space rented by Senators, and for other purposes.",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/3222?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-04-27",
+                "actionTime": "13:46:49",
+                "text": "Held at the desk."
+            },
+            "number": 1311,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "Udall Foundation Reauthorization Act of 2023",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/1311?format=json"
+        }
+    ],
+    "request": {
+        "billNumber": "2882",
+        "billType": "hr",
+        "billUrl": "https://api.congress.gov/v3/bill/118/hr/2882?format=json",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

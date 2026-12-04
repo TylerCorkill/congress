@@ -1,0 +1,412 @@
+{
+    "boundCongressionalRecord": [
+        {
+            "congress": 80,
+            "date": "1947-03-17",
+            "sessionNumber": 1,
+            "updateDate": "2025-04-18",
+            "url": "https://api.congress.gov/v3/bound-congressional-record/1947/3/17?format=json",
+            "volumeNumber": 93
+        },
+        {
+            "congress": 77,
+            "date": "1942-11-27",
+            "sessionNumber": 2,
+            "updateDate": "2024-04-17",
+            "url": "https://api.congress.gov/v3/bound-congressional-record/1942/11/27?format=json",
+            "volumeNumber": 88
+        },
+        {
+            "congress": 77,
+            "date": "1942-11-27",
+            "sessionNumber": 2,
+            "updateDate": "2024-04-17",
+            "url": "https://api.congress.gov/v3/bound-congressional-record/1942/11/27?format=json",
+            "volumeNumber": 88
+        },
+        {
+            "congress": 77,
+            "date": "1942-11-27",
+            "sessionNumber": 2,
+            "updateDate": "2024-04-17",
+            "url": "https://api.congress.gov/v3/bound-congressional-record/1942/11/27?format=json",
+            "volumeNumber": 88
+        },
+        {
+            "congress": 77,
+            "date": "1942-11-25",
+            "sessionNumber": 2,
+            "updateDate": "2024-04-17",
+            "url": "https://api.congress.gov/v3/bound-congressional-record/1942/11/25?format=json",
+            "volumeNumber": 88
+        },
+        {
+            "congress": 80,
+            "date": "1947-03-18",
+            "sessionNumber": 1,
+            "updateDate": "2025-04-18",
+            "url": "https://api.congress.gov/v3/bound-congressional-record/1947/3/18?format=json",
+            "volumeNumber": 93
+        },
+        {
+            "congress": 78,
+            "date": "1943-01-06",
+            "sessionNumber": 1,
+            "updateDate": "2024-03-28",
+            "url": "https://api.congress.gov/v3/bound-congressional-record/1943/1/6?format=json",
+            "volumeNumber": 89
+        },
+        {
+            "congress": 91,
+            "date": "1969-10-01",
+            "sessionNumber": 1,
+            "updateDate": "2024-03-28",
+            "url": "https://api.congress.gov/v3/bound-congressional-record/1969/10/1?format=json",
+            "volumeNumber": 115
+        },
+        {
+            "congress": 64,
+            "date": "1916-01-26",
+            "sessionNumber": 1,
+            "updateDate": "2024-04-17",
+            "url": "https://api.congress.gov/v3/bound-congressional-record/1916/1/26?format=json",
+            "volumeNumber": 53
+        },
+        {
+            "congress": 64,
+            "date": "1916-01-26",
+            "sessionNumber": 1,
+            "updateDate": "2024-04-17",
+            "url": "https://api.congress.gov/v3/bound-congressional-record/1916/1/26?format=json",
+            "volumeNumber": 53
+        },
+        {
+            "congress": 64,
+            "date": "1916-01-26",
+            "sessionNumber": 1,
+            "updateDate": "2024-04-17",
+            "url": "https://api.congress.gov/v3/bound-congressional-record/1916/1/26?format=json",
+            "volumeNumber": 53
+        },
+        {
+            "congress": 64,
+            "date": "1916-01-25",
+            "sessionNumber": 1,
+            "updateDate": "2024-04-17",
+            "url": "https://api.congress.gov/v3/bound-congressional-record/1916/1/25?format=json",
+            "volumeNumber": 53
+        },
+        {
+            "congress": 64,
+            "date": "1916-01-21",
+            "sessionNumber": 1,
+            "updateDate": "2024-04-17",
+            "url": "https://api.congress.gov/v3/bound-congressional-record/1916/1/21?format=json",
+            "volumeNumber": 53
+        },
+        {
+            "congress": 64,
+            "date": "1916-01-20",
+            "sessionNumber": 1,
+            "updateDate": "2024-04-17",
+            "url": "https://api.congress.gov/v3/bound-congressional-record/1916/1/20?format=json",
+            "volumeNumber": 53
+        },
+        {
+            "congress": 64,
+            "date": "1916-01-20",
+            "sessionNumber": 1,
+            "updateDate": "2024-04-17",
+            "url": "https://api.congress.gov/v3/bound-congressional-record/1916/1/20?format=json",
+            "volumeNumber": 53
+        },
+        {
+            "congress": 64,
+            "date": "1916-01-20",
+            "sessionNumber": 1,
+            "updateDate": "2024-04-17",
+            "url": "https://api.congress.gov/v3/bound-congressional-record/1916/1/20?format=json",
+            "volumeNumber": 53
+        },
+        {
+            "congress": 64,
+            "date": "1916-01-19",
+            "sessionNumber": 1,
+            "updateDate": "2024-04-17",
+            "url": "https://api.congress.gov/v3/bound-congressional-record/1916/1/19?format=json",
+            "volumeNumber": 53
+        },
+        {
+            "congress": 64,
+            "date": "1916-01-19",
+            "sessionNumber": 1,
+            "updateDate": "2024-04-17",
+            "url": "https://api.congress.gov/v3/bound-congressional-record/1916/1/19?format=json",
+            "volumeNumber": 53
+        },
+        {
+            "congress": 64,
+            "date": "1916-01-19",
+            "sessionNumber": 1,
+            "updateDate": "2024-04-17",
+            "url": "https://api.congress.gov/v3/bound-congressional-record/1916/1/19?format=json",
+            "volumeNumber": 53
+        },
+        {
+            "congress": 64,
+            "date": "1916-01-18",
+            "sessionNumber": 1,
+            "updateDate": "2024-04-17",
+            "url": "https://api.congress.gov/v3/bound-congressional-record/1916/1/18?format=json",
+            "volumeNumber": 53
+        },
+        {
+            "congress": 64,
+            "date": "1916-01-18",
+            "sessionNumber": 1,
+            "updateDate": "2024-04-17",
+            "url": "https://api.congress.gov/v3/bound-congressional-record/1916/1/18?format=json",
+            "volumeNumber": 53
+        },
+        {
+            "congress": 64,
+            "date": "1916-01-18",
+            "sessionNumber": 1,
+            "updateDate": "2024-04-17",
+            "url": "https://api.congress.gov/v3/bound-congressional-record/1916/1/18?format=json",
+            "volumeNumber": 53
+        },
+        {
+            "congress": 64,
+            "date": "1916-02-19",
+            "sessionNumber": 1,
+            "updateDate": "2024-04-17",
+            "url": "https://api.congress.gov/v3/bound-congressional-record/1916/2/19?format=json",
+            "volumeNumber": 53
+        },
+        {
+            "congress": 64,
+            "date": "1916-02-18",
+            "sessionNumber": 1,
+            "updateDate": "2024-04-17",
+            "url": "https://api.congress.gov/v3/bound-congressional-record/1916/2/18?format=json",
+            "volumeNumber": 53
+        },
+        {
+            "congress": 64,
+            "date": "1916-02-16",
+            "sessionNumber": 1,
+            "updateDate": "2024-04-17",
+            "url": "https://api.congress.gov/v3/bound-congressional-record/1916/2/16?format=json",
+            "volumeNumber": 53
+        },
+        {
+            "congress": 64,
+            "date": "1916-02-16",
+            "sessionNumber": 1,
+            "updateDate": "2024-04-17",
+            "url": "https://api.congress.gov/v3/bound-congressional-record/1916/2/16?format=json",
+            "volumeNumber": 53
+        },
+        {
+            "congress": 64,
+            "date": "1916-02-11",
+            "sessionNumber": 1,
+            "updateDate": "2024-04-17",
+            "url": "https://api.congress.gov/v3/bound-congressional-record/1916/2/11?format=json",
+            "volumeNumber": 53
+        },
+        {
+            "congress": 64,
+            "date": "1916-02-07",
+            "sessionNumber": 1,
+            "updateDate": "2024-04-17",
+            "url": "https://api.congress.gov/v3/bound-congressional-record/1916/2/7?format=json",
+            "volumeNumber": 53
+        },
+        {
+            "congress": 64,
+            "date": "1916-02-04",
+            "sessionNumber": 1,
+            "updateDate": "2024-04-17",
+            "url": "https://api.congress.gov/v3/bound-congressional-record/1916/2/4?format=json",
+            "volumeNumber": 53
+        },
+        {
+            "congress": 64,
+            "date": "1916-02-04",
+            "sessionNumber": 1,
+            "updateDate": "2024-04-17",
+            "url": "https://api.congress.gov/v3/bound-congressional-record/1916/2/4?format=json",
+            "volumeNumber": 53
+        },
+        {
+            "congress": 64,
+            "date": "1916-02-04",
+            "sessionNumber": 1,
+            "updateDate": "2024-04-17",
+            "url": "https://api.congress.gov/v3/bound-congressional-record/1916/2/4?format=json",
+            "volumeNumber": 53
+        },
+        {
+            "congress": 64,
+            "date": "1916-03-15",
+            "sessionNumber": 1,
+            "updateDate": "2024-04-17",
+            "url": "https://api.congress.gov/v3/bound-congressional-record/1916/3/15?format=json",
+            "volumeNumber": 53
+        },
+        {
+            "congress": 64,
+            "date": "1916-03-15",
+            "sessionNumber": 1,
+            "updateDate": "2024-04-17",
+            "url": "https://api.congress.gov/v3/bound-congressional-record/1916/3/15?format=json",
+            "volumeNumber": 53
+        },
+        {
+            "congress": 64,
+            "date": "1916-03-14",
+            "sessionNumber": 1,
+            "updateDate": "2024-04-17",
+            "url": "https://api.congress.gov/v3/bound-congressional-record/1916/3/14?format=json",
+            "volumeNumber": 53
+        },
+        {
+            "congress": 64,
+            "date": "1916-03-13",
+            "sessionNumber": 1,
+            "updateDate": "2024-04-17",
+            "url": "https://api.congress.gov/v3/bound-congressional-record/1916/3/13?format=json",
+            "volumeNumber": 53
+        },
+        {
+            "congress": 64,
+            "date": "1916-03-07",
+            "sessionNumber": 1,
+            "updateDate": "2024-04-17",
+            "url": "https://api.congress.gov/v3/bound-congressional-record/1916/3/7?format=json",
+            "volumeNumber": 53
+        },
+        {
+            "congress": 77,
+            "date": "1942-12-10",
+            "sessionNumber": 2,
+            "updateDate": "2024-04-17",
+            "url": "https://api.congress.gov/v3/bound-congressional-record/1942/12/10?format=json",
+            "volumeNumber": 88
+        },
+        {
+            "congress": 77,
+            "date": "1942-11-30",
+            "sessionNumber": 2,
+            "updateDate": "2024-04-17",
+            "url": "https://api.congress.gov/v3/bound-congressional-record/1942/11/30?format=json",
+            "volumeNumber": 88
+        },
+        {
+            "congress": 77,
+            "date": "1942-11-25",
+            "sessionNumber": 2,
+            "updateDate": "2024-04-17",
+            "url": "https://api.congress.gov/v3/bound-congressional-record/1942/11/25?format=json",
+            "volumeNumber": 88
+        },
+        {
+            "congress": 77,
+            "date": "1942-11-24",
+            "sessionNumber": 2,
+            "updateDate": "2024-04-17",
+            "url": "https://api.congress.gov/v3/bound-congressional-record/1942/11/24?format=json",
+            "volumeNumber": 88
+        },
+        {
+            "congress": 77,
+            "date": "1942-11-19",
+            "sessionNumber": 2,
+            "updateDate": "2024-04-17",
+            "url": "https://api.congress.gov/v3/bound-congressional-record/1942/11/19?format=json",
+            "volumeNumber": 88
+        },
+        {
+            "congress": 77,
+            "date": "1942-11-16",
+            "sessionNumber": 2,
+            "updateDate": "2024-04-17",
+            "url": "https://api.congress.gov/v3/bound-congressional-record/1942/11/16?format=json",
+            "volumeNumber": 88
+        },
+        {
+            "congress": 77,
+            "date": "1942-11-09",
+            "sessionNumber": 2,
+            "updateDate": "2024-04-17",
+            "url": "https://api.congress.gov/v3/bound-congressional-record/1942/11/9?format=json",
+            "volumeNumber": 88
+        },
+        {
+            "congress": 77,
+            "date": "1942-11-09",
+            "sessionNumber": 2,
+            "updateDate": "2024-04-17",
+            "url": "https://api.congress.gov/v3/bound-congressional-record/1942/11/9?format=json",
+            "volumeNumber": 88
+        },
+        {
+            "congress": 91,
+            "date": "1969-10-07",
+            "sessionNumber": 1,
+            "updateDate": "2024-03-28",
+            "url": "https://api.congress.gov/v3/bound-congressional-record/1969/10/7?format=json",
+            "volumeNumber": 115
+        },
+        {
+            "congress": 91,
+            "date": "1969-10-08",
+            "sessionNumber": 1,
+            "updateDate": "2024-03-28",
+            "url": "https://api.congress.gov/v3/bound-congressional-record/1969/10/8?format=json",
+            "volumeNumber": 115
+        },
+        {
+            "congress": 91,
+            "date": "1969-10-08",
+            "sessionNumber": 1,
+            "updateDate": "2024-03-28",
+            "url": "https://api.congress.gov/v3/bound-congressional-record/1969/10/8?format=json",
+            "volumeNumber": 115
+        },
+        {
+            "congress": 91,
+            "date": "1969-10-08",
+            "sessionNumber": 1,
+            "updateDate": "2024-03-28",
+            "url": "https://api.congress.gov/v3/bound-congressional-record/1969/10/8?format=json",
+            "volumeNumber": 115
+        },
+        {
+            "congress": 91,
+            "date": "1969-06-16",
+            "sessionNumber": 1,
+            "updateDate": "2024-03-28",
+            "url": "https://api.congress.gov/v3/bound-congressional-record/1969/6/16?format=json",
+            "volumeNumber": 115
+        },
+        {
+            "congress": 91,
+            "date": "1969-06-16",
+            "sessionNumber": 1,
+            "updateDate": "2024-03-28",
+            "url": "https://api.congress.gov/v3/bound-congressional-record/1969/6/16?format=json",
+            "volumeNumber": 115
+        }
+    ],
+    "pagination": {
+        "count": 93290,
+        "next": "https://api.congress.gov/v3/bound-congressional-record?offset=50&limit=50&format=json"
+    },
+    "request": {
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

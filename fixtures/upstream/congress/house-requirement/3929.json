@@ -1,0 +1,21 @@
+{
+    "houseRequirement": {
+        "activeRecord": true,
+        "frequency": "Not later than March 31 of each year.",
+        "legalAuthority": "34 U.S.C. 10102(b); Public Law 90–351, section 102(b) (as added by Public Law 98–473, section 603(a)); (98 Stat. 2078)",
+        "matchingCommunications": {
+            "count": 21,
+            "url": "https://api.congress.gov/v3/house-requirement/3929/matching-communications?format=json"
+        },
+        "nature": "Assistant Attorney General's annual report.",
+        "number": 3929,
+        "parentAgency": "Department of Justice",
+        "submittingAgency": "Department of Justice",
+        "submittingOfficial": "Assistant Attorney General",
+        "updateDate": "2021-11-05"
+    },
+    "request": {
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

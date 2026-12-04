@@ -1,0 +1,579 @@
+{
+    "pagination": {
+        "count": 38
+    },
+    "request": {
+        "bioguideId": "m001217",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-07",
+            "latestAction": {
+                "actionDate": "2026-05-08",
+                "text": "Referred to the Subcommittee on Transportation and Maritime Security."
+            },
+            "number": "8701",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Transportation Security Administration Transfer Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8701?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-07",
+            "latestAction": {
+                "actionDate": "2026-05-08",
+                "text": "Referred to the Subcommittee on Counterterrorism and Intelligence."
+            },
+            "number": "8702",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Secret Service Transfer Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8702?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-21",
+            "latestAction": {
+                "actionDate": "2026-07-22",
+                "text": "Ordered to be Reported by Voice Vote."
+            },
+            "number": "8419",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To designate the facility of the United States Postal Service located at 3255 Northwest 94th Avenue in Coral Springs, Florida, as the \"Nancy Metayer Post Office Building\".",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8419?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-16",
+            "latestAction": {
+                "actionDate": "2026-04-16",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "8321",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Artemis Accords Authorization Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8321?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-25",
+            "latestAction": {
+                "actionDate": "2026-03-26",
+                "text": "Ordered to be Reported by the Yeas and Nays: 41 - 5."
+            },
+            "number": "7674",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Venezuela Democratic Transition Strategy Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7674?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-18",
+            "latestAction": {
+                "actionDate": "2026-01-22",
+                "text": "Referred to the Subcommittee on Disability Assistance and Memorial Affairs."
+            },
+            "number": "6885",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Veterans Pensions Protection Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6885?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-11",
+            "latestAction": {
+                "actionDate": "2026-01-13",
+                "text": "Referred to the Subcommittee on Conservation, Research, and Biotechnology."
+            },
+            "number": "6660",
+            "policyArea": {
+                "name": "Animals"
+            },
+            "title": "Replace Animal Tests Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6660?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-11-21",
+            "latestAction": {
+                "actionDate": "2025-11-21",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "6274",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "Natural Disaster Risk Reinsurance Program Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6274?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-10-17",
+            "latestAction": {
+                "actionDate": "2025-12-01",
+                "text": "Referred to the Subcommittee on Economic Development, Public Buildings, and Emergency Management."
+            },
+            "number": "5780",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "Federal Emergency Management Continuity Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5780?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-10-10",
+            "latestAction": {
+                "actionDate": "2025-10-10",
+                "text": "Referred to the Committee on Rules, and in addition to the Committee on House Administration, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "802",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Requiring the House of Representatives to convene and hold recorded quorum calls during a Government shutdown, and for other purposes.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/802?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-08",
+            "latestAction": {
+                "actionDate": "2025-09-10",
+                "text": "Ordered to be Reported by Voice Vote."
+            },
+            "number": "5204",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "To make technical amendments to update statutory references to certain provisions classified to title 7, title 20, and title 43, United States Code, and to correct related technical errors.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5204?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-16",
+            "latestAction": {
+                "actionDate": "2025-07-16",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "4461",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To amend section 2112 of title 44, United States Code, to appropriately limit donations to Presidential Libraries and Centers.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4461?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-27",
+            "latestAction": {
+                "actionDate": "2025-06-27",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "4240",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Countering Untrusted Telecommunications Abroad Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4240?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-25",
+            "latestAction": {
+                "actionDate": "2025-06-25",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "4143",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "3D Printed Gun Safety Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4143?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-04",
+            "latestAction": {
+                "actionDate": "2025-06-04",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "3727",
+            "policyArea": {
+                "name": "Foreign Trade and International Finance"
+            },
+            "title": "Supporting American Allies Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3727?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-07",
+            "latestAction": {
+                "actionDate": "2025-05-07",
+                "text": "Referred to the Subcommittee on Economic Development, Public Buildings, and Emergency Management."
+            },
+            "number": "3251",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "Disaster Response Flexibility Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3251?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-07",
+            "latestAction": {
+                "actionDate": "2025-05-07",
+                "text": "Referred to the Subcommittee on Economic Development, Public Buildings, and Emergency Management."
+            },
+            "number": "3252",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "Disaster Housing Flexibility Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3252?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-24",
+            "latestAction": {
+                "actionDate": "2025-03-24",
+                "text": "Referred to the Subcommittee on Economic Development, Public Buildings, and Emergency Management."
+            },
+            "number": "2308",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "FEMA Independence Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2308?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-13",
+            "latestAction": {
+                "actionDate": "2025-02-13",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "1334",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "SASS Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1334?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-13",
+            "latestAction": {
+                "actionDate": "2025-02-13",
+                "text": "Referred to the Subcommittee on Emergency Management and Technology."
+            },
+            "number": "1335",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "MSD Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1335?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-04",
+            "latestAction": {
+                "actionDate": "2025-02-04",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "105",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Affirming the threats to world stability from a nuclear weapons-capable Islamic Republic of Iran.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/105?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-10-08",
+            "latestAction": {
+                "actionDate": "2024-10-08",
+                "text": "Referred to the House Committee on Small Business."
+            },
+            "number": "9946",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "To authorize the appropriation of $8,000,000,000 for disaster loans.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9946?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-10-01",
+            "latestAction": {
+                "actionDate": "2024-10-01",
+                "text": "Referred to the House Committee on Appropriations."
+            },
+            "number": "9905",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "To make supplemental appropriations for disaster relief in response to Hurricane Helene, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9905?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-10-01",
+            "latestAction": {
+                "actionDate": "2024-10-01",
+                "text": "Referred to the House Committee on Education and the Workforce."
+            },
+            "number": "9906",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "School Safety Notification System Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9906?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-08-30",
+            "latestAction": {
+                "actionDate": "2024-08-30",
+                "text": "Referred to the House Committee on Education and the Workforce."
+            },
+            "number": "9441",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Student Loan Interest Cap Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9441?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-15",
+            "latestAction": {
+                "actionDate": "2024-07-15",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "1360",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Honoring former fire department chief Corey Comperatore who was killed while shielding his family during the attempted assassination of the former President of the United States of America, Donald J. Trump.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1360?format=json"
+        },
+        {
+            "amendmentNumber": "1052",
+            "congress": 118,
+            "introducedDate": "2024-06-26",
+            "latestAction": {
+                "actionDate": "2024-06-27",
+                "actionTime": "11:53:35",
+                "text": "On agreeing to the Moskowitz amendment (A024) Agreed to by recorded vote: 269 - 144 (Roll no. 313). (consideration: CR H4345)"
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/1052?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-12",
+            "latestAction": {
+                "actionDate": "2024-06-12",
+                "text": "Referred to the Committee on Appropriations, and in addition to the Committee on the Budget, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "8716",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "Disaster Relief Fund Replenishment Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8716?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-01-29",
+            "latestAction": {
+                "actionDate": "2024-01-29",
+                "text": "Referred to the Committee on Appropriations, and in addition to the Committee on the Budget, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "7113",
+            "policyArea": {
+                "name": "Economics and Public Finance"
+            },
+            "title": "Making emergency supplemental appropriations in line with the President's request in response to the ongoing attack on Ukraine's sovereignty by Russia and in response to the attacks in Israel for the fiscal year ending September 30, 2024, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7113?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-01-18",
+            "latestAction": {
+                "actionDate": "2024-01-18",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "975",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Recognizing Associated Builders and Contractors Florida East Coast Chapter and the many vital contributions merit shop commercial, industrial, and infrastructure construction contractors make to the quality of life of the people of Florida.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/975?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-01",
+            "latestAction": {
+                "actionDate": "2023-11-01",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "836",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Urging the United States Government to enhance the Middle East region's capacity to dismantle and disrupt the illicit production and trafficking of the amphetamine-type stimulant also known as captagon, including the production of precursor chemicals.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/836?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-20",
+            "latestAction": {
+                "actionDate": "2023-09-21",
+                "text": "Referred to the Subcommittee on Economic Development, Public Buildings, and Emergency Management."
+            },
+            "number": "65",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Authorizing the use of the Capitol Grounds for the Congressional Sneaker Caucus Shoe Drive for the Homeless Community.",
+            "type": "HCONRES",
+            "url": "https://api.congress.gov/v3/bill/118/hconres/65?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-20",
+            "latestAction": {
+                "actionDate": "2023-09-21",
+                "text": "Referred to the Subcommittee on Economic Development, Public Buildings, and Emergency Management."
+            },
+            "number": "5599",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "FEMA Independence Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5599?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-20",
+            "latestAction": {
+                "actionDate": "2023-08-21",
+                "text": "Referred to the Subcommittee on Livestock, Dairy, and Poultry."
+            },
+            "number": "59",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Urging all countries to outlaw the dog and cat meat trade and to enforce existing laws against such trade.",
+            "type": "HCONRES",
+            "url": "https://api.congress.gov/v3/bill/118/hconres/59?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-22",
+            "latestAction": {
+                "actionDate": "2023-06-22",
+                "text": "Referred to the Committee on Appropriations, and in addition to the Committee on the Budget, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "4295",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "Disaster Relief Fund Replenishment Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4295?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-13",
+            "latestAction": {
+                "actionDate": "2023-06-13",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "4074",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "3D Printed Gun Safety Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4074?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-18",
+            "latestAction": {
+                "actionDate": "2023-05-18",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "3525",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "Natural Disaster Risk Reinsurance Program Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3525?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-09",
+            "latestAction": {
+                "actionDate": "2023-05-09",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "3155",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Protecting the Second Amendment through Responsible Gun Ownership Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3155?format=json"
+        }
+    ]
+}

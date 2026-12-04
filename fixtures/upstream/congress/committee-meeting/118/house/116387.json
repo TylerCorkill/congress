@@ -1,0 +1,276 @@
+{
+    "committeeMeeting": {
+        "chamber": "House",
+        "committees": [
+            {
+                "systemCode": "hsif17",
+                "url": "https://api.congress.gov/v3/committee/house/hsif17?format=json"
+            }
+        ],
+        "congress": 118,
+        "date": "2023-09-20T14:30:00Z",
+        "eventId": "116387",
+        "hearingTranscript": [
+            {
+                "jacketNumber": 64183,
+                "url": "https://api.congress.gov/v3/hearing/118/house/64183?format=json"
+            }
+        ],
+        "location": {
+            "building": "Rayburn House Office Building",
+            "room": "2322"
+        },
+        "meetingDocuments": [
+            {
+                "description": "H.R. ___, To establish a supply chain resiliency and crisis response program in the Department of Commerce, and for other purposes (Rep. Larry Bucshon)",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. ___, To establish a supply chain resiliency and crisis response program in the Department of Commerce, and for other purposes (Rep. Larry Bucshon)",
+                "url": "https://www.congress.gov/118/meeting/house/116387/documents/BILLS-118pih-ToestablishasupplychainresiliencyandcrisisresponseprogramintheDepartmentofCommerceandforotherpurposes.pdf"
+            },
+            {
+                "description": "Briefing Memo",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Briefing Memo",
+                "url": "https://www.congress.gov/118/meeting/house/116387/documents/HHRG-118-IF17-20230920-SD002.pdf"
+            },
+            {
+                "description": "The Honorable Cathy McMorris Rodgers",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "The Honorable Cathy McMorris Rodgers",
+                "url": "https://www.congress.gov/118/meeting/house/116387/documents/HHRG-118-IF17-MState-M001159-20230920.pdf"
+            },
+            {
+                "description": "The Honorable Janice D. Schakowsky",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "The Honorable Janice D. Schakowsky",
+                "url": "https://www.congress.gov/118/meeting/house/116387/documents/HHRG-118-IF17-MState-A000370-20230920.pdf"
+            },
+            {
+                "description": "The Honorable Frank Pallone, Jr.",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "The Honorable Frank Pallone, Jr.",
+                "url": "https://www.congress.gov/118/meeting/house/116387/documents/HHRG-118-IF17-MState-P000034-20230920.pdf"
+            },
+            {
+                "description": "The Honorable Lisa Blunt Rochester",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "The Honorable Lisa Blunt Rochester",
+                "url": "https://www.congress.gov/118/meeting/house/116387/documents/HHRG-118-IF17-MState-B001303-20230920.pdf"
+            },
+            {
+                "description": "Member Attendance",
+                "documentType": "Hearing: Member Roster",
+                "format": "PDF",
+                "name": "Member Attendance",
+                "url": "https://www.congress.gov/118/meeting/house/116387/documents/HHRG-118-IF17-20230920-MbrRoster.pdf"
+            },
+            {
+                "description": "The Honorable Gus M. Bilirakis",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "The Honorable Gus M. Bilirakis",
+                "url": "https://www.congress.gov/118/meeting/house/116387/documents/HHRG-118-IF17-MState-B001257-20230920.pdf"
+            },
+            {
+                "description": "Preliminary Hearing Transcript",
+                "documentType": "Hearing: Transcript",
+                "format": "PDF",
+                "name": "Preliminary Hearing Transcript",
+                "url": "https://www.congress.gov/118/meeting/house/116387/documents/HHRG-118-IF17-Transcript-20230920.pdf"
+            },
+            {
+                "description": "H.R. 5390, the Critical Infrastructure Manufacturing Feasibility Act (Rep. Mariannette Miller-Meeks)",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 5390, the Critical Infrastructure Manufacturing Feasibility Act (Rep. Mariannette Miller-Meeks)",
+                "url": "https://www.congress.gov/118/meeting/house/116387/documents/BILLS-118HR5390ih.pdf"
+            },
+            {
+                "description": "H.R. 5398, the Advancing Tech Startups Act (Rep. Bill Johnson)",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 5398, the Advancing Tech Startups Act (Rep. Bill Johnson)",
+                "url": "https://www.congress.gov/118/meeting/house/116387/documents/BILLS-118HR5398ih.pdf"
+            },
+            {
+                "description": "H.R. 5146, the Advancing Gig Economy Act (Rep. John Joyce)",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 5146, the Advancing Gig Economy Act (Rep. John Joyce)",
+                "url": "https://www.congress.gov/118/meeting/house/116387/documents/BILLS-118HR5146ih.pdf"
+            },
+            {
+                "description": "Documents for the Record",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Documents for the Record",
+                "url": "https://www.congress.gov/118/meeting/house/116387/documents/HHRG-118-IF17-20230920-SD294894.pdf"
+            },
+            {
+                "description": "NIST Grant/Contractor Report",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "NIST Grant/Contractor Report",
+                "url": "https://www.congress.gov/118/meeting/house/116387/documents/HHRG-118-IF17-20230920-SD001.pdf"
+            }
+        ],
+        "meetingStatus": "Scheduled",
+        "relatedItems": {
+            "bills": [
+                {
+                    "congress": 118,
+                    "number": "5390",
+                    "type": "HR",
+                    "url": "https://api.congress.gov/v3/bill/118/hr/5390?format=json"
+                },
+                {
+                    "congress": 118,
+                    "number": "5146",
+                    "type": "HR",
+                    "url": "https://api.congress.gov/v3/bill/118/hr/5146?format=json"
+                },
+                {
+                    "congress": 118,
+                    "number": "5398",
+                    "type": "HR",
+                    "url": "https://api.congress.gov/v3/bill/118/hr/5398?format=json"
+                }
+            ]
+        },
+        "title": "Mapping America’s Supply Chains: Solutions to Unleash Innovation, Boost Economic Resilience, and Beat China",
+        "type": "Hearing",
+        "updateDate": "2026-10-28T15:03:24Z",
+        "videos": [
+            {
+                "name": "America’s Supply Chains: Solutions to Unleash Innovation, Boost Economic Resilience, and Beat China",
+                "url": "https://www.congress.gov/event/118th-Congress/house-event/116387"
+            },
+            {
+                "name": "America’s Supply Chains: Solutions to Unleash Innovation, Boost Economic Resilience, and Beat China",
+                "url": "https://www.youtube.com/watch?v=vV18lJSTRws"
+            }
+        ],
+        "witnessDocuments": [
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116387/witnesses/HHRG-118-IF17-Bio-GriswoldC-20230920.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116387/witnesses/HHRG-118-IF17-Wstate-GriswoldC-20230920.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116387/witnesses/HHRG-118-IF17-TTF-GriswoldC-20230920.pdf"
+            },
+            {
+                "documentType": "Witness Support Document",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116387/witnesses/HHRG-118-IF17-Wstate-GriswoldC-20230920-SD039.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116387/witnesses/HHRG-118-IF17-Bio-GhazarianD-20230920.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116387/witnesses/HHRG-118-IF17-Wstate-GhazarianD-20230920.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116387/witnesses/HHRG-118-IF17-TTF-GhazarianD-20230920.pdf"
+            },
+            {
+                "documentType": "Witness Support Document",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116387/witnesses/HHRG-118-IF17-Wstate-GhazarianD-20230920-SD039.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116387/witnesses/HHRG-118-IF17-Bio-PaulS-20230920.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116387/witnesses/HHRG-118-IF17-Wstate-PaulS-20230920.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116387/witnesses/HHRG-118-IF17-TTF-PaulS-20230920.pdf"
+            },
+            {
+                "documentType": "Witness Support Document",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116387/witnesses/HHRG-118-IF17-Wstate-PaulS-20230920-SD010.pdf"
+            },
+            {
+                "documentType": "Witness Support Document",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116387/witnesses/HHRG-118-IF17-Wstate-PaulS-20230920-SD040.pdf"
+            },
+            {
+                "documentType": "Witness Support Document",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116387/witnesses/HHRG-118-IF17-Wstate-SlaughterJ-20230920-SD039.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116387/witnesses/HHRG-118-IF17-Bio-SlaughterJ-20230920.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116387/witnesses/HHRG-118-IF17-TTF-SlaughterJ-20230920.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116387/witnesses/HHRG-118-IF17-Wstate-SlaughterJ-20230920.pdf"
+            }
+        ],
+        "witnesses": [
+            {
+                "name": "Mr. Scott Paul",
+                "organization": "Alliance for American Manufacturing",
+                "position": "President"
+            },
+            {
+                "name": "Mr. Chris Griswold",
+                "organization": "American Compass",
+                "position": "Policy Director"
+            },
+            {
+                "name": "Mrs. Deena Ghazarian",
+                "organization": "Austere",
+                "position": "Founder and Chief Executive Officer"
+            },
+            {
+                "name": "Mr. Justin Slaughter",
+                "organization": "Paradigm",
+                "position": "Policy Director"
+            }
+        ]
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "eventId": "116387",
+        "format": "json"
+    }
+}

@@ -1,0 +1,202 @@
+{
+    "committeeMeeting": {
+        "chamber": "House",
+        "committees": [
+            {
+                "name": "House Energy and Commerce Subcommittee on Communications and Technology",
+                "systemCode": "hsif16",
+                "url": "https://api.congress.gov/v3/committee/house/hsif16?format=json"
+            }
+        ],
+        "congress": 118,
+        "date": "2023-11-14T15:00:00Z",
+        "eventId": "116588",
+        "location": {
+            "building": "Rayburn House Office Building",
+            "room": "2123"
+        },
+        "meetingDocuments": [
+            {
+                "description": "Opening Statement: Cathy McMorris Rodgers",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Opening Statement: Cathy McMorris Rodgers",
+                "url": "https://www.congress.gov/118/meeting/house/116588/documents/HHRG-118-IF16-MState-M001159-20231114.pdf"
+            },
+            {
+                "description": "Documents for the Record - 11.14.23 C&T Hearing",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Documents for the Record - 11.14.23 C&T Hearing",
+                "url": "https://www.congress.gov/118/meeting/house/116588/documents/HHRG-118-IF16-20231114-SD94226856.pdf"
+            },
+            {
+                "description": "Opening Statement: Doris Matsui",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Opening Statement: Doris Matsui",
+                "url": "https://www.congress.gov/118/meeting/house/116588/documents/HHRG-118-IF16-MState-M001163-20231114.pdf"
+            },
+            {
+                "description": "Opening Statement: Robert. E Latta",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Opening Statement: Robert. E Latta",
+                "url": "https://www.congress.gov/118/meeting/house/116588/documents/HHRG-118-IF16-MState-L000566-20231114.pdf"
+            },
+            {
+                "description": "Hearing Transcript",
+                "documentType": "Hearing: Transcript",
+                "format": "PDF",
+                "name": "Hearing Transcript",
+                "url": "https://www.congress.gov/118/meeting/house/116588/documents/HHRG-118-IF16-Transcript-20231114.pdf"
+            },
+            {
+                "description": "Opening Statement: Frank Pallone",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Opening Statement: Frank Pallone",
+                "url": "https://www.congress.gov/118/meeting/house/116588/documents/HHRG-118-IF16-MState-P000034-20231114.pdf"
+            },
+            {
+                "description": "Hearing Notice",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Hearing Notice",
+                "url": "https://www.congress.gov/118/meeting/house/116588/documents/HHRG-118-IF16-20231114-SD1655456.pdf"
+            },
+            {
+                "description": "Hearing Memo",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Hearing Memo",
+                "url": "https://www.congress.gov/118/meeting/house/116588/documents/HHRG-118-IF16-20231114-SD1346489.pdf"
+            }
+        ],
+        "meetingStatus": "Scheduled",
+        "title": "Leveraging AI to Enhance American Communications",
+        "type": "Hearing",
+        "updateDate": "2026-04-20T15:58:52Z",
+        "videos": [
+            {
+                "name": "Communications & Technology Subcommittee Hearing: \"Leveraging AI to Enhance American Communications”",
+                "url": "https://www.congress.gov/event/118th-Congress/house-event/116588"
+            },
+            {
+                "name": "Communications & Technology Subcommittee Hearing: \"Leveraging AI to Enhance American Communications”",
+                "url": "https://www.youtube.com/watch?v=-6FjmamMrdU"
+            }
+        ],
+        "witnessDocuments": [
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116588/witnesses/HHRG-118-IF16-TTF-RubinS-20231114.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116588/witnesses/HHRG-118-IF16-Wstate-YamanyS-20231114.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116588/witnesses/HHRG-118-IF16-Bio-YamanyS-20231114.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116588/witnesses/HHRG-118-IF16-TTF-TurnerLeeN-20231114.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116588/witnesses/HHRG-118-IF16-TTF-LangC-20231114.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116588/witnesses/HHRG-118-IF16-Wstate-TurnerLeeN-20231114.pdf"
+            },
+            {
+                "documentType": "Witness Support Document",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116588/witnesses/HHRG-118-IF16-Wstate-YamanyS-20231114-SD59494.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116588/witnesses/HHRG-118-IF16-Bio-TurnerLeeN-20231114.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116588/witnesses/HHRG-118-IF16-TTF-YamanyS-20231114.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116588/witnesses/HHRG-118-IF16-Bio-LangC-20231114.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116588/witnesses/HHRG-118-IF16-Wstate-LangC-20231114.pdf"
+            },
+            {
+                "documentType": "Witness Support Document",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116588/witnesses/HHRG-118-IF16-Wstate-LangC-20231114-SD156445.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116588/witnesses/HHRG-118-IF16-Bio-RubinS-20231114.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116588/witnesses/HHRG-118-IF16-Wstate-RubinS-20231114.pdf"
+            },
+            {
+                "documentType": "Witness Support Document",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116588/witnesses/HHRG-118-IF16-Wstate-RubinS-20231114-SD126164.pdf"
+            },
+            {
+                "documentType": "Witness Support Document",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116588/witnesses/HHRG-118-IF16-Wstate-TurnerLeeN-20231114-SD494894.pdf"
+            }
+        ],
+        "witnesses": [
+            {
+                "name": "Mr. Sam Rubin",
+                "organization": "Palo Alto Networks",
+                "position": "Vice President of Global Operations, Unit 42"
+            },
+            {
+                "name": "Dr. Sameh Yamany",
+                "organization": "VIAVI Solutions",
+                "position": "Chief Technology Officer"
+            },
+            {
+                "name": "Dr. Nicol Turner Lee",
+                "organization": "Brookings Institution",
+                "position": "Senior Fellow in Governance Studies and Director, Center for Technology Innovation"
+            },
+            {
+                "name": "Ms. Courtney Lang",
+                "organization": "The Information Technology Industry Council",
+                "position": "Vice President of Policy, Trust, Data, and Technology"
+            }
+        ]
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "eventId": "116588",
+        "format": "json"
+    }
+}

@@ -1,0 +1,670 @@
+{
+    "pagination": {
+        "count": 44
+    },
+    "request": {
+        "bioguideId": "k000401",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-07",
+            "latestAction": {
+                "actionDate": "2026-05-07",
+                "text": "Referred to the House Committee on Transportation and Infrastructure."
+            },
+            "number": "8692",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "SAM Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8692?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-16",
+            "latestAction": {
+                "actionDate": "2026-07-16",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "9746",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Biomass Facility Construction Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9746?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-13",
+            "latestAction": {
+                "actionDate": "2026-04-13",
+                "text": "Referred to the House Committee on Transportation and Infrastructure."
+            },
+            "number": "8252",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Gas Tax Reduction Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8252?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-20",
+            "latestAction": {
+                "actionDate": "2026-02-20",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "7619",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Keep Jobs in California Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7619?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-27",
+            "latestAction": {
+                "actionDate": "2026-01-27",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "7255",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Santini-Burton Modernization Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7255?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-16",
+            "latestAction": {
+                "actionDate": "2026-01-16",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "7139",
+            "policyArea": {
+                "name": "Housing and Community Development"
+            },
+            "title": "Housing Choice Voucher Fairness Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7139?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-03",
+            "latestAction": {
+                "actionDate": "2025-12-03",
+                "text": "Referred to the House Committee on Science, Space, and Technology."
+            },
+            "number": "6402",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Ensuring Safe and Ethical AI Development Through SAFE AI Research Grants",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6402?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-10-24",
+            "latestAction": {
+                "actionDate": "2025-10-24",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "5820",
+            "policyArea": {
+                "name": "Native Americans"
+            },
+            "title": "Mono Lake Kootzaduka’a Tribe Recognition Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5820?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-08",
+            "latestAction": {
+                "actionDate": "2025-09-09",
+                "text": "Referred to the Subcommittee on Economic Development, Public Buildings, and Emergency Management."
+            },
+            "number": "5194",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Beautifying Federal Civic Architecture Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5194?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-08-05",
+            "latestAction": {
+                "actionDate": "2026-05-12",
+                "text": "Motion to Discharge Committee filed by Mr. Kiley (CA). Petition No: 119-21. (<a href=\"https://clerk.house.gov/DischargePetition/2026051221\">Discharge petition</a> text with signatures.)"
+            },
+            "number": "4889",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To prohibit States from carrying out more than one Congressional redistricting after a decennial census and apportionment.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4889?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-27",
+            "latestAction": {
+                "actionDate": "2025-06-27",
+                "text": "Referred to the Committee on Ways and Means, and in addition to the Committee on Oversight and Government Reform, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "4232",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "No Tax Dollars for Riots",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4232?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-19",
+            "latestAction": {
+                "actionDate": "2026-12-01",
+                "actionTime": "10:15:06",
+                "text": "Rules Committee Resolution H. Res. 1679 Reported to House. Rule provides for consideration of H.R. 11142, H.R. 3495 and H.R. 5267. The resolution provides for consideration of H.R. 11142, H.R. 3495, and H.R. 5267 under a closed rule. The resolution provides for one hour of debate and one motion to recommit on each bill."
+            },
+            "number": "3495",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Direct Seller and Real Estate Agent Harmonization Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3495?format=json"
+        },
+        {
+            "amendmentNumber": "755",
+            "congress": 118,
+            "introducedDate": "2023-11-14",
+            "latestAction": {
+                "actionDate": "2023-11-14",
+                "actionTime": "18:17:22",
+                "text": "On agreeing to the Kiley amendment (A031) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/755?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-01",
+            "latestAction": {
+                "actionDate": "2025-05-01",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "3152",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Patent Eligibility Restoration Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3152?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-24",
+            "latestAction": {
+                "actionDate": "2025-04-24",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committee on Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "3007",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Medicare Protection Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3007?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-03",
+            "latestAction": {
+                "actionDate": "2025-04-03",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "2634",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Free Speech On Campus Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2634?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-05",
+            "latestAction": {
+                "actionDate": "2025-03-06",
+                "text": "Sponsor introductory remarks on measure. (CR H1032-1033)"
+            },
+            "number": "1874",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "To amend the Coastal Zone Management Act of 1972 to establish a conclusive presumption that a State concurs to certain activities, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1874?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-13",
+            "latestAction": {
+                "actionDate": "2026-02-20",
+                "text": "Placed on the Union Calendar, Calendar No. 432."
+            },
+            "number": "1320",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Modern Worker Security Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1320?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-13",
+            "latestAction": {
+                "actionDate": "2026-02-20",
+                "text": "Placed on the Union Calendar, Calendar No. 431."
+            },
+            "number": "1319",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Modern Worker Empowerment Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1319?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-04",
+            "latestAction": {
+                "actionDate": "2025-02-04",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "948",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "SAFE HOME Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/948?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-31",
+            "latestAction": {
+                "actionDate": "2025-01-31",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "864",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Freedom to Cooperate Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/864?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-31",
+            "latestAction": {
+                "actionDate": "2025-01-31",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "863",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "National Human Trafficking Database Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/863?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-21",
+            "latestAction": {
+                "actionDate": "2025-01-21",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "584",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "No Medicaid for Illegal Immigrants Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/584?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-06",
+            "latestAction": {
+                "actionDate": "2025-01-07",
+                "text": "Referred to the Subcommittee on Railroads, Pipelines, and Hazardous Materials."
+            },
+            "number": "213",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "To prohibit the use of Federal financial assistance for a certain high-speed rail development project in the State of California, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/213?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-12-06",
+            "latestAction": {
+                "actionDate": "2024-12-06",
+                "text": "Referred to the House Committee on Science, Space, and Technology."
+            },
+            "number": "10320",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "New Space Age Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10320?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-10-22",
+            "latestAction": {
+                "actionDate": "2024-10-22",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "10029",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "National Human Trafficking Database Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10029?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-06",
+            "latestAction": {
+                "actionDate": "2024-09-06",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "9474",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Patent Eligibility Restoration Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9474?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-24",
+            "latestAction": {
+                "actionDate": "2025-01-04",
+                "text": "Became Public Law No: 118-259."
+            },
+            "number": "9124",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "To name the Department of Veterans Affairs community-based outpatient clinic in Auburn, California, as the \"Louis A. Conter VA Clinic\".",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9124?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-08",
+            "latestAction": {
+                "actionDate": "2024-05-08",
+                "text": "Referred to the House Committee on Education and the Workforce."
+            },
+            "number": "1212",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Ending campus encampments.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1212?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-26",
+            "latestAction": {
+                "actionDate": "2024-04-26",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "8133",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "To amend title 10, United States Code, to permit the Secretary concerned to furnish mortuary services in the case of certain citizens of the United States who die outside of the United States, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8133?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-06",
+            "latestAction": {
+                "actionDate": "2024-04-05",
+                "text": "Placed on the Union Calendar, Calendar No. 369."
+            },
+            "number": "116",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Department of Labor relating to \"Employee or Independent Contractor Classification Under the Fair Labor Standards Act\".",
+            "type": "HJRES",
+            "url": "https://api.congress.gov/v3/bill/118/hjres/116?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-12-19",
+            "latestAction": {
+                "actionDate": "2023-12-19",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "6861",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "SAFE HOME Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6861?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-01",
+            "latestAction": {
+                "actionDate": "2023-11-01",
+                "text": "Referred to the House Committee on Education and the Workforce."
+            },
+            "number": "833",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Condemning antisemitism on college campuses.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/833?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-10-30",
+            "latestAction": {
+                "actionDate": "2023-10-30",
+                "text": "Referred to the House Committee on Education and the Workforce."
+            },
+            "number": "825",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Condemning antisemitism on college campuses.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/825?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-10-26",
+            "latestAction": {
+                "actionDate": "2023-10-26",
+                "text": "Referred to the House Committee on Science, Space, and Technology."
+            },
+            "number": "6088",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Ensuring Safe and Ethical AI Development Through SAFE AI Research Grants",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6088?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-08-25",
+            "latestAction": {
+                "actionDate": "2023-08-25",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "665",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "A resolution recognizing Lieutenant Commander Louis A. Conter, the last living survivor of the USS Arizona during the December 7, 1941, attack on Pearl Harbor and the United States Territory of Hawaii.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/665?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-27",
+            "latestAction": {
+                "actionDate": "2023-10-25",
+                "text": "Placed on the Union Calendar, Calendar No. 204."
+            },
+            "number": "4957",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Department of Labor Succession Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4957?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-17",
+            "latestAction": {
+                "actionDate": "2023-07-17",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "4684",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "No Sanctuary for Criminals Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4684?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-21",
+            "latestAction": {
+                "actionDate": "2024-01-22",
+                "text": "Received in the Senate and Read twice and referred to the Committee on the Judiciary."
+            },
+            "number": "4250",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "PRESS Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4250?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-18",
+            "latestAction": {
+                "actionDate": "2023-11-14",
+                "text": "Received in the Senate and Read twice and referred to the Committee on the Judiciary."
+            },
+            "number": "3506",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "To make technical amendments to update statutory references to certain provisions classified to title 7, title 20, and title 43, United States Code, and to correct related technical errors.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3506?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-18",
+            "latestAction": {
+                "actionDate": "2023-05-18",
+                "text": "Referred to the House Committee on Education and the Workforce."
+            },
+            "number": "3505",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Free Speech On Campus Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3505?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-17",
+            "latestAction": {
+                "actionDate": "2023-05-22",
+                "text": "Referred to the Subcommittee on Indian and Insular Affairs ."
+            },
+            "number": "3427",
+            "policyArea": {
+                "name": "Native Americans"
+            },
+            "title": "Mono Lake Kutzadikaa Tribe Recognition Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3427?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-05",
+            "latestAction": {
+                "actionDate": "2023-05-05",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "3097",
+            "policyArea": {
+                "name": "Native Americans"
+            },
+            "title": "To amend the Bridgeport Indian Colony Land Trust, Health, and Economic Development Act of 2012 to remove the restriction on class II gaming on certain land in California.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3097?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-04-18",
+            "latestAction": {
+                "actionDate": "2023-04-18",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "57",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Proposing an amendment to the Constitution of the United States relative to the election of Senators.",
+            "type": "HJRES",
+            "url": "https://api.congress.gov/v3/bill/118/hjres/57?format=json"
+        }
+    ]
+}

@@ -1,0 +1,58 @@
+{
+    "houseRollCallVote": {
+        "congress": 118,
+        "identifier": 11822024486,
+        "legislationNumber": "9600",
+        "legislationType": "HR",
+        "legislationUrl": "https://www.congress.gov/bill/118/house-bill/9600",
+        "result": "Passed",
+        "rollCallNumber": 486,
+        "sessionNumber": 2,
+        "sourceDataURL": "https://clerk.house.gov/evs/2024/roll486.xml",
+        "startDate": "2024-12-05T17:22:00-05:00",
+        "updateDate": "2025-05-30T23:27:29-04:00",
+        "votePartyTotal": [
+            {
+                "nayTotal": 15,
+                "notVotingTotal": 17,
+                "party": {
+                    "name": "Republican",
+                    "type": "R"
+                },
+                "presentTotal": 2,
+                "voteParty": "R",
+                "yeaTotal": 185
+            },
+            {
+                "nayTotal": 0,
+                "notVotingTotal": 17,
+                "party": {
+                    "name": "Democrat",
+                    "type": "D"
+                },
+                "presentTotal": 0,
+                "voteParty": "D",
+                "yeaTotal": 196
+            },
+            {
+                "nayTotal": 0,
+                "notVotingTotal": 0,
+                "party": {
+                    "name": "Independent",
+                    "type": "I"
+                },
+                "presentTotal": 0,
+                "voteParty": "I",
+                "yeaTotal": 0
+            }
+        ],
+        "voteQuestion": "On Motion to Suspend the Rules and Pass",
+        "voteType": "2/3 Yea-And-Nay"
+    },
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "session": "2"
+    }
+}

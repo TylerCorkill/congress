@@ -1,0 +1,17 @@
+{
+    "houseRequirement": {
+        "activeRecord": true,
+        "frequency": "Not later than March 1 of fiscal years 2018 through 2024.",
+        "legalAuthority": "Public Law 115–130, section 2; (132 Stat. 333)",
+        "nature": "Private medical evidence in support of claims for Department of Veterans Affairs benefits.",
+        "number": 12634,
+        "parentAgency": "Department of Veterans Affairs",
+        "submittingAgency": "Department of Veterans Affairs",
+        "submittingOfficial": "Secretary",
+        "updateDate": "2021-11-05"
+    },
+    "request": {
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

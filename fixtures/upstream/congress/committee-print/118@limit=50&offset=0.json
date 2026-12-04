@@ -1,0 +1,363 @@
+{
+    "committeePrints": [
+        {
+            "chamber": "Senate",
+            "congress": 118,
+            "jacketNumber": 53579,
+            "updateDate": "2026-11-18T02:28:45Z",
+            "url": "https://api.congress.gov/v3/committee-print/118/senate/53579?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "congress": 118,
+            "jacketNumber": 50858,
+            "updateDate": "2026-11-18T02:28:45Z",
+            "url": "https://api.congress.gov/v3/committee-print/118/senate/50858?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "congress": 118,
+            "jacketNumber": 53580,
+            "updateDate": "2026-11-18T02:28:45Z",
+            "url": "https://api.congress.gov/v3/committee-print/118/senate/53580?format=json"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 51183,
+            "updateDate": "2026-10-01T03:58:25Z",
+            "url": "https://api.congress.gov/v3/committee-print/118/house/51183?format=json"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 51741,
+            "updateDate": "2026-10-01T03:58:25Z",
+            "url": "https://api.congress.gov/v3/committee-print/118/house/51741?format=json"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 51400,
+            "updateDate": "2026-09-30T01:43:22Z",
+            "url": "https://api.congress.gov/v3/committee-print/118/house/51400?format=json"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 55837,
+            "updateDate": "2026-09-27T03:58:19Z",
+            "url": "https://api.congress.gov/v3/committee-print/118/house/55837?format=json"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 57586,
+            "updateDate": "2026-08-22T03:58:46Z",
+            "url": "https://api.congress.gov/v3/committee-print/118/house/57586?format=json"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 56968,
+            "updateDate": "2026-06-13T03:58:33Z",
+            "url": "https://api.congress.gov/v3/committee-print/118/house/56968?format=json"
+        },
+        {
+            "chamber": "NoChamber",
+            "congress": 118,
+            "jacketNumber": 52994,
+            "updateDate": "2026-03-09T16:43:17Z",
+            "url": "https://api.congress.gov/v3/committee-print/118/nochamber/52994?format=json"
+        },
+        {
+            "chamber": "NoChamber",
+            "congress": 118,
+            "jacketNumber": 55649,
+            "updateDate": "2026-03-09T16:43:17Z",
+            "url": "https://api.congress.gov/v3/committee-print/118/nochamber/55649?format=json"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 55009,
+            "updateDate": "2026-02-25T22:19:39Z",
+            "url": "https://api.congress.gov/v3/committee-print/118/house/55009?format=json"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 52887,
+            "updateDate": "2026-02-25T20:03:20Z",
+            "url": "https://api.congress.gov/v3/committee-print/118/house/52887?format=json"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 52886,
+            "updateDate": "2026-02-25T19:58:18Z",
+            "url": "https://api.congress.gov/v3/committee-print/118/house/52886?format=json"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 54432,
+            "updateDate": "2025-12-17T14:28:14Z",
+            "url": "https://api.congress.gov/v3/committee-print/118/house/54432?format=json"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 57101,
+            "updateDate": "2025-12-08T13:43:18Z",
+            "url": "https://api.congress.gov/v3/committee-print/118/house/57101?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "congress": 118,
+            "jacketNumber": 59444,
+            "updateDate": "2025-11-28T15:58:17Z",
+            "url": "https://api.congress.gov/v3/committee-print/118/senate/59444?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "congress": 118,
+            "jacketNumber": 58130,
+            "updateDate": "2025-09-11T00:43:18Z",
+            "url": "https://api.congress.gov/v3/committee-print/118/senate/58130?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "congress": 118,
+            "jacketNumber": 56851,
+            "updateDate": "2025-08-19T13:58:18Z",
+            "url": "https://api.congress.gov/v3/committee-print/118/senate/56851?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "congress": 118,
+            "jacketNumber": 57824,
+            "updateDate": "2025-08-01T15:28:19Z",
+            "url": "https://api.congress.gov/v3/committee-print/118/senate/57824?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "congress": 118,
+            "jacketNumber": 57664,
+            "updateDate": "2025-06-23T14:28:19Z",
+            "url": "https://api.congress.gov/v3/committee-print/118/senate/57664?format=json"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 50700,
+            "updateDate": "2025-06-11T21:58:14Z",
+            "url": "https://api.congress.gov/v3/committee-print/118/house/50700?format=json"
+        },
+        {
+            "chamber": "NoChamber",
+            "congress": 118,
+            "jacketNumber": 58326,
+            "updateDate": "2025-06-03T15:43:17Z",
+            "url": "https://api.congress.gov/v3/committee-print/118/nochamber/58326?format=json"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 50665,
+            "updateDate": "2025-05-28T13:09:00Z",
+            "url": "https://api.congress.gov/v3/committee-print/118/house/50665?format=json"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 50485,
+            "updateDate": "2025-05-28T13:08:53Z",
+            "url": "https://api.congress.gov/v3/committee-print/118/house/50485?format=json"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 54353,
+            "updateDate": "2025-05-28T13:03:50Z",
+            "url": "https://api.congress.gov/v3/committee-print/118/house/54353?format=json"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 59985,
+            "updateDate": "2025-05-16T16:58:15Z",
+            "url": "https://api.congress.gov/v3/committee-print/118/house/59985?format=json"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 57443,
+            "updateDate": "2025-04-30T14:28:14Z",
+            "url": "https://api.congress.gov/v3/committee-print/118/house/57443?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "congress": 118,
+            "jacketNumber": 59361,
+            "updateDate": "2025-03-21T01:58:18Z",
+            "url": "https://api.congress.gov/v3/committee-print/118/senate/59361?format=json"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 58231,
+            "updateDate": "2025-03-05T13:58:14Z",
+            "url": "https://api.congress.gov/v3/committee-print/118/house/58231?format=json"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 57717,
+            "updateDate": "2025-02-06T15:58:15Z",
+            "url": "https://api.congress.gov/v3/committee-print/118/house/57717?format=json"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 57717,
+            "updateDate": "2025-02-06T15:58:15Z",
+            "url": "https://api.congress.gov/v3/committee-print/118/house/57717?format=json"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 57155,
+            "updateDate": "2025-02-04T17:28:20Z",
+            "url": "https://api.congress.gov/v3/committee-print/118/house/57155?format=json"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 57154,
+            "updateDate": "2025-02-04T17:28:18Z",
+            "url": "https://api.congress.gov/v3/committee-print/118/house/57154?format=json"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 57153,
+            "updateDate": "2025-02-04T17:28:15Z",
+            "url": "https://api.congress.gov/v3/committee-print/118/house/57153?format=json"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 57152,
+            "updateDate": "2025-02-01T12:28:16Z",
+            "url": "https://api.congress.gov/v3/committee-print/118/house/57152?format=json"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 57151,
+            "updateDate": "2025-02-01T09:58:15Z",
+            "url": "https://api.congress.gov/v3/committee-print/118/house/57151?format=json"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 56550,
+            "updateDate": "2025-01-14T13:45:22Z",
+            "url": "https://api.congress.gov/v3/committee-print/118/house/56550?format=json"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 57838,
+            "updateDate": "2025-01-10T14:58:12Z",
+            "url": "https://api.congress.gov/v3/committee-print/118/house/57838?format=json"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 57715,
+            "updateDate": "2024-12-20T16:58:17Z",
+            "url": "https://api.congress.gov/v3/committee-print/118/house/57715?format=json"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 55183,
+            "updateDate": "2024-12-10T01:28:16Z",
+            "url": "https://api.congress.gov/v3/committee-print/118/house/55183?format=json"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 55451,
+            "updateDate": "2024-12-10T01:28:15Z",
+            "url": "https://api.congress.gov/v3/committee-print/118/house/55451?format=json"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 55711,
+            "updateDate": "2024-12-10T01:28:14Z",
+            "url": "https://api.congress.gov/v3/committee-print/118/house/55711?format=json"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 55712,
+            "updateDate": "2024-12-10T01:28:13Z",
+            "url": "https://api.congress.gov/v3/committee-print/118/house/55712?format=json"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 57102,
+            "updateDate": "2024-11-04T17:28:29Z",
+            "url": "https://api.congress.gov/v3/committee-print/118/house/57102?format=json"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 57104,
+            "updateDate": "2024-11-04T16:58:34Z",
+            "url": "https://api.congress.gov/v3/committee-print/118/house/57104?format=json"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 57098,
+            "updateDate": "2024-11-04T16:43:37Z",
+            "url": "https://api.congress.gov/v3/committee-print/118/house/57098?format=json"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 57103,
+            "updateDate": "2024-11-04T16:28:22Z",
+            "url": "https://api.congress.gov/v3/committee-print/118/house/57103?format=json"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 57099,
+            "updateDate": "2024-11-04T16:28:21Z",
+            "url": "https://api.congress.gov/v3/committee-print/118/house/57099?format=json"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 57096,
+            "updateDate": "2024-11-04T16:28:19Z",
+            "url": "https://api.congress.gov/v3/committee-print/118/house/57096?format=json"
+        }
+    ],
+    "pagination": {
+        "count": 119,
+        "next": "https://api.congress.gov/v3/committee-print/118?offset=50&limit=50&format=json"
+    },
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

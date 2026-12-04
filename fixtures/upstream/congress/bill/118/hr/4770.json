@@ -1,0 +1,86 @@
+{
+    "bill": {
+        "actions": {
+            "count": 12,
+            "url": "https://api.congress.gov/v3/bill/118/hr/4770/actions?format=json"
+        },
+        "cboCostEstimates": [
+            {
+                "description": "As ordered reported by the House Committee on Natural Resources on October 26, 2023\n",
+                "pubDate": "2024-02-22T21:28:00Z",
+                "title": "H.R. 4770, Chesapeake Bay Science, Education, and Ecosystem Enhancement Act of 2023",
+                "url": "https://www.cbo.gov/publication/60001"
+            }
+        ],
+        "committeeReports": [
+            {
+                "citation": "H. Rept. 118-434",
+                "url": "https://api.congress.gov/v3/committee-report/118/HRPT/434?format=json"
+            }
+        ],
+        "committees": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hr/4770/committees?format=json"
+        },
+        "congress": 118,
+        "constitutionalAuthorityStatementText": "<pre>\n[Congressional Record Volume 169, Number 125 (Thursday, July 20, 2023)]\n[House]\nFrom the Congressional Record Online through the Government Publishing Office [<a href=\"https://www.gpo.gov\">www.gpo.gov</a>]\nBy Mr. SARBANES:\nH.R. 4770.\nCongress has the power to enact this legislation pursuant\nto the following:\nPursuant to clause 7 of Rule XII of the Rules of the House\nof Representatives, the following statement is submitted\nregarding the specific powers granted to Congress in the\nConstitution to enact the accompanying bill or joint\nresolution. Congress has the power to enact this legislation\npursuant to the following: Article I, Section 8 of the U.S.\nConstitution.\nThe single subject of this legislation is:\nEnvironmental Education\n[Page H3889]\n</pre>",
+        "cosponsors": {
+            "count": 14,
+            "countIncludingWithdrawnCosponsors": 14,
+            "url": "https://api.congress.gov/v3/bill/118/hr/4770/cosponsors?format=json"
+        },
+        "introducedDate": "2023-07-20",
+        "latestAction": {
+            "actionDate": "2024-04-02",
+            "text": "Placed on the Union Calendar, Calendar No. 359."
+        },
+        "legislationUrl": "https://www.congress.gov/bill/118th-congress/house-bill/4770",
+        "number": "4770",
+        "originChamber": "House",
+        "originChamberCode": "H",
+        "policyArea": {
+            "name": "Environmental Protection"
+        },
+        "relatedBills": {
+            "count": 3,
+            "url": "https://api.congress.gov/v3/bill/118/hr/4770/relatedbills?format=json"
+        },
+        "sponsors": [
+            {
+                "bioguideId": "S001168",
+                "district": 3,
+                "firstName": "John",
+                "fullName": "Rep. Sarbanes, John P. [D-MD-3]",
+                "isByRequest": "N",
+                "lastName": "Sarbanes",
+                "middleName": "P.",
+                "party": "D",
+                "state": "MD",
+                "url": "https://api.congress.gov/v3/member/S001168?format=json"
+            }
+        ],
+        "subjects": {
+            "count": 32,
+            "url": "https://api.congress.gov/v3/bill/118/hr/4770/subjects?format=json"
+        },
+        "textVersions": {
+            "count": 2,
+            "url": "https://api.congress.gov/v3/bill/118/hr/4770/text?format=json"
+        },
+        "title": "Chesapeake Bay Science, Education, and Ecosystem Enhancement Act of 2023",
+        "titles": {
+            "count": 4,
+            "url": "https://api.congress.gov/v3/bill/118/hr/4770/titles?format=json"
+        },
+        "type": "HR",
+        "updateDate": "2026-09-22T17:08:42Z",
+        "updateDateIncludingText": "2026-11-26T17:27:38Z"
+    },
+    "request": {
+        "billNumber": "4770",
+        "billType": "hr",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

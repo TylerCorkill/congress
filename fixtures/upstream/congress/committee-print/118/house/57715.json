@@ -1,0 +1,34 @@
+{
+    "committeePrint": [
+        {
+            "chamber": "House",
+            "citation": "118-2",
+            "committees": [
+                {
+                    "name": "Committee on House Administration",
+                    "systemCode": "hsha00",
+                    "url": "https://api.congress.gov/v3/committee/house/hsha00?format=json"
+                }
+            ],
+            "congress": 118,
+            "jacketNumber": 57715,
+            "number": "2",
+            "text": {
+                "count": 2,
+                "url": "https://api.congress.gov/v3/committee-print/118/house/57715/text?format=json"
+            },
+            "title": "MODERNIZATION EFFORTS IN THE U.S. HOUSE OF REPRESENTATIVES",
+            "updateDate": "2024-12-20T16:58:17Z"
+        }
+    ],
+    "pagination": {
+        "count": 1
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "57715"
+    }
+}

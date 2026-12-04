@@ -1,0 +1,44 @@
+{
+    "committeeReports": [
+        {
+            "associatedBill": [
+                {
+                    "congress": 118,
+                    "number": "385",
+                    "type": "S",
+                    "url": "https://api.congress.gov/v3/bill/118/s/385?format=json"
+                }
+            ],
+            "chamber": "Senate",
+            "citation": "S. Rept. 118-9",
+            "committees": [
+                {
+                    "name": "Indian Affairs Committee",
+                    "systemCode": "slia00",
+                    "url": "https://api.congress.gov/v3/committee/senate/slia00?format=json"
+                }
+            ],
+            "congress": 118,
+            "isConferenceReport": false,
+            "issueDate": "2023-04-18T04:00:00Z",
+            "number": 9,
+            "part": 1,
+            "reportType": "S.Rept.",
+            "sessionNumber": 1,
+            "text": {
+                "count": 2,
+                "url": "https://api.congress.gov/v3/committee-report/118/srpt/9/text?format=json"
+            },
+            "title": "TO AMEND THE NATIVE AMERICAN TOURISM AND IMPROVING VISITOR EXPERIENCE ACT TO AUTHORIZE GRANTS TO INDIAN TRIBES, TRIBAL ORGANIZATIONS, AND NATIVE HAWAIIAN ORGANIZATIONS, AND FOR OTHER PURPOSES",
+            "type": "SRPT",
+            "updateDate": "2025-05-27T14:16:38Z"
+        }
+    ],
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "reportNumber": "9",
+        "reportType": "srpt"
+    }
+}

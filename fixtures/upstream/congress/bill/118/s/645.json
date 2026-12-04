@@ -1,0 +1,70 @@
+{
+    "bill": {
+        "actions": {
+            "count": 6,
+            "url": "https://api.congress.gov/v3/bill/118/s/645/actions?format=json"
+        },
+        "congress": 118,
+        "cosponsors": {
+            "count": 12,
+            "countIncludingWithdrawnCosponsors": 12,
+            "url": "https://api.congress.gov/v3/bill/118/s/645/cosponsors?format=json"
+        },
+        "introducedDate": "2023-03-02",
+        "latestAction": {
+            "actionDate": "2023-03-07",
+            "actionTime": "18:24:14",
+            "text": "Held at the desk."
+        },
+        "legislationUrl": "https://www.congress.gov/bill/118th-congress/senate-bill/645",
+        "number": "645",
+        "originChamber": "Senate",
+        "originChamberCode": "S",
+        "policyArea": {
+            "name": "Crime and Law Enforcement"
+        },
+        "relatedBills": {
+            "count": 2,
+            "url": "https://api.congress.gov/v3/bill/118/s/645/relatedbills?format=json"
+        },
+        "sponsors": [
+            {
+                "bioguideId": "G000386",
+                "firstName": "Chuck",
+                "fullName": "Sen. Grassley, Chuck [R-IA]",
+                "isByRequest": "N",
+                "lastName": "Grassley",
+                "party": "R",
+                "state": "IA",
+                "url": "https://api.congress.gov/v3/member/G000386?format=json"
+            }
+        ],
+        "subjects": {
+            "count": 9,
+            "url": "https://api.congress.gov/v3/bill/118/s/645/subjects?format=json"
+        },
+        "summaries": {
+            "count": 2,
+            "url": "https://api.congress.gov/v3/bill/118/s/645/summaries?format=json"
+        },
+        "textVersions": {
+            "count": 2,
+            "url": "https://api.congress.gov/v3/bill/118/s/645/text?format=json"
+        },
+        "title": "Fighting Post-Traumatic Stress Disorder Act of 2023",
+        "titles": {
+            "count": 3,
+            "url": "https://api.congress.gov/v3/bill/118/s/645/titles?format=json"
+        },
+        "type": "S",
+        "updateDate": "2026-12-01T04:16:37Z",
+        "updateDateIncludingText": "2026-12-01T04:16:37Z"
+    },
+    "request": {
+        "billNumber": "645",
+        "billType": "s",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

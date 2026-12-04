@@ -1,0 +1,21 @@
+{
+    "houseRequirement": {
+        "activeRecord": true,
+        "frequency": "Not later than 180 days after the end of each fiscal year.",
+        "legalAuthority": "34 U.S.C. 11293(a)(6); Public Law 93–415, section 404(a)(6) (as amended by Public Law 113–38, section 2(b)); (127 Stat. 527)",
+        "matchingCommunications": {
+            "count": 2,
+            "url": "https://api.congress.gov/v3/house-requirement/12186/matching-communications?format=json"
+        },
+        "nature": "Missing Children's Program review.",
+        "number": 12186,
+        "parentAgency": "Department of Justice",
+        "submittingAgency": "Office of Juvenile Justice and Delinquency Prevention",
+        "submittingOfficial": "Administrator",
+        "updateDate": "2021-11-05"
+    },
+    "request": {
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

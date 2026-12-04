@@ -1,0 +1,130 @@
+{
+    "committeeMeeting": {
+        "chamber": "House",
+        "committees": [
+            {
+                "name": "House Veterans' Affairs Subcommittee on Oversight and Investigations",
+                "systemCode": "hsvr08",
+                "url": "https://api.congress.gov/v3/committee/house/hsvr08?format=json"
+            }
+        ],
+        "congress": 118,
+        "date": "2024-09-24T19:00:00Z",
+        "eventId": "117673",
+        "hearingTranscript": [
+            {
+                "jacketNumber": 58233,
+                "url": "https://api.congress.gov/v3/hearing/118/house/58233?format=json"
+            }
+        ],
+        "location": {
+            "building": "Cannon House Office Building",
+            "room": "360"
+        },
+        "meetingDocuments": [
+            {
+                "description": "Statement for the Record - American Association of Nurse Anesthesiology",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Statement for the Record - American Association of Nurse Anesthesiology",
+                "url": "https://www.congress.gov/118/meeting/house/117673/documents/HHRG-118-VR08-20240924-SD002.pdf"
+            },
+            {
+                "description": "Hearing Notice",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Hearing Notice",
+                "url": "https://www.congress.gov/118/meeting/house/117673/documents/HHRG-118-VR08-20240924-SD001.pdf"
+            },
+            {
+                "description": "Witness List",
+                "documentType": "Hearing: Witness List",
+                "format": "PDF",
+                "name": "Witness List",
+                "url": "https://www.congress.gov/118/meeting/house/117673/documents/HHRG-118-VR08-WList-20240924.pdf"
+            },
+            {
+                "description": "Final Printed Hearing",
+                "documentType": "Hearing: Transcript",
+                "format": "PDF",
+                "name": "Final Printed Hearing",
+                "url": "https://www.congress.gov/118/meeting/house/117673/documents/HHRG-118-VR08-Transcript-20240924.pdf"
+            }
+        ],
+        "meetingStatus": "Rescheduled",
+        "title": "VA Accountability: What has Happened to Hampton?",
+        "type": "Hearing",
+        "updateDate": "2026-07-01T19:04:09Z",
+        "witnessDocuments": [
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117673/witnesses/HHRG-118-VR08-Wstate-CrewsP-20240924.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117673/witnesses/HHRG-118-VR08-Bio-CrewsP-20240924.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117673/witnesses/HHRG-118-VR08-TTF-CrewsP-20240924.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117673/witnesses/HHRG-118-VR08-Bio-KotlerMDF-20240924.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117673/witnesses/HHRG-118-VR08-TTF-KotlerMDF-20240924.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117673/witnesses/HHRG-118-VR08-Bio-DannenbergW-20240924.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117673/witnesses/HHRG-118-VR08-TTF-DannenbergW-20240924.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117673/witnesses/HHRG-118-VR08-Wstate-BaptisteJ-20240924.pdf"
+            }
+        ],
+        "witnesses": [
+            {
+                "name": "Mr. Frederick Kotler, MD",
+                "organization": "U.S. Department of Veterans Affairs, Office of the Medical Inspector",
+                "position": "Interim Medical Inspector"
+            },
+            {
+                "name": "Mr. Paul S. Crews",
+                "organization": "U.S. Department of Veterans Affairs",
+                "position": "Veterans Integrated Services Network 6 Director"
+            },
+            {
+                "name": "Mr. Walt C. Dannenberg",
+                "organization": "U.S. Department of Veterans Affairs, VA Hampton Health Care",
+                "position": "Acting Executive Director"
+            },
+            {
+                "name": "Dr. Jennifer Baptiste",
+                "organization": "U.S. Department of Veterans Affairs, Office of Inspector General",
+                "position": "Deputy Assistant Inspector General for Healthcare Inspections"
+            }
+        ]
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "eventId": "117673",
+        "format": "json"
+    }
+}

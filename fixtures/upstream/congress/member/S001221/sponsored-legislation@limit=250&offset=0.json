@@ -1,0 +1,1050 @@
+{
+    "pagination": {
+        "count": 70
+    },
+    "request": {
+        "bioguideId": "s001221",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-11-19",
+            "latestAction": {
+                "actionDate": "2026-11-19",
+                "text": "Referred to the House Committee on Transportation and Infrastructure."
+            },
+            "number": "11118",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Right-of-Way Infrastructure Development Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/11118?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-11-12",
+            "latestAction": {
+                "actionDate": "2026-11-12",
+                "text": "Referred to the House Committee on Small Business."
+            },
+            "number": "11027",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Enhancing Competition in Contracting Orders Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/11027?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-11-02",
+            "latestAction": {
+                "actionDate": "2026-11-02",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "221",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Proposing an amendment to the Constitution of the United States giving Congress power to regulate campaign contributions for Federal elections.",
+            "type": "HJRES",
+            "url": "https://api.congress.gov/v3/bill/119/hjres/221?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-10-29",
+            "latestAction": {
+                "actionDate": "2026-10-29",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "10943",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Counsel for Kids Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10943?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-24",
+            "latestAction": {
+                "actionDate": "2026-09-24",
+                "text": "Referred to the House Committee on Transportation and Infrastructure."
+            },
+            "number": "10603",
+            "policyArea": {
+                "name": "Water Resources Development"
+            },
+            "title": "Kent County Environmental Infrastructure Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10603?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-24",
+            "latestAction": {
+                "actionDate": "2026-09-24",
+                "text": "Referred to the House Committee on Transportation and Infrastructure."
+            },
+            "number": "10602",
+            "policyArea": {
+                "name": "Water Resources Development"
+            },
+            "title": "Ottawa County Environmental Infrastructure Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10602?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-24",
+            "latestAction": {
+                "actionDate": "2026-09-24",
+                "text": "Referred to the House Committee on Transportation and Infrastructure."
+            },
+            "number": "10601",
+            "policyArea": {
+                "name": "Water Resources Development"
+            },
+            "title": "Muskegon County Environmental Infrastructure Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10601?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-19",
+            "latestAction": {
+                "actionDate": "2026-06-24",
+                "text": "Received in the Senate and Read twice and referred to the Committee on the Judiciary."
+            },
+            "number": "8882",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Main Street Competes Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8882?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-14",
+            "latestAction": {
+                "actionDate": "2026-05-14",
+                "text": "Referred to the House Committee on Transportation and Infrastructure."
+            },
+            "number": "8835",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Streamlined Apportionment, Flexibility, and Efficiency Transit Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8835?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-07",
+            "latestAction": {
+                "actionDate": "2026-05-07",
+                "text": "Referred to the Committee on Small Business, and in addition to the Committee on Financial Services, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "8708",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Main Street BRIDGE Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8708?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-04",
+            "latestAction": {
+                "actionDate": "2026-05-04",
+                "text": "Referred to the House Committee on Small Business."
+            },
+            "number": "8664",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "SBA AI Adoption Reporting Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8664?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-23",
+            "latestAction": {
+                "actionDate": "2026-04-23",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "8491",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Postal Alert and Weather Preparedness Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8491?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-23",
+            "latestAction": {
+                "actionDate": "2026-04-23",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "1214",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Celebrating the 75th anniversary of the International Hearing Society.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1214?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-21",
+            "latestAction": {
+                "actionDate": "2026-04-21",
+                "text": "Referred to the Committee on Agriculture, and in addition to the Committee on Education and Workforce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "8424",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Promoting Access to Local Agriculture Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8424?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-15",
+            "latestAction": {
+                "actionDate": "2026-09-15",
+                "text": "Referred to the House Committee on Small Business."
+            },
+            "number": "10399",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Currency Options, Information, and Navigation Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10399?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-03",
+            "latestAction": {
+                "actionDate": "2026-09-03",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "10286",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Consumer Affordability and Pricing Concessions Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10286?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-08-20",
+            "latestAction": {
+                "actionDate": "2026-08-20",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "10134",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Local Health Care Protection Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10134?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-08-20",
+            "latestAction": {
+                "actionDate": "2026-08-20",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committees on Ways and Means, and Education and Workforce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "10133",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Fair Prescription Pricing Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10133?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-30",
+            "latestAction": {
+                "actionDate": "2026-07-30",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "10005",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Data Center Resource Disclosure Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10005?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-30",
+            "latestAction": {
+                "actionDate": "2026-07-30",
+                "text": "Referred to the Committee on Oversight and Government Reform, and in addition to the Committee on Armed Services, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "10004",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Defending Our Energy and Water Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10004?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-21",
+            "latestAction": {
+                "actionDate": "2026-07-21",
+                "text": "Referred to the House Committee on Small Business."
+            },
+            "number": "9818",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Women’s Business Centers Improvement Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9818?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-15",
+            "latestAction": {
+                "actionDate": "2026-07-15",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "9714",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Capping Appointed Positions Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9714?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-29",
+            "latestAction": {
+                "actionDate": "2026-09-15",
+                "text": "Ordered to be Reported (Amended) by Voice Vote."
+            },
+            "number": "9530",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Quiet Skies Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9530?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-25",
+            "latestAction": {
+                "actionDate": "2026-06-25",
+                "text": "Referred to the House Committee on Transportation and Infrastructure."
+            },
+            "number": "9484",
+            "policyArea": {
+                "name": "Water Resources Development"
+            },
+            "title": "Water Reservoir Transparency Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9484?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-25",
+            "latestAction": {
+                "actionDate": "2026-06-25",
+                "text": "Referred to the House Committee on Transportation and Infrastructure."
+            },
+            "number": "9483",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Clean Ports for Commerce Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9483?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-11",
+            "latestAction": {
+                "actionDate": "2026-06-11",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "9299",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Advancing Next-Generation Genetic Learning for Effective Resource Strategy Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9299?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-29",
+            "latestAction": {
+                "actionDate": "2026-05-29",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "9077",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Hormone Health Data and Research Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9077?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-21",
+            "latestAction": {
+                "actionDate": "2026-05-21",
+                "text": "Referred to the House Committee on Transportation and Infrastructure."
+            },
+            "number": "8998",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Researching Innovative Shipbuilding and Next-Generation Transit Infrastructure for Durable and Efficient Systems",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8998?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-21",
+            "latestAction": {
+                "actionDate": "2026-05-21",
+                "text": "Referred to the House Committee on Transportation and Infrastructure."
+            },
+            "number": "1317",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Expressing support for the designation of May 24 as \"National Aviation Maintenance Technician Day\" or \"National AMT Day\" to commemorate the work of aviation maintenance professionals.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1317?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-21",
+            "latestAction": {
+                "actionDate": "2026-07-22",
+                "text": "Ordered to be Reported by Voice Vote."
+            },
+            "number": "8999",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To designate the facility of the United States Postal Service located at 324 Washington Avenue, Suite 1 in Grand Haven, Michigan, as the \"Ell Thomas Simantz Post Office Building\".",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8999?format=json"
+        },
+        {
+            "amendmentNumber": "204",
+            "congress": 119,
+            "introducedDate": "2026-04-30",
+            "latestAction": {
+                "actionDate": "2026-04-30",
+                "actionTime": "02:12:25",
+                "text": "On agreeing to the Scholten amendment (A026) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/hamdt/204?format=json"
+        },
+        {
+            "amendmentNumber": "201",
+            "congress": 119,
+            "introducedDate": "2026-04-30",
+            "latestAction": {
+                "actionDate": "2026-04-30",
+                "actionTime": "02:02:24",
+                "text": "On agreeing to the Scholten amendment (A023) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/hamdt/201?format=json"
+        },
+        {
+            "amendmentNumber": "202",
+            "congress": 119,
+            "introducedDate": "2026-04-30",
+            "latestAction": {
+                "actionDate": "2026-04-30",
+                "actionTime": "10:52:59",
+                "text": "On agreeing to the Scholten amendment (A024) as modified Agreed to by recorded vote: 233 - 194 (Roll no. 150). (consideration: CR H3307-3308)"
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/hamdt/202?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-02",
+            "latestAction": {
+                "actionDate": "2026-04-02",
+                "text": "Referred to the Committee on Transportation and Infrastructure, and in addition to the Committee on Science, Space, and Technology, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "8186",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Roadway Resiliency Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8186?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-24",
+            "latestAction": {
+                "actionDate": "2026-03-20",
+                "text": "Referred to the Subcommittee on Conservation, Research, and Biotechnology."
+            },
+            "number": "7665",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Friends in the Field Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7665?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-04",
+            "latestAction": {
+                "actionDate": "2026-03-20",
+                "text": "Placed on the Union Calendar, Calendar No. 487."
+            },
+            "number": "7376",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Local Water Protection Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7376?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-21",
+            "latestAction": {
+                "actionDate": "2026-01-22",
+                "text": "Referred to the Subcommittee on Aviation."
+            },
+            "number": "7191",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Fatigued Pilot Protection Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7191?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-14",
+            "latestAction": {
+                "actionDate": "2026-01-14",
+                "text": "Referred to the House Committee on Science, Space, and Technology."
+            },
+            "number": "7077",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "To amend the Research and Development, Competition, and Innovation Act to require a plan for data collection and analytical capability relating to the skilled technical workforce, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7077?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-14",
+            "latestAction": {
+                "actionDate": "2026-01-14",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "7076",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "To require the Secretary of Defense to report on certain contracts and awards to small business concerns, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7076?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-09",
+            "latestAction": {
+                "actionDate": "2026-01-09",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "7002",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Justice for Exploited Children Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7002?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-11-25",
+            "latestAction": {
+                "actionDate": "2025-11-25",
+                "text": "Referred to the Committee on Ways and Means, and in addition to the Committee on Education and Workforce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "6312",
+            "policyArea": {
+                "name": "Families"
+            },
+            "title": "Tri-Share Child Care Pilot Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6312?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-11-20",
+            "latestAction": {
+                "actionDate": "2025-11-20",
+                "text": "Referred to the House Committee on Transportation and Infrastructure."
+            },
+            "number": "6228",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Unlocking Affordable Housing Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6228?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-10-28",
+            "latestAction": {
+                "actionDate": "2025-12-02",
+                "text": "Referred to the Subcommittee on Commodity Markets, Digital Assets, and Rural Development."
+            },
+            "number": "5858",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "CATCH IT Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5858?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-10-17",
+            "latestAction": {
+                "actionDate": "2026-01-26",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Small Business and Entrepreneurship."
+            },
+            "number": "5784",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "AI–WISE Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5784?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-17",
+            "latestAction": {
+                "actionDate": "2025-09-18",
+                "text": "Referred to the Subcommittee on Water Resources and Environment."
+            },
+            "number": "5445",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Federal-State Partnership for Clean Water Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5445?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-08",
+            "latestAction": {
+                "actionDate": "2025-09-08",
+                "text": "Referred to the Committee on Small Business, and in addition to the Committee on Science, Space, and Technology, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "5212",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "SBIR/STTR Innovation Workforce Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5212?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-04",
+            "latestAction": {
+                "actionDate": "2025-09-04",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "5158",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Fair Price Device Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5158?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-08-12",
+            "latestAction": {
+                "actionDate": "2025-08-12",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "4962",
+            "policyArea": {
+                "name": "Foreign Trade and International Finance"
+            },
+            "title": "Toll of Tariffs Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4962?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-08-12",
+            "latestAction": {
+                "actionDate": "2025-08-13",
+                "text": "Referred to the Subcommittee on Water Resources and Environment."
+            },
+            "number": "4961",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Public Utility Remediation and Enhancement for Water Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4961?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-08-08",
+            "latestAction": {
+                "actionDate": "2025-08-08",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "4938",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Facts First Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4938?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-11",
+            "latestAction": {
+                "actionDate": "2025-06-12",
+                "text": "Referred to the Subcommittee on Highways and Transit."
+            },
+            "number": "3932",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Rural Upgrades for Road Access and Local Growth Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3932?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-11",
+            "latestAction": {
+                "actionDate": "2025-06-12",
+                "text": "Referred to the Subcommittee on Highways and Transit."
+            },
+            "number": "3933",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Paving the Way for American Industry Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3933?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-11",
+            "latestAction": {
+                "actionDate": "2025-06-12",
+                "text": "Referred to the Subcommittee on Highways and Transit."
+            },
+            "number": "3931",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Kids on the Go Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3931?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-04",
+            "latestAction": {
+                "actionDate": "2025-06-04",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "3735",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "IG Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3735?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-07",
+            "latestAction": {
+                "actionDate": "2025-05-07",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "3255",
+            "policyArea": {
+                "name": "Native Americans"
+            },
+            "title": "Grand River Bands of Ottawa Indians Restoration Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3255?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-24",
+            "latestAction": {
+                "actionDate": "2025-02-24",
+                "text": "Referred to the Subcommittee on Coast Guard and Maritime Transportation."
+            },
+            "number": "1542",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Pay Our Coast Guard Parity Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1542?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-06",
+            "latestAction": {
+                "actionDate": "2025-12-16",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Environment and Public Works."
+            },
+            "number": "1098",
+            "policyArea": {
+                "name": "Animals"
+            },
+            "title": "To reauthorize the Junior Duck Stamp Conservation and Design Program Act of 1994.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1098?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-06",
+            "latestAction": {
+                "actionDate": "2025-02-06",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "1099",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "CLEAR Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1099?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-16",
+            "latestAction": {
+                "actionDate": "2025-01-16",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "536",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Agricultural Environmental Stewardship Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/536?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-08-02",
+            "latestAction": {
+                "actionDate": "2025-01-04",
+                "text": "Became Public Law No: 118-260."
+            },
+            "number": "9285",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To designate the facility of the United States Postal Service located at 3913 Leland Avenue Northwest in Comstock Park, Michigan, as the \"Captain Miguel Justin Nava Post Office\".",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9285?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-26",
+            "latestAction": {
+                "actionDate": "2023-09-26",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "5732",
+            "policyArea": {
+                "name": "Native Americans"
+            },
+            "title": "Grand River Bands of Ottawa Indians Restoration Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5732?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-13",
+            "latestAction": {
+                "actionDate": "2023-09-26",
+                "text": "Placed on the Union Calendar, Calendar No. 181."
+            },
+            "number": "5424",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Main Street Competes Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5424?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-13",
+            "latestAction": {
+                "actionDate": "2024-02-13",
+                "text": "Placed on the Union Calendar, Calendar No. 311."
+            },
+            "number": "5450",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "To amend the Small Business Act to modify the application of price evaluation preference for qualified HUBZone small business concerns to certain contracts, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5450?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-26",
+            "latestAction": {
+                "actionDate": "2023-09-25",
+                "text": "Referred to the Subcommittee on Nutrition, Foreign Agriculture, and Horticulture."
+            },
+            "number": "4943",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Enabling Farmers to Benefit from Processing Nutrition Programs Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4943?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-24",
+            "latestAction": {
+                "actionDate": "2023-05-25",
+                "text": "Referred to the Subcommittee on Aviation."
+            },
+            "number": "442",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Expressing support for the designation of May 24 as \"National Aviation Maintenance Technician Day\" or \"National AMT Day\" to commemorate the work of aviation maintenance professionals.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/442?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-04-18",
+            "latestAction": {
+                "actionDate": "2023-04-19",
+                "text": "Referred to the Subcommittee on Coast Guard and Maritime Transportation."
+            },
+            "number": "2693",
+            "policyArea": {
+                "name": "Economics and Public Finance"
+            },
+            "title": "Pay Our Coast Guard Parity Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2693?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-04-13",
+            "latestAction": {
+                "actionDate": "2023-04-13",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "2621",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Honoring Vocational Education Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2621?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-03-29",
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Sponsor introductory remarks on measure. (CR H1662)"
+            },
+            "number": "2388",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Justice for Exploited Children Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2388?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-12",
+            "latestAction": {
+                "actionDate": "2024-11-20",
+                "text": "Subcommittee Hearings Held"
+            },
+            "number": "7642",
+            "policyArea": {
+                "name": "Animals"
+            },
+            "title": "To reauthorize the Junior Duck Stamp Conservation and Design Program Act of 1994 (16 U.S.C. 719 et seq.).",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7642?format=json"
+        },
+        {
+            "amendmentNumber": "54",
+            "congress": 118,
+            "introducedDate": "2023-01-26",
+            "latestAction": {
+                "actionDate": "2023-01-27",
+                "actionTime": "11:50:41",
+                "text": "On agreeing to the Scholten amendment (A053) Failed by recorded vote: 207 - 221 (Roll no. 77). (consideration: CR H459-460)"
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/54?format=json"
+        }
+    ]
+}

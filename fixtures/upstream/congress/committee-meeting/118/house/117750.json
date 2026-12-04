@@ -1,0 +1,139 @@
+{
+    "committeeMeeting": {
+        "chamber": "House",
+        "committees": [
+            {
+                "name": "House Veterans' Affairs Subcommittee on Economic Opportunity",
+                "systemCode": "hsvr10",
+                "url": "https://api.congress.gov/v3/committee/house/hsvr10?format=json"
+            }
+        ],
+        "congress": 118,
+        "date": "2024-12-11T15:30:00Z",
+        "eventId": "117750",
+        "hearingTranscript": [
+            {
+                "jacketNumber": 58135,
+                "url": "https://api.congress.gov/v3/hearing/118/house/58135?format=json"
+            }
+        ],
+        "location": {
+            "building": "Cannon House Office Building",
+            "room": "360"
+        },
+        "meetingDocuments": [
+            {
+                "description": "Statement for the Record - Veterans Education Success",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Statement for the Record - Veterans Education Success",
+                "url": "https://www.congress.gov/118/meeting/house/117750/documents/HHRG-118-VR10-20241211-SD004.pdf"
+            },
+            {
+                "description": "Final Printed Hearing",
+                "documentType": "Hearing: Transcript",
+                "format": "PDF",
+                "name": "Final Printed Hearing",
+                "url": "https://www.congress.gov/118/meeting/house/117750/documents/HHRG-118-VR10-Transcript-20241211.pdf"
+            },
+            {
+                "description": "Hearing Notice",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Hearing Notice",
+                "url": "https://www.congress.gov/118/meeting/house/117750/documents/HHRG-118-VR10-20241211-SD001.pdf"
+            },
+            {
+                "description": "Witness List",
+                "documentType": "Hearing: Witness List",
+                "format": "PDF",
+                "name": "Witness List",
+                "url": "https://www.congress.gov/118/meeting/house/117750/documents/HHRG-118-VR10-WList-20241211.pdf"
+            },
+            {
+                "description": "Statement for the Record - Student Veterans of America",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Statement for the Record - Student Veterans of America",
+                "url": "https://www.congress.gov/118/meeting/house/117750/documents/HHRG-118-VR10-20241211-SD003.pdf"
+            },
+            {
+                "description": "Statement for the Record - Veterans of Foreign Wars of the US",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Statement for the Record - Veterans of Foreign Wars of the US",
+                "url": "https://www.congress.gov/118/meeting/house/117750/documents/HHRG-118-VR10-20241211-SD002.pdf"
+            }
+        ],
+        "meetingStatus": "Scheduled",
+        "title": "Examining the Effectiveness of the Veterans Readiness and Employment (VR&E) Program",
+        "type": "Hearing",
+        "updateDate": "2026-09-05T01:11:23Z",
+        "witnessDocuments": [
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117750/witnesses/HHRG-118-VR10-TTF-HowellJ-20241211.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117750/witnesses/HHRG-118-VR10-TTF-GlindemannK-20241211.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117750/witnesses/HHRG-118-VR10-Wstate-PamperinN-20241211.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117750/witnesses/HHRG-118-VR10-Wstate-HowellJ-20241211.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117750/witnesses/HHRG-118-VR10-Bio-HowellJ-20241211.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117750/witnesses/HHRG-118-VR10-Wstate-GlindemannK-20241211.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117750/witnesses/HHRG-118-VR10-Bio-GlindemannK-20241211.pdf"
+            }
+        ],
+        "witnesses": [
+            {
+                "name": "Mr. Nick Pamperin",
+                "organization": "Veterans Benefits Administration, U.S. Department of Veterans Affairs",
+                "position": "Executive Director, Veteran Readiness and Employment"
+            },
+            {
+                "name": "Mr. Kenneth P. Smith",
+                "organization": "Veterans Benefits Administration, U.S. Department of Veterans Affairs",
+                "position": "Assistant Deputy Undersecretary, Operation Management Team"
+            },
+            {
+                "name": "Ms. Julie Howell",
+                "organization": "Paralyzed Veterans of America",
+                "position": "Associate Legislative Director for Government Relations"
+            },
+            {
+                "name": "Mr. Keith Glindemann",
+                "organization": "National Association of Veteran Program Administrators",
+                "position": "President"
+            }
+        ]
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "eventId": "117750",
+        "format": "json"
+    }
+}

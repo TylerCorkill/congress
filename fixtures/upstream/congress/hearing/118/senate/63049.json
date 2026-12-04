@@ -1,0 +1,41 @@
+{
+    "hearing": {
+        "chamber": "Senate",
+        "citation": "S.Hrg.118-778",
+        "committees": [
+            {
+                "name": "Senate Judiciary Committee",
+                "systemCode": "ssju00",
+                "url": "https://api.congress.gov/v3/committee/senate/ssju00?format=json"
+            }
+        ],
+        "congress": 118,
+        "dates": [
+            {
+                "date": "2024-07-23"
+            }
+        ],
+        "formats": [
+            {
+                "type": "Formatted Text",
+                "url": "https://congress.gov/118/chrg/CHRG-118shrg63049/generated/CHRG-118shrg63049.htm"
+            },
+            {
+                "type": "PDF",
+                "url": "https://congress.gov/118/chrg/CHRG-118shrg63049/CHRG-118shrg63049.pdf"
+            }
+        ],
+        "jacketNumber": 63049,
+        "libraryOfCongressIdentifier": "LC75827",
+        "number": 778,
+        "title": "HEALTH IMPACTS OF ABORTION BAN ON GEORGIA WOMEN",
+        "updateDate": "2026-09-25T02:06:24Z"
+    },
+    "request": {
+        "chamber": "senate",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "63049"
+    }
+}

@@ -1,0 +1,44 @@
+{
+    "hearing": {
+        "associatedMeeting": {
+            "eventId": "116301",
+            "url": "https://api.congress.gov/v3/committee-meeting/118/house/116301?format=json"
+        },
+        "chamber": "House",
+        "citation": "H.Hrg.118",
+        "committees": [
+            {
+                "name": "Committee on House Administration",
+                "systemCode": "hsha00",
+                "url": "https://api.congress.gov/v3/committee/house/hsha00?format=json"
+            }
+        ],
+        "congress": 118,
+        "dates": [
+            {
+                "date": "2023-09-20"
+            }
+        ],
+        "formats": [
+            {
+                "type": "Formatted Text",
+                "url": "https://congress.gov/118/chrg/CHRG-118hhrg55865/generated/CHRG-118hhrg55865.htm"
+            },
+            {
+                "type": "PDF",
+                "url": "https://congress.gov/118/chrg/CHRG-118hhrg55865/CHRG-118hhrg55865.pdf"
+            }
+        ],
+        "jacketNumber": 55865,
+        "libraryOfCongressIdentifier": "LC75937",
+        "title": "OVERSIGHT OF THE FEDERAL ELECTION COMMISSION",
+        "updateDate": "2026-10-31T03:07:04Z"
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "55865"
+    }
+}

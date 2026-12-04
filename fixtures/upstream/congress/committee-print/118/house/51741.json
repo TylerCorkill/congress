@@ -1,0 +1,34 @@
+{
+    "committeePrint": [
+        {
+            "chamber": "House",
+            "citation": "118-A",
+            "committees": [
+                {
+                    "name": "Homeland Security Committee",
+                    "systemCode": "hshm00",
+                    "url": "https://api.congress.gov/v3/committee/house/hshm00?format=json"
+                }
+            ],
+            "congress": 118,
+            "jacketNumber": 51741,
+            "number": "A",
+            "text": {
+                "count": 2,
+                "url": "https://api.congress.gov/v3/committee-print/118/house/51741/text?format=json"
+            },
+            "title": "COMMITTEE ON HOMELAND SECURITY U.S. HOUSE OF REPRESENTATIVES",
+            "updateDate": "2026-10-01T03:58:25Z"
+        }
+    ],
+    "pagination": {
+        "count": 1
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "51741"
+    }
+}

@@ -1,0 +1,30 @@
+{
+    "request": {
+        "communicationNum": "7015",
+        "congress": "118",
+        "contentType": "application/json",
+        "execCommunicationType": "ec",
+        "format": "json"
+    },
+    "senateCommunication": {
+        "abstract": "A communication from the Assistant to the Director of the Office of Regulatory Affairs and Collaborative Action, Bureau of Indian Affairs, Department of the Interior, transmitting, pursuant to law, the report of a rule entitled \"Self-Governance PROGRESS Act Regulations\" (RIN1076-AF62) received in the Office of the President of the Senate on December 20, 2024; to the Committee on Indian Affairs.",
+        "chamber": "Senate",
+        "committees": [
+            {
+                "name": "Indian Affairs Committee",
+                "referralDate": "2024-12-20",
+                "systemCode": "slia00",
+                "url": "https://api.congress.gov/v3/committee/senate/slia00?format=json"
+            }
+        ],
+        "communicationType": {
+            "code": "EC",
+            "name": "Executive Communication"
+        },
+        "congress": 118,
+        "congressionalRecordDate": "2024-12-20",
+        "number": 7015,
+        "sessionNumber": 2,
+        "updateDate": "2024-12-21T11:15:15Z"
+    }
+}

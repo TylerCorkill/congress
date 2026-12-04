@@ -1,0 +1,687 @@
+{
+    "pagination": {
+        "count": 45
+    },
+    "request": {
+        "bioguideId": "l000602",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-11-19",
+            "latestAction": {
+                "actionDate": "2026-11-19",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "11104",
+            "policyArea": {
+                "name": null
+            },
+            "title": "Prohibiting Detention of Youth Status Offenders Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/11104?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-23",
+            "latestAction": {
+                "actionDate": "2026-04-23",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "8484",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Hazard Pay for Health Care Heroes Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8484?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-15",
+            "latestAction": {
+                "actionDate": "2026-04-15",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "8303",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Revitalizing America’s Schoolyards Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8303?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-03",
+            "latestAction": {
+                "actionDate": "2026-09-03",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "10277",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Access to School Supplies Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10277?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-23",
+            "latestAction": {
+                "actionDate": "2025-07-23",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "4693",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "College Athlete Right to Organize Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4693?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-16",
+            "latestAction": {
+                "actionDate": "2026-07-16",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "9751",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Consumer Appeal Rights Enforcement Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9751?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-30",
+            "latestAction": {
+                "actionDate": "2026-06-30",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "9556",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Support Our Miners Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9556?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-24",
+            "latestAction": {
+                "actionDate": "2026-06-24",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "9437",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Right to Vote Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9437?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-26",
+            "latestAction": {
+                "actionDate": "2026-05-26",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "9029",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Coal Cleanup Taxpayer Protection Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9029?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-17",
+            "latestAction": {
+                "actionDate": "2026-03-17",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "1119",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Impeaching Pamela Bondi, Attorney General of the United States, for high crimes and misdemeanors.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1119?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-20",
+            "latestAction": {
+                "actionDate": "2026-02-20",
+                "text": "Referred to the Committee on Financial Services, and in addition to the Committee on House Administration, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "7623",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Freedom House Ambulance Service Congressional Gold Medal Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7623?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-22",
+            "latestAction": {
+                "actionDate": "2026-01-22",
+                "text": "Referred to the Committee on Oversight and Government Reform, and in addition to the Committee on Transportation and Infrastructure, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "7220",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "COINTELPRO Full Disclosure Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7220?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-15",
+            "latestAction": {
+                "actionDate": "2026-01-15",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "7110",
+            "policyArea": {
+                "name": "Civil Rights and Liberties, Minority Issues"
+            },
+            "title": "Eliminating Bias in Algorithmic Systems Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7110?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-13",
+            "latestAction": {
+                "actionDate": "2026-01-13",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "990",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Recognizing the 113th anniversary of Delta Sigma Theta Sorority, Incorporated.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/990?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-02",
+            "latestAction": {
+                "actionDate": "2025-09-02",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "5088",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Union Participation for All Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5088?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-25",
+            "latestAction": {
+                "actionDate": "2025-07-25",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "4761",
+            "policyArea": {
+                "name": "Housing and Community Development"
+            },
+            "title": "Eviction Right to Counsel Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4761?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-15",
+            "latestAction": {
+                "actionDate": "2025-07-15",
+                "text": "Referred to the Committee on the Judiciary, and in addition to the Committees on Energy and Commerce, Education and Workforce, Transportation and Infrastructure, and Financial Services, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "4387",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "People’s Response Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4387?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-14",
+            "latestAction": {
+                "actionDate": "2025-07-14",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "4373",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Equality in Laws Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4373?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-10",
+            "latestAction": {
+                "actionDate": "2025-07-10",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "4337",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Congressional Oversight Access Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4337?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-24",
+            "latestAction": {
+                "actionDate": "2025-06-24",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "540",
+            "policyArea": {
+                "name": "Civil Rights and Liberties, Minority Issues"
+            },
+            "title": "Supporting the values of the Equity or Else quality-of-life platform and acknowledging the need for the House of Representatives to use the platform as a holistic framework for drafting and implementing policy that promotes racial and economic equity for all across various social issues.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/540?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-06",
+            "latestAction": {
+                "actionDate": "2025-06-06",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "3815",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "True Justice Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3815?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-15",
+            "latestAction": {
+                "actionDate": "2025-05-15",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "414",
+            "policyArea": {
+                "name": "Civil Rights and Liberties, Minority Issues"
+            },
+            "title": "Recognizing that the United States has a moral and legal obligation to provide reparations for the crime of enslavement of Africans and its lasting harm on the lives of millions of Black people in the United States.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/414?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-14",
+            "latestAction": {
+                "actionDate": "2025-04-14",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "2912",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Oligarch Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2912?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-26",
+            "latestAction": {
+                "actionDate": "2025-03-26",
+                "text": "Referred to the House Committee on House Administration."
+            },
+            "number": "2352",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Abolish Super PACs Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2352?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-13",
+            "latestAction": {
+                "actionDate": "2025-01-13",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "35",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Recognizing the 112th Anniversary of Delta Sigma Theta Sorority, Incorporated.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/35?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-12-31",
+            "latestAction": {
+                "actionDate": "2024-12-31",
+                "text": "Referred to the Committee on Oversight and Accountability, and in addition to the Committee on Small Business, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "10563",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Ensuring Efficiency and Fairness in Federal Subcontracting Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10563?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-12-20",
+            "latestAction": {
+                "actionDate": "2024-12-20",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "10551",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "HONORS Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10551?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-12-20",
+            "latestAction": {
+                "actionDate": "2024-12-20",
+                "text": "Referred to the Committee on Education and the Workforce, and in addition to the Committee on Agriculture, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "10552",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "School Lunch Debt Cancellation Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10552?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-12-19",
+            "latestAction": {
+                "actionDate": "2024-12-19",
+                "text": "Referred to the House Committee on Education and the Workforce."
+            },
+            "number": "10534",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Creating Positive College Campus Racial Climates Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10534?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-12-19",
+            "latestAction": {
+                "actionDate": "2024-12-19",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "10535",
+            "policyArea": {
+                "name": "Housing and Community Development"
+            },
+            "title": "Eviction Right to Counsel Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10535?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-12-18",
+            "latestAction": {
+                "actionDate": "2024-12-18",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "10496",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "True Justice Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10496?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-12-10",
+            "latestAction": {
+                "actionDate": "2024-12-10",
+                "text": "Referred to the Committee on Foreign Affairs, and in addition to the Committee on the Judiciary, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "10343",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "SANCTIONS in the West Bank Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10343?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-11-18",
+            "latestAction": {
+                "actionDate": "2024-11-20",
+                "text": "Ordered to be Reported in the Nature of a Substitute by the Yeas and Nays: 39 - 0."
+            },
+            "number": "10151",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Modernizing Data Practices to Improve Government Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10151?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-11-01",
+            "latestAction": {
+                "actionDate": "2024-11-01",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "10092",
+            "policyArea": {
+                "name": "Civil Rights and Liberties, Minority Issues"
+            },
+            "title": "Eliminating Bias in Algorithmic Systems Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10092?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-10-18",
+            "latestAction": {
+                "actionDate": "2024-10-18",
+                "text": "Referred to the Subcommittee on Railroads, Pipelines, and Hazardous Materials."
+            },
+            "number": "9998",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Rail Bridge Safety and Transparency Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9998?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-10-08",
+            "latestAction": {
+                "actionDate": "2024-10-09",
+                "text": "Referred to the Subcommittee on Economic Development, Public Buildings, and Emergency Management."
+            },
+            "number": "9944",
+            "policyArea": {
+                "name": "Housing and Community Development"
+            },
+            "title": "Keeping Affordable Housing in Forgotten Communities Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9944?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-27",
+            "latestAction": {
+                "actionDate": "2024-09-27",
+                "text": "Referred to the Committee on Education and the Workforce, and in addition to the Committees on Ways and Means, and Oversight and Accountability, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "9873",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "American Stability Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9873?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-25",
+            "latestAction": {
+                "actionDate": "2024-07-10",
+                "text": "Sponsor introductory remarks on measure. (CR H4561)"
+            },
+            "number": "8825",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Right to Vote Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8825?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-01",
+            "latestAction": {
+                "actionDate": "2024-09-03",
+                "text": "Referred to the Subcommittee on General Farm Commodities, Risk Management, and Credit."
+            },
+            "number": "8210",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Future Farmers and Ranchers of Tomorrow Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8210?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-29",
+            "latestAction": {
+                "actionDate": "2024-03-08",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "1042",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Recognizing the historical contributions and value of the Freedom House Ambulance Service.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1042?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-10-26",
+            "latestAction": {
+                "actionDate": "2023-10-26",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "819",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Recognizing the 5-year anniversary of the horrific antisemitic attack at the Tree of Life Synagogue in Pittsburgh, Pennsylvania, on October 27, 2018, and condemning antisemitism.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/819?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-25",
+            "latestAction": {
+                "actionDate": "2024-05-01",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Energy and Natural Resources."
+            },
+            "number": "4877",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Abandoned Well Remediation Research and Development Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4877?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-27",
+            "latestAction": {
+                "actionDate": "2025-01-02",
+                "text": "Became Public Law No: 118-215."
+            },
+            "number": "4955",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "To name the community-based outpatient clinic of the Department of Veterans Affairs in Monroeville, Pennsylvania, as the \"Henry Parham VA Clinic\".",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4955?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-25",
+            "latestAction": {
+                "actionDate": "2023-07-25",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "4876",
+            "policyArea": {
+                "name": "Law"
+            },
+            "title": "Equality in Laws Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4876?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-24",
+            "latestAction": {
+                "actionDate": "2023-05-26",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "3645",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "To amend the Public Health Service Act to establish emergency grants to safeguard essential health care workers, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3645?format=json"
+        }
+    ]
+}

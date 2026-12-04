@@ -1,0 +1,433 @@
+{
+    "pagination": {
+        "count": 33
+    },
+    "request": {
+        "bioguideId": "b001320",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "amendmentNumber": "3308",
+            "congress": 118,
+            "introducedDate": "2024-12-03",
+            "latestAction": {
+                "actionDate": "2024-12-03",
+                "text": "Amendment SA 3308 agreed to in Senate by Unanimous Consent."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/3308?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-12",
+            "latestAction": {
+                "actionDate": "2024-09-12",
+                "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+            },
+            "number": "5031",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Workforce of the Future Act of 2024",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/5031?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-31",
+            "latestAction": {
+                "actionDate": "2024-12-16",
+                "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 700."
+            },
+            "number": "4900",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "Investing in Community Resilience Act of 2024",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/4900?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-31",
+            "latestAction": {
+                "actionDate": "2024-07-31",
+                "text": "Read twice and referred to the Committee on Finance."
+            },
+            "number": "4897",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Water Conservation Rebate Tax Parity Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/4897?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-31",
+            "latestAction": {
+                "actionDate": "2024-07-31",
+                "text": "Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+            },
+            "number": "4899",
+            "policyArea": {
+                "name": "Housing and Community Development"
+            },
+            "title": "HEIRS Act of 2024",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/4899?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-31",
+            "latestAction": {
+                "actionDate": "2024-07-31",
+                "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+            },
+            "number": "4903",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Generation Now Workforce Representation Act of 2024",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/4903?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-25",
+            "latestAction": {
+                "actionDate": "2024-07-25",
+                "text": "Read twice and referred to the Committee on Finance."
+            },
+            "number": "4811",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Prevention Services for Youth Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/4811?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-25",
+            "latestAction": {
+                "actionDate": "2024-07-25",
+                "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+            },
+            "number": "4812",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Strengthening Supports for Youth Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/4812?format=json"
+        },
+        {
+            "amendmentNumber": "2985",
+            "congress": 118,
+            "introducedDate": "2024-07-23",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/2985?format=json"
+        },
+        {
+            "amendmentNumber": "2984",
+            "congress": 118,
+            "introducedDate": "2024-07-23",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/2984?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-02",
+            "latestAction": {
+                "actionDate": "2023-11-02",
+                "text": "Submitted in the Senate, considered, and agreed to without amendment and with a preamble by Voice Vote. (consideration: CR S5336; text: CR S5342-5343)"
+            },
+            "number": "448",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "A resolution supporting the goals and ideals of National Domestic Violence Awareness Month.",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/118/sres/448?format=json"
+        },
+        {
+            "amendmentNumber": "2807",
+            "congress": 118,
+            "introducedDate": "2024-07-11",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/2807?format=json"
+        },
+        {
+            "amendmentNumber": "2806",
+            "congress": 118,
+            "introducedDate": "2024-07-11",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/2806?format=json"
+        },
+        {
+            "amendmentNumber": "2805",
+            "congress": 118,
+            "introducedDate": "2024-07-11",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/2805?format=json"
+        },
+        {
+            "amendmentNumber": "2804",
+            "congress": 118,
+            "introducedDate": "2024-07-11",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/2804?format=json"
+        },
+        {
+            "amendmentNumber": "2803",
+            "congress": 118,
+            "introducedDate": "2024-07-11",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/2803?format=json"
+        },
+        {
+            "amendmentNumber": "2802",
+            "congress": 118,
+            "introducedDate": "2024-07-11",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/2802?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-11",
+            "latestAction": {
+                "actionDate": "2024-07-11",
+                "text": "Read twice and referred to the Committee on the Judiciary."
+            },
+            "number": "4723",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Keep Families Together Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/4723?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-07",
+            "latestAction": {
+                "actionDate": "2024-05-07",
+                "text": "Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+            },
+            "number": "4265",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "Improving Language Access in Mortgage Servicing Act of 2024",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/4265?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-02",
+            "latestAction": {
+                "actionDate": "2024-12-12",
+                "text": "Became Public Law No: 118-150."
+            },
+            "number": "4243",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Shirley Chisholm Congressional Gold Medal Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/4243?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-02",
+            "latestAction": {
+                "actionDate": "2024-05-02",
+                "text": "Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+            },
+            "number": "4244",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "Community Finance Language Inclusion Act of 2024",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/4244?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-02",
+            "latestAction": {
+                "actionDate": "2024-05-02",
+                "text": "Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+            },
+            "number": "4248",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "Multilingual Financial Literacy Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/4248?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-30",
+            "latestAction": {
+                "actionDate": "2024-04-30",
+                "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+            },
+            "number": "4211",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "High School Voter Empowerment Act of 2024",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/4211?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-30",
+            "latestAction": {
+                "actionDate": "2024-04-30",
+                "text": "Read twice and referred to the Committee on the Judiciary."
+            },
+            "number": "4217",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Next Step Home Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/4217?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-18",
+            "latestAction": {
+                "actionDate": "2024-04-18",
+                "text": "Read twice and referred to the Committee on Agriculture, Nutrition, and Forestry."
+            },
+            "number": "4168",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Specialty Crop Security Act of 2024",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/4168?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-18",
+            "latestAction": {
+                "actionDate": "2024-04-18",
+                "text": "Read twice and referred to the Committee on Environment and Public Works."
+            },
+            "number": "4189",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Youth Climate Leadership Act of 2024",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/4189?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-17",
+            "latestAction": {
+                "actionDate": "2024-04-17",
+                "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+            },
+            "number": "4147",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "NIH IMPROVE Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/4147?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-20",
+            "latestAction": {
+                "actionDate": "2024-03-20",
+                "text": "Referred to the Committee on the Judiciary. (text: CR S2472-2473)"
+            },
+            "number": "598",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "A resolution expressing support for the Senate to work alongside the Congressional Black Caucus to build the Black Wealth Agenda and outline the legislative priorities to achieve the Black Wealth Agenda.",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/118/sres/598?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-14",
+            "latestAction": {
+                "actionDate": "2024-03-14",
+                "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+            },
+            "number": "3949",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Pride In Mental Health Act of 2024",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/3949?format=json"
+        },
+        {
+            "amendmentNumber": "1602",
+            "congress": 118,
+            "introducedDate": "2024-02-10",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1602?format=json"
+        },
+        {
+            "amendmentNumber": "1601",
+            "congress": 118,
+            "introducedDate": "2024-02-10",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1601?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-01-18",
+            "latestAction": {
+                "actionDate": "2024-01-18",
+                "text": "Read twice and referred to the Committee on Veterans' Affairs."
+            },
+            "number": "3614",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "A bill to designate the outpatient clinic of the Department of Veterans Affairs in Vallejo, California, as the \"Delphine Metcalf-Foster VA Clinic\".",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/3614?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-05",
+            "latestAction": {
+                "actionDate": "2024-02-05",
+                "text": "Referred to the Committee on Commerce, Science, and Transportation."
+            },
+            "number": "542",
+            "policyArea": {
+                "name": "Sports and Recreation"
+            },
+            "title": "A resolution supporting the observation of \"National Girls & Women in Sports Day\" on February 7, 2024, to raise awareness of and celebrate the achievements of girls and women in sports.",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/118/sres/542?format=json"
+        }
+    ]
+}

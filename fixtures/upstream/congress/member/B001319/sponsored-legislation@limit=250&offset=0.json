@@ -1,0 +1,886 @@
+{
+    "pagination": {
+        "count": 66
+    },
+    "request": {
+        "bioguideId": "b001319",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-12-01",
+            "latestAction": {
+                "actionDate": "2026-12-01",
+                "text": "Referred to the Committee on the Judiciary. (text: CR S5892)"
+            },
+            "number": "977",
+            "policyArea": {
+                "name": null
+            },
+            "title": "A resolution recognizing the 85th anniversary of the Civil Air Patrol.",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/119/sres/977?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-11-18",
+            "latestAction": {
+                "actionDate": "2026-11-18",
+                "text": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "5751",
+            "policyArea": {
+                "name": null
+            },
+            "title": "National Office for Scam and Fraud Prevention Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/5751?format=json"
+        },
+        {
+            "amendmentNumber": "7003",
+            "congress": 119,
+            "introducedDate": "2026-11-12",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/7003?format=json"
+        },
+        {
+            "amendmentNumber": "6806",
+            "congress": 119,
+            "introducedDate": "2026-09-22",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/6806?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-22",
+            "latestAction": {
+                "actionDate": "2026-09-22",
+                "text": "Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+            },
+            "number": "5452",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "A bill to amend the Financial Stability Act of 2010 to provide for tailoring and indexing enhanced regulations.",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/5452?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-30",
+            "latestAction": {
+                "actionDate": "2026-02-09",
+                "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 317."
+            },
+            "number": "2544",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "GUARD Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/2544?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-18",
+            "latestAction": {
+                "actionDate": "2026-05-18",
+                "text": "Read twice and referred to the Committee on Commerce, Science, and Transportation."
+            },
+            "number": "4555",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "GAME Act of 2026",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/4555?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-08-06",
+            "latestAction": {
+                "actionDate": "2026-08-06",
+                "text": "Read twice and referred to the Committee on the Judiciary."
+            },
+            "number": "5337",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Keep Our Communities Safe Act of 2026",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/5337?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-08-03",
+            "latestAction": {
+                "actionDate": "2026-08-03",
+                "text": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "5209",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "PERFORM Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/5209?format=json"
+        },
+        {
+            "amendmentNumber": "6686",
+            "congress": 119,
+            "introducedDate": "2026-07-14",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/6686?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-14",
+            "latestAction": {
+                "actionDate": "2026-07-14",
+                "text": "Referred to the Committee on the Judiciary. (text: CR S3946)"
+            },
+            "number": "802",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "A resolution honoring and celebrating National Boys and Girls Club Week.",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/119/sres/802?format=json"
+        },
+        {
+            "amendmentNumber": "6471",
+            "congress": 119,
+            "introducedDate": "2026-06-24",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/6471?format=json"
+        },
+        {
+            "amendmentNumber": "6469",
+            "congress": 119,
+            "introducedDate": "2026-06-24",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/6469?format=json"
+        },
+        {
+            "amendmentNumber": "6470",
+            "congress": 119,
+            "introducedDate": "2026-06-24",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/6470?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-03",
+            "latestAction": {
+                "actionDate": "2026-06-03",
+                "text": "Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+            },
+            "number": "4673",
+            "policyArea": {
+                "name": "Housing and Community Development"
+            },
+            "title": "PATH Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/4673?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-06",
+            "latestAction": {
+                "actionDate": "2025-05-06",
+                "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+            },
+            "number": "1630",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "MOMS Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/1630?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-21",
+            "latestAction": {
+                "actionDate": "2026-05-21",
+                "text": "Read twice and referred to the Committee on the Judiciary."
+            },
+            "number": "4620",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Mandatory E-Verify Act of 2026",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/4620?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-28",
+            "latestAction": {
+                "actionDate": "2024-01-25",
+                "text": "Committee on Banking, Housing, and Urban Affairs. Hearings held. Hearings printed: S.Hrg. 118-591."
+            },
+            "number": "3349",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "Insurance Data Protection Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/3349?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-23",
+            "latestAction": {
+                "actionDate": "2026-03-23",
+                "text": "Submitted in the Senate, considered, and agreed to without amendment and with a preamble by Unanimous Consent. (consideration: CR S1560; text: CR S1546-1547)"
+            },
+            "number": "660",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "A resolution honoring the service and sacrifice of Air Force Major John A. Klinner, Air Force Major Ariana G. Savino, Air Force Technical Sergeant Ashley B. Pruitt, Air Force Captain Seth R. Koval, Air Force Captain Curtis J. Angst, and Air Force Master Sergeant Tyler H. Simmons.",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/119/sres/660?format=json"
+        },
+        {
+            "amendmentNumber": "4743",
+            "congress": 119,
+            "introducedDate": "2026-03-21",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/4743?format=json"
+        },
+        {
+            "amendmentNumber": "4353",
+            "congress": 119,
+            "introducedDate": "2026-03-05",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/4353?format=json"
+        },
+        {
+            "amendmentNumber": "4301",
+            "congress": 119,
+            "introducedDate": "2026-02-12",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/4301?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-09",
+            "latestAction": {
+                "actionDate": "2026-02-09",
+                "text": "Read twice and referred to the Committee on Finance."
+            },
+            "number": "3808",
+            "policyArea": {
+                "name": "Foreign Trade and International Finance"
+            },
+            "title": "Fighting Trade Cheats Act of 2026",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/3808?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-10",
+            "latestAction": {
+                "actionDate": "2025-12-10",
+                "text": "Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+            },
+            "number": "3411",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "Improving Access to Small Business Information Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/3411?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-11-20",
+            "latestAction": {
+                "actionDate": "2025-11-20",
+                "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+            },
+            "number": "3254",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "NIH IMPROVE Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/3254?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-11-18",
+            "latestAction": {
+                "actionDate": "2025-11-18",
+                "text": "Read twice and referred to the Committee on Rules and Administration."
+            },
+            "number": "3177",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Citizen Ballot Protection Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/3177?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-29",
+            "latestAction": {
+                "actionDate": "2025-09-29",
+                "text": "Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+            },
+            "number": "2924",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "Small Entity Update Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/2924?format=json"
+        },
+        {
+            "amendmentNumber": "3674",
+            "congress": 119,
+            "introducedDate": "2025-08-01",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/3674?format=json"
+        },
+        {
+            "amendmentNumber": "3672",
+            "congress": 119,
+            "introducedDate": "2025-08-01",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/3672?format=json"
+        },
+        {
+            "amendmentNumber": "3671",
+            "congress": 119,
+            "introducedDate": "2025-08-01",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/3671?format=json"
+        },
+        {
+            "amendmentNumber": "3675",
+            "congress": 119,
+            "introducedDate": "2025-08-01",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/3675?format=json"
+        },
+        {
+            "amendmentNumber": "3673",
+            "congress": 119,
+            "introducedDate": "2025-08-01",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/3673?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-31",
+            "latestAction": {
+                "actionDate": "2025-07-31",
+                "text": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "2636",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "A bill to prohibit individuals who are not citizens of the United States from voting in elections in the District of Columbia and to repeal the Local Resident Voting Rights Amendment Act of 2022.",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/2636?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-17",
+            "latestAction": {
+                "actionDate": "2025-07-17",
+                "text": "Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+            },
+            "number": "2352",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "PROTECTED Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/2352?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-22",
+            "latestAction": {
+                "actionDate": "2026-11-17",
+                "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 720."
+            },
+            "number": "1885",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Stop the Scroll Act of 2026",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/1885?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-14",
+            "latestAction": {
+                "actionDate": "2026-09-23",
+                "text": "Committee on Indian Affairs. Hearings held."
+            },
+            "number": "1750",
+            "policyArea": {
+                "name": "Native Americans"
+            },
+            "title": "Poarch Band of Creek Indians Parity Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/1750?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-07",
+            "latestAction": {
+                "actionDate": "2025-05-07",
+                "text": "Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+            },
+            "number": "1667",
+            "policyArea": {
+                "name": "Housing and Community Development"
+            },
+            "title": "Homeless Children and Youth Act of 2025",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/1667?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-30",
+            "latestAction": {
+                "actionDate": "2025-04-30",
+                "text": "Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+            },
+            "number": "1544",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "Insurance Data Protection Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/1544?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-30",
+            "latestAction": {
+                "actionDate": "2025-10-21",
+                "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 196."
+            },
+            "number": "1523",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Water Research Optimization Act of 2025",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/1523?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-12",
+            "latestAction": {
+                "actionDate": "2026-06-26",
+                "text": "Became Public Law No: 119-100."
+            },
+            "number": "1003",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Lulu’s Law",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/1003?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-04",
+            "latestAction": {
+                "actionDate": "2026-03-19",
+                "text": "Committee on Health, Education, Labor, and Pensions. Hearings held."
+            },
+            "number": "846",
+            "policyArea": {
+                "name": "Families"
+            },
+            "title": "Child Care Workforce Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/846?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-04",
+            "latestAction": {
+                "actionDate": "2025-03-04",
+                "text": "Read twice and referred to the Committee on Finance. (Sponsor introductory remarks on measure: CR S1499-1500)"
+            },
+            "number": "847",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Child Care Availability and Affordability Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/847?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-19",
+            "latestAction": {
+                "actionDate": "2025-02-19",
+                "text": "Read twice and referred to the Committee on Finance."
+            },
+            "number": "639",
+            "policyArea": {
+                "name": "Social Welfare"
+            },
+            "title": "Clergy Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/639?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-05",
+            "latestAction": {
+                "actionDate": "2025-02-05",
+                "text": "Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+            },
+            "number": "424",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "Retirement Fairness for Charities and Educational Institutions Act of 2025",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/424?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-29",
+            "latestAction": {
+                "actionDate": "2025-01-29",
+                "text": "Read twice and referred to the Committee on Finance."
+            },
+            "number": "293",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "WALL Act of 2025",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/293?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-15",
+            "latestAction": {
+                "actionDate": "2025-01-15",
+                "text": "Referred to the Committee on Finance. (text: CR S187)"
+            },
+            "number": "5",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "A concurrent resolution expressing the sense of Congress that the proposed \"joint interpretation\" of Annex 14-C of the United States-Mexico-Canada Agreement prepared by United States Trade Representative Katherine Tai is of no legal effect with respect to the United States or any United States person unless it is approved by Congress.",
+            "type": "SCONRES",
+            "url": "https://api.congress.gov/v3/bill/119/sconres/5?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-06",
+            "latestAction": {
+                "actionDate": "2025-01-29",
+                "text": "Became Public Law No: 119-1."
+            },
+            "number": "5",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Laken Riley Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/5?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-24",
+            "latestAction": {
+                "actionDate": "2024-09-24",
+                "text": "Read twice and referred to the Committee on Commerce, Science, and Transportation. (Sponsor introductory remarks on measure: CR S6371-6372)"
+            },
+            "number": "5150",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Stop the Scroll Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/5150?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-12-12",
+            "latestAction": {
+                "actionDate": "2023-12-12",
+                "text": "Read twice and referred to the Committee on Rules and Administration."
+            },
+            "number": "3470",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Citizen Ballot Protection Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/3470?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-08-01",
+            "latestAction": {
+                "actionDate": "2024-08-01",
+                "text": "Submitted in the Senate, considered, and agreed to without amendment and with a preamble by Unanimous Consent. (consideration: CR S5836; text: CR S5789-5790)"
+            },
+            "number": "801",
+            "policyArea": {
+                "name": "Sports and Recreation"
+            },
+            "title": "A resolution honoring the life and enduring legacy of William \"Willie\" Howard Mays, Jr.",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/118/sres/801?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-31",
+            "latestAction": {
+                "actionDate": "2024-07-31",
+                "text": "Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+            },
+            "number": "4917",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Retirement Fairness for Charities and Educational Institutions Act of 2024",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/4917?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-30",
+            "latestAction": {
+                "actionDate": "2024-07-30",
+                "text": "Read twice and referred to the Committee on Commerce, Science, and Transportation."
+            },
+            "number": "4832",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Lulu’s Law",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/4832?format=json"
+        },
+        {
+            "amendmentNumber": "2605",
+            "congress": 118,
+            "introducedDate": "2024-07-11",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/2605?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-09",
+            "latestAction": {
+                "actionDate": "2024-06-12",
+                "text": "Committee on Indian Affairs. Hearings held. Hearings printed: S.Hrg. 118-418."
+            },
+            "number": "3263",
+            "policyArea": {
+                "name": "Native Americans"
+            },
+            "title": "Poarch Band of Creek Indians Parity Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/3263?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-11",
+            "latestAction": {
+                "actionDate": "2024-06-11",
+                "text": "Read twice and referred to the Committee on Commerce, Science, and Transportation."
+            },
+            "number": "4500",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Water Research Optimization Act of 2024",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/4500?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-11",
+            "latestAction": {
+                "actionDate": "2024-06-11",
+                "text": "Submitted in the Senate, considered, and agreed to without amendment and with a preamble by Unanimous Consent. (consideration: CR S4023; text: CR S4022-4023)"
+            },
+            "number": "728",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "A resolution commending the University of South Alabama on the occasion of its 60th anniversary and its years of service to the State of Alabama and the United States.",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/118/sres/728?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-23",
+            "latestAction": {
+                "actionDate": "2024-05-23",
+                "text": "Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+            },
+            "number": "4400",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "Small Entity Update Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/4400?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-09",
+            "latestAction": {
+                "actionDate": "2024-05-09",
+                "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+            },
+            "number": "4296",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "MOMS Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/4296?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-16",
+            "latestAction": {
+                "actionDate": "2024-04-16",
+                "text": "Read twice and referred to the Committee on Finance."
+            },
+            "number": "4126",
+            "policyArea": {
+                "name": "Social Welfare"
+            },
+            "title": "Clergy Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/4126?format=json"
+        },
+        {
+            "amendmentNumber": "752",
+            "congress": 118,
+            "introducedDate": "2023-07-13",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/752?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-12",
+            "latestAction": {
+                "actionDate": "2024-03-12",
+                "text": "Read twice and referred to the Committee on the Judiciary."
+            },
+            "number": "3933",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Laken Riley Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/3933?format=json"
+        },
+        {
+            "amendmentNumber": "1270",
+            "congress": 118,
+            "introducedDate": "2023-09-20",
+            "latestAction": {
+                "actionDate": "2023-10-25",
+                "text": "Amendment SA 1270 agreed to in Senate by Voice Vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1270?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-02-09",
+            "latestAction": {
+                "actionDate": "2023-02-09",
+                "text": "Read twice and referred to the Committee on Finance."
+            },
+            "number": "332",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "WALL Act of 2023",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/332?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-02-09",
+            "latestAction": {
+                "actionDate": "2023-02-09",
+                "text": "Referred to the Committee on the Judiciary. (text: CR S328)"
+            },
+            "number": "45",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "A resolution expressing the sense of the Senate that the current influx of migrants is causing a crisis at the southern border.",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/118/sres/45?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-02-09",
+            "latestAction": {
+                "actionDate": "2023-02-09",
+                "text": "Read twice and referred to the Committee on the Judiciary."
+            },
+            "number": "348",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Asylum Abuse Reduction Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/348?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-02-09",
+            "latestAction": {
+                "actionDate": "2023-02-09",
+                "text": "Read twice and referred to the Committee on the Judiciary."
+            },
+            "number": "333",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Keep Our Communities Safe Act of 2023",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/333?format=json"
+        }
+    ]
+}

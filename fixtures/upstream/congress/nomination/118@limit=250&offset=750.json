@@ -1,0 +1,4393 @@
+{
+    "nominations": [
+        {
+            "citation": "PN336",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 336,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-02-13",
+            "updateDate": "2025-01-04T12:00:33Z",
+            "url": "https://api.congress.gov/v3/nomination/118/336?format=json"
+        },
+        {
+            "citation": "PN30",
+            "congress": 118,
+            "description": "Calvin Smyre, of Georgia, to be Ambassador Extraordinary and Plenipotentiary of the United States of America to the Commonwealth of The Bahamas.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 30,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-01-03",
+            "updateDate": "2025-01-04T12:00:33Z",
+            "url": "https://api.congress.gov/v3/nomination/118/30?format=json"
+        },
+        {
+            "citation": "PN872",
+            "congress": 118,
+            "description": "Elliott Abrams, of Virginia, to be a Member of the United States Advisory Commission on Public Diplomacy for a term expiring July 1, 2024, vice Penne Percy Korth, term expired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 872,
+            "organization": "United States Advisory Commission on Public Diplomacy",
+            "partNumber": "00",
+            "receivedDate": "2023-07-25",
+            "updateDate": "2025-01-04T12:00:32Z",
+            "url": "https://api.congress.gov/v3/nomination/118/872?format=json"
+        },
+        {
+            "citation": "PN796-2",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 796,
+            "organization": "Foreign Service",
+            "partNumber": "02",
+            "receivedDate": "2023-06-21",
+            "updateDate": "2025-01-04T12:00:32Z",
+            "url": "https://api.congress.gov/v3/nomination/118/796-2?format=json"
+        },
+        {
+            "citation": "PN898-2",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 898,
+            "organization": "Foreign Service",
+            "partNumber": "02",
+            "receivedDate": "2023-07-25",
+            "updateDate": "2025-01-04T12:00:32Z",
+            "url": "https://api.congress.gov/v3/nomination/118/898-2?format=json"
+        },
+        {
+            "citation": "PN797",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 797,
+            "organization": "Foreign Service",
+            "partNumber": "00",
+            "receivedDate": "2023-06-21",
+            "updateDate": "2025-01-04T12:00:32Z",
+            "url": "https://api.congress.gov/v3/nomination/118/797?format=json"
+        },
+        {
+            "citation": "PN652",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 652,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-05-15",
+            "updateDate": "2025-01-04T12:00:32Z",
+            "url": "https://api.congress.gov/v3/nomination/118/652?format=json"
+        },
+        {
+            "citation": "PN821",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 821,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-07-11",
+            "updateDate": "2025-01-04T12:00:32Z",
+            "url": "https://api.congress.gov/v3/nomination/118/821?format=json"
+        },
+        {
+            "citation": "PN442",
+            "congress": 118,
+            "description": "James J. Blanchard, of Michigan, to be a Member of the United States Advisory Commission on Public Diplomacy for a term expiring July 1, 2025, vice Anne Terman Wedner, term expired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 442,
+            "organization": "United States Advisory Commission on Public Diplomacy",
+            "partNumber": "00",
+            "receivedDate": "2023-03-21",
+            "updateDate": "2025-01-04T12:00:32Z",
+            "url": "https://api.congress.gov/v3/nomination/118/442?format=json"
+        },
+        {
+            "citation": "PN505",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 505,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-04-17",
+            "updateDate": "2025-01-04T12:00:32Z",
+            "url": "https://api.congress.gov/v3/nomination/118/505?format=json"
+        },
+        {
+            "citation": "PN586",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 586,
+            "organization": "Space Force",
+            "partNumber": "00",
+            "receivedDate": "2023-05-02",
+            "updateDate": "2025-01-04T12:00:32Z",
+            "url": "https://api.congress.gov/v3/nomination/118/586?format=json"
+        },
+        {
+            "citation": "PN873",
+            "congress": 118,
+            "description": "Elliott Abrams, of Virginia, to be a Member of the United States Advisory Commission on Public Diplomacy for a term expiring July 1, 2027.  (Reappointment)",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 873,
+            "organization": "United States Advisory Commission on Public Diplomacy",
+            "partNumber": "00",
+            "receivedDate": "2023-07-25",
+            "updateDate": "2025-01-04T12:00:32Z",
+            "url": "https://api.congress.gov/v3/nomination/118/873?format=json"
+        },
+        {
+            "citation": "PN585",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 585,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-05-02",
+            "updateDate": "2025-01-04T12:00:32Z",
+            "url": "https://api.congress.gov/v3/nomination/118/585?format=json"
+        },
+        {
+            "citation": "PN584",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 584,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-05-02",
+            "updateDate": "2025-01-04T12:00:32Z",
+            "url": "https://api.congress.gov/v3/nomination/118/584?format=json"
+        },
+        {
+            "citation": "PN1028",
+            "congress": 118,
+            "description": "Christopher H. Schroeder, of North Carolina, to be a Member of the Board of Trustees of the James Madison Memorial Fellowship Foundation for a term expiring October 3, 2030.  (Reappointment)",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1028,
+            "organization": "James Madison Memorial Fellowship Foundation",
+            "partNumber": "00",
+            "receivedDate": "2023-09-19",
+            "updateDate": "2025-01-04T12:00:31Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1028?format=json"
+        },
+        {
+            "citation": "PN945",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 945,
+            "organization": "Navy",
+            "partNumber": "00",
+            "receivedDate": "2023-09-05",
+            "updateDate": "2025-01-04T12:00:31Z",
+            "url": "https://api.congress.gov/v3/nomination/118/945?format=json"
+        },
+        {
+            "citation": "PN899",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 899,
+            "organization": "Foreign Service",
+            "partNumber": "00",
+            "receivedDate": "2023-07-25",
+            "updateDate": "2025-01-04T12:00:31Z",
+            "url": "https://api.congress.gov/v3/nomination/118/899?format=json"
+        },
+        {
+            "citation": "PN922",
+            "congress": 118,
+            "description": "Alvin Harlyn Warren, of New Mexico, to be a Member of the Board of Directors of the Corporation for National and Community Service for a term expiring October 6, 2028.  (Reappointment)",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 922,
+            "organization": "Corporation for National and Community Service",
+            "partNumber": "00",
+            "receivedDate": "2023-09-05",
+            "updateDate": "2025-01-04T12:00:31Z",
+            "url": "https://api.congress.gov/v3/nomination/118/922?format=json"
+        },
+        {
+            "citation": "PN921",
+            "congress": 118,
+            "description": "Paul Herdman, of Delaware, to be a Member of the Board of Trustees of the Barry Goldwater Scholarship and Excellence in Education Foundation for a term expiring August 11, 2026, vice Gwendolyn E. Boyd, term expired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 921,
+            "organization": "Barry Goldwater Scholarship and Excellence in Education Foundation",
+            "partNumber": "00",
+            "receivedDate": "2023-09-05",
+            "updateDate": "2025-01-04T12:00:31Z",
+            "url": "https://api.congress.gov/v3/nomination/118/921?format=json"
+        },
+        {
+            "citation": "PN930",
+            "congress": 118,
+            "description": "Jeffrey Worthe, of California, to be a Representative of the United States of America to the Seventy-eighth Session of the General Assembly of the United Nations.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 930,
+            "organization": "United Nations",
+            "partNumber": "00",
+            "receivedDate": "2023-09-05",
+            "updateDate": "2025-01-04T12:00:31Z",
+            "url": "https://api.congress.gov/v3/nomination/118/930?format=json"
+        },
+        {
+            "citation": "PN1056",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1056,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-09-27",
+            "updateDate": "2025-01-04T12:00:31Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1056?format=json"
+        },
+        {
+            "citation": "PN1029",
+            "congress": 118,
+            "description": "Daryle Williams, of California, to be a Member of the National Council on the Humanities for a term expiring January 26, 2024, Shelly Colleen Lowe, term expired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1029,
+            "organization": "National Endowment for the Humanities",
+            "partNumber": "00",
+            "receivedDate": "2023-09-19",
+            "updateDate": "2025-01-04T12:00:31Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1029?format=json"
+        },
+        {
+            "citation": "PN920",
+            "congress": 118,
+            "description": "Leslie N. Bluhm, of Illinois, to be a Member of the Board of Directors of the Corporation for National and Community Service for a term expiring October 6, 2028.  (Reappointment)",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 920,
+            "organization": "Corporation for National and Community Service",
+            "partNumber": "00",
+            "receivedDate": "2023-09-05",
+            "updateDate": "2025-01-04T12:00:31Z",
+            "url": "https://api.congress.gov/v3/nomination/118/920?format=json"
+        },
+        {
+            "citation": "PN926",
+            "congress": 118,
+            "description": "Barbara Lee, of California, to be a Representative of the United States of America to the Seventy-eighth Session of the General Assembly of the United Nations.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 926,
+            "organization": "United Nations",
+            "partNumber": "00",
+            "receivedDate": "2023-09-05",
+            "updateDate": "2025-01-04T12:00:31Z",
+            "url": "https://api.congress.gov/v3/nomination/118/926?format=json"
+        },
+        {
+            "citation": "PN925",
+            "congress": 118,
+            "description": "Janet Keller, of California, to be a Representative of the United States of America to the Seventy-eighth Session of the General Assembly of the United Nations.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 925,
+            "organization": "United Nations",
+            "partNumber": "00",
+            "receivedDate": "2023-09-05",
+            "updateDate": "2025-01-04T12:00:31Z",
+            "url": "https://api.congress.gov/v3/nomination/118/925?format=json"
+        },
+        {
+            "citation": "PN924",
+            "congress": 118,
+            "description": "French Hill, of Arkansas, to be a Representative of the United States of America to the Seventy-eighth Session of the General Assembly of the United Nations.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 924,
+            "organization": "United Nations",
+            "partNumber": "00",
+            "receivedDate": "2023-09-05",
+            "updateDate": "2025-01-04T12:00:31Z",
+            "url": "https://api.congress.gov/v3/nomination/118/924?format=json"
+        },
+        {
+            "citation": "PN1027",
+            "congress": 118,
+            "description": "Christopher H. Schroeder, of North Carolina, to be a Member of the Board of Trustees of the James Madison Memorial Fellowship Foundation for a term expiring October 3, 2024, vice Harvey M. Tettlebaum, term expired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1027,
+            "organization": "James Madison Memorial Fellowship Foundation",
+            "partNumber": "00",
+            "receivedDate": "2023-09-19",
+            "updateDate": "2025-01-04T12:00:31Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1027?format=json"
+        },
+        {
+            "citation": "PN1221",
+            "congress": 118,
+            "description": "Vivek Hallegere Murthy, of Florida, to be Representative of the United States on the Executive Board of the World Health Organization, vice Brett P. Giroir.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1221,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2024-01-08",
+            "updateDate": "2025-01-04T12:00:30Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1221?format=json"
+        },
+        {
+            "citation": "PN1222",
+            "congress": 118,
+            "description": "Dorothy Camille Shea, of North Carolina, a Career Member of the Senior Foreign Service, Class of Minister-Counselor, to be Representative of the United States of America to the Sessions of the General Assembly of the United Nations, during her tenure of service as Deputy Representative of the United States of America to the United Nations.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1222,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2024-01-08",
+            "updateDate": "2025-01-04T12:00:30Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1222?format=json"
+        },
+        {
+            "citation": "PN1165",
+            "congress": 118,
+            "description": "Deven J. Parekh, of New York, to be a Member of the Board of Directors of the United States International Development Finance Corporation for a term of three years.  (Reappointment)",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1165,
+            "organization": "United States International Development Finance Corporation",
+            "partNumber": "00",
+            "receivedDate": "2023-11-30",
+            "updateDate": "2025-01-04T12:00:30Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1165?format=json"
+        },
+        {
+            "citation": "PN1172",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1172,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-12-04",
+            "updateDate": "2025-01-04T12:00:30Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1172?format=json"
+        },
+        {
+            "citation": "PN1168",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1168,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-12-04",
+            "updateDate": "2025-01-04T12:00:30Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1168?format=json"
+        },
+        {
+            "citation": "PN1211",
+            "congress": 118,
+            "description": "Derek H. Chollet, of Nebraska, to be Under Secretary of Defense for Policy, vice Colin Hackett Kahl, resigned.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1211,
+            "organization": "Department of Defense",
+            "partNumber": "00",
+            "receivedDate": "2024-01-08",
+            "updateDate": "2025-01-04T12:00:30Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1211?format=json"
+        },
+        {
+            "citation": "PN1214",
+            "congress": 118,
+            "description": "Jon M. Holladay, of Virginia, to be Chief Financial Officer, Department of Agriculture, vice Jon M. Holladay.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1214,
+            "organization": "Department of Agriculture",
+            "partNumber": "00",
+            "receivedDate": "2024-01-08",
+            "updateDate": "2025-01-04T12:00:30Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1214?format=json"
+        },
+        {
+            "citation": "PN1153",
+            "congress": 118,
+            "description": "Erin Camille Johnston, of the District of Columbia, to be an Associate Judge of the Superior Court of the District of Columbia for the term of fifteen years, vice Peter Arno Krauthamer, retired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1153,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-11-27",
+            "updateDate": "2025-01-04T12:00:30Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1153?format=json"
+        },
+        {
+            "citation": "PN1154",
+            "congress": 118,
+            "description": "Ray D. McKenzie, of the District of Columbia, to be an Associate Judge of the Superior Court of the District of Columbia for the term of fifteen years, vice Hiram E. Puig-Lugo, retired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1154,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-11-27",
+            "updateDate": "2025-01-04T12:00:30Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1154?format=json"
+        },
+        {
+            "citation": "PN1219",
+            "congress": 118,
+            "description": "Irving W. Bailey II, of Florida, to be a Member of the Board of Directors of the United States International Development Finance Corporation for a term of three years.  (Reappointment)",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1219,
+            "organization": "United States International Development Finance Corporation",
+            "partNumber": "00",
+            "receivedDate": "2024-01-08",
+            "updateDate": "2025-01-04T12:00:30Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1219?format=json"
+        },
+        {
+            "citation": "PN1224",
+            "congress": 118,
+            "description": "Elizabeth Shortino, of the District of Columbia, to be United States Executive Director of the International Monetary Fund for a term of two years, vice Margrethe Lundsager, resigned.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1224,
+            "organization": "International Monetary Fund",
+            "partNumber": "00",
+            "receivedDate": "2024-01-08",
+            "updateDate": "2025-01-04T12:00:30Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1224?format=json"
+        },
+        {
+            "citation": "PN1170",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1170,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-12-04",
+            "updateDate": "2025-01-04T12:00:30Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1170?format=json"
+        },
+        {
+            "citation": "PN1186",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1186,
+            "organization": "Navy",
+            "partNumber": "00",
+            "receivedDate": "2023-12-04",
+            "updateDate": "2025-01-04T12:00:30Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1186?format=json"
+        },
+        {
+            "citation": "PN1215",
+            "congress": 118,
+            "description": "Ron Borzekowski, of Maryland, to be Director, Office of Financial Research, Department of the Treasury, for a term of six years, vice Dino Falaschetti.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1215,
+            "organization": "Department of the Treasury",
+            "partNumber": "00",
+            "receivedDate": "2024-01-08",
+            "updateDate": "2025-01-04T12:00:30Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1215?format=json"
+        },
+        {
+            "citation": "PN1152",
+            "congress": 118,
+            "description": "Sherri Malloy Beatty-Arthur, of the District of Columbia, to be an Associate Judge of the Superior Court of the District of Columbia for the term of fifteen years, vice Carol A. Dalton, retired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1152,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-11-27",
+            "updateDate": "2025-01-04T12:00:30Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1152?format=json"
+        },
+        {
+            "citation": "PN1270",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1270,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2024-01-08",
+            "updateDate": "2025-01-04T12:00:29Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1270?format=json"
+        },
+        {
+            "citation": "PN1232",
+            "congress": 118,
+            "description": "Jeff Rezmovic, of Maryland, to be Chief Financial Officer, Department of Homeland Security, vice Troy D. Edgar.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1232,
+            "organization": "Department of Homeland Security",
+            "partNumber": "00",
+            "receivedDate": "2024-01-08",
+            "updateDate": "2025-01-04T12:00:29Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1232?format=json"
+        },
+        {
+            "citation": "PN1347",
+            "congress": 118,
+            "description": "Stephen H. Ravas, of Maryland, to be Inspector General, Corporation for National and Community Service, vice Deborah J. Jeffrey, resigned.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1347,
+            "organization": "Corporation for National and Community Service",
+            "partNumber": "00",
+            "receivedDate": "2024-01-11",
+            "updateDate": "2025-01-04T12:00:29Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1347?format=json"
+        },
+        {
+            "citation": "PN1231",
+            "congress": 118,
+            "description": "Julie A. Su, of California, to be Secretary of Labor, vice Martin Joseph Walsh.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1231,
+            "organization": "Department of Labor",
+            "partNumber": "00",
+            "receivedDate": "2024-01-08",
+            "updateDate": "2025-01-04T12:00:29Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1231?format=json"
+        },
+        {
+            "citation": "PN1254",
+            "congress": 118,
+            "description": "Deborah Robinson, of New Jersey, to be Intellectual Property Enforcement Coordinator, Executive Office of the President, vice Vishal J. Amin.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1254,
+            "organization": "Executive Office of the President",
+            "partNumber": "00",
+            "receivedDate": "2024-01-08",
+            "updateDate": "2025-01-04T12:00:29Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1254?format=json"
+        },
+        {
+            "citation": "PN1227",
+            "congress": 118,
+            "description": "Janet Louise Yellen, of California, to be United States Governor of the European Bank for Reconstruction and Development, vice Steven T. Mnuchin.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1227,
+            "organization": "European Bank for Reconstruction and Development",
+            "partNumber": "00",
+            "receivedDate": "2024-01-08",
+            "updateDate": "2025-01-04T12:00:29Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1227?format=json"
+        },
+        {
+            "citation": "PN1337",
+            "congress": 118,
+            "description": "David J. Kostelancik, of Illinois, a Career Member of the Senior Foreign Service, Class of Minister-Counselor, to be Ambassador Extraordinary and Plenipotentiary of the United States of America to the Republic of Albania.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1337,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2024-01-11",
+            "updateDate": "2025-01-04T12:00:29Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1337?format=json"
+        },
+        {
+            "citation": "PN1359",
+            "congress": 118,
+            "description": "Joseph R. Adams, of West Virginia, to be United States Marshal for the Northern District of West Virginia for the term of four years, vice J. C. Raffety, term expired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1359,
+            "organization": "Department of Justice",
+            "partNumber": "00",
+            "receivedDate": "2024-01-11",
+            "updateDate": "2025-01-04T12:00:29Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1359?format=json"
+        },
+        {
+            "citation": "PN1331",
+            "congress": 118,
+            "description": "Stuart Alan Levey, of Maryland, to be a Member of the Board of Directors of the Millennium Challenge Corporation for a term of three years, vice Michael O. Johanns, term expired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1331,
+            "organization": "Millennium Challenge Corporation",
+            "partNumber": "00",
+            "receivedDate": "2024-01-11",
+            "updateDate": "2025-01-04T12:00:29Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1331?format=json"
+        },
+        {
+            "citation": "PN1230",
+            "congress": 118,
+            "description": "Vanesa Soledad Simon, of Delaware, to be a Member of the National Council on the Arts for a term expiring September 3, 2030.  (Reappointment)",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1230,
+            "organization": "National Endowment for the Arts",
+            "partNumber": "00",
+            "receivedDate": "2024-01-08",
+            "updateDate": "2025-01-04T12:00:29Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1230?format=json"
+        },
+        {
+            "citation": "PN1225",
+            "congress": 118,
+            "description": "Richard L.A. Weiner, of the District of Columbia, to be United States Director of the European Bank for Reconstruction and Development, vice J. Steven Dowd.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1225,
+            "organization": "European Bank for Reconstruction and Development",
+            "partNumber": "00",
+            "receivedDate": "2024-01-08",
+            "updateDate": "2025-01-04T12:00:29Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1225?format=json"
+        },
+        {
+            "citation": "PN1229",
+            "congress": 118,
+            "description": "Vanesa Soledad Simon, of Delaware, to be a Member of the National Council on the Arts for a term expiring September 3, 2024, vice Ranee Ramaswamy, term expired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1229,
+            "organization": "National Endowment for the Arts",
+            "partNumber": "00",
+            "receivedDate": "2024-01-08",
+            "updateDate": "2025-01-04T12:00:29Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1229?format=json"
+        },
+        {
+            "citation": "PN1332",
+            "congress": 118,
+            "description": "Leonardo Martinez-Diaz, of Maryland, to be United States Executive Director of the International Bank for Reconstruction and Development for a term of two years, vice Adriana Debora Kugler, resigned.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1332,
+            "organization": "International Bank for Reconstruction and Development",
+            "partNumber": "00",
+            "receivedDate": "2024-01-11",
+            "updateDate": "2025-01-04T12:00:29Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1332?format=json"
+        },
+        {
+            "citation": "PN1360",
+            "congress": 118,
+            "description": "John Gleeson, of New York, to be a Member of the United States Sentencing Commission for a term expiring October 31, 2029.  (Reappointment)",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1360,
+            "organization": "United States Sentencing Commission",
+            "partNumber": "00",
+            "receivedDate": "2024-01-11",
+            "updateDate": "2025-01-04T12:00:29Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1360?format=json"
+        },
+        {
+            "citation": "PN1356",
+            "congress": 118,
+            "description": "Anne Marie Wagner, of Virginia, to be a Member of the Federal Labor Relations Authority for a term of five years expiring July 1, 2024, vice Ernest W. Dubester, term expired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1356,
+            "organization": "Federal Labor Relations Authority",
+            "partNumber": "00",
+            "receivedDate": "2024-01-11",
+            "updateDate": "2025-01-04T12:00:29Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1356?format=json"
+        },
+        {
+            "citation": "PN1228",
+            "congress": 118,
+            "description": "Janet Louise Yellen, of California, to be United States Governor of the Inter-American Development Bank for a term of five years; United States Governor of the International Bank for Reconstruction and Development for a term of five years; and United States Governor of the International Monetary Fund for a term of five years, vice Steven T. Mnuchin.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1228,
+            "organization": "International Monetary Fund",
+            "partNumber": "00",
+            "receivedDate": "2024-01-08",
+            "updateDate": "2025-01-04T12:00:29Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1228?format=json"
+        },
+        {
+            "citation": "PN1251",
+            "congress": 118,
+            "description": "Adeel Abdullah Mangi, of New Jersey, to be United States Circuit Judge for the Third Circuit, vice Joseph A. Greenaway, Jr., retired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1251,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2024-01-08",
+            "updateDate": "2025-01-04T12:00:29Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1251?format=json"
+        },
+        {
+            "citation": "PN1237",
+            "congress": 118,
+            "description": "Suzanne Elizabeth Summerlin, of Florida, to be General Counsel of the Federal Labor Relations Authority for a term of five years, vice Julia Akins Clark, term expired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1237,
+            "organization": "Federal Labor Relations Authority",
+            "partNumber": "00",
+            "receivedDate": "2024-01-08",
+            "updateDate": "2025-01-04T12:00:29Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1237?format=json"
+        },
+        {
+            "citation": "PN1371",
+            "congress": 118,
+            "description": "David L. Lemmon II, of West Virginia, to be United States Marshal for the Southern District of West Virginia for the term of four years, vice Michael T. Baylous, term expired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1371,
+            "organization": "Department of Justice",
+            "partNumber": "00",
+            "receivedDate": "2024-01-11",
+            "updateDate": "2025-01-04T12:00:28Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1371?format=json"
+        },
+        {
+            "citation": "PN1368",
+            "congress": 118,
+            "description": "Dale L. Bell, of Mississippi, to be United States Marshal for the Southern District of Mississippi for the term of four years, vice Mark B. Shepherd.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1368,
+            "organization": "Department of Justice",
+            "partNumber": "00",
+            "receivedDate": "2024-01-11",
+            "updateDate": "2025-01-04T12:00:28Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1368?format=json"
+        },
+        {
+            "citation": "PN1367",
+            "congress": 118,
+            "description": "Michael Purnell, of Mississippi, to be United States Marshal for the Northern District of Mississippi for the term of four years, vice Daniel R. McKittrick, term expired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1367,
+            "organization": "Department of Justice",
+            "partNumber": "00",
+            "receivedDate": "2024-01-11",
+            "updateDate": "2025-01-04T12:00:28Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1367?format=json"
+        },
+        {
+            "citation": "PN1361",
+            "congress": 118,
+            "description": "Claria Horn Boom, of Kentucky, to be a Member of the United States Sentencing Commission for a term expiring October 31, 2029.  (Reappointment)",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1361,
+            "organization": "United States Sentencing Commission",
+            "partNumber": "00",
+            "receivedDate": "2024-01-11",
+            "updateDate": "2025-01-04T12:00:28Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1361?format=json"
+        },
+        {
+            "citation": "PN1363",
+            "congress": 118,
+            "description": "Joshua S. Levy, of Massachusetts, to be United States Attorney for the District of Massachusetts for the term of four years, vice Rachael S. Rollins, resigned.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1363,
+            "organization": "Department of Justice",
+            "partNumber": "00",
+            "receivedDate": "2024-01-11",
+            "updateDate": "2025-01-04T12:00:28Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1363?format=json"
+        },
+        {
+            "citation": "PN1362",
+            "congress": 118,
+            "description": "Johnny C. Gogo, of California, to be United States Attorney for the District of Guam and concurrently United States Attorney for the District of the Northern Mariana Islands for the term of four years, vice Alicia Anne Garrido Limtiaco, term expired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1362,
+            "organization": "Department of Justice",
+            "partNumber": "00",
+            "receivedDate": "2024-01-11",
+            "updateDate": "2025-01-04T12:00:28Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1362?format=json"
+        },
+        {
+            "citation": "PN1366",
+            "congress": 118,
+            "description": "Roy W. Minter, Jr., of Georgia, to be United States Marshal for the Southern District of Georgia for the term of four years, vice David L. Lyons, term expired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1366,
+            "organization": "Department of Justice",
+            "partNumber": "00",
+            "receivedDate": "2024-01-11",
+            "updateDate": "2025-01-04T12:00:28Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1366?format=json"
+        },
+        {
+            "citation": "PN1365",
+            "congress": 118,
+            "description": "Rebecca C. Lutzko, of Ohio, to be United States Attorney for the Northern District of Ohio for the term of four years, vice Justin E. Herdman, resigned.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1365,
+            "organization": "Department of Justice",
+            "partNumber": "00",
+            "receivedDate": "2024-01-11",
+            "updateDate": "2025-01-04T12:00:28Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1365?format=json"
+        },
+        {
+            "citation": "PN1429",
+            "congress": 118,
+            "description": "Sarah Elizabeth Baker, of Virginia, to be General Counsel of the Department of Transportation, vice John Edward Putnam.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1429,
+            "organization": "Department of Transportation",
+            "partNumber": "00",
+            "receivedDate": "2024-02-08",
+            "updateDate": "2025-01-04T12:00:27Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1429?format=json"
+        },
+        {
+            "citation": "PN1539-2",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1539,
+            "organization": "Foreign Service",
+            "partNumber": "02",
+            "receivedDate": "2024-03-14",
+            "updateDate": "2025-01-04T12:00:27Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1539-2?format=json"
+        },
+        {
+            "citation": "PN1540-2",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1540,
+            "organization": "Foreign Service",
+            "partNumber": "02",
+            "receivedDate": "2024-03-14",
+            "updateDate": "2025-01-04T12:00:27Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1540-2?format=json"
+        },
+        {
+            "citation": "PN1435",
+            "congress": 118,
+            "description": "John E. Richardson, of Alabama, to be United States Marshal for the Middle District of Alabama for the term of four years, vice Jesse Seroyer, Jr., term expired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1435,
+            "organization": "Department of Justice",
+            "partNumber": "00",
+            "receivedDate": "2024-02-08",
+            "updateDate": "2025-01-04T12:00:27Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1435?format=json"
+        },
+        {
+            "citation": "PN1430",
+            "congress": 118,
+            "description": "Emily Edenshaw, of Alaska, to be a Member of the National Council on the Humanities for a term expiring January 26, 2028, vice Dorothy Kosinski, term expired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1430,
+            "organization": "National Endowment for the Humanities",
+            "partNumber": "00",
+            "receivedDate": "2024-02-08",
+            "updateDate": "2025-01-04T12:00:27Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1430?format=json"
+        },
+        {
+            "citation": "PN1504",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1504,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2024-03-14",
+            "updateDate": "2025-01-04T12:00:27Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1504?format=json"
+        },
+        {
+            "citation": "PN1431",
+            "congress": 118,
+            "description": "Margaret Mary FitzPatrick, of the District of Columbia, to be a Member of the National Council on the Humanities for a term expiring January 26, 2030, vice Katherine H. Tachau, term expired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1431,
+            "organization": "National Endowment for the Humanities",
+            "partNumber": "00",
+            "receivedDate": "2024-02-08",
+            "updateDate": "2025-01-04T12:00:27Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1431?format=json"
+        },
+        {
+            "citation": "PN1432",
+            "congress": 118,
+            "description": "Deborah Willis, of New York, to be a Member of the National Council on the Humanities for a term expiring January 26, 2028, vice Constance M. Carroll, term expired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1432,
+            "organization": "National Endowment for the Humanities",
+            "partNumber": "00",
+            "receivedDate": "2024-02-08",
+            "updateDate": "2025-01-04T12:00:27Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1432?format=json"
+        },
+        {
+            "citation": "PN1472",
+            "congress": 118,
+            "description": "Dana Lynn Banks, of Pennsylvania, to be United States Director of the African Development Bank for a term of five years, vice Oren E. Whyche-Shaw.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1472,
+            "organization": "African Development Bank",
+            "partNumber": "00",
+            "receivedDate": "2024-02-29",
+            "updateDate": "2025-01-04T12:00:27Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1472?format=json"
+        },
+        {
+            "citation": "PN1537-2",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1537,
+            "organization": "Foreign Service",
+            "partNumber": "02",
+            "receivedDate": "2024-03-14",
+            "updateDate": "2025-01-04T12:00:27Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1537-2?format=json"
+        },
+        {
+            "citation": "PN1503",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1503,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2024-03-14",
+            "updateDate": "2025-01-04T12:00:27Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1503?format=json"
+        },
+        {
+            "citation": "PN1459",
+            "congress": 118,
+            "description": "Matthew L. Gannon, of Iowa, to be United States Attorney for the Northern District of Iowa for the term of four years, vice Peter E. Deegan, Jr., resigned.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1459,
+            "organization": "Department of Justice",
+            "partNumber": "00",
+            "receivedDate": "2024-02-27",
+            "updateDate": "2025-01-04T12:00:27Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1459?format=json"
+        },
+        {
+            "citation": "PN1407",
+            "congress": 118,
+            "description": "Rebecca Suzanne Kanter, of California, to be United States District Judge for the Southern District of California, vice William Q. Hayes, retired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1407,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2024-02-01",
+            "updateDate": "2025-01-04T12:00:27Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1407?format=json"
+        },
+        {
+            "citation": "PN1464",
+            "congress": 118,
+            "description": "David C. Waterman, of Iowa, to be United States Attorney for the Southern District of Iowa for the term of four years, vice Marc Krickbaum, resigned.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1464,
+            "organization": "Department of Justice",
+            "partNumber": "00",
+            "receivedDate": "2024-02-27",
+            "updateDate": "2025-01-04T12:00:27Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1464?format=json"
+        },
+        {
+            "citation": "PN1541",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1541,
+            "organization": "Foreign Service",
+            "partNumber": "00",
+            "receivedDate": "2024-03-14",
+            "updateDate": "2025-01-04T12:00:26Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1541?format=json"
+        },
+        {
+            "citation": "PN1583-2",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1583,
+            "organization": "Air Force",
+            "partNumber": "02",
+            "receivedDate": "2024-04-08",
+            "updateDate": "2025-01-04T12:00:26Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1583-2?format=json"
+        },
+        {
+            "citation": "PN1625",
+            "congress": 118,
+            "description": "Curtis Raymond Ried, of California, a Foreign Service Officer of Class One, to be U.S. Representative to the Organization for Security and Cooperation in Europe, with the rank of Ambassador.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1625,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2024-04-18",
+            "updateDate": "2025-01-04T12:00:26Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1625?format=json"
+        },
+        {
+            "citation": "PN1626",
+            "congress": 118,
+            "description": "Carmen G. Iguina Gonzalez, of the District of Columbia, to be an Associate Judge of the District of Columbia Court of Appeals for the term of fifteen years, vice Loren L. AliKhan.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1626,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2024-04-18",
+            "updateDate": "2025-01-04T12:00:26Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1626?format=json"
+        },
+        {
+            "citation": "PN1622",
+            "congress": 118,
+            "description": "Shirley Sachi Sagawa, of Maryland, to be a Member of the Board of Directors of the Corporation for National and Community Service for a term expiring October 6, 2029.  (Reappointment)",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1622,
+            "organization": "Corporation for National and Community Service",
+            "partNumber": "00",
+            "receivedDate": "2024-04-11",
+            "updateDate": "2025-01-04T12:00:26Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1622?format=json"
+        },
+        {
+            "citation": "PN1578",
+            "congress": 118,
+            "description": "Bobby Jack Woods, of Kentucky, to be United States Marshal for the Eastern District of Kentucky for the term of four years, vice Norman Euell Arflack, term expired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1578,
+            "organization": "Department of Justice",
+            "partNumber": "00",
+            "receivedDate": "2024-03-21",
+            "updateDate": "2025-01-04T12:00:26Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1578?format=json"
+        },
+        {
+            "citation": "PN1543",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1543,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2024-03-19",
+            "updateDate": "2025-01-04T12:00:26Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1543?format=json"
+        },
+        {
+            "citation": "PN1568",
+            "congress": 118,
+            "description": "Felix R. Sanchez, of the District of Columbia, to be a Member of the Board of Directors of the Corporation for Public Broadcasting for a term expiring January 31, 2028, vice Robert A. Mandell, term expired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1568,
+            "organization": "Corporation for Public Broadcasting",
+            "partNumber": "00",
+            "receivedDate": "2024-03-21",
+            "updateDate": "2025-01-04T12:00:26Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1568?format=json"
+        },
+        {
+            "citation": "PN1601-2",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1601,
+            "organization": "Army",
+            "partNumber": "02",
+            "receivedDate": "2024-04-09",
+            "updateDate": "2025-01-04T12:00:26Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1601-2?format=json"
+        },
+        {
+            "citation": "PN1558",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1558,
+            "organization": "Navy",
+            "partNumber": "00",
+            "receivedDate": "2024-03-19",
+            "updateDate": "2025-01-04T12:00:26Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1558?format=json"
+        },
+        {
+            "citation": "PN1570",
+            "congress": 118,
+            "description": "Daryle Williams, of California, to be a Member of the National Council on the Humanities for a term expiring January 26, 2030, vice Shelly Colleen Lowe, term expired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1570,
+            "organization": "National Endowment for the Humanities",
+            "partNumber": "00",
+            "receivedDate": "2024-03-21",
+            "updateDate": "2025-01-04T12:00:26Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1570?format=json"
+        },
+        {
+            "citation": "PN1571",
+            "congress": 118,
+            "description": "Rahkel Bouchet, of the District of Columbia, to be an Associate Judge of the Superior Court of the District of Columbia for the term of fifteen years, vice Robert E. Morin, retired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1571,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2024-03-21",
+            "updateDate": "2025-01-04T12:00:26Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1571?format=json"
+        },
+        {
+            "citation": "PN1572",
+            "congress": 118,
+            "description": "John Cuong Truong, of the District of Columbia, to be an Associate Judge of the Superior Court of the District of Columbia for the term of fifteen years, vice Wendell P. Gardner, Jr., retired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1572,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2024-03-21",
+            "updateDate": "2025-01-04T12:00:26Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1572?format=json"
+        },
+        {
+            "citation": "PN1581",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1581,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2024-04-08",
+            "updateDate": "2025-01-04T12:00:26Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1581?format=json"
+        },
+        {
+            "citation": "PN1603-2",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1603,
+            "organization": "Army",
+            "partNumber": "02",
+            "receivedDate": "2024-04-09",
+            "updateDate": "2025-01-04T12:00:26Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1603-2?format=json"
+        },
+        {
+            "citation": "PN1575",
+            "congress": 118,
+            "description": "Detra Shaw-Wilder, of Florida, to be United States District Judge for the Southern District of Florida, vice Robert N. Scola, Jr., retired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1575,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2024-03-21",
+            "updateDate": "2025-01-04T12:00:26Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1575?format=json"
+        },
+        {
+            "citation": "PN1691",
+            "congress": 118,
+            "description": "Tonya Parran Wilkerson, of Maryland, to be Under Secretary of Defense for Intelligence and Security, vice Ronald S. Moultrie, resigned.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1691,
+            "organization": "Department of Defense",
+            "partNumber": "00",
+            "receivedDate": "2024-05-02",
+            "updateDate": "2025-01-04T12:00:25Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1691?format=json"
+        },
+        {
+            "citation": "PN1690",
+            "congress": 118,
+            "description": "Marcus D. Graham, of Tennessee, to be a Member of the Farm Credit Administration Board, Farm Credit Administration, for a term expiring May 21, 2028, vice Glen R. Smith, term expired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1690,
+            "organization": "Farm Credit Administration",
+            "partNumber": "00",
+            "receivedDate": "2024-05-02",
+            "updateDate": "2025-01-04T12:00:25Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1690?format=json"
+        },
+        {
+            "citation": "PN1627",
+            "congress": 118,
+            "description": "Joseph Russell Palmore, of the District of Columbia, to be an Associate Judge of the District of Columbia Court of Appeals for the term of fifteen years, vice Kathryn A. Oberly, retired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1627,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2024-04-18",
+            "updateDate": "2025-01-04T12:00:25Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1627?format=json"
+        },
+        {
+            "citation": "PN1652",
+            "congress": 118,
+            "description": "Danna R. Jackson, of the District of Columbia, to be United States District Judge for the District of Montana, vice Dana L. Christensen, retiring.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1652,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2024-04-30",
+            "updateDate": "2025-01-04T12:00:25Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1652?format=json"
+        },
+        {
+            "citation": "PN1653",
+            "congress": 118,
+            "description": "Sarah Netburn, of New York, to be United States District Judge for the Southern District of New York, vice Lorna G. Schofield, retiring.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1653,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2024-04-30",
+            "updateDate": "2025-01-04T12:00:25Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1653?format=json"
+        },
+        {
+            "citation": "PN1628",
+            "congress": 118,
+            "description": "John Bradford Wiegmann, of the District of Columbia, to be General Counsel of the Office of the Director of National Intelligence, vice Christopher Charles Fonzone, resigned.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1628,
+            "organization": "Office of the Director of National Intelligence",
+            "partNumber": "00",
+            "receivedDate": "2024-04-18",
+            "updateDate": "2025-01-04T12:00:25Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1628?format=json"
+        },
+        {
+            "citation": "PN1629",
+            "congress": 118,
+            "description": "Miranda L. Holloway-Baggett, of Alabama, to be United States Marshal for the Southern District of Alabama for the term of four years, vice Mark F. Sloke, term expired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1629,
+            "organization": "Department of Justice",
+            "partNumber": "00",
+            "receivedDate": "2024-04-18",
+            "updateDate": "2025-01-04T12:00:25Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1629?format=json"
+        },
+        {
+            "citation": "PN1790",
+            "congress": 118,
+            "description": "Joshua L. Ditelberg, of Illinois, to be a Member of the National Labor Relations Board for the term of five years expiring December 16, 2027, vice John F. Ring, term expired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1790,
+            "organization": "National Labor Relations Board",
+            "partNumber": "00",
+            "receivedDate": "2024-05-23",
+            "updateDate": "2025-01-04T12:00:24Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1790?format=json"
+        },
+        {
+            "citation": "PN1747",
+            "congress": 118,
+            "description": "David Slayton Meale, of Virginia, a Career Member of the Senior Foreign Service, Class of Minister-Counselor, to be Ambassador Extraordinary and Plenipotentiary of the United States of America to the People's Republic of Bangladesh.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1747,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2024-05-09",
+            "updateDate": "2025-01-04T12:00:24Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1747?format=json"
+        },
+        {
+            "citation": "PN1805",
+            "congress": 118,
+            "description": "Karla M. Campbell, of Tennessee, to be United States Circuit Judge for the Sixth Circuit, vice Jane Branstetter Stranch, retiring.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1805,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2024-06-04",
+            "updateDate": "2025-01-04T12:00:24Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1805?format=json"
+        },
+        {
+            "citation": "PN1808",
+            "congress": 118,
+            "description": "Julia M. Lipez, of Maine, to be United States Circuit Judge for the First Circuit, vice William J. Kayatta, Jr., retiring.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1808,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2024-06-04",
+            "updateDate": "2025-01-04T12:00:24Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1808?format=json"
+        },
+        {
+            "citation": "PN1816",
+            "congress": 118,
+            "description": "Kin Moy, of Maryland, a Career Member of the Senior Foreign Service, Class of Career Minister, to be Ambassador Extraordinary and Plenipotentiary of the United States of America to the Socialist Republic of Vietnam.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1816,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2024-06-05",
+            "updateDate": "2025-01-04T12:00:24Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1816?format=json"
+        },
+        {
+            "citation": "PN1817",
+            "congress": 118,
+            "description": "James Story, of South Carolina, a Career Member of the Senior Foreign Service, Class of Minister-Counselor, to be Ambassador Extraordinary and Plenipotentiary of the United States of America to the Republic of Mozambique.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1817,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2024-06-05",
+            "updateDate": "2025-01-04T12:00:24Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1817?format=json"
+        },
+        {
+            "citation": "PN1786",
+            "congress": 118,
+            "description": "Rebeccah L. Heinrichs, of Ohio, to be a Member of the United States Advisory Commission on Public Diplomacy for a term expiring July 1, 2024, vice Georgette Mosbacher, term expired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1786,
+            "organization": "United States Advisory Commission on Public Diplomacy",
+            "partNumber": "00",
+            "receivedDate": "2024-05-23",
+            "updateDate": "2025-01-04T12:00:24Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1786?format=json"
+        },
+        {
+            "citation": "PN1788",
+            "congress": 118,
+            "description": "Stephanie E. Segal, of the District of Columbia, to be United States Alternate Executive Director of the International Monetary Fund for a term of two years, vice Sunil Sabharwal, resigned.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1788,
+            "organization": "International Monetary Fund",
+            "partNumber": "00",
+            "receivedDate": "2024-05-23",
+            "updateDate": "2025-01-04T12:00:24Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1788?format=json"
+        },
+        {
+            "citation": "PN1819",
+            "congress": 118,
+            "description": "Mark G. Eskenazi, of Virginia, to be a Member of the Occupational Safety and Health Review Commission for a term expiring April 27, 2027, vice James J. Sullivan, Jr., term expired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1819,
+            "organization": "Occupational Safety and Health Review Commission",
+            "partNumber": "00",
+            "receivedDate": "2024-06-05",
+            "updateDate": "2025-01-04T12:00:24Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1819?format=json"
+        },
+        {
+            "citation": "PN1746",
+            "congress": 118,
+            "description": "Christopher J. Lamora, of Rhode Island, a Career Member of the Senior Foreign Service, Class of Minister-Counselor, to be Ambassador Extraordinary and Plenipotentiary of the United States of America to the Central African Republic.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1746,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2024-05-09",
+            "updateDate": "2025-01-04T12:00:24Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1746?format=json"
+        },
+        {
+            "citation": "PN1787",
+            "congress": 118,
+            "description": "Rebeccah L. Heinrichs, of Ohio, to be a Member of the United States Advisory Commission on Public Diplomacy for a term expiring July 1, 2027.  (Reappointment)",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1787,
+            "organization": "United States Advisory Commission on Public Diplomacy",
+            "partNumber": "00",
+            "receivedDate": "2024-05-23",
+            "updateDate": "2025-01-04T12:00:24Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1787?format=json"
+        },
+        {
+            "citation": "PN1785",
+            "congress": 118,
+            "description": "William Isaac White, of West Virginia, to be a Member of the Defense Nuclear Facilities Safety Board for a term expiring October 18, 2028, vice Jessie Hill Roberson, term expired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1785,
+            "organization": "Defense Nuclear Facilities Safety Board",
+            "partNumber": "00",
+            "receivedDate": "2024-05-23",
+            "updateDate": "2025-01-04T12:00:24Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1785?format=json"
+        },
+        {
+            "citation": "PN1789",
+            "congress": 118,
+            "description": "Lauren McGarity McFerran, of the District of Columbia, to be a Member of the National Labor Relations Board for the term of five years expiring December 16, 2029.  (Reappointment)",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1789,
+            "organization": "National Labor Relations Board",
+            "partNumber": "00",
+            "receivedDate": "2024-05-23",
+            "updateDate": "2025-01-04T12:00:24Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1789?format=json"
+        },
+        {
+            "citation": "PN1791",
+            "congress": 118,
+            "description": "Bethany Pickett Shah, of Texas, to be a Member of the Board of Directors of the State Justice Institute for a term expiring September 17, 2025, vice John B. Nalbandian, resigned.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1791,
+            "organization": "State Justice Institute",
+            "partNumber": "00",
+            "receivedDate": "2024-05-23",
+            "updateDate": "2025-01-04T12:00:24Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1791?format=json"
+        },
+        {
+            "citation": "PN1920",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1920,
+            "organization": "Navy",
+            "partNumber": "00",
+            "receivedDate": "2024-07-08",
+            "updateDate": "2025-01-04T12:00:23Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1920?format=json"
+        },
+        {
+            "citation": "PN1906-2",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1906,
+            "organization": "Air Force",
+            "partNumber": "02",
+            "receivedDate": "2024-07-08",
+            "updateDate": "2025-01-04T12:00:23Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1906-2?format=json"
+        },
+        {
+            "citation": "PN1917-2",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1917,
+            "organization": "Army",
+            "partNumber": "02",
+            "receivedDate": "2024-07-08",
+            "updateDate": "2025-01-04T12:00:23Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1917-2?format=json"
+        },
+        {
+            "citation": "PN1948",
+            "congress": 118,
+            "description": "Julie Brinn Siegel, of the District of Columbia, to be a Commissioner of the Commodity Futures Trading Commission for a term expiring April 13, 2029, vice Christy Goldsmith Romero, term expired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1948,
+            "organization": "Commodity Futures Trading Commission",
+            "partNumber": "00",
+            "receivedDate": "2024-07-11",
+            "updateDate": "2025-01-04T12:00:23Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1948?format=json"
+        },
+        {
+            "citation": "PN1951",
+            "congress": 118,
+            "description": "William Patrick J. Kimmitt, of Virginia, to be a Member of the United States International Trade Commission for a term expiring June 16, 2029, vice F. Scott Kieff, term expired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1951,
+            "organization": "United States International Trade Commission",
+            "partNumber": "00",
+            "receivedDate": "2024-07-11",
+            "updateDate": "2025-01-04T12:00:23Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1951?format=json"
+        },
+        {
+            "citation": "PN1834",
+            "congress": 118,
+            "description": "Stanley H. Ryan, of Washington, to be a Member of the Board of Directors of the Millennium Challenge Corporation for a term of three years, vice Alexander Crenshaw, term expired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1834,
+            "organization": "Millennium Challenge Corporation",
+            "partNumber": "00",
+            "receivedDate": "2024-06-18",
+            "updateDate": "2025-01-04T12:00:23Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1834?format=json"
+        },
+        {
+            "citation": "PN1828",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1828,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2024-06-13",
+            "updateDate": "2025-01-04T12:00:23Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1828?format=json"
+        },
+        {
+            "citation": "PN1833",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1833,
+            "organization": "Navy",
+            "partNumber": "00",
+            "receivedDate": "2024-06-13",
+            "updateDate": "2025-01-04T12:00:23Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1833?format=json"
+        },
+        {
+            "citation": "PN1949",
+            "congress": 118,
+            "description": "L. E. Sola, of Florida, to be a Federal Maritime Commissioner for a term expiring June 30, 2028.  (Reappointment)",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1949,
+            "organization": "Federal Maritime Commission",
+            "partNumber": "00",
+            "receivedDate": "2024-07-11",
+            "updateDate": "2025-01-04T12:00:23Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1949?format=json"
+        },
+        {
+            "citation": "PN1835",
+            "congress": 118,
+            "description": "Mark Angelson, of New York, to be Ambassador Extraordinary and Plenipotentiary of the United States of America to the Kingdom of Norway.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1835,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2024-06-18",
+            "updateDate": "2025-01-04T12:00:23Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1835?format=json"
+        },
+        {
+            "citation": "PN1836",
+            "congress": 118,
+            "description": "Elizabeth M. Aubin, of Virginia, a Career Member of the Senior Foreign Service, Class of Minister-Counselor, to be Ambassador Extraordinary and Plenipotentiary of the United States of America to the Republic of Cameroon.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1836,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2024-06-18",
+            "updateDate": "2025-01-04T12:00:23Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1836?format=json"
+        },
+        {
+            "citation": "PN1839",
+            "congress": 118,
+            "description": "LeKresha R. Moultrie, of Delaware, to be a Member of the Board of Directors of the State Justice Institute for a term expiring September 17, 2024, vice Hernan D. Vera, term expired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1839,
+            "organization": "State Justice Institute",
+            "partNumber": "00",
+            "receivedDate": "2024-06-18",
+            "updateDate": "2025-01-04T12:00:23Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1839?format=json"
+        },
+        {
+            "citation": "PN1840",
+            "congress": 118,
+            "description": "LaKresha R. Moultrie, of Delaware, to be a Member of the Board of Directors of the State Justice Institute for a term expiring September 17, 2027.  (Reappointment)",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1840,
+            "organization": "State Justice Institute",
+            "partNumber": "00",
+            "receivedDate": "2024-06-18",
+            "updateDate": "2025-01-04T12:00:23Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1840?format=json"
+        },
+        {
+            "citation": "PN1841",
+            "congress": 118,
+            "description": "J. Tyler McGaughey, of Virginia, to be a Member of the Privacy and Civil Liberties Oversight Board for a term of six years, vice Richard E. DiZinno, term expired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1841,
+            "organization": "Privacy and Civil Liberties Oversight Board",
+            "partNumber": "00",
+            "receivedDate": "2024-06-18",
+            "updateDate": "2025-01-04T12:00:23Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1841?format=json"
+        },
+        {
+            "citation": "PN1979",
+            "congress": 118,
+            "description": "Lisa T. Ballance, of Oregon, to be a Member of the Marine Mammal Commission for a term expiring May 13, 2027, vice Frances M.D. Gulland, term expired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1979,
+            "organization": "Marine Mammal Commission",
+            "partNumber": "00",
+            "receivedDate": "2024-07-23",
+            "updateDate": "2025-01-04T12:00:22Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1979?format=json"
+        },
+        {
+            "citation": "PN1955",
+            "congress": 118,
+            "description": "Melanie Anne Zimmerman, of Maryland, a Career Member of the Senior Foreign Service, Class of Minister-Counselor, to be Ambassador Extraordinary and Plenipotentiary of the United States of America to the Republic of Guinea.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1955,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2024-07-11",
+            "updateDate": "2025-01-04T12:00:22Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1955?format=json"
+        },
+        {
+            "citation": "PN1958",
+            "congress": 118,
+            "description": "Marco M. Rajkovich, Jr., of Virginia, to be a Member of the Federal Mine Safety and Health Review Commission for a term of six years expiring August 30, 2030.  (Reappointment)",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1958,
+            "organization": "Federal Mine Safety and Health Review Commission",
+            "partNumber": "00",
+            "receivedDate": "2024-07-11",
+            "updateDate": "2025-01-04T12:00:22Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1958?format=json"
+        },
+        {
+            "citation": "PN1976",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1976,
+            "organization": "Foreign Service",
+            "partNumber": "00",
+            "receivedDate": "2024-07-11",
+            "updateDate": "2025-01-04T12:00:22Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1976?format=json"
+        },
+        {
+            "citation": "PN1977",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1977,
+            "organization": "Foreign Service",
+            "partNumber": "00",
+            "receivedDate": "2024-07-11",
+            "updateDate": "2025-01-04T12:00:22Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1977?format=json"
+        },
+        {
+            "citation": "PN1959",
+            "congress": 118,
+            "description": "Deborah Lynn Halvorson Bush, of Illinois, to be a Member of the Railroad Retirement Board for a term expiring August 28, 2027, vice Erhard R. Chorle, term expired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1959,
+            "organization": "Railroad Retirement Board",
+            "partNumber": "00",
+            "receivedDate": "2024-07-11",
+            "updateDate": "2025-01-04T12:00:22Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1959?format=json"
+        },
+        {
+            "citation": "PN1981",
+            "congress": 118,
+            "description": "David Samuel Johnson, of Virginia, to be Inspector General for Tax Administration, Department of the Treasury, vice J. Russell George, deceased.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1981,
+            "organization": "Department of the Treasury",
+            "partNumber": "00",
+            "receivedDate": "2024-07-23",
+            "updateDate": "2025-01-04T12:00:22Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1981?format=json"
+        },
+        {
+            "citation": "PN1982",
+            "congress": 118,
+            "description": "Gabriel Escobar, of Texas, a Career Member of the Senior Foreign Service, Class of Minister-Counselor,  to be Ambassador Extraordinary and Plenipotentiary of the United States of America to the Republic of Paraguay.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1982,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2024-07-23",
+            "updateDate": "2025-01-04T12:00:22Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1982?format=json"
+        },
+        {
+            "citation": "PN2149",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 2149,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2024-11-12",
+            "updateDate": "2025-01-04T12:00:21Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2149?format=json"
+        },
+        {
+            "citation": "PN2150",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 2150,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2024-11-12",
+            "updateDate": "2025-01-04T12:00:21Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2150?format=json"
+        },
+        {
+            "citation": "PN2164",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 2164,
+            "organization": "Navy",
+            "partNumber": "00",
+            "receivedDate": "2024-11-12",
+            "updateDate": "2025-01-04T12:00:21Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2164?format=json"
+        },
+        {
+            "citation": "PN2165",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 2165,
+            "organization": "Navy",
+            "partNumber": "00",
+            "receivedDate": "2024-11-12",
+            "updateDate": "2025-01-04T12:00:21Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2165?format=json"
+        },
+        {
+            "citation": "PN2035",
+            "congress": 118,
+            "description": "Dan Sullivan, of Alaska, to be a Representative of the United States of America to the  Seventy-ninth Session of the General Assembly of the United Nations.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 2035,
+            "organization": "United Nations",
+            "partNumber": "00",
+            "receivedDate": "2024-09-09",
+            "updateDate": "2025-01-04T12:00:21Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2035?format=json"
+        },
+        {
+            "citation": "PN2037",
+            "congress": 118,
+            "description": "Adam Gamoran, of New York, to be Director of the Institute of Education Science, Department of Education for a term of six years, vice Mark Schneider, term expired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 2037,
+            "organization": "Department of Education",
+            "partNumber": "00",
+            "receivedDate": "2024-09-09",
+            "updateDate": "2025-01-04T12:00:21Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2037?format=json"
+        },
+        {
+            "citation": "PN2033",
+            "congress": 118,
+            "description": "Ben Cardin, of Maryland, to be a Representative of the United States of America to the Seventy-ninth Session of the General Assembly of the United Nations.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 2033,
+            "organization": "United Nations",
+            "partNumber": "00",
+            "receivedDate": "2024-09-09",
+            "updateDate": "2025-01-04T12:00:21Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2033?format=json"
+        },
+        {
+            "citation": "PN2094-2",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 2094,
+            "organization": "Marine Corps",
+            "partNumber": "02",
+            "receivedDate": "2024-09-10",
+            "updateDate": "2025-01-04T12:00:21Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2094-2?format=json"
+        },
+        {
+            "citation": "PN2034",
+            "congress": 118,
+            "description": "Tanya Leigh Flores, of California, to be a Representative of the United States of America to the Seventy-ninth Session of the General Assembly of the United Nations.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 2034,
+            "organization": "United Nations",
+            "partNumber": "00",
+            "receivedDate": "2024-09-09",
+            "updateDate": "2025-01-04T12:00:21Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2034?format=json"
+        },
+        {
+            "citation": "PN2036",
+            "congress": 118,
+            "description": "Michael Trager, of the District of Columbia, to be a Representative of the United States of America to the Seventy-ninth Session of the General Assembly of the United Nations.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 2036,
+            "organization": "United Nations",
+            "partNumber": "00",
+            "receivedDate": "2024-09-09",
+            "updateDate": "2025-01-04T12:00:21Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2036?format=json"
+        },
+        {
+            "citation": "PN2010",
+            "congress": 118,
+            "description": "Lisa M. Re, of Maryland, to be Inspector General, Department of Commerce, vice Peggy E. Gustafson, resigned.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 2010,
+            "organization": "Department of Commerce",
+            "partNumber": "00",
+            "receivedDate": "2024-07-31",
+            "updateDate": "2025-01-04T12:00:21Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2010?format=json"
+        },
+        {
+            "citation": "PN2011",
+            "congress": 118,
+            "description": "Angela M. Kerwin, of Pennsylvania, a Career Member of the Senior Foreign Service, Class of Minister-Counselor, to be Ambassador Extraordinary and Plenipotentiary of the United States of America to Brunei Darussalam.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 2011,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2024-07-31",
+            "updateDate": "2025-01-04T12:00:21Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2011?format=json"
+        },
+        {
+            "citation": "PN2169",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 2169,
+            "organization": "Navy",
+            "partNumber": "00",
+            "receivedDate": "2024-11-12",
+            "updateDate": "2025-01-04T12:00:20Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2169?format=json"
+        },
+        {
+            "citation": "PN2171",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 2171,
+            "organization": "Navy",
+            "partNumber": "00",
+            "receivedDate": "2024-11-12",
+            "updateDate": "2025-01-04T12:00:20Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2171?format=json"
+        },
+        {
+            "citation": "PN2166",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 2166,
+            "organization": "Navy",
+            "partNumber": "00",
+            "receivedDate": "2024-11-12",
+            "updateDate": "2025-01-04T12:00:20Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2166?format=json"
+        },
+        {
+            "citation": "PN2173",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 2173,
+            "organization": "Coast Guard",
+            "partNumber": "00",
+            "receivedDate": "2024-11-12",
+            "updateDate": "2025-01-04T12:00:20Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2173?format=json"
+        },
+        {
+            "citation": "PN2196",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 2196,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2024-11-12",
+            "updateDate": "2025-01-04T12:00:20Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2196?format=json"
+        },
+        {
+            "citation": "PN2167",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 2167,
+            "organization": "Navy",
+            "partNumber": "00",
+            "receivedDate": "2024-11-12",
+            "updateDate": "2025-01-04T12:00:20Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2167?format=json"
+        },
+        {
+            "citation": "PN2168",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 2168,
+            "organization": "Navy",
+            "partNumber": "00",
+            "receivedDate": "2024-11-12",
+            "updateDate": "2025-01-04T12:00:20Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2168?format=json"
+        },
+        {
+            "citation": "PN2240",
+            "congress": 118,
+            "description": "Carol Kellermann, of New York, to be a Member of the Board of Directors of the Corporation for Public Broadcasting for a term expiring January 31, 2030, vice Kathy K. Im, term expired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 2240,
+            "organization": "Corporation for Public Broadcasting",
+            "partNumber": "00",
+            "receivedDate": "2024-11-14",
+            "updateDate": "2025-01-04T12:00:19Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2240?format=json"
+        },
+        {
+            "citation": "PN2241",
+            "congress": 118,
+            "description": "Adam Jeffrey White, of Virginia, to be a Member of the Board of Directors of the Corporation for Public Broadcasting for a term expiring January 31, 2030, vice Janice Miriam Hellreich, term expired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 2241,
+            "organization": "Corporation for Public Broadcasting",
+            "partNumber": "00",
+            "receivedDate": "2024-11-14",
+            "updateDate": "2025-01-04T12:00:19Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2241?format=json"
+        },
+        {
+            "citation": "PN2232",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 2232,
+            "organization": "Coast Guard",
+            "partNumber": "00",
+            "receivedDate": "2024-11-12",
+            "updateDate": "2025-01-04T12:00:19Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2232?format=json"
+        },
+        {
+            "citation": "PN2264",
+            "congress": 118,
+            "description": "Halie L. Craig, of Pennsylvania, to be a Member of the United States International Trade Commission for the remainder of the term expiring June 16, 2026, vice Randolph J. Stayin, resigned.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 2264,
+            "organization": "United States International Trade Commission",
+            "partNumber": "00",
+            "receivedDate": "2024-11-21",
+            "updateDate": "2025-01-04T12:00:18Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2264?format=json"
+        },
+        {
+            "citation": "PN2261",
+            "congress": 118,
+            "description": "Beth H. Harwell, of Tennessee, to be a Member of the Board of Directors of the Tennessee Valley Authority for a term expiring May 18, 2029.  (Reappointment)",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 2261,
+            "organization": "Tennessee Valley Authority",
+            "partNumber": "00",
+            "receivedDate": "2024-11-21",
+            "updateDate": "2025-01-04T12:00:18Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2261?format=json"
+        },
+        {
+            "citation": "PN2265",
+            "congress": 118,
+            "description": "Loida Nicolas Lewis, of New York, to be a Member of the Board of Directors of the Millennium Challenge Corporation for a term of three years, vice Susan M. McCue, term expired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 2265,
+            "organization": "Millennium Challenge Corporation",
+            "partNumber": "00",
+            "receivedDate": "2024-11-21",
+            "updateDate": "2025-01-04T12:00:18Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2265?format=json"
+        },
+        {
+            "citation": "PN2263",
+            "congress": 118,
+            "description": "James Bernard Coughlan, of Illinois, to be a Member of the United States International Trade Commission for a term expiring December 16, 2030, vice Rhonda K. Schmidtlein, term expired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 2263,
+            "organization": "United States International Trade Commission",
+            "partNumber": "00",
+            "receivedDate": "2024-11-21",
+            "updateDate": "2025-01-04T12:00:18Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2263?format=json"
+        },
+        {
+            "citation": "PN2243",
+            "congress": 118,
+            "description": "Devin S. Anderson, of Utah, to be a Member of the Board of Directors of the State Justice Institute for a term expiring September 17, 2025, vice Marsha J. Rabiteau, term expired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 2243,
+            "organization": "State Justice Institute",
+            "partNumber": "00",
+            "receivedDate": "2024-11-14",
+            "updateDate": "2025-01-04T12:00:18Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2243?format=json"
+        },
+        {
+            "citation": "PN2262",
+            "congress": 118,
+            "description": "Brian Noland, of Tennessee, to be a Member of the Board of Directors of the Tennessee Valley Authority for a term expiring May 18, 2029.  (Reappointment)",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 2262,
+            "organization": "Tennessee Valley Authority",
+            "partNumber": "00",
+            "receivedDate": "2024-11-21",
+            "updateDate": "2025-01-04T12:00:18Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2262?format=json"
+        },
+        {
+            "citation": "PN2289",
+            "congress": 118,
+            "description": "Anton George Hajjar, of Maryland, to be a Governor of the United States Postal Service for a term expiring December 8, 2029, vice Donald Lee Moak, term expired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 2289,
+            "organization": "United States Postal Service",
+            "partNumber": "00",
+            "receivedDate": "2024-12-16",
+            "updateDate": "2025-01-04T12:00:16Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2289?format=json"
+        },
+        {
+            "citation": "PN2285",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 2285,
+            "organization": "Foreign Service",
+            "partNumber": "00",
+            "receivedDate": "2024-12-10",
+            "updateDate": "2025-01-04T12:00:16Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2285?format=json"
+        },
+        {
+            "citation": "PN2286",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 2286,
+            "organization": "Foreign Service",
+            "partNumber": "00",
+            "receivedDate": "2024-12-10",
+            "updateDate": "2025-01-04T12:00:16Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2286?format=json"
+        },
+        {
+            "citation": "PN2282",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 2282,
+            "organization": "Foreign Service",
+            "partNumber": "00",
+            "receivedDate": "2024-12-10",
+            "updateDate": "2025-01-04T12:00:16Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2282?format=json"
+        },
+        {
+            "citation": "PN2284",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 2284,
+            "organization": "Foreign Service",
+            "partNumber": "00",
+            "receivedDate": "2024-12-10",
+            "updateDate": "2025-01-04T12:00:16Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2284?format=json"
+        },
+        {
+            "citation": "PN2283",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 2283,
+            "organization": "Foreign Service",
+            "partNumber": "00",
+            "receivedDate": "2024-12-10",
+            "updateDate": "2025-01-04T12:00:16Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2283?format=json"
+        },
+        {
+            "citation": "PN795",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-21",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 795,
+            "organization": "Foreign Service",
+            "partNumber": "00",
+            "receivedDate": "2023-06-21",
+            "updateDate": "2024-12-21T07:59:21Z",
+            "url": "https://api.congress.gov/v3/nomination/118/795?format=json"
+        },
+        {
+            "citation": "PN794",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-21",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 794,
+            "organization": "Foreign Service",
+            "partNumber": "00",
+            "receivedDate": "2023-06-21",
+            "updateDate": "2024-12-21T07:59:21Z",
+            "url": "https://api.congress.gov/v3/nomination/118/794?format=json"
+        },
+        {
+            "citation": "PN898-1",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-21",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 898,
+            "organization": "Foreign Service",
+            "partNumber": "01",
+            "receivedDate": "2023-07-25",
+            "updateDate": "2024-12-21T07:59:20Z",
+            "url": "https://api.congress.gov/v3/nomination/118/898-1?format=json"
+        },
+        {
+            "citation": "PN796-1",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-21",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 796,
+            "organization": "Foreign Service",
+            "partNumber": "01",
+            "receivedDate": "2023-06-21",
+            "updateDate": "2024-12-21T07:59:20Z",
+            "url": "https://api.congress.gov/v3/nomination/118/796-1?format=json"
+        },
+        {
+            "citation": "PN1537-1",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-21",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1537,
+            "organization": "Foreign Service",
+            "partNumber": "01",
+            "receivedDate": "2024-03-14",
+            "updateDate": "2024-12-21T07:59:19Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1537-1?format=json"
+        },
+        {
+            "citation": "PN1539-1",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-21",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1539,
+            "organization": "Foreign Service",
+            "partNumber": "01",
+            "receivedDate": "2024-03-14",
+            "updateDate": "2024-12-21T07:59:19Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1539-1?format=json"
+        },
+        {
+            "citation": "PN1538",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-21",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1538,
+            "organization": "Foreign Service",
+            "partNumber": "00",
+            "receivedDate": "2024-03-14",
+            "updateDate": "2024-12-21T07:59:19Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1538?format=json"
+        },
+        {
+            "citation": "PN1536",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-21",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1536,
+            "organization": "Foreign Service",
+            "partNumber": "00",
+            "receivedDate": "2024-03-14",
+            "updateDate": "2024-12-21T07:59:19Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1536?format=json"
+        },
+        {
+            "citation": "PN1535",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-21",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1535,
+            "organization": "Foreign Service",
+            "partNumber": "00",
+            "receivedDate": "2024-03-14",
+            "updateDate": "2024-12-21T07:59:19Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1535?format=json"
+        },
+        {
+            "citation": "PN1540-1",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-21",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1540,
+            "organization": "Foreign Service",
+            "partNumber": "01",
+            "receivedDate": "2024-03-14",
+            "updateDate": "2024-12-21T07:59:18Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1540-1?format=json"
+        },
+        {
+            "citation": "PN1975",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-21",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1975,
+            "organization": "Foreign Service",
+            "partNumber": "00",
+            "receivedDate": "2024-07-11",
+            "updateDate": "2024-12-21T07:59:18Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1975?format=json"
+        },
+        {
+            "citation": "PN1978",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-21",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1978,
+            "organization": "Foreign Service",
+            "partNumber": "00",
+            "receivedDate": "2024-07-11",
+            "updateDate": "2024-12-21T07:59:18Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1978?format=json"
+        },
+        {
+            "citation": "PN2004",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-21",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 2004,
+            "organization": "Foreign Service",
+            "partNumber": "00",
+            "receivedDate": "2024-07-23",
+            "updateDate": "2024-12-21T07:59:17Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2004?format=json"
+        },
+        {
+            "citation": "PN2031",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-21",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 2031,
+            "organization": "Foreign Service",
+            "partNumber": "00",
+            "receivedDate": "2024-07-31",
+            "updateDate": "2024-12-21T07:59:16Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2031?format=json"
+        },
+        {
+            "citation": "PN2233",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-21",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 2233,
+            "organization": "Foreign Service",
+            "partNumber": "00",
+            "receivedDate": "2024-11-12",
+            "updateDate": "2024-12-21T07:59:15Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2233?format=json"
+        },
+        {
+            "citation": "PN2146",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-21",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 2146,
+            "organization": "Foreign Service",
+            "partNumber": "00",
+            "receivedDate": "2024-09-18",
+            "updateDate": "2024-12-21T07:59:15Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2146?format=json"
+        },
+        {
+            "citation": "PN2147",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-21",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 2147,
+            "organization": "Foreign Service",
+            "partNumber": "00",
+            "receivedDate": "2024-09-18",
+            "updateDate": "2024-12-21T07:59:15Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2147?format=json"
+        },
+        {
+            "citation": "PN2148",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-21",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 2148,
+            "organization": "Foreign Service",
+            "partNumber": "00",
+            "receivedDate": "2024-09-18",
+            "updateDate": "2024-12-21T07:59:15Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2148?format=json"
+        },
+        {
+            "citation": "PN2234",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-21",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 2234,
+            "organization": "Foreign Service",
+            "partNumber": "00",
+            "receivedDate": "2024-11-12",
+            "updateDate": "2024-12-21T07:59:14Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2234?format=json"
+        },
+        {
+            "citation": "PN2235",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-21",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 2235,
+            "organization": "Foreign Service",
+            "partNumber": "00",
+            "receivedDate": "2024-11-12",
+            "updateDate": "2024-12-21T07:59:13Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2235?format=json"
+        },
+        {
+            "citation": "PN2245",
+            "congress": 118,
+            "description": "Serena Raquel Murillo, of California, to be United States District Judge for the Central District of California, vice Cormac J. Carney, retired.",
+            "latestAction": {
+                "actionDate": "2024-12-20",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 49 - 47. Record Vote Number: 332."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 2245,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2024-11-18",
+            "updateDate": "2024-12-21T07:59:13Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2245?format=json"
+        },
+        {
+            "citation": "PN2244",
+            "congress": 118,
+            "description": "Benjamin J. Cheeks, of California, to be United States District Judge for the Southern District of California, vice Gonzalo P. Curiel, retired.",
+            "latestAction": {
+                "actionDate": "2024-12-20",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 49 - 47. Record Vote Number: 330."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 2244,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2024-11-18",
+            "updateDate": "2024-12-21T07:59:13Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2244?format=json"
+        },
+        {
+            "citation": "PN1995",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1995,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2024-07-23",
+            "updateDate": "2024-12-20T05:14:23Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1995?format=json"
+        },
+        {
+            "citation": "PN2049",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 2049,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2024-09-09",
+            "updateDate": "2024-12-20T05:14:23Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2049?format=json"
+        },
+        {
+            "citation": "PN1414-2",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1414,
+            "organization": "Marine Corps",
+            "partNumber": "02",
+            "receivedDate": "2024-02-06",
+            "updateDate": "2024-12-20T05:14:23Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1414-2?format=json"
+        },
+        {
+            "citation": "PN1534-2",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1534,
+            "organization": "Coast Guard",
+            "partNumber": "02",
+            "receivedDate": "2024-03-14",
+            "updateDate": "2024-12-20T05:14:23Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1534-2?format=json"
+        },
+        {
+            "citation": "PN2051",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 2051,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2024-09-09",
+            "updateDate": "2024-12-20T05:14:21Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2051?format=json"
+        },
+        {
+            "citation": "PN2052",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 2052,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2024-09-09",
+            "updateDate": "2024-12-20T05:14:21Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2052?format=json"
+        },
+        {
+            "citation": "PN2053",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 2053,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2024-09-09",
+            "updateDate": "2024-12-20T05:14:21Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2053?format=json"
+        },
+        {
+            "citation": "PN2054",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 2054,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2024-09-09",
+            "updateDate": "2024-12-20T05:14:20Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2054?format=json"
+        },
+        {
+            "citation": "PN2130",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 2130,
+            "organization": "Coast Guard",
+            "partNumber": "00",
+            "receivedDate": "2024-09-10",
+            "updateDate": "2024-12-20T05:14:20Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2130?format=json"
+        },
+        {
+            "citation": "PN2131",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 2131,
+            "organization": "Coast Guard",
+            "partNumber": "00",
+            "receivedDate": "2024-09-10",
+            "updateDate": "2024-12-20T05:14:20Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2131?format=json"
+        },
+        {
+            "citation": "PN2132",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 2132,
+            "organization": "Coast Guard",
+            "partNumber": "00",
+            "receivedDate": "2024-09-10",
+            "updateDate": "2024-12-20T05:14:20Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2132?format=json"
+        },
+        {
+            "citation": "PN2055",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 2055,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2024-09-09",
+            "updateDate": "2024-12-20T05:14:20Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2055?format=json"
+        },
+        {
+            "citation": "PN2056",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 2056,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2024-09-09",
+            "updateDate": "2024-12-20T05:14:20Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2056?format=json"
+        },
+        {
+            "citation": "PN2172",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 2172,
+            "organization": "Navy",
+            "partNumber": "00",
+            "receivedDate": "2024-11-12",
+            "updateDate": "2024-12-20T05:14:19Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2172?format=json"
+        },
+        {
+            "citation": "PN2170",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 2170,
+            "organization": "Navy",
+            "partNumber": "00",
+            "receivedDate": "2024-11-12",
+            "updateDate": "2024-12-20T05:14:19Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2170?format=json"
+        },
+        {
+            "citation": "PN2187",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 2187,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2024-11-12",
+            "updateDate": "2024-12-20T05:14:19Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2187?format=json"
+        },
+        {
+            "citation": "PN2188",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 2188,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2024-11-12",
+            "updateDate": "2024-12-20T05:14:19Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2188?format=json"
+        },
+        {
+            "citation": "PN2228",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 2228,
+            "organization": "Coast Guard",
+            "partNumber": "00",
+            "receivedDate": "2024-11-12",
+            "updateDate": "2024-12-20T05:14:19Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2228?format=json"
+        },
+        {
+            "citation": "PN2229",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 2229,
+            "organization": "Coast Guard",
+            "partNumber": "00",
+            "receivedDate": "2024-11-12",
+            "updateDate": "2024-12-20T05:14:19Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2229?format=json"
+        },
+        {
+            "citation": "PN2135",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 2135,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2024-09-18",
+            "updateDate": "2024-12-20T05:14:19Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2135?format=json"
+        },
+        {
+            "citation": "PN2137",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 2137,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2024-09-18",
+            "updateDate": "2024-12-20T05:14:19Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2137?format=json"
+        },
+        {
+            "citation": "PN2230",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 2230,
+            "organization": "Coast Guard",
+            "partNumber": "00",
+            "receivedDate": "2024-11-12",
+            "updateDate": "2024-12-20T05:14:17Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2230?format=json"
+        },
+        {
+            "citation": "PN2231",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 2231,
+            "organization": "Coast Guard",
+            "partNumber": "00",
+            "receivedDate": "2024-11-12",
+            "updateDate": "2024-12-20T05:14:17Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2231?format=json"
+        },
+        {
+            "citation": "PN2251",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 2251,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2024-11-18",
+            "updateDate": "2024-12-20T05:14:16Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2251?format=json"
+        },
+        {
+            "citation": "PN2246",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 2246,
+            "organization": "Marine Corps",
+            "partNumber": "00",
+            "receivedDate": "2024-11-18",
+            "updateDate": "2024-12-20T05:14:16Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2246?format=json"
+        },
+        {
+            "citation": "PN2247",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 2247,
+            "organization": "Navy",
+            "partNumber": "00",
+            "receivedDate": "2024-11-18",
+            "updateDate": "2024-12-20T05:14:16Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2247?format=json"
+        },
+        {
+            "citation": "PN2248",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 2248,
+            "organization": "Navy",
+            "partNumber": "00",
+            "receivedDate": "2024-11-18",
+            "updateDate": "2024-12-20T05:14:16Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2248?format=json"
+        },
+        {
+            "citation": "PN2249",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 2249,
+            "organization": "Navy",
+            "partNumber": "00",
+            "receivedDate": "2024-11-18",
+            "updateDate": "2024-12-20T05:14:16Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2249?format=json"
+        },
+        {
+            "citation": "PN2250",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 2250,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2024-11-18",
+            "updateDate": "2024-12-20T05:14:16Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2250?format=json"
+        },
+        {
+            "citation": "PN2252",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 2252,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2024-11-18",
+            "updateDate": "2024-12-20T05:14:16Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2252?format=json"
+        },
+        {
+            "citation": "PN2253",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 2253,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2024-11-18",
+            "updateDate": "2024-12-20T05:14:16Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2253?format=json"
+        },
+        {
+            "citation": "PN2255",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 2255,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2024-11-18",
+            "updateDate": "2024-12-20T05:14:15Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2255?format=json"
+        },
+        {
+            "citation": "PN2256",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 2256,
+            "organization": "Navy",
+            "partNumber": "00",
+            "receivedDate": "2024-11-18",
+            "updateDate": "2024-12-20T05:14:15Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2256?format=json"
+        },
+        {
+            "citation": "PN2254",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 2254,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2024-11-18",
+            "updateDate": "2024-12-20T05:14:15Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2254?format=json"
+        },
+        {
+            "citation": "PN2257",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 2257,
+            "organization": "Navy",
+            "partNumber": "00",
+            "receivedDate": "2024-11-18",
+            "updateDate": "2024-12-20T05:14:14Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2257?format=json"
+        },
+        {
+            "citation": "PN2259",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 2259,
+            "organization": "Space Force",
+            "partNumber": "00",
+            "receivedDate": "2024-11-18",
+            "updateDate": "2024-12-20T05:14:14Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2259?format=json"
+        },
+        {
+            "citation": "PN2287",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 2287,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2024-12-11",
+            "updateDate": "2024-12-20T05:14:14Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2287?format=json"
+        },
+        {
+            "citation": "PN2281",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 2281,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2024-12-10",
+            "updateDate": "2024-12-20T05:14:14Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2281?format=json"
+        },
+        {
+            "citation": "PN2258",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 2258,
+            "organization": "Space Force",
+            "partNumber": "00",
+            "receivedDate": "2024-11-18",
+            "updateDate": "2024-12-20T05:14:14Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2258?format=json"
+        },
+        {
+            "citation": "PN1904",
+            "congress": 118,
+            "description": "Ryan Young Park, of North Carolina, to be United States Circuit Judge for the Fourth Circuit, vice James A. Wynn, Jr., retiring.",
+            "latestAction": {
+                "actionDate": "2024-12-12",
+                "text": "Received message of withdrawal of nomination from the President."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1904,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2024-07-08",
+            "updateDate": "2024-12-13T05:14:18Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1904?format=json"
+        },
+        {
+            "citation": "PN1827",
+            "congress": 118,
+            "description": "Noel Wise, of California, to be United States District Judge for the Northern District of California, vice Edward J. Davila, retiring.",
+            "latestAction": {
+                "actionDate": "2024-12-11",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 50 - 47. Record Vote Number: 321."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1827,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2024-06-13",
+            "updateDate": "2024-12-12T05:14:14Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1827?format=json"
+        },
+        {
+            "citation": "PN1650",
+            "congress": 118,
+            "description": "Cynthia Valenzuela Dixon, of California, to be United States District Judge for the Central District of California, vice Philip S. Gutierrez, retiring.",
+            "latestAction": {
+                "actionDate": "2024-12-10",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 49 - 47. Record Vote Number: 319."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1650,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2024-04-30",
+            "updateDate": "2024-12-11T05:14:17Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1650?format=json"
+        },
+        {
+            "citation": "PN1905",
+            "congress": 118,
+            "description": "Gail A. Weilheimer, of Pennsylvania, to be United States District Judge for the Eastern District of Pennsylvania, vice Gene E. K. Pratter, deceased.",
+            "latestAction": {
+                "actionDate": "2024-12-03",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 50 - 48. Record Vote Number: 308."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1905,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2024-07-08",
+            "updateDate": "2024-12-04T05:14:14Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1905?format=json"
+        },
+        {
+            "citation": "PN2161-2",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-03",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 2161,
+            "organization": "Marine Corps",
+            "partNumber": "02",
+            "receivedDate": "2024-11-12",
+            "updateDate": "2024-12-04T05:14:13Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2161-2?format=json"
+        },
+        {
+            "citation": "PN1577",
+            "congress": 118,
+            "description": "Brian Edward Murphy, of Massachusetts, to be United States District Judge for the District of Massachusetts, vice Patti B. Saris, retiring.",
+            "latestAction": {
+                "actionDate": "2024-12-02",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 47 - 45. Record Vote Number: 305."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1577,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2024-03-21",
+            "updateDate": "2024-12-03T05:14:21Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1577?format=json"
+        },
+        {
+            "citation": "PN1651",
+            "congress": 118,
+            "description": "Anne Hwang, of California, to be United States District Judge for the Central District of California, vice George H. Wu, retired.",
+            "latestAction": {
+                "actionDate": "2024-12-02",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 48 - 43. Record Vote Number: 304."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1651,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2024-04-30",
+            "updateDate": "2024-12-03T05:14:20Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1651?format=json"
+        },
+        {
+            "citation": "PN2157",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-02",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 2157,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2024-11-12",
+            "updateDate": "2024-12-03T05:14:20Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2157?format=json"
+        },
+        {
+            "citation": "PN2050",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-02",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 2050,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2024-09-09",
+            "updateDate": "2024-12-03T05:14:20Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2050?format=json"
+        },
+        {
+            "citation": "PN2093",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-11-21",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 2093,
+            "organization": "Marine Corps",
+            "partNumber": "00",
+            "receivedDate": "2024-09-10",
+            "updateDate": "2024-11-22T05:14:22Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2093?format=json"
+        },
+        {
+            "citation": "PN2041",
+            "congress": 118,
+            "description": "Sharad Harshad Desai, of Arizona, to be United States District Judge for the District of Arizona, vice G. Murray Snow, retiring.",
+            "latestAction": {
+                "actionDate": "2024-11-21",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 82 - 12. Record Vote Number: 303."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 2041,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2024-09-09",
+            "updateDate": "2024-11-22T05:14:22Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2041?format=json"
+        },
+        {
+            "citation": "PN2151",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-11-21",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 2151,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2024-11-12",
+            "updateDate": "2024-11-22T05:14:22Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2151?format=json"
+        },
+        {
+            "citation": "PN2152",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-11-21",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 2152,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2024-11-12",
+            "updateDate": "2024-11-22T05:14:22Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2152?format=json"
+        },
+        {
+            "citation": "PN2153",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-11-21",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 2153,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2024-11-12",
+            "updateDate": "2024-11-22T05:14:22Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2153?format=json"
+        }
+    ],
+    "pagination": {
+        "count": 2308,
+        "next": "https://api.congress.gov/v3/nomination/118?offset=1000&limit=250&format=json",
+        "prev": "https://api.congress.gov/v3/nomination/118?offset=500&limit=250&format=json"
+    },
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

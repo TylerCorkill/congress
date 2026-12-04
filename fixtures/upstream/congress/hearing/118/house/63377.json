@@ -1,0 +1,44 @@
+{
+    "hearing": {
+        "associatedMeeting": {
+            "eventId": "116330",
+            "url": "https://api.congress.gov/v3/committee-meeting/118/house/116330?format=json"
+        },
+        "chamber": "House",
+        "citation": "H.Hrg.118",
+        "committees": [
+            {
+                "name": "House Energy and Commerce Committee",
+                "systemCode": "hsif00",
+                "url": "https://api.congress.gov/v3/committee/house/hsif00?format=json"
+            }
+        ],
+        "congress": 118,
+        "dates": [
+            {
+                "date": "2023-09-13"
+            }
+        ],
+        "formats": [
+            {
+                "type": "PDF",
+                "url": "https://congress.gov/118/chrg/CHRG-118hhrg63377/CHRG-118hhrg63377.pdf"
+            },
+            {
+                "type": "Formatted Text",
+                "url": "https://congress.gov/118/chrg/CHRG-118hhrg63377/generated/CHRG-118hhrg63377.htm"
+            }
+        ],
+        "jacketNumber": 63377,
+        "libraryOfCongressIdentifier": "LC75978",
+        "title": "LIGHTS, CAMERA, SUBSCRIPTIONS: STATE OF THE VIDEO MARKETPLACE",
+        "updateDate": "2026-11-03T11:37:03Z"
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "63377"
+    }
+}

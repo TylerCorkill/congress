@@ -1,0 +1,1167 @@
+{
+    "pagination": {
+        "count": 77
+    },
+    "request": {
+        "bioguideId": "k000400",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-11-20",
+            "latestAction": {
+                "actionDate": "2026-11-20",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "11135",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Eliminating Debtor’s Prison for Kids Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/11135?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-11-20",
+            "latestAction": {
+                "actionDate": "2026-11-20",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "11134",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Community-Based Gang Intervention Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/11134?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-11-20",
+            "latestAction": {
+                "actionDate": "2026-11-20",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "11136",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Protecting Miranda Rights for Kids Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/11136?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-10-29",
+            "latestAction": {
+                "actionDate": "2026-10-29",
+                "text": "Referred to the Committee on the Judiciary, and in addition to the Committee on Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "10930",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Childhood Offenders Rehabilitation and Safety Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10930?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-10-01",
+            "latestAction": {
+                "actionDate": "2026-10-01",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "10677",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Expanded Coverage for Former Foster Youth Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10677?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-10-01",
+            "latestAction": {
+                "actionDate": "2026-10-01",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "10676",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Foster Youth Dental Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10676?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-28",
+            "latestAction": {
+                "actionDate": "2026-09-28",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "1587",
+            "policyArea": {
+                "name": "Families"
+            },
+            "title": "Expressing support for the designation of September 2026 as \"National Kinship Care Month\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1587?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-24",
+            "latestAction": {
+                "actionDate": "2026-09-24",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "10565",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Sexual Abuse Services in Detention Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10565?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-07",
+            "latestAction": {
+                "actionDate": "2026-05-08",
+                "text": "Referred to the Subcommittee on Oversight, Investigations, and Accountability."
+            },
+            "number": "8690",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Pregnant Women in Custody Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8690?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-28",
+            "latestAction": {
+                "actionDate": "2026-04-28",
+                "text": "Referred to the Committee on the Judiciary, and in addition to the Committee on Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "8547",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "'Directly Impacted Child Rehab and Safety Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8547?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-28",
+            "latestAction": {
+                "actionDate": "2026-04-28",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "8549",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Second Look Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8549?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-28",
+            "latestAction": {
+                "actionDate": "2026-04-28",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "1222",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Recognizing the designation of the week of April 24 through April 30 as the annual \"National Reentry Week\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1222?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-28",
+            "latestAction": {
+                "actionDate": "2026-04-28",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "8548",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "One Stop Shop Community Reentry Program Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8548?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-26",
+            "latestAction": {
+                "actionDate": "2026-03-26",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "8105",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To designate the facility of the United States Postal Service located at 819 West Washington Boulevard in Los Angeles, California, as the \"Jerry T. Hodges, Jr. Post Office Building\".",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8105?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-08-06",
+            "latestAction": {
+                "actionDate": "2026-08-06",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "1479",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Impeaching Russell Thurlow Vought, Director of the Office of Management and Budget, for high crimes and misdemeanors.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1479?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-08-03",
+            "latestAction": {
+                "actionDate": "2026-08-04",
+                "text": "Referred to the Subcommittee on Border Security and Enforcement."
+            },
+            "number": "10027",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Stop ICE’s Medical Neglect Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10027?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-27",
+            "latestAction": {
+                "actionDate": "2026-07-27",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "9960",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Higher Education Access and Success for Homeless and Foster Youth Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9960?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-21",
+            "latestAction": {
+                "actionDate": "2026-07-22",
+                "text": "Referred to the Subcommittee on Border Security and Enforcement."
+            },
+            "number": "9805",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Children’s Safe Welcome Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9805?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-20",
+            "latestAction": {
+                "actionDate": "2026-07-20",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "9786",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Judicial Integrity Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9786?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-23",
+            "latestAction": {
+                "actionDate": "2025-07-23",
+                "text": "Referred to the Committee on the Judiciary, and in addition to the Committee on Oversight and Government Reform, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "4682",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "End Solitary Confinement Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4682?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-11",
+            "latestAction": {
+                "actionDate": "2026-06-30",
+                "text": "Referred to the Subcommittee on Forestry and Horticulture."
+            },
+            "number": "9282",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Encouraging Public Service in Our National Parks and Public Land Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9282?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-21",
+            "latestAction": {
+                "actionDate": "2026-05-21",
+                "text": "Referred to the Committee on the Judiciary, and in addition to the Committees on Ways and Means, and Energy and Commerce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "8976",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Women in Criminal Justice Reform Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8976?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-25",
+            "latestAction": {
+                "actionDate": "2026-03-26",
+                "text": "Ordered to be Reported in the Nature of a Substitute by the Yeas and Nays: 44 - 2."
+            },
+            "number": "7669",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Rejecting the Erasure of Afghan Women and Girls Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7669?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-11-07",
+            "latestAction": {
+                "actionDate": "2025-11-07",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "5955",
+            "policyArea": {
+                "name": "Foreign Trade and International Finance"
+            },
+            "title": "BIS License Fee Prohibition Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5955?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-26",
+            "latestAction": {
+                "actionDate": "2025-09-26",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "771",
+            "policyArea": {
+                "name": "Families"
+            },
+            "title": "Expressing support for the designation of September 2025 as \"National Kinship Care Month\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/771?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-26",
+            "latestAction": {
+                "actionDate": "2025-09-26",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "5583",
+            "policyArea": {
+                "name": "Families"
+            },
+            "title": "Promoting Permanency Through Kinship Families Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5583?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-16",
+            "latestAction": {
+                "actionDate": "2025-09-16",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "5399",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Equitable Arts Education Enhancement Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5399?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-11",
+            "latestAction": {
+                "actionDate": "2025-09-11",
+                "text": "Referred to the Committee on Financial Services, and in addition to the Committee on Oversight and Government Reform, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "5319",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "LINE Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5319?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-08",
+            "latestAction": {
+                "actionDate": "2026-09-14",
+                "text": "Received in the Senate and Read twice and referred to the Committee on the Judiciary."
+            },
+            "number": "5185",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To make improvements in the enactment of title 41, United States Code, into a positive law title and to improve the Code.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5185?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-08-22",
+            "latestAction": {
+                "actionDate": "2025-12-03",
+                "text": "Ordered to be Reported (Amended) by the Yeas and Nays: 46 - 3."
+            },
+            "number": "5021",
+            "policyArea": {
+                "name": "Sports and Recreation"
+            },
+            "title": "American Decade of Sports Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5021?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-08-19",
+            "latestAction": {
+                "actionDate": "2025-08-19",
+                "text": "Referred to the Committee on Foreign Affairs, and in addition to the Committee on the Judiciary, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "4995",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Enduring Welcome Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4995?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-08-01",
+            "latestAction": {
+                "actionDate": "2025-08-01",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "626",
+            "policyArea": {
+                "name": "Arts, Culture, Religion"
+            },
+            "title": "Commemorating the continuation of the semicentennial of hip hop and designating August 11, 2025, as \"Hip Hop Celebration Day\", designating August 2025 as \"Hip Hop Recognition Month\", and designating November 2025 as \"Hip Hop History Month\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/626?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-17",
+            "latestAction": {
+                "actionDate": "2026-04-22",
+                "text": "Ordered to be Reported in the Nature of a Substitute by the Yeas and Nays: 41 - 3."
+            },
+            "number": "4505",
+            "policyArea": {
+                "name": "Foreign Trade and International Finance"
+            },
+            "title": "Export Controls Enforcement Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4505?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-17",
+            "latestAction": {
+                "actionDate": "2025-07-17",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "4504",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "INSURE Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4504?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-10",
+            "latestAction": {
+                "actionDate": "2026-05-13",
+                "text": "Ordered to be Reported in the Nature of a Substitute by the Yeas and Nays: 39 - 6."
+            },
+            "number": "4332",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "YALI Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4332?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-26",
+            "latestAction": {
+                "actionDate": "2025-05-26",
+                "text": "Referred to the Committee on Education and Workforce, and in addition to the Committee on the Judiciary, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "3614",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "FIRE Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3614?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-06",
+            "latestAction": {
+                "actionDate": "2025-05-06",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "390",
+            "policyArea": {
+                "name": "Families"
+            },
+            "title": "Recognizing National Foster Care Month as an opportunity to raise awareness about the challenges of children in the foster care system and encouraging Congress to implement policy to improve the lives of children in, or at risk of entering, the foster care system.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/390?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-08",
+            "latestAction": {
+                "actionDate": "2025-04-08",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "2718",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Family Notification of Death, Injury, or Illness in Custody Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2718?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-02",
+            "latestAction": {
+                "actionDate": "2025-04-02",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "2602",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Defending American Diplomacy Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2602?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-27",
+            "latestAction": {
+                "actionDate": "2025-02-27",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "173",
+            "policyArea": {
+                "name": "Civil Rights and Liberties, Minority Issues"
+            },
+            "title": "Restoring the promise of freedom: honoring, preserving, and investing in Freedmen's Settlements.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/173?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-27",
+            "latestAction": {
+                "actionDate": "2025-02-27",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "1704",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "RESTORE Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1704?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-28",
+            "latestAction": {
+                "actionDate": "2025-01-28",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "784",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "African Diaspora Council Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/784?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-16",
+            "latestAction": {
+                "actionDate": "2025-01-16",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "51",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Honoring Zeta Phi Beta Sorority, Inc., on reaching the historic milestone of 105 years of scholarship, service, sisterhood, and finer womanhood.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/51?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-12-11",
+            "latestAction": {
+                "actionDate": "2024-12-11",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "10367",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Family Notification of Death, Injury, or Illness in Custody Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10367?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-12-06",
+            "latestAction": {
+                "actionDate": "2024-12-06",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "1610",
+            "policyArea": {
+                "name": "Sports and Recreation"
+            },
+            "title": "Commemorating the 40th anniversary of the LA84 Foundation and of the 1984 Summer Olympic Games in Los Angeles, California.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1610?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-11-21",
+            "latestAction": {
+                "actionDate": "2024-11-21",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "10223",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Second Look Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10223?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-11-19",
+            "latestAction": {
+                "actionDate": "2024-11-19",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "10169",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Advancing Digital Freedom Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10169?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-10-25",
+            "latestAction": {
+                "actionDate": "2024-10-25",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "10044",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "African Diaspora Council Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10044?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-25",
+            "latestAction": {
+                "actionDate": "2024-09-25",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "9835",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Sexual Abuse Services in Detention Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9835?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-22",
+            "latestAction": {
+                "actionDate": "2024-09-24",
+                "text": "Ordered to be Reported (Amended) by Voice Vote."
+            },
+            "number": "9082",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Summit of the Americas Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9082?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-08",
+            "latestAction": {
+                "actionDate": "2024-07-08",
+                "text": "Referred to the House Committee on Education and the Workforce."
+            },
+            "number": "8943",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Equitable Arts Education Enhancement Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8943?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-18",
+            "latestAction": {
+                "actionDate": "2024-06-18",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "1309",
+            "policyArea": {
+                "name": "Civil Rights and Liberties, Minority Issues"
+            },
+            "title": "Continuing the promise of Juneteenth: honoring, preserving, and investing in freedmen's settlements.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1309?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-12",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Work and Welfare."
+            },
+            "number": "8713",
+            "policyArea": {
+                "name": "Families"
+            },
+            "title": "Promoting Permanency Through Kinship Families Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8713?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-22",
+            "latestAction": {
+                "actionDate": "2024-05-22",
+                "text": "Referred to the Subcommittee on Border Security and Enforcement."
+            },
+            "number": "8502",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Children’s Safe Welcome Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8502?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-07",
+            "latestAction": {
+                "actionDate": "2024-05-07",
+                "text": "Referred to the House Committee on Education and the Workforce."
+            },
+            "number": "8273",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Higher Education Access and Success for Homeless and Foster Youth Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8273?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-20",
+            "latestAction": {
+                "actionDate": "2024-04-20",
+                "text": "Referred to the Committee on Foreign Affairs, and in addition to the Committee on Energy and Commerce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "1164",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Acknowledging the particular threat climate change poses to a secure and sustainable future for all children and the important stake children have in a healthy planet.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1164?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-12-19",
+            "latestAction": {
+                "actionDate": "2023-12-19",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "6859",
+            "policyArea": {
+                "name": "Native Americans"
+            },
+            "title": "Gabrielino/Tongva Nation Recognition Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6859?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-28",
+            "latestAction": {
+                "actionDate": "2023-12-01",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "6484",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Expanded Coverage for Former Foster Youth Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6484?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-10-26",
+            "latestAction": {
+                "actionDate": "2023-11-07",
+                "text": "Ordered to be Reported by Voice Vote."
+            },
+            "number": "6087",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "YALI Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6087?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-10-25",
+            "latestAction": {
+                "actionDate": "2023-10-25",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "6054",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Represent America Abroad Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6054?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-10-18",
+            "latestAction": {
+                "actionDate": "2023-10-25",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "5982",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "GRATEFUL Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5982?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-18",
+            "latestAction": {
+                "actionDate": "2023-09-18",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "694",
+            "policyArea": {
+                "name": "Families"
+            },
+            "title": "Expressing support for the designation of September 2023 as \"National Kinship Care Month\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/694?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-26",
+            "latestAction": {
+                "actionDate": "2023-07-26",
+                "text": "Referred to the House Committee on Education and the Workforce."
+            },
+            "number": "618",
+            "policyArea": {
+                "name": "Arts, Culture, Religion"
+            },
+            "title": "Recognizing August 11, 2023, as the 50th anniversary of hip-hop.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/618?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-26",
+            "latestAction": {
+                "actionDate": "2023-07-26",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "4916",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "CLEAN Energy Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4916?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-20",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Work and Welfare."
+            },
+            "number": "4792",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Childhood Offenders Rehabilitation and Safety Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4792?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-11",
+            "latestAction": {
+                "actionDate": "2023-07-26",
+                "text": "Ordered to be Reported in the Nature of a Substitute (Amended) by Voice Vote."
+            },
+            "number": "578",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Calling for the immediate release of Eyvin Hernandez, a United States citizen and Los Angeles County public defender, who was wrongfully detained by the Venezuelan regime in March 2022.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/578?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-25",
+            "latestAction": {
+                "actionDate": "2023-05-26",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "3701",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Foster Youth Dental Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3701?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-05",
+            "latestAction": {
+                "actionDate": "2023-05-05",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "366",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Commemorating the 31st anniversary of the 1992 Los Angeles riots.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/366?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-02",
+            "latestAction": {
+                "actionDate": "2023-05-23",
+                "text": "Sponsor introductory remarks on measure. (CR H2508)"
+            },
+            "number": "349",
+            "policyArea": {
+                "name": "Families"
+            },
+            "title": "Recognizing National Foster Care Month as an opportunity to raise awareness about the challenges of children in the foster care system and encouraging Congress to implement policy to improve the lives of children in, or at risk of entering, the foster care system.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/349?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-04-27",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "2954",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Women in Criminal Justice Reform Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2954?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-04-20",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Work and Welfare."
+            },
+            "number": "2762",
+            "policyArea": {
+                "name": "Native Americans"
+            },
+            "title": "Tribal Family Fairness Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2762?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-04-13",
+            "latestAction": {
+                "actionDate": "2023-04-17",
+                "text": "Sponsor introductory remarks on measure. (CR H1749-1750)"
+            },
+            "number": "292",
+            "policyArea": {
+                "name": "Civil Rights and Liberties, Minority Issues"
+            },
+            "title": "Condemning the expulsion of two Black, duly elected Tennessee Representatives as a blatant act of racism and an attack on the democracy of the United States and observing that the Tennessee House of Representatives preferred to take this action of expulsion rather than to act on gun control measures to protect children.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/292?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-03-28",
+            "latestAction": {
+                "actionDate": "2023-03-28",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "261",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Reaffirming the importance of diplomacy and development in United States-African Union relations, promoting strategic partnerships and shared objectives between the United States and the African Union, and expressing strong support for the successful implementation of the African Continental Free Trade Area.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/261?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-02-10",
+            "latestAction": {
+                "actionDate": "2023-02-10",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "981",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "One Stop Shop Community Reentry Program Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/981?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-02-10",
+            "latestAction": {
+                "actionDate": "2023-02-10",
+                "text": "Referred to the Committee on the Judiciary, and in addition to the Committee on the Budget, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "982",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Pregnant Women in Custody Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/982?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-01-13",
+            "latestAction": {
+                "actionDate": "2023-01-13",
+                "text": "Referred to the House Committee on Education and the Workforce."
+            },
+            "number": "37",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Honoring Zeta Phi Beta Sorority, Inc., on reaching the historic milestone of 103 years of scholarship, service, sisterhood, and finer womanhood.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/37?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-13",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Work and Welfare."
+            },
+            "number": "7664",
+            "policyArea": {
+                "name": "Families"
+            },
+            "title": "21st Century Children and Families Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7664?format=json"
+        }
+    ]
+}

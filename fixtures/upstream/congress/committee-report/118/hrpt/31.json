@@ -1,0 +1,44 @@
+{
+    "committeeReports": [
+        {
+            "associatedBill": [
+                {
+                    "congress": 118,
+                    "number": "1603",
+                    "type": "HR",
+                    "url": "https://api.congress.gov/v3/bill/118/hr/1603?format=json"
+                }
+            ],
+            "chamber": "House",
+            "citation": "H. Rept. 118-31",
+            "committees": [
+                {
+                    "name": "Energy and Commerce Committee",
+                    "systemCode": "hsif00",
+                    "url": "https://api.congress.gov/v3/committee/house/hsif00?format=json"
+                }
+            ],
+            "congress": 118,
+            "isConferenceReport": false,
+            "issueDate": "2023-03-28T04:00:00Z",
+            "number": 31,
+            "part": 1,
+            "reportType": "H.Rept.",
+            "sessionNumber": 1,
+            "text": {
+                "count": 2,
+                "url": "https://api.congress.gov/v3/committee-report/118/hrpt/31/text?format=json"
+            },
+            "title": "HOMEOWNER ENERGY FREEDOM ACT",
+            "type": "HRPT",
+            "updateDate": "2025-05-27T14:15:11Z"
+        }
+    ],
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "reportNumber": "31",
+        "reportType": "hrpt"
+    }
+}

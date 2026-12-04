@@ -1,0 +1,75 @@
+{
+    "bill": {
+        "actions": {
+            "count": 4,
+            "url": "https://api.congress.gov/v3/bill/118/hr/1755/actions?format=json"
+        },
+        "committees": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hr/1755/committees?format=json"
+        },
+        "congress": 118,
+        "constitutionalAuthorityStatementText": "<pre>\n[Congressional Record Volume 169, Number 53 (Thursday, March 23, 2023)]\n[House]\nFrom the Congressional Record Online through the Government Publishing Office [<a href=\"https://www.gpo.gov\">www.gpo.gov</a>]\nBy Mr. KELLY of Mississippi:\nH.R. 1755.\nCongress has the power to enact this legislation pursuant\nto the following:\nArticle I, Section 8, clause 1 and Article I, Section 8,\nclause 3 of the United States Constitution.\nThe single subject of this legislation is:\ntrade relations.\n[Page H1410]\n</pre>",
+        "cosponsors": {
+            "count": 9,
+            "countIncludingWithdrawnCosponsors": 9,
+            "url": "https://api.congress.gov/v3/bill/118/hr/1755/cosponsors?format=json"
+        },
+        "introducedDate": "2023-03-23",
+        "latestAction": {
+            "actionDate": "2024-12-17",
+            "text": "Referred to the Subcommittee on Trade."
+        },
+        "legislationUrl": "https://www.congress.gov/bill/118th-congress/house-bill/1755",
+        "number": "1755",
+        "originChamber": "House",
+        "originChamberCode": "H",
+        "policyArea": {
+            "name": "Foreign Trade and International Finance"
+        },
+        "relatedBills": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hr/1755/relatedbills?format=json"
+        },
+        "sponsors": [
+            {
+                "bioguideId": "K000388",
+                "district": 1,
+                "firstName": "Trent",
+                "fullName": "Rep. Kelly, Trent [R-MS-1]",
+                "isByRequest": "N",
+                "lastName": "Kelly",
+                "party": "R",
+                "state": "MS",
+                "url": "https://api.congress.gov/v3/member/K000388?format=json"
+            }
+        ],
+        "subjects": {
+            "count": 4,
+            "url": "https://api.congress.gov/v3/bill/118/hr/1755/subjects?format=json"
+        },
+        "summaries": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hr/1755/summaries?format=json"
+        },
+        "textVersions": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hr/1755/text?format=json"
+        },
+        "title": "Uzbekistan Normalized Trade Act",
+        "titles": {
+            "count": 3,
+            "url": "https://api.congress.gov/v3/bill/118/hr/1755/titles?format=json"
+        },
+        "type": "HR",
+        "updateDate": "2024-12-21T09:05:47Z",
+        "updateDateIncludingText": "2026-11-30T17:27:24Z"
+    },
+    "request": {
+        "billNumber": "1755",
+        "billType": "hr",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

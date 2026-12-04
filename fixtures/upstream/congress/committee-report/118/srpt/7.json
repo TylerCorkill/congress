@@ -1,0 +1,36 @@
+{
+    "committeeReports": [
+        {
+            "chamber": "Senate",
+            "citation": "S. Rept. 118-7",
+            "committees": [
+                {
+                    "name": "Health, Education, Labor, and Pensions Committee",
+                    "systemCode": "sshr00",
+                    "url": "https://api.congress.gov/v3/committee/senate/sshr00?format=json"
+                }
+            ],
+            "congress": 118,
+            "isConferenceReport": false,
+            "issueDate": "2023-03-29T04:00:00Z",
+            "number": 7,
+            "part": 1,
+            "reportType": "S.Rept.",
+            "sessionNumber": 1,
+            "text": {
+                "count": 2,
+                "url": "https://api.congress.gov/v3/committee-report/118/srpt/7/text?format=json"
+            },
+            "title": "Report on Legislative Activities of the Committee on Health, Education, Labor, and Pensions",
+            "type": "SRPT",
+            "updateDate": "2025-05-27T14:16:43Z"
+        }
+    ],
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "reportNumber": "7",
+        "reportType": "srpt"
+    }
+}

@@ -1,0 +1,51 @@
+{
+    "pagination": {
+        "count": 2
+    },
+    "request": {
+        "billNumber": "878",
+        "billType": "hres",
+        "billUrl": "https://api.congress.gov/v3/bill/118/hres/878?format=json",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "textVersions": [
+        {
+            "date": "2023-12-01T05:00:00Z",
+            "formats": [
+                {
+                    "type": "Formatted Text",
+                    "url": "https://www.congress.gov/118/bills/hres878/BILLS-118hres878eh.htm"
+                },
+                {
+                    "type": "PDF",
+                    "url": "https://www.congress.gov/118/bills/hres878/BILLS-118hres878eh.pdf"
+                },
+                {
+                    "type": "Formatted XML",
+                    "url": "https://www.congress.gov/118/bills/hres878/BILLS-118hres878eh.xml"
+                }
+            ],
+            "type": "Engrossed in House"
+        },
+        {
+            "date": "2023-11-17T05:00:00Z",
+            "formats": [
+                {
+                    "type": "Formatted Text",
+                    "url": "https://www.congress.gov/118/bills/hres878/BILLS-118hres878ih.htm"
+                },
+                {
+                    "type": "PDF",
+                    "url": "https://www.congress.gov/118/bills/hres878/BILLS-118hres878ih.pdf"
+                },
+                {
+                    "type": "Formatted XML",
+                    "url": "https://www.congress.gov/118/bills/hres878/BILLS-118hres878ih.xml"
+                }
+            ],
+            "type": "Introduced in House"
+        }
+    ]
+}

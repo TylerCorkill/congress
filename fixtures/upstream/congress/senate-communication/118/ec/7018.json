@@ -1,0 +1,30 @@
+{
+    "request": {
+        "communicationNum": "7018",
+        "congress": "118",
+        "contentType": "application/json",
+        "execCommunicationType": "ec",
+        "format": "json"
+    },
+    "senateCommunication": {
+        "abstract": "A communication from the Deputy Assistant Attorney General, Office of Legislative Affairs, Department of Justice, transmitting, pursuant to law, a report entitled \"National Institute of Justice Annual Report 2023\"; to the Committee on the Judiciary.",
+        "chamber": "Senate",
+        "committees": [
+            {
+                "name": "Judiciary Committee",
+                "referralDate": "2024-12-20",
+                "systemCode": "ssju00",
+                "url": "https://api.congress.gov/v3/committee/senate/ssju00?format=json"
+            }
+        ],
+        "communicationType": {
+            "code": "EC",
+            "name": "Executive Communication"
+        },
+        "congress": 118,
+        "congressionalRecordDate": "2024-12-20",
+        "number": 7018,
+        "sessionNumber": 2,
+        "updateDate": "2024-12-21T11:15:15Z"
+    }
+}

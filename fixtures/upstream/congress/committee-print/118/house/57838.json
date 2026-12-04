@@ -1,0 +1,42 @@
+{
+    "committeePrint": [
+        {
+            "associatedBills": [
+                {
+                    "congress": 118,
+                    "number": "5009",
+                    "type": "HR",
+                    "url": "https://api.congress.gov/v3/bill/118/hr/5009?format=json"
+                }
+            ],
+            "chamber": "House",
+            "citation": "118-52",
+            "committees": [
+                {
+                    "name": "Rules Committee",
+                    "systemCode": "hsru00",
+                    "url": "https://api.congress.gov/v3/committee/house/hsru00?format=json"
+                }
+            ],
+            "congress": 118,
+            "jacketNumber": 57838,
+            "number": "52",
+            "text": {
+                "count": 4,
+                "url": "https://api.congress.gov/v3/committee-print/118/house/57838/text?format=json"
+            },
+            "title": "DECEMBER 7, 2024 RULES COMMITTEE PRINT 118-52 TEXT OF THE HOUSE AMENDMENT TO THE SENATE AMENDMENT TO H.R. 5009 [Showing the text of the Servicemember Quality of Life Im- provement and National Defense Authorization Act for Fis- cal Year 2025] U.S. GOVERNMENT PUBLISHING OFFICE 57-838 WASHINGTON : 2024",
+            "updateDate": "2025-01-10T14:58:12Z"
+        }
+    ],
+    "pagination": {
+        "count": 1
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "57838"
+    }
+}

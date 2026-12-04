@@ -1,0 +1,75 @@
+{
+    "bill": {
+        "actions": {
+            "count": 3,
+            "url": "https://api.congress.gov/v3/bill/118/hr/1828/actions?format=json"
+        },
+        "committees": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hr/1828/committees?format=json"
+        },
+        "congress": 118,
+        "constitutionalAuthorityStatementText": "<pre>\n[Congressional Record Volume 169, Number 56 (Tuesday, March 28, 2023)]\n[House]\nFrom the Congressional Record Online through the Government Publishing Office [<a href=\"https://www.gpo.gov\">www.gpo.gov</a>]\nBy Ms. CHU:\nH.R. 1828.\nCongress has the power to enact this legislation pursuant\nto the following:\nClause 1 of Article 1, Section 8 of the United States\nConstitution\nThe single subject of this legislation is:\nThis bill expands protections for aliens who are victims of\ncrimes or serious workplace violations.\n[Page H1528]\n</pre>",
+        "cosponsors": {
+            "count": 27,
+            "countIncludingWithdrawnCosponsors": 27,
+            "url": "https://api.congress.gov/v3/bill/118/hr/1828/cosponsors?format=json"
+        },
+        "introducedDate": "2023-03-28",
+        "latestAction": {
+            "actionDate": "2023-03-28",
+            "text": "Referred to the House Committee on the Judiciary."
+        },
+        "legislationUrl": "https://www.congress.gov/bill/118th-congress/house-bill/1828",
+        "number": "1828",
+        "originChamber": "House",
+        "originChamberCode": "H",
+        "policyArea": {
+            "name": "Immigration"
+        },
+        "relatedBills": {
+            "count": 3,
+            "url": "https://api.congress.gov/v3/bill/118/hr/1828/relatedbills?format=json"
+        },
+        "sponsors": [
+            {
+                "bioguideId": "C001080",
+                "district": 28,
+                "firstName": "Judy",
+                "fullName": "Rep. Chu, Judy [D-CA-28]",
+                "isByRequest": "N",
+                "lastName": "Chu",
+                "party": "D",
+                "state": "CA",
+                "url": "https://api.congress.gov/v3/member/C001080?format=json"
+            }
+        ],
+        "subjects": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hr/1828/subjects?format=json"
+        },
+        "summaries": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hr/1828/summaries?format=json"
+        },
+        "textVersions": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hr/1828/text?format=json"
+        },
+        "title": "POWER Act",
+        "titles": {
+            "count": 4,
+            "url": "https://api.congress.gov/v3/bill/118/hr/1828/titles?format=json"
+        },
+        "type": "HR",
+        "updateDate": "2026-12-02T22:20:03Z",
+        "updateDateIncludingText": "2026-12-02T22:20:03Z"
+    },
+    "request": {
+        "billNumber": "1828",
+        "billType": "hr",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

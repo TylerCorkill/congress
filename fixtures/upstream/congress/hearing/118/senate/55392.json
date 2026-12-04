@@ -1,0 +1,41 @@
+{
+    "hearing": {
+        "chamber": "Senate",
+        "citation": "S.Hrg.118-260",
+        "committees": [
+            {
+                "name": "Senate Government Operations Committee",
+                "systemCode": "ssga00",
+                "url": "https://api.congress.gov/v3/committee/senate/ssga00?format=json"
+            }
+        ],
+        "congress": 118,
+        "dates": [
+            {
+                "date": "2024-02-06"
+            }
+        ],
+        "formats": [
+            {
+                "type": "Formatted Text",
+                "url": "https://congress.gov/118/chrg/CHRG-118shrg55392/generated/CHRG-118shrg55392.htm"
+            },
+            {
+                "type": "PDF",
+                "url": "https://congress.gov/118/chrg/CHRG-118shrg55392/CHRG-118shrg55392.pdf"
+            }
+        ],
+        "jacketNumber": 55392,
+        "libraryOfCongressIdentifier": "LC76040",
+        "number": 260,
+        "title": "FOREIGN INFLUENCE IN THE UNITED STATES: REVIEWING BOSTON CONSULTING GROUP, MCKINSEY & COMPANY, M. KLEIN & COMPANY, AND TENEO'S COMPLIANCE WITH CONGRESSIONAL SUBPOENAS",
+        "updateDate": "2026-12-02T04:06:27Z"
+    },
+    "request": {
+        "chamber": "senate",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "55392"
+    }
+}

@@ -1,0 +1,75 @@
+{
+    "bill": {
+        "actions": {
+            "count": 5,
+            "url": "https://api.congress.gov/v3/bill/117/hr/2882/actions?format=json"
+        },
+        "committees": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/117/hr/2882/committees?format=json"
+        },
+        "congress": 117,
+        "constitutionalAuthorityStatementText": "<pre>\n[Congressional Record Volume 167, Number 73 (Wednesday, April 28, 2021)]\n[House]\nFrom the Congressional Record Online through the Government Publishing Office [<a href=\"https://www.gpo.gov\">www.gpo.gov</a>]\nBy Mr. HORSFORD:\nH.R. 2882.\nCongress has the power to enact this legislation pursuant\nto the following:\nArticle I, Section 8, Clause 1 of the Constitution of the\nUnited States.\n[Page H2128]\n</pre>",
+        "cosponsors": {
+            "count": 2,
+            "countIncludingWithdrawnCosponsors": 2,
+            "url": "https://api.congress.gov/v3/bill/117/hr/2882/cosponsors?format=json"
+        },
+        "introducedDate": "2021-04-28",
+        "latestAction": {
+            "actionDate": "2022-06-23",
+            "text": "Subcommittee Hearings Held."
+        },
+        "legislationUrl": "https://www.congress.gov/bill/117th-congress/house-bill/2882",
+        "number": "2882",
+        "originChamber": "House",
+        "originChamberCode": "H",
+        "policyArea": {
+            "name": "Public Lands and Natural Resources"
+        },
+        "relatedBills": {
+            "count": 4,
+            "url": "https://api.congress.gov/v3/bill/117/hr/2882/relatedbills?format=json"
+        },
+        "sponsors": [
+            {
+                "bioguideId": "H001066",
+                "district": 4,
+                "firstName": "Steven",
+                "fullName": "Rep. Horsford, Steven [D-NV-4]",
+                "isByRequest": "N",
+                "lastName": "Horsford",
+                "party": "D",
+                "state": "NV",
+                "url": "https://api.congress.gov/v3/member/H001066?format=json"
+            }
+        ],
+        "subjects": {
+            "count": 8,
+            "url": "https://api.congress.gov/v3/bill/117/hr/2882/subjects?format=json"
+        },
+        "summaries": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/117/hr/2882/summaries?format=json"
+        },
+        "textVersions": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/117/hr/2882/text?format=json"
+        },
+        "title": "Great Basin National Heritage Area and Mormon Pioneer National Heritage Area Extension Act",
+        "titles": {
+            "count": 3,
+            "url": "https://api.congress.gov/v3/bill/117/hr/2882/titles?format=json"
+        },
+        "type": "HR",
+        "updateDate": "2025-12-05T11:08:08Z",
+        "updateDateIncludingText": "2025-12-05T11:08:08Z"
+    },
+    "request": {
+        "billNumber": "2882",
+        "billType": "hr",
+        "congress": "117",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

@@ -1,0 +1,774 @@
+# Requests recorded into fixtures/upstream/ by `npm run fixtures:record`
+# (packages/congress-api/openapi/record.mjs). One request per line, as the fixture server
+# sees it: /v3/<congress.gov path>?<query> or /<senate.gov path>. "+pages" also records the
+# following pages while the response has pagination.next. Everything is from the 118th
+# Congress (2023-2024, finished) unless the endpoint has no Congress. Query params are
+# exactly what the web client sends (see the generated endpoints and @congress/core), so
+# the pages that use them are served whole.
+
+# Bills: H.R. 2882 (appropriations, law, House and Senate votes, amendments), H.R. 815
+# (supplemental, law), H.R. 2 (House-passed), S. 870 (law), H.Res. 878 (expulsion).
+/v3/bill/118/hr/2882
+/v3/bill/118/hr/2882/actions?limit=250&offset=0 +pages
+/v3/bill/118/hr/2882/cosponsors?limit=250&offset=0 +pages
+/v3/bill/118/hr/2882/amendments?limit=250&offset=0 +pages
+/v3/bill/118/hr/2882/committees
+/v3/bill/118/hr/2882/relatedbills?limit=250
+/v3/bill/118/hr/2882/summaries
+/v3/bill/118/hr/2882/text
+/v3/bill/118/hr/815
+/v3/bill/118/hr/815/actions?limit=250&offset=0 +pages
+/v3/bill/118/hr/815/cosponsors?limit=250&offset=0 +pages
+/v3/bill/118/hr/815/amendments?limit=250&offset=0 +pages
+/v3/bill/118/hr/815/committees
+/v3/bill/118/hr/815/relatedbills?limit=250
+/v3/bill/118/hr/815/summaries
+/v3/bill/118/hr/815/text
+/v3/bill/118/hr/2
+/v3/bill/118/hr/2/actions?limit=250&offset=0 +pages
+/v3/bill/118/hr/2/cosponsors?limit=250&offset=0 +pages
+/v3/bill/118/hr/2/amendments?limit=250&offset=0 +pages
+/v3/bill/118/hr/2/committees
+/v3/bill/118/hr/2/relatedbills?limit=250
+/v3/bill/118/hr/2/summaries
+/v3/bill/118/hr/2/text
+/v3/bill/118/s/870
+/v3/bill/118/s/870/actions?limit=250&offset=0 +pages
+/v3/bill/118/s/870/cosponsors?limit=250&offset=0 +pages
+/v3/bill/118/s/870/amendments?limit=250&offset=0 +pages
+/v3/bill/118/s/870/committees
+/v3/bill/118/s/870/relatedbills?limit=250
+/v3/bill/118/s/870/summaries
+/v3/bill/118/s/870/text
+/v3/bill/118/hres/878
+/v3/bill/118/hres/878/actions?limit=250&offset=0 +pages
+/v3/bill/118/hres/878/cosponsors?limit=250&offset=0 +pages
+/v3/bill/118/hres/878/amendments?limit=250&offset=0 +pages
+/v3/bill/118/hres/878/committees
+/v3/bill/118/hres/878/relatedbills?limit=250
+/v3/bill/118/hres/878/summaries
+/v3/bill/118/hres/878/text
+
+# Lists the pages load: bills (/?congress=118), members (/members?congress=118), votes
+# (/votes?congress=118), and the member list the fingerprint and vote charts read.
+/v3/bill/118?limit=50&offset=0&sort=updateDate+desc
+/v3/bill/118/hr?limit=50&offset=0&sort=updateDate+desc
+/v3/law/118?limit=50&offset=0&sort=updateDate+desc
+/v3/member/congress/118?currentMember=false&limit=250&offset=0 +pages
+/v3/member/congress/118?limit=250&offset=0 +pages
+/v3/house-vote/118/1?limit=250&offset=0 +pages
+/v3/house-vote/118/2?limit=250&offset=0 +pages
+/v3/house-vote/118/2?limit=1
+/legislative/LIS/roll_call_lists/vote_menu_118_1.xml
+/legislative/LIS/roll_call_lists/vote_menu_118_2.xml
+
+# The bills' roll calls (bill page charts, vote pages) and their sponsors (member pages).
+/legislative/LIS/roll_call_votes/vote1182/vote_118_2_00114.xml
+/legislative/LIS/roll_call_votes/vote1182/vote_118_2_00113.xml
+/legislative/LIS/roll_call_votes/vote1182/vote_118_2_00112.xml
+/legislative/LIS/roll_call_votes/vote1182/vote_118_2_00111.xml
+/legislative/LIS/roll_call_votes/vote1182/vote_118_2_00110.xml
+/legislative/LIS/roll_call_votes/vote1182/vote_118_2_00109.xml
+/legislative/LIS/roll_call_votes/vote1182/vote_118_2_00108.xml
+/legislative/LIS/roll_call_votes/vote1182/vote_118_2_00107.xml
+/legislative/LIS/roll_call_votes/vote1182/vote_118_2_00106.xml
+/legislative/LIS/roll_call_votes/vote1182/vote_118_2_00105.xml
+/legislative/LIS/roll_call_votes/vote1182/vote_118_2_00103.xml
+/legislative/LIS/roll_call_votes/vote1182/vote_118_2_00154.xml
+/legislative/LIS/roll_call_votes/vote1182/vote_118_2_00153.xml
+/legislative/LIS/roll_call_votes/vote1182/vote_118_2_00152.xml
+/legislative/LIS/roll_call_votes/vote1182/vote_118_2_00151.xml
+/legislative/LIS/roll_call_votes/vote1182/vote_118_2_00048.xml
+/legislative/LIS/roll_call_votes/vote1182/vote_118_2_00047.xml
+/legislative/LIS/roll_call_votes/vote1182/vote_118_2_00045.xml
+/legislative/LIS/roll_call_votes/vote1182/vote_118_2_00043.xml
+/legislative/LIS/roll_call_votes/vote1182/vote_118_2_00042.xml
+/legislative/LIS/roll_call_votes/vote1182/vote_118_2_00041.xml
+/legislative/LIS/roll_call_votes/vote1182/vote_118_2_00039.xml
+/legislative/LIS/roll_call_votes/vote1181/vote_118_1_00332.xml
+/legislative/LIS/roll_call_votes/vote1182/vote_118_2_00200.xml
+/legislative/LIS/roll_call_votes/vote1181/vote_118_1_00094.xml
+/legislative/LIS/roll_call_votes/vote1181/vote_118_1_00078.xml
+/v3/house-vote/118/2/32
+/v3/house-vote/118/1/209
+/v3/house-vote/118/1/208
+/v3/house-vote/118/2/194
+/v3/house-vote/118/1/691
+/v3/member/C001133
+/v3/member/C001133/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/C001133/sponsored-legislation?limit=50&offset=0
+/v3/member/C001133/cosponsored-legislation?limit=50&offset=0
+/v3/member/M001159
+/v3/member/M001159/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/M001159/sponsored-legislation?limit=50&offset=0
+/v3/member/M001159/cosponsored-legislation?limit=50&offset=0
+/v3/member/D000600
+/v3/member/D000600/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/D000600/sponsored-legislation?limit=50&offset=0
+/v3/member/D000600/cosponsored-legislation?limit=50&offset=0
+/v3/member/P000595
+/v3/member/P000595/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/P000595/sponsored-legislation?limit=50&offset=0
+/v3/member/P000595/cosponsored-legislation?limit=50&offset=0
+/v3/member/G000591
+/v3/member/G000591/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/G000591/sponsored-legislation?limit=50&offset=0
+/v3/member/G000591/cosponsored-legislation?limit=50&offset=0
+
+# Lists, bill-list enrichment and vote pages (misses the fixture server logged)
+/v3/house-vote/118/2/517
+/v3/house-vote/118/2/516
+/v3/house-vote/118/2/515
+/v3/house-vote/118/2/514
+/v3/house-vote/118/2/512
+/v3/house-vote/118/2/513
+/v3/house-vote/118/2/511
+/v3/house-vote/118/2/510
+/v3/house-vote/118/2/509
+/v3/house-vote/118/2/508
+/v3/house-vote/118/2/507
+/v3/house-vote/118/2/506
+/v3/house-vote/118/2/504
+/v3/house-vote/118/2/503
+/v3/house-vote/118/2/502
+/v3/house-vote/118/2/501
+/v3/house-vote/118/2/500
+/v3/house-vote/118/2/505
+/v3/house-vote/118/2/496
+/v3/house-vote/118/2/495
+/v3/house-vote/118/2/499
+/v3/house-vote/118/2/494
+/v3/house-vote/118/2/498
+/v3/house-vote/118/2/497
+/v3/house-vote/118/2/493
+/v3/house-vote/118/2/492
+/v3/house-vote/118/2/491
+/v3/house-vote/118/2/32/members
+/v3/bill/118/hr/8546
+/v3/bill/118/hr/2456
+/v3/bill/118/sres/33
+/v3/bill/118/sres/41
+/v3/bill/118/hr/3058
+/v3/bill/118/hr/1828
+/v3/bill/118/hr/4975
+/v3/bill/118/s/2446
+/v3/bill/118/hr/4976
+/v3/bill/118/s/2445
+/v3/bill/118/s/2448
+/v3/bill/118/hr/4973
+/v3/bill/118/hr/6103
+/v3/bill/118/s/3137
+/v3/bill/118/s/2200
+/v3/bill/118/hr/2422
+/v3/bill/118/s/1127
+/v3/bill/118/hres/884
+/v3/bill/118/hr/7172
+/v3/bill/118/hr/5037
+/v3/bill/118/s/645
+/v3/bill/118/hr/472
+/v3/bill/118/s/2574
+/v3/bill/118/hres/1583
+/v3/bill/118/hr/3956
+/v3/bill/118/s/2503
+/v3/bill/118/hres/868
+/v3/bill/118/hr/4127
+/v3/bill/118/hr/5087
+/v3/bill/118/hr/1755
+/v3/bill/118/hr/4162
+/v3/bill/118/s/1861
+/v3/bill/118/s/2704
+/v3/bill/118/hr/4013
+/v3/bill/118/s/2619
+/v3/bill/118/hr/3542
+/v3/bill/118/s/2534
+/v3/bill/118/s/2211
+/v3/bill/118/hr/3951
+/v3/bill/118/hr/1020
+/v3/bill/118/hr/5944
+/v3/bill/118/s/2316
+/v3/bill/118/hr/2870
+/v3/bill/118/hr/4770
+/v3/bill/118/hr/8851
+/v3/bill/118/s/4377
+/v3/bill/118/hr/5841
+/v3/bill/118/hr/5842
+/v3/bill/118/hr/1360
+/v3/bill/118/hr/353
+
+# Browse collection lists (/browse/<key>?congress=118) and the House votes list rows
+/v3/amendment/118?limit=50&offset=0
+/v3/summaries/118?fromDateTime=2023-01-01T00%3A00%3A00Z&limit=50&offset=0&sort=updateDate+desc
+/v3/house-vote/118/2/490
+/v3/house-vote/118/2/489
+/v3/house-vote/118/2/488
+/v3/house-vote/118/2/487
+/v3/house-vote/118/2/485
+/v3/house-vote/118/2/483
+/v3/house-vote/118/2/482
+/v3/house-vote/118/2/481
+/v3/house-vote/118/2/486
+/v3/house-vote/118/2/484
+/v3/house-vote/118/2/480
+/v3/house-vote/118/2/479
+/v3/house-vote/118/2/475
+/v3/house-vote/118/2/476
+/v3/house-vote/118/2/478
+/v3/house-vote/118/2/477
+/v3/house-vote/118/2/474
+/v3/house-vote/118/2/473
+/v3/house-vote/118/2/472
+/v3/house-vote/118/2/471
+/v3/house-vote/118/2/470
+/v3/house-vote/118/2/468
+/v3/house-vote/118/2/469
+/v3/nomination/118?limit=50&offset=0
+/v3/treaty/118?limit=50&offset=0
+/v3/committee/118?limit=250&offset=0
+/v3/committee-report/118?limit=50&offset=0
+/v3/committee-print/118?limit=50&offset=0
+/v3/committee-meeting/118?limit=50&offset=0
+/v3/hearing/118?limit=50&offset=0
+/v3/house-communication/118?limit=50&offset=0
+/v3/senate-communication/118?limit=50&offset=0
+/v3/house-requirement?limit=50&offset=0
+/v3/bound-congressional-record?limit=50&offset=0
+/v3/crsreport?limit=50&offset=0
+/v3/congress?limit=250&offset=0
+
+# Browse list enrichment (each row's detail) and the collection charts
+/v3/nomination/118?limit=250&offset=0 +pages
+/v3/treaty/118/1
+/v3/treaty/118/2
+/v3/committee-report/118/hrpt/5
+/v3/committee-report/118/hrpt/1
+/v3/committee-report/118/hrpt/6
+/v3/committee-report/118/hrpt/3
+/v3/committee-report/118/srpt/1
+/v3/committee-report/118/hrpt/2
+/v3/committee-report/118/hrpt/9
+/v3/committee-report/118/hrpt/8
+/v3/committee-report/118/hrpt/7
+/v3/committee-report/118/hrpt/10
+/v3/committee-report/118/hrpt/11
+/v3/committee-report/118/srpt/2
+/v3/committee-report/118/hrpt/13
+/v3/committee-report/118/hrpt/12
+/v3/committee-report/118/hrpt/29
+/v3/committee-report/118/hrpt/15
+/v3/committee-report/118/hrpt/23
+/v3/committee-report/118/hrpt/26
+/v3/committee-report/118/hrpt/20
+/v3/committee-report/118/hrpt/19
+/v3/committee-report/118/hrpt/24
+/v3/committee-report/118/hrpt/17
+/v3/committee-report/118/hrpt/16
+/v3/committee-report/118/hrpt/18
+/v3/committee-report/118/hrpt/21
+/v3/committee-report/118/srpt/3
+/v3/committee-report/118/srpt/4
+/v3/committee-report/118/hrpt/28
+/v3/committee-report/118/hrpt/25
+/v3/committee-report/118/hrpt/4
+/v3/committee-report/118/hrpt/30
+/v3/committee-report/118/hrpt/27
+/v3/committee-report/118/srpt/5
+/v3/committee-report/118/hrpt/31
+/v3/committee-report/118/hrpt/22
+/v3/committee-report/118/hrpt/35
+/v3/committee-report/118/hrpt/32
+/v3/committee-report/118/srpt/6
+/v3/committee-report/118/srpt/7
+/v3/committee-report/118/hrpt/14
+/v3/committee-report/118/hrpt/33
+/v3/committee-report/118/hrpt/34
+/v3/committee-report/118/hrpt/37
+/v3/committee-report/118/hrpt/39
+/v3/committee-report/118/hrpt/40
+/v3/committee-report/118/srpt/12
+/v3/committee-report/118/srpt/8
+/v3/committee-report/118/hrpt/38
+/v3/committee-report/118/srpt/9
+/v3/committee-report/118/srpt/10
+/v3/committee-print/118/senate/50858
+/v3/committee-print/118/senate/53579
+/v3/committee-print/118/senate/53580
+/v3/committee-print/118/house/51183
+/v3/committee-print/118/house/51741
+/v3/committee-print/118/house/51400
+/v3/committee-print/118/house/57586
+/v3/committee-print/118/house/55837
+/v3/committee-print/118/house/56968
+/v3/committee-print/118/nochamber/52994
+/v3/committee-print/118/nochamber/55649
+/v3/committee-print/118/house/55009
+/v3/committee-print/118/house/52887
+/v3/committee-print/118/house/52886
+/v3/committee-print/118/house/54432
+/v3/committee-print/118/house/57101
+/v3/committee-print/118/senate/59444
+/v3/committee-print/118/senate/58130
+/v3/committee-print/118/house/50700
+/v3/committee-print/118/senate/57824
+/v3/committee-print/118/house/50665
+/v3/committee-print/118/senate/57664
+/v3/committee-print/118/senate/56851
+/v3/committee-print/118/nochamber/58326
+/v3/committee-print/118/house/50485
+/v3/committee-print/118/house/59985
+/v3/committee-print/118/house/54353
+/v3/committee-print/118/house/57443
+/v3/committee-print/118/senate/59361
+/v3/committee-print/118/house/57717
+/v3/committee-print/118/house/58231
+/v3/committee-print/118/house/57154
+/v3/committee-print/118/house/57155
+/v3/committee-print/118/house/57153
+/v3/committee-print/118/house/57152
+/v3/committee-print/118/house/57151
+/v3/committee-print/118/house/56550
+/v3/committee-print/118/house/57838
+/v3/committee-print/118/house/57715
+/v3/committee-print/118/house/55183
+/v3/committee-print/118/house/55711
+/v3/committee-print/118/house/55451
+/v3/committee-print/118/house/57102
+/v3/committee-print/118/house/57104
+/v3/committee-print/118/house/55712
+/v3/committee-print/118/house/57098
+/v3/committee-print/118/house/57099
+/v3/committee-print/118/house/57096
+/v3/committee-print/118/house/57103
+/v3/committee-meeting/118/house/115558
+/v3/committee-meeting/118/house/116301
+/v3/committee-meeting/118/house/116714
+/v3/committee-meeting/118/house/115928
+/v3/committee-meeting/118/house/117760
+/v3/committee-meeting/118/house/116387
+/v3/committee-meeting/118/house/117751
+/v3/committee-meeting/118/house/117761
+/v3/committee-meeting/118/house/117750
+/v3/committee-meeting/118/house/117730
+/v3/committee-meeting/118/house/117741
+/v3/committee-meeting/118/house/117729
+/v3/committee-meeting/118/house/117681
+/v3/committee-meeting/118/house/117678
+/v3/committee-meeting/118/house/117648
+/v3/committee-meeting/118/house/117676
+/v3/committee-meeting/118/house/117712
+/v3/committee-meeting/118/house/117673
+/v3/committee-meeting/118/house/117649
+/v3/committee-meeting/118/house/117645
+/v3/committee-meeting/118/house/117623
+/v3/committee-meeting/118/house/116673
+/v3/committee-meeting/118/house/116369
+/v3/committee-meeting/118/house/116091
+/v3/committee-meeting/118/house/115959
+/v3/committee-meeting/118/house/117591
+/v3/committee-meeting/118/house/116572
+/v3/committee-meeting/118/house/116126
+/v3/committee-meeting/118/house/116743
+/v3/committee-meeting/118/house/116388
+/v3/committee-meeting/118/house/116046
+/v3/committee-meeting/118/house/116654
+/v3/committee-meeting/118/house/116729
+/v3/committee-meeting/118/house/116004
+/v3/committee-meeting/118/house/116588
+/v3/committee-meeting/118/house/115466
+/v3/committee-meeting/118/house/115984
+/v3/committee-meeting/118/house/116961
+/v3/committee-meeting/118/house/116856
+/v3/committee-meeting/118/house/117505
+/v3/committee-meeting/118/house/117342
+/v3/committee-meeting/118/house/117302
+/v3/committee-meeting/118/house/117289
+/v3/committee-meeting/118/house/117099
+/v3/committee-meeting/118/house/117557
+/v3/committee-meeting/118/house/117590
+/v3/committee-meeting/118/house/117524
+/v3/committee-meeting/118/house/117143
+/v3/committee-meeting/118/house/117520
+/v3/committee-meeting/118/house/117492
+/v3/hearing/118/senate/56047
+/v3/hearing/118/senate/55393
+/v3/hearing/118/senate/55525
+/v3/hearing/118/senate/60137
+/v3/hearing/118/house/55495
+/v3/hearing/118/house/58136
+/v3/hearing/118/senate/65531
+/v3/hearing/118/senate/56404
+/v3/hearing/118/senate/57033
+/v3/hearing/118/house/58137
+/v3/hearing/118/senate/57737
+/v3/hearing/118/senate/56049
+/v3/hearing/118/senate/57030
+/v3/hearing/118/house/63376
+/v3/hearing/118/senate/64466
+/v3/hearing/118/house/62817
+/v3/hearing/118/senate/55392
+/v3/hearing/118/house/64183
+/v3/hearing/118/house/58138
+/v3/hearing/118/senate/58086
+/v3/hearing/118/house/55999
+/v3/hearing/118/house/63377
+/v3/hearing/118/senate/64649
+/v3/hearing/118/house/56268
+/v3/hearing/118/house/55865
+/v3/hearing/118/senate/64369
+/v3/hearing/118/senate/63671
+/v3/hearing/118/house/58134
+/v3/hearing/118/house/62819
+/v3/hearing/118/house/63703
+/v3/hearing/118/house/58135
+/v3/hearing/118/house/62820
+/v3/hearing/118/house/54329
+/v3/hearing/118/house/53780
+/v3/hearing/118/house/63968
+/v3/hearing/118/house/58515
+/v3/hearing/118/house/64598
+/v3/hearing/118/house/64599
+/v3/hearing/118/senate/64439
+/v3/hearing/118/house/56042
+/v3/hearing/118/house/63916
+/v3/hearing/118/senate/63049
+/v3/hearing/118/senate/63050
+/v3/hearing/118/senate/1
+/v3/hearing/118/house/57177
+/v3/hearing/118/senate/62273
+/v3/hearing/118/senate/60420
+/v3/hearing/118/house/57944
+/v3/hearing/118/senate/63717
+/v3/hearing/118/house/52360
+/v3/house-requirement/11475
+/v3/house-requirement/12557
+/v3/house-requirement/12478
+/v3/house-requirement/2471
+/v3/house-requirement/12944
+/v3/house-requirement/13189
+/v3/house-requirement/12667
+/v3/house-requirement/11865
+/v3/house-requirement/12895
+/v3/house-requirement/12460
+/v3/house-requirement/11351
+/v3/house-requirement/10071
+/v3/house-requirement/13148
+/v3/house-requirement/11886
+/v3/house-requirement/3181
+/v3/house-requirement/7387
+/v3/house-requirement/52
+/v3/house-requirement/13180
+/v3/house-requirement/12738
+/v3/house-requirement/12634
+/v3/house-requirement/13160
+/v3/house-requirement/12259
+/v3/house-requirement/12035
+/v3/house-requirement/12549
+/v3/house-requirement/12200
+/v3/house-requirement/11115
+/v3/house-requirement/13514
+/v3/house-requirement/11927
+/v3/house-requirement/11042
+/v3/house-requirement/12414
+/v3/house-requirement/13203
+/v3/house-requirement/12872
+/v3/house-requirement/13204
+/v3/house-requirement/12803
+/v3/house-requirement/13224
+/v3/house-requirement/12574
+/v3/house-requirement/10867
+/v3/house-requirement/13225
+/v3/house-requirement/13193
+/v3/house-requirement/644
+/v3/house-requirement/13205
+/v3/house-requirement/13125
+/v3/house-requirement/11933
+/v3/house-requirement/10866
+/v3/house-requirement/13223
+/v3/house-requirement/1054
+/v3/house-requirement/11934
+/v3/house-requirement/11896
+/v3/house-requirement/3929
+/v3/house-requirement/12186
+/v3/daily-congressional-record?limit=50&offset=0
+
+# One detail page per Browse collection, with its sub-lists
+/v3/amendment/118/hamdt/2
+/v3/nomination/118/1329
+/v3/treaty/118/2/committees
+/v3/treaty/118/2/actions?limit=250&offset=0
+/v3/committee/joint/jslc00
+/v3/committee-report/118/hrpt/1/text
+/v3/committee-print/118/senate/53579/text
+/v3/house-communication/118/ec/1148
+/v3/senate-communication/118/ec/6627
+/v3/house-requirement/12478/matching-communications?limit=1&offset=0
+/v3/bound-congressional-record/1947/3/17
+/v3/house-communication/118/ec/1413
+/v3/house-communication/118/ec/2439
+/v3/house-communication/118/ec/1986
+/v3/house-communication/118/ec/1151
+/v3/house-communication/118/ec/3057
+/v3/house-communication/118/ec/1150
+/v3/house-communication/118/ec/5457
+/v3/house-communication/118/ec/3133
+/v3/house-communication/118/ec/3654
+/v3/house-communication/118/ec/4938
+/v3/house-communication/118/ec/280
+/v3/house-communication/118/ec/279
+/v3/house-communication/118/ec/278
+/v3/house-communication/118/ec/281
+/v3/house-communication/118/ec/275
+/v3/house-communication/118/ec/276
+/v3/house-communication/118/ec/277
+/v3/house-communication/118/ec/272
+/v3/house-communication/118/ec/273
+/v3/house-communication/118/ec/274
+/v3/house-communication/118/ec/269
+/v3/house-communication/118/ec/266
+/v3/house-communication/118/ec/267
+/v3/house-communication/118/ec/271
+/v3/house-communication/118/ec/262
+/v3/house-communication/118/ec/261
+/v3/house-communication/118/ec/268
+/v3/house-communication/118/ec/270
+/v3/house-communication/118/ec/264
+/v3/house-communication/118/ec/263
+/v3/house-communication/118/ec/265
+/v3/house-communication/118/ec/259
+/v3/house-communication/118/ec/260
+/v3/house-communication/118/ec/256
+/v3/house-communication/118/ec/258
+/v3/house-communication/118/ec/255
+/v3/house-communication/118/ec/252
+/v3/house-communication/118/ec/253
+/v3/house-communication/118/ec/254
+/v3/house-communication/118/ec/257
+/v3/house-communication/118/ec/249
+/v3/house-communication/118/ec/250
+/v3/house-communication/118/ec/245
+/v3/house-communication/118/ec/244
+/v3/house-communication/118/ec/251
+/v3/house-communication/118/ec/247
+/v3/house-communication/118/ec/246
+/v3/house-communication/118/ec/241
+/v3/house-communication/118/ec/248
+/v3/daily-congressional-record/172/181
+/v3/daily-congressional-record/172/180
+/v3/daily-congressional-record/172/177
+/v3/daily-congressional-record/172/179
+/v3/daily-congressional-record/172/176
+/v3/daily-congressional-record/172/178
+/v3/daily-congressional-record/172/175
+/v3/daily-congressional-record/172/173
+/v3/daily-congressional-record/172/172
+/v3/daily-congressional-record/172/171
+/v3/daily-congressional-record/172/170
+/v3/daily-congressional-record/172/169
+/v3/daily-congressional-record/172/174
+/v3/daily-congressional-record/172/168
+/v3/daily-congressional-record/172/167
+/v3/daily-congressional-record/172/166
+/v3/daily-congressional-record/172/165
+/v3/daily-congressional-record/172/163
+/v3/daily-congressional-record/172/164
+/v3/daily-congressional-record/172/161
+/v3/daily-congressional-record/172/162
+/v3/daily-congressional-record/172/159
+/v3/daily-congressional-record/172/160
+/v3/daily-congressional-record/172/158
+/v3/daily-congressional-record/172/156
+/v3/daily-congressional-record/172/157
+/v3/daily-congressional-record/172/155
+/v3/daily-congressional-record/172/154
+/v3/daily-congressional-record/172/153
+/v3/daily-congressional-record/172/151
+/v3/daily-congressional-record/172/152
+/v3/daily-congressional-record/172/150
+/v3/daily-congressional-record/172/146
+/v3/daily-congressional-record/172/149
+/v3/daily-congressional-record/172/148
+/v3/daily-congressional-record/172/147
+/v3/daily-congressional-record/172/145
+/v3/daily-congressional-record/172/144
+/v3/daily-congressional-record/172/143
+/v3/daily-congressional-record/172/141
+/v3/daily-congressional-record/172/139
+/v3/daily-congressional-record/172/140
+/v3/daily-congressional-record/172/142
+/v3/daily-congressional-record/172/137
+/v3/daily-congressional-record/172/138
+/v3/daily-congressional-record/172/135
+/v3/daily-congressional-record/172/136
+/v3/daily-congressional-record/172/134
+/v3/daily-congressional-record/172/133
+/v3/daily-congressional-record/170/100
+/v3/daily-congressional-record/170/100/articles?limit=250&offset=0
+/v3/daily-congressional-record/170/101
+
+# CRS report, House vote and Daily Record detail pages
+/v3/crsreport/R49530
+/v3/house-vote/118/1/209/members
+/v3/house-vote/118/1?limit=1
+
+# House roll call member votes (vote pages, bill page charts).
+/v3/house-vote/118/2/32/members
+/v3/house-vote/118/1/209/members
+/v3/house-vote/118/1/208/members
+/v3/house-vote/118/2/194/members
+/v3/house-vote/118/1/691/members
+
+# Fingerprint of the 118th (/fingerprint/118): the member list above plus the whole
+# sponsored-legislation list of every member whose first term began in 2023 (91 members;
+# all ~550 would be ~2,000 pages, far too large). The fixture server answers the other
+# members' lists with an empty one, so the build completes with these members' bills.
+/v3/member/W000829/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/V000135/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/H001096/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/M001228/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/M001227/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/S001224/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/G000600/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/O000175/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/M001224/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/L000603/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/K000399/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/H001095/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/F000478/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/D000594/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/C001130/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/C001131/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/B001318/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/R000619/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/K000402/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/A000380/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/S001223/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/S001226/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/M001222/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/M001223/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/L000602/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/L000599/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/L000600/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/L000601/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/H001094/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/G000599/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/D000530/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/B001317/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/M001229/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/V000136/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/T000488/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/M001226/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/L000598/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/K000398/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/J000307/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/F000477/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/E000235/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/E000246/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/D000230/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/B001316/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/A000379/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/T000487/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/S001225/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/S001221/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/R000617/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/N000193/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/M001219/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/M001220/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/M001218/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/J000309/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/I000058/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/H001093/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/C001129/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/B001315/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/F000480/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/P000620/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/M001217/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/M001216/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/L000596/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/L000597/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/K000400/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/G000598/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/F000476/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/B001314/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/S001220/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/M001225/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/K000401/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/C001132/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/C001133/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/S001227/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/R000618/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/F000479/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/B001319/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/L000605/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/V000137/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/W000828/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/N000194/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/M001221/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/L000604/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/D000633/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/D000632/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/C001135/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/C001134/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/H001097/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/B001320/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/S001222/sponsored-legislation?limit=250&offset=0 +pages
+/v3/member/J000308/sponsored-legislation?limit=250&offset=0 +pages
+
+# Search (/search?q=hr+2882&congress=118), more enrichment and detail sub-lists
+/v3/bill/115/hr/2882
+/v3/bill/117/hr/2882
+/v3/bill/116/hr/2882
+/v3/amendment/118/hamdt/2/text
+/v3/amendment/118/hamdt/2/actions?limit=250&offset=0
+/v3/nomination/118/1329/actions?limit=250&offset=0
+/v3/nomination/118/1329/1?limit=250&offset=0
+/v3/nomination/118/1329/committees
+/v3/nomination/118/1329/hearings
+/v3/daily-congressional-record/172/182/articles?limit=250&offset=0
+/v3/senate-communication/118/ec/6119
+/v3/senate-communication/118/ec/6184
+/v3/senate-communication/118/ec/6058
+/v3/senate-communication/118/ec/6118
+/v3/senate-communication/118/ec/6074
+/v3/senate-communication/118/pm/62
+/v3/senate-communication/118/ec/5937
+/v3/senate-communication/118/ec/5923
+/v3/senate-communication/118/ec/5636
+/v3/senate-communication/118/ec/5705
+/v3/senate-communication/118/ec/5708
+/v3/senate-communication/118/ec/5474
+/v3/senate-communication/118/ec/5473
+/v3/senate-communication/118/ec/4883
+/v3/senate-communication/118/ec/4846
+/v3/senate-communication/118/ec/4391
+/v3/senate-communication/118/ec/4322
+/v3/senate-communication/118/ec/4323
+/v3/senate-communication/118/ec/4321
+/v3/senate-communication/118/ec/4320
+/v3/senate-communication/118/ec/4305
+/v3/senate-communication/118/ec/3319
+/v3/senate-communication/118/ec/832
+/v3/senate-communication/118/ec/3445
+/v3/senate-communication/118/ec/3438
+/v3/senate-communication/118/pm/35
+/v3/senate-communication/118/ec/3314
+/v3/senate-communication/118/ec/3302
+/v3/senate-communication/118/pom/95
+/v3/senate-communication/118/pm/15
+/v3/senate-communication/118/ec/904
+/v3/senate-communication/118/ec/758
+/v3/senate-communication/118/ec/640
+/v3/senate-communication/118/ec/771
+/v3/senate-communication/118/ec/709
+/v3/senate-communication/118/ec/339
+/v3/senate-communication/118/ec/239
+/v3/senate-communication/118/ec/14
+/v3/senate-communication/118/pm/65
+/v3/senate-communication/118/pom/195
+/v3/senate-communication/118/ec/7018
+/v3/senate-communication/118/pom/192
+/v3/senate-communication/118/pom/193
+/v3/senate-communication/118/ec/7015
+/v3/senate-communication/118/ec/7016
+/v3/senate-communication/118/ec/7014
+/v3/senate-communication/118/ec/7017
+/v3/senate-communication/118/ec/6989
+/v3/senate-communication/118/pom/194

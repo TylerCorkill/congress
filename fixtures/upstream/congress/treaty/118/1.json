@@ -1,0 +1,60 @@
+{
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "treaty": [
+        {
+            "actions": {
+                "count": 1,
+                "url": "https://api.congress.gov/v3/treaty/118/1/actions?format=json"
+            },
+            "congressConsidered": null,
+            "congressReceived": 118,
+            "countriesParties": [
+                {
+                    "name": "Mexico"
+                }
+            ],
+            "inForceDate": null,
+            "indexTerms": [
+                {
+                    "name": "Cuba"
+                },
+                {
+                    "name": "Maritime Boundaries"
+                },
+                {
+                    "name": "Mexico"
+                },
+                {
+                    "name": "TD 118-1"
+                },
+                {
+                    "name": "Treaty Doc. 118-1"
+                }
+            ],
+            "number": 1,
+            "oldNumber": null,
+            "oldNumberDisplayName": null,
+            "parts": {},
+            "relatedDocs": [],
+            "resolutionText": null,
+            "suffix": "",
+            "titles": [
+                {
+                    "title": "The Treaty between the United States of America and the Republic of Cuba on the Delimitation of the Continental Shelf in the Eastern Gulf of Mexico beyond 200 Nautical Miles, and the Treaty between the Government of the United States of America and the Government of the United Mexican States on the Delimitation of the Maritime Boundary in the Eastern Gulf of Mexico, both of which were signed at Washington on January 18, 2017",
+                    "titleType": "Treaty - Formal Title"
+                },
+                {
+                    "title": "The Treaties with the Republic of Cuba and the Government of the United Mexican States on the Delimitation of Maritime Boundaries",
+                    "titleType": "Treaty - Short Title"
+                }
+            ],
+            "topic": "Maritime Boundaries and Claims",
+            "transmittedDate": "2023-12-18T00:00:00Z",
+            "updateDate": "2023-12-19T04:01:18Z"
+        }
+    ]
+}

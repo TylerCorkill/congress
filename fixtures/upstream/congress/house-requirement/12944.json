@@ -1,0 +1,17 @@
+{
+    "houseRequirement": {
+        "activeRecord": true,
+        "frequency": "Not later than June 29, 2019, and annually for the following 5 years.",
+        "legalAuthority": "Public Law 115–409, section 305(b); (132 Stat. 5405)",
+        "nature": "Efforts to combat intellectual property violations and commercial cyber-enabled theft in the Indo-Pacific region; including a country by country assessment.",
+        "number": 12944,
+        "parentAgency": "President of the United States",
+        "submittingAgency": "President of the United States",
+        "submittingOfficial": "President",
+        "updateDate": "2021-11-05"
+    },
+    "request": {
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

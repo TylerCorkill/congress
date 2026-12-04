@@ -1,0 +1,107 @@
+{
+    "committeeMeeting": {
+        "chamber": "House",
+        "committees": [
+            {
+                "name": "House Veterans' Affairs Subcommittee on Technology Modernization",
+                "systemCode": "hsvr11",
+                "url": "https://api.congress.gov/v3/committee/house/hsvr11?format=json"
+            }
+        ],
+        "congress": 118,
+        "date": "2024-11-20T15:00:00Z",
+        "eventId": "117729",
+        "hearingTranscript": [
+            {
+                "jacketNumber": 58089,
+                "url": "https://api.congress.gov/v3/hearing/118/house/58089?format=json"
+            },
+            {
+                "jacketNumber": 57945,
+                "url": "https://api.congress.gov/v3/hearing/118/house/57945?format=json"
+            }
+        ],
+        "location": {
+            "building": "Cannon House Office Building",
+            "room": "360"
+        },
+        "meetingDocuments": [
+            {
+                "description": "Hearing Notice",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Hearing Notice",
+                "url": "https://www.congress.gov/118/meeting/house/117729/documents/HHRG-118-VR11-20241120-SD001.pdf"
+            },
+            {
+                "description": "Final Printed Hearing",
+                "documentType": "Hearing: Transcript",
+                "format": "PDF",
+                "name": "Final Printed Hearing",
+                "url": "https://www.congress.gov/118/meeting/house/117729/documents/HHRG-118-VR11-Transcript-20241120.pdf"
+            },
+            {
+                "description": "Witness List",
+                "documentType": "Hearing: Witness List",
+                "format": "PDF",
+                "name": "Witness List",
+                "url": "https://www.congress.gov/118/meeting/house/117729/documents/HHRG-118-VR11-WList-20241120.pdf"
+            }
+        ],
+        "meetingStatus": "Rescheduled",
+        "title": "VA Cybersecurity: Protecting Veteran Data from Evolving Threats",
+        "type": "Hearing",
+        "updateDate": "2026-07-28T18:34:32Z",
+        "witnessDocuments": [
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117729/witnesses/HHRG-118-VR11-Wstate-BowmanM-20241120.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117729/witnesses/HHRG-118-VR11-Wstate-DelBeneK-20241120.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117729/witnesses/HHRG-118-VR11-Wstate-PownerD-20241120.pdf"
+            }
+        ],
+        "witnesses": [
+            {
+                "name": "Ms. Lynette Sherrill",
+                "organization": "U.S. Department of Veterans Affairs, Office of Information and Technology",
+                "position": "Deputy Assistant Secretary for Information Security  and Chief Information Security Officer"
+            },
+            {
+                "name": "The Honorable Kurt DelBene",
+                "organization": "U.S. Department of Veterans Affairs",
+                "position": "Assistant Secretary for Information and Technology  and Chief Information Officer"
+            },
+            {
+                "name": "Mr. David Powner",
+                "organization": "MITRE",
+                "position": "Executive Director, Center for Data-Driven Policy"
+            },
+            {
+                "name": "Mr. Jeff Spaeth",
+                "organization": "U.S. Department of Veterans Affairs, Office of Information and Technology",
+                "position": "Deputy Chief Information Security Officer and Executive Director of Information Security Operations"
+            },
+            {
+                "name": "Mr. Michael Bowman",
+                "organization": "U.S. Department of Veterans Affairs, Office of Inspector General",
+                "position": "Director, Information Security Audits"
+            }
+        ]
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "eventId": "117729",
+        "format": "json"
+    }
+}

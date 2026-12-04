@@ -1,0 +1,75 @@
+{
+    "bill": {
+        "actions": {
+            "count": 3,
+            "url": "https://api.congress.gov/v3/bill/118/hr/3956/actions?format=json"
+        },
+        "committees": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hr/3956/committees?format=json"
+        },
+        "congress": 118,
+        "constitutionalAuthorityStatementText": "<pre>\n[Congressional Record Volume 169, Number 101 (Friday, June 9, 2023)]\n[House]\nFrom the Congressional Record Online through the Government Publishing Office [<a href=\"https://www.gpo.gov\">www.gpo.gov</a>]\nBy Mr. BURCHETT:\nH.R. 3956.\nCongress has the power to enact this legislation pursuant\nto the following:\nArticle 1, Section 8\nThe single subject of this legislation is:\nTo amend title 18, United States Code, to enhance penalties\nfor certain crimes committed against veterans.\n[Page H2789]\n</pre>",
+        "cosponsors": {
+            "count": 14,
+            "countIncludingWithdrawnCosponsors": 14,
+            "url": "https://api.congress.gov/v3/bill/118/hr/3956/cosponsors?format=json"
+        },
+        "introducedDate": "2023-06-09",
+        "latestAction": {
+            "actionDate": "2023-06-09",
+            "text": "Referred to the House Committee on the Judiciary."
+        },
+        "legislationUrl": "https://www.congress.gov/bill/118th-congress/house-bill/3956",
+        "number": "3956",
+        "originChamber": "House",
+        "originChamberCode": "H",
+        "policyArea": {
+            "name": "Crime and Law Enforcement"
+        },
+        "relatedBills": {
+            "count": 4,
+            "url": "https://api.congress.gov/v3/bill/118/hr/3956/relatedbills?format=json"
+        },
+        "sponsors": [
+            {
+                "bioguideId": "B001309",
+                "district": 2,
+                "firstName": "Tim",
+                "fullName": "Rep. Burchett, Tim [R-TN-2]",
+                "isByRequest": "N",
+                "lastName": "Burchett",
+                "party": "R",
+                "state": "TN",
+                "url": "https://api.congress.gov/v3/member/B001309?format=json"
+            }
+        ],
+        "subjects": {
+            "count": 8,
+            "url": "https://api.congress.gov/v3/bill/118/hr/3956/subjects?format=json"
+        },
+        "summaries": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hr/3956/summaries?format=json"
+        },
+        "textVersions": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hr/3956/text?format=json"
+        },
+        "title": "Veterans Protection from Fraud Act",
+        "titles": {
+            "count": 3,
+            "url": "https://api.congress.gov/v3/bill/118/hr/3956/titles?format=json"
+        },
+        "type": "HR",
+        "updateDate": "2026-11-30T20:46:23Z",
+        "updateDateIncludingText": "2026-11-30T20:46:23Z"
+    },
+    "request": {
+        "billNumber": "3956",
+        "billType": "hr",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

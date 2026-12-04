@@ -1,0 +1,79 @@
+{
+    "issue": {
+        "congress": 119,
+        "fullIssue": {
+            "articles": {
+                "count": 132,
+                "url": "https://api.congress.gov/v3/daily-congressional-record/172/163/articles?format=json"
+            },
+            "entireIssue": [
+                {
+                    "part": "1",
+                    "type": "PDF",
+                    "url": "https://www.congress.gov/119/crec/2026/10/22/172/163/CREC-2026-10-22.pdf"
+                }
+            ],
+            "sections": [
+                {
+                    "endPage": "D980",
+                    "name": "Daily Digest",
+                    "startPage": "D979",
+                    "text": [
+                        {
+                            "type": "PDF",
+                            "url": "https://www.congress.gov/119/crec/2026/10/22/172/163/CREC-2026-10-22-dailydigest.pdf"
+                        }
+                    ]
+                },
+                {
+                    "endPage": "E1123",
+                    "name": "Extensions of Remarks Section",
+                    "startPage": "E1107",
+                    "text": [
+                        {
+                            "part": "1",
+                            "type": "PDF",
+                            "url": "https://www.congress.gov/119/crec/2026/10/22/172/163/CREC-2026-10-22-extensions.pdf"
+                        }
+                    ]
+                },
+                {
+                    "endPage": "H6059",
+                    "name": "House Section",
+                    "startPage": "H6053",
+                    "text": [
+                        {
+                            "part": "1",
+                            "type": "PDF",
+                            "url": "https://www.congress.gov/119/crec/2026/10/22/172/163/CREC-2026-10-22-house.pdf"
+                        }
+                    ]
+                },
+                {
+                    "endPage": "S5327",
+                    "name": "Senate Section",
+                    "startPage": "S5327",
+                    "text": [
+                        {
+                            "part": "1",
+                            "type": "PDF",
+                            "url": "https://www.congress.gov/119/crec/2026/10/22/172/163/CREC-2026-10-22-senate.pdf"
+                        }
+                    ]
+                }
+            ]
+        },
+        "issueDate": "2026-10-22T04:00:00Z",
+        "issueNumber": "163",
+        "sessionNumber": 2,
+        "updateDate": "2026-10-23T14:29:24Z",
+        "url": "https://api.congress.gov/v3/daily-congressional-record/172/163?format=json",
+        "volumeNumber": 172
+    },
+    "request": {
+        "contentType": "application/json",
+        "format": "json",
+        "issueNumber": "163",
+        "volumeNumber": "172"
+    }
+}

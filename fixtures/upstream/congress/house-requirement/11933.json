@@ -1,0 +1,17 @@
+{
+    "houseRequirement": {
+        "activeRecord": true,
+        "frequency": "Not later than 4 months after the end of each fiscal year.",
+        "legalAuthority": "28 U.S.C. 524(c)(6)(A)(v); Public Law 89–554, section 4(c) (as amended by Public Law 106–185, Sec 19); (114 Stat. 223)",
+        "nature": "Assets Forfeiture Fund and seized asset deposit fund method of disposition of forfeited property.",
+        "number": 11933,
+        "parentAgency": "Department of Justice",
+        "submittingAgency": "Department of Justice",
+        "submittingOfficial": "Attorney General",
+        "updateDate": "2021-11-05"
+    },
+    "request": {
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

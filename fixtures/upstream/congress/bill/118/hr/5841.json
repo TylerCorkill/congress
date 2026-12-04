@@ -1,0 +1,76 @@
+{
+    "bill": {
+        "actions": {
+            "count": 3,
+            "url": "https://api.congress.gov/v3/bill/118/hr/5841/actions?format=json"
+        },
+        "committees": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hr/5841/committees?format=json"
+        },
+        "congress": 118,
+        "constitutionalAuthorityStatementText": "<pre>\n[Congressional Record Volume 169, Number 159 (Friday, September 29, 2023)]\n[House]\nFrom the Congressional Record Online through the Government Publishing Office [<a href=\"https://www.gpo.gov\">www.gpo.gov</a>]\nBy Mr. GREEN of Tennessee:\nH.R. 5841.\nCongress has the power to enact this legislation pursuant\nto the following:\nArticle 1, Section 9, Clause 7 of the Constitution.\nThe single subject of this legislation is:\nShould there be a lapse in appropriations, the U.S. Customs\nand Border Protection and U.S. Immigration and Customs\nEnforcement will still have available funds in order for its\nuniformed and civilian personnel to carry out their\nrespective duties.\n[Page H4911]\n</pre>",
+        "cosponsors": {
+            "count": 10,
+            "countIncludingWithdrawnCosponsors": 10,
+            "url": "https://api.congress.gov/v3/bill/118/hr/5841/cosponsors?format=json"
+        },
+        "introducedDate": "2023-09-29",
+        "latestAction": {
+            "actionDate": "2023-09-29",
+            "text": "Referred to the House Committee on Appropriations."
+        },
+        "legislationUrl": "https://www.congress.gov/bill/118th-congress/house-bill/5841",
+        "number": "5841",
+        "originChamber": "House",
+        "originChamberCode": "H",
+        "policyArea": {
+            "name": "Immigration"
+        },
+        "relatedBills": {
+            "count": 2,
+            "url": "https://api.congress.gov/v3/bill/118/hr/5841/relatedbills?format=json"
+        },
+        "sponsors": [
+            {
+                "bioguideId": "G000590",
+                "district": 7,
+                "firstName": "Mark",
+                "fullName": "Rep. Green, Mark E. [R-TN-7]",
+                "isByRequest": "N",
+                "lastName": "Green",
+                "middleName": "E.",
+                "party": "R",
+                "state": "TN",
+                "url": "https://api.congress.gov/v3/member/G000590?format=json"
+            }
+        ],
+        "subjects": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hr/5841/subjects?format=json"
+        },
+        "summaries": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hr/5841/summaries?format=json"
+        },
+        "textVersions": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hr/5841/text?format=json"
+        },
+        "title": "Homeland Heroes Pay Act",
+        "titles": {
+            "count": 3,
+            "url": "https://api.congress.gov/v3/bill/118/hr/5841/titles?format=json"
+        },
+        "type": "HR",
+        "updateDate": "2026-11-25T22:08:56Z",
+        "updateDateIncludingText": "2026-11-25T22:08:56Z"
+    },
+    "request": {
+        "billNumber": "5841",
+        "billType": "hr",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

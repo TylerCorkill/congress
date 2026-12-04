@@ -1,0 +1,30 @@
+{
+    "request": {
+        "communicationNum": "771",
+        "congress": "118",
+        "contentType": "application/json",
+        "execCommunicationType": "ec",
+        "format": "json"
+    },
+    "senateCommunication": {
+        "abstract": "A communication from the Associate Director of the Regulatory Management Division, Environmental Protection Agency, transmitting, pursuant to law, the report of a rule entitled \"Air Plan Approval; Kentucky; Revision to Federally Enforceable District Origin Operating Permits\" (FRL No. 10421-02-R4) received in the Office of the President of the Senate on March 6, 2023; to the Committee on Environment and Public Works.",
+        "chamber": "Senate",
+        "committees": [
+            {
+                "name": "Environment and Public Works Committee",
+                "referralDate": "2023-03-22",
+                "systemCode": "ssev00",
+                "url": "https://api.congress.gov/v3/committee/senate/ssev00?format=json"
+            }
+        ],
+        "communicationType": {
+            "code": "EC",
+            "name": "Executive Communication"
+        },
+        "congress": 118,
+        "congressionalRecordDate": "2023-03-22",
+        "number": 771,
+        "sessionNumber": 1,
+        "updateDate": "2026-08-10T13:08:18Z"
+    }
+}

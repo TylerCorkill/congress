@@ -1,0 +1,20 @@
+{
+    "houseRequirement": {
+        "frequency": "Not later than 180 days after January 3, 2019.",
+        "legalAuthority": "Public Law 115–411, section 2(a)",
+        "matchingCommunications": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/house-requirement/12872/matching-communications?format=json"
+        },
+        "nature": "Development and use of global health innovations in the programs, projects, and activities of the agency.",
+        "number": 12872,
+        "parentAgency": "Independent Agencies, Boards, and Commissions",
+        "submittingAgency": "U.S. Agency for International Development (USAID)",
+        "submittingOfficial": "Administrator",
+        "updateDate": "2021-11-05"
+    },
+    "request": {
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

@@ -1,0 +1,17 @@
+{
+    "houseRequirement": {
+        "activeRecord": true,
+        "frequency": "Not later than 1 year after completion of the demonstration program.",
+        "legalAuthority": "42 U.S.C. 294i note; Public Law 115–271, section 7091(f); (132 Stat. 4037)",
+        "nature": "Results of the demonstration program to support coordination and continuation of care for drug overdose patients.",
+        "number": 12738,
+        "parentAgency": "Department of Health and Human Services",
+        "submittingAgency": "Department of Health and Human Services",
+        "submittingOfficial": "Secretary",
+        "updateDate": "2021-11-05"
+    },
+    "request": {
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

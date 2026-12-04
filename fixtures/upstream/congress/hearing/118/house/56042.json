@@ -1,0 +1,40 @@
+{
+    "hearing": {
+        "chamber": "House",
+        "citation": "H.Hrg.118",
+        "committees": [
+            {
+                "name": "House Science and Technology Committee",
+                "systemCode": "hssy00",
+                "url": "https://api.congress.gov/v3/committee/house/hssy00?format=json"
+            }
+        ],
+        "congress": 118,
+        "dates": [
+            {
+                "date": "2024-06-13"
+            }
+        ],
+        "formats": [
+            {
+                "type": "Formatted Text",
+                "url": "https://congress.gov/118/chrg/CHRG-118hhrg56042/generated/CHRG-118hhrg56042.htm"
+            },
+            {
+                "type": "PDF",
+                "url": "https://congress.gov/118/chrg/CHRG-118hhrg56042/CHRG-118hhrg56042.pdf"
+            }
+        ],
+        "jacketNumber": 56042,
+        "libraryOfCongressIdentifier": "LC75833",
+        "title": "ENVIRONMENTALISM OFF THE RAILS: HOW CARB WILL CRIPPLE THE NATIONAL RAIL NETWORK",
+        "updateDate": "2026-09-25T02:06:24Z"
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "56042"
+    }
+}

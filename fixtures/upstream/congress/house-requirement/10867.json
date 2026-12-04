@@ -1,0 +1,17 @@
+{
+    "houseRequirement": {
+        "activeRecord": true,
+        "frequency": "Not later than January 12, 2009, and every 2 years thereafter.",
+        "legalAuthority": "16 U.S.C. 1826h; Public Law 104–43, section 607 (as added by Public Law 109–479, section 403(a)); (120 Stat. 3626)",
+        "nature": "Biennial report on international compliance with foreign fishing and international fishery agreements.",
+        "number": 10867,
+        "parentAgency": "Department of the Interior",
+        "submittingAgency": "Department of the Interior",
+        "submittingOfficial": "Secretaries",
+        "updateDate": "2021-11-05"
+    },
+    "request": {
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

@@ -1,0 +1,36 @@
+{
+    "committeeReports": [
+        {
+            "chamber": "Senate",
+            "citation": "S. Rept. 118-1",
+            "committees": [
+                {
+                    "name": "Homeland Security and Governmental Affairs Committee",
+                    "systemCode": "ssga00",
+                    "url": "https://api.congress.gov/v3/committee/senate/ssga00?format=json"
+                }
+            ],
+            "congress": 118,
+            "isConferenceReport": false,
+            "issueDate": "2023-03-01T05:00:00Z",
+            "number": 1,
+            "part": 1,
+            "reportType": "S.Rept.",
+            "sessionNumber": 1,
+            "text": {
+                "count": 2,
+                "url": "https://api.congress.gov/v3/committee-report/118/srpt/1/text?format=json"
+            },
+            "title": "ACTIVITIES OF THE COMMITTEE ON HOMELAND SECURITY AND GOVERNMENTAL AFFAIRS",
+            "type": "SRPT",
+            "updateDate": "2025-05-27T14:16:16Z"
+        }
+    ],
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "reportNumber": "1",
+        "reportType": "srpt"
+    }
+}

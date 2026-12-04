@@ -1,0 +1,58 @@
+{
+    "houseRollCallVote": {
+        "congress": 118,
+        "identifier": 11822024488,
+        "legislationNumber": "7198",
+        "legislationType": "HR",
+        "legislationUrl": "https://www.congress.gov/bill/118/house-bill/7198",
+        "result": "Failed",
+        "rollCallNumber": 488,
+        "sessionNumber": 2,
+        "sourceDataURL": "https://clerk.house.gov/evs/2024/roll488.xml",
+        "startDate": "2024-12-05T17:34:00-05:00",
+        "updateDate": "2025-05-30T23:27:43-04:00",
+        "votePartyTotal": [
+            {
+                "nayTotal": 205,
+                "notVotingTotal": 14,
+                "party": {
+                    "name": "Republican",
+                    "type": "R"
+                },
+                "presentTotal": 0,
+                "voteParty": "R",
+                "yeaTotal": 0
+            },
+            {
+                "nayTotal": 1,
+                "notVotingTotal": 15,
+                "party": {
+                    "name": "Democrat",
+                    "type": "D"
+                },
+                "presentTotal": 0,
+                "voteParty": "D",
+                "yeaTotal": 197
+            },
+            {
+                "nayTotal": 0,
+                "notVotingTotal": 0,
+                "party": {
+                    "name": "Independent",
+                    "type": "I"
+                },
+                "presentTotal": 0,
+                "voteParty": "I",
+                "yeaTotal": 0
+            }
+        ],
+        "voteQuestion": "On Motion to Recommit",
+        "voteType": "Yea-and-Nay"
+    },
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "session": "2"
+    }
+}

@@ -1,0 +1,402 @@
+{
+    "pagination": {
+        "count": 26
+    },
+    "request": {
+        "bioguideId": "s001225",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-11-12",
+            "latestAction": {
+                "actionDate": "2026-11-12",
+                "text": "Referred to the House Committee on Agriculture."
+            },
+            "number": "11030",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Fair Premiums for Farmers Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/11030?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-24",
+            "latestAction": {
+                "actionDate": "2026-09-24",
+                "text": "Referred to the House Committee on Agriculture."
+            },
+            "number": "10605",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "SUNRAY for Energy Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10605?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-19",
+            "latestAction": {
+                "actionDate": "2026-05-19",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "8908",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "STOP GAMES Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8908?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-30",
+            "latestAction": {
+                "actionDate": "2026-04-30",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "8636",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Strengthening Educator Workforce Data Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8636?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-22",
+            "latestAction": {
+                "actionDate": "2026-04-22",
+                "text": "Referred to the House Committee on Agriculture."
+            },
+            "number": "8457",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Homegrown Fertilizer Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8457?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-23",
+            "latestAction": {
+                "actionDate": "2025-12-01",
+                "text": "Referred to the Subcommittee on Water Resources and Environment."
+            },
+            "number": "4733",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Low-Income Household Water Assistance Program Establishment Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4733?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-05",
+            "latestAction": {
+                "actionDate": "2026-03-05",
+                "text": "Referred to the House Committee on Transportation and Infrastructure."
+            },
+            "number": "7848",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "National Weather Safety Board Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7848?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-04",
+            "latestAction": {
+                "actionDate": "2025-12-04",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "6478",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Air Guard STATUS Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6478?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-08-01",
+            "latestAction": {
+                "actionDate": "2025-08-01",
+                "text": "Referred to the House Committee on Agriculture."
+            },
+            "number": "4865",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Advancing Research on Agricultural Soil Health Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4865?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-08",
+            "latestAction": {
+                "actionDate": "2025-12-08",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "3309",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Autonomy for All Disabled Veterans Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3309?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-27",
+            "latestAction": {
+                "actionDate": "2026-09-14",
+                "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 599."
+            },
+            "number": "2466",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To designate the facility of the United States Postal Service located at 5225 Harrison Avenue in Rockford, Illinois, as the \"Jay P. Larson Post Office Building\".",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2466?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-06",
+            "latestAction": {
+                "actionDate": "2025-03-06",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "1955",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Arsenal Workload Sustainment Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1955?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-05",
+            "latestAction": {
+                "actionDate": "2025-02-06",
+                "text": "Sponsor introductory remarks on measure. (CR H519)"
+            },
+            "number": "1027",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "QUIET Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1027?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-11-22",
+            "latestAction": {
+                "actionDate": "2024-11-22",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "10254",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To designate the facility of the United States Postal Service located at 5225 Harrison Avenue in Rockford, Illinois, as the \"Jay P. Larson Post Office Building\".",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10254?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-25",
+            "latestAction": {
+                "actionDate": "2024-09-26",
+                "text": "Referred to the Subcommittee on Railroads, Pipelines, and Hazardous Materials."
+            },
+            "number": "9851",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Hydrogen for Industry Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9851?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-18",
+            "latestAction": {
+                "actionDate": "2024-08-30",
+                "text": "Referred to the Subcommittee on Conservation, Research, and Biotechnology."
+            },
+            "number": "1159",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Recognizing the longstanding partnership between USDA and NASA and encouraging further interagency collaboration.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1159?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-16",
+            "latestAction": {
+                "actionDate": "2024-04-19",
+                "text": "Referred to the Subcommittee on Environment, Manufacturing, and Critical Materials."
+            },
+            "number": "8032",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Low-Income Household Water Assistance Program Establishment Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8032?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-11",
+            "latestAction": {
+                "actionDate": "2024-04-11",
+                "text": "Referred to the Committee on Transportation and Infrastructure, and in addition to the Committee on Financial Services, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "7968",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "ONSHORE Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7968?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-10",
+            "latestAction": {
+                "actionDate": "2024-04-10",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "7934",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Arsenal Workload Sustainment Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7934?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-15",
+            "latestAction": {
+                "actionDate": "2024-08-30",
+                "text": "Referred to the Subcommittee on Commodity Markets, Digital Assets, and Rural Development."
+            },
+            "number": "7391",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "SUNRAY for Energy Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7391?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-01-29",
+            "latestAction": {
+                "actionDate": "2024-02-02",
+                "text": "Referred to the Subcommittee on Communications and Technology."
+            },
+            "number": "7123",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "QUIET Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7123?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-02",
+            "latestAction": {
+                "actionDate": "2023-11-02",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "6206",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "All-American Flag Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6206?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-08-04",
+            "latestAction": {
+                "actionDate": "2023-09-25",
+                "text": "Referred to the Subcommittee on Conservation, Research, and Biotechnology."
+            },
+            "number": "5160",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Advancing Research on Agricultural Climate Impacts Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5160?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-12",
+            "latestAction": {
+                "actionDate": "2023-07-17",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "4047",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Autonomy for All Disabled Veterans Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4047?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-04-28",
+            "latestAction": {
+                "actionDate": "2023-05-05",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "3030",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "STOP GAMES Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3030?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-15",
+            "latestAction": {
+                "actionDate": "2024-12-19",
+                "text": "Placed on the Union Calendar, Calendar No. 770."
+            },
+            "number": "7687",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "NASA SPREES Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7687?format=json"
+        }
+    ]
+}

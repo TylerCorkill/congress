@@ -1,0 +1,41 @@
+{
+    "committeePrint": [
+        {
+            "associatedBills": [
+                {
+                    "congress": 117,
+                    "number": "7776",
+                    "type": "HR",
+                    "url": "https://api.congress.gov/v3/bill/117/hr/7776?format=json"
+                }
+            ],
+            "chamber": "House",
+            "citation": "118th Congress",
+            "committees": [
+                {
+                    "name": "Armed Services Committee",
+                    "systemCode": "hsas00",
+                    "url": "https://api.congress.gov/v3/committee/house/hsas00?format=json"
+                }
+            ],
+            "congress": 118,
+            "jacketNumber": 50485,
+            "text": {
+                "count": 2,
+                "url": "https://api.congress.gov/v3/committee-print/118/house/50485/text?format=json"
+            },
+            "title": "JAMES M. INHOFE NATIONAL DEFENSE AUTHORIZATION ACT FOR FISCAL YEAR 2023",
+            "updateDate": "2025-05-28T13:08:53Z"
+        }
+    ],
+    "pagination": {
+        "count": 1
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "50485"
+    }
+}

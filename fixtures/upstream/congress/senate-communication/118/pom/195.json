@@ -1,0 +1,30 @@
+{
+    "request": {
+        "communicationNum": "195",
+        "congress": "118",
+        "contentType": "application/json",
+        "execCommunicationType": "pom",
+        "format": "json"
+    },
+    "senateCommunication": {
+        "abstract": "A joint resolution adopted by the Legislature of the State of California urging the President of the United States and the United States Congress to address, with effective policies, the issue of servicemembers who were unjustly discharged under 'Don't Ask, Don't Tell' or predecessor provisions, in order to unify efforts to upgrade discharges issued under the DADT policy, and to restore benefits; to the Committee on Veterans' Affairs.",
+        "chamber": "Senate",
+        "committees": [
+            {
+                "name": "Veterans' Affairs Committee",
+                "referralDate": "2024-12-20",
+                "systemCode": "ssva00",
+                "url": "https://api.congress.gov/v3/committee/senate/ssva00?format=json"
+            }
+        ],
+        "communicationType": {
+            "code": "POM",
+            "name": "Petition or Memorial"
+        },
+        "congress": 118,
+        "congressionalRecordDate": "2024-12-20",
+        "number": 195,
+        "sessionNumber": 2,
+        "updateDate": "2024-12-21T11:15:15Z"
+    }
+}

@@ -1,0 +1,21 @@
+{
+    "houseRequirement": {
+        "activeRecord": true,
+        "frequency": "Not later than October 23, 2019, and not less frequently than every 3 years thereafter.",
+        "legalAuthority": "33 U.S.C. 1314a(b)(2); Public Law 115–270, section 4102(b)(2); (132 Stat. 3872)",
+        "matchingCommunications": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/house-requirement/13514/matching-communications?format=json"
+        },
+        "nature": "States and regions that have made greatest use of alternative wastewater treatment and recycling technologies.",
+        "number": 13514,
+        "parentAgency": "Independent Agencies, Boards, and Commissions",
+        "submittingAgency": "Environmental Protection Agency",
+        "submittingOfficial": "Administrator",
+        "updateDate": "2022-02-04"
+    },
+    "request": {
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

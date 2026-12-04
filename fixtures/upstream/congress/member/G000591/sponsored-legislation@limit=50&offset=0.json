@@ -1,0 +1,766 @@
+{
+    "pagination": {
+        "count": 59,
+        "next": "https://api.congress.gov/v3/member/G000591/sponsored-legislation?offset=50&limit=50&format=json"
+    },
+    "request": {
+        "bioguideId": "g000591",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-11-09",
+            "latestAction": {
+                "actionDate": "2026-11-09",
+                "text": "Referred to the House Committee on Veterans' Affairs."
+            },
+            "number": "1653",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Honoring the service and sacrifice of America's veterans on Veterans Day, 2026.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1653?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-10-05",
+            "latestAction": {
+                "actionDate": "2026-10-05",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committee on Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "10739",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Strengthening the Medical Examiner and Coroner System Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10739?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-04",
+            "latestAction": {
+                "actionDate": "2026-05-13",
+                "actionTime": "15:56:56",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "1252",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Resolution memorializing law enforcement officers killed in the line of duty.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1252?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-01",
+            "latestAction": {
+                "actionDate": "2026-09-01",
+                "actionTime": "15:26:43",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "1505",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Recommending that the House of Representatives find Hector Roos in contempt of Congress for refusal to comply with subpoenas duly issued by the Committee on Ethics.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1505?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-01",
+            "latestAction": {
+                "actionDate": "2026-09-01",
+                "actionTime": "15:22:32",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "1504",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Recommending that the House of Representatives find Michael Joseph in contempt of Congress for refusal to comply with subpoenas duly issued by the Committee on Ethics.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1504?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-08-03",
+            "latestAction": {
+                "actionDate": "2026-09-01",
+                "actionTime": "18:10:55",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "1498",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "In the matter of allegations relating to Representative Chuck Edwards.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1498?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-22",
+            "latestAction": {
+                "actionDate": "2026-05-22",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "1320",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Calling upon all Americans on this Memorial Day, 2026, to honor the men and women of the Armed Forces who have died in the pursuit of freedom and peace.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1320?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-11-12",
+            "latestAction": {
+                "actionDate": "2025-11-12",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "6029",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "To amend the Bank Secrecy Act to exempt transactions with respect to cash reward payments by crime stopper organizations from certain currency transaction reports.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6029?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-11-07",
+            "latestAction": {
+                "actionDate": "2025-11-07",
+                "text": "Referred to the House Committee on Veterans' Affairs."
+            },
+            "number": "864",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Honoring the service and sacrifice of America's veterans on Veterans Day, 2025.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/864?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-23",
+            "latestAction": {
+                "actionDate": "2025-11-20",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Foreign Relations."
+            },
+            "number": "4071",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Combatting International Drug Trafficking and Human Smuggling Partnership Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4071?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-23",
+            "latestAction": {
+                "actionDate": "2025-05-23",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "444",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Calling upon all Americans on this Memorial Day, 2025, to honor the men and women of the Armed Forces who have died in the pursuit of freedom and peace.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/444?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-15",
+            "latestAction": {
+                "actionDate": "2025-05-15",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "421",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Resolution memorializing law enforcement officers killed in the line of duty.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/421?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-30",
+            "latestAction": {
+                "actionDate": "2025-04-30",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "3102",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "To direct the Secretary of Health and Human Services to establish an Office of Rural Health, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3102?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-27",
+            "latestAction": {
+                "actionDate": "2025-03-12",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "1692",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "PATHS Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1692?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-13",
+            "latestAction": {
+                "actionDate": "2025-02-13",
+                "text": "Referred to the House Committee on House Administration."
+            },
+            "number": "131",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Providing amounts for the expenses of the Committee on Ethics in the One Hundred Nineteenth Congress.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/131?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-11-08",
+            "latestAction": {
+                "actionDate": "2024-11-08",
+                "text": "Referred to the House Committee on Veterans' Affairs."
+            },
+            "number": "1566",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Honoring the service and sacrifice of America's veterans on Veterans Day, 2024.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1566?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-18",
+            "latestAction": {
+                "actionDate": "2024-09-18",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "9653",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "EMAP Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9653?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-06",
+            "latestAction": {
+                "actionDate": "2024-09-24",
+                "text": "Received in the Senate."
+            },
+            "number": "9459",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "PATHS Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9459?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-23",
+            "latestAction": {
+                "actionDate": "2024-05-23",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "1255",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Calling upon all Americans on this Memorial Day, 2024, to honor the men and women of the Armed Forces who have died in the pursuit of freedom and peace.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1255?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-22",
+            "latestAction": {
+                "actionDate": "2024-05-24",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "1252",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Honoring the commitment and care of emergency medical services personnel.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1252?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-14",
+            "latestAction": {
+                "actionDate": "2024-05-14",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "1226",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Resolution memorializing law enforcement officers killed in the line of duty.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1226?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-18",
+            "latestAction": {
+                "actionDate": "2024-04-26",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "8069",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Strengthening the Medical Examiner and Coroner System Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8069?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-09",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Trade."
+            },
+            "number": "7311",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Combatting International Drug Trafficking and Human Smuggling Partnership Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7311?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-17",
+            "latestAction": {
+                "actionDate": "2023-12-01",
+                "actionTime": "11:01:00",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "878",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Providing for the expulsion of Representative George Santos from the United States House of Representatives.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/878?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-09",
+            "latestAction": {
+                "actionDate": "2023-11-09",
+                "text": "Referred to the House Committee on Veterans' Affairs."
+            },
+            "number": "859",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Honoring the service and sacrifice of America's veterans on Veterans Day, 2023.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/859?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-14",
+            "latestAction": {
+                "actionDate": "2023-09-15",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "5481",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "To direct the Secretary of Health and Human Services to establish an Office of Rural Health, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5481?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-03-09",
+            "latestAction": {
+                "actionDate": "2023-09-05",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "1501",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "UAS Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1501?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-25",
+            "latestAction": {
+                "actionDate": "2023-05-25",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "444",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Calling upon all Americans on this Memorial Day, 2023, to honor the men and women of the Armed Forces who have died in the pursuit of freedom and peace.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/444?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-05",
+            "latestAction": {
+                "actionDate": "2023-05-15",
+                "actionTime": "19:09:39",
+                "text": "The title of the measure was amended. Agreed to without objection."
+            },
+            "number": "363",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Resolution memorializing law enforcement officers killed in the line of duty",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/363?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-03-07",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Trade."
+            },
+            "number": "1401",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "END FENTANYL Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1401?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-02-17",
+            "latestAction": {
+                "actionDate": "2023-02-17",
+                "text": "Referred to the House Committee on House Administration."
+            },
+            "number": "135",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Providing amounts for the expenses of the Committee on Ethics in the One Hundred Eighteenth Congress.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/135?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-12-08",
+            "latestAction": {
+                "actionDate": "2022-12-09",
+                "text": "Referred to the Subcommittee on Border Security, Facilitation, and Operations."
+            },
+            "number": "9473",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "END FENTANYL Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/9473?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-11-10",
+            "latestAction": {
+                "actionDate": "2022-11-10",
+                "text": "Referred to the House Committee on Veterans' Affairs."
+            },
+            "number": "1460",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Honoring the service and sacrifice of America's veterans on Veterans Day, 2022.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/117/hres/1460?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-10-25",
+            "latestAction": {
+                "actionDate": "2022-10-25",
+                "text": "Referred to the House Committee on Agriculture."
+            },
+            "number": "1448",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Celebrating the 100th anniversary of the Mississippi Farm Bureau Federation.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/117/hres/1448?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-10-11",
+            "latestAction": {
+                "actionDate": "2022-10-11",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "9167",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Combatting International Drug Trafficking and Human Smuggling Partnership Act of 2022",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/9167?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-07-26",
+            "latestAction": {
+                "actionDate": "2022-07-27",
+                "text": "Referred to the Subcommittee on Border Security, Facilitation, and Operations."
+            },
+            "number": "1255",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Expressing continued support for all U.S. Border Patrol agents who carry out the important mission of securing our borders.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/117/hres/1255?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-06-23",
+            "latestAction": {
+                "actionDate": "2022-06-24",
+                "text": "Referred to the Subcommittee on Transportation and Maritime Security."
+            },
+            "number": "8207",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Border Enforcement Security Task Force Reauthorization Act of 2022",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/8207?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-05-13",
+            "latestAction": {
+                "actionDate": "2022-11-01",
+                "text": "Referred to the Subcommittee on Crime, Terrorism, and Homeland Security."
+            },
+            "number": "1114",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Expressing support for recognizing \"National Police Week\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/117/hres/1114?format=json"
+        },
+        {
+            "amendmentNumber": "200",
+            "congress": 117,
+            "introducedDate": "2022-05-12",
+            "latestAction": {
+                "actionDate": "2022-05-12",
+                "actionTime": "14:54:19",
+                "text": "On agreeing to the Guest amendment (A004) Failed by the Yeas and Nays: 200 - 221 (Roll no. 170). "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/hamdt/200?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-04-07",
+            "latestAction": {
+                "actionDate": "2022-11-01",
+                "text": "Referred to the Subcommittee on Immigration and Citizenship."
+            },
+            "number": "7462",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "EMAP Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/7462?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-02-25",
+            "latestAction": {
+                "actionDate": "2022-03-02",
+                "text": "Subcommittee on Oversight, Management, and Accountability Discharged."
+            },
+            "number": "6837",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "No TikTok on Department of Homeland Security Devices Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/6837?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-02-15",
+            "latestAction": {
+                "actionDate": "2022-02-15",
+                "text": "Referred to the Committee on Financial Services, and in addition to the Committees on Ways and Means, and Foreign Affairs, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "6729",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Securing Transparent Operations to Prevent China’s Abuse of International Financing Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/6729?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-07-26",
+            "latestAction": {
+                "actionDate": "2021-09-30",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "4682",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "UAS Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/4682?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-07-13",
+            "latestAction": {
+                "actionDate": "2021-07-13",
+                "text": "Referred to the House Committee on Education and Labor."
+            },
+            "number": "528",
+            "policyArea": {
+                "name": "Sports and Recreation"
+            },
+            "title": "Congratulating the Mississippi State University baseball team on winning the 2021 National Collegiate Athletic Association Division I baseball championship.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/117/hres/528?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-06-04",
+            "latestAction": {
+                "actionDate": "2021-06-04",
+                "text": "Referred to the House Committee on Appropriations."
+            },
+            "number": "3706",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Emergency Resupply for IRON DOME Act of 2021",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/3706?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-05-28",
+            "latestAction": {
+                "actionDate": "2021-05-28",
+                "text": "Referred to the House Committee on Oversight and Reform."
+            },
+            "number": "450",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Calling upon all Americans on this Memorial Day, 2021, to honor the men and women of the Armed Forces who have died in the pursuit of freedom and peace.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/117/hres/450?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-05-14",
+            "latestAction": {
+                "actionDate": "2021-11-09",
+                "text": "Referred to the Subcommittee on Crime, Terrorism, and Homeland Security."
+            },
+            "number": "3248",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "ABC Act of 2021",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/3248?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-05-12",
+            "latestAction": {
+                "actionDate": "2021-05-13",
+                "text": "Referred to the Subcommittee on Border Security, Facilitation, and Operations."
+            },
+            "number": "3130",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Operation Stonegarden Authorization Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/3130?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-05-12",
+            "latestAction": {
+                "actionDate": "2021-11-09",
+                "text": "Referred to the Subcommittee on Crime, Terrorism, and Homeland Security."
+            },
+            "number": "386",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Expressing support for recognizing \"National Police Week\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/117/hres/386?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-04-15",
+            "latestAction": {
+                "actionDate": "2021-06-08",
+                "text": "Referred to the Subcommittee on Water, Oceans, and Wildlife."
+            },
+            "number": "2548",
+            "policyArea": {
+                "name": "Animals"
+            },
+            "title": "Cormorant Relief Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/2548?format=json"
+        }
+    ]
+}

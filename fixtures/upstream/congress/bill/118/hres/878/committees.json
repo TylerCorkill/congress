@@ -1,0 +1,28 @@
+{
+    "committees": [
+        {
+            "activities": [
+                {
+                    "date": "2023-11-17T14:01:15Z",
+                    "name": "Referred To"
+                }
+            ],
+            "chamber": "House",
+            "name": "Ethics Committee",
+            "systemCode": "hsso00",
+            "type": "Standing",
+            "url": "https://api.congress.gov/v3/committee/house/hsso00?format=json"
+        }
+    ],
+    "pagination": {
+        "count": 1
+    },
+    "request": {
+        "billNumber": "878",
+        "billType": "hres",
+        "billUrl": "https://api.congress.gov/v3/bill/118/hres/878?format=json",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

@@ -1,0 +1,44 @@
+{
+    "committeeReports": [
+        {
+            "associatedBill": [
+                {
+                    "congress": 118,
+                    "number": "197",
+                    "type": "HRES",
+                    "url": "https://api.congress.gov/v3/bill/118/hres/197?format=json"
+                }
+            ],
+            "chamber": "House",
+            "citation": "H. Rept. 118-8",
+            "committees": [
+                {
+                    "name": "Committee on House Administration",
+                    "systemCode": "hsha00",
+                    "url": "https://api.congress.gov/v3/committee/house/hsha00?format=json"
+                }
+            ],
+            "congress": 118,
+            "isConferenceReport": false,
+            "issueDate": "2023-03-08T05:00:00Z",
+            "number": 8,
+            "part": 1,
+            "reportType": "H.Rept.",
+            "sessionNumber": 1,
+            "text": {
+                "count": 2,
+                "url": "https://api.congress.gov/v3/committee-report/118/hrpt/8/text?format=json"
+            },
+            "title": "PROVIDING FOR THE EXPENSES OF CERTAIN COMMITTEES OF THE HOUSE OF REPRESENTATIVES IN THE ONE HUNDRED EIGHTEENTH CONGRESS",
+            "type": "HRPT",
+            "updateDate": "2025-05-27T14:16:34Z"
+        }
+    ],
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "reportNumber": "8",
+        "reportType": "hrpt"
+    }
+}

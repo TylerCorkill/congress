@@ -1,0 +1,30 @@
+{
+    "request": {
+        "communicationNum": "6184",
+        "congress": "118",
+        "contentType": "application/json",
+        "execCommunicationType": "ec",
+        "format": "json"
+    },
+    "senateCommunication": {
+        "abstract": "A communication from the Assistant Secretary, Legislative Affairs, Department of State, transmitting, pursuant to section 3(d)(2) of the Arms Export Control Act, the certification of a proposed transfer of major defense equipment, procured under a foreign military sale in the amount of $50,000,000.00 or more (Transmittal No. RSAT-23-9403); to the Committee on Foreign Relations.",
+        "chamber": "Senate",
+        "committees": [
+            {
+                "name": "Foreign Relations Committee",
+                "referralDate": "2024-11-12",
+                "systemCode": "ssfr00",
+                "url": "https://api.congress.gov/v3/committee/senate/ssfr00?format=json"
+            }
+        ],
+        "communicationType": {
+            "code": "EC",
+            "name": "Executive Communication"
+        },
+        "congress": 118,
+        "congressionalRecordDate": "2024-11-12",
+        "number": 6184,
+        "sessionNumber": 2,
+        "updateDate": "2026-08-10T13:14:32Z"
+    }
+}

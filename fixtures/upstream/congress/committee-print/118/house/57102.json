@@ -1,0 +1,48 @@
+{
+    "committeePrint": [
+        {
+            "associatedBills": [
+                {
+                    "congress": 118,
+                    "number": "3724",
+                    "type": "HR",
+                    "url": "https://api.congress.gov/v3/bill/118/hr/3724?format=json"
+                },
+                {
+                    "congress": 118,
+                    "number": "7683",
+                    "type": "HR",
+                    "url": "https://api.congress.gov/v3/bill/118/hr/7683?format=json"
+                }
+            ],
+            "chamber": "House",
+            "citation": "118-49",
+            "committees": [
+                {
+                    "name": "Rules Committee",
+                    "systemCode": "hsru00",
+                    "url": "https://api.congress.gov/v3/committee/house/hsru00?format=json"
+                }
+            ],
+            "congress": 118,
+            "jacketNumber": 57102,
+            "number": "49",
+            "text": {
+                "count": 4,
+                "url": "https://api.congress.gov/v3/committee-print/118/house/57102/text?format=json"
+            },
+            "title": "TEXT OF H.R. 3724, END WOKE HIGHER EDUCATION ACT",
+            "updateDate": "2024-11-04T17:28:29Z"
+        }
+    ],
+    "pagination": {
+        "count": 1
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "57102"
+    }
+}

@@ -1,0 +1,41 @@
+{
+    "hearing": {
+        "chamber": "Senate",
+        "citation": "S.Hrg.118-354",
+        "committees": [
+            {
+                "name": "Senate Government Operations Committee",
+                "systemCode": "ssga00",
+                "url": "https://api.congress.gov/v3/committee/senate/ssga00?format=json"
+            }
+        ],
+        "congress": 118,
+        "dates": [
+            {
+                "date": "2024-06-11"
+            }
+        ],
+        "formats": [
+            {
+                "type": "Formatted Text",
+                "url": "https://congress.gov/118/chrg/CHRG-118shrg56047/generated/CHRG-118shrg56047.htm"
+            },
+            {
+                "type": "PDF",
+                "url": "https://congress.gov/118/chrg/CHRG-118shrg56047/CHRG-118shrg56047.pdf"
+            }
+        ],
+        "jacketNumber": 56047,
+        "libraryOfCongressIdentifier": "LC76032",
+        "number": 354,
+        "title": "COAST GUARD OVERSIGHT: SEXUAL ASSAULT AND HARASSMENT",
+        "updateDate": "2026-12-02T04:19:25Z"
+    },
+    "request": {
+        "chamber": "senate",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "56047"
+    }
+}

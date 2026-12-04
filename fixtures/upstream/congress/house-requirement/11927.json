@@ -1,0 +1,16 @@
+{
+    "houseRequirement": {
+        "activeRecord": true,
+        "frequency": "Annually not later than April 1 of each year.",
+        "legalAuthority": "34 U.S.C. 20106; Public Law 90–351, section 810 (as added by Public Law 96–157, Sec 2); (93 Stat. 1209)",
+        "nature": "Activities concerning justice system improvement.",
+        "number": 11927,
+        "parentAgency": "Department of Justice",
+        "submittingAgency": "Office of Justice Programs",
+        "updateDate": "2021-11-05"
+    },
+    "request": {
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

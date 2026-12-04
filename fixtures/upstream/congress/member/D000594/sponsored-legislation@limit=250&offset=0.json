@@ -1,0 +1,1004 @@
+{
+    "pagination": {
+        "count": 66
+    },
+    "request": {
+        "bioguideId": "d000594",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-24",
+            "latestAction": {
+                "actionDate": "2026-09-24",
+                "text": "Referred to the House Committee on Agriculture."
+            },
+            "number": "10542",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Combating Pasture Mealybug Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10542?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-27",
+            "latestAction": {
+                "actionDate": "2026-04-27",
+                "text": "Referred to the Committee on Education and Workforce, and in addition to the Committee on Energy and Commerce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "8499",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Saving Lives on Campuses Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8499?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-14",
+            "latestAction": {
+                "actionDate": "2025-02-14",
+                "text": "Referred to the Subcommittee on General Farm Commodities, Risk Management, and Credit."
+            },
+            "number": "387",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Texas Agricultural Producers Assistance Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/387?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-14",
+            "latestAction": {
+                "actionDate": "2025-02-14",
+                "text": "Referred to the Subcommittee on Conservation, Research, and Biotechnology."
+            },
+            "number": "389",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Southern Border Farmers and Ranchers Protection Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/389?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-14",
+            "latestAction": {
+                "actionDate": "2025-02-14",
+                "text": "Referred to the Subcommittee on Livestock, Dairy, and Poultry."
+            },
+            "number": "388",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Cattle Fever Tick Eradication Program Enhancement Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/388?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-08-13",
+            "latestAction": {
+                "actionDate": "2026-08-13",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "10086",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Diabetes Prevention Program Reauthorization Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10086?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-23",
+            "latestAction": {
+                "actionDate": "2026-09-16",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+            },
+            "number": "4646",
+            "policyArea": {
+                "name": "Housing and Community Development"
+            },
+            "title": "Whistleblower Protection Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4646?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-09",
+            "latestAction": {
+                "actionDate": "2026-07-09",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "9625",
+            "policyArea": {
+                "name": "Housing and Community Development"
+            },
+            "title": "Freedom to Build Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9625?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-29",
+            "latestAction": {
+                "actionDate": "2026-05-29",
+                "text": "Referred to the Committee on Foreign Affairs, and in addition to the Committees on Ways and Means, and Agriculture, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "9053",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "WATER for Farmers Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9053?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-21",
+            "latestAction": {
+                "actionDate": "2026-05-21",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "8963",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Lance Corporal Dustin Sekula Congressional Gold Medal Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8963?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-09",
+            "latestAction": {
+                "actionDate": "2026-04-09",
+                "text": "Referred to the Committee on Ways and Means, and in addition to the Committee on Energy and Commerce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "8216",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Improving Medicare Services Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8216?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-27",
+            "latestAction": {
+                "actionDate": "2026-03-27",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "8134",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Strengthen Taxpayer Rights Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8134?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-23",
+            "latestAction": {
+                "actionDate": "2025-12-23",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "6922",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Texas Dreamer Work Authorization Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6922?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-18",
+            "latestAction": {
+                "actionDate": "2025-12-18",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "6847",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Fair Wages for Farmworkers Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6847?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-10",
+            "latestAction": {
+                "actionDate": "2026-02-25",
+                "text": "Placed on the Union Calendar, Calendar No. 458."
+            },
+            "number": "6554",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "Community Bank Representation Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6554?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-03",
+            "latestAction": {
+                "actionDate": "2025-12-03",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "6386",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Ensuring Predictable and Reliable Water Deliveries Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6386?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-11-19",
+            "latestAction": {
+                "actionDate": "2025-11-19",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "6132",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "Housing Affordability Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6132?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-11-10",
+            "latestAction": {
+                "actionDate": "2025-11-17",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "6004",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Sgt. Alfredo Freddy Gonzalez Memorial Veterans’ Hospital Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6004?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-17",
+            "latestAction": {
+                "actionDate": "2025-10-01",
+                "text": "Referred to the Subcommittee on Economic Opportunity."
+            },
+            "number": "5429",
+            "policyArea": {
+                "name": "Housing and Community Development"
+            },
+            "title": "HUD-USDA-VA Interagency Coordination Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5429?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-10",
+            "latestAction": {
+                "actionDate": "2025-09-10",
+                "text": "Referred to the House Committee on Appropriations."
+            },
+            "number": "5260",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Pay Our Border Patrol and Customs Agents Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5260?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-15",
+            "latestAction": {
+                "actionDate": "2025-07-15",
+                "text": "Referred to the House Committee on Homeland Security."
+            },
+            "number": "583",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Denouncing the attack on a U.S. Border Patrol facility in McAllen, Texas, on July 7, 2025.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/583?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-07",
+            "latestAction": {
+                "actionDate": "2025-12-02",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+            },
+            "number": "225",
+            "policyArea": {
+                "name": "Housing and Community Development"
+            },
+            "title": "HUD Transparency Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/225?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-14",
+            "latestAction": {
+                "actionDate": "2025-07-14",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "4367",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Bracero Program 2.0 Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4367?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-06",
+            "latestAction": {
+                "actionDate": "2025-12-02",
+                "text": "Referred to the Subcommittee on Conservation, Research, and Biotechnology."
+            },
+            "number": "3806",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "New World Screwworm Preparedness Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3806?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-21",
+            "latestAction": {
+                "actionDate": "2025-05-21",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "3531",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Sergeant Alfredo ‘Freddy’ Gonzalez Congressional Gold Medal Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3531?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-14",
+            "latestAction": {
+                "actionDate": "2026-02-11",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+            },
+            "number": "3390",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "Bringing the Discount Window into the 21st Century Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3390?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-07",
+            "latestAction": {
+                "actionDate": "2025-05-07",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "3233",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Healthy Babies Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3233?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-10",
+            "latestAction": {
+                "actionDate": "2025-04-10",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "2834",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "Selena Commemorative Coin Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2834?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-31",
+            "latestAction": {
+                "actionDate": "2025-03-31",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "273",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Expressing support for the diplomatic relations required to encourage the Government of Mexico to fulfill its water deliveries on an annual basis to the United States under the treaty between the United States and Mexico regarding the utilization of the Colorado and Tijuana Rivers and of the Rio Grande.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/273?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-26",
+            "latestAction": {
+                "actionDate": "2025-03-26",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "2362",
+            "policyArea": {
+                "name": "Housing and Community Development"
+            },
+            "title": "VA Home Loan Awareness Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2362?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-14",
+            "latestAction": {
+                "actionDate": "2025-03-14",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "2092",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "SPEAK Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2092?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-10",
+            "latestAction": {
+                "actionDate": "2025-03-10",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "1986",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To designate the facility of the United States Postal Service located at 620 East Pecan Boulevard in McAllen, Texas, as the \"Agent Raul H. Gonzalez Jr. Memorial Post Office Building\".",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1986?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-06",
+            "latestAction": {
+                "actionDate": "2025-03-06",
+                "text": "Referred to the House Committee on Appropriations."
+            },
+            "number": "1916",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Pay Our Border Patrol and Customs Agents Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1916?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-28",
+            "latestAction": {
+                "actionDate": "2025-01-28",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "71",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Condemning the Government of Mexico for failing to fulfill its water deliveries on an annual basis to the United States under the treaty between the United States and Mexico regarding the utilization of the Colorado and Tijuana Rivers and of the Rio Grande.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/71?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-13",
+            "latestAction": {
+                "actionDate": "2025-01-13",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "342",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Honor Inauguration Day Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/342?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-07",
+            "latestAction": {
+                "actionDate": "2026-01-20",
+                "text": "Became Public Law No: 119-70."
+            },
+            "number": "224",
+            "policyArea": {
+                "name": "Housing and Community Development"
+            },
+            "title": "Disabled Veterans Housing Support Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/224?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-11-12",
+            "latestAction": {
+                "actionDate": "2024-12-11",
+                "text": "Sponsor introductory remarks on measure. (CR H6806)"
+            },
+            "number": "10113",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "South Texas Agriculture Emergency Assistance Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10113?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-11-01",
+            "latestAction": {
+                "actionDate": "2024-11-01",
+                "text": "Referred to the Committee on Education and the Workforce, and in addition to the Committee on Energy and Commerce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "10085",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Saving Lives on Campuses Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10085?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-10-25",
+            "latestAction": {
+                "actionDate": "2024-10-25",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "10039",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Diabetes Prevention Program Reauthorization Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10039?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-10-18",
+            "latestAction": {
+                "actionDate": "2024-10-18",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "10002",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Lance Corporal Dustin Sekula Congressional Gold Medal Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10002?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-10-11",
+            "latestAction": {
+                "actionDate": "2024-10-11",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "9960",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Water Delivery Transparency Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9960?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-10-04",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "9916",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Improving Medicare Services Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9916?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-20",
+            "latestAction": {
+                "actionDate": "2024-09-20",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "9721",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Ensuring Access to Whistleblower Protections Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9721?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-12",
+            "latestAction": {
+                "actionDate": "2024-09-12",
+                "text": "Referred to the House Committee on Appropriations."
+            },
+            "number": "9561",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Pay Our Border Patrol and Customs Agents Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9561?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-10",
+            "latestAction": {
+                "actionDate": "2024-09-03",
+                "text": "Referred to the Subcommittee on General Farm Commodities, Risk Management, and Credit."
+            },
+            "number": "8344",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Texas Agricultural Producers Assistance Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8344?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-16",
+            "latestAction": {
+                "actionDate": "2024-04-17",
+                "text": "Sponsor introductory remarks on measure. (CR H2459)"
+            },
+            "number": "8019",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "Selena Commemorative Coin Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8019?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-07",
+            "latestAction": {
+                "actionDate": "2024-03-12",
+                "actionTime": "17:21:53",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "1065",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Denouncing the Biden administration's immigration policies.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1065?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-29",
+            "latestAction": {
+                "actionDate": "2024-12-05",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+            },
+            "number": "7480",
+            "policyArea": {
+                "name": "Housing and Community Development"
+            },
+            "title": "Disabled Veterans Housing Support Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7480?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-28",
+            "latestAction": {
+                "actionDate": "2024-02-28",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "7468",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "To ensure that United States diplomats and officials of the U.S. Section of the International Boundary and Water Commission are able to advance efforts seeking compliance by the United Mexican States with the 1944 Treaty on Utilization of Waters of the Colorado and Tijuana Rivers and of the Rio Grande.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7468?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-07",
+            "latestAction": {
+                "actionDate": "2024-07-23",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+            },
+            "number": "7280",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "HUD Transparency Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7280?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-01-09",
+            "latestAction": {
+                "actionDate": "2024-08-29",
+                "text": "Referred to the Subcommittee on Conservation, Research, and Biotechnology."
+            },
+            "number": "6921",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Southern Border Farmers and Ranchers Protection Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6921?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-12-05",
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Referred to the Committee on Financial Services, and in addition to the Committee on Foreign Affairs, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "6589",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Prevent the Financing of Terrorism Through the Drug Trade Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6589?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-12-05",
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "6588",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "International Financial Institution Counter Terrorism Accountability Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6588?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-09",
+            "latestAction": {
+                "actionDate": "2023-11-09",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "6332",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Strengthen Taxpayer Rights Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6332?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-10-18",
+            "latestAction": {
+                "actionDate": "2023-10-25",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "5979",
+            "policyArea": {
+                "name": "Housing and Community Development"
+            },
+            "title": "VA Home Loan Awareness Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5979?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-26",
+            "latestAction": {
+                "actionDate": "2023-09-26",
+                "text": "Referred to the House Committee on Appropriations."
+            },
+            "number": "5694",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Pay Our Border Patrol and Customs Agents Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5694?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-13",
+            "latestAction": {
+                "actionDate": "2023-11-28",
+                "actionTime": "18:36:19",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "683",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Expressing support for the diplomatic relations required to encourage the Government of Mexico to fulfill its water deliveries on an annual basis to the United States under the treaty between the United States and Mexico regarding the utilization of the Colorado and Tijuana Rivers and of the Rio Grande.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/683?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-27",
+            "latestAction": {
+                "actionDate": "2023-07-27",
+                "text": "Referred to the House Committee on Education and the Workforce."
+            },
+            "number": "4989",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Healthy Babies Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4989?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-14",
+            "latestAction": {
+                "actionDate": "2023-06-16",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "4095",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Save Children from Trauma Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4095?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-22",
+            "latestAction": {
+                "actionDate": "2023-05-22",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "3555",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "Banking Regulator Accountability Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3555?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-02-17",
+            "latestAction": {
+                "actionDate": "2024-09-13",
+                "text": "Became Public Law No: 118-79."
+            },
+            "number": "1076",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Preventing the Financing of Illegal Synthetic Drugs Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1076?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-16",
+            "latestAction": {
+                "actionDate": "2023-06-02",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "3363",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "VA Canine Reporting Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3363?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-03-30",
+            "latestAction": {
+                "actionDate": "2023-04-25",
+                "text": "Referred to the Subcommittee on Livestock, Dairy, and Poultry."
+            },
+            "number": "2420",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Cattle Fever Tick Eradication Program Enhancement Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2420?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-03-10",
+            "latestAction": {
+                "actionDate": "2023-03-13",
+                "text": "Referred to the Subcommittee on Oversight, Investigations, and Accountability."
+            },
+            "number": "1542",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Mayorkas Must Fly Coach Until We Secure the Border Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1542?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-02-01",
+            "latestAction": {
+                "actionDate": "2023-03-02",
+                "text": "Referred to the Subcommittee on Livestock, Dairy, and Poultry."
+            },
+            "number": "714",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Feral Swine Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/714?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-01-20",
+            "latestAction": {
+                "actionDate": "2023-01-20",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "412",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To designate the facility of the United States Postal Service located at 620 East Pecan Boulevard in McAllen, Texas, as the \"Agent Raul H. Gonzalez Jr. Memorial Post Office\".",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/412?format=json"
+        }
+    ]
+}

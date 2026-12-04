@@ -1,0 +1,58 @@
+{
+    "houseRollCallVote": {
+        "congress": 118,
+        "identifier": 11822024476,
+        "legislationNumber": "1449",
+        "legislationType": "HRES",
+        "legislationUrl": "https://www.congress.gov/bill/118/house-resolution/1449",
+        "result": "Passed",
+        "rollCallNumber": 476,
+        "sessionNumber": 2,
+        "sourceDataURL": "https://clerk.house.gov/evs/2024/roll476.xml",
+        "startDate": "2024-11-20T17:21:00-05:00",
+        "updateDate": "2025-05-30T23:26:12-04:00",
+        "votePartyTotal": [
+            {
+                "nayTotal": 18,
+                "notVotingTotal": 8,
+                "party": {
+                    "name": "Republican",
+                    "type": "R"
+                },
+                "presentTotal": 0,
+                "voteParty": "R",
+                "yeaTotal": 193
+            },
+            {
+                "nayTotal": 3,
+                "notVotingTotal": 15,
+                "party": {
+                    "name": "Democrat",
+                    "type": "D"
+                },
+                "presentTotal": 0,
+                "voteParty": "D",
+                "yeaTotal": 195
+            },
+            {
+                "nayTotal": 0,
+                "notVotingTotal": 0,
+                "party": {
+                    "name": "Independent",
+                    "type": "I"
+                },
+                "presentTotal": 0,
+                "voteParty": "I",
+                "yeaTotal": 0
+            }
+        ],
+        "voteQuestion": "On Motion to Suspend the Rules and Agree",
+        "voteType": "2/3 Yea-And-Nay"
+    },
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "session": "2"
+    }
+}

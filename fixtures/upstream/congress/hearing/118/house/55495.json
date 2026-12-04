@@ -1,0 +1,40 @@
+{
+    "hearing": {
+        "chamber": "House",
+        "citation": "H.Hrg.118",
+        "committees": [
+            {
+                "name": "House Veterans' Affairs Committee",
+                "systemCode": "hsvr00",
+                "url": "https://api.congress.gov/v3/committee/house/hsvr00?format=json"
+            }
+        ],
+        "congress": 118,
+        "dates": [
+            {
+                "date": "2024-03-21"
+            }
+        ],
+        "formats": [
+            {
+                "type": "Formatted Text",
+                "url": "https://congress.gov/118/chrg/CHRG-118hhrg55495/generated/CHRG-118hhrg55495.htm"
+            },
+            {
+                "type": "PDF",
+                "url": "https://congress.gov/118/chrg/CHRG-118hhrg55495/CHRG-118hhrg55495.pdf"
+            }
+        ],
+        "jacketNumber": 55495,
+        "libraryOfCongressIdentifier": "LC74377",
+        "title": "LEGISLATIVE HEARING ON H.R. 6452; H.R. 6531; H.R. 6538; H.R. 6874; H.R. 6947; H.R. 7342; H.R. XXXX; H.R. XXXX; AND H.R. XXXX",
+        "updateDate": "2026-12-02T04:19:23Z"
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "55495"
+    }
+}

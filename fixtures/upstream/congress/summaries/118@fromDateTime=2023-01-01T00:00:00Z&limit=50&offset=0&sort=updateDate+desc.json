@@ -1,0 +1,1013 @@
+{
+    "pagination": {
+        "count": 14288,
+        "next": "https://api.congress.gov/v3/summaries/118?fromDateTime=2023-01-01T00:00:00Z&sort=updateDate desc&offset=50&limit=50&format=json"
+    },
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "summaries": [
+        {
+            "actionDate": "2024-11-22",
+            "actionDesc": "Introduced in House",
+            "bill": {
+                "congress": 118,
+                "number": "10254",
+                "originChamber": "House",
+                "originChamberCode": "H",
+                "title": "To designate the facility of the United States Postal Service located at 5225 Harrison Avenue in Rockford, Illinois, as the \"Jay P. Larson Post Office Building\".",
+                "type": "HR",
+                "updateDateIncludingText": "2026-11-06",
+                "url": "https://api.congress.gov/v3/bill/118/hr/10254?format=json"
+            },
+            "currentChamber": "House",
+            "currentChamberCode": "H",
+            "lastSummaryUpdateDate": "2025-08-01T21:32:45Z",
+            "text": "This bill designates the facility of the United States Postal Service located at 5225 Harrison Avenue in Rockford, Illinois, as the \"Jay P. Larson Post Office Building\".",
+            "updateDate": "2026-11-06T16:52:23Z",
+            "versionCode": "00"
+        },
+        {
+            "actionDate": "2024-10-04",
+            "actionDesc": "Introduced in House",
+            "bill": {
+                "congress": 118,
+                "number": "9923",
+                "originChamber": "House",
+                "originChamberCode": "H",
+                "title": "To designate the facility of the United States Postal Service located at 505 East 9th Avenue in Amarillo, Texas, as the \"Mayor Jerry H. Hodge Post Office Building\".",
+                "type": "HR",
+                "updateDateIncludingText": "2026-11-06",
+                "url": "https://api.congress.gov/v3/bill/118/hr/9923?format=json"
+            },
+            "currentChamber": "House",
+            "currentChamberCode": "H",
+            "lastSummaryUpdateDate": "2025-08-01T21:32:45Z",
+            "text": "This bill designates the facility of the United States Postal Service located at 505 East 9th Avenue in Amarillo, Texas, as the \"Mayor Jerry H. Hodge Post Office Building\".",
+            "updateDate": "2026-11-06T16:50:48Z",
+            "versionCode": "00"
+        },
+        {
+            "actionDate": "2024-10-01",
+            "actionDesc": "Introduced in House",
+            "bill": {
+                "congress": 118,
+                "number": "9891",
+                "originChamber": "House",
+                "originChamberCode": "H",
+                "title": "To designate the facility of the United States Postal Service located at 765 West Old Route 66 in Ash Fork, Arizona, as the \"Fayrene Hume Post Office Building\".",
+                "type": "HR",
+                "updateDateIncludingText": "2026-11-06",
+                "url": "https://api.congress.gov/v3/bill/118/hr/9891?format=json"
+            },
+            "currentChamber": "House",
+            "currentChamberCode": "H",
+            "lastSummaryUpdateDate": "2025-08-01T21:32:45Z",
+            "text": "This bill designates the facility of the United States Postal Service located at 765 West Old Route 66 in Ash Fork, Arizona, as the \"Fayrene Hume Post Office Building\".",
+            "updateDate": "2026-11-06T16:49:57Z",
+            "versionCode": "00"
+        },
+        {
+            "actionDate": "2023-06-09",
+            "actionDesc": "Introduced in House",
+            "bill": {
+                "congress": 118,
+                "number": "3959",
+                "originChamber": "House",
+                "originChamberCode": "H",
+                "title": "COVID–19 Commuter Benefits Distribution Act",
+                "type": "HR",
+                "updateDateIncludingText": "2026-10-30",
+                "url": "https://api.congress.gov/v3/bill/118/hr/3959?format=json"
+            },
+            "currentChamber": "House",
+            "currentChamberCode": "H",
+            "lastSummaryUpdateDate": "2026-10-30T18:00:56Z",
+            "text": "<p><strong>COVID-19 Commuter Benefits Distribution Act</strong></p><p>This bill&nbsp;allows a one-time withdrawal of certain unused amounts in an employee transportation fringe benefit account. (Conditions apply.)</p><p>As background, an employer may provide qualified transportation fringe benefits (e.g., transit passes and parking) to employees through a compensation reduction agreement, under which the employee designates a portion of their compensation for such benefits. Under current law, the amount designated under such an agreement (1) is excluded from the employee’s gross income (for federal tax purposes), up to a maximum monthly amount; and (2) may be used only for qualified transportation expenses.</p><p>Under the bill, an employee may withdraw unused amounts from a qualified transportation fringe benefit account, established through a compensation reduction agreement, without any conditions being placed on the use of such amounts. Only one withdrawal is allowed. Further, the withdrawal&nbsp;</p><ul><li>must occur within a specified period of time;</li><li>may not exceed the lesser of the balance of the employee’s transportation fringe benefit account on the date of the withdrawal or the highest balance of such account&nbsp;during the period beginning on March 13, 2020, and ending on the bill's enactment date; and</li><li>must be included in the employee’s gross income.</li></ul>",
+            "updateDate": "2026-10-30T18:01:45Z",
+            "versionCode": "00"
+        },
+        {
+            "actionDate": "2023-11-02",
+            "actionDesc": "Introduced in House",
+            "bill": {
+                "congress": 118,
+                "number": "6187",
+                "originChamber": "House",
+                "originChamberCode": "H",
+                "title": "Defense Spending Oversight Act of 2024",
+                "type": "HR",
+                "updateDateIncludingText": "2026-10-26",
+                "url": "https://api.congress.gov/v3/bill/118/hr/6187?format=json"
+            },
+            "currentChamber": "House",
+            "currentChamberCode": "H",
+            "lastSummaryUpdateDate": "2026-10-26T19:55:06Z",
+            "text": "<p><strong>Defense Spending Oversight Act of 2024</strong></p> <p>This bill requires the Office of the Inspector General of the Department of Defense to submit to Congress and to the Government Accountability Office a detailed annual report on oversight investigations into fraud, waste, and abuse.</p> <p>The report must (1) include certain statistical tables and a summary of any recommendations of actions or resources needed to improve the oversight investigation process, and (2) be made available to the public.</p>",
+            "updateDate": "2026-10-26T19:55:11Z",
+            "versionCode": "00"
+        },
+        {
+            "actionDate": "2023-11-01",
+            "actionDesc": "Introduced in House",
+            "bill": {
+                "congress": 118,
+                "number": "6139",
+                "originChamber": "House",
+                "originChamberCode": "H",
+                "title": "To direct the Postal Service to establish a post office at 73 West Stewart Road in Lathrop, California, and for other purposes.",
+                "type": "HR",
+                "updateDateIncludingText": "2026-10-26",
+                "url": "https://api.congress.gov/v3/bill/118/hr/6139?format=json"
+            },
+            "currentChamber": "House",
+            "currentChamberCode": "H",
+            "lastSummaryUpdateDate": "2026-10-26T19:42:32Z",
+            "text": "<p>This bill directs the U.S. Postal Service to establish a post office at 73 West Stewart Road in Lathrop, CA.</p>",
+            "updateDate": "2026-10-26T19:42:48Z",
+            "versionCode": "00"
+        },
+        {
+            "actionDate": "2024-07-25",
+            "actionDesc": "Introduced in House",
+            "bill": {
+                "congress": 118,
+                "number": "9146",
+                "originChamber": "House",
+                "originChamberCode": "H",
+                "title": "Ensuring Continuity in Veterans Health Act",
+                "type": "HR",
+                "updateDateIncludingText": "2026-10-29",
+                "url": "https://api.congress.gov/v3/bill/118/hr/9146?format=json"
+            },
+            "currentChamber": "House",
+            "currentChamberCode": "H",
+            "lastSummaryUpdateDate": "2026-10-26T19:31:11Z",
+            "text": "<p><strong>Ensuring Continuity in Veterans Health Act</strong></p><p>This bill requires the consideration of continuity of care when determining whether care through the Veterans Community Care Program is in the best medical interest of a veteran.</p>",
+            "updateDate": "2026-10-26T19:31:18Z",
+            "versionCode": "00"
+        },
+        {
+            "actionDate": "2023-10-25",
+            "actionDesc": "Introduced in House",
+            "bill": {
+                "congress": 118,
+                "number": "6047",
+                "originChamber": "House",
+                "originChamberCode": "H",
+                "title": "To require the Postal Service to implement recommendations from the Inspector General of the United States Postal Service for improving identification and notification of undelivered and partially delivered routes, and for other purposes.",
+                "type": "HR",
+                "updateDateIncludingText": "2026-10-26",
+                "url": "https://api.congress.gov/v3/bill/118/hr/6047?format=json"
+            },
+            "currentChamber": "House",
+            "currentChamberCode": "H",
+            "lastSummaryUpdateDate": "2026-10-26T19:20:50Z",
+            "text": "<p>This bill requires the U.S. Postal Service to implement the recommendations of its Inspector General with respect to undelivered and partially delivered routes&nbsp;set forth in a December 16, 2022, report  within one year of this bill's enactment.</p>",
+            "updateDate": "2026-10-26T19:20:57Z",
+            "versionCode": "00"
+        },
+        {
+            "actionDate": "2024-07-23",
+            "actionDesc": "Introduced in House",
+            "bill": {
+                "congress": 118,
+                "number": "9107",
+                "originChamber": "House",
+                "originChamberCode": "H",
+                "title": "Airborne Hazards and Open Burn Pit Registry (AHOBPR) 2.0 Act",
+                "type": "HR",
+                "updateDateIncludingText": "2026-10-26",
+                "url": "https://api.congress.gov/v3/bill/118/hr/9107?format=json"
+            },
+            "currentChamber": "House",
+            "currentChamberCode": "H",
+            "lastSummaryUpdateDate": "2026-10-26T19:06:14Z",
+            "text": "<p><strong>Airborne Hazards and Open Burn Pit Registry (AHOBPR) 2.0 Act</strong></p><p>This bill requires the Department of Veterans Affairs (VA) to report to Congress on the current status and timeline for the completion of the redesigned Airborne Hazards and Open Burn Pit Registry 2.0.</p>",
+            "updateDate": "2026-10-26T19:06:21Z",
+            "versionCode": "00"
+        },
+        {
+            "actionDate": "2023-09-28",
+            "actionDesc": "Introduced in House",
+            "bill": {
+                "congress": 118,
+                "number": "5795",
+                "originChamber": "House",
+                "originChamberCode": "H",
+                "title": "Natural Disaster Transparency Enhancement Act",
+                "type": "HR",
+                "updateDateIncludingText": "2026-10-26",
+                "url": "https://api.congress.gov/v3/bill/118/hr/5795?format=json"
+            },
+            "currentChamber": "House",
+            "currentChamberCode": "H",
+            "lastSummaryUpdateDate": "2026-10-26T19:04:39Z",
+            "text": "<p><strong>Natural Disaster Transparency Enhancement Act</strong></p><p>This bill requires each federal agency or department that approves federal funds for natural disaster relief to publish and regularly update on its website a breakdown of the amount of funds approved and disbursed with respect to each disaster.</p>",
+            "updateDate": "2026-10-26T19:04:47Z",
+            "versionCode": "00"
+        },
+        {
+            "actionDate": "2023-09-26",
+            "actionDesc": "Introduced in House",
+            "bill": {
+                "congress": 118,
+                "number": "5729",
+                "originChamber": "House",
+                "originChamberCode": "H",
+                "title": "To prohibit the use of Federal funds to establish a Homeland Intelligence Experts Group, and for other purposes.",
+                "type": "HR",
+                "updateDateIncludingText": "2026-10-26",
+                "url": "https://api.congress.gov/v3/bill/118/hr/5729?format=json"
+            },
+            "currentChamber": "House",
+            "currentChamberCode": "H",
+            "lastSummaryUpdateDate": "2026-10-26T18:53:59Z",
+            "text": "<p>This bill prohibits the use of federal funds (1) to establish a Homeland Intelligence Experts Group, or (2) for any similar group, program, initiative, or effort.</p>",
+            "updateDate": "2026-10-26T18:54:05Z",
+            "versionCode": "00"
+        },
+        {
+            "actionDate": "2023-09-20",
+            "actionDesc": "Introduced in House",
+            "bill": {
+                "congress": 118,
+                "number": "5609",
+                "originChamber": "House",
+                "originChamberCode": "H",
+                "title": "To prohibit the use of Federal funds for security protection for the former Director of the National Institute of Allergy and Infectious Diseases who served between January 1984 and December 2022.",
+                "type": "HR",
+                "updateDateIncludingText": "2026-10-26",
+                "url": "https://api.congress.gov/v3/bill/118/hr/5609?format=json"
+            },
+            "currentChamber": "House",
+            "currentChamberCode": "H",
+            "lastSummaryUpdateDate": "2026-10-26T18:41:09Z",
+            "text": "<p>This bill prohibits the use of federal funds for security protection for the former Director of the National Institute of Allergy and Infectious Diseases who served between January 1984 and December 2022.</p>",
+            "updateDate": "2026-10-26T18:41:14Z",
+            "versionCode": "00"
+        },
+        {
+            "actionDate": "2023-06-22",
+            "actionDesc": "Introduced in House",
+            "bill": {
+                "congress": 118,
+                "number": "4291",
+                "originChamber": "House",
+                "originChamberCode": "H",
+                "title": "To direct the United States Postal Service to modify the ZIP Code for Goose Creek, South Carolina, and for other purposes.",
+                "type": "HR",
+                "updateDateIncludingText": "2026-10-26",
+                "url": "https://api.congress.gov/v3/bill/118/hr/4291?format=json"
+            },
+            "currentChamber": "House",
+            "currentChamberCode": "H",
+            "lastSummaryUpdateDate": "2026-10-26T18:31:39Z",
+            "text": "<p>This bill directs the U.S. Postal Service to modify the boundaries of the ZIP Code applicable to Goose Creek, SC, to conform with those set forth in the map titled <em>ZIP Code Boundaries Proposal 1</em>, dated June 7, 2023, published by the City of Goose Greek GIS Department.</p>",
+            "updateDate": "2026-10-26T18:31:50Z",
+            "versionCode": "00"
+        },
+        {
+            "actionDate": "2023-06-22",
+            "actionDesc": "Introduced in House",
+            "bill": {
+                "congress": 118,
+                "number": "4294",
+                "originChamber": "House",
+                "originChamberCode": "H",
+                "title": "To direct the President of the United States to designate one month each year as Fidelity Month for the purpose of rededicating our Nation to the values of faith, family, and patriotism.",
+                "type": "HR",
+                "updateDateIncludingText": "2026-10-26",
+                "url": "https://api.congress.gov/v3/bill/118/hr/4294?format=json"
+            },
+            "currentChamber": "House",
+            "currentChamberCode": "H",
+            "lastSummaryUpdateDate": "2026-10-26T18:24:47Z",
+            "text": "<p>This bill directs the President to designate one month each year as Fidelity Month to rededicate our nation to the values of faith, family, and patriotism.</p>",
+            "updateDate": "2026-10-26T18:24:53Z",
+            "versionCode": "00"
+        },
+        {
+            "actionDate": "2024-11-26",
+            "actionDesc": "Introduced in House",
+            "bill": {
+                "congress": 118,
+                "number": "1600",
+                "originChamber": "House",
+                "originChamberCode": "H",
+                "title": "Expressing the sense of the House of Representatives with respect to the use of artificial intelligence in the financial services and housing industries.",
+                "type": "HRES",
+                "updateDateIncludingText": "2026-10-26",
+                "url": "https://api.congress.gov/v3/bill/118/hres/1600?format=json"
+            },
+            "currentChamber": "House",
+            "currentChamberCode": "H",
+            "lastSummaryUpdateDate": "2025-08-01T21:32:45Z",
+            "text": "<p>This resolution expresses the sense that the Committee on Financial Services of the House of Representatives should play a leading role in overseeing the adoption of artificial intelligence in the financial services and housing industries.</p>",
+            "updateDate": "2026-10-26T16:44:19Z",
+            "versionCode": "00"
+        },
+        {
+            "actionDate": "2024-11-20",
+            "actionDesc": "Introduced in House",
+            "bill": {
+                "congress": 118,
+                "number": "1587",
+                "originChamber": "House",
+                "originChamberCode": "H",
+                "title": "Honoring the 100th anniversary of mutual funds.",
+                "type": "HRES",
+                "updateDateIncludingText": "2026-10-26",
+                "url": "https://api.congress.gov/v3/bill/118/hres/1587?format=json"
+            },
+            "currentChamber": "House",
+            "currentChamberCode": "H",
+            "lastSummaryUpdateDate": "2025-08-01T21:32:45Z",
+            "text": "<p>This resolution recognizes the 100th anniversary of mutual funds.</p>",
+            "updateDate": "2026-10-26T16:38:48Z",
+            "versionCode": "00"
+        },
+        {
+            "actionDate": "2024-11-19",
+            "actionDesc": "Introduced in House",
+            "bill": {
+                "congress": 118,
+                "number": "10170",
+                "originChamber": "House",
+                "originChamberCode": "H",
+                "title": "Semiquincentennial Commemorative Coin Act",
+                "type": "HR",
+                "updateDateIncludingText": "2026-10-26",
+                "url": "https://api.congress.gov/v3/bill/118/hr/10170?format=json"
+            },
+            "currentChamber": "House",
+            "currentChamberCode": "H",
+            "lastSummaryUpdateDate": "2025-08-01T21:32:45Z",
+            "text": "<p><strong>Semiquincentennial Commemorative Coin Act</strong></p><p>This bill directs the Department of the Treasury to mint coins in commemoration of the semiquincentennial anniversary of the establishment of the United States.</p><p>All surcharges received by Treasury from the sale of the coins shall be paid to the America 250 Foundation to fund the restoration, rehabilitation, and interpretation of units of the National Park System and related areas.</p>",
+            "updateDate": "2026-10-26T16:37:43Z",
+            "versionCode": "00"
+        },
+        {
+            "actionDate": "2024-11-15",
+            "actionDesc": "Introduced in House",
+            "bill": {
+                "congress": 118,
+                "number": "1574",
+                "originChamber": "House",
+                "originChamberCode": "H",
+                "title": "Calling for the removal of Federal Deposit Insurance Corporation Chairman Martin J. Gruenberg from his position, effective immediately.",
+                "type": "HRES",
+                "updateDateIncludingText": "2026-10-26",
+                "url": "https://api.congress.gov/v3/bill/118/hres/1574?format=json"
+            },
+            "currentChamber": "House",
+            "currentChamberCode": "H",
+            "lastSummaryUpdateDate": "2025-08-01T21:32:45Z",
+            "text": "<p>This resolution calls for the removal of the Federal Deposit Insurance Corporation Chairman Martin J. Gruenberg.</p>",
+            "updateDate": "2026-10-26T16:28:21Z",
+            "versionCode": "00"
+        },
+        {
+            "actionDate": "2024-07-25",
+            "actionDesc": "Introduced in Senate",
+            "bill": {
+                "congress": 118,
+                "number": "4791",
+                "originChamber": "Senate",
+                "originChamberCode": "S",
+                "title": "Ensuring Continuity in Veterans Health Act",
+                "type": "S",
+                "updateDateIncludingText": "2026-10-29",
+                "url": "https://api.congress.gov/v3/bill/118/s/4791?format=json"
+            },
+            "currentChamber": "Senate",
+            "currentChamberCode": "S",
+            "lastSummaryUpdateDate": "2026-10-26T16:23:58Z",
+            "text": "<p><strong>Ensuring Continuity in Veterans Health Act</strong></p><p>This bill requires the consideration of continuity of care when determining whether care through the Veterans Community Care Program is in the best medical interest of a veteran.</p>",
+            "updateDate": "2026-10-26T16:24:04Z",
+            "versionCode": "00"
+        },
+        {
+            "actionDate": "2024-07-23",
+            "actionDesc": "Introduced in House",
+            "bill": {
+                "congress": 118,
+                "number": "9094",
+                "originChamber": "House",
+                "originChamberCode": "H",
+                "title": "ACE Veterans Act",
+                "type": "HR",
+                "updateDateIncludingText": "2026-10-26",
+                "url": "https://api.congress.gov/v3/bill/118/hr/9094?format=json"
+            },
+            "currentChamber": "House",
+            "currentChamberCode": "H",
+            "lastSummaryUpdateDate": "2026-10-26T16:07:29Z",
+            "text": "<p><b>Access to Contraception Expansion for Veterans Act or the ACE Veterans Act</b></p> <p>This bill directs the Department of Veterans Affairs to authorize veterans to fill prescriptions for a year's supply of contraceptive pills, transdermal patches, vaginal rings, or other hormonal contraceptive products.</p>",
+            "updateDate": "2026-10-26T16:07:34Z",
+            "versionCode": "00"
+        },
+        {
+            "actionDate": "2024-06-28",
+            "actionDesc": "Introduced in House",
+            "bill": {
+                "congress": 118,
+                "number": "8910",
+                "originChamber": "House",
+                "originChamberCode": "H",
+                "title": "Dayton National Cemetery Expansion Act of 2024",
+                "type": "HR",
+                "updateDateIncludingText": "2026-10-26",
+                "url": "https://api.congress.gov/v3/bill/118/hr/8910?format=json"
+            },
+            "currentChamber": "House",
+            "currentChamberCode": "H",
+            "lastSummaryUpdateDate": "2026-10-26T15:56:31Z",
+            "text": "<p><strong>Dayton National Cemetery Expansion Act of 2024</strong></p><p>This bill requires the Department of Veterans Affairs (VA) to begin the process of entering into an agreement with the Montgomery County Land Bank not later than 30 days after the date on which the land bank makes an offer to transfer a specified parcel of land in Dayton, Ohio, to the VA to expand the Dayton National Cemetery.</p>",
+            "updateDate": "2026-10-26T15:56:36Z",
+            "versionCode": "00"
+        },
+        {
+            "actionDate": "2024-06-21",
+            "actionDesc": "Introduced in House",
+            "bill": {
+                "congress": 118,
+                "number": "8805",
+                "originChamber": "House",
+                "originChamberCode": "H",
+                "title": "Veterans Legal Support Act of 2024",
+                "type": "HR",
+                "updateDateIncludingText": "2026-10-26",
+                "url": "https://api.congress.gov/v3/bill/118/hr/8805?format=json"
+            },
+            "currentChamber": "House",
+            "currentChamberCode": "H",
+            "lastSummaryUpdateDate": "2026-10-26T15:45:41Z",
+            "text": "<p><strong>Veterans Legal Support Act of 2024</strong></p><p>This bill authorizes the Department of Veterans Affairs to provide support to one or more university law school programs that are designed to provide veterans with legal assistance.</p>",
+            "updateDate": "2026-10-26T15:45:46Z",
+            "versionCode": "00"
+        },
+        {
+            "actionDate": "2024-06-20",
+            "actionDesc": "Introduced in Senate",
+            "bill": {
+                "congress": 118,
+                "number": "4624",
+                "originChamber": "Senate",
+                "originChamberCode": "S",
+                "title": "Airborne Hazards and Open Burn Pit Registry (AHOBPR) 2.0 Act",
+                "type": "S",
+                "updateDateIncludingText": "2026-10-26",
+                "url": "https://api.congress.gov/v3/bill/118/s/4624?format=json"
+            },
+            "currentChamber": "Senate",
+            "currentChamberCode": "S",
+            "lastSummaryUpdateDate": "2026-10-26T15:39:46Z",
+            "text": "<p><strong>Airborne Hazards and Open Burn Pit Registry (AHOBPR) 2.0 Act</strong></p><p>This bill requires the Department of Veterans Affairs (VA) to report to Congress on the current status and timeline for the completion of the redesigned Airborne Hazards and Open Burn Pit Registry 2.0.</p>",
+            "updateDate": "2026-10-26T15:39:51Z",
+            "versionCode": "00"
+        },
+        {
+            "actionDate": "2024-06-14",
+            "actionDesc": "Introduced in House",
+            "bill": {
+                "congress": 118,
+                "number": "8766",
+                "originChamber": "House",
+                "originChamberCode": "H",
+                "title": "American Flags to Honor Our Veterans Act of 2024",
+                "type": "HR",
+                "updateDateIncludingText": "2026-10-26",
+                "url": "https://api.congress.gov/v3/bill/118/hr/8766?format=json"
+            },
+            "currentChamber": "House",
+            "currentChamberCode": "H",
+            "lastSummaryUpdateDate": "2026-10-26T15:29:59Z",
+            "text": "<p><strong>American Flags to Honor Our Veterans Act of 2024</strong></p><p>This bill authorizes the display of the American flag in an upright position directly adjacent to the grave site of a deceased member of the Armed Forces or veteran, regardless of other time and display requirements.</p>",
+            "updateDate": "2026-10-26T15:30:06Z",
+            "versionCode": "00"
+        },
+        {
+            "actionDate": "2024-06-07",
+            "actionDesc": "Introduced in House",
+            "bill": {
+                "congress": 118,
+                "number": "8652",
+                "originChamber": "House",
+                "originChamberCode": "H",
+                "title": "Veterans Border Patrol Training Act",
+                "type": "HR",
+                "updateDateIncludingText": "2026-10-26",
+                "url": "https://api.congress.gov/v3/bill/118/hr/8652?format=json"
+            },
+            "currentChamber": "House",
+            "currentChamberCode": "H",
+            "lastSummaryUpdateDate": "2026-10-26T15:21:52Z",
+            "text": "<p><b>Veterans Border Patrol Training Act</b></p> <p>This bill requires the Department of Homeland Security (DHS) to collaborate with the Department of Defense (DOD) and Department of Veterans Affairs to establish an interdepartmental pilot program for five years. Under the program, DHS must use the DOD SkillBridge Program to train and hire transitioning servicemembers as border patrol agents for U.S. Customs and Border Protection.</p>",
+            "updateDate": "2026-10-26T15:21:59Z",
+            "versionCode": "00"
+        },
+        {
+            "actionDate": "2024-05-23",
+            "actionDesc": "Introduced in Senate",
+            "bill": {
+                "congress": 118,
+                "number": "4427",
+                "originChamber": "Senate",
+                "originChamberCode": "S",
+                "title": "DOE and SBA Research Act",
+                "type": "S",
+                "updateDateIncludingText": "2026-11-20",
+                "url": "https://api.congress.gov/v3/bill/118/s/4427?format=json"
+            },
+            "currentChamber": "Senate",
+            "currentChamberCode": "S",
+            "lastSummaryUpdateDate": "2026-10-26T15:12:12Z",
+            "text": "<p><b>DOE and SBA Research Act</b></p> <p>This bill requires the Department of Energy and the Small Business Administration to enter into an agreement to collaborate on research and development activities.</p> <p>The agencies must report on any collaborative research achievements and potential opportunities to expand the technical capabilities of the agencies.</p>",
+            "updateDate": "2026-10-26T15:12:28Z",
+            "versionCode": "00"
+        },
+        {
+            "actionDate": "2024-05-22",
+            "actionDesc": "Introduced in House",
+            "bill": {
+                "congress": 118,
+                "number": "8511",
+                "originChamber": "House",
+                "originChamberCode": "H",
+                "title": "SERTS Act",
+                "type": "HR",
+                "updateDateIncludingText": "2026-10-26",
+                "url": "https://api.congress.gov/v3/bill/118/hr/8511?format=json"
+            },
+            "currentChamber": "House",
+            "currentChamberCode": "H",
+            "lastSummaryUpdateDate": "2026-10-26T14:58:34Z",
+            "text": "<p><strong>Servicemember Equal Recognition and Transition Support Act or the SERTS Act</strong></p><p>This bill requires the Department of Defense to submit a report to Congress that builds on data reported in a previous report titled <em>DoD Credentialing Utilization</em> (3-BB02A16) to better assess the effectiveness of the Credentialing Programs for post-military civilian employment.</p>",
+            "updateDate": "2026-10-26T14:58:40Z",
+            "versionCode": "00"
+        },
+        {
+            "actionDate": "2023-09-29",
+            "actionDesc": "Introduced in Senate",
+            "bill": {
+                "congress": 118,
+                "number": "388",
+                "originChamber": "Senate",
+                "originChamberCode": "S",
+                "title": "A resolution designating the week of September 25 through September 29, 2023, as \"National Clean Energy Week\".",
+                "type": "SRES",
+                "updateDateIncludingText": "2026-11-17",
+                "url": "https://api.congress.gov/v3/bill/118/sres/388?format=json"
+            },
+            "currentChamber": "Senate",
+            "currentChamberCode": "S",
+            "lastSummaryUpdateDate": "2026-10-22T12:44:41Z",
+            "text": "<p>This resolution designates the week of September 25-29, 2023, as National Clean Energy Week.</p>",
+            "updateDate": "2026-10-22T12:44:53Z",
+            "versionCode": "00"
+        },
+        {
+            "actionDate": "2024-05-02",
+            "actionDesc": "Introduced in Senate",
+            "bill": {
+                "congress": 118,
+                "number": "4258",
+                "originChamber": "Senate",
+                "originChamberCode": "S",
+                "title": "Protect and Serve Act of 2024",
+                "type": "S",
+                "updateDateIncludingText": "2026-10-20",
+                "url": "https://api.congress.gov/v3/bill/118/s/4258?format=json"
+            },
+            "currentChamber": "Senate",
+            "currentChamberCode": "S",
+            "lastSummaryUpdateDate": "2026-10-19T21:16:17Z",
+            "text": "<p><strong>Protect and Serve Act of 2024</strong></p><p>This bill establishes a new criminal offense for knowingly assaulting a law enforcement officer and causing serious bodily injury (or attempting to do so) in circumstances that affect interstate commerce.</p><p>It imposes criminal penalties—a prison term, a fine, or both—on a violator.</p>",
+            "updateDate": "2026-10-19T21:16:21Z",
+            "versionCode": "00"
+        },
+        {
+            "actionDate": "2024-05-02",
+            "actionDesc": "Introduced in House",
+            "bill": {
+                "congress": 118,
+                "number": "8240",
+                "originChamber": "House",
+                "originChamberCode": "H",
+                "title": "SEC Cybersecurity Act of 2024",
+                "type": "HR",
+                "updateDateIncludingText": "2026-10-19",
+                "url": "https://api.congress.gov/v3/bill/118/hr/8240?format=json"
+            },
+            "currentChamber": "House",
+            "currentChamberCode": "H",
+            "lastSummaryUpdateDate": "2025-08-01T21:32:45Z",
+            "text": "<p><strong>SEC Cybersecurity Act of 2024</strong></p><p>This bill requires the Government Accountability Office to audit the information technology (IT) infrastructure of the Securities and Exchange Commission, particularly its handling of data, spending, and the quality and effectiveness of its IT contracting.</p>",
+            "updateDate": "2026-10-19T21:11:33Z",
+            "versionCode": "00"
+        },
+        {
+            "actionDate": "2024-05-01",
+            "actionDesc": "Introduced in House",
+            "bill": {
+                "congress": 118,
+                "number": "105",
+                "originChamber": "House",
+                "originChamberCode": "H",
+                "title": "Authorizing the use of Emancipation Hall in the Capitol Visitor Center for an event to celebrate the birthday of King Kamehameha I.",
+                "type": "HCONRES",
+                "updateDateIncludingText": "2026-10-19",
+                "url": "https://api.congress.gov/v3/bill/118/hconres/105?format=json"
+            },
+            "currentChamber": "House",
+            "currentChamberCode": "H",
+            "lastSummaryUpdateDate": "2026-10-19T20:21:29Z",
+            "text": "<p>This concurrent resolution authorizes&nbsp;Emancipation Hall in the Capitol Visitor Center to be used on June 16, 2024, for an event to celebrate the birthday of King Kamehameha I.</p>",
+            "updateDate": "2026-10-19T20:21:34Z",
+            "versionCode": "00"
+        },
+        {
+            "actionDate": "2024-04-26",
+            "actionDesc": "Introduced in House",
+            "bill": {
+                "congress": 118,
+                "number": "1170",
+                "originChamber": "House",
+                "originChamberCode": "H",
+                "title": "Prohibiting Members of the House of Representatives from bringing or displaying a flag of a foreign nation on the floor of the House, and for other purposes.",
+                "type": "HRES",
+                "updateDateIncludingText": "2026-10-15",
+                "url": "https://api.congress.gov/v3/bill/118/hres/1170?format=json"
+            },
+            "currentChamber": "House",
+            "currentChamberCode": "H",
+            "lastSummaryUpdateDate": "2026-10-15T15:12:08Z",
+            "text": "<p>This resolution prohibits a Member, Delegate, or Resident Commissioner from bringing or displaying any flag of a foreign nation on the House floor while it is in session. However, the prohibition does not apply to a Member wearing a flag of a foreign nation as a lapel pin or using a depiction of such a flag as part of an exhibit during a speech or debate under House rules.</p>",
+            "updateDate": "2026-10-15T15:12:17Z",
+            "versionCode": "00"
+        },
+        {
+            "actionDate": "2024-04-17",
+            "actionDesc": "Introduced in Senate",
+            "bill": {
+                "congress": 118,
+                "number": "4141",
+                "originChamber": "Senate",
+                "originChamberCode": "S",
+                "title": "FIFA World Cup 2026 Commemorative Coin Act",
+                "type": "S",
+                "updateDateIncludingText": "2026-10-15",
+                "url": "https://api.congress.gov/v3/bill/118/s/4141?format=json"
+            },
+            "currentChamber": "Senate",
+            "currentChamberCode": "S",
+            "lastSummaryUpdateDate": "2025-08-01T21:32:45Z",
+            "text": "<p><b>FIFA World Cup 2026 Commemorative Coin Act</b></p> <p>This bill directs the Department of the Treasury to mint coins in commemoration of the FIFA World Cup 2026 to be held in the United States, Mexico, and Canada.</p> <p>All surcharges received by Treasury from the sale of the coins shall be promptly paid by Treasury to FWC2026 US, Inc. (the U.S.-incorporated FIFA subsidiary operating the FIFA Men's World Cup 2026) for the purpose of aiding soccer programs and activities in the United States. </p>",
+            "updateDate": "2026-10-15T15:04:39Z",
+            "versionCode": "00"
+        },
+        {
+            "actionDate": "2023-07-11",
+            "actionDesc": "Introduced in Senate",
+            "bill": {
+                "congress": 118,
+                "number": "2243",
+                "originChamber": "Senate",
+                "originChamberCode": "S",
+                "title": "Palliative Care and Hospice Education and Training Act",
+                "type": "S",
+                "updateDateIncludingText": "2026-09-03",
+                "url": "https://api.congress.gov/v3/bill/118/s/2243?format=json"
+            },
+            "currentChamber": "Senate",
+            "currentChamberCode": "S",
+            "lastSummaryUpdateDate": "2026-09-03T15:20:41Z",
+            "text": "<p><strong>Palliative Care and Hospice Education and Training Act</strong></p><p>This bill requires the Department of Health and Human Services (HHS) to take a series of actions relating to palliative-care training.</p><p>Specifically, HHS&nbsp;must provide support for Palliative Care and Hospice Education Programs. The programs&nbsp;must support&nbsp;the training of health professionals in palliative and hospice&nbsp;care, including through traineeships or fellowships.</p><p>In addition,&nbsp;HHS&nbsp;may provide support to medical schools, teaching hospitals, and graduate medical-education programs for training physicians who plan to teach or practice&nbsp;palliative medicine.</p><p>HHS&nbsp;must also (1) provide Palliative Care&nbsp;and Hospice Academic Career Awards to health professional schools to promote the&nbsp;career development of academic hospice and palliative care specialists, (2)&nbsp;support individuals in specified fields who are pursuing an advanced degree in palliative care or related fields, and (3) award grants to nursing programs to train individuals in providing palliative care.</p><p>The Agency for Healthcare Research and Quality may disseminate information to inform patients, families, and health professionals about the benefits of palliative care.</p><p>The National Institutes of Health must expand national research programs in palliative care.</p>",
+            "updateDate": "2026-09-03T15:20:54Z",
+            "versionCode": "00"
+        },
+        {
+            "actionDate": "2023-03-01",
+            "actionDesc": "Introduced in House",
+            "bill": {
+                "congress": 118,
+                "number": "1289",
+                "originChamber": "House",
+                "originChamberCode": "H",
+                "title": "Dollar-for-Dollar Deficit Reduction Act",
+                "type": "HR",
+                "updateDateIncludingText": "2026-11-06",
+                "url": "https://api.congress.gov/v3/bill/118/hr/1289?format=json"
+            },
+            "currentChamber": "House",
+            "currentChamberCode": "H",
+            "lastSummaryUpdateDate": "2026-07-08T18:14:39Z",
+            "text": "<p><strong>Dollar-for-Dollar Deficit Reduction Act</strong></p><p>The bill establishes a framework to require legislation that increases or suspends the public debt limit to include spending reductions that are equal to or greater than the projected increase in debt that will occur under the legislation. The bill allows the spending reductions to be phased in over the period that includes the current and next 10 fiscal years.</p><p>Specifically, the bill requires the Department of the Treasury to notify the House Ways and Means Committee and the Senate Finance Committee when it determines that the federal government will reach the debt limit within 60 days without the implementation of extraordinary measures. The notification must also indicate when extraordinary measures may be necessary to prolong the funding of the federal government in the absence of a debt limit increase.</p><p>In addition, the bill requires any formal presidential request to increase the debt limit to include (1) the amount of the proposed increase, and (2) proposed legislation to reduce spending by an amount that is equal to or greater than the amount of the requested increase.</p><p>Finally, the bill establishes budget points of order that may be raised in the House of Representatives and the Senate against legislation that increases or suspends the debt limit and does not contain net spending reductions that are equal to or greater than the increase in the debt that will occur under the legislation.</p>",
+            "updateDate": "2026-07-08T18:14:49Z",
+            "versionCode": "00"
+        },
+        {
+            "actionDate": "2023-03-08",
+            "actionDesc": "Introduced in Senate",
+            "bill": {
+                "congress": 118,
+                "number": "714",
+                "originChamber": "Senate",
+                "originChamberCode": "S",
+                "title": "Dollar-for-Dollar Deficit Reduction Act",
+                "type": "S",
+                "updateDateIncludingText": "2026-11-06",
+                "url": "https://api.congress.gov/v3/bill/118/s/714?format=json"
+            },
+            "currentChamber": "Senate",
+            "currentChamberCode": "S",
+            "lastSummaryUpdateDate": "2026-07-08T18:14:00Z",
+            "text": "<p><strong>Dollar-for-Dollar Deficit Reduction Act</strong></p><p>The bill establishes a framework to require legislation that increases or suspends the public debt limit to include spending reductions that are equal to or greater than the projected increase in debt that will occur under the legislation. The bill allows the spending reductions to be phased in over the period that includes the current and next 10 fiscal years.</p><p>Specifically, the bill requires the Department of the Treasury to notify the House Ways and Means Committee and the Senate Finance Committee when it determines that the federal government will reach the debt limit within 60 days without the implementation of extraordinary measures. The notification must also indicate when extraordinary measures may be necessary to prolong the funding of the federal government in the absence of a debt limit increase.</p><p>In addition, the bill requires any formal presidential request to increase the debt limit to include (1) the amount of the proposed increase, and (2) proposed legislation to reduce spending by an amount that is equal to or greater than the amount of the requested increase.</p><p>Finally, the bill establishes budget points of order that may be raised in the House of Representatives and the Senate against legislation that increases or suspends the debt limit and does not contain net spending reductions that are equal to or greater than the increase in the debt that will occur under the legislation.</p>",
+            "updateDate": "2026-07-08T18:14:05Z",
+            "versionCode": "00"
+        },
+        {
+            "actionDate": "2024-02-29",
+            "actionDesc": "Introduced in House",
+            "bill": {
+                "congress": 118,
+                "number": "7501",
+                "originChamber": "House",
+                "originChamberCode": "H",
+                "title": "Save our Allies Congressional Gold Medal Act",
+                "type": "HR",
+                "updateDateIncludingText": "2026-11-10",
+                "url": "https://api.congress.gov/v3/bill/118/hr/7501?format=json"
+            },
+            "currentChamber": "House",
+            "currentChamberCode": "H",
+            "lastSummaryUpdateDate": "2026-05-22T18:19:20Z",
+            "text": "<p><strong>Save our Allies Congressional Gold Medal Act</strong></p><p>This bill provides for the presentation of a Congressional Gold Medal to Chad Robichaux, Sarah Verardo, Tim Kennedy, Kevin Rourke, Sean Gabler, Dave Johnson, and Dennis Price, in recognition of their exceptional efforts and selfless dedication during the Afghanistan evacuation in 2021, which led to the safe evacuation of over 17,000 people from Taliban-controlled Afghanistan.</p><p>Following the presentation of the gold medal, the gold medal shall be given to the Smithsonian Institution for display and research.&nbsp;</p>",
+            "updateDate": "2026-05-22T18:19:43Z",
+            "versionCode": "00"
+        },
+        {
+            "actionDate": "2023-11-09",
+            "actionDesc": "Passed Senate",
+            "bill": {
+                "congress": 118,
+                "number": "408",
+                "originChamber": "Senate",
+                "originChamberCode": "S",
+                "title": "A resolution condemning Hamas for its premeditated, coordinated, and brutal terrorist attacks on Israel and demanding that Hamas immediately release all hostages and return them to safety, and for other purposes.",
+                "type": "SRES",
+                "updateDateIncludingText": "2026-05-20",
+                "url": "https://api.congress.gov/v3/bill/118/sres/408?format=json"
+            },
+            "currentChamber": "Senate",
+            "currentChamberCode": "S",
+            "lastSummaryUpdateDate": "2026-05-20T18:50:40Z",
+            "text": "<p>This resolution condemns Hamas for its attacks on Israel. It also decries Hamas's abductions and threats against hostages and calls on the United States to lead a global effort&nbsp;to demand the release of those hostages.</p>",
+            "updateDate": "2026-05-20T18:50:47Z",
+            "versionCode": "55"
+        },
+        {
+            "actionDate": "2023-09-29",
+            "actionDesc": "Introduced in House",
+            "bill": {
+                "congress": 118,
+                "number": "749",
+                "originChamber": "House",
+                "originChamberCode": "H",
+                "title": "Supporting 30 years of diplomatic relations between the United States and the independent Czech Republic and Slovak Republic, highlighting their assistance to Ukraine, and supporting continued democratic resiliency.",
+                "type": "HRES",
+                "updateDateIncludingText": "2026-05-16",
+                "url": "https://api.congress.gov/v3/bill/118/hres/749?format=json"
+            },
+            "currentChamber": "House",
+            "currentChamberCode": "H",
+            "lastSummaryUpdateDate": "2026-05-16T13:35:17Z",
+            "text": "<p>This resolution recognizes the people of Czechia and Slovakia for overthrowing communist rule in 1989 and for 30 years of independence. Specifically, it celebrates the cultural achievements of Czechia and Slovakia, supports the two countries' commitment to NATO and the European Union, and recognizes their support for the people of Ukraine.&nbsp;&nbsp;</p>",
+            "updateDate": "2026-05-16T13:35:22Z",
+            "versionCode": "00"
+        },
+        {
+            "actionDate": "2023-10-26",
+            "actionDesc": "Introduced in House",
+            "bill": {
+                "congress": 118,
+                "number": "6099",
+                "originChamber": "House",
+                "originChamberCode": "H",
+                "title": "Evicting Violent Islamic Criminals That Entered Deviously Act",
+                "type": "HR",
+                "updateDateIncludingText": "2026-05-13",
+                "url": "https://api.congress.gov/v3/bill/118/hr/6099?format=json"
+            },
+            "currentChamber": "House",
+            "currentChamberCode": "H",
+            "lastSummaryUpdateDate": "2026-05-13T21:30:13Z",
+            "text": "<p><strong>Evicting Violent Islamic Criminals That Entered Deviously Act or the EVICTED Act</strong></p><p>This bill authorizes the Department of Homeland Security to&nbsp;subject to expedited removal any non-U.S. national (<em>alien </em>under federal law) who is a resident of the Palestinian Territories and unlawfully present. (An unlawfully present individual has not been admitted or paroled into the United States.) </p><p>Under current law, an individual subject to expedited removal shall be ordered removed from the United States without further hearing or review unless the individual indicates an intention to apply for asylum or a fear of prosecution.</p>",
+            "updateDate": "2026-05-13T21:30:18Z",
+            "versionCode": "00"
+        },
+        {
+            "actionDate": "2023-09-21",
+            "actionDesc": "Introduced in House",
+            "bill": {
+                "congress": 118,
+                "number": "5632",
+                "originChamber": "House",
+                "originChamberCode": "H",
+                "title": "Thwarting Regional Adversary Investments Now Act",
+                "type": "HR",
+                "updateDateIncludingText": "2026-11-10",
+                "url": "https://api.congress.gov/v3/bill/118/hr/5632?format=json"
+            },
+            "currentChamber": "House",
+            "currentChamberCode": "H",
+            "lastSummaryUpdateDate": "2026-05-13T19:00:16Z",
+            "text": "<p><strong>Thwarting Regional Adversary Investments Now Act or the TRAIN Act</strong></p><p>This bill requires the U.S. Agency for International Development to make training available to appropriate government officials of non-adversarial countries in South and Central Asia on analyzing, assessing, and mitigating any legal or financial risk of accepting investment or lending from a foreign adversary that is in the region.</p>",
+            "updateDate": "2026-05-13T19:00:22Z",
+            "versionCode": "00"
+        },
+        {
+            "actionDate": "2023-12-14",
+            "actionDesc": "Introduced in House",
+            "bill": {
+                "congress": 118,
+                "number": "6817",
+                "originChamber": "House",
+                "originChamberCode": "H",
+                "title": "To impose a fee on certain remittance transfers to fund border security.",
+                "type": "HR",
+                "updateDateIncludingText": "2026-05-07",
+                "url": "https://api.congress.gov/v3/bill/118/hr/6817?format=json"
+            },
+            "currentChamber": "House",
+            "currentChamberCode": "H",
+            "lastSummaryUpdateDate": "2026-05-07T18:44:28Z",
+            "text": "<p>This bill imposes a 10% transfer fee on money transfers (remittances) sent to recipients outside of the United States, to be paid by the sender.</p><p>Individuals who violate the bill are subject to criminal and civil penalties. Foreign countries that aid or harbor violators are ineligible for foreign assistance and immigration programs.</p><p>The bill also establishes for U.S. citizens a tax credit equal to the amount that the citizen taxpayer paid in such transfer fees for any taxable year.</p><p>The bill also provides funding for various border-related activities, such as&nbsp;employing and training additional U.S. Border Patrol agents, building a barrier along the U.S.-Mexico border, and building detention facilities for individuals residing in the United States without lawful immigration status. The funding shall be equal to the amount collected by the transfer fee minus the tax credits allowed.</p>",
+            "updateDate": "2026-05-07T18:44:38Z",
+            "versionCode": "00"
+        },
+        {
+            "actionDate": "2023-07-26",
+            "actionDesc": "Introduced in House",
+            "bill": {
+                "congress": 118,
+                "number": "4943",
+                "originChamber": "House",
+                "originChamberCode": "H",
+                "title": "Enabling Farmers to Benefit from Processing Nutrition Programs Act of 2023",
+                "type": "HR",
+                "updateDateIncludingText": "2026-11-20",
+                "url": "https://api.congress.gov/v3/bill/118/hr/4943?format=json"
+            },
+            "currentChamber": "House",
+            "currentChamberCode": "H",
+            "lastSummaryUpdateDate": "2026-05-06T14:03:37Z",
+            "text": "<p><strong>Enabling Farmers to Benefit from Processing Nutrition Programs Act of 2023</strong></p><p>This bill directs the Department of Agriculture (USDA) to establish a streamlined process for farmers and ranchers to provide benefits under certain federal nutrition programs (i.e., the Supplemental Nutrition Assistance Program; the Senior Farmers Market Nutrition Program; the Special Supplemental Nutrition Program for Women, Infants, and Children (WIC); and the Gus Schumacher Nutrition Incentive Program).</p><p>Specifically, USDA must establish a streamlined application process&nbsp;for farmers and ranchers to apply to be vendors under the nutrition programs, including by developing a single application for the programs or an information sharing system. USDA must also develop a streamlined process for these vendors to use standardized technology&nbsp;to process program benefits&nbsp;(such as a single piece of equipment or a mobile application).</p><p>Further, USDA must ensure that the program benefit processing equipment and systems made available by a state agency are appropriate for the entity. For example, this includes ensuring wireless or mobile processing equipment and technology systems are appropriate&nbsp;for farmers markets and other direct-to-consumer markets.&nbsp;&nbsp;</p>",
+            "updateDate": "2026-05-06T14:15:56Z",
+            "versionCode": "00"
+        },
+        {
+            "actionDate": "2023-12-14",
+            "actionDesc": "Introduced in Senate",
+            "bill": {
+                "congress": 118,
+                "number": "3516",
+                "originChamber": "Senate",
+                "originChamberCode": "S",
+                "title": "A bill to impose a fee on certain remittance transfers to fund border security.",
+                "type": "S",
+                "updateDateIncludingText": "2026-05-05",
+                "url": "https://api.congress.gov/v3/bill/118/s/3516?format=json"
+            },
+            "currentChamber": "Senate",
+            "currentChamberCode": "S",
+            "lastSummaryUpdateDate": "2026-05-05T15:32:41Z",
+            "text": "<p>This bill imposes a 10% transfer fee on money transfers (remittances) sent to recipients outside of the United States, to be paid by the sender.</p><p>Individuals who violate the bill are subject to criminal and civil penalties. Foreign countries that aid or harbor violators are ineligible for foreign assistance and immigration programs.</p><p>The bill also establishes for U.S. citizens a tax credit equal to the amount that the citizen taxpayer paid in such transfer fees for any taxable year.</p><p>The bill also provides funding for various border-related activities, such as&nbsp;employing and training additional U.S. Border Patrol agents, building a barrier along the U.S.-Mexico border, and building detention facilities for individuals residing in the United States without lawful immigration status. The funding shall be equal to the amount collected by the transfer fee minus the tax credits allowed.</p>",
+            "updateDate": "2026-05-05T15:32:51Z",
+            "versionCode": "00"
+        },
+        {
+            "actionDate": "2023-09-26",
+            "actionDesc": "Passed House",
+            "bill": {
+                "congress": 118,
+                "number": "369",
+                "originChamber": "Senate",
+                "originChamberCode": "S",
+                "title": "A resolution expressing support for the designation of September 2023 as \"Sickle Cell Disease Awareness Month\" in order to educate communities across the United States about sickle cell disease and the need for research, early detection methods, effective treatments, and preventative care programs with respect to complications from sickle cell disease and conditions related to sickle cell disease.",
+                "type": "SRES",
+                "updateDateIncludingText": "2026-05-05",
+                "url": "https://api.congress.gov/v3/bill/118/sres/369?format=json"
+            },
+            "currentChamber": "House",
+            "currentChamberCode": "H",
+            "lastSummaryUpdateDate": "2026-05-05T15:23:02Z",
+            "text": "<p>This resolution expresses support for the goals and ideals of Sickle Cell Disease Awareness Month. Sickle cell disease is an inherited blood disorder that can lead to pain, anemia, infections, and stroke.</p>",
+            "updateDate": "2026-05-05T15:23:10Z",
+            "versionCode": "53"
+        },
+        {
+            "actionDate": "2023-09-26",
+            "actionDesc": "Introduced in Senate",
+            "bill": {
+                "congress": 118,
+                "number": "369",
+                "originChamber": "Senate",
+                "originChamberCode": "S",
+                "title": "A resolution expressing support for the designation of September 2023 as \"Sickle Cell Disease Awareness Month\" in order to educate communities across the United States about sickle cell disease and the need for research, early detection methods, effective treatments, and preventative care programs with respect to complications from sickle cell disease and conditions related to sickle cell disease.",
+                "type": "SRES",
+                "updateDateIncludingText": "2026-05-05",
+                "url": "https://api.congress.gov/v3/bill/118/sres/369?format=json"
+            },
+            "currentChamber": "Senate",
+            "currentChamberCode": "S",
+            "lastSummaryUpdateDate": "2026-05-04T19:18:03Z",
+            "text": "<p>This resolution expresses support for the goals and ideals of Sickle Cell Disease Awareness Month. Sickle cell disease is an inherited blood disorder that can lead to pain, anemia, infections, and stroke.</p>",
+            "updateDate": "2026-05-04T19:18:17Z",
+            "versionCode": "00"
+        },
+        {
+            "actionDate": "2023-06-15",
+            "actionDesc": "Introduced in House",
+            "bill": {
+                "congress": 118,
+                "number": "514",
+                "originChamber": "House",
+                "originChamberCode": "H",
+                "title": "Expressing support for the designation of June 19, 2023, as \"World Sickle Cell Awareness Day\" in order to increase public alertness across the United States and global community about sickle cell disease, the continued need for empirical research, early detection screenings for sickle cell trait carriers, novel effective treatments leading to a cure, and preventative care programs with respect to complications from sickle cell anemia and conditions related to sickle cell disease.",
+                "type": "HRES",
+                "updateDateIncludingText": "2026-05-04",
+                "url": "https://api.congress.gov/v3/bill/118/hres/514?format=json"
+            },
+            "currentChamber": "House",
+            "currentChamberCode": "H",
+            "lastSummaryUpdateDate": "2026-05-04T18:32:02Z",
+            "text": "<p>This resolution supports the goals and ideals of World Sickle Cell Awareness Day. Sickle cell disease is an inherited blood disorder that can lead to pain, anemia, infections, and stroke.</p>",
+            "updateDate": "2026-05-04T18:32:13Z",
+            "versionCode": "00"
+        },
+        {
+            "actionDate": "2024-07-02",
+            "actionDesc": "Introduced in House",
+            "bill": {
+                "congress": 118,
+                "number": "8914",
+                "originChamber": "House",
+                "originChamberCode": "H",
+                "title": "University Accountability Act",
+                "type": "HR",
+                "updateDateIncludingText": "2026-05-01",
+                "url": "https://api.congress.gov/v3/bill/118/hr/8914?format=json"
+            },
+            "currentChamber": "House",
+            "currentChamberCode": "H",
+            "lastSummaryUpdateDate": "2026-05-01T12:58:37Z",
+            "text": "<p><strong>University Accountability Act</strong></p><p>This bill imposes a penalty on certain tax-exempt educational institutions for civil rights violations under Title VI of the Civil Rights Act of 1964 (i.e., discrimination based on race, color, or national origin in programs and activities that receive federal financial assistance).</p>",
+            "updateDate": "2026-05-01T12:58:43Z",
+            "versionCode": "00"
+        },
+        {
+            "actionDate": "2023-05-31",
+            "actionDesc": "Introduced in Senate",
+            "bill": {
+                "congress": 118,
+                "number": "1776",
+                "originChamber": "Senate",
+                "originChamberCode": "S",
+                "title": "PUBLIC Lands Act",
+                "type": "S",
+                "updateDateIncludingText": "2026-09-08",
+                "url": "https://api.congress.gov/v3/bill/118/s/1776?format=json"
+            },
+            "currentChamber": "Senate",
+            "currentChamberCode": "S",
+            "lastSummaryUpdateDate": "2026-04-30T17:27:11Z",
+            "text": "<p><strong>Protecting Unique and Beautiful Landscapes by Investing in California Lands Act or the PUBLIC Lands Act</strong></p><p>This bill sets forth provisions concerning the restoration, economic development, and conservation of, and recreational access to, certain public lands in California.</p><p>The bill establishes</p><ul><li>the South Fork Trinity-Mad River Restoration Area,</li><li>the California Public Lands Remediation Partnership,</li><li>the Horse Mountain Special Management Area,</li><li>the Elk Camp Ridge Recreation Trail,</li><li>the Sanhedrin Special Conservation Management Area, and</li><li>the Condor National Scenic Trail.</li></ul><p>The bill designates specified federal lands as components of the National Wilderness Preservation System or as potential wilderness areas&nbsp;and renames the North Fork Wilderness as the North Fork Eel River Wilderness. It also designates wild and scenic rivers.</p><p>The bill</p><ul><li>authorizes the utilization of certain forest residues for research and development of biobased products that result in net carbon sequestration,</li><li>authorizes initiatives to restore degraded redwood forest ecosystems in the Redwood National Forest and state parks,</li><li>requires specified recreational studies and partnerships, and</li><li>expands the boundaries of the Elkhorn Ridge Wilderness and the San Gabriel Mountains National Monument.</li></ul><p>Finally, the bill authorizes the Department of the Interior to issue a special use authorization to the owners of a water transport or diversion facility in the Pleasant View Ridge Wilderness for the continued operation, maintenance, and reconstruction of the facility if specified conditions are met.</p>",
+            "updateDate": "2026-04-30T17:27:18Z",
+            "versionCode": "00"
+        },
+        {
+            "actionDate": "2024-02-07",
+            "actionDesc": "Introduced in Senate",
+            "bill": {
+                "congress": 118,
+                "number": "3759",
+                "originChamber": "Senate",
+                "originChamberCode": "S",
+                "title": "CREATE Act of 2024",
+                "type": "S",
+                "updateDateIncludingText": "2026-09-08",
+                "url": "https://api.congress.gov/v3/bill/118/s/3759?format=json"
+            },
+            "currentChamber": "Senate",
+            "currentChamberCode": "S",
+            "lastSummaryUpdateDate": "2025-08-01T21:32:45Z",
+            "text": "<p><strong>Comprehensive Resources for Entrepreneurs in the Arts to Transform the Economy Act of 2024 or the CREATE Act of 2024</strong></p><p>This bill expands financial assistance for, and establishes measures to support, the creative economy and art entrepreneurs.</p><p>Specifically, the bill requires (1) the Small Business Administration to develop loan criteria, evaluation procedures, and technical assistance programs for small business concerns that are owned by artists or support the creative economy; and (2) the Department of Commerce to ensure that traditional economic development tools, such as business incubators and grant programs, support the arts industry and creative economy.</p>",
+            "updateDate": "2026-04-27T13:15:11Z",
+            "versionCode": "00"
+        }
+    ]
+}

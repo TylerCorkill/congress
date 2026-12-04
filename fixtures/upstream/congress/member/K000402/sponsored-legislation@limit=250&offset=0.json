@@ -1,0 +1,567 @@
+{
+    "pagination": {
+        "count": 37
+    },
+    "request": {
+        "bioguideId": "k000402",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-11-12",
+            "latestAction": {
+                "actionDate": "2026-11-12",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "11018",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Helping Encourage Animal Rescue through Tax Credits Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/11018?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-15",
+            "latestAction": {
+                "actionDate": "2025-01-16",
+                "text": "Referred to the Subcommittee on Economic Development, Public Buildings, and Emergency Management."
+            },
+            "number": "437",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "SNOW Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/437?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-08-31",
+            "latestAction": {
+                "actionDate": "2026-08-31",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "10191",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To require curbside delivery of mail at certain housing developments, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10191?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-08-27",
+            "latestAction": {
+                "actionDate": "2026-08-27",
+                "text": "Referred to the Committee on Science, Space, and Technology, and in addition to the Committee on Transportation and Infrastructure, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "10162",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "STORMWATER Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10162?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-23",
+            "latestAction": {
+                "actionDate": "2025-07-24",
+                "text": "Referred to the Subcommittee on Border Security and Enforcement."
+            },
+            "number": "4683",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Securing America’s Ports of Entry Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4683?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-22",
+            "latestAction": {
+                "actionDate": "2025-07-22",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "4596",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "McCarran-Walter Technical Corrections Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4596?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-24",
+            "latestAction": {
+                "actionDate": "2026-06-30",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "9433",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "VA Coaching into Care Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9433?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-23",
+            "latestAction": {
+                "actionDate": "2026-06-23",
+                "text": "Referred to the House Committee on Transportation and Infrastructure."
+            },
+            "number": "9409",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Remote Control Locomotives Safety Improvement Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9409?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-22",
+            "latestAction": {
+                "actionDate": "2026-09-16",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "9382",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "To require the Commissioner of U.S. Customs and Border Protection to link together applications of family members throughout the NEXUS application process, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9382?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-02",
+            "latestAction": {
+                "actionDate": "2026-07-07",
+                "text": "Referred to the Subcommittee on Border Security and Enforcement."
+            },
+            "number": "9099",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "DHS Release Transparency Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9099?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-19",
+            "latestAction": {
+                "actionDate": "2026-04-15",
+                "text": "Forwarded by Subcommittee to Full Committee by Voice Vote."
+            },
+            "number": "8010",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "VA Police Recruitment and Retention Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8010?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-11",
+            "latestAction": {
+                "actionDate": "2026-02-12",
+                "text": "Referred to the Subcommittee on Aviation."
+            },
+            "number": "7501",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Safe Flights for Passengers and Flight Crews Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7501?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-10",
+            "latestAction": {
+                "actionDate": "2025-12-10",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "6574",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Loan Equity for Advanced Professionals Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6574?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-09",
+            "latestAction": {
+                "actionDate": "2026-02-02",
+                "text": "Referred to the Subcommittee on Highways and Transit."
+            },
+            "number": "6507",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "DHS Grants Accountability Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6507?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-11-20",
+            "latestAction": {
+                "actionDate": "2025-11-21",
+                "text": "Referred to the Subcommittee on Transportation and Maritime Security."
+            },
+            "number": "6201",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "To require the Administrator of the Federal Emergency Management Agency to administer the Next Generation Warning System grant program and disburse obligated funds under such program, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6201?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-30",
+            "latestAction": {
+                "actionDate": "2025-10-15",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "5635",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Veterans Healthcare Equality Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5635?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-17",
+            "latestAction": {
+                "actionDate": "2025-06-17",
+                "text": "Referred to the Committee on Ways and Means, and in addition to the Committee on Energy and Commerce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "4037",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Occupational Therapy Mental Health Parity Act.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4037?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-12",
+            "latestAction": {
+                "actionDate": "2025-06-12",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "3975",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Tax Fairness for Disaster Victims Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3975?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-14",
+            "latestAction": {
+                "actionDate": "2025-05-14",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "3398",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Aaron Salter, Jr., Responsible Body Armor Possession Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3398?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-30",
+            "latestAction": {
+                "actionDate": "2026-07-14",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "3106",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "Weatherizing Infrastructure in the North and Terrorism Emergency Readiness Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3106?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-17",
+            "latestAction": {
+                "actionDate": "2025-04-17",
+                "text": "Referred to the House Committee on Rules."
+            },
+            "number": "334",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Amending House Resolution 211 with respect to a national emergency declared by the President on February 1, 2025, and House Resolution 313 with respect to a national emergency declared by the President on April 2, 2025.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/334?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-17",
+            "latestAction": {
+                "actionDate": "2025-04-17",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "2938",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To direct the United States Postal Service to designate a single, unique ZIP Code for Wheatfield, New York.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2938?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-10",
+            "latestAction": {
+                "actionDate": "2025-04-10",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "2855",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Protecting Medical Research Funding Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2855?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-10",
+            "latestAction": {
+                "actionDate": "2025-04-10",
+                "text": "Referred to the Committee on Science, Space, and Technology, and in addition to the Committee on Natural Resources, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "2856",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Great Lakes and National Weather Service Funding Protection Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2856?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-09",
+            "latestAction": {
+                "actionDate": "2025-04-09",
+                "text": "Referred to the House Committee on Agriculture."
+            },
+            "number": "2780",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Setting the Table for Transition Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2780?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-08",
+            "latestAction": {
+                "actionDate": "2025-09-17",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Veterans' Affairs."
+            },
+            "number": "2721",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Honoring Our Heroes Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2721?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-08",
+            "latestAction": {
+                "actionDate": "2025-04-08",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "2719",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Staff Sergeant John D. Martek Purple Heart Restoration Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2719?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-08",
+            "latestAction": {
+                "actionDate": "2025-04-08",
+                "text": "Referred to the House Committee on Rules."
+            },
+            "number": "304",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Amending House Resolution 211 to ensure that days occurring during the first session of the One Hundred Nineteenth Congress constitute calendar days for purposes of section 202 of the National Emergencies Act (50 U.S.C. 1622) with respect to a joint resolution terminating a national emergency declared by the President on February 1, 2025.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/304?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-08",
+            "latestAction": {
+                "actionDate": "2025-04-08",
+                "text": "Referred to the House Committee on Veterans' Affairs."
+            },
+            "number": "2723",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "VA Home Loan GRACE Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2723?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-08",
+            "latestAction": {
+                "actionDate": "2026-05-20",
+                "text": "Committee Hearings Held"
+            },
+            "number": "2722",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "VA Funding and Workforce Protection Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2722?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-08",
+            "latestAction": {
+                "actionDate": "2025-06-11",
+                "text": "Subcommittee Hearings Held"
+            },
+            "number": "2720",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Gold Star Family Education Parity Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2720?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-27",
+            "latestAction": {
+                "actionDate": "2026-09-14",
+                "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 596."
+            },
+            "number": "1706",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To designate the facility of the United States Postal Service located at 1200 William Street, Room 200, in Buffalo, New York, as the \"William J. Donovan Post Office Building\".",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1706?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-31",
+            "latestAction": {
+                "actionDate": "2025-03-11",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Commerce, Science, and Transportation."
+            },
+            "number": "862",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "TSA Commuting Fairness Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/862?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-12-12",
+            "latestAction": {
+                "actionDate": "2024-12-12",
+                "text": "Referred to the House Committee on Veterans' Affairs."
+            },
+            "number": "10395",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Honoring Our Heroes Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10395?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-11-29",
+            "latestAction": {
+                "actionDate": "2024-11-29",
+                "text": "Referred to the House Committee on Homeland Security."
+            },
+            "number": "10264",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "NEXUS Improvement Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10264?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-08-13",
+            "latestAction": {
+                "actionDate": "2024-08-13",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "9350",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Border-Crossing and Re-entry for K9s Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9350?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-07",
+            "latestAction": {
+                "actionDate": "2024-12-20",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Commerce, Science, and Transportation."
+            },
+            "number": "8662",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "TSA Commuting Fairness Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8662?format=json"
+        }
+    ]
+}

@@ -1,0 +1,1011 @@
+{
+    "pagination": {
+        "count": 67
+    },
+    "request": {
+        "bioguideId": "v000136",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-10-29",
+            "latestAction": {
+                "actionDate": "2026-10-29",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "10949",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "To direct the Secretary of Defense to expand the priority list for the Public Schools on Military Installations Program of the Department of Defense.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10949?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-10-22",
+            "latestAction": {
+                "actionDate": "2026-10-22",
+                "text": "Referred to the House Committee on Veterans' Affairs."
+            },
+            "number": "10903",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Socorro Vet Center Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10903?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-27",
+            "latestAction": {
+                "actionDate": "2026-04-27",
+                "text": "Referred to the House Committee on Agriculture."
+            },
+            "number": "8533",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Farmer to Farmer Education Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8533?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-17",
+            "latestAction": {
+                "actionDate": "2026-09-17",
+                "text": "Referred to the Committee on Ways and Means, and in addition to the Committee on Agriculture, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "10509",
+            "policyArea": {
+                "name": "Foreign Trade and International Finance"
+            },
+            "title": "BEEF Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10509?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-22",
+            "latestAction": {
+                "actionDate": "2026-07-22",
+                "text": "Referred to the House Committee on Agriculture."
+            },
+            "number": "9884",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "CHILE Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9884?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-18",
+            "latestAction": {
+                "actionDate": "2026-06-18",
+                "text": "Referred to the House Committee on Agriculture."
+            },
+            "number": "9377",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Protecting America’s Herds Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9377?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-09",
+            "latestAction": {
+                "actionDate": "2026-06-09",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "9234",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Careworker Visa Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9234?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-04",
+            "latestAction": {
+                "actionDate": "2026-06-04",
+                "text": "Referred to the Committee on Rules, and in addition to the Committee on the Budget, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "9167",
+            "policyArea": {
+                "name": "Economics and Public Finance"
+            },
+            "title": "Public Lands Integrity Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9167?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-03",
+            "latestAction": {
+                "actionDate": "2026-03-03",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "7781",
+            "policyArea": {
+                "name": "Native Americans"
+            },
+            "title": "Parity for Tribal Educators Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7781?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-10",
+            "latestAction": {
+                "actionDate": "2026-02-10",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committee on Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "7478",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Patient Debt Relief Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7478?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-04",
+            "latestAction": {
+                "actionDate": "2026-03-20",
+                "text": "Referred to the Subcommittee on Nutrition and Foreign Agriculture."
+            },
+            "number": "7383",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Feed Our Veterans Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7383?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-14",
+            "latestAction": {
+                "actionDate": "2026-05-20",
+                "text": "Referred to the Subcommittee on Commodity Markets, Digital Assets, and Rural Development."
+            },
+            "number": "7080",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Waste Heat to Wattage Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7080?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-10",
+            "latestAction": {
+                "actionDate": "2026-02-02",
+                "text": "Referred to the Subcommittee on Aviation."
+            },
+            "number": "6605",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Secure Our Skies Drone Safety Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6605?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-02",
+            "latestAction": {
+                "actionDate": "2025-09-02",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "5098",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Strengthening Our Workforce Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5098?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-08-12",
+            "latestAction": {
+                "actionDate": "2025-08-12",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "4969",
+            "policyArea": {
+                "name": "Housing and Community Development"
+            },
+            "title": "Keep Mobile Homes Affordable Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4969?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-08-05",
+            "latestAction": {
+                "actionDate": "2025-08-05",
+                "text": "Referred to the Committee on Education and Workforce, and in addition to the Committee on Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "4905",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Energy Workers Health Improvement and Compensation Fund Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4905?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-16",
+            "latestAction": {
+                "actionDate": "2025-07-16",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "4471",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "No More Narcos Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4471?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-16",
+            "latestAction": {
+                "actionDate": "2025-07-17",
+                "text": "Referred to the Subcommittee on Border Security and Enforcement."
+            },
+            "number": "4472",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Stop COYOTES Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4472?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-02",
+            "latestAction": {
+                "actionDate": "2026-04-21",
+                "text": "Ordered to be Reported in the Nature of a Substitute by Unanimous Consent."
+            },
+            "number": "4290",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Downwinder Commemoration Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4290?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-02",
+            "latestAction": {
+                "actionDate": "2025-07-02",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "4289",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "TRICARE Travel Improvement Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4289?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-12",
+            "latestAction": {
+                "actionDate": "2025-06-13",
+                "text": "Referred to the Subcommittee on Economic Development, Public Buildings, and Emergency Management."
+            },
+            "number": "4003",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Economic Opportunity for Border Communities Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4003?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-15",
+            "latestAction": {
+                "actionDate": "2025-05-16",
+                "text": "Referred to the Subcommittee on Border Security and Enforcement."
+            },
+            "number": "3473",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Humane Accountability Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3473?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-29",
+            "latestAction": {
+                "actionDate": "2025-04-29",
+                "text": "Referred to the Subcommittee on Aviation."
+            },
+            "number": "3085",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Expanding Regional Airports Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3085?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-10",
+            "latestAction": {
+                "actionDate": "2025-04-10",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "2903",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "M.H. Dutch Salmon Greater Gila Wild and Scenic River Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2903?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-09",
+            "latestAction": {
+                "actionDate": "2025-04-09",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "2802",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Tax Relief from Tariffs and High Costs Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2802?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-09",
+            "latestAction": {
+                "actionDate": "2025-04-09",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "2801",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Honor and Hire Veterans Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2801?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-09",
+            "latestAction": {
+                "actionDate": "2025-04-09",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "2800",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Boost the Middle Class Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2800?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-27",
+            "latestAction": {
+                "actionDate": "2025-04-18",
+                "text": "Referred to the Subcommittee on General Farm Commodities, Risk Management, and Credit."
+            },
+            "number": "2396",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Honor Farmer Contracts Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2396?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-18",
+            "latestAction": {
+                "actionDate": "2025-04-18",
+                "text": "Referred to the Subcommittee on Nutrition and Foreign Agriculture."
+            },
+            "number": "2236",
+            "policyArea": {
+                "name": "Native Americans"
+            },
+            "title": "Healthy Foods for Native Seniors Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2236?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-18",
+            "latestAction": {
+                "actionDate": "2025-04-18",
+                "text": "Referred to the Subcommittee on Livestock, Dairy, and Poultry."
+            },
+            "number": "2238",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Ranching Without Red Tape Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2238?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-18",
+            "latestAction": {
+                "actionDate": "2025-03-18",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "2237",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Farm Workforce Support Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2237?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-18",
+            "latestAction": {
+                "actionDate": "2025-04-18",
+                "text": "Referred to the Subcommittee on Conservation, Research, and Biotechnology."
+            },
+            "number": "2235",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Habitat Connectivity on Working Lands Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2235?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-10",
+            "latestAction": {
+                "actionDate": "2025-04-01",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "2020",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "New Mexico Rural Veteran Health Care Access Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2020?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-06",
+            "latestAction": {
+                "actionDate": "2026-02-24",
+                "text": "Forwarded by Subcommittee to Full Committee by Voice Vote."
+            },
+            "number": "1965",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Veteran Education Assistance Adjustment Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1965?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-06",
+            "latestAction": {
+                "actionDate": "2025-03-27",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "1964",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Las Cruces Bataan Memorial Clinic Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1964?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-18",
+            "latestAction": {
+                "actionDate": "2025-02-18",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "1444",
+            "policyArea": {
+                "name": "Native Americans"
+            },
+            "title": "Zuni Indian Tribe Water Rights Settlement Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1444?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-05",
+            "latestAction": {
+                "actionDate": "2025-02-05",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "1038",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Combating Rural Inflation Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1038?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-06",
+            "latestAction": {
+                "actionDate": "2024-09-17",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "9493",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Las Cruces Bataan Memorial Clinic Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9493?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-08-02",
+            "latestAction": {
+                "actionDate": "2024-09-11",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "9301",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "New Mexico Rural Veteran Health Care Access Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9301?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-24",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "9129",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Patient Debt Relief Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9129?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-10",
+            "latestAction": {
+                "actionDate": "2024-07-10",
+                "text": "Referred to the House Committee on Appropriations."
+            },
+            "number": "8992",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Stop Fentanyl at the Border Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8992?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-08",
+            "latestAction": {
+                "actionDate": "2024-07-23",
+                "text": "Subcommittee Hearings Held"
+            },
+            "number": "8951",
+            "policyArea": {
+                "name": "Native Americans"
+            },
+            "title": "Zuni Indian Tribe Water Rights Settlement Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8951?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-23",
+            "latestAction": {
+                "actionDate": "2024-05-23",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "108",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Commemorating the 100th anniversary of the designation of the Gila Wilderness.",
+            "type": "HCONRES",
+            "url": "https://api.congress.gov/v3/bill/118/hconres/108?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-22",
+            "latestAction": {
+                "actionDate": "2024-06-27",
+                "text": "Forwarded by Subcommittee to Full Committee (Amended) by Voice Vote."
+            },
+            "number": "8514",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Veteran Education Assistance Adjustment Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8514?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-22",
+            "latestAction": {
+                "actionDate": "2024-09-03",
+                "text": "Referred to the Subcommittee on Nutrition, Foreign Agriculture, and Horticulture."
+            },
+            "number": "8513",
+            "policyArea": {
+                "name": "Native Americans"
+            },
+            "title": "CSFP Tribal Nutrition Sovereignty Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8513?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-21",
+            "latestAction": {
+                "actionDate": "2024-09-03",
+                "text": "Referred to the Subcommittee on Conservation, Research, and Biotechnology."
+            },
+            "number": "8488",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Farmer to Farmer Education Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8488?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-15",
+            "latestAction": {
+                "actionDate": "2024-05-15",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "8417",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Rural Installation Job Protection Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8417?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-20",
+            "latestAction": {
+                "actionDate": "2024-04-20",
+                "text": "Referred to the House Committee on Agriculture."
+            },
+            "number": "8104",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Habitat Connectivity on Working Lands Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8104?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-17",
+            "latestAction": {
+                "actionDate": "2024-04-17",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "8058",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "No More Narcos Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8058?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-10",
+            "latestAction": {
+                "actionDate": "2024-04-10",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "1132",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Condemning Republican inaction to address comprehensive immigration reform and border security.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1132?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-15",
+            "latestAction": {
+                "actionDate": "2024-02-15",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "7400",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Inflation Relief Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7400?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-24",
+            "latestAction": {
+                "actionDate": "2023-11-24",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "6480",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Strengthening Our Workforce Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6480?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-15",
+            "latestAction": {
+                "actionDate": "2024-11-19",
+                "text": "Subcommittee Hearings Held"
+            },
+            "number": "6441",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Ranching Without Red Tape Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6441?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-07",
+            "latestAction": {
+                "actionDate": "2023-11-07",
+                "text": "Referred to the Subcommittee on Border Security and Enforcement."
+            },
+            "number": "6282",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Humane Accountability Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6282?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-07",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Trade."
+            },
+            "number": "6280",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Smart Border Protection Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6280?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-07",
+            "latestAction": {
+                "actionDate": "2023-11-07",
+                "text": "Referred to the Subcommittee on Counterterrorism, Law Enforcement, and Intelligence."
+            },
+            "number": "6281",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Stop COYOTES Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6281?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-21",
+            "latestAction": {
+                "actionDate": "2023-09-21",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "5669",
+            "policyArea": {
+                "name": "Native Americans"
+            },
+            "title": "Parity for Tribal Educators Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5669?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-08-15",
+            "latestAction": {
+                "actionDate": "2023-08-15",
+                "text": "Referred to the Committee on Education and the Workforce, and in addition to the Committee on Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "5222",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Energy Workers Health Improvement and Compensation Fund Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5222?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-30",
+            "latestAction": {
+                "actionDate": "2023-09-21",
+                "text": "Referred to the Subcommittee on Commodity Markets, Digital Assets, and Rural Development."
+            },
+            "number": "4455",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Community Facilities Program for Rural Clean School Bus Infrastructure Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4455?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-24",
+            "latestAction": {
+                "actionDate": "2023-05-25",
+                "text": "Referred to the Subcommittee on Border Security and Enforcement."
+            },
+            "number": "3658",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Joint Task Force to Combat Opioid Trafficking Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3658?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-04-26",
+            "latestAction": {
+                "actionDate": "2023-04-27",
+                "text": "Referred to the Subcommittee on Railroads, Pipelines, and Hazardous Materials."
+            },
+            "number": "2917",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Economic Opportunity for Border Communities Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2917?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-04-26",
+            "latestAction": {
+                "actionDate": "2023-04-27",
+                "text": "Referred to the Subcommittee on Aviation."
+            },
+            "number": "2916",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Expanding Regional Airports Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2916?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-04-26",
+            "latestAction": {
+                "actionDate": "2023-04-26",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "2915",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Farm Workforce Support Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2915?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-03-14",
+            "latestAction": {
+                "actionDate": "2023-04-14",
+                "text": "Referred to the Subcommittee on Federal Lands."
+            },
+            "number": "1611",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "M.H. Dutch Salmon Greater Gila Wild and Scenic River Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1611?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-01-12",
+            "latestAction": {
+                "actionDate": "2023-01-12",
+                "text": "Referred to the Committee on House Administration, and in addition to the Committee on Oversight and Accountability, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "352",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "McCARTHY Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/352?format=json"
+        },
+        {
+            "amendmentNumber": "58",
+            "congress": 118,
+            "introducedDate": "2023-01-26",
+            "latestAction": {
+                "actionDate": "2023-01-27",
+                "actionTime": "12:03:58",
+                "text": "On agreeing to the Vasquez amendment (A057) Failed by recorded vote: 187 - 240 (Roll no. 81). (consideration: CR H462)"
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/58?format=json"
+        },
+        {
+            "amendmentNumber": "57",
+            "congress": 118,
+            "introducedDate": "2023-01-26",
+            "latestAction": {
+                "actionDate": "2023-01-27",
+                "actionTime": "12:01:06",
+                "text": "On agreeing to the Vasquez amendment (A056) Failed by recorded vote: 204 - 224 (Roll no. 80). (consideration: CR H461-462)"
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/57?format=json"
+        }
+    ]
+}

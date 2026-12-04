@@ -1,0 +1,204 @@
+{
+    "pagination": {
+        "count": 13
+    },
+    "request": {
+        "bioguideId": "j000308",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 118,
+            "introducedDate": "2024-08-20",
+            "latestAction": {
+                "actionDate": "2024-08-20",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "9389",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "No Gratuities for Governing Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9389?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-15",
+            "latestAction": {
+                "actionDate": "2024-04-15",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "8004",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Expanding Child Care Access Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8004?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-11",
+            "latestAction": {
+                "actionDate": "2024-04-11",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "7952",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Coast Guard Reserve Parental Leave Parity Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7952?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-22",
+            "latestAction": {
+                "actionDate": "2024-03-22",
+                "text": "Referred to the House Committee on Education and the Workforce."
+            },
+            "number": "7804",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Proprietary Education Interagency Oversight Coordination Improvement Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7804?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-01-25",
+            "latestAction": {
+                "actionDate": "2024-01-25",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "7088",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Air Guard STATUS Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7088?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-12-06",
+            "latestAction": {
+                "actionDate": "2023-12-06",
+                "text": "Referred to the Committee on Ways and Means, and in addition to the Committee on Financial Services, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "6630",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "American Neighborhoods Protection Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6630?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-27",
+            "latestAction": {
+                "actionDate": "2023-09-27",
+                "text": "Referred to the House Committee on Science, Space, and Technology."
+            },
+            "number": "5759",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Post Quantum Cybersecurity Standards Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5759?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-26",
+            "latestAction": {
+                "actionDate": "2023-07-26",
+                "text": "Referred to the House Committee on Science, Space, and Technology."
+            },
+            "number": "4912",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "To require the evaluation of certain criteria relating to locations for deployment of successor radar systems of the National Weather Service, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4912?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-26",
+            "latestAction": {
+                "actionDate": "2023-07-26",
+                "text": "Referred to the House Committee on Science, Space, and Technology."
+            },
+            "number": "4913",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "To establish in the National Oceanic and Atmospheric Administration a program to improve precipitation forecasts, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4913?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-17",
+            "latestAction": {
+                "actionDate": "2023-07-17",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "4683",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Closing Loopholes for the Overseas Use and Development of Artificial Intelligence Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4683?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-04-13",
+            "latestAction": {
+                "actionDate": "2023-04-13",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "2597",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Reserve Component Parental Leave Parity Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2597?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-12",
+            "latestAction": {
+                "actionDate": "2024-03-12",
+                "text": "Referred to the House Committee on Science, Space, and Technology."
+            },
+            "number": "7632",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "To amend title 51, United States Code, to exempt from disclosure by NASA certain technical data, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7632?format=json"
+        },
+        {
+            "amendmentNumber": "72",
+            "congress": 118,
+            "introducedDate": "2023-01-27",
+            "latestAction": {
+                "actionDate": "2023-01-27",
+                "actionTime": "12:30:22",
+                "text": "On agreeing to the Jackson (NC) amendment (A071) Failed by recorded vote: 210 - 220 (Roll no. 90). (consideration: CR H468)"
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/72?format=json"
+        }
+    ]
+}

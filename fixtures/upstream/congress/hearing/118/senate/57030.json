@@ -1,0 +1,41 @@
+{
+    "hearing": {
+        "chamber": "Senate",
+        "citation": "S.Hrg.118-435",
+        "committees": [
+            {
+                "name": "Senate Government Operations Committee",
+                "systemCode": "ssga00",
+                "url": "https://api.congress.gov/v3/committee/senate/ssga00?format=json"
+            }
+        ],
+        "congress": 118,
+        "dates": [
+            {
+                "date": "2024-09-10"
+            }
+        ],
+        "formats": [
+            {
+                "type": "Formatted Text",
+                "url": "https://congress.gov/118/chrg/CHRG-118shrg57030/generated/CHRG-118shrg57030.htm"
+            },
+            {
+                "type": "PDF",
+                "url": "https://congress.gov/118/chrg/CHRG-118shrg57030/CHRG-118shrg57030.pdf"
+            }
+        ],
+        "jacketNumber": 57030,
+        "libraryOfCongressIdentifier": "LC76053",
+        "number": 435,
+        "title": "THE US COMPANIES' TECHNOLOGY FUELING THE RUSSIAN WAR MACHINE",
+        "updateDate": "2026-12-02T04:06:31Z"
+    },
+    "request": {
+        "chamber": "senate",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "57030"
+    }
+}

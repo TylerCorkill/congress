@@ -1,0 +1,76 @@
+{
+    "bill": {
+        "actions": {
+            "count": 4,
+            "url": "https://api.congress.gov/v3/bill/118/hr/2422/actions?format=json"
+        },
+        "committees": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hr/2422/committees?format=json"
+        },
+        "congress": 118,
+        "constitutionalAuthorityStatementText": "<pre>\n[Congressional Record Volume 169, Number 58 (Thursday, March 30, 2023)]\n[House]\nFrom the Congressional Record Online through the Government Publishing Office [<a href=\"https://www.gpo.gov\">www.gpo.gov</a>]\nBy Ms. ESHOO:\nH.R. 2422.\nCongress has the power to enact this legislation pursuant\nto the following:\nArticle 1, Section 8, Clause 3\nThe single subject of this legislation is:\nTo regulate the sound of tv advertisements\n[Page H1694]\n</pre>",
+        "cosponsors": {
+            "count": 10,
+            "countIncludingWithdrawnCosponsors": 10,
+            "url": "https://api.congress.gov/v3/bill/118/hr/2422/cosponsors?format=json"
+        },
+        "introducedDate": "2023-03-30",
+        "latestAction": {
+            "actionDate": "2023-04-07",
+            "text": "Referred to the Subcommittee on Communications and Technology."
+        },
+        "legislationUrl": "https://www.congress.gov/bill/118th-congress/house-bill/2422",
+        "number": "2422",
+        "originChamber": "House",
+        "originChamberCode": "H",
+        "policyArea": {
+            "name": "Science, Technology, Communications"
+        },
+        "relatedBills": {
+            "count": 3,
+            "url": "https://api.congress.gov/v3/bill/118/hr/2422/relatedbills?format=json"
+        },
+        "sponsors": [
+            {
+                "bioguideId": "E000215",
+                "district": 16,
+                "firstName": "ANNA",
+                "fullName": "Rep. Eshoo, Anna G. [D-CA-16]",
+                "isByRequest": "N",
+                "lastName": "ESHOO",
+                "middleName": "G.",
+                "party": "D",
+                "state": "CA",
+                "url": "https://api.congress.gov/v3/member/E000215?format=json"
+            }
+        ],
+        "subjects": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hr/2422/subjects?format=json"
+        },
+        "summaries": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hr/2422/summaries?format=json"
+        },
+        "textVersions": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hr/2422/text?format=json"
+        },
+        "title": "CALM Modernization Act of 2023",
+        "titles": {
+            "count": 4,
+            "url": "https://api.congress.gov/v3/bill/118/hr/2422/titles?format=json"
+        },
+        "type": "HR",
+        "updateDate": "2026-12-01T04:27:44Z",
+        "updateDateIncludingText": "2026-12-01T04:27:44Z"
+    },
+    "request": {
+        "billNumber": "2422",
+        "billType": "hr",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

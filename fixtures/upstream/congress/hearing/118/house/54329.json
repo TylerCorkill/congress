@@ -1,0 +1,44 @@
+{
+    "hearing": {
+        "associatedMeeting": {
+            "eventId": "115684",
+            "url": "https://api.congress.gov/v3/committee-meeting/118/house/115684?format=json"
+        },
+        "chamber": "House",
+        "citation": "H.Hrg.118",
+        "committees": [
+            {
+                "name": "House Agriculture Committee",
+                "systemCode": "hsag00",
+                "url": "https://api.congress.gov/v3/committee/house/hsag00?format=json"
+            }
+        ],
+        "congress": 118,
+        "dates": [
+            {
+                "date": "2023-04-19"
+            }
+        ],
+        "formats": [
+            {
+                "type": "Formatted Text",
+                "url": "https://congress.gov/118/chrg/CHRG-118hhrg54329/generated/CHRG-118hhrg54329.htm"
+            },
+            {
+                "type": "PDF",
+                "url": "https://congress.gov/118/chrg/CHRG-118hhrg54329/CHRG-118hhrg54329.pdf"
+            }
+        ],
+        "jacketNumber": 54329,
+        "libraryOfCongressIdentifier": "LC71058",
+        "title": "[ERRATA] HEARING FOR THE PURPOSE OF RECEIVING TESTIMONY FROM THE HONORABLE MICHAEL REGAN, ADMINISTRATOR, U.S. ENVIRONMENTAL PROTECTION AGENCY",
+        "updateDate": "2026-10-30T14:37:25Z"
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "54329"
+    }
+}

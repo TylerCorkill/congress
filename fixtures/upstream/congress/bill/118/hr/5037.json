@@ -1,0 +1,75 @@
+{
+    "bill": {
+        "actions": {
+            "count": 5,
+            "url": "https://api.congress.gov/v3/bill/118/hr/5037/actions?format=json"
+        },
+        "committees": {
+            "count": 3,
+            "url": "https://api.congress.gov/v3/bill/118/hr/5037/committees?format=json"
+        },
+        "congress": 118,
+        "constitutionalAuthorityStatementText": "<pre>\n[Congressional Record Volume 169, Number 130 (Thursday, July 27, 2023)]\n[House]\n[Pages H4145-H4146]\nFrom the Congressional Record Online through the Government Publishing Office [<a href=\"https://www.gpo.gov\">www.gpo.gov</a>]\nBy Ms. PORTER:\nH.R. 5037.\nCongress has the power to enact this legislation pursuant\nto the following:\n[[Page H4146]]\nArticle I, Section 8 of the U.S. Constitution\nThe single subject of this legislation is:\nTo amend the Family and Medical Leave Act of 1993, to\nrepeal certain limits on leave for married individuals\nemployed by the same employer.\n</pre>",
+        "cosponsors": {
+            "count": 27,
+            "countIncludingWithdrawnCosponsors": 27,
+            "url": "https://api.congress.gov/v3/bill/118/hr/5037/cosponsors?format=json"
+        },
+        "introducedDate": "2023-07-27",
+        "latestAction": {
+            "actionDate": "2023-07-27",
+            "text": "Referred to the Committee on Education and the Workforce, and in addition to the Committees on House Administration, and Oversight and Accountability, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+        },
+        "legislationUrl": "https://www.congress.gov/bill/118th-congress/house-bill/5037",
+        "number": "5037",
+        "originChamber": "House",
+        "originChamberCode": "H",
+        "policyArea": {
+            "name": "Labor and Employment"
+        },
+        "relatedBills": {
+            "count": 3,
+            "url": "https://api.congress.gov/v3/bill/118/hr/5037/relatedbills?format=json"
+        },
+        "sponsors": [
+            {
+                "bioguideId": "P000618",
+                "district": 47,
+                "firstName": "Katie",
+                "fullName": "Rep. Porter, Katie [D-CA-47]",
+                "isByRequest": "N",
+                "lastName": "Porter",
+                "party": "D",
+                "state": "CA",
+                "url": "https://api.congress.gov/v3/member/P000618?format=json"
+            }
+        ],
+        "subjects": {
+            "count": 4,
+            "url": "https://api.congress.gov/v3/bill/118/hr/5037/subjects?format=json"
+        },
+        "summaries": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hr/5037/summaries?format=json"
+        },
+        "textVersions": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hr/5037/text?format=json"
+        },
+        "title": "FAIR Leave Act",
+        "titles": {
+            "count": 4,
+            "url": "https://api.congress.gov/v3/bill/118/hr/5037/titles?format=json"
+        },
+        "type": "HR",
+        "updateDate": "2026-11-30T22:33:00Z",
+        "updateDateIncludingText": "2026-11-30T22:33:00Z"
+    },
+    "request": {
+        "billNumber": "5037",
+        "billType": "hr",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

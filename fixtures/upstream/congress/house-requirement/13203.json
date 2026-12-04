@@ -1,0 +1,17 @@
+{
+    "houseRequirement": {
+        "activeRecord": true,
+        "frequency": "Centennially.",
+        "legalAuthority": "Public Law 116–256, section 4(2); (134 Stat. 1142)",
+        "nature": "Proper ways to honor Route 66.",
+        "number": 13203,
+        "parentAgency": "Legislative Branch",
+        "submittingAgency": "Route 66 Centennial Commission",
+        "submittingOfficial": "Commission",
+        "updateDate": "2021-11-05"
+    },
+    "request": {
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

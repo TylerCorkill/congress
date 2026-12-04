@@ -1,0 +1,193 @@
+{
+    "committeeMeeting": {
+        "chamber": "House",
+        "committees": [
+            {
+                "name": "House Veterans' Affairs Subcommittee on Health",
+                "systemCode": "hsvr03",
+                "url": "https://api.congress.gov/v3/committee/house/hsvr03?format=json"
+            }
+        ],
+        "congress": 118,
+        "date": "2024-11-20T19:30:00Z",
+        "eventId": "117730",
+        "hearingTranscript": [
+            {
+                "jacketNumber": 58089,
+                "url": "https://api.congress.gov/v3/hearing/118/house/58089?format=json"
+            },
+            {
+                "jacketNumber": 57945,
+                "url": "https://api.congress.gov/v3/hearing/118/house/57945?format=json"
+            }
+        ],
+        "location": {
+            "building": "Cannon House Office Building",
+            "room": "360"
+        },
+        "meetingDocuments": [
+            {
+                "description": "Final Printed Hearing",
+                "documentType": "Hearing: Transcript",
+                "format": "PDF",
+                "name": "Final Printed Hearing",
+                "url": "https://www.congress.gov/118/meeting/house/117730/documents/HHRG-118-VR03-Transcript-20241120.pdf"
+            },
+            {
+                "description": "Statement for the Record - U.S. Government Accountability Office",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Statement for the Record - U.S. Government Accountability Office",
+                "url": "https://www.congress.gov/118/meeting/house/117730/documents/HHRG-118-VR03-20241120-SD002.pdf"
+            },
+            {
+                "description": "Statement for the Record - Mr. Restivo",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Statement for the Record - Mr. Restivo",
+                "url": "https://www.congress.gov/118/meeting/house/117730/documents/HHRG-118-VR03-20241120-SD003.pdf"
+            },
+            {
+                "description": "Statement for the Record - The American Legion",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Statement for the Record - The American Legion",
+                "url": "https://www.congress.gov/118/meeting/house/117730/documents/HHRG-118-VR03-20241120-SD004.pdf"
+            },
+            {
+                "description": "Hearing Notice",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Hearing Notice",
+                "url": "https://www.congress.gov/118/meeting/house/117730/documents/HHRG-118-VR03-20241120-SD001.pdf"
+            },
+            {
+                "description": "Witness List",
+                "documentType": "Hearing: Witness List",
+                "format": "PDF",
+                "name": "Witness List",
+                "url": "https://www.congress.gov/118/meeting/house/117730/documents/HHRG-118-VR03-WList-20241120.pdf"
+            }
+        ],
+        "meetingStatus": "Scheduled",
+        "title": "Life After Limb Loss: Examining VA Amputee Prosthetics Care",
+        "type": "Hearing",
+        "updateDate": "2026-08-10T15:26:21Z",
+        "witnessDocuments": [
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117730/witnesses/HHRG-118-VR03-TTF-BrownM-20241120.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117730/witnesses/HHRG-118-VR03-Bio-ScholtenJ-20241120.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117730/witnesses/HHRG-118-VR03-Bio-PaiA-20241120.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117730/witnesses/HHRG-118-VR03-Bio-CraigJ-20241120.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117730/witnesses/HHRG-118-VR03-Wstate-BrownM-20241120.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117730/witnesses/HHRG-118-VR03-Wstate-WhiteA-20241120.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117730/witnesses/HHRG-118-VR03-Bio-RamosJ-20241120.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117730/witnesses/HHRG-118-VR03-Bio-BrownM-20241120.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117730/witnesses/HHRG-118-VR03-Bio-WhiteA-20241120.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117730/witnesses/HHRG-118-VR03-Wstate-RamosJ-20241120.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117730/witnesses/HHRG-118-VR03-TTF-RamosJ-20241120.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117730/witnesses/HHRG-118-VR03-TTF-WhiteA-20241120.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117730/witnesses/HHRG-118-VR03-Wstate-SasloDNSAPRN-BCFAANPM-20241120.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117730/witnesses/HHRG-118-VR03-Bio-SasloDNSAPRN-BCFAANPM-20241120.pdf"
+            }
+        ],
+        "witnesses": [
+            {
+                "name": "Ms. Ashlie White",
+                "organization": "Amputee Coalition",
+                "position": "Chief Strategy and Programs Officer"
+            },
+            {
+                "name": "Dr. Joel Scholten",
+                "organization": "U.S. Department of Veterans Affairs, Veterans Health Administration",
+                "position": "Executive Director"
+            },
+            {
+                "name": "Dr. Ajit Pai",
+                "organization": "U.S. Department of Veterans Affairs, Veterans Health Administration",
+                "position": "Executive Director"
+            },
+            {
+                "name": "Mr. J. Drew Craig",
+                "organization": "U.S. Department of Veterans Affairs, Veterans Experience Office",
+                "position": "Design Chief"
+            },
+            {
+                "name": "Mr. Jose Ramos",
+                "organization": "Wounded Warrior Project",
+                "position": "Vice President of Government and Community Relations"
+            },
+            {
+                "name": "Mr. Matt Brown",
+                "organization": "The Independence Fund",
+                "position": "U.S. Army Veteran"
+            },
+            {
+                "name": "Mr. M. Christopher Saslo, DNS, APRN-BC, FAANP",
+                "organization": "U.S. Department of Veterans Affairs, Veterans Health Administration",
+                "position": "Assistant Under Secretary for Patient Care Services/Chief Nursing Officer"
+            }
+        ]
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "eventId": "117730",
+        "format": "json"
+    }
+}

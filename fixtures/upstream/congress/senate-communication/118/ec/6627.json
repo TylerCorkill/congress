@@ -1,0 +1,30 @@
+{
+    "request": {
+        "communicationNum": "6627",
+        "congress": "118",
+        "contentType": "application/json",
+        "execCommunicationType": "ec",
+        "format": "json"
+    },
+    "senateCommunication": {
+        "abstract": "A communication from the Secretary of the Treasury, transmitting, pursuant to law, a six-month periodic report on the national emergency that was declared in Executive Order 13818 with respect to serious human rights abuse and corruption; to the Committee on Banking, Housing, and Urban Affairs.",
+        "chamber": "Senate",
+        "committees": [
+            {
+                "name": "Banking, Housing, and Urban Affairs Committee",
+                "referralDate": "2024-12-02",
+                "systemCode": "ssbk00",
+                "url": "https://api.congress.gov/v3/committee/senate/ssbk00?format=json"
+            }
+        ],
+        "communicationType": {
+            "code": "EC",
+            "name": "Executive Communication"
+        },
+        "congress": 118,
+        "congressionalRecordDate": "2024-12-02",
+        "number": 6627,
+        "sessionNumber": 2,
+        "updateDate": "2026-08-10T13:15:10Z"
+    }
+}

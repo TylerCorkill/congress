@@ -1,0 +1,30 @@
+{
+    "request": {
+        "communicationNum": "904",
+        "congress": "118",
+        "contentType": "application/json",
+        "execCommunicationType": "ec",
+        "format": "json"
+    },
+    "senateCommunication": {
+        "abstract": "A communication from the Associate Director of the Regulatory Management Division, Environmental Protection Agency, transmitting, pursuant to law, the report of a rule entitled \"Diglycerol in Pesticide Formulations; Tolerance Exemption\" (FRL No. 10688-01-OCSPP) received during adjournment of the Senate in the Office of the President of the Senate on March 20, 2023; to the Committee on Agriculture, Nutrition, and Forestry.",
+        "chamber": "Senate",
+        "committees": [
+            {
+                "name": "Agriculture, Nutrition, and Forestry Committee",
+                "referralDate": "2023-03-30",
+                "systemCode": "ssaf00",
+                "url": "https://api.congress.gov/v3/committee/senate/ssaf00?format=json"
+            }
+        ],
+        "communicationType": {
+            "code": "EC",
+            "name": "Executive Communication"
+        },
+        "congress": 118,
+        "congressionalRecordDate": "2023-03-30",
+        "number": 904,
+        "sessionNumber": 1,
+        "updateDate": "2026-08-10T13:08:34Z"
+    }
+}

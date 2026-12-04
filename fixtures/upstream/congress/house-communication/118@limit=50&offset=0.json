@@ -1,0 +1,563 @@
+{
+    "houseCommunications": [
+        {
+            "chamber": "House",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 1148,
+            "updateDate": "2026-09-14",
+            "url": "https://api.congress.gov/v3/house-communication/118/ec/1148?format=json"
+        },
+        {
+            "chamber": "House",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 1150,
+            "updateDate": "2026-09-14",
+            "url": "https://api.congress.gov/v3/house-communication/118/ec/1150?format=json"
+        },
+        {
+            "chamber": "House",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 1151,
+            "updateDate": "2026-09-14",
+            "url": "https://api.congress.gov/v3/house-communication/118/ec/1151?format=json"
+        },
+        {
+            "chamber": "House",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 1413,
+            "updateDate": "2026-09-14",
+            "url": "https://api.congress.gov/v3/house-communication/118/ec/1413?format=json"
+        },
+        {
+            "chamber": "House",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 1986,
+            "updateDate": "2026-09-14",
+            "url": "https://api.congress.gov/v3/house-communication/118/ec/1986?format=json"
+        },
+        {
+            "chamber": "House",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 2439,
+            "updateDate": "2026-09-14",
+            "url": "https://api.congress.gov/v3/house-communication/118/ec/2439?format=json"
+        },
+        {
+            "chamber": "House",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 3057,
+            "updateDate": "2026-09-14",
+            "url": "https://api.congress.gov/v3/house-communication/118/ec/3057?format=json"
+        },
+        {
+            "chamber": "House",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 3133,
+            "updateDate": "2026-09-14",
+            "url": "https://api.congress.gov/v3/house-communication/118/ec/3133?format=json"
+        },
+        {
+            "chamber": "House",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 3654,
+            "updateDate": "2026-09-14",
+            "url": "https://api.congress.gov/v3/house-communication/118/ec/3654?format=json"
+        },
+        {
+            "chamber": "House",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 4938,
+            "updateDate": "2026-09-14",
+            "url": "https://api.congress.gov/v3/house-communication/118/ec/4938?format=json"
+        },
+        {
+            "chamber": "House",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 5457,
+            "updateDate": "2026-09-14",
+            "url": "https://api.congress.gov/v3/house-communication/118/ec/5457?format=json"
+        },
+        {
+            "chamber": "House",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 280,
+            "updateDate": "2026-04-29",
+            "url": "https://api.congress.gov/v3/house-communication/118/ec/280?format=json"
+        },
+        {
+            "chamber": "House",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 279,
+            "updateDate": "2026-04-29",
+            "url": "https://api.congress.gov/v3/house-communication/118/ec/279?format=json"
+        },
+        {
+            "chamber": "House",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 278,
+            "updateDate": "2026-04-29",
+            "url": "https://api.congress.gov/v3/house-communication/118/ec/278?format=json"
+        },
+        {
+            "chamber": "House",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 281,
+            "updateDate": "2026-04-29",
+            "url": "https://api.congress.gov/v3/house-communication/118/ec/281?format=json"
+        },
+        {
+            "chamber": "House",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 275,
+            "updateDate": "2026-04-29",
+            "url": "https://api.congress.gov/v3/house-communication/118/ec/275?format=json"
+        },
+        {
+            "chamber": "House",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 276,
+            "updateDate": "2026-04-29",
+            "url": "https://api.congress.gov/v3/house-communication/118/ec/276?format=json"
+        },
+        {
+            "chamber": "House",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 277,
+            "updateDate": "2026-04-29",
+            "url": "https://api.congress.gov/v3/house-communication/118/ec/277?format=json"
+        },
+        {
+            "chamber": "House",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 272,
+            "updateDate": "2026-04-29",
+            "url": "https://api.congress.gov/v3/house-communication/118/ec/272?format=json"
+        },
+        {
+            "chamber": "House",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 273,
+            "updateDate": "2026-04-29",
+            "url": "https://api.congress.gov/v3/house-communication/118/ec/273?format=json"
+        },
+        {
+            "chamber": "House",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 274,
+            "updateDate": "2026-04-29",
+            "url": "https://api.congress.gov/v3/house-communication/118/ec/274?format=json"
+        },
+        {
+            "chamber": "House",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 266,
+            "updateDate": "2026-04-29",
+            "url": "https://api.congress.gov/v3/house-communication/118/ec/266?format=json"
+        },
+        {
+            "chamber": "House",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 269,
+            "updateDate": "2026-04-29",
+            "url": "https://api.congress.gov/v3/house-communication/118/ec/269?format=json"
+        },
+        {
+            "chamber": "House",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 267,
+            "updateDate": "2026-04-29",
+            "url": "https://api.congress.gov/v3/house-communication/118/ec/267?format=json"
+        },
+        {
+            "chamber": "House",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 270,
+            "updateDate": "2026-04-29",
+            "url": "https://api.congress.gov/v3/house-communication/118/ec/270?format=json"
+        },
+        {
+            "chamber": "House",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 268,
+            "updateDate": "2026-04-29",
+            "url": "https://api.congress.gov/v3/house-communication/118/ec/268?format=json"
+        },
+        {
+            "chamber": "House",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 271,
+            "updateDate": "2026-04-29",
+            "url": "https://api.congress.gov/v3/house-communication/118/ec/271?format=json"
+        },
+        {
+            "chamber": "House",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 262,
+            "updateDate": "2026-04-29",
+            "url": "https://api.congress.gov/v3/house-communication/118/ec/262?format=json"
+        },
+        {
+            "chamber": "House",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 261,
+            "updateDate": "2026-04-29",
+            "url": "https://api.congress.gov/v3/house-communication/118/ec/261?format=json"
+        },
+        {
+            "chamber": "House",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 264,
+            "updateDate": "2026-04-29",
+            "url": "https://api.congress.gov/v3/house-communication/118/ec/264?format=json"
+        },
+        {
+            "chamber": "House",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 265,
+            "updateDate": "2026-04-29",
+            "url": "https://api.congress.gov/v3/house-communication/118/ec/265?format=json"
+        },
+        {
+            "chamber": "House",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 263,
+            "updateDate": "2026-04-29",
+            "url": "https://api.congress.gov/v3/house-communication/118/ec/263?format=json"
+        },
+        {
+            "chamber": "House",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 259,
+            "updateDate": "2026-04-29",
+            "url": "https://api.congress.gov/v3/house-communication/118/ec/259?format=json"
+        },
+        {
+            "chamber": "House",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 260,
+            "updateDate": "2026-04-29",
+            "url": "https://api.congress.gov/v3/house-communication/118/ec/260?format=json"
+        },
+        {
+            "chamber": "House",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 256,
+            "updateDate": "2026-04-29",
+            "url": "https://api.congress.gov/v3/house-communication/118/ec/256?format=json"
+        },
+        {
+            "chamber": "House",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 257,
+            "updateDate": "2026-04-29",
+            "url": "https://api.congress.gov/v3/house-communication/118/ec/257?format=json"
+        },
+        {
+            "chamber": "House",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 258,
+            "updateDate": "2026-04-29",
+            "url": "https://api.congress.gov/v3/house-communication/118/ec/258?format=json"
+        },
+        {
+            "chamber": "House",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 255,
+            "updateDate": "2026-04-29",
+            "url": "https://api.congress.gov/v3/house-communication/118/ec/255?format=json"
+        },
+        {
+            "chamber": "House",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 252,
+            "updateDate": "2026-04-29",
+            "url": "https://api.congress.gov/v3/house-communication/118/ec/252?format=json"
+        },
+        {
+            "chamber": "House",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 253,
+            "updateDate": "2026-04-29",
+            "url": "https://api.congress.gov/v3/house-communication/118/ec/253?format=json"
+        },
+        {
+            "chamber": "House",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 254,
+            "updateDate": "2026-04-29",
+            "url": "https://api.congress.gov/v3/house-communication/118/ec/254?format=json"
+        },
+        {
+            "chamber": "House",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 249,
+            "updateDate": "2026-04-29",
+            "url": "https://api.congress.gov/v3/house-communication/118/ec/249?format=json"
+        },
+        {
+            "chamber": "House",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 250,
+            "updateDate": "2026-04-29",
+            "url": "https://api.congress.gov/v3/house-communication/118/ec/250?format=json"
+        },
+        {
+            "chamber": "House",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 251,
+            "updateDate": "2026-04-29",
+            "url": "https://api.congress.gov/v3/house-communication/118/ec/251?format=json"
+        },
+        {
+            "chamber": "House",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 244,
+            "updateDate": "2026-04-29",
+            "url": "https://api.congress.gov/v3/house-communication/118/ec/244?format=json"
+        },
+        {
+            "chamber": "House",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 245,
+            "updateDate": "2026-04-29",
+            "url": "https://api.congress.gov/v3/house-communication/118/ec/245?format=json"
+        },
+        {
+            "chamber": "House",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 247,
+            "updateDate": "2026-04-29",
+            "url": "https://api.congress.gov/v3/house-communication/118/ec/247?format=json"
+        },
+        {
+            "chamber": "House",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 246,
+            "updateDate": "2026-04-29",
+            "url": "https://api.congress.gov/v3/house-communication/118/ec/246?format=json"
+        },
+        {
+            "chamber": "House",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 248,
+            "updateDate": "2026-04-29",
+            "url": "https://api.congress.gov/v3/house-communication/118/ec/248?format=json"
+        },
+        {
+            "chamber": "House",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 241,
+            "updateDate": "2026-04-29",
+            "url": "https://api.congress.gov/v3/house-communication/118/ec/241?format=json"
+        }
+    ],
+    "pagination": {
+        "count": 6916,
+        "next": "https://api.congress.gov/v3/house-communication/118?offset=50&limit=50&format=json"
+    },
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

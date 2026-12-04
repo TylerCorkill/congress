@@ -1,0 +1,17 @@
+{
+    "houseRequirement": {
+        "activeRecord": true,
+        "frequency": "Not later than January 19, 2020.",
+        "legalAuthority": "Public Law 116–93, section 112(2); (133 Stat. 2396)",
+        "nature": "Classified information contained in the findings of the investigation into the effect on national security of imports of automobiles and automotive parts.",
+        "number": 13160,
+        "parentAgency": "Department of Commerce",
+        "submittingAgency": "Department of Commerce",
+        "submittingOfficial": "Secretary",
+        "updateDate": "2021-11-05"
+    },
+    "request": {
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

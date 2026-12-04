@@ -1,0 +1,71 @@
+{
+    "bill": {
+        "actions": {
+            "count": 3,
+            "url": "https://api.congress.gov/v3/bill/118/hr/8851/actions?format=json"
+        },
+        "committees": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hr/8851/committees?format=json"
+        },
+        "congress": 118,
+        "constitutionalAuthorityStatementText": "<pre>\n[Congressional Record Volume 170, Number 107 (Wednesday, June 26, 2024)]\n[House]\nFrom the Congressional Record Online through the Government Publishing Office [<a href=\"https://www.gpo.gov\">www.gpo.gov</a>]\nBy Mr. VARGAS:\nH.R. 8851.\nCongress has the power to enact this legislation pursuant\nto the following:\nClause 1 of Section 8 of Article 1 of the Constitution.\nThe single subject of this legislation is:\nTo require U.S. Citizenship and Immigration Services to\nfacilitate naturalization services for noncitizen veterans\nwho have been removed from the United States or are\ninadmissible.\n[Page H4321]\n</pre>",
+        "cosponsors": {
+            "count": 7,
+            "countIncludingWithdrawnCosponsors": 7,
+            "url": "https://api.congress.gov/v3/bill/118/hr/8851/cosponsors?format=json"
+        },
+        "introducedDate": "2024-06-26",
+        "latestAction": {
+            "actionDate": "2024-06-26",
+            "text": "Referred to the House Committee on the Judiciary."
+        },
+        "legislationUrl": "https://www.congress.gov/bill/118th-congress/house-bill/8851",
+        "number": "8851",
+        "originChamber": "House",
+        "originChamberCode": "H",
+        "policyArea": {
+            "name": "Immigration"
+        },
+        "relatedBills": {
+            "count": 3,
+            "url": "https://api.congress.gov/v3/bill/118/hr/8851/relatedbills?format=json"
+        },
+        "sponsors": [
+            {
+                "bioguideId": "V000130",
+                "district": 52,
+                "firstName": "Juan",
+                "fullName": "Rep. Vargas, Juan [D-CA-52]",
+                "isByRequest": "N",
+                "lastName": "Vargas",
+                "party": "D",
+                "state": "CA",
+                "url": "https://api.congress.gov/v3/member/V000130?format=json"
+            }
+        ],
+        "subjects": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hr/8851/subjects?format=json"
+        },
+        "textVersions": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hr/8851/text?format=json"
+        },
+        "title": "Strengthening Citizenship Services for Veterans Act",
+        "titles": {
+            "count": 3,
+            "url": "https://api.congress.gov/v3/bill/118/hr/8851/titles?format=json"
+        },
+        "type": "HR",
+        "updateDate": "2026-11-25T22:21:34Z",
+        "updateDateIncludingText": "2026-11-25T22:21:34Z"
+    },
+    "request": {
+        "billNumber": "8851",
+        "billType": "hr",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

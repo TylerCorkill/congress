@@ -1,0 +1,16 @@
+{
+    "houseRequirement": {
+        "frequency": "Not later than six months after February 14, 2012.",
+        "legalAuthority": "Public Law 112–95, section 829(1); (126 Stat. 134)",
+        "nature": "Clarification of Memorandum of Understanding with OSHA.",
+        "number": 11865,
+        "parentAgency": "Department of Transportation",
+        "submittingAgency": "Federal Aviation Administration",
+        "submittingOfficial": "Administrator",
+        "updateDate": "2021-11-05"
+    },
+    "request": {
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

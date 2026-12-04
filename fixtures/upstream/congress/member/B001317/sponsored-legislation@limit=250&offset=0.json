@@ -1,0 +1,657 @@
+{
+    "pagination": {
+        "count": 46
+    },
+    "request": {
+        "bioguideId": "b001317",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-18",
+            "latestAction": {
+                "actionDate": "2026-03-18",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "7974",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To amend the Federal Funding Accountability and Transparency Act of 2006 to ensure real-time public access to Federal award information.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7974?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-21",
+            "latestAction": {
+                "actionDate": "2026-01-21",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "7169",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "UBER Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7169?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-17",
+            "latestAction": {
+                "actionDate": "2025-06-17",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "4021",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Patriotism Not Pride Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4021?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-13",
+            "latestAction": {
+                "actionDate": "2025-05-13",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "3330",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Energy Freedom Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3330?format=json"
+        },
+        {
+            "amendmentNumber": "762",
+            "congress": 118,
+            "introducedDate": "2023-11-14",
+            "latestAction": {
+                "actionDate": "2023-11-14",
+                "actionTime": "19:09:44",
+                "text": "On agreeing to the Brecheen amendment (A038) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/762?format=json"
+        },
+        {
+            "amendmentNumber": "667",
+            "congress": 118,
+            "introducedDate": "2023-11-08",
+            "latestAction": {
+                "actionDate": "2023-11-08",
+                "actionTime": "12:00:07",
+                "text": "On agreeing to the Brecheen amendment (A012) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/667?format=json"
+        },
+        {
+            "amendmentNumber": "622",
+            "congress": 118,
+            "introducedDate": "2023-11-06",
+            "latestAction": {
+                "actionDate": "2023-11-07",
+                "actionTime": "14:30:04",
+                "text": "On agreeing to the Brecheen amendment (A011) Failed by recorded vote: 174 - 252 (Roll no. 607)."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/622?format=json"
+        },
+        {
+            "amendmentNumber": "310",
+            "congress": 118,
+            "introducedDate": "2023-09-26",
+            "latestAction": {
+                "actionDate": "2023-09-27",
+                "actionTime": "00:28:55",
+                "text": "On agreeing to the Brecheen amendment (A007) Failed by recorded vote: 86 - 343 (Roll no. 411)."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/310?format=json"
+        },
+        {
+            "amendmentNumber": "311",
+            "congress": 118,
+            "introducedDate": "2023-09-26",
+            "latestAction": {
+                "actionDate": "2023-09-27",
+                "actionTime": "00:31:54",
+                "text": "On agreeing to the Brecheen amendment (A008) Failed by recorded vote: 89 - 341 (Roll no. 412)."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/311?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-10",
+            "latestAction": {
+                "actionDate": "2025-04-10",
+                "text": "Referred to the Subcommittee on Highways and Transit."
+            },
+            "number": "2819",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "DRIVE Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2819?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-27",
+            "latestAction": {
+                "actionDate": "2025-04-18",
+                "text": "Referred to the Subcommittee on Nutrition and Foreign Agriculture."
+            },
+            "number": "2407",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "SNAP Reform and Upward Mobility Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2407?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-21",
+            "latestAction": {
+                "actionDate": "2025-04-30",
+                "text": "Subcommittee Hearings Held"
+            },
+            "number": "1451",
+            "policyArea": {
+                "name": "Native Americans"
+            },
+            "title": "Quapaw Tribal Settlement Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1451?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-14",
+            "latestAction": {
+                "actionDate": "2025-02-14",
+                "text": "Referred to the House Committee on Appropriations."
+            },
+            "number": "1370",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "USA FIRST Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1370?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-24",
+            "latestAction": {
+                "actionDate": "2025-01-24",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "719",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "No Abortion Coverage for Medicaid Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/719?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-24",
+            "latestAction": {
+                "actionDate": "2025-01-24",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "720",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Protecting Life in Health Savings Accounts Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/720?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-23",
+            "latestAction": {
+                "actionDate": "2025-01-23",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "59",
+            "policyArea": {
+                "name": "Civil Rights and Liberties, Minority Issues"
+            },
+            "title": "Expressing the sense of the House of Representatives that the sermon given by the Right Reverend Mariann Edgar Budde at the National Prayer Service on January 21st, 2025, at the National Cathedral was a display of political activism and condemning its distorted message.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/59?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-16",
+            "latestAction": {
+                "actionDate": "2025-02-14",
+                "text": "Referred to the Subcommittee on Nutrition and Foreign Agriculture."
+            },
+            "number": "479",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Healthy SNAP Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/479?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-12-18",
+            "latestAction": {
+                "actionDate": "2024-12-18",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "10472",
+            "policyArea": {
+                "name": "Native Americans"
+            },
+            "title": "Quapaw Tribal Settlement Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10472?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-24",
+            "latestAction": {
+                "actionDate": "2024-09-24",
+                "text": "Referred to the Committee on Rules, and in addition to the Committee on the Budget, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "9777",
+            "policyArea": {
+                "name": "Economics and Public Finance"
+            },
+            "title": "To amend the Congressional Budget and Impoundment Control Act of 1974 to require any cost estimate for a bill or joint resolution prepared by the Congressional Budget Office to include the cost to each United States citizen for carrying out such measure, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9777?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-23",
+            "latestAction": {
+                "actionDate": "2024-09-23",
+                "text": "Referred to the Committee on Foreign Affairs, and in addition to the Committee on Financial Services, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "9757",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "No More Taxpayer Cash for the Taliban Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9757?format=json"
+        },
+        {
+            "amendmentNumber": "1141",
+            "congress": 118,
+            "introducedDate": "2024-07-23",
+            "latestAction": {
+                "actionDate": "2024-07-23",
+                "actionTime": "20:49:15",
+                "text": "On agreeing to the Brecheen amendment (A019) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/1141?format=json"
+        },
+        {
+            "amendmentNumber": "1144",
+            "congress": 118,
+            "introducedDate": "2024-07-23",
+            "latestAction": {
+                "actionDate": "2024-07-24",
+                "actionTime": "11:01:12",
+                "text": "On agreeing to the Brecheen amendment (A022) Failed by recorded vote: 156 - 236 (Roll no. 387). (consideration: CR H4874-4875)"
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/1144?format=json"
+        },
+        {
+            "amendmentNumber": "1088",
+            "congress": 118,
+            "introducedDate": "2024-07-23",
+            "latestAction": {
+                "actionDate": "2024-07-23",
+                "actionTime": "11:50:12",
+                "text": "On agreeing to the Brecheen amendment (A002) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/1088?format=json"
+        },
+        {
+            "amendmentNumber": "1143",
+            "congress": 118,
+            "introducedDate": "2024-07-23",
+            "latestAction": {
+                "actionDate": "2024-07-23",
+                "actionTime": "21:49:16",
+                "text": "On agreeing to the Brecheen amendment (A021) Failed by recorded vote: 147 - 269 (Roll no. 386)."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/1143?format=json"
+        },
+        {
+            "amendmentNumber": "1142",
+            "congress": 118,
+            "introducedDate": "2024-07-23",
+            "latestAction": {
+                "actionDate": "2024-07-23",
+                "actionTime": "20:55:50",
+                "text": "On agreeing to the Brecheen amendment (A020) Failed by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/1142?format=json"
+        },
+        {
+            "amendmentNumber": "1145",
+            "congress": 118,
+            "introducedDate": "2024-07-23",
+            "latestAction": {
+                "actionDate": "2024-07-24",
+                "actionTime": "11:06:38",
+                "text": "On agreeing to the Brecheen amendment (A023) Agreed to by recorded vote: 211 - 202 (Roll no. 388). (consideration: CR H4875)"
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/1145?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-22",
+            "latestAction": {
+                "actionDate": "2024-07-22",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "9080",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Secret Service Readiness Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9080?format=json"
+        },
+        {
+            "amendmentNumber": "1030",
+            "congress": 118,
+            "introducedDate": "2024-06-26",
+            "latestAction": {
+                "actionDate": "2024-06-27",
+                "actionTime": "11:03:03",
+                "text": "On agreeing to the Brecheen amendment (A002) Failed by recorded vote: 164 - 246 (Roll no. 297). (consideration: CR H1030)"
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/1030?format=json"
+        },
+        {
+            "amendmentNumber": "1032",
+            "congress": 118,
+            "introducedDate": "2024-06-26",
+            "latestAction": {
+                "actionDate": "2024-06-27",
+                "actionTime": "11:09:55",
+                "text": "On agreeing to the Brecheen amendment (A004) Failed by recorded vote: 164 - 244 (Roll no. 299). (consideration: CR H4335-4336)"
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/1032?format=json"
+        },
+        {
+            "amendmentNumber": "1031",
+            "congress": 118,
+            "introducedDate": "2024-06-26",
+            "latestAction": {
+                "actionDate": "2024-06-27",
+                "actionTime": "11:06:51",
+                "text": "On agreeing to the Brecheen amendment (A003) Failed by recorded vote: 180 - 227 (Roll no. 298). (consideration: CR H4335)"
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/1031?format=json"
+        },
+        {
+            "amendmentNumber": "988",
+            "congress": 118,
+            "introducedDate": "2024-06-13",
+            "latestAction": {
+                "actionDate": "2024-06-13",
+                "actionTime": "15:27:03",
+                "text": "On agreeing to the Brecheen amendment (A030) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/988?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-14",
+            "latestAction": {
+                "actionDate": "2024-02-14",
+                "text": "Referred to the Committee on Rules, and in addition to the Committee on the Budget, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "7345",
+            "policyArea": {
+                "name": "Economics and Public Finance"
+            },
+            "title": "Waiving the Rules Disclosure, Transparency, and Accountability Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7345?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-12-14",
+            "latestAction": {
+                "actionDate": "2023-12-15",
+                "text": "Referred to the Subcommittee on Energy, Climate and Grid Security."
+            },
+            "number": "6793",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Small Business Ceiling Fan Manufacturer Protection Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6793?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-21",
+            "latestAction": {
+                "actionDate": "2023-11-21",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "6460",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "No Taxpayer Abortions for Unaccompanied Minors Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6460?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-21",
+            "latestAction": {
+                "actionDate": "2023-11-24",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "6459",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "No Abortion Coverage for Medicaid Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6459?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-09",
+            "latestAction": {
+                "actionDate": "2023-11-09",
+                "text": "Referred to the Committee on Foreign Affairs, and in addition to the Committee on the Judiciary, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "6325",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Stop Stealing Like There’s No Tomorrow Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6325?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-08",
+            "latestAction": {
+                "actionDate": "2023-11-08",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "6289",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Stop Climate Hysteria in Diplomacy Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6289?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-02",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "6177",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "No Taxpayer Funding for Researchers Who Prey on Children Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6177?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-01",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Work and Welfare."
+            },
+            "number": "6133",
+            "policyArea": {
+                "name": "Families"
+            },
+            "title": "Protecting Religious Freedom for Foster Families Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6133?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-27",
+            "latestAction": {
+                "actionDate": "2023-08-28",
+                "text": "Referred to the Subcommittee on Nutrition, Foreign Agriculture, and Horticulture."
+            },
+            "number": "4964",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Thrifty Food Plan Accountability Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4964?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-19",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "4727",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "No Obamacare for Illegal Aliens Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4727?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-06",
+            "latestAction": {
+                "actionDate": "2024-12-23",
+                "text": "Became Public Law No: 118-171."
+            },
+            "number": "4467",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "DHS Border Services Contracts Review Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4467?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-30",
+            "latestAction": {
+                "actionDate": "2023-06-30",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "4398",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Patriotism Not Pride Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4398?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-13",
+            "latestAction": {
+                "actionDate": "2023-07-28",
+                "text": "Referred to the Subcommittee on Nutrition, Foreign Agriculture, and Horticulture."
+            },
+            "number": "4058",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Healthy SNAP Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4058?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-12",
+            "latestAction": {
+                "actionDate": "2023-06-16",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "4012",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Stop Government Overreach in Ranching Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4012?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-02",
+            "latestAction": {
+                "actionDate": "2023-05-03",
+                "text": "Referred to the Subcommittee on Highways and Transit."
+            },
+            "number": "3039",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "DRIVE Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3039?format=json"
+        }
+    ]
+}

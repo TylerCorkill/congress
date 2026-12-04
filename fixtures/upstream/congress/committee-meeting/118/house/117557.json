@@ -1,0 +1,111 @@
+{
+    "committeeMeeting": {
+        "chamber": "House",
+        "committees": [
+            {
+                "name": "House Veterans' Affairs",
+                "systemCode": "hsvr00",
+                "url": "https://api.congress.gov/v3/committee/house/hsvr00?format=json"
+            }
+        ],
+        "congress": 118,
+        "date": "2024-09-10T14:30:00Z",
+        "eventId": "117557",
+        "hearingTranscript": [
+            {
+                "jacketNumber": 58088,
+                "url": "https://api.congress.gov/v3/hearing/118/house/58088?format=json"
+            },
+            {
+                "jacketNumber": 57072,
+                "url": "https://api.congress.gov/v3/hearing/118/house/57072?format=json"
+            }
+        ],
+        "location": {
+            "building": "Cannon House Office Building",
+            "room": "360"
+        },
+        "meetingDocuments": [
+            {
+                "description": "Witness List",
+                "documentType": "Hearing: Witness List",
+                "format": "PDF",
+                "name": "Witness List",
+                "url": "https://www.congress.gov/118/meeting/house/117557/documents/HHRG-118-VR00-WList-20240910.pdf"
+            },
+            {
+                "description": "Statement for the Record - Veterans of Foreign Wars of the United States",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Statement for the Record - Veterans of Foreign Wars of the United States",
+                "url": "https://www.congress.gov/118/meeting/house/117557/documents/HHRG-118-VR00-20240910-SD002.pdf"
+            },
+            {
+                "description": "Statement for the Record - Concerned Veterans for America",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Statement for the Record - Concerned Veterans for America",
+                "url": "https://www.congress.gov/118/meeting/house/117557/documents/HHRG-118-VR00-20240910-SD003.pdf"
+            },
+            {
+                "description": "Hearing Notice",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Hearing Notice",
+                "url": "https://www.congress.gov/118/meeting/house/117557/documents/HHRG-118-VR00-20240910-SD001.pdf"
+            },
+            {
+                "description": "Final Printed Hearing",
+                "documentType": "Hearing: Transcript",
+                "format": "PDF",
+                "name": "Final Printed Hearing",
+                "url": "https://www.congress.gov/118/meeting/house/117557/documents/HHRG-118-VR00-Transcript-20240910.pdf"
+            }
+        ],
+        "meetingStatus": "Rescheduled",
+        "title": "Accountable or Absent?: Examining VA Leadership Under the Biden-Harris Administration",
+        "type": "Hearing",
+        "updateDate": "2026-04-01T14:42:10Z",
+        "witnessDocuments": [
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117557/witnesses/HHRG-118-VR00-Wstate-MissalM-20240910.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117557/witnesses/HHRG-118-VR00-Wstate-JacobsJ-20240910.pdf"
+            }
+        ],
+        "witnesses": [
+            {
+                "name": "Mr. Edward J. Murray",
+                "organization": "U.S. Department of Veterans Affairs",
+                "position": "Acting Assistant Secretary for Management and Chief Financial Officer"
+            },
+            {
+                "name": "The Honorable Shereef Elnahal",
+                "organization": "U.S. Department of Veterans Affairs",
+                "position": "Under Secretary for Health"
+            },
+            {
+                "name": "The Honorable Joshua Jacobs",
+                "organization": "U.S. Department of Veterans Affairs",
+                "position": "Under Secretary for Benefits"
+            },
+            {
+                "name": "The Honorable Michael J. Missal",
+                "organization": "U.S. Department of Veterans Affairs",
+                "position": "Inspector General"
+            }
+        ]
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "eventId": "117557",
+        "format": "json"
+    }
+}

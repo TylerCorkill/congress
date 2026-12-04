@@ -10,3 +10,4 @@ next-env.d.ts
 storybook-static/
 # Built from congress.json + observed.json by `npm run codegen`.
 packages/congress-api/openapi/congress.patched.json
+coverage/

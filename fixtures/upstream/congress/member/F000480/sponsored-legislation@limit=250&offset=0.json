@@ -1,0 +1,342 @@
+{
+    "pagination": {
+        "count": 22
+    },
+    "request": {
+        "bioguideId": "f000480",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-11-18",
+            "latestAction": {
+                "actionDate": "2026-11-18",
+                "text": "Referred to the House Committee on Homeland Security."
+            },
+            "number": "11055",
+            "policyArea": {
+                "name": null
+            },
+            "title": "BRIDGE AI Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/11055?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-11-12",
+            "latestAction": {
+                "actionDate": "2026-11-12",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "11015",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "PHD Talent Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/11015?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-19",
+            "latestAction": {
+                "actionDate": "2026-05-19",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "8892",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "CAL Repayment Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8892?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-12",
+            "latestAction": {
+                "actionDate": "2026-05-20",
+                "text": "Ordered to be Reported (Amended) by Voice Vote."
+            },
+            "number": "8748",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Surface Transportation Research and Development Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8748?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-14",
+            "latestAction": {
+                "actionDate": "2026-02-24",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Commerce, Science, and Transportation."
+            },
+            "number": "390",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "ACERO Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/390?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-17",
+            "latestAction": {
+                "actionDate": "2026-09-17",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "1561",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Expressing support for the designation of the third week of September as \"Fungal Disease Awareness Week\" and encouraging efforts to improve awareness, diagnosis, treatment, surveillance, and prevention of fungal diseases in the United States.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1561?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-08-06",
+            "latestAction": {
+                "actionDate": "2026-09-16",
+                "text": "Received in the Senate."
+            },
+            "number": "210",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to \"California State Nonroad Engine Pollution Control Standards; Ocean-Going Vessels At-Berth; Notice of Decision\".",
+            "type": "HJRES",
+            "url": "https://api.congress.gov/v3/bill/119/hjres/210?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-23",
+            "latestAction": {
+                "actionDate": "2025-07-24",
+                "text": "Referred to the Subcommittee on Highways and Transit."
+            },
+            "number": "4661",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "AMERICA DRIVES Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4661?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-06",
+            "latestAction": {
+                "actionDate": "2026-04-06",
+                "text": "Referred to the House Committee on Science, Space, and Technology."
+            },
+            "number": "8198",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "OUTPACE in Space Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8198?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-05",
+            "latestAction": {
+                "actionDate": "2026-03-05",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "7825",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Doug LaMalfa Protect Innocent Victims of Taxation After Fire Extension Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7825?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-09",
+            "latestAction": {
+                "actionDate": "2026-02-09",
+                "text": "Referred to the Committee on the Judiciary, and in addition to the Committee on Oversight and Government Reform, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "7413",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "HIRE DEA Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7413?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-19",
+            "latestAction": {
+                "actionDate": "2025-09-20",
+                "text": "Referred to the Subcommittee on Water Resources and Environment."
+            },
+            "number": "5513",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "To amend the Federal Water Pollution Control Act to make certain technology investments eligible for additional subsidization, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5513?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-15",
+            "latestAction": {
+                "actionDate": "2026-06-25",
+                "text": "Ordered to be Reported in the Nature of a Substitute (Amended) by the Yeas and Nays: 33 - 0."
+            },
+            "number": "5351",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "NSF AI Education Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5351?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-06",
+            "latestAction": {
+                "actionDate": "2025-06-06",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "3810",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "SKIM Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3810?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-08",
+            "latestAction": {
+                "actionDate": "2026-12-01",
+                "text": "Committee on Energy and Natural Resources. Ordered to be reported without amendment favorably."
+            },
+            "number": "2709",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Save Our Sequoias Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2709?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-12",
+            "latestAction": {
+                "actionDate": "2025-05-21",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Commerce, Science, and Transportation."
+            },
+            "number": "1223",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "ANCHOR Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1223?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-16",
+            "latestAction": {
+                "actionDate": "2025-01-16",
+                "text": "Referred to the House Committee on Science, Space, and Technology."
+            },
+            "number": "477",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "MACH Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/477?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-07",
+            "latestAction": {
+                "actionDate": "2026-10-20",
+                "text": "Became Public Law No: 119-125."
+            },
+            "number": "227",
+            "policyArea": {
+                "name": "Social Welfare"
+            },
+            "title": "Clergy Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/227?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-03",
+            "latestAction": {
+                "actionDate": "2024-09-03",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "1421",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Supporting the goals of \"Blood Cancer Awareness Month\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1421?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-08-23",
+            "latestAction": {
+                "actionDate": "2024-09-11",
+                "text": "Ordered to be Reported (Amended) by Voice Vote."
+            },
+            "number": "9402",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "NSF AI Education Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9402?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-08-13",
+            "latestAction": {
+                "actionDate": "2024-08-13",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "9347",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "STOP TRANQ Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9347?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-02",
+            "latestAction": {
+                "actionDate": "2024-07-23",
+                "text": "Subcommittee Hearings Held"
+            },
+            "number": "8920",
+            "policyArea": {
+                "name": "Native Americans"
+            },
+            "title": "Tule River Tribe Reserved Water Rights Settlement Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8920?format=json"
+        }
+    ]
+}

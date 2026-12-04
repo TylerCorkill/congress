@@ -1,0 +1,1899 @@
+{
+    "pagination": {
+        "count": 147
+    },
+    "request": {
+        "bioguideId": "r000618",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-11-30",
+            "latestAction": {
+                "actionDate": "2026-11-30",
+                "text": "Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+            },
+            "number": "5830",
+            "policyArea": {
+                "name": null
+            },
+            "title": "A bill to require an expedited determination regarding the inclusion of Megaspeed International on the Entity List, to establish interim export controls, and for other purposes.",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/5830?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-11-19",
+            "latestAction": {
+                "actionDate": "2026-11-19",
+                "text": "Referred to the Committee on the Judiciary."
+            },
+            "number": "962",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "A resolution designating the week of November 27 through December 3, 2026, as \"National Electronic Transactions Week\".",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/119/sres/962?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-11-18",
+            "latestAction": {
+                "actionDate": "2026-11-18",
+                "text": "Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+            },
+            "number": "5760",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "Enhancing Choice and Protections for Our Seniors Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/5760?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-23",
+            "latestAction": {
+                "actionDate": "2026-09-23",
+                "text": "Read twice and referred to the Committee on Agriculture, Nutrition, and Forestry."
+            },
+            "number": "5459",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Agricultural Data Privacy Act of 2026",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/5459?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-17",
+            "latestAction": {
+                "actionDate": "2026-09-30",
+                "text": "Resolution agreed to in Senate without amendment and with a preamble by Unanimous Consent. (consideration: CR S5299)"
+            },
+            "number": "866",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "A resolution supporting the designation of October 2026 as \"Substance Use & Misuse Prevention Month\" to raise awareness of substance use and misuse in the United States.",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/119/sres/866?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-26",
+            "latestAction": {
+                "actionDate": "2025-02-26",
+                "text": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "747",
+            "policyArea": {
+                "name": "Economics and Public Finance"
+            },
+            "title": "Improper Payments Transparency Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/747?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-08-06",
+            "latestAction": {
+                "actionDate": "2026-08-06",
+                "text": "Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+            },
+            "number": "5316",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "BINSA Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/5316?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-08-06",
+            "latestAction": {
+                "actionDate": "2026-09-16",
+                "text": "Committee on Energy and Natural Resources. Hearings held."
+            },
+            "number": "5293",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "PREPARE Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/5293?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-08-05",
+            "latestAction": {
+                "actionDate": "2026-08-05",
+                "text": "Read twice and referred to the Committee on the Judiciary."
+            },
+            "number": "5245",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Karly Rain Wood Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/5245?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-08-05",
+            "latestAction": {
+                "actionDate": "2026-08-05",
+                "text": "Read twice and referred to the Committee on Environment and Public Works."
+            },
+            "number": "207",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to \"California State Motor Vehicle Pollution Control Standards; Notice of Decision Granting a Waiver of Clean Air Act Preemption for California's Advanced Clean Car Program and a Within the Scope Conformation for California's Zero Emission Vehicle Amendments for 2017 and Earlier Model Years\".",
+            "type": "SJRES",
+            "url": "https://api.congress.gov/v3/bill/119/sjres/207?format=json"
+        },
+        {
+            "amendmentNumber": "6585",
+            "congress": 119,
+            "introducedDate": "2026-07-13",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/6585?format=json"
+        },
+        {
+            "amendmentNumber": "6428",
+            "congress": 119,
+            "introducedDate": "2026-06-24",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/6428?format=json"
+        },
+        {
+            "amendmentNumber": "6429",
+            "congress": 119,
+            "introducedDate": "2026-06-24",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/6429?format=json"
+        },
+        {
+            "amendmentNumber": "6399",
+            "congress": 119,
+            "introducedDate": "2026-06-24",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/6399?format=json"
+        },
+        {
+            "amendmentNumber": "6398",
+            "congress": 119,
+            "introducedDate": "2026-06-24",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/6398?format=json"
+        },
+        {
+            "amendmentNumber": "6400",
+            "congress": 119,
+            "introducedDate": "2026-06-24",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/6400?format=json"
+        },
+        {
+            "amendmentNumber": "6365",
+            "congress": 119,
+            "introducedDate": "2026-06-24",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/6365?format=json"
+        },
+        {
+            "amendmentNumber": "6367",
+            "congress": 119,
+            "introducedDate": "2026-06-24",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/6367?format=json"
+        },
+        {
+            "amendmentNumber": "6366",
+            "congress": 119,
+            "introducedDate": "2026-06-24",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/6366?format=json"
+        },
+        {
+            "amendmentNumber": "6364",
+            "congress": 119,
+            "introducedDate": "2026-06-24",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/6364?format=json"
+        },
+        {
+            "amendmentNumber": "6363",
+            "congress": 119,
+            "introducedDate": "2026-06-24",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/6363?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-18",
+            "latestAction": {
+                "actionDate": "2026-06-18",
+                "text": "Read twice and referred to the Committee on Agriculture, Nutrition, and Forestry."
+            },
+            "number": "4836",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "SNAP Staffing Flexibility Act of 2026",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/4836?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-18",
+            "latestAction": {
+                "actionDate": "2026-06-18",
+                "text": "Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+            },
+            "number": "4839",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "Bank-Fintech Partnership Enhancement Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/4839?format=json"
+        },
+        {
+            "amendmentNumber": "5830",
+            "congress": 119,
+            "introducedDate": "2026-06-17",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/5830?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-09",
+            "latestAction": {
+                "actionDate": "2026-06-09",
+                "text": "Read twice and referred to the Committee on Agriculture, Nutrition, and Forestry."
+            },
+            "number": "4714",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "FENCE Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/4714?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-08",
+            "latestAction": {
+                "actionDate": "2026-07-27",
+                "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 517."
+            },
+            "number": "4709",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "UNLOCK AUKUS Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/4709?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-08",
+            "latestAction": {
+                "actionDate": "2026-06-08",
+                "text": "Referred to the Committee on Foreign Relations. (text: CR S2667-2668)"
+            },
+            "number": "760",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "A resolution recognizing the United States-Philippines alliance on the 80th anniversary of diplomatic relations, the 75th anniversary of the Mutual Defense Treaty between the United States of America and the Republic of the Philippines, and the 10th anniversary of the landmark arbitral award upholding Manila's sovereignty against escalating aggression and lawfare by the People's Republic of China in the South China Sea.",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/119/sres/760?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-21",
+            "latestAction": {
+                "actionDate": "2026-05-21",
+                "text": "Submitted in the Senate, considered, and agreed to without amendment and with a preamble by Voice Vote. (consideration: CR S2435; text: CR S2445)"
+            },
+            "number": "747",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "A resolution expressing support for the designation of May 2026 as \"Renewable Fuels Month\" to recognize the important role that renewable fuels play in lowering fuel prices for consumers, lessening reliance on foreign adversaries, supporting rural communities, and reducing carbon impacts.",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/119/sres/747?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-19",
+            "latestAction": {
+                "actionDate": "2026-05-19",
+                "text": "Read twice and referred to the Committee on Agriculture, Nutrition, and Forestry. (Sponsor introductory remarks on measure: CR S2375)"
+            },
+            "number": "4560",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "MARKET Act of 2026",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/4560?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-13",
+            "latestAction": {
+                "actionDate": "2026-05-13",
+                "text": "Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+            },
+            "number": "4517",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "Rural Depositories Revitalization Study Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/4517?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-30",
+            "latestAction": {
+                "actionDate": "2026-04-30",
+                "text": "Read twice and referred to the Committee on Agriculture, Nutrition, and Forestry."
+            },
+            "number": "4464",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "FAIR Labels Act of 2026",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/4464?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-30",
+            "latestAction": {
+                "actionDate": "2026-05-13",
+                "text": "Resolution agreed to in Senate without amendment and with a preamble by Unanimous Consent."
+            },
+            "number": "711",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "A resolution expressing support for the designation of May 2026 as \"National Beef Month\" to recognize the important role cattle play in the United States, and to consumers.",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/119/sres/711?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-27",
+            "latestAction": {
+                "actionDate": "2026-04-27",
+                "text": "Read twice and referred to the Committee on Environment and Public Works."
+            },
+            "number": "4397",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Sound Science Act of 2026",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/4397?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-13",
+            "latestAction": {
+                "actionDate": "2026-04-13",
+                "text": "Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+            },
+            "number": "4281",
+            "policyArea": {
+                "name": "Foreign Trade and International Finance"
+            },
+            "title": "Multilateral Alignment of Technology Controls on Hardware (MATCH) Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/4281?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-25",
+            "latestAction": {
+                "actionDate": "2026-03-25",
+                "text": "Read twice and referred to the Committee on Agriculture, Nutrition, and Forestry."
+            },
+            "number": "4192",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "PLOT Act of 2026",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/4192?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-22",
+            "latestAction": {
+                "actionDate": "2026-03-22",
+                "text": "Submitted in the Senate, considered, and agreed to without amendment and with a preamble by Unanimous Consent. (consideration: CR S1523; text: CR S1517)"
+            },
+            "number": "655",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "A resolution expressing support for the annual designation of the first Saturday after the Spring Equinox as \"National Day of Play\".",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/119/sres/655?format=json"
+        },
+        {
+            "amendmentNumber": "4735",
+            "congress": 119,
+            "introducedDate": "2026-03-20",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/4735?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-18",
+            "latestAction": {
+                "actionDate": "2026-03-18",
+                "text": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "4134",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Stop Insider Trading Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/4134?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-10",
+            "latestAction": {
+                "actionDate": "2026-03-10",
+                "text": "Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+            },
+            "number": "4034",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "ELEVATE Act of 2026",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/4034?format=json"
+        },
+        {
+            "amendmentNumber": "4355",
+            "congress": 119,
+            "introducedDate": "2026-03-05",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/4355?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-03",
+            "latestAction": {
+                "actionDate": "2026-03-03",
+                "text": "Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+            },
+            "number": "3968",
+            "policyArea": {
+                "name": "Housing and Community Development"
+            },
+            "title": "Housing for America’s Middle Class Act of 2026",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/3968?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-03",
+            "latestAction": {
+                "actionDate": "2026-03-03",
+                "text": "Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+            },
+            "number": "3969",
+            "policyArea": {
+                "name": "Housing and Community Development"
+            },
+            "title": "Improving Housing Access Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/3969?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-03",
+            "latestAction": {
+                "actionDate": "2026-03-03",
+                "text": "Read twice and referred to the Committee on Environment and Public Works."
+            },
+            "number": "3970",
+            "policyArea": {
+                "name": "Housing and Community Development"
+            },
+            "title": "Rural Housing Regulatory Relief Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/3970?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-14",
+            "latestAction": {
+                "actionDate": "2026-01-14",
+                "text": "Read twice and referred to the Committee on Finance."
+            },
+            "number": "3632",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Renewable Chemicals Act of 2026",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/3632?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-17",
+            "latestAction": {
+                "actionDate": "2025-12-17",
+                "text": "Referred to the Committee on Foreign Relations."
+            },
+            "number": "547",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "A resolution expressing unwavering support for the United States-Japan alliance in response to political, economic and military pressure by the People's Republic of China.",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/119/sres/547?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-11",
+            "latestAction": {
+                "actionDate": "2025-12-11",
+                "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+            },
+            "number": "3431",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Improving Measurements for Loneliness and Isolation Act of 2025",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/3431?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-04",
+            "latestAction": {
+                "actionDate": "2025-12-04",
+                "text": "Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+            },
+            "number": "3374",
+            "policyArea": {
+                "name": "Foreign Trade and International Finance"
+            },
+            "title": "SAFE Chips Act of 2025",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/3374?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-04",
+            "latestAction": {
+                "actionDate": "2025-12-04",
+                "text": "Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+            },
+            "number": "3342",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "HALOS Act of 2025",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/3342?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-11-20",
+            "latestAction": {
+                "actionDate": "2025-11-20",
+                "text": "Read twice and referred to the Committee on Finance."
+            },
+            "number": "3246",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Service Members Tax Relief Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/3246?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-11-20",
+            "latestAction": {
+                "actionDate": "2026-03-19",
+                "text": "Committee on Health, Education, Labor, and Pensions. Hearings held."
+            },
+            "number": "3245",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "MIND Our Veterans Act of 2025",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/3245?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-11-06",
+            "latestAction": {
+                "actionDate": "2025-11-06",
+                "text": "Read twice and referred to the Committee on Agriculture, Nutrition, and Forestry."
+            },
+            "number": "3140",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Flood Protection and Infrastructure Resilience Act of 2025",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/3140?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-10-30",
+            "latestAction": {
+                "actionDate": "2025-10-30",
+                "text": "Referred to the Committee on Health, Education, Labor, and Pensions. (text: CR S7851)"
+            },
+            "number": "476",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "A resolution supporting the designation of October 2025 as \"Substance Use & Misuse Prevention Month\" to raise awareness of substance use and misuse in the United States.",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/119/sres/476?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-10-30",
+            "latestAction": {
+                "actionDate": "2025-10-30",
+                "text": "Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+            },
+            "number": "3080",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Nitazene Sanctions Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/3080?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-18",
+            "latestAction": {
+                "actionDate": "2025-10-30",
+                "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 248."
+            },
+            "number": "409",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "A resolution recognizing the 74th anniversary of the signing of the Mutual Defense Treaty between the United States and the Philippines and the strong bilateral security alliance between our two nations in the wake of escalating aggression and political lawfare by the People's Republic of China in the South China Sea.",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/119/sres/409?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-15",
+            "latestAction": {
+                "actionDate": "2025-09-15",
+                "text": "Read twice and referred to the Committee on Environment and Public Works."
+            },
+            "number": "2804",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Strengthen Wood Products Supply Chain Act of 2025",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/2804?format=json"
+        },
+        {
+            "amendmentNumber": "3788",
+            "congress": 119,
+            "introducedDate": "2025-09-04",
+            "latestAction": {
+                "actionDate": "2025-10-09",
+                "text": "Amendment SA 3788 agreed to in Senate by Voice Vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/3788?format=json"
+        },
+        {
+            "amendmentNumber": "3780",
+            "congress": 119,
+            "introducedDate": "2025-09-04",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/3780?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-04",
+            "latestAction": {
+                "actionDate": "2026-02-10",
+                "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 325."
+            },
+            "number": "2722",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Taiwan Energy Security and Anti-Embargo Act of 2026",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/2722?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-03",
+            "latestAction": {
+                "actionDate": "2025-09-03",
+                "text": "Read twice and referred to the Committee on Agriculture, Nutrition, and Forestry."
+            },
+            "number": "2691",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Rural Microentrepreneur Assistance Act of 2025",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/2691?format=json"
+        },
+        {
+            "amendmentNumber": "3709",
+            "congress": 119,
+            "introducedDate": "2025-09-02",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/3709?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-08-01",
+            "latestAction": {
+                "actionDate": "2025-08-01",
+                "text": "Referred to the Committee on Environment and Public Works. (text: CR S5211-5212)"
+            },
+            "number": "364",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "A resolution recognizing the 20th anniversary of the Renewable Fuel Standard and its foundational role in strengthening American energy security, supporting rural communities, growing the United States economy, and improving environmental performance.",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/119/sres/364?format=json"
+        },
+        {
+            "amendmentNumber": "3363",
+            "congress": 119,
+            "introducedDate": "2025-07-31",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/3363?format=json"
+        },
+        {
+            "amendmentNumber": "3362",
+            "congress": 119,
+            "introducedDate": "2025-07-31",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/3362?format=json"
+        },
+        {
+            "amendmentNumber": "3361",
+            "congress": 119,
+            "introducedDate": "2025-07-31",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/3361?format=json"
+        },
+        {
+            "amendmentNumber": "3357",
+            "congress": 119,
+            "introducedDate": "2025-07-31",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/3357?format=json"
+        },
+        {
+            "amendmentNumber": "3358",
+            "congress": 119,
+            "introducedDate": "2025-07-31",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/3358?format=json"
+        },
+        {
+            "amendmentNumber": "3359",
+            "congress": 119,
+            "introducedDate": "2025-07-31",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/3359?format=json"
+        },
+        {
+            "amendmentNumber": "3360",
+            "congress": 119,
+            "introducedDate": "2025-07-31",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/3360?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-18",
+            "latestAction": {
+                "actionDate": "2025-10-30",
+                "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 235."
+            },
+            "number": "2130",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "AUKUS Improvement Act of 2025",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/2130?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-19",
+            "latestAction": {
+                "actionDate": "2025-05-19",
+                "text": "Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+            },
+            "number": "1806",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "Business Owners Protection Act of 2025",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/1806?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-23",
+            "latestAction": {
+                "actionDate": "2026-03-18",
+                "text": "Committee on Veterans' Affairs. Ordered to be reported with an amendment in the nature of a substitute favorably."
+            },
+            "number": "2397",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "CARING for Our Veterans Health Act of 2025",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/2397?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-23",
+            "latestAction": {
+                "actionDate": "2025-10-30",
+                "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 238."
+            },
+            "number": "2424",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "THINK TWICE Act of 2025",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/2424?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-18",
+            "latestAction": {
+                "actionDate": "2025-06-18",
+                "text": "Read twice and referred to the Committee on Environment and Public Works."
+            },
+            "number": "2108",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "VARIANCE Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/2108?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-12",
+            "latestAction": {
+                "actionDate": "2025-06-12",
+                "text": "Read twice and referred to the Committee on Finance."
+            },
+            "number": "2047",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "No Capital Gains Allowance for American Adversaries Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/2047?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-12",
+            "latestAction": {
+                "actionDate": "2025-06-12",
+                "text": "Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+            },
+            "number": "2048",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "PRC Military and Human Rights Capital Markets Sanctions Act of 2025",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/2048?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-12",
+            "latestAction": {
+                "actionDate": "2025-06-12",
+                "text": "Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+            },
+            "number": "2046",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "No China in Index Funds Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/2046?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-12",
+            "latestAction": {
+                "actionDate": "2025-06-12",
+                "text": "Read twice and referred to the Committee on Finance."
+            },
+            "number": "2045",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Protecting Endowments from Our Adversaries Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/2045?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-05",
+            "latestAction": {
+                "actionDate": "2025-06-05",
+                "text": "Read twice and referred to the Committee on Agriculture, Nutrition, and Forestry."
+            },
+            "number": "1969",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "AFIDA Improvements Act of 2025",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/1969?format=json"
+        },
+        {
+            "amendmentNumber": "2228",
+            "congress": 119,
+            "introducedDate": "2025-05-20",
+            "latestAction": {
+                "actionDate": "2025-06-09",
+                "text": "Proposed amendment SA 2228 withdrawn in Senate."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/2228?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-22",
+            "latestAction": {
+                "actionDate": "2025-05-22",
+                "text": "Read twice and referred to the Committee on the Budget."
+            },
+            "number": "1911",
+            "policyArea": {
+                "name": "Economics and Public Finance"
+            },
+            "title": "HEALTH Panel Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/1911?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-21",
+            "latestAction": {
+                "actionDate": "2025-05-21",
+                "text": "Referred to the Committee on Agriculture, Nutrition, and Forestry. (text: CR S3064)"
+            },
+            "number": "241",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "A resolution expressing support for the designation of May 2025 as \"National Beef Month\" to recognize the important role cattle play in the United States, and to consumers.",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/119/sres/241?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-15",
+            "latestAction": {
+                "actionDate": "2025-05-15",
+                "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+            },
+            "number": "1794",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "SNAP Next Step Act of 2025",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/1794?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-13",
+            "latestAction": {
+                "actionDate": "2025-12-15",
+                "actionTime": "16:19:16",
+                "text": "Held at the desk."
+            },
+            "number": "1744",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "PORCUPINE Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/1744?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-05",
+            "latestAction": {
+                "actionDate": "2025-05-05",
+                "text": "Referred to the Committee on Energy and Natural Resources. (text: CR S2759)"
+            },
+            "number": "203",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "A resolution expressing support for the designation of May 2025 as \"Renewable Fuels Month\" to recognize the important role that renewable fuels play in reducing carbon impacts, lowering fuel prices for consumers, supporting rural communities, and lessening reliance on foreign adversaries.",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/119/sres/203?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-05",
+            "latestAction": {
+                "actionDate": "2025-05-05",
+                "text": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "1592",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Safe and Smart Federal Purchasing Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/1592?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-09",
+            "latestAction": {
+                "actionDate": "2025-04-09",
+                "text": "Read twice and referred to the Committee on Agriculture, Nutrition, and Forestry."
+            },
+            "number": "1398",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Organic Imports Verification Act of 2025",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/1398?format=json"
+        },
+        {
+            "amendmentNumber": "2149",
+            "congress": 119,
+            "introducedDate": "2025-04-04",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/2149?format=json"
+        },
+        {
+            "amendmentNumber": "2145",
+            "congress": 119,
+            "introducedDate": "2025-04-04",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/2145?format=json"
+        },
+        {
+            "amendmentNumber": "2143",
+            "congress": 119,
+            "introducedDate": "2025-04-04",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/2143?format=json"
+        },
+        {
+            "amendmentNumber": "2142",
+            "congress": 119,
+            "introducedDate": "2025-04-04",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/2142?format=json"
+        },
+        {
+            "amendmentNumber": "2141",
+            "congress": 119,
+            "introducedDate": "2025-04-04",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/2141?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-25",
+            "latestAction": {
+                "actionDate": "2025-03-25",
+                "text": "Read twice and referred to the Committee on Finance."
+            },
+            "number": "1108",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Tax Cuts for Veterans Act of 2025",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/1108?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-25",
+            "latestAction": {
+                "actionDate": "2025-03-25",
+                "text": "Read twice and referred to the Committee on Finance."
+            },
+            "number": "1109",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Social Security Check Tax Cut Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/1109?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-25",
+            "latestAction": {
+                "actionDate": "2025-03-25",
+                "text": "Read twice and referred to the Committee on Foreign Relations."
+            },
+            "number": "1126",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Accountability for Terrorist Perpetrators of October 7th Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/1126?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-10",
+            "latestAction": {
+                "actionDate": "2025-03-10",
+                "text": "Read twice and referred to the Committee on Agriculture, Nutrition, and Forestry."
+            },
+            "number": "912",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Securing American Agriculture Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/912?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-06",
+            "latestAction": {
+                "actionDate": "2025-09-10",
+                "text": "Committee on Environment and Public Works. Hearings held. Hearings printed: S.Hrg. 119-343."
+            },
+            "number": "881",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Renewable Fuel for Ocean-Going Vessels Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/881?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-27",
+            "latestAction": {
+                "actionDate": "2025-05-09",
+                "text": "Became Public Law No: 119-11."
+            },
+            "number": "28",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "A joint resolution disapproving the rule submitted by the Bureau of Consumer Financial Protection relating to \"Defining Larger Participants of a Market for General-Use Digital Consumer Payment Applications\".",
+            "type": "SJRES",
+            "url": "https://api.congress.gov/v3/bill/119/sjres/28?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-25",
+            "latestAction": {
+                "actionDate": "2025-02-25",
+                "text": "Submitted in the Senate, considered, and agreed to without amendment and with a preamble by Unanimous Consent. (consideration: CR S1359; text: CR S1358-1359)"
+            },
+            "number": "97",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "A resolution honoring the life of Nebraska community leader Howard L. Hawks.",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/119/sres/97?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-13",
+            "latestAction": {
+                "actionDate": "2025-02-13",
+                "text": "Referred to the Committee on Foreign Relations. (text: CR S982)"
+            },
+            "number": "81",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "A resolution calling on the United Kingdom, France, and Germany (E3) to initiate the snapback of sanctions on Iran under United Nations Security Council Resolution 2231 (2015).",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/119/sres/81?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-24",
+            "latestAction": {
+                "actionDate": "2025-01-24",
+                "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+            },
+            "number": "242",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Dignity for Aborted Children Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/242?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-12-17",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Submitted in the Senate, considered, and agreed to without amendment and with a preamble by Unanimous Consent. (consideration: CR S7068-7069; text: S7107)"
+            },
+            "number": "928",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "A resolution honoring the life of Nebraska community leader John Edmund Gottschalk.",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/118/sres/928?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-25",
+            "latestAction": {
+                "actionDate": "2024-09-25",
+                "text": "Read twice and referred to the Committee on Finance."
+            },
+            "number": "5233",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "No Capital Gains Allowance for American Adversaries Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/5233?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-25",
+            "latestAction": {
+                "actionDate": "2024-09-25",
+                "text": "Read twice and referred to the Committee on Finance."
+            },
+            "number": "5234",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Protecting Endowments from Our Adversaries Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/5234?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-25",
+            "latestAction": {
+                "actionDate": "2024-09-25",
+                "text": "Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+            },
+            "number": "5237",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "No China in Index Funds Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/5237?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-25",
+            "latestAction": {
+                "actionDate": "2024-09-25",
+                "text": "Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+            },
+            "number": "5244",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "PRC Military and Human Rights Capital Markets Sanctions Act of 2024",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/5244?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-25",
+            "latestAction": {
+                "actionDate": "2024-09-25",
+                "text": "Read twice and referred to the Committee on Agriculture, Nutrition, and Forestry."
+            },
+            "number": "5277",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Securing American Agriculture Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/5277?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-12",
+            "latestAction": {
+                "actionDate": "2024-09-12",
+                "text": "Referred to the Committee on Foreign Relations. (text: CR S6024)"
+            },
+            "number": "816",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "A resolution recognizing the 73rd anniversary of the signing of the Mutual Defense Treaty between the United States and the Philippines and the strong bilateral security alliance between our two nations in the wake of persistent and escalating aggression by the People's Republic of China in the South China Sea.",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/118/sres/816?format=json"
+        },
+        {
+            "amendmentNumber": "3178",
+            "congress": 118,
+            "introducedDate": "2024-07-25",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/3178?format=json"
+        },
+        {
+            "amendmentNumber": "2956",
+            "congress": 118,
+            "introducedDate": "2024-07-23",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/2956?format=json"
+        },
+        {
+            "amendmentNumber": "2957",
+            "congress": 118,
+            "introducedDate": "2024-07-23",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/2957?format=json"
+        },
+        {
+            "amendmentNumber": "2822",
+            "congress": 118,
+            "introducedDate": "2024-07-11",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/2822?format=json"
+        },
+        {
+            "amendmentNumber": "2826",
+            "congress": 118,
+            "introducedDate": "2024-07-11",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/2826?format=json"
+        },
+        {
+            "amendmentNumber": "2825",
+            "congress": 118,
+            "introducedDate": "2024-07-11",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/2825?format=json"
+        },
+        {
+            "amendmentNumber": "2823",
+            "congress": 118,
+            "introducedDate": "2024-07-11",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/2823?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-18",
+            "latestAction": {
+                "actionDate": "2023-07-18",
+                "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+            },
+            "number": "2365",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "SNAP Next Step Act of 2023",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/2365?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-07",
+            "latestAction": {
+                "actionDate": "2023-11-07",
+                "text": "Read twice and referred to the Committee on Finance."
+            },
+            "number": "3243",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Tax Cuts for Veterans Act of 2023",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/3243?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-23",
+            "latestAction": {
+                "actionDate": "2024-05-23",
+                "text": "Read twice and referred to the Committee on Foreign Relations."
+            },
+            "number": "4433",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "BOLSTER Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/4433?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-08",
+            "latestAction": {
+                "actionDate": "2023-11-08",
+                "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+            },
+            "number": "3260",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Improving Measurements for Loneliness and Isolation Act of 2023",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/3260?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-16",
+            "latestAction": {
+                "actionDate": "2024-05-16",
+                "text": "Referred to the Committee on Energy and Natural Resources."
+            },
+            "number": "694",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "A resolution expressing support for the designation of May 2024 as \"Renewable Fuels Month\" to recognize the important role that renewable fuels play in reducing carbon impacts, lowering fuel prices for consumers, supporting rural communities, and lessening reliance on foreign adversaries.",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/118/sres/694?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-15",
+            "latestAction": {
+                "actionDate": "2024-05-15",
+                "text": "Read twice and referred to the Committee on Commerce, Science, and Transportation."
+            },
+            "number": "85",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the National Marine Fisheries Service relating to \"Endangered and Threatened Wildlife and Plants; Listing Endangered and Threatened Species and Designating Critical Habitat\".",
+            "type": "SJRES",
+            "url": "https://api.congress.gov/v3/bill/118/sjres/85?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-15",
+            "latestAction": {
+                "actionDate": "2024-05-15",
+                "text": "Read twice and referred to the Committee on Environment and Public Works."
+            },
+            "number": "84",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the United States Fish and Wildlife Service relating to \"Endangered and Threatened Wildlife and Plants; Listing Endangered and Threatened Species and Designating Critical Habitat\".",
+            "type": "SJRES",
+            "url": "https://api.congress.gov/v3/bill/118/sjres/84?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-01",
+            "latestAction": {
+                "actionDate": "2024-05-01",
+                "text": "Read twice and referred to the Committee on Environment and Public Works."
+            },
+            "number": "75",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to \"Multi-Pollutant Emissions Standards for Model Years 2027 and Later Light-Duty and Medium-Duty Vehicles\".",
+            "type": "SJRES",
+            "url": "https://api.congress.gov/v3/bill/118/sjres/75?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-15",
+            "latestAction": {
+                "actionDate": "2023-05-15",
+                "text": "Referred to the Committee on Energy and Natural Resources. (text: CR S1653)"
+            },
+            "number": "213",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "A resolution expressing support for the designation of May 2023 as \"Renewable Fuels Month\" to recognize the important role that renewable fuels play in reducing carbon impacts, lowering fuel prices for consumers, supporting rural communities, and lessening reliance on foreign adversaries.",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/118/sres/213?format=json"
+        },
+        {
+            "amendmentNumber": "1732",
+            "congress": 118,
+            "introducedDate": "2024-03-21",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1732?format=json"
+        },
+        {
+            "amendmentNumber": "921",
+            "congress": 118,
+            "introducedDate": "2023-07-18",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/921?format=json"
+        },
+        {
+            "amendmentNumber": "924",
+            "congress": 118,
+            "introducedDate": "2023-07-18",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/924?format=json"
+        },
+        {
+            "amendmentNumber": "923",
+            "congress": 118,
+            "introducedDate": "2023-07-18",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/923?format=json"
+        },
+        {
+            "amendmentNumber": "922",
+            "congress": 118,
+            "introducedDate": "2023-07-18",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/922?format=json"
+        },
+        {
+            "amendmentNumber": "919",
+            "congress": 118,
+            "introducedDate": "2023-07-18",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/919?format=json"
+        },
+        {
+            "amendmentNumber": "920",
+            "congress": 118,
+            "introducedDate": "2023-07-18",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/920?format=json"
+        },
+        {
+            "amendmentNumber": "30",
+            "congress": 118,
+            "introducedDate": "2023-03-21",
+            "latestAction": {
+                "actionDate": "2023-03-28",
+                "text": "Amendment SA 30 under the order of 3/23/2023, not having achieved 60 votes in the affirmative, was not agreed to in Senate by Yea-Nay Vote. 31 - 65. Record Vote Number: 72."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/30?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-12-12",
+            "latestAction": {
+                "actionDate": "2023-12-12",
+                "text": "Referred to the Committee on Foreign Relations."
+            },
+            "number": "495",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "A resolution honoring the 30th anniversary of the partnership between the State of Nebraska and the Czech Republic under the State Partnership Program.",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/118/sres/495?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-12",
+            "latestAction": {
+                "actionDate": "2023-09-12",
+                "text": "Read twice and referred to the Committee on Commerce, Science, and Transportation."
+            },
+            "number": "2765",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Advisory for AI-Generated Content Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/2765?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-21",
+            "latestAction": {
+                "actionDate": "2023-09-21",
+                "text": "Read twice and referred to the Committee on Foreign Relations."
+            },
+            "number": "2894",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Science and Technology Agreement Enhanced Congressional Notification Act of 2023",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/2894?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-14",
+            "latestAction": {
+                "actionDate": "2023-09-14",
+                "text": "Read twice and referred to the Committee on Finance."
+            },
+            "number": "2800",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Social Security Check Tax Cut Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/2800?format=json"
+        },
+        {
+            "amendmentNumber": "1132",
+            "congress": 118,
+            "introducedDate": "2023-09-13",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1132?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-29",
+            "latestAction": {
+                "actionDate": "2024-02-29",
+                "text": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "3839",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "A bill to designate the facility of the United States Postal Service located at 203 East 6th Street in Lexington, Nebraska, as the \"Bill Barrett Post Office Building\".",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/3839?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-01-11",
+            "latestAction": {
+                "actionDate": "2024-03-01",
+                "actionTime": "10:09:49",
+                "text": "Held at the desk."
+            },
+            "number": "3577",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "A bill to designate the Federal building located at 300 E. 3rd Street in North Platte, Nebraska, as the \"Virginia Smith Federal Building\", and for other purposes.",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/3577?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-27",
+            "latestAction": {
+                "actionDate": "2024-02-27",
+                "text": "Read twice and referred to the Committee on Environment and Public Works."
+            },
+            "number": "3818",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Renewable Fuel for Ocean-Going Vessels Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/3818?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-01",
+            "latestAction": {
+                "actionDate": "2024-02-01",
+                "text": "Read twice and referred to the Committee on Environment and Public Works."
+            },
+            "number": "3721",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Strengthen Wood Products Supply Chain Act of 2024",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/3721?format=json"
+        },
+        {
+            "amendmentNumber": "1454",
+            "congress": 118,
+            "introducedDate": "2024-02-09",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1454?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-10-26",
+            "latestAction": {
+                "actionDate": "2023-10-26",
+                "text": "Read twice and referred to the Committee on Agriculture, Nutrition, and Forestry."
+            },
+            "number": "3147",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Flood Protection and Infrastructure Resilience Act of 2023",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/3147?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-01",
+            "latestAction": {
+                "actionDate": "2024-02-01",
+                "text": "Referred to the Committee on Health, Education, Labor, and Pensions. (text: CR S349-350)"
+            },
+            "number": "27",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Randy's Resolution",
+            "type": "SCONRES",
+            "url": "https://api.congress.gov/v3/bill/118/sconres/27?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-10-31",
+            "latestAction": {
+                "actionDate": "2023-10-31",
+                "text": "Read twice and referred to the Committee on Foreign Relations."
+            },
+            "number": "3174",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Stop Support for Hamas Act of 2023",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/3174?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-10-24",
+            "latestAction": {
+                "actionDate": "2023-10-24",
+                "text": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "3112",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Ensure Uniform Border Inspection Practices Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/3112?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-10-17",
+            "latestAction": {
+                "actionDate": "2023-10-17",
+                "text": "Read twice and referred to the Committee on the Judiciary."
+            },
+            "number": "3054",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Name, Image, and Likeness for International Collegiate Athletes Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/3054?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-29",
+            "latestAction": {
+                "actionDate": "2023-09-29",
+                "text": "Read twice and referred to the Committee on Agriculture, Nutrition, and Forestry."
+            },
+            "number": "2996",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Rural Microentrepreneur Assistance Act of 2023",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/2996?format=json"
+        }
+    ]
+}

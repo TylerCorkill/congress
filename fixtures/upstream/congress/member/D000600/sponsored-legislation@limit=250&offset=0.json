@@ -1,0 +1,1675 @@
+{
+    "pagination": {
+        "count": 112
+    },
+    "request": {
+        "bioguideId": "d000600",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-30",
+            "latestAction": {
+                "actionDate": "2026-07-29",
+                "text": "Received in the Senate."
+            },
+            "number": "8595",
+            "policyArea": {
+                "name": "Economics and Public Finance"
+            },
+            "title": "Making appropriations for national security, Department of State, and related programs for the fiscal year ending September 30, 2027, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8595?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-03",
+            "latestAction": {
+                "actionDate": "2026-09-03",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "10257",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To require the United States Postal Service to designate ZIP Codes for certain communities.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10257?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-20",
+            "latestAction": {
+                "actionDate": "2026-07-20",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "1440",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Commemorating the 100th anniversary of the city of Miami Springs, Florida.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1440?format=json"
+        },
+        {
+            "amendmentNumber": "231",
+            "congress": 119,
+            "introducedDate": "2026-07-15",
+            "latestAction": {
+                "actionDate": "2026-07-15",
+                "actionTime": "13:09:09",
+                "text": "On agreeing to the Diaz-Balart amendments (A001) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/hamdt/231?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-25",
+            "latestAction": {
+                "actionDate": "2025-07-25",
+                "text": "Placed on the Union Calendar, Calendar No. 177."
+            },
+            "number": "4779",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "National Security, Department of State, and Related Programs Appropriations Act, 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4779?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-21",
+            "latestAction": {
+                "actionDate": "2025-07-21",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "4558",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To designate the area between the intersections of 16th Street Northwest and Fuller Street Northwest and 16th Street Northwest and Euclid Street Northwest in Washington, District of Columbia, as \"Oswaldo Payá Way\".",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4558?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-15",
+            "latestAction": {
+                "actionDate": "2025-12-03",
+                "text": "Ordered to be Reported in the Nature of a Substitute by the Yeas and Nays: 35 - 14."
+            },
+            "number": "4397",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Muslim Brotherhood Terrorist Designation Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4397?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-12",
+            "latestAction": {
+                "actionDate": "2025-06-12",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "3958",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To require the United States Postal Service to notify postal customers and relevant officials when operations are temporarily suspended at a post office, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3958?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-23",
+            "latestAction": {
+                "actionDate": "2025-05-23",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "3583",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "To amend title 4, United States Code, to ensure that a funeral honors detail recites the 13 Folds of Honor when presenting a flag of the United States in connection with the death of a member of the Armed Forces or veteran.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3583?format=json"
+        },
+        {
+            "amendmentNumber": "436",
+            "congress": 118,
+            "introducedDate": "2023-09-28",
+            "latestAction": {
+                "actionDate": "2023-09-28",
+                "actionTime": "10:09:53",
+                "text": "On agreeing to the Diaz-Balart amendments (A001) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/436?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-10",
+            "latestAction": {
+                "actionDate": "2025-04-10",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "325",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Commemorating the 100th anniversary of the city of Hialeah, Florida.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/325?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-13",
+            "latestAction": {
+                "actionDate": "2025-02-13",
+                "text": "Referred to the Committee on the Judiciary, and in addition to the Committee on Education and Workforce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "1299",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "EAGLES Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1299?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-23",
+            "latestAction": {
+                "actionDate": "2025-07-22",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "672",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To establish new ZIP Codes for certain communities, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/672?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-09",
+            "latestAction": {
+                "actionDate": "2025-01-09",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "268",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "STOP MADURO Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/268?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-19",
+            "latestAction": {
+                "actionDate": "2024-09-19",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "9692",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "STOP MADURO Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9692?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-08-23",
+            "latestAction": {
+                "actionDate": "2024-08-23",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "9401",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "To amend title 4, United States Code, to ensure that a funeral honors detail recites the 13 Folds of Honor when presenting a flag of the United States in connection with the death of a member of the Armed Forces or veteran.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9401?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-10",
+            "latestAction": {
+                "actionDate": "2024-07-10",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "1351",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Commending the courage, bravery, and resolve of the fathers, mothers, sons, and daughters of Cuba, who, three years ago, stood in the face of brutal harassment, beatings, and torture to protest against the Communist Cuban regime, demanding access to their fundamental rights to life, dignity, and freedom.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1351?format=json"
+        },
+        {
+            "amendmentNumber": "1029",
+            "congress": 118,
+            "introducedDate": "2024-06-26",
+            "latestAction": {
+                "actionDate": "2024-06-26",
+                "actionTime": "17:31:35",
+                "text": "On agreeing to the Diaz-Balart amendments (A001) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/1029?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-14",
+            "latestAction": {
+                "actionDate": "2024-09-12",
+                "text": "Read twice. Placed on Senate Legislative Calendar under General Orders. Calendar No. 507."
+            },
+            "number": "8771",
+            "policyArea": {
+                "name": "Economics and Public Finance"
+            },
+            "title": "Department of State, Foreign Operations, and Related Programs Appropriations Act, 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8771?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-08",
+            "latestAction": {
+                "actionDate": "2024-05-08",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "8303",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To require the United States Postal Service to notify postal customers and relevant officials when operations are temporarily suspended at a post office, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8303?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-22",
+            "latestAction": {
+                "actionDate": "2024-03-23",
+                "text": "Message on Senate action sent to the House."
+            },
+            "number": "100",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Directing the Clerk of the House of Representatives to make a correction in the enrollment of H.R. 2882.",
+            "type": "HCONRES",
+            "url": "https://api.congress.gov/v3/bill/118/hconres/100?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-09",
+            "latestAction": {
+                "actionDate": "2024-02-09",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "7310",
+            "policyArea": {
+                "name": "Housing and Community Development"
+            },
+            "title": "Flood Risk Transparency for Homebuyers Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7310?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-12-05",
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "911",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Commending María Corina Machado as Venezuela's legitimate presidential opposition candidate.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/911?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-17",
+            "latestAction": {
+                "actionDate": "2023-10-03",
+                "text": "Received in the Senate. Read twice. Placed on Senate Legislative Calendar under General Orders. Calendar No. 222."
+            },
+            "number": "4665",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Department of State, Foreign Operations, and Related Programs Appropriations Act, 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4665?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-14",
+            "latestAction": {
+                "actionDate": "2023-06-14",
+                "text": "Referred to the Committee on the Judiciary, and in addition to the Committee on Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "4111",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "School Guardian Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4111?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-17",
+            "latestAction": {
+                "actionDate": "2023-05-18",
+                "text": "Referred to the Subcommittee on Water Resources and Environment."
+            },
+            "number": "3410",
+            "policyArea": {
+                "name": "Water Resources Development"
+            },
+            "title": "SAND Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3410?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-02",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Social Security."
+            },
+            "number": "2",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Secure the Border Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-04-25",
+            "latestAction": {
+                "actionDate": "2023-04-25",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "323",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Commemorating the 62d anniversary of the Bay of Pigs operation and remembering the members of Brigada de Asalto 2506 (Assault Brigade 2506).",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/323?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-02-28",
+            "latestAction": {
+                "actionDate": "2023-02-28",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "1239",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To designate the area between the intersections of 16th Street Northwest and Fuller Street Northwest and 16th Street Northwest and Euclid Street Northwest in Washington, District of Columbia, as \"Oswaldo Payá Way\".",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1239?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-02-14",
+            "latestAction": {
+                "actionDate": "2023-02-14",
+                "text": "Referred to the Committee on the Judiciary, and in addition to the Committee on Education and the Workforce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "1005",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "EAGLES Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1005?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-02-07",
+            "latestAction": {
+                "actionDate": "2023-02-07",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "860",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To establish new ZIP Codes for certain communities, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/860?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-07-29",
+            "latestAction": {
+                "actionDate": "2022-07-29",
+                "text": "Referred to the Subcommittee on Western Hemisphere, Civilian Security, Migration and International Economic Policy."
+            },
+            "number": "1304",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Commending the bravery, courage, and resolve of the human rights and pro-democracy activists in Cuba one year after the historic march led by such activists through the streets of Cuba to exercise the fundamental right to peacefully assemble and speak out against the human rights atrocities committed by the brutal, totalitarian, and illegitimate Communist regime in Cuba.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/117/hres/1304?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-06-14",
+            "latestAction": {
+                "actionDate": "2022-06-14",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "8054",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Defending Domestic Orange Juice Production Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/8054?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-02-28",
+            "latestAction": {
+                "actionDate": "2022-02-28",
+                "text": "Referred to the House Committee on Oversight and Reform."
+            },
+            "number": "6867",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To designate the area between the intersections of 16th Street, Northwest and Fuller Street, Northwest and 16th Street, Northwest and Euclid Street, Northwest in Washington, District of Columbia, as \"Oswaldo Payá Way\".",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/6867?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-01-12",
+            "latestAction": {
+                "actionDate": "2022-01-12",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "867",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Commending the actions of Cuban human rights and democracy activist José Daniel Ferrer Garcia, and all pro-democracy and human rights activists, in demanding fundamental civil liberties in Cuba and speaking out against Cuba's brutal, totalitarian Communist regime.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/117/hres/867?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-12-14",
+            "latestAction": {
+                "actionDate": "2022-01-24",
+                "text": "Referred to the Subcommittee on Conservation and Forestry."
+            },
+            "number": "6263",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Protecting Guides and Outfitters from Coronavirus Vaccine Mandates in the Great Outdoors Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/6263?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-12-02",
+            "latestAction": {
+                "actionDate": "2022-11-01",
+                "text": "Referred to the Subcommittee on the Constitution, Civil Rights, and Civil Liberties."
+            },
+            "number": "6127",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "To amend title 4, United States Code, to ensure that a funeral honors detail recites the 13 Folds of Honor when presenting a flag of the United States in connection with the death of a member of the Armed Forces or veteran.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/6127?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-11-03",
+            "latestAction": {
+                "actionDate": "2022-11-01",
+                "text": "Referred to the Subcommittee on Immigration and Citizenship."
+            },
+            "number": "5840",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Muslim Brotherhood Terrorist Designation Act of 2021",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/5840?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-11-01",
+            "latestAction": {
+                "actionDate": "2021-11-01",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "5793",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "NFIP Risk Rating 2.0 Delay Act of 2021",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/5793?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-10-12",
+            "latestAction": {
+                "actionDate": "2021-10-12",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "5556",
+            "policyArea": {
+                "name": "Housing and Community Development"
+            },
+            "title": "Flood Risk Transparency for Homebuyers Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/5556?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-07-13",
+            "latestAction": {
+                "actionDate": "2021-07-13",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "527",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Expressing solidarity with the Cuban people in their demands for freedom and respect for basic human rights.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/117/hres/527?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-06-22",
+            "latestAction": {
+                "actionDate": "2021-08-04",
+                "text": "Referred to the Subcommittee on Western Hemisphere, Civilian Security, Migration and International Economic Policy."
+            },
+            "number": "488",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Supporting a stable Colombia and opposing any threat to democracy in Colombia.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/117/hres/488?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-04-20",
+            "latestAction": {
+                "actionDate": "2021-10-19",
+                "text": "Referred to the Subcommittee on Immigration and Citizenship."
+            },
+            "number": "2684",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "CFRM Act of 2021",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/2684?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-04-14",
+            "latestAction": {
+                "actionDate": "2021-04-14",
+                "actionTime": "18:54:31",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "312",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Expressing the profound sorrow of the House of Representatives on the death of the Honorable Alcee L. Hastings.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/117/hres/312?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-03-26",
+            "latestAction": {
+                "actionDate": "2021-04-02",
+                "text": "Referred to the Subcommittee on Western Hemisphere, Civilian Security, Migration and International Economic Policy."
+            },
+            "number": "278",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Commemorating the 60th anniversary of the Bay of Pigs operation and remembering the members of Brigada de Asalto 2506 (Assault Brigade 2506).",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/117/hres/278?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-03-26",
+            "latestAction": {
+                "actionDate": "2021-03-26",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "2207",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "To amend the Internal Revenue Code of 1986 for purposes of the tax on private foundation excess business holdings to treat as outstanding any employee-owned stock purchased by a business enterprise pursuant to certain employee stock ownership retirement plans.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/2207?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-03-02",
+            "latestAction": {
+                "actionDate": "2021-03-03",
+                "text": "Referred to the Subcommittee on Water Resources and Environment."
+            },
+            "number": "1493",
+            "policyArea": {
+                "name": "Water Resources Development"
+            },
+            "title": "SAND Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/1493?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-02-03",
+            "latestAction": {
+                "actionDate": "2021-03-22",
+                "text": "Referred to the Subcommittee on Crime, Terrorism, and Homeland Security."
+            },
+            "number": "750",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Luke and Alex School Safety Act of 2021",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/750?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-01-25",
+            "latestAction": {
+                "actionDate": "2021-01-25",
+                "text": "Referred to the House Committee on Oversight and Reform."
+            },
+            "number": "462",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To establish new ZIP Codes for certain communities, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/462?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2020-12-10",
+            "latestAction": {
+                "actionDate": "2020-12-10",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "1257",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Recognizing International Human Rights Day.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/116/hres/1257?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2020-06-25",
+            "latestAction": {
+                "actionDate": "2020-06-25",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "7346",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "To amend the Internal Revenue Code of 1986 to provide 2020 recovery rebates to certain individuals, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/116/hr/7346?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2020-06-18",
+            "latestAction": {
+                "actionDate": "2020-06-18",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "7244",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "To amend the Internal Revenue Code of 1986 for purposes of the tax on private foundation excess business holdings to treat as outstanding any employee-owned stock purchased by a business enterprise pursuant to certain employee stock ownership retirement plans.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/116/hr/7244?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2020-05-15",
+            "latestAction": {
+                "actionDate": "2020-05-22",
+                "text": "Referred to the Subcommittee on Western Hemisphere, Civilian Security and Trade."
+            },
+            "number": "971",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Commemorating the 35th anniversary of broadcasting to Cuba.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/116/hres/971?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2020-02-27",
+            "latestAction": {
+                "actionDate": "2020-02-27",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "868",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Condemning the comments of Senator and Democratic Socialist Presidential candidate, Bernie Sanders (I-VT), disregarding the history of systemic human rights abuses, forced indoctrination, and authoritarian actions of the literacy and education policies of the Communist Castro dictatorship in Cuba.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/116/hres/868?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-12-19",
+            "latestAction": {
+                "actionDate": "2019-12-19",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "774",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Calling for the immediate release of Cuban democracy activist José Daniel Ferrer and commending the efforts of José Daniel Ferrer to promote human rights and fundamental freedoms in Cuba.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/116/hres/774?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-11-21",
+            "latestAction": {
+                "actionDate": "2019-12-19",
+                "text": "Referred to the Subcommittee on Crime, Terrorism, and Homeland Security."
+            },
+            "number": "5229",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Luke and Alex School Safety Act of 2019",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/116/hr/5229?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-09-19",
+            "latestAction": {
+                "actionDate": "2019-09-19",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "4415",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "To provide a temporary increase in the limitation on deductible contributions made for relief efforts related to Hurricane Dorian.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/116/hr/4415?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-04-30",
+            "latestAction": {
+                "actionDate": "2019-05-20",
+                "text": "Referred to the Subcommittee on Immigration and Citizenship."
+            },
+            "number": "2413",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Nicaragua TPS Act of 2019",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/116/hr/2413?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-04-30",
+            "latestAction": {
+                "actionDate": "2019-05-20",
+                "text": "Referred to the Subcommittee on Crime, Terrorism, and Homeland Security."
+            },
+            "number": "2412",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Muslim Brotherhood Terrorist Designation Act of 2019",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/116/hr/2412?format=json"
+        },
+        {
+            "congress": 113,
+            "introducedDate": "2013-06-04",
+            "latestAction": {
+                "actionDate": "2013-06-04",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "2241",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Disaster Savings and Resilient Construction Act of 2013",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/113/hr/2241?format=json"
+        },
+        {
+            "congress": 113,
+            "introducedDate": "2013-05-08",
+            "latestAction": {
+                "actionDate": "2013-05-09",
+                "text": "Referred to the Subcommittee on Economic Development, Public Buildings and Emergency Management."
+            },
+            "number": "1878",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "Safe Building Code Incentive Act of 2013",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/113/hr/1878?format=json"
+        },
+        {
+            "congress": 113,
+            "introducedDate": "2013-04-18",
+            "latestAction": {
+                "actionDate": "2013-06-07",
+                "text": "Referred to the Subcommittee on the Western Hemisphere."
+            },
+            "number": "170",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Recognizing the Falkland Islands referendum in favor of retaining their status as a British Overseas Territory.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/113/hres/170?format=json"
+        },
+        {
+            "amendmentNumber": "1343",
+            "congress": 112,
+            "introducedDate": "2012-06-27",
+            "latestAction": {
+                "actionDate": "2012-06-27",
+                "actionTime": "14:13:45",
+                "text": "By unanimous consent, the Diaz-Balart amendment was withdrawn. (consideration: CR H4107)"
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/112/hamdt/1343?format=json"
+        },
+        {
+            "congress": 112,
+            "introducedDate": "2011-06-01",
+            "latestAction": {
+                "actionDate": "2011-06-02",
+                "text": "Referred to the Subcommittee on Economic Development, Public Buildings and Emergency Management."
+            },
+            "number": "2069",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "Safe Building Code Incentive Act of 2011",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/112/hr/2069?format=json"
+        },
+        {
+            "congress": 112,
+            "introducedDate": "2012-02-02",
+            "latestAction": {
+                "actionDate": "2012-05-07",
+                "text": "Referred to the Subcommittee on the Western Hemisphere."
+            },
+            "number": "536",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Condemning the murder of Wilman Villar Mendoza and honoring his sacrifice in the cause of freedom for the Cuban people.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/112/hres/536?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-01-09",
+            "latestAction": {
+                "actionDate": "2019-01-09",
+                "text": "Referred to the House Committee on Oversight and Reform."
+            },
+            "number": "377",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To establish new ZIP codes for certain communities, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/116/hr/377?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2018-09-20",
+            "latestAction": {
+                "actionDate": "2018-09-27",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "6846",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To require the United States Postal Service to establish new ZIP codes, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/115/hr/6846?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2018-06-14",
+            "latestAction": {
+                "actionDate": "2018-06-14",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "6113",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To establish new ZIP codes for certain communities, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/115/hr/6113?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2018-06-12",
+            "latestAction": {
+                "actionDate": "2018-06-12",
+                "text": "Placed on the Union Calendar, Calendar No. 584."
+            },
+            "number": "6072",
+            "policyArea": {
+                "name": "Economics and Public Finance"
+            },
+            "title": "Transportation, Housing and Urban Development, and Related Agencies Appropriations Act, 2019",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/115/hr/6072?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2018-05-25",
+            "latestAction": {
+                "actionDate": "2018-05-25",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "916",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Honoring Las Damas de Blanco as the recipient of the 2018 Milton Friedman Prize for Advancing Liberty.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/115/hres/916?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2017-12-07",
+            "latestAction": {
+                "actionDate": "2017-12-07",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "650",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Recognizing the results of the free and fair elections for the new Members of the Legislative Assembly of the Falkland Islands held on November 9, 2017.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/115/hres/650?format=json"
+        },
+        {
+            "amendmentNumber": "280",
+            "congress": 115,
+            "introducedDate": "2017-09-06",
+            "latestAction": {
+                "actionDate": "2017-09-06",
+                "actionTime": "19:42:06",
+                "text": "On agreeing to the Diaz-Balart amendments (A008) Agreed to by voice vote. "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/115/hamdt/280?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2017-07-21",
+            "latestAction": {
+                "actionDate": "2017-07-21",
+                "text": "Placed on the Union Calendar, Calendar No. 169."
+            },
+            "number": "3353",
+            "policyArea": {
+                "name": "Economics and Public Finance"
+            },
+            "title": "Transportation, Housing and Urban Development, and Related Agencies Appropriations Act, 2018",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/115/hr/3353?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2017-04-04",
+            "latestAction": {
+                "actionDate": "2017-04-11",
+                "text": "Referred to the Subcommittee on Water, Power and Oceans."
+            },
+            "number": "1887",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "To amend the Billfish Conservation Act of 2012 to clarify an exemption for traditional fisheries and markets.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/115/hr/1887?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2017-01-31",
+            "latestAction": {
+                "actionDate": "2017-01-31",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "768",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To require the United States Postal Service to designate a single, unique ZIP code for Miami Lakes, Florida.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/115/hr/768?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2017-01-09",
+            "latestAction": {
+                "actionDate": "2017-02-06",
+                "text": "Referred to the Subcommittee on Crime, Terrorism, Homeland Security, and Investigations."
+            },
+            "number": "377",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Muslim Brotherhood Terrorist Designation Act of 2017",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/115/hr/377?format=json"
+        },
+        {
+            "congress": 114,
+            "introducedDate": "2016-06-07",
+            "latestAction": {
+                "actionDate": "2016-06-07",
+                "text": "Placed on the Union Calendar, Calendar No. 472."
+            },
+            "number": "5394",
+            "policyArea": {
+                "name": "Economics and Public Finance"
+            },
+            "title": "Transportation, Housing and Urban Development, and Related Agencies Appropriations Act, 2017",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/114/hr/5394?format=json"
+        },
+        {
+            "congress": 114,
+            "introducedDate": "2015-11-03",
+            "latestAction": {
+                "actionDate": "2016-02-24",
+                "text": "Ordered to be Reported (Amended) by the Yeas and Nays: 17 - 10."
+            },
+            "number": "3892",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Muslim Brotherhood Terrorist Designation Act of 2015",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/114/hr/3892?format=json"
+        },
+        {
+            "congress": 114,
+            "introducedDate": "2015-06-18",
+            "latestAction": {
+                "actionDate": "2015-07-14",
+                "text": "Referred to the Subcommittee on Indian, Insular and Alaska Native Affairs."
+            },
+            "number": "2829",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Free Market Healthcare Restoration and Coverage Act of 2015",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/114/hr/2829?format=json"
+        },
+        {
+            "congress": 114,
+            "introducedDate": "2015-05-27",
+            "latestAction": {
+                "actionDate": "2016-09-06",
+                "text": "Second cloture on the conference report not invoked in Senate by Yea-Nay Vote. 52 - 46. Record Vote Number: 135. (consideration: CR S5229-5240; text: CR S5239)"
+            },
+            "number": "2577",
+            "policyArea": {
+                "name": "Economics and Public Finance"
+            },
+            "title": "Military Construction, Veterans Affairs, and Related Agencies Appropriations Act, 2017",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/114/hr/2577?format=json"
+        },
+        {
+            "congress": 109,
+            "introducedDate": "2006-03-02",
+            "latestAction": {
+                "actionDate": "2006-03-07",
+                "text": "Executive Comment Requested from Interior."
+            },
+            "number": "4863",
+            "policyArea": {
+                "name": "Native Americans"
+            },
+            "title": "To establish a pilot program in the Department of State for improvement of government-to-government relations with the Miccosukee Tribe of Indians of Florida.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/109/hr/4863?format=json"
+        },
+        {
+            "congress": 109,
+            "introducedDate": "2005-11-15",
+            "latestAction": {
+                "actionDate": "2005-11-15",
+                "text": "Referred to the Committee on Agriculture, and in addition to the Committees on the Budget, Ways and Means, and Resources, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "4330",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Agriculture Hurricane Recovery Act of 2005",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/109/hr/4330?format=json"
+        },
+        {
+            "congress": 109,
+            "introducedDate": "2005-10-07",
+            "latestAction": {
+                "actionDate": "2005-10-17",
+                "text": "Referred to the Subcommittee on Livestock and Horticulture."
+            },
+            "number": "4031",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Nursery and Tropical Fruit Producer Hurricane Relief Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/109/hr/4031?format=json"
+        },
+        {
+            "congress": 109,
+            "introducedDate": "2006-04-04",
+            "latestAction": {
+                "actionDate": "2006-04-04",
+                "text": "Referred to the House Committee on House Administration."
+            },
+            "number": "756",
+            "policyArea": {
+                "name": "Commemorations"
+            },
+            "title": "Expressing the gratitude and appreciation of the House of Representatives to the professionalism and dedication of the United States Capitol Police.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/109/hres/756?format=json"
+        },
+        {
+            "congress": 109,
+            "introducedDate": "2005-04-06",
+            "latestAction": {
+                "actionDate": "2005-05-10",
+                "actionTime": "18:49:39",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "193",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Expressing support to the organizers and participants of the historic meeting of the Assembly to Promote the Civil Society in Cuba on May 20, 2005, in Havana.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/109/hres/193?format=json"
+        },
+        {
+            "congress": 114,
+            "introducedDate": "2015-04-13",
+            "latestAction": {
+                "actionDate": "2015-04-14",
+                "text": "Referred to the Subcommittee on Economic Development, Public Buildings and Emergency Management."
+            },
+            "number": "1748",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "Safe Building Code Incentive Act of 2015",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/114/hr/1748?format=json"
+        },
+        {
+            "amendmentNumber": "119",
+            "congress": 111,
+            "introducedDate": "2009-05-07",
+            "latestAction": {
+                "actionDate": "2009-05-07",
+                "actionTime": "14:06:48",
+                "text": "On agreeing to the Diaz-Balart, M. amendment (A013) Agreed to by voice vote. "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/111/hamdt/119?format=json"
+        },
+        {
+            "congress": 111,
+            "introducedDate": "2010-03-25",
+            "latestAction": {
+                "actionDate": "2010-03-25",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "4964",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "CARS Act of 2010",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/111/hr/4964?format=json"
+        },
+        {
+            "congress": 111,
+            "introducedDate": "2009-12-16",
+            "latestAction": {
+                "actionDate": "2009-12-16",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "4365",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To limit the distribution of funds for campaign-related work under the American Recovery and Reinvestment Act of 2009, to reduce the deficit, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/111/hr/4365?format=json"
+        },
+        {
+            "congress": 111,
+            "introducedDate": "2009-06-18",
+            "latestAction": {
+                "actionDate": "2009-06-18",
+                "text": "Referred to the House Committee on Appropriations."
+            },
+            "number": "2942",
+            "policyArea": {
+                "name": "Economics and Public Finance"
+            },
+            "title": "Highway Trust Fund Reclamation Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/111/hr/2942?format=json"
+        },
+        {
+            "congress": 111,
+            "introducedDate": "2009-05-21",
+            "latestAction": {
+                "actionDate": "2009-05-22",
+                "text": "Referred to the Subcommittee on Economic Development, Public Buildings and Emergency Management."
+            },
+            "number": "2592",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "Safe Building Code Incentive Act of 2009",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/111/hr/2592?format=json"
+        },
+        {
+            "congress": 111,
+            "introducedDate": "2009-05-21",
+            "latestAction": {
+                "actionDate": "2009-05-22",
+                "text": "Referred to the Subcommittee on Economic Development, Public Buildings and Emergency Management."
+            },
+            "number": "2591",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "Integrated Public Alert and Warning System Modernization Act of 2009",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/111/hr/2591?format=json"
+        },
+        {
+            "congress": 111,
+            "introducedDate": "2009-03-17",
+            "latestAction": {
+                "actionDate": "2009-03-23",
+                "text": "Referred to the Subcommittee on National Parks, Forests and Public Lands."
+            },
+            "number": "1559",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "To provide for the resolution of several land ownership and related issues with respect to parcels of land located within the Everglades National Park.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/111/hr/1559?format=json"
+        },
+        {
+            "congress": 111,
+            "introducedDate": "2010-09-29",
+            "latestAction": {
+                "actionDate": "2010-09-29",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "1691",
+            "policyArea": {
+                "name": "Civil Rights and Liberties, Minority Issues"
+            },
+            "title": "Recognizing Hispanic Heritage Month and celebrating the vast contributions of Hispanic-Americans to the strength and culture of the United States.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/111/hres/1691?format=json"
+        },
+        {
+            "congress": 111,
+            "introducedDate": "2010-05-24",
+            "latestAction": {
+                "actionDate": "2010-06-23",
+                "actionTime": "17:08:17",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "1388",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "Supporting the goals and ideals of National Hurricane Preparedness Week.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/111/hres/1388?format=json"
+        },
+        {
+            "congress": 111,
+            "introducedDate": "2009-09-29",
+            "latestAction": {
+                "actionDate": "2009-10-29",
+                "actionTime": "13:50:29",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "783",
+            "policyArea": {
+                "name": "Civil Rights and Liberties, Minority Issues"
+            },
+            "title": "Recognizing Hispanic Heritage Month and celebrating the vast contributions of Hispanic Americans to the strength and culture of the United States.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/111/hres/783?format=json"
+        },
+        {
+            "congress": 111,
+            "introducedDate": "2009-04-30",
+            "latestAction": {
+                "actionDate": "2009-05-12",
+                "actionTime": "14:42:30",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "387",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "Supporting the goals and ideals of National Hurricane Preparedness Week.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/111/hres/387?format=json"
+        },
+        {
+            "congress": 111,
+            "introducedDate": "2009-02-12",
+            "latestAction": {
+                "actionDate": "2009-02-13",
+                "text": "Referred to the Subcommittee on Economic Development, Public Buildings and Emergency Management."
+            },
+            "number": "163",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Expressing the sense of the House of Representatives on the need for appropriate accountability and congressional oversight of public buildings and facilities projects.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/111/hres/163?format=json"
+        },
+        {
+            "amendmentNumber": "1127",
+            "congress": 110,
+            "introducedDate": "2008-07-23",
+            "latestAction": {
+                "actionDate": "2008-07-23",
+                "actionTime": "19:37:00",
+                "text": "On agreeing to the Diaz-Balart, M. amendment (A003) Agreed to by voice vote. "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/110/hamdt/1127?format=json"
+        },
+        {
+            "congress": 110,
+            "introducedDate": "2008-07-31",
+            "latestAction": {
+                "actionDate": "2008-08-06",
+                "text": "Referred to the Subcommittee on National Parks, Forests and Public Lands."
+            },
+            "number": "6728",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Everglades National Park Land Exchange Act of 2008",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/110/hr/6728?format=json"
+        },
+        {
+            "congress": 110,
+            "introducedDate": "2008-05-05",
+            "latestAction": {
+                "actionDate": "2008-05-05",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "5962",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Keep Our Homes Act of 2008",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/110/hr/5962?format=json"
+        },
+        {
+            "congress": 110,
+            "introducedDate": "2008-04-24",
+            "latestAction": {
+                "actionDate": "2008-04-24",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "5905",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "CARS Act of 2008",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/110/hr/5905?format=json"
+        },
+        {
+            "congress": 110,
+            "introducedDate": "2007-05-03",
+            "latestAction": {
+                "actionDate": "2007-05-03",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "2145",
+            "policyArea": {
+                "name": "Native Americans"
+            },
+            "title": "To establish a pilot program in the Department of State for improvement of government-to-government relations with the Miccosukee Tribe of Indians of Florida.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/110/hr/2145?format=json"
+        },
+        {
+            "congress": 110,
+            "introducedDate": "2007-01-24",
+            "latestAction": {
+                "actionDate": "2007-03-01",
+                "text": "Referred to the Subcommittee on Crime, Terrorism, and Homeland Security."
+            },
+            "number": "668",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Web Video Violence Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/110/hr/668?format=json"
+        },
+        {
+            "congress": 110,
+            "introducedDate": "2007-01-11",
+            "latestAction": {
+                "actionDate": "2007-01-11",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "411",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "To amend the Internal Revenue Code of 1986 to make permanent certain temporary provisions applicable to individuals, including the sales tax deduction, the child credit, the repeal of the estate tax, and the deduction for higher education expenses.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/110/hr/411?format=json"
+        },
+        {
+            "congress": 110,
+            "introducedDate": "2008-02-25",
+            "latestAction": {
+                "actionDate": "2008-02-25",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "995",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Commemorating the 12th anniversary of the 1996 shooting down of 2 unarmed Brothers to the Rescue civilian aircraft, licensed by the United States, by the Cuban regime.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/110/hres/995?format=json"
+        },
+        {
+            "congress": 110,
+            "introducedDate": "2007-09-10",
+            "latestAction": {
+                "actionDate": "2008-07-23",
+                "actionTime": "11:45:14",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "645",
+            "policyArea": {
+                "name": "Commemorations"
+            },
+            "title": "Expressing the gratitude and appreciation of the House of Representatives to the professionalism and dedication of the United States Capitol Police as the House honors the 10th Anniversary of the tragic deaths of Officer Jacob Chestnut and Detective John Gibson, who lost their lives protecting the Capitol and the people inside from an armed attack.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/110/hres/645?format=json"
+        },
+        {
+            "congress": 110,
+            "introducedDate": "2007-05-15",
+            "latestAction": {
+                "actionDate": "2007-05-21",
+                "actionTime": "16:48:58",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "402",
+            "policyArea": {
+                "name": "Commemorations"
+            },
+            "title": "Supporting the goals and ideals of National Hurricane Preparedness Week.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/110/hres/402?format=json"
+        },
+        {
+            "congress": 110,
+            "introducedDate": "2007-11-15",
+            "latestAction": {
+                "actionDate": "2007-11-15",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "260",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Condemning the kidnapping and hostage-taking of 3 United States citizens for over 4 years by the Revolutionary Armed Forces of Colombia (FARC), and demanding their immediate and unconditional release.",
+            "type": "HCONRES",
+            "url": "https://api.congress.gov/v3/bill/110/hconres/260?format=json"
+        },
+        {
+            "amendmentNumber": "253",
+            "congress": 108,
+            "introducedDate": "2003-07-16",
+            "latestAction": {
+                "actionDate": "2003-07-16",
+                "actionTime": "18:57:26",
+                "text": "On agreeing to the Diaz-Balart, M. amendment (A002) Agreed to by voice vote. "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/108/hamdt/253?format=json"
+        },
+        {
+            "congress": 108,
+            "introducedDate": "2004-02-10",
+            "latestAction": {
+                "actionDate": "2004-12-23",
+                "text": "Became Public Law No: 108-483."
+            },
+            "number": "3785",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "To authorize the exchange of certain land in Everglades National Park.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/108/hr/3785?format=json"
+        },
+        {
+            "congress": 108,
+            "introducedDate": "2003-09-24",
+            "latestAction": {
+                "actionDate": "2003-09-24",
+                "text": "Referred to the House Committee on Government Reform."
+            },
+            "number": "3165",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Purchase Card and Travel Card Accountability Act of 2003",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/108/hr/3165?format=json"
+        }
+    ]
+}

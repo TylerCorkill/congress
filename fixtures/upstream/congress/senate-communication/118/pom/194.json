@@ -1,0 +1,30 @@
+{
+    "request": {
+        "communicationNum": "194",
+        "congress": "118",
+        "contentType": "application/json",
+        "execCommunicationType": "pom",
+        "format": "json"
+    },
+    "senateCommunication": {
+        "abstract": "A joint resolution adopted by the Legislature of the State of California urging the President of the United States and the United States Congress to modify bankruptcy rules to provide, in the event of liquidation and termination of oil and gas leases under the United States Bankruptcy Code, that priority is given to plug and abandonment and restoration obligations, to protect the environment, over all secured creditor claims; to the Committee on the Judiciary.",
+        "chamber": "Senate",
+        "committees": [
+            {
+                "name": "Judiciary Committee",
+                "referralDate": "2024-12-20",
+                "systemCode": "ssju00",
+                "url": "https://api.congress.gov/v3/committee/senate/ssju00?format=json"
+            }
+        ],
+        "communicationType": {
+            "code": "POM",
+            "name": "Petition or Memorial"
+        },
+        "congress": 118,
+        "congressionalRecordDate": "2024-12-20",
+        "number": 194,
+        "sessionNumber": 2,
+        "updateDate": "2024-12-21T11:15:15Z"
+    }
+}

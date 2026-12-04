@@ -100,6 +100,12 @@ func normalizeVote(v string) string {
 	return "Not Voting"
 }
 
+// senateBase is the senate.gov origin: SENATE_BASE (a fixture server in tests
+// and e2e runs), else https://www.senate.gov. No trailing slash.
+var senateBase = envBase("SENATE_BASE", defaultSenateBase)
+
+const defaultSenateBase = "https://www.senate.gov"
+
 func fetchXML(u string) (string, error) {
 	req, err := http.NewRequest(http.MethodGet, u, nil)
 	if err != nil {
@@ -123,7 +129,7 @@ func fetchXML(u string) (string, error) {
 }
 
 func SenateVote(congress, session, roll int) (*RollCall, error) {
-	u := fmt.Sprintf("https://www.senate.gov/legislative/LIS/roll_call_votes/vote%d%d/vote_%d_%d_%05d.xml", congress, session, congress, session, roll)
+	u := fmt.Sprintf("%s/legislative/LIS/roll_call_votes/vote%d%d/vote_%d_%d_%05d.xml", senateBase, congress, session, congress, session, roll)
 	xml, err := fetchXML(u)
 	if err != nil {
 		return nil, err
@@ -161,7 +167,7 @@ var months = map[string]int{"Jan": 1, "Feb": 2, "Mar": 3, "Apr": 4, "May": 5, "J
 // SenateVoteListFor is the Senate's per-session vote menu: one entry per roll call
 // with its tally. vote_date is "20-Nov"; the year comes from congress_year.
 func SenateVoteListFor(congress, session int) (*SenateVoteList, error) {
-	u := fmt.Sprintf("https://www.senate.gov/legislative/LIS/roll_call_lists/vote_menu_%d_%d.xml", congress, session)
+	u := fmt.Sprintf("%s/legislative/LIS/roll_call_lists/vote_menu_%d_%d.xml", senateBase, congress, session)
 	xml, err := fetchXML(u)
 	if err != nil {
 		return nil, err

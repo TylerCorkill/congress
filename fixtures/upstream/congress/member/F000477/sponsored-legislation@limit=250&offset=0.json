@@ -1,0 +1,747 @@
+{
+    "pagination": {
+        "count": 49
+    },
+    "request": {
+        "bioguideId": "f000477",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-10-19",
+            "latestAction": {
+                "actionDate": "2026-10-19",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "1631",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Expressing support for the designation of the third week of October as \"National Hunter Syndrome Awareness Week\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1631?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-10-09",
+            "latestAction": {
+                "actionDate": "2026-10-09",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "10778",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "To amend the Internal Revenue Code of 1986 to establish a credit to incentivize the use of certain low-emission anesthetic gases by health care facilities, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10778?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-19",
+            "latestAction": {
+                "actionDate": "2026-06-25",
+                "text": "Ordered to be Reported in the Nature of a Substitute (Amended) by the Yeas and Nays: 35 - 0."
+            },
+            "number": "8893",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Protecting Consumers from Deceptive AI Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8893?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-13",
+            "latestAction": {
+                "actionDate": "2026-05-13",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "100",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Directing the President, pursuant to section 5(c) of the War Powers Resolution, to remove United States Armed Forces from hostilities with Iran.",
+            "type": "HCONRES",
+            "url": "https://api.congress.gov/v3/bill/119/hconres/100?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-07",
+            "latestAction": {
+                "actionDate": "2026-05-07",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "8683",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "To amend the Immigration and Nationality Act to codify the Optional Practical Training program.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8683?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-23",
+            "latestAction": {
+                "actionDate": "2026-04-23",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "8478",
+            "policyArea": {
+                "name": "Social Welfare"
+            },
+            "title": "RECON Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8478?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-23",
+            "latestAction": {
+                "actionDate": "2026-04-23",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committee on Science, Space, and Technology, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "8479",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Protecting Consumers from Deceptive AI Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8479?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-17",
+            "latestAction": {
+                "actionDate": "2026-09-18",
+                "text": "Referred to the Subcommittee on Border Security and Enforcement."
+            },
+            "number": "10494",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "American Tariff Rebate Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10494?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-16",
+            "latestAction": {
+                "actionDate": "2026-09-16",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "10433",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "SAFE Platforms Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10433?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-08-13",
+            "latestAction": {
+                "actionDate": "2026-08-13",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "10088",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "To direct the Secretary of Health and Human Services, acting through the Commissioner of Food and Drugs, to conduct a study to assess the potential for expanding the safe and effective use of reprocessed single-use devices, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10088?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-27",
+            "latestAction": {
+                "actionDate": "2026-07-27",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "9956",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Seizure Safe Schools Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9956?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-23",
+            "latestAction": {
+                "actionDate": "2026-07-23",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "9903",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Stop Prison Price Gouging Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9903?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-22",
+            "latestAction": {
+                "actionDate": "2026-07-22",
+                "text": "Referred to the House Committee on Transportation and Infrastructure."
+            },
+            "number": "9852",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Slow Down Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9852?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-22",
+            "latestAction": {
+                "actionDate": "2026-07-22",
+                "text": "Referred to the House Committee on Science, Space, and Technology."
+            },
+            "number": "1448",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Expressing support for the designation of August 1 as \"National Woman Astronomers Day\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1448?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-14",
+            "latestAction": {
+                "actionDate": "2026-07-14",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "9677",
+            "policyArea": {
+                "name": "Housing and Community Development"
+            },
+            "title": "Grad Student Affordable Housing Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9677?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-09",
+            "latestAction": {
+                "actionDate": "2026-07-09",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "9619",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "People-First Chatbot Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9619?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-24",
+            "latestAction": {
+                "actionDate": "2026-06-24",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "9427",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "AI Workforce Impact Study Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9427?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-11",
+            "latestAction": {
+                "actionDate": "2026-06-11",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "9273",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "To direct the Secretary of Health and Human Services to require public institutions of higher education that receive grants under the Medical Student Education program to include training for medical students relating to menopause in the curriculums of such institutions, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9273?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-11",
+            "latestAction": {
+                "actionDate": "2026-06-11",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "9274",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Gun Violence Prevention and Public Safety Database Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9274?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-20",
+            "latestAction": {
+                "actionDate": "2026-05-20",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "8926",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "State and Local Public Sector Innovation Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8926?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-25",
+            "latestAction": {
+                "actionDate": "2026-03-25",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "1136",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Supporting the goals and ideals of \"Long COVID Awareness Month\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1136?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-05",
+            "latestAction": {
+                "actionDate": "2026-03-05",
+                "text": "Referred to the House Committee on Science, Space, and Technology."
+            },
+            "number": "7826",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "HBCU AI Research Leadership Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7826?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-26",
+            "latestAction": {
+                "actionDate": "2026-02-26",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "7733",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Ensuring OB–GYN Care in Prisons Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7733?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-24",
+            "latestAction": {
+                "actionDate": "2026-02-24",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "7657",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Military Family Diaper Partnership Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7657?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-12",
+            "latestAction": {
+                "actionDate": "2026-02-12",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "7535",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Second Chance Mental Health Access Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7535?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-03",
+            "latestAction": {
+                "actionDate": "2026-02-03",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "7327",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Empowering Young Readers Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7327?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-20",
+            "latestAction": {
+                "actionDate": "2026-01-20",
+                "text": "Referred to the House Committee on Science, Space, and Technology."
+            },
+            "number": "7158",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Expanding AI Voices Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7158?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-17",
+            "latestAction": {
+                "actionDate": "2025-12-17",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "6789",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Federal Prisons Naloxone Access Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6789?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-16",
+            "latestAction": {
+                "actionDate": "2025-12-16",
+                "text": "Referred to the House Committee on Science, Space, and Technology."
+            },
+            "number": "6742",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Q–LEAP",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6742?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-11",
+            "latestAction": {
+                "actionDate": "2025-12-11",
+                "text": "Referred to the House Committee on Science, Space, and Technology."
+            },
+            "number": "6638",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "To require a report on merits and options for establishing an institute relating to space resources, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6638?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-10",
+            "latestAction": {
+                "actionDate": "2025-12-10",
+                "text": "Referred to the House Committee on Science, Space, and Technology."
+            },
+            "number": "941",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Recognizing May 20 as \"National Women in Aerospace Day\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/941?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-11-19",
+            "latestAction": {
+                "actionDate": "2025-11-19",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "6138",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "To direct the Secretary of Defense to establish a pilot program for partnerships between covered basic needs banks and military installations to provide diapers and diapering supplies to military families, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6138?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-30",
+            "latestAction": {
+                "actionDate": "2025-09-30",
+                "text": "Referred to the Committee on the Judiciary, and in addition to the Committees on Science, Space, and Technology, and Energy and Commerce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "5622",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "National Gun Violence Research Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5622?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-08-08",
+            "latestAction": {
+                "actionDate": "2025-08-08",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "642",
+            "policyArea": {
+                "name": "Animals"
+            },
+            "title": "Expressing support for continued Federal commitment to repopulation and recovery efforts for the red wolf in North Carolina and across the country.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/642?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-23",
+            "latestAction": {
+                "actionDate": "2025-06-23",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "532",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Supporting the designation of \"Brain and Spine Metastasis Awareness Month\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/532?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-12",
+            "latestAction": {
+                "actionDate": "2025-06-12",
+                "text": "Referred to the House Committee on Veterans' Affairs."
+            },
+            "number": "511",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Honoring the unbreakable spirit, bravery, and legacy of women veterans and supporting recognition of \"Women Veterans Recognition Day\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/511?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-07",
+            "latestAction": {
+                "actionDate": "2025-04-07",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "2679",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Cool Roof Rebate Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2679?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-14",
+            "latestAction": {
+                "actionDate": "2025-03-14",
+                "text": "Referred to the Subcommittee on Highways and Transit."
+            },
+            "number": "2122",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "IMPACT Act 2.0",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2122?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-18",
+            "latestAction": {
+                "actionDate": "2025-02-18",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "1409",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "College Thriving Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1409?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-04",
+            "latestAction": {
+                "actionDate": "2025-02-04",
+                "text": "Referred to the Subcommittee on Highways and Transit."
+            },
+            "number": "101",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Expressing support for the designation of February 4, 2025, as \"Transit Equity Day\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/101?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-10-01",
+            "latestAction": {
+                "actionDate": "2024-10-01",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "9894",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Cool Roof Rebate Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9894?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-25",
+            "latestAction": {
+                "actionDate": "2024-09-25",
+                "text": "Referred to the House Committee on Education and the Workforce."
+            },
+            "number": "9824",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "College Thriving Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9824?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-08-23",
+            "latestAction": {
+                "actionDate": "2024-09-11",
+                "text": "Ordered to be Reported (Amended) by Voice Vote."
+            },
+            "number": "9403",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Expanding AI Voices Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9403?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-08-02",
+            "latestAction": {
+                "actionDate": "2024-08-02",
+                "text": "Referred to the Committee on the Judiciary, and in addition to the Committees on Science, Space, and Technology, and Energy and Commerce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "9253",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "National Gun Violence Research Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9253?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-25",
+            "latestAction": {
+                "actionDate": "2024-07-26",
+                "text": "Referred to the Subcommittee on Highways and Transit."
+            },
+            "number": "9136",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "IMPACT Act 2.0",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9136?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-03",
+            "latestAction": {
+                "actionDate": "2024-06-07",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "1270",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Supporting the designation of June, as \"Brain and Spine Metastasis Awareness Month\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1270?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-21",
+            "latestAction": {
+                "actionDate": "2024-03-21",
+                "text": "Referred to the House Committee on Education and the Workforce."
+            },
+            "number": "1100",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Commending and congratulating the 100-year anniversary of Duke University, in Durham, North Carolina.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1100?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-05",
+            "latestAction": {
+                "actionDate": "2024-02-06",
+                "text": "Referred to the Subcommittee on Highways and Transit."
+            },
+            "number": "998",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Expressing support for the designation of February 4, 2024, as \"Transit Equity Day\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/998?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-17",
+            "latestAction": {
+                "actionDate": "2023-05-17",
+                "text": "Referred to the House Committee on Education and the Workforce."
+            },
+            "number": "417",
+            "policyArea": {
+                "name": "Sports and Recreation"
+            },
+            "title": "Commending and congratulating North Carolina Central University's football team for winning the 2022 Historically Black Colleges and Universities National Football Championship in the 2022 Celebration Bowl.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/417?format=json"
+        }
+    ]
+}

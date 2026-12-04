@@ -1,0 +1,807 @@
+{
+    "pagination": {
+        "count": 53
+    },
+    "request": {
+        "bioguideId": "m001227",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-11-19",
+            "latestAction": {
+                "actionDate": "2026-11-19",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "11081",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "ACCELERATE Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/11081?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-11-17",
+            "latestAction": {
+                "actionDate": "2026-11-17",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "1664",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Expressing support for the designation of \"Prematurity Awareness Month\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1664?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-10-26",
+            "latestAction": {
+                "actionDate": "2026-10-26",
+                "text": "Referred to the House Committee on Agriculture."
+            },
+            "number": "10914",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Farming Opportunities Training and Outreach Grant Program Reauthorization Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10914?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-15",
+            "latestAction": {
+                "actionDate": "2026-05-15",
+                "text": "Referred to the House Committee on Transportation and Infrastructure."
+            },
+            "number": "8853",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Amtrak Grant Flexibility Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8853?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-03",
+            "latestAction": {
+                "actionDate": "2026-09-10",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "10240",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Behavioral Health Crisis Services Expansion Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10240?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-23",
+            "latestAction": {
+                "actionDate": "2025-07-23",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "4703",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "To establish a system to track, record, and report all instances in which a United States citizen or individual lawfully admitted for permanent resident was, for the purpose of immigration enforcement, detained or removed by the Department of Homeland Security, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4703?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-11",
+            "latestAction": {
+                "actionDate": "2026-06-11",
+                "text": "Referred to the Committee on Oversight and Government Reform, and in addition to the Committees on Armed Services, Veterans' Affairs, and Foreign Affairs, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "1357",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Acknowledging and apologizing for the mistreatment of, and discrimination against, lesbian, gay, bisexual, and transgender individuals who served the United States in the uniformed services, the Foreign Service, and the Federal civil service and committing to the pursuit of equal rights, protections, and respect for all LGBT servicemembers and Federal civil servants.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1357?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-08",
+            "latestAction": {
+                "actionDate": "2026-06-08",
+                "text": "Referred to the House Committee on Science, Space, and Technology."
+            },
+            "number": "9177",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Improving Mentorship in STEM Higher Education Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9177?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-04",
+            "latestAction": {
+                "actionDate": "2026-06-04",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "9155",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "CONSENT Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9155?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-04",
+            "latestAction": {
+                "actionDate": "2026-03-04",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "7783",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "AI-Ready Networks Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7783?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-25",
+            "latestAction": {
+                "actionDate": "2026-02-25",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "7676",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Career-Connected Learning Pathways Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7676?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-04",
+            "latestAction": {
+                "actionDate": "2026-02-04",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "7341",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "GRAD Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7341?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-18",
+            "latestAction": {
+                "actionDate": "2025-12-18",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "964",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Recognizing the bicentennial of the historic DACOR Bacon House.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/964?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-17",
+            "latestAction": {
+                "actionDate": "2025-12-17",
+                "text": "Referred to the Committee on Foreign Affairs, and in addition to the Committee on Energy and Commerce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "955",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Recognizing the importance of a continued commitment to ending pediatric HIV/AIDS worldwide.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/955?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-11-17",
+            "latestAction": {
+                "actionDate": "2025-11-17",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "877",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Expressing support for the designation of \"Prematurity Awareness Month\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/877?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-11-07",
+            "latestAction": {
+                "actionDate": "2025-11-07",
+                "text": "Referred to the Committee on Veterans' Affairs, and in addition to the Committee on the Budget, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "5965",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Student Veteran Work Study Modernization Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5965?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-16",
+            "latestAction": {
+                "actionDate": "2025-09-16",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "720",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Expressing support for the designation of September 2025 as \"African Diaspora Heritage Month\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/720?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-11",
+            "latestAction": {
+                "actionDate": "2025-09-11",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "5327",
+            "policyArea": {
+                "name": "Native Americans"
+            },
+            "title": "Nottoway Indian Tribe of Virginia Federal Recognition Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5327?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-10",
+            "latestAction": {
+                "actionDate": "2026-06-25",
+                "text": "Forwarded by Subcommittee to Full Committee (Amended) by Voice Vote."
+            },
+            "number": "5243",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "To amend title XVIII of the Social Security Act to increase data transparency for supplemental benefits under Medicare Advantage.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5243?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-08-05",
+            "latestAction": {
+                "actionDate": "2025-08-05",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "4894",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Deceptive Practices and Voter Intimidation Prevention Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4894?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-16",
+            "latestAction": {
+                "actionDate": "2025-07-16",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "585",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Recognizing the threat of extreme weather to children's health and well-being, and expressing the sense of Congress that solutions must be rapidly and equitably developed and deployed to address the unique vulnerabilities and needs of children.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/585?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-23",
+            "latestAction": {
+                "actionDate": "2025-05-23",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "3574",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "To amend the Internal Revenue Code of 1986 to permit qualified distributions from section 529 plans for certain transportation and parking expenses.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3574?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-08",
+            "latestAction": {
+                "actionDate": "2025-05-08",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "3266",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Mental Health Infrastructure Improvement Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3266?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-29",
+            "latestAction": {
+                "actionDate": "2025-04-29",
+                "text": "Referred to the House Committee on Science, Space, and Technology."
+            },
+            "number": "3054",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "RESEARCHER Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3054?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-01",
+            "latestAction": {
+                "actionDate": "2025-04-01",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committees on Education and Workforce, Ways and Means, and Natural Resources, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "2532",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "To prohibit certain removals of employees of the Department of Health and Human Services and sub-agencies and operating divisions thereof, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2532?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-25",
+            "latestAction": {
+                "actionDate": "2025-04-29",
+                "text": "Ordered to be Reported by Voice Vote."
+            },
+            "number": "2313",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Celestial Time Standardization Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2313?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-14",
+            "latestAction": {
+                "actionDate": "2025-03-14",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "2141",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To designate the facility of the United States Postal Service located at 409 South Hicks Street in Lawrenceville, Virginia, as the \"James Solomon Russell Post Office\".",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2141?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-06",
+            "latestAction": {
+                "actionDate": "2025-03-06",
+                "text": "Referred to the Subcommittee on Water Resources and Environment."
+            },
+            "number": "1938",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Department of Defense PFAS Discharge Prevention Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1938?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-13",
+            "latestAction": {
+                "actionDate": "2025-02-13",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "1331",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Teacher and School Leader Quality Partnership Grants Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1331?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-23",
+            "latestAction": {
+                "actionDate": "2025-02-28",
+                "text": "Referred to the Subcommittee on Conservation, Research, and Biotechnology."
+            },
+            "number": "641",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Coordination for Soil Carbon Research and Monitoring Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/641?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-12-12",
+            "latestAction": {
+                "actionDate": "2024-12-12",
+                "text": "Referred to the House Committee on Transportation and Infrastructure."
+            },
+            "number": "10382",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "To amend title 49, United States Code, to allow Amtrak to use grant funds to satisfy non-Federal share requirements of certain grant programs, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10382?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-12-10",
+            "latestAction": {
+                "actionDate": "2024-12-10",
+                "text": "Referred to the Committee on Foreign Affairs, and in addition to the Committee on Energy and Commerce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "1613",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Recognizing the importance of a continued commitment to ending pediatric HIV/AIDS worldwide.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1613?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-11-21",
+            "latestAction": {
+                "actionDate": "2024-11-21",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "10191",
+            "policyArea": {
+                "name": "Native Americans"
+            },
+            "title": "Nottoway Indian Tribe of Virginia Federal Recognition Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10191?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-11-20",
+            "latestAction": {
+                "actionDate": "2024-11-20",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "10173",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Get Toxic Substances Out of Schools Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10173?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-11-19",
+            "latestAction": {
+                "actionDate": "2024-11-19",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "1581",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Expressing support for the designation of \"Prematurity Awareness Month\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1581?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-24",
+            "latestAction": {
+                "actionDate": "2024-09-24",
+                "text": "Referred to the House Committee on Science, Space, and Technology."
+            },
+            "number": "9771",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "BUILT Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9771?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-08-30",
+            "latestAction": {
+                "actionDate": "2024-08-30",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "9425",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Tobacco User Fee Modernization Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9425?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-25",
+            "latestAction": {
+                "actionDate": "2024-07-25",
+                "text": "Referred to the House Committee on Science, Space, and Technology."
+            },
+            "number": "9134",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Improving Mentorship in STEM Higher Education Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9134?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-23",
+            "latestAction": {
+                "actionDate": "2024-07-23",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "1375",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Recognizing the threat of extreme weather to children's health and well-being, and expressing the sense of Congress that solutions must be rapidly and equitably developed and deployed to address the unique vulnerabilities and needs of children.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1375?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-28",
+            "latestAction": {
+                "actionDate": "2024-06-28",
+                "text": "Referred to the Committee on Oversight and Accountability, and in addition to the Committees on Armed Services, Veterans' Affairs, and Foreign Affairs, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "1329",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Acknowledging and apologizing for the mistreatment of, and discrimination against, lesbian, gay, bisexual, and transgender individuals who served the United States in the uniformed services, the Foreign Service, and the Federal civil service.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1329?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-26",
+            "latestAction": {
+                "actionDate": "2024-06-26",
+                "text": "Referred to the House Committee on Science, Space, and Technology."
+            },
+            "number": "8837",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Celestial Time Standardization Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8837?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-16",
+            "latestAction": {
+                "actionDate": "2024-05-16",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "8438",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "To amend the Internal Revenue Code of 1986 to permit qualified distributions from section 529 plans for certain transportation and parking expenses.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8438?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-10",
+            "latestAction": {
+                "actionDate": "2024-05-10",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "8336",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "To amend title 10, United States Code, to establish a counseling pathway in the Transition Assistance Program for members of the reserve components of the Armed Forces.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8336?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-20",
+            "latestAction": {
+                "actionDate": "2024-03-20",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "7736",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "CONSENT Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7736?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-15",
+            "latestAction": {
+                "actionDate": "2025-01-04",
+                "text": "Became Public Law No: 118-239."
+            },
+            "number": "7385",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To designate the facility of the United States Postal Service located at 29 Franklin Street in Petersburg, Virginia, as the \"John Mercer Langston Post Office Building\".",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7385?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-17",
+            "latestAction": {
+                "actionDate": "2023-11-29",
+                "text": "Sponsor introductory remarks on measure. (CR H5940-5941)"
+            },
+            "number": "874",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Expressing support for the designation of \"Prematurity Awareness Month\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/874?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-13",
+            "latestAction": {
+                "actionDate": "2023-11-13",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "6386",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Military OneSource Transparency Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6386?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-06",
+            "latestAction": {
+                "actionDate": "2024-03-01",
+                "text": "Referred to the Subcommittee on Conservation, Research, and Biotechnology."
+            },
+            "number": "6232",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Coordination for Soil Carbon Research and Monitoring Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6232?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-10-26",
+            "latestAction": {
+                "actionDate": "2023-10-27",
+                "text": "Referred to the Subcommittee on Water Resources and Environment."
+            },
+            "number": "6095",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Department of Defense PFAS Discharge Prevention Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6095?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-20",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Work and Welfare."
+            },
+            "number": "5581",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Child Care Assistance for Maternal Health Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5581?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-14",
+            "latestAction": {
+                "actionDate": "2023-09-14",
+                "text": "Referred to the Committee on Foreign Affairs, and in addition to the Committee on Rules, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "89",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Requiring the advice and consent of the Senate or an Act of Congress to suspend, terminate, or withdraw the United States from the North Atlantic Treaty and authorizing related litigation, and for other purposes.",
+            "type": "HJRES",
+            "url": "https://api.congress.gov/v3/bill/118/hjres/89?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-12",
+            "latestAction": {
+                "actionDate": "2023-06-12",
+                "text": "Referred to the House Committee on Science, Space, and Technology."
+            },
+            "number": "4002",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Relieving Economic Strain to Enhance American Resilience and Competitiveness in Higher Education and Research Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4002?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-15",
+            "latestAction": {
+                "actionDate": "2023-06-15",
+                "text": "Referred to the House Committee on Education and the Workforce."
+            },
+            "number": "4176",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Growing Reputable Academic Departments Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4176?format=json"
+        }
+    ]
+}

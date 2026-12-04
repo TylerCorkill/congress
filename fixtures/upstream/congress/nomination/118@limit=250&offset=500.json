@@ -1,0 +1,4430 @@
+{
+    "nominations": [
+        {
+            "citation": "PN430",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 430,
+            "organization": "Navy",
+            "partNumber": "00",
+            "receivedDate": "2023-03-14",
+            "updateDate": "2026-04-15T14:55:00Z",
+            "url": "https://api.congress.gov/v3/nomination/118/430?format=json"
+        },
+        {
+            "citation": "PN433",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 433,
+            "organization": "Space Force",
+            "partNumber": "00",
+            "receivedDate": "2023-03-14",
+            "updateDate": "2026-04-15T14:54:59Z",
+            "url": "https://api.congress.gov/v3/nomination/118/433?format=json"
+        },
+        {
+            "citation": "PN434",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 434,
+            "organization": "Space Force",
+            "partNumber": "00",
+            "receivedDate": "2023-03-14",
+            "updateDate": "2026-04-15T14:54:57Z",
+            "url": "https://api.congress.gov/v3/nomination/118/434?format=json"
+        },
+        {
+            "citation": "PN435",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 435,
+            "organization": "Space Force",
+            "partNumber": "00",
+            "receivedDate": "2023-03-14",
+            "updateDate": "2026-04-15T14:54:56Z",
+            "url": "https://api.congress.gov/v3/nomination/118/435?format=json"
+        },
+        {
+            "citation": "PN436",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 436,
+            "organization": "Space Force",
+            "partNumber": "00",
+            "receivedDate": "2023-03-14",
+            "updateDate": "2026-04-15T14:54:55Z",
+            "url": "https://api.congress.gov/v3/nomination/118/436?format=json"
+        },
+        {
+            "citation": "PN438",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 438,
+            "organization": "Space Force",
+            "partNumber": "00",
+            "receivedDate": "2023-03-14",
+            "updateDate": "2026-04-15T14:54:53Z",
+            "url": "https://api.congress.gov/v3/nomination/118/438?format=json"
+        },
+        {
+            "citation": "PN437",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 437,
+            "organization": "Space Force",
+            "partNumber": "00",
+            "receivedDate": "2023-03-14",
+            "updateDate": "2026-04-15T14:54:53Z",
+            "url": "https://api.congress.gov/v3/nomination/118/437?format=json"
+        },
+        {
+            "citation": "PN439",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 439,
+            "organization": "Space Force",
+            "partNumber": "00",
+            "receivedDate": "2023-03-14",
+            "updateDate": "2026-04-15T14:54:52Z",
+            "url": "https://api.congress.gov/v3/nomination/118/439?format=json"
+        },
+        {
+            "citation": "PN5",
+            "congress": 118,
+            "description": "Radha Iyengar Plumb, of New York, to be a Deputy Under Secretary of Defense, vice Alan Ray Shaffer.",
+            "latestAction": {
+                "actionDate": "2023-04-18",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 68 - 30. Record Vote Number: 84."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 5,
+            "organization": "Department of Defense",
+            "partNumber": "00",
+            "receivedDate": "2023-01-03",
+            "updateDate": "2026-04-15T14:53:27Z",
+            "url": "https://api.congress.gov/v3/nomination/118/5?format=json"
+        },
+        {
+            "citation": "PN44",
+            "congress": 118,
+            "description": "Richard R. Verma, of Maryland, to be Deputy Secretary of State for Management and Resources, vice Brian P. McKeon, resigned.",
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 67 - 26. Record Vote Number: 81."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 44,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-01-03",
+            "updateDate": "2026-04-15T14:53:27Z",
+            "url": "https://api.congress.gov/v3/nomination/118/44?format=json"
+        },
+        {
+            "citation": "PN9",
+            "congress": 118,
+            "description": "Phillip A. Washington, of Illinois, to be Administrator of the Federal Aviation Administration for the term of five years, vice Stephen M. Dickson, resigned.",
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Received message of withdrawal of nomination from the President."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 9,
+            "organization": "Department of Transportation",
+            "partNumber": "00",
+            "receivedDate": "2023-01-03",
+            "updateDate": "2026-04-15T14:53:27Z",
+            "url": "https://api.congress.gov/v3/nomination/118/9?format=json"
+        },
+        {
+            "citation": "PN54",
+            "congress": 118,
+            "description": "Nicole D. Theriot, of Louisiana, a Career Member of the Senior Foreign Service, Class of Counselor, to be Ambassador Extraordinary and Plenipotentiary of the United States of America to the Co-operative Republic of Guyana.",
+            "latestAction": {
+                "actionDate": "2023-07-27",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 54,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-01-03",
+            "updateDate": "2026-04-15T14:53:26Z",
+            "url": "https://api.congress.gov/v3/nomination/118/54?format=json"
+        },
+        {
+            "citation": "PN135",
+            "congress": 118,
+            "description": "David J. Kostelancik, of Illinois, a Career Member of the Senior Foreign Service, Class of Minister-Counselor, to be Ambassador Extraordinary and Plenipotentiary of the United States of America to the Republic of Albania.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 135,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:53:26Z",
+            "url": "https://api.congress.gov/v3/nomination/118/135?format=json"
+        },
+        {
+            "citation": "PN69",
+            "congress": 118,
+            "description": "Amy Lefkowitz Solomon, of the District of Columbia, to be an Assistant Attorney General, vice Karol Virginia Mason.",
+            "latestAction": {
+                "actionDate": "2023-04-18",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 59 - 40. Record Vote Number: 86."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 69,
+            "organization": "Department of Justice",
+            "partNumber": "00",
+            "receivedDate": "2023-01-03",
+            "updateDate": "2026-04-15T14:53:26Z",
+            "url": "https://api.congress.gov/v3/nomination/118/69?format=json"
+        },
+        {
+            "citation": "PN305",
+            "congress": 118,
+            "description": "Robin Dunnigan, of California, a Career Member of the Senior Foreign Service, Class of Minister-Counselor, to be Ambassador Extraordinary and Plenipotentiary of the United States of America to Georgia.",
+            "latestAction": {
+                "actionDate": "2023-07-27",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 305,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-02-13",
+            "updateDate": "2026-04-15T14:53:24Z",
+            "url": "https://api.congress.gov/v3/nomination/118/305?format=json"
+        },
+        {
+            "citation": "PN484",
+            "congress": 118,
+            "description": "Herro Mustafa Garg, of California, a Career Member of the Senior Foreign Service, Class of Minister-Counselor, to be Ambassador Extraordinary and Plenipotentiary of the United States of America to the Arab Republic of Egypt.",
+            "latestAction": {
+                "actionDate": "2023-11-01",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 484,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-03-30",
+            "updateDate": "2026-04-15T14:52:21Z",
+            "url": "https://api.congress.gov/v3/nomination/118/484?format=json"
+        },
+        {
+            "citation": "PN483",
+            "congress": 118,
+            "description": "Nisha Desai Biswal, of Virginia, to be Deputy Chief Executive Officer of the United States International Development Finance Corporation.  (New Position)",
+            "latestAction": {
+                "actionDate": "2023-07-27",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {},
+            "number": 483,
+            "organization": "International Development Finance Corporation",
+            "partNumber": "00",
+            "receivedDate": "2023-03-30",
+            "updateDate": "2026-04-15T14:52:21Z",
+            "url": "https://api.congress.gov/v3/nomination/118/483?format=json"
+        },
+        {
+            "citation": "PN486",
+            "congress": 118,
+            "description": "Mark Toner, of Pennsylvania, a Career Member of the Senior Foreign Service, Class of Minister-Counselor, to be Ambassador Extraordinary and Plenipotentiary of the United States of America to the Republic of Liberia.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 486,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-03-30",
+            "updateDate": "2026-04-15T14:52:21Z",
+            "url": "https://api.congress.gov/v3/nomination/118/486?format=json"
+        },
+        {
+            "citation": "PN482",
+            "congress": 118,
+            "description": "Douglas Dziak, of Virginia, to be a Commissioner of the Consumer Product Safety Commission for the remainder of the term expiring October 26, 2024, vice Dana Baiocco, resigned.",
+            "latestAction": {
+                "actionDate": "2024-03-07",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 482,
+            "organization": "Consumer Product Safety Commission",
+            "partNumber": "00",
+            "receivedDate": "2023-03-30",
+            "updateDate": "2026-04-15T14:52:21Z",
+            "url": "https://api.congress.gov/v3/nomination/118/482?format=json"
+        },
+        {
+            "citation": "PN485",
+            "congress": 118,
+            "description": "Richard H. Riley IV, of California, a Career Member of the Senior Foreign Service, Class of Minister-Counselor, to be Ambassador Extraordinary and Plenipotentiary of the United States of America to the Federal Republic of Somalia.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 485,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-03-30",
+            "updateDate": "2026-04-15T14:52:21Z",
+            "url": "https://api.congress.gov/v3/nomination/118/485?format=json"
+        },
+        {
+            "citation": "PN495",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-07-27",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 495,
+            "organization": "Foreign Service",
+            "partNumber": "00",
+            "receivedDate": "2023-03-30",
+            "updateDate": "2026-04-15T14:52:17Z",
+            "url": "https://api.congress.gov/v3/nomination/118/495?format=json"
+        },
+        {
+            "citation": "PN494",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-05-04",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 494,
+            "organization": "Foreign Service",
+            "partNumber": "00",
+            "receivedDate": "2023-03-30",
+            "updateDate": "2026-04-15T14:52:17Z",
+            "url": "https://api.congress.gov/v3/nomination/118/494?format=json"
+        },
+        {
+            "citation": "PN496",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-07-27",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 496,
+            "organization": "Foreign Service",
+            "partNumber": "00",
+            "receivedDate": "2023-03-30",
+            "updateDate": "2026-04-15T14:52:17Z",
+            "url": "https://api.congress.gov/v3/nomination/118/496?format=json"
+        },
+        {
+            "citation": "PN497",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-05-02",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 497,
+            "organization": "Foreign Service",
+            "partNumber": "00",
+            "receivedDate": "2023-03-30",
+            "updateDate": "2026-04-15T14:52:16Z",
+            "url": "https://api.congress.gov/v3/nomination/118/497?format=json"
+        },
+        {
+            "citation": "PN70",
+            "congress": 118,
+            "description": "Rosemarie Hidalgo, of the District of Columbia, to be Director of the Violence Against Women Office, Department of Justice, vice Susan B. Carbon.",
+            "latestAction": {
+                "actionDate": "2023-07-11",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 51 - 42. Record Vote Number: 177."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 70,
+            "organization": "Department of Justice",
+            "partNumber": "00",
+            "receivedDate": "2023-01-03",
+            "updateDate": "2026-04-15T14:45:19Z",
+            "url": "https://api.congress.gov/v3/nomination/118/70?format=json"
+        },
+        {
+            "citation": "PN75",
+            "congress": 118,
+            "description": "Jamal N. Whitehead, of Washington, to be United States District Judge for the Western District of Washington, vice Richard A. Jones, retiring.",
+            "latestAction": {
+                "actionDate": "2023-02-28",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 51 - 43. Record Vote Number: 28."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 75,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-01-03",
+            "updateDate": "2026-04-15T14:45:18Z",
+            "url": "https://api.congress.gov/v3/nomination/118/75?format=json"
+        },
+        {
+            "citation": "PN78",
+            "congress": 118,
+            "description": "Jamar K. Walker, of Virginia, to be United States District Judge for the Eastern District of Virginia, vice Raymond A. Jackson, retired.",
+            "latestAction": {
+                "actionDate": "2023-02-28",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 52 - 41. Record Vote Number: 26."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 78,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-01-03",
+            "updateDate": "2026-04-15T14:45:18Z",
+            "url": "https://api.congress.gov/v3/nomination/118/78?format=json"
+        },
+        {
+            "citation": "PN91",
+            "congress": 118,
+            "description": "Maria Araujo Kahn, of Connecticut, to be United States Circuit Judge for the Second Circuit, vice Jose A. Cabranes, retiring.",
+            "latestAction": {
+                "actionDate": "2023-03-09",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 51 - 42. Record Vote Number: 52."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 91,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-01-03",
+            "updateDate": "2026-04-15T14:45:18Z",
+            "url": "https://api.congress.gov/v3/nomination/118/91?format=json"
+        },
+        {
+            "citation": "PN77",
+            "congress": 118,
+            "description": "Margaret R. Guzman, of Massachusetts, to be United States District Judge for the District of Massachusetts, vice Timothy S. Hillman, retired.",
+            "latestAction": {
+                "actionDate": "2023-03-01",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 49 - 48. Record Vote Number: 32."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 77,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-01-03",
+            "updateDate": "2026-04-15T14:45:18Z",
+            "url": "https://api.congress.gov/v3/nomination/118/77?format=json"
+        },
+        {
+            "citation": "PN76",
+            "congress": 118,
+            "description": "Araceli Martinez-Olguin, of California, to be United States District Judge for the Northern District of California, vice Jeffrey S. White, retired.",
+            "latestAction": {
+                "actionDate": "2023-02-28",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 49 - 48. Record Vote Number: 30."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 76,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-01-03",
+            "updateDate": "2026-04-15T14:45:18Z",
+            "url": "https://api.congress.gov/v3/nomination/118/76?format=json"
+        },
+        {
+            "citation": "PN184",
+            "congress": 118,
+            "description": "Jill E. Steinberg, of Georgia, to be United States Attorney for the Southern District of Georgia for the term of four years, vice Bobby L. Christine, resigned.",
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 184,
+            "organization": "Department of Justice",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:45:17Z",
+            "url": "https://api.congress.gov/v3/nomination/118/184?format=json"
+        },
+        {
+            "citation": "PN215",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 215,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:45:16Z",
+            "url": "https://api.congress.gov/v3/nomination/118/215?format=json"
+        },
+        {
+            "citation": "PN214",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 214,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:45:16Z",
+            "url": "https://api.congress.gov/v3/nomination/118/214?format=json"
+        },
+        {
+            "citation": "PN213",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 213,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:45:16Z",
+            "url": "https://api.congress.gov/v3/nomination/118/213?format=json"
+        },
+        {
+            "citation": "PN185",
+            "congress": 118,
+            "description": "Ismail J. Ramsey, of California, to be United States Attorney for the Northern District of California for the term of four years, vice David L. Anderson, resigned.",
+            "latestAction": {
+                "actionDate": "2023-03-07",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 185,
+            "organization": "Department of Justice",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:45:16Z",
+            "url": "https://api.congress.gov/v3/nomination/118/185?format=json"
+        },
+        {
+            "citation": "PN186",
+            "congress": 118,
+            "description": "Kate E. Brubacher, of Kansas, to be United States Attorney for the District of Kansas for the term of four years, vice Stephen R. McAllister, resigned.",
+            "latestAction": {
+                "actionDate": "2023-03-07",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 186,
+            "organization": "Department of Justice",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:45:16Z",
+            "url": "https://api.congress.gov/v3/nomination/118/186?format=json"
+        },
+        {
+            "citation": "PN216",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 216,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:45:16Z",
+            "url": "https://api.congress.gov/v3/nomination/118/216?format=json"
+        },
+        {
+            "citation": "PN195",
+            "congress": 118,
+            "description": "Joshua David Jacobs, of Washington, to be Under Secretary for Benefits of the Department of Veterans Affairs, vice Paul R. Lawrence.",
+            "latestAction": {
+                "actionDate": "2023-04-26",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 74 - 25. Record Vote Number: 96."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 195,
+            "organization": "Department of Veterans Affairs",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:45:16Z",
+            "url": "https://api.congress.gov/v3/nomination/118/195?format=json"
+        },
+        {
+            "citation": "PN223",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 223,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:45:15Z",
+            "url": "https://api.congress.gov/v3/nomination/118/223?format=json"
+        },
+        {
+            "citation": "PN225",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 225,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:45:15Z",
+            "url": "https://api.congress.gov/v3/nomination/118/225?format=json"
+        },
+        {
+            "citation": "PN224",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 224,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:45:15Z",
+            "url": "https://api.congress.gov/v3/nomination/118/224?format=json"
+        },
+        {
+            "citation": "PN222",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 222,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:45:15Z",
+            "url": "https://api.congress.gov/v3/nomination/118/222?format=json"
+        },
+        {
+            "citation": "PN221",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 221,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:45:15Z",
+            "url": "https://api.congress.gov/v3/nomination/118/221?format=json"
+        },
+        {
+            "citation": "PN217",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 217,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:45:15Z",
+            "url": "https://api.congress.gov/v3/nomination/118/217?format=json"
+        },
+        {
+            "citation": "PN220",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 220,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:45:15Z",
+            "url": "https://api.congress.gov/v3/nomination/118/220?format=json"
+        },
+        {
+            "citation": "PN218",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 218,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:45:15Z",
+            "url": "https://api.congress.gov/v3/nomination/118/218?format=json"
+        },
+        {
+            "citation": "PN229",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 229,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:45:14Z",
+            "url": "https://api.congress.gov/v3/nomination/118/229?format=json"
+        },
+        {
+            "citation": "PN226",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 226,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:45:14Z",
+            "url": "https://api.congress.gov/v3/nomination/118/226?format=json"
+        },
+        {
+            "citation": "PN232",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 232,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:45:14Z",
+            "url": "https://api.congress.gov/v3/nomination/118/232?format=json"
+        },
+        {
+            "citation": "PN230",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 230,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:45:14Z",
+            "url": "https://api.congress.gov/v3/nomination/118/230?format=json"
+        },
+        {
+            "citation": "PN228",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 228,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:45:14Z",
+            "url": "https://api.congress.gov/v3/nomination/118/228?format=json"
+        },
+        {
+            "citation": "PN227",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 227,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:45:14Z",
+            "url": "https://api.congress.gov/v3/nomination/118/227?format=json"
+        },
+        {
+            "citation": "PN231",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 231,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:45:14Z",
+            "url": "https://api.congress.gov/v3/nomination/118/231?format=json"
+        },
+        {
+            "citation": "PN234",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 234,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:45:13Z",
+            "url": "https://api.congress.gov/v3/nomination/118/234?format=json"
+        },
+        {
+            "citation": "PN236",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 236,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:45:13Z",
+            "url": "https://api.congress.gov/v3/nomination/118/236?format=json"
+        },
+        {
+            "citation": "PN233",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 233,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:45:13Z",
+            "url": "https://api.congress.gov/v3/nomination/118/233?format=json"
+        },
+        {
+            "citation": "PN235",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 235,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:45:13Z",
+            "url": "https://api.congress.gov/v3/nomination/118/235?format=json"
+        },
+        {
+            "citation": "PN237",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 237,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:45:12Z",
+            "url": "https://api.congress.gov/v3/nomination/118/237?format=json"
+        },
+        {
+            "citation": "PN239",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 239,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:45:11Z",
+            "url": "https://api.congress.gov/v3/nomination/118/239?format=json"
+        },
+        {
+            "citation": "PN240",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 240,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:45:11Z",
+            "url": "https://api.congress.gov/v3/nomination/118/240?format=json"
+        },
+        {
+            "citation": "PN245",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 245,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:45:10Z",
+            "url": "https://api.congress.gov/v3/nomination/118/245?format=json"
+        },
+        {
+            "citation": "PN244",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 244,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:45:10Z",
+            "url": "https://api.congress.gov/v3/nomination/118/244?format=json"
+        },
+        {
+            "citation": "PN248",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 248,
+            "organization": "Marine Corps",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:45:10Z",
+            "url": "https://api.congress.gov/v3/nomination/118/248?format=json"
+        },
+        {
+            "citation": "PN241",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 241,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:45:10Z",
+            "url": "https://api.congress.gov/v3/nomination/118/241?format=json"
+        },
+        {
+            "citation": "PN242",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 242,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:45:10Z",
+            "url": "https://api.congress.gov/v3/nomination/118/242?format=json"
+        },
+        {
+            "citation": "PN246",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 246,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:45:10Z",
+            "url": "https://api.congress.gov/v3/nomination/118/246?format=json"
+        },
+        {
+            "citation": "PN243",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 243,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:45:10Z",
+            "url": "https://api.congress.gov/v3/nomination/118/243?format=json"
+        },
+        {
+            "citation": "PN254",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 254,
+            "organization": "Marine Corps",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:45:09Z",
+            "url": "https://api.congress.gov/v3/nomination/118/254?format=json"
+        },
+        {
+            "citation": "PN253",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 253,
+            "organization": "Marine Corps",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:45:09Z",
+            "url": "https://api.congress.gov/v3/nomination/118/253?format=json"
+        },
+        {
+            "citation": "PN250",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 250,
+            "organization": "Marine Corps",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:45:09Z",
+            "url": "https://api.congress.gov/v3/nomination/118/250?format=json"
+        },
+        {
+            "citation": "PN251",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 251,
+            "organization": "Marine Corps",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:45:09Z",
+            "url": "https://api.congress.gov/v3/nomination/118/251?format=json"
+        },
+        {
+            "citation": "PN252",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 252,
+            "organization": "Marine Corps",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:45:09Z",
+            "url": "https://api.congress.gov/v3/nomination/118/252?format=json"
+        },
+        {
+            "citation": "PN255",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 255,
+            "organization": "Marine Corps",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:45:09Z",
+            "url": "https://api.congress.gov/v3/nomination/118/255?format=json"
+        },
+        {
+            "citation": "PN258",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 258,
+            "organization": "Marine Corps",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:45:08Z",
+            "url": "https://api.congress.gov/v3/nomination/118/258?format=json"
+        },
+        {
+            "citation": "PN256",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 256,
+            "organization": "Marine Corps",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:45:08Z",
+            "url": "https://api.congress.gov/v3/nomination/118/256?format=json"
+        },
+        {
+            "citation": "PN261",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 261,
+            "organization": "Marine Corps",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:44:54Z",
+            "url": "https://api.congress.gov/v3/nomination/118/261?format=json"
+        },
+        {
+            "citation": "PN260",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 260,
+            "organization": "Marine Corps",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:44:54Z",
+            "url": "https://api.congress.gov/v3/nomination/118/260?format=json"
+        },
+        {
+            "citation": "PN259",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 259,
+            "organization": "Marine Corps",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:44:54Z",
+            "url": "https://api.congress.gov/v3/nomination/118/259?format=json"
+        },
+        {
+            "citation": "PN262",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 262,
+            "organization": "Marine Corps",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:44:54Z",
+            "url": "https://api.congress.gov/v3/nomination/118/262?format=json"
+        },
+        {
+            "citation": "PN267",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 267,
+            "organization": "Marine Corps",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:44:53Z",
+            "url": "https://api.congress.gov/v3/nomination/118/267?format=json"
+        },
+        {
+            "citation": "PN268",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 268,
+            "organization": "Marine Corps",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:44:53Z",
+            "url": "https://api.congress.gov/v3/nomination/118/268?format=json"
+        },
+        {
+            "citation": "PN266",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 266,
+            "organization": "Marine Corps",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:44:53Z",
+            "url": "https://api.congress.gov/v3/nomination/118/266?format=json"
+        },
+        {
+            "citation": "PN263",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 263,
+            "organization": "Marine Corps",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:44:53Z",
+            "url": "https://api.congress.gov/v3/nomination/118/263?format=json"
+        },
+        {
+            "citation": "PN265",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 265,
+            "organization": "Marine Corps",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:44:53Z",
+            "url": "https://api.congress.gov/v3/nomination/118/265?format=json"
+        },
+        {
+            "citation": "PN269",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 269,
+            "organization": "Marine Corps",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:44:53Z",
+            "url": "https://api.congress.gov/v3/nomination/118/269?format=json"
+        },
+        {
+            "citation": "PN264",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 264,
+            "organization": "Marine Corps",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:44:53Z",
+            "url": "https://api.congress.gov/v3/nomination/118/264?format=json"
+        },
+        {
+            "citation": "PN272",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 272,
+            "organization": "Marine Corps",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:44:52Z",
+            "url": "https://api.congress.gov/v3/nomination/118/272?format=json"
+        },
+        {
+            "citation": "PN273",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 273,
+            "organization": "Marine Corps",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:44:52Z",
+            "url": "https://api.congress.gov/v3/nomination/118/273?format=json"
+        },
+        {
+            "citation": "PN270",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 270,
+            "organization": "Marine Corps",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:44:52Z",
+            "url": "https://api.congress.gov/v3/nomination/118/270?format=json"
+        },
+        {
+            "citation": "PN271",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 271,
+            "organization": "Marine Corps",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:44:52Z",
+            "url": "https://api.congress.gov/v3/nomination/118/271?format=json"
+        },
+        {
+            "citation": "PN276",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 276,
+            "organization": "Navy",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:44:44Z",
+            "url": "https://api.congress.gov/v3/nomination/118/276?format=json"
+        },
+        {
+            "citation": "PN275",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 275,
+            "organization": "Navy",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:44:44Z",
+            "url": "https://api.congress.gov/v3/nomination/118/275?format=json"
+        },
+        {
+            "citation": "PN274",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 274,
+            "organization": "Marine Corps",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:44:44Z",
+            "url": "https://api.congress.gov/v3/nomination/118/274?format=json"
+        },
+        {
+            "citation": "PN281",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 281,
+            "organization": "Navy",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:44:43Z",
+            "url": "https://api.congress.gov/v3/nomination/118/281?format=json"
+        },
+        {
+            "citation": "PN282",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 282,
+            "organization": "Navy",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:44:43Z",
+            "url": "https://api.congress.gov/v3/nomination/118/282?format=json"
+        },
+        {
+            "citation": "PN277",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 277,
+            "organization": "Navy",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:44:43Z",
+            "url": "https://api.congress.gov/v3/nomination/118/277?format=json"
+        },
+        {
+            "citation": "PN280",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 280,
+            "organization": "Navy",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:44:43Z",
+            "url": "https://api.congress.gov/v3/nomination/118/280?format=json"
+        },
+        {
+            "citation": "PN278",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 278,
+            "organization": "Navy",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:44:43Z",
+            "url": "https://api.congress.gov/v3/nomination/118/278?format=json"
+        },
+        {
+            "citation": "PN279",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 279,
+            "organization": "Navy",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:44:43Z",
+            "url": "https://api.congress.gov/v3/nomination/118/279?format=json"
+        },
+        {
+            "citation": "PN358",
+            "congress": 118,
+            "description": "Michael Sfraga, of Alaska, to be Ambassador at Large for Arctic Affairs.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 358,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-02-16",
+            "updateDate": "2026-04-15T14:44:29Z",
+            "url": "https://api.congress.gov/v3/nomination/118/358?format=json"
+        },
+        {
+            "citation": "PN207",
+            "congress": 118,
+            "description": "Maria Fabiana Jorge, of the District of Columbia, to be a Member of the Board of Directors of the Inter-American Foundation for a term expiring September 20, 2028, vice Hector E. Morales, term expired.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 207,
+            "organization": "Inter-American Foundation",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:43:01Z",
+            "url": "https://api.congress.gov/v3/nomination/118/207?format=json"
+        },
+        {
+            "citation": "PN204",
+            "congress": 118,
+            "description": "Liliana Ayalde, of Florida, to be a Member of the Board of Directors of the Inter-American Foundation for a term expiring June 26, 2026, vice Juan Carlos Iturregui, term expired.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 204,
+            "organization": "Inter-American Foundation",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:43:01Z",
+            "url": "https://api.congress.gov/v3/nomination/118/204?format=json"
+        },
+        {
+            "citation": "PN208",
+            "congress": 118,
+            "description": "Brian A. Nichols, of Rhode Island, to be a Member of the Board of Directors of the Inter-American Foundation for a term expiring September 20, 2024, vice J. Kelly Ryan, term expired.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 208,
+            "organization": "Inter-American Foundation",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:43:01Z",
+            "url": "https://api.congress.gov/v3/nomination/118/208?format=json"
+        },
+        {
+            "citation": "PN206",
+            "congress": 118,
+            "description": "Julio Guity-Guevara, of Maryland, to be a Member of the Board of Directors of the Inter-American Foundation for a term expiring October 6, 2028, vice Eduardo Arriola, term expired.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 206,
+            "organization": "Inter-American Foundation",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:43:01Z",
+            "url": "https://api.congress.gov/v3/nomination/118/206?format=json"
+        },
+        {
+            "citation": "PN205",
+            "congress": 118,
+            "description": "Marcela Escobari, of Massachusetts, to be a Member of the Board of Directors of the Inter-American Foundation for a term expiring September 20, 2026, vice Adolfo A. Franco, term expired.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 205,
+            "organization": "Inter-American Foundation",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:43:01Z",
+            "url": "https://api.congress.gov/v3/nomination/118/205?format=json"
+        },
+        {
+            "citation": "PN219",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-05-18",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 219,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:42:59Z",
+            "url": "https://api.congress.gov/v3/nomination/118/219?format=json"
+        },
+        {
+            "citation": "PN247",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-05-18",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 247,
+            "organization": "Marine Corps",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:42:51Z",
+            "url": "https://api.congress.gov/v3/nomination/118/247?format=json"
+        },
+        {
+            "citation": "PN249",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-05-18",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 249,
+            "organization": "Marine Corps",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:42:50Z",
+            "url": "https://api.congress.gov/v3/nomination/118/249?format=json"
+        },
+        {
+            "citation": "PN284",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-04-27",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 284,
+            "organization": "Foreign Service",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:42:27Z",
+            "url": "https://api.congress.gov/v3/nomination/118/284?format=json"
+        },
+        {
+            "citation": "PN108",
+            "congress": 118,
+            "description": "Margo Schlanger, of Michigan, to be an Assistant Secretary of Agriculture, vice Joe Leonard, Jr.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 108,
+            "organization": "Department of Agriculture",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:46Z",
+            "url": "https://api.congress.gov/v3/nomination/118/108?format=json"
+        },
+        {
+            "citation": "PN107",
+            "congress": 118,
+            "description": "Stacy Lynn Dean, of the District of Columbia, to be Under Secretary of Agriculture for Food, Nutrition, and Consumer Services, vice Kevin W. Concannon.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 107,
+            "organization": "Department of Agriculture",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:46Z",
+            "url": "https://api.congress.gov/v3/nomination/118/107?format=json"
+        },
+        {
+            "citation": "PN115",
+            "congress": 118,
+            "description": "Jeffrey Matthew Marootian, of the District of Columbia, to be an Assistant Secretary of Energy (Energy Efficiency and Renewable Energy), vice Daniel Simmons.",
+            "latestAction": {
+                "actionDate": "2023-09-07",
+                "text": "Received message of withdrawal of nomination from the President."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 115,
+            "organization": "Department of Energy",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:45Z",
+            "url": "https://api.congress.gov/v3/nomination/118/115?format=json"
+        },
+        {
+            "citation": "PN114",
+            "congress": 118,
+            "description": "Alvin Brown, of Florida, to be a Member of the National Transportation Safety Board for a term expiring December 31, 2026, vice Robert L. Sumwalt III, term expired.",
+            "latestAction": {
+                "actionDate": "2024-03-08",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 114,
+            "organization": "National Transportation Safety Board",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:45Z",
+            "url": "https://api.congress.gov/v3/nomination/118/114?format=json"
+        },
+        {
+            "citation": "PN123",
+            "congress": 118,
+            "description": "Rebecca Lee Haffajee, of Massachusetts, to be an Assistant Secretary of Health and Human Services, vice Richard G. Frank.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 123,
+            "organization": "Department of Health and Human Services",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:44Z",
+            "url": "https://api.congress.gov/v3/nomination/118/123?format=json"
+        },
+        {
+            "citation": "PN122",
+            "congress": 118,
+            "description": "Brent Neiman, of Illinois, to be a Deputy Under Secretary of the Treasury, vice Ramin Toloui.",
+            "latestAction": {
+                "actionDate": "2023-03-15",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 54 - 40. Record Vote Number: 54."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 122,
+            "organization": "Department of the Treasury",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:44Z",
+            "url": "https://api.congress.gov/v3/nomination/118/122?format=json"
+        },
+        {
+            "citation": "PN118",
+            "congress": 118,
+            "description": "David M. Uhlmann, of Michigan, to be an Assistant Administrator of the Environmental Protection Agency, vice Susan Parker Bodine.",
+            "latestAction": {
+                "actionDate": "2023-07-20",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 53 - 46. Record Vote Number: 193."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 118,
+            "organization": "Environmental Protection Agency",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:44Z",
+            "url": "https://api.congress.gov/v3/nomination/118/118?format=json"
+        },
+        {
+            "citation": "PN116",
+            "congress": 118,
+            "description": "Laura Daniel-Davis, of Virginia, to be an Assistant Secretary of the Interior, vice Joseph Balash, resigned.",
+            "latestAction": {
+                "actionDate": "2023-11-01",
+                "text": "Received message of withdrawal of nomination from the President."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 116,
+            "organization": "Department of the Interior",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:44Z",
+            "url": "https://api.congress.gov/v3/nomination/118/116?format=json"
+        },
+        {
+            "citation": "PN124",
+            "congress": 118,
+            "description": "Mary Catherine Phee, of Illinois, a Career Member of the Senior Foreign Service, Class of Minister-Counselor, to be a Member of the Board of Directors of the African Development Foundation for a term expiring September 27, 2026, vice Linda Thomas-Greenfield, resigned.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 124,
+            "organization": "African Development Foundation",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:43Z",
+            "url": "https://api.congress.gov/v3/nomination/118/124?format=json"
+        },
+        {
+            "citation": "PN125",
+            "congress": 118,
+            "description": "Carol Moseley Braun, of Illinois, to be a Member of the Board of Directors of the African Development Foundation for a term expiring September 22, 2023, vice Iqbal Paroo, term expired.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 125,
+            "organization": "African Development Foundation",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:43Z",
+            "url": "https://api.congress.gov/v3/nomination/118/125?format=json"
+        },
+        {
+            "citation": "PN126",
+            "congress": 118,
+            "description": "Carol Moseley Braun, of Illinois, to be a Member of the Board of Directors of the African Development Foundation for a term expiring September 22, 2029.  (Reappointment)",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 126,
+            "organization": "African Development Foundation",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:43Z",
+            "url": "https://api.congress.gov/v3/nomination/118/126?format=json"
+        },
+        {
+            "citation": "PN127",
+            "congress": 118,
+            "description": "Monde Muyangwa, of Maryland, to be a Member of the Board of Directors of the African Development Foundation for a term expiring September 22, 2027, vice Linda I. Etim, term expired.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 127,
+            "organization": "African Development Foundation",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:43Z",
+            "url": "https://api.congress.gov/v3/nomination/118/127?format=json"
+        },
+        {
+            "citation": "PN133",
+            "congress": 118,
+            "description": "Janet Louise Yellen, of California, to be United States Governor of the European Bank for Reconstruction and Development, vice Steven T. Mnuchin.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 133,
+            "organization": "European Bank for Reconstruction and Development",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:42Z",
+            "url": "https://api.congress.gov/v3/nomination/118/133?format=json"
+        },
+        {
+            "citation": "PN138",
+            "congress": 118,
+            "description": "Elizabeth Allen, of New York, to be Under Secretary of State for Public Diplomacy, vice Irwin Steven Goldstein.",
+            "latestAction": {
+                "actionDate": "2023-06-13",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 66 - 33. Record Vote Number: 154."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 138,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:42Z",
+            "url": "https://api.congress.gov/v3/nomination/118/138?format=json"
+        },
+        {
+            "citation": "PN134",
+            "congress": 118,
+            "description": "Cynthia Kierscht, of Minnesota, a Career Member of the Senior Foreign Service, Class of Minister-Counselor, to be Ambassador Extraordinary and Plenipotentiary of the United States of America to the Republic of Djibouti.",
+            "latestAction": {
+                "actionDate": "2024-05-02",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 134,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:42Z",
+            "url": "https://api.congress.gov/v3/nomination/118/134?format=json"
+        },
+        {
+            "citation": "PN132",
+            "congress": 118,
+            "description": "Janet Louise Yellen, of California, to be United States Governor of the Inter-American Development Bank for a term of five years; United States Governor of the International Bank for Reconstruction and Development for a term of five years; and United States Governor of the International Monetary Fund for a term of five years, vice Steven T. Mnuchin.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 132,
+            "organization": "International Monetary Fund",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:42Z",
+            "url": "https://api.congress.gov/v3/nomination/118/132?format=json"
+        },
+        {
+            "citation": "PN137",
+            "congress": 118,
+            "description": "Julie Turner, of Maryland, to be Special Envoy on North Korean Human Rights Issues, with the rank of Ambassador.",
+            "latestAction": {
+                "actionDate": "2023-07-27",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 137,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:42Z",
+            "url": "https://api.congress.gov/v3/nomination/118/137?format=json"
+        },
+        {
+            "citation": "PN136",
+            "congress": 118,
+            "description": "Jennifer L. Johnson, of New York, a Career Member of the Senior Foreign Service, Class of Minister-Counselor,  to be Ambassador Extraordinary and Plenipotentiary of the United States of America  to the Federated States of Micronesia.",
+            "latestAction": {
+                "actionDate": "2023-07-27",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 136,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:42Z",
+            "url": "https://api.congress.gov/v3/nomination/118/136?format=json"
+        },
+        {
+            "citation": "PN139",
+            "congress": 118,
+            "description": "Elizabeth Shortino, of the District of Columbia, to be United States Executive Director of the International Monetary Fund for a term of two years, vice Margrethe Lundsager, resigned.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 139,
+            "organization": "International Monetary Fund",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:41Z",
+            "url": "https://api.congress.gov/v3/nomination/118/139?format=json"
+        },
+        {
+            "citation": "PN146",
+            "congress": 118,
+            "description": "Gerald H. Acker, of Michigan, to be a Commissioner on the part of the United States on the International Joint Commission, United States and Canada, vice Jane L. Corwin, resigned.",
+            "latestAction": {
+                "actionDate": "2023-07-27",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 146,
+            "organization": "International Joint Commission, United States and Canada",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:41Z",
+            "url": "https://api.congress.gov/v3/nomination/118/146?format=json"
+        },
+        {
+            "citation": "PN153",
+            "congress": 118,
+            "description": "LaWanda Amaker Toney, of Maryland, to be Assistant Secretary for Communications and Outreach, Department of Education, vice Peter Cunningham.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 153,
+            "organization": "Department of Education",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:40Z",
+            "url": "https://api.congress.gov/v3/nomination/118/153?format=json"
+        },
+        {
+            "citation": "PN147",
+            "congress": 118,
+            "description": "Richard L.A. Weiner, of the District of Columbia, to be United States Director of the European Bank for Reconstruction and Development, vice J. Steven Dowd.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 147,
+            "organization": "European Bank for Reconstruction and Development",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:40Z",
+            "url": "https://api.congress.gov/v3/nomination/118/147?format=json"
+        },
+        {
+            "citation": "PN149",
+            "congress": 118,
+            "description": "Leopoldo Martinez Nucete, of Virginia, to be United States Executive Director of the Inter-American Development Bank for a term of three years, vice Eliot Pedrosa.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 149,
+            "organization": "Inter-American Development Bank",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:40Z",
+            "url": "https://api.congress.gov/v3/nomination/118/149?format=json"
+        },
+        {
+            "citation": "PN148",
+            "congress": 118,
+            "description": "L. Felice Gorordo, of Florida, to be United States Alternate Executive Director of the International Bank for Reconstruction and Development for a term of two years, vice Erik Bethel, resigned.",
+            "latestAction": {
+                "actionDate": "2023-05-10",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 52 - 45. Record Vote Number: 117."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 148,
+            "organization": "International Bank for Reconstruction and Development",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:40Z",
+            "url": "https://api.congress.gov/v3/nomination/118/148?format=json"
+        },
+        {
+            "citation": "PN157",
+            "congress": 118,
+            "description": "Jose Javier Rodriguez, of Florida, to be an Assistant Secretary of Labor, vice John P. Pallasch.",
+            "latestAction": {
+                "actionDate": "2024-03-21",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 50 - 48. Record Vote Number: 100."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 157,
+            "organization": "Department of Labor",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:39Z",
+            "url": "https://api.congress.gov/v3/nomination/118/157?format=json"
+        },
+        {
+            "citation": "PN156",
+            "congress": 118,
+            "description": "Glenna Laureen Wright-Gallo, of Nevada, to be Assistant Secretary for Special Education and Rehabilitative Services, Department of Education, vice Johnny Collett, resigned.",
+            "latestAction": {
+                "actionDate": "2023-05-10",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 52 - 44. Record Vote Number: 119."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 156,
+            "organization": "Department of Education",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:39Z",
+            "url": "https://api.congress.gov/v3/nomination/118/156?format=json"
+        },
+        {
+            "citation": "PN158",
+            "congress": 118,
+            "description": "Linda A. Puchala, of Maryland, to be Member of the National Mediation Board for a term expiring July 1, 2024.  (Reappointment)",
+            "latestAction": {
+                "actionDate": "2024-03-07",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 158,
+            "organization": "National Mediation Board",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:39Z",
+            "url": "https://api.congress.gov/v3/nomination/118/158?format=json"
+        },
+        {
+            "citation": "PN155",
+            "congress": 118,
+            "description": "Jessica Looman, of Minnesota, to be Administrator of the Wage and Hour Division, Department of Labor, vice Cheryl Marie Stanton.",
+            "latestAction": {
+                "actionDate": "2023-10-25",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 51 - 46. Record Vote Number: 265."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 155,
+            "organization": "Department of Labor",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:39Z",
+            "url": "https://api.congress.gov/v3/nomination/118/155?format=json"
+        },
+        {
+            "citation": "PN160",
+            "congress": 118,
+            "description": "Deirdre Hamilton, of the District of Columbia, to be a Member of the National Mediation Board for a term expiring July 1, 2025.  (Reappointment)",
+            "latestAction": {
+                "actionDate": "2024-03-07",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 160,
+            "organization": "National Mediation Board",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:39Z",
+            "url": "https://api.congress.gov/v3/nomination/118/160?format=json"
+        },
+        {
+            "citation": "PN154",
+            "congress": 118,
+            "description": "Moshe Z. Marvit, of Pennsylvania, to be a Member of the Federal Mine Safety and Health Review Commission for a term expiring August 30, 2028, vice Arthur R. Traynor III, term expired.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 154,
+            "organization": "Federal Mine Safety and Health Review Commission",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:39Z",
+            "url": "https://api.congress.gov/v3/nomination/118/154?format=json"
+        },
+        {
+            "citation": "PN159",
+            "congress": 118,
+            "description": "Linda A. Puchala, of Maryland, to be Member of the National Mediation Board for a term expiring July 1, 2027.  (Reappointment)",
+            "latestAction": {
+                "actionDate": "2024-03-07",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 159,
+            "organization": "National Mediation Board",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:39Z",
+            "url": "https://api.congress.gov/v3/nomination/118/159?format=json"
+        },
+        {
+            "citation": "PN162",
+            "congress": 118,
+            "description": "Patrice H. Kunesh, of Minnesota, to be Commissioner of the Administration for Native Americans, Department of Health and Human Services, vice Jean Carol Hovland.",
+            "latestAction": {
+                "actionDate": "2023-03-08",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 57 - 35. Record Vote Number: 47."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 162,
+            "organization": "Department of Health and Human Services",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:38Z",
+            "url": "https://api.congress.gov/v3/nomination/118/162?format=json"
+        },
+        {
+            "citation": "PN161",
+            "congress": 118,
+            "description": "Adrienne Jennings Noti, of the District of Columbia, to be an Associate Judge of the Superior Court of the District of Columbia for the term of fifteen years, vice Frederick Howard Weisberg, retired.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 161,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:38Z",
+            "url": "https://api.congress.gov/v3/nomination/118/161?format=json"
+        },
+        {
+            "citation": "PN166",
+            "congress": 118,
+            "description": "Robert Stewart Ballou, of Virginia, to be United States District Judge for the Western District of Virginia, vice James P. Jones, retired.",
+            "latestAction": {
+                "actionDate": "2023-03-07",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 59 - 37. Record Vote Number: 41."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 166,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:38Z",
+            "url": "https://api.congress.gov/v3/nomination/118/166?format=json"
+        },
+        {
+            "citation": "PN165",
+            "congress": 118,
+            "description": "Monica Ramirez Almadani, of California, to be United States District Judge for the Central District of California, vice John A. Kronstadt, retired.",
+            "latestAction": {
+                "actionDate": "2023-11-09",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 51 - 44. Record Vote Number: 305."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 165,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:38Z",
+            "url": "https://api.congress.gov/v3/nomination/118/165?format=json"
+        },
+        {
+            "citation": "PN164",
+            "congress": 118,
+            "description": "Marian F. Gaston, of California, to be United States District Judge for the Southern District of California, vice William Q. Hayes, retired.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 164,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:38Z",
+            "url": "https://api.congress.gov/v3/nomination/118/164?format=json"
+        },
+        {
+            "citation": "PN167",
+            "congress": 118,
+            "description": "Todd E. Edelman, of the District of Columbia, to be United States District Judge for the District of Columbia, vice Florence Y. Pan, elevated.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 167,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:38Z",
+            "url": "https://api.congress.gov/v3/nomination/118/167?format=json"
+        },
+        {
+            "citation": "PN163",
+            "congress": 118,
+            "description": "Wesley L. Hsu, of California, to be United States District Judge for the Central District of California, vice Virginia A. Phillips, retired.",
+            "latestAction": {
+                "actionDate": "2023-05-03",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 53 - 43. Record Vote Number: 111."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 163,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:38Z",
+            "url": "https://api.congress.gov/v3/nomination/118/163?format=json"
+        },
+        {
+            "citation": "PN173",
+            "congress": 118,
+            "description": "Rita F. Lin, of California, to be United States District Judge for the Northern District of California, vice Edward Milton Chen, retired.",
+            "latestAction": {
+                "actionDate": "2023-09-19",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 52 - 45. Record Vote Number: 232."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 173,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:37Z",
+            "url": "https://api.congress.gov/v3/nomination/118/173?format=json"
+        },
+        {
+            "citation": "PN168",
+            "congress": 118,
+            "description": "Kymberly Kathryn Evanson, of Washington, to be United States District Judge for the Western District of Washington, vice Ricardo S. Martinez, retiring.",
+            "latestAction": {
+                "actionDate": "2023-07-11",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 50 - 42. Record Vote Number: 178."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 168,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:37Z",
+            "url": "https://api.congress.gov/v3/nomination/118/168?format=json"
+        },
+        {
+            "citation": "PN169",
+            "congress": 118,
+            "description": "Myong J. Joun, of Massachusetts, to be United States District Judge for the District of Massachusetts, vice George A. O'Toole, Jr., retired.",
+            "latestAction": {
+                "actionDate": "2023-07-12",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 52 - 46. Record Vote Number: 182."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 169,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:37Z",
+            "url": "https://api.congress.gov/v3/nomination/118/169?format=json"
+        },
+        {
+            "citation": "PN170",
+            "congress": 118,
+            "description": "Colleen R. Lawless, of Illinois, to be United States District Judge for the Central District of Illinois, vice Sue E. Myerscough, retiring.",
+            "latestAction": {
+                "actionDate": "2023-03-02",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 51 - 41. Record Vote Number: 37."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 170,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:37Z",
+            "url": "https://api.congress.gov/v3/nomination/118/170?format=json"
+        },
+        {
+            "citation": "PN171",
+            "congress": 118,
+            "description": "Jonathan James Canada Grey, of Michigan, to be United States District Judge for the Eastern District of Michigan, vice Denise Page Hood, retired.",
+            "latestAction": {
+                "actionDate": "2023-03-02",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 49 - 42. Record Vote Number: 39."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 171,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:37Z",
+            "url": "https://api.congress.gov/v3/nomination/118/171?format=json"
+        },
+        {
+            "citation": "PN177",
+            "congress": 118,
+            "description": "P. Casey Pitts, of California, to be United States District Judge for the Northern District of California, vice Lucy Haeran Koh, elevated.",
+            "latestAction": {
+                "actionDate": "2023-06-14",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 53 - 46. Record Vote Number: 161."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 177,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:36Z",
+            "url": "https://api.congress.gov/v3/nomination/118/177?format=json"
+        },
+        {
+            "citation": "PN178",
+            "congress": 118,
+            "description": "Andrew G. Schopler, of California, to be United States District Judge for the Southern District of California, vice Larry Alan Burns, retired.",
+            "latestAction": {
+                "actionDate": "2023-03-07",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 56 - 39. Record Vote Number: 43."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 178,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:36Z",
+            "url": "https://api.congress.gov/v3/nomination/118/178?format=json"
+        },
+        {
+            "citation": "PN176",
+            "congress": 118,
+            "description": "Gordon P. Gallagher, of Colorado, to be United States District Judge for the District of Colorado, vice William Joseph Martinez, retiring.",
+            "latestAction": {
+                "actionDate": "2023-03-22",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 53 - 43. Record Vote Number: 64."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 176,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:36Z",
+            "url": "https://api.congress.gov/v3/nomination/118/176?format=json"
+        },
+        {
+            "citation": "PN181",
+            "congress": 118,
+            "description": "Charnelle Bjelkengren, of Washington, to be United States District Judge for the Eastern District of Washington, vice Salvador Mendoza, Jr., elevated.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 181,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:36Z",
+            "url": "https://api.congress.gov/v3/nomination/118/181?format=json"
+        },
+        {
+            "citation": "PN180",
+            "congress": 118,
+            "description": "Orelia Eleta Merchant, of New York, to be United States District Judge for the Eastern District of New York, vice William Francis Kuntz II, retired.",
+            "latestAction": {
+                "actionDate": "2023-05-03",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 51 - 48. Record Vote Number: 107."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 180,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:36Z",
+            "url": "https://api.congress.gov/v3/nomination/118/180?format=json"
+        },
+        {
+            "citation": "PN175",
+            "congress": 118,
+            "description": "James Edward Simmons, Jr., of California, to be United States District Judge for the Southern District of California, vice Anthony J. Battaglia, retired.",
+            "latestAction": {
+                "actionDate": "2023-03-09",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 51 - 43. Record Vote Number: 51."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 175,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:36Z",
+            "url": "https://api.congress.gov/v3/nomination/118/175?format=json"
+        },
+        {
+            "citation": "PN179",
+            "congress": 118,
+            "description": "Arun Subramanian, of New York, to be United States District Judge for the Southern District of New York, vice Alison J. Nathan, elevated.",
+            "latestAction": {
+                "actionDate": "2023-03-07",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 59 - 37. Record Vote Number: 45."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 179,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:36Z",
+            "url": "https://api.congress.gov/v3/nomination/118/179?format=json"
+        },
+        {
+            "citation": "PN183",
+            "congress": 118,
+            "description": "Todd Gee, of the District of Columbia, to be United States Attorney for the Southern District of Mississippi for the term of four years, vice D. Michael Hurst, Jr., term expired.",
+            "latestAction": {
+                "actionDate": "2023-09-29",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 82 - 8. Record Vote Number: 244."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 183,
+            "organization": "Department of Justice",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:35Z",
+            "url": "https://api.congress.gov/v3/nomination/118/183?format=json"
+        },
+        {
+            "citation": "PN187",
+            "congress": 118,
+            "description": "Roy W. Minter, Jr., of Georgia, to be United States Marshal for the Southern District of Georgia for the term of four years, vice David L. Lyons, term expired.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 187,
+            "organization": "Department of Justice",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:35Z",
+            "url": "https://api.congress.gov/v3/nomination/118/187?format=json"
+        },
+        {
+            "citation": "PN182",
+            "congress": 118,
+            "description": "Scott Winston Colom, of Mississippi, to be United States District Judge for the Northern District of Mississippi, vice Michael P. Mills, retired.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 182,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:35Z",
+            "url": "https://api.congress.gov/v3/nomination/118/182?format=json"
+        },
+        {
+            "citation": "PN189",
+            "congress": 118,
+            "description": "Michael Purnell, of Mississippi, to be United States Marshal for the Northern District of Mississippi for the term of four years, vice Daniel R. McKittrick, term expired.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 189,
+            "organization": "Department of Justice",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:34Z",
+            "url": "https://api.congress.gov/v3/nomination/118/189?format=json"
+        },
+        {
+            "citation": "PN191",
+            "congress": 118,
+            "description": "Stephen K. Eberle, of Pennsylvania, to be United States Marshal for the Western District of Pennsylvania for the term of four years, vice Michael D. Baughman.",
+            "latestAction": {
+                "actionDate": "2023-06-14",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 191,
+            "organization": "Department of Justice",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:34Z",
+            "url": "https://api.congress.gov/v3/nomination/118/191?format=json"
+        },
+        {
+            "citation": "PN192",
+            "congress": 118,
+            "description": "Justin L. Martinez, of Utah, to be United States Marshal for the District of Utah for the term of four years, vice Matthew D. Harris, resigned.",
+            "latestAction": {
+                "actionDate": "2023-06-07",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 192,
+            "organization": "Department of Justice",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:34Z",
+            "url": "https://api.congress.gov/v3/nomination/118/192?format=json"
+        },
+        {
+            "citation": "PN190",
+            "congress": 118,
+            "description": "Dale L. Bell, of Mississippi, to be United States Marshal for the Southern District of Mississippi for the term of four years, vice Mark B. Shepherd.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 190,
+            "organization": "Department of Justice",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:34Z",
+            "url": "https://api.congress.gov/v3/nomination/118/190?format=json"
+        },
+        {
+            "citation": "PN193",
+            "congress": 118,
+            "description": "Craig J. Anderson, of Montana, to be United States Marshal for the District of Montana for the term of four years, vice Rodney D. Ostermiller, retired.",
+            "latestAction": {
+                "actionDate": "2023-06-06",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 193,
+            "organization": "Department of Justice",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:34Z",
+            "url": "https://api.congress.gov/v3/nomination/118/193?format=json"
+        },
+        {
+            "citation": "PN194",
+            "congress": 118,
+            "description": "Almo J. Carter, of the District of Columbia, to be a Commissioner of the United States Parole Commission for a term of six years, vice J. Patricia Wilson Smoot, term expired.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 194,
+            "organization": "United States Parole Commission",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:34Z",
+            "url": "https://api.congress.gov/v3/nomination/118/194?format=json"
+        },
+        {
+            "citation": "PN188",
+            "congress": 118,
+            "description": "William R. Hart, of New Hampshire, to be United States Marshal for the District of New Hampshire for the term of four years, vice Nick Willard, term expired.",
+            "latestAction": {
+                "actionDate": "2023-06-07",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 188,
+            "organization": "Department of Justice",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:31:34Z",
+            "url": "https://api.congress.gov/v3/nomination/118/188?format=json"
+        },
+        {
+            "citation": "PN1569",
+            "congress": 118,
+            "description": "Christopher T. Hanson, of Michigan, to be a Member of the Nuclear Regulatory Commission for the term of five years expiring June 30, 2029.  (Reappointment)",
+            "latestAction": {
+                "actionDate": "2024-06-04",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 81 - 17. Record Vote Number: 184."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1569,
+            "organization": "Nuclear Regulatory Commission",
+            "partNumber": "00",
+            "receivedDate": "2024-03-21",
+            "updateDate": "2026-02-13T12:00:29Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1569?format=json"
+        },
+        {
+            "citation": "PN1427",
+            "congress": 118,
+            "description": "Ernest Gonzalez, of Texas, to be United States District Judge for the Western District of Texas, vice Philip R. Martinez, deceased.",
+            "latestAction": {
+                "actionDate": "2024-03-22",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 88 - 7. Record Vote Number: 102."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1427,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2024-02-07",
+            "updateDate": "2026-01-29T12:00:19Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1427?format=json"
+        },
+        {
+            "citation": "PN1599",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-05-23",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1599,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2024-04-09",
+            "updateDate": "2026-01-29T12:00:19Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1599?format=json"
+        },
+        {
+            "citation": "PN1335",
+            "congress": 118,
+            "description": "Arthur W. Brown, of Pennsylvania, a Career Member of the Senior Foreign Service, Class of Minister-Counselor, to be Ambassador Extraordinary and Plenipotentiary of the United States of America to the Republic of Ecuador.",
+            "latestAction": {
+                "actionDate": "2024-05-02",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1335,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2024-01-11",
+            "updateDate": "2026-01-29T12:00:19Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1335?format=json"
+        },
+        {
+            "citation": "PN17",
+            "congress": 118,
+            "description": "Rebecca F. Dye, of North Carolina, to be a Federal Maritime Commissioner for a term expiring June 30, 2025.  (Reappointment)",
+            "latestAction": {
+                "actionDate": "2024-05-14",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 17,
+            "organization": "Federal Maritime Commission",
+            "partNumber": "00",
+            "receivedDate": "2023-01-03",
+            "updateDate": "2025-10-22T15:58:44Z",
+            "url": "https://api.congress.gov/v3/nomination/118/17?format=json"
+        },
+        {
+            "citation": "PN16",
+            "congress": 118,
+            "description": "Daniel B. Maffei, of New York, to be a Federal Maritime Commissioner for a term expiring June 30, 2027.  (Reappointment)",
+            "latestAction": {
+                "actionDate": "2024-05-14",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 16,
+            "organization": "Federal Maritime Commission",
+            "partNumber": "00",
+            "receivedDate": "2023-01-03",
+            "updateDate": "2025-10-22T15:58:44Z",
+            "url": "https://api.congress.gov/v3/nomination/118/16?format=json"
+        },
+        {
+            "citation": "PN1469",
+            "congress": 118,
+            "description": "Judy W. Chang, of Massachusetts, to be a Member of the Federal Energy Regulatory Commission for a term expiring June 30, 2029, vice Allison Clements, term expiring.",
+            "latestAction": {
+                "actionDate": "2024-06-13",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 63 - 33. Record Vote Number: 196."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1469,
+            "organization": "Federal Energy Regulatory Commission",
+            "partNumber": "00",
+            "receivedDate": "2024-02-29",
+            "updateDate": "2025-10-22T15:58:44Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1469?format=json"
+        },
+        {
+            "citation": "PN1471",
+            "congress": 118,
+            "description": "Lindsay S. See, of West Virginia, to be a Member of the Federal Energy Regulatory Commission for a term expiring June 30, 2028, vice James P. Danly, term expired.",
+            "latestAction": {
+                "actionDate": "2024-06-12",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 83 - 12. Record Vote Number: 194."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1471,
+            "organization": "Federal Energy Regulatory Commission",
+            "partNumber": "00",
+            "receivedDate": "2024-02-29",
+            "updateDate": "2025-10-22T15:58:43Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1471?format=json"
+        },
+        {
+            "citation": "PN1470",
+            "congress": 118,
+            "description": "David Rosner, of Massachusetts, to be a Member of the Federal Energy Regulatory Commission for a term expiring June 30, 2027, vice Richard Glick, term expired.",
+            "latestAction": {
+                "actionDate": "2024-06-12",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 67 - 27. Record Vote Number: 192."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1470,
+            "organization": "Federal Energy Regulatory Commission",
+            "partNumber": "00",
+            "receivedDate": "2024-02-29",
+            "updateDate": "2025-10-22T15:58:43Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1470?format=json"
+        },
+        {
+            "citation": "PN35",
+            "congress": 118,
+            "description": "Donna Ann Welton, of New York, a Career Member of the Senior Foreign Service, Class of Minister-Counselor, to be Ambassador Extraordinary and Plenipotentiary of the United States of America to the Democratic Republic of Timor-Leste.",
+            "latestAction": {
+                "actionDate": "2024-05-07",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 52 - 40. Record Vote Number: 159."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 35,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-01-03",
+            "updateDate": "2025-09-18T11:00:36Z",
+            "url": "https://api.congress.gov/v3/nomination/118/35?format=json"
+        },
+        {
+            "citation": "PN874",
+            "congress": 118,
+            "description": "Stephan A. Lang, of Virginia, a Career Member of the Senior Foreign Service, Class of Minister-Counselor, to be U.S. Coordinator for International Communications and Information Policy, with the rank of Ambassador.",
+            "latestAction": {
+                "actionDate": "2024-05-14",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 874,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-07-25",
+            "updateDate": "2025-09-18T11:00:36Z",
+            "url": "https://api.congress.gov/v3/nomination/118/874?format=json"
+        },
+        {
+            "citation": "PN1150",
+            "congress": 118,
+            "description": "Dafna Hochman Rand, of Maryland, to be Assistant Secretary of State for Democracy, Human Rights, and Labor, vice Robert A. Destro.",
+            "latestAction": {
+                "actionDate": "2024-08-01",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1150,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-11-13",
+            "updateDate": "2025-09-18T11:00:35Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1150?format=json"
+        },
+        {
+            "citation": "PN1342",
+            "congress": 118,
+            "description": "Michael Sfraga, of Alaska, to be Ambassador at Large for Arctic Affairs.",
+            "latestAction": {
+                "actionDate": "2024-09-24",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 55 - 36. Record Vote Number: 251."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1342,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2024-01-11",
+            "updateDate": "2025-09-18T11:00:35Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1342?format=json"
+        },
+        {
+            "citation": "PN1226",
+            "congress": 118,
+            "description": "Erik John Woodhouse, of Virginia, to be Head of the Office of Sanctions Coordination, with the rank of Ambassador.",
+            "latestAction": {
+                "actionDate": "2024-07-11",
+                "text": "Received message of withdrawal of nomination from the President."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1226,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2024-01-08",
+            "updateDate": "2025-09-18T11:00:35Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1226?format=json"
+        },
+        {
+            "citation": "PN1220",
+            "congress": 118,
+            "description": "Jennifer D. Gavito, of Colorado, a Career Member of the Senior Foreign Service, Class of Minister-Counselor, to be Ambassador Extraordinary and Plenipotentiary of the United States of America to the State of Libya.",
+            "latestAction": {
+                "actionDate": "2024-11-14",
+                "text": "Received message of withdrawal of nomination from the President."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1220,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2024-01-08",
+            "updateDate": "2025-09-18T11:00:35Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1220?format=json"
+        },
+        {
+            "citation": "PN1344",
+            "congress": 118,
+            "description": "Margaret L. Taylor, of Maryland, to be Legal Adviser of the Department of State, vice Jennifer Gillian Newstead, resigned.",
+            "latestAction": {
+                "actionDate": "2024-09-18",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 50 - 44. Record Vote Number: 246."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1344,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2024-01-11",
+            "updateDate": "2025-09-18T11:00:35Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1344?format=json"
+        },
+        {
+            "citation": "PN48",
+            "congress": 118,
+            "description": "Ana A. Escrogima, of New York, a Career Member of the Senior Foreign Service, Class of Counselor, to be Ambassador Extraordinary and Plenipotentiary of the United States of America to the Sultanate of Oman.",
+            "latestAction": {
+                "actionDate": "2023-10-17",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 48,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-01-03",
+            "updateDate": "2025-09-06T11:00:24Z",
+            "url": "https://api.congress.gov/v3/nomination/118/48?format=json"
+        },
+        {
+            "citation": "PN38",
+            "congress": 118,
+            "description": "Eric W. Kneedler, of Pennsylvania, a Career Member of the Senior Foreign Service, Class of Minister-Counselor, to be Ambassador Extraordinary and Plenipotentiary of the United States of America to the Republic of Rwanda.",
+            "latestAction": {
+                "actionDate": "2023-07-27",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 38,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-01-03",
+            "updateDate": "2025-09-06T11:00:24Z",
+            "url": "https://api.congress.gov/v3/nomination/118/38?format=json"
+        },
+        {
+            "citation": "PN33",
+            "congress": 118,
+            "description": "Arthur W. Brown, of Pennsylvania, a Career Member of the Senior Foreign Service, Class of Minister-Counselor, to be Ambassador Extraordinary and Plenipotentiary of the United States of America to the Republic of Ecuador.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 33,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-01-03",
+            "updateDate": "2025-09-06T11:00:24Z",
+            "url": "https://api.congress.gov/v3/nomination/118/33?format=json"
+        },
+        {
+            "citation": "PN28",
+            "congress": 118,
+            "description": "Mark W. Libby, of Massachusetts, a Career Member of the Senior Foreign Service, Class of Minister-Counselor, to be Ambassador Extraordinary and Plenipotentiary of the United States of America to the Republic of Azerbaijan.",
+            "latestAction": {
+                "actionDate": "2023-11-08",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 28,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-01-03",
+            "updateDate": "2025-09-06T11:00:24Z",
+            "url": "https://api.congress.gov/v3/nomination/118/28?format=json"
+        },
+        {
+            "citation": "PN31",
+            "congress": 118,
+            "description": "Stephanie Syptak-Ramnath, of Texas, a Career Member of the Senior Foreign Service, Class of Career Minister, to be Ambassador Extraordinary and Plenipotentiary of the United States of America to the Republic of Peru.",
+            "latestAction": {
+                "actionDate": "2024-05-02",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 31,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-01-03",
+            "updateDate": "2025-09-06T11:00:24Z",
+            "url": "https://api.congress.gov/v3/nomination/118/31?format=json"
+        },
+        {
+            "citation": "PN37",
+            "congress": 118,
+            "description": "Elizabeth Rood, of Pennsylvania, a Career Member of the Senior Foreign Service, Class of Minister-Counselor, to be Ambassador Extraordinary and Plenipotentiary of the United States of America to Turkmenistan.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 37,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-01-03",
+            "updateDate": "2025-09-06T11:00:24Z",
+            "url": "https://api.congress.gov/v3/nomination/118/37?format=json"
+        },
+        {
+            "citation": "PN41",
+            "congress": 118,
+            "description": "Jennifer M. Adams, of Virginia, a Career Member of the Senior Foreign Service, Class of Career Minister, to be Ambassador Extraordinary and Plenipotentiary of the United States of America to the Republic of Cabo Verde.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 41,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-01-03",
+            "updateDate": "2025-09-06T11:00:24Z",
+            "url": "https://api.congress.gov/v3/nomination/118/41?format=json"
+        },
+        {
+            "citation": "PN43",
+            "congress": 118,
+            "description": "Kathleen A. FitzGibbon, of New York, a Career Member of the Senior Foreign Service, Class of Minister-Counselor, to be Ambassador Extraordinary and Plenipotentiary of the United States of America to the Republic of Niger.",
+            "latestAction": {
+                "actionDate": "2023-07-27",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 43,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-01-03",
+            "updateDate": "2025-09-06T11:00:24Z",
+            "url": "https://api.congress.gov/v3/nomination/118/43?format=json"
+        },
+        {
+            "citation": "PN42",
+            "congress": 118,
+            "description": "Karen Sasahara, of Massachusetts, a Career Member of the Senior Foreign Service, Class of Minister-Counselor, to be Ambassador Extraordinary and Plenipotentiary of the United States of America to the State of Kuwait.",
+            "latestAction": {
+                "actionDate": "2023-10-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 42,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-01-03",
+            "updateDate": "2025-09-06T11:00:24Z",
+            "url": "https://api.congress.gov/v3/nomination/118/42?format=json"
+        },
+        {
+            "citation": "PN40",
+            "congress": 118,
+            "description": "Hugo Yue-Ho Yon, of California, a Career Member of the Senior Foreign Service, Class of Minister-Counselor, to be Ambassador Extraordinary and Plenipotentiary of the United States of America to the Republic of Maldives.",
+            "latestAction": {
+                "actionDate": "2023-07-27",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 40,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-01-03",
+            "updateDate": "2025-09-06T11:00:24Z",
+            "url": "https://api.congress.gov/v3/nomination/118/40?format=json"
+        },
+        {
+            "citation": "PN45",
+            "congress": 118,
+            "description": "Matthew D. Murray, of Maryland, a Career Member of the Senior Foreign Service, Class of Counselor, for the rank of Ambassador during his tenure of service as United States Senior Official for the Asia-Pacific Economic Cooperation (APEC).",
+            "latestAction": {
+                "actionDate": "2023-07-27",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 45,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-01-03",
+            "updateDate": "2025-09-06T11:00:24Z",
+            "url": "https://api.congress.gov/v3/nomination/118/45?format=json"
+        },
+        {
+            "citation": "PN49",
+            "congress": 118,
+            "description": "Ervin Jose Massinga, of Washington, a Career Member of the Senior Foreign Service, Class of Minister-Counselor, to be Ambassador Extraordinary and Plenipotentiary of the United States of America to the Federal Democratic Republic of Ethiopia.",
+            "latestAction": {
+                "actionDate": "2023-07-27",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 49,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-01-03",
+            "updateDate": "2025-09-06T11:00:24Z",
+            "url": "https://api.congress.gov/v3/nomination/118/49?format=json"
+        },
+        {
+            "citation": "PN46",
+            "congress": 118,
+            "description": "Dorothy Camille Shea, of North Carolina, a Career Member of the Senior Foreign Service, Class of Minister-Counselor, to be the Deputy Representative of the United States of America to the United Nations, with the rank and status of Ambassador Extraordinary and Plenipotentiary and the Deputy Representative of the United States of America in the Security Council of the United Nations.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 46,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-01-03",
+            "updateDate": "2025-09-06T11:00:24Z",
+            "url": "https://api.congress.gov/v3/nomination/118/46?format=json"
+        },
+        {
+            "citation": "PN51",
+            "congress": 118,
+            "description": "Yael Lempert, of New York, a Career Member of the Senior Foreign Service, Class of Minister-Counselor, to be Ambassador Extraordinary and Plenipotentiary of the United States of America to the Hashemite Kingdom of Jordan.",
+            "latestAction": {
+                "actionDate": "2023-07-27",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 51,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-01-03",
+            "updateDate": "2025-09-06T11:00:24Z",
+            "url": "https://api.congress.gov/v3/nomination/118/51?format=json"
+        },
+        {
+            "citation": "PN60",
+            "congress": 118,
+            "description": "Vivek Hallegere Murthy, of Florida, to be Representative of the United States on the Executive Board of the World Health Organization, vice Brett P. Giroir.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 60,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-01-03",
+            "updateDate": "2025-09-06T11:00:23Z",
+            "url": "https://api.congress.gov/v3/nomination/118/60?format=json"
+        },
+        {
+            "citation": "PN56",
+            "congress": 118,
+            "description": "Richard Mills, Jr., of Georgia, a Career Member of the Senior Foreign Service, Class of Minister-Counselor, to be Ambassador Extraordinary and Plenipotentiary of the United States of America to the Federal Republic of Nigeria.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 56,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-01-03",
+            "updateDate": "2025-09-06T11:00:23Z",
+            "url": "https://api.congress.gov/v3/nomination/118/56?format=json"
+        },
+        {
+            "citation": "PN55",
+            "congress": 118,
+            "description": "Pamela M. Tremont, of Virginia, a Career Member of the Senior Foreign Service, Class of Minister-Counselor, to be Ambassador Extraordinary and Plenipotentiary of the United States of America to the Republic of Zimbabwe.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 55,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-01-03",
+            "updateDate": "2025-09-06T11:00:23Z",
+            "url": "https://api.congress.gov/v3/nomination/118/55?format=json"
+        },
+        {
+            "citation": "PN52",
+            "congress": 118,
+            "description": "Martina Anna Tkadlec Strong, of Texas, a Career Member of the Senior Foreign Service, Class of Minister-Counselor, to be Ambassador Extraordinary and Plenipotentiary of the United States of America to the United Arab Emirates.",
+            "latestAction": {
+                "actionDate": "2023-07-27",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 52,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-01-03",
+            "updateDate": "2025-09-06T11:00:23Z",
+            "url": "https://api.congress.gov/v3/nomination/118/52?format=json"
+        },
+        {
+            "citation": "PN308",
+            "congress": 118,
+            "description": "Nicole Shampaine, of California, a Career Member of the Senior Foreign Service, Class of Minister-Counselor, for the rank of Ambassador during her tenure of service as United States Representative to the Organization for the Prohibition of Chemical Weapons.",
+            "latestAction": {
+                "actionDate": "2024-02-06",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 308,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-02-13",
+            "updateDate": "2025-09-06T11:00:23Z",
+            "url": "https://api.congress.gov/v3/nomination/118/308?format=json"
+        },
+        {
+            "citation": "PN58",
+            "congress": 118,
+            "description": "Roger F. Nyhus, of Washington, to be Ambassador Extraordinary and Plenipotentiary of the United States of America to Barbados, and to serve concurrently and without additional compensation as Ambassador Extraordinary and Plenipotentiary of the United States of America to the Federation of Saint Kitts and Nevis, Saint Lucia, Antigua and Barbuda, the Commonwealth of Dominica, Grenada, and Saint Vincent and the Grenadines.",
+            "latestAction": {
+                "actionDate": "2023-11-16",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 58,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-01-03",
+            "updateDate": "2025-09-06T11:00:23Z",
+            "url": "https://api.congress.gov/v3/nomination/118/58?format=json"
+        },
+        {
+            "citation": "PN375",
+            "congress": 118,
+            "description": "William W. Popp, of Missouri, a Career Member of the Senior Foreign Service, Class of Minister-Counselor, to be Ambassador Extraordinary and Plenipotentiary of the United States of America to the Republic of Uganda.",
+            "latestAction": {
+                "actionDate": "2023-07-27",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 375,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-02-27",
+            "updateDate": "2025-09-06T11:00:23Z",
+            "url": "https://api.congress.gov/v3/nomination/118/375?format=json"
+        },
+        {
+            "citation": "PN307",
+            "congress": 118,
+            "description": "Lisa A. Johnson, of Virginia, a Career Member of the Senior Foreign Service, Class of Minister-Counselor, to be Ambassador Extraordinary and Plenipotentiary of the United States of America to the Lebanese Republic.",
+            "latestAction": {
+                "actionDate": "2023-12-14",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 307,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-02-13",
+            "updateDate": "2025-09-06T11:00:23Z",
+            "url": "https://api.congress.gov/v3/nomination/118/307?format=json"
+        },
+        {
+            "citation": "PN443",
+            "congress": 118,
+            "description": "Joel Ehrendreich, of New York, a Career Member of the Senior Foreign Service, Class of Counselor, to be Ambassador Extraordinary and Plenipotentiary of the United States of America to the Republic of Palau.",
+            "latestAction": {
+                "actionDate": "2023-07-27",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 443,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-03-21",
+            "updateDate": "2025-09-06T11:00:22Z",
+            "url": "https://api.congress.gov/v3/nomination/118/443?format=json"
+        },
+        {
+            "citation": "PN498",
+            "congress": 118,
+            "description": "Lisa Peterson, of Virginia, a Career Member of the Senior Foreign Service, Class of Minister-Counselor, to be Ambassador Extraordinary and Plenipotentiary of the United States of America to the Republic of Burundi.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 498,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-04-17",
+            "updateDate": "2025-09-06T11:00:22Z",
+            "url": "https://api.congress.gov/v3/nomination/118/498?format=json"
+        },
+        {
+            "citation": "PN578",
+            "congress": 118,
+            "description": "Edgard D. Kagan, of Virginia, a Career Member of the Senior Foreign Service, Class of Minister-Counselor, to be Ambassador Extraordinary and Plenipotentiary of the United States of America to Malaysia.",
+            "latestAction": {
+                "actionDate": "2023-11-08",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 578,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-05-02",
+            "updateDate": "2025-09-06T11:00:22Z",
+            "url": "https://api.congress.gov/v3/nomination/118/578?format=json"
+        },
+        {
+            "citation": "PN676",
+            "congress": 118,
+            "description": "James C. O'Brien, of Nebraska, to be an Assistant Secretary of State (European and Eurasian Affairs), vice Karen Erika Donfried, resigned.",
+            "latestAction": {
+                "actionDate": "2023-10-04",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 67 - 31. Record Vote Number: 249."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 676,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-05-30",
+            "updateDate": "2025-09-06T11:00:22Z",
+            "url": "https://api.congress.gov/v3/nomination/118/676?format=json"
+        },
+        {
+            "citation": "PN385",
+            "congress": 118,
+            "description": "Bryan David Hunt, of Virginia, a Career Member of the Senior Foreign Service, Class of Minister-Counselor, to be Ambassador Extraordinary and Plenipotentiary of the United States of America to the Republic of Sierra Leone.",
+            "latestAction": {
+                "actionDate": "2023-07-27",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 385,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-03-06",
+            "updateDate": "2025-09-06T11:00:22Z",
+            "url": "https://api.congress.gov/v3/nomination/118/385?format=json"
+        },
+        {
+            "citation": "PN647",
+            "congress": 118,
+            "description": "Jack A. Markell, of Delaware, to be Ambassador Extraordinary and Plenipotentiary of the United States of America to the Italian Republic, and to serve concurrently and without additional compensation as Ambassador Extraordinary and Plenipotentiary of the United States of America to the Republic of San Marino.",
+            "latestAction": {
+                "actionDate": "2023-07-27",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 647,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-05-15",
+            "updateDate": "2025-09-06T11:00:22Z",
+            "url": "https://api.congress.gov/v3/nomination/118/647?format=json"
+        },
+        {
+            "citation": "PN548",
+            "congress": 118,
+            "description": "Tobin John Bradley, of California, a Career Member of the Senior Foreign Service, Class of Minister-Counselor, to be Ambassador Extraordinary and Plenipotentiary of the United States of America to the Republic of Guatemala.",
+            "latestAction": {
+                "actionDate": "2023-12-20",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 548,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-04-25",
+            "updateDate": "2025-09-06T11:00:22Z",
+            "url": "https://api.congress.gov/v3/nomination/118/548?format=json"
+        },
+        {
+            "citation": "PN675",
+            "congress": 118,
+            "description": "Dennis B. Hankins, of Minnesota, a Career Member of the Senior Foreign Service, Class of Minister-Counselor, to be Ambassador Extraordinary and Plenipotentiary of the United States of America to the Republic of Haiti.",
+            "latestAction": {
+                "actionDate": "2024-03-14",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 89 - 1. Record Vote Number: 92."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 675,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-05-30",
+            "updateDate": "2025-09-06T11:00:22Z",
+            "url": "https://api.congress.gov/v3/nomination/118/675?format=json"
+        },
+        {
+            "citation": "PN738",
+            "congress": 118,
+            "description": "Sean Patrick Maloney, of New York, to be Representative of the United States of America to the Organization for Economic Cooperation and Development, with the rank of Ambassador.",
+            "latestAction": {
+                "actionDate": "2024-03-12",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 63 - 31. Record Vote Number: 91."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 738,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-06-01",
+            "updateDate": "2025-09-06T11:00:22Z",
+            "url": "https://api.congress.gov/v3/nomination/118/738?format=json"
+        },
+        {
+            "citation": "PN785",
+            "congress": 118,
+            "description": "Jeffrey Prescott, of the District of Columbia, to be U.S. Representative to the United Nations Agencies for Food and Agriculture, with the rank of Ambassador.",
+            "latestAction": {
+                "actionDate": "2024-02-08",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 785,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-06-21",
+            "updateDate": "2025-09-06T11:00:21Z",
+            "url": "https://api.congress.gov/v3/nomination/118/785?format=json"
+        },
+        {
+            "citation": "PN875",
+            "congress": 118,
+            "description": "Joann M. Lockard, of Virginia, a Career Member of the Senior Foreign Service, Class of Counselor, to be Ambassador Extraordinary and Plenipotentiary of the United States of America to Burkina Faso.",
+            "latestAction": {
+                "actionDate": "2024-05-02",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 875,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-07-25",
+            "updateDate": "2025-09-06T11:00:21Z",
+            "url": "https://api.congress.gov/v3/nomination/118/875?format=json"
+        },
+        {
+            "citation": "PN901",
+            "congress": 118,
+            "description": "Paul K. Martin, of Maryland, to be Inspector General, United States Agency for International Development, vice Ann Calvaresi Barr, resigned.",
+            "latestAction": {
+                "actionDate": "2023-12-18",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 901,
+            "organization": "United States Agency for International Development",
+            "partNumber": "00",
+            "receivedDate": "2023-07-26",
+            "updateDate": "2025-09-06T11:00:21Z",
+            "url": "https://api.congress.gov/v3/nomination/118/901?format=json"
+        },
+        {
+            "citation": "PN742",
+            "congress": 118,
+            "description": "David E. White, Jr., of New York, to be Deputy Director of the Peace Corps, vice Carlos J. Torres.",
+            "latestAction": {
+                "actionDate": "2023-12-20",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 742,
+            "organization": "Peace Corps",
+            "partNumber": "00",
+            "receivedDate": "2023-06-06",
+            "updateDate": "2025-09-06T11:00:21Z",
+            "url": "https://api.congress.gov/v3/nomination/118/742?format=json"
+        },
+        {
+            "citation": "PN304",
+            "congress": 118,
+            "description": "Rebecca Kelly Slaughter, of Maryland, to be a Federal Trade Commissioner for the term of seven years from September 26, 2022.  (Reappointment)",
+            "latestAction": {
+                "actionDate": "2024-03-07",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 304,
+            "organization": "Federal Trade Commission",
+            "partNumber": "00",
+            "receivedDate": "2023-02-13",
+            "updateDate": "2025-06-27T11:01:14Z",
+            "url": "https://api.congress.gov/v3/nomination/118/304?format=json"
+        },
+        {
+            "citation": "PN800",
+            "congress": 118,
+            "description": "Andrew N. Ferguson, of Virginia, to be a Federal Trade Commissioner  for the term of seven years from September 26, 2023.  (Reappointment)",
+            "latestAction": {
+                "actionDate": "2024-03-07",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 800,
+            "organization": "Federal Trade Commission",
+            "partNumber": "00",
+            "receivedDate": "2023-07-11",
+            "updateDate": "2025-06-27T11:01:14Z",
+            "url": "https://api.congress.gov/v3/nomination/118/800?format=json"
+        },
+        {
+            "citation": "PN799",
+            "congress": 118,
+            "description": "Andrew N. Ferguson, of Virginia, to be a Federal Trade Commissioner for the unexpired term of seven years from September 26, 2016, vice Noah Joshua Phillips.",
+            "latestAction": {
+                "actionDate": "2024-03-07",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 799,
+            "organization": "Federal Trade Commission",
+            "partNumber": "00",
+            "receivedDate": "2023-07-11",
+            "updateDate": "2025-06-27T11:01:14Z",
+            "url": "https://api.congress.gov/v3/nomination/118/799?format=json"
+        },
+        {
+            "citation": "PN673",
+            "congress": 118,
+            "description": "Anna M. Gomez, of Virginia, to be a Member of the Federal Communications Commission for a term of five years from July 1, 2021, vice Ajit Varadaraj Pai, term expired.",
+            "latestAction": {
+                "actionDate": "2023-09-07",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 55 - 43. Record Vote Number: 222."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 673,
+            "organization": "Federal Communications Commission",
+            "partNumber": "00",
+            "receivedDate": "2023-05-30",
+            "updateDate": "2025-06-27T11:01:14Z",
+            "url": "https://api.congress.gov/v3/nomination/118/673?format=json"
+        },
+        {
+            "citation": "PN674",
+            "congress": 118,
+            "description": "Geoffrey Adam Starks, of Kansas, to be a Member of the Federal Communications Commission for a term of five years from July 1, 2022.  (Reappointment)",
+            "latestAction": {
+                "actionDate": "2023-09-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 674,
+            "organization": "Federal Communications Commission",
+            "partNumber": "00",
+            "receivedDate": "2023-05-30",
+            "updateDate": "2025-06-27T11:01:14Z",
+            "url": "https://api.congress.gov/v3/nomination/118/674?format=json"
+        },
+        {
+            "citation": "PN672",
+            "congress": 118,
+            "description": "Brendan Carr, of Virginia, to be a Member of the Federal Communications Commission for a term of five years from July 1, 2023.  (Reappointment)",
+            "latestAction": {
+                "actionDate": "2023-09-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 672,
+            "organization": "Federal Communications Commission",
+            "partNumber": "00",
+            "receivedDate": "2023-05-30",
+            "updateDate": "2025-06-27T11:01:14Z",
+            "url": "https://api.congress.gov/v3/nomination/118/672?format=json"
+        },
+        {
+            "citation": "PN441",
+            "congress": 118,
+            "description": "Fara Damelin, of Virginia, to be Inspector General, Federal Communications Commission.  (New Position)",
+            "latestAction": {
+                "actionDate": "2024-03-07",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 441,
+            "organization": "Federal Communications Commission",
+            "partNumber": "00",
+            "receivedDate": "2023-03-21",
+            "updateDate": "2025-06-27T11:01:14Z",
+            "url": "https://api.congress.gov/v3/nomination/118/441?format=json"
+        },
+        {
+            "citation": "PN980",
+            "congress": 118,
+            "description": "Michael G. Whitaker, of Vermont, to be Administrator of the Federal Aviation Administration for the term of five years, vice Stephen M. Dickson, resigned.",
+            "latestAction": {
+                "actionDate": "2023-10-24",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 98 - 0. Record Vote Number: 263."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 980,
+            "organization": "Department of Transportation",
+            "partNumber": "00",
+            "receivedDate": "2023-09-07",
+            "updateDate": "2025-06-27T11:01:13Z",
+            "url": "https://api.congress.gov/v3/nomination/118/980?format=json"
+        },
+        {
+            "citation": "PN801",
+            "congress": 118,
+            "description": "Melissa Holyoak, of Utah, to be a Federal Trade Commissioner for the unexpired term of seven years from September 26, 2018, vice Christine S. Wilson, resigned.",
+            "latestAction": {
+                "actionDate": "2024-03-07",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 801,
+            "organization": "Federal Trade Commission",
+            "partNumber": "00",
+            "receivedDate": "2023-07-11",
+            "updateDate": "2025-06-27T11:01:13Z",
+            "url": "https://api.congress.gov/v3/nomination/118/801?format=json"
+        },
+        {
+            "citation": "PN13",
+            "congress": 118,
+            "description": "Joel Matthew Szabat, of Maryland, to be a Director of the Amtrak Board of Directors for a term of five years, vice Derek Tai-Ching Kan, resigned.",
+            "latestAction": {
+                "actionDate": "2024-01-23",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 96 - 1. Record Vote Number: 17."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 13,
+            "organization": "Amtrak Board of Directors",
+            "partNumber": "00",
+            "receivedDate": "2023-01-03",
+            "updateDate": "2025-05-13T11:00:22Z",
+            "url": "https://api.congress.gov/v3/nomination/118/13?format=json"
+        },
+        {
+            "citation": "PN15",
+            "congress": 118,
+            "description": "Christopher Koos, of Illinois, to be a Director of the Amtrak Board of Directors for a term of five years, vice Thomas C. Carper, term expired.",
+            "latestAction": {
+                "actionDate": "2024-01-23",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 91 - 7. Record Vote Number: 14."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 15,
+            "organization": "Amtrak Board of Directors",
+            "partNumber": "00",
+            "receivedDate": "2023-01-03",
+            "updateDate": "2025-05-13T11:00:22Z",
+            "url": "https://api.congress.gov/v3/nomination/118/15?format=json"
+        },
+        {
+            "citation": "PN14",
+            "congress": 118,
+            "description": "Anthony Rosario Coscia, of New Jersey, to be a Director of the Amtrak Board of Directors for a term of five years.  (Reappointment)",
+            "latestAction": {
+                "actionDate": "2024-01-23",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 79 - 18. Record Vote Number: 16."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 14,
+            "organization": "Amtrak Board of Directors",
+            "partNumber": "00",
+            "receivedDate": "2023-01-03",
+            "updateDate": "2025-05-13T11:00:22Z",
+            "url": "https://api.congress.gov/v3/nomination/118/14?format=json"
+        },
+        {
+            "citation": "PN740",
+            "congress": 118,
+            "description": "Mark Toshiro Uyeda, of California, to be a Member of the Securities and Exchange Commission for a term expiring June 5, 2028.  (Reappointment)",
+            "latestAction": {
+                "actionDate": "2023-12-20",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 740,
+            "organization": "Securities and Exchange Commission",
+            "partNumber": "00",
+            "receivedDate": "2023-06-06",
+            "updateDate": "2025-05-01T11:00:20Z",
+            "url": "https://api.congress.gov/v3/nomination/118/740?format=json"
+        },
+        {
+            "citation": "PN918",
+            "congress": 118,
+            "description": "William Brodsky, of Illinois, to be a Director of the Securities Investor Protection Corporation for a term expiring December 31, 2026.  (Reappointment)",
+            "latestAction": {
+                "actionDate": "2023-12-20",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 918,
+            "organization": "Securities Investor Protection Corporation",
+            "partNumber": "00",
+            "receivedDate": "2023-09-05",
+            "updateDate": "2025-05-01T11:00:19Z",
+            "url": "https://api.congress.gov/v3/nomination/118/918?format=json"
+        },
+        {
+            "citation": "PN831",
+            "congress": 118,
+            "description": "Claudia Slacik, of New York, to be a Director of the Securities Investor Protection Corporation for a term expiring December 31, 2026.  (Reappointment)",
+            "latestAction": {
+                "actionDate": "2023-12-20",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 831,
+            "organization": "Securities Investor Protection Corporation",
+            "partNumber": "00",
+            "receivedDate": "2023-07-12",
+            "updateDate": "2025-05-01T11:00:19Z",
+            "url": "https://api.congress.gov/v3/nomination/118/831?format=json"
+        },
+        {
+            "citation": "PN1025",
+            "congress": 118,
+            "description": "Jennifer L. Fain, of Virginia, to be Inspector General, Federal Deposit Insurance Corporation, vice Jay Neal Lerner, resigned.",
+            "latestAction": {
+                "actionDate": "2023-12-20",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1025,
+            "organization": "Federal Deposit Insurance Corporation",
+            "partNumber": "00",
+            "receivedDate": "2023-09-19",
+            "updateDate": "2025-05-01T11:00:19Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1025?format=json"
+        },
+        {
+            "citation": "PN812",
+            "congress": 118,
+            "description": "Jennifer L. Hall, of Pennsylvania, to be United States District Judge for the District of Delaware, vice Richard G. Andrews, retiring.",
+            "latestAction": {
+                "actionDate": "2023-10-17",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 67 - 29. Record Vote Number: 255."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 812,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-07-11",
+            "updateDate": "2025-03-29T11:00:21Z",
+            "url": "https://api.congress.gov/v3/nomination/118/812?format=json"
+        },
+        {
+            "citation": "PN811",
+            "congress": 118,
+            "description": "Joseph Albert Laroski, Jr., of Maryland, to be a Judge of the United States Court of International Trade, vice Timothy C. Stanceu, retired.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 811,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-07-11",
+            "updateDate": "2025-03-29T11:00:21Z",
+            "url": "https://api.congress.gov/v3/nomination/118/811?format=json"
+        },
+        {
+            "citation": "PN771",
+            "congress": 118,
+            "description": "Brandon S. Long, of Louisiana, to be United States District Judge for the Eastern District of Louisiana, vice Martin L. C. Feldman, deceased.",
+            "latestAction": {
+                "actionDate": "2023-12-14",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 64 - 22. Record Vote Number: 346."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 771,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-06-08",
+            "updateDate": "2025-03-29T11:00:21Z",
+            "url": "https://api.congress.gov/v3/nomination/118/771?format=json"
+        },
+        {
+            "citation": "PN903",
+            "congress": 118,
+            "description": "Jeffrey M. Bryan, of Minnesota, to be United States District Judge for the District of Minnesota, vice John R. Tunheim, retiring.",
+            "latestAction": {
+                "actionDate": "2023-11-28",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 49 - 46. Record Vote Number: 315."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 903,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-07-27",
+            "updateDate": "2025-03-29T11:00:21Z",
+            "url": "https://api.congress.gov/v3/nomination/118/903?format=json"
+        },
+        {
+            "citation": "PN814",
+            "congress": 118,
+            "description": "Lisa W. Wang, of the District of Columbia, to be a Judge of the United States Court of International Trade, vice Leo Maury Gordon, retired.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 814,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-07-11",
+            "updateDate": "2025-03-29T11:00:21Z",
+            "url": "https://api.congress.gov/v3/nomination/118/814?format=json"
+        },
+        {
+            "citation": "PN817",
+            "congress": 118,
+            "description": "Margaret M. Garnett, of New York, to be United States District Judge for the Southern District of New York, vice Vincent L. Briccetti, retired.",
+            "latestAction": {
+                "actionDate": "2023-11-28",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 49 - 46. Record Vote Number: 317."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 817,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-07-11",
+            "updateDate": "2025-03-29T11:00:21Z",
+            "url": "https://api.congress.gov/v3/nomination/118/817?format=json"
+        },
+        {
+            "citation": "PN813",
+            "congress": 118,
+            "description": "Brandy R. McMillion, of Michigan, to be United States District Judge for the Eastern District of Michigan, vice Gershwin A. Drain, retired.",
+            "latestAction": {
+                "actionDate": "2023-11-09",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 53 - 42. Record Vote Number: 306."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 813,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-07-11",
+            "updateDate": "2025-03-29T11:00:21Z",
+            "url": "https://api.congress.gov/v3/nomination/118/813?format=json"
+        },
+        {
+            "citation": "PN638",
+            "congress": 118,
+            "description": "Deborah Robinson, of New Jersey, to be Intellectual Property Enforcement Coordinator, Executive Office of the President, vice Vishal J. Amin.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 638,
+            "organization": "Executive Office of the President",
+            "partNumber": "00",
+            "receivedDate": "2023-05-09",
+            "updateDate": "2025-03-29T11:00:21Z",
+            "url": "https://api.congress.gov/v3/nomination/118/638?format=json"
+        },
+        {
+            "citation": "PN1067",
+            "congress": 118,
+            "description": "Sarah French Russell, of Connecticut, to be United States District Judge for the District of Connecticut, vice Sarah A.L. Merriam, elevated.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1067,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-10-04",
+            "updateDate": "2025-03-29T11:00:20Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1067?format=json"
+        },
+        {
+            "citation": "PN1066",
+            "congress": 118,
+            "description": "Edward Sunyol Kiel, of New Jersey, to be United States District Judge for the District of New Jersey, vice Kevin McNulty, retiring.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1066,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-10-04",
+            "updateDate": "2025-03-29T11:00:20Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1066?format=json"
+        },
+        {
+            "citation": "PN1065",
+            "congress": 118,
+            "description": "Seth Robert Aframe, of New Hampshire, to be United States Circuit Judge for the First Circuit, vice Jeffrey R. Howard, retired.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1065,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-10-04",
+            "updateDate": "2025-03-29T11:00:20Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1065?format=json"
+        },
+        {
+            "citation": "PN1024",
+            "congress": 118,
+            "description": "Mustafa Taher Kasubhai, of Oregon, to be United States District Judge for the District of Oregon, vice Ann L. Aiken, retiring.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1024,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-09-18",
+            "updateDate": "2025-03-29T11:00:20Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1024?format=json"
+        },
+        {
+            "citation": "PN906",
+            "congress": 118,
+            "description": "Eumi K. Lee, of California, to be United States District Judge for the Northern District of California, vice William H. Orrick III, retired.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 906,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-07-27",
+            "updateDate": "2025-03-29T11:00:20Z",
+            "url": "https://api.congress.gov/v3/nomination/118/906?format=json"
+        },
+        {
+            "citation": "PN905",
+            "congress": 118,
+            "description": "Joshua Paul Kolar, of Indiana, to be United States Circuit Judge for the Seventh Circuit, vice Michael S. Kanne, deceased.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 905,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-07-27",
+            "updateDate": "2025-03-29T11:00:20Z",
+            "url": "https://api.congress.gov/v3/nomination/118/905?format=json"
+        }
+    ],
+    "pagination": {
+        "count": 2308,
+        "next": "https://api.congress.gov/v3/nomination/118?offset=750&limit=250&format=json",
+        "prev": "https://api.congress.gov/v3/nomination/118?offset=250&limit=250&format=json"
+    },
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

@@ -1,0 +1,123 @@
+{
+    "committeeMeeting": {
+        "chamber": "House",
+        "committees": [
+            {
+                "name": "House Veterans' Affairs Subcommittee on Technology Modernization",
+                "systemCode": "hsvr11",
+                "url": "https://api.congress.gov/v3/committee/house/hsvr11?format=json"
+            }
+        ],
+        "congress": 118,
+        "date": "2024-12-12T13:00:00Z",
+        "eventId": "117751",
+        "hearingTranscript": [
+            {
+                "jacketNumber": 58136,
+                "url": "https://api.congress.gov/v3/hearing/118/house/58136?format=json"
+            }
+        ],
+        "location": {
+            "building": "Cannon House Office Building",
+            "room": "360"
+        },
+        "meetingDocuments": [
+            {
+                "description": "Hearing Notice",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Hearing Notice",
+                "url": "https://www.congress.gov/118/meeting/house/117751/documents/HHRG-118-VR11-20241212-SD001.pdf"
+            },
+            {
+                "description": "Witness List",
+                "documentType": "Hearing: Witness List",
+                "format": "PDF",
+                "name": "Witness List",
+                "url": "https://www.congress.gov/118/meeting/house/117751/documents/HHRG-118-VR11-WList-20241212.pdf"
+            },
+            {
+                "description": "Final Printed Hearing",
+                "documentType": "Hearing: Transcript",
+                "format": "PDF",
+                "name": "Final Printed Hearing",
+                "url": "https://www.congress.gov/118/meeting/house/117751/documents/HHRG-118-VR11-Transcript-20241212.pdf"
+            }
+        ],
+        "meetingStatus": "Scheduled",
+        "title": "Modernizing VA: Lessons Learned in the 118th Congress",
+        "type": "Hearing",
+        "updateDate": "2026-09-15T15:34:01Z",
+        "witnessDocuments": [
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117751/witnesses/HHRG-118-VR11-Wstate-HarrisC-20241212.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117751/witnesses/HHRG-118-VR11-TTF-OvermannL-20241212.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117751/witnesses/HHRG-118-VR11-Wstate-SchweickhardtR-20241212.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117751/witnesses/HHRG-118-VR11-TTF-SchweickhardtR-20241212.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117751/witnesses/HHRG-118-VR11-Wstate-DelBeneK-20241212.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117751/witnesses/HHRG-118-VR11-Wstate-OvermannL-20241212.pdf"
+            }
+        ],
+        "witnesses": [
+            {
+                "name": "Ms. Lynn Overmann",
+                "organization": "Georgetown University",
+                "position": "Executive Director, Beeck Center for Social Impact & Innovation"
+            },
+            {
+                "name": "Mr. Reynold Schweickhardt",
+                "organization": "Foundation for American Innovation",
+                "position": "Non-Resident Senior Fellow for Congressional Modernization"
+            },
+            {
+                "name": "Mr. Robert Orifici",
+                "organization": "Office of Information and Technology, U.S. Department of Veterans Affairs",
+                "position": "Executive Director, Benefits and Memorial Systems Portfolio"
+            },
+            {
+                "name": "Ms. Carol Harris",
+                "organization": "U.S. Government Accountability Office",
+                "position": "Director, Information Technology and Cybersecurity Issues"
+            },
+            {
+                "name": "The Honorable Kurt DelBene",
+                "organization": "U.S. Department of Veterans Affairs",
+                "position": "Assistant Secretary for Information and Technology and Chief Information Officer"
+            },
+            {
+                "name": "Ms. Cherri Waters",
+                "organization": "Office of Information and Technology, U.S. Department of Veterans Affairs",
+                "position": "Executive Director, Health Portfolio"
+            }
+        ]
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "eventId": "117751",
+        "format": "json"
+    }
+}

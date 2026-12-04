@@ -1,0 +1,87 @@
+{
+    "bill": {
+        "actions": {
+            "count": 28,
+            "url": "https://api.congress.gov/v3/bill/118/hr/2/actions?format=json"
+        },
+        "amendments": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hr/2/amendments?format=json"
+        },
+        "cboCostEstimates": [
+            {
+                "description": "As posted by the House Committee on Rules on May 5, 2023 at https://rules.house.gov/bill/118/hr-2\n",
+                "pubDate": "2023-05-09T20:17:00Z",
+                "title": "H.R. 2, Secure the Border Act of 2023",
+                "url": "https://www.cbo.gov/publication/59151"
+            }
+        ],
+        "committees": {
+            "count": 5,
+            "url": "https://api.congress.gov/v3/bill/118/hr/2/committees?format=json"
+        },
+        "congress": 118,
+        "constitutionalAuthorityStatementText": "<pre>\n[Congressional Record Volume 169, Number 74 (Tuesday, May 2, 2023)]\n[House]\nFrom the Congressional Record Online through the Government Publishing Office [<a href=\"https://www.gpo.gov\">www.gpo.gov</a>]\nBy Mr. DIAZ-BALART:\nH.R. 2.\nCongress has the power to enact this legislation pursuant\nto the following:\nArticle 1, section 8, clause 1; Article 1, section 8,\nclause 18.\nThe single subject of this legislation is:\nTo secure the borders of the United States.\n[Page H2127]\n</pre>",
+        "cosponsors": {
+            "count": 21,
+            "countIncludingWithdrawnCosponsors": 21,
+            "url": "https://api.congress.gov/v3/bill/118/hr/2/cosponsors?format=json"
+        },
+        "introducedDate": "2023-05-02",
+        "latestAction": {
+            "actionDate": "2024-12-17",
+            "text": "Referred to the Subcommittee on Social Security."
+        },
+        "legislationUrl": "https://www.congress.gov/bill/118th-congress/house-bill/2",
+        "number": "2",
+        "originChamber": "House",
+        "originChamberCode": "H",
+        "policyArea": {
+            "name": "Immigration"
+        },
+        "relatedBills": {
+            "count": 29,
+            "url": "https://api.congress.gov/v3/bill/118/hr/2/relatedbills?format=json"
+        },
+        "sponsors": [
+            {
+                "bioguideId": "D000600",
+                "district": 26,
+                "firstName": "Mario",
+                "fullName": "Rep. Diaz-Balart, Mario [R-FL-26]",
+                "isByRequest": "N",
+                "lastName": "Diaz-Balart",
+                "party": "R",
+                "state": "FL",
+                "url": "https://api.congress.gov/v3/member/D000600?format=json"
+            }
+        ],
+        "subjects": {
+            "count": 36,
+            "url": "https://api.congress.gov/v3/bill/118/hr/2/subjects?format=json"
+        },
+        "summaries": {
+            "count": 2,
+            "url": "https://api.congress.gov/v3/bill/118/hr/2/summaries?format=json"
+        },
+        "textVersions": {
+            "count": 3,
+            "url": "https://api.congress.gov/v3/bill/118/hr/2/text?format=json"
+        },
+        "title": "Secure the Border Act of 2023",
+        "titles": {
+            "count": 5,
+            "url": "https://api.congress.gov/v3/bill/118/hr/2/titles?format=json"
+        },
+        "type": "HR",
+        "updateDate": "2026-10-02T21:40:32Z",
+        "updateDateIncludingText": "2026-10-02T21:40:32Z"
+    },
+    "request": {
+        "billNumber": "2",
+        "billType": "hr",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

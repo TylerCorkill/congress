@@ -50,13 +50,65 @@
         "^codegen"
       ]
     },
+    "test": {
+      "dependsOn": [
+        "^transit",
+        "^codegen"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**",
+        "tests/**",
+        "vitest.config.ts",
+        "package.json",
+        "tsconfig.json",
+        "$TURBO_ROOT$/vitest.shared.ts",
+        "$TURBO_ROOT$/fixtures/**"
+      ],
+      "outputs": [],
+      "passThroughEnv": [
+        "CONGRESS_API_BASE",
+        "SENATE_BASE",
+        "FIXTURES_*"
+      ]
+    },
+    "test:coverage": {
+      "dependsOn": [
+        "^transit",
+        "^codegen"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**",
+        "tests/**",
+        "vitest.config.ts",
+        "package.json",
+        "tsconfig.json",
+        "$TURBO_ROOT$/vitest.shared.ts",
+        "$TURBO_ROOT$/fixtures/**"
+      ],
+      "outputs": [
+        "coverage/**"
+      ],
+      "passThroughEnv": [
+        "CONGRESS_API_BASE",
+        "SENATE_BASE",
+        "FIXTURES_*"
+      ]
+    },
     "dev": {
       "dependsOn": [
         "^codegen"
       ],
       "passThroughEnv": [
         "PORT",
-        "EXPO_PUBLIC_*"
+        "EXPO_PUBLIC_*",
+        "CONGRESS_API_BASE",
+        "SENATE_BASE",
+        "API_RATE_LIMIT",
+        "API_UPSTREAM_LIMIT",
+        "API_UPSTREAM_LIMIT_TOTAL",
+        "API_TRUSTED_PROXIES"
       ],
       "cache": false,
       "persistent": true

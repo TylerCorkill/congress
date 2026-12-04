@@ -1,0 +1,71 @@
+{
+    "issue": {
+        "congress": 119,
+        "fullIssue": {
+            "articles": {
+                "count": 27,
+                "url": "https://api.congress.gov/v3/daily-congressional-record/172/172/articles?format=json"
+            },
+            "entireIssue": [
+                {
+                    "part": "1",
+                    "type": "PDF",
+                    "url": "https://www.congress.gov/119/crec/2026/11/13/172/172/CREC-2026-11-13.pdf"
+                }
+            ],
+            "sections": [
+                {
+                    "endPage": "D1022",
+                    "name": "Daily Digest",
+                    "startPage": "D1021",
+                    "text": [
+                        {
+                            "type": "Formatted Text",
+                            "url": "https://www.congress.gov/119/crec/2026/11/13/d13no6-1.htm"
+                        },
+                        {
+                            "type": "PDF",
+                            "url": "https://www.congress.gov/119/crec/2026/11/13/172/172/CREC-2026-11-13-dailydigest.pdf"
+                        }
+                    ]
+                },
+                {
+                    "endPage": "E1212",
+                    "name": "Extensions of Remarks Section",
+                    "startPage": "E1211",
+                    "text": [
+                        {
+                            "part": "1",
+                            "type": "PDF",
+                            "url": "https://www.congress.gov/119/crec/2026/11/13/172/172/CREC-2026-11-13-extensions.pdf"
+                        }
+                    ]
+                },
+                {
+                    "endPage": "H6228",
+                    "name": "House Section",
+                    "startPage": "H6225",
+                    "text": [
+                        {
+                            "part": "1",
+                            "type": "PDF",
+                            "url": "https://www.congress.gov/119/crec/2026/11/13/172/172/CREC-2026-11-13-house.pdf"
+                        }
+                    ]
+                }
+            ]
+        },
+        "issueDate": "2026-11-13T05:00:00Z",
+        "issueNumber": "172",
+        "sessionNumber": 2,
+        "updateDate": "2026-11-14T08:14:39Z",
+        "url": "https://api.congress.gov/v3/daily-congressional-record/172/172?format=json",
+        "volumeNumber": 172
+    },
+    "request": {
+        "contentType": "application/json",
+        "format": "json",
+        "issueNumber": "172",
+        "volumeNumber": "172"
+    }
+}

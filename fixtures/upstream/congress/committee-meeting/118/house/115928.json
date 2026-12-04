@@ -1,0 +1,172 @@
+{
+    "committeeMeeting": {
+        "chamber": "House",
+        "committees": [
+            {
+                "name": "House Veterans' Affairs Subcommittee on Health",
+                "systemCode": "hsvr03",
+                "url": "https://api.congress.gov/v3/committee/house/hsvr03?format=json"
+            }
+        ],
+        "congress": 118,
+        "date": "2023-05-17T14:30:00Z",
+        "eventId": "115928",
+        "hearingTranscript": [
+            {
+                "jacketNumber": 52537,
+                "url": "https://api.congress.gov/v3/hearing/118/house/52537?format=json"
+            },
+            {
+                "jacketNumber": 53780,
+                "url": "https://api.congress.gov/v3/hearing/118/house/53780?format=json"
+            },
+            {
+                "jacketNumber": 52536,
+                "url": "https://api.congress.gov/v3/hearing/118/house/52536?format=json"
+            }
+        ],
+        "isManuallyCurated": true,
+        "location": {
+            "building": "Cannon House Office Building",
+            "room": "360"
+        },
+        "meetingDocuments": [
+            {
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "5-17-2023 Statement for the Record- American Association of Nurse Anesthesiology",
+                "url": "https://www.congress.gov/118/meeting/house/115928/documents/HHRG-118-VR03-20230517-SD001.pdf"
+            },
+            {
+                "documentType": "Hearing: Witness List",
+                "format": "PDF",
+                "name": "Witness List",
+                "url": "https://www.congress.gov/118/meeting/house/115928/documents/HHRG-118-VR03-WList-20230517.pdf"
+            },
+            {
+                "documentType": "Hearing: Transcript",
+                "name": "Final Printed Hearing"
+            }
+        ],
+        "meetingStatus": "Scheduled",
+        "title": "VHA Recruitment and Retention: Is Bureaucracy Holding Back a Quality Workforce?",
+        "type": "Hearing",
+        "updateDate": "2026-10-30T14:38:51Z",
+        "videos": [
+            {
+                "name": "Subcommittees on Health and Oversight and Investigations Joint Oversight Hearing",
+                "url": "https://www.congress.gov/event/118th-Congress/house-event/115928"
+            },
+            {
+                "name": "Subcommittees on Health and Oversight and Investigations Joint Oversight Hearing",
+                "url": "https://www.youtube.com/watch?v=x520-BVHFlU"
+            }
+        ],
+        "witnessDocuments": [
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/115928/witnesses/HHRG-118-VR03-Wstate-TheritT-20230517.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/115928/witnesses/HHRG-118-VR03-Bio-SilasS-20230517.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/115928/witnesses/HHRG-118-VR03-Wstate-SilasS-20230517.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/115928/witnesses/HHRG-118-VR03-Wstate-BurkeM-20230517.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/115928/witnesses/HHRG-118-VR03-Bio-BurkeM-20230517.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/115928/witnesses/HHRG-118-VR03-TTF-BegleyR-20230517.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/115928/witnesses/HHRG-118-VR03-Bio-BegleyR-20230517.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/115928/witnesses/HHRG-118-VR03-Wstate-BegleyR-20230517.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/115928/witnesses/HHRG-118-VR03-TTF-MorseW-20230517.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/115928/witnesses/HHRG-118-VR03-Bio-MorseW-20230517.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/115928/witnesses/HHRG-118-VR03-Wstate-MorseW-20230517.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/115928/witnesses/HHRG-118-VR03-Wstate-SaindonK-20230517.pdf"
+            }
+        ],
+        "witnesses": [
+            {
+                "name": "Ms. Jessica Bonjorni",
+                "organization": "U.S. Department of Veterans Affairs",
+                "position": "Chief of Human Capital Management"
+            },
+            {
+                "name": "Ms. Tracey Therit",
+                "organization": "U.S. Department of Veterans Affairs",
+                "position": "Chief Human Capital Officer"
+            },
+            {
+                "name": "Ms. Sharon Silas",
+                "organization": "Government Accountability Office",
+                "position": "Director of Health Care Team"
+            },
+            {
+                "name": "Ms. Mary Jane Burke",
+                "organization": "AFGE National VA Council",
+                "position": "First Executive Vice President"
+            },
+            {
+                "name": "Dr. Robyn Begley",
+                "organization": "American Hospital Association",
+                "position": "Senior Vice President of Workforce"
+            },
+            {
+                "name": "Mr. Will Morse",
+                "organization": "AMN Healthcare",
+                "position": "Corporate Vice President of Solution Design and Sales"
+            },
+            {
+                "name": "Ms. Kelley Saindon",
+                "organization": "Nurses Organization of Veterans Affairs",
+                "position": "Chairman of the Legislative Committee"
+            }
+        ]
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "eventId": "115928",
+        "format": "json"
+    }
+}

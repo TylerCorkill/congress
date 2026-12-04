@@ -1,0 +1,44 @@
+{
+    "hearing": {
+        "associatedMeeting": {
+            "eventId": "116046",
+            "url": "https://api.congress.gov/v3/committee-meeting/118/house/116046?format=json"
+        },
+        "chamber": "House",
+        "citation": "H.Hrg.118",
+        "committees": [
+            {
+                "name": "House Energy and Commerce Committee",
+                "systemCode": "hsif00",
+                "url": "https://api.congress.gov/v3/committee/house/hsif00?format=json"
+            }
+        ],
+        "congress": 118,
+        "dates": [
+            {
+                "date": "2023-06-06"
+            }
+        ],
+        "formats": [
+            {
+                "type": "Formatted Text",
+                "url": "https://congress.gov/118/chrg/CHRG-118hhrg56268/generated/CHRG-118hhrg56268.htm"
+            },
+            {
+                "type": "PDF",
+                "url": "https://congress.gov/118/chrg/CHRG-118hhrg56268/CHRG-118hhrg56268.pdf"
+            }
+        ],
+        "jacketNumber": 56268,
+        "libraryOfCongressIdentifier": "LC75929",
+        "title": "LISTEN HERE: WHY AMERICANS VALUE AM RADIO",
+        "updateDate": "2026-10-31T03:07:03Z"
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "56268"
+    }
+}

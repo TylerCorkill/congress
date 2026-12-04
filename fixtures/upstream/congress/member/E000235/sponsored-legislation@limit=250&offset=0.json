@@ -1,0 +1,687 @@
+{
+    "pagination": {
+        "count": 45
+    },
+    "request": {
+        "bioguideId": "e000235",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-10-09",
+            "latestAction": {
+                "actionDate": "2026-10-09",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "10776",
+            "policyArea": {
+                "name": "Animals"
+            },
+            "title": "To amend the Marine Mammal Protection Act of 1972 to change certain requirements regarding certain allowed take of marine mammals, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10776?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-10-06",
+            "latestAction": {
+                "actionDate": "2026-10-06",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "10756",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Regional Ocean Partnerships Reauthorization Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10756?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-12",
+            "latestAction": {
+                "actionDate": "2026-05-12",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "98",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Expressing support for America's law enforcement professionals.",
+            "type": "HCONRES",
+            "url": "https://api.congress.gov/v3/bill/119/hconres/98?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-28",
+            "latestAction": {
+                "actionDate": "2026-06-03",
+                "text": "Subcommittee Hearings Held"
+            },
+            "number": "8542",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Offshore Parity Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8542?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-21",
+            "latestAction": {
+                "actionDate": "2026-07-21",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "9802",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "MARA Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9802?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-22",
+            "latestAction": {
+                "actionDate": "2025-07-22",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "4589",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Port Crane Tax Credit Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4589?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-14",
+            "latestAction": {
+                "actionDate": "2026-07-14",
+                "text": "Referred to the House Committee on Transportation and Infrastructure."
+            },
+            "number": "9674",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "United States Coast Guard Corrosion Control Assistance Team Pilot Program Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9674?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-14",
+            "latestAction": {
+                "actionDate": "2026-07-14",
+                "text": "Referred to the Committee on Natural Resources, and in addition to the Committee on Education and Workforce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "9673",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "MARA Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9673?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-13",
+            "latestAction": {
+                "actionDate": "2026-07-13",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "9650",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Vessel Identification Protection Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9650?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-09",
+            "latestAction": {
+                "actionDate": "2026-09-14",
+                "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 614."
+            },
+            "number": "6995",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To designate the facility of the United States Postal Service located at 825 Highway 198 in Beaumont, Mississippi, as the \"Jeremy Malone Post Office\".",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6995?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-10-28",
+            "latestAction": {
+                "actionDate": "2025-10-28",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "5848",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "NFIP Retroactive Renewal and Reauthorization Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5848?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-10-14",
+            "latestAction": {
+                "actionDate": "2026-09-15",
+                "text": "Ordered to be Reported in the Nature of a Substitute by the Yeas and Nays: 22 - 16."
+            },
+            "number": "5745",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Marine Fisheries Habitat Protection Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5745?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-10-14",
+            "latestAction": {
+                "actionDate": "2025-10-14",
+                "text": "Referred to the Committee on Natural Resources, and in addition to the Committee on Education and Workforce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "5746",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "MARA Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5746?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-26",
+            "latestAction": {
+                "actionDate": "2025-09-26",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "5574",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "To extend the National Flood Insurance Program through November 21, 2025.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5574?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-11",
+            "latestAction": {
+                "actionDate": "2025-09-11",
+                "text": "Referred to the House Committee on Transportation and Infrastructure."
+            },
+            "number": "5310",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "Fairness and Accountability of Appeals Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5310?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-08-29",
+            "latestAction": {
+                "actionDate": "2025-08-30",
+                "text": "Referred to the Subcommittee on Economic Development, Public Buildings, and Emergency Management."
+            },
+            "number": "664",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Observing the 20th anniversary of the dates on which Hurricane Katrina and Hurricane Rita devastated the Gulf Coast and recognizing the progress of efforts to rebuild the affected Gulf Coast region.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/664?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-17",
+            "latestAction": {
+                "actionDate": "2025-09-03",
+                "text": "Subcommittee Hearings Held"
+            },
+            "number": "4018",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "To unleash America's offshore critical minerals and resources.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4018?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-09",
+            "latestAction": {
+                "actionDate": "2025-06-10",
+                "text": "Referred to the Subcommittee on Coast Guard and Maritime Transportation."
+            },
+            "number": "3842",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "To amend title 46, United States Code, to include the replacement or purchase of additional cargo handling equipment as an eligible purpose for Capital Construction Funds, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3842?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-23",
+            "latestAction": {
+                "actionDate": "2025-05-24",
+                "text": "Referred to the Subcommittee on Economic Development, Public Buildings, and Emergency Management."
+            },
+            "number": "3585",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Capacity Building for Business Districts Pilot Program Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3585?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-13",
+            "latestAction": {
+                "actionDate": "2025-05-13",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "3324",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Safer Shrimp Imports Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3324?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-13",
+            "latestAction": {
+                "actionDate": "2025-05-13",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "31",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Expressing support for America's law enforcement professionals.",
+            "type": "HCONRES",
+            "url": "https://api.congress.gov/v3/bill/119/hconres/31?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-06",
+            "latestAction": {
+                "actionDate": "2025-05-20",
+                "text": "Star Print ordered on the referred concurrent resolution."
+            },
+            "number": "30",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Expressing support for local law enforcement officers.",
+            "type": "HCONRES",
+            "url": "https://api.congress.gov/v3/bill/119/hconres/30?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-05",
+            "latestAction": {
+                "actionDate": "2025-05-05",
+                "text": "Referred to the Subcommittee on Economic Development, Public Buildings, and Emergency Management."
+            },
+            "number": "3177",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "To require the Administrator of the Federal Emergency Management Agency to ensure that cost estimates, acquisition of proper materials, and any other activity related to certain projects under the Robert T. Stafford Disaster Relief and Emergency Assistance Act are performed by professionals licensed in the relevant State, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3177?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-29",
+            "latestAction": {
+                "actionDate": "2025-04-29",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "3061",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "BRIDGE Production Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3061?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-01",
+            "latestAction": {
+                "actionDate": "2025-04-01",
+                "text": "Referred to the Subcommittee on Coast Guard and Maritime Transportation."
+            },
+            "number": "2546",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Secretary of the Coast Guard Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2546?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-24",
+            "latestAction": {
+                "actionDate": "2026-03-17",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Commerce, Science, and Transportation."
+            },
+            "number": "2294",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "To reauthorize the Integrated Coastal and Ocean Observation System Act of 2009.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2294?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-24",
+            "latestAction": {
+                "actionDate": "2025-12-10",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Environment and Public Works."
+            },
+            "number": "2293",
+            "policyArea": {
+                "name": "Animals"
+            },
+            "title": "Cormorant Relief Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2293?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-26",
+            "latestAction": {
+                "actionDate": "2025-02-26",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "62",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Ocean Energy Management relating to \"Protection of Marine Archaeological Resources\".",
+            "type": "HJRES",
+            "url": "https://api.congress.gov/v3/bill/119/hjres/62?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-24",
+            "latestAction": {
+                "actionDate": "2025-11-19",
+                "text": "Subcommittee Hearings Held"
+            },
+            "number": "1514",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Mississippi River Basin Fishery Commission Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1514?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-03",
+            "latestAction": {
+                "actionDate": "2025-01-15",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "153",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "Post-Disaster Assistance Online Accountability Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/153?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-03",
+            "latestAction": {
+                "actionDate": "2025-01-14",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "152",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "Federal Disaster Assistance Coordination Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/152?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-12-11",
+            "latestAction": {
+                "actionDate": "2024-12-11",
+                "text": "Referred to the Committee on Transportation and Infrastructure, and in addition to the Committee on Financial Services, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "10361",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Capacity Building for Business Districts Pilot Program Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10361?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-11-18",
+            "latestAction": {
+                "actionDate": "2024-11-18",
+                "text": "Referred to the House Committee on Science, Space, and Technology."
+            },
+            "number": "10152",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "COMETS Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10152?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-07",
+            "latestAction": {
+                "actionDate": "2024-08-30",
+                "text": "Placed on the Union Calendar, Calendar No. 532."
+            },
+            "number": "8654",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Streamlining Law Enforcement Information Sharing Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8654?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-23",
+            "latestAction": {
+                "actionDate": "2024-12-05",
+                "text": "Placed on the Union Calendar, Calendar No. 669."
+            },
+            "number": "8530",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Improving Federal Building Security Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8530?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-06",
+            "latestAction": {
+                "actionDate": "2024-05-22",
+                "text": "Star Print ordered on the concurrent resolution."
+            },
+            "number": "106",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Expressing support for local law enforcement officers and condemning efforts to defund local law enforcement agencies.",
+            "type": "HCONRES",
+            "url": "https://api.congress.gov/v3/bill/118/hconres/106?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-18",
+            "latestAction": {
+                "actionDate": "2024-04-18",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "1158",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Recognizing the anniversary of the establishment of the United States Naval Construction Force, known as the \"Seabees\", and the tremendous sacrifices and contributions by the Seabees who have fought and served on behalf of our country.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1158?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-09",
+            "latestAction": {
+                "actionDate": "2024-04-09",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committee on the Judiciary, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "7899",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "To direct the Attorney General, in consultation with the Secretary of Health and Human Services, to promulgate the final regulations relating to special registration for telemedicine.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7899?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-07",
+            "latestAction": {
+                "actionDate": "2023-11-08",
+                "text": "Referred to the Subcommittee on Economic Development, Public Buildings, and Emergency Management."
+            },
+            "number": "6266",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Federal Protective Service Reform Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6266?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-01",
+            "latestAction": {
+                "actionDate": "2024-11-26",
+                "text": "Placed on the Union Calendar, Calendar No. 644."
+            },
+            "number": "6140",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "FAST PASS Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6140?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-27",
+            "latestAction": {
+                "actionDate": "2023-07-28",
+                "text": "Referred to the Subcommittee on Coast Guard and Maritime Transportation."
+            },
+            "number": "4993",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "To amend title 46, United States Code, to include the replacement or purchase of additional cargo handling equipment as an eligible purpose for Capital Construction Funds, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4993?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-21",
+            "latestAction": {
+                "actionDate": "2023-06-21",
+                "text": "Referred to the House Committee on Education and the Workforce."
+            },
+            "number": "4244",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "SERVE Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4244?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-12",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Trade."
+            },
+            "number": "4023",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "UPDATED USPS Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4023?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-01-26",
+            "latestAction": {
+                "actionDate": "2023-01-26",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "63",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Honoring the lives of two fallen Mississippi police officers, Sergeant Steven Robin and Officer Branden Estorffe, and expressing condolences to their families.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/63?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-13",
+            "latestAction": {
+                "actionDate": "2024-04-10",
+                "text": "Placed on the Union Calendar, Calendar No. 376."
+            },
+            "number": "7645",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Clothes Dryer Reliability Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7645?format=json"
+        }
+    ]
+}

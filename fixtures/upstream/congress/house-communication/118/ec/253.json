@@ -1,0 +1,41 @@
+{
+    "houseCommunication": {
+        "abstract": "A letter from the Alternate OSD FRLO, Office of the Secretary, Department of Defense, transmitting the Department's interim final rule - Expanding TRICARE Access to Care in Response to the COVID-19 Pandemic [Docket ID: DoD-2021-HA-0015 RIN: 0720-AB85) received January 23, 2023, pursuant to 5 U.S.C. 801(a)(1)(A); Public Law 104–121, section 251; (110 Stat. 868); to the Committee on Armed Services.",
+        "chamber": "House",
+        "committees": [
+            {
+                "name": "Armed Services Committee",
+                "referralDate": "2023-01-30",
+                "systemCode": "hsas00",
+                "url": "https://api.congress.gov/v3/committee/house/hsas00?format=xml"
+            }
+        ],
+        "communicationType": {
+            "code": "EC",
+            "name": "Executive Communication"
+        },
+        "congress": 118,
+        "congressionalRecordDate": "2023-01-30",
+        "isRulemaking": "True",
+        "legalAuthority": "5 U.S.C. 801(a)(1)(A); Public Law 104–121, section 251; (110 Stat. 868)",
+        "matchingRequirements": [
+            {
+                "number": 8070,
+                "url": "https://api.congress.gov/v3/house-requirement/8070"
+            }
+        ],
+        "number": 253,
+        "reportNature": "The Department's interim final rule - Expanding TRICARE Access to Care in Response to the COVID-19 Pandemic [Docket ID: DoD-2021-HA-0015 RIN: 0720-AB85) received January 23, 2023.",
+        "sessionNumber": 1,
+        "submittingAgency": "Department of Defense",
+        "submittingOfficial": "Alternate OSD FRLO, Office of the Secretary",
+        "updateDate": "2026-04-29"
+    },
+    "request": {
+        "communicationNum": "253",
+        "congress": "118",
+        "contentType": "application/json",
+        "execCommunicationType": "ec",
+        "format": "json"
+    }
+}

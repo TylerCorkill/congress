@@ -1,0 +1,432 @@
+{
+    "pagination": {
+        "count": 28
+    },
+    "request": {
+        "bioguideId": "h001094",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-10-29",
+            "latestAction": {
+                "actionDate": "2026-10-29",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "10929",
+            "policyArea": {
+                "name": "Foreign Trade and International Finance"
+            },
+            "title": "Protecting American Hemp Farmers Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10929?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-10-15",
+            "latestAction": {
+                "actionDate": "2026-10-15",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "10823",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Northwest Wetlands Voluntary Incentives Program Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10823?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-11",
+            "latestAction": {
+                "actionDate": "2026-05-11",
+                "text": "Referred to the House Committee on Transportation and Infrastructure."
+            },
+            "number": "8719",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Shared Micromobility Investment Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8719?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-30",
+            "latestAction": {
+                "actionDate": "2026-04-30",
+                "text": "Referred to the Committee on Rules, and in addition to the Committee on the Budget, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "8592",
+            "policyArea": {
+                "name": "Economics and Public Finance"
+            },
+            "title": "No WAR Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8592?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-16",
+            "latestAction": {
+                "actionDate": "2026-09-16",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committee on Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "10444",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Stop Corporate Takeovers of Physicians Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10444?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-08-13",
+            "latestAction": {
+                "actionDate": "2026-08-13",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "10094",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Affordable Pricing for Taxpayer-Funded Prescription Drugs Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10094?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-23",
+            "latestAction": {
+                "actionDate": "2025-07-24",
+                "text": "Referred to the Subcommittee on Water Resources and Environment."
+            },
+            "number": "4675",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Columbia River Clean-Up Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4675?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-11",
+            "latestAction": {
+                "actionDate": "2026-06-11",
+                "text": "Referred to the Committee on Ways and Means, and in addition to the Committee on Financial Services, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "9281",
+            "policyArea": {
+                "name": "Housing and Community Development"
+            },
+            "title": "DASH Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9281?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-18",
+            "latestAction": {
+                "actionDate": "2025-12-18",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "6864",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "SAW Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6864?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-17",
+            "latestAction": {
+                "actionDate": "2025-09-17",
+                "text": "Referred to the Committee on the Judiciary, and in addition to the Committees on Energy and Commerce, and Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "5433",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "POP Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5433?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-08-26",
+            "latestAction": {
+                "actionDate": "2025-08-26",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "5041",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Smith River National Recreation Area Expansion Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5041?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-16",
+            "latestAction": {
+                "actionDate": "2025-07-16",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "4453",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To amend title 5, United States Code, to include Parkinson's disease in the list of illnesses and diseases deemed to be proximately caused by employment in fire protection activities, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4453?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-07",
+            "latestAction": {
+                "actionDate": "2025-07-07",
+                "text": "Referred to the Committee on Natural Resources, and in addition to the Committee on Agriculture, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "4295",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Wildfire Resilient Communities Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4295?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-17",
+            "latestAction": {
+                "actionDate": "2025-06-17",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "4035",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Wall Street Tax Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4035?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-10",
+            "latestAction": {
+                "actionDate": "2025-04-10",
+                "text": "Referred to the Committee on House Administration, and in addition to the Committee on Oversight and Government Reform, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "2847",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Vote at Home Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2847?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-27",
+            "latestAction": {
+                "actionDate": "2025-02-27",
+                "text": "Referred to the Subcommittee on Railroads, Pipelines, and Hazardous Materials."
+            },
+            "number": "1700",
+            "policyArea": {
+                "name": "Social Welfare"
+            },
+            "title": "Social Security Expansion Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1700?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-03",
+            "latestAction": {
+                "actionDate": "2025-01-16",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "164",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "POWER Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/164?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-11",
+            "latestAction": {
+                "actionDate": "2024-12-10",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "9541",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "POWER Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9541?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-01-11",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Work and Welfare."
+            },
+            "number": "6970",
+            "policyArea": {
+                "name": "Housing and Community Development"
+            },
+            "title": "DASH Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6970?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-12-05",
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "6595",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Smith River National Recreation Area Expansion Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6595?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-30",
+            "latestAction": {
+                "actionDate": "2024-01-24",
+                "text": "Referred to the Subcommittee on Forestry."
+            },
+            "number": "6525",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Wildfire Resilient Communities Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6525?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-27",
+            "latestAction": {
+                "actionDate": "2023-07-27",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "5004",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Southwestern Oregon Watershed and Salmon Protection Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5004?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-25",
+            "latestAction": {
+                "actionDate": "2023-07-25",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "4870",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Wall Street Tax Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4870?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-13",
+            "latestAction": {
+                "actionDate": "2023-07-14",
+                "text": "Referred to the Subcommittee on Coast Guard and Maritime Transportation."
+            },
+            "number": "4618",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Supporting Commercial Fishing in Port Infrastructure Projects Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4618?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-22",
+            "latestAction": {
+                "actionDate": "2023-05-23",
+                "text": "Referred to the Subcommittee on Aviation."
+            },
+            "number": "3576",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "AIR PUMP Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3576?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-05",
+            "latestAction": {
+                "actionDate": "2023-05-12",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "3093",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Affordable Pricing for Taxpayer-Funded Prescription Drugs Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3093?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-04-25",
+            "latestAction": {
+                "actionDate": "2023-12-26",
+                "text": "Became Public Law No: 118-33."
+            },
+            "number": "2839",
+            "policyArea": {
+                "name": "Native Americans"
+            },
+            "title": "To amend the Siletz Reservation Act to address the hunting, fishing, trapping, and animal gathering rights of the Confederated Tribes of Siletz Indians, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2839?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-15",
+            "latestAction": {
+                "actionDate": "2024-03-15",
+                "text": "Referred to the House Committee on Transportation and Infrastructure."
+            },
+            "number": "7696",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Airport Ramp Worker Safety Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7696?format=json"
+        }
+    ]
+}

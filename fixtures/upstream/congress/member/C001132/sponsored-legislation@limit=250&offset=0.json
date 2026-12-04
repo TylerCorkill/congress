@@ -1,0 +1,841 @@
+{
+    "pagination": {
+        "count": 58
+    },
+    "request": {
+        "bioguideId": "c001132",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-10-22",
+            "latestAction": {
+                "actionDate": "2026-10-22",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "10864",
+            "policyArea": {
+                "name": "Water Resources Development"
+            },
+            "title": "San Carlos Irrigation Project Divestiture Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10864?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-10-06",
+            "latestAction": {
+                "actionDate": "2026-10-06",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "10753",
+            "policyArea": {
+                "name": "Native Americans"
+            },
+            "title": "Tribal Veterans Voucher Flexibility Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10753?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-10-06",
+            "latestAction": {
+                "actionDate": "2026-10-06",
+                "text": "Referred to the House Committee on Transportation and Infrastructure."
+            },
+            "number": "10754",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Rural Disaster Fairness Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10754?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-10-01",
+            "latestAction": {
+                "actionDate": "2026-10-01",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "10656",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Nicholas Douglas Quets Border Travel Safety Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10656?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-22",
+            "latestAction": {
+                "actionDate": "2026-04-22",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "8443",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "End H–1B Visa Abuse Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8443?format=json"
+        },
+        {
+            "amendmentNumber": "251",
+            "congress": 119,
+            "introducedDate": "2026-07-21",
+            "latestAction": {
+                "actionDate": "2026-07-21",
+                "actionTime": "21:35:21",
+                "text": "On agreeing to the Crane amendment (A010) Failed by recorded vote: 61 - 365 (Roll no. 263)."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/hamdt/251?format=json"
+        },
+        {
+            "amendmentNumber": "252",
+            "congress": 119,
+            "introducedDate": "2026-07-21",
+            "latestAction": {
+                "actionDate": "2026-07-21",
+                "actionTime": "21:38:20",
+                "text": "On agreeing to the Crane amendment (A011) Failed by recorded vote: 76 - 350 (Roll no. 264)."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/hamdt/252?format=json"
+        },
+        {
+            "amendmentNumber": "233",
+            "congress": 119,
+            "introducedDate": "2026-07-15",
+            "latestAction": {
+                "actionDate": "2026-07-15",
+                "actionTime": "13:25:58",
+                "text": "On agreeing to the Crane amendment (A003) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/hamdt/233?format=json"
+        },
+        {
+            "amendmentNumber": "150",
+            "congress": 119,
+            "introducedDate": "2026-01-14",
+            "latestAction": {
+                "actionDate": "2026-01-14",
+                "actionTime": "17:20:31",
+                "text": "On agreeing to the Crane amendment (A002) Failed by recorded vote: 127 - 291 (Roll no. 27)."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/hamdt/150?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-07",
+            "latestAction": {
+                "actionDate": "2026-01-07",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "6959",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Nick Shirley Congressional Gold Medal Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6959?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-06",
+            "latestAction": {
+                "actionDate": "2026-01-06",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "6941",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Atmosphere Study Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6941?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-06",
+            "latestAction": {
+                "actionDate": "2026-01-06",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "6942",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Nick Shirley Congressional Gold Medal Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6942?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-26",
+            "latestAction": {
+                "actionDate": "2025-12-26",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "6931",
+            "policyArea": {
+                "name": "Native Americans"
+            },
+            "title": "Yavapai-Apache Nation Water Rights Settlement Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6931?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-18",
+            "latestAction": {
+                "actionDate": "2025-12-19",
+                "text": "Referred to the Subcommittee on Counterterrorism and Intelligence."
+            },
+            "number": "6846",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "DEFEND Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6846?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-10-10",
+            "latestAction": {
+                "actionDate": "2026-11-12",
+                "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 714."
+            },
+            "number": "5729",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "North Rim Restoration Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5729?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-08-08",
+            "latestAction": {
+                "actionDate": "2025-08-08",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "4919",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To designate the facility of the United States Postal Service located at 765 West Old Route 66 in Ash Fork, Arizona, as the \"Fayrene Hume Post Office\".",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4919?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-25",
+            "latestAction": {
+                "actionDate": "2025-06-26",
+                "text": "Referred to the Subcommittee on Transportation and Maritime Security."
+            },
+            "number": "4126",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "ARMS Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4126?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-04",
+            "latestAction": {
+                "actionDate": "2025-06-05",
+                "text": "Referred to the Subcommittee on Water Resources and Environment."
+            },
+            "number": "3713",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Legacy Mine Cleanup Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3713?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-29",
+            "latestAction": {
+                "actionDate": "2025-05-29",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "3625",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "To prohibit the allocation of funds to the National Endowment for Democracy.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3625?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-13",
+            "latestAction": {
+                "actionDate": "2026-06-24",
+                "text": "Ordered to be Reported (Amended) by Voice Vote."
+            },
+            "number": "3334",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "USCP Empowerment Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3334?format=json"
+        },
+        {
+            "amendmentNumber": "764",
+            "congress": 118,
+            "introducedDate": "2023-11-14",
+            "latestAction": {
+                "actionDate": "2023-11-15",
+                "actionTime": "11:30:09",
+                "text": "On agreeing to the Crane amendment (A040) Failed by recorded vote: 151 - 273 (Roll no. 663)."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/764?format=json"
+        },
+        {
+            "amendmentNumber": "567",
+            "congress": 118,
+            "introducedDate": "2023-11-02",
+            "latestAction": {
+                "actionDate": "2023-11-02",
+                "actionTime": "22:34:20",
+                "text": "On agreeing to the Crane amendment (A037) Failed by recorded vote: 161 - 251 (Roll no. 579)."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/567?format=json"
+        },
+        {
+            "amendmentNumber": "568",
+            "congress": 118,
+            "introducedDate": "2023-11-02",
+            "latestAction": {
+                "actionDate": "2023-11-02",
+                "actionTime": "22:37:17",
+                "text": "On agreeing to the Crane amendment (A038) Failed by recorded vote: 191 - 219 (Roll no. 580)."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/568?format=json"
+        },
+        {
+            "amendmentNumber": "234",
+            "congress": 118,
+            "introducedDate": "2023-07-13",
+            "latestAction": {
+                "actionDate": "2023-07-13",
+                "actionTime": "22:25:06",
+                "text": "On agreeing to the Crane amendment (A019) Agreed to by recorded vote: 214 - 210 (Roll no. 310)."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/234?format=json"
+        },
+        {
+            "amendmentNumber": "439",
+            "congress": 118,
+            "introducedDate": "2023-09-28",
+            "latestAction": {
+                "actionDate": "2023-09-28",
+                "actionTime": "17:03:13",
+                "text": "On agreeing to the Crane amendment (A004) Failed by recorded vote: 102 - 326 (Roll no. 464)."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/439?format=json"
+        },
+        {
+            "amendmentNumber": "437",
+            "congress": 118,
+            "introducedDate": "2023-09-28",
+            "latestAction": {
+                "actionDate": "2023-09-28",
+                "actionTime": "16:56:40",
+                "text": "On agreeing to the Crane amendment (A002) Failed by recorded vote: 134 - 298 (Roll no. 462)."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/437?format=json"
+        },
+        {
+            "amendmentNumber": "438",
+            "congress": 118,
+            "introducedDate": "2023-09-28",
+            "latestAction": {
+                "actionDate": "2023-09-28",
+                "actionTime": "17:00:26",
+                "text": "On agreeing to the Crane amendment (A003) Failed by recorded vote: 78 - 353, 1 Present (Roll no. 463)."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/438?format=json"
+        },
+        {
+            "amendmentNumber": "367",
+            "congress": 118,
+            "introducedDate": "2023-09-27",
+            "latestAction": {
+                "actionDate": "2023-09-27",
+                "actionTime": "11:53:26",
+                "text": "On agreeing to the Crane amendment (A016) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/367?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-08",
+            "latestAction": {
+                "actionDate": "2025-04-08",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "2705",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Nuclear Family Priority Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2705?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-10",
+            "latestAction": {
+                "actionDate": "2025-03-10",
+                "text": "Referred to the House Committee on Ethics."
+            },
+            "number": "204",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Removing a certain Member from a certain standing committee of the House.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/204?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-05",
+            "latestAction": {
+                "actionDate": "2025-03-05",
+                "text": "Referred to the House Committee on Ethics."
+            },
+            "number": "193",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Censuring Representative Al Green of Texas.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/193?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-04",
+            "latestAction": {
+                "actionDate": "2026-07-23",
+                "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 493."
+            },
+            "number": "1829",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Apache County and Navajo County Conveyance Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1829?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-21",
+            "latestAction": {
+                "actionDate": "2025-02-21",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "145",
+            "policyArea": {
+                "name": "Law"
+            },
+            "title": "Impeaching Paul Adam Engelmayer, United States District Court Judge for the Southern District of New York, for high crimes and misdemeanors.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/145?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-12",
+            "latestAction": {
+                "actionDate": "2025-02-12",
+                "text": "Referred to the Committee on Oversight and Government Reform, and in addition to the Committees on Natural Resources, and Agriculture, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "1242",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Hire Veterans Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1242?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-31",
+            "latestAction": {
+                "actionDate": "2026-10-20",
+                "text": "Became Public Law No: 119-126."
+            },
+            "number": "837",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "To require the Secretary of Agriculture to convey the Pleasant Valley Ranger District Administrative Site to Gila County, Arizona.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/837?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-22",
+            "latestAction": {
+                "actionDate": "2025-01-22",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "606",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Energy Opportunities for All Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/606?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-16",
+            "latestAction": {
+                "actionDate": "2025-03-11",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "495",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Subterranean Border Defense Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/495?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-16",
+            "latestAction": {
+                "actionDate": "2025-02-20",
+                "text": "Referred to the Subcommittee on Disability Assistance and Memorial Affairs."
+            },
+            "number": "496",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Veterans 2nd Amendment Restoration Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/496?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-12-09",
+            "latestAction": {
+                "actionDate": "2024-12-09",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "10330",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Daniel Penny Congressional Gold Medal Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10330?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-10-22",
+            "latestAction": {
+                "actionDate": "2024-10-23",
+                "text": "Referred to the Subcommittee on Water Resources and Environment."
+            },
+            "number": "10023",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Legacy Mine Cleanup Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10023?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-10-01",
+            "latestAction": {
+                "actionDate": "2024-10-01",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "9891",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To designate the facility of the United States Postal Service located at 765 West Old Route 66 in Ash Fork, Arizona, as the \"Fayrene Hume Post Office Building\".",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9891?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-23",
+            "latestAction": {
+                "actionDate": "2024-07-23",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "1377",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Directing the Secretary of Homeland Security to transmit to the House of Representatives not later than 7 days after the date of the adoption of this resolution all documents, records, and communications in the possession of the Secretary of Homeland Security relating to the July 13, 2024, attempted assassination of former President Donald J. Trump, and for other purposes.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1377?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-18",
+            "latestAction": {
+                "actionDate": "2024-07-23",
+                "text": "Forwarded by Subcommittee to Full Committee by Voice Vote."
+            },
+            "number": "9054",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Safeguarding Veterans 2nd Amendment Rights Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9054?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-18",
+            "latestAction": {
+                "actionDate": "2024-07-23",
+                "text": "Forwarded by Subcommittee to Full Committee by Voice Vote."
+            },
+            "number": "9053",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Veterans 2nd Amendment Restoration Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9053?format=json"
+        },
+        {
+            "amendmentNumber": "933",
+            "congress": 118,
+            "introducedDate": "2024-06-04",
+            "latestAction": {
+                "actionDate": "2024-06-04",
+                "actionTime": "16:11:50",
+                "text": "On agreeing to the Crane amendment (A006) Agreed to by recorded vote: 211 - 193 (Roll no. 238)."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/933?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-09",
+            "latestAction": {
+                "actionDate": "2024-04-09",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "7897",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "To require the Secretary of the Interior to finalize a proposed rule to remove the Apache trout from the Federal List of Endangered and Threatened Wildlife.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7897?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-29",
+            "latestAction": {
+                "actionDate": "2024-03-29",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "7833",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Nuclear Family Priority Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7833?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-29",
+            "latestAction": {
+                "actionDate": "2024-08-30",
+                "text": "Referred to the Subcommittee on Forestry."
+            },
+            "number": "7490",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Hire Veterans Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7490?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-16",
+            "latestAction": {
+                "actionDate": "2024-09-10",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "7404",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Subterranean Border Defense Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7404?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-12-06",
+            "latestAction": {
+                "actionDate": "2023-12-06",
+                "text": "Referred to the House Committee on Education and the Workforce."
+            },
+            "number": "6620",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "No Taxpayer Funding for Ivy League Schools Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6620?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-08-11",
+            "latestAction": {
+                "actionDate": "2023-08-11",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "5185",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "To maintain in effect certain sanctions imposed with respect to Iraq in the event of a termination of the applicable declared national emergency, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5185?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-27",
+            "latestAction": {
+                "actionDate": "2024-12-18",
+                "text": "Placed on the Union Calendar, Calendar No. 756."
+            },
+            "number": "4374",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Energy Opportunities for All Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4374?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-14",
+            "latestAction": {
+                "actionDate": "2023-07-18",
+                "actionTime": "18:13:56",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "71",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "Relating to a national emergency declared by the President on May 22, 2003.",
+            "type": "HJRES",
+            "url": "https://api.congress.gov/v3/bill/118/hjres/71?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-07",
+            "latestAction": {
+                "actionDate": "2023-07-19",
+                "text": "Subcommittee Consideration and Mark-up Session Held"
+            },
+            "number": "3898",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Transcript Assurance for Heroes Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3898?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-02",
+            "latestAction": {
+                "actionDate": "2024-12-12",
+                "text": "Placed on the Union Calendar, Calendar No. 709."
+            },
+            "number": "3047",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Apache County and Navajo County Conveyance Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3047?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-04-03",
+            "latestAction": {
+                "actionDate": "2023-06-07",
+                "text": "Subcommittee Hearings Held"
+            },
+            "number": "2461",
+            "policyArea": {
+                "name": "Native Americans"
+            },
+            "title": "San Juan Southern Paiute Tribal Homelands Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2461?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-03-28",
+            "latestAction": {
+                "actionDate": "2024-04-10",
+                "text": "Received in the Senate. Read twice. Placed on Senate Legislative Calendar under General Orders. Calendar No. 360."
+            },
+            "number": "1829",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "To require the Secretary of Agriculture to convey the Pleasant Valley Ranger District Administrative Site to Gila County, Arizona.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1829?format=json"
+        },
+        {
+            "amendmentNumber": "116",
+            "congress": 118,
+            "introducedDate": "2023-03-23",
+            "latestAction": {
+                "actionDate": "2023-03-23",
+                "actionTime": "18:17:14",
+                "text": "On agreeing to the Crane amendment (A006) Failed by recorded vote: 61 - 365 (Roll no. 151). "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/116?format=json"
+        }
+    ]
+}

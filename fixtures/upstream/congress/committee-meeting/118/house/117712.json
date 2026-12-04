@@ -1,0 +1,209 @@
+{
+    "committeeMeeting": {
+        "chamber": "House",
+        "committees": [
+            {
+                "name": "House Veterans' Affairs Subcommittee on Disability Assistance and Memorial Affairs",
+                "systemCode": "hsvr09",
+                "url": "https://api.congress.gov/v3/committee/house/hsvr09?format=json"
+            }
+        ],
+        "congress": 118,
+        "date": "2024-11-13T16:30:00Z",
+        "eventId": "117712",
+        "hearingTranscript": [
+            {
+                "jacketNumber": 57944,
+                "url": "https://api.congress.gov/v3/hearing/118/house/57944?format=json"
+            }
+        ],
+        "location": {
+            "building": "Cannon House Office Building",
+            "room": "360"
+        },
+        "meetingDocuments": [
+            {
+                "description": "Statement for the Record - Jose Acevedo",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Statement for the Record - Jose Acevedo",
+                "url": "https://www.congress.gov/118/meeting/house/117712/documents/HHRG-118-VR09-20241113-SD004.pdf"
+            },
+            {
+                "description": "Final Printed Hearing",
+                "documentType": "Hearing: Transcript",
+                "format": "PDF",
+                "name": "Final Printed Hearing",
+                "url": "https://www.congress.gov/118/meeting/house/117712/documents/HHRG-118-VR09-Transcript-20241113.pdf"
+            },
+            {
+                "description": "Hearing Notice",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Hearing Notice",
+                "url": "https://www.congress.gov/118/meeting/house/117712/documents/HHRG-118-VR09-20241113-SD001.pdf"
+            },
+            {
+                "description": "Witness List",
+                "documentType": "Hearing: Witness List",
+                "format": "PDF",
+                "name": "Witness List",
+                "url": "https://www.congress.gov/118/meeting/house/117712/documents/HHRG-118-VR09-WList-20241113.pdf"
+            },
+            {
+                "description": "Statement for the Record - Veterans of Foreign Wars of the U.S.",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Statement for the Record - Veterans of Foreign Wars of the U.S.",
+                "url": "https://www.congress.gov/118/meeting/house/117712/documents/HHRG-118-VR09-20241113-SD003.pdf"
+            },
+            {
+                "description": "Statement for the Record - National Association of State Directors of Veterans Affairs, Inc.",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Statement for the Record - National Association of State Directors of Veterans Affairs, Inc.",
+                "url": "https://www.congress.gov/118/meeting/house/117712/documents/HHRG-118-VR09-20241113-SD002.pdf"
+            }
+        ],
+        "meetingStatus": "Scheduled",
+        "title": "Our Nation’s Hallowed Grounds: Review of America’s National Cemetery Funeral Operations for Veterans and Servicemembers",
+        "type": "Hearing",
+        "updateDate": "2026-07-21T14:05:35Z",
+        "witnessDocuments": [
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117712/witnesses/HHRG-118-VR09-Wstate-KreitzJ-20241113.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117712/witnesses/HHRG-118-VR09-Wstate-WaltersR-20241113.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117712/witnesses/HHRG-118-VR09-TTF-WitterL-20241113.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117712/witnesses/HHRG-118-VR09-Wstate-WitterL-20241113.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117712/witnesses/HHRG-118-VR09-TTF-BuckS-20241113.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117712/witnesses/HHRG-118-VR09-Wstate-BuckS-20241113.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117712/witnesses/HHRG-118-VR09-TTF-KreitzJ-20241113.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117712/witnesses/HHRG-118-VR09-Bio-BredenkampT-20241113.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117712/witnesses/HHRG-118-VR09-Wstate-BredenkampT-20241113.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117712/witnesses/HHRG-118-VR09-Bio-BredenkampT-20241113.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117712/witnesses/HHRG-118-VR09-Wstate-BredenkampT-20241113.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117712/witnesses/HHRG-118-VR09-Bio-WaltersR-20241113.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117712/witnesses/HHRG-118-VR09-Bio-ChandlerR-20241113.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117712/witnesses/HHRG-118-VR09-Bio-OrificiR-20241113.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117712/witnesses/HHRG-118-VR09-Bio-KreitzJ-20241113.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117712/witnesses/HHRG-118-VR09-Bio-WitterL-20241113.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117712/witnesses/HHRG-118-VR09-Bio-BuckS-20241113.pdf"
+            }
+        ],
+        "witnesses": [
+            {
+                "name": "Mr. Ronald E. Walters",
+                "organization": "National Cemetery Administration, U.S. Department of Veterans Affairs",
+                "position": "Acting Under Secretary for Memorial Affairs"
+            },
+            {
+                "name": "Major General Trevor J. Bredenkamp",
+                "organization": "U.S. Army Military District of Washington",
+                "position": "Commanding General"
+            },
+            {
+                "name": "Mr. Richard Chandler",
+                "organization": "National Cemetery Administration, U.S. Department of Veterans Affairs",
+                "position": "Deputy Under Secretary for Management"
+            },
+            {
+                "name": "Major General Trevor J. Bredenkamp",
+                "organization": "U.S. Army Military District of Washington",
+                "position": "Commanding General"
+            },
+            {
+                "name": "Mr. Robert J. Orifici",
+                "organization": "Benefits and Memorial Systems, Office of Information and Technology, U.S. Department of Veterans Affairs",
+                "position": "Executive Director"
+            },
+            {
+                "name": "Admiral Jon C. Kreitz",
+                "organization": "Equestrian Expert",
+                "position": "Rear Admiral, U.S. Navy (Retired)"
+            },
+            {
+                "name": "Ms. Lesley Witter",
+                "organization": "Advocacy, National Funeral Directors Association",
+                "position": "Senior Vice President"
+            },
+            {
+                "name": "Mr. Shawn P. Buck",
+                "organization": "New Hampshire State Veterans Cemetery",
+                "position": "Director"
+            }
+        ]
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "eventId": "117712",
+        "format": "json"
+    }
+}

@@ -1,0 +1,26 @@
+{
+    "committee": {
+        "committeeWebsiteUrl": "https://cha.house.gov/about/joint-committees/joint-committee-on-library",
+        "history": [
+            {
+                "committeeTypeCode": "Joint",
+                "establishingAuthority": "2 Stat. 129",
+                "libraryOfCongressName": "Joint Committee on the Library",
+                "locLinkedDataId": "n81056984",
+                "officialName": "Joint Committee on the Library",
+                "startDate": "1802-01-26T04:56:02Z",
+                "updateDate": "2025-12-05T21:16:16Z"
+            }
+        ],
+        "isCurrent": true,
+        "systemCode": "jslc00",
+        "type": "Joint",
+        "updateDate": "2026-10-07T18:23:20Z"
+    },
+    "request": {
+        "chamber": "joint",
+        "contentType": "application/json",
+        "format": "json",
+        "systemCode": "jslc00"
+    }
+}

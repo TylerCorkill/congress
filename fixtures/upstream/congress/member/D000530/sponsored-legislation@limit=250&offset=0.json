@@ -1,0 +1,897 @@
+{
+    "pagination": {
+        "count": 59
+    },
+    "request": {
+        "bioguideId": "d000530",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-24",
+            "latestAction": {
+                "actionDate": "2026-09-24",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "10545",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Freedom from Intimidation in Elections Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10545?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-19",
+            "latestAction": {
+                "actionDate": "2026-05-19",
+                "text": "Referred to the House Committee on Transportation and Infrastructure."
+            },
+            "number": "8888",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Ending Passenger Rail Forced Arbitration Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8888?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-13",
+            "latestAction": {
+                "actionDate": "2026-05-13",
+                "text": "Referred to the Committee on the Judiciary, and in addition to the Committees on Energy and Commerce, and Education and Workforce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "8788",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "Let Kids Play Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8788?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-12",
+            "latestAction": {
+                "actionDate": "2026-05-12",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "8743",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "SMART Kids Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8743?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-21",
+            "latestAction": {
+                "actionDate": "2026-04-21",
+                "text": "Referred to the House Committee on Transportation and Infrastructure."
+            },
+            "number": "8405",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Railroad Retirement Fairness Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8405?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-08-27",
+            "latestAction": {
+                "actionDate": "2026-08-27",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "10151",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Water Authority Cybersecurity Protection Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10151?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-08-17",
+            "latestAction": {
+                "actionDate": "2026-08-18",
+                "text": "Referred to the Subcommittee on Oversight, Investigations, and Accountability."
+            },
+            "number": "10111",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Oversight Access Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10111?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-27",
+            "latestAction": {
+                "actionDate": "2026-07-27",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "9955",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Pathway to Trades Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9955?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-27",
+            "latestAction": {
+                "actionDate": "2026-07-27",
+                "text": "Referred to the Committee on Financial Services, and in addition to the Committee on Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "9954",
+            "policyArea": {
+                "name": "Economics and Public Finance"
+            },
+            "title": "Build America Fund Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9954?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-23",
+            "latestAction": {
+                "actionDate": "2026-06-23",
+                "text": "Referred to the Committee on Education and Workforce, and in addition to the Committees on Oversight and Government Reform, and House Administration, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "9402",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Stop Spying Bosses Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9402?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-02",
+            "latestAction": {
+                "actionDate": "2026-06-02",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "9091",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Defense Industrial Base Advanced Manufacturing Enhancement Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9091?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-27",
+            "latestAction": {
+                "actionDate": "2026-03-27",
+                "text": "Referred to the Committee on Financial Services, and in addition to the Committees on Education and Workforce, Energy and Commerce, the Judiciary, the Budget, and Rules, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "8135",
+            "policyArea": {
+                "name": "Housing and Community Development"
+            },
+            "title": "Cost-of-living Emergency Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8135?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-19",
+            "latestAction": {
+                "actionDate": "2026-07-21",
+                "text": "Subcommittee Hearings Held"
+            },
+            "number": "8003",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Expanding the Fast Track Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8003?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-02",
+            "latestAction": {
+                "actionDate": "2026-03-03",
+                "text": "Referred to the Subcommittee on Railroads, Pipelines, and Hazardous Materials."
+            },
+            "number": "7748",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Railway Safety Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7748?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-27",
+            "latestAction": {
+                "actionDate": "2026-01-27",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "7249",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Bond Improvement and Reclamation Assurance Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7249?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-21",
+            "latestAction": {
+                "actionDate": "2026-01-21",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "7174",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Full Cost of War Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7174?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-12",
+            "latestAction": {
+                "actionDate": "2026-01-13",
+                "text": "Referred to the Subcommittee on Railroads, Pipelines, and Hazardous Materials."
+            },
+            "number": "7011",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Under Pressure Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7011?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-07",
+            "latestAction": {
+                "actionDate": "2026-01-29",
+                "text": "Referred to the Subcommittee on Economic Opportunity."
+            },
+            "number": "6960",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Thomas M. Conway Veterans Access to Resources in the Workplace Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6960?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-18",
+            "latestAction": {
+                "actionDate": "2026-04-16",
+                "text": "Forwarded by Subcommittee to Full Committee by Voice Vote."
+            },
+            "number": "6848",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Whole Health for Veterans Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6848?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-10-10",
+            "latestAction": {
+                "actionDate": "2025-12-01",
+                "text": "Referred to the Subcommittee on Water Resources and Environment."
+            },
+            "number": "5730",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "To amend the Federal Water Pollution Control Act to reauthorize sewer overflow and stormwater reuse municipal grants.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5730?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-26",
+            "latestAction": {
+                "actionDate": "2025-12-01",
+                "text": "Referred to the Subcommittee on Railroads, Pipelines, and Hazardous Materials."
+            },
+            "number": "5570",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Rail Passenger Fairness Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5570?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-16",
+            "latestAction": {
+                "actionDate": "2025-09-16",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "5391",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Bipartisan Bulletproof Vest Partnership Program Expansion Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5391?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-08",
+            "latestAction": {
+                "actionDate": "2025-09-08",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "5176",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Defense Industry Pricing Transparency Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5176?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-04",
+            "latestAction": {
+                "actionDate": "2025-09-04",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "5137",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Defense Contractor Competition Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5137?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-02",
+            "latestAction": {
+                "actionDate": "2025-09-02",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "5082",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Best Price for Our Military Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5082?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-29",
+            "latestAction": {
+                "actionDate": "2025-07-30",
+                "text": "Referred to the Subcommittee on Railroads, Pipelines, and Hazardous Materials."
+            },
+            "number": "4790",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "All Aboard Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4790?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-23",
+            "latestAction": {
+                "actionDate": "2025-06-23",
+                "text": "Referred to the Committee on Armed Services, and in addition to the Committee on Rules, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "4076",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Insurrection Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4076?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-03",
+            "latestAction": {
+                "actionDate": "2025-06-03",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "3680",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "No Corporate Crooks Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3680?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-21",
+            "latestAction": {
+                "actionDate": "2025-05-21",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "3532",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Striking and Locked Out Workers Healthcare Protection Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3532?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-13",
+            "latestAction": {
+                "actionDate": "2025-05-13",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "3336",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Depot Investment Reform Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3336?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-01",
+            "latestAction": {
+                "actionDate": "2025-05-01",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "3139",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Public Service Worker Protection Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3139?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-10",
+            "latestAction": {
+                "actionDate": "2025-05-12",
+                "text": "Referred to the Subcommittee on Oversight and Investigations."
+            },
+            "number": "1987",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Saving Our Veterans Lives Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1987?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-21",
+            "latestAction": {
+                "actionDate": "2025-12-10",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "1461",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To designate the facility of the United States Postal Service located at 521 Thorn Street in Sewickley, Pennsylvania, as the \"Mary Elizabeth 'Bettie' Cole Post Office Building\".",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1461?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-04",
+            "latestAction": {
+                "actionDate": "2025-02-04",
+                "text": "Referred to the Subcommittee on Railroads, Pipelines, and Hazardous Materials."
+            },
+            "number": "928",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Railway Safety Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/928?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-31",
+            "latestAction": {
+                "actionDate": "2025-02-01",
+                "text": "Referred to the Subcommittee on Railroads, Pipelines, and Hazardous Materials."
+            },
+            "number": "854",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "DERAIL Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/854?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-31",
+            "latestAction": {
+                "actionDate": "2025-02-01",
+                "text": "Referred to the Subcommittee on Railroads, Pipelines, and Hazardous Materials."
+            },
+            "number": "853",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Assistance for Local Heroes During Train Crises Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/853?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-12-18",
+            "latestAction": {
+                "actionDate": "2024-12-18",
+                "text": "Referred to the House Committee on Transportation and Infrastructure."
+            },
+            "number": "10479",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Shipbuilding Innovation Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10479?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-12-12",
+            "latestAction": {
+                "actionDate": "2024-12-12",
+                "text": "Referred to the House Committee on Education and the Workforce."
+            },
+            "number": "10388",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Fair Ball Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10388?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-12-12",
+            "latestAction": {
+                "actionDate": "2024-12-12",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "10389",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Water Authority Cybersecurity Protection Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10389?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-10-11",
+            "latestAction": {
+                "actionDate": "2024-10-12",
+                "text": "Referred to the Subcommittee on Railroads, Pipelines, and Hazardous Materials."
+            },
+            "number": "9961",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Rail Passenger Fairness Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9961?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-25",
+            "latestAction": {
+                "actionDate": "2024-10-22",
+                "text": "Referred to the Subcommittee on Oversight and Investigations."
+            },
+            "number": "9819",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Saving Our Veterans Lives Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9819?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-25",
+            "latestAction": {
+                "actionDate": "2024-09-25",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "9818",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Freedom from Intimidation in Elections Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9818?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-12",
+            "latestAction": {
+                "actionDate": "2024-09-12",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "9562",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Full Cost of War Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9562?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-09",
+            "latestAction": {
+                "actionDate": "2024-07-09",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "8963",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To designate the facility of the United States Postal Service located at 521 Thorn Street in Sewickley, Pennsylvania, as the \"Mary Elizabeth 'Bettie' Cole Post Office Building\".",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8963?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-14",
+            "latestAction": {
+                "actionDate": "2024-06-14",
+                "text": "Referred to the House Committee on Education and the Workforce."
+            },
+            "number": "8758",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Public Service Worker Protection Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8758?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-09",
+            "latestAction": {
+                "actionDate": "2024-04-19",
+                "text": "Referred to the Subcommittee on Economic Opportunity."
+            },
+            "number": "7898",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Veterans Housing Stability Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7898?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-29",
+            "latestAction": {
+                "actionDate": "2024-03-01",
+                "text": "Referred to the Subcommittee on Economic Development, Public Buildings, and Emergency Management."
+            },
+            "number": "7491",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "WATERWAYS Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7491?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-06",
+            "latestAction": {
+                "actionDate": "2024-02-06",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "7253",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Best Price for Our Military Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7253?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-08-25",
+            "latestAction": {
+                "actionDate": "2023-08-25",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "5271",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "To amend section 3702 of title 10, United States Code, to reduce the dollar threshold for requiring certified cost and pricing data, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5271?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-08-25",
+            "latestAction": {
+                "actionDate": "2023-08-25",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "5272",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "To amend title 10, United States Code, to modify the requirements relating to truthful cost or pricing data submissions, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5272?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-08-25",
+            "latestAction": {
+                "actionDate": "2023-08-25",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "5270",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "To amend title 10, United States Code, to permit the Secretary of Defense to carry out certain environmental restoration projects at facilities of the National Guard and the Air National Guard.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5270?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-26",
+            "latestAction": {
+                "actionDate": "2023-07-26",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "60",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Calling for the immediate release of Marc Fogel, a United States citizen and teacher, who was given an unjust and disproportionate criminal sentence by the Government of the Russian Federation in June 2022.",
+            "type": "HCONRES",
+            "url": "https://api.congress.gov/v3/bill/118/hconres/60?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-07",
+            "latestAction": {
+                "actionDate": "2023-07-19",
+                "text": "Subcommittee Consideration and Mark-up Session Held"
+            },
+            "number": "3900",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "To amend title 38, United States Code, to establish certain rights for spouses of members of the uniformed services.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3900?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-11",
+            "latestAction": {
+                "actionDate": "2024-04-16",
+                "text": "Forwarded by Subcommittee to Full Committee by Voice Vote."
+            },
+            "number": "3225",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "BUILD for Veterans Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3225?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-04-28",
+            "latestAction": {
+                "actionDate": "2023-05-01",
+                "text": "Referred to the Subcommittee on Railroads, Pipelines, and Hazardous Materials."
+            },
+            "number": "2999",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Assistance for Local Heroes During Train Crises Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2999?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-03-21",
+            "latestAction": {
+                "actionDate": "2023-03-22",
+                "text": "Referred to the Subcommittee on Railroads, Pipelines, and Hazardous Materials."
+            },
+            "number": "1674",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Railway Safety Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1674?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-03-08",
+            "latestAction": {
+                "actionDate": "2023-03-08",
+                "text": "Referred to the House Committee on Education and the Workforce."
+            },
+            "number": "1447",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Striking and Locked Out Workers Healthcare Protection Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1447?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-02-28",
+            "latestAction": {
+                "actionDate": "2023-03-01",
+                "text": "Referred to the Subcommittee on Railroads, Pipelines, and Hazardous Materials."
+            },
+            "number": "1238",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Decreasing Emergency Railroad Accident Instances Locally Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1238?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-15",
+            "latestAction": {
+                "actionDate": "2024-03-15",
+                "text": "Referred to the Committee on Education and the Workforce, and in addition to the Committees on Oversight and Accountability, and House Administration, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "7690",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Stop Spying Bosses Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7690?format=json"
+        }
+    ]
+}

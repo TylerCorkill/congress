@@ -1,0 +1,696 @@
+{
+    "pagination": {
+        "count": 46
+    },
+    "request": {
+        "bioguideId": "l000603",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-11-17",
+            "latestAction": {
+                "actionDate": "2026-11-17",
+                "text": "Referred to the House Committee on Homeland Security."
+            },
+            "number": "11046",
+            "policyArea": {
+                "name": null
+            },
+            "title": "To amend the Homeland Security Act of 2002 to establish within the Cybersecurity and Infrastructure Security Agency the National Cyber and AI Investigations Board to investigate significant cyber incidents, cyber incidents involving terrorism, and cyber incidents involving artificial intelligence, to determine root causes and develop recommendations to prevent similar incidents and address terrorism threats to the United States, including threats relating to the malicious use of information systems or artificial intelligence by covered foreign adversaries, including terrorist organizations, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/11046?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-14",
+            "latestAction": {
+                "actionDate": "2026-05-14",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "8820",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Prohibit Deactivation of the ECABs Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8820?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-14",
+            "latestAction": {
+                "actionDate": "2026-05-04",
+                "text": "Placed on the Union Calendar, Calendar No. 549."
+            },
+            "number": "2137",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Review Every Veterans Claim Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2137?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-28",
+            "latestAction": {
+                "actionDate": "2026-11-23",
+                "text": "Became Public Law No: 119-149."
+            },
+            "number": "8552",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Veterans’ Compensation Cost-of-Living Adjustment Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8552?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-23",
+            "latestAction": {
+                "actionDate": "2025-07-23",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "4697",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Justice for American Victims of Illegal Aliens Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4697?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-30",
+            "latestAction": {
+                "actionDate": "2026-07-17",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "9559",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "IBOGAINE Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9559?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-04",
+            "latestAction": {
+                "actionDate": "2025-12-04",
+                "text": "Referred to the House Committee on Veterans' Affairs."
+            },
+            "number": "6456",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "To require the Secretary of Veterans Affairs to disinter the remains of Fernando V. Cota from Fort Sam Houston National Cemetery, Texas, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6456?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-25",
+            "latestAction": {
+                "actionDate": "2025-07-25",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "4762",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Medical Supply Sanctions Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4762?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-26",
+            "latestAction": {
+                "actionDate": "2025-06-26",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "551",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Expressing support for the designation of \"National Stop SuiSilence Day\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/551?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-12",
+            "latestAction": {
+                "actionDate": "2025-06-24",
+                "text": "Subcommittee Hearings Held"
+            },
+            "number": "3983",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Veterans Claims Quality Improvement Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3983?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-04",
+            "latestAction": {
+                "actionDate": "2025-06-04",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "3723",
+            "policyArea": {
+                "name": "Native Americans"
+            },
+            "title": "Tribal Gaming Regulatory Compliance Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3723?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-21",
+            "latestAction": {
+                "actionDate": "2025-05-21",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "3549",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Critical Businesses Preparedness Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3549?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-08",
+            "latestAction": {
+                "actionDate": "2025-05-08",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "3294",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Justice for Victims of Illegal Alien Murders Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3294?format=json"
+        },
+        {
+            "amendmentNumber": "356",
+            "congress": 118,
+            "introducedDate": "2023-09-27",
+            "latestAction": {
+                "actionDate": "2023-09-27",
+                "actionTime": "10:18:27",
+                "text": "On agreeing to the Luttrell amendment (A005) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/356?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-03",
+            "latestAction": {
+                "actionDate": "2025-04-11",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "2640",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Brian Tally VA Employment Transparency Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2640?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-02",
+            "latestAction": {
+                "actionDate": "2025-09-26",
+                "text": "Placed on the Union Calendar, Calendar No. 264."
+            },
+            "number": "2605",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "SAVES Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2605?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-14",
+            "latestAction": {
+                "actionDate": "2025-03-26",
+                "text": "Subcommittee Hearings Held"
+            },
+            "number": "2138",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Veterans’ Compensation Cost-of-Living Adjustment Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2138?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-06",
+            "latestAction": {
+                "actionDate": "2025-03-06",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "1935",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Protecting Military Assets Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1935?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-27",
+            "latestAction": {
+                "actionDate": "2025-02-27",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "1714",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Criminal Illegal Alien Report Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1714?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-13",
+            "latestAction": {
+                "actionDate": "2025-11-20",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "1327",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Syria Terrorism Threat Assessment Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1327?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-11",
+            "latestAction": {
+                "actionDate": "2025-02-12",
+                "text": "Sponsor introductory remarks on measure. (CR H668)"
+            },
+            "number": "1202",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Stop Human Trafficking of Unaccompanied Migrant Children Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1202?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-06",
+            "latestAction": {
+                "actionDate": "2025-02-06",
+                "text": "Referred to the Subcommittee on Counterterrorism and Intelligence."
+            },
+            "number": "1079",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "CARTEL Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1079?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-05",
+            "latestAction": {
+                "actionDate": "2025-02-05",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "1014",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Specialist Joey Lenz Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1014?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-16",
+            "latestAction": {
+                "actionDate": "2025-01-16",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "520",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Empowering Law Enforcement To Fight Sex Trafficking Demand Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/520?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-11-01",
+            "latestAction": {
+                "actionDate": "2024-11-01",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "10093",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Specialist Joey Lenz Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10093?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-10",
+            "latestAction": {
+                "actionDate": "2024-09-10",
+                "text": "Referred to the House Committee on Veterans' Affairs."
+            },
+            "number": "9525",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "SAVES Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9525?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-09",
+            "latestAction": {
+                "actionDate": "2024-07-09",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "8969",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Protecting Military Assets Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8969?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-05",
+            "latestAction": {
+                "actionDate": "2024-06-05",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "8634",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Criminal Illegal Alien Report Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8634?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-10",
+            "latestAction": {
+                "actionDate": "2024-04-16",
+                "text": "Forwarded by Subcommittee to Full Committee by Voice Vote."
+            },
+            "number": "7919",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Veterans Claims Quality Improvement Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7919?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-21",
+            "latestAction": {
+                "actionDate": "2024-11-25",
+                "text": "Became Public Law No: 118-130."
+            },
+            "number": "7777",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Veterans’ Compensation Cost-of-Living Adjustment Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7777?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-21",
+            "latestAction": {
+                "actionDate": "2024-03-21",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "7767",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "STOP Enemies Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7767?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-06",
+            "latestAction": {
+                "actionDate": "2024-03-06",
+                "text": "Referred to the Subcommittee on Border Security and Enforcement."
+            },
+            "number": "7566",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "CARTEL Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7566?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-15",
+            "latestAction": {
+                "actionDate": "2024-02-15",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "7382",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Empowering Law Enforcement To Fight Sex Trafficking Demand Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7382?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-09",
+            "latestAction": {
+                "actionDate": "2024-02-09",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "7313",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Jalisco Cartel Neutralization Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7313?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-01",
+            "latestAction": {
+                "actionDate": "2024-02-01",
+                "text": "Referred to the Committee on Armed Services, and in addition to the Committee on the Judiciary, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "7182",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Defend Our Borders From Armed Invaders Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7182?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-29",
+            "latestAction": {
+                "actionDate": "2023-12-15",
+                "text": "Referred to the Subcommittee on Disability Assistance and Memorial Affairs."
+            },
+            "number": "6507",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Mark Our Place Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6507?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-10-17",
+            "latestAction": {
+                "actionDate": "2024-03-06",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "5969",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Improving Travel for Families Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5969?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-10-03",
+            "latestAction": {
+                "actionDate": "2024-09-10",
+                "text": "Placed on the Union Calendar, Calendar No. 554."
+            },
+            "number": "5890",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Review Every Veterans Claim Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5890?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-10-03",
+            "latestAction": {
+                "actionDate": "2023-11-29",
+                "text": "Subcommittee Consideration and Mark-up Session Held"
+            },
+            "number": "5891",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Veteran Appeals Decision Clarity Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5891?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-03-10",
+            "latestAction": {
+                "actionDate": "2023-09-21",
+                "text": "Received in the Senate."
+            },
+            "number": "1530",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Veterans Benefits Improvement Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1530?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-27",
+            "latestAction": {
+                "actionDate": "2023-07-27",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "5018",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Stop Human Trafficking of Unaccompanied Migrant Children Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5018?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-03",
+            "latestAction": {
+                "actionDate": "2023-07-26",
+                "text": "Ordered to be Reported in the Nature of a Substitute by Voice Vote."
+            },
+            "number": "4461",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Modernizing Department of Veterans Affairs Disability Benefit Questionnaires Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4461?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-04-26",
+            "latestAction": {
+                "actionDate": "2023-05-22",
+                "text": "Referred to the Subcommittee on Indian and Insular Affairs ."
+            },
+            "number": "2873",
+            "policyArea": {
+                "name": "Native Americans"
+            },
+            "title": "Tribal Gaming Regulatory Compliance Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2873?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-03-10",
+            "latestAction": {
+                "actionDate": "2023-04-28",
+                "text": "Ordered to be Reported by Voice Vote."
+            },
+            "number": "1529",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Veterans’ Compensation Cost-of-Living Adjustment Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1529?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-03-08",
+            "latestAction": {
+                "actionDate": "2023-03-08",
+                "text": "Referred to the House Committee on Rules."
+            },
+            "number": "207",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Amending the Rules of the House of Representatives to prohibit Members, officers, and employees of the House from serving on the board of directors of any entity which receives funding from, or is affiliated with or owned or controlled by, the United Front Work Department of the Chinese Communist Party, any other element of the Chinese Communist Party, or any foreign adversary, and for other purposes.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/207?format=json"
+        },
+        {
+            "amendmentNumber": "177",
+            "congress": 118,
+            "introducedDate": "2023-05-17",
+            "latestAction": {
+                "actionDate": "2023-05-17",
+                "actionTime": "17:55:57",
+                "text": "On agreeing to the Luttrell amendment (A003) Agreed to by recorded vote: 232 - 202 (Roll no. 220). "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/177?format=json"
+        }
+    ]
+}

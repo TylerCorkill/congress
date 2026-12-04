@@ -1,0 +1,20 @@
+{
+    "houseRequirement": {
+        "activeRecord": true,
+        "frequency": "Beginning on June 1, 1979, and at the beginning of each regular session of Congress thereafter.",
+        "legalAuthority": "28 U.S.C. 529(a); Public Law 95–521, section 603(a); (92 Stat. 187)",
+        "matchingCommunications": {
+            "count": 30,
+            "url": "https://api.congress.gov/v3/house-requirement/1054/matching-communications?format=json"
+        },
+        "nature": "Activities and operations of the Public Integrity Section.",
+        "number": 1054,
+        "parentAgency": "Department of Justice",
+        "submittingAgency": "Department of Justice",
+        "updateDate": "2021-11-05"
+    },
+    "request": {
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

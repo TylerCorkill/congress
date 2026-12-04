@@ -1,0 +1,1243 @@
+{
+    "pagination": {
+        "count": 83
+    },
+    "request": {
+        "bioguideId": "k000399",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-07",
+            "latestAction": {
+                "actionDate": "2026-05-07",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "8691",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Nursing is a Professional Degree Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8691?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-04",
+            "latestAction": {
+                "actionDate": "2026-05-04",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "8659",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Nursing is a Professional Degree Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8659?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-28",
+            "latestAction": {
+                "actionDate": "2026-04-28",
+                "text": "Referred to the House Committee on Transportation and Infrastructure."
+            },
+            "number": "8550",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "To allow States to require payment of State fees related to boating as a condition for issuance of a vessel number and to collect such fees in conjunction with other fees related to vessel numbering.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8550?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-16",
+            "latestAction": {
+                "actionDate": "2026-04-16",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "8336",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Helping Ensure Reliable Opportunities in Child Care for Military Families Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8336?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-14",
+            "latestAction": {
+                "actionDate": "2025-01-14",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "392",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "PRECEPT Nurses Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/392?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-02",
+            "latestAction": {
+                "actionDate": "2026-09-02",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "1508",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Supporting the goals and ideals of \"National Clinical Nurse Specialist Week\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1508?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-23",
+            "latestAction": {
+                "actionDate": "2025-07-24",
+                "text": "Referred to the Subcommittee on Aviation."
+            },
+            "number": "4686",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "LIFT Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4686?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-02",
+            "latestAction": {
+                "actionDate": "2026-07-02",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "9582",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "National Service Animals Monument Location Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9582?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-11",
+            "latestAction": {
+                "actionDate": "2026-06-11",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "1360",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Expressing support for the designation of June 12, 2026, as \"Women Veterans Appreciation Day\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1360?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-24",
+            "latestAction": {
+                "actionDate": "2026-09-24",
+                "text": "Placed on the Union Calendar, Calendar No. 731."
+            },
+            "number": "8052",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Veteran Infection Prevention Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8052?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-19",
+            "latestAction": {
+                "actionDate": "2026-03-19",
+                "text": "Referred to the Committee on Foreign Affairs, and in addition to the Committees on Armed Services, and Intelligence (Permanent Select), for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "8011",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "SECURE Health Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8011?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-12",
+            "latestAction": {
+                "actionDate": "2026-03-12",
+                "text": "Referred to the House Committee on Veterans' Affairs."
+            },
+            "number": "7908",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "20-Year Promise Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7908?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-20",
+            "latestAction": {
+                "actionDate": "2026-11-12",
+                "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 715."
+            },
+            "number": "7618",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "American Battlefield Protection Program Amendments Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7618?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-04",
+            "latestAction": {
+                "actionDate": "2026-09-17",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "7365",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To designate the facility of the United States Postal Service located at 1225 Kempsville Road in Virginia Beach, Virginia, as the \"Colonel Edward Shames Post Office Building\".",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7365?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-15",
+            "latestAction": {
+                "actionDate": "2026-01-15",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committee on Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "7106",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Enhancing Skilled Nursing Facilities Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7106?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-11",
+            "latestAction": {
+                "actionDate": "2026-01-15",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "6649",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Fit Vets Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6649?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-11",
+            "latestAction": {
+                "actionDate": "2025-12-11",
+                "text": "Referred to the House Committee on Small Business."
+            },
+            "number": "6648",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "FAIR Vets Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6648?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-11",
+            "latestAction": {
+                "actionDate": "2026-01-15",
+                "text": "Referred to the Subcommittee on Economic Opportunity."
+            },
+            "number": "6650",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Veterans Career Connection Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6650?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-10",
+            "latestAction": {
+                "actionDate": "2025-12-10",
+                "actionTime": "21:24:48",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "940",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Electing a Member to certain standing committees of the House of Representatives.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/940?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-10",
+            "latestAction": {
+                "actionDate": "2025-12-10",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committees on Ways and Means, and Rules, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "6575",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "CommonGround for Affordable Health Care Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6575?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-09",
+            "latestAction": {
+                "actionDate": "2026-01-13",
+                "text": "Subcommittee Hearings Held"
+            },
+            "number": "6526",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Clarity on Care Options Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6526?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-03",
+            "latestAction": {
+                "actionDate": "2025-12-03",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "6400",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Rx ACCESS Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6400?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-03",
+            "latestAction": {
+                "actionDate": "2025-12-03",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committee on Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "6401",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Increasing Medication Access for Seniors Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6401?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-11-25",
+            "latestAction": {
+                "actionDate": "2025-11-25",
+                "text": "Referred to the Committee on Science, Space, and Technology, and in addition to the Committee on Energy and Commerce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "6304",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "AI for America Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6304?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-11-19",
+            "latestAction": {
+                "actionDate": "2025-11-19",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "6146",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "STAY Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6146?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-26",
+            "latestAction": {
+                "actionDate": "2025-09-26",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "5586",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "TRICARE Transition Transparency Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5586?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-16",
+            "latestAction": {
+                "actionDate": "2025-09-16",
+                "text": "Referred to the House Committee on Appropriations."
+            },
+            "number": "5401",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Pay Our Troops Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5401?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-04",
+            "latestAction": {
+                "actionDate": "2025-09-04",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "5145",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Bipartisan Premium Tax Credit Extension Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5145?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-04",
+            "latestAction": {
+                "actionDate": "2025-09-04",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "5144",
+            "policyArea": {
+                "name": "Native Americans"
+            },
+            "title": "Cheroenhaka (Nottoway) Indian Tribe of Southampton County, Virginia, Federal Recognition Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5144?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-08-29",
+            "latestAction": {
+                "actionDate": "2026-09-15",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Energy and Natural Resources."
+            },
+            "number": "5063",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Safe Beaches, Safe Swimmers Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5063?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-08-19",
+            "latestAction": {
+                "actionDate": "2025-08-19",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "4996",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "FORWARD Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4996?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-29",
+            "latestAction": {
+                "actionDate": "2026-06-30",
+                "text": "Subcommittee Hearings Held"
+            },
+            "number": "4805",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "WINGS Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4805?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-17",
+            "latestAction": {
+                "actionDate": "2025-07-17",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "4507",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "TUTOR Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4507?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-17",
+            "latestAction": {
+                "actionDate": "2025-07-17",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "593",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Congratulating the Oncology Nursing Society on the occasion of its 50th anniversary, and for other purposes.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/593?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-10",
+            "latestAction": {
+                "actionDate": "2025-07-10",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "572",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Expressing the sense of the House of Representatives that Naval Air Station Oceana in Virginia Beach, Virginia, should remain a critical component of the future carrier-based strike fighter capability of the Navy and receive F-35C squadrons as part of the modernization strategy of the Navy.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/572?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-10",
+            "latestAction": {
+                "actionDate": "2025-07-10",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "4333",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Qualified to Serve Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4333?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-26",
+            "latestAction": {
+                "actionDate": "2025-06-26",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committee on Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "4185",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Integrating Social Workers Across Health Care Settings Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4185?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-24",
+            "latestAction": {
+                "actionDate": "2026-01-21",
+                "text": "Subcommittee Hearings Held"
+            },
+            "number": "4105",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "VET Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4105?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-05",
+            "latestAction": {
+                "actionDate": "2025-06-05",
+                "text": "Referred to the Committee on Armed Services, and in addition to the Committee on Oversight and Government Reform, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "3772",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Defense Shipyard Workforce Housing Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3772?format=json"
+        },
+        {
+            "amendmentNumber": "24",
+            "congress": 119,
+            "introducedDate": "2025-06-04",
+            "latestAction": {
+                "actionDate": "2025-06-04",
+                "actionTime": "15:10:42",
+                "text": "On agreeing to the Kiggans (VA) amendment (A002) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/hamdt/24?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-29",
+            "latestAction": {
+                "actionDate": "2025-05-29",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "3636",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "To amend title 10, United States Code, to improve the process by which the Secretary of Defense verifies that health care professionals of the military departments are appropriately licensed.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3636?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-21",
+            "latestAction": {
+                "actionDate": "2025-05-21",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "3547",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Servicemember Healthcare Freedom Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3547?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-20",
+            "latestAction": {
+                "actionDate": "2025-05-20",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "3515",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "To amend the Internal Revenue Code of 1986 to exclude military bonuses from gross income.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3515?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-19",
+            "latestAction": {
+                "actionDate": "2025-09-16",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Veterans' Affairs."
+            },
+            "number": "3494",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "VA Hospital Inventory Management System Authorization Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3494?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-14",
+            "latestAction": {
+                "actionDate": "2025-05-14",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "3399",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Care for Military Kids Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3399?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-08",
+            "latestAction": {
+                "actionDate": "2025-05-08",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "3291",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Certainty for Our Energy Future Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3291?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-07",
+            "latestAction": {
+                "actionDate": "2025-05-07",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "3241",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Defense Workforce Integration Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3241?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-30",
+            "latestAction": {
+                "actionDate": "2025-04-30",
+                "text": "Referred to the Subcommittee on Coast Guard and Maritime Transportation."
+            },
+            "number": "3107",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "SERVE Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3107?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-29",
+            "latestAction": {
+                "actionDate": "2025-04-29",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "358",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "A resolution seeking justice for the Japanese citizens abducted by North Korea.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/358?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-17",
+            "latestAction": {
+                "actionDate": "2025-04-17",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "2939",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Drone Espionage Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2939?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-09",
+            "latestAction": {
+                "actionDate": "2025-04-09",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "2781",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "ENLIST Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2781?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-25",
+            "latestAction": {
+                "actionDate": "2025-03-25",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "2330",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Virginia Beach Heroes Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2330?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-18",
+            "latestAction": {
+                "actionDate": "2025-03-18",
+                "text": "Referred to the Subcommittee on Coast Guard and Maritime Transportation."
+            },
+            "number": "2200",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "To amend title 14, United States Code, to require the retention of certain enlisted members of the Coast Guard who have completed 18 or more, but less than 20, years of service, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2200?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-06",
+            "latestAction": {
+                "actionDate": "2025-03-06",
+                "text": "Referred to the House Committee on Appropriations."
+            },
+            "number": "1932",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Pay Our Troops Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1932?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-25",
+            "latestAction": {
+                "actionDate": "2025-02-25",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "1572",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "World LEAP Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1572?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-18",
+            "latestAction": {
+                "actionDate": "2025-02-18",
+                "text": "Referred to the House Committee on Science, Space, and Technology."
+            },
+            "number": "1419",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Contaminated Wells Relocation Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1419?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-28",
+            "latestAction": {
+                "actionDate": "2026-04-02",
+                "text": "Placed on the Union Calendar, Calendar No. 498."
+            },
+            "number": "785",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Representing our Seniors at VA Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/785?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-19",
+            "latestAction": {
+                "actionDate": "2024-09-19",
+                "text": "Referred to the House Committee on Appropriations."
+            },
+            "number": "9699",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Pay Our Troops Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9699?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-17",
+            "latestAction": {
+                "actionDate": "2024-09-17",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "9630",
+            "policyArea": {
+                "name": "Native Americans"
+            },
+            "title": "Cheroenhaka (Nottoway) Indian Tribe of Virginia Federal Recognition Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9630?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-10",
+            "latestAction": {
+                "actionDate": "2024-07-10",
+                "text": "Referred to the House Committee on Science, Space, and Technology."
+            },
+            "number": "8982",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "To authorize NASA to reimburse Chincoteague for drinking water well replacement costs, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8982?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-09",
+            "latestAction": {
+                "actionDate": "2024-07-09",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "8967",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "To extend the authority of the Secretary of the Army to enter into a contract, partnership, or grant with a non-profit organization for the purpose of providing financial support for the maintenance and sustainment of infrastructure and facilities at military service memorials and museums that highlight the role of women in the military.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8967?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-12",
+            "latestAction": {
+                "actionDate": "2024-06-12",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "1296",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Expressing support for the designation of June 12, 2024, as \"Women Veterans Appreciation Day\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1296?format=json"
+        },
+        {
+            "amendmentNumber": "937",
+            "congress": 118,
+            "introducedDate": "2024-06-04",
+            "latestAction": {
+                "actionDate": "2024-06-04",
+                "actionTime": "13:49:19",
+                "text": "On agreeing to the Kiggans (VA) amendment (A010) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/937?format=json"
+        },
+        {
+            "amendmentNumber": "940",
+            "congress": 118,
+            "introducedDate": "2024-06-04",
+            "latestAction": {
+                "actionDate": "2024-06-04",
+                "actionTime": "14:03:07",
+                "text": "On agreeing to the Kiggans (VA) amendment (A013) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/940?format=json"
+        },
+        {
+            "amendmentNumber": "938",
+            "congress": 118,
+            "introducedDate": "2024-06-04",
+            "latestAction": {
+                "actionDate": "2024-06-04",
+                "actionTime": "13:54:24",
+                "text": "On agreeing to the Kiggans (VA) amendment (A011) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/938?format=json"
+        },
+        {
+            "amendmentNumber": "939",
+            "congress": 118,
+            "introducedDate": "2024-06-04",
+            "latestAction": {
+                "actionDate": "2024-06-04",
+                "actionTime": "13:58:39",
+                "text": "On agreeing to the Kiggans (VA) amendment (A012) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/939?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-23",
+            "latestAction": {
+                "actionDate": "2024-09-24",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Finance."
+            },
+            "number": "8108",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "To amend title XIX of the Social Security Act to add a Medicaid State plan requirement with respect to the determination of residency of certain individuals serving in the Armed Forces.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8108?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-11",
+            "latestAction": {
+                "actionDate": "2024-04-11",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "7953",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Servicemember Healthcare Freedom Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7953?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-20",
+            "latestAction": {
+                "actionDate": "2024-02-20",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "7419",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "FORCE Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7419?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-01-25",
+            "latestAction": {
+                "actionDate": "2024-02-21",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "7091",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Counting Veterans’ Cancer Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7091?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-01-11",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 711."
+            },
+            "number": "6972",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Securing Chain of Command Continuity Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6972?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-09",
+            "latestAction": {
+                "actionDate": "2024-12-18",
+                "text": "Placed on the Union Calendar, Calendar No. 744."
+            },
+            "number": "6342",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "MVP Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6342?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-10-13",
+            "latestAction": {
+                "actionDate": "2023-11-15",
+                "text": "Forwarded by Subcommittee to Full Committee by Voice Vote."
+            },
+            "number": "5956",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Transparency for Student Veterans Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5956?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-21",
+            "latestAction": {
+                "actionDate": "2023-09-28",
+                "text": "Sponsor introductory remarks on measure. (CR H4719)"
+            },
+            "number": "5641",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Pay Our Troops Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5641?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-14",
+            "latestAction": {
+                "actionDate": "2024-11-25",
+                "text": "Became Public Law No: 118-117."
+            },
+            "number": "5490",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Bolstering Ecosystems Against Coastal Harm Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5490?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-08-04",
+            "latestAction": {
+                "actionDate": "2023-08-04",
+                "text": "Referred to the House Committee on Small Business."
+            },
+            "number": "5147",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Investing in VETS Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5147?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-11",
+            "latestAction": {
+                "actionDate": "2023-07-14",
+                "text": "Referred to the Subcommittee on Innovation, Data, and Commerce."
+            },
+            "number": "4549",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Building Chips in America Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4549?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-12",
+            "latestAction": {
+                "actionDate": "2023-06-12",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "499",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Expressing support for the designation of June 12, 2023, as \"Women Veterans Appreciation Day\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/499?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-22",
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Veterans' Affairs."
+            },
+            "number": "3581",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "COPE Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3581?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-18",
+            "latestAction": {
+                "actionDate": "2023-07-19",
+                "text": "Subcommittee Consideration and Mark-up Session Held"
+            },
+            "number": "3504",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "VA Medical Center Security Report Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3504?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-16",
+            "latestAction": {
+                "actionDate": "2023-05-24",
+                "text": "Sponsor introductory remarks on measure. (CR H2562)"
+            },
+            "number": "3373",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Sailor Standard of Care Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3373?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-04-06",
+            "latestAction": {
+                "actionDate": "2024-08-09",
+                "text": "Placed on the Union Calendar, Calendar No. 523."
+            },
+            "number": "2499",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "VA Supply Chain Management System Authorization Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2499?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-03-17",
+            "latestAction": {
+                "actionDate": "2023-04-18",
+                "text": "Subcommittee Consideration and Mark-up Session Held."
+            },
+            "number": "1635",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "To amend title 38, United States Code, to increase the amount of survivors' and dependents' educational assistance provided to an eligible individual pursuing a program of education at an institution in the Republic of the Philippines.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1635?format=json"
+        }
+    ]
+}

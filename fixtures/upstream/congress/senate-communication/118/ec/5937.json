@@ -1,0 +1,30 @@
+{
+    "request": {
+        "communicationNum": "5937",
+        "congress": "118",
+        "contentType": "application/json",
+        "execCommunicationType": "ec",
+        "format": "json"
+    },
+    "senateCommunication": {
+        "abstract": "A communication from the Assistant Secretary, Legislative Affairs, Department of State, transmitting, pursuant to section 36(c) of the Arms Export Control Act, the certification of a proposed license amendment for the export of defense articles, including technical data and defense services to Israel in the amount of $100,000,000 or more (Transmittal No. DDTC 23-100); to the Committee on Foreign Relations.",
+        "chamber": "Senate",
+        "committees": [
+            {
+                "name": "Foreign Relations Committee",
+                "referralDate": "2024-09-18",
+                "systemCode": "ssfr00",
+                "url": "https://api.congress.gov/v3/committee/senate/ssfr00?format=json"
+            }
+        ],
+        "communicationType": {
+            "code": "EC",
+            "name": "Executive Communication"
+        },
+        "congress": 118,
+        "congressionalRecordDate": "2024-09-18",
+        "number": 5937,
+        "sessionNumber": 2,
+        "updateDate": "2026-08-10T13:14:07Z"
+    }
+}

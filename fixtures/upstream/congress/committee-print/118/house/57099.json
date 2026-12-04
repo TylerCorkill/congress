@@ -1,0 +1,42 @@
+{
+    "committeePrint": [
+        {
+            "associatedBills": [
+                {
+                    "congress": 118,
+                    "number": "7909",
+                    "type": "HR",
+                    "url": "https://api.congress.gov/v3/bill/118/hr/7909?format=json"
+                }
+            ],
+            "chamber": "House",
+            "citation": "118-47",
+            "committees": [
+                {
+                    "name": "Rules Committee",
+                    "systemCode": "hsru00",
+                    "url": "https://api.congress.gov/v3/committee/house/hsru00?format=json"
+                }
+            ],
+            "congress": 118,
+            "jacketNumber": 57099,
+            "number": "47",
+            "text": {
+                "count": 4,
+                "url": "https://api.congress.gov/v3/committee-print/118/house/57099/text?format=json"
+            },
+            "title": "TEXT OF H.R. 7909, VIOLENCE AGAINST WOMEN BY ILLEGAL ALIENS ACT",
+            "updateDate": "2024-11-04T16:28:21Z"
+        }
+    ],
+    "pagination": {
+        "count": 1
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "57099"
+    }
+}

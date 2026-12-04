@@ -1,0 +1,41 @@
+{
+    "hearing": {
+        "chamber": "Senate",
+        "citation": "S.Hrg.118-276",
+        "committees": [
+            {
+                "name": "Senate Government Operations Committee",
+                "systemCode": "ssga00",
+                "url": "https://api.congress.gov/v3/committee/senate/ssga00?format=json"
+            }
+        ],
+        "congress": 118,
+        "dates": [
+            {
+                "date": "2024-04-17"
+            }
+        ],
+        "formats": [
+            {
+                "type": "Formatted Text",
+                "url": "https://congress.gov/118/chrg/CHRG-118shrg55525/generated/CHRG-118shrg55525.htm"
+            },
+            {
+                "type": "PDF",
+                "url": "https://congress.gov/118/chrg/CHRG-118shrg55525/CHRG-118shrg55525.pdf"
+            }
+        ],
+        "jacketNumber": 55525,
+        "libraryOfCongressIdentifier": "LC76027",
+        "number": 276,
+        "title": "EXAMINING BOEING'S BROKEN SAFETY CULTURE: FIRSTHAND ACCOUNTS",
+        "updateDate": "2026-12-02T04:19:25Z"
+    },
+    "request": {
+        "chamber": "senate",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "55525"
+    }
+}

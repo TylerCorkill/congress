@@ -1,0 +1,627 @@
+{
+    "pagination": {
+        "count": 41
+    },
+    "request": {
+        "bioguideId": "c001134",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 118,
+            "introducedDate": "2024-11-21",
+            "latestAction": {
+                "actionDate": "2024-12-13",
+                "text": "Referred to the Subcommittee on Conservation, Research, and Biotechnology."
+            },
+            "number": "10204",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Conservation Reserve Enhancement Program Improvement Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10204?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-11-20",
+            "latestAction": {
+                "actionDate": "2024-11-20",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "10179",
+            "policyArea": {
+                "name": "Housing and Community Development"
+            },
+            "title": "Innovative Housing Solutions and Affordability Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10179?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-27",
+            "latestAction": {
+                "actionDate": "2024-09-27",
+                "text": "Referred to the House Committee on Science, Space, and Technology."
+            },
+            "number": "9861",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "TREAT Water Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9861?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-25",
+            "latestAction": {
+                "actionDate": "2024-09-25",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "1502",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Expressing support for the designation of October 1, 2024, as \"National Latino Physician Day\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1502?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-25",
+            "latestAction": {
+                "actionDate": "2024-09-25",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "9807",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Strengthening Access to Contraceptive Care Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9807?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-20",
+            "latestAction": {
+                "actionDate": "2024-09-20",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "1480",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Recognizing Hispanic Restaurant Week and the contributions of Hispanic restaurant owners and employees to the restaurant industry.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1480?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-17",
+            "latestAction": {
+                "actionDate": "2024-09-17",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "9618",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "Lowering CAR Insurance Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9618?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-08-23",
+            "latestAction": {
+                "actionDate": "2024-08-23",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "9398",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Passport Processing Efficiency Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9398?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-08-06",
+            "latestAction": {
+                "actionDate": "2024-08-06",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "9304",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Stomach Cancer Prevention and Early Detection Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9304?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-30",
+            "latestAction": {
+                "actionDate": "2024-09-11",
+                "text": "Ordered to be Reported by Voice Vote."
+            },
+            "number": "9194",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Nucleic Acid Standards for Biosecurity Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9194?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-26",
+            "latestAction": {
+                "actionDate": "2024-07-26",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "9180",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "EdCOPS Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9180?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-26",
+            "latestAction": {
+                "actionDate": "2024-06-26",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "8839",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Maternal and Infant Syphilis Prevention Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8839?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-13",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "8725",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Increasing Medication Access for Seniors Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8725?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-16",
+            "latestAction": {
+                "actionDate": "2024-05-16",
+                "text": "Referred to the House Committee on Small Business."
+            },
+            "number": "8425",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Small Business Language Accessibility Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8425?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-14",
+            "latestAction": {
+                "actionDate": "2024-05-17",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "8376",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Latino Youth Mental Health Empowerment Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8376?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-14",
+            "latestAction": {
+                "actionDate": "2024-05-14",
+                "text": "Referred to the House Committee on Science, Space, and Technology."
+            },
+            "number": "8377",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Youth Suicide Prevention Research Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8377?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-14",
+            "latestAction": {
+                "actionDate": "2024-05-17",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "8375",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Strengthening Our Pediatric Mental Health Workforce Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8375?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-07",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Work and Welfare."
+            },
+            "number": "8265",
+            "policyArea": {
+                "name": "Social Welfare"
+            },
+            "title": "Social Security Overpayment Fairness Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8265?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-01",
+            "latestAction": {
+                "actionDate": "2024-09-03",
+                "text": "Referred to the Subcommittee on Nutrition, Foreign Agriculture, and Horticulture."
+            },
+            "number": "8199",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Increasing Nutrition Access for Seniors Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8199?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-02",
+            "latestAction": {
+                "actionDate": "2024-04-02",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "7855",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Rural Residency Planning and Development Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7855?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-21",
+            "latestAction": {
+                "actionDate": "2024-03-21",
+                "text": "Referred to the House Committee on Agriculture."
+            },
+            "number": "7769",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Farm Transitions Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7769?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-19",
+            "latestAction": {
+                "actionDate": "2024-03-22",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "7714",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Colorectal Cancer Early Detection Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7714?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-05",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "7535",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Prescription Drug Supply Chain Pricing Transparency Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7535?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-29",
+            "latestAction": {
+                "actionDate": "2024-02-29",
+                "text": "Referred to the Subcommittee on Border Security and Enforcement."
+            },
+            "number": "7487",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "ANTI-Drugs Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7487?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-29",
+            "latestAction": {
+                "actionDate": "2024-02-29",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "7486",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "HELP for Interior Cities Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7486?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-01-31",
+            "latestAction": {
+                "actionDate": "2024-01-31",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "7164",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Advancing Research for Chronic Pain Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7164?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-01-22",
+            "latestAction": {
+                "actionDate": "2024-01-26",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "7059",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "ACCESS Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7059?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-01-17",
+            "latestAction": {
+                "actionDate": "2024-01-17",
+                "text": "Referred to the House Committee on Transportation and Infrastructure."
+            },
+            "number": "7009",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Securing Airport Facilities for Enhanced Parking Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7009?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-12-13",
+            "latestAction": {
+                "actionDate": "2023-12-15",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "6746",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Iron Deficiency Education and Awareness Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6746?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-12-07",
+            "latestAction": {
+                "actionDate": "2024-01-25",
+                "text": "Referred to the Subcommittee on Commodity Markets, Digital Assets, and Rural Development."
+            },
+            "number": "6661",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Strengthening Rural Cooperatives and Communities Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6661?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-08",
+            "latestAction": {
+                "actionDate": "2024-03-01",
+                "text": "Referred to the Subcommittee on Conservation, Research, and Biotechnology."
+            },
+            "number": "6292",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Future FARMER Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6292?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-10-25",
+            "latestAction": {
+                "actionDate": "2023-10-25",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "6045",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Curbing Illicit Drug Threats Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6045?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-10-19",
+            "latestAction": {
+                "actionDate": "2024-01-18",
+                "text": "Referred to the Subcommittee on Commodity Markets, Digital Assets, and Rural Development."
+            },
+            "number": "5989",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Rural Health Care Facilities Revitalization Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5989?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-26",
+            "latestAction": {
+                "actionDate": "2023-09-26",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "5700",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "FAST Passports Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5700?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-08",
+            "latestAction": {
+                "actionDate": "2023-09-21",
+                "text": "Referred to the Subcommittee on Conservation, Research, and Biotechnology."
+            },
+            "number": "5354",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Small Farm Conservation Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5354?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-08-22",
+            "latestAction": {
+                "actionDate": "2023-09-25",
+                "text": "Referred to the Subcommittee on Conservation, Research, and Biotechnology."
+            },
+            "number": "5246",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "National Agricultural Crisis Hotline Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5246?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-26",
+            "latestAction": {
+                "actionDate": "2023-08-28",
+                "text": "Referred to the Subcommittee on Conservation, Research, and Biotechnology."
+            },
+            "number": "4902",
+            "policyArea": {
+                "name": "Water Resources Development"
+            },
+            "title": "Voluntary Groundwater Conservation Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4902?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-13",
+            "latestAction": {
+                "actionDate": "2023-08-24",
+                "text": "Referred to the Subcommittee on Commodity Markets, Digital Assets, and Rural Development."
+            },
+            "number": "4603",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Rural Wellness Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4603?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-15",
+            "latestAction": {
+                "actionDate": "2024-07-23",
+                "text": "Placed on the Union Calendar, Calendar No. 503."
+            },
+            "number": "4152",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Space Resources Institute Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4152?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-13",
+            "latestAction": {
+                "actionDate": "2023-07-28",
+                "text": "Referred to the Subcommittee on Nutrition, Foreign Agriculture, and Horticulture."
+            },
+            "number": "4060",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Food Access and Stability Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4060?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-04-17",
+            "latestAction": {
+                "actionDate": "2023-04-17",
+                "text": "Referred to the House Committee on Agriculture."
+            },
+            "number": "2645",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Keeping Families Fed Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2645?format=json"
+        }
+    ]
+}

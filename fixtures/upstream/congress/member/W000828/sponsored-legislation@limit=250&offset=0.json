@@ -1,0 +1,268 @@
+{
+    "pagination": {
+        "count": 17
+    },
+    "request": {
+        "bioguideId": "w000828",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-18",
+            "latestAction": {
+                "actionDate": "2024-09-25",
+                "text": "Ordered to be Reported (Amended) by Voice Vote."
+            },
+            "number": "9671",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Department of Energy Artificial Intelligence Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9671?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-08-09",
+            "latestAction": {
+                "actionDate": "2024-08-09",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "9345",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Safe Housing Assistance for Veterans Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9345?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-07",
+            "latestAction": {
+                "actionDate": "2024-09-18",
+                "text": "Placed on the Union Calendar, Calendar No. 580."
+            },
+            "number": "8674",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Milestones for Advanced Nuclear Fuel Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8674?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-28",
+            "latestAction": {
+                "actionDate": "2024-05-28",
+                "text": "Referred to the House Committee on Transportation and Infrastructure."
+            },
+            "number": "8579",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Onondaga Lake Watershed Improvement Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8579?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-17",
+            "latestAction": {
+                "actionDate": "2024-05-24",
+                "text": "Referred to the Subcommittee on Communications and Technology."
+            },
+            "number": "8466",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Affordable Connectivity Program Improvement and Extension Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8466?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-02",
+            "latestAction": {
+                "actionDate": "2024-05-10",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "8242",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "No Bailouts for Campus Criminals Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8242?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-21",
+            "latestAction": {
+                "actionDate": "2024-04-19",
+                "text": "Referred to the Subcommittee on Oversight and Investigations."
+            },
+            "number": "7765",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "VA Security Screening Pilot Program Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7765?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-06",
+            "latestAction": {
+                "actionDate": "2024-02-09",
+                "text": "Referred to the Subcommittee on Energy, Climate and Grid Security."
+            },
+            "number": "90",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Condemning the Biden administration for its ban on the issuance of liquefied natural gas export permits.",
+            "type": "HCONRES",
+            "url": "https://api.congress.gov/v3/bill/118/hconres/90?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-04-27",
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Commerce, Science, and Transportation."
+            },
+            "number": "2988",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "DOE and NASA Interagency Research Coordination Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2988?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-26",
+            "latestAction": {
+                "actionDate": "2023-07-26",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "620",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "A resolution seeking justice for the Japanese citizens abducted by North Korea.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/620?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-26",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Work and Welfare."
+            },
+            "number": "3745",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Unemployment Trust Fund Accountability Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3745?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-03-24",
+            "latestAction": {
+                "actionDate": "2023-03-24",
+                "text": "Referred to the House Committee on Science, Space, and Technology."
+            },
+            "number": "1800",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Stop Funding Our Adversaries Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1800?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-04-06",
+            "latestAction": {
+                "actionDate": "2023-04-06",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "2542",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Infrastructure Expansion Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2542?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-04-06",
+            "latestAction": {
+                "actionDate": "2023-04-06",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "283",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Recognizing the 60th anniversary of the sinking of USS Thresher (SSN 593).",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/283?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-03-21",
+            "latestAction": {
+                "actionDate": "2023-04-17",
+                "actionTime": "19:10:40",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "240",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Condemning recent actions taken by the Russian military to down a United States Air Force drone.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/240?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-01-12",
+            "latestAction": {
+                "actionDate": "2023-01-12",
+                "text": "Referred to the House Committee on Education and the Workforce."
+            },
+            "number": "353",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Protect Local Farms Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/353?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-15",
+            "latestAction": {
+                "actionDate": "2024-04-26",
+                "text": "Placed on the Union Calendar, Calendar No. 387."
+            },
+            "number": "7683",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Respecting the First Amendment on Campus Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7683?format=json"
+        }
+    ]
+}

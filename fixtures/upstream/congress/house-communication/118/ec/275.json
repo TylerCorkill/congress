@@ -1,0 +1,41 @@
+{
+    "houseCommunication": {
+        "abstract": "A letter from the Management and Program Analyst, FAA, Department of Transportation, transmitting the Department's final rule - Airworthiness Directives; The Boeing Company Airplanes [Docket No.: FAA-2022-1657; Project Identifier AD-2022-01475-T; Amendment 39-22292; AD 2022-27-07] (RIN: 2120-AA64) received January 18, 2023, pursuant to 5 U.S.C. 801(a)(1)(A); Public Law 104–121, section 251; (110 Stat. 868); to the Committee on Transportation and Infrastructure.",
+        "chamber": "House",
+        "committees": [
+            {
+                "name": "Transportation and Infrastructure Committee",
+                "referralDate": "2023-01-30",
+                "systemCode": "hspw00",
+                "url": "https://api.congress.gov/v3/committee/house/hspw00?format=xml"
+            }
+        ],
+        "communicationType": {
+            "code": "EC",
+            "name": "Executive Communication"
+        },
+        "congress": 118,
+        "congressionalRecordDate": "2023-01-30",
+        "isRulemaking": "True",
+        "legalAuthority": "5 U.S.C. 801(a)(1)(A); Public Law 104–121, section 251; (110 Stat. 868)",
+        "matchingRequirements": [
+            {
+                "number": 8070,
+                "url": "https://api.congress.gov/v3/house-requirement/8070"
+            }
+        ],
+        "number": 275,
+        "reportNature": "The Department's final rule - Airworthiness Directives; The Boeing Company Airplanes [Docket No.: FAA-2022-1657; Project Identifier AD-2022-01475-T; Amendment 39-22292; AD 2022-27-07] (RIN: 2120-AA64) received January 18, 2023.",
+        "sessionNumber": 1,
+        "submittingAgency": "Department of Transportation",
+        "submittingOfficial": "Management and Program Analyst, FAA",
+        "updateDate": "2026-04-29"
+    },
+    "request": {
+        "communicationNum": "275",
+        "congress": "118",
+        "contentType": "application/json",
+        "execCommunicationType": "ec",
+        "format": "json"
+    }
+}

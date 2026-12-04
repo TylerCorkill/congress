@@ -1,0 +1,44 @@
+{
+    "hearing": {
+        "associatedMeeting": {
+            "eventId": "115290",
+            "url": "https://api.congress.gov/v3/committee-meeting/118/house/115290?format=json"
+        },
+        "chamber": "House",
+        "citation": "H.Hrg.118",
+        "committees": [
+            {
+                "name": "House Banking, Currency, and Housing Committee",
+                "systemCode": "hsba00",
+                "url": "https://api.congress.gov/v3/committee/house/hsba00?format=json"
+            }
+        ],
+        "congress": 118,
+        "dates": [
+            {
+                "date": "2023-02-08"
+            }
+        ],
+        "formats": [
+            {
+                "type": "PDF",
+                "url": "https://congress.gov/118/chrg/CHRG-118hhrg63916/CHRG-118hhrg63916.pdf"
+            },
+            {
+                "type": "Formatted Text",
+                "url": "https://congress.gov/118/chrg/CHRG-118hhrg63916/generated/CHRG-118hhrg63916.htm"
+            }
+        ],
+        "jacketNumber": 63916,
+        "libraryOfCongressIdentifier": "LC75821",
+        "title": "[ERRATA] REVAMPING AND REVITALIZING BANKING IN THE 21ST CENTURY",
+        "updateDate": "2026-10-02T14:21:48Z"
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "63916"
+    }
+}

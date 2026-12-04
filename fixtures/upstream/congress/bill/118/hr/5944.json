@@ -1,0 +1,67 @@
+{
+    "bill": {
+        "actions": {
+            "count": 4,
+            "url": "https://api.congress.gov/v3/bill/118/hr/5944/actions?format=json"
+        },
+        "committees": {
+            "count": 2,
+            "url": "https://api.congress.gov/v3/bill/118/hr/5944/committees?format=json"
+        },
+        "congress": 118,
+        "constitutionalAuthorityStatementText": "<pre>\n[Congressional Record Volume 169, Number 167 (Thursday, October 12, 2023)]\n[House]\nFrom the Congressional Record Online through the Government Publishing Office [<a href=\"https://www.gpo.gov\">www.gpo.gov</a>]\nBy Ms. MACE:\nH.R. 5944.\nCongress has the power to enact this legislation pursuant\nto the following:\nARTICLE I, SECTION 8\nThe single subject of this legislation is:\nRequires the Administrator of the National Oceanic and\nAtmospheric Administration to establish an assessment program\nfor offshore aquaculture, to establish Aquaculture Centers of\nExcellence, to require a study and report, and for other\npurposes.\n[Page H5008]\n</pre>",
+        "cosponsors": {
+            "count": 4,
+            "countIncludingWithdrawnCosponsors": 4,
+            "url": "https://api.congress.gov/v3/bill/118/hr/5944/cosponsors?format=json"
+        },
+        "introducedDate": "2023-10-12",
+        "latestAction": {
+            "actionDate": "2023-10-25",
+            "text": "Referred to the Committee on Natural Resources, and in addition to the Committee on Education and the Workforce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+        },
+        "legislationUrl": "https://www.congress.gov/bill/118th-congress/house-bill/5944",
+        "number": "5944",
+        "originChamber": "House",
+        "originChamberCode": "H",
+        "policyArea": {
+            "name": "Public Lands and Natural Resources"
+        },
+        "sponsors": [
+            {
+                "bioguideId": "M000194",
+                "district": 1,
+                "firstName": "Nancy",
+                "fullName": "Rep. Mace, Nancy [R-SC-1]",
+                "isByRequest": "N",
+                "lastName": "Mace",
+                "party": "R",
+                "state": "SC",
+                "url": "https://api.congress.gov/v3/member/M000194?format=json"
+            }
+        ],
+        "subjects": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hr/5944/subjects?format=json"
+        },
+        "textVersions": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hr/5944/text?format=json"
+        },
+        "title": "SEAfood Act",
+        "titles": {
+            "count": 4,
+            "url": "https://api.congress.gov/v3/bill/118/hr/5944/titles?format=json"
+        },
+        "type": "HR",
+        "updateDate": "2025-07-21T19:44:15Z",
+        "updateDateIncludingText": "2026-11-26T17:27:38Z"
+    },
+    "request": {
+        "billNumber": "5944",
+        "billType": "hr",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

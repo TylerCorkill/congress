@@ -1,0 +1,486 @@
+{
+    "committeeMeeting": {
+        "chamber": "House",
+        "committees": [
+            {
+                "name": "House Energy and Commerce Subcommittee on Communications and Technology",
+                "systemCode": "hsif16",
+                "url": "https://api.congress.gov/v3/committee/house/hsif16?format=json"
+            }
+        ],
+        "congress": 118,
+        "date": "2023-05-17T17:00:00Z",
+        "eventId": "115984",
+        "location": {
+            "building": "Rayburn House Office Building",
+            "room": "2123"
+        },
+        "meetingDocuments": [
+            {
+                "description": "Markup Notice",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Markup Notice",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/HMKP-118-IF16-20230517-SD004.pdf"
+            },
+            {
+                "description": "H.R. 3301, the “Connecting Communities Post Disaster Act of 2023”",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 3301, the “Connecting Communities Post Disaster Act of 2023”",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/BILLS-118pih-HR___theConnectingComm.pdf"
+            },
+            {
+                "description": "Markup Memo",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Markup Memo",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/HMKP-118-IF16-20230517-SD005.pdf"
+            },
+            {
+                "description": "AMENDTD3",
+                "documentType": "Committee Amendment",
+                "format": "PDF",
+                "name": "AMENDTD3",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/BILLS-118-HR3291-C001097-Amdt-4.pdf"
+            },
+            {
+                "description": "AMENDTD1",
+                "documentType": "Committee Amendment",
+                "format": "PDF",
+                "name": "AMENDTD1",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/BILLS-118-HR3291-P000034-Amdt-2.pdf"
+            },
+            {
+                "description": "AMENDTD2",
+                "documentType": "Committee Amendment",
+                "format": "PDF",
+                "name": "AMENDTD2",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/BILLS-118-HR3291-P000034-Amdt-3.pdf"
+            },
+            {
+                "description": "H.R. 3311, the “Coastal Broadband Deployment Act”",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 3311, the “Coastal Broadband Deployment Act”",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/BILLS-118pih-HR___theCoastalBroadba.pdf"
+            },
+            {
+                "description": "H.R. 3292, the “Brownfields Broadband Deployment Act”",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 3292, the “Brownfields Broadband Deployment Act”",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/BILLS-118pih-HR___theBrownfieldsBro.pdf"
+            },
+            {
+                "description": "H.R. 3291 - AMENDTD4",
+                "documentType": "Committee Recorded Vote",
+                "format": "PDF",
+                "name": "H.R. 3291 - AMENDTD4",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/CRPT-118-IF16-Vote011-20230517.pdf"
+            },
+            {
+                "description": "H.R. 3291 - prohibited_trnfrs_01",
+                "documentType": "Committee Recorded Vote",
+                "format": "PDF",
+                "name": "H.R. 3291 - prohibited_trnfrs_01",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/CRPT-118-IF16-Vote012-20230517.pdf"
+            },
+            {
+                "description": "H.R. 3299",
+                "documentType": "Committee Recorded Vote",
+                "format": "PDF",
+                "name": "H.R. 3299",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/CRPT-118-IF16-Vote003-20230517.pdf"
+            },
+            {
+                "description": "H.R. 3283",
+                "documentType": "Committee Recorded Vote",
+                "format": "PDF",
+                "name": "H.R. 3283",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/CRPT-118-IF16-Vote004-20230517.pdf"
+            },
+            {
+                "description": "H.R. 3353, the “Cable Transparency Act”",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 3353, the “Cable Transparency Act”",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/BILLS-118pih-HR___theCableTranspare.pdf"
+            },
+            {
+                "description": "H.R. 3280, the “Timely Replacement Under Secure and Trusted for Early and Dependable Broadband Networks Act” or the “TRUSTED Broadband Networks Act”",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 3280, the “Timely Replacement Under Secure and Trusted for Early and Dependable Broadband Networks Act” or the “TRUSTED Broadband Networks Act”",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/BILLS-118pih-HR___theTimelyReplacem.pdf"
+            },
+            {
+                "description": "H.R. 3291",
+                "documentType": "Committee Recorded Vote",
+                "format": "PDF",
+                "name": "H.R. 3291",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/CRPT-118-IF16-Vote014-20230517.pdf"
+            },
+            {
+                "description": "H.R. 3343, the “Federal Broadband Deployment Tracking Act”",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 3343, the “Federal Broadband Deployment Tracking Act”",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/BILLS-118pih-HR___theFederalBroadba.pdf"
+            },
+            {
+                "description": "prohibited_trnfrs_01",
+                "documentType": "Committee Amendment",
+                "format": "PDF",
+                "name": "prohibited_trnfrs_01",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/BILLS-118-HR3291-A000370-Amdt-9.pdf"
+            },
+            {
+                "description": "Opening Statement: Subcommittee Chair Robert E. Latta",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Opening Statement: Subcommittee Chair Robert E. Latta",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/HMKP-118-IF16-MState-L000566-20230517.pdf"
+            },
+            {
+                "description": "H.R. 3313, the “Wireless Resiliency and Flexible Investment Act of 2023”",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 3313, the “Wireless Resiliency and Flexible Investment Act of 2023”",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/BILLS-118pih-HR___theWirelessResili.pdf"
+            },
+            {
+                "description": "H.R. 3342, the “Streamlining Permitting to Enable Efficient Deployment for Broadband Infrastructure or the “SPEED for Broadband Infrastructure Act”",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 3342, the “Streamlining Permitting to Enable Efficient Deployment for Broadband Infrastructure or the “SPEED for Broadband Infrastructure Act”",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/BILLS-118pih-HR___theStreamliningPe.pdf"
+            },
+            {
+                "description": "H.R. 3323, the “Reducing Antiquated Permitting for Infrastructure Deployment” or the “RAPID Act”",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 3323, the “Reducing Antiquated Permitting for Infrastructure Deployment” or the “RAPID Act”",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/BILLS-118pih-HR___theReducingAntiqu.pdf"
+            },
+            {
+                "description": "Opening Statement: Full Committee Chair Cathy McMorris Rodgers",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Opening Statement: Full Committee Chair Cathy McMorris Rodgers",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/HMKP-118-IF16-MState-M001159-20230517.pdf"
+            },
+            {
+                "description": "H.R. 3279, the “Winning the International Race for Economic Leadership and Expanding Service to Support Leadership Act” or the “WIRELESS Leadership Act”",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 3279, the “Winning the International Race for Economic Leadership and Expanding Service to Support Leadership Act” or the “WIRELESS Leadership Act”",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/BILLS-118pih-WinningtheInternationalRace.pdf"
+            },
+            {
+                "description": "H.R. 3288, the “Broadband Competition and Efficient Deployment Act”",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 3288, the “Broadband Competition and Efficient Deployment Act”",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/BILLS-118pih-HR___theBroadbandCompe.pdf"
+            },
+            {
+                "description": "H.R. 3296, the “Wildfire Communications Resiliency Act”",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 3296, the “Wildfire Communications Resiliency Act”",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/BILLS-118pih-HR___theWildfireCommun.pdf"
+            },
+            {
+                "description": "05.17.23 Vote Summary",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "05.17.23 Vote Summary",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/HMKP-118-IF16-20230517-SD125.pdf"
+            },
+            {
+                "description": "H.R. 3291 - D_SC_AMDT_04",
+                "documentType": "Committee Recorded Vote",
+                "format": "PDF",
+                "name": "H.R. 3291 - D_SC_AMDT_04",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/CRPT-118-IF16-Vote010-20230517.pdf"
+            },
+            {
+                "description": "Markup Transcript",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Markup Transcript",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/HMKP-118-IF16-20230517-SD8521.pdf"
+            },
+            {
+                "description": "H.R. 3289, the “Wireless Broadband Competition and Efficient Deployment Act”",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 3289, the “Wireless Broadband Competition and Efficient Deployment Act”",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/BILLS-118pih-HR___theWirelessBroadb.pdf"
+            },
+            {
+                "description": "H.R. 3297, the “Reducing Barriers for Broadband on Federal Lands Act”",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 3297, the “Reducing Barriers for Broadband on Federal Lands Act”",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/BILLS-118pih-HR___theReducingBarrie.pdf"
+            },
+            {
+                "description": "H.R. 3309, the “Standard Fees to Expedite Evaluation and Streamlining Act” or the “Standard FEES Act”",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 3309, the “Standard Fees to Expedite Evaluation and Streamlining Act” or the “Standard FEES Act”",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/BILLS-118pih-HR___theStandardFeest.pdf"
+            },
+            {
+                "description": "H.R. 3293, the “Expediting Federal Broadband Deployment Act”",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 3293, the “Expediting Federal Broadband Deployment Act”",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/BILLS-118pih-HR___theExpeditingFede.pdf"
+            },
+            {
+                "description": "H.R. 3283, the “Facilitating the Deployment of Infrastructure with Greater Internet Transactions and Legacy Applications Act” or “Facilitating DIGITAL Applications Act”",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 3283, the “Facilitating the Deployment of Infrastructure with Greater Internet Transactions and Legacy Applications Act” or “Facilitating DIGITAL Applications Act”",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/BILLS-118pih-HR___theFacilitatingth.pdf"
+            },
+            {
+                "description": "Document for the Record - 5.17.23",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Document for the Record - 5.17.23",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/HMKP-118-IF16-20230517-SD59595.pdf"
+            },
+            {
+                "description": "H.R. 3287, the “Cable Access for Broadband and Local Economic Leadership Act” or the “CABLE Leadership Act”",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 3287, the “Cable Access for Broadband and Local Economic Leadership Act” or the “CABLE Leadership Act”",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/BILLS-118pih-HR___theCableAccessfo.pdf"
+            },
+            {
+                "description": "H.R. 3330, the Connecting and Building Lines for Expedited Expansion or the “CABLE Expansion Act”",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 3330, the Connecting and Building Lines for Expedited Expansion or the “CABLE Expansion Act”",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/BILLS-118pih-HR___theConnectingandB.pdf"
+            },
+            {
+                "description": "H.R. 3295, the “Barriers and Regulatory Obstacles Avoids Deployment of Broadband Access and Needs Deregulatory Leadership Act” or the “BROADBAND Leadership Act”",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 3295, the “Barriers and Regulatory Obstacles Avoids Deployment of Broadband Access and Needs Deregulatory Leadership Act” or the “BROADBAND Leadership Act”",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/BILLS-118pih-HR___theBarriersandRe.pdf"
+            },
+            {
+                "description": "H.R. 3340, the “Granting Remaining Applications Not Treated Efficiently or Delayed Act” or the “GRANTED Act”",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 3340, the “Granting Remaining Applications Not Treated Efficiently or Delayed Act” or the “GRANTED Act”",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/BILLS-118pih-HR___theGrantingRemain.pdf"
+            },
+            {
+                "description": "H.R. 3319, the “Broadband Resiliency and Flexible Investment Act”",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 3319, the “Broadband Resiliency and Flexible Investment Act”",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/BILLS-118pih-HR___theBroadbandResil.pdf"
+            },
+            {
+                "description": "H.R. 3345, to amend the Communications Act of 1934 to extend the authority of the Federal Communications Commission to grant a license or construction permit through a system of competitive bidding (Rodgers)",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 3345, to amend the Communications Act of 1934 to extend the authority of the Federal Communications Commission to grant a license or construction permit through a system of competitive bidding (Rodgers)",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/BILLS-118pih-HR___toamendtheCommuni.pdf"
+            },
+            {
+                "description": "D_SC_AMDT_01",
+                "documentType": "Committee Amendment",
+                "format": "PDF",
+                "name": "D_SC_AMDT_01",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/BILLS-118-HR3291-M001163-Amdt-6.pdf"
+            },
+            {
+                "description": "Opening Statement: Subcommittee Ranking Member Doris Matsui",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Opening Statement: Subcommittee Ranking Member Doris Matsui",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/HMKP-118-IF16-MState-M001163-20230517.pdf"
+            },
+            {
+                "description": "H.R. 3345",
+                "documentType": "Committee Recorded Vote",
+                "format": "PDF",
+                "name": "H.R. 3345",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/CRPT-118-IF16-Vote006-20230517.pdf"
+            },
+            {
+                "description": "Opening Statement: Full Committee Ranking Member Frank Pallone, Jr.",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Opening Statement: Full Committee Ranking Member Frank Pallone, Jr.",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/HMKP-118-IF16-MState-P000034-20230517.pdf"
+            },
+            {
+                "description": "H.R. 3309",
+                "documentType": "Committee Recorded Vote",
+                "format": "PDF",
+                "name": "H.R. 3309",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/CRPT-118-IF16-Vote001-20230517.pdf"
+            },
+            {
+                "description": "H.R. 3293",
+                "documentType": "Committee Recorded Vote",
+                "format": "PDF",
+                "name": "H.R. 3293",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/CRPT-118-IF16-Vote002-20230517.pdf"
+            },
+            {
+                "description": "H.R. 3291 - AMENDTD1",
+                "documentType": "Committee Recorded Vote",
+                "format": "PDF",
+                "name": "H.R. 3291 - AMENDTD1",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/CRPT-118-IF16-Vote007-20230517.pdf"
+            },
+            {
+                "description": "H.R. 3291 - AMENDTD3",
+                "documentType": "Committee Recorded Vote",
+                "format": "PDF",
+                "name": "H.R. 3291 - AMENDTD3",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/CRPT-118-IF16-Vote008-20230517.pdf"
+            },
+            {
+                "description": "H.R. 3291 - PERMITTING_ANS_01",
+                "documentType": "Committee Recorded Vote",
+                "format": "PDF",
+                "name": "H.R. 3291 - PERMITTING_ANS_01",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/CRPT-118-IF16-Vote013-20230517.pdf"
+            },
+            {
+                "description": "D_SC_AMDT_04",
+                "documentType": "Committee Amendment",
+                "format": "PDF",
+                "name": "D_SC_AMDT_04",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/BILLS-118-HR3291-V000131-Amdt-7.pdf"
+            },
+            {
+                "description": "D_SC_AMDT_08",
+                "documentType": "Committee Amendment",
+                "format": "PDF",
+                "name": "D_SC_AMDT_08",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/BILLS-118-HR3291-P000034-Amdt-8.pdf"
+            },
+            {
+                "description": "H.R. 3343",
+                "documentType": "Committee Recorded Vote",
+                "format": "PDF",
+                "name": "H.R. 3343",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/CRPT-118-IF16-Vote005-20230517.pdf"
+            },
+            {
+                "description": "PERMITTING_ANS_01",
+                "documentType": "Committee Amendment",
+                "format": "PDF",
+                "name": "PERMITTING_ANS_01",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/BILLS-118-HR3291-C001103-Amdt-1.pdf"
+            },
+            {
+                "description": "volntry_comply_01",
+                "documentType": "Committee Amendment",
+                "format": "PDF",
+                "name": "volntry_comply_01",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/BILLS-118-HR3291-P000034-Amdt-10.pdf"
+            },
+            {
+                "description": "H.R. 3291 - D_SC_AMDT_01",
+                "documentType": "Committee Recorded Vote",
+                "format": "PDF",
+                "name": "H.R. 3291 - D_SC_AMDT_01",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/CRPT-118-IF16-Vote009-20230517.pdf"
+            },
+            {
+                "description": "H.R. 3314, the “Consumer Access to Broadband for Local Economies and Competition Act” or the “CABLE Competition Act”",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 3314, the “Consumer Access to Broadband for Local Economies and Competition Act” or the “CABLE Competition Act”",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/BILLS-118pih-HR___theConsumerAccess.pdf"
+            },
+            {
+                "description": "H.R. 3298, the “Broadband Expansion and Deployment Fee Equity and Efficiency Act” or the “BEAD FEES Act”",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 3298, the “Broadband Expansion and Deployment Fee Equity and Efficiency Act” or the “BEAD FEES Act”",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/BILLS-118pih-HR___theBroadbandExpan.pdf"
+            },
+            {
+                "description": "H.R. 3300, the “5G Using Previously Granted Rulings that Accelerate Deployment Everywhere Act” or the “5G UPGRADE Act”",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 3300, the “5G Using Previously Granted Rulings that Accelerate Deployment Everywhere Act” or the “5G UPGRADE Act”",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/BILLS-118pih-HR___the5GUsingPrevio.pdf"
+            },
+            {
+                "description": "H.R. 3291, the “Proportional Reviews for Broadband Deployment Act”",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 3291, the “Proportional Reviews for Broadband Deployment Act”",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/BILLS-118pih-HR___theProportionalRe.pdf"
+            },
+            {
+                "description": "H.R. 3299, the “Deploying Infrastructure with Greater Internet Transactions and Legacy Applications Act” or “DIGITAL Applications Act”",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 3299, the “Deploying Infrastructure with Greater Internet Transactions and Legacy Applications Act” or “DIGITAL Applications Act”",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/BILLS-118pih-HR___theDeployingInfra.pdf"
+            },
+            {
+                "description": "AMENDTD4",
+                "documentType": "Committee Amendment",
+                "format": "PDF",
+                "name": "AMENDTD4",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/BILLS-118-HR3291-C001067-Amdt-5.pdf"
+            },
+            {
+                "description": "Transcript",
+                "documentType": "Hearing: Transcript",
+                "format": "PDF",
+                "name": "Transcript",
+                "url": "https://www.congress.gov/118/meeting/house/115984/documents/HMKP-118-IF16-Transcript-20230517.pdf"
+            }
+        ],
+        "meetingStatus": "Scheduled",
+        "relatedItems": {
+            "bills": [
+                {
+                    "congress": 118,
+                    "number": "3291",
+                    "type": "HR",
+                    "url": "https://api.congress.gov/v3/bill/118/hr/3291?format=json"
+                }
+            ]
+        },
+        "title": "05.17.23 Subcommittee on Communications and Technology Markup",
+        "type": "Markup",
+        "updateDate": "2026-04-20T15:57:41Z",
+        "videos": [
+            {
+                "name": "A Communications and Technology Subcommittee Markup of 28 Bills",
+                "url": "https://www.congress.gov/event/118th-Congress/house-event/115984"
+            },
+            {
+                "name": "A Communications and Technology Subcommittee Markup of 28 Bills",
+                "url": "https://www.youtube.com/watch?v=LsdD6eivi4g"
+            }
+        ]
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "eventId": "115984",
+        "format": "json"
+    }
+}

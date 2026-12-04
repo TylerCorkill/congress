@@ -1,0 +1,17 @@
+{
+    "houseRequirement": {
+        "activeRecord": true,
+        "frequency": "When specified circumstances arise.",
+        "legalAuthority": "Public Law 116–256, section 8(b); (134 Stat. 1145)",
+        "nature": "Conclusions and recommendations of the Route 66 Centennial Commission.",
+        "number": 13204,
+        "parentAgency": "Legislative Branch",
+        "submittingAgency": "Route 66 Centennial Commission",
+        "submittingOfficial": "Commission",
+        "updateDate": "2021-11-05"
+    },
+    "request": {
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

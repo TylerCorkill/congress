@@ -1,0 +1,41 @@
+{
+    "hearing": {
+        "chamber": "Senate",
+        "citation": "S.Hrg.118-745",
+        "committees": [
+            {
+                "name": "Senate Banking and Currency Committee",
+                "systemCode": "ssbk00",
+                "url": "https://api.congress.gov/v3/committee/senate/ssbk00?format=json"
+            }
+        ],
+        "congress": 118,
+        "dates": [
+            {
+                "date": "2024-11-20"
+            }
+        ],
+        "formats": [
+            {
+                "type": "Formatted Text",
+                "url": "https://congress.gov/118/chrg/CHRG-118shrg62273/generated/CHRG-118shrg62273.htm"
+            },
+            {
+                "type": "PDF",
+                "url": "https://congress.gov/118/chrg/CHRG-118shrg62273/CHRG-118shrg62273.pdf"
+            }
+        ],
+        "jacketNumber": 62273,
+        "libraryOfCongressIdentifier": "LC75813",
+        "number": 745,
+        "title": "TAX POLICY IN 2025: IMPLICATIONS FOR THE AMERICAN ECONOMY",
+        "updateDate": "2026-09-25T02:06:23Z"
+    },
+    "request": {
+        "chamber": "senate",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "62273"
+    }
+}

@@ -1,0 +1,21 @@
+{
+    "houseRequirement": {
+        "activeRecord": true,
+        "frequency": "Within 10 days after the end of the session.",
+        "legalAuthority": "2 U.S.C. 904(f)(1); Public Law 99–177, section 254(f)(1); (99 Stat. 1078)",
+        "matchingCommunications": {
+            "count": 11,
+            "url": "https://api.congress.gov/v3/house-requirement/7387/matching-communications?format=json"
+        },
+        "nature": "Sequestration final update providing estimates of the caps on discretionary budget authority in effect for each fiscal year through 2021, and assessing whether enacted legislation for the current fiscal year has exceeded those caps.",
+        "number": 7387,
+        "parentAgency": "Legislative Branch",
+        "submittingAgency": "Congressional Budget Office",
+        "submittingOfficial": "Director",
+        "updateDate": "2021-11-05"
+    },
+    "request": {
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

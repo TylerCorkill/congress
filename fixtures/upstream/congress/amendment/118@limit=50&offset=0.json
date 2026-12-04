@@ -1,0 +1,698 @@
+{
+    "amendments": [
+        {
+            "congress": 118,
+            "description": "An amendment numbered 1 printed in the Congressional Record to add a new section stating that nothing in the Act or amendments made by the Act shall affect the Presidential memorandum titled \"Memorandum on the Withdrawal of Certain Areas of the United States Outer Continental Shelf from Leasing Disposition\".",
+            "latestAction": {
+                "actionDate": "2023-01-26",
+                "actionTime": "14:00:19",
+                "text": "On agreeing to the Gaetz amendment (A001) Agreed to by voice vote. "
+            },
+            "number": "2",
+            "type": "HAMDT",
+            "updateDate": "2023-11-06T20:49:36Z",
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/2?format=json"
+        },
+        {
+            "congress": 118,
+            "description": "An amendment numbered 104 printed in the Congressional Record to add a paragraph Offshore Exclusions to exclude oil and gas leasing located in the North Atlantic Planning Area.",
+            "latestAction": {
+                "actionDate": "2023-01-26",
+                "actionTime": "17:39:08",
+                "text": "On agreeing to the Pallone amendment (A002) Failed by recorded vote: 214 - 219 (Roll no. 40). "
+            },
+            "number": "3",
+            "purpose": "Amendment sought to add a paragraph Offshore Exclusions to exclude oil and gas leasing located in the North Atlantic Planning Area.",
+            "type": "HAMDT",
+            "updateDate": "2023-11-06T20:49:36Z",
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/3?format=json"
+        },
+        {
+            "congress": 118,
+            "description": "An amendment numbered 133 printed in the Congressional Record to add a new section that nothing in this Act, shall affect any statutory or regulatory restrictions in effect on the date of enacment of this Act (including any withdrawal of Federal land) that may prohibit oil and gas leasing within the area designated as the South Atlantic Planning Area.",
+            "latestAction": {
+                "actionDate": "2023-01-26",
+                "actionTime": "17:42:24",
+                "text": "On agreeing to the Mace amendment (A003) Agreed to by recorded vote: 389 - 42 (Roll no. 41). "
+            },
+            "number": "4",
+            "type": "HAMDT",
+            "updateDate": "2023-11-06T20:49:36Z",
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/4?format=json"
+        },
+        {
+            "congress": 118,
+            "description": "An amendment numbered 3 printed in the Congressional Record to add a new paragraph within section 2 pertaining to offshore exclusions.",
+            "latestAction": {
+                "actionDate": "2023-01-26",
+                "actionTime": "17:35:50",
+                "text": "On agreeing to the Castor (FL) amendment (A004) Failed by recorded vote: 214 - 219 (Roll no. 39). "
+            },
+            "number": "5",
+            "purpose": "Amendment sought to exclude any oil and gas leasing in any tract located in the South Atlantic Planning Area, the Straits of Florida Planning Area, or in any area of the Eastern Gulf of Mexico that is referred to in section 104(a) of the Gulf of Mexico Energy Security Act of 2006.",
+            "type": "HAMDT",
+            "updateDate": "2023-11-06T20:49:36Z",
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/5?format=json"
+        },
+        {
+            "congress": 118,
+            "description": "An amendment numbered 2 printed in the Congressional Record to make a technical correction to section 2, Compensatory Production Increase Plan.",
+            "latestAction": {
+                "actionDate": "2023-01-26",
+                "actionTime": "17:46:05",
+                "text": "On agreeing to the Greene (GA) amendment (A005) Failed by recorded vote: 14 - 418 (Roll no. 42). "
+            },
+            "number": "6",
+            "purpose": "Amendment sought to make a technical correction to section 2, Compensatory Production Increase Plan.",
+            "type": "HAMDT",
+            "updateDate": "2023-11-06T20:49:36Z",
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/6?format=json"
+        },
+        {
+            "congress": 118,
+            "description": "An amendment numbered 71 printed in the Congressional Record to add a new section at the end Rule of Construction with Respect to Greenhouse Gas Emissions to provide that this Act not controvert United States commitment under the Paris Agreement.",
+            "latestAction": {
+                "actionDate": "2023-01-26",
+                "actionTime": "17:31:18",
+                "text": "On agreeing to the Blunt Rochester amendment (A006) Failed by recorded vote: 213 - 218 (Roll no. 38). "
+            },
+            "number": "7",
+            "type": "HAMDT",
+            "updateDate": "2023-11-06T20:49:36Z",
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/7?format=json"
+        },
+        {
+            "congress": 118,
+            "description": "An amendment numbered 143 printed in the Congressional Record to add a new section at the end of the bill titled No Effect on Existing Leasing Restrictions.",
+            "latestAction": {
+                "actionDate": "2023-01-26",
+                "actionTime": "14:37:00",
+                "text": "On agreeing to the LaLota amendment (A007) Agreed to by voice vote. "
+            },
+            "number": "8",
+            "type": "HAMDT",
+            "updateDate": "2023-11-06T20:49:36Z",
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/8?format=json"
+        },
+        {
+            "congress": 118,
+            "description": "An amendment numbered 8 printed in the Congressional Record to add the Administrator of the Environmental Protection Agency and Director of the Bureau of Indian Affairs to the list of officials to be consulted in the Compensatory Production Increase Plan.",
+            "latestAction": {
+                "actionDate": "2023-01-26",
+                "actionTime": "14:40:15",
+                "text": "On agreeing to the Cleaver amendment (A008) Failed by voice vote. "
+            },
+            "number": "9",
+            "type": "HAMDT",
+            "updateDate": "2023-11-06T20:49:36Z",
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/9?format=json"
+        },
+        {
+            "congress": 118,
+            "description": "An amendment numbered 91 printed in the Congressional Record to insert language stating the Secretary submit the developed plans to Congress.",
+            "latestAction": {
+                "actionDate": "2023-01-26",
+                "actionTime": "14:42:47",
+                "text": "On agreeing to the Clyde amendment (A009) Agreed to by voice vote. "
+            },
+            "number": "10",
+            "type": "HAMDT",
+            "updateDate": "2023-11-06T20:49:36Z",
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/10?format=json"
+        },
+        {
+            "congress": 118,
+            "description": "An amendment numbered 9 printed in the Congressional Record to add an additional limitation to when the Secretary may execute the first drawdown of petroleum products in the reserve.",
+            "latestAction": {
+                "actionDate": "2023-01-26",
+                "actionTime": "14:46:58",
+                "text": "On agreeing to the Cleaver amendment (A010) Failed by voice vote. "
+            },
+            "number": "11",
+            "type": "HAMDT",
+            "updateDate": "2023-11-06T20:49:36Z",
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/11?format=json"
+        },
+        {
+            "congress": 118,
+            "description": "An amendment numbered 32 printed in the Congressional Record to add a new paragraph stating the Secretaries of various agencies shall submit to certain committees in Congress plans for Federal lands.",
+            "latestAction": {
+                "actionDate": "2023-01-26",
+                "actionTime": "14:51:19",
+                "text": "On agreeing to the Boebert amendment (A011) Agreed to by voice vote. "
+            },
+            "number": "12",
+            "type": "HAMDT",
+            "updateDate": "2023-11-06T20:49:36Z",
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/12?format=json"
+        },
+        {
+            "congress": 118,
+            "description": "An amendment numbered 44 printed in the Congressional Record to change the effective date to be the date the Secretary submits a certification to Congress that the price of gasoline and diesel fuel will not increase in any Petroleum Administration for Defense District.",
+            "latestAction": {
+                "actionDate": "2023-01-26",
+                "actionTime": "17:49:13",
+                "text": "On agreeing to the Soto amendment (A012) Failed by recorded vote: 213 - 218 (Roll no. 43). "
+            },
+            "number": "13",
+            "purpose": "Amendment sought to change the effective date to be the date the Secretary submits a certification to Congress that the price of gasoline and diesel fuel will not increase in any Petroleum Administration for Defense District.",
+            "type": "HAMDT",
+            "updateDate": "2023-11-06T20:49:36Z",
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/13?format=json"
+        },
+        {
+            "congress": 118,
+            "description": "An amendment numbered 33 printed in the Congressional Record to reduce the 10 percent leased for oil and gas production and increase it to 15 percent.",
+            "latestAction": {
+                "actionDate": "2023-01-26",
+                "actionTime": "17:52:20",
+                "text": "On agreeing to the Boebert amendment (A013) Agreed to by recorded vote: 220 - 212 (Roll no. 44). "
+            },
+            "number": "14",
+            "purpose": "Amendment reduces the 10 percent leased for oil and gas production and increase it to 15 percent.",
+            "type": "HAMDT",
+            "updateDate": "2023-11-06T20:49:36Z",
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/14?format=json"
+        },
+        {
+            "congress": 118,
+            "description": "An amendment numbered 29 printed in the Congressional Record to add a new paragraph entitled Offshore Exclusion which shall not include oil and gas leasing in any tract located off the coast of Virginia.",
+            "latestAction": {
+                "actionDate": "2023-01-26",
+                "actionTime": "17:55:37",
+                "text": "On agreeing to the Spanberger amendment (A014) Failed by recorded vote: 213 - 218 (Roll no. 45). "
+            },
+            "number": "15",
+            "purpose": "Amendment sought to add a new paragraph entitled Offshore Exclusion which shall not include oil and gas leasing in any tract located off the coast of Virginia.",
+            "type": "HAMDT",
+            "updateDate": "2023-11-06T20:49:36Z",
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/15?format=json"
+        },
+        {
+            "congress": 118,
+            "description": "An amendment numbered 137 printed in the Congressional Record to add a paragraph that the Secretary shall identify areas to lease within the approximately 224,793.73 acres, including approximately 200,518.28 acres of National Forest System lands, approximately 15,464.99 acres of public lands, and approximately 8,810.46 acres of reserved Federal mineral interest within the Thompson Divide area in Colorado.",
+            "latestAction": {
+                "actionDate": "2023-01-26",
+                "actionTime": "15:18:49",
+                "text": "On agreeing to the Boebert amendment (A015) Agreed to by voice vote. "
+            },
+            "number": "16",
+            "type": "HAMDT",
+            "updateDate": "2023-11-06T20:49:36Z",
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/16?format=json"
+        },
+        {
+            "congress": 118,
+            "description": "An amendment numbered 10 printed in the Congressional Record to add a new paragraph within section 2 titled \"Environmental Reviews\".",
+            "latestAction": {
+                "actionDate": "2023-01-26",
+                "actionTime": "15:20:16",
+                "text": "Mr. Johnson (OH) raised a point of order against the Tlaib amendment (A016). Mr. Johnson stated that the provisions of the amendment exceeds the scope of the bill and the amendment is therefore, not germane. The Chair sustained the point of order. "
+            },
+            "number": "17",
+            "type": "HAMDT",
+            "updateDate": "2023-11-06T20:49:36Z",
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/17?format=json"
+        },
+        {
+            "congress": 118,
+            "description": "An amendment numbered 41 printed in the Congressional Record to add a paragraph at the end of the bill that the plan required by paragraph (1) shall include a list of parcels planned to be offered for lease.",
+            "latestAction": {
+                "actionDate": "2023-01-26",
+                "actionTime": "15:28:43",
+                "text": "On agreeing to the Perry amendment (A017) Agreed to by voice vote. "
+            },
+            "number": "18",
+            "type": "HAMDT",
+            "updateDate": "2023-11-06T20:49:36Z",
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/18?format=json"
+        },
+        {
+            "congress": 118,
+            "description": "An amendment numbered 11 printed in the Congressional Record to add the Administrator of the Environmental Protection Agency and the Council on Environmental Quality to the list of officials to be consulted in the Compensatory Production Increase Plan.",
+            "latestAction": {
+                "actionDate": "2023-01-26",
+                "actionTime": "17:27:46",
+                "text": "On agreeing to the Tlaib amendment (A018) Failed by recorded vote: 205 - 220 (Roll no. 37). "
+            },
+            "number": "19",
+            "purpose": "Amendment sought to add the Administrator of the Environmental Protection Agency and the Council on Environmental Quality to the list of officials to be consulted in the Compensatory Production Increase Plan.",
+            "type": "HAMDT",
+            "updateDate": "2023-11-06T20:49:36Z",
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/19?format=json"
+        },
+        {
+            "congress": 118,
+            "description": "An amendment numbered 15 printed in the Congressional Record to add a new paragraph, Offshore Exclusions which shall not include oil and gas leasing in any tract located in the Northern California planning area.",
+            "latestAction": {
+                "actionDate": "2023-01-26",
+                "actionTime": "17:58:42",
+                "text": "On agreeing to the Huffman amendment (A019) Failed by recorded vote: 212 - 218 (Roll no. 46). "
+            },
+            "number": "20",
+            "purpose": "Amendment sought to exclude any oil and gas leasing in any tract located in the Northern California planning area.",
+            "type": "HAMDT",
+            "updateDate": "2023-11-06T20:49:36Z",
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/20?format=json"
+        },
+        {
+            "congress": 118,
+            "description": "An amendment numbered 65 printed in the Congressional Record to exclude any tract of Federal land where oil and gas leasing would decrease land and water available for outdoor recreation from the total increase in the percentage of Federal lands described in paragraph (1) leased for oil and gas production.",
+            "latestAction": {
+                "actionDate": "2023-01-26",
+                "actionTime": "18:01:36",
+                "text": "On agreeing to the Huffman amendment (A020) Failed by recorded vote: 205 - 225 (Roll no. 47). "
+            },
+            "number": "21",
+            "purpose": "Amendment sought to exclude any tract of Federal land where oil and gas leasing would decrease land and water available for outdoor recreation from the total increase in the percentage of Federal lands described in paragraph (1) leased for oil and gas production.",
+            "type": "HAMDT",
+            "updateDate": "2023-11-06T20:49:36Z",
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/21?format=json"
+        },
+        {
+            "congress": 118,
+            "description": "An amendment numbered 26 printed in the Congressional Record to add a new paragraph, Offshore Exclusions, which shall not include oil and gas leasing in any tract located in the Central California planning area.",
+            "latestAction": {
+                "actionDate": "2023-01-26",
+                "actionTime": "18:04:27",
+                "text": "On agreeing to the Panetta amendment (A021) Failed by recorded vote: 213 - 218 (Roll no. 48). "
+            },
+            "number": "22",
+            "purpose": "Amendment sought to add a new paragraph, Offshore Exclusions, which shall not include oil and gas leasing in any tract located in the Central California planning area.",
+            "type": "HAMDT",
+            "updateDate": "2023-11-06T20:49:36Z",
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/22?format=json"
+        },
+        {
+            "congress": 118,
+            "description": "An amendment numbered 18 printed in the Congressional Record to exclude oil and gas leasing in any tract located in the Southern California planning area.",
+            "latestAction": {
+                "actionDate": "2023-01-26",
+                "actionTime": "18:07:13",
+                "text": "On agreeing to the Levin amendment (A022) Failed by recorded vote: 213 - 218 (Roll no. 49). "
+            },
+            "number": "23",
+            "purpose": "Amendment sought to exclude oil and gas leasing in any tract located in the Southern California planning area.",
+            "type": "HAMDT",
+            "updateDate": "2023-11-06T20:49:36Z",
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/23?format=json"
+        },
+        {
+            "congress": 118,
+            "description": "An amendment numbered 7 printed in the Congressional Record to add a new paragraph within section 2 excluding oil and gas leasing in any tract located in the Washington/Oregon planning area.",
+            "latestAction": {
+                "actionDate": "2023-01-26",
+                "actionTime": "18:10:44",
+                "text": "On agreeing to the DelBene amendment (A023) Failed by recorded vote: 213 - 219 (Roll no. 50). "
+            },
+            "number": "24",
+            "purpose": "Amendment sought to add a new paragraph within section 2 excluding oil and gas leasing in any tract located in the Washington/Oregon planning area.",
+            "type": "HAMDT",
+            "updateDate": "2023-11-06T20:49:36Z",
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/24?format=json"
+        },
+        {
+            "congress": 118,
+            "description": "An amendment numbered 48 printed in the Congressional Record to add a new section at the end of the bill Temporary Suspension of Certain Financial Regulations to limit access to financing for oil and gas companies until the date the amount of petroleum products in the Strategic Petroleum Reserve is equal to or greater than the amount on the day before the drawdown.",
+            "latestAction": {
+                "actionDate": "2023-01-26",
+                "actionTime": "16:04:12",
+                "text": "Mr. Pallone raised a point of order against the Barr amendment (A024). Mr. Pallone raised a point of order against the Barr amendment. Mr. Pallone stated that the provisions of the amendment exceeds the scope of the bill and the amendment is therefore, not germane. The Chair sustained the point of order. "
+            },
+            "number": "25",
+            "type": "HAMDT",
+            "updateDate": "2023-11-06T20:49:36Z",
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/25?format=json"
+        },
+        {
+            "congress": 118,
+            "description": "An amendment numbered 21 printed in the Congressional Record to limit Federal land from the plan if it would not provide a fair return taxpayers.",
+            "latestAction": {
+                "actionDate": "2023-01-26",
+                "actionTime": "18:13:30",
+                "text": "On agreeing to the Levin amendment (A025) Failed by recorded vote: 210 - 222 (Roll no. 51). "
+            },
+            "number": "26",
+            "purpose": "Amendment sought to limit Federal land from the plan if it would not provide a fair return for taxpayers.",
+            "type": "HAMDT",
+            "updateDate": "2023-11-06T20:49:36Z",
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/26?format=json"
+        },
+        {
+            "congress": 118,
+            "description": "An amendment numbered 55 printed in the Congressional Record to add a new paragraph at the end of the bill requiring a plan to consult with Tribal governments and other government officials to be included in the plan required by paragraph (1).",
+            "latestAction": {
+                "actionDate": "2023-01-26",
+                "actionTime": "18:16:29",
+                "text": "On agreeing to the Grijalva amendment (A026) Failed by recorded vote: 213 - 219 (Roll no. 52). "
+            },
+            "number": "27",
+            "purpose": "Amendment sought to add a new paragraph at the end of the bill requiring a plan to consult with Tribal governments and other government officials to be included in the plan required by paragraph (1).",
+            "type": "HAMDT",
+            "updateDate": "2023-11-06T20:49:36Z",
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/27?format=json"
+        },
+        {
+            "congress": 118,
+            "description": "An amendment numbered 56 printed in the Congressional Record to exclude any oil and gas leasing on any Federal land where oil and gas leasing would result in or exacerbate disproportionate burdens on certain communities from the plan required by paragraph (1).",
+            "latestAction": {
+                "actionDate": "2023-01-26",
+                "actionTime": "18:19:28",
+                "text": "On agreeing to the Grijalva amendment (A027) Failed by recorded vote: 213 - 219 (Roll no. 53). "
+            },
+            "number": "28",
+            "purpose": "Amendment sought to exclude any oil and gas leasing on any Federal land where oil and gas leasing would result in or exacerbate disproportionate burdens on certain communities from the plan.",
+            "type": "HAMDT",
+            "updateDate": "2023-11-06T20:49:36Z",
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/28?format=json"
+        },
+        {
+            "congress": 118,
+            "description": "An amendment numbered 57 printed in the Congressional Record to exclude oil and gas leasing on any Federal lands that are viable for renewable energy production from the plan required in paragraph (1).",
+            "latestAction": {
+                "actionDate": "2023-01-26",
+                "actionTime": "18:22:35",
+                "text": "On agreeing to the Grijalva amendment (A028) Failed by recorded vote: 197 - 235 (Roll no. 54). "
+            },
+            "number": "29",
+            "purpose": "Amendment sought to exclude oil and gas leasing on any Federal lands that are viable for renewable energy production from the plan required in paragraph (1).",
+            "type": "HAMDT",
+            "updateDate": "2023-11-06T20:49:36Z",
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/29?format=json"
+        },
+        {
+            "congress": 118,
+            "description": "An amendment numbered 23 printed in the Congressional Record to change the short title to Strategic Production and Conservation Response Act and add conservation requirements to the plan.",
+            "latestAction": {
+                "actionDate": "2023-01-26",
+                "actionTime": "16:24:52",
+                "text": "Mr. Walberg raised a point of order against the Thompson (CA) amendment (A029). Mr. Walberg stated that the provisions of the amendment exceeds the scope of the bill and the amendment is therefore, not germane. The Chair sustained the point of order. "
+            },
+            "number": "30",
+            "type": "HAMDT",
+            "updateDate": "2023-11-06T20:49:36Z",
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/30?format=json"
+        },
+        {
+            "congress": 118,
+            "description": "An amendment numbered 89 printed in the Congressional Record to add a new subparagraph only allowing for a lease or permit if accompanied by a certification to the Secretary that it would not excessively increase the sales price of any petroleum products during a severe energy supply interruption or any period of decreased supply of petroleum products.",
+            "latestAction": {
+                "actionDate": "2023-01-26",
+                "actionTime": "18:25:26",
+                "text": "On agreeing to the DeGette amendment (A030) Failed by recorded vote: 212 - 220 (Roll no. 55). "
+            },
+            "number": "31",
+            "purpose": "Amendment sought to only allow for a lease or permit if accompanied by a certification to the Secretary that it would not excessively increase the sales price of any petroleum products during a severe energy supply interruption or any period of decreased supply of petroleum products.",
+            "type": "HAMDT",
+            "updateDate": "2023-11-06T20:49:36Z",
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/31?format=json"
+        },
+        {
+            "congress": 118,
+            "description": "An amendment numbered 50 printed in the Congressional Record to change the effective date to be the date the Secretary certifies that the oil and gas leasing on Federal lands is necessary to replenish the Strategic Petroleum Reserve to the amount held on February 23, 2022.",
+            "latestAction": {
+                "actionDate": "2023-01-26",
+                "actionTime": "18:28:20",
+                "text": "On agreeing to the Torres (CA) amendment (A031) Failed by recorded vote: 204 - 228 (Roll no. 56). "
+            },
+            "number": "32",
+            "purpose": "Amendment sought to change the effective date to be the date the Secretary certifies that the oil and gas leasing on Federal lands is necessary to replenish the Strategic Petroleum Reserve to the amount held on February 23, 2022.",
+            "type": "HAMDT",
+            "updateDate": "2023-11-06T20:49:36Z",
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/32?format=json"
+        },
+        {
+            "congress": 118,
+            "description": "An amendment numbered 85 printed in the Congressional Record to add sundry amendments to the bill.",
+            "latestAction": {
+                "actionDate": "2023-01-26",
+                "actionTime": "18:31:47",
+                "text": "On agreeing to the Gottheimer amendment (A032) Agreed to by recorded vote: 419 - 13 (Roll no. 57). "
+            },
+            "number": "33",
+            "purpose": "Amendment adds sundry amendments to the bill.",
+            "type": "HAMDT",
+            "updateDate": "2023-11-06T20:49:36Z",
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/33?format=json"
+        },
+        {
+            "congress": 118,
+            "description": "An amendment numbered 86 printed in the Congressional Record to require the Secretary to consult with certain Secretaries about the plan and ensure such plan will not result in the sale of petroleum products drawn down from the Reserve to Iran, China, North Korea, or Russia.",
+            "latestAction": {
+                "actionDate": "2023-01-26",
+                "actionTime": "18:34:26",
+                "text": "On agreeing to the Gottheimer amendment (A033) Agreed to by recorded vote: 418 - 12 (Roll no. 58). "
+            },
+            "number": "34",
+            "purpose": "Amendment requires the Secretary to consult with certain Secretaries about the plan and ensure such plan will not result in the sale of petroleum products drawn down from the Reserve to Iran, China, North Korea, or Russia.",
+            "type": "HAMDT",
+            "updateDate": "2023-11-06T20:49:36Z",
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/34?format=json"
+        },
+        {
+            "congress": 118,
+            "description": "An amendment numbered 129 printed in the Congressional Record to add additional limitations to the plan.",
+            "latestAction": {
+                "actionDate": "2023-01-26",
+                "actionTime": "18:37:14",
+                "text": "On agreeing to the Cohen amendment (A034) Failed by recorded vote: 199 - 232 (Roll no. 59). "
+            },
+            "number": "35",
+            "purpose": "Amendment sought to add additional limitations to the plan including to prevent any new oil and gas production if those activites would result in a negative effect on air quality.",
+            "type": "HAMDT",
+            "updateDate": "2023-11-06T20:49:36Z",
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/35?format=json"
+        },
+        {
+            "congress": 118,
+            "description": "An amendment numbered 53 printed in the Congressional Record to insert a new effective date of paragraph (1) to not take effect until a certification is submitted to Congress that any increase in the percentage of Federal lands leased for oil and gas production will not result in an increase in greenhouse gas emissions.",
+            "latestAction": {
+                "actionDate": "2023-01-26",
+                "actionTime": "18:41:32",
+                "text": "On agreeing to the Garcia, Robert amendment (A035) Failed by recorded vote: 199 - 230 (Roll no. 60). "
+            },
+            "number": "36",
+            "purpose": "Amendment sought to insert a new effective date of paragraph (1) to not take effect until a certification is submitted to Congress that any increase in the percentage of Federal lands leased for oil and gas production will not result in an increase in greenhouse gas emissions.",
+            "type": "HAMDT",
+            "updateDate": "2023-11-06T20:49:36Z",
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/36?format=json"
+        },
+        {
+            "congress": 118,
+            "description": "An amendment numbered 16 printed in the Congressional Record to add certification language to the bill.",
+            "latestAction": {
+                "actionDate": "2023-01-26",
+                "actionTime": "19:12:21",
+                "text": "Mr. Duncan raised a point of order against the Goldman (NY) amendment (A040). Mr. Duncan stated that the provisions of the amendment exceeds the scope of the bill and the amendment is therefore, not germane. The Chair sustained the point of order. "
+            },
+            "number": "41",
+            "type": "HAMDT",
+            "updateDate": "2023-11-06T20:49:36Z",
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/41?format=json"
+        },
+        {
+            "congress": 118,
+            "description": "An amendment numbered 84 printed in the Congressional Record to add a new paragraph titled Effective Date, stating that the plan will take effect on the date the Secretary certifies that any increase in the percentage of Federal lands leased for oil and gas production would not perpetuate environmental injustice.",
+            "latestAction": {
+                "actionDate": "2023-01-27",
+                "actionTime": "11:00:12",
+                "text": "On agreeing to the Lee (CA) amendment (A036) Failed by recorded vote: 207 - 223 (Roll no. 61). (consideration: CR H449)"
+            },
+            "number": "37",
+            "purpose": "Amendment sought to add a new effective date stating that the plan will take effect on the date the Secretary certifies that any increase in the percentage of Federal lands leased for oil and gas production would not perpetuate environmental injustice.",
+            "type": "HAMDT",
+            "updateDate": "2023-11-06T20:49:36Z",
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/37?format=json"
+        },
+        {
+            "congress": 118,
+            "description": "An amendment numbered 76 printed in the Congressional Record to add a new section at the end Rule of Construction with Respect to Environmental Justice relating to communities of color and low-wealth communities which face the greatest harms due to climate change and greenhouse gas emissions.",
+            "latestAction": {
+                "actionDate": "2023-01-27",
+                "actionTime": "11:04:40",
+                "text": "On agreeing to the Payne amendment (A037) Failed by recorded vote: 211 - 217 (Roll no. 62). (consideration: CR H449-450)"
+            },
+            "number": "38",
+            "purpose": "Amendment sought to add a new section at the end of the bill stating that nothing in this Act may be construed to controvert the fact that communities of color and low-wealth communities face the greatest harms due to climate change and greenhouse gas emissions.",
+            "type": "HAMDT",
+            "updateDate": "2023-11-06T20:49:36Z",
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/38?format=json"
+        },
+        {
+            "congress": 118,
+            "description": "An amendment numbered 59 printed in the Congressional Record to exclude anything in section 2 from being construed as an impact to the authority of the President or Secretary of Energy to initiate a drawdown of petroleum products from the Reserve in order to lower gas prices.",
+            "latestAction": {
+                "actionDate": "2023-01-27",
+                "actionTime": "11:14:24",
+                "text": "On agreeing to the Magaziner amendment (A038) Failed by recorded vote: 204 - 222 (Roll no. 65). (consideration: CR H451-452)"
+            },
+            "number": "39",
+            "type": "HAMDT",
+            "updateDate": "2023-11-06T20:49:36Z",
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/39?format=json"
+        },
+        {
+            "congress": 118,
+            "description": "An amendment numbered 58 printed in the Congressional Record to insert a new effective date of paragraph (1) to not take effect until the date on which the Secretary determines that implementation of paragraph (1) will not negatively affect consumers homes that are heated using heating oil or other petroleum-based fuels.",
+            "latestAction": {
+                "actionDate": "2023-01-27",
+                "actionTime": "11:17:19",
+                "text": "On agreeing to the Magaziner amendment (A039) Failed by recorded vote: 205 - 220 (Roll no. 66). (consideration: CR H452-453)"
+            },
+            "number": "40",
+            "purpose": "Amendment sought to change the effective date of the plan to not take effect until the date on which the Secretary determines that implementation of paragraph (1) will not negatively affect consumers' homes that are heated using heating oil or other petroleum-based fuels.",
+            "type": "HAMDT",
+            "updateDate": "2023-11-06T20:49:36Z",
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/40?format=json"
+        },
+        {
+            "congress": 118,
+            "description": "An amendment numbered 74 printed in the Congressional Record to limit the plan to include the lease of any land for oil or gas production to a company that has purchased an equity security of the company listed on a national securities exchange.",
+            "latestAction": {
+                "actionDate": "2023-01-27",
+                "actionTime": "11:20:14",
+                "text": "On agreeing to the Ocasio-Cortez amendment (A041) Failed by recorded vote: 171 - 256 (Roll no. 67). (consideration: CR H453)"
+            },
+            "number": "42",
+            "purpose": "Amendment sought to limit the plan to include the lease of any land for oil or gas production to a company that has purchased an equity security of the company listed on a national securities exchange.",
+            "type": "HAMDT",
+            "updateDate": "2023-11-06T20:49:36Z",
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/42?format=json"
+        },
+        {
+            "congress": 118,
+            "description": "An amendment numbered 72 printed in the Congressional Record to limit the plan that, if leased for oil and gas production, to not increasing net carbon emissions.",
+            "latestAction": {
+                "actionDate": "2023-01-27",
+                "actionTime": "11:23:25",
+                "text": "On agreeing to the Ocasio-Cortez amendment (A042) Failed by recorded vote: 193 - 228 (Roll no. 68). (consideration: CR H453-454)"
+            },
+            "number": "43",
+            "purpose": "Amendment sought to limit the leasing of Federal land for oil and gas production if it would result in an increase in net carbon emissions.",
+            "type": "HAMDT",
+            "updateDate": "2023-11-06T20:49:36Z",
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/43?format=json"
+        },
+        {
+            "congress": 118,
+            "description": "An amendment numbered 73 printed in the Congressional Record to limit the plan where oil and gas leasing would be inconsistent with the goals of the Paris Climate Accords.",
+            "latestAction": {
+                "actionDate": "2023-01-27",
+                "actionTime": "11:26:28",
+                "text": "On agreeing to the Ocasio-Cortez amendment (A043) Failed by recorded vote: 199 - 229 (Roll no. 69). (consideration: CR H454)"
+            },
+            "number": "44",
+            "purpose": "Amendment sought to limit the plan where oil and gas leasing would be inconsistent with the goals of the Paris Climate Accords.",
+            "type": "HAMDT",
+            "updateDate": "2023-11-06T20:49:36Z",
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/44?format=json"
+        },
+        {
+            "congress": 118,
+            "description": "An amendment numbered 35 printed in the Congressional Record to include additional language excluding instances when the Secretary may not execute the first drawdown of petroleum products in the Reserve and changes the effective date of the bill.",
+            "latestAction": {
+                "actionDate": "2023-01-27",
+                "actionTime": "11:29:57",
+                "text": "On agreeing to the Jackson Lee amendment (A044) Failed by recorded vote: 205 - 224 (Roll no. 70). (consideration: CR H455)"
+            },
+            "number": "45",
+            "purpose": "Amendment sought to include additional language excluding instances when the Secretary may not execute the first drawdown of petroleum products in the Reserve and changes the effective date of the bill.",
+            "type": "HAMDT",
+            "updateDate": "2023-11-06T20:49:36Z",
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/45?format=json"
+        },
+        {
+            "congress": 118,
+            "description": "An amendment numbered 36 printed in the Congressional Record to add a paragraph within Section 2 that paragraph (1) shall not take effect until the Secretary submits to Congress a report on the necessity of acting under the authority of this section to refill the Reserve.",
+            "latestAction": {
+                "actionDate": "2023-01-27",
+                "actionTime": "11:32:29",
+                "text": "On agreeing to the Jackson Lee amendment (A045) Failed by recorded vote: 207 - 220 (Roll no. 71). (consideration: CR H455-456)"
+            },
+            "number": "46",
+            "purpose": "Amendment sought to add a paragraph within Section 2 that paragraph (1) shall not take effect until the Secretary submits to Congress a report on the necessity of acting under the authority of Section 2 to refill the Reserve.",
+            "type": "HAMDT",
+            "updateDate": "2023-11-06T20:49:36Z",
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/46?format=json"
+        },
+        {
+            "congress": 118,
+            "description": "An amendment numbered 70 printed in the Congressional Record to add an exclusion paragraph stating that the plan in paragraph (1) shall not include any tracts where oil or gas production would harass or take a North Atlantic Right Whale.",
+            "latestAction": {
+                "actionDate": "2023-01-27",
+                "actionTime": "11:35:27",
+                "text": "On agreeing to the Ross amendment (A046) Failed by recorded vote: 212 - 218 (Roll no. 72). (consideration: CR H456-457)"
+            },
+            "number": "47",
+            "purpose": "Amendment sought to add an exclusion paragraph stating that the plan in paragraph (1) shall not include any tracts where oil or gas production would harass or take a North Atlantic Right Whale.",
+            "type": "HAMDT",
+            "updateDate": "2023-11-06T20:49:36Z",
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/47?format=json"
+        },
+        {
+            "congress": 118,
+            "description": "An amendment numbered 66 printed in the Congressional Record to make sundry amendments to the bill and add a subparagraph titled \"Participation by Fossil Industry Entities\".",
+            "latestAction": {
+                "actionDate": "2023-01-27",
+                "actionTime": "11:38:16",
+                "text": "On agreeing to the Casten amendment (A047) Failed by recorded vote: 199 - 231 (Roll no. 73). (consideration: CR H457)"
+            },
+            "number": "48",
+            "purpose": "Amendment sought to make sundry amendments to the bill and require companies drilling on public lands to submit plans for cutting greenhouse gas emissions associated with production.",
+            "type": "HAMDT",
+            "updateDate": "2023-11-06T20:49:36Z",
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/48?format=json"
+        },
+        {
+            "congress": 118,
+            "description": "An amendment numbered 67 printed in the Congressional Record to make sundry amendments to the bill.",
+            "latestAction": {
+                "actionDate": "2023-01-27",
+                "actionTime": "11:41:16",
+                "text": "On agreeing to the Casten amendment (A048) Failed by recorded vote: 195 - 229 (Roll no. 74). (consideration: CR H457-458)"
+            },
+            "number": "49",
+            "purpose": "Amendment sought to make sundry amendments to the bill.",
+            "type": "HAMDT",
+            "updateDate": "2023-11-06T20:49:36Z",
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/49?format=json"
+        },
+        {
+            "congress": 118,
+            "description": "An amendment numbered 68 printed in the Congressional Record to remove the word \"gas\" from the leasing of oil and gas production.",
+            "latestAction": {
+                "actionDate": "2023-01-27",
+                "actionTime": "11:44:25",
+                "text": "On agreeing to the Casten amendment (A049) Failed by recorded vote: 191 - 237 (Roll no. 75). (consideration: CR H458)"
+            },
+            "number": "50",
+            "purpose": "Amendment sought to remove the word \"gas\" from the leasing of oil and gas production.",
+            "type": "HAMDT",
+            "updateDate": "2023-11-06T20:49:36Z",
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/50?format=json"
+        },
+        {
+            "congress": 118,
+            "description": "An amendment numbered 75 printed in the Congressional Record to exclude the Big Cypress National Reserve.",
+            "latestAction": {
+                "actionDate": "2023-01-27",
+                "actionTime": "11:08:08",
+                "text": "On agreeing to the Wasserman Schultz amendment (A050) Failed by recorded vote: 212 - 215 (Roll no. 63). (consideration: CR H450)"
+            },
+            "number": "51",
+            "purpose": "Amendment sought to exclude the Big Cypress National Reserve.",
+            "type": "HAMDT",
+            "updateDate": "2023-11-06T20:49:36Z",
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/51?format=json"
+        }
+    ],
+    "pagination": {
+        "count": 4597,
+        "next": "https://api.congress.gov/v3/amendment/118?offset=50&limit=50&format=json"
+    },
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

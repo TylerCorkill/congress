@@ -1,0 +1,35 @@
+{
+    "houseCommunication": {
+        "abstract": "A letter from the Under Secretary, Acquisition and Sustainment, Department of Defense, transmitting a Determination and Explanation Concerning the Cost of Complying with the Requirements of 10 U.S.C. section 4377(a)(2), (3) and (5), pursuant to 10 U.S.C. 4376(b)(1); Added by Public Law 116–283, div. A, title XVIII, section 1850(a); (134 Stat. 4265); to the Committee on Armed Services.",
+        "chamber": "House",
+        "committees": [
+            {
+                "name": "Armed Services Committee",
+                "referralDate": "2023-07-19",
+                "systemCode": "hsas00",
+                "url": "https://api.congress.gov/v3/committee/house/hsas00?format=xml"
+            }
+        ],
+        "communicationType": {
+            "code": "EC",
+            "name": "Executive Communication"
+        },
+        "congress": 118,
+        "congressionalRecordDate": "2023-07-19",
+        "isRulemaking": "False",
+        "legalAuthority": "10 U.S.C. 4376(b)(1); Added by Public Law 116–283, div. A, title XVIII, section 1850(a); (134 Stat. 4265)",
+        "number": 1413,
+        "reportNature": "A Determination and Explanation Concerning the Cost of Complying with the Requirements of 10 U.S.C. section 4377(a)(2), (3) and (5).",
+        "sessionNumber": 1,
+        "submittingAgency": "Department of Defense",
+        "submittingOfficial": "Under Secretary, Acquisition and Sustainment",
+        "updateDate": "2026-09-14"
+    },
+    "request": {
+        "communicationNum": "1413",
+        "congress": "118",
+        "contentType": "application/json",
+        "execCommunicationType": "ec",
+        "format": "json"
+    }
+}

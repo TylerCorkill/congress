@@ -1,0 +1,41 @@
+{
+    "houseCommunication": {
+        "abstract": "A letter from the Chief of Staff, Media Bureau, Federal Communications Commission, transmitting the Commission's final rule - Amendment of Section 73.622(j), Table of Allotments, Television Broadcast Stations (Norwell, Massachusetts) [MB Docket No.: 22-376] (RM-11934) received January 17, 2023, pursuant to 5 U.S.C. 801(a)(1)(A); Public Law 104–121, section 251; (110 Stat. 868); to the Committee on Energy and Commerce.",
+        "chamber": "House",
+        "committees": [
+            {
+                "name": "Energy and Commerce Committee",
+                "referralDate": "2023-01-30",
+                "systemCode": "hsif00",
+                "url": "https://api.congress.gov/v3/committee/house/hsif00?format=xml"
+            }
+        ],
+        "communicationType": {
+            "code": "EC",
+            "name": "Executive Communication"
+        },
+        "congress": 118,
+        "congressionalRecordDate": "2023-01-30",
+        "isRulemaking": "True",
+        "legalAuthority": "5 U.S.C. 801(a)(1)(A); Public Law 104–121, section 251; (110 Stat. 868)",
+        "matchingRequirements": [
+            {
+                "number": 8070,
+                "url": "https://api.congress.gov/v3/house-requirement/8070"
+            }
+        ],
+        "number": 267,
+        "reportNature": "The Commission's final rule - Amendment of Section 73.622(j), Table of Allotments, Television Broadcast Stations (Norwell, Massachusetts) [MB Docket No.: 22-376] (RM-11934) received January 17, 2023.",
+        "sessionNumber": 1,
+        "submittingAgency": "Federal Communications Commission",
+        "submittingOfficial": "Chief of Staff, Media Bureau",
+        "updateDate": "2026-04-29"
+    },
+    "request": {
+        "communicationNum": "267",
+        "congress": "118",
+        "contentType": "application/json",
+        "execCommunicationType": "ec",
+        "format": "json"
+    }
+}

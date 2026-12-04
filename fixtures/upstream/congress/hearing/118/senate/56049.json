@@ -1,0 +1,41 @@
+{
+    "hearing": {
+        "chamber": "Senate",
+        "citation": "S.Hrg.118-356",
+        "committees": [
+            {
+                "name": "Senate Government Operations Committee",
+                "systemCode": "ssga00",
+                "url": "https://api.congress.gov/v3/committee/senate/ssga00?format=json"
+            }
+        ],
+        "congress": 118,
+        "dates": [
+            {
+                "date": "2024-06-18"
+            }
+        ],
+        "formats": [
+            {
+                "type": "Formatted Text",
+                "url": "https://congress.gov/118/chrg/CHRG-118shrg56049/generated/CHRG-118shrg56049.htm"
+            },
+            {
+                "type": "PDF",
+                "url": "https://congress.gov/118/chrg/CHRG-118shrg56049/CHRG-118shrg56049.pdf"
+            }
+        ],
+        "jacketNumber": 56049,
+        "libraryOfCongressIdentifier": "LC76073",
+        "number": 356,
+        "title": "BOEING'S BROKEN SAFETY CULTURE: CEO DAVE CALHOUN TESTIFIES",
+        "updateDate": "2026-12-02T04:06:33Z"
+    },
+    "request": {
+        "chamber": "senate",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "56049"
+    }
+}

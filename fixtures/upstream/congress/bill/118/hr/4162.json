@@ -1,0 +1,76 @@
+{
+    "bill": {
+        "actions": {
+            "count": 4,
+            "url": "https://api.congress.gov/v3/bill/118/hr/4162/actions?format=json"
+        },
+        "committees": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hr/4162/committees?format=json"
+        },
+        "congress": 118,
+        "constitutionalAuthorityStatementText": "<pre>\n[Congressional Record Volume 169, Number 105 (Thursday, June 15, 2023)]\n[House]\nFrom the Congressional Record Online through the Government Publishing Office [<a href=\"https://www.gpo.gov\">www.gpo.gov</a>]\nBy Mr. C. SCOTT FRANKLIN of Florida:\nH.R. 4162.\nCongress has the power to enact this legislation pursuant\nto the following:\nCongress is granted the authority to introduce and enact\nthis legislation pursuant to Article 1, Section 8 of the U.S.\nConstitution\nThe single subject of this legislation is:\nTo amend the Food, Agriculture, Conservation, and Trade Act\nof 1990 to include additional priorities as research and\nextension initiatives, and for other purposes.\n[Page H2960]\n</pre>",
+        "cosponsors": {
+            "count": 8,
+            "countIncludingWithdrawnCosponsors": 8,
+            "url": "https://api.congress.gov/v3/bill/118/hr/4162/cosponsors?format=json"
+        },
+        "introducedDate": "2023-06-15",
+        "latestAction": {
+            "actionDate": "2023-08-21",
+            "text": "Referred to the Subcommittee on Conservation, Research, and Biotechnology."
+        },
+        "legislationUrl": "https://www.congress.gov/bill/118th-congress/house-bill/4162",
+        "number": "4162",
+        "originChamber": "House",
+        "originChamberCode": "H",
+        "policyArea": {
+            "name": "Agriculture and Food"
+        },
+        "relatedBills": {
+            "count": 2,
+            "url": "https://api.congress.gov/v3/bill/118/hr/4162/relatedbills?format=json"
+        },
+        "sponsors": [
+            {
+                "bioguideId": "F000472",
+                "district": 18,
+                "firstName": "C.",
+                "fullName": "Rep. Franklin, C. Scott [R-FL-18]",
+                "isByRequest": "N",
+                "lastName": "Franklin",
+                "middleName": "Scott",
+                "party": "R",
+                "state": "FL",
+                "url": "https://api.congress.gov/v3/member/F000472?format=json"
+            }
+        ],
+        "subjects": {
+            "count": 8,
+            "url": "https://api.congress.gov/v3/bill/118/hr/4162/subjects?format=json"
+        },
+        "summaries": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hr/4162/summaries?format=json"
+        },
+        "textVersions": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hr/4162/text?format=json"
+        },
+        "title": "Land Grant Research Prioritization Act of 2023",
+        "titles": {
+            "count": 3,
+            "url": "https://api.congress.gov/v3/bill/118/hr/4162/titles?format=json"
+        },
+        "type": "HR",
+        "updateDate": "2026-11-20T19:33:15Z",
+        "updateDateIncludingText": "2026-11-26T17:27:38Z"
+    },
+    "request": {
+        "billNumber": "4162",
+        "billType": "hr",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

@@ -1,0 +1,30 @@
+{
+    "request": {
+        "communicationNum": "239",
+        "congress": "118",
+        "contentType": "application/json",
+        "execCommunicationType": "ec",
+        "format": "json"
+    },
+    "senateCommunication": {
+        "abstract": "A communication from the Management and Program Analyst, Federal Aviation Administration, Department of Transportation, transmitting, pursuant to law, the report of a rule entitled \"Final Rule; Technical Amendments; Miscellaneous Amendments\" ((RIN2120-AL53)(FAA-2022-1355)) received during adjournment of the Senate in the Office of the President of the Senate on January 19, 2023; to the Committee on Commerce, Science, and Transportation.",
+        "chamber": "Senate",
+        "committees": [
+            {
+                "name": "Commerce, Science, and Transportation Committee",
+                "referralDate": "2023-01-31",
+                "systemCode": "sscm00",
+                "url": "https://api.congress.gov/v3/committee/senate/sscm00?format=json"
+            }
+        ],
+        "communicationType": {
+            "code": "EC",
+            "name": "Executive Communication"
+        },
+        "congress": 118,
+        "congressionalRecordDate": "2023-01-31",
+        "number": 239,
+        "sessionNumber": 1,
+        "updateDate": "2026-08-10T13:07:42Z"
+    }
+}

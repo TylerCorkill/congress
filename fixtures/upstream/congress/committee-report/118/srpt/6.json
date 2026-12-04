@@ -1,0 +1,36 @@
+{
+    "committeeReports": [
+        {
+            "chamber": "Senate",
+            "citation": "S. Rept. 118-6",
+            "committees": [
+                {
+                    "name": "Energy and Natural Resources Committee",
+                    "systemCode": "sseg00",
+                    "url": "https://api.congress.gov/v3/committee/senate/sseg00?format=json"
+                }
+            ],
+            "congress": 118,
+            "isConferenceReport": false,
+            "issueDate": "2023-03-29T04:00:00Z",
+            "number": 6,
+            "part": 1,
+            "reportType": "S.Rept.",
+            "sessionNumber": 1,
+            "text": {
+                "count": 2,
+                "url": "https://api.congress.gov/v3/committee-report/118/srpt/6/text?format=json"
+            },
+            "title": "HISTORY, JURISDICTION, AND A SUMMARY OF ACTIVITIES OF THE COMMITTEE ON ENERGY AND NATURAL RESOURCES DURING THE 117TH CONGRESS",
+            "type": "SRPT",
+            "updateDate": "2025-05-27T14:16:45Z"
+        }
+    ],
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "reportNumber": "6",
+        "reportType": "srpt"
+    }
+}

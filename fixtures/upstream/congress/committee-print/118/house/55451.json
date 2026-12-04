@@ -1,0 +1,34 @@
+{
+    "committeePrint": [
+        {
+            "chamber": "House",
+            "citation": "118-10",
+            "committees": [
+                {
+                    "name": "Oversight and Government Reform Committee",
+                    "systemCode": "hsgo00",
+                    "url": "https://api.congress.gov/v3/committee/house/hsgo00?format=json"
+                }
+            ],
+            "congress": 118,
+            "jacketNumber": 55451,
+            "number": "10",
+            "text": {
+                "count": 2,
+                "url": "https://api.congress.gov/v3/committee-print/118/house/55451/text?format=json"
+            },
+            "title": "FULL COMMITTEE BUSINESS MEETING: MARK-UP OF SEVERAL BILLS AND POSTAL-NAMING MEASURES",
+            "updateDate": "2024-12-10T01:28:15Z"
+        }
+    ],
+    "pagination": {
+        "count": 1
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "55451"
+    }
+}

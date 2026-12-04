@@ -1,0 +1,54 @@
+{
+    "committeePrint": [
+        {
+            "chamber": "House",
+            "citation": "118-CP",
+            "committees": [
+                {
+                    "name": "Committee on House Administration",
+                    "systemCode": "hsha00",
+                    "url": "https://api.congress.gov/v3/committee/house/hsha00?format=json"
+                }
+            ],
+            "congress": 118,
+            "jacketNumber": 57717,
+            "number": "CP",
+            "text": {
+                "count": 2,
+                "url": "https://api.congress.gov/v3/committee-print/118/house/57717/text?format=json"
+            },
+            "title": "OF THE SELECT SUBCOMMITTEE ON THE CORONAVIRUS PANDEMIC OF THE COMMITTEE ON OVERSIGHT AND ACCOUNTABILITY U.S. HOUSE OF REPRESENTATIVES ONE HUNDRED EIGHTEENTH CONGRESS SECOND SESSION",
+            "updateDate": "2025-02-06T15:58:15Z"
+        },
+        {
+            "chamber": "House",
+            "citation": "118-CP",
+            "committees": [
+                {
+                    "name": "Committee on House Administration",
+                    "systemCode": "hsha00",
+                    "url": "https://api.congress.gov/v3/committee/house/hsha00?format=json"
+                }
+            ],
+            "congress": 118,
+            "jacketNumber": 57717,
+            "number": "CP",
+            "text": {
+                "count": 2,
+                "url": "https://api.congress.gov/v3/committee-print/118/house/57717/text?format=json"
+            },
+            "title": "OF THE SELECT SUBCOMMITTEE ON THE CORONAVIRUS PANDEMIC OF THE COMMITTEE ON OVERSIGHT AND ACCOUNTABILITY U.S. HOUSE OF REPRESENTATIVES ONE HUNDRED EIGHTEENTH CONGRESS SECOND SESSION",
+            "updateDate": "2025-02-06T15:58:15Z"
+        }
+    ],
+    "pagination": {
+        "count": 2
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "57717"
+    }
+}

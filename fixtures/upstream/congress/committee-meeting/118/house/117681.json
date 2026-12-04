@@ -1,0 +1,129 @@
+{
+    "committeeMeeting": {
+        "chamber": "House",
+        "committees": [
+            {
+                "name": "House Veterans' Affairs Subcommittee on Economic Opportunity",
+                "systemCode": "hsvr10",
+                "url": "https://api.congress.gov/v3/committee/house/hsvr10?format=json"
+            }
+        ],
+        "congress": 118,
+        "date": "2024-09-26T17:00:00Z",
+        "eventId": "117681",
+        "hearingTranscript": [
+            {
+                "jacketNumber": 58232,
+                "url": "https://api.congress.gov/v3/hearing/118/house/58232?format=json"
+            },
+            {
+                "jacketNumber": 57177,
+                "url": "https://api.congress.gov/v3/hearing/118/house/57177?format=json"
+            }
+        ],
+        "location": {
+            "building": "Cannon House Office Building",
+            "room": "360"
+        },
+        "meetingDocuments": [
+            {
+                "description": "Witness List",
+                "documentType": "Hearing: Witness List",
+                "format": "PDF",
+                "name": "Witness List",
+                "url": "https://www.congress.gov/118/meeting/house/117681/documents/HHRG-118-VR10-WList-20240926.pdf"
+            },
+            {
+                "description": "Statement for the Record - MITRE",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Statement for the Record - MITRE",
+                "url": "https://www.congress.gov/118/meeting/house/117681/documents/HHRG-118-VR10-20240926-SD002.pdf"
+            },
+            {
+                "description": "Hearing Notice",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Hearing Notice",
+                "url": "https://www.congress.gov/118/meeting/house/117681/documents/HHRG-118-VR10-20240926-SD001.pdf"
+            },
+            {
+                "description": "Final Printed Hearing",
+                "documentType": "Hearing: Transcript",
+                "format": "PDF",
+                "name": "Final Printed Hearing",
+                "url": "https://www.congress.gov/118/meeting/house/117681/documents/HHRG-118-VR10-Transcript-20240926.pdf"
+            }
+        ],
+        "meetingStatus": "Scheduled",
+        "title": "Digital GI Bill in Disarray: Holding the Biden-Harris Administration Accountable for VA's Costly Mismanagement",
+        "type": "Hearing",
+        "updateDate": "2026-07-17T23:24:12Z",
+        "witnessDocuments": [
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117681/witnesses/HHRG-118-VR10-Wstate-DahlN-20240926.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117681/witnesses/HHRG-118-VR10-Wstate-BurkeR-20240926.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117681/witnesses/HHRG-118-VR10-Bio-ParkeJ-20240926.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117681/witnesses/HHRG-118-VR10-Bio-DahlN-20240926.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117681/witnesses/HHRG-118-VR10-Wstate-ParkeJ-20240926.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117681/witnesses/HHRG-118-VR10-TTF-ParkeJ-20240926.pdf"
+            }
+        ],
+        "witnesses": [
+            {
+                "name": "Mr. Ronald Burke",
+                "organization": "U.S. Department of Veterans Affairs, Veterans Benefits Administration",
+                "position": "Under Secretary for Policy and Oversight"
+            },
+            {
+                "name": "Mr. Robert Orifici",
+                "organization": "U.S. Department of Veterans Affairs, Veterans Benefits Administration",
+                "position": "Executive Director"
+            },
+            {
+                "name": "Mr. Joseph Garcia",
+                "organization": "U.S. Department of Veterans Affairs, Veterans Benefits Administration",
+                "position": "Executive Director, Education Services"
+            },
+            {
+                "name": "Mr. Nicholas Dahl",
+                "organization": "U.S. Department of Veterans Affairs, Office of the Inspector General",
+                "position": "Deputy Assistant Inspector General, Management and Administration"
+            },
+            {
+                "name": "Mr. Justin Parke",
+                "organization": "Accenture Federal Services",
+                "position": "Managing Director, DGIB Program Manager"
+            }
+        ]
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "eventId": "117681",
+        "format": "json"
+    }
+}

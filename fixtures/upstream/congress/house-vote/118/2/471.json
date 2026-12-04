@@ -1,0 +1,61 @@
+{
+    "houseRollCallVote": {
+        "amendmentAuthor": "Grijalva of Arizona Amendment No. 2",
+        "amendmentNumber": "1229",
+        "amendmentType": "HAMDT",
+        "congress": 118,
+        "identifier": 11822024471,
+        "legislationNumber": "1449",
+        "legislationType": "HR",
+        "legislationUrl": "https://www.congress.gov/amendment/118/house-amendment/1229",
+        "result": "Failed",
+        "rollCallNumber": 471,
+        "sessionNumber": 2,
+        "sourceDataURL": "https://clerk.house.gov/evs/2024/roll471.xml",
+        "startDate": "2024-11-19T16:33:00-05:00",
+        "updateDate": "2025-05-30T23:25:35-04:00",
+        "votePartyTotal": [
+            {
+                "nayTotal": 212,
+                "notVotingTotal": 10,
+                "party": {
+                    "name": "Republican",
+                    "type": "R"
+                },
+                "presentTotal": 0,
+                "voteParty": "R",
+                "yeaTotal": 0
+            },
+            {
+                "nayTotal": 3,
+                "notVotingTotal": 17,
+                "party": {
+                    "name": "Democrat",
+                    "type": "D"
+                },
+                "presentTotal": 0,
+                "voteParty": "D",
+                "yeaTotal": 196
+            },
+            {
+                "nayTotal": 0,
+                "notVotingTotal": 0,
+                "party": {
+                    "name": "Independent",
+                    "type": "I"
+                },
+                "presentTotal": 0,
+                "voteParty": "I",
+                "yeaTotal": 0
+            }
+        ],
+        "voteQuestion": "On Agreeing to the Amendment",
+        "voteType": "Recorded Vote"
+    },
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "session": "2"
+    }
+}

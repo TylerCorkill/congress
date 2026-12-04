@@ -1,0 +1,34 @@
+{
+    "committeePrint": [
+        {
+            "chamber": "Senate",
+            "citation": "118-28",
+            "committees": [
+                {
+                    "name": "Budget Committee",
+                    "systemCode": "ssbu00",
+                    "url": "https://api.congress.gov/v3/committee/senate/ssbu00?format=json"
+                }
+            ],
+            "congress": 118,
+            "jacketNumber": 57664,
+            "number": "28",
+            "text": {
+                "count": 2,
+                "url": "https://api.congress.gov/v3/committee-print/118/senate/57664/text?format=json"
+            },
+            "title": "TAX EXPENDITURES - Compendium of Background Material on Individual Provisions",
+            "updateDate": "2025-06-23T14:28:19Z"
+        }
+    ],
+    "pagination": {
+        "count": 1
+    },
+    "request": {
+        "chamber": "senate",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "57664"
+    }
+}

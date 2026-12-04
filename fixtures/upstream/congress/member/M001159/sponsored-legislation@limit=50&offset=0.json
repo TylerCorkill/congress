@@ -1,0 +1,756 @@
+{
+    "pagination": {
+        "count": 215,
+        "next": "https://api.congress.gov/v3/member/M001159/sponsored-legislation?offset=50&limit=50&format=json"
+    },
+    "request": {
+        "bioguideId": "m001159",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 118,
+            "introducedDate": "2024-12-04",
+            "latestAction": {
+                "actionDate": "2024-12-04",
+                "text": "Referred to the Committee on Ways and Means, and in addition to the Committee on Veterans' Affairs, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "10296",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "ABLE Tomorrow Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10296?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-06",
+            "latestAction": {
+                "actionDate": "2024-09-17",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "9484",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "RELIEVE Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9484?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-28",
+            "latestAction": {
+                "actionDate": "2024-06-28",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "8905",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "MIRACLE Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8905?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-25",
+            "latestAction": {
+                "actionDate": "2024-06-25",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "8818",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "American Privacy Rights Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8818?format=json"
+        },
+        {
+            "amendmentNumber": "953",
+            "congress": 118,
+            "introducedDate": "2024-06-04",
+            "latestAction": {
+                "actionDate": "2024-06-04",
+                "actionTime": "15:02:44",
+                "text": "On agreeing to the Rodgers (WA) amendment (A026) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/953?format=json"
+        },
+        {
+            "amendmentNumber": "952",
+            "congress": 118,
+            "introducedDate": "2024-06-04",
+            "latestAction": {
+                "actionDate": "2024-06-04",
+                "actionTime": "14:59:37",
+                "text": "On agreeing to the Rodgers (WA) amendment (A025) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/952?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-14",
+            "latestAction": {
+                "actionDate": "2024-05-17",
+                "text": "Referred to the Subcommittee on Environment, Manufacturing, and Critical Materials."
+            },
+            "number": "8395",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "AUDIT EPA Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8395?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-23",
+            "latestAction": {
+                "actionDate": "2024-04-26",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "8106",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "To amend title XIX of the Social Security Act to increase transparency and expand coverage options with respect to home and community-based services under a Medicaid waiver.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8106?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-10",
+            "latestAction": {
+                "actionDate": "2024-04-10",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "1130",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Supporting the designation of April 2024 as the \"Month of the Military Child\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1130?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-16",
+            "latestAction": {
+                "actionDate": "2024-02-16",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "7405",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Hannah Cvancara Service Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7405?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-16",
+            "latestAction": {
+                "actionDate": "2024-09-18",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+            },
+            "number": "7406",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "DeOndra Dixon INCLUDE Project Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7406?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-07",
+            "latestAction": {
+                "actionDate": "2024-02-09",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "7268",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "DeOndra Dixon INCLUDE Project Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7268?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-15",
+            "latestAction": {
+                "actionDate": "2024-12-05",
+                "text": "Placed on the Union Calendar, Calendar No. 670."
+            },
+            "number": "6435",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "MALDEN Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6435?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-08",
+            "latestAction": {
+                "actionDate": "2023-12-11",
+                "actionTime": "19:13:20",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "5378",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Lower Costs, More Transparency Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5378?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-20",
+            "latestAction": {
+                "actionDate": "2023-09-21",
+                "text": "Referred to the Subcommittee on Forestry."
+            },
+            "number": "4228",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "FORESTS Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4228?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-08-01",
+            "latestAction": {
+                "actionDate": "2023-08-01",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "5126",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Safe to Tell Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5126?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-03-03",
+            "latestAction": {
+                "actionDate": "2023-07-25",
+                "actionTime": "19:02:18",
+                "text": "On motion to suspend the rules and pass the bill, as amended Failed by the Yeas and Nays: (2/3 required): 250 - 163, 1 Present (Roll no. 365)."
+            },
+            "number": "1338",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "SAT Streamlining Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1338?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-11",
+            "latestAction": {
+                "actionDate": "2024-11-19",
+                "text": "Placed on the Union Calendar, Calendar No. 627."
+            },
+            "number": "4529",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Public Health Guidance Transparency and Accountability Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4529?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-30",
+            "latestAction": {
+                "actionDate": "2023-07-12",
+                "text": "Ordered to be Reported in the Nature of a Substitute (Amended) by the Yeas and Nays: 23 - 20."
+            },
+            "number": "4435",
+            "policyArea": {
+                "name": "Economics and Public Finance"
+            },
+            "title": "Unauthorized Spending Accountability Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4435?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-12",
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Ordered to be Reported (Amended) by the Yeas and Nays: 28 - 19."
+            },
+            "number": "4045",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Hydropower Clean Energy Future Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4045?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-22",
+            "latestAction": {
+                "actionDate": "2024-08-13",
+                "text": "Placed on the Union Calendar, Calendar No. 526."
+            },
+            "number": "3565",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Spectrum Auction Reauthorization Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3565?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-22",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "3561",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "PATIENT Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3561?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-01-24",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "485",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Protecting Health Care for All Patients Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/485?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-15",
+            "latestAction": {
+                "actionDate": "2023-05-17",
+                "text": "Forwarded by Subcommittee to Full Committee in the Nature of a Substitute (Amended) by the Yeas and Nays: 27 - 0 ."
+            },
+            "number": "3281",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Transparent PRICE Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3281?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-15",
+            "latestAction": {
+                "actionDate": "2023-05-19",
+                "text": "Referred to the Subcommittee on Communications and Technology."
+            },
+            "number": "3296",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Wildfire Communications Resiliency Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3296?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-15",
+            "latestAction": {
+                "actionDate": "2023-05-17",
+                "text": "Forwarded by Subcommittee to Full Committee by Voice Vote ."
+            },
+            "number": "3345",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "To amend the Communications Act of 1934 to extend the authority of the Federal Communications Commission to grant a license or construction permit through a system of competitive bidding.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3345?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-05",
+            "latestAction": {
+                "actionDate": "2023-05-23",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "3114",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Town Halls for Veterans Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3114?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-04-27",
+            "latestAction": {
+                "actionDate": "2023-10-19",
+                "text": "Ordered to be Reported (Amended) by the Yeas and Nays: 42 - 0."
+            },
+            "number": "2973",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "MARITIME Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2973?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-04-18",
+            "latestAction": {
+                "actionDate": "2023-04-18",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "2691",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Transparent PRICE Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2691?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-04-17",
+            "latestAction": {
+                "actionDate": "2023-04-17",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "301",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Supporting the designation of April 2023 as the \"Month of the Military Child\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/301?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-03-14",
+            "latestAction": {
+                "actionDate": "2023-03-28",
+                "text": "Placed on the Union Calendar, Calendar No. 19."
+            },
+            "number": "1603",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Homeowner Energy Freedom Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1603?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-03-09",
+            "latestAction": {
+                "actionDate": "2023-03-09",
+                "text": "Referred to the Committee on Oversight and Accountability, and in addition to the Committees on Rules, and the Budget, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "1518",
+            "policyArea": {
+                "name": "Economics and Public Finance"
+            },
+            "title": "Unauthorized Spending Accountability Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1518?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-02-02",
+            "latestAction": {
+                "actionDate": "2024-04-24",
+                "text": "Became Public Law No: 118-50."
+            },
+            "number": "815",
+            "policyArea": {
+                "name": "Economics and Public Finance"
+            },
+            "title": "Making emergency supplemental appropriations for the fiscal year ending September 30, 2024, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/815?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-02-27",
+            "latestAction": {
+                "actionDate": "2023-02-27",
+                "text": "Referred to the House Committee on House Administration."
+            },
+            "number": "174",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Providing amounts for the expenses of the Committee on Energy and Commerce in the One Hundred Eighteenth Congress.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/174?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-02-21",
+            "latestAction": {
+                "actionDate": "2023-03-03",
+                "text": "Referred to the Subcommittee on Communications and Technology."
+            },
+            "number": "1108",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "To amend the Communications Act of 1934 to extend the authority of the Federal Communications Commission to grant a license or construction permit through a system of competitive bidding.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1108?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-02-14",
+            "latestAction": {
+                "actionDate": "2024-05-13",
+                "text": "Became Public Law No: 118-62."
+            },
+            "number": "1042",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Prohibiting Russian Uranium Imports Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1042?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-01-09",
+            "latestAction": {
+                "actionDate": "2023-01-25",
+                "text": "Read the second time. Placed on Senate Legislative Calendar under General Orders. Calendar No. 4."
+            },
+            "number": "22",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Protecting America’s Strategic Petroleum Reserve from China Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/22?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-01-09",
+            "latestAction": {
+                "actionDate": "2023-01-30",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Energy and Natural Resources."
+            },
+            "number": "21",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Strategic Production Response Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/21?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-12-08",
+            "latestAction": {
+                "actionDate": "2022-12-08",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "9463",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "SAT Streamlining Act of 2022",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/9463?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-10-25",
+            "latestAction": {
+                "actionDate": "2022-10-26",
+                "text": "Referred to the Subcommittee on Energy."
+            },
+            "number": "9234",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Critical Electric Infrastructure Cybersecurity Incident Reporting Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/9234?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-09-29",
+            "latestAction": {
+                "actionDate": "2022-09-29",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "9073",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Hannah Cvancara Service Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/9073?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-07-26",
+            "latestAction": {
+                "actionDate": "2022-07-26",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "8488",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Protecting America’s Strategic Petroleum Reserve from China Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/8488?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-07-26",
+            "latestAction": {
+                "actionDate": "2022-09-30",
+                "text": "Placed on the House Calendar, Calendar No. 140."
+            },
+            "number": "1284",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Of inquiry directing the Secretary of Health and Human Services to provide certain documentation to the House of Representatives relating to the negotiation of prices for prescription drugs under the Medicare prescription drug program.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/117/hres/1284?format=json"
+        },
+        {
+            "amendmentNumber": "235",
+            "congress": 117,
+            "introducedDate": "2022-06-22",
+            "latestAction": {
+                "actionDate": "2022-06-22",
+                "actionTime": "18:11:43",
+                "text": "On agreeing to the Rodgers (WA) amendment (A005) Agreed to by the Yeas and Nays: 320 - 103 (Roll no. 284). "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/hamdt/235?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-06-15",
+            "latestAction": {
+                "actionDate": "2022-06-30",
+                "text": "Referred to the Subcommittee on Conservation and Forestry."
+            },
+            "number": "8091",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "FORESTS Act of 2022",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/8091?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-06-14",
+            "latestAction": {
+                "actionDate": "2022-11-01",
+                "text": "Referred to the Subcommittee on Crime, Terrorism, and Homeland Security."
+            },
+            "number": "8060",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Safe to Tell Act of 2022",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/8060?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-06-08",
+            "latestAction": {
+                "actionDate": "2022-06-08",
+                "text": "Referred to the Subcommittee on Middle East, North Africa and Global Counterterrorism."
+            },
+            "number": "7987",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "DEFEND Act of 2022",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/7987?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-05-31",
+            "latestAction": {
+                "actionDate": "2022-05-31",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "7924",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Bobby Moran Soldier’s Medal Retirement Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/7924?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-04-28",
+            "latestAction": {
+                "actionDate": "2022-04-29",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "7634",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Protecting Health Care for All Patients Act of 2022",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/7634?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-04-05",
+            "latestAction": {
+                "actionDate": "2022-04-05",
+                "text": "Referred to the House Committee on Oversight and Reform."
+            },
+            "number": "1032",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Supporting the designation of April 2022 as the \"Month of the Military Child\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/117/hres/1032?format=json"
+        }
+    ]
+}

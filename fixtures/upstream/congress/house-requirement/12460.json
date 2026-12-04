@@ -1,0 +1,20 @@
+{
+    "houseRequirement": {
+        "frequency": "Not later than 2 years after December 13, 2016.",
+        "legalAuthority": "Public Law 114–255, section 12004(b); (130 Stat. 1275)",
+        "matchingCommunications": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/house-requirement/12460/matching-communications?format=json"
+        },
+        "nature": "Study on Medicaid emergency psychiatric demonstration project.",
+        "number": 12460,
+        "parentAgency": "Department of Health and Human Services",
+        "submittingAgency": "Department of Health and Human Services",
+        "submittingOfficial": "Secretary",
+        "updateDate": "2021-11-05"
+    },
+    "request": {
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

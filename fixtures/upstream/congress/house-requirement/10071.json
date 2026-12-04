@@ -1,0 +1,20 @@
+{
+    "houseRequirement": {
+        "frequency": "Not later than December 1 of each year.",
+        "legalAuthority": "10 U.S.C. 2249c(c); Public Law 108–136, section 1221(a)(1); (117 Stat. 1651)",
+        "matchingCommunications": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/house-requirement/10071/matching-communications?format=json"
+        },
+        "nature": "Administering funds for education and training of foreign visitors.",
+        "number": 10071,
+        "parentAgency": "Department of Defense",
+        "submittingAgency": "Department of Defense",
+        "submittingOfficial": "Secretary",
+        "updateDate": "2021-11-05"
+    },
+    "request": {
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

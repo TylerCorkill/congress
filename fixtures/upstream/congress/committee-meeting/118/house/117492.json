@@ -1,0 +1,480 @@
+{
+    "committeeMeeting": {
+        "chamber": "House",
+        "committees": [
+            {
+                "name": "House Veterans' Affairs Subcommittee on Disability Assistance and Memorial Affairs",
+                "systemCode": "hsvr09",
+                "url": "https://api.congress.gov/v3/committee/house/hsvr09?format=json"
+            }
+        ],
+        "congress": 118,
+        "date": "2024-07-10T14:15:00Z",
+        "eventId": "117492",
+        "hearingTranscript": [
+            {
+                "jacketNumber": 56848,
+                "url": "https://api.congress.gov/v3/hearing/118/house/56848?format=json"
+            }
+        ],
+        "location": {
+            "building": "Cannon House Office Building",
+            "room": "360"
+        },
+        "meetingDocuments": [
+            {
+                "description": "Witness List",
+                "documentType": "Hearing: Witness List",
+                "format": "PDF",
+                "name": "Witness List",
+                "url": "https://www.congress.gov/118/meeting/house/117492/documents/HHRG-118-VR09-WList-20240710.pdf"
+            },
+            {
+                "description": "H.R. 2971, Veterans Claims Education Act of 2023 (Rep. Peters)",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 2971, Veterans Claims Education Act of 2023 (Rep. Peters)",
+                "url": "https://www.congress.gov/118/meeting/house/117492/documents/BILLS-1182971ih.pdf"
+            },
+            {
+                "description": "H.R. 7729, Dennis and Lois Krisfalusy Act (Rep. Reschenthaler)",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 7729, Dennis and Lois Krisfalusy Act (Rep. Reschenthaler)",
+                "url": "https://www.congress.gov/118/meeting/house/117492/documents/BILLS-1187729ih.pdf"
+            },
+            {
+                "description": "H.R. 8792, Flowers for Fallen Heroes Act of 2024 (Rep. Zinke)",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 8792, Flowers for Fallen Heroes Act of 2024 (Rep. Zinke)",
+                "url": "https://www.congress.gov/118/meeting/house/117492/documents/BILLS-1188792ih.pdf"
+            },
+            {
+                "description": "H.R. 8910, Dayton National Cemetery Expansion Act of 2024 (Rep. Turner)",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 8910, Dayton National Cemetery Expansion Act of 2024 (Rep. Turner)",
+                "url": "https://www.congress.gov/118/meeting/house/117492/documents/BILLS-1188910ih.pdf"
+            },
+            {
+                "description": "H.R. 6507, Mark Our Place Act (Rep. Luttrell)",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 6507, Mark Our Place Act (Rep. Luttrell)",
+                "url": "https://www.congress.gov/118/meeting/house/117492/documents/BILLS-1186507ih.pdf"
+            },
+            {
+                "description": "H.R. 8893, Preserving Veterans’ Legacy Act of 2024 (Rep. James)",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 8893, Preserving Veterans’ Legacy Act of 2024 (Rep. James)",
+                "url": "https://www.congress.gov/118/meeting/house/117492/documents/BILLS-1188893ih.pdf"
+            },
+            {
+                "description": "H.R. XXXX, Veterans 2nd Amendment Restoration Act",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. XXXX, Veterans 2nd Amendment Restoration Act",
+                "url": "https://www.congress.gov/118/meeting/house/117492/documents/BILLS-118Xih.pdf"
+            },
+            {
+                "description": "H.R. 8874, Modernizing All Veterans and Survivors Claims Processing Act (Rep. Valadeo)",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 8874, Modernizing All Veterans and Survivors Claims Processing Act (Rep. Valadeo)",
+                "url": "https://www.congress.gov/118/meeting/house/117492/documents/BILLS-1188874ih.pdf"
+            },
+            {
+                "description": "Statement for the Record - Veterans of Foreign Wars of the US",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Statement for the Record - Veterans of Foreign Wars of the US",
+                "url": "https://www.congress.gov/118/meeting/house/117492/documents/HHRG-118-VR09-20240710-SD003.pdf"
+            },
+            {
+                "description": "H.R. 6362, Protecting Benefits for Disabled Veterans Act of 2023 (Rep. Waters)",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 6362, Protecting Benefits for Disabled Veterans Act of 2023 (Rep. Waters)",
+                "url": "https://www.congress.gov/118/meeting/house/117492/documents/BILLS-1186362ih.pdf"
+            },
+            {
+                "description": "H.R. 8879, Improving VA  Training for Military Sexual Trauma Claims Act (Rep. Young)",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 8879, Improving VA  Training for Military Sexual Trauma Claims Act (Rep. Young)",
+                "url": "https://www.congress.gov/118/meeting/house/117492/documents/BILLS-1188879ih.pdf"
+            },
+            {
+                "description": "H.R. 8880, Simplifying Forms for Veterans Claims Act (Rep. Duarte)",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 8880, Simplifying Forms for Veterans Claims Act (Rep. Duarte)",
+                "url": "https://www.congress.gov/118/meeting/house/117492/documents/BILLS-1188880ih.pdf"
+            },
+            {
+                "description": "H.R. XXXX, VA Insurance Improvement Act",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. XXXX, VA Insurance Improvement Act",
+                "url": "https://www.congress.gov/118/meeting/house/117492/documents/BILLS-118XXXXXih.pdf"
+            },
+            {
+                "description": "H.R. XXXX, Veterans’ Burial Improvement Act",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. XXXX, Veterans’ Burial Improvement Act",
+                "url": "https://www.congress.gov/118/meeting/house/117492/documents/BILLS-118XXXXih.pdf"
+            },
+            {
+                "description": "Statement for the Record - Healthcare Leadership Council",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Statement for the Record - Healthcare Leadership Council",
+                "url": "https://www.congress.gov/118/meeting/house/117492/documents/HHRG-118-VR09-20240710-SD002.pdf"
+            },
+            {
+                "description": "H.R. 8881, Rural Veterans’ Improved Access to Benefits Act of 2024 (Rep. Ciscomani)",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 8881, Rural Veterans’ Improved Access to Benefits Act of 2024 (Rep. Ciscomani)",
+                "url": "https://www.congress.gov/118/meeting/house/117492/documents/BILLS-1188881ih.pdf"
+            },
+            {
+                "description": "Statement for the Record - National Association of Counties",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Statement for the Record - National Association of Counties",
+                "url": "https://www.congress.gov/118/meeting/house/117492/documents/HHRG-118-VR09-20240710-SD004.pdf"
+            },
+            {
+                "description": "Statement for the Record - Rep. McGarvey",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Statement for the Record - Rep. McGarvey",
+                "url": "https://www.congress.gov/118/meeting/house/117492/documents/HHRG-118-VR09-20240710-SD006.pdf"
+            },
+            {
+                "description": "Statement for the Record - Disabled American Veterans",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Statement for the Record - Disabled American Veterans",
+                "url": "https://www.congress.gov/118/meeting/house/117492/documents/HHRG-118-VR09-20240710-SD008.pdf"
+            },
+            {
+                "description": "Document for the Record - Georgetown University, Center on Education and the Workforce",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Document for the Record - Georgetown University, Center on Education and the Workforce",
+                "url": "https://www.congress.gov/118/meeting/house/117492/documents/HHRG-118-VR09-20240710-SD010.pdf"
+            },
+            {
+                "description": "Statement for the Record - Georgetown University, Center on Education and the Workforce",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Statement for the Record - Georgetown University, Center on Education and the Workforce",
+                "url": "https://www.congress.gov/118/meeting/house/117492/documents/HHRG-118-VR09-20240710-SD009.pdf"
+            },
+            {
+                "description": "Statement for the Record - Mr. Vollman",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Statement for the Record - Mr. Vollman",
+                "url": "https://www.congress.gov/118/meeting/house/117492/documents/HHRG-118-VR09-20240710-SD011.pdf"
+            },
+            {
+                "description": "Statement for the Record - Rep. Kim",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Statement for the Record - Rep. Kim",
+                "url": "https://www.congress.gov/118/meeting/house/117492/documents/HHRG-118-VR09-20240710-SD007.pdf"
+            },
+            {
+                "description": "H.R. XXXX, Survivor Benefits Update Act",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. XXXX, Survivor Benefits Update Act",
+                "url": "https://www.congress.gov/118/meeting/house/117492/documents/BILLS-118XXXih.pdf"
+            },
+            {
+                "description": "H.R. XXXX, Safeguarding Veterans 2nd Amendment Rights Act",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. XXXX, Safeguarding Veterans 2nd Amendment Rights Act",
+                "url": "https://www.congress.gov/118/meeting/house/117492/documents/BILLS-118XXih.pdf"
+            },
+            {
+                "description": "H.R. 8854, Ensuring Veterans’ Final Resting Place Act of 2024 (Rep. Yakym)",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 8854, Ensuring Veterans’ Final Resting Place Act of 2024 (Rep. Yakym)",
+                "url": "https://www.congress.gov/118/meeting/house/117492/documents/BILLS-1188854ih.pdf"
+            },
+            {
+                "description": "H.R. XXXX, Board of Veterans Appeals’ Attorney Retention and Backlog Reduction Act",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. XXXX, Board of Veterans Appeals’ Attorney Retention and Backlog Reduction Act",
+                "url": "https://www.congress.gov/118/meeting/house/117492/documents/BILLS-118XXXXXXih.pdf"
+            },
+            {
+                "description": "Final Printed Hearing",
+                "documentType": "Hearing: Transcript",
+                "format": "PDF",
+                "name": "Final Printed Hearing",
+                "url": "https://www.congress.gov/118/meeting/house/117492/documents/HHRG-118-VR09-Transcript-20240710.pdf"
+            },
+            {
+                "description": "Statement for the Record - Rep. Waters",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Statement for the Record - Rep. Waters",
+                "url": "https://www.congress.gov/118/meeting/house/117492/documents/HHRG-118-VR09-20240710-SD001.pdf"
+            }
+        ],
+        "meetingStatus": "Scheduled",
+        "title": "Legislative Hearing on: H.R. 2971, Veterans Claims Education Act of 2023; H.R. 6362, Protecting Benefits for Disabled Veterans Act of 2023; H.R. 6507, Mark Our Place Act; H.R. 7729, Dennis and Lois Krisfalusy Act; H.R. 8792, Flowers for Fallen Heroes Act of 2024; H.R. 8854, Ensuring Veterans’ Final Resting Place Act of 2024; H.R. 8910, Dayton National Cemetery Expansion Act of 2024; H.R. 8893, Preserving Veterans’ Legacy Act of 2024; H.R. 8874, Modernizing All Veterans and Survivors Claims Processing Act; H.R. 8881, Rural Veterans’ Improved Access to Benefits Act of 2024; H.R. 8879, Improving VA  Training for Military Sexual Trauma Claims Act; H.R. XXXX, Veterans 2nd Amendment Restoration Act; H.R. XXXX, Safeguarding Veterans 2nd Amendment Rights Act; H.R. 8880, Simplifying Forms for Veterans Claims Act; H.R. XXXX, Board of Veterans Appeals’ Attorney Retention and Backlog Reduction Act; H.R. XXXX, Veterans’ Burial Improvement Act; H.R. XXXX, VA Insurance Improvement Act; and H.R. XXXX, Survivor Benefits Update Act.",
+        "type": "Hearing",
+        "updateDate": "2026-03-04T19:47:26Z",
+        "witnessDocuments": [
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117492/witnesses/HHRG-118-VR09-Wstate-HollidayR-20240710.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117492/witnesses/HHRG-118-VR09-TTF-HollidayR-20240710.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117492/witnesses/HHRG-118-VR09-Wstate-DjouC-20240710.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117492/witnesses/HHRG-118-VR09-Bio-HollidayR-20240710.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117492/witnesses/HHRG-118-VR09-TTF-PowersG-20240710.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117492/witnesses/HHRG-118-VR09-TTF-FrielK-20240710.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117492/witnesses/HHRG-118-VR09-TTF-WheelerC-20240710.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117492/witnesses/HHRG-118-VR09-Wstate-WitterL-20240710.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117492/witnesses/HHRG-118-VR09-TTF-KeoghN-20240710.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117492/witnesses/HHRG-118-VR09-Bio-KeoghN-20240710.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117492/witnesses/HHRG-118-VR09-Bio-PowersG-20240710.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117492/witnesses/HHRG-118-VR09-TTF-LondonJ-20240710.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117492/witnesses/HHRG-118-VR09-Bio-FrielK-20240710.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117492/witnesses/HHRG-118-VR09-Bio-LondonJ-20240710.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117492/witnesses/HHRG-118-VR09-Wstate-WheelerC-20240710.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117492/witnesses/HHRG-118-VR09-Bio-WheelerC-20240710.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117492/witnesses/HHRG-118-VR09-Bio-WitterL-20240710.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117492/witnesses/HHRG-118-VR09-TTF-WitterL-20240710.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117492/witnesses/HHRG-118-VR09-TTF-MessengerK-20240710.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117492/witnesses/HHRG-118-VR09-Bio-CareyB-20240710.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117492/witnesses/HHRG-118-VR09-Bio-DjouC-20240710.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117492/witnesses/HHRG-118-VR09-TTF-CareyB-20240710.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117492/witnesses/HHRG-118-VR09-Wstate-CareyB-20240710.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117492/witnesses/HHRG-118-VR09-Bio-MessengerK-20240710.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117492/witnesses/HHRG-118-VR09-Wstate-KeoghN-20240710.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117492/witnesses/HHRG-118-VR09-TTF-DjouC-20240710.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117492/witnesses/HHRG-118-VR09-Wstate-PowersG-20240710.pdf"
+            }
+        ],
+        "witnesses": [
+            {
+                "name": "The Honorable Rudy Yakym",
+                "position": "Member of Congress"
+            },
+            {
+                "name": "Mr. Glenn Powers",
+                "organization": "U.S. Department of Veterans Affairs",
+                "position": "Deputy Undersecretary"
+            },
+            {
+                "name": "The Honorable John Duarte",
+                "position": "Member of Congress"
+            },
+            {
+                "name": "Mr. Jeffrey London",
+                "organization": "U.S. Department of Veterans Affairs",
+                "position": "Executive Director"
+            },
+            {
+                "name": "Ms. Kristina Messenger",
+                "organization": "U.S. Department of Veterans Affairs",
+                "position": "Deputy Executive Director of Operations"
+            },
+            {
+                "name": "Mr. Kevin Friel",
+                "organization": "U.S. Department of Veterans Affairs",
+                "position": "Deputy Director of Pension & Fiduciary Service"
+            },
+            {
+                "name": "Ms. Candace Wheeler",
+                "organization": "Tragedy Assistance Program for Survivors (TAPS)",
+                "position": "Director"
+            },
+            {
+                "name": "Ms. Lesley Witter",
+                "organization": "National Funeral Directors Association (NFDA)",
+                "position": "Senior Vice President"
+            },
+            {
+                "name": "Captain Bob \"Shoebob\" Carey",
+                "organization": "National Defense Committee",
+                "position": "Director, Chief Bottle Washer"
+            },
+            {
+                "name": "Mr. Robert M. \"Bob\" Holliday",
+                "position": "Gold Star son of Captain Karl O. \"Hap\" Holliday"
+            },
+            {
+                "name": "Mr. Nicholas Keogh",
+                "organization": "American Federation of Government Employees (AFGE)",
+                "position": "2nd Vice President"
+            },
+            {
+                "name": "The Honorable Ryan Zinke",
+                "position": "Member of Congress"
+            },
+            {
+                "name": "The Honorable Charles K. Djou",
+                "organization": "American Battle Monuments Commission",
+                "position": "Secretary & Chief Executive"
+            },
+            {
+                "name": "The Honorable Ryan Zinke",
+                "position": "Member of Congress"
+            },
+            {
+                "name": "The Honorable Young Kim",
+                "position": "Member of Congress"
+            },
+            {
+                "name": "The Honorable Rudy Yakym",
+                "position": "Member of Congress"
+            },
+            {
+                "name": "The Honorable John Duarte",
+                "position": "Member of Congress"
+            },
+            {
+                "name": "The Honorable John James",
+                "position": "Member of Congress"
+            },
+            {
+                "name": "The Honorable Michael Turner",
+                "position": "Member of Congress"
+            },
+            {
+                "name": "The Honorable David Valadao",
+                "position": "Member of Congress"
+            },
+            {
+                "name": "The Honorable Guy Reschenthaler",
+                "position": "Member of Congress"
+            }
+        ]
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "eventId": "117492",
+        "format": "json"
+    }
+}

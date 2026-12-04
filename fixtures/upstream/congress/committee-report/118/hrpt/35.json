@@ -1,0 +1,44 @@
+{
+    "committeeReports": [
+        {
+            "associatedBill": [
+                {
+                    "congress": 118,
+                    "number": "734",
+                    "type": "HR",
+                    "url": "https://api.congress.gov/v3/bill/118/hr/734?format=json"
+                }
+            ],
+            "chamber": "House",
+            "citation": "H. Rept. 118-35",
+            "committees": [
+                {
+                    "name": "Education and Workforce Committee",
+                    "systemCode": "hsed00",
+                    "url": "https://api.congress.gov/v3/committee/house/hsed00?format=json"
+                }
+            ],
+            "congress": 118,
+            "isConferenceReport": false,
+            "issueDate": "2023-04-10T04:00:00Z",
+            "number": 35,
+            "part": 1,
+            "reportType": "H.Rept.",
+            "sessionNumber": 1,
+            "text": {
+                "count": 2,
+                "url": "https://api.congress.gov/v3/committee-report/118/hrpt/35/text?format=json"
+            },
+            "title": "PROTECTION OF WOMEN AND GIRLS IN SPORTS ACT OF 2023",
+            "type": "HRPT",
+            "updateDate": "2025-05-27T14:15:05Z"
+        }
+    ],
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "reportNumber": "35",
+        "reportType": "hrpt"
+    }
+}

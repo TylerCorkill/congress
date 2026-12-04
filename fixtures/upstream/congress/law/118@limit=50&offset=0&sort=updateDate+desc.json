@@ -1,0 +1,1063 @@
+{
+    "bills": [
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-09-30",
+                "text": "Became Public Law No: 118-90."
+            },
+            "laws": [
+                {
+                    "number": "118-90",
+                    "type": "Public Law"
+                }
+            ],
+            "number": "3764",
+            "originChamber": "Senate",
+            "originChamberCode": "S",
+            "title": "United States Commission on International Religious Freedom Reauthorization Act of 2024",
+            "type": "S",
+            "updateDate": "2026-06-04",
+            "updateDateIncludingText": "2026-06-04",
+            "url": "https://api.congress.gov/v3/bill/118/s/3764?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-20",
+                "text": "Became Public Law No: 118-2."
+            },
+            "laws": [
+                {
+                    "number": "118-2",
+                    "type": "Public Law"
+                }
+            ],
+            "number": "619",
+            "originChamber": "Senate",
+            "originChamberCode": "S",
+            "title": "COVID-19 Origin Act of 2023",
+            "type": "S",
+            "updateDate": "2026-05-12",
+            "updateDateIncludingText": "2026-05-12",
+            "url": "https://api.congress.gov/v3/bill/118/s/619?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-06-03",
+                "text": "Became Public Law No: 118-4."
+            },
+            "laws": [
+                {
+                    "number": "118-4",
+                    "type": "Public Law"
+                }
+            ],
+            "number": "346",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "NOTAM Improvement Act of 2023",
+            "type": "HR",
+            "updateDate": "2026-09-08",
+            "updateDateIncludingText": "2026-09-08",
+            "url": "https://api.congress.gov/v3/bill/118/hr/346?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-07-28",
+                "text": "Became Public Law No: 118-11."
+            },
+            "laws": [
+                {
+                    "number": "118-11",
+                    "type": "Public Law"
+                }
+            ],
+            "number": "423",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "Pala Band of Mission Indians Land Transfer Act of 2023",
+            "type": "HR",
+            "updateDate": "2025-12-18",
+            "updateDateIncludingText": "2025-12-18",
+            "url": "https://api.congress.gov/v3/bill/118/hr/423?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-04",
+                "text": "Became Public Law No: 118-233."
+            },
+            "laws": [
+                {
+                    "number": "118-233",
+                    "type": "Public Law"
+                }
+            ],
+            "number": "6395",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "Recognizing the Importance of Critical Minerals in Healthcare Act of 2023",
+            "type": "HR",
+            "updateDate": "2026-09-08",
+            "updateDateIncludingText": "2026-09-08",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6395?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-05-07",
+                "text": "Became Public Law No: 118-58."
+            },
+            "laws": [
+                {
+                    "number": "118-58",
+                    "type": "Public Law"
+                }
+            ],
+            "number": "3947",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "To designate the facility of the United States Postal Service located at 859 North State Road 21 in Melrose, Florida, as the \"Pamela Jane Rock Post Office Building\".",
+            "type": "HR",
+            "updateDate": "2025-10-01",
+            "updateDateIncludingText": "2025-10-01",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3947?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-23",
+                "text": "Became Public Law No: 118-206."
+            },
+            "laws": [
+                {
+                    "number": "118-206",
+                    "type": "Public Law"
+                }
+            ],
+            "number": "4610",
+            "originChamber": "Senate",
+            "originChamberCode": "S",
+            "title": "A bill to amend title 36, United States Code, to designate the bald eagle as the national bird.",
+            "type": "S",
+            "updateDate": "2026-08-10",
+            "updateDateIncludingText": "2026-08-10",
+            "url": "https://api.congress.gov/v3/bill/118/s/4610?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-12",
+                "text": "Became Public Law No: 118-147."
+            },
+            "laws": [
+                {
+                    "number": "118-147",
+                    "type": "Public Law"
+                }
+            ],
+            "number": "3821",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "Firefighter Cancer Registry Reauthorization Act of 2023",
+            "type": "HR",
+            "updateDate": "2025-12-05",
+            "updateDateIncludingText": "2025-12-05",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3821?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-09-20",
+                "text": "Became Public Law No: 118-82."
+            },
+            "laws": [
+                {
+                    "number": "118-82",
+                    "type": "Public Law"
+                }
+            ],
+            "number": "9468",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "Veterans Benefits Continuity and Accountability Supplemental Appropriations Act, 2024",
+            "type": "HR",
+            "updateDate": "2025-07-25",
+            "updateDateIncludingText": "2025-07-25",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9468?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-02",
+                "text": "Became Public Law No: 118-210."
+            },
+            "laws": [
+                {
+                    "number": "118-210",
+                    "type": "Public Law"
+                }
+            ],
+            "number": "141",
+            "originChamber": "Senate",
+            "originChamberCode": "S",
+            "title": "Senator Elizabeth Dole 21st Century Veterans Healthcare and Benefits Improvement Act",
+            "type": "S",
+            "updateDate": "2026-07-17",
+            "updateDateIncludingText": "2026-07-17",
+            "url": "https://api.congress.gov/v3/bill/118/s/141?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-10-01",
+                "text": "Became Public Law No: 118-95."
+            },
+            "laws": [
+                {
+                    "number": "118-95",
+                    "type": "Public Law"
+                }
+            ],
+            "number": "656",
+            "originChamber": "Senate",
+            "originChamberCode": "S",
+            "title": "Veteran Improvement Commercial Driver License Act of 2023",
+            "type": "S",
+            "updateDate": "2025-12-05",
+            "updateDateIncludingText": "2025-12-05",
+            "url": "https://api.congress.gov/v3/bill/118/s/656?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-23",
+                "text": "Became Public Law No: 118-203."
+            },
+            "laws": [
+                {
+                    "number": "118-203",
+                    "type": "Public Law"
+                }
+            ],
+            "number": "3998",
+            "originChamber": "Senate",
+            "originChamberCode": "S",
+            "title": "Federal Judiciary Stabilization Act of 2024",
+            "type": "S",
+            "updateDate": "2026-08-10",
+            "updateDateIncludingText": "2026-08-10",
+            "url": "https://api.congress.gov/v3/bill/118/s/3998?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-04",
+                "text": "Became Public Law No: 118-234."
+            },
+            "laws": [
+                {
+                    "number": "118-234",
+                    "type": "Public Law"
+                }
+            ],
+            "number": "6492",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "EXPLORE Act",
+            "type": "HR",
+            "updateDate": "2026-07-17",
+            "updateDateIncludingText": "2026-07-17",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6492?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-05-07",
+                "text": "Became Public Law No: 118-59."
+            },
+            "laws": [
+                {
+                    "number": "118-59",
+                    "type": "Public Law"
+                }
+            ],
+            "number": "474",
+            "originChamber": "Senate",
+            "originChamberCode": "S",
+            "title": "REPORT Act",
+            "type": "S",
+            "updateDate": "2026-08-10",
+            "updateDateIncludingText": "2026-08-10",
+            "url": "https://api.congress.gov/v3/bill/118/s/474?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-04-10",
+                "text": "Became Public Law No: 118-3."
+            },
+            "laws": [
+                {
+                    "number": "118-3",
+                    "type": "Public Law"
+                }
+            ],
+            "number": "7",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "Relating to a national emergency declared by the President on March 13, 2020.",
+            "type": "HJRES",
+            "updateDate": "2025-11-18",
+            "updateDateIncludingText": "2025-11-18",
+            "url": "https://api.congress.gov/v3/bill/118/hjres/7?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-03-18",
+                "text": "Became Public Law No: 118-44."
+            },
+            "laws": [
+                {
+                    "number": "118-44",
+                    "type": "Public Law"
+                }
+            ],
+            "number": "1858",
+            "originChamber": "Senate",
+            "originChamberCode": "S",
+            "title": "Disaster Assistance Deadlines Alignment Act",
+            "type": "S",
+            "updateDate": "2025-06-11",
+            "updateDateIncludingText": "2025-06-11",
+            "url": "https://api.congress.gov/v3/bill/118/s/1858?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-11-25",
+                "text": "Became Public Law No: 118-120."
+            },
+            "laws": [
+                {
+                    "number": "118-120",
+                    "type": "Public Law"
+                }
+            ],
+            "number": "5861",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "BRIDGE for Workers Act",
+            "type": "HR",
+            "updateDate": "2025-12-05",
+            "updateDateIncludingText": "2025-12-05",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5861?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-04",
+                "text": "Became Public Law No: 118-229."
+            },
+            "laws": [
+                {
+                    "number": "118-229",
+                    "type": "Public Law"
+                }
+            ],
+            "number": "5103",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "FISHES Act",
+            "type": "HR",
+            "updateDate": "2026-09-08",
+            "updateDateIncludingText": "2026-09-08",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5103?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-05",
+                "text": "Became Public Law No: 118-273."
+            },
+            "laws": [
+                {
+                    "number": "118-273",
+                    "type": "Public Law"
+                }
+            ],
+            "number": "82",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "Social Security Fairness Act of 2023",
+            "type": "HR",
+            "updateDate": "2026-07-17",
+            "updateDateIncludingText": "2026-07-17",
+            "url": "https://api.congress.gov/v3/bill/118/hr/82?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-12",
+                "text": "Became Public Law No: 118-148."
+            },
+            "laws": [
+                {
+                    "number": "118-148",
+                    "type": "Public Law"
+                }
+            ],
+            "number": "5863",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "Federal Disaster Tax Relief Act of 2023",
+            "type": "HR",
+            "updateDate": "2025-08-15",
+            "updateDateIncludingText": "2025-08-15",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5863?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-04",
+                "text": "Became Public Law No: 118-258."
+            },
+            "laws": [
+                {
+                    "number": "118-258",
+                    "type": "Public Law"
+                }
+            ],
+            "number": "9076",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "Supporting America’s Children and Families Act",
+            "type": "HR",
+            "updateDate": "2026-07-17",
+            "updateDateIncludingText": "2026-07-17",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9076?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-04",
+                "text": "Became Public Law No: 118-272."
+            },
+            "laws": [
+                {
+                    "number": "118-272",
+                    "type": "Public Law"
+                }
+            ],
+            "number": "4367",
+            "originChamber": "Senate",
+            "originChamberCode": "S",
+            "title": "Thomas R. Carper Water Resources Development Act of 2024",
+            "type": "S",
+            "updateDate": "2026-09-08",
+            "updateDateIncludingText": "2026-09-08",
+            "url": "https://api.congress.gov/v3/bill/118/s/4367?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-04",
+                "text": "Became Public Law No: 118-261."
+            },
+            "laws": [
+                {
+                    "number": "118-261",
+                    "type": "Public Law"
+                }
+            ],
+            "number": "9322",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "To designate the facility of the United States Postal Service located at 675 Wolf Ledges Parkway in Akron, Ohio, as the \"Judge James R. Williams Post Office Building\".",
+            "type": "HR",
+            "updateDate": "2026-07-17",
+            "updateDateIncludingText": "2026-07-17",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9322?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-06",
+                "text": "Became Public Law No: 118-274."
+            },
+            "laws": [
+                {
+                    "number": "118-274",
+                    "type": "Public Law"
+                }
+            ],
+            "number": "4984",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "D.C. Robert F. Kennedy Memorial Stadium Campus Revitalization Act",
+            "type": "HR",
+            "updateDate": "2026-09-08",
+            "updateDateIncludingText": "2026-09-08",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4984?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-04",
+                "text": "Became Public Law No: 118-271."
+            },
+            "laws": [
+                {
+                    "number": "118-271",
+                    "type": "Public Law"
+                }
+            ],
+            "number": "2181",
+            "originChamber": "Senate",
+            "originChamberCode": "S",
+            "title": "Keeping Military Families Together Act of 2024",
+            "type": "S",
+            "updateDate": "2026-07-17",
+            "updateDateIncludingText": "2026-07-17",
+            "url": "https://api.congress.gov/v3/bill/118/s/2181?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-04",
+                "text": "Became Public Law No: 118-270."
+            },
+            "laws": [
+                {
+                    "number": "118-270",
+                    "type": "Public Law"
+                }
+            ],
+            "number": "10065",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "To designate the facility of the United States Postal Service located at 802 North Tancahua Street in Corpus Christi, Texas, as the \"Captain Robert E. 'Bob' Batterson Post Office\".",
+            "type": "HR",
+            "updateDate": "2026-07-17",
+            "updateDateIncludingText": "2026-07-17",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10065?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-04",
+                "text": "Became Public Law No: 118-269."
+            },
+            "laws": [
+                {
+                    "number": "118-269",
+                    "type": "Public Law"
+                }
+            ],
+            "number": "9775",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "To designate the facility of the United States Postal Service located at 119 North Anderson Street in Elwood, Indiana, as the \"Officer Noah Jacob Shahnavaz Post Office Building\".",
+            "type": "HR",
+            "updateDate": "2026-07-17",
+            "updateDateIncludingText": "2026-07-17",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9775?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-04",
+                "text": "Became Public Law No: 118-268."
+            },
+            "laws": [
+                {
+                    "number": "118-268",
+                    "type": "Public Law"
+                }
+            ],
+            "number": "9600",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "To designate the facility of the United States Postal Service located at 119 Main Street in Plains, Georgia, as the \"Jimmy and Rosalynn Carter Post Office\".",
+            "type": "HR",
+            "updateDate": "2026-07-17",
+            "updateDateIncludingText": "2026-07-17",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9600?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-04",
+                "text": "Became Public Law No: 118-267."
+            },
+            "laws": [
+                {
+                    "number": "118-267",
+                    "type": "Public Law"
+                }
+            ],
+            "number": "9592",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "Federal Register Modernization Act of 2024",
+            "type": "HR",
+            "updateDate": "2026-07-17",
+            "updateDateIncludingText": "2026-07-17",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9592?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-04",
+                "text": "Became Public Law No: 118-266."
+            },
+            "laws": [
+                {
+                    "number": "118-266",
+                    "type": "Public Law"
+                }
+            ],
+            "number": "9580",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "To designate the facility of the United States Postal Service located at 2777 Brentwood Road in Raleigh, North Carolina, as the \"Millie Dunn Veasey Post Office\".",
+            "type": "HR",
+            "updateDate": "2026-07-17",
+            "updateDateIncludingText": "2026-07-17",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9580?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-04",
+                "text": "Became Public Law No: 118-265."
+            },
+            "laws": [
+                {
+                    "number": "118-265",
+                    "type": "Public Law"
+                }
+            ],
+            "number": "9549",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "To designate the facility of the United States Postal Service located at 125 South 1st Avenue in Hillsboro, Oregon, as the \"Elizabeth Furse Post Office Building\".",
+            "type": "HR",
+            "updateDate": "2026-07-17",
+            "updateDateIncludingText": "2026-07-17",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9549?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-04",
+                "text": "Became Public Law No: 118-264."
+            },
+            "laws": [
+                {
+                    "number": "118-264",
+                    "type": "Public Law"
+                }
+            ],
+            "number": "9544",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "To designate the facility of the United States Postal Service located at 340 South Loudon Avenue in Baltimore, Maryland, as the \"United States Representative Elijah E. Cummings Post Office Building\".",
+            "type": "HR",
+            "updateDate": "2026-07-17",
+            "updateDateIncludingText": "2026-07-17",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9544?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-04",
+                "text": "Became Public Law No: 118-263."
+            },
+            "laws": [
+                {
+                    "number": "118-263",
+                    "type": "Public Law"
+                }
+            ],
+            "number": "9487",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "House Office of Legislative Counsel Modernization Act",
+            "type": "HR",
+            "updateDate": "2026-07-17",
+            "updateDateIncludingText": "2026-07-17",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9487?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-04",
+                "text": "Became Public Law No: 118-262."
+            },
+            "laws": [
+                {
+                    "number": "118-262",
+                    "type": "Public Law"
+                }
+            ],
+            "number": "9421",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "To designate the facility of the United States Postal Service located at 108 North Main Street in Bucoda, Washington, as the \"Mayor Rob Gordon Post Office\".",
+            "type": "HR",
+            "updateDate": "2026-07-17",
+            "updateDateIncludingText": "2026-07-17",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9421?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-04",
+                "text": "Became Public Law No: 118-260."
+            },
+            "laws": [
+                {
+                    "number": "118-260",
+                    "type": "Public Law"
+                }
+            ],
+            "number": "9285",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "To designate the facility of the United States Postal Service located at 3913 Leland Avenue Northwest in Comstock Park, Michigan, as the \"Captain Miguel Justin Nava Post Office\".",
+            "type": "HR",
+            "updateDate": "2026-07-17",
+            "updateDateIncludingText": "2026-07-17",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9285?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-04",
+                "text": "Became Public Law No: 118-259."
+            },
+            "laws": [
+                {
+                    "number": "118-259",
+                    "type": "Public Law"
+                }
+            ],
+            "number": "9124",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "To name the Department of Veterans Affairs community-based outpatient clinic in Auburn, California, as the \"Louis A. Conter VA Clinic\".",
+            "type": "HR",
+            "updateDate": "2026-07-17",
+            "updateDateIncludingText": "2026-07-17",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9124?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-04",
+                "text": "Became Public Law No: 118-257."
+            },
+            "laws": [
+                {
+                    "number": "118-257",
+                    "type": "Public Law"
+                }
+            ],
+            "number": "8976",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "To designate the facility of the United States Postal Service located at 20 West White Street in Millstadt, Illinois, as the \"Corporal Matthew A. Wyatt Post Office\".",
+            "type": "HR",
+            "updateDate": "2026-07-17",
+            "updateDateIncludingText": "2026-07-17",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8976?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-04",
+                "text": "Became Public Law No: 118-256."
+            },
+            "laws": [
+                {
+                    "number": "118-256",
+                    "type": "Public Law"
+                }
+            ],
+            "number": "8919",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "To designate the facility of the United States Postal Service located at 151 Highway 74 South in Peachtree City, Georgia, as the \"SFC Shawn McCloskey Post Office\".",
+            "type": "HR",
+            "updateDate": "2026-07-17",
+            "updateDateIncludingText": "2026-07-17",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8919?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-04",
+                "text": "Became Public Law No: 118-255."
+            },
+            "laws": [
+                {
+                    "number": "118-255",
+                    "type": "Public Law"
+                }
+            ],
+            "number": "8909",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "To designate the facility of the United States Postal Service located at 82-6110 Mamalahoa Highway in Captain Cook, Hawaii, as the \"Army 1st Lt. John Kuulei Kauhaihao Post Office Building\".",
+            "type": "HR",
+            "updateDate": "2026-07-17",
+            "updateDateIncludingText": "2026-07-17",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8909?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-04",
+                "text": "Became Public Law No: 118-254."
+            },
+            "laws": [
+                {
+                    "number": "118-254",
+                    "type": "Public Law"
+                }
+            ],
+            "number": "8868",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "To designate the facility of the United States Postal Service located at 609 Portsmouth Avenue in Greenland, New Hampshire, as the \"Chief Michael Maloney Post Office Building\".",
+            "type": "HR",
+            "updateDate": "2026-07-17",
+            "updateDateIncludingText": "2026-07-17",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8868?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-04",
+                "text": "Became Public Law No: 118-253."
+            },
+            "laws": [
+                {
+                    "number": "118-253",
+                    "type": "Public Law"
+                }
+            ],
+            "number": "8841",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "To designate the facility of the United States Postal Service located at 114 Center Street East in Roseau, Minnesota, as the \"Floyd B. Olson Post Office\".",
+            "type": "HR",
+            "updateDate": "2026-07-17",
+            "updateDateIncludingText": "2026-07-17",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8841?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-04",
+                "text": "Became Public Law No: 118-252."
+            },
+            "laws": [
+                {
+                    "number": "118-252",
+                    "type": "Public Law"
+                }
+            ],
+            "number": "8717",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "To designate the facility of the United States Postal Service located at 20 West Main Street in Santaquin, Utah, as the \"SGT Bill Hooser Post Office Building\".",
+            "type": "HR",
+            "updateDate": "2026-07-17",
+            "updateDateIncludingText": "2026-07-17",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8717?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-04",
+                "text": "Became Public Law No: 118-251."
+            },
+            "laws": [
+                {
+                    "number": "118-251",
+                    "type": "Public Law"
+                }
+            ],
+            "number": "8667",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "To rename the community-based outpatient clinic of the Department of Veterans Affairs in Cadillac, Michigan, as the \"Duane E. Dewey VA Clinic\".",
+            "type": "HR",
+            "updateDate": "2026-07-17",
+            "updateDateIncludingText": "2026-07-17",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8667?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-04",
+                "text": "Became Public Law No: 118-250."
+            },
+            "laws": [
+                {
+                    "number": "118-250",
+                    "type": "Public Law"
+                }
+            ],
+            "number": "8666",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "To amend title 28, United States Code, to authorize holding court for the Central Division of Utah in Moab and Monticello.",
+            "type": "HR",
+            "updateDate": "2026-08-10",
+            "updateDateIncludingText": "2026-08-10",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8666?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-04",
+                "text": "Became Public Law No: 118-249."
+            },
+            "laws": [
+                {
+                    "number": "118-249",
+                    "type": "Public Law"
+                }
+            ],
+            "number": "8641",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "To designate the facility of the United States Postal Service located at 401 Main Street in Brawley, California, as the \"Walter Francis Ulloa Memorial Post Office Building\".",
+            "type": "HR",
+            "updateDate": "2026-07-17",
+            "updateDateIncludingText": "2026-07-17",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8641?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-04",
+                "text": "Became Public Law No: 118-248."
+            },
+            "laws": [
+                {
+                    "number": "118-248",
+                    "type": "Public Law"
+                }
+            ],
+            "number": "8057",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "To designate the facility of the United States Postal Service located at 9317 Bolsa Avenue in Westminster, California, as the \"Little Saigon Vietnam War Veterans Memorial Post Office\".",
+            "type": "HR",
+            "updateDate": "2026-07-17",
+            "updateDateIncludingText": "2026-07-17",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8057?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-04",
+                "text": "Became Public Law No: 118-247."
+            },
+            "laws": [
+                {
+                    "number": "118-247",
+                    "type": "Public Law"
+                }
+            ],
+            "number": "8012",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "Jackie Robinson Ballpark National Commemorative Site Act",
+            "type": "HR",
+            "updateDate": "2026-07-17",
+            "updateDateIncludingText": "2026-07-17",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8012?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-04",
+                "text": "Became Public Law No: 118-246."
+            },
+            "laws": [
+                {
+                    "number": "118-246",
+                    "type": "Public Law"
+                }
+            ],
+            "number": "7938",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "Klamath Basin Water Agreement Support Act of 2024",
+            "type": "HR",
+            "updateDate": "2026-07-17",
+            "updateDateIncludingText": "2026-07-17",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7938?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-04",
+                "text": "Became Public Law No: 118-245."
+            },
+            "laws": [
+                {
+                    "number": "118-245",
+                    "type": "Public Law"
+                }
+            ],
+            "number": "7893",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "To designate the facility of the United States Postal Service located at 306 Pickens Street in Marion, Alabama, as the \"Albert Turner, Sr. Post Office Building\".",
+            "type": "HR",
+            "updateDate": "2026-07-17",
+            "updateDateIncludingText": "2026-07-17",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7893?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2025-01-04",
+                "text": "Became Public Law No: 118-244."
+            },
+            "laws": [
+                {
+                    "number": "118-244",
+                    "type": "Public Law"
+                }
+            ],
+            "number": "7607",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "To designate the facility of the United States Postal Service located at Block 1025, Lots 18 & 19, Northeast Corner of US Route 9 South and Main Street in the Township of Middle, County of Cape May, New Jersey, as the \"George Henry White Post Office Building\".",
+            "type": "HR",
+            "updateDate": "2026-07-17",
+            "updateDateIncludingText": "2026-07-17",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7607?format=json"
+        }
+    ],
+    "pagination": {
+        "count": 274,
+        "next": "https://api.congress.gov/v3/law/118?sort=updateDate desc&offset=50&limit=50&format=json"
+    },
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

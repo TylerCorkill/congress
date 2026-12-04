@@ -1,0 +1,335 @@
+{
+    "committeeMeeting": {
+        "chamber": "House",
+        "committees": [
+            {
+                "name": "House Veterans' Affairs Subcommittee on Health",
+                "systemCode": "hsvr03",
+                "url": "https://api.congress.gov/v3/committee/house/hsvr03?format=json"
+            }
+        ],
+        "congress": 118,
+        "date": "2024-09-11T14:00:00Z",
+        "eventId": "117591",
+        "hearingTranscript": [
+            {
+                "jacketNumber": 57073,
+                "url": "https://api.congress.gov/v3/hearing/118/house/57073?format=json"
+            }
+        ],
+        "location": {
+            "building": "Cannon House Office Building",
+            "room": "360"
+        },
+        "meetingDocuments": [
+            {
+                "description": "Statement for the Record - American Psychological Association, Association of VA Psychologist Leaders, Association of VA Social Workers, National Association of Veterans Affairs Physicians and Dentists, Nurses Organization of Veterans Affairs, and Veterans Healthcare Policy Institute",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Statement for the Record - American Psychological Association, Association of VA Psychologist Leaders, Association of VA Social Workers, National Association of Veterans Affairs Physicians and Dentists, Nurses Organization of Veterans Affairs, and Veterans Healthcare Policy Institute",
+                "url": "https://www.congress.gov/118/meeting/house/117591/documents/HHRG-118-VR03-20240911-SD003.pdf"
+            },
+            {
+                "description": "Final Printed Hearing",
+                "documentType": "Hearing: Transcript",
+                "format": "PDF",
+                "name": "Final Printed Hearing",
+                "url": "https://www.congress.gov/118/meeting/house/117591/documents/HHRG-118-VR03-Transcript-20240911.pdf"
+            },
+            {
+                "description": "Statement for the Record - U.S. Office of Government Ethics",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Statement for the Record - U.S. Office of Government Ethics",
+                "url": "https://www.congress.gov/118/meeting/house/117591/documents/HHRG-118-VR03-20240911-SD002.pdf"
+            },
+            {
+                "description": "H.R. 9426 Safeguarding VA’s Healthcare Workforce Act (Chairman Bost)",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 9426 Safeguarding VA’s Healthcare Workforce Act (Chairman Bost)",
+                "url": "https://www.congress.gov/118/meeting/house/117591/documents/BILLS-1189426ih.pdf"
+            },
+            {
+                "description": "Statement for the Record - National Association of State Veterans Homes",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Statement for the Record - National Association of State Veterans Homes",
+                "url": "https://www.congress.gov/118/meeting/house/117591/documents/HHRG-118-VR03-20240911-SD004.pdf"
+            },
+            {
+                "description": "Statement for the Record - AFGE",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Statement for the Record - AFGE",
+                "url": "https://www.congress.gov/118/meeting/house/117591/documents/HHRG-118-VR03-20240911-SD005.pdf"
+            },
+            {
+                "description": "Statement for the Record - Rep. Crow",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Statement for the Record - Rep. Crow",
+                "url": "https://www.congress.gov/118/meeting/house/117591/documents/HHRG-118-VR03-MState-C001121-20240911.pdf"
+            },
+            {
+                "description": "H.R. 9146 - Ensuring Continuity in Veterans Health Act (Rep. Franklin)",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 9146 - Ensuring Continuity in Veterans Health Act (Rep. Franklin)",
+                "url": "https://www.congress.gov/118/meeting/house/117591/documents/BILLS-1189146ih.pdf"
+            },
+            {
+                "description": "H.R. 9301 - New Mexico Rural Veteran Health Care Access Act (Rep. Vasquez)",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 9301 - New Mexico Rural Veteran Health Care Access Act (Rep. Vasquez)",
+                "url": "https://www.congress.gov/118/meeting/house/117591/documents/BILLS-1189301ih.pdf"
+            },
+            {
+                "description": "H.R. 6330 - Veterans’ Sentinel Act (Rep. Crow)",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 6330 - Veterans’ Sentinel Act (Rep. Crow)",
+                "url": "https://www.congress.gov/118/meeting/house/117591/documents/BILLS-1186330ih.pdf"
+            },
+            {
+                "description": "H.R. 7504 - Rural Veterans Transportation to Care Act (Rep. Perez)",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 7504 - Rural Veterans Transportation to Care Act (Rep. Perez)",
+                "url": "https://www.congress.gov/118/meeting/house/117591/documents/BILLS-1187504ih.pdf"
+            },
+            {
+                "description": "H.R. 8562 - Parity for Native Hawaiian Veterans Act of 2024 (Rep. Tokuda)",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 8562 - Parity for Native Hawaiian Veterans Act of 2024 (Rep. Tokuda)",
+                "url": "https://www.congress.gov/118/meeting/house/117591/documents/BILLS-1188562ih.pdf"
+            },
+            {
+                "description": "Witness List",
+                "documentType": "Hearing: Witness List",
+                "format": "PDF",
+                "name": "Witness List",
+                "url": "https://www.congress.gov/118/meeting/house/117591/documents/HHRG-118-VR03-WList-20240911.pdf"
+            },
+            {
+                "description": "H.R. XXXX - Veterans’ Mental Health Access Act (Chairman Bost)",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. XXXX - Veterans’ Mental Health Access Act (Chairman Bost)",
+                "url": "https://www.congress.gov/118/meeting/house/117591/documents/BILLS-118XXih.pdf"
+            },
+            {
+                "description": "H.R. XXXX - To amend title 38, U.S.C., to include a representative of the National Association of State Veterans Homes on the Geriatrics and Gerontology Advisory Committee of the Department of Veterans Affairs (Rep. Chavez DeRemer)",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. XXXX - To amend title 38, U.S.C., to include a representative of the National Association of State Veterans Homes on the Geriatrics and Gerontology Advisory Committee of the Department of Veterans Affairs (Rep. Chavez DeRemer)",
+                "url": "https://www.congress.gov/118/meeting/house/117591/documents/BILLS-118Xih.pdf"
+            },
+            {
+                "description": "H.R. XXXX - To amend title 38, United States Code, to make improvements relating to conflicts of interest for certain Department of Veterans Affairs employees, and for other purposes",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. XXXX - To amend title 38, United States Code, to make improvements relating to conflicts of interest for certain Department of Veterans Affairs employees, and for other purposes",
+                "url": "https://www.congress.gov/118/meeting/house/117591/documents/BILLS-118XXXXXXXXXXXih.pdf"
+            },
+            {
+                "description": "H.R.6291 - Have You Served Act (Rep. Brownley)",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R.6291 - Have You Served Act (Rep. Brownley)",
+                "url": "https://www.congress.gov/118/meeting/house/117591/documents/BILLS-1186291ih.pdf"
+            },
+            {
+                "description": "H.R. XXXX - Background Check for Temporary Foreign Workers Bill (Rep. Wenstrup)",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. XXXX - Background Check for Temporary Foreign Workers Bill (Rep. Wenstrup)",
+                "url": "https://www.congress.gov/118/meeting/house/117591/documents/BILLS-118XXXih.pdf"
+            },
+            {
+                "description": "H.R. XXXX - Enhancing Faith-Based Support for Veterans Act of 2024 (Rep. Self)",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. XXXX - Enhancing Faith-Based Support for Veterans Act of 2024 (Rep. Self)",
+                "url": "https://www.congress.gov/118/meeting/house/117591/documents/BILLS-118XXXXih.pdf"
+            },
+            {
+                "description": "H.R. XXXX - No Wrong Door for Veterans Act (Rep. Miller-Meeks)",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. XXXX - No Wrong Door for Veterans Act (Rep. Miller-Meeks)",
+                "url": "https://www.congress.gov/118/meeting/house/117591/documents/BILLS-118XXXXXih.pdf"
+            },
+            {
+                "description": "H.R. XXXX - Protecting Veteran Access to Telemedicine Services Act of 2024 (Rep. Womack)",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. XXXX - Protecting Veteran Access to Telemedicine Services Act of 2024 (Rep. Womack)",
+                "url": "https://www.congress.gov/118/meeting/house/117591/documents/BILLS-118XXXXXXih.pdf"
+            },
+            {
+                "description": "H.R. XXXX - To amend title 38, United States Code, to include adaptive prostheses and terminal devices for sports and other recreational activities in the medical services furnished to eligible veterans by the Secretary of Veterans Affairs  (Rep. Miller-Meeks)",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. XXXX - To amend title 38, United States Code, to include adaptive prostheses and terminal devices for sports and other recreational activities in the medical services furnished to eligible veterans by the Secretary of Veterans Affairs  (Rep. Miller-Meeks)",
+                "url": "https://www.congress.gov/118/meeting/house/117591/documents/BILLS-118XXXXXXXXih.pdf"
+            },
+            {
+                "description": "H.R. XXXX - SAVES Act (Rep. Luttrell)",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. XXXX - SAVES Act (Rep. Luttrell)",
+                "url": "https://www.congress.gov/118/meeting/house/117591/documents/BILLS-118XXXXXXXXXih.pdf"
+            },
+            {
+                "description": "Hearing Notice",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Hearing Notice",
+                "url": "https://www.congress.gov/118/meeting/house/117591/documents/HHRG-118-VR03-20240911-SD001.pdf"
+            }
+        ],
+        "meetingStatus": "Scheduled",
+        "title": "Legislative Hearing on: DRAFT, To amend title 38, United States Code (U.S.C.), to include a representative of the National Association of State Veterans Homes on the Geriatrics and Gerontology Advisory Committee of the Department of Veterans Affairs (VA); DRAFT, Veterans’ Mental Health Access Act; DRAFT, To amend title 38, U.S.C., to require that non-citizen appointees to positions in the Veterans Health Administration are subjected to background investigations prior to employment; DRAFT, Enhancing Faith-Based Support for Veterans Act of 2024; DRAFT, No Wrong Door for Veterans Act; H.R. 9324, Protecting Veteran Access to Telemedicine Services Act; DRAFT, Safeguarding VA’s Healthcare Workforce Act; DRAFT, The Veterans Supporting Prosthetics Opportunities and Recreational Therapy Act; DRAFT, Service Dogs Assisting Veterans Act; H.R. 9146, Ensuring Continuity in Veterans Health Act; H.R. 7504, Rural Veterans Transportation to Care Act; H.R. 6330, Veterans Sentinel Act; H.R. 8562, Parity for Native Hawaiian Veterans Act; H.R. 6291, Have You Served Act; H.R. 9301, To direct the Secretary of VA to include two counties in New Mexico in a certain Veterans Integrated Service Network; DRAFT, Conflict of Interest Waiver for VA Researchers.",
+        "type": "Hearing",
+        "updateDate": "2026-04-21T00:27:10Z",
+        "witnessDocuments": [
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117591/witnesses/HHRG-118-VR03-Bio-MillerM-20240911.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117591/witnesses/HHRG-118-VR03-Bio-PenningtonC-20240911.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117591/witnesses/HHRG-118-VR03-TTF-MeyerM-20240911.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117591/witnesses/HHRG-118-VR03-Bio-MeyerM-20240911.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117591/witnesses/HHRG-118-VR03-Bio-PaiA-20240911.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117591/witnesses/HHRG-118-VR03-Bio-HeimanR-20240911.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117591/witnesses/HHRG-118-VR03-TTF-PenningtonC-20240911.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117591/witnesses/HHRG-118-VR03-TTF-RetzerJ-20240911.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117591/witnesses/HHRG-118-VR03-Bio-ClancyC-20240911.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117591/witnesses/HHRG-118-VR03-Wstate-MeyerM-20240911.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117591/witnesses/HHRG-118-VR03-Bio-DempseyB-20240911.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117591/witnesses/HHRG-118-VR03-Wstate-PenningtonC-20240911.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117591/witnesses/HHRG-118-VR03-TTF-DempseyB-20240911.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117591/witnesses/HHRG-118-VR03-Wstate-DempseyB-20240911.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117591/witnesses/HHRG-118-VR03-Wstate-ClancyC-20240911.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117591/witnesses/HHRG-118-VR03-Wstate-RetzerJ-20240911.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117591/witnesses/HHRG-118-VR03-Bio-RetzerJ-20240911.pdf"
+            }
+        ],
+        "witnesses": [
+            {
+                "name": "Mr. Brian Dempsey",
+                "organization": "Wounded Warrior Project",
+                "position": "Director of Government Relations"
+            },
+            {
+                "name": "Dr. Ryan Heiman",
+                "organization": "U.S. Department of Veterans Affairs",
+                "position": "Acting Director, Member Services"
+            },
+            {
+                "name": "Dr. Carolyn Clancy",
+                "organization": "U.S. Department of Veterans Affairs",
+                "position": "Assistant Undersecretary for Health, Discovery, Education, and Affiliate Networks"
+            },
+            {
+                "name": "Dr. Matthew Miller",
+                "organization": "U.S. Department of Veterans Affairs",
+                "position": "Executive Director, Office of Suicide Prevention"
+            },
+            {
+                "name": "Dr. Ajit Pai",
+                "organization": "U.S. Department of Veterans Affairs",
+                "position": "Executive Director, Office of Rehabilitation and Prosthetic Services"
+            },
+            {
+                "name": "Mr. Clark Pennington",
+                "organization": "The Independence Fund",
+                "position": "Chief Operating Officer"
+            },
+            {
+                "name": "Mr. Jon Retzer",
+                "organization": "Disabled American Veterans",
+                "position": "Deputy National Legislative Director"
+            },
+            {
+                "name": "Ms. Missy Meyer",
+                "organization": "America’s Warrior Partnership",
+                "position": "Director of Community Integration"
+            }
+        ]
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "eventId": "117591",
+        "format": "json"
+    }
+}

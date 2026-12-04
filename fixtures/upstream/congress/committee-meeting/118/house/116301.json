@@ -1,0 +1,250 @@
+{
+    "committeeMeeting": {
+        "chamber": "House",
+        "committees": [
+            {
+                "systemCode": "hsha00",
+                "url": "https://api.congress.gov/v3/committee/house/hsha00?format=json"
+            }
+        ],
+        "congress": 118,
+        "date": "2023-09-20T14:15:00Z",
+        "eventId": "116301",
+        "hearingTranscript": [
+            {
+                "jacketNumber": 55865,
+                "url": "https://api.congress.gov/v3/hearing/118/house/55865?format=json"
+            }
+        ],
+        "isManuallyCurated": true,
+        "location": {
+            "building": "Longworth House Office Building",
+            "room": "1310"
+        },
+        "meetingDocuments": [
+            {
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Notice",
+                "url": "https://www.congress.gov/118/meeting/house/116301/documents/HHRG-118-HA00-20230920-SD001.pdf"
+            },
+            {
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "FEC Commissioner's Joint Testimony",
+                "url": "https://www.congress.gov/118/meeting/house/116301/documents/HHRG-118-HA00-20230920-SD002.pdf"
+            },
+            {
+                "documentType": "Hearing: Questions for the Record",
+                "format": "PDF",
+                "name": "Broussard QFR",
+                "url": "https://www.congress.gov/118/meeting/house/116301/documents/HHRG-118-HA00-20230920-QFR004.pdf"
+            },
+            {
+                "documentType": "Hearing: Questions for the Record",
+                "format": "PDF",
+                "name": "Cooksey QFR",
+                "url": "https://www.congress.gov/118/meeting/house/116301/documents/HHRG-118-HA00-20230920-QFR005.pdf"
+            },
+            {
+                "documentType": "Hearing: Questions for the Record",
+                "name": "Skinner QFR"
+            },
+            {
+                "documentType": "Hearing: Questions for the Record",
+                "format": "PDF",
+                "name": "Trainor QFR",
+                "url": "https://www.congress.gov/118/meeting/house/116301/documents/HHRG-118-HA00-20230920-QFR007.pdf"
+            },
+            {
+                "documentType": "Hearing: Questions for the Record",
+                "format": "PDF",
+                "name": "Weintraub Minority QFR",
+                "url": "https://www.congress.gov/118/meeting/house/116301/documents/HHRG-118-HA00-20230920-QFR002.pdf"
+            },
+            {
+                "documentType": "Hearing: Questions for the Record",
+                "format": "PDF",
+                "name": "Weintraub Majority QFR",
+                "url": "https://www.congress.gov/118/meeting/house/116301/documents/HHRG-118-HA00-20230920-QFR003.pdf"
+            },
+            {
+                "documentType": "Hearing: Questions for the Record",
+                "format": "PDF",
+                "name": "Skinner QFR",
+                "url": "https://www.congress.gov/118/meeting/house/116301/documents/HHRG-118-HA00-20230920-QFR008.pdf"
+            },
+            {
+                "documentType": "Hearing: Questions for the Record",
+                "format": "PDF",
+                "name": "All Commissioner QFRs",
+                "url": "https://www.congress.gov/118/meeting/house/116301/documents/HHRG-118-HA00-20230920-QFR001.pdf"
+            }
+        ],
+        "meetingStatus": "Scheduled",
+        "title": "Oversight of the Federal Election Commission",
+        "type": "Hearing",
+        "updateDate": "2026-11-18T11:47:20Z",
+        "videos": [
+            {
+                "name": "Full Committee Hearing: \"Oversight of the Federal Election Commission\"",
+                "url": "https://www.congress.gov/event/118th-Congress/house-event/116301"
+            },
+            {
+                "name": "Full Committee Hearing: \"Oversight of the Federal Election Commission\"",
+                "url": "https://www.youtube.com/watch?v=Po3jvGO7ib4"
+            }
+        ],
+        "witnessDocuments": [
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116301/witnesses/HHRG-118-HA00-Bio-DickersonA-20230920.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116301/witnesses/HHRG-118-HA00-Bio-BroussardS-20230920.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116301/witnesses/HHRG-118-HA00-TTF-BroussardS-20230920.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116301/witnesses/HHRG-118-HA00-Wstate-BroussardS-20230920.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116301/witnesses/HHRG-118-HA00-Bio-TrainorJ-20230920.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116301/witnesses/HHRG-118-HA00-Wstate-TrainorJ-20230920.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116301/witnesses/HHRG-118-HA00-TTF-DickersonA-20230920.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116301/witnesses/HHRG-118-HA00-TTF-WeintraubE-20230920.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116301/witnesses/HHRG-118-HA00-Wstate-WeintraubE-20230920.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116301/witnesses/HHRG-118-HA00-Bio-LindenbaumD-20230920.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116301/witnesses/HHRG-118-HA00-Wstate-LindenbaumD-20230920.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116301/witnesses/HHRG-118-HA00-Bio-WeintraubE-20230920.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116301/witnesses/HHRG-118-HA00-TTF-LindenbaumD-20230920.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116301/witnesses/HHRG-118-HA00-Bio-CookseyS-20230920.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116301/witnesses/HHRG-118-HA00-TTF-CookseyS-20230920.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116301/witnesses/HHRG-118-HA00-Wstate-CookseyS-20230920.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116301/witnesses/HHRG-118-HA00-Wstate-DickersonA-20230920.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116301/witnesses/HHRG-118-HA00-Bio-SkinnerC-20230920.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116301/witnesses/HHRG-118-HA00-TTF-SkinnerC-20230920.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116301/witnesses/HHRG-118-HA00-Wstate-SkinnerC-20230920.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116301/witnesses/HHRG-118-HA00-TTF-TrainorJ-20230920.pdf"
+            }
+        ],
+        "witnesses": [
+            {
+                "name": "Mr. Christopher Skinner",
+                "organization": "Federal Election Commission",
+                "position": "Inspector General"
+            },
+            {
+                "name": "The Honorable Ellen Weintraub",
+                "organization": "Federal Election Commission",
+                "position": "Commissioner"
+            },
+            {
+                "name": "The Honorable James Trainor",
+                "organization": "Federal Election Commission",
+                "position": "Commissioner"
+            },
+            {
+                "name": "The Honorable Shana Broussard",
+                "organization": "Federal Election Commission",
+                "position": "Commissioner"
+            },
+            {
+                "name": "The Honorable Dara Lindenbaum",
+                "organization": "Federal Election Commission",
+                "position": "Chair"
+            },
+            {
+                "name": "The Honorable Sean Cooksey",
+                "organization": "Federal Election Commission",
+                "position": "Vice Chairman"
+            },
+            {
+                "name": "The Honorable Allen Dickerson",
+                "organization": "Federal Election Commission",
+                "position": "Commissioner"
+            }
+        ]
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "eventId": "116301",
+        "format": "json"
+    }
+}

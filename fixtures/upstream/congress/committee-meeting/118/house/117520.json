@@ -1,0 +1,118 @@
+{
+    "committeeMeeting": {
+        "chamber": "House",
+        "committees": [
+            {
+                "name": "House Veterans' Affairs Subcommittee on Technology Modernization",
+                "systemCode": "hsvr11",
+                "url": "https://api.congress.gov/v3/committee/house/hsvr11?format=json"
+            }
+        ],
+        "congress": 118,
+        "date": "2024-07-22T20:30:00Z",
+        "eventId": "117520",
+        "hearingTranscript": [
+            {
+                "jacketNumber": 56849,
+                "url": "https://api.congress.gov/v3/hearing/118/house/56849?format=json"
+            }
+        ],
+        "location": {
+            "building": "Cannon House Office Building",
+            "room": "360"
+        },
+        "meetingDocuments": [
+            {
+                "description": "Hearing Notice",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Hearing Notice",
+                "url": "https://www.congress.gov/118/meeting/house/117520/documents/HHRG-118-VR11-20240722-SD001.pdf"
+            },
+            {
+                "description": "Witness List",
+                "documentType": "Hearing: Witness List",
+                "format": "PDF",
+                "name": "Witness List",
+                "url": "https://www.congress.gov/118/meeting/house/117520/documents/HHRG-118-VR11-WList-20240722.pdf"
+            },
+            {
+                "description": "Final Printed Hearing",
+                "documentType": "Hearing: Transcript",
+                "format": "PDF",
+                "name": "Final Printed Hearing",
+                "url": "https://www.congress.gov/118/meeting/house/117520/documents/HHRG-118-VR11-Transcript-20240722.pdf"
+            }
+        ],
+        "meetingStatus": "Scheduled",
+        "title": "Report Card: Assessing Electronic Health Record Modernization at the Captain James A. Lovell Federal Health Care Center",
+        "type": "Hearing",
+        "updateDate": "2026-03-10T16:27:40Z",
+        "witnessDocuments": [
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117520/witnesses/HHRG-118-VR11-TTF-VermaS-20240722.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117520/witnesses/HHRG-118-VR11-Wstate-VermaS-20240722.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117520/witnesses/HHRG-118-VR11-Wstate-NeilEvansMDN-20240722.pdf"
+            }
+        ],
+        "witnesses": [
+            {
+                "name": "Mr. Robert Buckley, M.D",
+                "organization": "U.S. Department of Veterans Affairs",
+                "position": "Director"
+            },
+            {
+                "name": "Ms. Kathleen Kennedy",
+                "organization": "U.S. Department of Veterans Affairs",
+                "position": "Associate Director"
+            },
+            {
+                "name": "Ms. Seema Verma",
+                "organization": "Oracle Corporation",
+                "position": "Executive Vice President"
+            },
+            {
+                "name": "Ms. Kathleen Kennedy",
+                "organization": "U.S. Department of Veterans Affairs",
+                "position": "Associate Director"
+            },
+            {
+                "name": "Ms. Laura Duke",
+                "organization": "U.S. Department of Veterans Affairs",
+                "position": "Chief Financial Officer"
+            },
+            {
+                "name": "Mr. Robert Buckley, M.D",
+                "organization": "U.S. Department of Veterans Affairs",
+                "position": "Director"
+            },
+            {
+                "name": "Mr. James Ellzy, M.D.",
+                "organization": "Oracle Corporation",
+                "position": "Vice President Federal, Health Executive & Market Lead"
+            },
+            {
+                "name": "Dr. Neil Evans, M.D.",
+                "organization": "U.S. Department of Veterans Affairs",
+                "position": "Acting Program Executive Director"
+            }
+        ]
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "eventId": "117520",
+        "format": "json"
+    }
+}

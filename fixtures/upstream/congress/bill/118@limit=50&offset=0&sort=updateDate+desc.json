@@ -1,0 +1,814 @@
+{
+    "bills": [
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-02",
+            "latestAction": {
+                "actionDate": "2024-01-22",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Finance."
+            },
+            "number": "3058",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "Recruiting Families Using Data Act of 2023",
+            "type": "HR",
+            "updateDate": "2026-12-03",
+            "updateDateIncludingText": "2026-12-03",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3058?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-03-28",
+            "latestAction": {
+                "actionDate": "2023-03-28",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "1828",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "POWER Act",
+            "type": "HR",
+            "updateDate": "2026-12-02",
+            "updateDateIncludingText": "2026-12-02",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1828?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-02-07",
+            "latestAction": {
+                "actionDate": "2023-02-07",
+                "text": "Referred to the Committee on Rules and Administration. (text: CR S268)"
+            },
+            "number": "33",
+            "originChamber": "Senate",
+            "originChamberCode": "S",
+            "title": "An original resolution authorizing expenditures by the Committee on Environment and Public Works.",
+            "type": "SRES",
+            "updateDate": "2026-12-02",
+            "updateDateIncludingText": "2026-12-02",
+            "url": "https://api.congress.gov/v3/bill/118/sres/33?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-02-09",
+            "latestAction": {
+                "actionDate": "2023-02-09",
+                "text": "Referred to the Committee on Rules and Administration. (text: CR S325-326)"
+            },
+            "number": "41",
+            "originChamber": "Senate",
+            "originChamberCode": "S",
+            "title": "An original resolution authorizing expenditures by the Committee on Indian Affairs.",
+            "type": "SRES",
+            "updateDate": "2026-12-02",
+            "updateDateIncludingText": "2026-12-02",
+            "url": "https://api.congress.gov/v3/bill/118/sres/41?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-03-30",
+            "latestAction": {
+                "actionDate": "2023-04-07",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "2456",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "Know Your Body Act",
+            "type": "HR",
+            "updateDate": "2026-12-02",
+            "updateDateIncludingText": "2026-12-02",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2456?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-23",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Social Security."
+            },
+            "number": "8546",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "Social Security Administration Processing Claims Improvement Act of 2024",
+            "type": "HR",
+            "updateDate": "2026-12-01",
+            "updateDateIncludingText": "2026-12-01",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8546?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-27",
+            "latestAction": {
+                "actionDate": "2023-07-27",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "4976",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "Protecting Miranda Rights for Kids Act",
+            "type": "HR",
+            "updateDate": "2026-12-01",
+            "updateDateIncludingText": "2026-12-01",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4976?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-20",
+            "latestAction": {
+                "actionDate": "2023-07-20",
+                "text": "Read twice and referred to the Committee on the Judiciary."
+            },
+            "number": "2446",
+            "originChamber": "Senate",
+            "originChamberCode": "S",
+            "title": "Protecting Miranda Rights for Kids Act",
+            "type": "S",
+            "updateDate": "2026-12-01",
+            "updateDateIncludingText": "2026-12-01",
+            "url": "https://api.congress.gov/v3/bill/118/s/2446?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-27",
+            "latestAction": {
+                "actionDate": "2023-07-27",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "4975",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "Eliminating Debtor’s Prison for Kids Act of 2023",
+            "type": "HR",
+            "updateDate": "2026-12-01",
+            "updateDateIncludingText": "2026-12-01",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4975?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-20",
+            "latestAction": {
+                "actionDate": "2023-07-20",
+                "text": "Read twice and referred to the Committee on the Judiciary."
+            },
+            "number": "2448",
+            "originChamber": "Senate",
+            "originChamberCode": "S",
+            "title": "Eliminating Debtor’s Prison for Kids Act of 2023",
+            "type": "S",
+            "updateDate": "2026-12-01",
+            "updateDateIncludingText": "2026-12-01",
+            "url": "https://api.congress.gov/v3/bill/118/s/2448?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-27",
+            "latestAction": {
+                "actionDate": "2023-07-27",
+                "text": "Referred to the House Committee on Education and the Workforce."
+            },
+            "number": "4973",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "Community-Based Gang Intervention Act",
+            "type": "HR",
+            "updateDate": "2026-12-01",
+            "updateDateIncludingText": "2026-12-01",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4973?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-20",
+            "latestAction": {
+                "actionDate": "2023-07-20",
+                "text": "Read twice and referred to the Committee on the Judiciary."
+            },
+            "number": "2445",
+            "originChamber": "Senate",
+            "originChamberCode": "S",
+            "title": "Community-Based Gang Intervention Act",
+            "type": "S",
+            "updateDate": "2026-12-01",
+            "updateDateIncludingText": "2026-12-01",
+            "url": "https://api.congress.gov/v3/bill/118/s/2445?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-10-26",
+            "latestAction": {
+                "actionDate": "2023-10-26",
+                "text": "Referred to the Committee on Education and the Workforce, and in addition to the Committees on House Administration, Oversight and Accountability, and the Judiciary, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "6103",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "Support Through Loss Act",
+            "type": "HR",
+            "updateDate": "2026-12-01",
+            "updateDateIncludingText": "2026-12-01",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6103?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-10-26",
+            "latestAction": {
+                "actionDate": "2023-10-26",
+                "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+            },
+            "number": "3137",
+            "originChamber": "Senate",
+            "originChamberCode": "S",
+            "title": "Support Through Loss Act",
+            "type": "S",
+            "updateDate": "2026-12-01",
+            "updateDateIncludingText": "2026-12-01",
+            "url": "https://api.congress.gov/v3/bill/118/s/3137?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-22",
+            "latestAction": {
+                "actionDate": "2023-06-22",
+                "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+            },
+            "number": "2200",
+            "originChamber": "Senate",
+            "originChamberCode": "S",
+            "title": "PARTNERS Act of 2023",
+            "type": "S",
+            "updateDate": "2026-12-01",
+            "updateDateIncludingText": "2026-12-01",
+            "url": "https://api.congress.gov/v3/bill/118/s/2200?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-03-30",
+            "latestAction": {
+                "actionDate": "2023-04-07",
+                "text": "Referred to the Subcommittee on Communications and Technology."
+            },
+            "number": "2422",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "CALM Modernization Act of 2023",
+            "type": "HR",
+            "updateDate": "2026-12-01",
+            "updateDateIncludingText": "2026-12-01",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2422?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-03-30",
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Read twice and referred to the Committee on Commerce, Science, and Transportation."
+            },
+            "number": "1127",
+            "originChamber": "Senate",
+            "originChamberCode": "S",
+            "title": "CALM Modernization Act of 2023",
+            "type": "S",
+            "updateDate": "2026-12-01",
+            "updateDateIncludingText": "2026-12-01",
+            "url": "https://api.congress.gov/v3/bill/118/s/1127?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-21",
+            "latestAction": {
+                "actionDate": "2023-11-21",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "884",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "Honoring the victims of the devastating attack that took place at the Waukesha, Wisconsin, Christmas parade on November 21, 2021.",
+            "type": "HRES",
+            "updateDate": "2026-12-01",
+            "updateDateIncludingText": "2026-12-01",
+            "url": "https://api.congress.gov/v3/bill/118/hres/884?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-03-02",
+            "latestAction": {
+                "actionDate": "2023-03-07",
+                "actionTime": "18:24:14",
+                "text": "Held at the desk."
+            },
+            "number": "645",
+            "originChamber": "Senate",
+            "originChamberCode": "S",
+            "title": "Fighting Post-Traumatic Stress Disorder Act of 2023",
+            "type": "S",
+            "updateDate": "2026-12-01",
+            "updateDateIncludingText": "2026-12-01",
+            "url": "https://api.congress.gov/v3/bill/118/s/645?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-01-24",
+            "latestAction": {
+                "actionDate": "2023-01-24",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "472",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "Fighting Post-Traumatic Stress Disorder Act of 2023",
+            "type": "HR",
+            "updateDate": "2026-12-01",
+            "updateDateIncludingText": "2026-12-01",
+            "url": "https://api.congress.gov/v3/bill/118/hr/472?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-01-31",
+            "latestAction": {
+                "actionDate": "2024-01-31",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "7172",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "100 Year Canister Life Act",
+            "type": "HR",
+            "updateDate": "2026-12-01",
+            "updateDateIncludingText": "2026-12-01",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7172?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-27",
+            "latestAction": {
+                "actionDate": "2023-07-27",
+                "text": "Referred to the Committee on Education and the Workforce, and in addition to the Committees on House Administration, and Oversight and Accountability, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "5037",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "FAIR Leave Act",
+            "type": "HR",
+            "updateDate": "2026-11-30",
+            "updateDateIncludingText": "2026-11-30",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5037?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-27",
+            "latestAction": {
+                "actionDate": "2023-07-27",
+                "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+            },
+            "number": "2574",
+            "originChamber": "Senate",
+            "originChamberCode": "S",
+            "title": "FAIR Leave Act",
+            "type": "S",
+            "updateDate": "2026-11-30",
+            "updateDateIncludingText": "2026-11-30",
+            "url": "https://api.congress.gov/v3/bill/118/s/2574?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-11-19",
+            "latestAction": {
+                "actionDate": "2024-11-19",
+                "text": "Referred to the House Committee on Science, Space, and Technology."
+            },
+            "number": "1583",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "Expressing support for the designation of November 20, 2024, as \"National GIS Day\".",
+            "type": "HRES",
+            "updateDate": "2026-11-30",
+            "updateDateIncludingText": "2026-11-30",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1583?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-14",
+            "latestAction": {
+                "actionDate": "2023-11-14",
+                "text": "Referred to the House Committee on Science, Space, and Technology."
+            },
+            "number": "868",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "Expressing support for the designation of November 15, 2023, as \"National GIS Day\".",
+            "type": "HRES",
+            "updateDate": "2026-11-30",
+            "updateDateIncludingText": "2026-11-30",
+            "url": "https://api.congress.gov/v3/bill/118/hres/868?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-26",
+            "latestAction": {
+                "actionDate": "2023-07-26",
+                "text": "Read twice and referred to the Committee on the Judiciary."
+            },
+            "number": "2503",
+            "originChamber": "Senate",
+            "originChamberCode": "S",
+            "title": "Veterans Protection from Fraud Act",
+            "type": "S",
+            "updateDate": "2026-11-30",
+            "updateDateIncludingText": "2026-11-30",
+            "url": "https://api.congress.gov/v3/bill/118/s/2503?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-09",
+            "latestAction": {
+                "actionDate": "2023-06-09",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "3956",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "Veterans Protection from Fraud Act",
+            "type": "HR",
+            "updateDate": "2026-11-30",
+            "updateDateIncludingText": "2026-11-30",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3956?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-03-23",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Trade."
+            },
+            "number": "1755",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "Uzbekistan Normalized Trade Act",
+            "type": "HR",
+            "updateDate": "2026-11-30",
+            "updateDateIncludingText": "2026-11-30",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1755?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-28",
+            "latestAction": {
+                "actionDate": "2023-07-28",
+                "text": "Referred to the House Committee on Agriculture."
+            },
+            "number": "5087",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "SEAS Act",
+            "type": "HR",
+            "updateDate": "2026-11-26",
+            "updateDateIncludingText": "2026-11-26",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5087?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-14",
+            "latestAction": {
+                "actionDate": "2023-07-28",
+                "text": "Referred to the Subcommittee on General Farm Commodities, Risk Management, and Credit."
+            },
+            "number": "4127",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "Fair Access to Agriculture Disaster Programs Act",
+            "type": "HR",
+            "updateDate": "2026-11-26",
+            "updateDateIncludingText": "2026-11-26",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4127?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-15",
+            "latestAction": {
+                "actionDate": "2023-08-21",
+                "text": "Referred to the Subcommittee on Conservation, Research, and Biotechnology."
+            },
+            "number": "4162",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "Land Grant Research Prioritization Act of 2023",
+            "type": "HR",
+            "updateDate": "2026-11-26",
+            "updateDateIncludingText": "2026-11-26",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4162?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-07",
+            "latestAction": {
+                "actionDate": "2023-06-07",
+                "text": "Read twice and referred to the Committee on Commerce, Science, and Transportation."
+            },
+            "number": "1861",
+            "originChamber": "Senate",
+            "originChamberCode": "S",
+            "title": "AQUAA Act",
+            "type": "S",
+            "updateDate": "2026-11-26",
+            "updateDateIncludingText": "2026-11-26",
+            "url": "https://api.congress.gov/v3/bill/118/s/1861?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-27",
+            "latestAction": {
+                "actionDate": "2023-07-27",
+                "text": "Read twice and referred to the Committee on Agriculture, Nutrition, and Forestry."
+            },
+            "number": "2619",
+            "originChamber": "Senate",
+            "originChamberCode": "S",
+            "title": "Promoting American Competition in Aquaculture Research Act",
+            "type": "S",
+            "updateDate": "2026-11-26",
+            "updateDateIncludingText": "2026-11-26",
+            "url": "https://api.congress.gov/v3/bill/118/s/2619?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-27",
+            "latestAction": {
+                "actionDate": "2023-07-27",
+                "text": "Read twice and referred to the Committee on Agriculture, Nutrition, and Forestry. (Sponsor introductory remarks on measure: CR S3766)"
+            },
+            "number": "2704",
+            "originChamber": "Senate",
+            "originChamberCode": "S",
+            "title": "Fair Access to Agriculture Disaster Programs Act of 2023",
+            "type": "S",
+            "updateDate": "2026-11-26",
+            "updateDateIncludingText": "2026-11-26",
+            "url": "https://api.congress.gov/v3/bill/118/s/2704?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-12",
+            "latestAction": {
+                "actionDate": "2023-07-28",
+                "text": "Referred to the Subcommittee on Livestock, Dairy, and Poultry."
+            },
+            "number": "4013",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "AQUAA Act",
+            "type": "HR",
+            "updateDate": "2026-11-26",
+            "updateDateIncludingText": "2026-11-26",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4013?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-18",
+            "latestAction": {
+                "actionDate": "2023-06-23",
+                "text": "Referred to the Subcommittee on Conservation, Research, and Biotechnology."
+            },
+            "number": "3542",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "Promoting American Competition in Aquaculture Research Act",
+            "type": "HR",
+            "updateDate": "2026-11-26",
+            "updateDateIncludingText": "2026-11-26",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3542?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-02-14",
+            "latestAction": {
+                "actionDate": "2023-04-28",
+                "text": "Referred to the Subcommittee on Livestock, Dairy, and Poultry."
+            },
+            "number": "1020",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "BAITS Act",
+            "type": "HR",
+            "updateDate": "2026-11-26",
+            "updateDateIncludingText": "2026-11-26",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1020?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-26",
+            "latestAction": {
+                "actionDate": "2023-07-26",
+                "text": "Read twice and referred to the Committee on Commerce, Science, and Transportation."
+            },
+            "number": "2534",
+            "originChamber": "Senate",
+            "originChamberCode": "S",
+            "title": "Chesapeake Bay Science, Education, and Ecosystem Enhancement Act of 2023",
+            "type": "S",
+            "updateDate": "2026-11-26",
+            "updateDateIncludingText": "2026-11-26",
+            "url": "https://api.congress.gov/v3/bill/118/s/2534?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-09",
+            "latestAction": {
+                "actionDate": "2023-07-28",
+                "text": "Referred to the Subcommittee on Livestock, Dairy, and Poultry."
+            },
+            "number": "3951",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "Sustaining Healthy Ecosystems, Livelihoods, and Local Seafood Act",
+            "type": "HR",
+            "updateDate": "2026-11-26",
+            "updateDateIncludingText": "2026-11-26",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3951?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-22",
+            "latestAction": {
+                "actionDate": "2023-06-22",
+                "text": "Read twice and referred to the Committee on Agriculture, Nutrition, and Forestry."
+            },
+            "number": "2211",
+            "originChamber": "Senate",
+            "originChamberCode": "S",
+            "title": "Sustaining Healthy Ecosystems, Livelihoods, and Local Seafood Act",
+            "type": "S",
+            "updateDate": "2026-11-26",
+            "updateDateIncludingText": "2026-11-26",
+            "url": "https://api.congress.gov/v3/bill/118/s/2211?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-10-12",
+            "latestAction": {
+                "actionDate": "2023-10-25",
+                "text": "Referred to the Committee on Natural Resources, and in addition to the Committee on Education and the Workforce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "5944",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "SEAfood Act",
+            "type": "HR",
+            "updateDate": "2026-11-26",
+            "updateDateIncludingText": "2026-11-26",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5944?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-20",
+            "latestAction": {
+                "actionDate": "2024-04-02",
+                "text": "Placed on the Union Calendar, Calendar No. 359."
+            },
+            "number": "4770",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "Chesapeake Bay Science, Education, and Ecosystem Enhancement Act of 2023",
+            "type": "HR",
+            "updateDate": "2026-11-26",
+            "updateDateIncludingText": "2026-11-26",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4770?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-13",
+            "latestAction": {
+                "actionDate": "2023-07-13",
+                "text": "Read twice and referred to the Committee on Agriculture, Nutrition, and Forestry."
+            },
+            "number": "2316",
+            "originChamber": "Senate",
+            "originChamberCode": "S",
+            "title": "Land Grant Research Prioritization Act of 2023",
+            "type": "S",
+            "updateDate": "2026-11-26",
+            "updateDateIncludingText": "2026-11-26",
+            "url": "https://api.congress.gov/v3/bill/118/s/2316?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-26",
+            "latestAction": {
+                "actionDate": "2024-06-26",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "8851",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "Strengthening Citizenship Services for Veterans Act",
+            "type": "HR",
+            "updateDate": "2026-11-25",
+            "updateDateIncludingText": "2026-11-25",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8851?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-21",
+            "latestAction": {
+                "actionDate": "2024-05-21",
+                "text": "Read twice and referred to the Committee on the Judiciary."
+            },
+            "number": "4377",
+            "originChamber": "Senate",
+            "originChamberCode": "S",
+            "title": "Strengthening Citizenship Services for Veterans Act",
+            "type": "S",
+            "updateDate": "2026-11-25",
+            "updateDateIncludingText": "2026-11-25",
+            "url": "https://api.congress.gov/v3/bill/118/s/4377?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-04-26",
+            "latestAction": {
+                "actionDate": "2023-04-26",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "2870",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "Raise the Age Act of 2023",
+            "type": "HR",
+            "updateDate": "2026-11-25",
+            "updateDateIncludingText": "2026-11-25",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2870?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-01-12",
+            "latestAction": {
+                "actionDate": "2023-01-12",
+                "text": "Referred to the House Committee on Education and the Workforce."
+            },
+            "number": "353",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "Protect Local Farms Act",
+            "type": "HR",
+            "updateDate": "2026-11-25",
+            "updateDateIncludingText": "2026-11-25",
+            "url": "https://api.congress.gov/v3/bill/118/hr/353?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-03-03",
+            "latestAction": {
+                "actionDate": "2023-03-24",
+                "text": "Ordered to be Reported by the Yeas and Nays: 49 - 0."
+            },
+            "number": "1360",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "American Cybersecurity Literacy Act",
+            "type": "HR",
+            "updateDate": "2026-11-25",
+            "updateDateIncludingText": "2026-11-25",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1360?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-29",
+            "latestAction": {
+                "actionDate": "2023-10-02",
+                "text": "Referred to the Subcommittee on Coast Guard and Maritime Transportation."
+            },
+            "number": "5842",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "Coast Guard Sustained Funding Act of 2023",
+            "type": "HR",
+            "updateDate": "2026-11-25",
+            "updateDateIncludingText": "2026-11-25",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5842?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-29",
+            "latestAction": {
+                "actionDate": "2023-09-29",
+                "text": "Referred to the House Committee on Appropriations."
+            },
+            "number": "5841",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "Homeland Heroes Pay Act",
+            "type": "HR",
+            "updateDate": "2026-11-25",
+            "updateDateIncludingText": "2026-11-25",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5841?format=json"
+        }
+    ],
+    "pagination": {
+        "count": 19315,
+        "next": "https://api.congress.gov/v3/bill/118?sort=updateDate desc&offset=50&limit=50&format=json"
+    },
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

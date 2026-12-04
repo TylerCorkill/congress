@@ -1,0 +1,30 @@
+{
+    "request": {
+        "communicationNum": "6058",
+        "congress": "118",
+        "contentType": "application/json",
+        "execCommunicationType": "ec",
+        "format": "json"
+    },
+    "senateCommunication": {
+        "abstract": "A communication from the Assistant General Counsel, Department of Agriculture, a report relative to two (2) vacancies in the Department of Agriculture, received during adjournment of Senate in the Office of the President of the Senate on October 2, 2024; to the Committee on Agriculture, Nutrition, and Forestry.",
+        "chamber": "Senate",
+        "committees": [
+            {
+                "name": "Agriculture, Nutrition, and Forestry Committee",
+                "referralDate": "2024-11-12",
+                "systemCode": "ssaf00",
+                "url": "https://api.congress.gov/v3/committee/senate/ssaf00?format=json"
+            }
+        ],
+        "communicationType": {
+            "code": "EC",
+            "name": "Executive Communication"
+        },
+        "congress": 118,
+        "congressionalRecordDate": "2024-11-12",
+        "number": 6058,
+        "sessionNumber": 2,
+        "updateDate": "2026-08-10T13:14:32Z"
+    }
+}

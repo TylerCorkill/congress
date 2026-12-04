@@ -1,0 +1,41 @@
+{
+    "hearing": {
+        "chamber": "Senate",
+        "citation": "S.Hrg.118-659",
+        "committees": [
+            {
+                "name": "Senate Banking and Currency Committee",
+                "systemCode": "ssbk00",
+                "url": "https://api.congress.gov/v3/committee/senate/ssbk00?format=json"
+            }
+        ],
+        "congress": 118,
+        "dates": [
+            {
+                "date": "2024-07-11"
+            }
+        ],
+        "formats": [
+            {
+                "type": "Formatted Text",
+                "url": "https://congress.gov/118/chrg/CHRG-118shrg60420/generated/CHRG-118shrg60420.htm"
+            },
+            {
+                "type": "PDF",
+                "url": "https://congress.gov/118/chrg/CHRG-118shrg60420/CHRG-118shrg60420.pdf"
+            }
+        ],
+        "jacketNumber": 60420,
+        "libraryOfCongressIdentifier": "LC75811",
+        "number": 659,
+        "title": "NOMINATIONS OF CHRISTY GOLDSMITH ROMERO, CAROLINE A. CRENSHAW, KRISTIN N. JOHNSON, AND GORDON I. ITO",
+        "updateDate": "2026-09-25T02:06:23Z"
+    },
+    "request": {
+        "chamber": "senate",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "60420"
+    }
+}

@@ -1,0 +1,867 @@
+{
+    "pagination": {
+        "count": 57
+    },
+    "request": {
+        "bioguideId": "d000230",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-10-05",
+            "latestAction": {
+                "actionDate": "2026-10-05",
+                "text": "Referred to the House Committee on House Administration."
+            },
+            "number": "10732",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "No Betting on Your Own Race Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10732?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-15",
+            "latestAction": {
+                "actionDate": "2026-05-15",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "1293",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Recognizing and celebrating \"National Salvation Army Week\" on May 11 through May 17, 2026.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1293?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-08-13",
+            "latestAction": {
+                "actionDate": "2026-08-13",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "10085",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Lifelong Learning Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10085?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-14",
+            "latestAction": {
+                "actionDate": "2026-07-14",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "9668",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "STOP Senior Fraud Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9668?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-12",
+            "latestAction": {
+                "actionDate": "2026-03-20",
+                "text": "Referred to the Subcommittee on Commodity Markets, Digital Assets, and Rural Development."
+            },
+            "number": "7530",
+            "policyArea": {
+                "name": "Water Resources Development"
+            },
+            "title": "Assistance for Rural Water Systems Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7530?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-04",
+            "latestAction": {
+                "actionDate": "2026-01-13",
+                "text": "Referred to the Subcommittee on Commodity Markets, Digital Assets, and Rural Development."
+            },
+            "number": "6433",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Rural Uplift and Revitalization Assistance Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6433?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-03",
+            "latestAction": {
+                "actionDate": "2026-01-13",
+                "text": "Referred to the Subcommittee on Conservation, Research, and Biotechnology."
+            },
+            "number": "6385",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Farm Transitions Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6385?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-11-25",
+            "latestAction": {
+                "actionDate": "2025-11-25",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "6295",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "The Working for Tips Tax Relief Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6295?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-11-07",
+            "latestAction": {
+                "actionDate": "2025-11-07",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "5939",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "USMC Helicopter Support in Vietnam Congressional Gold Medal Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5939?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-10-28",
+            "latestAction": {
+                "actionDate": "2025-10-28",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "5837",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Restoring Electoral Stability to Enhance Trust (RESET) Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5837?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-08-08",
+            "latestAction": {
+                "actionDate": "2025-08-08",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "641",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Expressing support for community health centers during National Health Center Week, August 3 through August 9, 2025, and encouraging all Americans to take part in this week by visiting their local community health center and celebrating the important partnership between America's community health centers and the communities they serve.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/641?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-02",
+            "latestAction": {
+                "actionDate": "2025-07-02",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "4277",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Rural Emergency Hospital Financial Stability Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4277?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-17",
+            "latestAction": {
+                "actionDate": "2025-06-24",
+                "text": "Sponsor introductory remarks on measure. (CR H2899-2900)"
+            },
+            "number": "4027",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Frontline Fighter Force First Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4027?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-21",
+            "latestAction": {
+                "actionDate": "2025-05-21",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "3530",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Flight Education Access Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3530?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-13",
+            "latestAction": {
+                "actionDate": "2025-05-13",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "404",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Recognizing and celebrating \"National Salvation Army Week\" on May 12 through May 18, 2025.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/404?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-21",
+            "latestAction": {
+                "actionDate": "2025-04-21",
+                "text": "Referred to the Subcommittee on Coast Guard and Maritime Transportation."
+            },
+            "number": "2973",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Coast Guard Combat-Injured Tax Fairness Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2973?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-17",
+            "latestAction": {
+                "actionDate": "2025-04-17",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "2929",
+            "policyArea": {
+                "name": "Native Americans"
+            },
+            "title": "Haliwa Saponi Indian Tribe of North Carolina Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2929?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-08",
+            "latestAction": {
+                "actionDate": "2025-04-08",
+                "text": "Referred to the Committee on Armed Services, and in addition to the Committee on Energy and Commerce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "2707",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Protecting American Families and Servicemembers from Anthrax Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2707?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-03",
+            "latestAction": {
+                "actionDate": "2025-07-22",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Veterans' Affairs."
+            },
+            "number": "2625",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "VERY Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2625?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-01",
+            "latestAction": {
+                "actionDate": "2025-04-01",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "2541",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Nuclear Medicine Clarification Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2541?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-01",
+            "latestAction": {
+                "actionDate": "2025-04-01",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committee on Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "2542",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Old Drugs, New Cures Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2542?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-14",
+            "latestAction": {
+                "actionDate": "2025-04-04",
+                "text": "Referred to the Subcommittee on Commodity Markets, Digital Assets, and Rural Development."
+            },
+            "number": "2109",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Cybersecurity for Rural Water Systems Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2109?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-11",
+            "latestAction": {
+                "actionDate": "2025-03-28",
+                "text": "Referred to the Subcommittee on General Farm Commodities, Risk Management, and Credit."
+            },
+            "number": "2043",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Agricultural Commodities Price Enhancement Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2043?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-10",
+            "latestAction": {
+                "actionDate": "2025-03-28",
+                "text": "Referred to the Subcommittee on Commodity Markets, Digital Assets, and Rural Development."
+            },
+            "number": "1985",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Promoting Precision Agriculture Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1985?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-05",
+            "latestAction": {
+                "actionDate": "2025-03-28",
+                "text": "Referred to the Subcommittee on Conservation, Research, and Biotechnology."
+            },
+            "number": "1858",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Flooding Prevention, Assessment, and Restoration Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1858?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-27",
+            "latestAction": {
+                "actionDate": "2025-02-27",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committee on Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "1672",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Maintaining Investments in New Innovation Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1672?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-14",
+            "latestAction": {
+                "actionDate": "2025-02-14",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "1363",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Honor and Remember Flag Recognition Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1363?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-14",
+            "latestAction": {
+                "actionDate": "2025-02-14",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "1377",
+            "policyArea": {
+                "name": "Civil Rights and Liberties, Minority Issues"
+            },
+            "title": "Sarah Keys Evans Congressional Gold Medal Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1377?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-13",
+            "latestAction": {
+                "actionDate": "2025-02-13",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "1298",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Veterans Jobs Opportunity Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1298?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-12",
+            "latestAction": {
+                "actionDate": "2025-02-12",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committee on Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "1244",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Reducing Drug Prices for Seniors Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1244?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-06",
+            "latestAction": {
+                "actionDate": "2025-02-06",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "1060",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Modern Authentication of Pharmaceuticals Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1060?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-11-08",
+            "latestAction": {
+                "actionDate": "2024-11-08",
+                "text": "Referred to the Committee on Education and the Workforce, and in addition to the Committee on Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "1564",
+            "policyArea": {
+                "name": "Social Welfare"
+            },
+            "title": "Recognizing the need for a Senior Security Promise.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1564?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-25",
+            "latestAction": {
+                "actionDate": "2024-09-25",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "9816",
+            "policyArea": {
+                "name": "Housing and Community Development"
+            },
+            "title": "Rural Housing Assistance Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9816?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-08-16",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "9365",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Pharmacy and Medically Underserved Areas Enhancement Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9365?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-05",
+            "latestAction": {
+                "actionDate": "2024-06-27",
+                "text": "Forwarded by Subcommittee to Full Committee (Amended) by Voice Vote."
+            },
+            "number": "8627",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Student Veteran Debt Relief Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8627?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-07",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "8267",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Old Drugs, New Cures Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8267?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-01",
+            "latestAction": {
+                "actionDate": "2024-05-01",
+                "text": "Referred to the Committee on the Judiciary, and in addition to the Committee on Small Business, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "8204",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Regulatory Early Notice and Engagement Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8204?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-07",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "7279",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "REDUCE Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7279?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-12-13",
+            "latestAction": {
+                "actionDate": "2025-01-02",
+                "text": "Became Public Law No: 118-222."
+            },
+            "number": "6750",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To designate the facility of the United States Postal Service located at 501 Mercer Street Southwest in Wilson, North Carolina, as the \"Milton F. Fitch, Sr. Post Office Building\".",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6750?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-12-06",
+            "latestAction": {
+                "actionDate": "2024-08-29",
+                "text": "Referred to the Subcommittee on Commodity Markets, Digital Assets, and Rural Development."
+            },
+            "number": "6621",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Rural Uplift and Revitalization Assistance Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6621?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-30",
+            "latestAction": {
+                "actionDate": "2023-11-30",
+                "text": "Referred to the House Committee on Education and the Workforce."
+            },
+            "number": "6518",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Workforce DATA Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6518?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-09",
+            "latestAction": {
+                "actionDate": "2023-11-27",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "6331",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "DOULA for VA Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6331?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-10-06",
+            "latestAction": {
+                "actionDate": "2023-10-27",
+                "text": "Referred to the Subcommittee on Economic Development, Public Buildings, and Emergency Management."
+            },
+            "number": "5899",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "SCEE Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5899?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-08-18",
+            "latestAction": {
+                "actionDate": "2023-08-18",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "5236",
+            "policyArea": {
+                "name": "Native Americans"
+            },
+            "title": "Haliwa Saponi Indian Tribe of North Carolina Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5236?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-08-22",
+            "latestAction": {
+                "actionDate": "2023-09-25",
+                "text": "Referred to the Subcommittee on Conservation, Research, and Biotechnology."
+            },
+            "number": "5250",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Flooding Prevention, Assessment, and Restoration Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5250?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-08-01",
+            "latestAction": {
+                "actionDate": "2023-09-19",
+                "text": "Referred to the Subcommittee on General Farm Commodities, Risk Management, and Credit."
+            },
+            "number": "5101",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Agricultural Commodities Price Enhancement Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5101?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-27",
+            "latestAction": {
+                "actionDate": "2023-07-28",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "4988",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Modern Authentication of Pharmaceuticals Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4988?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-10",
+            "latestAction": {
+                "actionDate": "2023-08-11",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "4518",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "CARE Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4518?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-14",
+            "latestAction": {
+                "actionDate": "2023-06-15",
+                "text": "Sponsor introductory remarks on measure. (CR H2949)"
+            },
+            "number": "4109",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Honor and Remember Flag Recognition Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4109?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-05",
+            "latestAction": {
+                "actionDate": "2023-07-10",
+                "text": "Referred to the Subcommittee on Commodity Markets, Digital Assets, and Rural Development."
+            },
+            "number": "3809",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Cybersecurity for Rural Water Systems Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3809?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-05",
+            "latestAction": {
+                "actionDate": "2023-05-24",
+                "text": "Sponsor introductory remarks on measure. (CR H2588)"
+            },
+            "number": "3084",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Veterans Jobs Opportunity Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3084?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-05",
+            "latestAction": {
+                "actionDate": "2023-05-24",
+                "text": "Sponsor introductory remarks on measure. (CR H2588)"
+            },
+            "number": "3085",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Coast Guard Combat-Injured Tax Fairness Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3085?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-03-22",
+            "latestAction": {
+                "actionDate": "2023-05-11",
+                "text": "Ordered to be Reported by Voice Vote."
+            },
+            "number": "1697",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Promoting Precision Agriculture Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1697?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-02-28",
+            "latestAction": {
+                "actionDate": "2023-03-07",
+                "text": "Sponsor introductory remarks on measure. (CR H1133)"
+            },
+            "number": "1237",
+            "policyArea": {
+                "name": "Civil Rights and Liberties, Minority Issues"
+            },
+            "title": "Sarah Keys Evans Congressional Gold Medal Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1237?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-02-10",
+            "latestAction": {
+                "actionDate": "2023-02-17",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "122",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Expressing support for States to expand Medicaid under the Affordable Care Act to close the Medicaid coverage gap.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/122?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-13",
+            "latestAction": {
+                "actionDate": "2024-04-04",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "7654",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Rural Veterans Transportation to Care Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7654?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-13",
+            "latestAction": {
+                "actionDate": "2024-11-19",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Veterans' Affairs."
+            },
+            "number": "7653",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "VERY Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7653?format=json"
+        }
+    ]
+}

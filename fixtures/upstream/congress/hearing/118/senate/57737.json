@@ -1,0 +1,41 @@
+{
+    "hearing": {
+        "chamber": "Senate",
+        "citation": "S.Hrg.118-517",
+        "committees": [
+            {
+                "name": "Senate Government Operations Committee",
+                "systemCode": "ssga00",
+                "url": "https://api.congress.gov/v3/committee/senate/ssga00?format=json"
+            }
+        ],
+        "congress": 118,
+        "dates": [
+            {
+                "date": "2024-12-04"
+            }
+        ],
+        "formats": [
+            {
+                "type": "Formatted Text",
+                "url": "https://congress.gov/118/chrg/CHRG-118shrg57737/generated/CHRG-118shrg57737.htm"
+            },
+            {
+                "type": "PDF",
+                "url": "https://congress.gov/118/chrg/CHRG-118shrg57737/CHRG-118shrg57737.pdf"
+            }
+        ],
+        "jacketNumber": 57737,
+        "libraryOfCongressIdentifier": "LC76089",
+        "number": 517,
+        "title": "THE SKY'S THE LIMIT--NEW REVELATIONS ABOUT AIRLINE FEES",
+        "updateDate": "2026-12-02T04:06:35Z"
+    },
+    "request": {
+        "chamber": "senate",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "57737"
+    }
+}

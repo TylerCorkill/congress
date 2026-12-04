@@ -1,0 +1,17 @@
+{
+    "houseRequirement": {
+        "activeRecord": true,
+        "frequency": "Not later than October 28, 2008.",
+        "legalAuthority": "Public Law 110–252, section 9304(a); (122 Stat. 2415)",
+        "nature": "Global strategy of the United States to combat and defeat al Qaeda and its affiliates.",
+        "number": 11115,
+        "parentAgency": "Department of Homeland Security",
+        "submittingAgency": "Department of Homeland Security",
+        "submittingOfficial": "Secretary",
+        "updateDate": "2021-11-05"
+    },
+    "request": {
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

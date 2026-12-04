@@ -1,0 +1,41 @@
+{
+    "hearing": {
+        "chamber": "Senate",
+        "citation": "S.Hrg.118-377",
+        "committees": [
+            {
+                "name": "Senate Government Operations Committee",
+                "systemCode": "ssga00",
+                "url": "https://api.congress.gov/v3/committee/senate/ssga00?format=json"
+            }
+        ],
+        "congress": 118,
+        "dates": [
+            {
+                "date": "2024-07-23"
+            }
+        ],
+        "formats": [
+            {
+                "type": "Formatted Text",
+                "url": "https://congress.gov/118/chrg/CHRG-118shrg56404/generated/CHRG-118shrg56404.htm"
+            },
+            {
+                "type": "PDF",
+                "url": "https://congress.gov/118/chrg/CHRG-118shrg56404/CHRG-118shrg56404.pdf"
+            }
+        ],
+        "jacketNumber": 56404,
+        "libraryOfCongressIdentifier": "LC76008",
+        "number": 377,
+        "title": "INSTANT PAYMENTS, INSTANT LOSSES: ZELLE AND THE BIG BANKS FAIL TO PROTECT CONSUMERS FROM FRAUD",
+        "updateDate": "2026-12-02T04:19:23Z"
+    },
+    "request": {
+        "chamber": "senate",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "56404"
+    }
+}

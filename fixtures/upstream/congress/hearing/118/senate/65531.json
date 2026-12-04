@@ -1,0 +1,41 @@
+{
+    "hearing": {
+        "chamber": "Senate",
+        "citation": "S.Hrg.118-813",
+        "committees": [
+            {
+                "name": "Senate Finance Committee",
+                "systemCode": "ssfi00",
+                "url": "https://api.congress.gov/v3/committee/senate/ssfi00?format=json"
+            }
+        ],
+        "congress": 118,
+        "dates": [
+            {
+                "date": "2024-06-18"
+            }
+        ],
+        "formats": [
+            {
+                "type": "Formatted Text",
+                "url": "https://congress.gov/118/chrg/CHRG-118shrg65531/generated/CHRG-118shrg65531.htm"
+            },
+            {
+                "type": "PDF",
+                "url": "https://congress.gov/118/chrg/CHRG-118shrg65531/CHRG-118shrg65531.pdf"
+            }
+        ],
+        "jacketNumber": 65531,
+        "libraryOfCongressIdentifier": "LC76178",
+        "number": 813,
+        "title": "WORK AND SOCIAL SECURITY DISABILITY BENEFITS: ADDRESSING CHALLENGES AND CREATING OPPORTUNITIES",
+        "updateDate": "2026-12-02T04:06:37Z"
+    },
+    "request": {
+        "chamber": "senate",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "65531"
+    }
+}

@@ -1,0 +1,17 @@
+{
+    "houseRequirement": {
+        "activeRecord": true,
+        "frequency": "Not later than 2 years after the date on which the final regulations are issued.",
+        "legalAuthority": "Public Law 115–52, section 709(d); (131 Stat. 1067)",
+        "nature": "Adverse events relating to over-the-counter hearing aids.",
+        "number": 12574,
+        "parentAgency": "Department of Health and Human Services",
+        "submittingAgency": "Department of Health and Human Services",
+        "submittingOfficial": "Secretary",
+        "updateDate": "2021-11-05"
+    },
+    "request": {
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

@@ -1,0 +1,41 @@
+{
+    "houseCommunication": {
+        "abstract": "A letter from the Secretary, Securities and Exchange Commission, transmitting the Commission's notice - Adjustments to Civil Monetary Penalty Amounts [Release Nos.: 33-11143; 34-96605; IA-6212; IC-34797] received January 13, 2023, pursuant to 5 U.S.C. 801(a)(1)(A); Public Law 104–121, section 251; (110 Stat. 868); to the Committee on the Judiciary.",
+        "chamber": "House",
+        "committees": [
+            {
+                "name": "Judiciary Committee",
+                "referralDate": "2023-01-30",
+                "systemCode": "hsju00",
+                "url": "https://api.congress.gov/v3/committee/house/hsju00?format=xml"
+            }
+        ],
+        "communicationType": {
+            "code": "EC",
+            "name": "Executive Communication"
+        },
+        "congress": 118,
+        "congressionalRecordDate": "2023-01-30",
+        "isRulemaking": "True",
+        "legalAuthority": "5 U.S.C. 801(a)(1)(A); Public Law 104–121, section 251; (110 Stat. 868)",
+        "matchingRequirements": [
+            {
+                "number": 8070,
+                "url": "https://api.congress.gov/v3/house-requirement/8070"
+            }
+        ],
+        "number": 273,
+        "reportNature": "The Commission's notice - Adjustments to Civil Monetary Penalty Amounts [Release Nos.: 33-11143; 34-96605; IA-6212; IC-34797] received January 13, 2023.",
+        "sessionNumber": 1,
+        "submittingAgency": "Securities and Exchange Commission",
+        "submittingOfficial": "Secretary",
+        "updateDate": "2026-04-29"
+    },
+    "request": {
+        "communicationNum": "273",
+        "congress": "118",
+        "contentType": "application/json",
+        "execCommunicationType": "ec",
+        "format": "json"
+    }
+}

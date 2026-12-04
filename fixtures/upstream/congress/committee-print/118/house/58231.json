@@ -1,0 +1,33 @@
+{
+    "committeePrint": [
+        {
+            "chamber": "House",
+            "citation": "118th Congress",
+            "committees": [
+                {
+                    "name": "Rules Committee",
+                    "systemCode": "hsru00",
+                    "url": "https://api.congress.gov/v3/committee/house/hsru00?format=json"
+                }
+            ],
+            "congress": 118,
+            "jacketNumber": 58231,
+            "text": {
+                "count": 2,
+                "url": "https://api.congress.gov/v3/committee-print/118/house/58231/text?format=json"
+            },
+            "title": "JOURNAL AND HISTORY OF LEGISLATION",
+            "updateDate": "2025-03-05T13:58:14Z"
+        }
+    ],
+    "pagination": {
+        "count": 1
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "58231"
+    }
+}

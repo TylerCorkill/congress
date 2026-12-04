@@ -1,0 +1,44 @@
+{
+    "committeeReports": [
+        {
+            "associatedBill": [
+                {
+                    "congress": 118,
+                    "number": "1070",
+                    "type": "HR",
+                    "url": "https://api.congress.gov/v3/bill/118/hr/1070?format=json"
+                }
+            ],
+            "chamber": "House",
+            "citation": "H. Rept. 118-21",
+            "committees": [
+                {
+                    "name": "Energy and Commerce Committee",
+                    "systemCode": "hsif00",
+                    "url": "https://api.congress.gov/v3/committee/house/hsif00?format=json"
+                }
+            ],
+            "congress": 118,
+            "isConferenceReport": false,
+            "issueDate": "2023-03-23T04:00:00Z",
+            "number": 21,
+            "part": 1,
+            "reportType": "H.Rept.",
+            "sessionNumber": 1,
+            "text": {
+                "count": 2,
+                "url": "https://api.congress.gov/v3/committee-report/118/hrpt/21/text?format=json"
+            },
+            "title": "TO AMEND THE SOLID WASTE DISPOSAL ACT TO PROVIDE THE OWNER OR OPERATOR OF A CRITICAL ENERGY RESOURCE FACILITY AN INTERIM PERMIT UNDER SUBTITLE C THAT IS SUBJECT TO FINAL APPROVAL BY THE ADMINISTRATOR OF THE ENVIRONMENTAL PROTECTION AGENCY, AND FOR OTHER PURPOSES",
+            "type": "HRPT",
+            "updateDate": "2025-05-27T14:15:29Z"
+        }
+    ],
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "reportNumber": "21",
+        "reportType": "hrpt"
+    }
+}

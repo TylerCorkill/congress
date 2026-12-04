@@ -1,0 +1,313 @@
+{
+    "CRSReport": {
+        "authors": [
+            {
+                "author": "Joe Angert"
+            },
+            {
+                "author": "Emily G. Blevins"
+            },
+            {
+                "author": "Marcy E. Gallo"
+            },
+            {
+                "author": "Laurie Harris"
+            },
+            {
+                "author": "Todd Kuiken"
+            },
+            {
+                "author": "Rachel Lindbergh"
+            },
+            {
+                "author": "Kavya Sekar"
+            }
+        ],
+        "contentType": "Reports",
+        "currentVersion": 1,
+        "formats": [
+            {
+                "format": "PDF",
+                "url": "https://www.congress.gov/crs_external_products/R/PDF/R49530/R49530.1.pdf"
+            },
+            {
+                "format": "HTML",
+                "url": "https://www.congress.gov/crs_external_products/R/HTML/R49530.html"
+            }
+        ],
+        "id": "R49530",
+        "publishDate": "2026-12-03T05:00:00Z",
+        "relatedMaterials": [
+            {
+                "URL": "https://api.congress.gov/v3/law/110/pub/154",
+                "congress": 110,
+                "number": "110-154",
+                "title": null,
+                "type": "PUB"
+            },
+            {
+                "URL": "https://api.congress.gov/v3/law/119/pub/21",
+                "congress": 119,
+                "number": "119-21",
+                "title": null,
+                "type": "PUB"
+            },
+            {
+                "URL": "https://api.congress.gov/v3/law/114/pub/255",
+                "congress": 114,
+                "number": "114-255",
+                "title": null,
+                "type": "PUB"
+            },
+            {
+                "URL": "https://api.congress.gov/v3/law/118/pub/47",
+                "congress": 118,
+                "number": "118-47",
+                "title": null,
+                "type": "PUB"
+            },
+            {
+                "URL": "https://api.congress.gov/v3/law/119/pub/75",
+                "congress": 119,
+                "number": "119-75",
+                "title": null,
+                "type": "PUB"
+            },
+            {
+                "URL": "https://api.congress.gov/v3/law/119/pub/21",
+                "congress": 119,
+                "number": "119-21",
+                "title": null,
+                "type": "PUB"
+            },
+            {
+                "URL": "https://api.congress.gov/v3/law/119/pub/74",
+                "congress": 119,
+                "number": "119-74",
+                "title": null,
+                "type": "PUB"
+            },
+            {
+                "URL": "https://api.congress.gov/v3/law/117/pub/167",
+                "congress": 117,
+                "number": "117-167",
+                "title": null,
+                "type": "PUB"
+            },
+            {
+                "URL": "https://api.congress.gov/v3/law/105/pub/277",
+                "congress": 105,
+                "number": "105-277",
+                "title": null,
+                "type": "PUB"
+            },
+            {
+                "URL": "https://api.congress.gov/v3/law/108/pub/447",
+                "congress": 108,
+                "number": "108-447",
+                "title": null,
+                "type": "PUB"
+            },
+            {
+                "URL": "https://api.congress.gov/v3/law/119/pub/103",
+                "congress": 119,
+                "number": "119-103",
+                "title": null,
+                "type": "PUB"
+            },
+            {
+                "URL": "https://api.congress.gov/v3/law/119/pub/4",
+                "congress": 119,
+                "number": "119-4",
+                "title": null,
+                "type": "PUB"
+            },
+            {
+                "URL": "https://api.congress.gov/v3/law/119/pub/75",
+                "congress": 119,
+                "number": "119-75",
+                "title": null,
+                "type": "PUB"
+            },
+            {
+                "URL": "https://api.congress.gov/v3/law/95/pub/91",
+                "congress": 95,
+                "number": "95-91",
+                "title": null,
+                "type": "PUB"
+            },
+            {
+                "URL": "https://api.congress.gov/v3/law/117/pub/58",
+                "congress": 117,
+                "number": "117-58",
+                "title": null,
+                "type": "PUB"
+            },
+            {
+                "URL": "https://api.congress.gov/v3/law/85/pub/568",
+                "congress": 85,
+                "number": "85-568",
+                "title": null,
+                "type": "PUB"
+            },
+            {
+                "URL": "https://api.congress.gov/v3/law/119/pub/74",
+                "congress": 119,
+                "number": "119-74",
+                "title": null,
+                "type": "PUB"
+            },
+            {
+                "URL": "https://api.congress.gov/v3/law/119/pub/4",
+                "congress": 119,
+                "number": "119-4",
+                "title": null,
+                "type": "PUB"
+            },
+            {
+                "URL": "https://api.congress.gov/v3/law/119/pub/103",
+                "congress": 119,
+                "number": "119-103",
+                "title": null,
+                "type": "PUB"
+            },
+            {
+                "URL": "https://api.congress.gov/v3/law/117/pub/167",
+                "congress": 117,
+                "number": "117-167",
+                "title": null,
+                "type": "PUB"
+            },
+            {
+                "URL": "https://api.congress.gov/v3/bill/119/HR/9260",
+                "congress": 119,
+                "number": 9260,
+                "title": "Making appropriations for the Departments of Labor, Health and Human Services, and Education, and related agencies for the fiscal year ending September 30, 2027, and for other purposes.",
+                "type": "HR"
+            },
+            {
+                "URL": "https://api.congress.gov/v3/bill/119/HR/9171",
+                "congress": 119,
+                "number": 9171,
+                "title": "Making appropriations for the Department of the Interior, environment, and related agencies for the fiscal year ending September 30, 2027, and for other purposes.",
+                "type": "HR"
+            },
+            {
+                "URL": "https://api.congress.gov/v3/bill/119/HR/8845",
+                "congress": 119,
+                "number": 8845,
+                "title": "Making appropriations for the Departments of Commerce and Justice, Science, and Related Agencies for the fiscal year ending September 30, 2027, and for other purposes.",
+                "type": "HR"
+            },
+            {
+                "URL": "https://api.congress.gov/v3/bill/119/HR/9495",
+                "congress": 119,
+                "number": 9495,
+                "title": "Making appropriations for the Department of Defense for the fiscal year ending September 30, 2027, and for other purposes.",
+                "type": "HR"
+            },
+            {
+                "URL": "https://api.congress.gov/v3/bill/119/HR/9022",
+                "congress": 119,
+                "number": 9022,
+                "title": "Making appropriations for energy and water development and related agencies for the fiscal year ending September 30, 2027, and for other purposes.",
+                "type": "HR"
+            },
+            {
+                "URL": "https://api.congress.gov/v3/bill/119/HR/9260",
+                "congress": 119,
+                "number": 9260,
+                "title": "Making appropriations for the Departments of Labor, Health and Human Services, and Education, and related agencies for the fiscal year ending September 30, 2027, and for other purposes.",
+                "type": "HR"
+            },
+            {
+                "URL": "https://api.congress.gov/v3/bill/119/HR/8845",
+                "congress": 119,
+                "number": 8845,
+                "title": "Making appropriations for the Departments of Commerce and Justice, Science, and Related Agencies for the fiscal year ending September 30, 2027, and for other purposes.",
+                "type": "HR"
+            },
+            {
+                "URL": "https://api.congress.gov/v3/bill/119/HR/9022",
+                "congress": 119,
+                "number": 9022,
+                "title": "Making appropriations for energy and water development and related agencies for the fiscal year ending September 30, 2027, and for other purposes.",
+                "type": "HR"
+            },
+            {
+                "URL": "https://api.congress.gov/v3/bill/119/HR/9495",
+                "congress": 119,
+                "number": 9495,
+                "title": "Making appropriations for the Department of Defense for the fiscal year ending September 30, 2027, and for other purposes.",
+                "type": "HR"
+            },
+            {
+                "URL": "https://api.congress.gov/v3/bill/119/HR/9260",
+                "congress": 119,
+                "number": 9260,
+                "title": "Making appropriations for the Departments of Labor, Health and Human Services, and Education, and related agencies for the fiscal year ending September 30, 2027, and for other purposes.",
+                "type": "HR"
+            },
+            {
+                "URL": "https://api.congress.gov/v3/bill/119/HR/9171",
+                "congress": 119,
+                "number": 9171,
+                "title": "Making appropriations for the Department of the Interior, environment, and related agencies for the fiscal year ending September 30, 2027, and for other purposes.",
+                "type": "HR"
+            },
+            {
+                "URL": "https://api.congress.gov/v3/bill/119/HR/9022",
+                "congress": 119,
+                "number": 9022,
+                "title": "Making appropriations for energy and water development and related agencies for the fiscal year ending September 30, 2027, and for other purposes.",
+                "type": "HR"
+            },
+            {
+                "URL": "https://api.congress.gov/v3/bill/119/HR/8845",
+                "congress": 119,
+                "number": 8845,
+                "title": "Making appropriations for the Departments of Commerce and Justice, Science, and Related Agencies for the fiscal year ending September 30, 2027, and for other purposes.",
+                "type": "HR"
+            },
+            {
+                "URL": "https://api.congress.gov/v3/bill/119/HR/6500",
+                "congress": 119,
+                "number": 6500,
+                "title": "To extend duty-free treatment provided with respect to imports from certain countries in Africa under the African Growth and Opportunity Act, to extend customs user fees, and for other purposes.",
+                "type": "HR"
+            },
+            {
+                "URL": "https://api.congress.gov/v3/bill/119/HR/8646",
+                "congress": 119,
+                "number": 8646,
+                "title": "Making appropriations for Agriculture, Rural Development, Food and Drug Administration, and Related Agencies programs for the fiscal year ending September 30, 2027, and for other purposes.",
+                "type": "HR"
+            },
+            {
+                "URL": "https://api.congress.gov/v3/bill/119/HR/8469",
+                "congress": 119,
+                "number": 8469,
+                "title": "Making appropriations for military construction, the Department of Veterans Affairs, and related agencies for the fiscal year ending September 30, 2027, and for other purposes.",
+                "type": "HR"
+            },
+            {
+                "URL": "https://api.congress.gov/v3/bill/119/HR/6500",
+                "congress": 119,
+                "number": 6500,
+                "title": "To extend duty-free treatment provided with respect to imports from certain countries in Africa under the African Growth and Opportunity Act, to extend customs user fees, and for other purposes.",
+                "type": "HR"
+            }
+        ],
+        "status": "Active",
+        "summary": "The federal government has played a key role in supporting research and development (R&D) efforts that have led to scientific breakthroughs and new technologies, from the internet and communications satellites to defenses against disease. Congress plays a central role in defining the nation’s R&D priorities. Through the appropriations process, in particular, Congress may make decisions affecting the level and allocation of R&D funding—overall, within agencies, and for specific programs. As Congress evaluates current and future-year appropriations proposals, it faces several issues that may complicate the budgetary analysis that can inform such decisionmaking. Selected issues include the decentralized nature of the U.S. federal R&D ecosystem, the number of regular appropriations bills that typically provide annual R&D funding, and varying degrees of specificity with which Congress allocates funding for R&D in appropriations bills.\nOn September 2, 2026, the President signed into law H.R. 6500, the Continuing Appropriations and Extensions Act, 2027 (P.L. 119-103). Division A of the act provides FY2027 continuing appropriations through the earlier of December 11, 2026, or the enactment of the applicable appropriations act. For most covered R&D-related programs, projects, and activities, Division A provides funding at a rate based largely on the amounts, authorities, and conditions provided for in regular appropriations acts enacted for FY2026. As of this publication, the 119th Congress has not completed action on FY2027 appropriations for the five agencies (listed below) that typically account for more than 90% of total R&D funding. \nThe Department of Defense (DOD). (DOD is “using a secondary Department of War designation” under Executive Order 14347 of September 5, 2025.) On June 26, 2026, the House Committee on Appropriations reported H.R. 9495, the Department of Defense Appropriations Act, 2027, to the House. As reported by the committee, H.R. 9495 (H.Rept. 119-715) would provide $222.8 billion for DOD Research, Development, Test, and Evaluation (RDT&E) overall, $75.1 billion (51%) above the FY2026 enacted level and $3.3 billion (1%) above the FY2027 requested level.\nThe National Institutes of Health (NIH). The House Appropriations Committee, through both H.R. 9260 (H.Rept. 119-696) and H.R. 9171 (H.Rept. 119-687), has proposed a total NIH program level of $47.4 billion, a $70.1 million reduction (less than 1%) from the FY2026 program level and a $6.0 billion increase (14%) from the requested FY2027 program level. Including Advanced Research Projects Agency for Health (ARPA-H) funding, the House Appropriations Committee would provide NIH and ARPA-H with a total funding level of $48.9 billion, a $70.1 million decrease (less than 1%) from the FY2026 enacted level and a $6.5 billion increase (15%) from the FY2027 requested level.\nThe Department of Energy (DOE). The House Appropriations Committee approved an FY2027 Energy and Water Development and Related Agencies appropriations bill (H.R. 9022; H.Rept. 119-667) on April 22, 2026, which would provide $20.3 billion for R&D and related activities at DOE, a $748 million increase (4%) from the FY2026 enacted level. The House Committee’s proposal would provide $1.4 billion (19%) more for the Office of Science compared with the FY2027 request, and $275 million above the FY2026 enacted levels. The House Committee bill differs from the FY2027 request in the size of reductions across research areas (e.g., Biological and Environmental Research) and, in some instances, proposes increases as opposed to reductions when compared with FY2026 enacted levels (e.g., Basic Energy Sciences).\nThe National Aeronautics and Space Administration (NASA). The House Appropriations Committee proposes $24.4 billion for NASA for FY2027 (H.R. 8845; H.Rept. 119-652). This proposed amount is the same as the agency’s FY2026 appropriations and would effectively maintain funding levels from FY2024 and FY2025 as provided by P.L. 119-4. The committee’s proposed amount is about $5.6 billion (30%) greater than the President’s requested amount for FY2027.\nThe National Science Foundation (NSF). As reported by the House Appropriations Committee on May 15, 2026, the Commerce, Justice, Science, and Related Agencies Appropriations Bill, 2027 (H.R. 8845; H.Rept. 119-652), would provide a total of $7.0 billion to NSF for FY2027. This would be a decrease of $1.8 billion (-20%) from the FY2026 enacted amount and an increase of $3.0 billion (77%) over the FY2027 request.",
+        "title": "Federal Research and Development (R&D) Funding: FY2027 Appropriations",
+        "topics": [],
+        "updateDate": "2026-12-03T22:25:26Z",
+        "url": "www.congress.gov/crs-report/R49530"
+    },
+    "request": {
+        "contentType": "application/json",
+        "format": "json",
+        "report_id": "r49530"
+    }
+}

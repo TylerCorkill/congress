@@ -1,0 +1,75 @@
+{
+    "bill": {
+        "actions": {
+            "count": 3,
+            "url": "https://api.congress.gov/v3/bill/118/hr/472/actions?format=json"
+        },
+        "committees": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hr/472/committees?format=json"
+        },
+        "congress": 118,
+        "cosponsors": {
+            "count": 36,
+            "countIncludingWithdrawnCosponsors": 36,
+            "url": "https://api.congress.gov/v3/bill/118/hr/472/cosponsors?format=json"
+        },
+        "introducedDate": "2023-01-24",
+        "latestAction": {
+            "actionDate": "2023-01-24",
+            "text": "Referred to the House Committee on the Judiciary."
+        },
+        "legislationUrl": "https://www.congress.gov/bill/118th-congress/house-bill/472",
+        "number": "472",
+        "originChamber": "House",
+        "originChamberCode": "H",
+        "policyArea": {
+            "name": "Crime and Law Enforcement"
+        },
+        "relatedBills": {
+            "count": 3,
+            "url": "https://api.congress.gov/v3/bill/118/hr/472/relatedbills?format=json"
+        },
+        "sponsors": [
+            {
+                "bioguideId": "J000295",
+                "district": 14,
+                "firstName": "David",
+                "fullName": "Rep. Joyce, David P. [R-OH-14]",
+                "isByRequest": "N",
+                "lastName": "Joyce",
+                "middleName": "P.",
+                "party": "R",
+                "state": "OH",
+                "url": "https://api.congress.gov/v3/member/J000295?format=json"
+            }
+        ],
+        "subjects": {
+            "count": 9,
+            "url": "https://api.congress.gov/v3/bill/118/hr/472/subjects?format=json"
+        },
+        "summaries": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hr/472/summaries?format=json"
+        },
+        "textVersions": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hr/472/text?format=json"
+        },
+        "title": "Fighting Post-Traumatic Stress Disorder Act of 2023",
+        "titles": {
+            "count": 3,
+            "url": "https://api.congress.gov/v3/bill/118/hr/472/titles?format=json"
+        },
+        "type": "HR",
+        "updateDate": "2026-12-01T04:16:30Z",
+        "updateDateIncludingText": "2026-12-01T04:16:30Z"
+    },
+    "request": {
+        "billNumber": "472",
+        "billType": "hr",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

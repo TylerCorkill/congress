@@ -1,0 +1,21 @@
+{
+    "houseRequirement": {
+        "activeRecord": true,
+        "frequency": "Annually.",
+        "legalAuthority": "45 U.S.C. 231u(a)(1); Aug. 29, 1935, ch. 812, section 22(a)(1) (as amended by Public Law 107–90, section 108(a)); (115 Stat. 890)",
+        "matchingCommunications": {
+            "count": 12,
+            "url": "https://api.congress.gov/v3/house-requirement/3181/matching-communications?format=json"
+        },
+        "nature": "Projection of anticipated revenues to determine the ability to pay benefits in each of the next succeeding five years.",
+        "number": 3181,
+        "parentAgency": "Independent Agencies, Boards, and Commissions",
+        "submittingAgency": "Railroad Retirement Board",
+        "submittingOfficial": "Chairman",
+        "updateDate": "2021-11-05"
+    },
+    "request": {
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

@@ -1,0 +1,30 @@
+{
+    "request": {
+        "communicationNum": "4305",
+        "congress": "118",
+        "contentType": "application/json",
+        "execCommunicationType": "ec",
+        "format": "json"
+    },
+    "senateCommunication": {
+        "abstract": "A communication from the Management Analyst, Federal Aviation Administration, Department of Transportation, transmitting, pursuant to law, the report of a rule entitled \"Airworthiness Directives; The Boeing Company Airplanes; Amendment 39-22708\" ((RIN2120-AA64)(Docket No. FAA-2023-1400)) received in the Office of the President of the Senate on April 30, 2024; to the Committee on Commerce, Science, and Transportation.",
+        "chamber": "Senate",
+        "committees": [
+            {
+                "name": "Commerce, Science, and Transportation Committee",
+                "referralDate": "2024-05-02",
+                "systemCode": "sscm00",
+                "url": "https://api.congress.gov/v3/committee/senate/sscm00?format=json"
+            }
+        ],
+        "communicationType": {
+            "code": "EC",
+            "name": "Executive Communication"
+        },
+        "congress": 118,
+        "congressionalRecordDate": "2024-05-02",
+        "number": 4305,
+        "sessionNumber": 2,
+        "updateDate": "2026-08-10T13:12:30Z"
+    }
+}

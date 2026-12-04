@@ -1,0 +1,33 @@
+{
+    "committeePrint": [
+        {
+            "chamber": "House",
+            "citation": "118th Congress",
+            "committees": [
+                {
+                    "name": "Armed Services Committee",
+                    "systemCode": "hsas00",
+                    "url": "https://api.congress.gov/v3/committee/house/hsas00?format=json"
+                }
+            ],
+            "congress": 118,
+            "jacketNumber": 50700,
+            "text": {
+                "count": 2,
+                "url": "https://api.congress.gov/v3/committee-print/118/house/50700/text?format=json"
+            },
+            "title": "RULES OF THE COMMITTEE ON ARMED SERVICES HOUSE OF REPRESENTATIVES OF THE UNITED STATES 118th CONGRESS 2023-2024",
+            "updateDate": "2025-06-11T21:58:14Z"
+        }
+    ],
+    "pagination": {
+        "count": 1
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "50700"
+    }
+}

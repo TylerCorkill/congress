@@ -1,0 +1,88 @@
+{
+    "cosponsors": [
+        {
+            "bioguideId": "B001301",
+            "district": 1,
+            "firstName": "Jack",
+            "fullName": "Rep. Bergman, Jack [R-MI-1]",
+            "isOriginalCosponsor": true,
+            "lastName": "Bergman",
+            "party": "R",
+            "sponsorshipDate": "2023-02-02",
+            "state": "MI",
+            "url": "https://api.congress.gov/v3/member/B001301?format=json"
+        },
+        {
+            "bioguideId": "P000614",
+            "district": 1,
+            "firstName": "Chris",
+            "fullName": "Rep. Pappas, Chris [D-NH-1]",
+            "isOriginalCosponsor": true,
+            "lastName": "Pappas",
+            "party": "D",
+            "sponsorshipDate": "2023-02-02",
+            "state": "NH",
+            "url": "https://api.congress.gov/v3/member/P000614?format=json"
+        },
+        {
+            "bioguideId": "M001215",
+            "district": 1,
+            "firstName": "Mariannette",
+            "fullName": "Rep. Miller-Meeks, Mariannette [R-IA-1]",
+            "isOriginalCosponsor": false,
+            "lastName": "Miller-Meeks",
+            "party": "R",
+            "sponsorshipDate": "2023-03-07",
+            "state": "IA",
+            "url": "https://api.congress.gov/v3/member/M001215?format=json"
+        },
+        {
+            "bioguideId": "L000564",
+            "district": 5,
+            "firstName": "Doug",
+            "fullName": "Rep. Lamborn, Doug [R-CO-5]",
+            "isOriginalCosponsor": false,
+            "lastName": "Lamborn",
+            "party": "R",
+            "sponsorshipDate": "2023-03-07",
+            "state": "CO",
+            "url": "https://api.congress.gov/v3/member/L000564?format=json"
+        },
+        {
+            "bioguideId": "L000599",
+            "district": 17,
+            "firstName": "Michael",
+            "fullName": "Rep. Lawler, Michael [R-NY-17]",
+            "isOriginalCosponsor": false,
+            "lastName": "Lawler",
+            "party": "R",
+            "sponsorshipDate": "2023-03-07",
+            "state": "NY",
+            "url": "https://api.congress.gov/v3/member/L000599?format=json"
+        },
+        {
+            "bioguideId": "S000929",
+            "district": 5,
+            "firstName": "Victoria",
+            "fullName": "Rep. Spartz, Victoria [R-IN-5]",
+            "isOriginalCosponsor": false,
+            "lastName": "Spartz",
+            "party": "R",
+            "sponsorshipDate": "2023-03-07",
+            "state": "IN",
+            "url": "https://api.congress.gov/v3/member/S000929?format=json"
+        }
+    ],
+    "pagination": {
+        "count": 6,
+        "countIncludingWithdrawnCosponsors": 6
+    },
+    "request": {
+        "billNumber": "815",
+        "billType": "hr",
+        "billUrl": "https://api.congress.gov/v3/bill/118/hr/815?format=json",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

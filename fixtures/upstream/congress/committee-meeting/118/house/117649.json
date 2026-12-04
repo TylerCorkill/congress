@@ -1,0 +1,103 @@
+{
+    "committeeMeeting": {
+        "chamber": "House",
+        "committees": [
+            {
+                "name": "House Veterans' Affairs Subcommittee on Technology Modernization",
+                "systemCode": "hsvr11",
+                "url": "https://api.congress.gov/v3/committee/house/hsvr11?format=json"
+            }
+        ],
+        "congress": 118,
+        "date": "2024-09-19T13:00:00Z",
+        "eventId": "117649",
+        "hearingTranscript": [
+            {
+                "jacketNumber": 57109,
+                "url": "https://api.congress.gov/v3/hearing/118/house/57109?format=json"
+            }
+        ],
+        "location": {
+            "building": "Cannon House Office Building",
+            "room": "360"
+        },
+        "meetingDocuments": [
+            {
+                "description": "Hearing Notice",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Hearing Notice",
+                "url": "https://www.congress.gov/118/meeting/house/117649/documents/HHRG-118-VR11-20240919-SD001.pdf"
+            },
+            {
+                "description": "Witness List",
+                "documentType": "Hearing: Witness List",
+                "format": "PDF",
+                "name": "Witness List",
+                "url": "https://www.congress.gov/118/meeting/house/117649/documents/HHRG-118-VR11-WList-20240919.pdf"
+            },
+            {
+                "description": "Final Printed Hearing",
+                "documentType": "Hearing: Transcript",
+                "format": "PDF",
+                "name": "Final Printed Hearing",
+                "url": "https://www.congress.gov/118/meeting/house/117649/documents/HHRG-118-VR11-Transcript-20240919.pdf"
+            }
+        ],
+        "meetingStatus": "Scheduled",
+        "title": "VA’s Open Cash Register: Fraud, Waste, Abuse and Revenue Operations",
+        "type": "Hearing",
+        "updateDate": "2026-07-01T19:04:06Z",
+        "witnessDocuments": [
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117649/witnesses/HHRG-118-VR11-Wstate-DelBeneK-20240919.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117649/witnesses/HHRG-118-VR11-Wstate-McDonaldPhDJ-20240919.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117649/witnesses/HHRG-118-VR11-Bio-McDonaldPhDJ-20240919.pdf"
+            }
+        ],
+        "witnesses": [
+            {
+                "name": "Ms. Jennifer McDonald, Ph.D.",
+                "organization": "U.S. Department of Veterans Affairs",
+                "position": "Director, Community Care Division"
+            },
+            {
+                "name": "Ms. Cherri Waters",
+                "organization": "U.S. Department of Veterans Affairs",
+                "position": "Executive Director, Health Portfolio"
+            },
+            {
+                "name": "Ms. Tracy Davis-Bradley, Ph.D.",
+                "organization": "U.S. Department of Veterans Affairs",
+                "position": "Chief Integrity and Compliance Officer"
+            },
+            {
+                "name": "The Honorable Kurt DelBene",
+                "organization": "U.S. Department of Veterans Affairs",
+                "position": "Assistant Secretary for Information and Technology and Chief Information Officer"
+            },
+            {
+                "name": "Ms. Laura Duke",
+                "organization": "U.S. Department of Veterans Affairs",
+                "position": "Chief Financial Officer"
+            }
+        ]
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "eventId": "117649",
+        "format": "json"
+    }
+}

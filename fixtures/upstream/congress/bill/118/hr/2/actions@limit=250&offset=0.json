@@ -1,0 +1,408 @@
+{
+    "actions": [
+        {
+            "actionCode": "H11000",
+            "actionDate": "2024-12-17",
+            "committees": [
+                {
+                    "name": "Social Security Subcommittee",
+                    "systemCode": "hswm01",
+                    "url": "https://api.congress.gov/v3/committee/house/hswm01?format=json"
+                }
+            ],
+            "sourceSystem": {
+                "code": 1,
+                "name": "House committee actions"
+            },
+            "text": "Referred to the Subcommittee on Social Security.",
+            "type": "Committee"
+        },
+        {
+            "actionCode": "H11000",
+            "actionDate": "2024-12-17",
+            "committees": [
+                {
+                    "name": "Trade Subcommittee",
+                    "systemCode": "hswm04",
+                    "url": "https://api.congress.gov/v3/committee/house/hswm04?format=json"
+                }
+            ],
+            "sourceSystem": {
+                "code": 1,
+                "name": "House committee actions"
+            },
+            "text": "Referred to the Subcommittee on Trade.",
+            "type": "Committee"
+        },
+        {
+            "actionDate": "2023-05-16",
+            "calendarNumber": {
+                "calendar": "Senate Calendar of Business",
+                "number": "0071"
+            },
+            "sourceSystem": {
+                "name": "Senate"
+            },
+            "text": "Read the second time. Placed on Senate Legislative Calendar under General Orders. Calendar No. 71.",
+            "type": "Calendars"
+        },
+        {
+            "actionDate": "2023-05-15",
+            "calendarNumber": {
+                "calendar": "Senate Calendar of Business"
+            },
+            "sourceSystem": {
+                "name": "Senate"
+            },
+            "text": "Received in the Senate. Read the first time. Placed on Senate Legislative Calendar under Read the First Time.",
+            "type": "Calendars"
+        },
+        {
+            "actionCode": "H38310",
+            "actionDate": "2023-05-11",
+            "actionTime": "16:23:36",
+            "sourceSystem": {
+                "code": 2,
+                "name": "House floor actions"
+            },
+            "text": "Motion to reconsider laid on the table Agreed to without objection.",
+            "type": "Floor"
+        },
+        {
+            "actionCode": "H37100",
+            "actionDate": "2023-05-11",
+            "actionTime": "16:23:33",
+            "recordedVotes": [
+                {
+                    "chamber": "House",
+                    "congress": 118,
+                    "date": "2023-05-11T20:23:33Z",
+                    "rollNumber": 209,
+                    "sessionNumber": 1,
+                    "url": "https://clerk.house.gov/evs/2023/roll209.xml"
+                }
+            ],
+            "sourceSystem": {
+                "code": 2,
+                "name": "House floor actions"
+            },
+            "text": "On passage Passed by the Yeas and Nays: 219 - 213 (Roll no. 209). (text: 5/10/2023 CR H2195-2216)",
+            "type": "Floor"
+        },
+        {
+            "actionCode": "8000",
+            "actionDate": "2023-05-11",
+            "actionTime": "16:23:33",
+            "recordedVotes": [
+                {
+                    "chamber": "House",
+                    "congress": 118,
+                    "date": "2023-05-11T20:23:33Z",
+                    "rollNumber": 209,
+                    "sessionNumber": 1,
+                    "url": "https://clerk.house.gov/evs/2023/roll209.xml"
+                }
+            ],
+            "sourceSystem": {
+                "code": 9,
+                "name": "Library of Congress"
+            },
+            "text": "Passed/agreed to in House: On passage Passed by the Yeas and Nays: 219 - 213 (Roll no. 209). (text: 5/10/2023 CR H2195-2216)",
+            "type": "Floor"
+        },
+        {
+            "actionCode": "H36210",
+            "actionDate": "2023-05-11",
+            "actionTime": "16:16:46",
+            "committees": [
+                {
+                    "name": "Judiciary Committee",
+                    "systemCode": "hsju00",
+                    "url": "https://api.congress.gov/v3/committee/house/hsju00?format=json"
+                }
+            ],
+            "recordedVotes": [
+                {
+                    "chamber": "House",
+                    "congress": 118,
+                    "date": "2023-05-11T20:16:46Z",
+                    "rollNumber": 208,
+                    "sessionNumber": 1,
+                    "url": "https://clerk.house.gov/evs/2023/roll208.xml"
+                }
+            ],
+            "sourceSystem": {
+                "code": 2,
+                "name": "House floor actions"
+            },
+            "text": "On motion to recommit Failed by the Yeas and Nays: 211 - 221 (Roll no. 208).",
+            "type": "Floor"
+        },
+        {
+            "actionCode": "H30000",
+            "actionDate": "2023-05-11",
+            "actionTime": "15:39:51",
+            "sourceSystem": {
+                "code": 2,
+                "name": "House floor actions"
+            },
+            "text": "Considered as unfinished business. (consideration: CR H2293-2294)",
+            "type": "Floor"
+        },
+        {
+            "actionCode": "H8D000",
+            "actionDate": "2023-05-11",
+            "actionTime": "14:34:09",
+            "sourceSystem": {
+                "code": 2,
+                "name": "House floor actions"
+            },
+            "text": "POSTPONED PROCEEDINGS - The Chair put the question on the motion to recommit the bill and by voice vote announced the noes had prevailed. Ms. Garcia (TX) demanded the yeas and nays, and the Chair postoned further proceedings until a time to be announced.",
+            "type": "Floor"
+        },
+        {
+            "actionCode": "H8D000",
+            "actionDate": "2023-05-11",
+            "actionTime": "14:33:22",
+            "sourceSystem": {
+                "code": 2,
+                "name": "House floor actions"
+            },
+            "text": "The previous question on the motion to recommit was ordered pursuant to clause 2(b) of rule XIX.",
+            "type": "Floor"
+        },
+        {
+            "actionCode": "H36200",
+            "actionDate": "2023-05-11",
+            "actionTime": "14:33:21",
+            "committees": [
+                {
+                    "name": "Judiciary Committee",
+                    "systemCode": "hsju00",
+                    "url": "https://api.congress.gov/v3/committee/house/hsju00?format=json"
+                }
+            ],
+            "sourceSystem": {
+                "code": 2,
+                "name": "House floor actions"
+            },
+            "text": "Ms. Garcia (TX) moved to recommit to the Committee on the Judiciary. (text: CR H2281)",
+            "type": "Floor"
+        },
+        {
+            "actionCode": "H35000",
+            "actionDate": "2023-05-11",
+            "actionTime": "14:32:52",
+            "sourceSystem": {
+                "code": 2,
+                "name": "House floor actions"
+            },
+            "text": "The previous question was ordered pursuant to the rule.",
+            "type": "Floor"
+        },
+        {
+            "actionCode": "H8D000",
+            "actionDate": "2023-05-11",
+            "actionTime": "11:18:10",
+            "sourceSystem": {
+                "code": 2,
+                "name": "House floor actions"
+            },
+            "text": "DEBATE - The House resumed with further debate on H.R. 2.",
+            "type": "Floor"
+        },
+        {
+            "actionCode": "H30000",
+            "actionDate": "2023-05-11",
+            "actionTime": "11:18:04",
+            "sourceSystem": {
+                "code": 2,
+                "name": "House floor actions"
+            },
+            "text": "Considered as unfinished business. (consideration: CR H2258-2281)",
+            "type": "Floor"
+        },
+        {
+            "actionCode": "H8D000",
+            "actionDate": "2023-05-11",
+            "actionTime": "11:18:01",
+            "sourceSystem": {
+                "code": 2,
+                "name": "House floor actions"
+            },
+            "text": "Pursuant to clause 1(c) of rule XIX, the Chair announced that consideration of H.R. 2 would now resume.",
+            "type": "Floor"
+        },
+        {
+            "actionCode": "H8D000",
+            "actionDate": "2023-05-10",
+            "actionTime": "20:51:56",
+            "sourceSystem": {
+                "code": 2,
+                "name": "House floor actions"
+            },
+            "text": "POSTPONED PROCEEDINGS - Pursuant to clause 1(c) of rule XIX, the Chair announced further proceedings on H. R. 2 would be postponed.",
+            "type": "Floor"
+        },
+        {
+            "actionCode": "H8D000",
+            "actionDate": "2023-05-10",
+            "actionTime": "18:23:20",
+            "sourceSystem": {
+                "code": 2,
+                "name": "House floor actions"
+            },
+            "text": "DEBATE - The House proceeded with five hours of debate on H.R. 2.",
+            "type": "Floor"
+        },
+        {
+            "actionCode": "H8D000",
+            "actionDate": "2023-05-10",
+            "actionTime": "18:22:27",
+            "sourceSystem": {
+                "code": 2,
+                "name": "House floor actions"
+            },
+            "text": "Rule provides for consideration of H.R. 2 and H.R. 1163. The resolution provides for consideration of H.R. 2 under a closed rule with five hours of general debate, and the resolution provides for consideration of H.R. 1163 under a closed rule with one hour of general debate. The resolution provides for a motion to recommit on each measure.",
+            "type": "Floor"
+        },
+        {
+            "actionCode": "H30000",
+            "actionDate": "2023-05-10",
+            "actionTime": "18:22:22",
+            "sourceSystem": {
+                "code": 2,
+                "name": "House floor actions"
+            },
+            "text": "Considered under the provisions of rule H. Res. 383. (consideration: CR H2195-2236)",
+            "type": "Floor"
+        },
+        {
+            "actionCode": "H1L210",
+            "actionDate": "2023-05-10",
+            "actionTime": "10:01:56",
+            "sourceSystem": {
+                "code": 2,
+                "name": "House floor actions"
+            },
+            "text": "Rules Committee Resolution H. Res. 383 Reported to House. Rule provides for consideration of H.R. 2 and H.R. 1163. The resolution provides for consideration of H.R. 2 under a closed rule with five hours of general debate, and the resolution provides for consideration of H.R. 1163 under a closed rule with one hour of general debate. The resolution provides for a motion to recommit on each measure.",
+            "type": "Floor"
+        },
+        {
+            "actionCode": "H11100",
+            "actionDate": "2023-05-02",
+            "committees": [
+                {
+                    "name": "Foreign Affairs Committee",
+                    "systemCode": "hsfa00",
+                    "url": "https://api.congress.gov/v3/committee/house/hsfa00?format=json"
+                }
+            ],
+            "sourceSystem": {
+                "code": 2,
+                "name": "House floor actions"
+            },
+            "text": "Referred to the Committee on the Judiciary, and in addition to the Committees on Homeland Security, Ways and Means, Education and the Workforce, and Foreign Affairs, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned.",
+            "type": "IntroReferral"
+        },
+        {
+            "actionCode": "H11100",
+            "actionDate": "2023-05-02",
+            "committees": [
+                {
+                    "name": "Education and Workforce Committee",
+                    "systemCode": "hsed00",
+                    "url": "https://api.congress.gov/v3/committee/house/hsed00?format=json"
+                }
+            ],
+            "sourceSystem": {
+                "code": 2,
+                "name": "House floor actions"
+            },
+            "text": "Referred to the Committee on the Judiciary, and in addition to the Committees on Homeland Security, Ways and Means, Education and the Workforce, and Foreign Affairs, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned.",
+            "type": "IntroReferral"
+        },
+        {
+            "actionCode": "H11100",
+            "actionDate": "2023-05-02",
+            "committees": [
+                {
+                    "name": "Ways and Means Committee",
+                    "systemCode": "hswm00",
+                    "url": "https://api.congress.gov/v3/committee/house/hswm00?format=json"
+                }
+            ],
+            "sourceSystem": {
+                "code": 2,
+                "name": "House floor actions"
+            },
+            "text": "Referred to the Committee on the Judiciary, and in addition to the Committees on Homeland Security, Ways and Means, Education and the Workforce, and Foreign Affairs, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned.",
+            "type": "IntroReferral"
+        },
+        {
+            "actionCode": "H11100",
+            "actionDate": "2023-05-02",
+            "committees": [
+                {
+                    "name": "Homeland Security Committee",
+                    "systemCode": "hshm00",
+                    "url": "https://api.congress.gov/v3/committee/house/hshm00?format=json"
+                }
+            ],
+            "sourceSystem": {
+                "code": 2,
+                "name": "House floor actions"
+            },
+            "text": "Referred to the Committee on the Judiciary, and in addition to the Committees on Homeland Security, Ways and Means, Education and the Workforce, and Foreign Affairs, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned.",
+            "type": "IntroReferral"
+        },
+        {
+            "actionCode": "H11100",
+            "actionDate": "2023-05-02",
+            "committees": [
+                {
+                    "name": "Judiciary Committee",
+                    "systemCode": "hsju00",
+                    "url": "https://api.congress.gov/v3/committee/house/hsju00?format=json"
+                }
+            ],
+            "sourceSystem": {
+                "code": 2,
+                "name": "House floor actions"
+            },
+            "text": "Referred to the Committee on the Judiciary, and in addition to the Committees on Homeland Security, Ways and Means, Education and the Workforce, and Foreign Affairs, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned.",
+            "type": "IntroReferral"
+        },
+        {
+            "actionCode": "Intro-H",
+            "actionDate": "2023-05-02",
+            "sourceSystem": {
+                "code": 9,
+                "name": "Library of Congress"
+            },
+            "text": "Introduced in House",
+            "type": "IntroReferral"
+        },
+        {
+            "actionCode": "1000",
+            "actionDate": "2023-05-02",
+            "sourceSystem": {
+                "code": 9,
+                "name": "Library of Congress"
+            },
+            "text": "Introduced in House",
+            "type": "IntroReferral"
+        }
+    ],
+    "pagination": {
+        "count": 28
+    },
+    "request": {
+        "billNumber": "2",
+        "billType": "hr",
+        "billUrl": "https://api.congress.gov/v3/bill/118/hr/2?format=json",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

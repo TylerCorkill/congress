@@ -1,0 +1,22 @@
+{
+    "pagination": {
+        "count": 2
+    },
+    "request": {
+        "chamber": "senate",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "53579"
+    },
+    "text": [
+        {
+            "type": "Formatted Text",
+            "url": "https://www.congress.gov/118/cprt/SPRT53579/CPRT-118SPRT53579.htm"
+        },
+        {
+            "type": "PDF",
+            "url": "https://www.congress.gov/118/cprt/SPRT53579/CPRT-118SPRT53579.pdf"
+        }
+    ]
+}

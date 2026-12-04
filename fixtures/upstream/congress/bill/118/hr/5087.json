@@ -1,0 +1,71 @@
+{
+    "bill": {
+        "actions": {
+            "count": 3,
+            "url": "https://api.congress.gov/v3/bill/118/hr/5087/actions?format=json"
+        },
+        "committees": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hr/5087/committees?format=json"
+        },
+        "congress": 118,
+        "constitutionalAuthorityStatementText": "<pre>\n[Congressional Record Volume 169, Number 131 (Friday, July 28, 2023)]\n[House]\nFrom the Congressional Record Online through the Government Publishing Office [<a href=\"https://www.gpo.gov\">www.gpo.gov</a>]\nBy Mr. PALLONE:\nH.R. 5087.\nCongress has the power to enact this legislation pursuant\nto the following:\nArticle I, Section 8, Clause 18:\nThe Congress shall have power to make all Laws which shall\nbe necessary and proper for carrying into Execution the\nforegoing Powers, and all other Powers vested by this\nConstitution in the Government of the United States, or in\nany Department or Officer thereof.\nThe single subject of this legislation is:\nAgriculture.\n[Page H4152]\n</pre>",
+        "cosponsors": {
+            "count": 8,
+            "countIncludingWithdrawnCosponsors": 8,
+            "url": "https://api.congress.gov/v3/bill/118/hr/5087/cosponsors?format=json"
+        },
+        "introducedDate": "2023-07-28",
+        "latestAction": {
+            "actionDate": "2023-07-28",
+            "text": "Referred to the House Committee on Agriculture."
+        },
+        "legislationUrl": "https://www.congress.gov/bill/118th-congress/house-bill/5087",
+        "number": "5087",
+        "originChamber": "House",
+        "originChamberCode": "H",
+        "policyArea": {
+            "name": "Agriculture and Food"
+        },
+        "sponsors": [
+            {
+                "bioguideId": "P000034",
+                "district": 6,
+                "firstName": "FRANK",
+                "fullName": "Rep. Pallone, Frank, Jr. [D-NJ-6]",
+                "isByRequest": "N",
+                "lastName": "PALLONE",
+                "party": "D",
+                "state": "NJ",
+                "url": "https://api.congress.gov/v3/member/P000034?format=json"
+            }
+        ],
+        "subjects": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hr/5087/subjects?format=json"
+        },
+        "summaries": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hr/5087/summaries?format=json"
+        },
+        "textVersions": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hr/5087/text?format=json"
+        },
+        "title": "SEAS Act",
+        "titles": {
+            "count": 4,
+            "url": "https://api.congress.gov/v3/bill/118/hr/5087/titles?format=json"
+        },
+        "type": "HR",
+        "updateDate": "2024-09-04T18:30:00Z",
+        "updateDateIncludingText": "2026-11-26T17:27:38Z"
+    },
+    "request": {
+        "billNumber": "5087",
+        "billType": "hr",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

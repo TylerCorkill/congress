@@ -1,0 +1,75 @@
+{
+    "bill": {
+        "actions": {
+            "count": 5,
+            "url": "https://api.congress.gov/v3/bill/118/hr/2456/actions?format=json"
+        },
+        "committees": {
+            "count": 2,
+            "url": "https://api.congress.gov/v3/bill/118/hr/2456/committees?format=json"
+        },
+        "congress": 118,
+        "constitutionalAuthorityStatementText": "<pre>\n[Congressional Record Volume 169, Number 58 (Thursday, March 30, 2023)]\n[House]\nFrom the Congressional Record Online through the Government Publishing Office [<a href=\"https://www.gpo.gov\">www.gpo.gov</a>]\nBy Ms. WILLIAMS of Georgia:\nH.R. 2456.\nCongress has the power to enact this legislation pursuant\nto the following:\nArticle 1, Section 8 of the Constitution of the United\nStates of America.\nThe single subject of this legislation is:\nThe subject of this bill provides for the creation of\neducational materials on uterine, ovarian, and related\nhormonal and menstrual disorders, such as endometriosis,\nuterine fibroids, and polycystic ovary syndrome.\n[Page H1695]\n</pre>",
+        "cosponsors": {
+            "count": 5,
+            "countIncludingWithdrawnCosponsors": 5,
+            "url": "https://api.congress.gov/v3/bill/118/hr/2456/cosponsors?format=json"
+        },
+        "introducedDate": "2023-03-30",
+        "latestAction": {
+            "actionDate": "2023-04-07",
+            "text": "Referred to the Subcommittee on Health."
+        },
+        "legislationUrl": "https://www.congress.gov/bill/118th-congress/house-bill/2456",
+        "number": "2456",
+        "originChamber": "House",
+        "originChamberCode": "H",
+        "policyArea": {
+            "name": "Education"
+        },
+        "relatedBills": {
+            "count": 2,
+            "url": "https://api.congress.gov/v3/bill/118/hr/2456/relatedbills?format=json"
+        },
+        "sponsors": [
+            {
+                "bioguideId": "W000788",
+                "district": 5,
+                "firstName": "Nikema",
+                "fullName": "Rep. Williams, Nikema [D-GA-5]",
+                "isByRequest": "N",
+                "lastName": "Williams",
+                "party": "D",
+                "state": "GA",
+                "url": "https://api.congress.gov/v3/member/W000788?format=json"
+            }
+        ],
+        "subjects": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hr/2456/subjects?format=json"
+        },
+        "summaries": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hr/2456/summaries?format=json"
+        },
+        "textVersions": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hr/2456/text?format=json"
+        },
+        "title": "Know Your Body Act",
+        "titles": {
+            "count": 3,
+            "url": "https://api.congress.gov/v3/bill/118/hr/2456/titles?format=json"
+        },
+        "type": "HR",
+        "updateDate": "2026-12-02T14:47:06Z",
+        "updateDateIncludingText": "2026-12-02T14:47:06Z"
+    },
+    "request": {
+        "billNumber": "2456",
+        "billType": "hr",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

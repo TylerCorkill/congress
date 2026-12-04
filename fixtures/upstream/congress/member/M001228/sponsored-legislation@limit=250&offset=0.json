@@ -1,0 +1,642 @@
+{
+    "pagination": {
+        "count": 42
+    },
+    "request": {
+        "bioguideId": "m001228",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-11-11",
+            "latestAction": {
+                "actionDate": "2026-11-11",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "11004",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "To authorize the use of off-highway vehicles in certain areas of the Capitol Reef National Park, Utah.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/11004?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-27",
+            "latestAction": {
+                "actionDate": "2026-07-27",
+                "text": "Referred to the House Committee on Science, Space, and Technology."
+            },
+            "number": "9965",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "AI Threat Output and Monitoring Incident Containment Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9965?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-06",
+            "latestAction": {
+                "actionDate": "2026-04-06",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "8204",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Western Refined Fuel Reserve Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8204?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-27",
+            "latestAction": {
+                "actionDate": "2026-03-27",
+                "text": "Referred to the Committee on Natural Resources, and in addition to the Committee on Agriculture, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "1144",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Supporting recognition of 2026 as the \"International Year of Rangelands and Pastoralists\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1144?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-26",
+            "latestAction": {
+                "actionDate": "2026-03-26",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "8113",
+            "policyArea": {
+                "name": "Water Resources Development"
+            },
+            "title": "To direct the Secretary of the Interior to carry out a feasibility study on a selective water withdrawal system at Glen Canyon Dam, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8113?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-04",
+            "latestAction": {
+                "actionDate": "2026-03-04",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "151",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Land Management relating to \"Grand Staircase-Escalante National Monument Record of Decision and Approved Resource Management Plan\".",
+            "type": "HJRES",
+            "url": "https://api.congress.gov/v3/bill/119/hjres/151?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-26",
+            "latestAction": {
+                "actionDate": "2026-02-26",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "7739",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Rural Emergency Response Support Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7739?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-18",
+            "latestAction": {
+                "actionDate": "2025-12-18",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "6873",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Geothermal Tax Parity Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6873?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-17",
+            "latestAction": {
+                "actionDate": "2026-05-20",
+                "text": "Referred to the Subcommittee on Forestry and Horticulture."
+            },
+            "number": "6802",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "CLEAR Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6802?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-04",
+            "latestAction": {
+                "actionDate": "2025-12-04",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "6459",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To designate the facility of the United States Postal Service located at 35 South Main Street in Glendale, Utah, as the \"Deputy Sheriff Brian Harris Post Office\".",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6459?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-26",
+            "latestAction": {
+                "actionDate": "2025-12-19",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "5593",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "To amend title 38, United States Code, to include eyeglass lens fittings in the category of medical services authorized to be furnished to veterans under the Veterans Community Care Program, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5593?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-02",
+            "latestAction": {
+                "actionDate": "2025-09-02",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "5091",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To amend section 5545 of title 5, United States Code, to provide hazard pay for carrying out prescribed burns, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5091?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-17",
+            "latestAction": {
+                "actionDate": "2025-07-17",
+                "text": "Referred to the Committee on Natural Resources, and in addition to the Committee on Agriculture, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "4513",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Resiliency for Ranching and Natural Conservation Health Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4513?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-02",
+            "latestAction": {
+                "actionDate": "2025-12-10",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Energy and Natural Resources."
+            },
+            "number": "4285",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "STARS Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4285?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-05",
+            "latestAction": {
+                "actionDate": "2025-06-05",
+                "text": "Referred to the Committee on Natural Resources, and in addition to the Committee on Agriculture, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "3777",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Public Land Search and Rescue Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3777?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-29",
+            "latestAction": {
+                "actionDate": "2026-03-17",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Indian Affairs."
+            },
+            "number": "3073",
+            "policyArea": {
+                "name": "Native Americans"
+            },
+            "title": "Shivwits Band of Paiutes Jurisdictional Clarity Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3073?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-26",
+            "latestAction": {
+                "actionDate": "2025-03-26",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "2376",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "To nullify the Henry Mountains and Fremont Gorge Travel Management Plan.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2376?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-21",
+            "latestAction": {
+                "actionDate": "2025-05-23",
+                "text": "Became Public Law No: 119-13."
+            },
+            "number": "60",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the National Park Service relating to \"Glen Canyon National Recreation Area: Motor Vehicles\".",
+            "type": "HJRES",
+            "url": "https://api.congress.gov/v3/bill/119/hjres/60?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-11",
+            "latestAction": {
+                "actionDate": "2025-02-11",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "1206",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "WEST Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1206?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-05",
+            "latestAction": {
+                "actionDate": "2025-02-14",
+                "text": "Referred to the Subcommittee on Forestry and Horticulture."
+            },
+            "number": "36",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Forest Service of the Department of Agriculture relating to \"Law Enforcement; Criminal Prohibitions\".",
+            "type": "HJRES",
+            "url": "https://api.congress.gov/v3/bill/119/hjres/36?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-23",
+            "latestAction": {
+                "actionDate": "2025-10-28",
+                "text": "Placed on the Union Calendar, Calendar No. 303."
+            },
+            "number": "689",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "FREE Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/689?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-16",
+            "latestAction": {
+                "actionDate": "2025-01-16",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "521",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Ending Presidential Overreach on Public Lands Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/521?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-09",
+            "latestAction": {
+                "actionDate": "2025-01-09",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "300",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Daylight Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/300?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-09",
+            "latestAction": {
+                "actionDate": "2026-05-20",
+                "text": "Placed on the Union Calendar, Calendar No. 568."
+            },
+            "number": "301",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "GEO Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/301?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-09",
+            "latestAction": {
+                "actionDate": "2025-11-25",
+                "text": "Placed on the Union Calendar, Calendar No. 334."
+            },
+            "number": "302",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Water Rights Protection Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/302?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-10-25",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "10050",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "To require the Secretary of Health and Human Services to conduct a study on pharmacy benefit manager audit practices.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10050?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-10-18",
+            "latestAction": {
+                "actionDate": "2024-12-03",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "10012",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "To amend title 38, United States Code, to include eyeglass lens fittings in the category of medical services authorized to be furnished to veterans under the Veterans Community Care Program, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10012?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-03",
+            "latestAction": {
+                "actionDate": "2024-09-26",
+                "text": "Message on Senate action sent to the House."
+            },
+            "number": "127",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Authorizing the use of Emancipation Hall in the Capitol Visitor Center for the unveiling of a statue of Martha Hughes Cannon.",
+            "type": "HCONRES",
+            "url": "https://api.congress.gov/v3/bill/118/hconres/127?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-25",
+            "latestAction": {
+                "actionDate": "2024-11-19",
+                "text": "Subcommittee Hearings Held"
+            },
+            "number": "9165",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Public Land Search and Rescue Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9165?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-15",
+            "latestAction": {
+                "actionDate": "2024-12-10",
+                "text": "Reported by the Committee on Small Business. H. Rept. 118-854, Part I."
+            },
+            "number": "9032",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Enhanced Regulatory Flexibility Assessment Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9032?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-18",
+            "latestAction": {
+                "actionDate": "2024-12-19",
+                "text": "Placed on the Union Calendar, Calendar No. 791."
+            },
+            "number": "8784",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "FREE Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8784?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-07",
+            "latestAction": {
+                "actionDate": "2025-01-04",
+                "text": "Became Public Law No: 118-250."
+            },
+            "number": "8666",
+            "policyArea": {
+                "name": "Law"
+            },
+            "title": "To amend title 28, United States Code, to authorize holding court for the Central Division of Utah in Moab and Monticello.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8666?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-19",
+            "latestAction": {
+                "actionDate": "2024-04-19",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "8097",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "RECA Extension Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8097?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-21",
+            "latestAction": {
+                "actionDate": "2024-12-11",
+                "text": "Placed on the Union Calendar, Calendar No. 703."
+            },
+            "number": "7779",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Good Samaritan Remediation of Abandoned Hardrock Mines Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7779?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-05",
+            "latestAction": {
+                "actionDate": "2024-08-30",
+                "text": "Referred to the Subcommittee on Conservation, Research, and Biotechnology."
+            },
+            "number": "7544",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Water Rights Protection Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7544?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-13",
+            "latestAction": {
+                "actionDate": "2024-12-23",
+                "text": "Became Public Law No: 118-181."
+            },
+            "number": "7332",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Utah State Parks Adjustment Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7332?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-01-30",
+            "latestAction": {
+                "actionDate": "2024-03-05",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Small Business and Entrepreneurship."
+            },
+            "number": "7128",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "The WOSB Integrity Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7128?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-01-11",
+            "latestAction": {
+                "actionDate": "2024-01-11",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "6974",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "HYDRO Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6974?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-12-22",
+            "latestAction": {
+                "actionDate": "2024-08-29",
+                "text": "Referred to the Subcommittee on Commodity Markets, Digital Assets, and Rural Development."
+            },
+            "number": "6891",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "MORE USDA Grants Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6891?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-12-22",
+            "latestAction": {
+                "actionDate": "2024-01-19",
+                "text": "Referred to the Subcommittee on Highways and Transit."
+            },
+            "number": "6890",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "MORE DOT Grants Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6890?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-12-22",
+            "latestAction": {
+                "actionDate": "2023-12-22",
+                "text": "Referred to the House Committee on the Budget."
+            },
+            "number": "6889",
+            "policyArea": {
+                "name": "Economics and Public Finance"
+            },
+            "title": "True Cost Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6889?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-11",
+            "latestAction": {
+                "actionDate": "2024-03-15",
+                "text": "Referred to the Subcommittee on Innovation, Data, and Commerce."
+            },
+            "number": "7615",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Daylight Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7615?format=json"
+        }
+    ]
+}

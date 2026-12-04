@@ -1,0 +1,816 @@
+{
+    "pagination": {
+        "count": 55
+    },
+    "request": {
+        "bioguideId": "b001316",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-07",
+            "latestAction": {
+                "actionDate": "2026-05-07",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "8677",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Make the American Dream Real Again Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8677?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-30",
+            "latestAction": {
+                "actionDate": "2026-04-30",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "8602",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Davis-Bacon Repeal Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8602?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-16",
+            "latestAction": {
+                "actionDate": "2026-04-16",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committees on Ways and Means, Education and Workforce, the Judiciary, Armed Services, Veterans' Affairs, and Foreign Affairs, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "8324",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Great American Healthcare Plan",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8324?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-08-03",
+            "latestAction": {
+                "actionDate": "2026-08-03",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committees on Ways and Means, Education and Workforce, the Judiciary, Armed Services, Veterans' Affairs, Foreign Affairs, and Financial Services, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "10015",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Great American Healthcare Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10015?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-02",
+            "latestAction": {
+                "actionDate": "2026-07-02",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "1412",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Expressing support for July, the month of America's birthday, to become \"National Fireworks Month\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1412?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-11",
+            "latestAction": {
+                "actionDate": "2026-06-11",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "9264",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "No Exceptions for Non-Citizens Voting Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9264?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-12",
+            "latestAction": {
+                "actionDate": "2026-02-13",
+                "text": "Referred to the Subcommittee on Aviation."
+            },
+            "number": "7525",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Counter Drone State and Local Defender Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7525?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-05",
+            "latestAction": {
+                "actionDate": "2026-03-25",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Environment and Public Works."
+            },
+            "number": "7388",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Smart Space Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7388?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-16",
+            "latestAction": {
+                "actionDate": "2025-12-16",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "6734",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Auto Data Privacy and Autonomy Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6734?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-11-12",
+            "latestAction": {
+                "actionDate": "2025-11-13",
+                "text": "Referred to the Subcommittee on Economic Development, Public Buildings, and Emergency Management."
+            },
+            "number": "6023",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Government Shutdown Efficiency Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6023?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-04",
+            "latestAction": {
+                "actionDate": "2025-09-05",
+                "text": "Referred to the Subcommittee on Railroads, Pipelines, and Hazardous Materials."
+            },
+            "number": "5135",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Train Crew Choice Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5135?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-08-15",
+            "latestAction": {
+                "actionDate": "2025-08-15",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "112",
+            "policyArea": {
+                "name": "Economics and Public Finance"
+            },
+            "title": "Proposing an amendment to the Constitution of the United States related to the public debt.",
+            "type": "HJRES",
+            "url": "https://api.congress.gov/v3/bill/119/hjres/112?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-25",
+            "latestAction": {
+                "actionDate": "2025-07-26",
+                "text": "Referred to the Subcommittee on Railroads, Pipelines, and Hazardous Materials."
+            },
+            "number": "4756",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Freights First Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4756?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-25",
+            "latestAction": {
+                "actionDate": "2026-07-21",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "4123",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "FIT Procurement Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4123?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-12",
+            "latestAction": {
+                "actionDate": "2025-06-13",
+                "text": "Referred to the Subcommittee on Cybersecurity and Infrastructure Protection."
+            },
+            "number": "3949",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Propane Accessibility and Regulatory Relief Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3949?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-11",
+            "latestAction": {
+                "actionDate": "2025-06-13",
+                "text": "Referred to the Subcommittee on Water Resources and Environment."
+            },
+            "number": "3905",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Judicial Review Timeline Clarity Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3905?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-05",
+            "latestAction": {
+                "actionDate": "2025-06-05",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "3751",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Reliable Grid Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3751?format=json"
+        },
+        {
+            "amendmentNumber": "668",
+            "congress": 118,
+            "introducedDate": "2023-11-08",
+            "latestAction": {
+                "actionDate": "2023-11-08",
+                "actionTime": "12:04:11",
+                "text": "On agreeing to the Burlison amendment (A013) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/668?format=json"
+        },
+        {
+            "amendmentNumber": "631",
+            "congress": 118,
+            "introducedDate": "2023-11-07",
+            "latestAction": {
+                "actionDate": "2023-11-07",
+                "actionTime": "17:16:50",
+                "text": "On agreeing to the Burlison amendment (A020) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/631?format=json"
+        },
+        {
+            "amendmentNumber": "562",
+            "congress": 118,
+            "introducedDate": "2023-11-02",
+            "latestAction": {
+                "actionDate": "2023-11-02",
+                "actionTime": "18:19:53",
+                "text": "On agreeing to the Burlison amendment (A032) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/562?format=json"
+        },
+        {
+            "amendmentNumber": "561",
+            "congress": 118,
+            "introducedDate": "2023-11-02",
+            "latestAction": {
+                "actionDate": "2023-11-02",
+                "actionTime": "18:13:32",
+                "text": "On agreeing to the Burlison amendment (A031) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/561?format=json"
+        },
+        {
+            "amendmentNumber": "253",
+            "congress": 118,
+            "introducedDate": "2023-07-13",
+            "latestAction": {
+                "actionDate": "2023-07-13",
+                "actionTime": "23:22:22",
+                "text": "On agreeing to the Burlison amendment (A038) Agreed to by recorded vote: 218 - 213 (Roll no. 324)."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/253?format=json"
+        },
+        {
+            "amendmentNumber": "335",
+            "congress": 118,
+            "introducedDate": "2023-09-27",
+            "latestAction": {
+                "actionDate": "2023-09-27",
+                "actionTime": "01:55:38",
+                "text": "On agreeing to the Burlison amendment (A032) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/335?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-27",
+            "latestAction": {
+                "actionDate": "2026-03-24",
+                "text": "Placed on the Union Calendar, Calendar No. 490."
+            },
+            "number": "2409",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Guidance Clarity Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2409?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-18",
+            "latestAction": {
+                "actionDate": "2025-03-25",
+                "text": "Ordered to be Reported (Amended) by the Yeas and Nays: 23 - 21."
+            },
+            "number": "2174",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Paycheck Protection Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2174?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-21",
+            "latestAction": {
+                "actionDate": "2025-03-20",
+                "text": "Referred to the Subcommittee on Nutrition and Foreign Agriculture."
+            },
+            "number": "1452",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Ending the Cycle of Dependency Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1452?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-06",
+            "latestAction": {
+                "actionDate": "2025-02-06",
+                "text": "Referred to the Subcommittee on Highways and Transit."
+            },
+            "number": "1052",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "UNPLUG EVs Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1052?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-28",
+            "latestAction": {
+                "actionDate": "2025-01-28",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "750",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "ACE Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/750?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-24",
+            "latestAction": {
+                "actionDate": "2025-01-24",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "722",
+            "policyArea": {
+                "name": "Civil Rights and Liberties, Minority Issues"
+            },
+            "title": "Life at Conception Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/722?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-13",
+            "latestAction": {
+                "actionDate": "2025-01-13",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "335",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Repeal the NFA Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/335?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-07",
+            "latestAction": {
+                "actionDate": "2025-01-07",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "221",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Abolish the ATF Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/221?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-06",
+            "latestAction": {
+                "actionDate": "2025-01-06",
+                "text": "Referred to the Committee on Rules, and in addition to the Committee on the Judiciary, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "15",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Rescinding the subpoenas issued by the January 6th Select Committee on September 23, 2021, October 6, 2021, and February 9, 2022, and withdrawing the recommendations finding Stephen K. Bannon, Mark Randall Meadows, Daniel Scavino, Jr., and Peter K. Navarro in contempt of Congress.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/15?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-12-19",
+            "latestAction": {
+                "actionDate": "2024-12-19",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "229",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Proposing an amendment to the Constitution of the United States related to the public debt.",
+            "type": "HJRES",
+            "url": "https://api.congress.gov/v3/bill/118/hjres/229?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-12-19",
+            "latestAction": {
+                "actionDate": "2024-12-19",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "10519",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Reliable Grid Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10519?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-12-18",
+            "latestAction": {
+                "actionDate": "2024-12-18",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "10473",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Auto Data Privacy and Autonomy Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10473?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-16",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Received in the Senate."
+            },
+            "number": "9595",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "FIT Procurement Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9595?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-16",
+            "latestAction": {
+                "actionDate": "2024-09-16",
+                "text": "Referred to the House Committee on Education and the Workforce."
+            },
+            "number": "203",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the National Labor Relations Board relating to \"Representation-Case Procedures: Election Bars; Proof of Majority Support in Construction Industry Collective-Bargaining Relationships\".",
+            "type": "HJRES",
+            "url": "https://api.congress.gov/v3/bill/118/hjres/203?format=json"
+        },
+        {
+            "amendmentNumber": "1036",
+            "congress": 118,
+            "introducedDate": "2024-06-26",
+            "latestAction": {
+                "actionDate": "2024-06-26",
+                "actionTime": "18:17:24",
+                "text": "On agreeing to the Burlison amendment (A008) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/1036?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-25",
+            "latestAction": {
+                "actionDate": "2024-06-25",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "8820",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Improving Access to Long-Term Care Insurance Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8820?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-18",
+            "latestAction": {
+                "actionDate": "2024-06-18",
+                "text": "Referred to the Committee on Rules, and in addition to the Committee on the Judiciary, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "1305",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Rescinding the subpoenas issued by the January 6th Select Committee on September 23, 2021, October 6, 2021, and February 9, 2022, and withdrawing the recommendations finding Stephen K. Bannon, Mark Randall Meadows, Daniel Scavino, Jr., and Peter K. Navarro in contempt of Congress.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1305?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-29",
+            "latestAction": {
+                "actionDate": "2024-04-30",
+                "text": "Referred to the Subcommittee on Water Resources and Environment."
+            },
+            "number": "8145",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Table Rock Lake Property Flexibility Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8145?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-19",
+            "latestAction": {
+                "actionDate": "2024-04-19",
+                "text": "Referred to the House Committee on Transportation and Infrastructure."
+            },
+            "number": "130",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Federal Railroad Administration relating to \"Train Crew Size Safety Requirements\".",
+            "type": "HJRES",
+            "url": "https://api.congress.gov/v3/bill/118/hjres/130?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-26",
+            "latestAction": {
+                "actionDate": "2024-03-26",
+                "text": "Referred to the House Committee on Transportation and Infrastructure."
+            },
+            "number": "7818",
+            "policyArea": {
+                "name": "Water Resources Development"
+            },
+            "title": "Table Rock Lake Property Protection Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7818?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-15",
+            "latestAction": {
+                "actionDate": "2024-02-15",
+                "text": "Referred to the House Committee on Education and the Workforce."
+            },
+            "number": "7367",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Overtime Pay Flexibility Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7367?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-07",
+            "latestAction": {
+                "actionDate": "2024-02-12",
+                "text": "Referred to the Subcommittee on Highways and Transit."
+            },
+            "number": "7273",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "UNPLUG EVs Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7273?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-01-25",
+            "latestAction": {
+                "actionDate": "2024-01-25",
+                "text": "Referred to the House Committee on Transportation and Infrastructure."
+            },
+            "number": "7079",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Banning EPA’s Encroachment on Facilities Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7079?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-01-17",
+            "latestAction": {
+                "actionDate": "2024-01-19",
+                "text": "Referred to the Subcommittee on Water Resources and Environment."
+            },
+            "number": "7008",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Judicial Review Timeline Clarity Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7008?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-12-14",
+            "latestAction": {
+                "actionDate": "2023-12-14",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "6795",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "ACE Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6795?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-12-13",
+            "latestAction": {
+                "actionDate": "2023-12-13",
+                "text": "Referred to the House Committee on Education and the Workforce."
+            },
+            "number": "6745",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Worker’s Choice Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6745?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-10-26",
+            "latestAction": {
+                "actionDate": "2023-10-26",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "6074",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "State Border Defense Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6074?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-10-24",
+            "latestAction": {
+                "actionDate": "2023-11-03",
+                "text": "Referred to the Subcommittee on Environment, Manufacturing, and Critical Materials."
+            },
+            "number": "6022",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Propane Accessibility and Regulatory Relief Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6022?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-27",
+            "latestAction": {
+                "actionDate": "2023-08-28",
+                "text": "Referred to the Subcommittee on Nutrition, Foreign Agriculture, and Horticulture."
+            },
+            "number": "4969",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Ending the Cycle of Dependency Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4969?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-27",
+            "latestAction": {
+                "actionDate": "2023-07-27",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "4971",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Paycheck Protection Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4971?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-07",
+            "latestAction": {
+                "actionDate": "2023-06-08",
+                "text": "Referred to the Subcommittee on Railroads, Pipelines, and Hazardous Materials."
+            },
+            "number": "3893",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Freights First Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3893?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-01-24",
+            "latestAction": {
+                "actionDate": "2023-01-24",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "450",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Repeal the NFA Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/450?format=json"
+        }
+    ]
+}

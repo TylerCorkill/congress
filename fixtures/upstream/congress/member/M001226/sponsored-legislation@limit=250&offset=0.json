@@ -1,0 +1,567 @@
+{
+    "pagination": {
+        "count": 37
+    },
+    "request": {
+        "bioguideId": "m001226",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-12-02",
+            "latestAction": {
+                "actionDate": "2026-12-02",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committees on Ways and Means, and Education and Workforce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "11193",
+            "policyArea": {
+                "name": null
+            },
+            "title": "To require human review of prior authorization denials.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/11193?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-10-19",
+            "latestAction": {
+                "actionDate": "2026-10-19",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "10851",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Socket Full of Sunshine Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10851?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-30",
+            "latestAction": {
+                "actionDate": "2026-04-30",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "8620",
+            "policyArea": {
+                "name": "Civil Rights and Liberties, Minority Issues"
+            },
+            "title": "CARES Hotline Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8620?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-09",
+            "latestAction": {
+                "actionDate": "2026-11-10",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "9614",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "NRC Staff Pay Alignment Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9614?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-16",
+            "latestAction": {
+                "actionDate": "2026-03-16",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "7943",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Communications Equity and Diversity Council Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7943?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-04",
+            "latestAction": {
+                "actionDate": "2026-03-05",
+                "text": "Referred to the Subcommittee on Highways and Transit."
+            },
+            "number": "7797",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Toll Evasion Prevention and Plate Visibility Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7797?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-30",
+            "latestAction": {
+                "actionDate": "2026-09-16",
+                "text": "Ordered to be Reported by the Yeas and Nays: 37 - 0."
+            },
+            "number": "7294",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "AI for Secure Networks Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7294?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-27",
+            "latestAction": {
+                "actionDate": "2026-01-28",
+                "text": "Referred to the Subcommittee on Highways and Transit."
+            },
+            "number": "7263",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Safe Intersections for Buses and Pedestrians Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7263?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-08",
+            "latestAction": {
+                "actionDate": "2026-01-08",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "6983",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "PRICE Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6983?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-08",
+            "latestAction": {
+                "actionDate": "2026-01-08",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "6984",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Data Center Transparency Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6984?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-23",
+            "latestAction": {
+                "actionDate": "2025-12-23",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "6927",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Noise Oversight and Information for Safe Environments Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6927?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-03",
+            "latestAction": {
+                "actionDate": "2025-12-03",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "6406",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Parental Workforce Training Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6406?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-11-19",
+            "latestAction": {
+                "actionDate": "2025-11-20",
+                "text": "Referred to the Subcommittee on Aviation."
+            },
+            "number": "6153",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Communities Before Air Tourism Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6153?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-11-07",
+            "latestAction": {
+                "actionDate": "2026-09-16",
+                "text": "Ordered to be Reported (Amended) by the Yeas and Nays: 36 - 0."
+            },
+            "number": "5967",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Strategic Task Force on Scam Prevention Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5967?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-10-21",
+            "latestAction": {
+                "actionDate": "2025-12-02",
+                "text": "Referred to the Subcommittee on Nutrition and Foreign Agriculture."
+            },
+            "number": "5804",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Providing Robust Organics and Diets for Urban Communities Everywhere Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5804?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-23",
+            "latestAction": {
+                "actionDate": "2025-09-23",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "761",
+            "policyArea": {
+                "name": "Arts, Culture, Religion"
+            },
+            "title": "Expressing support for the designation of September 23, 2025, as national \"Bruce Springsteen Day\", and honoring his contributions to music, New Jersey, and the Nation.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/761?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-17",
+            "latestAction": {
+                "actionDate": "2025-09-17",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "5440",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "To amend the Internal Revenue Code of 1986 to establish a tax credit for small businesses to provide diaper changing stations in restrooms.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5440?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-15",
+            "latestAction": {
+                "actionDate": "2025-09-15",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "715",
+            "policyArea": {
+                "name": "Arts, Culture, Religion"
+            },
+            "title": "Expressing support for the designation of the week of September 15, 2025, as \"National Latino Gastronomic Cuisine Week\", and celebrating the vibrant and diverse culinary traditions of Latino gastronomy.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/715?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-08-26",
+            "latestAction": {
+                "actionDate": "2025-08-27",
+                "text": "Referred to the Subcommittee on Aviation."
+            },
+            "number": "5049",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Protecting Communities from Helicopter Noise Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5049?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-08-15",
+            "latestAction": {
+                "actionDate": "2025-08-15",
+                "text": "Referred to the Committee on Financial Services, and in addition to the Committee on Natural Resources, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "4985",
+            "policyArea": {
+                "name": "Housing and Community Development"
+            },
+            "title": "Community Parks Revitalization Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4985?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-17",
+            "latestAction": {
+                "actionDate": "2025-04-17",
+                "text": "Referred to the Committee on Education and Workforce, and in addition to the Committees on Financial Services, Ways and Means, Energy and Commerce, Transportation and Infrastructure, Oversight and Government Reform, and Agriculture, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "2949",
+            "policyArea": {
+                "name": "Social Welfare"
+            },
+            "title": "Working Families Task Force Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2949?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-31",
+            "latestAction": {
+                "actionDate": "2025-03-31",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "2511",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Sarah Katz Caffeine Safety Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2511?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-27",
+            "latestAction": {
+                "actionDate": "2025-07-16",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Commerce, Science, and Transportation."
+            },
+            "number": "1717",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Communications Security Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1717?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-12-18",
+            "latestAction": {
+                "actionDate": "2024-12-18",
+                "text": "Referred to the House Committee on Homeland Security."
+            },
+            "number": "10499",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "CBP Canine Home Kenneling Pilot Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10499?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-12-11",
+            "latestAction": {
+                "actionDate": "2024-12-11",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "10370",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Sarah Katz Caffeine Safety Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10370?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-12-10",
+            "latestAction": {
+                "actionDate": "2024-12-10",
+                "text": "Referred to the Committee on Financial Services, and in addition to the Committee on Natural Resources, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "10344",
+            "policyArea": {
+                "name": "Housing and Community Development"
+            },
+            "title": "Community Parks Revitalization Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10344?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-23",
+            "latestAction": {
+                "actionDate": "2024-09-25",
+                "text": "Ordered to be Reported by Voice Vote."
+            },
+            "number": "9762",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "DHS International Cyber Partner Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9762?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-23",
+            "latestAction": {
+                "actionDate": "2024-09-23",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "1488",
+            "policyArea": {
+                "name": "Arts, Culture, Religion"
+            },
+            "title": "Expressing support for the designation of the week of September 23, 2024, as \"National Latino Gastronomic Cuisine Week\", and celebrating the vibrant and diverse culinary traditions of Latino gastronomy.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1488?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-20",
+            "latestAction": {
+                "actionDate": "2024-03-20",
+                "text": "Referred to the House Committee on Transportation and Infrastructure."
+            },
+            "number": "7753",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Protecting Communities from Helicopter Noise Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7753?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-12-29",
+            "latestAction": {
+                "actionDate": "2023-12-29",
+                "text": "Referred to the House Committee on Education and the Workforce."
+            },
+            "number": "6907",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Parental Workforce Training Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6907?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-17",
+            "latestAction": {
+                "actionDate": "2023-11-17",
+                "text": "Referred to the House Committee on Agriculture."
+            },
+            "number": "6449",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Providing Robust Organics and Diets for Urban Communities Everywhere Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6449?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-13",
+            "latestAction": {
+                "actionDate": "2023-11-13",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "6387",
+            "policyArea": {
+                "name": "Housing and Community Development"
+            },
+            "title": "Local Solutions to End Homelessness Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6387?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-21",
+            "latestAction": {
+                "actionDate": "2023-09-21",
+                "text": "Referred to the House Committee on Education and the Workforce."
+            },
+            "number": "718",
+            "policyArea": {
+                "name": "Arts, Culture, Religion"
+            },
+            "title": "Expressing support for the designation of September 23, 2023, as national \"Bruce Springsteen Day\", and honoring his contributions to music, New Jersey, and the Nation.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/718?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-12",
+            "latestAction": {
+                "actionDate": "2023-06-13",
+                "text": "Referred to the Subcommittee on Aviation."
+            },
+            "number": "4037",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Airline Employee Assault Prevention Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4037?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-04-13",
+            "latestAction": {
+                "actionDate": "2023-04-14",
+                "text": "Referred to the Subcommittee on Aviation."
+            },
+            "number": "2613",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Communities Before Air Tourism Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2613?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-04-13",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Work and Welfare."
+            },
+            "number": "2614",
+            "policyArea": {
+                "name": "Social Welfare"
+            },
+            "title": "Working Families Task Force Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2614?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-15",
+            "latestAction": {
+                "actionDate": "2024-03-15",
+                "text": "Referred to the House Committee on Transportation and Infrastructure."
+            },
+            "number": "7702",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "To direct the Comptroller General of the United States to submit a report to Congress on vessel fires and responses, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7702?format=json"
+        }
+    ]
+}

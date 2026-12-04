@@ -1,0 +1,100 @@
+{
+    "committeeMeeting": {
+        "chamber": "House",
+        "committees": [
+            {
+                "name": "House Veterans' Affairs",
+                "systemCode": "hsvr00",
+                "url": "https://api.congress.gov/v3/committee/house/hsvr00?format=json"
+            }
+        ],
+        "congress": 118,
+        "date": "2024-12-05T15:15:00Z",
+        "eventId": "117741",
+        "hearingTranscript": [
+            {
+                "jacketNumber": 58134,
+                "url": "https://api.congress.gov/v3/hearing/118/house/58134?format=json"
+            }
+        ],
+        "location": {
+            "building": "Cannon House Office Building",
+            "room": "360"
+        },
+        "meetingDocuments": [
+            {
+                "description": "Hearing Notice",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Hearing Notice",
+                "url": "https://www.congress.gov/118/meeting/house/117741/documents/HHRG-118-VR00-20241205-SD001.pdf"
+            },
+            {
+                "description": "Final Printed Hearing",
+                "documentType": "Hearing: Transcript",
+                "format": "PDF",
+                "name": "Final Printed Hearing",
+                "url": "https://www.congress.gov/118/meeting/house/117741/documents/HHRG-118-VR00-Transcript-20241205.pdf"
+            },
+            {
+                "description": "Statement for the Record - Multi VSOs",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Statement for the Record - Multi VSOs",
+                "url": "https://www.congress.gov/118/meeting/house/117741/documents/HHRG-118-VR00-20241205-SD002.pdf"
+            },
+            {
+                "description": "Witness List",
+                "documentType": "Hearing: Witness List",
+                "format": "PDF",
+                "name": "Witness List",
+                "url": "https://www.congress.gov/118/meeting/house/117741/documents/HHRG-118-VR00-WList-20241205.pdf"
+            }
+        ],
+        "meetingStatus": "Scheduled",
+        "title": "Fact and Fiction: Getting to the Bottom of the VA Budget Shortfall”",
+        "type": "Hearing",
+        "updateDate": "2026-09-02T16:48:48Z",
+        "witnessDocuments": [
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117741/witnesses/HHRG-118-VR00-Wstate-ElnahalMDS-20241205.pdf"
+            }
+        ],
+        "witnesses": [
+            {
+                "name": "The Honorable Joshua Jacobs",
+                "organization": "U.S. Department of Veterans Affairs",
+                "position": "Under Secretary for Benefits"
+            },
+            {
+                "name": "Ms. Laura Duke",
+                "organization": "Veterans Health Administration, U.S. Department of Veterans Affairs",
+                "position": "Chief Financial Officer"
+            },
+            {
+                "name": "The Honorable Shereef Elnahal, M.D.",
+                "organization": "U.S. Department of Veterans Affairs",
+                "position": "Under Secretary for Health"
+            },
+            {
+                "name": "Mrs. Edward Murray",
+                "organization": "Office of Management, U.S. Department of Veterans Affairs",
+                "position": "Principal Deputy Assistant Secretary for Management and Deputy Chief Financial Officer"
+            },
+            {
+                "name": "Ms. Lasheeco Graham",
+                "organization": "Veterans Benefits Administration, U.S. Department of Veterans Affairs",
+                "position": "Chief Financial Officer"
+            }
+        ]
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "eventId": "117741",
+        "format": "json"
+    }
+}

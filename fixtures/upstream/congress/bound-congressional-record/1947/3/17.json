@@ -1,0 +1,94 @@
+{
+    "boundCongressionalRecord": [
+        {
+            "congress": 80,
+            "dailyDigest": {
+                "endPage": 29,
+                "startPage": 3,
+                "text": [
+                    {
+                        "type": "PDF",
+                        "url": "https://congress.gov/crecb/1947/GPO-CRECB-1947-pt15-Pages3-29.pdf"
+                    }
+                ]
+            },
+            "date": "1947-03-17",
+            "sections": [
+                {
+                    "endPage": 29,
+                    "name": "Daily Digest",
+                    "startPage": 3
+                }
+            ],
+            "sessionNumber": 1,
+            "updateDate": "2025-04-18",
+            "volumeNumber": 93
+        },
+        {
+            "congress": 80,
+            "date": "1947-03-17",
+            "sections": [
+                {
+                    "endPage": 2166,
+                    "name": "House of Representatives",
+                    "startPage": 2137
+                }
+            ],
+            "sessionNumber": 1,
+            "updateDate": "2024-04-17",
+            "volumeNumber": 93
+        },
+        {
+            "congress": 80,
+            "date": "1947-03-17",
+            "sections": [
+                {
+                    "endPage": 2137,
+                    "name": "Senate",
+                    "startPage": 2102
+                }
+            ],
+            "sessionNumber": 1,
+            "updateDate": "2024-04-17",
+            "volumeNumber": 93
+        },
+        {
+            "congress": 80,
+            "date": "1947-03-17",
+            "sections": [
+                {
+                    "endPage": 2166,
+                    "name": "Entire Issue",
+                    "startPage": 2102
+                }
+            ],
+            "sessionNumber": 1,
+            "updateDate": "2024-04-17",
+            "volumeNumber": 93
+        },
+        {
+            "congress": 80,
+            "date": "1947-03-17",
+            "sections": [
+                {
+                    "endPage": 538,
+                    "name": "Full volume of Congressional Record (Digest)",
+                    "startPage": 3
+                }
+            ],
+            "sessionNumber": 1,
+            "updateDate": "2022-11-04",
+            "volumeNumber": 93
+        }
+    ],
+    "pagination": {
+        "count": 5
+    },
+    "request": {
+        "contentType": "application/json",
+        "day": "17",
+        "format": "json",
+        "month": "3",
+        "year": "1947"
+    }
+}

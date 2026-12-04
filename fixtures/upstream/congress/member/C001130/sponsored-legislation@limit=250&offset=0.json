@@ -1,0 +1,666 @@
+{
+    "pagination": {
+        "count": 44
+    },
+    "request": {
+        "bioguideId": "c001130",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-10-06",
+            "latestAction": {
+                "actionDate": "2026-10-06",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "10755",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To designate the facility of the United States Postal Service located at 475 East FM 1382 in Cedar Hill, Texas, as the \"Eugene Gates Jr. Post Office Building\".",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10755?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-19",
+            "latestAction": {
+                "actionDate": "2026-05-19",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "8885",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "STOP TRUMP ACT",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8885?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-23",
+            "latestAction": {
+                "actionDate": "2026-02-23",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "7646",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Payback Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7646?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-21",
+            "latestAction": {
+                "actionDate": "2026-01-22",
+                "text": "Referred to the Subcommittee on Aviation."
+            },
+            "number": "7172",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "TRACK ICE Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7172?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-11-07",
+            "latestAction": {
+                "actionDate": "2025-11-07",
+                "text": "Referred to the House Committee on Veterans' Affairs."
+            },
+            "number": "863",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Honoring the heroic military service, sacrifices, and contributions of veterans from the great State of Texas, and for other purposes.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/863?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-10-28",
+            "latestAction": {
+                "actionDate": "2025-10-28",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "5842",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "No Presidential Payouts Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5842?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-10-24",
+            "latestAction": {
+                "actionDate": "2025-10-24",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "5816",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "HELP FEDs Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5816?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-18",
+            "latestAction": {
+                "actionDate": "2025-09-18",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "5460",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "FREE SPEECH Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5460?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-08",
+            "latestAction": {
+                "actionDate": "2026-09-14",
+                "text": "Received in the Senate and Read twice and referred to the Committee on the Judiciary."
+            },
+            "number": "5174",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "To make revisions in title 51, United States Code, as necessary to keep the title current, and to make technical amendments to improve the United States Code.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5174?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-08-05",
+            "latestAction": {
+                "actionDate": "2025-08-05",
+                "text": "Referred to the House Committee on House Administration."
+            },
+            "number": "4881",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "SWIFT VOTE Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4881?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-08-01",
+            "latestAction": {
+                "actionDate": "2025-08-04",
+                "text": "Referred to the Subcommittee on Border Security and Enforcement."
+            },
+            "number": "4843",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "CLEAR ID Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4843?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-29",
+            "latestAction": {
+                "actionDate": "2025-07-29",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "619",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Supporting the goals and ideals of \"Minority Mental Health Awareness Month\" and recognizing the disproportionate impacts of mental health conditions and struggles on minority populations and communities.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/619?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-12",
+            "latestAction": {
+                "actionDate": "2025-06-12",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "37",
+            "policyArea": {
+                "name": "Civil Rights and Liberties, Minority Issues"
+            },
+            "title": "Urging the establishment of a United States Commission on Truth, Racial Healing, and Transformation.",
+            "type": "HCONRES",
+            "url": "https://api.congress.gov/v3/bill/119/hconres/37?format=json"
+        },
+        {
+            "amendmentNumber": "842",
+            "congress": 118,
+            "introducedDate": "2024-01-30",
+            "latestAction": {
+                "actionDate": "2024-01-30",
+                "actionTime": "16:35:21",
+                "text": "On agreeing to the Crockett amendment (A001) Failed by recorded vote: 201 - 224 (Roll no. 24)."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/842?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-31",
+            "latestAction": {
+                "actionDate": "2025-03-31",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "2497",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Abortion Care Awareness Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2497?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-06",
+            "latestAction": {
+                "actionDate": "2025-03-06",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "1914",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "HIRE CREDIT Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1914?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-03",
+            "latestAction": {
+                "actionDate": "2025-03-28",
+                "text": "Referred to the Subcommittee on Nutrition and Foreign Agriculture."
+            },
+            "number": "1782",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "SHOPP Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1782?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-25",
+            "latestAction": {
+                "actionDate": "2025-02-25",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "1562",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Test Strip Access Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1562?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-25",
+            "latestAction": {
+                "actionDate": "2026-07-21",
+                "text": "Ordered to be Reported by the Yeas and Nays: 48 - 0."
+            },
+            "number": "1561",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "ALERT Communities Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1561?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-25",
+            "latestAction": {
+                "actionDate": "2025-02-25",
+                "text": "Referred to the Committee on the Judiciary, and in addition to the Committee on Energy and Commerce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "1563",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "STOP Fentanyl and Xylazine Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1563?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-16",
+            "latestAction": {
+                "actionDate": "2025-12-19",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "499",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "To rename the medical center of the Department of Veterans Affairs in Dallas, Texas, as the \"Eddie Bernice Johnson VA Medical Center\".",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/499?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-12-16",
+            "latestAction": {
+                "actionDate": "2024-12-16",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "10423",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "HIRE CREDIT Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10423?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-27",
+            "latestAction": {
+                "actionDate": "2024-09-27",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "9862",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Combating the Housing Supply Shortage Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9862?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-19",
+            "latestAction": {
+                "actionDate": "2024-09-19",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "9690",
+            "policyArea": {
+                "name": "Law"
+            },
+            "title": "TIMER Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9690?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-12",
+            "latestAction": {
+                "actionDate": "2024-10-02",
+                "text": "Referred to the Subcommittee on General Farm Commodities, Risk Management, and Credit."
+            },
+            "number": "9560",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "HPRP Progress Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9560?format=json"
+        },
+        {
+            "amendmentNumber": "1180",
+            "congress": 118,
+            "introducedDate": "2024-09-10",
+            "latestAction": {
+                "actionDate": "2024-09-10",
+                "actionTime": "15:08:17",
+                "text": "On agreeing to the Crockett amendment (A003) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/1180?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-08-02",
+            "latestAction": {
+                "actionDate": "2024-08-02",
+                "text": "Referred to the House Committee on House Administration."
+            },
+            "number": "123",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Directing legislative branch support offices to take certain actions to promote the procurement of goods and services from the AbilityOne program established under chapter 85 of title 41, United States Code (commonly known as the Javits-Wagner-O'Day Act), and for other purposes.",
+            "type": "HCONRES",
+            "url": "https://api.congress.gov/v3/bill/118/hconres/123?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-08-02",
+            "latestAction": {
+                "actionDate": "2024-08-02",
+                "text": "Referred to the House Committee on House Administration."
+            },
+            "number": "1401",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Directing the Committee on House Administration to take certain actions to promote the procurement of goods and services from the AbilityOne program established under chapter 85 of title 41, United States Code (commonly known as the Javits-Wagner-O'Day Act), and for other purposes.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1401?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-11",
+            "latestAction": {
+                "actionDate": "2024-08-01",
+                "text": "Referred to the Subcommittee on Conservation, Research, and Biotechnology."
+            },
+            "number": "8676",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "EMIT LESS Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8676?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-26",
+            "latestAction": {
+                "actionDate": "2024-03-29",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "7820",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Abortion Care Awareness Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7820?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-20",
+            "latestAction": {
+                "actionDate": "2024-02-20",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "7412",
+            "policyArea": {
+                "name": "Housing and Community Development"
+            },
+            "title": "Rural Housing Voucher Enhancement Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7412?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-05",
+            "latestAction": {
+                "actionDate": "2024-02-09",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "7226",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "ALERT Communities Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7226?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-21",
+            "latestAction": {
+                "actionDate": "2024-05-15",
+                "text": "Ordered to be Reported in the Nature of a Substitute (Amended) by the Yeas and Nays: 30 - 13."
+            },
+            "number": "6462",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "READINESS Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6462?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-13",
+            "latestAction": {
+                "actionDate": "2023-11-13",
+                "text": "Referred to the House Committee on Veterans' Affairs."
+            },
+            "number": "865",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Honoring the heroic military service, sacrifices, and contributions of veterans from the great State of Texas.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/865?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-08-29",
+            "latestAction": {
+                "actionDate": "2023-09-01",
+                "text": "Referred to the Subcommittee on Innovation, Data, and Commerce."
+            },
+            "number": "667",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Expressing support for the designation of August as National Black Business Month and to honor the contributions of Black-owned businesses across the United States.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/667?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-08-18",
+            "latestAction": {
+                "actionDate": "2023-09-25",
+                "text": "Referred to the Subcommittee on General Farm Commodities, Risk Management, and Credit."
+            },
+            "number": "5235",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Farm to Fuselage Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5235?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-08-01",
+            "latestAction": {
+                "actionDate": "2023-08-04",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "639",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Supporting the goals and ideals of \"Minority Mental Health Awareness Month\" and recognizing the disproportionate impacts of mental health conditions and struggles on minority populations and communities.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/639?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-27",
+            "latestAction": {
+                "actionDate": "2023-07-27",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "4987",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Democracy Restoration Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4987?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-27",
+            "latestAction": {
+                "actionDate": "2023-07-27",
+                "text": "Referred to the House Committee on Ethics."
+            },
+            "number": "626",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Censuring Representative Andy Ogles.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/626?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-27",
+            "latestAction": {
+                "actionDate": "2023-06-27",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "557",
+            "policyArea": {
+                "name": "Civil Rights and Liberties, Minority Issues"
+            },
+            "title": "Honoring the struggle, sacrifice, and contributions of the LGBTQ+ community and fight for equality in Texas.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/557?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-14",
+            "latestAction": {
+                "actionDate": "2023-06-16",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "4106",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Test Strip Access Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4106?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-22",
+            "latestAction": {
+                "actionDate": "2023-05-26",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "3563",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "STRIP Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3563?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-09",
+            "latestAction": {
+                "actionDate": "2023-06-01",
+                "text": "Referred to the Subcommittee on Nutrition, Foreign Agriculture, and Horticulture."
+            },
+            "number": "3127",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "SHOPP Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3127?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-03-03",
+            "latestAction": {
+                "actionDate": "2023-03-23",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "1344",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "To rename the Dallas Veterans Affairs Medical Center in Dallas, Texas, as the \"Eddie Bernice Johnson VA Medical Center\".",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1344?format=json"
+        }
+    ]
+}

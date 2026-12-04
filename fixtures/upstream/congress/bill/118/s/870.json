@@ -1,0 +1,79 @@
+{
+    "bill": {
+        "actions": {
+            "count": 41,
+            "url": "https://api.congress.gov/v3/bill/118/s/870/actions?format=json"
+        },
+        "amendments": {
+            "count": 30,
+            "url": "https://api.congress.gov/v3/bill/118/s/870/amendments?format=json"
+        },
+        "congress": 118,
+        "cosponsors": {
+            "count": 14,
+            "countIncludingWithdrawnCosponsors": 14,
+            "url": "https://api.congress.gov/v3/bill/118/s/870/cosponsors?format=json"
+        },
+        "introducedDate": "2023-03-16",
+        "latestAction": {
+            "actionDate": "2024-07-09",
+            "text": "Became Public Law No: 118-67."
+        },
+        "laws": [
+            {
+                "number": "118-67",
+                "type": "Public Law"
+            }
+        ],
+        "legislationUrl": "https://www.congress.gov/bill/118th-congress/senate-bill/870",
+        "number": "870",
+        "originChamber": "Senate",
+        "originChamberCode": "S",
+        "policyArea": {
+            "name": "Energy"
+        },
+        "relatedBills": {
+            "count": 5,
+            "url": "https://api.congress.gov/v3/bill/118/s/870/relatedbills?format=json"
+        },
+        "sponsors": [
+            {
+                "bioguideId": "P000595",
+                "firstName": "Gary",
+                "fullName": "Sen. Peters, Gary C. [D-MI]",
+                "isByRequest": "N",
+                "lastName": "Peters",
+                "party": "D",
+                "state": "MI",
+                "url": "https://api.congress.gov/v3/member/P000595?format=json"
+            }
+        ],
+        "subjects": {
+            "count": 9,
+            "url": "https://api.congress.gov/v3/bill/118/s/870/subjects?format=json"
+        },
+        "summaries": {
+            "count": 3,
+            "url": "https://api.congress.gov/v3/bill/118/s/870/summaries?format=json"
+        },
+        "textVersions": {
+            "count": 5,
+            "url": "https://api.congress.gov/v3/bill/118/s/870/text?format=json"
+        },
+        "title": "An act to authorize appropriations for the United States Fire Administration and firefighter assistance grant programs, to advance the benefits of nuclear energy, and for other purposes.",
+        "titles": {
+            "count": 13,
+            "url": "https://api.congress.gov/v3/bill/118/s/870/titles?format=json"
+        },
+        "type": "S",
+        "updateDate": "2025-09-09T12:02:12Z",
+        "updateDateIncludingText": "2025-09-09T12:02:12Z"
+    },
+    "request": {
+        "billNumber": "870",
+        "billType": "s",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

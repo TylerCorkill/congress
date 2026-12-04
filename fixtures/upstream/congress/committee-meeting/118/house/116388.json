@@ -1,0 +1,202 @@
+{
+    "committeeMeeting": {
+        "chamber": "House",
+        "committees": [
+            {
+                "name": "House Energy and Commerce Subcommittee on Communications and Technology",
+                "systemCode": "hsif16",
+                "url": "https://api.congress.gov/v3/committee/house/hsif16?format=json"
+            }
+        ],
+        "congress": 118,
+        "date": "2023-09-21T13:00:00Z",
+        "eventId": "116388",
+        "location": {
+            "building": "Rayburn House Office Building",
+            "room": "2123"
+        },
+        "meetingDocuments": [
+            {
+                "description": "Hearing Notice",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Hearing Notice",
+                "url": "https://www.congress.gov/118/meeting/house/116388/documents/HHRG-118-IF16-20230921-SD79523.pdf"
+            },
+            {
+                "description": "Hearing Memo",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Hearing Memo",
+                "url": "https://www.congress.gov/118/meeting/house/116388/documents/HHRG-118-IF16-20230921-SD794546.pdf"
+            },
+            {
+                "description": "Documents for the Record",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Documents for the Record",
+                "url": "https://www.congress.gov/118/meeting/house/116388/documents/HHRG-118-IF16-20230921-SD94949.pdf"
+            },
+            {
+                "description": "Hearing Transcript",
+                "documentType": "Hearing: Transcript",
+                "format": "PDF",
+                "name": "Hearing Transcript",
+                "url": "https://www.congress.gov/118/meeting/house/116388/documents/HHRG-118-IF16-Transcript-20230921.pdf"
+            },
+            {
+                "description": "Opening Statement - Frank Pallone Jr.",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Opening Statement - Frank Pallone Jr.",
+                "url": "https://www.congress.gov/118/meeting/house/116388/documents/HHRG-118-IF16-MState-P000034-20230921.pdf"
+            },
+            {
+                "description": "Opening Statement - Doris Matsui",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Opening Statement - Doris Matsui",
+                "url": "https://www.congress.gov/118/meeting/house/116388/documents/HHRG-118-IF16-MState-M001163-20230921.pdf"
+            },
+            {
+                "description": "Opening Statement - Cathy McMorris Rodgers",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Opening Statement - Cathy McMorris Rodgers",
+                "url": "https://www.congress.gov/118/meeting/house/116388/documents/HHRG-118-IF16-MState-M001159-20230921.pdf"
+            },
+            {
+                "description": "Opening Statement - Robert E. Latta",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Opening Statement - Robert E. Latta",
+                "url": "https://www.congress.gov/118/meeting/house/116388/documents/HHRG-118-IF16-MState-L000566-20230921.pdf"
+            }
+        ],
+        "meetingStatus": "Scheduled",
+        "title": "Connecting Every American: The Future of Rural Broadband Funding",
+        "type": "Hearing",
+        "updateDate": "2026-04-20T15:58:37Z",
+        "videos": [
+            {
+                "name": "C&T Hearing: \"Connecting Every American: The Future of Rural Broadband Funding\"",
+                "url": "https://www.congress.gov/event/118th-Congress/house-event/116388"
+            },
+            {
+                "name": "C&T Hearing: \"Connecting Every American: The Future of Rural Broadband Funding\"",
+                "url": "https://www.youtube.com/watch?v=ptQJ_wbtHYc"
+            }
+        ],
+        "witnessDocuments": [
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116388/witnesses/HHRG-118-IF16-Bio-WallstenS-20230921.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116388/witnesses/HHRG-118-IF16-Bio-NicholsS-20230921.pdf"
+            },
+            {
+                "documentType": "Witness Support Document",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116388/witnesses/HHRG-118-IF16-Wstate-WallstenS-20230921-SD789631.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116388/witnesses/HHRG-118-IF16-TTF-NicholsS-20230921.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116388/witnesses/HHRG-118-IF16-Wstate-WallstenS-20230921.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116388/witnesses/HHRG-118-IF16-Wstate-FordeJ-20230921.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116388/witnesses/HHRG-118-IF16-TTF-WallstenS-20230921.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116388/witnesses/HHRG-118-IF16-Wstate-NicholsS-20230921.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116388/witnesses/HHRG-118-IF16-Bio-SpalterJ-20230921.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116388/witnesses/HHRG-118-IF16-Wstate-SpalterJ-20230921.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116388/witnesses/HHRG-118-IF16-TTF-SpalterJ-20230921.pdf"
+            },
+            {
+                "documentType": "Witness Support Document",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116388/witnesses/HHRG-118-IF16-Wstate-SpalterJ-20230921-SD79846546.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116388/witnesses/HHRG-118-IF16-Bio-FordeJ-20230921.pdf"
+            },
+            {
+                "documentType": "Witness Support Document",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116388/witnesses/HHRG-118-IF16-Wstate-WallstenS-20230921-SD189849.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116388/witnesses/HHRG-118-IF16-TTF-FordeJ-20230921.pdf"
+            },
+            {
+                "documentType": "Witness Support Document",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116388/witnesses/HHRG-118-IF16-Wstate-FordeJ-20230921-SD87945622.pdf"
+            }
+        ],
+        "witnesses": [
+            {
+                "name": "Mr. Scott Wallsten",
+                "organization": "Technology Policy Institute",
+                "position": "President and Senior Fellow"
+            },
+            {
+                "name": "Sara Nichols",
+                "organization": "Land of Sky Regional Council of Government",
+                "position": "Senior Planner"
+            },
+            {
+                "name": "Mr. Jonathan Spalter",
+                "organization": "USTelecom – The Broadband Association",
+                "position": "President & CEO"
+            },
+            {
+                "name": "Mr. Justin Forde",
+                "organization": "MidCo",
+                "position": "Vice President"
+            }
+        ]
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "eventId": "116388",
+        "format": "json"
+    }
+}

@@ -1,0 +1,67 @@
+{
+    "issue": {
+        "congress": 119,
+        "fullIssue": {
+            "articles": {
+                "count": 154,
+                "url": "https://api.congress.gov/v3/daily-congressional-record/172/140/articles?format=json"
+            },
+            "entireIssue": [
+                {
+                    "part": "1",
+                    "type": "PDF",
+                    "url": "https://www.congress.gov/119/crec/2026/09/03/172/140/CREC-2026-09-03.pdf"
+                }
+            ],
+            "sections": [
+                {
+                    "endPage": "D866",
+                    "name": "Daily Digest",
+                    "startPage": "D864",
+                    "text": [
+                        {
+                            "type": "PDF",
+                            "url": "https://www.congress.gov/119/crec/2026/09/03/172/140/CREC-2026-09-03-dailydigest.pdf"
+                        }
+                    ]
+                },
+                {
+                    "endPage": "E865",
+                    "name": "Extensions of Remarks Section",
+                    "startPage": "E853",
+                    "text": [
+                        {
+                            "part": "1",
+                            "type": "PDF",
+                            "url": "https://www.congress.gov/119/crec/2026/09/03/172/140/CREC-2026-09-03-extensions.pdf"
+                        }
+                    ]
+                },
+                {
+                    "endPage": "H5511",
+                    "name": "House Section",
+                    "startPage": "H5481",
+                    "text": [
+                        {
+                            "part": "1",
+                            "type": "PDF",
+                            "url": "https://www.congress.gov/119/crec/2026/09/03/172/140/CREC-2026-09-03-house.pdf"
+                        }
+                    ]
+                }
+            ]
+        },
+        "issueDate": "2026-09-03T04:00:00Z",
+        "issueNumber": "140",
+        "sessionNumber": 2,
+        "updateDate": "2026-09-08T19:00:56Z",
+        "url": "https://api.congress.gov/v3/daily-congressional-record/172/140?format=json",
+        "volumeNumber": 172
+    },
+    "request": {
+        "contentType": "application/json",
+        "format": "json",
+        "issueNumber": "140",
+        "volumeNumber": "172"
+    }
+}

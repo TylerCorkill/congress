@@ -1,0 +1,19 @@
+{
+    "houseRequirement": {
+        "frequency": "On or before the 15th day of April of each year.",
+        "legalAuthority": "20 U.S.C. 959(e); Public Law 89–209, section 10(e) (as amended by Public Law 101–512, section 318); (104 Stat. 1971)",
+        "matchingCommunications": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/house-requirement/644/matching-communications?format=json"
+        },
+        "nature": "Summary of activities during the preceding year or recommendations for any measures considered necessary or desirable.",
+        "number": 644,
+        "parentAgency": "Independent Agencies, Boards, and Commissions",
+        "submittingAgency": "National Council on the Arts",
+        "updateDate": "2021-11-05"
+    },
+    "request": {
+        "contentType": "application/json",
+        "format": "json"
+    }
+}
