@@ -1,0 +1,14 @@
+# Links in the docs that lychee should not try (one regex per line).
+# Local dev servers and examples.
+^https?://localhost
+^https?://127\.0\.0\.1
+^https?://10\.0\.2\.2
+^https?://192\.168\.
+\.example\.(org|com)
+\.invalid
+# Placeholders written as URLs (https://<deployed web app>, https://...).
+^https?://(<|%3C|\.\.\.)
+# The API itself needs a key; the sign-up page is still checked.
+^https://api\.congress\.gov/v3
+# The Maestro installer script (a curl | bash URL, not a page).
+^https://get\.maestro\.mobile\.dev

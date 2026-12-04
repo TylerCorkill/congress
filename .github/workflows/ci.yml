@@ -1,11 +1,22 @@
-# Checks on every pull request (and on main): lint and typecheck for every workspace
-# (web, mobile, packages), the Go route handlers, the web build, and the mobile JS bundle.
+# Every check a change must pass, on pull requests, the merge queue and main:
+#   build      web (next build, with the Go route handlers) and the mobile JS bundle (expo export)
+#   test       unit (Jest in each package, `go test`), component (every Storybook story renders
+#              and passes axe, light and dark), E2E web and mobile (placeholders for now)
+#   static     lint, typecheck (all workspaces), gofmt + go vet
+#   links      relative links in the docs, and every same-origin link the built app renders
+# "CI passed" depends on all of them and is the one check to require in branch protection,
+# so jobs can be added or renamed here without touching the repository settings.
+# The nightly run (and a manual run) also checks external links, which are too flaky for PRs.
 name: CI
 
 on:
   pull_request:
+  merge_group:
   push:
     branches: [main]
+  schedule:
+    - cron: '0 11 * * *' # 3am Pacific (4am during daylight time)
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -14,23 +25,30 @@ concurrency:
 permissions:
   contents: read
 
+env:
+  # PRs check only links that can't flake; the nightly and manual runs check external ones too.
+  FULL_LINK_CHECK: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
+
 jobs:
-  lint-typecheck:
-    name: Lint and typecheck (all workspaces)
+  lint:
+    name: Lint
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
+      - uses: ./.github/actions/setup
       # turbo runs codegen first (offline: the spec and samples are committed).
       - run: npm run lint
+
+  typecheck:
+    name: Typecheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
       - run: npm run typecheck
 
   go:
-    name: Go route handlers
+    name: Go (gofmt, vet, test)
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -45,38 +63,138 @@ jobs:
         run: |
           unformatted="$(gofmt -l app internal)"
           if [ -n "$unformatted" ]; then echo "Not gofmt'd:"; echo "$unformatted"; exit 1; fi
+      # Route packages only compile under Next; the shared server package is plain Go.
       - run: go vet ./internal/...
+      - run: go test ./internal/...
+
+  unit:
+    name: Unit tests (Jest)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - run: npm test
+
+  ui-tests:
+    name: Component tests (Storybook)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build:storybook
+      - name: Serve Storybook
+        working-directory: packages/ui
+        run: |
+          npx http-server storybook-static -p 6006 -a 127.0.0.1 -s &
+          npx wait-on -t 60000 http-get://127.0.0.1:6006/index.json
+      - run: npm run test:storybook
+        env:
+          STORYBOOK_URL: http://127.0.0.1:6006
 
   web-build:
     name: Web build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: ./.github/actions/setup
         with:
-          node-version-file: .nvmrc
-          cache: npm
-      # next build compiles the Go route handlers.
-      - uses: actions/setup-go@v5
-        with:
-          go-version-file: apps/web/go.mod
-          cache: false # no module dependencies (no go.sum)
-      - run: npm ci
+          go: 'true'
       - run: npm run build
+      # For the link check. A tarball keeps the Go server executable's mode, which
+      # artifacts drop. .next/cache is build cache, not needed to run.
+      - run: tar -czf web-build.tgz -C apps/web --exclude=.next/cache .next
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web-build
+          path: web-build.tgz
+          retention-days: 1
 
   mobile-bundle:
-    name: Mobile JS bundle (iOS and Android)
+    name: Mobile bundle (iOS and Android)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
+      - uses: ./.github/actions/setup
       - run: npx turbo run codegen --filter=@congress/mobile^...
       - name: expo export
         working-directory: apps/mobile
         env:
           EXPO_PUBLIC_API_ORIGIN: https://ci.invalid
         run: npx expo export --platform ios --platform android --output-dir dist
+
+  links:
+    name: Broken links
+    needs: web-build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Markdown files
+        id: docs
+        # Tracked docs only (node_modules has thousands); AGENTS.md is written by next dev.
+        run: echo "files=$(git ls-files '*.md' ':!:apps/web/AGENTS.md' | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
+      - name: Docs links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress
+            ${{ env.FULL_LINK_CHECK != 'true' && '--offline' || '' }}
+            ${{ steps.docs.outputs.files }}
+          fail: true
+          jobSummary: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: ./.github/actions/setup
+      - uses: actions/download-artifact@v4
+        with:
+          name: web-build
+      - run: tar -xzf web-build.tgz -C apps/web
+      - name: Start the web app
+        # No CONGRESS_API_KEY: the server uses DEMO_KEY, and rendering the pages' HTML
+        # makes no upstream calls (data loads in the browser).
+        env:
+          PORT: 4200
+        run: |
+          npm start > next-start.log 2>&1 &
+          npx wait-on -t 60000 http-get://127.0.0.1:4200/
+      - name: Site links
+        # Crawls from the section pages through every same-origin link in the server-rendered
+        # HTML (masthead, tabs, hub, footer, redirects). External links only in the full check.
+        run: |
+          skip=()
+          if [ "$FULL_LINK_CHECK" != true ]; then skip=(--skip '^(?!http://127\.0\.0\.1:4200)'); fi
+          base=http://127.0.0.1:4200
+          npx --yes linkinator@8.1.0 "$base/" "$base/browse" "$base/members" "$base/votes" "$base/search" "$base/fingerprint/119" \
+            --recurse --verbosity error "${skip[@]}"
+      - if: failure()
+        run: cat next-start.log
+
+  e2e-web:
+    name: E2E web (placeholder)
+    needs: web-build
+    runs-on: ubuntu-latest
+    steps:
+      # TODO: Playwright against `next start`, with the congress.gov and senate.gov
+      # responses served from committed fixtures so runs are deterministic and need no key.
+      - run: echo "Web E2E tests are not written yet; this job reserves the check."
+
+  e2e-mobile:
+    name: E2E mobile (placeholder)
+    needs: mobile-bundle
+    runs-on: ubuntu-latest
+    steps:
+      # TODO: the Maestro flows in apps/mobile/.maestro on an Android emulator.
+      - run: echo "Mobile E2E tests are not run in CI yet; this job reserves the check."
+
+  ci-passed:
+    name: CI passed
+    if: always()
+    needs: [lint, typecheck, go, unit, ui-tests, web-build, mobile-bundle, links, e2e-web, e2e-mobile]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every required job succeeded
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: |
+          echo "$NEEDS" | jq -r 'to_entries[] | "\(.value.result)\t\(.key)"'
+          echo "$NEEDS" | jq -e 'all(.[]; .result == "success")' > /dev/null

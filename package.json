@@ -19,11 +19,13 @@
     "start": "npm run start -w @congress/web",
     "lint": "turbo run lint",
     "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "test:storybook": "npm run test-storybook -w @congress/ui",
     "codegen": "turbo run codegen",
     "spec:update": "npm run spec:update -w @congress/api",
     "sample": "npm run sample -w @congress/api",
     "storybook": "npm run storybook -w @congress/ui",
-    "build-storybook": "turbo run build-storybook"
+    "build:storybook": "turbo run build-storybook"
   },
   "engines": {
     "node": ">=26"
