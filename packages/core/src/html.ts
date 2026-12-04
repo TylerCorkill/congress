@@ -527,6 +527,8 @@ export function parseHtml(html: string): HtmlNode[] {
       }
     } else {
       if (tag === 'body' || tag === 'html' || tag === 'head') continue;
+      // Before the body starts, end tags other than </br> are ignored ("</p>x" is just "x").
+      if (inHead && tag !== 'br') continue;
       if (tag === 'br') {
         inHead = false;
         reconstruct();
@@ -599,13 +601,16 @@ const escapeText = (s: string) => s.replace(/&/g, '&amp;').replace(/\u00a0/g, '&
 const escapeAttr = (s: string) => s.replace(/&/g, '&amp;').replace(/\u00a0/g, '&nbsp;').replace(/"/g, '&quot;');
 
 /** A tree as innerHTML serializes it (comments aside). */
-export function serializeHtml(nodes: HtmlNode[]): string {
+export const serializeHtml = (nodes: HtmlNode[]): string => serialize(nodes, false);
+
+function serialize(nodes: HtmlNode[], raw: boolean): string {
   return nodes
     .map((n) => {
-      if (n.type === 'text') return escapeText(n.text);
+      // innerHTML leaves the text of raw-text elements (<script>, <xmp>, ...) unescaped.
+      if (n.type === 'text') return raw ? n.text : escapeText(n.text);
       const attrs = n.attrs.map(([k, v]) => ` ${k}="${escapeAttr(v)}"`).join('');
       if (VOID.has(n.tag)) return `<${n.tag}${attrs}>`;
-      return `<${n.tag}${attrs}>${serializeHtml(n.children)}</${n.tag}>`;
+      return `<${n.tag}${attrs}>${serialize(n.children, RAW_TEXT.has(n.tag) || n.tag === 'plaintext')}</${n.tag}>`;
     })
     .join('');
 }

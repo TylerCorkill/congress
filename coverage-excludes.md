@@ -11,4 +11,5 @@ The coverage target (#51) is 100% of hand-written code with logic. These are lef
 | `apps/mobile/src/dev/**`, `apps/mobile/app/**/dev/**` | Development galleries (`/dev/components`, `/dev/charts`), not shipped in release builds. |
 | `apps/web/app/**/page.tsx`, `apps/web/app/**/layout.tsx` | Thin Next.js server components that only compile under Next; covered by the Playwright e2e suite. |
 | `apps/web/app/**/route.go` | Go route handlers (package `route`) only compile under Next; their logic is in `internal/server` (Go unit tests), and the routes are covered by Playwright. |
+| `packages/core/src/testing/**` | Test helpers (recorded fixtures, a fixture-backed store, scene printing), not app code. |
 | `fixtures/**`, `packages/congress-api/openapi/*.mjs` | Test infrastructure and codegen/recording scripts, not app code. |

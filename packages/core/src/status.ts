@@ -43,12 +43,12 @@ export function progressFromActions(actions: ActionLike[]): Progress {
     }
   }
   if (reached.has('Law')) terminal = null;
-  // Anything past committee implies it cleared committee (or was discharged).
-  if (reached.has('Passed House') || reached.has('Passed Senate')) reached.add('Committee');
   if (reached.has('To President') || reached.has('Law')) {
     reached.add('Passed House');
     reached.add('Passed Senate');
   }
+  // Anything past committee implies it cleared committee (or was discharged).
+  if (reached.has('Passed House') || reached.has('Passed Senate')) reached.add('Committee');
   const order = STAGES.filter((s) => reached.has(s));
   return { stage: terminal || order[order.length - 1], reached, terminal };
 }

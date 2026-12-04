@@ -4,5 +4,8 @@
   // also provides (fetch, Request/Response, AbortController, URL, URLSearchParams, timers),
   // and @congress/api's RTK Query base needs it. DOM APIs proper (window, document,
   // DOMParser, ...) are banned by core's lint config (@congress/eslint-config/core).
-  "include": ["src"]
+  // Tests and their helpers run in Node and are checked by tsconfig.test.json, so Node's
+  // types never reach the shipped code.
+  "include": ["src"],
+  "exclude": ["src/**/*.test.ts", "src/testing"]
 }

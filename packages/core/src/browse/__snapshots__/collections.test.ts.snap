@@ -1,0 +1,602 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`amendments > lists the recorded page and makes a row for each item 1`] = `
+[
+  {
+    "k": "118-hamdt-2",
+    "r": {
+      "fallback": "Amendment 2",
+      "href": "/amendment/118/hamdt/2",
+      "meta": [
+        [
+          {
+            "bold": "Jan 26, 2023",
+          },
+          " · On agreeing to the Gaetz amendment (A001) Agreed to by voice vote. ",
+        ],
+      ],
+      "num": "H.Amdt. 2",
+      "search": [
+        undefined,
+        "On agreeing to the Gaetz amendment (A001) Agreed to by voice vote. ",
+      ],
+      "side": [
+        {
+          "label": "Adopted",
+          "tone": "law",
+        },
+      ],
+      "title": "An amendment numbered 1 printed in the Congressional Record to add a new section stating that nothing in the Act or amendments made by the Act shall affect the Presidential memorandum titled "Memorandum on the Withdrawal of Certain Areas of the United States Outer Continental Shelf from Leasing Disposition".",
+    },
+  },
+  {
+    "k": "118-hamdt-3",
+    "r": {
+      "fallback": "Amendment 3",
+      "href": "/amendment/118/hamdt/3",
+      "meta": [
+        [
+          {
+            "bold": "Jan 26, 2023",
+          },
+          " · On agreeing to the Pallone amendment (A002) Failed by recorded vote: 214 - 219 (Roll no. 40). ",
+        ],
+      ],
+      "num": "H.Amdt. 3",
+      "search": [
+        undefined,
+        "On agreeing to the Pallone amendment (A002) Failed by recorded vote: 214 - 219 (Roll no. 40). ",
+      ],
+      "side": [
+        {
+          "label": "Rejected",
+          "tone": "bad",
+        },
+      ],
+      "title": "An amendment numbered 104 printed in the Congressional Record to add a paragraph Offshore Exclusions to exclude oil and gas leasing located in the North Atlantic Planning Area.",
+    },
+  },
+]
+`;
+
+exports[`bound-record > lists the recorded page and makes a row for each item 1`] = `
+[
+  {
+    "k": "1947-03-17-93-0",
+    "r": {
+      "href": "/bound-congressional-record/1947/3/17",
+      "meta": "80th Congress, session 1",
+      "num": "Vol. 93",
+      "title": "Monday, March 17, 1947",
+    },
+  },
+  {
+    "k": "1942-11-27-88-1",
+    "r": {
+      "href": "/bound-congressional-record/1942/11/27",
+      "meta": "77th Congress, session 2",
+      "num": "Vol. 88",
+      "title": "Friday, November 27, 1942",
+    },
+  },
+]
+`;
+
+exports[`committees > lists the recorded page and makes a row for each item 1`] = `
+[
+  {
+    "k": "hsag00",
+    "r": {
+      "href": "/committee/house/hsag00",
+      "meta": "Standing",
+      "num": "House",
+      "title": "Agriculture Committee",
+    },
+  },
+  {
+    "k": "hsap00",
+    "r": {
+      "href": "/committee/house/hsap00",
+      "meta": "Standing",
+      "num": "House",
+      "title": "Appropriations Committee",
+    },
+  },
+]
+`;
+
+exports[`congresses > lists the recorded page and makes a row for each item 1`] = `
+[
+  {
+    "k": "119th Congress",
+    "r": {
+      "href": "/?congress=119",
+      "meta": "Session 1: Jan 3, 2025 – Jan 3, 2026 · Session 2: Jan 3, 2026 – present",
+      "num": "2025–2026",
+      "title": "119th Congress",
+    },
+  },
+  {
+    "k": "118th Congress",
+    "r": {
+      "href": "/?congress=118",
+      "meta": "Session 1: Jan 3, 2023 – Jan 3, 2024 · Session 2: Jan 3, 2024 – Jan 3, 2025",
+      "num": "2023–2024",
+      "title": "118th Congress",
+    },
+  },
+]
+`;
+
+exports[`crs > lists the recorded page and makes a row for each item 1`] = `
+[
+  {
+    "k": "R49530",
+    "r": {
+      "href": "/crsreport/R49530",
+      "meta": "Reports · published Dec 3, 2026 · version 1",
+      "num": "R49530",
+      "side": [],
+      "title": "Federal Research and Development (R&D) Funding: FY2027 Appropriations",
+    },
+  },
+  {
+    "k": "R49529",
+    "r": {
+      "href": "/crsreport/R49529",
+      "meta": "Reports · published Dec 3, 2026 · version 1",
+      "num": "R49529",
+      "side": [],
+      "title": "Federal Coal Leasing Process, Revenues, and Disbursements",
+    },
+  },
+]
+`;
+
+exports[`daily-record > lists the recorded page and makes a row for each item 1`] = `
+[
+  {
+    "k": "172-182",
+    "r": {
+      "href": "/daily-congressional-record/172/182",
+      "meta": "119th Congress, session 2",
+      "num": "Vol. 172, No. 182",
+      "title": "Wednesday, December 2, 2026",
+    },
+  },
+  {
+    "k": "172-181",
+    "r": {
+      "href": "/daily-congressional-record/172/181",
+      "meta": "119th Congress, session 2",
+      "num": "Vol. 172, No. 181",
+      "title": "Tuesday, December 1, 2026",
+    },
+  },
+]
+`;
+
+exports[`enrich > draws rows with their recorded details 1`] = `
+{
+  "daily-record": {
+    "href": "/daily-congressional-record/170/100",
+    "meta": "118th Congress, session 2 · 147 pages",
+    "num": "Vol. 170, No. 100",
+    "title": "Wednesday, June 12, 2024",
+  },
+  "house-votes": {
+    "fallback": "Yea-and-Nay",
+    "href": "/house-vote/118/2/32",
+    "meta": "H.R. 2882 · Feb 5, 2024, 6:56 PM ET · Yea-and-Nay",
+    "num": "Roll 32",
+    "search": [
+      "H.R. 2882",
+      "Yea-and-Nay",
+    ],
+    "side": [
+      {
+        "label": "Passed",
+        "tone": "law",
+      },
+    ],
+    "title": "On Motion to Suspend the Rules and Pass, as Amended",
+  },
+  "requirements": {
+    "href": "/house-requirement/1054",
+    "meta": "Department of Justice · Beginning on June 1, 1979, and at the beginning of each regular session of Congress thereafter.",
+    "num": "Req. 1054",
+    "side": [],
+    "title": "Activities and operations of the Public Integrity Section.",
+  },
+  "treaties": {
+    "fallback": "International Law and Organization",
+    "href": "/treaty/118/2",
+    "meta": "International Law and Organization · transmitted Dec 18, 2024",
+    "num": "T.Doc. 118-2",
+    "side": [],
+    "title": "Agreement Under the United Nations Convention on the Law of the Sea on the Conservation and Sustainable Use of Marine Biological Diversity of Areas Beyond National Jurisdiction",
+  },
+}
+`;
+
+exports[`hearings > lists the recorded page and makes a row for each item 1`] = `
+[
+  {
+    "k": "118-senate-56047",
+    "r": {
+      "fallback": "Jacket 56047",
+      "href": "/hearing/118/senate/56047",
+      "meta": "",
+      "num": "Senate #354",
+      "title": undefined,
+    },
+  },
+  {
+    "k": "118-senate-55525",
+    "r": {
+      "fallback": "Jacket 55525",
+      "href": "/hearing/118/senate/55525",
+      "meta": "",
+      "num": "Senate #276",
+      "title": undefined,
+    },
+  },
+]
+`;
+
+exports[`house-communications > lists the recorded page and makes a row for each item 1`] = `
+[
+  {
+    "k": "118-EC-1148",
+    "r": {
+      "fallback": "Executive Communication",
+      "href": "/house-communication/118/ec/1148",
+      "meta": "",
+      "num": "EC 1148",
+      "side": [],
+      "title": null,
+    },
+  },
+  {
+    "k": "118-EC-1150",
+    "r": {
+      "fallback": "Executive Communication",
+      "href": "/house-communication/118/ec/1150",
+      "meta": "",
+      "num": "EC 1150",
+      "side": [],
+      "title": null,
+    },
+  },
+]
+`;
+
+exports[`house-votes > lists the recorded page and makes a row for each item 1`] = `
+[
+  {
+    "k": "118-1-723",
+    "r": {
+      "fallback": "2/3 Yea-And-Nay",
+      "href": "/house-vote/118/1/723",
+      "meta": "H.R. 2670 · Dec 14, 2023, 10:40 AM ET · 2/3 Yea-And-Nay",
+      "num": "Roll 723",
+      "search": [
+        "H.R. 2670",
+        "2/3 Yea-And-Nay",
+      ],
+      "side": [
+        {
+          "label": "Passed",
+          "tone": "law",
+        },
+      ],
+      "title": undefined,
+    },
+  },
+  {
+    "k": "118-1-722",
+    "r": {
+      "fallback": "Yea-and-Nay",
+      "href": "/house-vote/118/1/722",
+      "meta": "Dec 14, 2023, 10:28 AM ET · Yea-and-Nay",
+      "num": "Roll 722",
+      "search": [
+        undefined,
+        "Yea-and-Nay",
+      ],
+      "side": [
+        {
+          "label": "Failed",
+          "tone": "bad",
+        },
+      ],
+      "title": undefined,
+    },
+  },
+]
+`;
+
+exports[`meetings > lists the recorded page and makes a row for each item 1`] = `
+[
+  {
+    "k": "116301",
+    "r": {
+      "fallback": "Event 116301",
+      "href": "/committee-meeting/118/house/116301",
+      "meta": "",
+      "num": "House",
+      "side": [
+        {
+          "label": "",
+          "tone": "neutral",
+        },
+      ],
+      "title": undefined,
+    },
+  },
+  {
+    "k": "115558",
+    "r": {
+      "fallback": "Event 115558",
+      "href": "/committee-meeting/118/house/115558",
+      "meta": "",
+      "num": "House",
+      "side": [
+        {
+          "label": "",
+          "tone": "neutral",
+        },
+      ],
+      "title": undefined,
+    },
+  },
+]
+`;
+
+exports[`nominations > lists the recorded page and makes a row for each item 1`] = `
+[
+  {
+    "k": "118-1329",
+    "r": {
+      "fallback": "Department of the Treasury",
+      "href": "/nomination/118/1329",
+      "meta": [
+        [
+          "Department of the Treasury · received Jan 11, 2024",
+        ],
+        [
+          {
+            "bold": "Jan 3, 2025",
+          },
+          " · Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate.",
+        ],
+      ],
+      "num": "PN1329",
+      "search": [
+        "Department of the Treasury",
+        "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate.",
+      ],
+      "side": [
+        {
+          "label": "Returned",
+          "tone": "bad",
+        },
+      ],
+      "title": "James R. Ives, of Virginia, to be Inspector General, Department of the Treasury, vice Eric M. Thorson.",
+    },
+  },
+  {
+    "k": "118-882",
+    "r": {
+      "fallback": "Navy promotions",
+      "href": "/nomination/118/882",
+      "meta": [
+        [
+          "Navy · received Jul 25, 2023",
+        ],
+        [
+          {
+            "bold": "Nov 2, 2023",
+          },
+          " · Confirmed by the Senate by Yea-Nay Vote. 95 - 1. Record Vote Number: 287.",
+        ],
+      ],
+      "num": "PN882",
+      "search": [
+        "Navy",
+        "Confirmed by the Senate by Yea-Nay Vote. 95 - 1. Record Vote Number: 287.",
+      ],
+      "side": [
+        {
+          "label": "Military",
+        },
+        {
+          "label": "Confirmed",
+          "tone": "law",
+        },
+      ],
+      "title": undefined,
+    },
+  },
+]
+`;
+
+exports[`prints > lists the recorded page and makes a row for each item 1`] = `
+[
+  {
+    "k": "118-senate-53579",
+    "r": {
+      "fallback": "Jacket 53579",
+      "href": "/committee-print/118/senate/53579",
+      "meta": "",
+      "num": "Senate print",
+      "title": undefined,
+    },
+  },
+  {
+    "k": "118-senate-50858",
+    "r": {
+      "fallback": "Jacket 50858",
+      "href": "/committee-print/118/senate/50858",
+      "meta": "",
+      "num": "Senate print",
+      "title": undefined,
+    },
+  },
+]
+`;
+
+exports[`reports > lists the recorded page and makes a row for each item 1`] = `
+[
+  {
+    "k": "118-hrpt-1-1",
+    "r": {
+      "href": "/committee-report/118/hrpt/1",
+      "meta": "",
+      "num": "H. Rept. 118-1",
+      "side": [],
+      "title": undefined,
+    },
+  },
+  {
+    "k": "118-hrpt-2-1",
+    "r": {
+      "href": "/committee-report/118/hrpt/2",
+      "meta": "",
+      "num": "H. Rept. 118-2",
+      "side": [],
+      "title": undefined,
+    },
+  },
+]
+`;
+
+exports[`requirements > lists the recorded page and makes a row for each item 1`] = `
+[
+  {
+    "k": "12478",
+    "r": {
+      "href": "/house-requirement/12478",
+      "meta": "",
+      "num": "Req. 12478",
+      "side": [],
+      "title": undefined,
+    },
+  },
+  {
+    "k": "12557",
+    "r": {
+      "href": "/house-requirement/12557",
+      "meta": "",
+      "num": "Req. 12557",
+      "side": [],
+      "title": undefined,
+    },
+  },
+]
+`;
+
+exports[`senate-communications > lists the recorded page and makes a row for each item 1`] = `
+[
+  {
+    "k": "118-EC-6627",
+    "r": {
+      "fallback": "Executive Communication",
+      "href": "/senate-communication/118/ec/6627",
+      "meta": "",
+      "num": "EC 6627",
+      "side": [],
+      "title": null,
+    },
+  },
+  {
+    "k": "118-EC-6119",
+    "r": {
+      "fallback": "Executive Communication",
+      "href": "/senate-communication/118/ec/6119",
+      "meta": "",
+      "num": "EC 6119",
+      "side": [],
+      "title": null,
+    },
+  },
+]
+`;
+
+exports[`summaries > lists the recorded page and makes a row for each item 1`] = `
+[
+  {
+    "k": "118-HR-10254-00-0",
+    "r": {
+      "href": "/bill/118/hr/10254",
+      "meta": [
+        [
+          {
+            "bold": "Introduced in House",
+          },
+          " · Nov 22, 2024",
+        ],
+        [
+          "This bill designates the facility of the United States Postal Service located at 5225 Harrison Avenue in Rockford, Illinois, as the "Jay P. Larson Post Office Building".",
+        ],
+      ],
+      "num": "H.R. 10254",
+      "search": [
+        "Introduced in House",
+        "This bill designates the facility of the United States Postal Service located at 5225 Harrison Avenue in Rockford, Illinois, as the "Jay P. Larson Post Office Building".",
+      ],
+      "title": "To designate the facility of the United States Postal Service located at 5225 Harrison Avenue in Rockford, Illinois, as the "Jay P. Larson Post Office Building".",
+    },
+  },
+  {
+    "k": "118-HR-9923-00-1",
+    "r": {
+      "href": "/bill/118/hr/9923",
+      "meta": [
+        [
+          {
+            "bold": "Introduced in House",
+          },
+          " · Oct 4, 2024",
+        ],
+        [
+          "This bill designates the facility of the United States Postal Service located at 505 East 9th Avenue in Amarillo, Texas, as the "Mayor Jerry H. Hodge Post Office Building".",
+        ],
+      ],
+      "num": "H.R. 9923",
+      "search": [
+        "Introduced in House",
+        "This bill designates the facility of the United States Postal Service located at 505 East 9th Avenue in Amarillo, Texas, as the "Mayor Jerry H. Hodge Post Office Building".",
+      ],
+      "title": "To designate the facility of the United States Postal Service located at 505 East 9th Avenue in Amarillo, Texas, as the "Mayor Jerry H. Hodge Post Office Building".",
+    },
+  },
+]
+`;
+
+exports[`treaties > lists the recorded page and makes a row for each item 1`] = `
+[
+  {
+    "k": "118-2-",
+    "r": {
+      "fallback": "International Law and Organization",
+      "href": "/treaty/118/2",
+      "meta": "International Law and Organization · transmitted Dec 18, 2024",
+      "num": "T.Doc. 118-2",
+      "side": [],
+      "title": undefined,
+    },
+  },
+  {
+    "k": "118-1-",
+    "r": {
+      "fallback": "Maritime Boundaries and Claims",
+      "href": "/treaty/118/1",
+      "meta": "Maritime Boundaries and Claims · transmitted Dec 18, 2023",
+      "num": "T.Doc. 118-1",
+      "side": [],
+      "title": undefined,
+    },
+  },
+]
+`;

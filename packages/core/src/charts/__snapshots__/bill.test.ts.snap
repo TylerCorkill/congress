@@ -1,0 +1,418 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`progressScene > draws stages, actions and amendments at 400 px 1`] = `
+"
+400x352 "Timeline of bill stages, actions and amendments"
+line 227.7,4 227.7,334 .grid
+text 227.7,348 "Feb 2024" middle .tick
+line 386,4 386,334 .grid
+text 386,348 "Mar" middle .tick
+text 0,22 "Intro" .lbl
+line 64,18 386,18 .track
+rect 64,15 212.8x6 rx3 .bar {"fill":"var(--accent)"}
+circle 64,18 r5.5 .dot {"fill":"var(--accent)"}
+rect 55,4 230.8x28 .hit #0
+text 0,50 "Cmte" .lbl
+line 64,46 386,46 .track
+rect 64,43 212.8x6 rx3 .bar {"fill":"var(--accent)"}
+circle 64,46 r5.5 .dot {"fill":"var(--accent)"}
+rect 55,32 230.8x28 .hit #1
+text 0,78 "House" .lbl
+line 64,74 386,74 .track
+rect 276.8,71 109.2x6 rx3 .bar {"fill":"var(--accent)"}
+circle 276.8,74 r5.5 .dot {"fill":"var(--accent)"}
+rect 267.8,60 127.19999999999999x28 .hit #2
+text 0,106 "Senate" .lbl.off
+line 64,102 386,102 .track
+text 0,134 "Pres." .lbl.off
+line 64,130 386,130 .track
+text 0,162 "Vetoed" .lbl
+line 64,158 386,158 .track
+circle 386,158 r5.5 .dot {"fill":"var(--danger)"}
+rect 377,144 18x28 .hit #3
+text 0,190 "Law" .lbl.off
+line 64,186 386,186 .track
+text 0,218 "Actions" .lbl
+line 64,214 386,214 .track
+line 64,207 64,221 .tickmark
+rect 59,200 10x28 .hit #4
+line 276.8,207 276.8,221 .tickmark
+rect 271.8,200 10x28 .hit #5
+line 386,207 386,221 .tickmark
+rect 381,200 10x28 .hit #6
+text 0,284 "Amdts." .lbl
+line 64,328 386,328 .grid.base
+line 64,286 386,286 .grid
+text 58,290 "2" end .tick
+line 64,244 386,244 .grid
+text 58,248 "4" end .tick
+rect 269.7,307 3.5x21 .seg {"fill":"var(--yes)"}
+rect 269.7,286 3.5x21 .seg {"fill":"var(--no)"}
+rect 269.7,265 3.5x21 .seg {"fill":"var(--c-other)"}
+rect 266.4,240 10x88 .hit #7
+target 0: Introduced · Jan 2, 2024. Introduced in House. 39 days until the next stage
+target 1: Committee · Jan 2, 2024. Referred to the Committee on Ways and Means.. 39 days until the next stage
+target 2: Passed House · Feb 10, 2024. Passed House by voice vote.. 20 days until the next stage
+target 3: Vetoed · Mar 1, 2024. Vetoed by President.
+target 4: Jan 2, 2024. Introduced in House; Referred to the Committee on Ways and Means.
+target 5: Feb 10, 2024. Passed House by voice vote.
+target 6: Mar 1, 2024. Vetoed by President.
+target 7: Feb 9, 2024. 3 amendments: 1 adopted, 1 rejected, 1 other. H.Amdt. 1 (adopted) An amendment to fix things.; H.Amdt. 2 (rejected) xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…; S.Amdt. 3 (other) Submitted.
+"
+`;
+
+exports[`progressScene > draws stages, actions and amendments at 800 px 1`] = `
+"
+800x352 "Timeline of bill stages, actions and amendments"
+line 118,4 118,334 .grid
+text 118,348 "Jan 2" middle .tick
+line 276.5,4 276.5,334 .grid
+text 276.5,348 "Jan 16" middle .tick
+line 435,4 435,334 .grid
+text 435,348 "Jan 30" middle .tick
+line 593.5,4 593.5,334 .grid
+text 593.5,348 "Feb 13" middle .tick
+line 752,4 752,334 .grid
+text 752,348 "Feb 27" middle .tick
+text 0,22 "Introduced" .lbl
+line 118,18 786,18 .track
+rect 118,15 441.6x6 rx3 .bar {"fill":"var(--accent)"}
+circle 118,18 r5.5 .dot {"fill":"var(--accent)"}
+rect 109,4 459.6x28 .hit #0
+text 0,50 "Committee" .lbl
+line 118,46 786,46 .track
+rect 118,43 441.6x6 rx3 .bar {"fill":"var(--accent)"}
+circle 118,46 r5.5 .dot {"fill":"var(--accent)"}
+rect 109,32 459.6x28 .hit #1
+text 0,78 "Passed House" .lbl
+line 118,74 786,74 .track
+rect 559.6,71 226.4x6 rx3 .bar {"fill":"var(--accent)"}
+circle 559.6,74 r5.5 .dot {"fill":"var(--accent)"}
+rect 550.6,60 244.39999999999998x28 .hit #2
+text 0,106 "Passed Senate" .lbl.off
+line 118,102 786,102 .track
+text 0,134 "To President" .lbl.off
+line 118,130 786,130 .track
+text 0,162 "Vetoed" .lbl
+line 118,158 786,158 .track
+circle 786,158 r5.5 .dot {"fill":"var(--danger)"}
+rect 777,144 18x28 .hit #3
+text 0,190 "Became law" .lbl.off
+line 118,186 786,186 .track
+text 0,218 "Actions" .lbl
+line 118,214 786,214 .track
+line 118,207 118,221 .tickmark
+rect 113,200 10x28 .hit #4
+line 559.6,207 559.6,221 .tickmark
+rect 554.6,200 10x28 .hit #5
+line 786,207 786,221 .tickmark
+rect 781,200 10x28 .hit #6
+text 0,284 "Amendments" .lbl
+text 0,299 "per day" .tick
+line 118,328 786,328 .grid.base
+line 118,286 786,286 .grid
+text 112,290 "2" end .tick
+line 118,244 786,244 .grid
+text 112,248 "4" end .tick
+rect 543.5,307 9.3x21 .seg {"fill":"var(--yes)"}
+rect 543.5,286 9.3x21 .seg {"fill":"var(--no)"}
+rect 543.5,265 9.3x21 .seg {"fill":"var(--c-other)"}
+rect 543.2,240 10x88 .hit #7
+target 0: Introduced · Jan 2, 2024. Introduced in House. 39 days until the next stage
+target 1: Committee · Jan 2, 2024. Referred to the Committee on Ways and Means.. 39 days until the next stage
+target 2: Passed House · Feb 10, 2024. Passed House by voice vote.. 20 days until the next stage
+target 3: Vetoed · Mar 1, 2024. Vetoed by President.
+target 4: Jan 2, 2024. Introduced in House; Referred to the Committee on Ways and Means.
+target 5: Feb 10, 2024. Passed House by voice vote.
+target 6: Mar 1, 2024. Vetoed by President.
+target 7: Feb 9, 2024. 3 amendments: 1 adopted, 1 rejected, 1 other. H.Amdt. 1 (adopted) An amendment to fix things.; H.Amdt. 2 (rejected) xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…; S.Amdt. 3 (other) Submitted.
+"
+`;
+
+exports[`progressScene > tables every dated row, action and amendment by date 1`] = `
+{
+  "caption": "Bill stages, actions and amendments by date",
+  "columns": [
+    "Date",
+    "What",
+  ],
+  "rows": [
+    [
+      "Jan 2, 2024",
+      "Introduced",
+    ],
+    [
+      "Jan 2, 2024",
+      "Committee",
+    ],
+    [
+      "Jan 2, 2024",
+      "Introduced in House",
+    ],
+    [
+      "Jan 2, 2024",
+      "Referred to the Committee on Ways and Means.",
+    ],
+    [
+      "Feb 9, 2024",
+      "H.Amdt. 1 (adopted) An amendment to fix things.",
+    ],
+    [
+      "Feb 9, 2024",
+      "H.Amdt. 2 (rejected) xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    ],
+    [
+      "Feb 9, 2024",
+      "S.Amdt. 3 (other) Submitted.",
+    ],
+    [
+      "Feb 10, 2024",
+      "Passed House",
+    ],
+    [
+      "Feb 10, 2024",
+      "Passed House by voice vote.",
+    ],
+    [
+      "Mar 1, 2024",
+      "Vetoed",
+    ],
+    [
+      "Mar 1, 2024",
+      "Vetoed by President.",
+    ],
+  ],
+}
+`;
+
+exports[`supportScene > draws step lines and a scrub at 400 px 1`] = `
+"
+400x204 "Supporters by party over time: Democrats 1, Republicans 1, Independents 1"
+g
+  line 34,180 324,180 .grid.base
+  text 26,184 "0" end .tick
+g
+  line 34,95 324,95 .grid
+  text 26,99 "1" end .tick
+g
+  line 34,10 324,10 .grid
+  text 26,14 "2" end .tick
+g
+  line 34,180 34,184 .tickmark
+  text 34,197 "Jan 2024" middle .tick
+g
+  line 183.8,180 183.8,184 .tickmark
+  text 183.8,197 "Feb" middle .tick
+g
+  line 324,180 324,184 .tickmark
+  text 324,197 "Mar" middle .tick
+path M34,180H34V95H77.5V10H183.8V95H324 .line {"stroke":"var(--c-D)"}
+path M34,180H34V95H77.5V95H183.8V95H324 .line {"stroke":"var(--c-R)"}
+path M34,180H34V180H77.5V180H183.8V95H324 .line {"stroke":"var(--c-I)"}
+g
+  line 330,95 340,95 .key {"stroke":"var(--c-D)"}
+  text 344,99 "Dem 1" .lbl
+g
+  line 330,110 340,110 .key {"stroke":"var(--c-R)"}
+  text 344,114 "Rep 1" .lbl
+g
+  line 330,125 340,125 .key {"stroke":"var(--c-I)"}
+  text 344,129 "Ind 1" .lbl
+scrub 34,10 290x170
+  @34: Jan 1, 2024. Democrats 1; Republicans 1; Independents 0; Total 2. +2 joined: Sponsor (sponsor); D one
+    line 34,10 34,180 .crossline
+    circle 34,95 r4.5 .dot {"fill":"var(--c-D)"}
+    circle 34,95 r4.5 .dot {"fill":"var(--c-R)"}
+    circle 34,180 r4.5 .dot {"fill":"var(--c-I)"}
+  @77.5: Jan 10, 2024. Democrats 2; Republicans 1; Independents 0; Total 3. +1 joined: D two
+    line 77.5,10 77.5,180 .crossline
+    circle 77.5,10 r4.5 .dot {"fill":"var(--c-D)"}
+    circle 77.5,95 r4.5 .dot {"fill":"var(--c-R)"}
+    circle 77.5,180 r4.5 .dot {"fill":"var(--c-I)"}
+  @183.8: Feb 1, 2024. Democrats 1; Republicans 1; Independents 1; Total 3. +1 joined: I one. −1 withdrew: D two
+    line 183.8,10 183.8,180 .crossline
+    circle 183.8,95 r4.5 .dot {"fill":"var(--c-D)"}
+    circle 183.8,95 r4.5 .dot {"fill":"var(--c-R)"}
+    circle 183.8,95 r4.5 .dot {"fill":"var(--c-I)"}
+"
+`;
+
+exports[`supportScene > draws step lines and a scrub at 800 px 1`] = `
+"
+800x244 "Supporters by party over time: Democrats 1, Republicans 1, Independents 1"
+g
+  line 34,220 724,220 .grid.base
+  text 26,224 "0" end .tick
+g
+  line 34,115 724,115 .grid
+  text 26,119 "1" end .tick
+g
+  line 34,10 724,10 .grid
+  text 26,14 "2" end .tick
+g
+  line 34,220 34,224 .tickmark
+  text 34,237 "Jan 1" middle .tick
+g
+  line 195,220 195,224 .tickmark
+  text 195,237 "Jan 15" middle .tick
+g
+  line 356,220 356,224 .tickmark
+  text 356,237 "Jan 29" middle .tick
+g
+  line 517,220 517,224 .tickmark
+  text 517,237 "Feb 12" middle .tick
+g
+  line 678,220 678,224 .tickmark
+  text 678,237 "Feb 26" middle .tick
+path M34,220H34V115H137.5V10H390.5V115H724 .line {"stroke":"var(--c-D)"}
+path M34,220H34V115H137.5V115H390.5V115H724 .line {"stroke":"var(--c-R)"}
+path M34,220H34V220H137.5V220H390.5V115H724 .line {"stroke":"var(--c-I)"}
+g
+  line 730,115 740,115 .key {"stroke":"var(--c-D)"}
+  text 744,119 "Dem 1" .lbl
+g
+  line 730,130 740,130 .key {"stroke":"var(--c-R)"}
+  text 744,134 "Rep 1" .lbl
+g
+  line 730,145 740,145 .key {"stroke":"var(--c-I)"}
+  text 744,149 "Ind 1" .lbl
+scrub 34,10 690x210
+  @34: Jan 1, 2024. Democrats 1; Republicans 1; Independents 0; Total 2. +2 joined: Sponsor (sponsor); D one
+    line 34,10 34,220 .crossline
+    circle 34,115 r4.5 .dot {"fill":"var(--c-D)"}
+    circle 34,115 r4.5 .dot {"fill":"var(--c-R)"}
+    circle 34,220 r4.5 .dot {"fill":"var(--c-I)"}
+  @137.5: Jan 10, 2024. Democrats 2; Republicans 1; Independents 0; Total 3. +1 joined: D two
+    line 137.5,10 137.5,220 .crossline
+    circle 137.5,10 r4.5 .dot {"fill":"var(--c-D)"}
+    circle 137.5,115 r4.5 .dot {"fill":"var(--c-R)"}
+    circle 137.5,220 r4.5 .dot {"fill":"var(--c-I)"}
+  @390.5: Feb 1, 2024. Democrats 1; Republicans 1; Independents 1; Total 3. +1 joined: I one. −1 withdrew: D two
+    line 390.5,10 390.5,220 .crossline
+    circle 390.5,115 r4.5 .dot {"fill":"var(--c-D)"}
+    circle 390.5,115 r4.5 .dot {"fill":"var(--c-R)"}
+    circle 390.5,115 r4.5 .dot {"fill":"var(--c-I)"}
+"
+`;
+
+exports[`supportScene > tables and legends the parties 1`] = `
+{
+  "caption": "Supporters by party over time",
+  "columns": [
+    "Date",
+    "Democrats",
+    "Republicans",
+    "Independents",
+    "Joined",
+    "Withdrew",
+  ],
+  "numeric": [
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+  ],
+  "rows": [
+    [
+      "Jan 1, 2024",
+      1,
+      1,
+      0,
+      2,
+      0,
+    ],
+    [
+      "Jan 10, 2024",
+      2,
+      1,
+      0,
+      1,
+      0,
+    ],
+    [
+      "Feb 1, 2024",
+      1,
+      1,
+      1,
+      1,
+      1,
+    ],
+  ],
+}
+`;
+
+exports[`voteScene > draws a dot per party per roll call at 400 px 1`] = `
+"
+400x216 "Share of each party voting Yes on each roll call"
+g
+  line 42,180 390,180 .grid.base
+  text 34,184 "0%" end .tick
+g
+  line 42,95 390,95 .grid.mid
+  text 34,99 "50%" end .tick
+g
+  line 42,10 390,10 .grid
+  text 34,14 "100%" end .tick
+g
+  line 100,176 100,18.1 .span
+  circle 93,18.1 r5.5 .dot {"fill":"var(--c-D)"}
+  circle 107,176 r5.5 .dot {"fill":"var(--c-R)"}
+  text 100,195 "House #1" middle .tick
+  text 100,209 "Jan 1" middle .tick.faint
+  rect 42,4 116x182 .hit #0
+g
+  line 216,13.4 216,10 .span
+  circle 209,10 r5.5 .dot {"fill":"var(--c-D)"}
+  circle 223,13.4 r5.5 .dot {"fill":"var(--c-R)"}
+  text 216,195 "Senate #2" middle .tick
+  text 216,209 "Jan 1" middle .tick.faint
+  rect 158,4 116x182 .hit #1
+g
+  circle 339,95 r5.5 .dot {"fill":"var(--c-R)"}
+  text 332,195 "House #3" middle .tick
+  text 332,209 "Jan 1" middle .tick.faint
+  rect 274,4 116x182 .hit #2
+target 0: House #1 · Jan 1, 2024. On passage. Passed. Democrats 200–10 95% yes; Republicans 5–210 2% yes -> 0
+target 1: Senate #2 · Jan 1, 2024. On passage. Democrats 50–0 100% yes; Republicans 49–1 98% yes -> 1
+target 2: House #3 · Jan 1, 2024. On passage. Passed. Republicans 1–1 50% yes -> 2
+"
+`;
+
+exports[`voteScene > draws a dot per party per roll call at 800 px 1`] = `
+"
+800x216 "Share of each party voting Yes on each roll call"
+g
+  line 42,180 790,180 .grid.base
+  text 34,184 "0%" end .tick
+g
+  line 42,95 790,95 .grid.mid
+  text 34,99 "50%" end .tick
+g
+  line 42,10 790,10 .grid
+  text 34,14 "100%" end .tick
+g
+  line 166.7,176 166.7,18.1 .span
+  circle 159.7,18.1 r5.5 .dot {"fill":"var(--c-D)"}
+  circle 173.7,176 r5.5 .dot {"fill":"var(--c-R)"}
+  text 166.7,195 "House #1" middle .tick
+  text 166.7,209 "Jan 1" middle .tick.faint
+  rect 42,4 249.3x182 .hit #0
+g
+  line 416,13.4 416,10 .span
+  circle 409,10 r5.5 .dot {"fill":"var(--c-D)"}
+  circle 423,13.4 r5.5 .dot {"fill":"var(--c-R)"}
+  text 416,195 "Senate #2" middle .tick
+  text 416,209 "Jan 1" middle .tick.faint
+  rect 291.3,4 249.3x182 .hit #1
+g
+  circle 672.3,95 r5.5 .dot {"fill":"var(--c-R)"}
+  text 665.3,195 "House #3" middle .tick
+  text 665.3,209 "Jan 1" middle .tick.faint
+  rect 540.7,4 249.3x182 .hit #2
+target 0: House #1 · Jan 1, 2024. On passage. Passed. Democrats 200–10 95% yes; Republicans 5–210 2% yes -> 0
+target 1: Senate #2 · Jan 1, 2024. On passage. Democrats 50–0 100% yes; Republicans 49–1 98% yes -> 1
+target 2: House #3 · Jan 1, 2024. On passage. Passed. Republicans 1–1 50% yes -> 2
+"
+`;

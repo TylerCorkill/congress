@@ -4,7 +4,8 @@ import { congressFirstYear, uniqBy } from './format';
 export function sessionOf(congress: number, date?: string) {
   let s = Number(String(date).slice(0, 4)) - congressFirstYear(congress) + 1;
   if (s > 1 && String(date).slice(5, 10) < '01-03') s--;
-  return Math.min(Math.max(s, 1), 3);
+  // No (or an unreadable) date: the first session, not NaN.
+  return Math.min(Math.max(s || 1, 1), 3);
 }
 
 // Senate executive-business actions (nominations, treaties) cite roll calls only

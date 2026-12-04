@@ -1,0 +1,570 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`calendarScene > draws a strip per chamber at 360 px 1`] = `
+"
+360x426 "Committee meetings per day"
+g
+  text 0,13 "House" .lbl
+  text 104,13 "8 meetings" .tick
+  text 0,42 "Mon" .tick
+  text 0,92 "Wed" .tick
+  text 0,142 "Fri" .tick
+  rect 34,22 22x22 rx2.5 #0 {"fill":"var(--accent)","fillOpacity":0.25}
+  rect 34,47 22x22 rx2.5 #1 {"fill":"var(--accent)","fillOpacity":0.7}
+  rect 34,72 22x22 rx2.5 #2 {"fill":"var(--surface-2)","stroke":"var(--text)","strokeWidth":1.5}
+  rect 34,97 22x22 rx2.5 #3 {"fill":"var(--surface-2)"}
+  rect 34,122 22x22 rx2.5 #4 {"fill":"var(--surface-2)"}
+  rect 34,147 22x22 rx2.5 #5 {"fill":"var(--surface-2)"}
+  rect 34,172 22x22 rx2.5 #6 {"fill":"var(--surface-2)"}
+  rect 59,22 22x22 rx2.5 #7 {"fill":"var(--surface-2)"}
+  rect 59,47 22x22 rx2.5 #8 {"fill":"var(--surface-2)"}
+  rect 59,72 22x22 rx2.5 #9 {"fill":"var(--surface-2)"}
+  rect 59,97 22x22 rx2.5 #10 {"fill":"var(--surface-2)"}
+  rect 59,122 22x22 rx2.5 #11 {"fill":"var(--surface-2)"}
+  rect 59,147 22x22 rx2.5 #12 {"fill":"var(--surface-2)"}
+  rect 59,172 22x22 rx2.5 #13 {"fill":"var(--surface-2)"}
+  rect 84,22 22x22 rx2.5 #14 {"fill":"var(--surface-2)"}
+  rect 84,47 22x22 rx2.5 #15 {"fill":"var(--surface-2)"}
+  rect 84,72 22x22 rx2.5 #16 {"fill":"var(--surface-2)"}
+  rect 84,97 22x22 rx2.5 #17 {"fill":"var(--surface-2)"}
+  rect 84,122 22x22 rx2.5 #18 {"fill":"var(--surface-2)"}
+  rect 84,147 22x22 rx2.5 #19 {"fill":"var(--surface-2)"}
+  rect 84,172 22x22 rx2.5 #20 {"fill":"var(--surface-2)"}
+g
+  text 0,218 "Senate" .lbl
+  text 104,218 "3 meetings" .tick
+  text 0,247 "Mon" .tick
+  text 0,297 "Wed" .tick
+  text 0,347 "Fri" .tick
+  rect 34,227 22x22 rx2.5 #21 {"fill":"var(--surface-2)"}
+  rect 34,252 22x22 rx2.5 #22 {"fill":"var(--surface-2)"}
+  rect 34,277 22x22 rx2.5 #23 {"fill":"var(--surface-2)","stroke":"var(--text)","strokeWidth":1.5}
+  rect 34,302 22x22 rx2.5 #24 {"fill":"var(--surface-2)"}
+  rect 34,327 22x22 rx2.5 #25 {"fill":"var(--surface-2)"}
+  rect 34,352 22x22 rx2.5 #26 {"fill":"var(--surface-2)"}
+  rect 34,377 22x22 rx2.5 #27 {"fill":"var(--surface-2)"}
+  rect 59,227 22x22 rx2.5 #28 {"fill":"var(--surface-2)"}
+  rect 59,252 22x22 rx2.5 #29 {"fill":"var(--surface-2)"}
+  rect 59,277 22x22 rx2.5 #30 {"fill":"var(--surface-2)"}
+  rect 59,302 22x22 rx2.5 #31 {"fill":"var(--surface-2)"}
+  rect 59,327 22x22 rx2.5 #32 {"fill":"var(--surface-2)"}
+  rect 59,352 22x22 rx2.5 #33 {"fill":"var(--surface-2)"}
+  rect 59,377 22x22 rx2.5 #34 {"fill":"var(--surface-2)"}
+  rect 84,227 22x22 rx2.5 #35 {"fill":"var(--surface-2)"}
+  rect 84,252 22x22 rx2.5 #36 {"fill":"var(--accent)","fillOpacity":0.45}
+  rect 84,277 22x22 rx2.5 #37 {"fill":"var(--surface-2)"}
+  rect 84,302 22x22 rx2.5 #38 {"fill":"var(--surface-2)"}
+  rect 84,327 22x22 rx2.5 #39 {"fill":"var(--surface-2)"}
+  rect 84,352 22x22 rx2.5 #40 {"fill":"var(--surface-2)"}
+  rect 84,377 22x22 rx2.5 #41 {"fill":"var(--surface-2)"}
+text 59,424 "Feb" .tick
+target 0: House · Jan 29, 2024. 1 meeting. Markup -> {"t":1706486400000,"list":[{"title":"Markup"}],"strip":"House"}
+target 1: House · Jan 30, 2024. 7 meetings. Untitled; Hearing 1; Hearing 2; Hearing 3; Hearing 4. and 2 more -> {"t":1706572800000,"list":[{},{"title":"Hearing 1"},{"title":"Hearing 2"},{"title":"Hearing 3"},{"title":"Hearing 4"},{"title":"Hearing 5"},{"title":"Hearing 6"}],"strip":"House"}
+target 2: Senate · Feb 13, 2024. 3 meetings. One; Two; Three -> {"t":1707782400000,"list":[{"title":"One"},{"title":"Two"},{"title":"Three"}],"strip":"Senate"}
+"
+`;
+
+exports[`calendarScene > draws a strip per chamber at 720 px 1`] = `
+"
+720x426 "Committee meetings per day"
+g
+  text 0,13 "House" .lbl
+  text 104,13 "8 meetings" .tick
+  text 0,42 "Mon" .tick
+  text 0,92 "Wed" .tick
+  text 0,142 "Fri" .tick
+  rect 34,22 22x22 rx2.5 #0 {"fill":"var(--accent)","fillOpacity":0.25}
+  rect 34,47 22x22 rx2.5 #1 {"fill":"var(--accent)","fillOpacity":0.7}
+  rect 34,72 22x22 rx2.5 #2 {"fill":"var(--surface-2)","stroke":"var(--text)","strokeWidth":1.5}
+  rect 34,97 22x22 rx2.5 #3 {"fill":"var(--surface-2)"}
+  rect 34,122 22x22 rx2.5 #4 {"fill":"var(--surface-2)"}
+  rect 34,147 22x22 rx2.5 #5 {"fill":"var(--surface-2)"}
+  rect 34,172 22x22 rx2.5 #6 {"fill":"var(--surface-2)"}
+  rect 59,22 22x22 rx2.5 #7 {"fill":"var(--surface-2)"}
+  rect 59,47 22x22 rx2.5 #8 {"fill":"var(--surface-2)"}
+  rect 59,72 22x22 rx2.5 #9 {"fill":"var(--surface-2)"}
+  rect 59,97 22x22 rx2.5 #10 {"fill":"var(--surface-2)"}
+  rect 59,122 22x22 rx2.5 #11 {"fill":"var(--surface-2)"}
+  rect 59,147 22x22 rx2.5 #12 {"fill":"var(--surface-2)"}
+  rect 59,172 22x22 rx2.5 #13 {"fill":"var(--surface-2)"}
+  rect 84,22 22x22 rx2.5 #14 {"fill":"var(--surface-2)"}
+  rect 84,47 22x22 rx2.5 #15 {"fill":"var(--surface-2)"}
+  rect 84,72 22x22 rx2.5 #16 {"fill":"var(--surface-2)"}
+  rect 84,97 22x22 rx2.5 #17 {"fill":"var(--surface-2)"}
+  rect 84,122 22x22 rx2.5 #18 {"fill":"var(--surface-2)"}
+  rect 84,147 22x22 rx2.5 #19 {"fill":"var(--surface-2)"}
+  rect 84,172 22x22 rx2.5 #20 {"fill":"var(--surface-2)"}
+g
+  text 0,218 "Senate" .lbl
+  text 104,218 "3 meetings" .tick
+  text 0,247 "Mon" .tick
+  text 0,297 "Wed" .tick
+  text 0,347 "Fri" .tick
+  rect 34,227 22x22 rx2.5 #21 {"fill":"var(--surface-2)"}
+  rect 34,252 22x22 rx2.5 #22 {"fill":"var(--surface-2)"}
+  rect 34,277 22x22 rx2.5 #23 {"fill":"var(--surface-2)","stroke":"var(--text)","strokeWidth":1.5}
+  rect 34,302 22x22 rx2.5 #24 {"fill":"var(--surface-2)"}
+  rect 34,327 22x22 rx2.5 #25 {"fill":"var(--surface-2)"}
+  rect 34,352 22x22 rx2.5 #26 {"fill":"var(--surface-2)"}
+  rect 34,377 22x22 rx2.5 #27 {"fill":"var(--surface-2)"}
+  rect 59,227 22x22 rx2.5 #28 {"fill":"var(--surface-2)"}
+  rect 59,252 22x22 rx2.5 #29 {"fill":"var(--surface-2)"}
+  rect 59,277 22x22 rx2.5 #30 {"fill":"var(--surface-2)"}
+  rect 59,302 22x22 rx2.5 #31 {"fill":"var(--surface-2)"}
+  rect 59,327 22x22 rx2.5 #32 {"fill":"var(--surface-2)"}
+  rect 59,352 22x22 rx2.5 #33 {"fill":"var(--surface-2)"}
+  rect 59,377 22x22 rx2.5 #34 {"fill":"var(--surface-2)"}
+  rect 84,227 22x22 rx2.5 #35 {"fill":"var(--surface-2)"}
+  rect 84,252 22x22 rx2.5 #36 {"fill":"var(--accent)","fillOpacity":0.45}
+  rect 84,277 22x22 rx2.5 #37 {"fill":"var(--surface-2)"}
+  rect 84,302 22x22 rx2.5 #38 {"fill":"var(--surface-2)"}
+  rect 84,327 22x22 rx2.5 #39 {"fill":"var(--surface-2)"}
+  rect 84,352 22x22 rx2.5 #40 {"fill":"var(--surface-2)"}
+  rect 84,377 22x22 rx2.5 #41 {"fill":"var(--surface-2)"}
+text 59,424 "Feb" .tick
+target 0: House · Jan 29, 2024. 1 meeting. Markup -> {"t":1706486400000,"list":[{"title":"Markup"}],"strip":"House"}
+target 1: House · Jan 30, 2024. 7 meetings. Untitled; Hearing 1; Hearing 2; Hearing 3; Hearing 4. and 2 more -> {"t":1706572800000,"list":[{},{"title":"Hearing 1"},{"title":"Hearing 2"},{"title":"Hearing 3"},{"title":"Hearing 4"},{"title":"Hearing 5"},{"title":"Hearing 6"}],"strip":"House"}
+target 2: Senate · Feb 13, 2024. 3 meetings. One; Two; Three -> {"t":1707782400000,"list":[{"title":"One"},{"title":"Two"},{"title":"Three"}],"strip":"Senate"}
+"
+`;
+
+exports[`congressBarsScene > draws a bar per Congress at 360 px 1`] = `
+"
+360x72 "Bills introduced per Congress"
+g
+  rect 1,4 118x52 rx1.5 {"fill":"var(--accent)"}
+  rect 0,4 120x52 .hit #0
+  text 60,69 "116th" middle .tick
+g
+  rect 121,56 118x0 rx1.5 {"fill":"var(--accent)"}
+  rect 120,4 120x52 .hit #1
+  text 180,69 "117th" middle .tick
+g
+  rect 241,43 118x13 rx1.5 {"fill":"var(--accent)"}
+  rect 240,4 120x52 .hit #2
+  text 300,69 "118th" middle .tick
+target 0: 116th Congress. 4 bills introduced -> 116
+target 1: 117th Congress. 0 bills introduced
+target 2: 118th Congress. 1 bill introduced -> 118
+"
+`;
+
+exports[`congressBarsScene > draws a bar per Congress at 720 px 1`] = `
+"
+720x72 "Bills introduced per Congress"
+g
+  rect 1,4 238x52 rx1.5 {"fill":"var(--accent)"}
+  rect 0,4 240x52 .hit #0
+  text 120,69 "116th" middle .tick
+g
+  rect 241,56 238x0 rx1.5 {"fill":"var(--accent)"}
+  rect 240,4 240x52 .hit #1
+  text 360,69 "117th" middle .tick
+g
+  rect 481,43 238x13 rx1.5 {"fill":"var(--accent)"}
+  rect 480,4 240x52 .hit #2
+  text 600,69 "118th" middle .tick
+target 0: 116th Congress. 4 bills introduced -> 116
+target 1: 117th Congress. 0 bills introduced
+target 2: 118th Congress. 1 bill introduced -> 118
+"
+`;
+
+exports[`marginBarsScene > draws bars above and below zero at 360 px 1`] = `
+"
+360x230 "Each roll call by date; bar height is Yes minus No"
+g
+  line 40,208 352,208 .grid
+  text 32,212 "-40" end .tick
+g
+  line 40,165.9 352,165.9 .grid.base
+  text 32,169.9 "0" end .tick
+g
+  line 40,113.3 352,113.3 .grid
+  text 32,117.3 "+50" end .tick
+g
+  line 40,60.6 352,60.6 .grid
+  text 32,64.6 "+100" end .tick
+g
+  line 40,8 352,8 .grid
+  text 32,12 "+150" end .tick
+text 40,224 "Jan" .tick
+text 196,224 "Feb" .tick
+text 274,224 "Mar" .tick
+g
+  rect 74,39.6 10x126.3 rx1 {"fill":"var(--c-pass)"}
+  rect 40,8 78x200 .hit #0
+g
+  rect 152,164.9 10x1 rx1 {"fill":"var(--c-pass)"}
+  rect 118,8 78x200 .hit #1
+g
+  rect 230,165.9 10x36.8 rx1 {"fill":"var(--c-fail)"}
+  rect 196,8 78x200 .hit #2
+g
+  rect 308,160.6 10x5.3 rx1 {"fill":"var(--c-pass)"}
+  rect 274,8 78x200 .hit #3
+target 0: a -> 0
+target 1: tie -> 1
+target 2: b -> 2
+target 3: c -> 3
+"
+`;
+
+exports[`marginBarsScene > draws bars above and below zero at 720 px 1`] = `
+"
+720x230 "Each roll call by date; bar height is Yes minus No"
+g
+  line 40,208 712,208 .grid
+  text 32,212 "-40" end .tick
+g
+  line 40,165.9 712,165.9 .grid.base
+  text 32,169.9 "0" end .tick
+g
+  line 40,113.3 712,113.3 .grid
+  text 32,117.3 "+50" end .tick
+g
+  line 40,60.6 712,60.6 .grid
+  text 32,64.6 "+100" end .tick
+g
+  line 40,8 712,8 .grid
+  text 32,12 "+150" end .tick
+text 40,224 "Jan" .tick
+text 376,224 "Feb" .tick
+text 544,224 "Mar" .tick
+g
+  rect 119,39.6 10x126.3 rx1 {"fill":"var(--c-pass)"}
+  rect 40,8 168x200 .hit #0
+g
+  rect 287,164.9 10x1 rx1 {"fill":"var(--c-pass)"}
+  rect 208,8 168x200 .hit #1
+g
+  rect 455,165.9 10x36.8 rx1 {"fill":"var(--c-fail)"}
+  rect 376,8 168x200 .hit #2
+g
+  rect 623,160.6 10x5.3 rx1 {"fill":"var(--c-pass)"}
+  rect 544,8 168x200 .hit #3
+target 0: a -> 0
+target 1: tie -> 1
+target 2: b -> 2
+target 3: c -> 3
+"
+`;
+
+exports[`marginsScene > draws dots and rings by margin at 360 px 1`] = `
+"
+360x254 "Senate nomination votes by date and margin"
+g
+  line 42,230 348,230 .grid
+  text 34,234 "-20" end .tick
+g
+  line 42,193.3 348,193.3 .grid.base
+  text 34,197.3 "0" end .tick
+g
+  line 42,156.7 348,156.7 .grid
+  text 34,160.7 "+20" end .tick
+g
+  line 42,120 348,120 .grid
+  text 34,124 "+40" end .tick
+g
+  line 42,83.3 348,83.3 .grid
+  text 34,87.3 "+60" end .tick
+g
+  line 42,46.7 348,46.7 .grid
+  text 34,50.7 "+80" end .tick
+g
+  line 42,10 348,10 .grid
+  text 34,14 "+100" end .tick
+text 42,246 "Jan 2024" middle .tick
+text 146.2,246 "Feb" middle .tick
+text 243.8,246 "Mar" middle .tick
+text 348,246 "Apr" middle .tick
+circle 72.3,138.3 r4.5 #0 {"fill":"var(--c-pass)"}
+circle 176.5,215.3 r4.5 #1 {"fill":"var(--surface)","stroke":"var(--c-fail)","strokeWidth":2}
+circle 274,19.2 r4.5 #2 {"fill":"var(--surface)","stroke":"var(--c-pass)","strokeWidth":2}
+target 0: confirmed -> 0
+target 1: cloture failed -> 1
+target 2: cloture -> 2
+"
+`;
+
+exports[`marginsScene > draws dots and rings by margin at 720 px 1`] = `
+"
+720x254 "Senate nomination votes by date and margin"
+g
+  line 42,230 708,230 .grid
+  text 34,234 "-20" end .tick
+g
+  line 42,193.3 708,193.3 .grid.base
+  text 34,197.3 "0" end .tick
+g
+  line 42,156.7 708,156.7 .grid
+  text 34,160.7 "+20" end .tick
+g
+  line 42,120 708,120 .grid
+  text 34,124 "+40" end .tick
+g
+  line 42,83.3 708,83.3 .grid
+  text 34,87.3 "+60" end .tick
+g
+  line 42,46.7 708,46.7 .grid
+  text 34,50.7 "+80" end .tick
+g
+  line 42,10 708,10 .grid
+  text 34,14 "+100" end .tick
+text 42,246 "Jan 1" middle .tick
+text 144.5,246 "Jan 15" middle .tick
+text 246.9,246 "Jan 29" middle .tick
+text 349.4,246 "Feb 12" middle .tick
+text 451.8,246 "Feb 26" middle .tick
+text 554.3,246 "Mar 11" middle .tick
+text 656.8,246 "Mar 25" middle .tick
+circle 107.9,138.3 r4.5 #0 {"fill":"var(--c-pass)"}
+circle 334.7,215.3 r4.5 #1 {"fill":"var(--surface)","stroke":"var(--c-fail)","strokeWidth":2}
+circle 547,19.2 r4.5 #2 {"fill":"var(--surface)","stroke":"var(--c-pass)","strokeWidth":2}
+target 0: confirmed -> 0
+target 1: cloture failed -> 1
+target 2: cloture -> 2
+"
+`;
+
+exports[`monthBarsScene > draws a bar per month at 360 px 1`] = `
+"
+360x72 "Bills introduced per month"
+g
+  rect 1,4 118x52 rx1.5 {"fill":"var(--accent)"}
+  rect 0,4 120x52 .hit #0
+g
+  rect 121,56 118x0 rx1.5 {"fill":"var(--accent)"}
+  rect 120,4 120x52 .hit #1
+g
+  rect 241,38.7 118x17.3 rx1.5 {"fill":"var(--accent)"}
+  rect 240,4 120x52 .hit #2
+text 0,69 "Jan 2023" .tick
+text 360,69 "Mar 2023" end .tick
+target 0: January 2023. 3 bills introduced
+target 1: February 2023. 0 bills introduced
+target 2: March 2023. 1 bill introduced
+"
+`;
+
+exports[`monthBarsScene > draws a bar per month at 720 px 1`] = `
+"
+720x72 "Bills introduced per month"
+g
+  rect 1,4 238x52 rx1.5 {"fill":"var(--accent)"}
+  rect 0,4 240x52 .hit #0
+g
+  rect 241,56 238x0 rx1.5 {"fill":"var(--accent)"}
+  rect 240,4 240x52 .hit #1
+g
+  rect 481,38.7 238x17.3 rx1.5 {"fill":"var(--accent)"}
+  rect 480,4 240x52 .hit #2
+text 0,69 "Jan 2023" .tick
+text 720,69 "Mar 2023" end .tick
+target 0: January 2023. 3 bills introduced
+target 1: February 2023. 0 bills introduced
+target 2: March 2023. 1 bill introduced
+"
+`;
+
+exports[`partyMapScene > draws quadrants and dots at 360 px 1`] = `
+"
+360x344 "Each roll call by the share of Democrats and Republicans voting Yea"
+g
+  line 46,302 338,302 .grid.base
+  line 46,302 46,10 .grid.base
+  text 38,306 "0%" end .tick
+  text 46,318 "0%" middle .tick
+g
+  line 46,156 338,156 .grid.mid
+  line 192,302 192,10 .grid.mid
+  text 38,160 "50%" end .tick
+  text 192,318 "50%" middle .tick
+g
+  line 46,10 338,10 .grid
+  line 338,302 338,10 .grid
+  text 38,14 "100%" end .tick
+  text 338,318 "100%" middle .tick
+text 192,338 "Democrats voting Yea →" middle .tick
+text -,- "Republicans voting Yea →" middle [translate(12 156) rotate(-90)] .tick
+g
+  text 265,81 "Consensus" middle .lbl.off
+  text 265,97 "2 votes" middle .tick
+g
+  text 119,81 "Republican party line" middle .lbl.off
+  text 119,97 "1 vote" middle .tick
+g
+  text 265,227 "Democratic party line" middle .lbl.off
+  text 265,243 "1 vote" middle .tick
+g
+  text 119,227 "Both against" middle .lbl.off
+  text 119,243 "0 votes" middle .tick
+circle 308.8,24.6 r5 .dot #0 {"fill":"var(--c-pass)","fillOpacity":0.7}
+circle 323.4,287.4 r5 .dot #1 {"fill":"var(--c-house)","fillOpacity":0.7}
+circle 192,156 r5 .dot #2 {"fill":"var(--c-pass)","fillOpacity":0.7}
+circle 75.2,39.2 r5 .dot #3 {"fill":"var(--c-fail)","fillOpacity":0.7}
+target 0: consensus -> 0
+target 1: dem line -> 2
+target 2: tie, consensus -> 3
+target 3: rep line -> 1
+"
+`;
+
+exports[`partyMapScene > draws quadrants and dots at 720 px 1`] = `
+"
+720x492 "Each roll call by the share of Democrats and Republicans voting Yea"
+g
+  line 46,450 486,450 .grid.base
+  line 46,450 46,10 .grid.base
+  text 38,454 "0%" end .tick
+  text 46,466 "0%" middle .tick
+g
+  line 46,230 486,230 .grid.mid
+  line 266,450 266,10 .grid.mid
+  text 38,234 "50%" end .tick
+  text 266,466 "50%" middle .tick
+g
+  line 46,10 486,10 .grid
+  line 486,450 486,10 .grid
+  text 38,14 "100%" end .tick
+  text 486,466 "100%" middle .tick
+text 266,486 "Democrats voting Yea →" middle .tick
+text -,- "Republicans voting Yea →" middle [translate(12 230) rotate(-90)] .tick
+g
+  text 376,118 "Consensus" middle .lbl.off
+  text 376,134 "2 votes" middle .tick
+g
+  text 156,118 "Republican party line" middle .lbl.off
+  text 156,134 "1 vote" middle .tick
+g
+  text 376,338 "Democratic party line" middle .lbl.off
+  text 376,354 "1 vote" middle .tick
+g
+  text 156,338 "Both against" middle .lbl.off
+  text 156,354 "0 votes" middle .tick
+circle 442,32 r5 .dot #0 {"fill":"var(--c-pass)","fillOpacity":0.7}
+circle 464,428 r5 .dot #1 {"fill":"var(--c-house)","fillOpacity":0.7}
+circle 266,230 r5 .dot #2 {"fill":"var(--c-pass)","fillOpacity":0.7}
+circle 90,54 r5 .dot #3 {"fill":"var(--c-fail)","fillOpacity":0.7}
+target 0: consensus -> 0
+target 1: dem line -> 2
+target 2: tie, consensus -> 3
+target 3: rep line -> 1
+"
+`;
+
+exports[`recordScene > stacks pages by section at 360 px 1`] = `
+"
+360x244 "Congressional Record pages per issue by section"
+g
+  line 40,210 352,210 .grid.base
+  text 32,214 "0" end .tick
+g
+  line 40,143.3 352,143.3 .grid
+  text 32,147.3 "20" end .tick
+g
+  line 40,76.7 352,76.7 .grid
+  text 32,80.7 "40" end .tick
+g
+  line 40,10 352,10 .grid
+  text 32,14 "60" end .tick
+g
+  rect 104,143.3 28x66.7 .seg {"fill":"var(--accent)"}
+  rect 104,43.3 28x100 .seg {"fill":"var(--c-house)"}
+  rect 104,26.7 28x16.6 .seg {"fill":"var(--c-ext)"}
+  text 118,225 "170-1" middle .tick
+  text 118,239 "Jan 3" middle .tick.faint
+  rect 40,10 156x200 .hit #0
+g
+  text 274,225 "170-2" middle .tick
+  text 274,239 "Jan 4" middle .tick.faint
+  rect 196,10 156x200 .hit #1
+target 0: one -> 0
+target 1: empty -> 1
+"
+`;
+
+exports[`recordScene > stacks pages by section at 720 px 1`] = `
+"
+720x244 "Congressional Record pages per issue by section"
+g
+  line 40,210 712,210 .grid.base
+  text 32,214 "0" end .tick
+g
+  line 40,143.3 712,143.3 .grid
+  text 32,147.3 "20" end .tick
+g
+  line 40,76.7 712,76.7 .grid
+  text 32,80.7 "40" end .tick
+g
+  line 40,10 712,10 .grid
+  text 32,14 "60" end .tick
+g
+  rect 194,143.3 28x66.7 .seg {"fill":"var(--accent)"}
+  rect 194,43.3 28x100 .seg {"fill":"var(--c-house)"}
+  rect 194,26.7 28x16.6 .seg {"fill":"var(--c-ext)"}
+  text 208,225 "170-1" middle .tick
+  text 208,239 "Jan 3" middle .tick.faint
+  rect 40,10 336x200 .hit #0
+g
+  text 544,225 "170-2" middle .tick
+  text 544,239 "Jan 4" middle .tick.faint
+  rect 376,10 336x200 .hit #1
+target 0: one -> 0
+target 1: empty -> 1
+"
+`;
+
+exports[`treemap > draws tiles with party strips at 360 px 1`] = `
+"
+360x240 "Sponsored bills by policy area"
+g #0
+  rect 1,1 214x238 rx4 {"fill":"var(--accent)","fillOpacity":0.55}
+  g hidden
+    rect 9,228 148.5x4 {"fill":"var(--c-D)"}
+    rect 157.5,228 49.5x4 {"fill":"var(--c-I)"}
+  text 9,19 "Health" .lbl
+  text 9,34 "60" .tick {"fill":"var(--text)","opacity":0.85}
+g #1
+  rect 217,1 142x178 rx4 {"fill":"var(--accent)","fillOpacity":0.41700000000000004,"stroke":"var(--text)","strokeWidth":2}
+  text 225,19 "Taxation and a ve…" .lbl
+  text 225,34 "30" .tick {"fill":"var(--text)","opacity":0.85}
+g #2
+  rect 217,181 127.6x58 rx4 {"fill":"var(--accent)","fillOpacity":0.28300000000000003}
+  text 225,199 "Arts" .lbl
+  text 225,214 "9" .tick {"fill":"var(--text)","opacity":0.85}
+g #3
+  rect 346.6,181 12.4x58 rx4 {"fill":"var(--accent)","fillOpacity":0.15}
+target 0: Health -> "health"
+target 1: Tax -> "tax"
+target 2: Arts -> "arts"
+target 3: Tiny -> "tiny"
+"
+`;
+
+exports[`treemap > draws tiles with party strips at 720 px 1`] = `
+"
+720x240 "Sponsored bills by policy area"
+g #0
+  rect 1,1 430x238 rx4 {"fill":"var(--accent)","fillOpacity":0.55}
+  g hidden
+    rect 9,228 310.5x4 {"fill":"var(--c-D)"}
+    rect 319.5,228 103.5x4 {"fill":"var(--c-I)"}
+  text 9,19 "Health" .lbl
+  text 9,34 "60" .tick {"fill":"var(--text)","opacity":0.85}
+g #1
+  rect 433,1 214x238 rx4 {"fill":"var(--accent)","fillOpacity":0.41700000000000004,"stroke":"var(--text)","strokeWidth":2}
+  text 441,19 "Taxation and a very long po…" .lbl
+  text 441,34 "30" .tick {"fill":"var(--text)","opacity":0.85}
+g #2
+  rect 649,1 70x214 rx4 {"fill":"var(--accent)","fillOpacity":0.28300000000000003}
+  text 657,19 "Arts" .lbl
+  text 657,34 "9" .tick {"fill":"var(--text)","opacity":0.85}
+g #3
+  rect 649,217 70x22 rx4 {"fill":"var(--accent)","fillOpacity":0.15}
+target 0: Health -> "health"
+target 1: Tax -> "tax"
+target 2: Arts -> "arts"
+target 3: Tiny -> "tiny"
+"
+`;
