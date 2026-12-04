@@ -1,0 +1,58 @@
+{
+    "houseRollCallVote": {
+        "congress": 118,
+        "identifier": 11822024511,
+        "legislationNumber": "1101",
+        "legislationType": "HR",
+        "legislationUrl": "https://www.congress.gov/bill/118/house-bill/1101",
+        "result": "Passed",
+        "rollCallNumber": 511,
+        "sessionNumber": 2,
+        "sourceDataURL": "https://clerk.house.gov/evs/2024/roll511.xml",
+        "startDate": "2024-12-17T17:13:00-05:00",
+        "updateDate": "2025-05-30T23:30:53-04:00",
+        "votePartyTotal": [
+            {
+                "nayTotal": 86,
+                "notVotingTotal": 8,
+                "party": {
+                    "name": "Republican",
+                    "type": "R"
+                },
+                "presentTotal": 0,
+                "voteParty": "R",
+                "yeaTotal": 124
+            },
+            {
+                "nayTotal": 10,
+                "notVotingTotal": 14,
+                "party": {
+                    "name": "Democrat",
+                    "type": "D"
+                },
+                "presentTotal": 0,
+                "voteParty": "D",
+                "yeaTotal": 187
+            },
+            {
+                "nayTotal": 0,
+                "notVotingTotal": 0,
+                "party": {
+                    "name": "Independent",
+                    "type": "I"
+                },
+                "presentTotal": 0,
+                "voteParty": "I",
+                "yeaTotal": 0
+            }
+        ],
+        "voteQuestion": "On Motion to Suspend the Rules and Pass, as Amended",
+        "voteType": "2/3 Yea-And-Nay"
+    },
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "session": "2"
+    }
+}

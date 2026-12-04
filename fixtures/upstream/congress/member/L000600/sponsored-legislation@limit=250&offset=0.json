@@ -1,0 +1,1310 @@
+{
+    "pagination": {
+        "count": 86
+    },
+    "request": {
+        "bioguideId": "l000600",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-12-01",
+            "latestAction": {
+                "actionDate": "2026-12-01",
+                "actionTime": "11:12:56",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "1680",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Electing a Member to certain standing committees of the House of Representatives.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1680?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-12-01",
+            "latestAction": {
+                "actionDate": "2026-12-01",
+                "actionTime": "14:08:19",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "1678",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Providing for consideration of the Senate amendment to the bill (H.R. 2347) to amend the Internal Revenue Code of 1986 to exclude from gross income any damages, other than punitive damages, received on account of any sexual acts or sexual contact.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1678?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-28",
+            "latestAction": {
+                "actionDate": "2026-09-28",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committee on Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "10628",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Biosimilars Access and Affordability Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10628?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-24",
+            "latestAction": {
+                "actionDate": "2026-09-24",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "10571",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Surge to Save Newborns Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10571?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-21",
+            "latestAction": {
+                "actionDate": "2026-09-21",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "10522",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Companion Animal Protection Against Cruel Testing Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10522?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-15",
+            "latestAction": {
+                "actionDate": "2026-04-15",
+                "actionTime": "13:37:34",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "1174",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Providing for consideration of the bill (H.R. 6387) to amend the Clean Air Act to require revisions to regulations governing the review and handling of air quality monitoring data influenced by exceptional events or actions to mitigate wildfire risk; providing for consideration of the bill (H.R. 6398) to amend the Clean Air Act relating to review by the Environmental Protection Agency of proposed legislation; providing for consideration of the bill (H.R. 6409) to amend the Clean Air Act to clarify standards for emissions emanating from outside of the United States, and for other purposes; and providing for consideration of the resolution (H. Res. 1156) expressing support for tax policies that support working families.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1174?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-15",
+            "latestAction": {
+                "actionDate": "2026-04-15",
+                "actionTime": "10:23:58",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "1176",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Electing Members to certain standing committees of the House of Representatives.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1176?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-08-27",
+            "latestAction": {
+                "actionDate": "2026-09-16",
+                "text": "Ordered to be Reported (Amended) by the Yeas and Nays: 36 - 0."
+            },
+            "number": "10163",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "American Quantum Competitiveness Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10163?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-21",
+            "latestAction": {
+                "actionDate": "2026-07-21",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "9806",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "FLOWS Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9806?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-23",
+            "latestAction": {
+                "actionDate": "2026-04-27",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Environment and Public Works."
+            },
+            "number": "4690",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Reliable Federal Infrastructure Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4690?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-14",
+            "latestAction": {
+                "actionDate": "2026-07-14",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "9661",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Expedited Access to Biosimilars Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9661?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-15",
+            "latestAction": {
+                "actionDate": "2026-09-02",
+                "text": "Ordered to be Reported (Amended) by the Yeas and Nays: 26 - 22."
+            },
+            "number": "9317",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "BUSES Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9317?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-08",
+            "latestAction": {
+                "actionDate": "2026-06-09",
+                "actionTime": "14:41:53",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "1345",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Providing for consideration of the bill (H.R. 8312) to establish fraud prevention and program integrity functions and data sharing authorities within the Department of Treasury and a permanent governmentwide Inspector General for Fraud, Accountability, and Recovery, and for other purposes; providing for consideration of the bill (H.R. 8464) to amend title 31, United States Code, to authorize pausing and segmenting payments, and for other purposes; providing for consideration of the resolution (H. Res. 1335) condemning actors seeking to defraud the United States Government, and expressing the sense of the House of Representatives that governmentwide fraud and improper payment prevention reforms will meaningfully improve the financial prosperity of the United States, and that Federal program eligibility should be verified before payment; and providing for consideration of the bill (S. 2) to provide for reconciliation pursuant to title II of S. Con. Res. 33.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1345?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-03",
+            "latestAction": {
+                "actionDate": "2026-06-03",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committees on Education and Workforce, and Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "9117",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "CHECK Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9117?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-16",
+            "latestAction": {
+                "actionDate": "2026-03-17",
+                "text": "Referred to the Subcommittee on Transportation and Maritime Security."
+            },
+            "number": "7941",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Pay TSA Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7941?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-11",
+            "latestAction": {
+                "actionDate": "2026-09-16",
+                "text": "Ordered to be Reported by the Yeas and Nays: 28 - 0."
+            },
+            "number": "7502",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Recycled Materials Attribution Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7502?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-09",
+            "latestAction": {
+                "actionDate": "2026-02-10",
+                "actionTime": "21:55:17",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "1042",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Providing for consideration of the bill (H.R. 2189) to modernize Federal firearms laws to account for advancements in technology and less-than-lethal weapons, and for other purposes; providing for consideration of the bill (H.R. 261) to amend the National Marine Sanctuaries Act to prohibit requiring an authorization for the installation, continued presence, operation, maintenance, repair, or recovery of undersea fiber optic cables in a national marine sanctuary if such activities have previously been authorized by a Federal or State agency; providing for consideration of the bill (H.R. 3617) to amend the Department of Energy Organization Act to secure the supply of critical energy resources, including critical minerals and other materials, and for other purposes; and for other purposes.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1042?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-04",
+            "latestAction": {
+                "actionDate": "2026-02-04",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "7366",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Dietary Supplement Regulatory Uniformity Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7366?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-27",
+            "latestAction": {
+                "actionDate": "2026-02-04",
+                "text": "Ordered to be Reported (Amended) by the Yeas and Nays: 43 - 0."
+            },
+            "number": "7256",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Federal Workforce Early Separation Incentives Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7256?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-14",
+            "latestAction": {
+                "actionDate": "2026-03-04",
+                "text": "Subcommittee Hearings Held"
+            },
+            "number": "7065",
+            "policyArea": {
+                "name": "Native Americans"
+            },
+            "title": "Seneca Nation Law Enforcement Efficiency Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7065?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-16",
+            "latestAction": {
+                "actionDate": "2025-12-16",
+                "actionTime": "14:32:50",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "951",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Providing for consideration of the bill (H.R. 4776) to amend the National Environmental Policy Act of 1969 to clarify ambiguous provisions and facilitate a more efficient, effective, and timely environmental review process; providing for consideration of the bill (H.R. 1366) to provide for the location of multiple hardrock mining mill sites, to establish the Abandoned Hardrock Mine Fund, and for other purposes; providing for consideration of the bill (H.R. 845) to require the Secretary of the Interior to reissue regulations removing the gray wolf from the list of endangered and threatened wildlife under the Endangered Species Act of 1973; providing for consideration of the bill (H.R. 3616) to require the Federal Energy Regulatory Commission to review regulations that may affect the reliable operation of the bulk-power system; providing for consideration of the bill (H.R. 3632) to amend the Federal Power Act to adjust the requirements for orders, rules, and regulations relating to furnishing adequate service, to require owners or operators of generating facilities to provide notice of planned retirements of certain electric generating units, and for other purposes; and providing for consideration of the bill (H.R. 4371) to amend the William Wilberforce Trafficking Victims Protection Reauthorization Act of 2008 to enhance efforts to combat the trafficking of children.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/951?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-11-12",
+            "latestAction": {
+                "actionDate": "2025-11-12",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "6037",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "To reauthorize the West Valley demonstration project.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6037?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-23",
+            "latestAction": {
+                "actionDate": "2025-09-23",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "5553",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "CTE Student Mental Health and Wellness Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5553?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-19",
+            "latestAction": {
+                "actionDate": "2026-09-16",
+                "text": "Received in the Senate. Read twice. Placed on Senate Legislative Calendar under General Orders. Calendar No. 628."
+            },
+            "number": "5517",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Northern Border Security Enhancement and Review Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5517?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-19",
+            "latestAction": {
+                "actionDate": "2025-09-22",
+                "text": "Referred to the Subcommittee on Border Security and Enforcement."
+            },
+            "number": "5518",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Integrated Cross-Border Law Enforcement Operations Expansion Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5518?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-15",
+            "latestAction": {
+                "actionDate": "2026-03-25",
+                "actionTime": "14:07:00",
+                "text": "Pursuant to the provisions of H.Res. 1131, H.Res. 707 is amended."
+            },
+            "number": "707",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Providing for consideration of the bill (H.R. 4922) to limit youth offender status in the District of Columbia to individuals 18 years of age or younger, to direct the Attorney General of the District of Columbia to establish and operate a publicly accessible website containing updated statistics on juvenile crime in the District of Columbia, to amend the District of Columbia Home Rule Act to prohibit the Council of the District of Columbia from enacting changes to existing criminal liability sentences, and for other purposes; providing for consideration of the bill (H.R. 5143) to establish standards for law enforcement officers in the District of Columbia to engage in vehicular pursuits of suspects, and for other purposes; providing for consideration of the bill (H.R. 5140) to lower the age at which a minor may be tried as an adult for certain criminal offenses in the District of Columbia to 14 years of age; providing for consideration of the bill (H.R. 5125) to amend the District of Columbia Home Rule Act to terminate the District of Columbia Judicial Nomination Commission, and for other purposes; providing for consideration of the bill (H.R. 1047) to require the Federal Energy Regulatory Commission to reform the interconnection queue process for the prioritization and approval of certain projects, and for other purposes; providing for consideration of the bill (H.R. 3015) to reestablish the National Coal Council in the Department of Energy to provide advice and recommendations to the Secretary of Energy on matters related to coal and the coal industry, and for other purposes; providing for consideration of the bill (H.R. 3062) to establish a more uniform, transparent, and modern process to authorize the construction, connection, operation, and maintenance of international border-crossing facilities for the import and export of oil and natural gas and the transmission of electricity; and for other purposes.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/707?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-27",
+            "latestAction": {
+                "actionDate": "2025-06-27",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "4234",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Safeguarding Americans From Extremist Risk (SAFER) at the Border Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4234?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-10",
+            "latestAction": {
+                "actionDate": "2025-06-10",
+                "text": "Referred to the Committee on the Judiciary, and in addition to the Committees on Transportation and Infrastructure, and Financial Services, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "3881",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Stop Dangerous Sanctuary Cities Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3881?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-04",
+            "latestAction": {
+                "actionDate": "2026-02-04",
+                "text": "Placed on the Union Calendar, Calendar No. 412."
+            },
+            "number": "3699",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Energy Choice Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3699?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-21",
+            "latestAction": {
+                "actionDate": "2025-05-21",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "3548",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Infrastructure Expansion Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3548?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-19",
+            "latestAction": {
+                "actionDate": "2025-05-20",
+                "actionTime": "14:05:24",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "426",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Providing for consideration of the joint resolution (S.J. Res. 13) providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Office of the Comptroller of the Currency of the Department of the Treasury relating to the review of applications under the Bank Merger Act; providing for consideration of the joint resolution (S.J. Res. 31) providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to \"Review of Final Rule Reclassification of Major Sources as Area Sources Under Section 112 of the Clean Air Act\"; and waiving a requirement of clause 6(a) of rule XIII with respect to consideration of certain resolutions reported from the Committee on Rules.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/426?format=json"
+        },
+        {
+            "amendmentNumber": "264",
+            "congress": 118,
+            "introducedDate": "2023-07-19",
+            "latestAction": {
+                "actionDate": "2023-07-19",
+                "actionTime": "21:38:58",
+                "text": "On agreeing to the Langworthy amendment (A005) Agreed to by recorded vote: 243 - 191 (Roll no. 341)."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/264?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-01",
+            "latestAction": {
+                "actionDate": "2025-09-17",
+                "text": "Placed on the Union Calendar, Calendar No. 255."
+            },
+            "number": "3157",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "State Energy Accountability Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3157?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-09",
+            "latestAction": {
+                "actionDate": "2025-04-09",
+                "text": "Referred to the Committee on Natural Resources, and in addition to the Committee on Transportation and Infrastructure, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "2783",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Infrastructure Project Acceleration Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2783?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-01",
+            "latestAction": {
+                "actionDate": "2025-04-01",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "2560",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Lifespan Respite Care Reauthorization Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2560?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-26",
+            "latestAction": {
+                "actionDate": "2025-03-26",
+                "text": "Referred to the Subcommittee on Transportation and Maritime Security."
+            },
+            "number": "2353",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Safer Skies Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2353?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-18",
+            "latestAction": {
+                "actionDate": "2025-03-18",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "2203",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Innovative FEED Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2203?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-18",
+            "latestAction": {
+                "actionDate": "2025-03-18",
+                "text": "Referred to the Committee on the Judiciary, and in addition to the Committee on Education and Workforce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "2204",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "To require an institution of higher education that becomes aware that a student having nonimmigrant status under subparagraph (F)(i) or (J) of section 101(a)(15) of the Immigration and Nationality Act (8 U.S.C. 1101(a)(15)) has endorsed or supported a foreign terrorist organization to notify the SEVIS, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2204?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-14",
+            "latestAction": {
+                "actionDate": "2025-03-14",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "2133",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Lakes Before Turbines Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2133?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-05",
+            "latestAction": {
+                "actionDate": "2025-03-05",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "1875",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Medicaid Provider Screening Accountability Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1875?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-03",
+            "latestAction": {
+                "actionDate": "2025-03-04",
+                "actionTime": "14:03:41",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "177",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Providing for consideration of the joint resolution (H.J. Res. 42) providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Department of Energy relating to \"Energy Conservation Program for Appliance Standards: Certification Requirements, Labeling Requirements, and Enforcement Provisions for Certain Consumer Products and Commercial Equipment\"; providing for consideration of the joint resolution (H.J. Res. 61) providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to \"National Emission Standards for Hazardous Air Pollutants: Rubber Tire Manufacturing\"; and providing for consideration of the joint resolution (S.J. Res. 11) providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Ocean Energy Management relating to \"Protection of Marine Archaeological Resources\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/177?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-26",
+            "latestAction": {
+                "actionDate": "2025-02-26",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "1617",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Wireless Resiliency and Flexible Investment Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1617?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-18",
+            "latestAction": {
+                "actionDate": "2025-02-18",
+                "text": "Referred to the Committee on the Judiciary, and in addition to the Committee on Energy and Commerce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "1421",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Make American Flags in America Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1421?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-12",
+            "latestAction": {
+                "actionDate": "2025-02-12",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "1256",
+            "policyArea": {
+                "name": "Social Welfare"
+            },
+            "title": "Long-Term Care Transparency Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1256?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-06",
+            "latestAction": {
+                "actionDate": "2025-02-06",
+                "text": "Referred to the Subcommittee on Economic Development, Public Buildings, and Emergency Management."
+            },
+            "number": "1076",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "WARN Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1076?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-16",
+            "latestAction": {
+                "actionDate": "2025-01-16",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "519",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Federal Subaward Reporting System Modernization and Expansion Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/519?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-09",
+            "latestAction": {
+                "actionDate": "2025-02-14",
+                "text": "Referred to the Subcommittee on Forestry and Horticulture."
+            },
+            "number": "289",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "SAP Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/289?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-09",
+            "latestAction": {
+                "actionDate": "2025-02-14",
+                "text": "Referred to the Subcommittee on Nutrition and Foreign Agriculture."
+            },
+            "number": "293",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Making Agricultural Products Locally Essential (MAPLE) Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/293?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-09",
+            "latestAction": {
+                "actionDate": "2025-02-14",
+                "text": "Referred to the Subcommittee on Commodity Markets, Digital Assets, and Rural Development."
+            },
+            "number": "291",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "CAREERS Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/291?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-09",
+            "latestAction": {
+                "actionDate": "2025-02-14",
+                "text": "Referred to the Subcommittee on General Farm Commodities, Risk Management, and Credit."
+            },
+            "number": "292",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "GRAPE Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/292?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-09",
+            "latestAction": {
+                "actionDate": "2025-02-14",
+                "text": "Referred to the Subcommittee on General Farm Commodities, Risk Management, and Credit."
+            },
+            "number": "294",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Dairy Farm Resiliency Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/294?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-09",
+            "latestAction": {
+                "actionDate": "2025-02-14",
+                "text": "Referred to the Subcommittee on Commodity Markets, Digital Assets, and Rural Development."
+            },
+            "number": "290",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Rural Telehealth and Education Enhancement Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/290?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-09",
+            "latestAction": {
+                "actionDate": "2025-02-14",
+                "text": "Referred to the Subcommittee on General Farm Commodities, Risk Management, and Credit."
+            },
+            "number": "295",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Fair Milk Pricing for Farmers Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/295?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-10-29",
+            "latestAction": {
+                "actionDate": "2024-10-29",
+                "text": "Referred to the House Committee on Education and the Workforce."
+            },
+            "number": "10071",
+            "policyArea": {
+                "name": "Social Welfare"
+            },
+            "title": "Evidence-Informed Health Promotion Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10071?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-10-29",
+            "latestAction": {
+                "actionDate": "2024-10-29",
+                "text": "Referred to the House Committee on Education and the Workforce."
+            },
+            "number": "10072",
+            "policyArea": {
+                "name": "Social Welfare"
+            },
+            "title": "Long-Term Care Transparency Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10072?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-24",
+            "latestAction": {
+                "actionDate": "2024-09-24",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committee on Agriculture, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "9785",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "CLAWS Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9785?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-18",
+            "latestAction": {
+                "actionDate": "2024-09-18",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "9656",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "CTE Student Mental Health and Wellness Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9656?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-12",
+            "latestAction": {
+                "actionDate": "2024-12-23",
+                "text": "Became Public Law No: 118-187."
+            },
+            "number": "9566",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "SHARE IT Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9566?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-10",
+            "latestAction": {
+                "actionDate": "2024-09-10",
+                "actionTime": "14:02:03",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "1430",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Providing for consideration of the bill (H.R. 1398) to establish the CCP Initiative program, and for other purposes; providing for consideration of the bill (H.R. 1425) to require any convention, agreement, or other international instrument on pandemic prevention, preparedness, and response reached by the World Health Assembly to be subject to Senate ratification; providing for consideration of the bill (H.R. 1516) to establish Department of Homeland Security funding restrictions on institutions of higher education that have a relationship with Confucius Institutes, and for other purposes; providing for consideration of the bill (H.R. 7980) to amend the Internal Revenue Code of 1986 to exclude vehicles the batteries of which contain materials sourced from prohibited foreign entities from the clean vehicle credit; providing for consideration of the bill (H.R. 9456) to amend the Defense Production Act of 1950 with respect to foreign investments in United States agriculture, and for other purposes; and providing for consideration of the bill (H.R. 9494) making continuing appropriations for fiscal year 2025, and for other purposes.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1430?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-08-16",
+            "latestAction": {
+                "actionDate": "2024-08-16",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "9373",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Safeguarding Americans From Extremist Risk (SAFER) at the Border Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9373?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-08-02",
+            "latestAction": {
+                "actionDate": "2024-08-02",
+                "text": "Referred to the Subcommittee on Transportation and Maritime Security."
+            },
+            "number": "9268",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Safer Skies Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9268?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-25",
+            "latestAction": {
+                "actionDate": "2024-07-25",
+                "text": "Referred to the Committee on the Judiciary, and in addition to the Committee on Education and the Workforce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "9158",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "To require an institution of higher education that becomes aware that a student having nonimmigrant status under subparagraph (F)(i) or (J) of section 101(a)(15) of the Immigration and Nationality Act (8 U.S.C. 1101(a)(15)) has endorsed or supported a foreign terrorist organization to notify the SEVIS, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9158?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-22",
+            "latestAction": {
+                "actionDate": "2024-07-22",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "1365",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Calling for the termination of United States Secret Service Director Kimberly Cheatle from her position, effective immediately.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1365?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-13",
+            "latestAction": {
+                "actionDate": "2024-06-13",
+                "text": "Referred to the House Committee on Homeland Security."
+            },
+            "number": "8734",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Northern Border Security Enhancement and Review Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8734?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-15",
+            "latestAction": {
+                "actionDate": "2024-05-15",
+                "actionTime": "14:13:13",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "1227",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Providing for consideration of the bill (H.R. 8369) to provide for the expeditious delivery of defense articles and defense services for Israel and other matters; providing for consideration of the bill (H.R. 7530) to limit youth offender status in the District of Columbia to individuals 18 years of age or younger, to direct the Attorney General of the District of Columbia to establish and operate a publicly accessible website containing updated statistics on juvenile crime in the District of Columbia, to amend the District of Columbia Home Rule Act to prohibit the Council of the District of Columbia from enacting changes to existing criminal liability sentences, and for other purposes; providing for consideration of the bill (H.R. 7343) to amend the Immigration and Nationality Act to provide for the detention of certain aliens who commit assault against law enforcement officers; providing for consideration of the bill (H.R. 8146) to require a report by the Attorney General on the impact the border crisis is having on law enforcement at the Federal, State, local, and Tribal level; providing for consideration of the bill (H.R. 7581) to require the Attorney General to develop reports relating to violent attacks against law enforcement officers, and for other purposes; providing for consideration of the bill (H.R. 354) to amend title 18, United States Code, to improve the Law Enforcement Officer Safety Act and provisions relating to the carrying of concealed weapons by law enforcement officers, and for other purposes; providing for consideration of the resolution (H. Res. 1213) a resolution regarding violence against law enforcement officers; and providing for consideration of the resolution (H. Res. 1210) condemning the Biden border crisis and the tremendous burdens law enforcement officers face as a result.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1227?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-10",
+            "latestAction": {
+                "actionDate": "2024-09-03",
+                "text": "Referred to the Subcommittee on General Farm Commodities, Risk Management, and Credit."
+            },
+            "number": "8359",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "GRAPE Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8359?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-15",
+            "latestAction": {
+                "actionDate": "2024-04-15",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "8005",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Child Exploitation and Artificial Intelligence Expert Commission Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8005?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-20",
+            "latestAction": {
+                "actionDate": "2024-03-20",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "7750",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Protecting Whistleblowers from Retribution Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7750?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-08",
+            "latestAction": {
+                "actionDate": "2024-03-08",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "7598",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Federal Subaward Reporting System Modernization and Expansion Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7598?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-05",
+            "latestAction": {
+                "actionDate": "2024-02-14",
+                "actionTime": "17:19:38",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "994",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Providing for consideration of the bill (H.R. 7160) to amend the Internal Revenue Code of 1986 to modify the limitation on the amount certain married individuals can deduct for State and local taxes, and providing for consideration of the resolution (H.Res. 987) denouncing the harmful, anti-American energy policies of the Biden administration, and for other purposes.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/994?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-01-17",
+            "latestAction": {
+                "actionDate": "2024-08-29",
+                "text": "Referred to the Subcommittee on Commodity Markets, Digital Assets, and Rural Development."
+            },
+            "number": "7015",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "CAREERS Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7015?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-12-13",
+            "latestAction": {
+                "actionDate": "2023-12-13",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "6758",
+            "policyArea": {
+                "name": "Civil Rights and Liberties, Minority Issues"
+            },
+            "title": "Defense of Property Rights Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6758?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-10-26",
+            "latestAction": {
+                "actionDate": "2023-11-03",
+                "text": "Referred to the Subcommittee on Energy, Climate and Grid Security."
+            },
+            "number": "6089",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Energy Choice Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6089?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-10-17",
+            "latestAction": {
+                "actionDate": "2023-10-25",
+                "text": "Referred to the Committee on Foreign Affairs, and in addition to the Committee on Appropriations, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "5968",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "To amend the State Department Basic Authorities Act of 1956 to provide for a crisis evacuation loan program, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5968?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-08-29",
+            "latestAction": {
+                "actionDate": "2023-09-26",
+                "text": "Referred to the Subcommittee on Commodity Markets, Digital Assets, and Rural Development."
+            },
+            "number": "5308",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Rural Telehealth and Education Enhancement Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5308?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-20",
+            "latestAction": {
+                "actionDate": "2023-06-20",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "4222",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Executive Branch Conflict of Interest Prevention Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4222?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-24",
+            "latestAction": {
+                "actionDate": "2024-09-18",
+                "text": "Ordered to be Reported in the Nature of a Substitute by the Yeas and Nays: 36 - 0."
+            },
+            "number": "3642",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Executive Branch Accountability and Transparency Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3642?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-18",
+            "latestAction": {
+                "actionDate": "2023-06-23",
+                "text": "Referred to the Subcommittee on Nutrition, Foreign Agriculture, and Horticulture."
+            },
+            "number": "3512",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "SAP Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3512?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-04-26",
+            "latestAction": {
+                "actionDate": "2024-12-10",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "2892",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "WARN Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2892?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-04-13",
+            "latestAction": {
+                "actionDate": "2023-04-13",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "2600",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Protect Local Taxpayers Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2600?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-03-23",
+            "latestAction": {
+                "actionDate": "2023-04-25",
+                "text": "Referred to the Subcommittee on Livestock, Dairy, and Poultry."
+            },
+            "number": "1756",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Dairy Pricing Opportunity Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1756?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-02-07",
+            "latestAction": {
+                "actionDate": "2023-02-07",
+                "actionTime": "14:05:20",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "97",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Providing for consideration of the bill (H.R. 185) to terminate the requirement imposed by the Director of the Centers for Disease Control and Prevention for proof of COVID-19 vaccination for foreign travelers, and for other purposes; providing for consideration of the joint resolution (H.J. Res. 24) disapproving the action of the District of Columbia Council in approving the Local Resident Voting Rights Amendment Act of 2022; and providing for consideration of the joint resolution (H.J. Res. 26) disapproving the action of the District of Columbia Council in approving the Revised Criminal Code Act of 2022.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/97?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-01-20",
+            "latestAction": {
+                "actionDate": "2023-01-20",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "426",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Lakes Before Turbines Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/426?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-15",
+            "latestAction": {
+                "actionDate": "2024-07-10",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Energy and Natural Resources."
+            },
+            "number": "7700",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Stop Unaffordable Dishwasher Standards Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7700?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-13",
+            "latestAction": {
+                "actionDate": "2024-08-30",
+                "text": "Referred to the Subcommittee on Nutrition, Foreign Agriculture, and Horticulture."
+            },
+            "number": "7667",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Making Agricultural Products Locally Essential (MAPLE) Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7667?format=json"
+        },
+        {
+            "amendmentNumber": "93",
+            "congress": 118,
+            "introducedDate": "2023-02-28",
+            "latestAction": {
+                "actionDate": "2023-02-28",
+                "actionTime": "18:59:17",
+                "text": "On agreeing to the Langworthy amendment (A009) Agreed to by voice vote. "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/93?format=json"
+        }
+    ]
+}

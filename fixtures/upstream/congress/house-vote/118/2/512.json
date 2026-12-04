@@ -1,0 +1,58 @@
+{
+    "houseRollCallVote": {
+        "congress": 118,
+        "identifier": 11822024512,
+        "legislationNumber": "1351",
+        "legislationType": "S",
+        "legislationUrl": "https://www.congress.gov/bill/118/senate-bill/1351",
+        "result": "Passed",
+        "rollCallNumber": 512,
+        "sessionNumber": 2,
+        "sourceDataURL": "https://clerk.house.gov/evs/2024/roll512.xml",
+        "startDate": "2024-12-18T14:01:00-05:00",
+        "updateDate": "2025-05-30T23:31:02-04:00",
+        "votePartyTotal": [
+            {
+                "nayTotal": 33,
+                "notVotingTotal": 9,
+                "party": {
+                    "name": "Republican",
+                    "type": "R"
+                },
+                "presentTotal": 0,
+                "voteParty": "R",
+                "yeaTotal": 176
+            },
+            {
+                "nayTotal": 0,
+                "notVotingTotal": 14,
+                "party": {
+                    "name": "Democrat",
+                    "type": "D"
+                },
+                "presentTotal": 0,
+                "voteParty": "D",
+                "yeaTotal": 197
+            },
+            {
+                "nayTotal": 0,
+                "notVotingTotal": 0,
+                "party": {
+                    "name": "Independent",
+                    "type": "I"
+                },
+                "presentTotal": 0,
+                "voteParty": "I",
+                "yeaTotal": 0
+            }
+        ],
+        "voteQuestion": "On Motion to Suspend the Rules and Pass",
+        "voteType": "2/3 Yea-And-Nay"
+    },
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "session": "2"
+    }
+}

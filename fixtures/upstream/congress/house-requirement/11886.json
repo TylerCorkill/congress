@@ -1,0 +1,16 @@
+{
+    "houseRequirement": {
+        "frequency": "Not later than 30 months after March 7, 2013.",
+        "legalAuthority": "42 U.S.C. 14044a(j); Public Law 113–4, section 1241(a); (127 Stat. 153)",
+        "nature": "Recommendations and evaluations of the jurisdictions receiving the grant to develop, expand, and strengthen assistance programs for certain persons subject to trafficking.",
+        "number": 11886,
+        "parentAgency": "Legislative Branch",
+        "submittingAgency": "Government Accountability Office",
+        "submittingOfficial": "Comptroller General",
+        "updateDate": "2017-09-20"
+    },
+    "request": {
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

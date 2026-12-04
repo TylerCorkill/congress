@@ -1,0 +1,48 @@
+{
+    "hearing": {
+        "associatedMeeting": {
+            "eventId": "117727",
+            "url": "https://api.congress.gov/v3/committee-meeting/118/house/117727?format=json"
+        },
+        "chamber": "House",
+        "citation": "H.Hrg.118 Part 2",
+        "committees": [
+            {
+                "name": "House Appropriations Committee",
+                "systemCode": "hsap00",
+                "url": "https://api.congress.gov/v3/committee/house/hsap00?format=json"
+            }
+        ],
+        "congress": 118,
+        "dates": [
+            {
+                "date": "2024-11-19"
+            },
+            {
+                "date": "2024-11-20"
+            }
+        ],
+        "formats": [
+            {
+                "type": "Formatted Text",
+                "url": "https://congress.gov/118/chrg/CHRG-118hhrg58515/generated/CHRG-118hhrg58515.htm"
+            },
+            {
+                "type": "PDF",
+                "url": "https://congress.gov/118/chrg/CHRG-118hhrg58515/CHRG-118hhrg58515.pdf"
+            }
+        ],
+        "jacketNumber": 58515,
+        "libraryOfCongressIdentifier": "LC76101",
+        "part": 2,
+        "title": "DEPARTMENTS OF LABOR, HEALTH AND HUMAN SERVICES, EDUCATION, APPROPRIATIONS FOR 2025",
+        "updateDate": "2026-10-29T01:21:41Z"
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "58515"
+    }
+}

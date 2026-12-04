@@ -1,0 +1,30 @@
+{
+    "request": {
+        "communicationNum": "5708",
+        "congress": "118",
+        "contentType": "application/json",
+        "execCommunicationType": "ec",
+        "format": "json"
+    },
+    "senateCommunication": {
+        "abstract": "A communication from the Principal Deputy Assistant Secretary, Legislative Affairs, Department of State, transmitting, pursuant to law, the report of a rule entitled \"International Traffic in Arms Regulations: Amendments to the Definition of Activities That Are Not Exports, Reexports, Retransfers, or Temporary Imports\" (RIN1400-AF26) received during adjournment of the Senate in the Office of the President of the Senate on August 26, 2024; to the Committee on Foreign Relations.",
+        "chamber": "Senate",
+        "committees": [
+            {
+                "name": "Foreign Relations Committee",
+                "referralDate": "2024-09-09",
+                "systemCode": "ssfr00",
+                "url": "https://api.congress.gov/v3/committee/senate/ssfr00?format=json"
+            }
+        ],
+        "communicationType": {
+            "code": "EC",
+            "name": "Executive Communication"
+        },
+        "congress": 118,
+        "congressionalRecordDate": "2024-09-09",
+        "number": 5708,
+        "sessionNumber": 2,
+        "updateDate": "2026-08-10T13:13:57Z"
+    }
+}

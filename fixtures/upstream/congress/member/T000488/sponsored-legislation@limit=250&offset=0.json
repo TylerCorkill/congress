@@ -1,0 +1,1078 @@
+{
+    "pagination": {
+        "count": 71
+    },
+    "request": {
+        "bioguideId": "t000488",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-11-19",
+            "latestAction": {
+                "actionDate": "2026-11-19",
+                "text": "Referred to the Committee on the Judiciary, and in addition to the Committee on Rules, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "11124",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "PROTECT Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/11124?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-10-15",
+            "latestAction": {
+                "actionDate": "2026-10-15",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "10833",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "Doorway to the American Dream Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10833?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-30",
+            "latestAction": {
+                "actionDate": "2026-05-01",
+                "text": "Referred to the Subcommittee on Transportation and Maritime Security."
+            },
+            "number": "8641",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Protecting Passengers from Discrimination Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8641?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-15",
+            "latestAction": {
+                "actionDate": "2026-09-15",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "10401",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "No ICE Deaths in the Dark Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10401?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-10",
+            "latestAction": {
+                "actionDate": "2026-09-10",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "1528",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Recognizing suicide as a serious public health problem and expressing support for the designation of September, 2026, as \"National Suicide Prevention Month\" as well as September 10, 2026, as \"World Suicide Prevention Day\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1528?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-08-13",
+            "latestAction": {
+                "actionDate": "2026-08-14",
+                "text": "Referred to the Subcommittee on Border Security and Enforcement."
+            },
+            "number": "10105",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Stop ICE Price Gouging Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10105?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-30",
+            "latestAction": {
+                "actionDate": "2026-07-30",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committee on Education and Workforce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "10007",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Environmental Health Workforce Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10007?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-27",
+            "latestAction": {
+                "actionDate": "2026-07-27",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "1464",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Celebrating the opening of the Gordie Howe International Bridge and the friendship between the United States and Canada.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1464?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-22",
+            "latestAction": {
+                "actionDate": "2026-07-23",
+                "text": "Referred to the Subcommittee on Oversight, Investigations, and Accountability."
+            },
+            "number": "9882",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "DHS Acquisition Documentation Integrity Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9882?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-15",
+            "latestAction": {
+                "actionDate": "2026-07-15",
+                "text": "Referred to the House Committee on Agriculture."
+            },
+            "number": "9717",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "Customer Property Protection Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9717?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-25",
+            "latestAction": {
+                "actionDate": "2026-06-25",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committee on Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "9488",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Health Disparity Zones Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9488?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-11",
+            "latestAction": {
+                "actionDate": "2026-06-11",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "9303",
+            "policyArea": {
+                "name": "Housing and Community Development"
+            },
+            "title": "BLANKET Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9303?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-08",
+            "latestAction": {
+                "actionDate": "2026-07-07",
+                "text": "Referred to the Subcommittee on Oversight, Investigations, and Accountability."
+            },
+            "number": "9206",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "DHS CANDOR Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9206?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-02",
+            "latestAction": {
+                "actionDate": "2026-06-02",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "9111",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "Stopping Abusive Student Loan Collection Practices in Bankruptcy Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9111?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-12",
+            "latestAction": {
+                "actionDate": "2026-03-12",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "7927",
+            "policyArea": {
+                "name": "Civil Rights and Liberties, Minority Issues"
+            },
+            "title": "Land Reparations Commission Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7927?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-12",
+            "latestAction": {
+                "actionDate": "2026-03-12",
+                "text": "Referred to the House Committee on Ethics."
+            },
+            "number": "1113",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Censuring Representative Andrew Ogles and Removing Him from the House Committee on Homeland Security.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1113?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-04",
+            "latestAction": {
+                "actionDate": "2026-03-04",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "1105",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Impeaching Pamela Jo Bondi, Attorney General of the United States of America, for high crimes and misdemeanors.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1105?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-30",
+            "latestAction": {
+                "actionDate": "2026-01-30",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "7303",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Middle Class Tax Cut Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7303?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-30",
+            "latestAction": {
+                "actionDate": "2026-01-30",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "7302",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Digital Literacy and Equity Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7302?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-15",
+            "latestAction": {
+                "actionDate": "2026-01-16",
+                "text": "Referred to the Subcommittee on Oversight, Investigations, and Accountability."
+            },
+            "number": "7123",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Abolish ICE Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7123?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-14",
+            "latestAction": {
+                "actionDate": "2026-01-15",
+                "text": "Referred to the Subcommittee on Border Security and Enforcement."
+            },
+            "number": "7079",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Bike the Border Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7079?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-09",
+            "latestAction": {
+                "actionDate": "2025-12-09",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "935",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Impeaching Peter B. Hegseth, Secretary of Defense of the United States, for high crimes and misdemeanors.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/935?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-11-21",
+            "latestAction": {
+                "actionDate": "2025-11-21",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "6246",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Save American Healthcare Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6246?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-10-31",
+            "latestAction": {
+                "actionDate": "2025-11-01",
+                "text": "Referred to the Subcommittee on Highways and Transit."
+            },
+            "number": "853",
+            "policyArea": {
+                "name": "Foreign Trade and International Finance"
+            },
+            "title": "Recognizing the 95th anniversary of the Detroit-Windsor Tunnel and its enduring significance to international trade, economic development, and cross-border relations between the United States and Canada.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/853?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-10-21",
+            "latestAction": {
+                "actionDate": "2025-10-21",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "5809",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Fight Hunger Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5809?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-30",
+            "latestAction": {
+                "actionDate": "2025-09-30",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "5662",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Improving Access to Institutional Mental Health Care Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5662?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-26",
+            "latestAction": {
+                "actionDate": "2025-10-15",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "5611",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Mental Health Care Provider Retention Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5611?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-23",
+            "latestAction": {
+                "actionDate": "2025-09-23",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "5561",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Picket Line Protection Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5561?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-10",
+            "latestAction": {
+                "actionDate": "2025-09-10",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "697",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Recognizing suicide as a serious public health problem and expressing support for the designation of September as \"National Suicide Prevention Month\" as well as September 10, 2025, as \"World Suicide Prevention Day\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/697?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-02",
+            "latestAction": {
+                "actionDate": "2025-09-02",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "671",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Prioritizing mental health to the same degree as physical health to address the epidemics of suicide and drug overdose in the United States.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/671?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-08-15",
+            "latestAction": {
+                "actionDate": "2025-08-15",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "659",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Expressing support for the designation of August 15, 2025, as \"Indian Independence Day: A National Day of Celebration of the World's Two Largest Democracies\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/659?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-08-08",
+            "latestAction": {
+                "actionDate": "2025-08-08",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "4944",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Ending Qualified Immunity for ICE Agents Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4944?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-08-01",
+            "latestAction": {
+                "actionDate": "2025-08-01",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "4867",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "PHDs First Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4867?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-29",
+            "latestAction": {
+                "actionDate": "2025-07-29",
+                "text": "Referred to the House Committee on Small Business."
+            },
+            "number": "4824",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "One Stop Shop for Small Business Licensing Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4824?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-25",
+            "latestAction": {
+                "actionDate": "2025-07-25",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "615",
+            "policyArea": {
+                "name": "Arts, Culture, Religion"
+            },
+            "title": "Celebrating the 324th anniversary of the city of Detroit's founding and impact on United States culture.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/615?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-15",
+            "latestAction": {
+                "actionDate": "2025-07-15",
+                "text": "Referred to the Committee on Natural Resources, and in addition to the Committee on Agriculture, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "4422",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Don’t Feed the Bears Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4422?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-27",
+            "latestAction": {
+                "actionDate": "2025-06-27",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "4244",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Prohibition of Medicaid Funding for Conversion Therapy Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4244?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-27",
+            "latestAction": {
+                "actionDate": "2025-06-27",
+                "text": "Referred to the House Committee on Ethics."
+            },
+            "number": "553",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Censuring Representative Andrew Ogles.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/553?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-28",
+            "latestAction": {
+                "actionDate": "2025-05-13",
+                "actionTime": "14:16:00",
+                "text": "NOTIFICATION OF INTENT TO OFFER RESOLUTION - Mr. Thanedar notified the House of his intent to offer a privileged resolution pursuant to clause 2(a)(1) of rule IX. The Chair announced that a determination will be made at the time designated for consideration of the resolution."
+            },
+            "number": "353",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Impeaching Donald John Trump, President of the United States, for high crimes and misdemeanors.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/353?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-07",
+            "latestAction": {
+                "actionDate": "2025-04-07",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "298",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Expressing support for the designation of April 7, 2025, as \"World Health Day\" and recognizing the importance of prioritizing public health nationally and globally.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/298?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-03",
+            "latestAction": {
+                "actionDate": "2025-04-03",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "2655",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "To amend the Internal Revenue Code of 1986 to sunset the Federal income tax on unemployment compensation.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2655?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-05",
+            "latestAction": {
+                "actionDate": "2025-03-05",
+                "text": "Referred to the House Committee on Small Business."
+            },
+            "number": "1893",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "LIONs Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1893?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-24",
+            "latestAction": {
+                "actionDate": "2025-01-24",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "69",
+            "policyArea": {
+                "name": "Civil Rights and Liberties, Minority Issues"
+            },
+            "title": "Celebrating Hindu Americans, condemning attacks on Hindu places of worship, Hinduphobia, and anti-Hindu bigotry, and for other purposes.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/69?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-11-19",
+            "latestAction": {
+                "actionDate": "2024-11-19",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "10172",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Prohibition of Medicaid Funding for Conversion Therapy Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10172?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-10",
+            "latestAction": {
+                "actionDate": "2024-09-10",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "1436",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Recognizing suicide as a serious public health problem and expressing support for the designation of September as \"National Suicide Prevention Month\" as well as September 10, 2024, as \"World Suicide Prevention Day\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1436?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-25",
+            "latestAction": {
+                "actionDate": "2024-07-25",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "9175",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To designate the facility of the United States Postal Service located at 24837 Goddard Road in Taylor, Michigan, as the \"Technical Sergeant E. Huston James Memorial Post Office Building\".",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9175?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-25",
+            "latestAction": {
+                "actionDate": "2024-07-25",
+                "text": "Referred to the House Committee on Small Business."
+            },
+            "number": "9176",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "LIONs Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9176?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-22",
+            "latestAction": {
+                "actionDate": "2024-08-28",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "9091",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Mental Health Care Provider Retention Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9091?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-11",
+            "latestAction": {
+                "actionDate": "2024-07-11",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "9023",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Keep STEM Graduates in America Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9023?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-14",
+            "latestAction": {
+                "actionDate": "2024-06-14",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "8767",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Improving Access to Institutional Mental Health Care Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8767?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-05",
+            "latestAction": {
+                "actionDate": "2024-07-29",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "8645",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Improved Screening for Veterans and Passengers with Disabilities Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8645?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-17",
+            "latestAction": {
+                "actionDate": "2024-05-24",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "1242",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Prioritizing mental health to the same degree as physical health to address the epidemics of suicide and drug overdose in the United States.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1242?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-10",
+            "latestAction": {
+                "actionDate": "2024-04-10",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "1131",
+            "policyArea": {
+                "name": "Civil Rights and Liberties, Minority Issues"
+            },
+            "title": "Celebrating Hindu Americans, and condemning attacks on Hindu places of worship, Hinduphobia, and anti-Hindu bigotry, and for other purposes.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1131?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-15",
+            "latestAction": {
+                "actionDate": "2024-02-15",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "1018",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Recognizing the remarkable achievements and patriotic service of late Michigan native Captain Claude A. Rowe, Jr., the only known member of the famed Tuskegee Airmen authorized to fly for two Allied countries during World War II.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1018?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-05",
+            "latestAction": {
+                "actionDate": "2024-02-05",
+                "text": "Referred to the House Committee on Small Business."
+            },
+            "number": "7242",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Loans in our Neighborhoods Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7242?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-12-15",
+            "latestAction": {
+                "actionDate": "2023-12-15",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "6845",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Equitable Contracting and Small Business Advancement Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6845?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-12-06",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Trade."
+            },
+            "number": "6649",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Bike the Border Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6649?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-12-06",
+            "latestAction": {
+                "actionDate": "2023-12-06",
+                "text": "Referred to the Committee on Ways and Means, and in addition to the Committee on Financial Services, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "6650",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Community Development Investment Tax Credit Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6650?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-12-06",
+            "latestAction": {
+                "actionDate": "2023-12-11",
+                "text": "Referred to the Subcommittee on Railroads, Pipelines, and Hazardous Materials."
+            },
+            "number": "6648",
+            "policyArea": {
+                "name": "Housing and Community Development"
+            },
+            "title": "Keeping Housing Affordable in Forgotten Communities Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6648?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-12-06",
+            "latestAction": {
+                "actionDate": "2023-12-06",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "6647",
+            "policyArea": {
+                "name": "Housing and Community Development"
+            },
+            "title": "Halt Homelessness Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6647?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-12-04",
+            "latestAction": {
+                "actionDate": "2023-12-08",
+                "text": "Referred to the Subcommittee on Communications and Technology."
+            },
+            "number": "6582",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "To establish the Digital Literacy and Equity Commission, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6582?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-21",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "6475",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Health Disparity Zones Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6475?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-10-24",
+            "latestAction": {
+                "actionDate": "2023-10-25",
+                "text": "Referred to the House Committee on Homeland Security."
+            },
+            "number": "6036",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "To require GAO to conduct annual assessments to determine the extent to which TSA's passenger security screening practices comply with TSA non-discrimination policies to identify any needed actions to improve compliance, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6036?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-10-06",
+            "latestAction": {
+                "actionDate": "2023-10-25",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "5910",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Environmental Health Workforce Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5910?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-10-06",
+            "latestAction": {
+                "actionDate": "2023-10-25",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "5911",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "To amend the Internal Revenue Code of 1986 to exclude strike benefits from gross income.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5911?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-08-04",
+            "latestAction": {
+                "actionDate": "2023-08-04",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "647",
+            "policyArea": {
+                "name": "Arts, Culture, Religion"
+            },
+            "title": "Expressing support for the designation of August 15, 2023, as \"Indian Independence Day: A National Day of Celebration of World's Two Largest Democracies\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/647?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-08-01",
+            "latestAction": {
+                "actionDate": "2023-08-01",
+                "text": "Referred to the Committee on Homeland Security, and in addition to the Committees on the Judiciary, and Foreign Affairs, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "5132",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "United Against Transnational Criminal Organizations Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5132?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-14",
+            "latestAction": {
+                "actionDate": "2023-07-14",
+                "text": "Referred to the House Committee on Small Business."
+            },
+            "number": "4661",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "One Stop Shop for Small Business Licensing Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4661?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-23",
+            "latestAction": {
+                "actionDate": "2023-06-23",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "4358",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "PHDs First Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4358?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-04-24",
+            "latestAction": {
+                "actionDate": "2023-04-25",
+                "text": "Referred to the Subcommittee on Economic Development, Public Buildings, and Emergency Management."
+            },
+            "number": "2810",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To designate the Federal building located at 985 Michigan Avenue in Detroit, Michigan, as the \"John Conyers Federal Building\".",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2810?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-01-11",
+            "latestAction": {
+                "actionDate": "2023-01-11",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "306",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "Stopping Abusive Student Loan Collection Practices in Bankruptcy Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/306?format=json"
+        }
+    ]
+}

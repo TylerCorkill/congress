@@ -1,0 +1,64 @@
+{
+    "bill": {
+        "actions": {
+            "count": 2,
+            "url": "https://api.congress.gov/v3/bill/118/s/2445/actions?format=json"
+        },
+        "committees": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/s/2445/committees?format=json"
+        },
+        "congress": 118,
+        "introducedDate": "2023-07-20",
+        "latestAction": {
+            "actionDate": "2023-07-20",
+            "text": "Read twice and referred to the Committee on the Judiciary."
+        },
+        "legislationUrl": "https://www.congress.gov/bill/118th-congress/senate-bill/2445",
+        "number": "2445",
+        "originChamber": "Senate",
+        "originChamberCode": "S",
+        "policyArea": {
+            "name": "Crime and Law Enforcement"
+        },
+        "relatedBills": {
+            "count": 2,
+            "url": "https://api.congress.gov/v3/bill/118/s/2445/relatedbills?format=json"
+        },
+        "sponsors": [
+            {
+                "bioguideId": "B001288",
+                "firstName": "Cory",
+                "fullName": "Sen. Booker, Cory A. [D-NJ]",
+                "isByRequest": "N",
+                "lastName": "Booker",
+                "party": "D",
+                "state": "NJ",
+                "url": "https://api.congress.gov/v3/member/B001288?format=json"
+            }
+        ],
+        "subjects": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/s/2445/subjects?format=json"
+        },
+        "textVersions": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/s/2445/text?format=json"
+        },
+        "title": "Community-Based Gang Intervention Act",
+        "titles": {
+            "count": 3,
+            "url": "https://api.congress.gov/v3/bill/118/s/2445/titles?format=json"
+        },
+        "type": "S",
+        "updateDate": "2026-12-01T17:58:33Z",
+        "updateDateIncludingText": "2026-12-01T17:58:33Z"
+    },
+    "request": {
+        "billNumber": "2445",
+        "billType": "s",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

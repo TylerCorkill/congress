@@ -1,0 +1,36 @@
+{
+    "committeeReports": [
+        {
+            "chamber": "Senate",
+            "citation": "S. Rept. 118-4",
+            "committees": [
+                {
+                    "name": "Finance Committee",
+                    "systemCode": "ssfi00",
+                    "url": "https://api.congress.gov/v3/committee/senate/ssfi00?format=json"
+                }
+            ],
+            "congress": 118,
+            "isConferenceReport": false,
+            "issueDate": "2023-03-28T04:00:00Z",
+            "number": 4,
+            "part": 1,
+            "reportType": "S.Rept.",
+            "sessionNumber": 1,
+            "text": {
+                "count": 2,
+                "url": "https://api.congress.gov/v3/committee-report/118/srpt/4/text?format=json"
+            },
+            "title": "REPORT ON THE ACTIVITIES OF THE COMMITTEE ON FINANCE OF THE UNITED STATES SENATE DURING THE 117th CONGRESS PURSUANT TO Rule XXVI of the Standing Rules OF THE UNITED STATES SENATE",
+            "type": "SRPT",
+            "updateDate": "2025-05-27T14:15:47Z"
+        }
+    ],
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "reportNumber": "4",
+        "reportType": "srpt"
+    }
+}

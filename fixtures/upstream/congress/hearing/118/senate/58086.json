@@ -1,0 +1,41 @@
+{
+    "hearing": {
+        "chamber": "Senate",
+        "citation": "S.Hrg.118-534",
+        "committees": [
+            {
+                "name": "Senate Judiciary Committee",
+                "systemCode": "ssju00",
+                "url": "https://api.congress.gov/v3/committee/senate/ssju00?format=json"
+            }
+        ],
+        "congress": 118,
+        "dates": [
+            {
+                "date": "2024-06-12"
+            }
+        ],
+        "formats": [
+            {
+                "type": "Formatted Text",
+                "url": "https://congress.gov/118/chrg/CHRG-118shrg58086/generated/CHRG-118shrg58086.htm"
+            },
+            {
+                "type": "PDF",
+                "url": "https://congress.gov/118/chrg/CHRG-118shrg58086/CHRG-118shrg58086.pdf"
+            }
+        ],
+        "jacketNumber": 58086,
+        "libraryOfCongressIdentifier": "LC76138",
+        "number": 534,
+        "title": "CROSSING THE LINE: ABORTION BANS AND INTERSTATE TRAVEL FOR CARE AFTER DOBBS",
+        "updateDate": "2026-11-11T03:34:40Z"
+    },
+    "request": {
+        "chamber": "senate",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "58086"
+    }
+}

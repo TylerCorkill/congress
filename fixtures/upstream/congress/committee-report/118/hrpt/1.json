@@ -1,0 +1,44 @@
+{
+    "committeeReports": [
+        {
+            "associatedBill": [
+                {
+                    "congress": 118,
+                    "number": "75",
+                    "type": "HRES",
+                    "url": "https://api.congress.gov/v3/bill/118/hres/75?format=json"
+                }
+            ],
+            "chamber": "House",
+            "citation": "H. Rept. 118-1",
+            "committees": [
+                {
+                    "name": "Rules Committee",
+                    "systemCode": "hsru00",
+                    "url": "https://api.congress.gov/v3/committee/house/hsru00?format=json"
+                }
+            ],
+            "congress": 118,
+            "isConferenceReport": false,
+            "issueDate": "2023-01-31T05:00:00Z",
+            "number": 1,
+            "part": 1,
+            "reportType": "H.Rept.",
+            "sessionNumber": 1,
+            "text": {
+                "count": 2,
+                "url": "https://api.congress.gov/v3/committee-report/118/hrpt/1/text?format=json"
+            },
+            "title": "PROVIDING FOR CONSIDERATION OF THE JOINT RESOLUTION (H.J. RES. 7) RELATING TO A NATIONAL EMERGENCY DECLARED BY THE PRESIDENT ON MARCH 13, 2020; PROVIDING FOR CONSIDERATION OF THE BILL (H.R. 139) TO REQUIRE EXECUTIVE AGENCIES TO SUBMIT TO CONGRESS A STUDY OF THE IMPACTS OF EXPANDED TELEWORK AND REMOTE WORK BY AGENCY EMPLOYEES DURING THE COVID- 19 PANDEMIC AND A PLAN FOR THE AGENCY'S FUTURE USE OF TELEWORK AND REMOTE WORK, AND FOR OTHER PURPOSES; PROVIDING FOR CONSIDERATION OF THE BILL (H.R. 382) TO TERMINATE THE PUBLIC HEALTH EMERGENCY DECLARED WITH RESPECT TO COVID-19; AND PROVIDING FOR CONSIDERATION OF THE BILL (H.R. 497) TO ELIMINATE THE COVID-19 VACCINE MANDATE ON HEALTH CARE PROVIDERS FURNISHING ITEMS AND SERVICES UNDER CERTAIN FEDERAL HEALTH CARE",
+            "type": "HRPT",
+            "updateDate": "2025-05-27T14:15:46Z"
+        }
+    ],
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "reportNumber": "1",
+        "reportType": "hrpt"
+    }
+}

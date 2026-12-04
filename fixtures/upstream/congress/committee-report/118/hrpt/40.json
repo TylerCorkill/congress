@@ -1,0 +1,44 @@
+{
+    "committeeReports": [
+        {
+            "associatedBill": [
+                {
+                    "congress": 118,
+                    "number": "1343",
+                    "type": "HR",
+                    "url": "https://api.congress.gov/v3/bill/118/hr/1343?format=json"
+                }
+            ],
+            "chamber": "House",
+            "citation": "H. Rept. 118-40",
+            "committees": [
+                {
+                    "name": "Energy and Commerce Committee",
+                    "systemCode": "hsif00",
+                    "url": "https://api.congress.gov/v3/committee/house/hsif00?format=json"
+                }
+            ],
+            "congress": 118,
+            "isConferenceReport": false,
+            "issueDate": "2023-04-24T04:00:00Z",
+            "number": 40,
+            "part": 1,
+            "reportType": "H.Rept.",
+            "sessionNumber": 1,
+            "text": {
+                "count": 2,
+                "url": "https://api.congress.gov/v3/committee-report/118/hrpt/40/text?format=json"
+            },
+            "title": "INSTITUTE FOR TELECOMMUNICATION SCIENCES CODIFICATION ACT",
+            "type": "HRPT",
+            "updateDate": "2025-05-27T14:14:56Z"
+        }
+    ],
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "reportNumber": "40",
+        "reportType": "hrpt"
+    }
+}

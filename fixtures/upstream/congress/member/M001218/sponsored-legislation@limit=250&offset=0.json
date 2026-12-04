@@ -1,0 +1,855 @@
+{
+    "pagination": {
+        "count": 60
+    },
+    "request": {
+        "bioguideId": "m001218",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-10-26",
+            "latestAction": {
+                "actionDate": "2026-10-26",
+                "text": "Referred to the Committee on Science, Space, and Technology, and in addition to the Committee on Oversight and Government Reform, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "10915",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Common-Sense Cloud Security Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10915?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-10-09",
+            "latestAction": {
+                "actionDate": "2026-10-09",
+                "text": "Referred to the Committee on Ways and Means, and in addition to the Committee on Financial Services, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "10784",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Own Not Rent Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10784?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-22",
+            "latestAction": {
+                "actionDate": "2026-04-22",
+                "text": "Referred to the Committee on the Judiciary, and in addition to the Committee on Oversight and Government Reform, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "8455",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Make DC Square Again Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8455?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-29",
+            "latestAction": {
+                "actionDate": "2026-04-29",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "8580",
+            "policyArea": {
+                "name": "Foreign Trade and International Finance"
+            },
+            "title": "Forestry Protection Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8580?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-20",
+            "latestAction": {
+                "actionDate": "2026-04-20",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "1195",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Supporting the designation of May as \"National Myositis Awareness Month\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1195?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-14",
+            "latestAction": {
+                "actionDate": "2026-04-14",
+                "text": "Referred to the Committee on Ways and Means, and in addition to the Committee on Energy and Commerce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "8269",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "CLEAR LABELS Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8269?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-17",
+            "latestAction": {
+                "actionDate": "2026-09-17",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "10501",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Communist Control Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10501?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-30",
+            "latestAction": {
+                "actionDate": "2026-07-30",
+                "text": "Referred to the Committee on the Judiciary, and in addition to the Committees on Oversight and Government Reform, and Rules, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "9991",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "STOP the SWAMP Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9991?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-23",
+            "latestAction": {
+                "actionDate": "2026-07-23",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "9919",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Ban Birth Tourism Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9919?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-23",
+            "latestAction": {
+                "actionDate": "2025-07-23",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "4704",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "ROTOR Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4704?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-16",
+            "latestAction": {
+                "actionDate": "2026-07-16",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "9755",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Biotechnology Diplomacy Leadership Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9755?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-20",
+            "latestAction": {
+                "actionDate": "2026-05-20",
+                "text": "Referred to the House Committee on Science, Space, and Technology."
+            },
+            "number": "8938",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Biotechnology Workforce Alignment Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8938?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-17",
+            "latestAction": {
+                "actionDate": "2026-04-22",
+                "text": "Ordered to be Reported by the Yeas and Nays: 44 - 0."
+            },
+            "number": "7962",
+            "policyArea": {
+                "name": "Foreign Trade and International Finance"
+            },
+            "title": "Export Dispute Resolution Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7962?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-24",
+            "latestAction": {
+                "actionDate": "2026-02-24",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "7660",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "HBCU Empowerment and Reform Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7660?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-23",
+            "latestAction": {
+                "actionDate": "2026-03-26",
+                "text": "Ordered to be Reported in the Nature of a Substitute by the Yeas and Nays: 45 - 1."
+            },
+            "number": "7649",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Humanitarian Theft Enforcement Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7649?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-11-20",
+            "latestAction": {
+                "actionDate": "2025-11-20",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "6211",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Medical Professional Access Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6211?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-18",
+            "latestAction": {
+                "actionDate": "2025-09-18",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "5477",
+            "policyArea": {
+                "name": "Law"
+            },
+            "title": "Litigation Reimbursement Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5477?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-17",
+            "latestAction": {
+                "actionDate": "2026-02-04",
+                "text": "Ordered to be Reported (Amended) by the Yeas and Nays: 25 - 19."
+            },
+            "number": "5438",
+            "policyArea": {
+                "name": "Economics and Public Finance"
+            },
+            "title": "Incentivize Savings Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5438?format=json"
+        },
+        {
+            "amendmentNumber": "96",
+            "congress": 119,
+            "introducedDate": "2025-09-10",
+            "latestAction": {
+                "actionDate": "2025-09-10",
+                "actionTime": "17:34:39",
+                "text": "On agreeing to the McCormick amendment (A020) Agreed to by recorded vote: 219 - 211 (Roll no. 258)."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/hamdt/96?format=json"
+        },
+        {
+            "amendmentNumber": "65",
+            "congress": 119,
+            "introducedDate": "2025-09-03",
+            "latestAction": {
+                "actionDate": "2025-09-03",
+                "actionTime": "17:13:40",
+                "text": "On agreeing to the McCormick amendment (A003) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/hamdt/65?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-17",
+            "latestAction": {
+                "actionDate": "2025-06-17",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "4042",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "STATES Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4042?format=json"
+        },
+        {
+            "amendmentNumber": "839",
+            "congress": 118,
+            "introducedDate": "2024-01-11",
+            "latestAction": {
+                "actionDate": "2024-01-11",
+                "actionTime": "14:57:47",
+                "text": "On agreeing to the McCormick amendment (A002) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/839?format=json"
+        },
+        {
+            "amendmentNumber": "784",
+            "congress": 118,
+            "introducedDate": "2023-11-14",
+            "latestAction": {
+                "actionDate": "2023-11-15",
+                "actionTime": "11:55:15",
+                "text": "On agreeing to the McCormick amendment (A060) Failed by recorded vote: 162 - 262, 1 Present (Roll no. 670)."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/784?format=json"
+        },
+        {
+            "amendmentNumber": "776",
+            "congress": 118,
+            "introducedDate": "2023-11-14",
+            "latestAction": {
+                "actionDate": "2023-11-14",
+                "actionTime": "20:58:57",
+                "text": "By unanimous consent, the McCormick amendment was withdrawn."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/776?format=json"
+        },
+        {
+            "amendmentNumber": "642",
+            "congress": 118,
+            "introducedDate": "2023-11-07",
+            "latestAction": {
+                "actionDate": "2023-11-07",
+                "actionTime": "18:46:33",
+                "text": "On agreeing to the McCormick amendment (A031) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/642?format=json"
+        },
+        {
+            "amendmentNumber": "583",
+            "congress": 118,
+            "introducedDate": "2023-11-02",
+            "latestAction": {
+                "actionDate": "2023-11-02",
+                "actionTime": "22:52:46",
+                "text": "On agreeing to the McCormick amendment (A053) Agreed to by recorded vote: 217 - 202 (Roll no. 585)."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/583?format=json"
+        },
+        {
+            "amendmentNumber": "582",
+            "congress": 118,
+            "introducedDate": "2023-11-02",
+            "latestAction": {
+                "actionDate": "2023-11-02",
+                "actionTime": "22:49:54",
+                "text": "On agreeing to the McCormick amendment (A052) Failed by recorded vote: 166 - 251 (Roll no. 584)."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/582?format=json"
+        },
+        {
+            "amendmentNumber": "540",
+            "congress": 118,
+            "introducedDate": "2023-11-02",
+            "latestAction": {
+                "actionDate": "2023-11-02",
+                "actionTime": "12:54:00",
+                "text": "On agreeing to the McCormick amendment (A010) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/540?format=json"
+        },
+        {
+            "amendmentNumber": "515",
+            "congress": 118,
+            "introducedDate": "2023-10-26",
+            "latestAction": {
+                "actionDate": "2023-10-26",
+                "actionTime": "13:25:18",
+                "text": "On agreeing to the McCormick amendment (A029) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/515?format=json"
+        },
+        {
+            "amendmentNumber": "390",
+            "congress": 118,
+            "introducedDate": "2023-09-27",
+            "latestAction": {
+                "actionDate": "2023-09-27",
+                "actionTime": "16:19:36",
+                "text": "On agreeing to the McCormick amendment (A003) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/390?format=json"
+        },
+        {
+            "amendmentNumber": "323",
+            "congress": 118,
+            "introducedDate": "2023-09-26",
+            "latestAction": {
+                "actionDate": "2023-09-26",
+                "actionTime": "23:47:56",
+                "text": "On agreeing to the McCormick amendment (A020) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/323?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-31",
+            "latestAction": {
+                "actionDate": "2025-03-31",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "277",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Supporting the designation of May 2025 as \"National Myositis Awareness Month\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/277?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-21",
+            "latestAction": {
+                "actionDate": "2025-05-06",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Foreign Relations."
+            },
+            "number": "1486",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Economic Espionage Prevention Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1486?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-31",
+            "latestAction": {
+                "actionDate": "2025-03-04",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "874",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "To amend title 38, United States Code, to modify the rate of pay for care or services provided under the Community Care Program of the Department of Veterans Affairs based on the location at which such care or services were provided, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/874?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-31",
+            "latestAction": {
+                "actionDate": "2025-01-31",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "873",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "To amend title 10, United States Code, to modify the rate of pay for care or services provided under the TRICARE program based on the location at which such care or services were provided.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/873?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-28",
+            "latestAction": {
+                "actionDate": "2025-01-28",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "742",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "PROTECTS Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/742?format=json"
+        },
+        {
+            "amendmentNumber": "1156",
+            "congress": 118,
+            "introducedDate": "2024-07-24",
+            "latestAction": {
+                "actionDate": "2024-07-24",
+                "actionTime": "09:46:33",
+                "text": "On agreeing to the McCormick amendment (A034) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/1156?format=json"
+        },
+        {
+            "amendmentNumber": "1097",
+            "congress": 118,
+            "introducedDate": "2024-07-23",
+            "latestAction": {
+                "actionDate": "2024-07-23",
+                "actionTime": "13:00:51",
+                "text": "On agreeing to the McCormick amendment (A011) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/1097?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-22",
+            "latestAction": {
+                "actionDate": "2024-07-22",
+                "text": "Referred to the Committee on the Judiciary, and in addition to the Committees on Oversight and Accountability, and Rules, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "9084",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "STOP the SWAMP Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9084?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-15",
+            "latestAction": {
+                "actionDate": "2024-07-15",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "9045",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Community Association Reporting Exemption Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9045?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-10",
+            "latestAction": {
+                "actionDate": "2024-09-24",
+                "text": "Ordered to be Reported (Amended) by Voice Vote."
+            },
+            "number": "1348",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Urging the Government of Nigeria to immediately release Tigran Gambaryan from imprisonment.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1348?format=json"
+        },
+        {
+            "amendmentNumber": "1009",
+            "congress": 118,
+            "introducedDate": "2024-06-26",
+            "latestAction": {
+                "actionDate": "2024-06-26",
+                "actionTime": "13:30:49",
+                "text": "On agreeing to the McCormick amendment (A012) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/1009?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-10",
+            "latestAction": {
+                "actionDate": "2024-09-09",
+                "actionTime": "18:00:35",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "8361",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Economic Espionage Prevention Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8361?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-01",
+            "latestAction": {
+                "actionDate": "2024-02-02",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "7183",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "PROTECTS Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7183?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-12-05",
+            "latestAction": {
+                "actionDate": "2024-03-20",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+            },
+            "number": "6602",
+            "policyArea": {
+                "name": "Foreign Trade and International Finance"
+            },
+            "title": "To amend the Export Control Reform Act of 2018 relating to the review of the interagency dispute resolution process.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6602?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-12-01",
+            "latestAction": {
+                "actionDate": "2023-12-01",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "6542",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Immigration Visa Efficiency and Security Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6542?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-30",
+            "latestAction": {
+                "actionDate": "2024-06-25",
+                "actionTime": "18:56:15",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "901",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Expressing support for democracy and human rights in Pakistan.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/901?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-06",
+            "latestAction": {
+                "actionDate": "2023-11-07",
+                "actionTime": "22:28:29",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "845",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Censuring Representative Rashida Tlaib for promoting false narratives regarding the October 7, 2023, Hamas attack on Israel and for calling for the destruction of the state of Israel.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/845?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-10-20",
+            "latestAction": {
+                "actionDate": "2023-10-25",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "6010",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Stop the Iranian Hostage Business Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6010?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-10-11",
+            "latestAction": {
+                "actionDate": "2023-10-25",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "5925",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Make Putin Pay Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5925?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-07",
+            "latestAction": {
+                "actionDate": "2023-09-21",
+                "text": "Placed on the Union Calendar, Calendar No. 171."
+            },
+            "number": "3915",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Aviation Weather Improvement Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3915?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-11",
+            "latestAction": {
+                "actionDate": "2023-07-11",
+                "text": "Referred to the Committee on Foreign Affairs, and in addition to the Committee on Armed Services, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "4554",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Ukraine Aid Oversight Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4554?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-30",
+            "latestAction": {
+                "actionDate": "2023-06-30",
+                "text": "Referred to the Committee on the Judiciary, and in addition to the Committee on Education and the Workforce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "4430",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "E-Verify Data Privacy and Wrongful Unemployment Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4430?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-22",
+            "latestAction": {
+                "actionDate": "2023-06-22",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "540",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Reaffirming the state of Arunachal Pradesh as Indian territory and condemning the People's Republic of China's provocations in South Asia.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/540?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-03-24",
+            "latestAction": {
+                "actionDate": "2023-03-24",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "1775",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "AUDIT Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1775?format=json"
+        },
+        {
+            "amendmentNumber": "865",
+            "congress": 118,
+            "introducedDate": "2024-03-12",
+            "latestAction": {
+                "actionDate": "2024-03-12",
+                "actionTime": "15:14:15",
+                "text": "On agreeing to the McCormick amendment (A006) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/865?format=json"
+        },
+        {
+            "amendmentNumber": "864",
+            "congress": 118,
+            "introducedDate": "2024-03-12",
+            "latestAction": {
+                "actionDate": "2024-03-12",
+                "actionTime": "15:10:36",
+                "text": "On agreeing to the McCormick amendment (A005) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/864?format=json"
+        },
+        {
+            "amendmentNumber": "176",
+            "congress": 118,
+            "introducedDate": "2023-05-17",
+            "latestAction": {
+                "actionDate": "2023-05-17",
+                "actionTime": "17:51:20",
+                "text": "On agreeing to the McCormick amendment (A002) Agreed to by recorded vote: 248 - 184 (Roll no. 219). "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/176?format=json"
+        },
+        {
+            "amendmentNumber": "125",
+            "congress": 118,
+            "introducedDate": "2023-03-23",
+            "latestAction": {
+                "actionDate": "2023-03-23",
+                "actionTime": "19:14:39",
+                "text": "On agreeing to the McCormick amendment (A015) Agreed to by voice vote. "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/125?format=json"
+        },
+        {
+            "amendmentNumber": "126",
+            "congress": 118,
+            "introducedDate": "2023-03-23",
+            "latestAction": {
+                "actionDate": "2023-03-24",
+                "actionTime": "10:42:51",
+                "text": "On agreeing to the McCormick amendment (A016) Failed by recorded vote: 107 - 317 (Roll no. 157). (consideration: CR H1422-1423)"
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/126?format=json"
+        }
+    ]
+}

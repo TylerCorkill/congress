@@ -1,0 +1,372 @@
+{
+    "pagination": {
+        "count": 24
+    },
+    "request": {
+        "bioguideId": "r000619",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-10-09",
+            "latestAction": {
+                "actionDate": "2026-10-09",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "10791",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Italian Heroes and Heritage Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10791?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-10-01",
+            "latestAction": {
+                "actionDate": "2026-10-01",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "1604",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Urging the people of the United States to observe the month of October 2026 as Italian and Italian American Heritage Month.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1604?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-28",
+            "latestAction": {
+                "actionDate": "2026-09-28",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "10636",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Medicaid Fraud Prevention Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10636?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-30",
+            "latestAction": {
+                "actionDate": "2026-04-30",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "8630",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "PEAT Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8630?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-27",
+            "latestAction": {
+                "actionDate": "2026-04-27",
+                "text": "Referred to the Committee on Foreign Affairs, and in addition to the Committees on the Judiciary, and Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "1217",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Expressing support for the citizens of the United Kingdom as they continue to face assaults on their rights to free speech and freedom of expression.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1217?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-22",
+            "latestAction": {
+                "actionDate": "2026-04-22",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "8431",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Third-Party Certification and Inspection Modernization Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8431?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-15",
+            "latestAction": {
+                "actionDate": "2026-09-15",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committee on Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "10398",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "CHC REBASE Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10398?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-08-27",
+            "latestAction": {
+                "actionDate": "2026-08-27",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "10174",
+            "policyArea": {
+                "name": "Law"
+            },
+            "title": "GRANITE Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10174?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-11",
+            "latestAction": {
+                "actionDate": "2026-06-11",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "9295",
+            "policyArea": {
+                "name": "Law"
+            },
+            "title": "Stop Serial Litigation Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9295?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-02",
+            "latestAction": {
+                "actionDate": "2026-06-02",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "9107",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Patient Choice and Access Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9107?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-05",
+            "latestAction": {
+                "actionDate": "2026-03-05",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "7846",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Halo Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7846?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-26",
+            "latestAction": {
+                "actionDate": "2026-04-06",
+                "text": "Placed on the Union Calendar, Calendar No. 511."
+            },
+            "number": "7725",
+            "policyArea": {
+                "name": "Families"
+            },
+            "title": "Stop Child Care Fraud Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7725?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-25",
+            "latestAction": {
+                "actionDate": "2026-02-25",
+                "text": "Referred to the House Committee on Ethics."
+            },
+            "number": "1085",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Censuring Representative Al Green of Texas.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1085?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-15",
+            "latestAction": {
+                "actionDate": "2025-12-15",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "6724",
+            "policyArea": {
+                "name": "Social Welfare"
+            },
+            "title": "Protecting Supplemental Security Income for Disaster Victims Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6724?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-10",
+            "latestAction": {
+                "actionDate": "2025-12-10",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "6592",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Continuous Skilled Nursing Quality Improvement Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6592?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-10-10",
+            "latestAction": {
+                "actionDate": "2025-10-10",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "5739",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Italian Heroes and Heritage Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5739?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-10",
+            "latestAction": {
+                "actionDate": "2025-07-10",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "574",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "A resolution expressing support for the designation of a \"Faith and Defiance Day,\" honoring the victims of the July 13th, 2024 shooting, condemning political violence, and acknowledging the positive impact President Donald J. Trump has had on America.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/574?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-11",
+            "latestAction": {
+                "actionDate": "2025-06-11",
+                "text": "Referred to the Committee on Ways and Means, and in addition to the Committee on the Judiciary, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "3929",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "GAMBLER Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3929?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-10",
+            "latestAction": {
+                "actionDate": "2025-06-10",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "497",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Expressing support for the designation of a \"Veterans Appreciation Month\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/497?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-29",
+            "latestAction": {
+                "actionDate": "2025-04-29",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "3079",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Medicaid Empowerment Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3079?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-24",
+            "latestAction": {
+                "actionDate": "2025-09-19",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Energy and Natural Resources."
+            },
+            "number": "3015",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "National Coal Council Reestablishment Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3015?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-17",
+            "latestAction": {
+                "actionDate": "2026-02-20",
+                "text": "Placed on the Union Calendar, Calendar No. 430."
+            },
+            "number": "2958",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Balance the Scales Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2958?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-24",
+            "latestAction": {
+                "actionDate": "2025-02-24",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committee on Natural Resources, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "1541",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Wireless Broadband Competition and Efficient Deployment Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1541?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-31",
+            "latestAction": {
+                "actionDate": "2025-01-31",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "886",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Beat Bad Bureaucrats Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/886?format=json"
+        }
+    ]
+}

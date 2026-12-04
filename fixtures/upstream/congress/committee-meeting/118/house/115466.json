@@ -1,0 +1,390 @@
+{
+    "committeeMeeting": {
+        "chamber": "House",
+        "committees": [
+            {
+                "name": "House Energy and Commerce Subcommittee on Communications and Technology",
+                "systemCode": "hsif16",
+                "url": "https://api.congress.gov/v3/committee/house/hsif16?format=json"
+            }
+        ],
+        "congress": 118,
+        "date": "2023-03-08T15:00:00Z",
+        "eventId": "115466",
+        "location": {
+            "building": "Rayburn House Office Building",
+            "room": "2123"
+        },
+        "meetingDocuments": [
+            {
+                "description": "H.R. 1338, the Satellite and Telecommunications Streamlining Act",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 1338, the Satellite and Telecommunications Streamlining Act",
+                "url": "https://www.congress.gov/118/meeting/house/115466/documents/BILLS-118HR1338ih.pdf"
+            },
+            {
+                "description": "H.R. 675, the Secure Space Act",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 675, the Secure Space Act",
+                "url": "https://www.congress.gov/118/meeting/house/115466/documents/BILLS-118HR675ih.pdf"
+            },
+            {
+                "description": "The Honorable Cathy McMorris Rodgers",
+                "documentType": "Committee Amendment",
+                "format": "PDF",
+                "name": "The Honorable Cathy McMorris Rodgers",
+                "url": "https://www.congress.gov/118/meeting/house/115466/documents/BILLS-118-HR675-M001159-Amdt-1.pdf"
+            },
+            {
+                "description": "H.R. 1338, Satellite and Telecommunications Streamlining Act - Recorded Vote",
+                "documentType": "Committee Recorded Vote",
+                "format": "PDF",
+                "name": "H.R. 1338, Satellite and Telecommunications Streamlining Act - Recorded Vote",
+                "url": "https://www.congress.gov/118/meeting/house/115466/documents/CRPT-118-IF16-Vote001-20230308.pdf"
+            },
+            {
+                "description": "H.R. 675, the Secure Space Act",
+                "documentType": "Committee Recorded Vote",
+                "format": "PDF",
+                "name": "H.R. 675, the Secure Space Act",
+                "url": "https://www.congress.gov/118/meeting/house/115466/documents/CRPT-118-IF16-Vote002-20230308.pdf"
+            },
+            {
+                "description": "Opening Statements - Cathy McMorris Rodgers",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Opening Statements - Cathy McMorris Rodgers",
+                "url": "https://www.congress.gov/118/meeting/house/115466/documents/HMKP-118-IF16-MState-M001159-20230308.pdf"
+            },
+            {
+                "description": "Markup Transcript",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Markup Transcript",
+                "url": "https://www.congress.gov/118/meeting/house/115466/documents/HMKP-118-IF16-20230308-SD044.pdf"
+            },
+            {
+                "description": "The Honorable Neal P. Dunn",
+                "documentType": "Committee Amendment",
+                "format": "PDF",
+                "name": "The Honorable Neal P. Dunn",
+                "url": "https://www.congress.gov/118/meeting/house/115466/documents/BILLS-118-HR682-D000628-Amdt-2.pdf"
+            },
+            {
+                "description": "Markup Notice",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Markup Notice",
+                "url": "https://www.congress.gov/118/meeting/house/115466/documents/HMKP-118-IF16-20230308-SD002.pdf"
+            },
+            {
+                "description": "C&T Subcommittee Markup - Vote Summary",
+                "documentType": "Committee Recorded Vote",
+                "format": "PDF",
+                "name": "C&T Subcommittee Markup - Vote Summary",
+                "url": "https://www.congress.gov/118/meeting/house/115466/documents/CRPT-118-IF16-Vote505-20230308.pdf"
+            },
+            {
+                "description": "Markup Transcript",
+                "documentType": "Hearing: Transcript",
+                "format": "PDF",
+                "name": "Markup Transcript",
+                "url": "https://www.congress.gov/118/meeting/house/115466/documents/HMKP-118-IF16-Transcript-20230308.pdf"
+            },
+            {
+                "description": "H.R. 1377, Promoting U.S. Wireless Leadership Act",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 1377, Promoting U.S. Wireless Leadership Act",
+                "url": "https://www.congress.gov/118/meeting/house/115466/documents/BILLS-118HR1377ih.pdf"
+            },
+            {
+                "description": "H.R. 1345, NTIA Policy and Cybersecurity Coordination Act",
+                "documentType": "Committee Recorded Vote",
+                "format": "PDF",
+                "name": "H.R. 1345, NTIA Policy and Cybersecurity Coordination Act",
+                "url": "https://www.congress.gov/118/meeting/house/115466/documents/CRPT-118-IF16-Vote006-20230308.pdf"
+            },
+            {
+                "description": "Opening Statements: Robert E. Latta",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Opening Statements: Robert E. Latta",
+                "url": "https://www.congress.gov/118/meeting/house/115466/documents/HMKP-118-IF16-MState-L000566-20230308.pdf"
+            },
+            {
+                "description": "H.R. 1339, the Precision Agriculture Satellite Connectivity Act",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 1339, the Precision Agriculture Satellite Connectivity Act",
+                "url": "https://www.congress.gov/118/meeting/house/115466/documents/BILLS-118HR1339ih.pdf"
+            },
+            {
+                "description": "H.R. 1345, NTIA Policy and Cybersecurity Coordination Act",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 1345, NTIA Policy and Cybersecurity Coordination Act",
+                "url": "https://www.congress.gov/118/meeting/house/115466/documents/BILLS-118HR1345ih.pdf"
+            },
+            {
+                "description": "H.R. 1353, the Advanced, Local Emergency Response Telecommunications Parity Act",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 1353, the Advanced, Local Emergency Response Telecommunications Parity Act",
+                "url": "https://www.congress.gov/118/meeting/house/115466/documents/BILLS-118HR1353ih.pdf"
+            },
+            {
+                "description": "H.R. 682, the Launch Communications Act",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 682, the Launch Communications Act",
+                "url": "https://www.congress.gov/118/meeting/house/115466/documents/BILLS-118HR682ih.pdf"
+            },
+            {
+                "description": "H.R. 682, the Launch Communications Act",
+                "documentType": "Committee Recorded Vote",
+                "format": "PDF",
+                "name": "H.R. 682, the Launch Communications Act",
+                "url": "https://www.congress.gov/118/meeting/house/115466/documents/CRPT-118-IF16-Vote004-20230308.pdf"
+            },
+            {
+                "description": "H.R. 1354, Information and Communication Technology Strategy Act",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 1354, Information and Communication Technology Strategy Act",
+                "url": "https://www.congress.gov/118/meeting/house/115466/documents/BILLS-118HR1354ih.pdf"
+            },
+            {
+                "description": "H.R. 1360, American Cybersecurity Literacy Act",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 1360, American Cybersecurity Literacy Act",
+                "url": "https://www.congress.gov/118/meeting/house/115466/documents/BILLS-118HR1360ih.pdf"
+            },
+            {
+                "description": "H.R. 1341, Spectrum Coordination Act",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 1341, Spectrum Coordination Act",
+                "url": "https://www.congress.gov/118/meeting/house/115466/documents/BILLS-118HR1341ih.pdf"
+            },
+            {
+                "description": "Markup Memo",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Markup Memo",
+                "url": "https://www.congress.gov/118/meeting/house/115466/documents/HMKP-118-IF16-20230308-SD001.pdf"
+            },
+            {
+                "description": "H.R. 1377, Promoting U.S. Wireless Leadership Act",
+                "documentType": "Committee Recorded Vote",
+                "format": "PDF",
+                "name": "H.R. 1377, Promoting U.S. Wireless Leadership Act",
+                "url": "https://www.congress.gov/118/meeting/house/115466/documents/CRPT-118-IF16-Vote012-20230308.pdf"
+            },
+            {
+                "description": "H.R. 1370, Communications Security Act",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 1370, Communications Security Act",
+                "url": "https://www.congress.gov/118/meeting/house/115466/documents/BILLS-118HR1370ih.pdf"
+            },
+            {
+                "description": "H.R. 1340, Open RAN Outreach Act",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 1340, Open RAN Outreach Act",
+                "url": "https://www.congress.gov/118/meeting/house/115466/documents/BILLS-118HR1340ih.pdf"
+            },
+            {
+                "description": "H.R. 1343, ITS Codification Act",
+                "documentType": "Committee Recorded Vote",
+                "format": "PDF",
+                "name": "H.R. 1343, ITS Codification Act",
+                "url": "https://www.congress.gov/118/meeting/house/115466/documents/CRPT-118-IF16-Vote011-20230308.pdf"
+            },
+            {
+                "description": "Member Attendance - 03.08.23",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Member Attendance - 03.08.23",
+                "url": "https://www.congress.gov/118/meeting/house/115466/documents/HMKP-118-IF16-20230308-SD191616156.pdf"
+            },
+            {
+                "description": "H.R. 1341, Spectrum Coordination Act",
+                "documentType": "Committee Recorded Vote",
+                "format": "PDF",
+                "name": "H.R. 1341, Spectrum Coordination Act",
+                "url": "https://www.congress.gov/118/meeting/house/115466/documents/CRPT-118-IF16-Vote013-20230308.pdf"
+            },
+            {
+                "description": "Opening Statements - Frank Pallone Jr.",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Opening Statements - Frank Pallone Jr.",
+                "url": "https://www.congress.gov/118/meeting/house/115466/documents/HMKP-118-IF16-MState-P000034-20230308.pdf"
+            },
+            {
+                "description": "H.R. 1343, ITS Codification Act",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 1343, ITS Codification Act",
+                "url": "https://www.congress.gov/118/meeting/house/115466/documents/BILLS-118HR1343ih.pdf"
+            },
+            {
+                "description": "H.R. 1339, the Precision Agriculture Satellite Connectivity Act",
+                "documentType": "Committee Recorded Vote",
+                "format": "PDF",
+                "name": "H.R. 1339, the Precision Agriculture Satellite Connectivity Act",
+                "url": "https://www.congress.gov/118/meeting/house/115466/documents/CRPT-118-IF16-Vote003-20230308.pdf"
+            },
+            {
+                "description": "H.R. 1353, the Advanced, Local Emergency Response Telecommunications Parity Act",
+                "documentType": "Committee Recorded Vote",
+                "format": "PDF",
+                "name": "H.R. 1353, the Advanced, Local Emergency Response Telecommunications Parity Act",
+                "url": "https://www.congress.gov/118/meeting/house/115466/documents/CRPT-118-IF16-Vote005-20230308.pdf"
+            },
+            {
+                "description": "H.R. 1354, Information and Communication Technology Strategy Act",
+                "documentType": "Committee Recorded Vote",
+                "format": "PDF",
+                "name": "H.R. 1354, Information and Communication Technology Strategy Act",
+                "url": "https://www.congress.gov/118/meeting/house/115466/documents/CRPT-118-IF16-Vote007-20230308.pdf"
+            },
+            {
+                "description": "Opening Statements - Doris Matsui",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Opening Statements - Doris Matsui",
+                "url": "https://www.congress.gov/118/meeting/house/115466/documents/HMKP-118-IF16-MState-M001163-20230308.pdf"
+            },
+            {
+                "description": "H.R. 1370, Communications Security Act",
+                "documentType": "Committee Recorded Vote",
+                "format": "PDF",
+                "name": "H.R. 1370, Communications Security Act",
+                "url": "https://www.congress.gov/118/meeting/house/115466/documents/CRPT-118-IF16-Vote008-20230308.pdf"
+            },
+            {
+                "description": "H.R. 1360, American Cybersecurity Literacy Act",
+                "documentType": "Committee Recorded Vote",
+                "format": "PDF",
+                "name": "H.R. 1360, American Cybersecurity Literacy Act",
+                "url": "https://www.congress.gov/118/meeting/house/115466/documents/CRPT-118-IF16-Vote009-20230308.pdf"
+            },
+            {
+                "description": "H.R. 1340, Open RAN Outreach Act",
+                "documentType": "Committee Recorded Vote",
+                "format": "PDF",
+                "name": "H.R. 1340, Open RAN Outreach Act",
+                "url": "https://www.congress.gov/118/meeting/house/115466/documents/CRPT-118-IF16-Vote010-20230308.pdf"
+            }
+        ],
+        "meetingStatus": "Scheduled",
+        "relatedItems": {
+            "bills": [
+                {
+                    "congress": 118,
+                    "number": "1354",
+                    "type": "HR",
+                    "url": "https://api.congress.gov/v3/bill/118/hr/1354?format=json"
+                },
+                {
+                    "congress": 118,
+                    "number": "682",
+                    "type": "HR",
+                    "url": "https://api.congress.gov/v3/bill/118/hr/682?format=json"
+                },
+                {
+                    "congress": 118,
+                    "number": "1370",
+                    "type": "HR",
+                    "url": "https://api.congress.gov/v3/bill/118/hr/1370?format=json"
+                },
+                {
+                    "congress": 118,
+                    "number": "1339",
+                    "type": "HR",
+                    "url": "https://api.congress.gov/v3/bill/118/hr/1339?format=json"
+                },
+                {
+                    "congress": 118,
+                    "number": "675",
+                    "type": "HR",
+                    "url": "https://api.congress.gov/v3/bill/118/hr/675?format=json"
+                },
+                {
+                    "congress": 118,
+                    "number": "1353",
+                    "type": "HR",
+                    "url": "https://api.congress.gov/v3/bill/118/hr/1353?format=json"
+                },
+                {
+                    "congress": 118,
+                    "number": "1338",
+                    "type": "HR",
+                    "url": "https://api.congress.gov/v3/bill/118/hr/1338?format=json"
+                },
+                {
+                    "congress": 118,
+                    "number": "1377",
+                    "type": "HR",
+                    "url": "https://api.congress.gov/v3/bill/118/hr/1377?format=json"
+                },
+                {
+                    "congress": 118,
+                    "number": "1341",
+                    "type": "HR",
+                    "url": "https://api.congress.gov/v3/bill/118/hr/1341?format=json"
+                },
+                {
+                    "congress": 118,
+                    "number": "1345",
+                    "type": "HR",
+                    "url": "https://api.congress.gov/v3/bill/118/hr/1345?format=json"
+                },
+                {
+                    "congress": 118,
+                    "number": "1340",
+                    "type": "HR",
+                    "url": "https://api.congress.gov/v3/bill/118/hr/1340?format=json"
+                },
+                {
+                    "congress": 118,
+                    "number": "1360",
+                    "type": "HR",
+                    "url": "https://api.congress.gov/v3/bill/118/hr/1360?format=json"
+                },
+                {
+                    "congress": 118,
+                    "number": "1343",
+                    "type": "HR",
+                    "url": "https://api.congress.gov/v3/bill/118/hr/1343?format=json"
+                }
+            ]
+        },
+        "title": "Subcommittee on Communications and Technology Markup of 13 bills",
+        "type": "Markup",
+        "updateDate": "2026-04-20T15:57:24Z",
+        "videos": [
+            {
+                "name": "A Communications and Technology Subcommittee Markup of 13 Bills (3.8.23)",
+                "url": "https://www.congress.gov/event/118th-Congress/house-event/115466"
+            },
+            {
+                "name": "A Communications and Technology Subcommittee Markup of 13 Bills (3.8.23)",
+                "url": "https://www.youtube.com/watch?v=zY97UgTGgSk"
+            }
+        ]
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "eventId": "115466",
+        "format": "json"
+    }
+}

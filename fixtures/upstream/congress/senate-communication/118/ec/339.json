@@ -1,0 +1,30 @@
+{
+    "request": {
+        "communicationNum": "339",
+        "congress": "118",
+        "contentType": "application/json",
+        "execCommunicationType": "ec",
+        "format": "json"
+    },
+    "senateCommunication": {
+        "abstract": "A communication from the Associate Administrator, Agricultural Marketing Service, Department of Agriculture, transmitting, pursuant to law, the report of a rule entitled \"Strengthening Organic Enforcement\" ((RIN0581-AD09)(Docket No. AMS-NOP-17-0065)) received in the Office of the President of the Senate on January 26, 2023; to the Committee on Agriculture, Nutrition, and Forestry.",
+        "chamber": "Senate",
+        "committees": [
+            {
+                "name": "Agriculture, Nutrition, and Forestry Committee",
+                "referralDate": "2023-02-02",
+                "systemCode": "ssaf00",
+                "url": "https://api.congress.gov/v3/committee/senate/ssaf00?format=json"
+            }
+        ],
+        "communicationType": {
+            "code": "EC",
+            "name": "Executive Communication"
+        },
+        "congress": 118,
+        "congressionalRecordDate": "2023-02-02",
+        "number": 339,
+        "sessionNumber": 1,
+        "updateDate": "2026-08-10T13:07:45Z"
+    }
+}

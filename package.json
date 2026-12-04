@@ -19,9 +19,14 @@
     "start": "npm run start -w @congress/web",
     "lint": "turbo run lint",
     "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "test:coverage": "turbo run test:coverage",
+    "e2e": "npm run e2e -w @congress/web",
     "codegen": "turbo run codegen",
     "spec:update": "npm run spec:update -w @congress/api",
     "sample": "npm run sample -w @congress/api",
+    "fixtures:record": "node packages/congress-api/openapi/record.mjs",
+    "fixtures:serve": "node fixtures/server/server.mjs",
     "storybook": "npm run storybook -w @congress/ui",
     "build-storybook": "turbo run build-storybook"
   },
@@ -29,7 +34,13 @@
     "node": ">=26"
   },
   "devDependencies": {
-    "turbo": "2.11.13"
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@vitest/coverage-v8": "4.1.12",
+    "jsdom": "31.0.1",
+    "msw": "2.15.0",
+    "turbo": "2.11.13",
+    "vitest": "4.1.12"
   },
   "overrides": {
     "react-native-gesture-handler": "~3.3.0",

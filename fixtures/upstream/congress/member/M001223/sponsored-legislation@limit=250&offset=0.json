@@ -1,0 +1,771 @@
+{
+    "pagination": {
+        "count": 51
+    },
+    "request": {
+        "bioguideId": "m001223",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-10-22",
+            "latestAction": {
+                "actionDate": "2026-10-22",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committee on the Judiciary, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "10887",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Protecting Consumer Access to Generic Drugs Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10887?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-10-22",
+            "latestAction": {
+                "actionDate": "2026-10-22",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "10888",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Coastal Ocean Research for Management Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10888?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-27",
+            "latestAction": {
+                "actionDate": "2026-04-27",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "8517",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Clean Energy Workforce Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8517?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-27",
+            "latestAction": {
+                "actionDate": "2026-04-27",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "8518",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Domenic and Ed’s Law",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8518?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-14",
+            "latestAction": {
+                "actionDate": "2025-01-14",
+                "text": "Referred to the House Committee on House Administration."
+            },
+            "number": "396",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "TRUST in Congress Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/396?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-10",
+            "latestAction": {
+                "actionDate": "2026-09-10",
+                "text": "Referred to the House Committee on Agriculture."
+            },
+            "number": "10342",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "American Seafood Competitiveness Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10342?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-08-24",
+            "latestAction": {
+                "actionDate": "2026-08-24",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "10146",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "AI Advertising Disclosure Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10146?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-23",
+            "latestAction": {
+                "actionDate": "2025-07-24",
+                "text": "Referred to the Subcommittee on Highways and Transit."
+            },
+            "number": "4699",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "BIKE Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4699?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-18",
+            "latestAction": {
+                "actionDate": "2026-07-07",
+                "text": "Referred to the Subcommittee on Disability Assistance and Memorial Affairs."
+            },
+            "number": "9358",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Improving the Lives of the American People Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9358?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-09",
+            "latestAction": {
+                "actionDate": "2026-02-10",
+                "text": "Referred to the Subcommittee on Counterterrorism and Intelligence."
+            },
+            "number": "7435",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "DHS Intelligence Transparency and Oversight Program Office and Ombuds Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7435?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-09",
+            "latestAction": {
+                "actionDate": "2026-09-16",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "7436",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Department of Homeland Security Intelligence and Analysis Training Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7436?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-02",
+            "latestAction": {
+                "actionDate": "2026-05-20",
+                "text": "Referred to the Subcommittee on Livestock, Dairy, and Poultry."
+            },
+            "number": "7314",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Advancing Commonsense Policies Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7314?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-02",
+            "latestAction": {
+                "actionDate": "2026-05-20",
+                "text": "Referred to the Subcommittee on Livestock, Dairy, and Poultry."
+            },
+            "number": "7315",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Advancing Policy Priorities Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7315?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-21",
+            "latestAction": {
+                "actionDate": "2026-01-21",
+                "text": "Referred to the House Committee on Rules."
+            },
+            "number": "1013",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Amending the Rules of the House of Representatives to establish a Permanent Select Committee on Aging.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1013?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-16",
+            "latestAction": {
+                "actionDate": "2025-12-16",
+                "text": "Referred to the Committee on Oversight and Government Reform, and in addition to the Committees on House Administration, and Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "6731",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Restore Trust in Government Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6731?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-23",
+            "latestAction": {
+                "actionDate": "2025-09-23",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committees on Ways and Means, and the Budget, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "5554",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Stand Strong for Medicare Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5554?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-11",
+            "latestAction": {
+                "actionDate": "2025-09-11",
+                "text": "Referred to the Committee on Education and Workforce, and in addition to the Committee on Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "5325",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Unclaimed Retirement Rescue Plan",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5325?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-11",
+            "latestAction": {
+                "actionDate": "2025-09-11",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "120",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Proposing an amendment to the Constitution of the United States to limit the number of consecutive terms that a Member of Congress may serve.",
+            "type": "HJRES",
+            "url": "https://api.congress.gov/v3/bill/119/hjres/120?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-08-26",
+            "latestAction": {
+                "actionDate": "2025-08-26",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "5048",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Don’t STEAL Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5048?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-08-05",
+            "latestAction": {
+                "actionDate": "2025-08-05",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "4893",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "National Guard and Reserve Student Loan Fairness Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4893?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-25",
+            "latestAction": {
+                "actionDate": "2025-07-25",
+                "text": "Referred to the Committee on Education and Workforce, and in addition to the Committees on House Administration, Oversight and Government Reform, the Judiciary, and Transportation and Infrastructure, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "4763",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "PTO Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4763?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-24",
+            "latestAction": {
+                "actionDate": "2025-06-24",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "4106",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Prevent Illegal Gun Sales Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4106?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-05",
+            "latestAction": {
+                "actionDate": "2025-06-05",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "3776",
+            "policyArea": {
+                "name": "Law"
+            },
+            "title": "Don’t Settle for Bribes Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3776?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-10",
+            "latestAction": {
+                "actionDate": "2025-04-10",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "2865",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "New England Coastal Protection Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2865?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-27",
+            "latestAction": {
+                "actionDate": "2025-03-27",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "2448",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "To direct the Secretary of Interior to submit to Congress a report on the National Park Service's interpretation and application of the Standards for Rehabilitation for use of the Federal Historic Preservation Tax Incentives program.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2448?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-26",
+            "latestAction": {
+                "actionDate": "2025-03-26",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "2375",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Rhode Island Fishermen’s Fairness Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2375?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-14",
+            "latestAction": {
+                "actionDate": "2025-04-09",
+                "text": "Ordered to be Reported by Voice Vote."
+            },
+            "number": "2139",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Strengthening State and Local Efforts to Counter Transnational Repression Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2139?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-06",
+            "latestAction": {
+                "actionDate": "2025-03-25",
+                "text": "Sponsor introductory remarks on measure. (CR H1229)"
+            },
+            "number": "1936",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "No Invading Allies Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1936?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-04",
+            "latestAction": {
+                "actionDate": "2025-03-04",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "1832",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "To establish \"Golden Sea Bream\" as an acceptable market name for Stenotomus chrysops.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1832?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-12-04",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "10291",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "To amend title XVIII of the Social Security Act to provide coverage for certain fall prevention items under the Medicare program.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10291?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-11-21",
+            "latestAction": {
+                "actionDate": "2024-11-21",
+                "text": "Referred to the House Committee on Education and the Workforce."
+            },
+            "number": "10226",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "National Guard and Reserve Student Loan Fairness Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10226?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-11-12",
+            "latestAction": {
+                "actionDate": "2024-11-12",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "10116",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "To direct the Secretary of Interior to submit to Congress a report on the National Park Service's interpretation and application of the Standards for Rehabilitation for use of the Federal Historic Preservation Tax Incentives program.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10116?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-18",
+            "latestAction": {
+                "actionDate": "2024-09-18",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "9658",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "To establish \"Silver Sea Bream\" as an acceptable market name for Stenotomus chrysops.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9658?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-08-09",
+            "latestAction": {
+                "actionDate": "2024-08-09",
+                "text": "Referred to the House Committee on Education and the Workforce."
+            },
+            "number": "9337",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Don’t STEAL Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9337?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-08-02",
+            "latestAction": {
+                "actionDate": "2024-08-02",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "9273",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "New England Coastal Protection Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9273?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-15",
+            "latestAction": {
+                "actionDate": "2024-05-15",
+                "text": "Referred to the House Committee on Education and the Workforce."
+            },
+            "number": "8407",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Domenic and Ed’s Law",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8407?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-29",
+            "latestAction": {
+                "actionDate": "2024-03-29",
+                "text": "Referred to the House Committee on Transportation and Infrastructure."
+            },
+            "number": "7842",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "BIKE Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7842?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-20",
+            "latestAction": {
+                "actionDate": "2024-03-20",
+                "text": "Referred to the Committee on Education and the Workforce, and in addition to the Committees on Oversight and Accountability, House Administration, Transportation and Infrastructure, and the Judiciary, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "7752",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "PTO Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7752?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-23",
+            "latestAction": {
+                "actionDate": "2024-04-10",
+                "text": "Ordered to be Reported (Amended) by Voice Vote."
+            },
+            "number": "7439",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Strengthening State and Local Efforts to Combat Transnational Repression Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7439?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-23",
+            "latestAction": {
+                "actionDate": "2024-02-23",
+                "text": "Referred to the House Committee on Rules."
+            },
+            "number": "1029",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Amending the Rules of the House of Representatives to establish a Permanent Select Committee on Aging.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1029?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-12-22",
+            "latestAction": {
+                "actionDate": "2023-12-22",
+                "text": "Referred to the House Committee on Education and the Workforce."
+            },
+            "number": "6888",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Clean Energy Workforce Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6888?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-12-01",
+            "latestAction": {
+                "actionDate": "2023-12-01",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "6553",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "To require the waiver of costs of activities relating to the evacuation of United States citizens endangered by acts of terrorism or war in Israel instigated by Hamas and other Islamist militant groups.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6553?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-14",
+            "latestAction": {
+                "actionDate": "2023-11-20",
+                "text": "Referred to the Subcommittee on Water Resources and Environment."
+            },
+            "number": "6411",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "IMAGINE Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6411?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-10-11",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "5924",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Lower Drug Costs Today Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5924?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-30",
+            "latestAction": {
+                "actionDate": "2023-06-30",
+                "text": "Referred to the House Committee on Homeland Security."
+            },
+            "number": "4429",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Department of Homeland Security Intelligence and Analysis Training Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4429?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-06",
+            "latestAction": {
+                "actionDate": "2023-06-06",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "3863",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Keeping Gun Dealers Honest Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3863?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-10",
+            "latestAction": {
+                "actionDate": "2023-05-10",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "3187",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Rhode Island Fishermen’s Fairness Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3187?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-04-06",
+            "latestAction": {
+                "actionDate": "2023-04-06",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "51",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Proposing an amendment to the Constitution of the United States to limit the number of consecutive terms that a Member of Congress may serve.",
+            "type": "HJRES",
+            "url": "https://api.congress.gov/v3/bill/118/hjres/51?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-02-27",
+            "latestAction": {
+                "actionDate": "2023-02-27",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "1215",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Healthcare Worker Retention Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1215?format=json"
+        },
+        {
+            "amendmentNumber": "39",
+            "congress": 118,
+            "introducedDate": "2023-01-26",
+            "latestAction": {
+                "actionDate": "2023-01-27",
+                "actionTime": "11:14:24",
+                "text": "On agreeing to the Magaziner amendment (A038) Failed by recorded vote: 204 - 222 (Roll no. 65). (consideration: CR H451-452)"
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/39?format=json"
+        },
+        {
+            "amendmentNumber": "40",
+            "congress": 118,
+            "introducedDate": "2023-01-26",
+            "latestAction": {
+                "actionDate": "2023-01-27",
+                "actionTime": "11:17:19",
+                "text": "On agreeing to the Magaziner amendment (A039) Failed by recorded vote: 205 - 220 (Roll no. 66). (consideration: CR H452-453)"
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/40?format=json"
+        }
+    ]
+}

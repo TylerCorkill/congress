@@ -1,0 +1,73 @@
+{
+    "bill": {
+        "actions": {
+            "count": 2,
+            "url": "https://api.congress.gov/v3/bill/118/s/2574/actions?format=json"
+        },
+        "committees": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/s/2574/committees?format=json"
+        },
+        "congress": 118,
+        "cosponsors": {
+            "count": 3,
+            "countIncludingWithdrawnCosponsors": 3,
+            "url": "https://api.congress.gov/v3/bill/118/s/2574/cosponsors?format=json"
+        },
+        "introducedDate": "2023-07-27",
+        "latestAction": {
+            "actionDate": "2023-07-27",
+            "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+        },
+        "legislationUrl": "https://www.congress.gov/bill/118th-congress/senate-bill/2574",
+        "number": "2574",
+        "originChamber": "Senate",
+        "originChamberCode": "S",
+        "policyArea": {
+            "name": "Labor and Employment"
+        },
+        "relatedBills": {
+            "count": 3,
+            "url": "https://api.congress.gov/v3/bill/118/s/2574/relatedbills?format=json"
+        },
+        "sponsors": [
+            {
+                "bioguideId": "E000295",
+                "firstName": "Joni",
+                "fullName": "Sen. Ernst, Joni [R-IA]",
+                "isByRequest": "N",
+                "lastName": "Ernst",
+                "party": "R",
+                "state": "IA",
+                "url": "https://api.congress.gov/v3/member/E000295?format=json"
+            }
+        ],
+        "subjects": {
+            "count": 4,
+            "url": "https://api.congress.gov/v3/bill/118/s/2574/subjects?format=json"
+        },
+        "summaries": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/s/2574/summaries?format=json"
+        },
+        "textVersions": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/s/2574/text?format=json"
+        },
+        "title": "FAIR Leave Act",
+        "titles": {
+            "count": 4,
+            "url": "https://api.congress.gov/v3/bill/118/s/2574/titles?format=json"
+        },
+        "type": "S",
+        "updateDate": "2026-11-30T22:32:25Z",
+        "updateDateIncludingText": "2026-11-30T22:32:25Z"
+    },
+    "request": {
+        "billNumber": "2574",
+        "billType": "s",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

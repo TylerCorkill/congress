@@ -1,0 +1,58 @@
+{
+    "houseRollCallVote": {
+        "congress": 118,
+        "identifier": 1182202432,
+        "legislationNumber": "2882",
+        "legislationType": "HR",
+        "legislationUrl": "https://www.congress.gov/bill/118/house-bill/2882",
+        "result": "Passed",
+        "rollCallNumber": 32,
+        "sessionNumber": 2,
+        "sourceDataURL": "https://clerk.house.gov/evs/2024/roll032.xml",
+        "startDate": "2024-02-05T18:56:00-05:00",
+        "updateDate": "2025-05-30T23:04:53-04:00",
+        "votePartyTotal": [
+            {
+                "nayTotal": 58,
+                "notVotingTotal": 12,
+                "party": {
+                    "name": "Republican",
+                    "type": "R"
+                },
+                "presentTotal": 0,
+                "voteParty": "R",
+                "yeaTotal": 148
+            },
+            {
+                "nayTotal": 0,
+                "notVotingTotal": 10,
+                "party": {
+                    "name": "Democrat",
+                    "type": "D"
+                },
+                "presentTotal": 0,
+                "voteParty": "D",
+                "yeaTotal": 202
+            },
+            {
+                "nayTotal": 0,
+                "notVotingTotal": 0,
+                "party": {
+                    "name": "Independent",
+                    "type": "I"
+                },
+                "presentTotal": 0,
+                "voteParty": "I",
+                "yeaTotal": 0
+            }
+        ],
+        "voteQuestion": "On Motion to Suspend the Rules and Pass, as Amended",
+        "voteType": "2/3 Yea-And-Nay"
+    },
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "session": "2"
+    }
+}

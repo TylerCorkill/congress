@@ -1,0 +1,30 @@
+{
+    "request": {
+        "communicationNum": "832",
+        "congress": "118",
+        "contentType": "application/json",
+        "execCommunicationType": "ec",
+        "format": "json"
+    },
+    "senateCommunication": {
+        "abstract": "A communication from the Interim President and CEO, Inter-American Foundation, transmitting, pursuant to law, the Foundation's FY22 Annual Performance Report (APR) and FY24 Annual Performance Plan (APP) received in the Office of the President pro tempore; to the Committee on Foreign Relations.",
+        "chamber": "Senate",
+        "committees": [
+            {
+                "name": "Foreign Relations Committee",
+                "referralDate": "2023-03-28",
+                "systemCode": "ssfr00",
+                "url": "https://api.congress.gov/v3/committee/senate/ssfr00?format=json"
+            }
+        ],
+        "communicationType": {
+            "code": "EC",
+            "name": "Executive Communication"
+        },
+        "congress": 118,
+        "congressionalRecordDate": "2023-03-28",
+        "number": 832,
+        "sessionNumber": 1,
+        "updateDate": "2026-08-10T13:12:08Z"
+    }
+}

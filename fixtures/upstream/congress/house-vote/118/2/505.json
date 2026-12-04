@@ -1,0 +1,58 @@
+{
+    "houseRollCallVote": {
+        "congress": 118,
+        "identifier": 11822024505,
+        "legislationNumber": "4077",
+        "legislationType": "S",
+        "legislationUrl": "https://www.congress.gov/bill/118/senate-bill/4077",
+        "result": "Passed",
+        "rollCallNumber": 505,
+        "sessionNumber": 2,
+        "sourceDataURL": "https://clerk.house.gov/evs/2024/roll505.xml",
+        "startDate": "2024-12-16T19:11:00-05:00",
+        "updateDate": "2025-05-30T23:30:08-04:00",
+        "votePartyTotal": [
+            {
+                "nayTotal": 39,
+                "notVotingTotal": 21,
+                "party": {
+                    "name": "Republican",
+                    "type": "R"
+                },
+                "presentTotal": 5,
+                "voteParty": "R",
+                "yeaTotal": 153
+            },
+            {
+                "nayTotal": 0,
+                "notVotingTotal": 16,
+                "party": {
+                    "name": "Democrat",
+                    "type": "D"
+                },
+                "presentTotal": 0,
+                "voteParty": "D",
+                "yeaTotal": 195
+            },
+            {
+                "nayTotal": 0,
+                "notVotingTotal": 0,
+                "party": {
+                    "name": "Independent",
+                    "type": "I"
+                },
+                "presentTotal": 0,
+                "voteParty": "I",
+                "yeaTotal": 0
+            }
+        ],
+        "voteQuestion": "On Motion to Suspend the Rules and Pass",
+        "voteType": "2/3 Yea-And-Nay"
+    },
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "session": "2"
+    }
+}

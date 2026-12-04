@@ -1,0 +1,22 @@
+{
+    "request": {
+        "communicationNum": "35",
+        "congress": "118",
+        "contentType": "application/json",
+        "execCommunicationType": "pm",
+        "format": "json"
+    },
+    "senateCommunication": {
+        "abstract": "A message from the President of the United States, transmitting, pursuant to the Constitution, the report of the veto of S.J. Res. 38, a joint resolution that would disapprove under chapter 8 of title 5, United States Code, an action by the Federal Highway Administration relating to \"Waiver of Buy America Requirements for Electric Vehicle Chargers\"; ordered to be printed in the Record, spread in full upon the Journal, and held at the desk.",
+        "chamber": "Senate",
+        "communicationType": {
+            "code": "PM",
+            "name": "Presidential Message"
+        },
+        "congress": 118,
+        "congressionalRecordDate": "2024-01-24",
+        "number": 35,
+        "sessionNumber": 2,
+        "updateDate": "2026-08-10T13:11:32Z"
+    }
+}

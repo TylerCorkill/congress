@@ -1,0 +1,237 @@
+{
+    "pagination": {
+        "count": 15
+    },
+    "request": {
+        "bioguideId": "d000633",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 118,
+            "introducedDate": "2024-12-18",
+            "latestAction": {
+                "actionDate": "2024-12-18",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "10482",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "To amend the San Joaquin River Restoration Settlement Act to extend provisions related to the Calaveras, Stanislaus, Tuolumne, Merced, and San Joaquin rivers, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10482?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-10-25",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Social Security."
+            },
+            "number": "10034",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Border Security and Immigration Reform Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10034?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-10-08",
+            "latestAction": {
+                "actionDate": "2024-10-08",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "9942",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Valley Fever Awareness and Vaccine Development and Manufacturing Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9942?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-28",
+            "latestAction": {
+                "actionDate": "2024-07-23",
+                "text": "Forwarded by Subcommittee to Full Committee by Voice Vote."
+            },
+            "number": "8880",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Simplifying Forms for Veterans Claims Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8880?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-23",
+            "latestAction": {
+                "actionDate": "2024-05-23",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "155",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the National Marine Fisheries Service relating to \"Endangered and Threatened Wildlife and Plants; Regulations for Interagency Cooperation\".",
+            "type": "HJRES",
+            "url": "https://api.congress.gov/v3/bill/118/hjres/155?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-23",
+            "latestAction": {
+                "actionDate": "2024-05-23",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "156",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the United States Fish and Wildlife Service relating to \"Endangered and Threatened Wildlife and Plants; Regulations for Interagency Cooperation\".",
+            "type": "HJRES",
+            "url": "https://api.congress.gov/v3/bill/118/hjres/156?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-22",
+            "latestAction": {
+                "actionDate": "2024-05-22",
+                "text": "Referred to the Committee on Oversight and Accountability, and in addition to the Committees on Education and the Workforce, and Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "8495",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "EV Fair Trade Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8495?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-26",
+            "latestAction": {
+                "actionDate": "2024-09-18",
+                "text": "Received in the Senate."
+            },
+            "number": "7816",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Clear Communication for Veterans Claims Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7816?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-01",
+            "latestAction": {
+                "actionDate": "2024-02-01",
+                "text": "Referred to the Committee on Oversight and Accountability, and in addition to the Committee on the Judiciary, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "7185",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "HIDTA Reauthorization Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7185?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-01-31",
+            "latestAction": {
+                "actionDate": "2024-02-14",
+                "text": "Subcommittee Hearings Held"
+            },
+            "number": "7157",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Strengthen Wood Product Supply Chains Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7157?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-01-17",
+            "latestAction": {
+                "actionDate": "2024-01-19",
+                "text": "Referred to the Subcommittee on Water Resources and Environment."
+            },
+            "number": "7013",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Confidence in Clean Water Permits Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7013?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-12-01",
+            "latestAction": {
+                "actionDate": "2023-12-01",
+                "text": "Referred to the House Committee on Education and the Workforce."
+            },
+            "number": "6548",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Professional Growth and Retention Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6548?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-01",
+            "latestAction": {
+                "actionDate": "2023-11-01",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "6139",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To direct the Postal Service to establish a post office at 73 West Stewart Road in Lathrop, California, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6139?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-27",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Trade."
+            },
+            "number": "4991",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "To direct the Secretary of Homeland Security to commence a rule making to establish a U.S. Customs and Border Protection international port of entry at the Port of Stockton and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4991?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-16",
+            "latestAction": {
+                "actionDate": "2024-11-26",
+                "text": "Placed on the Union Calendar, Calendar No. 635."
+            },
+            "number": "3365",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Supply Chain Improvement Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3365?format=json"
+        }
+    ]
+}

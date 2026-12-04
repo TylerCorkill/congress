@@ -1,0 +1,204 @@
+{
+    "pagination": {
+        "count": 13
+    },
+    "request": {
+        "bioguideId": "n000194",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 118,
+            "introducedDate": "2024-12-06",
+            "latestAction": {
+                "actionDate": "2024-12-06",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "10323",
+            "policyArea": {
+                "name": "Foreign Trade and International Finance"
+            },
+            "title": "Civil Nuclear Export Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10323?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-10-15",
+            "latestAction": {
+                "actionDate": "2024-10-15",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "9991",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "ESCRA Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9991?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-08-27",
+            "latestAction": {
+                "actionDate": "2024-08-27",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "9418",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "SASS Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9418?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-10",
+            "latestAction": {
+                "actionDate": "2024-07-11",
+                "text": "Sponsor introductory remarks on measure. (CR H4612)"
+            },
+            "number": "8984",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Supporting Diverse Entrepreneurs Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8984?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-28",
+            "latestAction": {
+                "actionDate": "2024-06-28",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "8900",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Keep Housing Affordable Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8900?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-15",
+            "latestAction": {
+                "actionDate": "2024-05-16",
+                "text": "Sponsor introductory remarks on measure. (CR H3278-3279)"
+            },
+            "number": "1230",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Recognizing the hundreds of thousands of lives lost during Sri Lanka's almost 30-year armed conflict, which ended 15 years ago on May 18, 2009, and ensuring nonrecurrence of past violence, including the Tamil Genocide, by supporting the right to self-determination of Eelam Tamil people and their call for an independence referendum for a lasting peaceful resolution.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1230?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-15",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Work and Welfare."
+            },
+            "number": "8409",
+            "policyArea": {
+                "name": "Families"
+            },
+            "title": "Helping Our Parents Enroll (HOPE) in Child Care Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8409?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-09",
+            "latestAction": {
+                "actionDate": "2024-04-29",
+                "text": "Sponsor introductory remarks on measure. (CR H2639)"
+            },
+            "number": "7910",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "FAIR MAPS Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7910?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-01-05",
+            "latestAction": {
+                "actionDate": "2024-01-09",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "6917",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Security Clearance Improvement Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6917?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-21",
+            "latestAction": {
+                "actionDate": "2023-10-02",
+                "text": "Sponsor introductory remarks on measure. (CR H4935-4936)"
+            },
+            "number": "5653",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "No Budget, No Pay Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5653?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-18",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "5547",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Maintaining Investments in New Innovation Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5547?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-03-08",
+            "latestAction": {
+                "actionDate": "2023-03-13",
+                "text": "Referred to the Subcommittee on Economic Opportunity."
+            },
+            "number": "212",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Opposing a national sales tax on working families and supporting a tax cut to benefit the middle class.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/212?format=json"
+        },
+        {
+            "amendmentNumber": "78",
+            "congress": 118,
+            "introducedDate": "2023-01-27",
+            "latestAction": {
+                "actionDate": "2023-01-27",
+                "actionTime": "12:36:15",
+                "text": "On agreeing to the Nickel amendment (A077) Failed by recorded vote: 207 - 222 (Roll no. 92). "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/78?format=json"
+        }
+    ]
+}

@@ -1,0 +1,30 @@
+{
+    "request": {
+        "communicationNum": "6074",
+        "congress": "118",
+        "contentType": "application/json",
+        "execCommunicationType": "ec",
+        "format": "json"
+    },
+    "senateCommunication": {
+        "abstract": "A communication from the Federal Register Liaison Officer, Office of the Secretary, Department of Defense, transmitting, pursuant to law, the report of a rule entitled \"Implementation of Havana Act of 2021\" (RIN0790-AL61) received during adjournment of the Senate in the Office of the President of the Senate on October 7, 2024; to the Committee on Armed Services.",
+        "chamber": "Senate",
+        "committees": [
+            {
+                "name": "Armed Services Committee",
+                "referralDate": "2024-11-12",
+                "systemCode": "ssas00",
+                "url": "https://api.congress.gov/v3/committee/senate/ssas00?format=json"
+            }
+        ],
+        "communicationType": {
+            "code": "EC",
+            "name": "Executive Communication"
+        },
+        "congress": 118,
+        "congressionalRecordDate": "2024-11-12",
+        "number": 6074,
+        "sessionNumber": 2,
+        "updateDate": "2026-08-10T13:14:32Z"
+    }
+}

@@ -1,0 +1,34 @@
+{
+    "committeePrint": [
+        {
+            "chamber": "Senate",
+            "citation": "118-3",
+            "committees": [
+                {
+                    "name": "Foreign Relations Committee",
+                    "systemCode": "ssfr00",
+                    "url": "https://api.congress.gov/v3/committee/senate/ssfr00?format=json"
+                }
+            ],
+            "congress": 118,
+            "jacketNumber": 50858,
+            "number": "3",
+            "text": {
+                "count": 2,
+                "url": "https://api.congress.gov/v3/committee-print/118/senate/50858/text?format=json"
+            },
+            "title": "MEMBERSHIP AND JURISDICTION OF SUBCOMMITTEES",
+            "updateDate": "2026-11-18T02:28:45Z"
+        }
+    ],
+    "pagination": {
+        "count": 1
+    },
+    "request": {
+        "chamber": "senate",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "50858"
+    }
+}

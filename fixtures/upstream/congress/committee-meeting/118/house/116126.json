@@ -1,0 +1,184 @@
+{
+    "committeeMeeting": {
+        "chamber": "House",
+        "committees": [
+            {
+                "systemCode": "hlvc00",
+                "url": "https://api.congress.gov/v3/committee/house/hlvc00?format=json"
+            }
+        ],
+        "congress": 118,
+        "date": "2023-06-21T14:00:00Z",
+        "eventId": "116126",
+        "hearingTranscript": [
+            {
+                "jacketNumber": 52640,
+                "url": "https://api.congress.gov/v3/hearing/118/house/52640?format=json"
+            },
+            {
+                "jacketNumber": 52825,
+                "url": "https://api.congress.gov/v3/hearing/118/house/52825?format=json"
+            }
+        ],
+        "location": {
+            "building": "Rayburn House Office Building",
+            "room": "2154"
+        },
+        "meetingDocuments": [
+            {
+                "description": "Notice",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Notice",
+                "url": "https://www.congress.gov/118/meeting/house/116126/documents/HHRG-118-VC00-20230621-SD001.pdf"
+            },
+            {
+                "description": "Memo",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Memo",
+                "url": "https://www.congress.gov/118/meeting/house/116126/documents/HHRG-118-VC00-20230621-SD002.pdf"
+            },
+            {
+                "description": "Attendance Sheet",
+                "documentType": "Hearing: Member Roster",
+                "format": "PDF",
+                "name": "Attendance Sheet",
+                "url": "https://www.congress.gov/118/meeting/house/116126/documents/HHRG-118-VC00-20230621-MbrRoster.pdf"
+            },
+            {
+                "description": "Hearing Transcript",
+                "documentType": "Hearing: Transcript",
+                "format": "PDF",
+                "name": "Hearing Transcript",
+                "url": "https://www.congress.gov/118/meeting/house/116126/documents/HHRG-118-VC00-Transcript-20230621.pdf"
+            },
+            {
+                "description": "UC - Raskin - Report - \"False Accusation: The Unfounded Claim that Social Media Companies Censor Conservatives\" - NYU",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "UC - Raskin - Report - \"False Accusation: The Unfounded Claim that Social Media Companies Censor Conservatives\" - NYU",
+                "url": "https://www.congress.gov/118/meeting/house/116126/documents/HHRG-118-VC00-20230621-SD003.pdf"
+            },
+            {
+                "description": "UC - Ruiz - Statement for the Record - National Council of Jewish Women",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "UC - Ruiz - Statement for the Record - National Council of Jewish Women",
+                "url": "https://www.congress.gov/118/meeting/house/116126/documents/HHRG-118-VC00-20230621-SD005.pdf"
+            },
+            {
+                "description": "UC - Ruiz - Statement for the Record - Americans United for Separation of Church and State",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "UC - Ruiz - Statement for the Record - Americans United for Separation of Church and State",
+                "url": "https://www.congress.gov/118/meeting/house/116126/documents/HHRG-118-VC00-20230621-SD004.pdf"
+            }
+        ],
+        "meetingStatus": "Scheduled",
+        "title": "“Churches vs. Casinos: The Constitution is not Suspended in Times of Crisis”",
+        "type": "Hearing",
+        "updateDate": "2026-06-02T19:49:35Z",
+        "videos": [
+            {
+                "name": "Select Subcommittee Hearing",
+                "url": "https://www.congress.gov/event/118th-Congress/house-event/116126"
+            },
+            {
+                "name": "Select Subcommittee Hearing",
+                "url": "https://www.youtube.com/watch?v=d4N9moLYAP4"
+            }
+        ],
+        "witnessDocuments": [
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116126/witnesses/HHRG-118-VC00-Bio-BaileyA-20230621.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116126/witnesses/HHRG-118-VC00-Wstate-BaileyA-20230621.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116126/witnesses/HHRG-118-VC00-TTF-BaileyA-20230621.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116126/witnesses/HHRG-118-VC00-Bio-MurrillE-20230621.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116126/witnesses/HHRG-118-VC00-TTF-MurrillE-20230621.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116126/witnesses/HHRG-118-VC00-Bio-SchwartzmanM-20230621.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116126/witnesses/HHRG-118-VC00-Wstate-SchwartzmanM-20230621.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116126/witnesses/HHRG-118-VC00-Wstate-TseytlinM-20230621.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116126/witnesses/HHRG-118-VC00-TTF-TseytlinM-20230621.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116126/witnesses/HHRG-118-VC00-Wstate-MurrillE-20230621.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116126/witnesses/HHRG-118-VC00-TTF-SchwartzmanM-20230621.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116126/witnesses/HHRG-118-VC00-Bio-TseytlinM-20230621.pdf"
+            }
+        ],
+        "witnesses": [
+            {
+                "name": "Mr. Micah Schwartzman",
+                "organization": "University of Virginia Law School",
+                "position": "Hardy Cross Dillard Professor of Law, Director of the Karsh Center for Law and Democracy"
+            },
+            {
+                "name": "The Honorable Andrew Bailey",
+                "organization": "State of Missouri",
+                "position": "Attorney General"
+            },
+            {
+                "name": "The Honorable Elizabeth Murrill",
+                "organization": "State of Louisiana",
+                "position": "Solicitor General"
+            },
+            {
+                "name": "Mr. Misha Tseytlin",
+                "organization": "Former Solicitor General, State of Wisconsin",
+                "position": "Partner, Troutman Pepper Hamilton Sanders LLP"
+            }
+        ]
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "eventId": "116126",
+        "format": "json"
+    }
+}

@@ -1,0 +1,30 @@
+{
+    "request": {
+        "communicationNum": "3438",
+        "congress": "118",
+        "contentType": "application/json",
+        "execCommunicationType": "ec",
+        "format": "json"
+    },
+    "senateCommunication": {
+        "abstract": "A communication from the Deputy Assistant Administrator of the Diversion Control Division, Drug Enforcement Administration, Department of Justice, transmitting, pursuant to law, the report of a rule entitled \"Designation of Halides of 4-Anilinopiperidine as List I Chemicals\" (Docket No. DEA-1098) received in the Office of the President of the Senate on January 22, 2024; to the Committee on the Judiciary.",
+        "chamber": "Senate",
+        "committees": [
+            {
+                "name": "Judiciary Committee",
+                "referralDate": "2024-01-31",
+                "systemCode": "ssju00",
+                "url": "https://api.congress.gov/v3/committee/senate/ssju00?format=json"
+            }
+        ],
+        "communicationType": {
+            "code": "EC",
+            "name": "Executive Communication"
+        },
+        "congress": 118,
+        "congressionalRecordDate": "2024-01-31",
+        "number": 3438,
+        "sessionNumber": 2,
+        "updateDate": "2026-08-10T13:11:35Z"
+    }
+}

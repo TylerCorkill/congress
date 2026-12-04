@@ -1,0 +1,44 @@
+{
+    "committeeReports": [
+        {
+            "associatedBill": [
+                {
+                    "congress": 118,
+                    "number": "158",
+                    "type": "HRES",
+                    "url": "https://api.congress.gov/v3/bill/118/hres/158?format=json"
+                }
+            ],
+            "chamber": "House",
+            "citation": "H. Rept. 118-29",
+            "committees": [
+                {
+                    "name": "Foreign Affairs Committee",
+                    "systemCode": "hsfa00",
+                    "url": "https://api.congress.gov/v3/committee/house/hsfa00?format=json"
+                }
+            ],
+            "congress": 118,
+            "isConferenceReport": false,
+            "issueDate": "2023-03-27T04:00:00Z",
+            "number": 29,
+            "part": 1,
+            "reportType": "H.Rept.",
+            "sessionNumber": 1,
+            "text": {
+                "count": 2,
+                "url": "https://api.congress.gov/v3/committee-report/118/hrpt/29/text?format=json"
+            },
+            "title": "RESOLUTION OF INQUIRY REQUESTING THE PRESIDENT AND DIRECTING THE SECRETARY OF DEFENSE AND SECRETARY OF STATE TO TRANSMIT, RESPECTIVELY, CERTAIN DOCUMENTS TO THE HOUSE OF REPRESENTATIVES RELATING TO CONGRESSIONALLY APPROPRIATED FUNDS TO THE NATION OF UKRAINE FROM JANUARY 20, 2021 TO FEBRUARY 24, 2023",
+            "type": "HRPT",
+            "updateDate": "2025-05-27T14:15:16Z"
+        }
+    ],
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "reportNumber": "29",
+        "reportType": "hrpt"
+    }
+}

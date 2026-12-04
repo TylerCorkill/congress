@@ -1,0 +1,34 @@
+{
+    "committeePrint": [
+        {
+            "chamber": "Senate",
+            "citation": "118-19",
+            "committees": [
+                {
+                    "name": "Foreign Relations Committee",
+                    "systemCode": "ssfr00",
+                    "url": "https://api.congress.gov/v3/committee/senate/ssfr00?format=json"
+                }
+            ],
+            "congress": 118,
+            "jacketNumber": 53580,
+            "number": "19",
+            "text": {
+                "count": 2,
+                "url": "https://api.congress.gov/v3/committee-print/118/senate/53580/text?format=json"
+            },
+            "title": "RULES OF THE COMMITTEE ON FOREIGN RELATIONS (Adopted September 27, 2023)",
+            "updateDate": "2026-11-18T02:28:45Z"
+        }
+    ],
+    "pagination": {
+        "count": 1
+    },
+    "request": {
+        "chamber": "senate",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "53580"
+    }
+}

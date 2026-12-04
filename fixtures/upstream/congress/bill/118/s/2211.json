@@ -1,0 +1,73 @@
+{
+    "bill": {
+        "actions": {
+            "count": 2,
+            "url": "https://api.congress.gov/v3/bill/118/s/2211/actions?format=json"
+        },
+        "committees": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/s/2211/committees?format=json"
+        },
+        "congress": 118,
+        "cosponsors": {
+            "count": 5,
+            "countIncludingWithdrawnCosponsors": 5,
+            "url": "https://api.congress.gov/v3/bill/118/s/2211/cosponsors?format=json"
+        },
+        "introducedDate": "2023-06-22",
+        "latestAction": {
+            "actionDate": "2023-06-22",
+            "text": "Read twice and referred to the Committee on Agriculture, Nutrition, and Forestry."
+        },
+        "legislationUrl": "https://www.congress.gov/bill/118th-congress/senate-bill/2211",
+        "number": "2211",
+        "originChamber": "Senate",
+        "originChamberCode": "S",
+        "policyArea": {
+            "name": "Agriculture and Food"
+        },
+        "relatedBills": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/s/2211/relatedbills?format=json"
+        },
+        "sponsors": [
+            {
+                "bioguideId": "W000802",
+                "firstName": "Sheldon",
+                "fullName": "Sen. Whitehouse, Sheldon [D-RI]",
+                "isByRequest": "N",
+                "lastName": "Whitehouse",
+                "party": "D",
+                "state": "RI",
+                "url": "https://api.congress.gov/v3/member/W000802?format=json"
+            }
+        ],
+        "subjects": {
+            "count": 10,
+            "url": "https://api.congress.gov/v3/bill/118/s/2211/subjects?format=json"
+        },
+        "summaries": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/s/2211/summaries?format=json"
+        },
+        "textVersions": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/s/2211/text?format=json"
+        },
+        "title": "Sustaining Healthy Ecosystems, Livelihoods, and Local Seafood Act",
+        "titles": {
+            "count": 3,
+            "url": "https://api.congress.gov/v3/bill/118/s/2211/titles?format=json"
+        },
+        "type": "S",
+        "updateDate": "2025-12-06T01:18:36Z",
+        "updateDateIncludingText": "2026-11-26T17:27:38Z"
+    },
+    "request": {
+        "billNumber": "2211",
+        "billType": "s",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

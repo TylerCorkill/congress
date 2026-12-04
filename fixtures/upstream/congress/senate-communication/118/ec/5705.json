@@ -1,0 +1,30 @@
+{
+    "request": {
+        "communicationNum": "5705",
+        "congress": "118",
+        "contentType": "application/json",
+        "execCommunicationType": "ec",
+        "format": "json"
+    },
+    "senateCommunication": {
+        "abstract": "A communication from the President of the United States, transmitting, pursuant to the Atomic Energy Act of 1954, as amended, the text of an Agreement Among the Government of the United States of America, the Government of Australia, and the Government of the United Kingdom of Great Britain and Northern Ireland for Cooperation Related to Naval Nuclear Propulsion; to the Committee on Foreign Relations.",
+        "chamber": "Senate",
+        "committees": [
+            {
+                "name": "Foreign Relations Committee",
+                "referralDate": "2024-09-09",
+                "systemCode": "ssfr00",
+                "url": "https://api.congress.gov/v3/committee/senate/ssfr00?format=json"
+            }
+        ],
+        "communicationType": {
+            "code": "EC",
+            "name": "Executive Communication"
+        },
+        "congress": 118,
+        "congressionalRecordDate": "2024-09-09",
+        "number": 5705,
+        "sessionNumber": 2,
+        "updateDate": "2026-08-10T13:13:57Z"
+    }
+}

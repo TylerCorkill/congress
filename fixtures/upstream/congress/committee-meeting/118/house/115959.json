@@ -1,0 +1,163 @@
+{
+    "committeeMeeting": {
+        "chamber": "House",
+        "committees": [
+            {
+                "systemCode": "hlvc00",
+                "url": "https://api.congress.gov/v3/committee/house/hlvc00?format=json"
+            }
+        ],
+        "congress": 118,
+        "date": "2023-05-17T14:00:00Z",
+        "eventId": "115959",
+        "hearingTranscript": [
+            {
+                "jacketNumber": 52245,
+                "url": "https://api.congress.gov/v3/hearing/118/house/52245?format=json"
+            },
+            {
+                "jacketNumber": 52244,
+                "url": "https://api.congress.gov/v3/hearing/118/house/52244?format=json"
+            }
+        ],
+        "location": {
+            "building": "Rayburn House Office Building",
+            "room": "2247"
+        },
+        "meetingDocuments": [
+            {
+                "description": "Notice",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Notice",
+                "url": "https://www.congress.gov/118/meeting/house/115959/documents/HHRG-118-VC00-20230517-SD001.pdf"
+            },
+            {
+                "description": "Attendance Sheet",
+                "documentType": "Hearing: Member Roster",
+                "format": "PDF",
+                "name": "Attendance Sheet",
+                "url": "https://www.congress.gov/118/meeting/house/115959/documents/HHRG-118-VC00-20230517-MbrRoster.pdf"
+            },
+            {
+                "description": "Memo",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Memo",
+                "url": "https://www.congress.gov/118/meeting/house/115959/documents/HHRG-118-VC00-20230517-SD002.pdf"
+            },
+            {
+                "description": "Hearing Transcript",
+                "documentType": "Hearing: Transcript",
+                "format": "PDF",
+                "name": "Hearing Transcript",
+                "url": "https://www.congress.gov/118/meeting/house/115959/documents/HHRG-118-VC00-Transcript-20230517.pdf"
+            }
+        ],
+        "meetingStatus": "Scheduled",
+        "title": "“Like Fire Through Dry Grass: Nursing Home Mortality & COVID-19 Policies”",
+        "type": "Hearing",
+        "updateDate": "2026-05-26T14:03:39Z",
+        "videos": [
+            {
+                "name": "Like Fire Through Dry Grass: Nursing Home Mortality & COVID-19 Policies",
+                "url": "https://www.congress.gov/event/118th-Congress/house-event/115959"
+            },
+            {
+                "name": "Like Fire Through Dry Grass: Nursing Home Mortality & COVID-19 Policies",
+                "url": "https://www.youtube.com/watch?v=iVLW2D1abMs"
+            }
+        ],
+        "witnessDocuments": [
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/115959/witnesses/HHRG-118-VC00-TTF-GrabowskiD-20230517.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/115959/witnesses/HHRG-118-VC00-Wstate-HammondB-20230517.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/115959/witnesses/HHRG-118-VC00-TTF-HammondB-20230517.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/115959/witnesses/HHRG-118-VC00-Bio-GrabowskiD-20230517.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/115959/witnesses/HHRG-118-VC00-Wstate-GrabowskiD-20230517.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/115959/witnesses/HHRG-118-VC00-Bio-HammondB-20230517.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/115959/witnesses/HHRG-118-VC00-Bio-ZayasV-20230517.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/115959/witnesses/HHRG-118-VC00-Bio-DeanJ-20230517.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/115959/witnesses/HHRG-118-VC00-Wstate-DeanJ-20230517.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/115959/witnesses/HHRG-118-VC00-TTF-DeanJ-20230517.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/115959/witnesses/HHRG-118-VC00-Wstate-ZayasV-20230517.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/115959/witnesses/HHRG-118-VC00-TTF-ZayasV-20230517.pdf"
+            }
+        ],
+        "witnesses": [
+            {
+                "name": "Ms. Janice Dean",
+                "organization": "Fox News Senior Meteorologist",
+                "position": "Family Member of COVID-19 Nursing Home Victim"
+            },
+            {
+                "name": "Dr. David Grabowski",
+                "organization": "Harvard Medical School",
+                "position": "Professor of Health Care Policy"
+            },
+            {
+                "name": "Ms. Vivian Zayas",
+                "organization": "Voices for Seniors",
+                "position": "Co-Founder"
+            },
+            {
+                "name": "Mr. Bill Hammond",
+                "organization": "Empire Center",
+                "position": "Senior Fellow for Health Policy"
+            }
+        ]
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "eventId": "115959",
+        "format": "json"
+    }
+}

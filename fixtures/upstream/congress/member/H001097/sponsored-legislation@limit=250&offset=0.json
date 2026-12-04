@@ -1,0 +1,102 @@
+{
+    "pagination": {
+        "count": 6
+    },
+    "request": {
+        "bioguideId": "h001097",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 118,
+            "introducedDate": "2024-11-18",
+            "latestAction": {
+                "actionDate": "2024-11-18",
+                "text": "Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+            },
+            "number": "5337",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "Youth Revenue Transparency Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/5337?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-25",
+            "latestAction": {
+                "actionDate": "2024-09-25",
+                "text": "Read twice and referred to the Committee on Finance."
+            },
+            "number": "5219",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Tax Relief for Middle Class Families Act of 2024",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/5219?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-23",
+            "latestAction": {
+                "actionDate": "2024-09-23",
+                "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+            },
+            "number": "5142",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Congressman Bill Pascrell, Jr. Traumatic Brain Injury Program Renaming Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/5142?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-18",
+            "latestAction": {
+                "actionDate": "2024-09-18",
+                "text": "Read twice and referred to the Committee on Foreign Relations."
+            },
+            "number": "5085",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Justice for Trooper Werner Foerster Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/5085?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-11",
+            "latestAction": {
+                "actionDate": "2024-09-11",
+                "text": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "5025",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "FIRE Cancer Act of 2024",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/5025?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-10",
+            "latestAction": {
+                "actionDate": "2024-09-10",
+                "text": "Read twice and referred to the Committee on Energy and Natural Resources."
+            },
+            "number": "5006",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "A bill to redesignate certain facilities at Paterson Great Falls National Historical Park in honor of Congressman Bill Pascrell, Jr.",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/5006?format=json"
+        }
+    ]
+}

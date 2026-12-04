@@ -1,0 +1,16 @@
+{
+    "houseRequirement": {
+        "activeRecord": true,
+        "frequency": "As appropriate.",
+        "legalAuthority": "2 U.S.C. 709 note; Public Law 95–521, 109(b); (92 Stat. 1836)",
+        "nature": "Legislative-branch personnel compliance with financial disclosure requirements.",
+        "number": 52,
+        "parentAgency": "Legislative Branch",
+        "submittingAgency": "Government Accountability Office",
+        "updateDate": "2021-11-05"
+    },
+    "request": {
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

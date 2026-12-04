@@ -18,7 +18,18 @@ import (
 // project: the dev server watches project files, and a write per API response
 // there would trigger a rebuild and full page reload each time. Next.js starts
 // the Go server in the project directory, so the path is relative to it.
-var cacheDir = filepath.Join(".next", "cache", "congress-api")
+// Against another upstream (CONGRESS_API_BASE or SENATE_BASE set, e.g. the fixture
+// server) it's a directory of its own, so fixture data never lands in the real cache.
+var cacheDir = cacheDirFor(apiBase, senateBase)
+
+func cacheDirFor(api, senate string) string {
+	dir := filepath.Join(".next", "cache", "congress-api")
+	if api == defaultAPIBase && senate == defaultSenateBase {
+		return dir
+	}
+	h := sha1.Sum([]byte(api + " " + senate))
+	return dir + "-" + hex.EncodeToString(h[:4])
+}
 
 const (
 	Hour = time.Hour

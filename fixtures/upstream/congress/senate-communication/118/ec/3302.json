@@ -1,0 +1,34 @@
+{
+    "request": {
+        "communicationNum": "3302",
+        "congress": "118",
+        "contentType": "application/json",
+        "execCommunicationType": "ec",
+        "format": "json"
+    },
+    "senateCommunication": {
+        "abstract": "A communication from the Security Officer II of the Office of Senate Security, transmitting, pursuant to law, a report regarding Michael Pompeo (OSS-2024-0005); to the Committee on Foreign Relations.",
+        "chamber": "Senate",
+        "classificationType": {
+            "code": "SE",
+            "name": "Secret"
+        },
+        "committees": [
+            {
+                "name": "Foreign Relations Committee",
+                "referralDate": "2024-01-17",
+                "systemCode": "ssfr00",
+                "url": "https://api.congress.gov/v3/committee/senate/ssfr00?format=json"
+            }
+        ],
+        "communicationType": {
+            "code": "EC",
+            "name": "Executive Communication"
+        },
+        "congress": 118,
+        "congressionalRecordDate": "2024-01-17",
+        "number": 3302,
+        "sessionNumber": 2,
+        "updateDate": "2026-08-10T13:11:25Z"
+    }
+}

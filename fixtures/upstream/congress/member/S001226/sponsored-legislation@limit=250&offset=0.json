@@ -1,0 +1,987 @@
+{
+    "pagination": {
+        "count": 65
+    },
+    "request": {
+        "bioguideId": "s001226",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-11-05",
+            "latestAction": {
+                "actionDate": "2026-11-05",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "10959",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Right to Re-Enroll Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10959?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-10-19",
+            "latestAction": {
+                "actionDate": "2026-10-19",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "10852",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Mass Timber Growth and Innovation Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10852?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-10-01",
+            "latestAction": {
+                "actionDate": "2026-10-02",
+                "text": "Referred to the Subcommittee on Border Security and Enforcement."
+            },
+            "number": "10698",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "ICE Shootings Transparency Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10698?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-30",
+            "latestAction": {
+                "actionDate": "2026-04-30",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "8631",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "KOMBUCHA",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8631?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-16",
+            "latestAction": {
+                "actionDate": "2026-11-19",
+                "text": "Subcommittee Hearings Held"
+            },
+            "number": "10458",
+            "policyArea": {
+                "name": "Native Americans"
+            },
+            "title": "Grand Ronde Land Transfer Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10458?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-08-17",
+            "latestAction": {
+                "actionDate": "2026-08-17",
+                "text": "Referred to the House Committee on Transportation and Infrastructure."
+            },
+            "number": "10116",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Lifeline for First Responders Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10116?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-08-13",
+            "latestAction": {
+                "actionDate": "2026-08-13",
+                "text": "Referred to the Committee on Ways and Means, and in addition to the Committees on Energy and Commerce, and Science, Space, and Technology, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "10102",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Data Center Community Reinvestment Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10102?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-08-06",
+            "latestAction": {
+                "actionDate": "2026-08-06",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "10066",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Stop Corrupt Trading Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10066?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-08-03",
+            "latestAction": {
+                "actionDate": "2026-08-03",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "10038",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "FORK Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10038?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-20",
+            "latestAction": {
+                "actionDate": "2026-07-20",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "1442",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Supporting the designation of July 20, 2026, as \"National Moon Landing Day\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1442?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-23",
+            "latestAction": {
+                "actionDate": "2025-07-23",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "4723",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Mental Health for Latinos Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4723?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-22",
+            "latestAction": {
+                "actionDate": "2025-07-22",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "4613",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Bubble Tax Modernization Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4613?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-29",
+            "latestAction": {
+                "actionDate": "2026-06-29",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "9529",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "NO PROFIT Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9529?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-29",
+            "latestAction": {
+                "actionDate": "2026-05-29",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "1329",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Expressing support for the designation of May 2026 as \"Mental Health Awareness Month\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1329?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-09",
+            "latestAction": {
+                "actionDate": "2026-04-09",
+                "text": "Referred to the House Committee on Science, Space, and Technology."
+            },
+            "number": "8237",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Quantum Instrumentation for Science and Engineering Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8237?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-11",
+            "latestAction": {
+                "actionDate": "2026-03-20",
+                "text": "Referred to the Subcommittee on Commodity Markets, Digital Assets, and Rural Development."
+            },
+            "number": "7514",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Rural Health Care Facilities Revitalization Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7514?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-10",
+            "latestAction": {
+                "actionDate": "2026-03-20",
+                "text": "Referred to the Subcommittee on Conservation, Research, and Biotechnology."
+            },
+            "number": "7474",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Soil CARE Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7474?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-30",
+            "latestAction": {
+                "actionDate": "2026-01-30",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "7297",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "ICE and CBP Constitutional Accountability Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7297?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-17",
+            "latestAction": {
+                "actionDate": "2025-12-17",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "6817",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Home-Based Telemental Health Care Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6817?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-11",
+            "latestAction": {
+                "actionDate": "2025-12-11",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "6672",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Mental Health Professionals Workforce Shortage Loan Repayment Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6672?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-10",
+            "latestAction": {
+                "actionDate": "2026-01-13",
+                "text": "Referred to the Subcommittee on Nutrition and Foreign Agriculture."
+            },
+            "number": "6593",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Domestic Organic Investment Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6593?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-04",
+            "latestAction": {
+                "actionDate": "2025-12-04",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "6477",
+            "policyArea": {
+                "name": "Housing and Community Development"
+            },
+            "title": "Housing to Homes Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6477?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-02",
+            "latestAction": {
+                "actionDate": "2025-12-02",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "6367",
+            "policyArea": {
+                "name": "Social Welfare"
+            },
+            "title": "Social Security Data Transparency Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6367?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-11-25",
+            "latestAction": {
+                "actionDate": "2025-11-25",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "6311",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "PCS Leave for Military Spouse Federal Workers Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6311?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-11-20",
+            "latestAction": {
+                "actionDate": "2025-11-20",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "6226",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Latino Youth Mental Health Empowerment Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6226?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-11-12",
+            "latestAction": {
+                "actionDate": "2025-12-05",
+                "text": "Referred to the Subcommittee on Commodity Markets, Digital Assets, and Rural Development."
+            },
+            "number": "6041",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Rural Partnership and Prosperity Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6041?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-26",
+            "latestAction": {
+                "actionDate": "2025-09-26",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "5604",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "National Guard Proper Use Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5604?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-23",
+            "latestAction": {
+                "actionDate": "2025-09-23",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "5557",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Mental Health Services for Students Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5557?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-17",
+            "latestAction": {
+                "actionDate": "2025-07-17",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "596",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Supporting the designation of July 20, 2025, as \"National Moon Landing Day\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/596?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-10",
+            "latestAction": {
+                "actionDate": "2025-07-10",
+                "text": "Referred to the House Committee on Agriculture."
+            },
+            "number": "4347",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "SNAP E&T Data And Technical Assistance (DATA) Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4347?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-11",
+            "latestAction": {
+                "actionDate": "2025-06-11",
+                "text": "Referred to the Committee on Agriculture, and in addition to the Committee on Natural Resources, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "3930",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Roadless Area Conservation Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3930?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-05",
+            "latestAction": {
+                "actionDate": "2025-06-05",
+                "text": "Referred to the House Committee on Agriculture."
+            },
+            "number": "3784",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Farmers Feeding America Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3784?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-29",
+            "latestAction": {
+                "actionDate": "2025-05-29",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committee on Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "3655",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "STAR Plus Scholarship Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3655?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-21",
+            "latestAction": {
+                "actionDate": "2025-05-21",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "441",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Expressing support for the designation of May 2025 as \"Mental Health Awareness Month\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/441?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-15",
+            "latestAction": {
+                "actionDate": "2025-05-15",
+                "text": "Referred to the Committee on Natural Resources, and in addition to the Committees on Education and Workforce, and Agriculture, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "3465",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Civilian Conservation Center Enhancement Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3465?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-07",
+            "latestAction": {
+                "actionDate": "2025-05-07",
+                "text": "Referred to the House Committee on Agriculture."
+            },
+            "number": "3254",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Disaster Relief for Farm Workers Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3254?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-28",
+            "latestAction": {
+                "actionDate": "2026-07-21",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Commerce, Science, and Transportation."
+            },
+            "number": "3029",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "To amend the Research and Development, Competition, and Innovation Act to support nucleic acid screening, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3029?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-08",
+            "latestAction": {
+                "actionDate": "2025-04-08",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committee on Education and Workforce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "2741",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "PEER Support Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2741?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-18",
+            "latestAction": {
+                "actionDate": "2025-03-18",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "2223",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Building Capacity for Care Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2223?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-21",
+            "latestAction": {
+                "actionDate": "2025-02-21",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "1499",
+            "policyArea": {
+                "name": "Native Americans"
+            },
+            "title": "To amend the Grand Ronde Reservation Act to address the hunting, fishing, trapping, and animal gathering rights of the Confederated Tribes of the Grand Ronde Community, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1499?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-07",
+            "latestAction": {
+                "actionDate": "2025-02-07",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "1141",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Gambling Addiction Recovery, Investment, and Treatment Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1141?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-06",
+            "latestAction": {
+                "actionDate": "2025-02-06",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committee on Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "1096",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "HOPE and Mental Wellbeing Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1096?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-24",
+            "latestAction": {
+                "actionDate": "2025-01-24",
+                "text": "Referred to the House Committee on House Administration."
+            },
+            "number": "738",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Universal Right To Vote by Mail Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/738?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-11-18",
+            "latestAction": {
+                "actionDate": "2024-11-18",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "10163",
+            "policyArea": {
+                "name": "Housing and Community Development"
+            },
+            "title": "Housing to Homes Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10163?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-12",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "9581",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "STAR Plus Scholarship Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9581?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-23",
+            "latestAction": {
+                "actionDate": "2024-07-23",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "1380",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Supporting the designation of July 20, 2024 as \"National Moon Day\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1380?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-14",
+            "latestAction": {
+                "actionDate": "2024-08-08",
+                "text": "Referred to the Subcommittee on General Farm Commodities, Risk Management, and Credit."
+            },
+            "number": "8765",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Disaster Relief for Farm Workers Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8765?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-06",
+            "latestAction": {
+                "actionDate": "2024-08-30",
+                "text": "Referred to the Subcommittee on Nutrition, Foreign Agriculture, and Horticulture."
+            },
+            "number": "7572",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "SNAP E&T Data And Technical Assistance (DATA) Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7572?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-23",
+            "latestAction": {
+                "actionDate": "2024-08-30",
+                "text": "Referred to the Subcommittee on Commodity Markets, Digital Assets, and Rural Development."
+            },
+            "number": "7444",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Rural Partnership and Prosperity Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7444?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-01",
+            "latestAction": {
+                "actionDate": "2024-02-02",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "7212",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "PEER Support Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7212?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-01-22",
+            "latestAction": {
+                "actionDate": "2024-01-22",
+                "text": "Referred to the House Committee on Science, Space, and Technology."
+            },
+            "number": "7069",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "Peer Support for Firefighters Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7069?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-01-11",
+            "latestAction": {
+                "actionDate": "2024-01-12",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "6982",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Gambling Addiction, Recovery, Investment, and Treatment Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6982?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-30",
+            "latestAction": {
+                "actionDate": "2023-12-06",
+                "text": "Sponsor introductory remarks on measure. (CR H6157)"
+            },
+            "number": "6534",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Home-Based Telemental Health Care Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6534?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-02",
+            "latestAction": {
+                "actionDate": "2024-03-01",
+                "text": "Referred to the Subcommittee on Nutrition, Foreign Agriculture, and Horticulture."
+            },
+            "number": "6203",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Farmers Feeding America Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6203?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-10-19",
+            "latestAction": {
+                "actionDate": "2023-10-25",
+                "text": "Referred to the House Committee on Education and the Workforce."
+            },
+            "number": "6006",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "To amend the Richard B. Russell National School Lunch Act to establish a vehicle summer meal delivery pilot program, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6006?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-10-12",
+            "latestAction": {
+                "actionDate": "2023-10-25",
+                "text": "Referred to the House Committee on Science, Space, and Technology."
+            },
+            "number": "5950",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Quantum Instrumentation for Science and Engineering Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5950?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-10-12",
+            "latestAction": {
+                "actionDate": "2024-01-18",
+                "text": "Referred to the Subcommittee on Conservation, Research, and Biotechnology."
+            },
+            "number": "5951",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Soil CARE Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5951?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-14",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "5510",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "HOPE and Mental Wellbeing Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5510?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-08-04",
+            "latestAction": {
+                "actionDate": "2023-09-25",
+                "text": "Referred to the Subcommittee on Forestry."
+            },
+            "number": "5157",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "To amend the Cooperative Forestry Assistance Act of 1978 to reauthorize and expand State-wide assessment and strategies for forest resources.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5157?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-27",
+            "latestAction": {
+                "actionDate": "2023-09-19",
+                "text": "Referred to the Subcommittee on Forestry."
+            },
+            "number": "5044",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Timber Innovation for Building Rural Communities Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5044?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-27",
+            "latestAction": {
+                "actionDate": "2023-09-19",
+                "text": "Referred to the Subcommittee on Conservation, Research, and Biotechnology."
+            },
+            "number": "5043",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Healthy Soils Healthy Climate Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5043?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-20",
+            "latestAction": {
+                "actionDate": "2023-08-24",
+                "text": "Referred to the Subcommittee on General Farm Commodities, Risk Management, and Credit."
+            },
+            "number": "4804",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Insuring Fairness for Family Farmers Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4804?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-23",
+            "latestAction": {
+                "actionDate": "2023-11-14",
+                "text": "Subcommittee Hearings Held"
+            },
+            "number": "4353",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Civilian Conservation Center Enhancement Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4353?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-04-25",
+            "latestAction": {
+                "actionDate": "2023-04-25",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "2850",
+            "policyArea": {
+                "name": "Native Americans"
+            },
+            "title": "To amend the Grand Ronde Reservation Act to address the hunting, fishing, trapping, and animal gathering rights of the Confederated Tribes of the Grand Ronde Community, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2850?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-03-22",
+            "latestAction": {
+                "actionDate": "2023-12-26",
+                "text": "Became Public Law No: 118-32."
+            },
+            "number": "1722",
+            "policyArea": {
+                "name": "Native Americans"
+            },
+            "title": "Grand Ronde Reservation Act Amendment of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1722?format=json"
+        }
+    ]
+}

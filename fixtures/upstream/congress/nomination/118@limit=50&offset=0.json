@@ -1,0 +1,906 @@
+{
+    "nominations": [
+        {
+            "citation": "PN1329",
+            "congress": 118,
+            "description": "James R. Ives, of Virginia, to be Inspector General, Department of the Treasury, vice Eric M. Thorson.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1329,
+            "organization": "Department of the Treasury",
+            "partNumber": "00",
+            "receivedDate": "2024-01-11",
+            "updateDate": "2026-10-23T11:00:31Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1329?format=json"
+        },
+        {
+            "citation": "PN882",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-11-02",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 95 - 1. Record Vote Number: 287."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 882,
+            "organization": "Navy",
+            "partNumber": "00",
+            "receivedDate": "2023-07-25",
+            "updateDate": "2026-10-23T11:00:31Z",
+            "url": "https://api.congress.gov/v3/nomination/118/882?format=json"
+        },
+        {
+            "citation": "PN1399",
+            "congress": 118,
+            "description": "Rose E. Jenkins, of the District of Columbia, to be a Judge of the United States Tax Court for a term of fifteen years, vice Elizabeth Crewson Paris, term expired.",
+            "latestAction": {
+                "actionDate": "2024-09-23",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 69 - 17. Record Vote Number: 249."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1399,
+            "organization": "United States Tax Court",
+            "partNumber": "00",
+            "receivedDate": "2024-02-01",
+            "updateDate": "2026-10-23T11:00:30Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1399?format=json"
+        },
+        {
+            "citation": "PN1400",
+            "congress": 118,
+            "description": "Kashi Way, of Maryland, to be a Judge of the United States Tax Court for a term of fifteen years, vice Mark Van Dyke Holmes, term expired.",
+            "latestAction": {
+                "actionDate": "2024-07-25",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 79 - 16. Record Vote Number: 218."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1400,
+            "organization": "United States Tax Court",
+            "partNumber": "00",
+            "receivedDate": "2024-02-01",
+            "updateDate": "2026-10-23T11:00:30Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1400?format=json"
+        },
+        {
+            "citation": "PN1401",
+            "congress": 118,
+            "description": "Adam B. Landy, of South Carolina, to be a Judge of the United States Tax Court for a term of fifteen years, vice David Gustafson, term expired.",
+            "latestAction": {
+                "actionDate": "2024-07-29",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 73 - 13. Record Vote Number: 220."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1401,
+            "organization": "United States Tax Court",
+            "partNumber": "00",
+            "receivedDate": "2024-02-01",
+            "updateDate": "2026-10-23T11:00:30Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1401?format=json"
+        },
+        {
+            "citation": "PN677",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-09-20",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 83 - 11. Record Vote Number: 235."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 677,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-05-30",
+            "updateDate": "2026-09-03T11:00:22Z",
+            "url": "https://api.congress.gov/v3/nomination/118/677?format=json"
+        },
+        {
+            "citation": "PN537",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-09-21",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 96 - 1. Record Vote Number: 237."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 537,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-04-20",
+            "updateDate": "2026-09-01T11:00:36Z",
+            "url": "https://api.congress.gov/v3/nomination/118/537?format=json"
+        },
+        {
+            "citation": "PN1821",
+            "congress": 118,
+            "description": "Gordon I. Ito, of Hawaii, to be a Member of the Financial Stability Oversight Council for a term of six years, vice Thomas E. Workman, term expired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1821,
+            "organization": "Financial Stability Oversight Council",
+            "partNumber": "00",
+            "receivedDate": "2024-06-13",
+            "updateDate": "2026-09-01T11:00:35Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1821?format=json"
+        },
+        {
+            "citation": "PN671",
+            "congress": 118,
+            "description": "Cara L. Abercrombie, of Virginia, to be an Assistant Secretary of Defense, vice Kevin Fahey.",
+            "latestAction": {
+                "actionDate": "2024-02-27",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 671,
+            "organization": "Department of Defense",
+            "partNumber": "00",
+            "receivedDate": "2023-05-30",
+            "updateDate": "2026-09-01T11:00:35Z",
+            "url": "https://api.congress.gov/v3/nomination/118/671?format=json"
+        },
+        {
+            "citation": "PN1820",
+            "congress": 118,
+            "description": "Caroline A. Crenshaw, of the District of Columbia, to be a Member of the Securities and Exchange Commission for a term expiring June 5, 2029.  (Reappointment)",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1820,
+            "organization": "Securities and Exchange Commission",
+            "partNumber": "00",
+            "receivedDate": "2024-06-13",
+            "updateDate": "2026-09-01T11:00:35Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1820?format=json"
+        },
+        {
+            "citation": "PN679",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 679,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-05-30",
+            "updateDate": "2026-09-01T11:00:35Z",
+            "url": "https://api.congress.gov/v3/nomination/118/679?format=json"
+        },
+        {
+            "citation": "PN1822",
+            "congress": 118,
+            "description": "Kristin N. Johnson, of Georgia, to be an Assistant Secretary of the Treasury, vice Graham Scott Steele.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1822,
+            "organization": "Department of the Treasury",
+            "partNumber": "00",
+            "receivedDate": "2024-06-13",
+            "updateDate": "2026-09-01T11:00:35Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1822?format=json"
+        },
+        {
+            "citation": "PN869",
+            "congress": 118,
+            "description": "Derek H. Chollet, of Nebraska, to be Under Secretary of Defense for Policy, vice Colin Hackett Kahl, resigned.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 869,
+            "organization": "Department of Defense",
+            "partNumber": "00",
+            "receivedDate": "2023-07-25",
+            "updateDate": "2026-09-01T11:00:35Z",
+            "url": "https://api.congress.gov/v3/nomination/118/869?format=json"
+        },
+        {
+            "citation": "PN827",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 827,
+            "organization": "Space Force",
+            "partNumber": "00",
+            "receivedDate": "2023-07-11",
+            "updateDate": "2026-09-01T11:00:35Z",
+            "url": "https://api.congress.gov/v3/nomination/118/827?format=json"
+        },
+        {
+            "citation": "PN678",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 678,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-05-30",
+            "updateDate": "2026-09-01T11:00:35Z",
+            "url": "https://api.congress.gov/v3/nomination/118/678?format=json"
+        },
+        {
+            "citation": "PN1823",
+            "congress": 118,
+            "description": "Christy Goldsmith Romero, of Virginia, to be Chairperson of the Board of Directors of the Federal Deposit Insurance Corporation for a term of five years, vice Martin J. Gruenberg.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1823,
+            "organization": "Federal Deposit Insurance Corporation",
+            "partNumber": "00",
+            "receivedDate": "2024-06-13",
+            "updateDate": "2026-09-01T11:00:34Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1823?format=json"
+        },
+        {
+            "citation": "PN1824",
+            "congress": 118,
+            "description": "Christy Goldsmith Romero, of Virginia, to be a Member of the Board of Directors of the Federal Deposit Insurance Corporation for the remainder of the term expiring December 21, 2028, vice Martin J. Gruenberg.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1824,
+            "organization": "Federal Deposit Insurance Corporation",
+            "partNumber": "00",
+            "receivedDate": "2024-06-13",
+            "updateDate": "2026-09-01T11:00:34Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1824?format=json"
+        },
+        {
+            "citation": "PN7",
+            "congress": 118,
+            "description": "Ronald T. Keohane, of New York, to be an Assistant Secretary of Defense, vice James N. Stewart.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 7,
+            "organization": "Department of Defense",
+            "partNumber": "00",
+            "receivedDate": "2023-01-03",
+            "updateDate": "2026-08-29T11:00:20Z",
+            "url": "https://api.congress.gov/v3/nomination/118/7?format=json"
+        },
+        {
+            "citation": "PN691",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-09-21",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 96 - 0. Record Vote Number: 239."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 691,
+            "organization": "Marine Corps",
+            "partNumber": "00",
+            "receivedDate": "2023-05-30",
+            "updateDate": "2026-08-29T11:00:20Z",
+            "url": "https://api.congress.gov/v3/nomination/118/691?format=json"
+        },
+        {
+            "citation": "PN4",
+            "congress": 118,
+            "description": "Nickolas Guertin, of Virginia, to be an Assistant Secretary of the Navy, vice James F. Geurts.",
+            "latestAction": {
+                "actionDate": "2023-12-13",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 4,
+            "organization": "Department of Defense",
+            "partNumber": "00",
+            "receivedDate": "2023-01-03",
+            "updateDate": "2026-08-29T11:00:20Z",
+            "url": "https://api.congress.gov/v3/nomination/118/4?format=json"
+        },
+        {
+            "citation": "PN2009",
+            "congress": 118,
+            "description": "Thomas. B. Chapman, of Maryland, to be a Member of the National Transportation Safety Board for a term expiring December 31, 2028.  (Reappointment)",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 2009,
+            "organization": "National Transportation Safety Board",
+            "partNumber": "00",
+            "receivedDate": "2024-07-31",
+            "updateDate": "2026-07-14T11:01:08Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2009?format=json"
+        },
+        {
+            "citation": "PN2032",
+            "congress": 118,
+            "description": "Lanhee J. Chen, of California, to be a Director of the Amtrak Board of Directors for a term of five years, vice Jeffrey R. Moreland, term expired.",
+            "latestAction": {
+                "actionDate": "2024-12-21",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 2032,
+            "organization": "Amtrak Board of Directors",
+            "partNumber": "00",
+            "receivedDate": "2024-09-09",
+            "updateDate": "2026-07-14T11:01:08Z",
+            "url": "https://api.congress.gov/v3/nomination/118/2032?format=json"
+        },
+        {
+            "citation": "PN1950",
+            "congress": 118,
+            "description": "Carl Whitney Bentzel, of Maryland, to be a Federal Maritime Commissioner for a term expiring June 30, 2029.  (Reappointment)",
+            "latestAction": {
+                "actionDate": "2024-11-14",
+                "text": "Received message of withdrawal of nomination from the President."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1950,
+            "organization": "Federal Maritime Commission",
+            "partNumber": "00",
+            "receivedDate": "2024-07-11",
+            "updateDate": "2026-07-14T11:01:08Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1950?format=json"
+        },
+        {
+            "citation": "PN902",
+            "congress": 118,
+            "description": "Cardell Kenneth Richardson, Sr., of Virginia, to be Inspector General, Department of State, vice Steve A. Linick.",
+            "latestAction": {
+                "actionDate": "2024-05-02",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 902,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-07-26",
+            "updateDate": "2026-06-02T11:00:34Z",
+            "url": "https://api.congress.gov/v3/nomination/118/902?format=json"
+        },
+        {
+            "citation": "PN1692",
+            "congress": 118,
+            "description": "Ronald L. Batory, of New Mexico, to be a Director of the Amtrak Board of Directors for a term of five years, vice Christopher R. Beall, term expired.",
+            "latestAction": {
+                "actionDate": "2024-12-21",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1692,
+            "organization": "Amtrak Board of Directors",
+            "partNumber": "00",
+            "receivedDate": "2024-05-02",
+            "updateDate": "2026-05-08T11:00:36Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1692?format=json"
+        },
+        {
+            "citation": "PN1373",
+            "congress": 118,
+            "description": "Samuel E. Lathem, of Delaware, to be a Director of the Amtrak Board of Directors for a term of five years, vice Albert DiClemente, term expired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1373,
+            "organization": "Amtrak Board of Directors",
+            "partNumber": "00",
+            "receivedDate": "2024-01-25",
+            "updateDate": "2026-05-08T11:00:36Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1373?format=json"
+        },
+        {
+            "citation": "PN10",
+            "congress": 118,
+            "description": "David Michael Capozzi, of Maryland, to be a Director of the Amtrak Board of Directors for a term of five years.  (New Position)",
+            "latestAction": {
+                "actionDate": "2024-12-21",
+                "text": "Cloture motion rendered moot in Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 10,
+            "organization": "Amtrak Board of Directors",
+            "partNumber": "00",
+            "receivedDate": "2023-01-03",
+            "updateDate": "2026-05-08T11:00:36Z",
+            "url": "https://api.congress.gov/v3/nomination/118/10?format=json"
+        },
+        {
+            "citation": "PN1980",
+            "congress": 118,
+            "description": "Matthew James Marzano, of Illinois, to be a Member of the Nuclear Regulatory Commission for the term of five years expiring June 30, 2028, vice Jeffrey Martin Baran, term expired.",
+            "latestAction": {
+                "actionDate": "2024-12-12",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 50 - 45. Record Vote Number: 323."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1980,
+            "organization": "Nuclear Regulatory Commission",
+            "partNumber": "00",
+            "receivedDate": "2024-07-23",
+            "updateDate": "2026-05-08T11:00:35Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1980?format=json"
+        },
+        {
+            "citation": "PN1694",
+            "congress": 118,
+            "description": "Matthew Kaplan, of Maryland, to be Federal Cochairperson of the Great Lakes Authority.  (New Position)",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1694,
+            "organization": "Great Lakes Authority",
+            "partNumber": "00",
+            "receivedDate": "2024-05-02",
+            "updateDate": "2026-05-08T11:00:35Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1694?format=json"
+        },
+        {
+            "citation": "PN1693",
+            "congress": 118,
+            "description": "Elaine Marie Clegg, of Idaho, to be a Director of the Amtrak Board of Directors for a term of five years, vice Yvonne Brathwaite Burke, term expired.",
+            "latestAction": {
+                "actionDate": "2024-12-21",
+                "text": "Cloture motion rendered moot in Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1693,
+            "organization": "Amtrak Board of Directors",
+            "partNumber": "00",
+            "receivedDate": "2024-05-02",
+            "updateDate": "2026-05-08T11:00:35Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1693?format=json"
+        },
+        {
+            "citation": "PN109",
+            "congress": 118,
+            "description": "Solomon Jeffrey Greene, of the District of Columbia, to be an Assistant Secretary of Housing and Urban Development, vice Seth Daniel Appleton, resigned.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 109,
+            "organization": "Department of Housing and Urban Development",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-05-01T11:00:38Z",
+            "url": "https://api.congress.gov/v3/nomination/118/109?format=json"
+        },
+        {
+            "citation": "PN110",
+            "congress": 118,
+            "description": "Ron Borzekowski, of Maryland, to be Director, Office of Financial Research, Department of the Treasury, for a term of six years, vice Dino Falaschetti.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 110,
+            "organization": "Department of the Treasury",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-05-01T11:00:38Z",
+            "url": "https://api.congress.gov/v3/nomination/118/110?format=json"
+        },
+        {
+            "citation": "PN111",
+            "congress": 118,
+            "description": "David Uejio, of California, to be an Assistant Secretary of Housing and Urban Development, vice Anna Maria Farias.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 111,
+            "organization": "Department of Housing and Urban Development",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-05-01T11:00:37Z",
+            "url": "https://api.congress.gov/v3/nomination/118/111?format=json"
+        },
+        {
+            "citation": "PN383",
+            "congress": 118,
+            "description": "Jared Bernstein, of Virginia, to be Chairman of the Council of Economic Advisers, vice Cecilia Elena Rouse.",
+            "latestAction": {
+                "actionDate": "2023-06-13",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 50 - 49. Record Vote Number: 158."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 383,
+            "organization": "Executive Office of the President",
+            "partNumber": "00",
+            "receivedDate": "2023-03-02",
+            "updateDate": "2026-05-01T11:00:37Z",
+            "url": "https://api.congress.gov/v3/nomination/118/383?format=json"
+        },
+        {
+            "citation": "PN19",
+            "congress": 118,
+            "description": "Demetrios L. Kouzoukas, of Virginia, to be a Member of the Board of Trustees of the Federal Supplementary Medical Insurance Trust Fund for a term of four years, vice Charles P. Blahous III, term expired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 19,
+            "organization": "Federal Supplementary Medical Insurance Trust Fund",
+            "partNumber": "00",
+            "receivedDate": "2023-01-03",
+            "updateDate": "2026-04-15T15:30:39Z",
+            "url": "https://api.congress.gov/v3/nomination/118/19?format=json"
+        },
+        {
+            "citation": "PN21",
+            "congress": 118,
+            "description": "Demetrios L. Kouzoukas, of Virginia, to be a Member of the Board of Trustees of the Federal Old-Age and Survivors Insurance Trust Fund and the Federal Disability Insurance Trust Fund for a term of four years, vice Charles P. Blahous III, term expired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 21,
+            "organization": "Federal Old-Age and Survivors Insurance Trust Fund",
+            "partNumber": "00",
+            "receivedDate": "2023-01-03",
+            "updateDate": "2026-04-15T15:30:39Z",
+            "url": "https://api.congress.gov/v3/nomination/118/21?format=json"
+        },
+        {
+            "citation": "PN22",
+            "congress": 118,
+            "description": "Andrew G. Biggs, of Oregon, to be a Member of the Social Security Advisory Board for a term expiring September 30, 2024, vice Lanhee J. Chen, term expired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 22,
+            "organization": "Social Security Advisory Board",
+            "partNumber": "00",
+            "receivedDate": "2023-01-03",
+            "updateDate": "2026-04-15T15:30:39Z",
+            "url": "https://api.congress.gov/v3/nomination/118/22?format=json"
+        },
+        {
+            "citation": "PN20",
+            "congress": 118,
+            "description": "Demetrios L. Kouzoukas, of Virginia, to be a Member of the Board of Trustees of the Federal Hospital Insurance Trust Fund for a term of four years, vice Charles P. Blahous III, term expired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 20,
+            "organization": "Federal Hospital Insurance Trust Fund",
+            "partNumber": "00",
+            "receivedDate": "2023-01-03",
+            "updateDate": "2026-04-15T15:30:39Z",
+            "url": "https://api.congress.gov/v3/nomination/118/20?format=json"
+        },
+        {
+            "citation": "PN26",
+            "congress": 118,
+            "description": "Patricia Hart Neuman, of the District of Columbia, to be a Member of the Board of Trustees of the Federal Old-Age and Survivors Insurance Trust Fund and the Federal Disability Insurance Trust Fund for a term of four years, vice Robert D. Reischauer, term expired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 26,
+            "organization": "Federal Old-Age and Survivors Insurance Trust Fund",
+            "partNumber": "00",
+            "receivedDate": "2023-01-03",
+            "updateDate": "2026-04-15T15:30:38Z",
+            "url": "https://api.congress.gov/v3/nomination/118/26?format=json"
+        },
+        {
+            "citation": "PN24",
+            "congress": 118,
+            "description": "Patricia Hart Neuman, of the District of Columbia, to be a Member of the Board of Trustees of the Federal Supplementary Medical Insurance Trust Fund for a term of four years, vice Robert D. Reischauer, term expired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 24,
+            "organization": "Federal Supplementary Medical Insurance Trust Fund",
+            "partNumber": "00",
+            "receivedDate": "2023-01-03",
+            "updateDate": "2026-04-15T15:30:38Z",
+            "url": "https://api.congress.gov/v3/nomination/118/24?format=json"
+        },
+        {
+            "citation": "PN25",
+            "congress": 118,
+            "description": "Patricia Hart Neuman, of the District of Columbia, to be a Member of the Board of Trustees of the Federal Hospital Insurance Trust Fund for a term of four years, vice Robert D. Reischauer, term expired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 25,
+            "organization": "Federal Hospital Insurance Trust Fund",
+            "partNumber": "00",
+            "receivedDate": "2023-01-03",
+            "updateDate": "2026-04-15T15:30:38Z",
+            "url": "https://api.congress.gov/v3/nomination/118/25?format=json"
+        },
+        {
+            "citation": "PN23",
+            "congress": 118,
+            "description": "Sharon Beth Lewis, of Oregon, to be a Member of the Social Security Advisory Board for a term expiring September 30, 2028, vice Alan L. Cohan, term expired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 23,
+            "organization": "Social Security Advisory Board",
+            "partNumber": "00",
+            "receivedDate": "2023-01-03",
+            "updateDate": "2026-04-15T15:30:38Z",
+            "url": "https://api.congress.gov/v3/nomination/118/23?format=json"
+        },
+        {
+            "citation": "PN120",
+            "congress": 118,
+            "description": "Andrew G. Biggs, of Oregon, to be a Member of the Social Security Advisory Board for a term expiring September 30, 2030. (Reappointment)",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 120,
+            "organization": "Social Security Advisory Board",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T15:30:37Z",
+            "url": "https://api.congress.gov/v3/nomination/118/120?format=json"
+        },
+        {
+            "citation": "PN113",
+            "congress": 118,
+            "description": "Samuel H. Slater, of Massachusetts, to be a Member of the Board of Directors of the Metropolitan Washington Airports Authority for a term expiring November 22, 2029.  (Reappointment)",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 113,
+            "organization": "Metropolitan Washington Airports Authority",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T15:30:37Z",
+            "url": "https://api.congress.gov/v3/nomination/118/113?format=json"
+        },
+        {
+            "citation": "PN128",
+            "congress": 118,
+            "description": "Janet Keller, of California, to be a Member of the United States Advisory Commission on Public Diplomacy for a term expiring July 1, 2023, vice Elizabeth F. Bagley, term expired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 128,
+            "organization": "United States Advisory Commission on Public Diplomacy",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T15:30:37Z",
+            "url": "https://api.congress.gov/v3/nomination/118/128?format=json"
+        },
+        {
+            "citation": "PN112",
+            "congress": 118,
+            "description": "Samuel H. Slater, of Massachusetts, to be a Member of the Board of Directors of the Metropolitan Washington Airports Authority for a term expiring November 22, 2023, vice William Shaw McDermott, term expired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 112,
+            "organization": "Metropolitan Washington Airports Authority",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T15:30:37Z",
+            "url": "https://api.congress.gov/v3/nomination/118/112?format=json"
+        },
+        {
+            "citation": "PN121",
+            "congress": 118,
+            "description": "Kathryn Rose Lang, of Maryland, to be a Member of the Social Security Advisory Board for a term expiring September 30, 2026, vice Henry J. Aaron, term expired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 121,
+            "organization": "Social Security Advisory Board",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T15:30:37Z",
+            "url": "https://api.congress.gov/v3/nomination/118/121?format=json"
+        },
+        {
+            "citation": "PN117",
+            "congress": 118,
+            "description": "Jeffrey R. Gural, of New York, to be Chairperson of the Public Buildings Reform Board for a term of six years.  (New Position)",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 117,
+            "organization": "Public Buildings Reform Board",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T15:30:37Z",
+            "url": "https://api.congress.gov/v3/nomination/118/117?format=json"
+        },
+        {
+            "citation": "PN129",
+            "congress": 118,
+            "description": "Janet Keller, of California, to be a Member of the United States Advisory Commission on Public Diplomacy for a term expiring July 1, 2026. (Reappointment)",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 129,
+            "organization": "United States Advisory Commission on Public Diplomacy",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T15:30:36Z",
+            "url": "https://api.congress.gov/v3/nomination/118/129?format=json"
+        },
+        {
+            "citation": "PN150",
+            "congress": 118,
+            "description": "Estrellita Bograd Brodsky, of New York, to be a Member of the National Council on the Humanities for a term expiring January 26, 2026, vice Russell A. Berman, term expired.",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 150,
+            "organization": "National Endowment for the Humanities",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T15:30:36Z",
+            "url": "https://api.congress.gov/v3/nomination/118/150?format=json"
+        }
+    ],
+    "pagination": {
+        "count": 2308,
+        "next": "https://api.congress.gov/v3/nomination/118?offset=50&limit=50&format=json"
+    },
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

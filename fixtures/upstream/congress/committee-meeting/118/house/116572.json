@@ -1,0 +1,120 @@
+{
+    "committeeMeeting": {
+        "chamber": "House",
+        "committees": [
+            {
+                "systemCode": "hsgo00",
+                "url": "https://api.congress.gov/v3/committee/house/hsgo00?format=json"
+            }
+        ],
+        "congress": 118,
+        "date": "2023-11-14T15:00:00Z",
+        "eventId": "116572",
+        "hearingTranscript": [
+            {
+                "jacketNumber": 54309,
+                "url": "https://api.congress.gov/v3/hearing/118/house/54309?format=json"
+            }
+        ],
+        "location": {
+            "building": "Rayburn House Office Building",
+            "room": "2154"
+        },
+        "meetingDocuments": [
+            {
+                "description": "Connolly - Statement for the Record",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Connolly - Statement for the Record",
+                "url": "https://www.congress.gov/118/meeting/house/116572/documents/HHRG-118-GO00-MState-C001078-20231114.pdf"
+            },
+            {
+                "description": "Mfume - Letter dated November 18, 2022 to President Biden and Administrator Carnahan from Urban League",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Mfume - Letter dated November 18, 2022 to President Biden and Administrator Carnahan from Urban League",
+                "url": "https://www.congress.gov/118/meeting/house/116572/documents/HHRG-118-GO00-20231114-SD003.pdf"
+            },
+            {
+                "description": "Notice",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Notice",
+                "url": "https://www.congress.gov/118/meeting/house/116572/documents/HHRG-118-GO00-20231114-SD001.pdf"
+            },
+            {
+                "description": "Memo",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Memo",
+                "url": "https://www.congress.gov/118/meeting/house/116572/documents/HHRG-118-GO00-20231114-SD002.pdf"
+            },
+            {
+                "description": "Attendance Sheet",
+                "documentType": "Hearing: Member Roster",
+                "format": "PDF",
+                "name": "Attendance Sheet",
+                "url": "https://www.congress.gov/118/meeting/house/116572/documents/HHRG-118-GO00-20231114-MbrRoster.pdf"
+            },
+            {
+                "description": "Mfume - GSA Report on Site Selection Decision re FBI HQ",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Mfume - GSA Report on Site Selection Decision re FBI HQ",
+                "url": "https://www.congress.gov/118/meeting/house/116572/documents/HHRG-118-GO00-20231114-SD004.pdf"
+            },
+            {
+                "description": "Hearing Transcript",
+                "documentType": "Hearing: Transcript",
+                "format": "PDF",
+                "name": "Hearing Transcript",
+                "url": "https://www.congress.gov/118/meeting/house/116572/documents/HHRG-118-GO00-Transcript-20231114.pdf"
+            }
+        ],
+        "meetingStatus": "Scheduled",
+        "title": "“Oversight of the U.S. General Services Administration”",
+        "type": "Hearing",
+        "updateDate": "2026-05-15T13:34:21Z",
+        "videos": [
+            {
+                "name": "Full Committee Hearing",
+                "url": "https://www.congress.gov/event/118th-Congress/house-event/116572"
+            },
+            {
+                "name": "Full Committee Hearing",
+                "url": "https://www.youtube.com/watch?v=LqyqBk9cahs"
+            }
+        ],
+        "witnessDocuments": [
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116572/witnesses/HHRG-118-GO00-Bio-CarnahanR-20231114.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116572/witnesses/HHRG-118-GO00-Wstate-CarnahanR-20231114.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116572/witnesses/HHRG-118-GO00-TTF-CarnahanR-20231114.pdf"
+            }
+        ],
+        "witnesses": [
+            {
+                "name": "The Honorable Robin Carnahan",
+                "organization": "U.S. General Services Administration",
+                "position": "Administrator"
+            }
+        ]
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "eventId": "116572",
+        "format": "json"
+    }
+}

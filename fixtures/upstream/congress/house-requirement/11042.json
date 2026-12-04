@@ -1,0 +1,16 @@
+{
+    "houseRequirement": {
+        "activeRecord": true,
+        "frequency": "Within 45 days of receipt by the Congress of each report from the Office of Management and Budget.",
+        "legalAuthority": "12 U.S.C. 5252(b); Public Law 110–343, section 202(b); (122 Stat. 3800)",
+        "nature": "Assessment of Troubled Access Relief Program (TARP) reports submitted by the Office of Management and Budget.",
+        "number": 11042,
+        "parentAgency": "Legislative Branch",
+        "submittingAgency": "Congressional Budget Office",
+        "updateDate": "2021-08-13"
+    },
+    "request": {
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

@@ -1,0 +1,21 @@
+{
+    "hearings": [
+        {
+            "chamber": "Senate",
+            "citation": "S.Hrg.118-808",
+            "date": "2024-06-04",
+            "jacketNumber": 64301,
+            "number": 808
+        }
+    ],
+    "pagination": {
+        "count": 1
+    },
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "nominationUrl": "https://api.congress.gov/v3/nomination/118/1329?format=json",
+        "number": "1329"
+    }
+}

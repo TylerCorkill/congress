@@ -1,0 +1,30 @@
+{
+    "request": {
+        "communicationNum": "758",
+        "congress": "118",
+        "contentType": "application/json",
+        "execCommunicationType": "ec",
+        "format": "json"
+    },
+    "senateCommunication": {
+        "abstract": "A communication from the Chair of the Consumer Product Safety Commission, transmitting, pursuant to law, the Commission's Annual Performance Plan for fiscal year 2023-2024 received in the Office of the President pro tempore; to the Committee on Commerce, Science, and Transportation.",
+        "chamber": "Senate",
+        "committees": [
+            {
+                "name": "Commerce, Science, and Transportation Committee",
+                "referralDate": "2023-03-22",
+                "systemCode": "sscm00",
+                "url": "https://api.congress.gov/v3/committee/senate/sscm00?format=json"
+            }
+        ],
+        "communicationType": {
+            "code": "EC",
+            "name": "Executive Communication"
+        },
+        "congress": 118,
+        "congressionalRecordDate": "2023-03-22",
+        "number": 758,
+        "sessionNumber": 1,
+        "updateDate": "2026-08-10T13:08:25Z"
+    }
+}

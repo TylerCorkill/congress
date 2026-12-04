@@ -1,0 +1,34 @@
+{
+    "committeePrint": [
+        {
+            "chamber": "House",
+            "citation": "118-116",
+            "committees": [
+                {
+                    "name": "Ways and Means Committee",
+                    "systemCode": "hswm00",
+                    "url": "https://api.congress.gov/v3/committee/house/hswm00?format=json"
+                }
+            ],
+            "congress": 118,
+            "jacketNumber": 54353,
+            "number": "116",
+            "text": {
+                "count": 2,
+                "url": "https://api.congress.gov/v3/committee-print/118/house/54353/text?format=json"
+            },
+            "title": "HEARING ON HEALTH CARE PRICE TRANSPARENCY: A PATIENT'S RIGHT TO KNOW",
+            "updateDate": "2025-05-28T13:03:50Z"
+        }
+    ],
+    "pagination": {
+        "count": 1
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "54353"
+    }
+}

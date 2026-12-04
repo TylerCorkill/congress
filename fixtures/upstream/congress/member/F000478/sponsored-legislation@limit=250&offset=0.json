@@ -1,0 +1,516 @@
+{
+    "pagination": {
+        "count": 34
+    },
+    "request": {
+        "bioguideId": "f000478",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-11-19",
+            "latestAction": {
+                "actionDate": "2026-11-19",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "11096",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "PREDICT Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/11096?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-10-01",
+            "latestAction": {
+                "actionDate": "2026-10-01",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "10668",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "EASE Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10668?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-15",
+            "latestAction": {
+                "actionDate": "2026-05-15",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "8849",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Promoting Police Leadership Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8849?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-30",
+            "latestAction": {
+                "actionDate": "2026-04-30",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "8611",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Logan's Law",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8611?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-22",
+            "latestAction": {
+                "actionDate": "2026-01-15",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Energy and Natural Resources."
+            },
+            "number": "4593",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "SHOWER Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4593?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-09",
+            "latestAction": {
+                "actionDate": "2026-11-10",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Environment and Public Works."
+            },
+            "number": "9612",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "American Enrichment Deployment Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9612?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-04",
+            "latestAction": {
+                "actionDate": "2025-12-11",
+                "text": "Forwarded by Subcommittee to Full Committee by Voice Vote."
+            },
+            "number": "6437",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Kids Internet Safety Partnership Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6437?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-26",
+            "latestAction": {
+                "actionDate": "2025-09-26",
+                "text": "Referred to the Committee on the Judiciary, and in addition to the Committees on Homeland Security, and Foreign Affairs, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "767",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Expressing the sense of the House of Representatives that violent attacks against United States Immigration and Customs Enforcement (ICE) facilities and officers are unacceptable, must be fully condemned, and that Congress stands in support of ICE's mission to protect national security, public safety, and the enforcement of immigration laws.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/767?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-15",
+            "latestAction": {
+                "actionDate": "2025-09-15",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committee on Natural Resources, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "5358",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "TRUSTED Broadband Networks Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5358?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-11",
+            "latestAction": {
+                "actionDate": "2025-09-11",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "5313",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "App Store Freedom Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5313?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-08-01",
+            "latestAction": {
+                "actionDate": "2025-08-01",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "624",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Honoring the life and heroic sacrifice of Mr. Anderson \"Chase\" Childers, a former Georgia police officer who selflessly sacrificed his life rescuing swimmers from a deadly rip current off the coast of South Carolina.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/624?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-14",
+            "latestAction": {
+                "actionDate": "2025-12-17",
+                "text": "Received in the Senate."
+            },
+            "number": "4371",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Kayla Hamilton Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4371?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-10",
+            "latestAction": {
+                "actionDate": "2026-01-23",
+                "text": "Became Public Law No: 119-73."
+            },
+            "number": "4323",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Trafficking Survivors Relief Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4323?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-25",
+            "latestAction": {
+                "actionDate": "2025-06-25",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "4128",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "CIRCUIT Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4128?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-21",
+            "latestAction": {
+                "actionDate": "2025-05-21",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "3537",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Targeting Child Predators Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3537?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-13",
+            "latestAction": {
+                "actionDate": "2026-02-23",
+                "text": "Placed on the Union Calendar, Calendar No. 438."
+            },
+            "number": "3340",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Modernizing Access to Our Public Oceans Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3340?format=json"
+        },
+        {
+            "amendmentNumber": "686",
+            "congress": 118,
+            "introducedDate": "2023-11-08",
+            "latestAction": {
+                "actionDate": "2023-11-08",
+                "actionTime": "15:42:11",
+                "text": "On agreeing to the Fry amendment (A031) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/686?format=json"
+        },
+        {
+            "amendmentNumber": "633",
+            "congress": 118,
+            "introducedDate": "2023-11-07",
+            "latestAction": {
+                "actionDate": "2023-11-07",
+                "actionTime": "17:30:35",
+                "text": "On agreeing to the Fry amendment (A022) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/633?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-30",
+            "latestAction": {
+                "actionDate": "2026-12-01",
+                "text": "Received in the Senate and Read twice and referred to the Committee on the Judiciary."
+            },
+            "number": "3100",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "CHILD Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3100?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-21",
+            "latestAction": {
+                "actionDate": "2025-05-19",
+                "text": "Received in the Senate and Read twice and referred to the Committee on the Judiciary."
+            },
+            "number": "2255",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Federal Law Enforcement Officer Service Weapon Purchase Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2255?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-03",
+            "latestAction": {
+                "actionDate": "2025-03-21",
+                "text": "Placed on the Union Calendar, Calendar No. 18."
+            },
+            "number": "1789",
+            "policyArea": {
+                "name": "Law"
+            },
+            "title": "Promptly Ending Political Prosecutions and Executive Retaliation Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1789?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-14",
+            "latestAction": {
+                "actionDate": "2025-02-14",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "1379",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Trafficking Survivors Relief Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1379?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-04",
+            "latestAction": {
+                "actionDate": "2025-02-04",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "934",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Chinese Spy Balloon Assessment Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/934?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-10-04",
+            "latestAction": {
+                "actionDate": "2024-10-04",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "1533",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Reaffirming United States support of the State of Israel one year after the October 7, 2023, attacks.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1533?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-08",
+            "latestAction": {
+                "actionDate": "2024-05-08",
+                "text": "Referred to the House Committee on Education and the Workforce."
+            },
+            "number": "8304",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Protect the BALL Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8304?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-30",
+            "latestAction": {
+                "actionDate": "2024-04-30",
+                "text": "Referred to the House Committee on Education and the Workforce."
+            },
+            "number": "1183",
+            "policyArea": {
+                "name": "Sports and Recreation"
+            },
+            "title": "Commending the University of South Carolina Gamecocks women's basketball team for winning the 2024 National Collegiate Athletics Association Women's Basketball National Championship.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1183?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-01-30",
+            "latestAction": {
+                "actionDate": "2024-12-11",
+                "text": "Placed on the Union Calendar, Calendar No. 702."
+            },
+            "number": "7137",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Trafficking Survivors Relief Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7137?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-12-06",
+            "latestAction": {
+                "actionDate": "2023-12-06",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "6625",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Chinese Spy Balloon Assessment Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6625?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-02",
+            "latestAction": {
+                "actionDate": "2025-01-02",
+                "text": "Became Public Law No: 118-219."
+            },
+            "number": "6188",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To designate the facility of the United States Postal Service located at 420 Highway 17 North in Surfside Beach, South Carolina, as the \"Nancy Yount Childs Post Office Building\".",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6188?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-18",
+            "latestAction": {
+                "actionDate": "2024-12-11",
+                "text": "Became Public Law No: 118-140."
+            },
+            "number": "5536",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Grant Transparency Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5536?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-08-18",
+            "latestAction": {
+                "actionDate": "2023-08-25",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "5237",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Fentanyl Crisis Research and Evaluation Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5237?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-05",
+            "latestAction": {
+                "actionDate": "2023-05-18",
+                "text": "Received in the Senate and Read twice and referred to the Committee on the Judiciary."
+            },
+            "number": "3091",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Federal Law Enforcement Officer Service Weapon Purchase Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3091?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-09",
+            "latestAction": {
+                "actionDate": "2023-05-09",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "3141",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Targeting Child Predators Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3141?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-04-10",
+            "latestAction": {
+                "actionDate": "2024-01-31",
+                "text": "Placed on the Union Calendar, Calendar No. 304."
+            },
+            "number": "2553",
+            "policyArea": {
+                "name": "Law"
+            },
+            "title": "No More Political Prosecutions Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2553?format=json"
+        }
+    ]
+}

@@ -1,0 +1,17 @@
+{
+    "houseRequirement": {
+        "activeRecord": true,
+        "frequency": "Not later than December 11, 2019.",
+        "legalAuthority": "Public Law 115–307, section 6(a); (132 Stat. 4415)",
+        "nature": "5-year management plan for the continued operation of the Advanced National Seismic System.",
+        "number": 12895,
+        "parentAgency": "Independent Agencies, Boards, and Commissions",
+        "submittingAgency": "Geological Survey",
+        "submittingOfficial": "U.S. Geological Survey",
+        "updateDate": "2021-11-05"
+    },
+    "request": {
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

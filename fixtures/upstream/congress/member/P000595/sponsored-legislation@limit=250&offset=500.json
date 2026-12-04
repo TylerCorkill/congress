@@ -1,0 +1,3287 @@
+{
+    "pagination": {
+        "count": 928,
+        "next": "https://api.congress.gov/v3/member/P000595/sponsored-legislation?offset=750&limit=250&format=json",
+        "prev": "https://api.congress.gov/v3/member/P000595/sponsored-legislation?offset=250&limit=250&format=json"
+    },
+    "request": {
+        "bioguideId": "p000595",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 118,
+            "introducedDate": "2023-02-02",
+            "latestAction": {
+                "actionDate": "2023-02-02",
+                "text": "Submitted in the Senate, considered, and agreed to without amendment and with a preamble by Unanimous Consent. (consideration: CR S240; text: CR S237)"
+            },
+            "number": "27",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "A resolution designating February 1, 2023, as \"Blue Star Mother's Day\".",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/118/sres/27?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-09-20",
+            "latestAction": {
+                "actionDate": "2022-12-15",
+                "actionTime": "14:04:31",
+                "text": "Held at the desk."
+            },
+            "number": "4893",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Lobbying Disclosure Improvement Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/4893?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-02-04",
+            "latestAction": {
+                "actionDate": "2022-12-20",
+                "text": "Became Public Law No: 117-248."
+            },
+            "number": "231",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "PFAS Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/231?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-02-16",
+            "latestAction": {
+                "actionDate": "2022-12-20",
+                "text": "Became Public Law No: 117-254."
+            },
+            "number": "3662",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Preventing PFAS Runoff at Airports Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/3662?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-01-13",
+            "latestAction": {
+                "actionDate": "2022-12-20",
+                "text": "Became Public Law No: 117-253."
+            },
+            "number": "3499",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "A bill to amend the Post-Katrina Emergency Management Reform Act of 2006 to repeal certain obsolete requirements, and for other purposes.",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/3499?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-10-18",
+            "latestAction": {
+                "actionDate": "2022-12-27",
+                "text": "Became Public Law No: 117-322."
+            },
+            "number": "2991",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Countering Human Trafficking Act of 2021",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/2991?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-03-17",
+            "latestAction": {
+                "actionDate": "2022-12-20",
+                "text": "Became Public Law No: 117-255."
+            },
+            "number": "3875",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "Community Disaster Resilience Zones Act of 2022",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/3875?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-04-07",
+            "latestAction": {
+                "actionDate": "2022-09-15",
+                "actionTime": "12:11:11",
+                "text": "Held at the desk."
+            },
+            "number": "4057",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Strategic EV Management Act of 2022",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/4057?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-02-25",
+            "latestAction": {
+                "actionDate": "2022-10-17",
+                "text": "Became Public Law No: 117-202."
+            },
+            "number": "442",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "BRIGHT Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/442?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-03-23",
+            "latestAction": {
+                "actionDate": "2022-12-27",
+                "text": "Became Public Law No: 117-324."
+            },
+            "number": "3905",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Preventing Organizational Conflicts of Interest in Federal Acquisition Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/3905?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-05-27",
+            "latestAction": {
+                "actionDate": "2021-10-08",
+                "text": "Became Public Law No: 117-47."
+            },
+            "number": "1917",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "K-12 Cybersecurity Act of 2021",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/1917?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-07-19",
+            "latestAction": {
+                "actionDate": "2022-09-21",
+                "actionTime": "12:08:22",
+                "text": "Held at the desk."
+            },
+            "number": "4553",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Extension of Department of Homeland Security Other Transaction Authority Act of 2022",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/4553?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-04-27",
+            "latestAction": {
+                "actionDate": "2022-12-15",
+                "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 661."
+            },
+            "number": "4101",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Combating Human Rights Abuses Act of 2022",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/4101?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-10-18",
+            "latestAction": {
+                "actionDate": "2022-12-13",
+                "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 634."
+            },
+            "number": "2989",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "DHS Blue Campaign Enhancement Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/2989?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-07-21",
+            "latestAction": {
+                "actionDate": "2022-12-08",
+                "actionTime": "12:40:06",
+                "text": "Held at the desk."
+            },
+            "number": "4577",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Clear and Concise Content Act of 2022",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/4577?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-05-12",
+            "latestAction": {
+                "actionDate": "2022-10-17",
+                "text": "Became Public Law No: 117-212."
+            },
+            "number": "4205",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "PAW Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/4205?format=json"
+        },
+        {
+            "amendmentNumber": "6602",
+            "congress": 117,
+            "introducedDate": "2022-12-21",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/6602?format=json"
+        },
+        {
+            "amendmentNumber": "6603",
+            "congress": 117,
+            "introducedDate": "2022-12-21",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/6603?format=json"
+        },
+        {
+            "amendmentNumber": "6601",
+            "congress": 117,
+            "introducedDate": "2022-12-21",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/6601?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-07-22",
+            "latestAction": {
+                "actionDate": "2022-12-13",
+                "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 631."
+            },
+            "number": "2439",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "DHS Industrial Control Systems Capabilities Enhancement Act of 2021",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/2439?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-08-02",
+            "latestAction": {
+                "actionDate": "2022-08-02",
+                "text": "Read twice and referred to the Committee on Agriculture, Nutrition, and Forestry."
+            },
+            "number": "4745",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "SWAT Act of 2022",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/4745?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-05-18",
+            "latestAction": {
+                "actionDate": "2022-05-18",
+                "text": "Read twice and referred to the Committee on Commerce, Science, and Transportation."
+            },
+            "number": "4248",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "PROTECT Our Great Lakes Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/4248?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-05-27",
+            "latestAction": {
+                "actionDate": "2022-12-05",
+                "text": "Became Public Law No: 117-219."
+            },
+            "number": "1941",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "MAPS Act of 2021",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/1941?format=json"
+        },
+        {
+            "amendmentNumber": "6525",
+            "congress": 117,
+            "introducedDate": "2022-12-14",
+            "latestAction": {
+                "actionDate": "2022-12-14",
+                "text": "Amendment SA 6525 agreed to in Senate by Unanimous Consent. "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/6525?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-03-21",
+            "latestAction": {
+                "actionDate": "2022-12-02",
+                "text": "Became Public Law No: 117-218."
+            },
+            "number": "3884",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "A bill to designate the facility of the United States Postal Service located at 404 U.S. Highway 41 North in Baraga, Michigan, as the \"Cora Reynolds Anderson Post Office\".",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/3884?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-01-13",
+            "latestAction": {
+                "actionDate": "2022-12-05",
+                "text": "Became Public Law No: 117-221."
+            },
+            "number": "3510",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "Disaster Resiliency Planning Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/3510?format=json"
+        },
+        {
+            "amendmentNumber": "6505",
+            "congress": 117,
+            "introducedDate": "2022-12-06",
+            "latestAction": {
+                "actionDate": "2022-12-06",
+                "text": "Amendment SA 6505 agreed to in Senate by Unanimous Consent. "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/6505?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-05-10",
+            "latestAction": {
+                "actionDate": "2022-11-17",
+                "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 559."
+            },
+            "number": "4167",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Federal Agency Performance Act of 2022",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/4167?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-09-13",
+            "latestAction": {
+                "actionDate": "2022-09-13",
+                "text": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "4829",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "PFAS Intergovernmental Coordination Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/4829?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-01-13",
+            "latestAction": {
+                "actionDate": "2022-06-21",
+                "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 428."
+            },
+            "number": "3511",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Satellite Cybersecurity Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/3511?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-08-02",
+            "latestAction": {
+                "actionDate": "2022-08-02",
+                "text": "Read twice and referred to the Committee on the Judiciary."
+            },
+            "number": "4743",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "AVERT Future Violence Act of 2022",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/4743?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-07-19",
+            "latestAction": {
+                "actionDate": "2022-09-21",
+                "actionTime": "12:08:16",
+                "text": "Held at the desk."
+            },
+            "number": "4552",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Extension of Authority to Acquire Innovative Commercial Items Act of 2022",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/4552?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-07-29",
+            "latestAction": {
+                "actionDate": "2022-10-17",
+                "text": "Became Public Law No: 117-207."
+            },
+            "number": "2551",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "AI Training Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/2551?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-12-07",
+            "latestAction": {
+                "actionDate": "2021-12-07",
+                "text": "Read twice and referred to the Committee on Commerce, Science, and Transportation."
+            },
+            "number": "3331",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Investing in Domestic Semiconductor Manufacturing Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/3331?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-09-13",
+            "latestAction": {
+                "actionDate": "2022-09-13",
+                "text": "Submitted in the Senate, considered, and agreed to without amendment and with a preamble by Unanimous Consent. (consideration: CR S4582; text: CR S4581)"
+            },
+            "number": "760",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "A resolution expressing support for the designation of the week of September 11 through September 17 as \"Patriot Week\".",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/117/sres/760?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-10-21",
+            "latestAction": {
+                "actionDate": "2022-02-28",
+                "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 283."
+            },
+            "number": "3035",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "GOOD AI Act of 2021",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/3035?format=json"
+        },
+        {
+            "amendmentNumber": "6455",
+            "congress": 117,
+            "introducedDate": "2022-10-11",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/6455?format=json"
+        },
+        {
+            "amendmentNumber": "6464",
+            "congress": 117,
+            "introducedDate": "2022-10-11",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/6464?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-01-13",
+            "latestAction": {
+                "actionDate": "2022-07-21",
+                "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 450."
+            },
+            "number": "3502",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "Achieving Equity in Disaster Response, Recovery, and Resilience Act of 2022",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/3502?format=json"
+        },
+        {
+            "amendmentNumber": "6438",
+            "congress": 117,
+            "introducedDate": "2022-09-29",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/6438?format=json"
+        },
+        {
+            "amendmentNumber": "6391",
+            "congress": 117,
+            "introducedDate": "2022-09-29",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/6391?format=json"
+        },
+        {
+            "amendmentNumber": "6387",
+            "congress": 117,
+            "introducedDate": "2022-09-29",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/6387?format=json"
+        },
+        {
+            "amendmentNumber": "6390",
+            "congress": 117,
+            "introducedDate": "2022-09-29",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/6390?format=json"
+        },
+        {
+            "amendmentNumber": "6347",
+            "congress": 117,
+            "introducedDate": "2022-09-29",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/6347?format=json"
+        },
+        {
+            "amendmentNumber": "6220",
+            "congress": 117,
+            "introducedDate": "2022-09-29",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/6220?format=json"
+        },
+        {
+            "amendmentNumber": "6222",
+            "congress": 117,
+            "introducedDate": "2022-09-29",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/6222?format=json"
+        },
+        {
+            "amendmentNumber": "6159",
+            "congress": 117,
+            "introducedDate": "2022-09-29",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/6159?format=json"
+        },
+        {
+            "amendmentNumber": "6136",
+            "congress": 117,
+            "introducedDate": "2022-09-29",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/6136?format=json"
+        },
+        {
+            "amendmentNumber": "6084",
+            "congress": 117,
+            "introducedDate": "2022-09-29",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/6084?format=json"
+        },
+        {
+            "amendmentNumber": "6054",
+            "congress": 117,
+            "introducedDate": "2022-09-29",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/6054?format=json"
+        },
+        {
+            "amendmentNumber": "6053",
+            "congress": 117,
+            "introducedDate": "2022-09-29",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/6053?format=json"
+        },
+        {
+            "amendmentNumber": "6026",
+            "congress": 117,
+            "introducedDate": "2022-09-28",
+            "latestAction": {
+                "actionDate": "2022-09-28",
+                "text": "Amendment SA 6026 agreed to in Senate by Unanimous Consent. "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/6026?format=json"
+        },
+        {
+            "amendmentNumber": "5815",
+            "congress": 117,
+            "introducedDate": "2022-09-28",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/5815?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-02-01",
+            "latestAction": {
+                "actionDate": "2022-07-28",
+                "text": "Committee on Energy and Natural Resources. Hearings held. Hearings printed: S.Hrg. 117-473."
+            },
+            "number": "3543",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Vehicle Innovation Act of 2022",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/3543?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-03-25",
+            "latestAction": {
+                "actionDate": "2021-03-25",
+                "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+            },
+            "number": "1035",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Workforce DATA Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/1035?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-07-18",
+            "latestAction": {
+                "actionDate": "2022-07-18",
+                "text": "Read twice and referred to the Committee on Veterans' Affairs."
+            },
+            "number": "4545",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Discharge Review Board Outreach Improvement Act of 2022",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/4545?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-06-10",
+            "latestAction": {
+                "actionDate": "2021-06-10",
+                "text": "Read twice and referred to the Committee on Commerce, Science, and Transportation."
+            },
+            "number": "2007",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "FAIR Crash Tests Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/2007?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-06-24",
+            "latestAction": {
+                "actionDate": "2022-07-21",
+                "text": "Committee on Banking, Housing, and Urban Affairs. Hearings held."
+            },
+            "number": "2300",
+            "policyArea": {
+                "name": "Housing and Community Development"
+            },
+            "title": "Restoring Communities Left Behind Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/2300?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-06-23",
+            "latestAction": {
+                "actionDate": "2022-06-23",
+                "text": "Read twice and referred to the Committee on Commerce, Science, and Transportation."
+            },
+            "number": "4492",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Federal PFAS Research Evaluation Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/4492?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-07-28",
+            "latestAction": {
+                "actionDate": "2022-06-21",
+                "text": "Became Public Law No: 117-150."
+            },
+            "number": "2520",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "State and Local Government Cybersecurity Act of 2021",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/2520?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-04-13",
+            "latestAction": {
+                "actionDate": "2022-06-21",
+                "text": "Became Public Law No: 117-149."
+            },
+            "number": "1097",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Federal Rotational Cyber Workforce Program Act of 2021",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/1097?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-06-23",
+            "latestAction": {
+                "actionDate": "2022-06-16",
+                "text": "Became Public Law No: 117-145."
+            },
+            "number": "2201",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Supply Chain Security Training Act of 2021",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/2201?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-04-29",
+            "latestAction": {
+                "actionDate": "2021-04-29",
+                "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+            },
+            "number": "1487",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "ALERT Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/1487?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-04-06",
+            "latestAction": {
+                "actionDate": "2022-04-06",
+                "text": "Submitted in the Senate, considered, and agreed to without amendment and with a preamble by Unanimous Consent. (consideration: CR S2056; text: CR S2045)"
+            },
+            "number": "583",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "A resolution supporting the goals and ideals of National Safe Digging Month.",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/117/sres/583?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-04-04",
+            "latestAction": {
+                "actionDate": "2022-04-04",
+                "text": "Read twice and referred to the Committee on Commerce, Science, and Transportation."
+            },
+            "number": "3988",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Communications Security, Reliability, and Interoperability Council Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/3988?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-03-22",
+            "latestAction": {
+                "actionDate": "2022-03-22",
+                "text": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "3890",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Improving Intergovernmental Cooperation and Reducing Duplication Act of 2022",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/3890?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-09-23",
+            "latestAction": {
+                "actionDate": "2021-09-23",
+                "text": "Read twice and referred to the Committee on Finance."
+            },
+            "number": "2816",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "PIGGY BANK Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/2816?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-12-02",
+            "latestAction": {
+                "actionDate": "2022-06-21",
+                "actionTime": "14:52:29",
+                "text": "Held at the desk."
+            },
+            "number": "3309",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Securing Semiconductor Supply Chains Act of 2022",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/3309?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-03-16",
+            "latestAction": {
+                "actionDate": "2022-03-16",
+                "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+            },
+            "number": "3848",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "HEAL Act of 2022",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/3848?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-03-16",
+            "latestAction": {
+                "actionDate": "2022-03-16",
+                "text": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "3850",
+            "policyArea": {
+                "name": "Foreign Trade and International Finance"
+            },
+            "title": "Securing America's Ports of Entry Act of 2022",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/3850?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-01-10",
+            "latestAction": {
+                "actionDate": "2022-01-10",
+                "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+            },
+            "number": "3449",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Registration of Certain Foreign Establishments Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/3449?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2020-08-06",
+            "latestAction": {
+                "actionDate": "2020-08-06",
+                "text": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "4500",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Preserving Data in Government Act of 2020",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/4500?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2020-12-10",
+            "latestAction": {
+                "actionDate": "2020-12-10",
+                "text": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "5008",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Federal System Incident Response Act of 2020",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/5008?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-07-20",
+            "latestAction": {
+                "actionDate": "2021-07-20",
+                "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+            },
+            "number": "2399",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Defense Community Teacher Support Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/2399?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-10-28",
+            "latestAction": {
+                "actionDate": "2022-05-24",
+                "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 383."
+            },
+            "number": "3099",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Federal Secure Cloud Improvement and Jobs Act of 2021",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/3099?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-06-24",
+            "latestAction": {
+                "actionDate": "2022-03-08",
+                "actionTime": "20:35:46",
+                "text": "Held at the desk."
+            },
+            "number": "2299",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "CADETS Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/2299?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-04-20",
+            "latestAction": {
+                "actionDate": "2021-07-22",
+                "text": "Resolution agreed to in Senate without amendment and an amended preamble by Unanimous Consent. (consideration: CR S5056-5057; text: CR S5057)"
+            },
+            "number": "165",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "A resolution calling on the Government of the Russian Federation to provide evidence or to release United States citizen Paul Whelan.",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/117/sres/165?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-03-03",
+            "latestAction": {
+                "actionDate": "2022-02-22",
+                "text": "Became Public Law No: 117-88."
+            },
+            "number": "583",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "PRICE Act of 2021",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/583?format=json"
+        },
+        {
+            "amendmentNumber": "4955",
+            "congress": 117,
+            "introducedDate": "2022-03-01",
+            "latestAction": {
+                "actionDate": "2022-03-08",
+                "text": "Proposed amendment SA 4955 withdrawn in Senate. "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/4955?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-07-22",
+            "latestAction": {
+                "actionDate": "2021-07-22",
+                "text": "Read twice and referred to the Committee on Finance."
+            },
+            "number": "2456",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Broadcast VOICES Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/2456?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-06-21",
+            "latestAction": {
+                "actionDate": "2022-08-02",
+                "actionTime": "15:11:40",
+                "text": "Held at the desk."
+            },
+            "number": "2151",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "A bill to amend the Omnibus Crime Control and Safe Streets Act of 1968 to provide that COPS grant funds may be used for local law enforcement recruits to attend schools or academies if the recruits agree to serve in precincts of law enforcement agencies in their communities.",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/2151?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-02-08",
+            "latestAction": {
+                "actionDate": "2022-03-02",
+                "actionTime": "13:11:27",
+                "text": "Held at the desk."
+            },
+            "number": "3600",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Strengthening American Cybersecurity Act of 2022",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/3600?format=json"
+        },
+        {
+            "amendmentNumber": "5187",
+            "congress": 117,
+            "introducedDate": "2022-08-01",
+            "latestAction": {
+                "actionDate": "2022-08-01",
+                "text": "Amendment SA 5187 agreed to in Senate by Unanimous Consent. "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/5187?format=json"
+        },
+        {
+            "amendmentNumber": "5098",
+            "congress": 117,
+            "introducedDate": "2022-06-16",
+            "latestAction": {
+                "actionDate": "2022-06-16",
+                "text": "Amendment SA 5098 agreed to in Senate by Unanimous Consent. "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/5098?format=json"
+        },
+        {
+            "amendmentNumber": "5019",
+            "congress": 117,
+            "introducedDate": "2022-04-06",
+            "latestAction": {
+                "actionDate": "2022-04-06",
+                "text": "Amendment SA 5019 agreed to in Senate by Unanimous Consent. "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/5019?format=json"
+        },
+        {
+            "amendmentNumber": "4953",
+            "congress": 117,
+            "introducedDate": "2022-03-01",
+            "latestAction": {
+                "actionDate": "2022-03-01",
+                "text": "Amendment SA 4953 agreed to in Senate by Unanimous Consent. "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/4953?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2020-07-30",
+            "latestAction": {
+                "actionDate": "2020-07-30",
+                "text": "Read twice and referred to the Committee on Veterans' Affairs."
+            },
+            "number": "4373",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "A bill to amend title 38, United States Code, to make modifications to the educational assistance programs of the Department of Veterans Affairs relating to apprenticeship and on-job training for participants who become unemployed, and for other purposes.",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/4373?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-02-08",
+            "latestAction": {
+                "actionDate": "2022-02-08",
+                "text": "Submitted in the Senate, considered, and agreed to without amendment and with a preamble by Unanimous Consent. (consideration: CR S577; text: CR S577)"
+            },
+            "number": "507",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "A resolution designating February 1, 2022, as \"Blue Star Mother's Day\".",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/117/sres/507?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-06-23",
+            "latestAction": {
+                "actionDate": "2021-06-23",
+                "text": "Read twice and referred to the Committee on Finance."
+            },
+            "number": "2191",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Workforce Development Through Post-Graduation Scholarships Act of 2021",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/2191?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-03-06",
+            "latestAction": {
+                "actionDate": "2019-03-06",
+                "text": "Read twice and referred to the Committee on Finance."
+            },
+            "number": "676",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Workforce Development Through Post-Graduation Scholarships Act of 2019",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/676?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-11-16",
+            "latestAction": {
+                "actionDate": "2021-11-16",
+                "text": "Referred to the Committee on the Judiciary. (text: CR S8241-8242)"
+            },
+            "number": "448",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "A resolution designating November 19, 2021, as \"TSA Appreciation Day\".",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/117/sres/448?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-08-05",
+            "latestAction": {
+                "actionDate": "2021-08-05",
+                "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+            },
+            "number": "2620",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Making Education Affordable and Accessible Act of 2021",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/2620?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2020-07-02",
+            "latestAction": {
+                "actionDate": "2020-07-02",
+                "text": "Read twice and referred to the Committee on Rules and Administration."
+            },
+            "number": "4193",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "1619 Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/4193?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-10-30",
+            "latestAction": {
+                "actionDate": "2020-01-06",
+                "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 401."
+            },
+            "number": "2749",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "DOTGOV Act of 2019",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/2749?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2020-08-06",
+            "latestAction": {
+                "actionDate": "2020-08-06",
+                "text": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "4499",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "COVID–19 Misinformation and Disinformation Task Force Act of 2020",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/4499?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-07-30",
+            "latestAction": {
+                "actionDate": "2019-07-30",
+                "text": "Read twice and referred to the Committee on Commerce, Science, and Transportation."
+            },
+            "number": "2344",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Broadband Infrastructure Finance and Innovation Act of 2019",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/2344?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2020-06-10",
+            "latestAction": {
+                "actionDate": "2020-06-10",
+                "text": "Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+            },
+            "number": "3928",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Continuity of the Economy Act of 2020",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/3928?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-05-19",
+            "latestAction": {
+                "actionDate": "2021-05-19",
+                "text": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "1720",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Postal Service Reform Act of 2021",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/1720?format=json"
+        },
+        {
+            "amendmentNumber": "4898",
+            "congress": 117,
+            "introducedDate": "2022-01-11",
+            "latestAction": {
+                "actionDate": "2022-01-11",
+                "text": "Amendment SA 4898 agreed to in Senate by Unanimous Consent. "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/4898?format=json"
+        },
+        {
+            "amendmentNumber": "4899",
+            "congress": 117,
+            "introducedDate": "2022-01-11",
+            "latestAction": {
+                "actionDate": "2022-01-11",
+                "text": "Amendment SA 4899 agreed to in Senate by Unanimous Consent. "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/4899?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-05-26",
+            "latestAction": {
+                "actionDate": "2021-05-26",
+                "text": "Read twice and referred to the Committee on Commerce, Science, and Transportation."
+            },
+            "number": "1853",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Motorcyclist Advisory Council Act of 2021",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/1853?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-11-18",
+            "latestAction": {
+                "actionDate": "2021-11-18",
+                "text": "Read twice and referred to the Committee on Finance."
+            },
+            "number": "3246",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Preventing Diabetes in Medicare Act of 2021",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/3246?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-05-18",
+            "latestAction": {
+                "actionDate": "2021-05-18",
+                "text": "Read twice and referred to the Committee on Commerce, Science, and Transportation."
+            },
+            "number": "1681",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Promoting Service in Transportation Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/1681?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-06-24",
+            "latestAction": {
+                "actionDate": "2021-06-24",
+                "text": "Read twice and referred to the Committee on Commerce, Science, and Transportation."
+            },
+            "number": "2290",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Data Broker List Act of 2021",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/2290?format=json"
+        },
+        {
+            "amendmentNumber": "4896",
+            "congress": 117,
+            "introducedDate": "2021-12-18",
+            "latestAction": {
+                "actionDate": "2021-12-18",
+                "text": "Amendment SA 4896 agreed to in Senate by Unanimous Consent. "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/4896?format=json"
+        },
+        {
+            "amendmentNumber": "4780",
+            "congress": 117,
+            "introducedDate": "2021-11-17",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/4780?format=json"
+        },
+        {
+            "amendmentNumber": "4799",
+            "congress": 117,
+            "introducedDate": "2021-11-18",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/4799?format=json"
+        },
+        {
+            "amendmentNumber": "4779",
+            "congress": 117,
+            "introducedDate": "2021-11-17",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/4779?format=json"
+        },
+        {
+            "amendmentNumber": "4776",
+            "congress": 117,
+            "introducedDate": "2021-11-17",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/4776?format=json"
+        },
+        {
+            "amendmentNumber": "4674",
+            "congress": 117,
+            "introducedDate": "2021-11-16",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/4674?format=json"
+        },
+        {
+            "amendmentNumber": "4673",
+            "congress": 117,
+            "introducedDate": "2021-11-16",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/4673?format=json"
+        },
+        {
+            "amendmentNumber": "4647",
+            "congress": 117,
+            "introducedDate": "2021-11-15",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/4647?format=json"
+        },
+        {
+            "amendmentNumber": "4609",
+            "congress": 117,
+            "introducedDate": "2021-11-15",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/4609?format=json"
+        },
+        {
+            "amendmentNumber": "4608",
+            "congress": 117,
+            "introducedDate": "2021-11-15",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/4608?format=json"
+        },
+        {
+            "amendmentNumber": "4516",
+            "congress": 117,
+            "introducedDate": "2021-11-04",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/4516?format=json"
+        },
+        {
+            "amendmentNumber": "4522",
+            "congress": 117,
+            "introducedDate": "2021-11-04",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/4522?format=json"
+        },
+        {
+            "amendmentNumber": "4462",
+            "congress": 117,
+            "introducedDate": "2021-11-04",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/4462?format=json"
+        },
+        {
+            "amendmentNumber": "4415",
+            "congress": 117,
+            "introducedDate": "2021-11-04",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/4415?format=json"
+        },
+        {
+            "amendmentNumber": "4410",
+            "congress": 117,
+            "introducedDate": "2021-11-04",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/4410?format=json"
+        },
+        {
+            "amendmentNumber": "4421",
+            "congress": 117,
+            "introducedDate": "2021-11-04",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/4421?format=json"
+        },
+        {
+            "amendmentNumber": "4414",
+            "congress": 117,
+            "introducedDate": "2021-11-04",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/4414?format=json"
+        },
+        {
+            "amendmentNumber": "4413",
+            "congress": 117,
+            "introducedDate": "2021-11-04",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/4413?format=json"
+        },
+        {
+            "amendmentNumber": "4412",
+            "congress": 117,
+            "introducedDate": "2021-11-04",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/4412?format=json"
+        },
+        {
+            "amendmentNumber": "4411",
+            "congress": 117,
+            "introducedDate": "2021-11-04",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/4411?format=json"
+        },
+        {
+            "amendmentNumber": "4405",
+            "congress": 117,
+            "introducedDate": "2021-11-04",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/4405?format=json"
+        },
+        {
+            "amendmentNumber": "3812",
+            "congress": 117,
+            "introducedDate": "2021-08-10",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/3812?format=json"
+        },
+        {
+            "amendmentNumber": "2533",
+            "congress": 117,
+            "introducedDate": "2021-08-04",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/2533?format=json"
+        },
+        {
+            "amendmentNumber": "2464",
+            "congress": 117,
+            "introducedDate": "2021-08-03",
+            "latestAction": {
+                "actionDate": "2021-08-04",
+                "text": "Amendment SA 2464, under the order of 8/4/2021, having achieved 60 votes in the affirmative, was agreed to in Senate by Yea-Nay Vote. 96 - 2. Record Vote Number: 301. "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/2464?format=json"
+        },
+        {
+            "amendmentNumber": "2365",
+            "congress": 117,
+            "introducedDate": "2021-08-03",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/2365?format=json"
+        },
+        {
+            "amendmentNumber": "2125",
+            "congress": 117,
+            "introducedDate": "2021-07-29",
+            "latestAction": {
+                "actionDate": "2021-07-29",
+                "text": "Amendment SA 2125 agreed to in Senate by Unanimous Consent. "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/2125?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-07-30",
+            "latestAction": {
+                "actionDate": "2021-07-30",
+                "text": "Read twice and referred to the Committee on Energy and Natural Resources."
+            },
+            "number": "2571",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Flying Tiger Flight 739 Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/2571?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-10-07",
+            "latestAction": {
+                "actionDate": "2021-11-02",
+                "text": "Resolution agreed to in Senate without amendment and with a preamble by Unanimous Consent. (text: CR 10/7/2021 S7002-7003)"
+            },
+            "number": "410",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "A resolution supporting the goals and ideals of National Cybersecurity Awareness Month to raise awareness and enhance the state of cybersecurity in the United States.",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/117/sres/410?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-09-15",
+            "latestAction": {
+                "actionDate": "2021-09-30",
+                "text": "Resolution agreed to in Senate without amendment and with a preamble by Unanimous Consent. (text: 9/15/2021 CR S6527-6528)"
+            },
+            "number": "366",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "A resolution expressing support for the designation of the week of September 11 through September 17 as \"Patriot Week\".",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/117/sres/366?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-04-29",
+            "latestAction": {
+                "actionDate": "2021-04-29",
+                "text": "Read twice and referred to the Committee on Finance."
+            },
+            "number": "1510",
+            "policyArea": {
+                "name": "Foreign Trade and International Finance"
+            },
+            "title": "Self-Initiation Trade Enforcement Act of 2021",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/1510?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-07-23",
+            "latestAction": {
+                "actionDate": "2020-12-31",
+                "text": "Became Public Law No: 116-278."
+            },
+            "number": "2216",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "TEAM Veteran Caregivers Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/2216?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-03-25",
+            "latestAction": {
+                "actionDate": "2021-10-01",
+                "actionTime": "20:09:41",
+                "text": "Held at the desk."
+            },
+            "number": "1037",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Manufacturing.gov Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/1037?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-04-29",
+            "latestAction": {
+                "actionDate": "2021-04-29",
+                "text": "Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+            },
+            "number": "1490",
+            "policyArea": {
+                "name": "Housing and Community Development"
+            },
+            "title": "Housing Financial Literacy Act of 2021",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/1490?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2020-08-06",
+            "latestAction": {
+                "actionDate": "2020-12-15",
+                "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 640."
+            },
+            "number": "4472",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Ensuring Network Security Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/4472?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-05-11",
+            "latestAction": {
+                "actionDate": "2021-05-11",
+                "text": "Read twice and referred to the Committee on Commerce, Science, and Transportation."
+            },
+            "number": "1556",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "A bill to require a report on the feasibility and benefits of establishing a supply chain center of excellence.",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/1556?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-04-12",
+            "latestAction": {
+                "actionDate": "2021-04-12",
+                "text": "Read twice and referred to the Committee on Commerce, Science, and Transportation."
+            },
+            "number": "1069",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "National Institute of Manufacturing Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/1069?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2020-06-17",
+            "latestAction": {
+                "actionDate": "2020-06-17",
+                "text": "Read twice and referred to the Committee on the Judiciary."
+            },
+            "number": "3987",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "A bill to amend the Omnibus Crime Control and Safe Streets Act of 1968 to provide that COPS grant funds may be used for local law enforcement recruits to attend schools or academics if the recruits agree to serve in precincts of law enforcement agencies in their communities.",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/3987?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-05-11",
+            "latestAction": {
+                "actionDate": "2021-05-11",
+                "text": "Read twice and referred to the Committee on Commerce, Science, and Transportation."
+            },
+            "number": "1549",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "A bill to require a review of the National Aeronautics and Space Administration preference for domestic suppliers.",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/1549?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-05-10",
+            "latestAction": {
+                "actionDate": "2021-05-10",
+                "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+            },
+            "number": "1534",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "REO Act of 2021",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/1534?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-05-11",
+            "latestAction": {
+                "actionDate": "2021-05-11",
+                "text": "Read twice and referred to the Committee on Commerce, Science, and Transportation."
+            },
+            "number": "1552",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "A bill to require a report on defense and aerospace manufacturing supply chains.",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/1552?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-05-23",
+            "latestAction": {
+                "actionDate": "2020-12-31",
+                "text": "Became Public Law No: 116-275."
+            },
+            "number": "1694",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "One Small Step to Protect Human Heritage in Space Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/1694?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-03-25",
+            "latestAction": {
+                "actionDate": "2021-03-25",
+                "text": "Read twice and referred to the Committee on Commerce, Science, and Transportation."
+            },
+            "number": "1044",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "National Manufacturing Advisory Council for the 21st Century Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/1044?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-04-20",
+            "latestAction": {
+                "actionDate": "2021-04-20",
+                "text": "Read twice and referred to the Committee on Commerce, Science, and Transportation."
+            },
+            "number": "1257",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "AI Scholarship-for-Service Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/1257?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2020-06-04",
+            "latestAction": {
+                "actionDate": "2020-06-04",
+                "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+            },
+            "number": "3901",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "AI Scholarship-for-Service Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/3901?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2020-06-10",
+            "latestAction": {
+                "actionDate": "2020-06-10",
+                "text": "Read twice and referred to the Committee on Armed Services."
+            },
+            "number": "3929",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "A bill to authorize pilot programs on the remote provision by the National Guard to State governments and National Guards in other States of cybersecurity technical assistance in training, preparation, and response to cyber incidents, and for other purposes.",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/3929?format=json"
+        },
+        {
+            "amendmentNumber": "2112",
+            "congress": 117,
+            "introducedDate": "2021-06-07",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/2112?format=json"
+        },
+        {
+            "amendmentNumber": "2107",
+            "congress": 117,
+            "introducedDate": "2021-05-27",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/2107?format=json"
+        },
+        {
+            "amendmentNumber": "1935",
+            "congress": 117,
+            "introducedDate": "2021-05-24",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/1935?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-03-25",
+            "latestAction": {
+                "actionDate": "2021-03-25",
+                "text": "Read twice and referred to the Committee on Finance."
+            },
+            "number": "1033",
+            "policyArea": {
+                "name": "Social Welfare"
+            },
+            "title": "CONNECT Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/1033?format=json"
+        },
+        {
+            "amendmentNumber": "1881",
+            "congress": 117,
+            "introducedDate": "2021-05-20",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/samdt/1881?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-04-29",
+            "latestAction": {
+                "actionDate": "2021-04-29",
+                "text": "Referred to the Committee on Commerce, Science, and Transportation. (text: CR S2366)"
+            },
+            "number": "191",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "A resolution supporting the goals and ideals of National Safe Digging Month.",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/117/sres/191?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-05-08",
+            "latestAction": {
+                "actionDate": "2019-05-08",
+                "text": "Read twice and referred to the Committee on Armed Services."
+            },
+            "number": "1360",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Reserve Component DD–214 Act of 2019",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/1360?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2020-07-02",
+            "latestAction": {
+                "actionDate": "2020-07-02",
+                "text": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "4169",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "National Commission on United States Counterterrorism Policy Act of 2020",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/4169?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-02-04",
+            "latestAction": {
+                "actionDate": "2021-02-04",
+                "text": "Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+            },
+            "number": "258",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Small Business Access to Capital Act of 2021",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/117/s/258?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2020-02-13",
+            "latestAction": {
+                "actionDate": "2020-12-15",
+                "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 635."
+            },
+            "number": "3303",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Promoting Service in Transportation Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/3303?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2020-07-02",
+            "latestAction": {
+                "actionDate": "2020-07-02",
+                "text": "Read twice and referred to the Committee on Commerce, Science, and Transportation."
+            },
+            "number": "4194",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "National Institute of Manufacturing Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/4194?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2020-07-30",
+            "latestAction": {
+                "actionDate": "2020-07-30",
+                "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+            },
+            "number": "4387",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "REO Act of 2020",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/4387?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-02-12",
+            "latestAction": {
+                "actionDate": "2021-02-12",
+                "text": "Referred to the Committee on Rules and Administration. (text: CR S710-711)"
+            },
+            "number": "48",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "An original resolution authorizing expenditures by the Committee on Homeland Security and Governmental Affairs.",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/117/sres/48?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2020-05-07",
+            "latestAction": {
+                "actionDate": "2020-12-14",
+                "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 619."
+            },
+            "number": "3658",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "Achieving Racial and Ethnic Equity in Disaster Response, Recovery, and Resilience Act of 2020",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/3658?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2020-03-09",
+            "latestAction": {
+                "actionDate": "2021-01-01",
+                "text": "Became Public Law No: 116-284."
+            },
+            "number": "3418",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "STORM Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/3418?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2020-05-07",
+            "latestAction": {
+                "actionDate": "2020-05-07",
+                "text": "Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+            },
+            "number": "3639",
+            "policyArea": {
+                "name": "Housing and Community Development"
+            },
+            "title": "Housing Financial Literacy Act of 2020",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/3639?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-05-16",
+            "latestAction": {
+                "actionDate": "2019-05-16",
+                "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+            },
+            "number": "1536",
+            "policyArea": {
+                "name": "Social Welfare"
+            },
+            "title": "Age-Friendly Communities Act of 2019",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/1536?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-12-12",
+            "latestAction": {
+                "actionDate": "2019-12-12",
+                "text": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "3033",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "K–12 Cybersecurity Act of 2019",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/3033?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2020-11-18",
+            "latestAction": {
+                "actionDate": "2020-11-18",
+                "text": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "4907",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "A bill to nullify Executive Order 13957, entitled \"Creating Schedule F In The Excepted Service\".",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/4907?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-05-22",
+            "latestAction": {
+                "actionDate": "2019-05-22",
+                "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+            },
+            "number": "1619",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "VACCINES Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/1619?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2020-05-20",
+            "latestAction": {
+                "actionDate": "2020-05-20",
+                "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+            },
+            "number": "3781",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "PART Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/3781?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2020-05-20",
+            "latestAction": {
+                "actionDate": "2020-05-20",
+                "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+            },
+            "number": "3780",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "HOME Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/3780?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-06-13",
+            "latestAction": {
+                "actionDate": "2020-12-31",
+                "text": "Became Public Law No: 116-276."
+            },
+            "number": "1869",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Secure Federal LEASEs Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/1869?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-05-07",
+            "latestAction": {
+                "actionDate": "2020-12-31",
+                "text": "Became Public Law No: 116-274."
+            },
+            "number": "1342",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Great Lakes Environmental Sensitivity Index Act of 2020",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/1342?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-10-29",
+            "latestAction": {
+                "actionDate": "2020-12-31",
+                "text": "Became Public Law No: 116-280."
+            },
+            "number": "2730",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Drone Advisory Committee for the 21st Century Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/2730?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-05-14",
+            "latestAction": {
+                "actionDate": "2019-05-14",
+                "text": "Read twice and referred to the Committee on Finance."
+            },
+            "number": "1465",
+            "policyArea": {
+                "name": "Social Welfare"
+            },
+            "title": "CONNECT Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/1465?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-07-31",
+            "latestAction": {
+                "actionDate": "2020-12-21",
+                "actionTime": "16:56:31",
+                "text": "Held at the desk."
+            },
+            "number": "2353",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "PFAS Act of 2019",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/2353?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2020-12-08",
+            "latestAction": {
+                "actionDate": "2020-12-10",
+                "actionTime": "12:11:24",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "51",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "A concurrent resolution correcting the enrollment of S. 1869.",
+            "type": "SCONRES",
+            "url": "https://api.congress.gov/v3/bill/116/sconres/51?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-07-30",
+            "latestAction": {
+                "actionDate": "2019-07-30",
+                "text": "Read twice and referred to the Committee on Commerce, Science, and Transportation."
+            },
+            "number": "2342",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Data Broker List Act of 2019",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/2342?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2020-08-06",
+            "latestAction": {
+                "actionDate": "2020-08-06",
+                "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+            },
+            "number": "4492",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Safe Drugs Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/4492?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-12-12",
+            "latestAction": {
+                "actionDate": "2020-12-14",
+                "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 618."
+            },
+            "number": "3038",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "PRICE Act of 2019",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/3038?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-03-07",
+            "latestAction": {
+                "actionDate": "2019-03-07",
+                "text": "Referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "99",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "A resolution expressing the sense of the Senate that Congress should take all appropriate measures to ensure that the United States Postal Service remains an independent establishment of the Federal Government and is not subject to privatization.",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/116/sres/99?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2020-09-24",
+            "latestAction": {
+                "actionDate": "2020-12-15",
+                "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 641."
+            },
+            "number": "4719",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Helping Manufacturers Respond to COVID–19 Act of 2020",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/4719?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-02-26",
+            "latestAction": {
+                "actionDate": "2019-02-26",
+                "text": "Read twice and referred to the Committee on Finance."
+            },
+            "number": "564",
+            "policyArea": {
+                "name": "Foreign Trade and International Finance"
+            },
+            "title": "Self-Initiation Trade Enforcement Act of 2019",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/564?format=json"
+        },
+        {
+            "amendmentNumber": "2697",
+            "congress": 116,
+            "introducedDate": "2020-12-09",
+            "latestAction": {
+                "actionDate": "2020-12-09",
+                "text": "Amendment SA 2697 agreed to in Senate by Unanimous Consent. "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/116/samdt/2697?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-11-20",
+            "latestAction": {
+                "actionDate": "2019-11-20",
+                "text": "Read twice and referred to the Committee on Finance."
+            },
+            "number": "2905",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Preventing Diabetes in Medicare Act of 2019",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/2905?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-06-05",
+            "latestAction": {
+                "actionDate": "2019-06-05",
+                "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+            },
+            "number": "1738",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Workforce DATA Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/1738?format=json"
+        },
+        {
+            "amendmentNumber": "2688",
+            "congress": 116,
+            "introducedDate": "2020-11-17",
+            "latestAction": {
+                "actionDate": "2020-11-17",
+                "text": "Amendment SA 2688 agreed to in Senate by Unanimous Consent. "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/116/samdt/2688?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2020-03-12",
+            "latestAction": {
+                "actionDate": "2020-03-12",
+                "text": "Read twice and referred to the Committee on Energy and Natural Resources."
+            },
+            "number": "3472",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "A bill to increase the authorization of appropriations for the Keweenaw National Historical Park Advisory Commission.",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/3472?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2020-09-16",
+            "latestAction": {
+                "actionDate": "2020-09-16",
+                "text": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "4585",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Delivering for America Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/4585?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2020-05-20",
+            "latestAction": {
+                "actionDate": "2020-05-20",
+                "text": "Read twice and referred to the Committee on Foreign Relations."
+            },
+            "number": "3775",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "United States-Israel Military Capability Act of 2020",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/3775?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-03-26",
+            "latestAction": {
+                "actionDate": "2020-10-21",
+                "text": "Became Public Law No: 116-181."
+            },
+            "number": "881",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "PROSWIFT Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/881?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-07-10",
+            "latestAction": {
+                "actionDate": "2019-07-10",
+                "text": "Read twice and referred to the Committee on Finance."
+            },
+            "number": "2081",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Stop Drug Companies from Overcharging Seniors in Medicare Part B Act of 2019",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/2081?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-12-12",
+            "latestAction": {
+                "actionDate": "2019-12-12",
+                "text": "Read twice and referred to the Committee on Finance."
+            },
+            "number": "3034",
+            "policyArea": {
+                "name": "Foreign Trade and International Finance"
+            },
+            "title": "TAA for Automation Act of 2019",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/3034?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2020-09-16",
+            "latestAction": {
+                "actionDate": "2020-09-16",
+                "text": "Submitted in the Senate, considered, and agreed to without amendment and with a preamble by Unanimous Consent. (consideration: CR S5676; text: CR S5655)"
+            },
+            "number": "699",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "A resolution expressing support for the designation of the week of September 11 through September 17 as \"Patriot Week\".",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/116/sres/699?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-07-18",
+            "latestAction": {
+                "actionDate": "2020-10-01",
+                "text": "Became Public Law No: 116-160."
+            },
+            "number": "2193",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "CHARGE Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/2193?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2020-05-20",
+            "latestAction": {
+                "actionDate": "2020-05-20",
+                "text": "Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+            },
+            "number": "3774",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "A bill to amend the CARES Act to establish a Community Capital Investment Program, and for other purposes.",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/3774?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2020-06-25",
+            "latestAction": {
+                "actionDate": "2020-06-25",
+                "text": "Read twice and referred to the Committee on Veterans' Affairs."
+            },
+            "number": "4070",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "A bill to designate the medical center of the Department of Veterans Affairs in Ann Arbor, Michigan, as the \"Lieutenant Colonel Charles S. Kettles Department of Veterans Affairs Medical Center\".",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/4070?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2020-09-10",
+            "latestAction": {
+                "actionDate": "2020-09-10",
+                "text": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "4561",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Nonpartisan Postmaster General Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/4561?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-04-03",
+            "latestAction": {
+                "actionDate": "2020-09-09",
+                "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 527."
+            },
+            "number": "1004",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Securing America's Ports of Entry Act of 2019",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/1004?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2020-08-13",
+            "latestAction": {
+                "actionDate": "2020-08-13",
+                "text": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "4527",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Delivering for America Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/4527?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2020-07-20",
+            "latestAction": {
+                "actionDate": "2020-07-20",
+                "text": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "4226",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Assessing a Cyber State of Distress Act of 2020",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/4226?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-08-01",
+            "latestAction": {
+                "actionDate": "2019-08-01",
+                "text": "Read twice and referred to the Committee on the Judiciary."
+            },
+            "number": "2434",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "National Criminal Justice Commission Act of 2019",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/2434?format=json"
+        },
+        {
+            "amendmentNumber": "2498",
+            "congress": 116,
+            "introducedDate": "2020-07-27",
+            "latestAction": {
+                "actionDate": "2020-07-27",
+                "text": "Amendment SA 2498 agreed to in Senate by Unanimous Consent. "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/116/samdt/2498?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-09-12",
+            "latestAction": {
+                "actionDate": "2019-09-12",
+                "text": "Submitted in the Senate, considered, and agreed to without amendment and with a preamble by Unanimous Consent. (consideration: CR S5482; text: CR S5477)"
+            },
+            "number": "311",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "A resolution expressing support for the designation of the week of September 11 through September 17 as \"Patriot Week\".",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/116/sres/311?format=json"
+        },
+        {
+            "amendmentNumber": "2473",
+            "congress": 116,
+            "introducedDate": "2020-07-20",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/116/samdt/2473?format=json"
+        },
+        {
+            "amendmentNumber": "2474",
+            "congress": 116,
+            "introducedDate": "2020-07-20",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/116/samdt/2474?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-06-13",
+            "latestAction": {
+                "actionDate": "2019-11-26",
+                "text": "Referred to the Committee on Homeland Security, and in addition to the Committees on Oversight and Reform, and Energy and Commerce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "1846",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "State and Local Government Cybersecurity Act of 2019",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/1846?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2020-03-20",
+            "latestAction": {
+                "actionDate": "2020-03-20",
+                "text": "Read twice and referred to the Committee on Small Business and Entrepreneurship."
+            },
+            "number": "3551",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Small Business Access to Capital Act of 2020",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/3551?format=json"
+        },
+        {
+            "amendmentNumber": "1753",
+            "congress": 116,
+            "introducedDate": "2020-06-24",
+            "latestAction": {
+                "actionDate": "2020-07-02",
+                "text": "Amendment SA 1753 agreed to in Senate by Voice Vote. "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/116/samdt/1753?format=json"
+        },
+        {
+            "amendmentNumber": "2275",
+            "congress": 116,
+            "introducedDate": "2020-06-29",
+            "latestAction": {
+                "actionDate": "2020-07-02",
+                "text": "Amendment SA 2275 agreed to in Senate by Voice Vote. "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/116/samdt/2275?format=json"
+        },
+        {
+            "amendmentNumber": "2273",
+            "congress": 116,
+            "introducedDate": "2020-06-29",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/116/samdt/2273?format=json"
+        },
+        {
+            "amendmentNumber": "2274",
+            "congress": 116,
+            "introducedDate": "2020-06-29",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/116/samdt/2274?format=json"
+        },
+        {
+            "amendmentNumber": "1936",
+            "congress": 116,
+            "introducedDate": "2020-06-25",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/116/samdt/1936?format=json"
+        },
+        {
+            "amendmentNumber": "1939",
+            "congress": 116,
+            "introducedDate": "2020-06-25",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/116/samdt/1939?format=json"
+        },
+        {
+            "amendmentNumber": "1938",
+            "congress": 116,
+            "introducedDate": "2020-06-25",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/116/samdt/1938?format=json"
+        },
+        {
+            "amendmentNumber": "1937",
+            "congress": 116,
+            "introducedDate": "2020-06-25",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/116/samdt/1937?format=json"
+        },
+        {
+            "amendmentNumber": "1935",
+            "congress": 116,
+            "introducedDate": "2020-06-25",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/116/samdt/1935?format=json"
+        },
+        {
+            "amendmentNumber": "1934",
+            "congress": 116,
+            "introducedDate": "2020-06-25",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/116/samdt/1934?format=json"
+        },
+        {
+            "amendmentNumber": "1933",
+            "congress": 116,
+            "introducedDate": "2020-06-25",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/116/samdt/1933?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-09-26",
+            "latestAction": {
+                "actionDate": "2020-03-02",
+                "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 436."
+            },
+            "number": "2560",
+            "policyArea": {
+                "name": "Economics and Public Finance"
+            },
+            "title": "Congressional Budget Justification Transparency Act of 2019",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/2560?format=json"
+        },
+        {
+            "amendmentNumber": "1752",
+            "congress": 116,
+            "introducedDate": "2020-06-24",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/116/samdt/1752?format=json"
+        },
+        {
+            "amendmentNumber": "1751",
+            "congress": 116,
+            "introducedDate": "2020-06-24",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/116/samdt/1751?format=json"
+        },
+        {
+            "amendmentNumber": "1750",
+            "congress": 116,
+            "introducedDate": "2020-06-24",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/116/samdt/1750?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-09-17",
+            "latestAction": {
+                "actionDate": "2019-09-17",
+                "text": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "2485",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "HOTEL Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/2485?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-02-28",
+            "latestAction": {
+                "actionDate": "2019-02-28",
+                "text": "Read twice and referred to the Committee on Veterans' Affairs."
+            },
+            "number": "598",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "BRAVE Act of 2019",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/598?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2017-09-19",
+            "latestAction": {
+                "actionDate": "2017-09-19",
+                "text": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "1832",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Heightened Oversight of Travel, Eating, and Lodging Act of 2017",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/115/s/1832?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2020-03-10",
+            "latestAction": {
+                "actionDate": "2020-03-10",
+                "text": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "3433",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Department of Homeland Security Office for Civil Rights and Civil Liberties Authorization Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/3433?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-09-25",
+            "latestAction": {
+                "actionDate": "2019-09-25",
+                "text": "Resolution agreed to in Senate without amendment by Voice Vote. (text: CR S5709)"
+            },
+            "number": "334",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "A resolution instructing the managers on the part of the Senate on the bill S. 1790 (116th Congress) to insist upon the provisions contained in section 316 of the Senate bill (relating to a prohibition on the use of perfluoroalkyl substances and polyfluoroalkyl substances for land-based applications of firefighting foam).",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/116/sres/334?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-06-18",
+            "latestAction": {
+                "actionDate": "2019-06-18",
+                "text": "Read twice and referred to the Committee on Energy and Natural Resources."
+            },
+            "number": "1891",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Flying Tiger Flight 739 Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/1891?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-08-01",
+            "latestAction": {
+                "actionDate": "2019-08-01",
+                "text": "Read twice and referred to the Committee on Finance."
+            },
+            "number": "2433",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Expanding Broadcast Ownership Opportunities Act of 2019",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/2433?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-06-27",
+            "latestAction": {
+                "actionDate": "2019-06-27",
+                "text": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "2046",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "Protect Health Care for Retired Public Safety Officers Act of 2019",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/2046?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2020-03-12",
+            "latestAction": {
+                "actionDate": "2020-03-12",
+                "text": "Read twice and referred to the Committee on Finance."
+            },
+            "number": "3497",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Pandemic Unemployment Assistance Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/3497?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2020-03-24",
+            "latestAction": {
+                "actionDate": "2020-03-24",
+                "text": "Read twice and referred to the Committee on Finance."
+            },
+            "number": "3577",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "A bill to amend the Internal Revenue Code of 1986 to provide a tax exemption for distilled spirits used for hand sanitizer.",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/3577?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-07-11",
+            "latestAction": {
+                "actionDate": "2020-03-03",
+                "text": "Became Public Law No: 116-122."
+            },
+            "number": "2107",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Protecting America's Food and Agriculture Act of 2019",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/2107?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2020-02-27",
+            "latestAction": {
+                "actionDate": "2020-02-27",
+                "text": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "3345",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Synthetic Opioid Exposure Prevention and Training Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/3345?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-03-12",
+            "latestAction": {
+                "actionDate": "2020-03-26",
+                "text": "Became Public Law No: 116-134."
+            },
+            "number": "760",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Support for Veterans in Effective Apprenticeships Act of 2019",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/760?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2020-03-12",
+            "latestAction": {
+                "actionDate": "2020-03-12",
+                "text": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "3476",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "Coronavirus Worker Relief Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/3476?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-09-10",
+            "latestAction": {
+                "actionDate": "2019-09-10",
+                "text": "Read twice and referred to the Committee on Energy and Natural Resources."
+            },
+            "number": "2455",
+            "policyArea": {
+                "name": "Arts, Culture, Religion"
+            },
+            "title": "National Historic Vehicle Register Act of 2019",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/2455?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-06-27",
+            "latestAction": {
+                "actionDate": "2019-06-27",
+                "text": "Read twice and referred to the Committee on Small Business and Entrepreneurship."
+            },
+            "number": "2034",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Small Business Cybersecurity Assistance Act of 2019",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/2034?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-09-11",
+            "latestAction": {
+                "actionDate": "2019-09-11",
+                "text": "Referred to the Committee on Foreign Relations. (text: CR S5449)"
+            },
+            "number": "308",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "A resolution calling on the Government of the Russian Federation to provide evidence or to release United States citizen Paul Whelan.",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/116/sres/308?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-12-04",
+            "latestAction": {
+                "actionDate": "2019-12-04",
+                "text": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "2974",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "U.S. Postal Service Opioid and Illicit Drug Strategy Act of 2019",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/2974?format=json"
+        },
+        {
+            "amendmentNumber": "1459",
+            "congress": 116,
+            "introducedDate": "2020-03-03",
+            "latestAction": {
+                "actionDate": "2020-03-03",
+                "text": "Amendment SA 1459 agreed to in Senate by Unanimous Consent. "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/116/samdt/1459?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-05-09",
+            "latestAction": {
+                "actionDate": "2019-11-08",
+                "text": "Referred to the House Committee on Oversight and Reform."
+            },
+            "number": "1388",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Supply Chain Counterintelligence Training Act of 2019",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/1388?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2017-04-27",
+            "latestAction": {
+                "actionDate": "2018-02-14",
+                "text": "Committee on Energy and Natural Resources Subcommittee on National Parks. Hearings held. With printed Hearing: S.Hrg. 115-504."
+            },
+            "number": "966",
+            "policyArea": {
+                "name": "Arts, Culture, Religion"
+            },
+            "title": "National Historic Vehicle Register Act of 2017",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/115/s/966?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-06-13",
+            "latestAction": {
+                "actionDate": "2019-06-13",
+                "text": "Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+            },
+            "number": "1843",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "Outsourcing Accountability Act of 2019",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/1843?format=json"
+        },
+        {
+            "congress": 114,
+            "introducedDate": "2015-02-25",
+            "latestAction": {
+                "actionDate": "2015-10-07",
+                "text": "Became Public Law No: 114-65."
+            },
+            "number": "565",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Federal Vehicle Repair Cost Savings Act of 2015",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/114/s/565?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-03-07",
+            "latestAction": {
+                "actionDate": "2019-03-07",
+                "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+            },
+            "number": "718",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Making Education Affordable and Accessible Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/718?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-03-14",
+            "latestAction": {
+                "actionDate": "2019-03-14",
+                "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+            },
+            "number": "808",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "ALERT Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/808?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-05-16",
+            "latestAction": {
+                "actionDate": "2019-05-16",
+                "text": "Read twice and referred to the Committee on Armed Services."
+            },
+            "number": "1534",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "A bill to require the Secretary of Defense to conduct an assessment of quantum computing technology to address problems associated with exposure to PFAS, and for other purposes.",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/1534?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2018-11-29",
+            "latestAction": {
+                "actionDate": "2018-11-29",
+                "text": "Read twice and referred to the Committee on Environment and Public Works."
+            },
+            "number": "3678",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "A bill to amend the Federal Assets Sale and Transfer Act of 2016 to provide flexibility with respect to the leaseback of certain Federal real property, and for other purposes.",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/115/s/3678?format=json"
+        }
+    ]
+}

@@ -1,0 +1,30 @@
+{
+    "request": {
+        "communicationNum": "3445",
+        "congress": "118",
+        "contentType": "application/json",
+        "execCommunicationType": "ec",
+        "format": "json"
+    },
+    "senateCommunication": {
+        "abstract": "A communication from the Director of Oversight, Animal and Plant Health Inspection Service, Department of Agriculture, transmitting, pursuant to law, the report of a rule entitled \"Importation of Fresh Beef From Paraguay\" ((RIN0579-AE73)(Docket No. APHIS-2018-0007)) received in the Office of the President of the Senate on January 30, 2024; to the Committee on Agriculture, Nutrition, and Forestry. *EC-3445 was mistitled when printed in the Congressional Record of February 5, 2024. A Record correction has been made. For that reason, the Senate considers this EC to have been received on February 12, 2024. ",
+        "chamber": "Senate",
+        "committees": [
+            {
+                "name": "Agriculture, Nutrition, and Forestry Committee",
+                "referralDate": "2024-02-05",
+                "systemCode": "ssaf00",
+                "url": "https://api.congress.gov/v3/committee/senate/ssaf00?format=json"
+            }
+        ],
+        "communicationType": {
+            "code": "EC",
+            "name": "Executive Communication"
+        },
+        "congress": 118,
+        "congressionalRecordDate": "2024-02-05",
+        "number": 3445,
+        "sessionNumber": 2,
+        "updateDate": "2026-08-10T13:11:41Z"
+    }
+}

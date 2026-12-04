@@ -1,0 +1,114 @@
+{
+    "committeeMeeting": {
+        "chamber": "House",
+        "committees": [
+            {
+                "systemCode": "hlvc00",
+                "url": "https://api.congress.gov/v3/committee/house/hlvc00?format=json"
+            }
+        ],
+        "congress": 118,
+        "date": "2023-06-13T14:30:00Z",
+        "eventId": "116091",
+        "location": {
+            "building": "Rayburn House Office Building",
+            "room": "2154"
+        },
+        "meetingDocuments": [
+            {
+                "description": "UC - Raskin - Staff Report - Select Subcommittee on the Coronavirus Crisis",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "UC - Raskin - Staff Report - Select Subcommittee on the Coronavirus Crisis",
+                "url": "https://www.congress.gov/118/meeting/house/116091/documents/HHRG-118-VC00-20230613-SD004.pdf"
+            },
+            {
+                "description": "Memo",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Memo",
+                "url": "https://www.congress.gov/118/meeting/house/116091/documents/HHRG-118-VC00-20230613-SD002.pdf"
+            },
+            {
+                "description": "Attendance Sheet",
+                "documentType": "Hearing: Member Roster",
+                "format": "PDF",
+                "name": "Attendance Sheet",
+                "url": "https://www.congress.gov/118/meeting/house/116091/documents/HHRG-118-VC00-20230613-MbrRoster.pdf"
+            },
+            {
+                "description": "Notice",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Notice",
+                "url": "https://www.congress.gov/118/meeting/house/116091/documents/HHRG-118-VC00-20230613-SD001.pdf"
+            },
+            {
+                "description": "Hearing Transcript",
+                "documentType": "Hearing: Transcript",
+                "format": "PDF",
+                "name": "Hearing Transcript",
+                "url": "https://www.congress.gov/118/meeting/house/116091/documents/HHRG-118-VC00-Transcript-20230613.pdf"
+            },
+            {
+                "description": "UC - Bera - Report - Center for Strategic & International Studies Commission",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "UC - Bera - Report - Center for Strategic & International Studies Commission",
+                "url": "https://www.congress.gov/118/meeting/house/116091/documents/HHRG-118-VC00-20230613-SD003.pdf"
+            },
+            {
+                "description": "UC - Miller-Meeks - Report - Jama Network Open",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "UC - Miller-Meeks - Report - Jama Network Open",
+                "url": "https://www.congress.gov/118/meeting/house/116091/documents/HHRG-118-VC00-20230613-SD005.pdf"
+            }
+        ],
+        "meetingStatus": "Scheduled",
+        "title": "“Oversight of CDC Policies and Decisions During the COVID-19 Pandemic”",
+        "type": "Hearing",
+        "updateDate": "2026-05-28T13:48:55Z",
+        "videos": [
+            {
+                "name": "Select Subcommittee Hearing",
+                "url": "https://www.congress.gov/event/118th-Congress/house-event/116091"
+            },
+            {
+                "name": "Select Subcommittee Hearing",
+                "url": "https://www.youtube.com/watch?v=oNS7xSIXHiE"
+            }
+        ],
+        "witnessDocuments": [
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116091/witnesses/HHRG-118-VC00-Bio-WalenskyR-20230613.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116091/witnesses/HHRG-118-VC00-Wstate-WalenskyR-20230613.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116091/witnesses/HHRG-118-VC00-TTF-WalenskyR-20230613.pdf"
+            }
+        ],
+        "witnesses": [
+            {
+                "name": "Ms. Rochelle Walensky",
+                "organization": "U.S. Centers for Disease Control and Prevention",
+                "position": "Director"
+            }
+        ]
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "eventId": "116091",
+        "format": "json"
+    }
+}

@@ -1,0 +1,649 @@
+{
+    "pagination": {
+        "count": 43
+    },
+    "request": {
+        "bioguideId": "s001222",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "amendmentNumber": "803",
+            "congress": 118,
+            "introducedDate": "2023-11-15",
+            "latestAction": {
+                "actionDate": "2023-11-15",
+                "actionTime": "00:06:09",
+                "text": "On agreeing to the Santos amendment (A079) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/803?format=json"
+        },
+        {
+            "amendmentNumber": "654",
+            "congress": 118,
+            "introducedDate": "2023-11-07",
+            "latestAction": {
+                "actionDate": "2023-11-07",
+                "actionTime": "22:15:14",
+                "text": "On agreeing to the Santos amendment (A043) Failed by recorded vote: 112 - 318 (Roll no. 620)."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/654?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-29",
+            "latestAction": {
+                "actionDate": "2023-09-29",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "94",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Proposing an amendment to the Constitution of the United States limiting pay for Members of Congress and requiring legislation to reduce the national debt.",
+            "type": "HJRES",
+            "url": "https://api.congress.gov/v3/bill/118/hjres/94?format=json"
+        },
+        {
+            "amendmentNumber": "389",
+            "congress": 118,
+            "introducedDate": "2023-09-27",
+            "latestAction": {
+                "actionDate": "2023-09-27",
+                "actionTime": "16:11:34",
+                "text": "On agreeing to the Santos amendment (A002) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/389?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-18",
+            "latestAction": {
+                "actionDate": "2023-09-18",
+                "text": "Referred to the House Committee on Science, Space, and Technology."
+            },
+            "number": "5529",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "To require a study of the risk of space debris impacting a metropolitan area, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5529?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-14",
+            "latestAction": {
+                "actionDate": "2023-09-26",
+                "text": "Referred to the Subcommittee on Livestock, Dairy, and Poultry."
+            },
+            "number": "5462",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "To amend the Federal Meat Inspection Act and the Poultry Products Inspection Act to require that the slaughter date, package date, freeze date, and country of origin be labeled on meat and poultry products.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5462?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-08-25",
+            "latestAction": {
+                "actionDate": "2023-09-01",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "5288",
+            "policyArea": {
+                "name": "Civil Rights and Liberties, Minority Issues"
+            },
+            "title": "Securing Women’s Independence For Today Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5288?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-08-18",
+            "latestAction": {
+                "actionDate": "2023-08-25",
+                "text": "Referred to the Subcommittee on Environment, Manufacturing, and Critical Materials."
+            },
+            "number": "5243",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Less Talk More Action Water Modernization Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5243?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-25",
+            "latestAction": {
+                "actionDate": "2023-07-25",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "4843",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Americans First OPT Reform Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4843?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-20",
+            "latestAction": {
+                "actionDate": "2023-07-20",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "4808",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Secure our Borders from the CCP Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4808?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-20",
+            "latestAction": {
+                "actionDate": "2023-07-20",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "4807",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Deep State Accountability Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4807?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-20",
+            "latestAction": {
+                "actionDate": "2023-08-24",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "4809",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "SAVES Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4809?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-20",
+            "latestAction": {
+                "actionDate": "2023-07-20",
+                "text": "Referred to the Committee on Appropriations, and in addition to the Committee on Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "4810",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "To rescind certain balances made available to the Internal Revenue Service and appropriate such amounts to the Department of State Passport Office.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4810?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-20",
+            "latestAction": {
+                "actionDate": "2023-08-24",
+                "text": "Referred to the Subcommittee on Livestock, Dairy, and Poultry."
+            },
+            "number": "4805",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "American Meat Industry Protection Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4805?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-20",
+            "latestAction": {
+                "actionDate": "2023-07-20",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "4806",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Protection of American Land Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4806?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-21",
+            "latestAction": {
+                "actionDate": "2023-06-21",
+                "text": "Referred to the Subcommittee on Border Security and Enforcement."
+            },
+            "number": "4230",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "The Fund Our Border Not The IRS Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4230?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-21",
+            "latestAction": {
+                "actionDate": "2023-06-21",
+                "text": "Referred to the Subcommittee on Border Security and Enforcement."
+            },
+            "number": "53",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Calling on the President to sign H.R. 2 of the 118th Congress, the Secure the Border Act of 2023.",
+            "type": "HCONRES",
+            "url": "https://api.congress.gov/v3/bill/118/hconres/53?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-20",
+            "latestAction": {
+                "actionDate": "2024-06-12",
+                "actionTime": "11:24:35",
+                "text": "ASSUMING FIRST SPONSORSHIP - Mr. Biggs asked unanimous consent that he may hereafter be considered as the first sponsor of H.R. 4205, a bill originally introduced by Representative Santos, for the purpose of adding cosponsors and requesting reprintings pursuant to clause 7 of rule XII. Agreed to without objection."
+            },
+            "number": "4205",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Drain the Intelligence Community Swamp Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4205?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-15",
+            "latestAction": {
+                "actionDate": "2023-06-15",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "4142",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "CCP Wrongful Death Accountability Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4142?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-13",
+            "latestAction": {
+                "actionDate": "2023-06-15",
+                "text": "Sponsor introductory remarks on measure. (CR H2953-2955)"
+            },
+            "number": "52",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Condemning Cuba and the Chinese Communist Party for discussing and implementing an agreement to build a Chinese Communist Party spy base on the island of Cuba, 90 miles from the United States.",
+            "type": "HCONRES",
+            "url": "https://api.congress.gov/v3/bill/118/hconres/52?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-12",
+            "latestAction": {
+                "actionDate": "2023-06-15",
+                "text": "Sponsor introductory remarks on measure. (CR H2953-2955)"
+            },
+            "number": "4001",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "To prohibit arms sales, cybersecurity sales, and military sales with the People's Republic of China and the Chinese Communist Party.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4001?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-12",
+            "latestAction": {
+                "actionDate": "2023-06-15",
+                "text": "Sponsor introductory remarks on measure. (CR H2953-2955)"
+            },
+            "number": "4000",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "CCP Virus Reimbursement For States Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4000?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-12",
+            "latestAction": {
+                "actionDate": "2023-06-15",
+                "text": "Sponsor introductory remarks on measure. (CR H2953-2955)"
+            },
+            "number": "51",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Agreeing that the Chinese Communist Party is the greatest threat to freedom and to the free world.",
+            "type": "HCONRES",
+            "url": "https://api.congress.gov/v3/bill/118/hconres/51?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-07",
+            "latestAction": {
+                "actionDate": "2023-06-07",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "3886",
+            "policyArea": {
+                "name": "Law"
+            },
+            "title": "GUO Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3886?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-31",
+            "latestAction": {
+                "actionDate": "2023-06-15",
+                "text": "Sponsor introductory remarks on measure. (CR H2953-2955)"
+            },
+            "number": "3757",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Defund the CCP On Campus Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3757?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-25",
+            "latestAction": {
+                "actionDate": "2023-06-15",
+                "text": "Sponsor introductory remarks on measure. (CR H2953-2955)"
+            },
+            "number": "3664",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "To prohibit the availability of Federal funds to the World Health Organization pending the conduct of an investigation relating to the influence over such organization by Chinese Communist Party, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3664?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-25",
+            "latestAction": {
+                "actionDate": "2023-05-25",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "50",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Expressing congressional disapproval of the actions taken by Dictator President Guillermo Lasso of Ecuador for dissolving the National Assembly and silencing the voice of his opposition in an effort to evade impeachment.",
+            "type": "HCONRES",
+            "url": "https://api.congress.gov/v3/bill/118/hconres/50?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-23",
+            "latestAction": {
+                "actionDate": "2023-06-15",
+                "text": "Sponsor introductory remarks on measure. (CR H2953-2955)"
+            },
+            "number": "3597",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "To direct the President to impose sanctions on the People's Republic of China.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3597?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-23",
+            "latestAction": {
+                "actionDate": "2023-06-15",
+                "text": "Sponsor introductory remarks on measure. (CR H2953-2955)"
+            },
+            "number": "3598",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "To direct the Secretary of State to conduct a comprehensive study assessing the Chinese Communist Party's role in the distribution of fentanyl in the United States.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3598?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-23",
+            "latestAction": {
+                "actionDate": "2023-06-15",
+                "text": "Sponsor introductory remarks on measure. (CR H2953-2955)"
+            },
+            "number": "48",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Condemning the Chinese Communist Party for the Wuhan Lab \"leak\" causing the deadly COVID-19 pandemic.",
+            "type": "HCONRES",
+            "url": "https://api.congress.gov/v3/bill/118/hconres/48?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-18",
+            "latestAction": {
+                "actionDate": "2023-05-18",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "45",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "The Hands Off Our Election Resolution of 2023",
+            "type": "HCONRES",
+            "url": "https://api.congress.gov/v3/bill/118/hconres/45?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-18",
+            "latestAction": {
+                "actionDate": "2023-06-15",
+                "text": "Sponsor introductory remarks on measure. (CR H2953-2955)"
+            },
+            "number": "421",
+            "policyArea": {
+                "name": "Foreign Trade and International Finance"
+            },
+            "title": "Expressing the sense of the House of Representatives that the Chinese Communist Party should be held accountable for present day efforts of knowingly and intentionally manipulating their currency.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/421?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-04-17",
+            "latestAction": {
+                "actionDate": "2023-04-17",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "2632",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Secure Our Border and Our Streets Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2632?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-04-17",
+            "latestAction": {
+                "actionDate": "2023-04-17",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "2637",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "To amend the Internal Revenue Code of 1986 to waive the early withdrawal penalty on certain distributions from qualified retirement plans.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2637?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-04-17",
+            "latestAction": {
+                "actionDate": "2023-04-17",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "2636",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "To amend the Public Health Service Act to include neuropathy in the list of conditions covered by the World Trade Center Health Program, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2636?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-04-17",
+            "latestAction": {
+                "actionDate": "2023-04-17",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "2635",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "The Big-Tech Accountability Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2635?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-04-17",
+            "latestAction": {
+                "actionDate": "2023-04-26",
+                "text": "Sponsor introductory remarks on measure. (CR H2044)"
+            },
+            "number": "2634",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "To amend the Internal Revenue Code of 1986 to make alimony deductible.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2634?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-04-17",
+            "latestAction": {
+                "actionDate": "2023-04-17",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "2633",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Terrorist Organization Classification Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2633?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-04-17",
+            "latestAction": {
+                "actionDate": "2023-04-26",
+                "text": "Sponsor introductory remarks on measure. (CR H2044)"
+            },
+            "number": "2631",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "MINAJ Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2631?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-03-30",
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "2404",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Women’s Rights and Protection Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2404?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-03-23",
+            "latestAction": {
+                "actionDate": "2023-03-23",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "1736",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Equality and Fiscal Accountability Protection Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1736?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-03-10",
+            "latestAction": {
+                "actionDate": "2023-03-10",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "1528",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Executive Mental Competency Protection Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1528?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-02-28",
+            "latestAction": {
+                "actionDate": "2023-02-28",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "1260",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "SALT Relief Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1260?format=json"
+        }
+    ]
+}

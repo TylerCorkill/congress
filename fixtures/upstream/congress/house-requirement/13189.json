@@ -1,0 +1,17 @@
+{
+    "houseRequirement": {
+        "activeRecord": true,
+        "frequency": "When specified circumstances arise.",
+        "legalAuthority": "33 U.S.C. 1126(b); Public Law 89–454, section 207(b) (as amended by Public Law 116–221, section 7(2)); (134 Stat. 1059)",
+        "nature": "Designation of national sea grant colleges and sea grant institutes.",
+        "number": 13189,
+        "parentAgency": "Department of Commerce",
+        "submittingAgency": "Department of Commerce",
+        "submittingOfficial": "Secretary",
+        "updateDate": "2021-11-05"
+    },
+    "request": {
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

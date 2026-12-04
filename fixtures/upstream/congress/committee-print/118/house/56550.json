@@ -1,0 +1,33 @@
+{
+    "committeePrint": [
+        {
+            "chamber": "House",
+            "citation": "118th Congress",
+            "committees": [
+                {
+                    "name": "Appropriations Committee",
+                    "systemCode": "hsap00",
+                    "url": "https://api.congress.gov/v3/committee/house/hsap00?format=json"
+                }
+            ],
+            "congress": 118,
+            "jacketNumber": 56550,
+            "text": {
+                "count": 2,
+                "url": "https://api.congress.gov/v3/committee-print/118/house/56550/text?format=json"
+            },
+            "title": "CONSOLIDATED APPROPRIATIONS ACT, 2024",
+            "updateDate": "2025-01-14T13:45:22Z"
+        }
+    ],
+    "pagination": {
+        "count": 1
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "56550"
+    }
+}

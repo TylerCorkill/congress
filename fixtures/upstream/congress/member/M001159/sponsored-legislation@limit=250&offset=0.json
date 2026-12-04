@@ -1,0 +1,3220 @@
+{
+    "pagination": {
+        "count": 215
+    },
+    "request": {
+        "bioguideId": "m001159",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 118,
+            "introducedDate": "2024-12-04",
+            "latestAction": {
+                "actionDate": "2024-12-04",
+                "text": "Referred to the Committee on Ways and Means, and in addition to the Committee on Veterans' Affairs, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "10296",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "ABLE Tomorrow Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10296?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-06",
+            "latestAction": {
+                "actionDate": "2024-09-17",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "9484",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "RELIEVE Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9484?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-28",
+            "latestAction": {
+                "actionDate": "2024-06-28",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "8905",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "MIRACLE Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8905?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-25",
+            "latestAction": {
+                "actionDate": "2024-06-25",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "8818",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "American Privacy Rights Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8818?format=json"
+        },
+        {
+            "amendmentNumber": "953",
+            "congress": 118,
+            "introducedDate": "2024-06-04",
+            "latestAction": {
+                "actionDate": "2024-06-04",
+                "actionTime": "15:02:44",
+                "text": "On agreeing to the Rodgers (WA) amendment (A026) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/953?format=json"
+        },
+        {
+            "amendmentNumber": "952",
+            "congress": 118,
+            "introducedDate": "2024-06-04",
+            "latestAction": {
+                "actionDate": "2024-06-04",
+                "actionTime": "14:59:37",
+                "text": "On agreeing to the Rodgers (WA) amendment (A025) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/952?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-14",
+            "latestAction": {
+                "actionDate": "2024-05-17",
+                "text": "Referred to the Subcommittee on Environment, Manufacturing, and Critical Materials."
+            },
+            "number": "8395",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "AUDIT EPA Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8395?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-23",
+            "latestAction": {
+                "actionDate": "2024-04-26",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "8106",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "To amend title XIX of the Social Security Act to increase transparency and expand coverage options with respect to home and community-based services under a Medicaid waiver.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8106?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-10",
+            "latestAction": {
+                "actionDate": "2024-04-10",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "1130",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Supporting the designation of April 2024 as the \"Month of the Military Child\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1130?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-16",
+            "latestAction": {
+                "actionDate": "2024-02-16",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "7405",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Hannah Cvancara Service Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7405?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-16",
+            "latestAction": {
+                "actionDate": "2024-09-18",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+            },
+            "number": "7406",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "DeOndra Dixon INCLUDE Project Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7406?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-07",
+            "latestAction": {
+                "actionDate": "2024-02-09",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "7268",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "DeOndra Dixon INCLUDE Project Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7268?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-15",
+            "latestAction": {
+                "actionDate": "2024-12-05",
+                "text": "Placed on the Union Calendar, Calendar No. 670."
+            },
+            "number": "6435",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "MALDEN Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6435?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-08",
+            "latestAction": {
+                "actionDate": "2023-12-11",
+                "actionTime": "19:13:20",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "5378",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Lower Costs, More Transparency Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5378?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-20",
+            "latestAction": {
+                "actionDate": "2023-09-21",
+                "text": "Referred to the Subcommittee on Forestry."
+            },
+            "number": "4228",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "FORESTS Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4228?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-08-01",
+            "latestAction": {
+                "actionDate": "2023-08-01",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "5126",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Safe to Tell Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5126?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-03-03",
+            "latestAction": {
+                "actionDate": "2023-07-25",
+                "actionTime": "19:02:18",
+                "text": "On motion to suspend the rules and pass the bill, as amended Failed by the Yeas and Nays: (2/3 required): 250 - 163, 1 Present (Roll no. 365)."
+            },
+            "number": "1338",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "SAT Streamlining Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1338?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-11",
+            "latestAction": {
+                "actionDate": "2024-11-19",
+                "text": "Placed on the Union Calendar, Calendar No. 627."
+            },
+            "number": "4529",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Public Health Guidance Transparency and Accountability Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4529?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-30",
+            "latestAction": {
+                "actionDate": "2023-07-12",
+                "text": "Ordered to be Reported in the Nature of a Substitute (Amended) by the Yeas and Nays: 23 - 20."
+            },
+            "number": "4435",
+            "policyArea": {
+                "name": "Economics and Public Finance"
+            },
+            "title": "Unauthorized Spending Accountability Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4435?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-12",
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Ordered to be Reported (Amended) by the Yeas and Nays: 28 - 19."
+            },
+            "number": "4045",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Hydropower Clean Energy Future Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4045?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-22",
+            "latestAction": {
+                "actionDate": "2024-08-13",
+                "text": "Placed on the Union Calendar, Calendar No. 526."
+            },
+            "number": "3565",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Spectrum Auction Reauthorization Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3565?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-22",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "3561",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "PATIENT Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3561?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-01-24",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "485",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Protecting Health Care for All Patients Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/485?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-15",
+            "latestAction": {
+                "actionDate": "2023-05-17",
+                "text": "Forwarded by Subcommittee to Full Committee in the Nature of a Substitute (Amended) by the Yeas and Nays: 27 - 0 ."
+            },
+            "number": "3281",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Transparent PRICE Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3281?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-15",
+            "latestAction": {
+                "actionDate": "2023-05-19",
+                "text": "Referred to the Subcommittee on Communications and Technology."
+            },
+            "number": "3296",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Wildfire Communications Resiliency Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3296?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-15",
+            "latestAction": {
+                "actionDate": "2023-05-17",
+                "text": "Forwarded by Subcommittee to Full Committee by Voice Vote ."
+            },
+            "number": "3345",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "To amend the Communications Act of 1934 to extend the authority of the Federal Communications Commission to grant a license or construction permit through a system of competitive bidding.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3345?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-05",
+            "latestAction": {
+                "actionDate": "2023-05-23",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "3114",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Town Halls for Veterans Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3114?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-04-27",
+            "latestAction": {
+                "actionDate": "2023-10-19",
+                "text": "Ordered to be Reported (Amended) by the Yeas and Nays: 42 - 0."
+            },
+            "number": "2973",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "MARITIME Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2973?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-04-18",
+            "latestAction": {
+                "actionDate": "2023-04-18",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "2691",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Transparent PRICE Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2691?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-04-17",
+            "latestAction": {
+                "actionDate": "2023-04-17",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "301",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Supporting the designation of April 2023 as the \"Month of the Military Child\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/301?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-03-14",
+            "latestAction": {
+                "actionDate": "2023-03-28",
+                "text": "Placed on the Union Calendar, Calendar No. 19."
+            },
+            "number": "1603",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Homeowner Energy Freedom Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1603?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-03-09",
+            "latestAction": {
+                "actionDate": "2023-03-09",
+                "text": "Referred to the Committee on Oversight and Accountability, and in addition to the Committees on Rules, and the Budget, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "1518",
+            "policyArea": {
+                "name": "Economics and Public Finance"
+            },
+            "title": "Unauthorized Spending Accountability Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1518?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-02-02",
+            "latestAction": {
+                "actionDate": "2024-04-24",
+                "text": "Became Public Law No: 118-50."
+            },
+            "number": "815",
+            "policyArea": {
+                "name": "Economics and Public Finance"
+            },
+            "title": "Making emergency supplemental appropriations for the fiscal year ending September 30, 2024, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/815?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-02-27",
+            "latestAction": {
+                "actionDate": "2023-02-27",
+                "text": "Referred to the House Committee on House Administration."
+            },
+            "number": "174",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Providing amounts for the expenses of the Committee on Energy and Commerce in the One Hundred Eighteenth Congress.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/174?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-02-21",
+            "latestAction": {
+                "actionDate": "2023-03-03",
+                "text": "Referred to the Subcommittee on Communications and Technology."
+            },
+            "number": "1108",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "To amend the Communications Act of 1934 to extend the authority of the Federal Communications Commission to grant a license or construction permit through a system of competitive bidding.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1108?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-02-14",
+            "latestAction": {
+                "actionDate": "2024-05-13",
+                "text": "Became Public Law No: 118-62."
+            },
+            "number": "1042",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Prohibiting Russian Uranium Imports Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1042?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-01-09",
+            "latestAction": {
+                "actionDate": "2023-01-25",
+                "text": "Read the second time. Placed on Senate Legislative Calendar under General Orders. Calendar No. 4."
+            },
+            "number": "22",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Protecting America’s Strategic Petroleum Reserve from China Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/22?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-01-09",
+            "latestAction": {
+                "actionDate": "2023-01-30",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Energy and Natural Resources."
+            },
+            "number": "21",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Strategic Production Response Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/21?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-12-08",
+            "latestAction": {
+                "actionDate": "2022-12-08",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "9463",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "SAT Streamlining Act of 2022",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/9463?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-10-25",
+            "latestAction": {
+                "actionDate": "2022-10-26",
+                "text": "Referred to the Subcommittee on Energy."
+            },
+            "number": "9234",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Critical Electric Infrastructure Cybersecurity Incident Reporting Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/9234?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-09-29",
+            "latestAction": {
+                "actionDate": "2022-09-29",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "9073",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Hannah Cvancara Service Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/9073?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-07-26",
+            "latestAction": {
+                "actionDate": "2022-07-26",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "8488",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Protecting America’s Strategic Petroleum Reserve from China Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/8488?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-07-26",
+            "latestAction": {
+                "actionDate": "2022-09-30",
+                "text": "Placed on the House Calendar, Calendar No. 140."
+            },
+            "number": "1284",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Of inquiry directing the Secretary of Health and Human Services to provide certain documentation to the House of Representatives relating to the negotiation of prices for prescription drugs under the Medicare prescription drug program.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/117/hres/1284?format=json"
+        },
+        {
+            "amendmentNumber": "235",
+            "congress": 117,
+            "introducedDate": "2022-06-22",
+            "latestAction": {
+                "actionDate": "2022-06-22",
+                "actionTime": "18:11:43",
+                "text": "On agreeing to the Rodgers (WA) amendment (A005) Agreed to by the Yeas and Nays: 320 - 103 (Roll no. 284). "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/117/hamdt/235?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-06-15",
+            "latestAction": {
+                "actionDate": "2022-06-30",
+                "text": "Referred to the Subcommittee on Conservation and Forestry."
+            },
+            "number": "8091",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "FORESTS Act of 2022",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/8091?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-06-14",
+            "latestAction": {
+                "actionDate": "2022-11-01",
+                "text": "Referred to the Subcommittee on Crime, Terrorism, and Homeland Security."
+            },
+            "number": "8060",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Safe to Tell Act of 2022",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/8060?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-06-08",
+            "latestAction": {
+                "actionDate": "2022-06-08",
+                "text": "Referred to the Subcommittee on Middle East, North Africa and Global Counterterrorism."
+            },
+            "number": "7987",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "DEFEND Act of 2022",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/7987?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-05-31",
+            "latestAction": {
+                "actionDate": "2022-05-31",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "7924",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Bobby Moran Soldier’s Medal Retirement Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/7924?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-04-28",
+            "latestAction": {
+                "actionDate": "2022-04-29",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "7634",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Protecting Health Care for All Patients Act of 2022",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/7634?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-04-05",
+            "latestAction": {
+                "actionDate": "2022-04-05",
+                "text": "Referred to the House Committee on Oversight and Reform."
+            },
+            "number": "1032",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Supporting the designation of April 2022 as the \"Month of the Military Child\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/117/hres/1032?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-03-28",
+            "latestAction": {
+                "actionDate": "2022-03-29",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "7255",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Garrett Lee Smith Memorial Reauthorization Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/7255?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-03-08",
+            "latestAction": {
+                "actionDate": "2022-03-09",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "6996",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Accelerating Access for Patients Act of 2022",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/6996?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-02-28",
+            "latestAction": {
+                "actionDate": "2022-03-08",
+                "text": "Referred to the Subcommittee on Commodity Exchanges, Energy, and Credit."
+            },
+            "number": "6858",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "American Energy Independence from Russia Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/6858?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-02-18",
+            "latestAction": {
+                "actionDate": "2022-03-28",
+                "text": "Referred to the Subcommittee on Disability Assistance and Memorial Affairs."
+            },
+            "number": "6790",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Arlington Cemetery Marker Fairness Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/6790?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-02-08",
+            "latestAction": {
+                "actionDate": "2022-07-19",
+                "text": "Ordered to be Reported by Voice Vote."
+            },
+            "number": "6647",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "To amend title 38, United States Code, to make certain improvements relating to the eligibility of veterans to receive reimbursement for emergency treatment furnished through the Veterans Community Care program, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/6647?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-01-20",
+            "latestAction": {
+                "actionDate": "2022-12-14",
+                "text": "Reported by the Committee on Natural Resources. H. Rept. 117-639, Part I."
+            },
+            "number": "6435",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "To provide for the application of certain provisions of the Secure Rural Schools and Community Self-Determination Act of 2000 for fiscal year 2021.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/6435?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2022-01-19",
+            "latestAction": {
+                "actionDate": "2022-01-19",
+                "text": "Referred to the House Committee on Oversight and Reform."
+            },
+            "number": "874",
+            "policyArea": {
+                "name": "Arts, Culture, Religion"
+            },
+            "title": "Supporting the designation of a National Year of Humiliation, Fasting, and Prayer.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/117/hres/874?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-12-09",
+            "latestAction": {
+                "actionDate": "2021-12-10",
+                "text": "Referred to the Subcommittee on Energy."
+            },
+            "number": "6235",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Strategic Production Response Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/6235?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-08-13",
+            "latestAction": {
+                "actionDate": "2021-08-16",
+                "text": "Referred to the Subcommittee on Communications and Technology."
+            },
+            "number": "5028",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "ISAAC Alerting Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/5028?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-06-15",
+            "latestAction": {
+                "actionDate": "2021-06-16",
+                "text": "Referred to the Subcommittee on Economic Development, Public Buildings, and Emergency Management."
+            },
+            "number": "3917",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "MALDEN Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/3917?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-05-20",
+            "latestAction": {
+                "actionDate": "2021-07-07",
+                "text": "Referred to the Subcommittee on Commodity Exchanges, Energy, and Credit."
+            },
+            "number": "3435",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "American Broadband Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/3435?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-04-21",
+            "latestAction": {
+                "actionDate": "2021-10-19",
+                "text": "Referred to the Subcommittee on Antitrust, Commercial, and Administrative Law."
+            },
+            "number": "19",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Lower Costs, More Cures Act of 2021",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/19?format=json"
+        },
+        {
+            "amendmentNumber": "1202",
+            "congress": 109,
+            "introducedDate": "2006-07-27",
+            "latestAction": {
+                "actionDate": "2006-07-27",
+                "actionTime": "15:03:23",
+                "text": "On agreeing to the McMorris amendment (A006) Agreed to by voice vote. "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/109/hamdt/1202?format=json"
+        },
+        {
+            "amendmentNumber": "756",
+            "congress": 109,
+            "introducedDate": "2006-03-29",
+            "latestAction": {
+                "actionDate": "2006-03-29",
+                "actionTime": "18:15:12",
+                "text": "On agreeing to the McMorris amendment (A006) Agreed to by recorded vote: 293 - 134 (Roll no. 71). "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/109/hamdt/756?format=json"
+        },
+        {
+            "congress": 109,
+            "introducedDate": "2006-05-25",
+            "latestAction": {
+                "actionDate": "2006-05-25",
+                "text": "Referred to the House Committee on Education and the Workforce."
+            },
+            "number": "5502",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Strengthening America's Innovation and Competitiveness Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/109/hr/5502?format=json"
+        },
+        {
+            "congress": 109,
+            "introducedDate": "2006-03-02",
+            "latestAction": {
+                "actionDate": "2006-09-28",
+                "text": "Placed on the Union Calendar, Calendar No. 418."
+            },
+            "number": "4857",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Endangered Species Compliance and Transparency Act of 2006",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/109/hr/4857?format=json"
+        },
+        {
+            "congress": 109,
+            "introducedDate": "2005-11-15",
+            "latestAction": {
+                "actionDate": "2005-12-02",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "4331",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Medicaid Access Project through Information Technology (MAP IT) Act of 2005",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/109/hr/4331?format=json"
+        },
+        {
+            "congress": 109,
+            "introducedDate": "2005-05-04",
+            "latestAction": {
+                "actionDate": "2005-05-12",
+                "text": "Referred to the Subcommittee on Forests and Forest Health."
+            },
+            "number": "2100",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "To amend Public Law 97-435 to extend the authorization for the Secretary of the Interior to release certain conditions contained in a patent concerning certain land conveyed by the United States to Eastern Washington University until December 31, 2009.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/109/hr/2100?format=json"
+        },
+        {
+            "congress": 109,
+            "introducedDate": "2005-04-21",
+            "latestAction": {
+                "actionDate": "2005-07-27",
+                "text": "Read the second time. Placed on Senate Legislative Calendar under General Orders. Calendar No. 179."
+            },
+            "number": "1797",
+            "policyArea": {
+                "name": "Native Americans"
+            },
+            "title": "Spokane Tribe of Indians of the Spokane Reservation Grand Coulee Dam Equitable Compensation Settlement Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/109/hr/1797?format=json"
+        },
+        {
+            "congress": 109,
+            "introducedDate": "2005-04-14",
+            "latestAction": {
+                "actionDate": "2005-05-13",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "1654",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Rural Health Training Incentive Act of 2005",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/109/hr/1654?format=json"
+        },
+        {
+            "congress": 109,
+            "introducedDate": "2005-03-07",
+            "latestAction": {
+                "actionDate": "2005-03-15",
+                "text": "Referred to the Subcommittee on Forests and Forest Health."
+            },
+            "number": "1138",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Ferry County Hospital Accessibility Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/109/hr/1138?format=json"
+        },
+        {
+            "amendmentNumber": "135",
+            "congress": 112,
+            "introducedDate": "2011-02-18",
+            "latestAction": {
+                "actionDate": "2011-02-18",
+                "actionTime": "19:12:32",
+                "text": "Mr. Serrano raised a point of order against the McMorris Rodgers amendment (A125). Mr. Serrano stated that the provisions of the amendment violate the Budget Act. The Chair sustained the point of order. "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/112/hamdt/135?format=json"
+        },
+        {
+            "amendmentNumber": "59",
+            "congress": 112,
+            "introducedDate": "2011-02-16",
+            "latestAction": {
+                "actionDate": "2011-02-17",
+                "actionTime": "10:54:02",
+                "text": "On agreeing to the McMorris Rodgers amendment (A049) Agreed to by recorded vote: 249 - 179 (Roll no. 73). (consideration: CR H1084-1085)"
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/112/hamdt/59?format=json"
+        },
+        {
+            "congress": 112,
+            "introducedDate": "2012-10-23",
+            "latestAction": {
+                "actionDate": "2012-10-26",
+                "text": "Referred to the Subcommittee on Energy and Power."
+            },
+            "number": "6578",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "To exempt decorative hearth products from energy efficiency regulation under the Energy Policy and Conservation Act.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/112/hr/6578?format=json"
+        },
+        {
+            "congress": 112,
+            "introducedDate": "2012-07-19",
+            "latestAction": {
+                "actionDate": "2012-09-20",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+            },
+            "number": "6163",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "National Pediatric Research Network Act of 2012",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/112/hr/6163?format=json"
+        },
+        {
+            "congress": 112,
+            "introducedDate": "2012-06-05",
+            "latestAction": {
+                "actionDate": "2012-07-10",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Energy and Natural Resources."
+            },
+            "number": "5892",
+            "policyArea": {
+                "name": "Water Resources Development"
+            },
+            "title": "Hydropower Regulatory Efficiency Act of 2012",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/112/hr/5892?format=json"
+        },
+        {
+            "congress": 112,
+            "introducedDate": "2012-05-08",
+            "latestAction": {
+                "actionDate": "2012-05-15",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "5624",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Rural Hospital and Provider Equity and 340B Improvement Act of 2012",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/112/hr/5624?format=json"
+        },
+        {
+            "congress": 112,
+            "introducedDate": "2012-04-27",
+            "latestAction": {
+                "actionDate": "2012-05-02",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "5194",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Rural Hospital and Provider Equity and 340B Improvement Act of 2012",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/112/hr/5194?format=json"
+        },
+        {
+            "congress": 112,
+            "introducedDate": "2012-03-20",
+            "latestAction": {
+                "actionDate": "2012-03-22",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "4215",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Medicare Pharmacy Transparency and Fair Auditing Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/112/hr/4215?format=json"
+        },
+        {
+            "congress": 112,
+            "introducedDate": "2012-02-01",
+            "latestAction": {
+                "actionDate": "2012-02-09",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "3859",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Rural Hospital and Provider Equity Act of 2012",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/112/hr/3859?format=json"
+        },
+        {
+            "congress": 112,
+            "introducedDate": "2011-12-15",
+            "latestAction": {
+                "actionDate": "2012-01-03",
+                "text": "Referred to the Subcommittee on Water and Power."
+            },
+            "number": "3680",
+            "policyArea": {
+                "name": "Water Resources Development"
+            },
+            "title": "Hydropower Regulatory Efficiency Act of 2011",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/112/hr/3680?format=json"
+        },
+        {
+            "congress": 112,
+            "introducedDate": "2011-12-14",
+            "latestAction": {
+                "actionDate": "2011-12-22",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "3667",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Primary Care Workforce Access Improvement Act of 2011",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/112/hr/3667?format=json"
+        },
+        {
+            "congress": 112,
+            "introducedDate": "2011-10-14",
+            "latestAction": {
+                "actionDate": "2011-10-18",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "3230",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Keeping America Competitive Through Harmonization Act of 2011",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/112/hr/3230?format=json"
+        },
+        {
+            "congress": 112,
+            "introducedDate": "2011-10-13",
+            "latestAction": {
+                "actionDate": "2012-12-21",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Veterans' Affairs."
+            },
+            "number": "3197",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "To name the Department of Veterans Affairs medical center in Spokane, Washington, as the \"Mann-Grandstaff Department of Veterans Affairs Medical Center\".",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/112/hr/3197?format=json"
+        },
+        {
+            "congress": 112,
+            "introducedDate": "2011-07-29",
+            "latestAction": {
+                "actionDate": "2011-08-05",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "2695",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Trisomy 21 Research Centers of Excellence Act of 2011",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/112/hr/2695?format=json"
+        },
+        {
+            "congress": 112,
+            "introducedDate": "2011-07-29",
+            "latestAction": {
+                "actionDate": "2011-08-05",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "2696",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Trisomy 21 Research Resource Act of 2011",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/112/hr/2696?format=json"
+        },
+        {
+            "congress": 112,
+            "introducedDate": "2011-07-27",
+            "latestAction": {
+                "actionDate": "2011-08-01",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "2674",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "340B Program Improvement Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/112/hr/2674?format=json"
+        },
+        {
+            "congress": 112,
+            "introducedDate": "2011-06-23",
+            "latestAction": {
+                "actionDate": "2011-07-19",
+                "text": "Referred to the Subcommittee on International Monetary Policy and Trade."
+            },
+            "number": "2313",
+            "policyArea": {
+                "name": "Foreign Trade and International Finance"
+            },
+            "title": "To repeal the authority to provide certain loans to the International Monetary Fund, the increase in the United States quota in that Fund, and certain other authorities, and to rescind related appropriations.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/112/hr/2313?format=json"
+        },
+        {
+            "congress": 112,
+            "introducedDate": "2011-05-24",
+            "latestAction": {
+                "actionDate": "2011-09-08",
+                "text": "Referred to the Subcommittee on Health, Employment, Labor, and Pensions."
+            },
+            "number": "1971",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Pharmacy Competition and Consumer Choice Act of 2011",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/112/hr/1971?format=json"
+        },
+        {
+            "congress": 112,
+            "introducedDate": "2011-05-04",
+            "latestAction": {
+                "actionDate": "2011-09-22",
+                "text": "Subcommittee Hearings Held."
+            },
+            "number": "1719",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Endangered Species Compliance and Transparency Act of 2011",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/112/hr/1719?format=json"
+        },
+        {
+            "congress": 112,
+            "introducedDate": "2011-03-17",
+            "latestAction": {
+                "actionDate": "2011-03-28",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "1195",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "National Health Service Corps Improvement Act of 2011",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/112/hr/1195?format=json"
+        },
+        {
+            "congress": 112,
+            "introducedDate": "2011-03-03",
+            "latestAction": {
+                "actionDate": "2011-03-14",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "891",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Medication Therapy Management Benefits Act of 2011",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/112/hr/891?format=json"
+        },
+        {
+            "congress": 112,
+            "introducedDate": "2011-01-25",
+            "latestAction": {
+                "actionDate": "2011-01-25",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "434",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "To prevent the Secretary of the Treasury from hiring new employees to enforce the individual health insurance mandate.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/112/hr/434?format=json"
+        },
+        {
+            "congress": 112,
+            "introducedDate": "2011-05-25",
+            "latestAction": {
+                "actionDate": "2011-05-25",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "55",
+            "policyArea": {
+                "name": "Foreign Trade and International Finance"
+            },
+            "title": "Disapproving of the participation of the United States in the provision by the International Monetary Fund of a multibillion dollar funding package for the European Union, until the member states of the European Union comply with the economic requirements of membership in the European Union.",
+            "type": "HCONRES",
+            "url": "https://api.congress.gov/v3/bill/112/hconres/55?format=json"
+        },
+        {
+            "congress": 112,
+            "introducedDate": "2011-03-03",
+            "latestAction": {
+                "actionDate": "2011-03-15",
+                "text": "Referred to the Subcommittee on Military Personnel."
+            },
+            "number": "24",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Recognizing women serving in the United States Armed Forces.",
+            "type": "HCONRES",
+            "url": "https://api.congress.gov/v3/bill/112/hconres/24?format=json"
+        },
+        {
+            "amendmentNumber": "324",
+            "congress": 113,
+            "introducedDate": "2013-07-18",
+            "latestAction": {
+                "actionDate": "2013-07-18",
+                "actionTime": "16:39:37",
+                "text": "By unanimous consent, the McMorris Rodgers amendment was withdrawn. "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/113/hamdt/324?format=json"
+        },
+        {
+            "amendmentNumber": "23",
+            "congress": 113,
+            "introducedDate": "2013-02-28",
+            "latestAction": {
+                "actionDate": "2013-02-28",
+                "actionTime": "11:39:52",
+                "text": "On agreeing to the McMorris Rodgers amendment (A001) Failed by the Yeas and Nays: 166 - 257 (Roll no. 54). "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/113/hamdt/23?format=json"
+        },
+        {
+            "congress": 113,
+            "introducedDate": "2014-07-31",
+            "latestAction": {
+                "actionDate": "2014-11-17",
+                "text": "Referred to the Subcommittee on Early Childhood, Elementary, and Secondary Education."
+            },
+            "number": "5303",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "21st Century Classroom Innovation Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/113/hr/5303?format=json"
+        },
+        {
+            "congress": 113,
+            "introducedDate": "2014-07-30",
+            "latestAction": {
+                "actionDate": "2014-07-30",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "5257",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Empowering Families at Home and at Work Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/113/hr/5257?format=json"
+        },
+        {
+            "congress": 113,
+            "introducedDate": "2014-07-30",
+            "latestAction": {
+                "actionDate": "2014-11-17",
+                "text": "Referred to the Subcommittee on Workforce Protections."
+            },
+            "number": "5256",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Stop Discrimination in the Workplace Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/113/hr/5256?format=json"
+        },
+        {
+            "congress": 113,
+            "introducedDate": "2013-10-30",
+            "latestAction": {
+                "actionDate": "2013-11-01",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "3429",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "To protect personal and financial information by requiring certain certifications by entities awarded funds under the Patient Protection and Affordable Care Act for the operation of a Navigator program or certain other Exchange activities.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/113/hr/3429?format=json"
+        },
+        {
+            "congress": 113,
+            "introducedDate": "2013-08-02",
+            "latestAction": {
+                "actionDate": "2013-08-02",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "2980",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "To require certain certifications before funds may be awarded for the operation of a Navigator program under the Patient Protection and Affordable Care Act, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/113/hr/2980?format=json"
+        },
+        {
+            "congress": 113,
+            "introducedDate": "2013-08-01",
+            "latestAction": {
+                "actionDate": "2013-08-01",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "2949",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "To delay for one year certain amendments to the Medicaid program made by the Patient Protection and Affordable Care Act, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/113/hr/2949?format=json"
+        },
+        {
+            "congress": 113,
+            "introducedDate": "2013-08-01",
+            "latestAction": {
+                "actionDate": "2013-08-02",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "2951",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "To require certain preconditions for allowing premium tax credits, reductions in cost-sharing, and funding of Navigators and related Exchange enrollment activities, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/113/hr/2951?format=json"
+        },
+        {
+            "congress": 113,
+            "introducedDate": "2013-08-01",
+            "latestAction": {
+                "actionDate": "2013-08-01",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "2950",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "To amend the Internal Revenue Code of 1986 to delay the application of the individual health insurance mandate for individuals who have not attained age 27.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/113/hr/2950?format=json"
+        },
+        {
+            "congress": 113,
+            "introducedDate": "2013-03-19",
+            "latestAction": {
+                "actionDate": "2013-03-22",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "1249",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Common Sense Nutrition Disclosure Act of 2013",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/113/hr/1249?format=json"
+        },
+        {
+            "congress": 113,
+            "introducedDate": "2013-03-07",
+            "latestAction": {
+                "actionDate": "2013-03-08",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "1024",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Medication Therapy Management Empowerment Act of 2013",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/113/hr/1024?format=json"
+        },
+        {
+            "congress": 113,
+            "introducedDate": "2013-02-28",
+            "latestAction": {
+                "actionDate": "2013-03-01",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "920",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "National Health Service Corps Improvement Act of 2013",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/113/hr/920?format=json"
+        },
+        {
+            "congress": 113,
+            "introducedDate": "2013-02-04",
+            "latestAction": {
+                "actionDate": "2013-02-14",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "487",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Primary Care Workforce Access Improvement Act of 2013",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/113/hr/487?format=json"
+        },
+        {
+            "congress": 113,
+            "introducedDate": "2013-01-15",
+            "latestAction": {
+                "actionDate": "2013-08-09",
+                "text": "Became Public Law No: 113-23."
+            },
+            "number": "267",
+            "policyArea": {
+                "name": "Water Resources Development"
+            },
+            "title": "Hydropower Regulatory Efficiency Act of 2013",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/113/hr/267?format=json"
+        },
+        {
+            "congress": 113,
+            "introducedDate": "2014-03-25",
+            "latestAction": {
+                "actionDate": "2014-03-25",
+                "actionTime": "12:30:24",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "523",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Electing a Member to certain standing committees of the House of Representatives.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/113/hres/523?format=json"
+        },
+        {
+            "congress": 113,
+            "introducedDate": "2014-01-08",
+            "latestAction": {
+                "actionDate": "2014-01-08",
+                "actionTime": "16:02:40",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "453",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Electing a Member to certain standing committees of the House of Representatives.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/113/hres/453?format=json"
+        },
+        {
+            "congress": 113,
+            "introducedDate": "2013-10-22",
+            "latestAction": {
+                "actionDate": "2013-10-22",
+                "actionTime": "19:18:44",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "383",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Expressing the condolences of the House on the death of the Honorable Thomas S. Foley, former Member of the House for 15 terms and Speaker of the House of Representatives for the One Hundred First, One Hundred Second and One Hundred Third Congresses.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/113/hres/383?format=json"
+        },
+        {
+            "congress": 113,
+            "introducedDate": "2013-04-16",
+            "latestAction": {
+                "actionDate": "2013-04-16",
+                "actionTime": "12:04:58",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "162",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Electing a Member to a standing committee of the House of Representatives.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/113/hres/162?format=json"
+        },
+        {
+            "congress": 113,
+            "introducedDate": "2013-02-26",
+            "latestAction": {
+                "actionDate": "2013-02-26",
+                "actionTime": "16:09:16",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "82",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Electing certain Members to certain standing committees of the House of Representatives.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/113/hres/82?format=json"
+        },
+        {
+            "congress": 113,
+            "introducedDate": "2013-02-05",
+            "latestAction": {
+                "actionDate": "2013-02-05",
+                "actionTime": "14:45:55",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "53",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Electing Members to a standing committee of the House of Representatives.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/113/hres/53?format=json"
+        },
+        {
+            "congress": 113,
+            "introducedDate": "2013-01-04",
+            "latestAction": {
+                "actionDate": "2013-01-04",
+                "actionTime": "11:29:17",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "17",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Electing Members to certain standing committees of the House of Representatives.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/113/hres/17?format=json"
+        },
+        {
+            "congress": 113,
+            "introducedDate": "2013-01-03",
+            "latestAction": {
+                "actionDate": "2013-01-03",
+                "actionTime": "17:02:00",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "6",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Electing Members to certain standing committees of the House of Representatives.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/113/hres/6?format=json"
+        },
+        {
+            "congress": 113,
+            "introducedDate": "2013-01-03",
+            "latestAction": {
+                "actionDate": "2013-01-03",
+                "actionTime": "17:17:32",
+                "text": "Subsequent to the adoption of the resolution, the Chair announced that, without objection, H. Res. 1 is amended by striking \"Florida\" in the second place it appears and inserting \"Oregon\"."
+            },
+            "number": "1",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Electing officers of the House of Representatives.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/113/hres/1?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-02-07",
+            "latestAction": {
+                "actionDate": "2019-02-07",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "1096",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Promoting Internet Freedom and Innovation Act of 2019",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/116/hr/1096?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-04-08",
+            "latestAction": {
+                "actionDate": "2021-10-19",
+                "text": "Referred to the Subcommittee on Crime, Terrorism, and Homeland Security."
+            },
+            "number": "2430",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Temporary Reauthorization of the Emergency Scheduling of Fentanyl Analogues Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/2430?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-03-18",
+            "latestAction": {
+                "actionDate": "2021-03-18",
+                "text": "Referred to the Committee on Oversight and Reform, and in addition to the Committees on Rules, and the Budget, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "2056",
+            "policyArea": {
+                "name": "Economics and Public Finance"
+            },
+            "title": "Unauthorized Spending Accountability Act of 2021",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/2056?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-03-03",
+            "latestAction": {
+                "actionDate": "2021-03-04",
+                "text": "Referred to the Subcommittee on Energy."
+            },
+            "number": "1588",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Hydropower Clean Energy Future Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/1588?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-02-15",
+            "latestAction": {
+                "actionDate": "2021-02-16",
+                "text": "Referred to the Subcommittee on Environment and Climate Change."
+            },
+            "number": "1073",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Wildfire Wireless Resiliency Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/1073?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-02-05",
+            "latestAction": {
+                "actionDate": "2021-02-08",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "892",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Pre-existing Conditions Protection Act of 2021",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/117/hr/892?format=json"
+        },
+        {
+            "congress": 117,
+            "introducedDate": "2021-02-05",
+            "latestAction": {
+                "actionDate": "2021-02-08",
+                "text": "Referred to the Subcommittee on Energy."
+            },
+            "number": "15",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Expressing the sense of Congress that hydropower is an essential renewable resource and the United States should protect existing hydropower resources.",
+            "type": "HCONRES",
+            "url": "https://api.congress.gov/v3/bill/117/hconres/15?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2020-09-14",
+            "latestAction": {
+                "actionDate": "2020-09-14",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "8244",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Government Spectrum Valuation Act of 2020",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/116/hr/8244?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2020-09-04",
+            "latestAction": {
+                "actionDate": "2020-09-09",
+                "text": "Ordered to be Reported by Voice Vote."
+            },
+            "number": "8158",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "To amend title XVIII of the Social Security Act to waive budget neutrality for oxygen under the Medicare program, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/116/hr/8158?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2020-08-28",
+            "latestAction": {
+                "actionDate": "2020-09-30",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Commerce, Science, and Transportation."
+            },
+            "number": "8132",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "American COMPETE Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/116/hr/8132?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2020-07-23",
+            "latestAction": {
+                "actionDate": "2020-07-23",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "7753",
+            "policyArea": {
+                "name": "Foreign Trade and International Finance"
+            },
+            "title": "Global Investment in American Jobs Act of 2020",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/116/hr/7753?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2020-06-29",
+            "latestAction": {
+                "actionDate": "2020-06-29",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committee on Oversight and Reform, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "7410",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Hydropower Clean Energy Future Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/116/hr/7410?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2020-06-25",
+            "latestAction": {
+                "actionDate": "2020-06-25",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committee on Natural Resources, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "7373",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Wildfire Wireless Resiliency Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/116/hr/7373?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2020-05-19",
+            "latestAction": {
+                "actionDate": "2020-05-19",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committees on Science, Space, and Technology, and Foreign Affairs, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "6950",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "GAINS Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/116/hr/6950?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-10-22",
+            "latestAction": {
+                "actionDate": "2020-10-20",
+                "text": "Became Public Law No: 116-173."
+            },
+            "number": "4779",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "To extend the Undertaking Spam, Spyware, And Fraud Enforcement With Enforcers beyond Borders Act of 2006, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/116/hr/4779?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-07-25",
+            "latestAction": {
+                "actionDate": "2019-08-29",
+                "text": "Referred to the Subcommittee on Conservation and Forestry."
+            },
+            "number": "4057",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "FORESTS Act of 2019",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/116/hr/4057?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-07-23",
+            "latestAction": {
+                "actionDate": "2019-07-24",
+                "text": "Referred to the Subcommittee on Consumer Protection and Commerce."
+            },
+            "number": "3888",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Impaired Driving Study Act of 2019",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/116/hr/3888?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-06-10",
+            "latestAction": {
+                "actionDate": "2019-06-13",
+                "text": "Subcommittee Hearings Held."
+            },
+            "number": "3169",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "FASTER",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/116/hr/3169?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-06-06",
+            "latestAction": {
+                "actionDate": "2019-06-07",
+                "text": "Referred to the Subcommittee on Communications and Technology."
+            },
+            "number": "3162",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Broadband Data Improvement Act of 2019",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/116/hr/3162?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-05-15",
+            "latestAction": {
+                "actionDate": "2019-05-16",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "2771",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Protecting HOME Act of 2019",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/116/hr/2771?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-05-02",
+            "latestAction": {
+                "actionDate": "2019-10-30",
+                "text": "Committee on Homeland Security and Governmental Affairs Subcommittee on Federal Spending Oversight and Emergency Management. Hearings held. With printed Hearing: S.Hrg. 116-132."
+            },
+            "number": "2505",
+            "policyArea": {
+                "name": "Economics and Public Finance"
+            },
+            "title": "Unauthorized Spending Accountability Act of 2019",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/116/hr/2505?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2018-09-05",
+            "latestAction": {
+                "actionDate": "2018-09-05",
+                "actionTime": "17:53:48",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "1050",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Electing a Member to certain standing committees of the House of Representatives.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/115/hres/1050?format=json"
+        },
+        {
+            "amendmentNumber": "911",
+            "congress": 115,
+            "introducedDate": "2018-07-18",
+            "latestAction": {
+                "actionDate": "2018-07-18",
+                "actionTime": "22:12:14",
+                "text": "On agreeing to the McMorris Rodgers amendment (A042) Agreed to by recorded vote: 227 - 185 (Roll no. 348). "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/115/hamdt/911?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2018-07-17",
+            "latestAction": {
+                "actionDate": "2018-07-17",
+                "actionTime": "13:47:41",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "1000",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Electing a Member to certain standing committees of the House of Representatives:.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/115/hres/1000?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2018-06-26",
+            "latestAction": {
+                "actionDate": "2018-06-26",
+                "actionTime": "13:41:26",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "963",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Electing a Member to a certain standing committee of the House of Representatives.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/115/hres/963?format=json"
+        },
+        {
+            "amendmentNumber": "698",
+            "congress": 115,
+            "introducedDate": "2018-06-06",
+            "latestAction": {
+                "actionDate": "2018-06-06",
+                "actionTime": "17:41:20",
+                "text": "On agreeing to the McMorris Rodgers amendment (A038) Agreed to by voice vote. "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/115/hamdt/698?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2018-05-09",
+            "latestAction": {
+                "actionDate": "2018-05-10",
+                "text": "Referred to the Subcommittee on Water Resources and Environment."
+            },
+            "number": "5742",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Port of Whitman Economic Expansion Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/115/hr/5742?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2017-12-11",
+            "latestAction": {
+                "actionDate": "2017-12-15",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "4613",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Ensuring Patient Access to Healthcare Records Act of 2017",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/115/hr/4613?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2017-11-02",
+            "latestAction": {
+                "actionDate": "2017-11-03",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "4229",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Protecting HOME Access Act of 2017",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/115/hr/4229?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2017-10-24",
+            "latestAction": {
+                "actionDate": "2018-12-19",
+                "text": "Became Public Law No: 115-333."
+            },
+            "number": "4111",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Spurring Business in Communities Act of 2017",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/115/hr/4111?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2017-10-12",
+            "latestAction": {
+                "actionDate": "2017-10-12",
+                "text": "Referred to the House Committee on Veterans' Affairs."
+            },
+            "number": "4059",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Ethical Patient Care for Veterans Act of 2017",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/115/hr/4059?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2017-07-27",
+            "latestAction": {
+                "actionDate": "2018-03-07",
+                "text": "Subcommittee Hearings Held."
+            },
+            "number": "3497",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Modernization of Medical Records Access for Veterans Act of 2017",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/115/hr/3497?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2017-07-25",
+            "latestAction": {
+                "actionDate": "2017-07-28",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "3394",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Teaching Health Centers Graduate Medical Education Extension Act of 2017",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/115/hr/3394?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2017-06-29",
+            "latestAction": {
+                "actionDate": "2018-04-26",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Environment and Public Works."
+            },
+            "number": "3144",
+            "policyArea": {
+                "name": "Water Resources Development"
+            },
+            "title": "To provide for operations of the Federal Columbia River Power System pursuant to a certain operation plan for a specified period of time, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/115/hr/3144?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2017-06-23",
+            "latestAction": {
+                "actionDate": "2017-11-09",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Energy and Natural Resources."
+            },
+            "number": "3043",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Hydropower Policy Modernization Act of 2017",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/115/hr/3043?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2017-05-23",
+            "latestAction": {
+                "actionDate": "2017-06-08",
+                "text": "Referred to the Subcommittee on Conservation and Forestry."
+            },
+            "number": "2613",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "FORESTS Act of 2017",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/115/hr/2613?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2017-05-16",
+            "latestAction": {
+                "actionDate": "2017-12-18",
+                "text": "Placed on the Union Calendar, Calendar No. 348."
+            },
+            "number": "2465",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Steve Gleason Enduring Voices Act of 2017",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/115/hr/2465?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2017-05-03",
+            "latestAction": {
+                "actionDate": "2017-05-19",
+                "text": "Referred to the Subcommittee on Conservation and Forestry."
+            },
+            "number": "2340",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "To extend the Secure Rural Schools and Community Self-Determination Act of 2000.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/115/hr/2340?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2017-04-26",
+            "latestAction": {
+                "actionDate": "2017-04-26",
+                "text": "Referred to the Committee on Oversight and Government Reform, and in addition to the Committees on Rules, and the Budget, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "2174",
+            "policyArea": {
+                "name": "Economics and Public Finance"
+            },
+            "title": "Unauthorized Spending Accountability Act of 2017",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/115/hr/2174?format=json"
+        },
+        {
+            "congress": 114,
+            "introducedDate": "2015-01-06",
+            "latestAction": {
+                "actionDate": "2015-01-06",
+                "actionTime": "17:32:41",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "6",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Electing Members to certain standing committees of the House of Representatives.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/114/hres/6?format=json"
+        },
+        {
+            "congress": 114,
+            "introducedDate": "2015-01-06",
+            "latestAction": {
+                "actionDate": "2015-01-06",
+                "actionTime": "14:33:28",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "1",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Electing officers of the House of Representatives.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/114/hres/1?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2017-04-04",
+            "latestAction": {
+                "actionDate": "2017-04-04",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "1896",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "ABLE to Work Act of 2017",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/115/hr/1896?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2017-04-04",
+            "latestAction": {
+                "actionDate": "2017-04-04",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "1897",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "ABLE Financial Planning Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/115/hr/1897?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2017-03-30",
+            "latestAction": {
+                "actionDate": "2017-04-12",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "1834",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Cancer Care Payment Reform Act of 2017",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/115/hr/1834?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2017-01-31",
+            "latestAction": {
+                "actionDate": "2018-02-07",
+                "text": "Received in the Senate."
+            },
+            "number": "772",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Common Sense Nutrition Disclosure Act of 2017",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/115/hr/772?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2017-01-13",
+            "latestAction": {
+                "actionDate": "2017-01-13",
+                "actionTime": "15:39:40",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "51",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Electing Members to certain standing committees of the House of Representatives.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/115/hres/51?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2017-01-03",
+            "latestAction": {
+                "actionDate": "2017-01-03",
+                "actionTime": "17:36:38",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "6",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Electing Members to certain standing committees of the House of Representatives.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/115/hres/6?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2017-01-03",
+            "latestAction": {
+                "actionDate": "2017-01-03",
+                "actionTime": "14:34:00",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "1",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Electing officers of the House of Representatives.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/115/hres/1?format=json"
+        },
+        {
+            "congress": 114,
+            "introducedDate": "2016-07-14",
+            "latestAction": {
+                "actionDate": "2016-08-04",
+                "text": "Referred to the Subcommittee on Federal Lands."
+            },
+            "number": "5861",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "To establish terms and conditions under which the Secretary of the Interior shall convey, for fair market value, certain properties in the Lake Roosevelt National Recreation Area in the State of Washington to the permittees of those properties, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/114/hr/5861?format=json"
+        },
+        {
+            "congress": 114,
+            "introducedDate": "2016-07-13",
+            "latestAction": {
+                "actionDate": "2016-07-13",
+                "actionTime": "14:37:39",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "826",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Electing the Chief Administrative Officer of the House of Representatives.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/114/hres/826?format=json"
+        },
+        {
+            "amendmentNumber": "942",
+            "congress": 114,
+            "introducedDate": "2016-02-12",
+            "latestAction": {
+                "actionDate": "2016-02-12",
+                "actionTime": "11:29:18",
+                "text": "On agreeing to the McMorris Rodgers amendment (A001) Agreed to by recorded vote: 309 - 100, 1 Present (Roll no. 79). "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/114/hamdt/942?format=json"
+        },
+        {
+            "congress": 114,
+            "introducedDate": "2016-03-17",
+            "latestAction": {
+                "actionDate": "2016-03-29",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "4805",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Ensuring Patient Access to Healthcare Records Act of 2016",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/114/hr/4805?format=json"
+        },
+        {
+            "congress": 114,
+            "introducedDate": "2016-03-14",
+            "latestAction": {
+                "actionDate": "2016-03-14",
+                "text": "Referred to the Committee on Oversight and Government Reform, and in addition to the Committees on Rules, Appropriations, and the Budget, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "4730",
+            "policyArea": {
+                "name": "Economics and Public Finance"
+            },
+            "title": "Unauthorized Spending Accountability Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/114/hr/4730?format=json"
+        },
+        {
+            "congress": 114,
+            "introducedDate": "2016-02-11",
+            "latestAction": {
+                "actionDate": "2016-02-29",
+                "text": "Referred to the Subcommittee on the Constitution and Civil Justice."
+            },
+            "number": "613",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Expressing the sense of the House of Representatives regarding the restoration of authority of the American people and the separation of powers.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/114/hres/613?format=json"
+        },
+        {
+            "congress": 114,
+            "introducedDate": "2015-05-21",
+            "latestAction": {
+                "actionDate": "2015-05-22",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "2549",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "To amend the HITECH Act with respect to accessing, sharing, and using health data for research purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/114/hr/2549?format=json"
+        },
+        {
+            "congress": 114,
+            "introducedDate": "2015-05-21",
+            "latestAction": {
+                "actionDate": "2015-05-22",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "2547",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Surrogate Endpoint Improvement and Utilization Act of 2015",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/114/hr/2547?format=json"
+        },
+        {
+            "congress": 114,
+            "introducedDate": "2015-05-21",
+            "latestAction": {
+                "actionDate": "2015-06-03",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "2550",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Medical Imaging Modernization Act of 2015",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/114/hr/2550?format=json"
+        },
+        {
+            "congress": 114,
+            "introducedDate": "2015-04-30",
+            "latestAction": {
+                "actionDate": "2015-05-27",
+                "text": "Referred to the Subcommittee on Conservation and Forestry."
+            },
+            "number": "2178",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "FORESTS Act of 2015",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/114/hr/2178?format=json"
+        },
+        {
+            "congress": 114,
+            "introducedDate": "2015-04-23",
+            "latestAction": {
+                "actionDate": "2016-02-22",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+            },
+            "number": "2017",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Common Sense Nutrition Disclosure Act of 2015",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/114/hr/2017?format=json"
+        },
+        {
+            "congress": 114,
+            "introducedDate": "2015-04-21",
+            "latestAction": {
+                "actionDate": "2015-05-04",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "1919",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Steve Gleason Act of 2015",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/114/hr/1919?format=json"
+        },
+        {
+            "congress": 114,
+            "introducedDate": "2015-04-22",
+            "latestAction": {
+                "actionDate": "2015-05-04",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "1934",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Cancer Care Payment Reform Act of 2015",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/114/hr/1934?format=json"
+        },
+        {
+            "congress": 114,
+            "introducedDate": "2015-02-03",
+            "latestAction": {
+                "actionDate": "2015-04-29",
+                "text": "Referred to the Subcommittee on Early Childhood, Elementary, and Secondary Education."
+            },
+            "number": "678",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "21st Century Classroom Innovation Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/114/hr/678?format=json"
+        },
+        {
+            "congress": 109,
+            "introducedDate": "2006-09-14",
+            "latestAction": {
+                "actionDate": "2006-09-27",
+                "text": "Referred to the Subcommittee on Farm Commodities and Risk Management."
+            },
+            "number": "6074",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Wheat Counter-Cyclical Payments Enhancement Act of 2006",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/109/hr/6074?format=json"
+        },
+        {
+            "congress": 114,
+            "introducedDate": "2015-07-28",
+            "latestAction": {
+                "actionDate": "2015-08-05",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "3244",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Providing Innovative Care for Complex Cases Demonstration Act of 2015",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/114/hr/3244?format=json"
+        },
+        {
+            "congress": 114,
+            "introducedDate": "2015-05-21",
+            "latestAction": {
+                "actionDate": "2015-05-22",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "2548",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Pediatric Research Improvement Act of 2015",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/114/hr/2548?format=json"
+        },
+        {
+            "congress": 114,
+            "introducedDate": "2015-03-04",
+            "latestAction": {
+                "actionDate": "2015-03-06",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "1312",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "National Health Service Corps Improvement Act of 2015",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/114/hr/1312?format=json"
+        },
+        {
+            "congress": 114,
+            "introducedDate": "2015-01-30",
+            "latestAction": {
+                "actionDate": "2015-02-12",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "628",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Steve Gleason Act of 2015",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/114/hr/628?format=json"
+        },
+        {
+            "congress": 114,
+            "introducedDate": "2015-05-19",
+            "latestAction": {
+                "actionDate": "2015-05-19",
+                "actionTime": "12:05:34",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "272",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Electing Members to certain standing committees of the House of Representatives.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/114/hres/272?format=json"
+        },
+        {
+            "amendmentNumber": "427",
+            "congress": 111,
+            "introducedDate": "2009-09-16",
+            "latestAction": {
+                "actionDate": "2009-09-17",
+                "actionTime": "12:57:13",
+                "text": "On agreeing to the McMorris Rodgers amendment (A004) Failed by recorded vote: 167 - 251 (Roll no. 711). (consideration: CR H9693-9694; text: CR H9694)"
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/111/hamdt/427?format=json"
+        },
+        {
+            "congress": 111,
+            "introducedDate": "2010-07-29",
+            "latestAction": {
+                "actionDate": "2010-07-29",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "5964",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Endangered Species Compliance and Transparency Act of 2010",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/111/hr/5964?format=json"
+        },
+        {
+            "congress": 111,
+            "introducedDate": "2010-06-24",
+            "latestAction": {
+                "actionDate": "2010-12-22",
+                "text": "Became Public Law No: 111-326."
+            },
+            "number": "5591",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "To designate the airport traffic control tower located at Spokane International Airport in Spokane, Washington, as the \"Ray Daves Airport Traffic Control Tower\".",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/111/hr/5591?format=json"
+        },
+        {
+            "congress": 111,
+            "introducedDate": "2010-05-28",
+            "latestAction": {
+                "actionDate": "2010-06-28",
+                "text": "Referred to the Subcommittee on Military Personnel."
+            },
+            "number": "5469",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Service Members Permanent Change of Station Relief Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/111/hr/5469?format=json"
+        },
+        {
+            "congress": 111,
+            "introducedDate": "2009-09-25",
+            "latestAction": {
+                "actionDate": "2009-09-29",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "3656",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "21 Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/111/hr/3656?format=json"
+        },
+        {
+            "congress": 111,
+            "introducedDate": "2009-07-14",
+            "latestAction": {
+                "actionDate": "2009-07-14",
+                "text": "Referred to the House Committee on Education and Labor."
+            },
+            "number": "3197",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Kids With Healthy Hearts Act of 2009",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/111/hr/3197?format=json"
+        },
+        {
+            "congress": 111,
+            "introducedDate": "2009-02-10",
+            "latestAction": {
+                "actionDate": "2009-03-23",
+                "text": "Referred to the Subcommittee on Workforce Protections."
+            },
+            "number": "933",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Family-Friendly Workplace Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/111/hr/933?format=json"
+        },
+        {
+            "congress": 111,
+            "introducedDate": "2010-04-15",
+            "latestAction": {
+                "actionDate": "2010-04-15",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "1263",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Expressing support for Mathematics Awareness Month.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/111/hres/1263?format=json"
+        },
+        {
+            "congress": 111,
+            "introducedDate": "2010-04-16",
+            "latestAction": {
+                "actionDate": "2010-04-30",
+                "text": "Referred to the Subcommittee on Higher Education, Lifelong Learning, and Competitiveness."
+            },
+            "number": "1270",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Expressing support for Mathematics Awareness Month.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/111/hres/1270?format=json"
+        },
+        {
+            "congress": 111,
+            "introducedDate": "2010-03-11",
+            "latestAction": {
+                "actionDate": "2010-04-30",
+                "text": "Referred to the Subcommittee on Higher Education, Lifelong Learning, and Competitiveness."
+            },
+            "number": "1163",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Recognizing Washington State University Honors College for 50 years of excellence.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/111/hres/1163?format=json"
+        },
+        {
+            "congress": 111,
+            "introducedDate": "2009-07-28",
+            "latestAction": {
+                "actionDate": "2009-07-29",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "683",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Expressing the sense of the House of Representatives that the House should move forward with health care reform legislation, and costs can be contained through prevention and wellness initiatives that empower parents, families, and communities toward better health.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/111/hres/683?format=json"
+        },
+        {
+            "congress": 111,
+            "introducedDate": "2009-07-09",
+            "latestAction": {
+                "actionDate": "2009-07-10",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "621",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Ensuring access to affordable and quality health care without increasing the Federal budget or contributing to market inflation while providing greater choices for patient-focused care for individuals and families.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/111/hres/621?format=json"
+        },
+        {
+            "congress": 111,
+            "introducedDate": "2009-07-10",
+            "latestAction": {
+                "actionDate": "2009-07-10",
+                "text": "Referred to the House Committee on Veterans' Affairs."
+            },
+            "number": "625",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Recognizing and commending the 2009 National Veterans Wheelchair Games, to be held in Spokane, Washington, July 13 through 18, 2009.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/111/hres/625?format=json"
+        },
+        {
+            "congress": 111,
+            "introducedDate": "2009-06-12",
+            "latestAction": {
+                "actionDate": "2009-06-12",
+                "text": "Referred to the House Committee on Education and Labor."
+            },
+            "number": "539",
+            "policyArea": {
+                "name": "Families"
+            },
+            "title": "Commending Sonora Smart Dodd for her contribution in recognizing the importance of Father's Day and recognizing the important role fathers play in our families.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/111/hres/539?format=json"
+        },
+        {
+            "congress": 111,
+            "introducedDate": "2010-06-10",
+            "latestAction": {
+                "actionDate": "2010-06-30",
+                "text": "Message on Senate action sent to the House."
+            },
+            "number": "285",
+            "policyArea": {
+                "name": "Families"
+            },
+            "title": "Recognizing the important role that fathers play in the lives of their children and families and supporting the goals and ideals of designating 2010 as the Year of the Father.",
+            "type": "HCONRES",
+            "url": "https://api.congress.gov/v3/bill/111/hconres/285?format=json"
+        },
+        {
+            "congress": 111,
+            "introducedDate": "2010-05-18",
+            "latestAction": {
+                "actionDate": "2010-05-25",
+                "text": "Sponsor introductory remarks on measure. (CR H3750)"
+            },
+            "number": "279",
+            "policyArea": {
+                "name": "Foreign Trade and International Finance"
+            },
+            "title": "Disapproving of the participation of the United States in the provision by the International Monetary Fund of a multibillion dollar funding package for the European Union, until the member states of the European Union comply with the economic requirements of membership in the European Union.",
+            "type": "HCONRES",
+            "url": "https://api.congress.gov/v3/bill/111/hconres/279?format=json"
+        },
+        {
+            "congress": 110,
+            "introducedDate": "2008-09-24",
+            "latestAction": {
+                "actionDate": "2008-09-24",
+                "text": "Referred to the House Committee on Education and Labor."
+            },
+            "number": "7052",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Kids with Healthy Hearts Act of 2008",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/110/hr/7052?format=json"
+        },
+        {
+            "congress": 110,
+            "introducedDate": "2008-09-23",
+            "latestAction": {
+                "actionDate": "2008-09-29",
+                "text": "Referred to the Subcommittee on Water and Power."
+            },
+            "number": "7023",
+            "policyArea": {
+                "name": "Water Resources Development"
+            },
+            "title": "To redesignate the third powerhouse facility administered by the Bureau of Reclamation and located at Grand Coulee Dam in Grand Coulee, Washington, as the \"John W. Keys, III Powerplant\", and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/110/hr/7023?format=json"
+        },
+        {
+            "congress": 110,
+            "introducedDate": "2008-09-22",
+            "latestAction": {
+                "actionDate": "2008-09-25",
+                "text": "Subcommittee Hearings Held."
+            },
+            "number": "6992",
+            "policyArea": {
+                "name": "Water Resources Development"
+            },
+            "title": "Reclamation Title Transfer Act of 2008",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/110/hr/6992?format=json"
+        },
+        {
+            "congress": 110,
+            "introducedDate": "2008-09-18",
+            "latestAction": {
+                "actionDate": "2008-09-18",
+                "text": "Referred to the Committee on Rules, and in addition to the Committee on the Budget, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "6967",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Debt Repayment Instead of Pork Act of 2008",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/110/hr/6967?format=json"
+        },
+        {
+            "congress": 110,
+            "introducedDate": "2008-05-13",
+            "latestAction": {
+                "actionDate": "2008-05-13",
+                "text": "Referred to the House Committee on Education and Labor."
+            },
+            "number": "6025",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Family-Friendly Workplace Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/110/hr/6025?format=json"
+        },
+        {
+            "congress": 110,
+            "introducedDate": "2007-07-31",
+            "latestAction": {
+                "actionDate": "2007-09-19",
+                "text": "Referred to the Subcommittee on Higher Education, Lifelong Learning, and Competitiveness."
+            },
+            "number": "3242",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Strengthening America's Innovation and Competitiveness Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/110/hr/3242?format=json"
+        },
+        {
+            "congress": 110,
+            "introducedDate": "2007-07-24",
+            "latestAction": {
+                "actionDate": "2007-08-10",
+                "text": "Referred to the Subcommittee on Crime, Terrorism, and Homeland Security."
+            },
+            "number": "3144",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Sex Offender Internet Prohibition Act of 2007",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/110/hr/3144?format=json"
+        },
+        {
+            "congress": 110,
+            "introducedDate": "2007-06-27",
+            "latestAction": {
+                "actionDate": "2007-06-27",
+                "text": "Referred to the House Committee on Agriculture."
+            },
+            "number": "2879",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Wheat Counter-Cyclical Payments Enhancement Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/110/hr/2879?format=json"
+        },
+        {
+            "congress": 110,
+            "introducedDate": "2007-05-24",
+            "latestAction": {
+                "actionDate": "2007-05-24",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "2530",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Endangered Species Compliance and Transparency Act of 2007",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/110/hr/2530?format=json"
+        },
+        {
+            "congress": 110,
+            "introducedDate": "2008-07-24",
+            "latestAction": {
+                "actionDate": "2008-09-22",
+                "actionTime": "13:48:00",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "1374",
+            "policyArea": {
+                "name": "Water Resources Development"
+            },
+            "title": "Commemorating the 75th anniversary of the Grand Coulee Dam and recognizing its critical role in the national and economic security of the United States and the contributions of hydroelectric power to the reduction of greenhouse gas emissions.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/110/hres/1374?format=json"
+        },
+        {
+            "congress": 110,
+            "introducedDate": "2008-06-12",
+            "latestAction": {
+                "actionDate": "2008-06-12",
+                "text": "Referred to the House Committee on Education and Labor."
+            },
+            "number": "1274",
+            "policyArea": {
+                "name": "Commemorations"
+            },
+            "title": "Commending Sonora Smart Dodd for her contribution in recognizing the importance of Father's Day and recognizing the important role fathers play in our families.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/110/hres/1274?format=json"
+        },
+        {
+            "congress": 110,
+            "introducedDate": "2008-05-22",
+            "latestAction": {
+                "actionDate": "2008-05-22",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "1228",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Ensuring access to affordable and quality health care without exacerbating the Federal budget or contributing to market inflation while providing greater choices for consumers.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/110/hres/1228?format=json"
+        }
+    ]
+}

@@ -1,0 +1,41 @@
+{
+    "hearing": {
+        "chamber": "Senate",
+        "citation": "S.Hrg.118-810",
+        "committees": [
+            {
+                "name": "Senate Finance Committee",
+                "systemCode": "ssfi00",
+                "url": "https://api.congress.gov/v3/committee/senate/ssfi00?format=json"
+            }
+        ],
+        "congress": 118,
+        "dates": [
+            {
+                "date": "2024-06-05"
+            }
+        ],
+        "formats": [
+            {
+                "type": "Formatted Text",
+                "url": "https://congress.gov/118/chrg/CHRG-118shrg64439/generated/CHRG-118shrg64439.htm"
+            },
+            {
+                "type": "PDF",
+                "url": "https://congress.gov/118/chrg/CHRG-118shrg64439/CHRG-118shrg64439.pdf"
+            }
+        ],
+        "jacketNumber": 64439,
+        "libraryOfCongressIdentifier": "LC76042",
+        "number": 810,
+        "title": "REVITALIZING AND RENEWING GSP, AGOA, AND OTHER TRADE PREFERENCE PROGRAMS",
+        "updateDate": "2026-10-06T01:21:21Z"
+    },
+    "request": {
+        "chamber": "senate",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "64439"
+    }
+}

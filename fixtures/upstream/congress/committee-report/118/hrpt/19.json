@@ -1,0 +1,77 @@
+{
+    "committeeReports": [
+        {
+            "associatedBill": [
+                {
+                    "congress": 118,
+                    "number": "1121",
+                    "type": "HR",
+                    "url": "https://api.congress.gov/v3/bill/118/hr/1121?format=json"
+                }
+            ],
+            "chamber": "House",
+            "citation": "H. Rept. 118-19,Part 2",
+            "committees": [
+                {
+                    "name": "Natural Resources Committee",
+                    "systemCode": "hsii00",
+                    "url": "https://api.congress.gov/v3/committee/house/hsii00?format=json"
+                }
+            ],
+            "congress": 118,
+            "isConferenceReport": false,
+            "issueDate": "2023-03-23T04:00:00Z",
+            "number": 19,
+            "part": 2,
+            "reportType": "H.Rept.",
+            "sessionNumber": 1,
+            "text": {
+                "count": 4,
+                "url": "https://api.congress.gov/v3/committee-report/118/hrpt/19/text?format=json"
+            },
+            "title": "PROTECTING AMERICAN ENERGY PRODUCTION ACT",
+            "type": "HRPT",
+            "updateDate": "2025-05-27T14:15:33Z"
+        },
+        {
+            "associatedBill": [
+                {
+                    "congress": 118,
+                    "number": "1121",
+                    "type": "HR",
+                    "url": "https://api.congress.gov/v3/bill/118/hr/1121?format=json"
+                }
+            ],
+            "chamber": "House",
+            "citation": "H. Rept. 118-19",
+            "committees": [
+                {
+                    "name": "Energy and Commerce Committee",
+                    "systemCode": "hsif00",
+                    "url": "https://api.congress.gov/v3/committee/house/hsif00?format=json"
+                }
+            ],
+            "congress": 118,
+            "isConferenceReport": false,
+            "issueDate": "2023-03-23T04:00:00Z",
+            "number": 19,
+            "part": 1,
+            "reportType": "H.Rept.",
+            "sessionNumber": 1,
+            "text": {
+                "count": 4,
+                "url": "https://api.congress.gov/v3/committee-report/118/hrpt/19/text?format=json"
+            },
+            "title": "PROTECTING AMERICAN ENERGY PRODUCTION ACT",
+            "type": "HRPT",
+            "updateDate": "2025-05-27T14:16:54Z"
+        }
+    ],
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "reportNumber": "19",
+        "reportType": "hrpt"
+    }
+}

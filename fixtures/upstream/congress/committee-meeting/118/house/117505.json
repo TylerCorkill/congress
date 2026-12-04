@@ -1,0 +1,226 @@
+{
+    "committeeMeeting": {
+        "chamber": "House",
+        "committees": [
+            {
+                "name": "House Energy and Commerce Subcommittee on Communications and Technology",
+                "systemCode": "hsif16",
+                "url": "https://api.congress.gov/v3/committee/house/hsif16?format=json"
+            }
+        ],
+        "congress": 118,
+        "date": "2024-07-09T14:00:00Z",
+        "eventId": "117505",
+        "location": {
+            "building": "Rayburn House Office Building",
+            "room": "2123"
+        },
+        "meetingDocuments": [
+            {
+                "description": "Documents for the Record",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Documents for the Record",
+                "url": "https://www.congress.gov/118/meeting/house/117505/documents/HMTG-118-IF16-20240709-SD1918464.pdf"
+            },
+            {
+                "description": "Opening Statement: Robert E. Latta",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Opening Statement: Robert E. Latta",
+                "url": "https://www.congress.gov/118/meeting/house/117505/documents/HMTG-118-IF16-MState-L000566-20240709.pdf"
+            },
+            {
+                "description": "Hearing Notice",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Hearing Notice",
+                "url": "https://www.congress.gov/118/meeting/house/117505/documents/HMTG-118-IF16-20240709-SD494446465.pdf"
+            },
+            {
+                "description": "Hearing Memo",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Hearing Memo",
+                "url": "https://www.congress.gov/118/meeting/house/117505/documents/HMTG-118-IF16-20240709-SD81944.pdf"
+            },
+            {
+                "description": "Opening Statement: Doris Matsui",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Opening Statement: Doris Matsui",
+                "url": "https://www.congress.gov/118/meeting/house/117505/documents/HMTG-118-IF16-MState-M001163-20240709.pdf"
+            },
+            {
+                "description": "Hearing Transcript",
+                "documentType": "Hearing: Transcript",
+                "format": "PDF",
+                "name": "Hearing Transcript",
+                "url": "https://www.congress.gov/118/meeting/house/117505/documents/HMTG-118-IF16-Transcript-20240709.pdf"
+            },
+            {
+                "description": "Opening Statement: Cathy McMorris Rodgers",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Opening Statement: Cathy McMorris Rodgers",
+                "url": "https://www.congress.gov/118/meeting/house/117505/documents/HMTG-118-IF16-MState-M001159-20240709.pdf"
+            },
+            {
+                "description": "Opening Statement: Debbie Dingell",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Opening Statement: Debbie Dingell",
+                "url": "https://www.congress.gov/118/meeting/house/117505/documents/HMTG-118-IF16-MState-D000624-20240709.pdf"
+            },
+            {
+                "description": "07.09.24 Member Attendance",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "07.09.24 Member Attendance",
+                "url": "https://www.congress.gov/118/meeting/house/117505/documents/HMTG-118-IF16-20240709-SD19494.pdf"
+            },
+            {
+                "description": "07.09.24 Rep Staff Attendance",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "07.09.24 Rep Staff Attendance",
+                "url": "https://www.congress.gov/118/meeting/house/117505/documents/HMTG-118-IF16-20240709-SD894894.pdf"
+            }
+        ],
+        "meetingStatus": "Scheduled",
+        "title": "The Fiscal Year 2025 Federal Communications Commission Agency Budget",
+        "type": "Meeting",
+        "updateDate": "2026-04-02T17:04:54Z",
+        "videos": [
+            {
+                "name": "C&T Hearing: The Fiscal Year 2025 Federal Communications Commission Agency Budget",
+                "url": "https://www.congress.gov/event/118th-Congress/house-event/117505"
+            },
+            {
+                "name": "C&T Hearing: The Fiscal Year 2025 Federal Communications Commission Agency Budget",
+                "url": "https://www.youtube.com/watch?v=NXUH8BX0-Ks"
+            }
+        ],
+        "witnessDocuments": [
+            {
+                "documentType": "Witness Support Document",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117505/witnesses/HMTG-118-IF16-Wstate-RosenworcelJ-20240709-SD4946464.pdf"
+            },
+            {
+                "documentType": "Witness Support Document",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117505/witnesses/HMTG-118-IF16-Wstate-GomezA-20240709-SD1811464.pdf"
+            },
+            {
+                "documentType": "Witness Support Document",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117505/witnesses/HMTG-118-IF16-Wstate-SimingtonN-20240709-SD19819494.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117505/witnesses/HMTG-118-IF16-Wstate-RosenworcelJ-20240709.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117505/witnesses/HMTG-118-IF16-TTF-RosenworcelJ-20240709.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117505/witnesses/HMTG-118-IF16-TTF-SimingtonN-20240709.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117505/witnesses/HMTG-118-IF16-TTF-CarrB-20240709.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117505/witnesses/HMTG-118-IF16-TTF-GomezA-20240709.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117505/witnesses/HMTG-118-IF16-Bio-CarrB-20240709.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117505/witnesses/HMTG-118-IF16-Bio-StarksG-20240709.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117505/witnesses/HMTG-118-IF16-Wstate-CarrB-20240709.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117505/witnesses/HMTG-118-IF16-TTF-StarksG-20240709.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117505/witnesses/HMTG-118-IF16-Wstate-StarksG-20240709.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117505/witnesses/HMTG-118-IF16-Bio-SimingtonN-20240709.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117505/witnesses/HMTG-118-IF16-Wstate-SimingtonN-20240709.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117505/witnesses/HMTG-118-IF16-Bio-GomezA-20240709.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117505/witnesses/HMTG-118-IF16-Wstate-GomezA-20240709.pdf"
+            }
+        ],
+        "witnesses": [
+            {
+                "name": "The Honorable Jessica Rosenworcel",
+                "organization": "Federal Communications Commission",
+                "position": "Chairwoman"
+            },
+            {
+                "name": "The Honorable Brendan Carr",
+                "organization": "Federal Communications Commission",
+                "position": "Commissioner"
+            },
+            {
+                "name": "The Honorable Geoffrey Starks",
+                "organization": "Federal Communications Commission",
+                "position": "Commissioner"
+            },
+            {
+                "name": "The Honorable Nathan Simington",
+                "organization": "Federal Communications Commission",
+                "position": "Commissioner"
+            },
+            {
+                "name": "The Honorable Anna M. Gomez",
+                "organization": "Federal Communications Commission",
+                "position": "Commissioner"
+            }
+        ]
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "eventId": "117505",
+        "format": "json"
+    }
+}

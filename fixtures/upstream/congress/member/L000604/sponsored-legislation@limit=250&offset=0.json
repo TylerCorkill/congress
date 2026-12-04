@@ -1,0 +1,87 @@
+{
+    "pagination": {
+        "count": 5
+    },
+    "request": {
+        "bioguideId": "l000604",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 118,
+            "introducedDate": "2024-10-11",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Trade."
+            },
+            "number": "9978",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Red Card Guest Worker Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9978?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-23",
+            "latestAction": {
+                "actionDate": "2024-09-23",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "9761",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "To amend the Internal Revenue Code of 1986 to allow an increased dollar limitation for section 179 property placed in service in the trade or business of farming.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9761?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-18",
+            "latestAction": {
+                "actionDate": "2024-09-18",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "9657",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Detain and Deport Gang Members Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9657?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-17",
+            "latestAction": {
+                "actionDate": "2024-09-17",
+                "text": "Referred to the House Committee on House Administration."
+            },
+            "number": "1459",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Expressing the sense of the House of Representatives that States should reconsider implementing ranked choice voting systems.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1459?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-09",
+            "latestAction": {
+                "actionDate": "2024-09-09",
+                "text": "Referred to the House Committee on House Administration."
+            },
+            "number": "9504",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To amend the Help America Vote Act of 2002 to require information on the national debt to be included on ballots in elections for Federal office, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9504?format=json"
+        }
+    ]
+}

@@ -1,0 +1,44 @@
+{
+    "committeeReports": [
+        {
+            "associatedBill": [
+                {
+                    "congress": 118,
+                    "number": "83",
+                    "type": "HRES",
+                    "url": "https://api.congress.gov/v3/bill/118/hres/83?format=json"
+                }
+            ],
+            "chamber": "House",
+            "citation": "H. Rept. 118-2",
+            "committees": [
+                {
+                    "name": "Rules Committee",
+                    "systemCode": "hsru00",
+                    "url": "https://api.congress.gov/v3/committee/house/hsru00?format=json"
+                }
+            ],
+            "congress": 118,
+            "isConferenceReport": false,
+            "issueDate": "2023-02-01T05:00:00Z",
+            "number": 2,
+            "part": 1,
+            "reportType": "H.Rept.",
+            "sessionNumber": 1,
+            "text": {
+                "count": 2,
+                "url": "https://api.congress.gov/v3/committee-report/118/hrpt/2/text?format=json"
+            },
+            "title": "PROVIDING FOR CONSIDERATION OF THE CONCURRENT RESOLUTION (H. CON. RES. 9) DENOUNCING THE HORRORS OF SOCIALISM, AND PROVIDING FOR CONSIDERATION OF THE RESOLUTION (H. RES. 76) REMOVING A CERTAIN MEMBER FROM A CERTAIN STANDING COMMITTEE OF THE HOUSE",
+            "type": "HRPT",
+            "updateDate": "2025-05-27T14:15:31Z"
+        }
+    ],
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "reportNumber": "2",
+        "reportType": "hrpt"
+    }
+}

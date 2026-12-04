@@ -1,0 +1,44 @@
+{
+    "hearing": {
+        "associatedMeeting": {
+            "eventId": "119026",
+            "url": "https://api.congress.gov/v3/committee-meeting/118/house/119026?format=json"
+        },
+        "chamber": "House",
+        "citation": "H.Hrg.118",
+        "committees": [
+            {
+                "name": "House Banking, Currency, and Housing Committee",
+                "systemCode": "hsba00",
+                "url": "https://api.congress.gov/v3/committee/house/hsba00?format=json"
+            }
+        ],
+        "congress": 118,
+        "dates": [
+            {
+                "date": "2026-03-05"
+            }
+        ],
+        "formats": [
+            {
+                "type": "Formatted Text",
+                "url": "https://congress.gov/118/chrg/CHRG-118hhrg64599/generated/CHRG-118hhrg64599.htm"
+            },
+            {
+                "type": "PDF",
+                "url": "https://congress.gov/118/chrg/CHRG-118hhrg64599/CHRG-118hhrg64599.pdf"
+            }
+        ],
+        "jacketNumber": 64599,
+        "libraryOfCongressIdentifier": "LC76051",
+        "title": "[ERRATA] THE ROLE OF SELF-REGULATORY ORGANIZATIONS IN U.S. MARKETS: EXAMINING FINRA AND THE MSRB",
+        "updateDate": "2026-10-10T01:49:15Z"
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "64599"
+    }
+}

@@ -1,0 +1,112 @@
+{
+    "committees": [
+        {
+            "activities": [
+                {
+                    "date": "2023-05-02T15:00:15Z",
+                    "name": "Referred To"
+                }
+            ],
+            "chamber": "House",
+            "name": "Ways and Means Committee",
+            "subcommittees": [
+                {
+                    "activities": [
+                        {
+                            "date": "2024-12-17T16:44:44Z",
+                            "name": "Referred to"
+                        }
+                    ],
+                    "name": "Social Security Subcommittee",
+                    "systemCode": "hswm01",
+                    "url": "https://api.congress.gov/v3/committee/house/hswm01?format=json"
+                },
+                {
+                    "activities": [
+                        {
+                            "date": "2024-12-17T16:44:44Z",
+                            "name": "Referred to"
+                        }
+                    ],
+                    "name": "Trade Subcommittee",
+                    "systemCode": "hswm04",
+                    "url": "https://api.congress.gov/v3/committee/house/hswm04?format=json"
+                }
+            ],
+            "systemCode": "hswm00",
+            "type": "Standing",
+            "url": "https://api.congress.gov/v3/committee/house/hswm00?format=json"
+        },
+        {
+            "activities": [
+                {
+                    "date": "2023-05-11T20:16:46Z",
+                    "name": "Unknown"
+                },
+                {
+                    "date": "2023-05-11T18:33:21Z",
+                    "name": "Unknown"
+                },
+                {
+                    "date": "2023-05-02T15:00:05Z",
+                    "name": "Referred To"
+                }
+            ],
+            "chamber": "House",
+            "name": "Judiciary Committee",
+            "systemCode": "hsju00",
+            "type": "Standing",
+            "url": "https://api.congress.gov/v3/committee/house/hsju00?format=json"
+        },
+        {
+            "activities": [
+                {
+                    "date": "2023-05-02T15:00:25Z",
+                    "name": "Referred To"
+                }
+            ],
+            "chamber": "House",
+            "name": "Foreign Affairs Committee",
+            "systemCode": "hsfa00",
+            "type": "Standing",
+            "url": "https://api.congress.gov/v3/committee/house/hsfa00?format=json"
+        },
+        {
+            "activities": [
+                {
+                    "date": "2023-05-02T15:00:20Z",
+                    "name": "Referred To"
+                }
+            ],
+            "chamber": "House",
+            "name": "Education and Workforce Committee",
+            "systemCode": "hsed00",
+            "type": "Standing",
+            "url": "https://api.congress.gov/v3/committee/house/hsed00?format=json"
+        },
+        {
+            "activities": [
+                {
+                    "date": "2023-05-02T15:00:10Z",
+                    "name": "Referred To"
+                }
+            ],
+            "chamber": "House",
+            "name": "Homeland Security Committee",
+            "systemCode": "hshm00",
+            "type": "Standing",
+            "url": "https://api.congress.gov/v3/committee/house/hshm00?format=json"
+        }
+    ],
+    "pagination": {
+        "count": 5
+    },
+    "request": {
+        "billNumber": "2",
+        "billType": "hr",
+        "billUrl": "https://api.congress.gov/v3/bill/118/hr/2?format=json",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

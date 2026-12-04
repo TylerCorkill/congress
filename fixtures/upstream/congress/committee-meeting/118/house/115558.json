@@ -1,0 +1,183 @@
+{
+    "committeeMeeting": {
+        "chamber": "House",
+        "committees": [
+            {
+                "systemCode": "hsed00",
+                "url": "https://api.congress.gov/v3/committee/house/hsed00?format=json"
+            }
+        ],
+        "congress": 118,
+        "date": "2023-03-28T14:15:00Z",
+        "eventId": "115558",
+        "hearingTranscript": [
+            {
+                "jacketNumber": 51660,
+                "url": "https://api.congress.gov/v3/hearing/118/house/51660?format=json"
+            },
+            {
+                "jacketNumber": 55044,
+                "url": "https://api.congress.gov/v3/hearing/118/house/55044?format=json"
+            }
+        ],
+        "isManuallyCurated": true,
+        "location": {
+            "building": "Rayburn House Office Building",
+            "room": "2175"
+        },
+        "meetingDocuments": [
+            {
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Rep. Mark DeSaulnier | Submission for the Record | Truck Safety Coalition Letter",
+                "url": "https://www.congress.gov/118/meeting/house/115558/documents/HHRG-118-ED00-20230328-SD001.pdf"
+            },
+            {
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Rep. Suzanne Bonamici | Submission for the Record | AAFD Comment on NLRB Proposed Rule 1 of 2",
+                "url": "https://www.congress.gov/118/meeting/house/115558/documents/HHRG-118-ED00-20230328-SD002.pdf"
+            },
+            {
+                "documentType": "Hearing: Questions for the Record",
+                "format": "PDF",
+                "name": "Akers | Questions for the Record",
+                "url": "https://www.congress.gov/118/meeting/house/115558/documents/HHRG-118-ED00-20230328-QFR001.pdf"
+            },
+            {
+                "documentType": "Hearing: Questions for the Record",
+                "format": "PDF",
+                "name": "Spear | Questions for the Record",
+                "url": "https://www.congress.gov/118/meeting/house/115558/documents/HHRG-118-ED00-20230328-QFR003.pdf"
+            },
+            {
+                "documentType": "Hearing: Questions for the Record",
+                "format": "PDF",
+                "name": "Akers | Questions for the Record",
+                "url": "https://www.congress.gov/118/meeting/house/115558/documents/HHRG-118-ED00-20230328-QFR001-U1.pdf"
+            },
+            {
+                "documentType": "Hearing: Questions for the Record",
+                "name": "Moore | Questions for the Record"
+            },
+            {
+                "documentType": "Hearing: Questions for the Record",
+                "format": "PDF",
+                "name": "Spear | Questions for the Record",
+                "url": "https://www.congress.gov/118/meeting/house/115558/documents/HHRG-118-ED00-20230328-QFR003-U1.pdf"
+            },
+            {
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Rep. Suzanne Bonamici | Submission for the Record | AAFD Comment on NLRB Proposed Rule 2 of 2",
+                "url": "https://www.congress.gov/118/meeting/house/115558/documents/HHRG-118-ED00-20230328-SD003.pdf"
+            },
+            {
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Rep. Leger Fernandez | Submission for the Record | EPI Report",
+                "url": "https://www.congress.gov/118/meeting/house/115558/documents/HHRG-118-ED00-20230328-SD004.pdf"
+            }
+        ],
+        "meetingStatus": "Scheduled",
+        "title": "“Unleashing America’s Opportunities for Hiring and Employment\"",
+        "type": "Hearing",
+        "updateDate": "2026-10-30T18:31:41Z",
+        "videos": [
+            {
+                "name": "“Unleashing America’s Opportunities for Hiring and Employment”",
+                "url": "https://www.congress.gov/event/118th-Congress/house-event/115558"
+            },
+            {
+                "name": "“Unleashing America’s Opportunities for Hiring and Employment”",
+                "url": "https://www.youtube.com/watch?v=PXzwKajhgxc"
+            }
+        ],
+        "witnessDocuments": [
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/115558/witnesses/HHRG-118-ED00-TTF-ShierholzH-20230328.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/115558/witnesses/HHRG-118-ED00-Wstate-ShierholzH-20230328.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/115558/witnesses/HHRG-118-ED00-Bio-ShierholzH-20230328.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/115558/witnesses/HHRG-118-ED00-Bio-MooreS-20230328.pdf"
+            },
+            {
+                "documentType": "Witness Support Document",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/115558/witnesses/HHRG-118-ED00-Wstate-MooreS-20230328-SD002.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/115558/witnesses/HHRG-118-ED00-TTF-MooreS-20230328.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/115558/witnesses/HHRG-118-ED00-Wstate-AkersJ-20230328.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/115558/witnesses/HHRG-118-ED00-TTF-AkersJ-20230328.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/115558/witnesses/HHRG-118-ED00-Wstate-SpearC-20230328.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/115558/witnesses/HHRG-118-ED00-Bio-SpearC-20230328.pdf"
+            },
+            {
+                "documentType": "Witness Support Document",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/115558/witnesses/HHRG-118-ED00-Wstate-SpearC-20230328-SD001.pdf"
+            }
+        ],
+        "witnesses": [
+            {
+                "name": "Dr. Heidi Shierholz",
+                "organization": "Economic Policy Institute",
+                "position": "President"
+            },
+            {
+                "name": "Stephen Moore",
+                "organization": "The Heritage Foundation",
+                "position": "Distinguished Fellow in Economics"
+            },
+            {
+                "name": "Jerry Akers",
+                "organization": "International Franchise Association",
+                "position": "Chair of Franchisee Forum"
+            },
+            {
+                "name": "Chris Spear",
+                "organization": "American Trucking Associations",
+                "position": "President and CEO"
+            }
+        ]
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "eventId": "115558",
+        "format": "json"
+    }
+}

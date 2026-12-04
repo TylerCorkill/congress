@@ -1,0 +1,30 @@
+{
+    "request": {
+        "communicationNum": "7016",
+        "congress": "118",
+        "contentType": "application/json",
+        "execCommunicationType": "ec",
+        "format": "json"
+    },
+    "senateCommunication": {
+        "abstract": "A communication from the Assistant Secretary, Legislative Affairs, Department of State, transmitting, pursuant to law, the report of a rule entitled \"Visas: Special Immigrant Visas - U.S. Government Employee Special Immigrant Visas for Service Abroad\" (RIN1400-AF82) received in the Office of the President of the Senate on December 18, 2024; to the Committee on the Judiciary.",
+        "chamber": "Senate",
+        "committees": [
+            {
+                "name": "Judiciary Committee",
+                "referralDate": "2024-12-20",
+                "systemCode": "ssju00",
+                "url": "https://api.congress.gov/v3/committee/senate/ssju00?format=json"
+            }
+        ],
+        "communicationType": {
+            "code": "EC",
+            "name": "Executive Communication"
+        },
+        "congress": 118,
+        "congressionalRecordDate": "2024-12-20",
+        "number": 7016,
+        "sessionNumber": 2,
+        "updateDate": "2024-12-21T11:15:15Z"
+    }
+}

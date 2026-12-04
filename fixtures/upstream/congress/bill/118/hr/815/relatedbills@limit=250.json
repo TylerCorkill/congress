@@ -1,0 +1,428 @@
+{
+    "pagination": {
+        "count": 24
+    },
+    "relatedBills": [
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-07-12",
+                "text": "Committee on Veterans' Affairs. Hearings held. Hearings printed: S.Hrg. 118-217."
+            },
+            "number": 1172,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "RELIEVE Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/1172?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-05-15",
+                "text": "Referred to the Committee on Foreign Affairs, and in addition to the Committees on Financial Services, the Judiciary, and Oversight and Accountability, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": 3333,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "FEND Off Fentanyl Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3333?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-02-06",
+                "text": "Referred to the Committee on Appropriations, and in addition to the Committee on the Budget, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": 7245,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "To provide supplemental appropriations for fiscal year 2024, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7245?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-04-09",
+                "text": "Committee on Banking, Housing, and Urban Affairs. Hearings held. Hearings printed: S.Hrg. 118-550."
+            },
+            "number": 1271,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "FEND Off Fentanyl Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/1271?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-04-23",
+                "actionTime": "10:33:00",
+                "text": "Pursuant to the provisions of H. Res. 1160, H.R. 8038 is laid on the table."
+            },
+            "number": 8038,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "21st Century Peace through Strength Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8038?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-04-23",
+                "actionTime": "10:31:00",
+                "text": "Pursuant to the provisions of H. Res. 1160, H.R. 8034 is laid on the table."
+            },
+            "number": 8034,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "Israel Security Supplemental Appropriations Act, 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8034?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-04-23",
+                "actionTime": "10:35:00",
+                "text": "Pursuant to the provisions of H. Res. 1160, H.R. 8035 is laid on the table."
+            },
+            "number": 8035,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "Ukraine Security Supplemental Appropriations Act, 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8035?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-04-20",
+                "actionTime": "14:10:38",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": 29,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "House",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "A concurrent resolution providing for a correction in the enrollment of H.R. 815.",
+            "type": "SCONRES",
+            "url": "https://api.congress.gov/v3/bill/118/sconres/29?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-04-17",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+            },
+            "number": 6245,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "Holding Iranian Leaders Accountable Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6245?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Trade."
+            },
+            "number": 589,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "MAHSA Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/589?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-11-07",
+                "text": "Read the second time. Placed on Senate Legislative Calendar under General Orders. Calendar No. 240."
+            },
+            "number": 3774,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "SHIP Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3774?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-04-16",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+            },
+            "number": 5923,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "Iran-China Energy Sanctions Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5923?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-05-07",
+                "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 373."
+            },
+            "number": 2626,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "MAHSA Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/2626?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-05-07",
+                "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 372."
+            },
+            "number": 2336,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "MISSILES Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/2336?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-04-17",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Foreign Relations."
+            },
+            "number": 5917,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "Strengthening Tools to Counter the Use of Human Shields Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5917?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-04-17",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+            },
+            "number": 6603,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "No Technology for Terror Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6603?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-02-29",
+                "text": "Referred to the Committee on Appropriations, and in addition to the Committee on the Budget, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": 7493,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "Strategic Humanitarian Investments to Ensure Lasting Democracies Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7493?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-04-17",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Foreign Relations."
+            },
+            "number": 4681,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "Illicit Captagon Trafficking Suppression Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4681?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-09-13",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Foreign Relations."
+            },
+            "number": 3152,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "Fight CRIME Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3152?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-10-25",
+                "text": "Referred to the Committee on Financial Services, and in addition to the Committee on Foreign Affairs, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": 6051,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "Holding Iranian Leaders Accountable Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6051?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-11-06",
+                "text": "Read the second time. Placed on Senate Legislative Calendar under General Orders. Calendar No. 237."
+            },
+            "number": 340,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "Hamas and Other Palestinian Terrorist Groups International Financing Prevention Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/340?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-03-14",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Commerce, Science, and Transportation."
+            },
+            "number": 7521,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "Protecting Americans from Foreign Adversary Controlled Applications Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7521?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-03-21",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Commerce, Science, and Transportation."
+            },
+            "number": 7520,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "Protecting Americans’ Data from Foreign Adversaries Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7520?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-04-23",
+                "actionTime": "10:34:00",
+                "text": "Pursuant to the provisions of H. Res. 1160, H.R. 8036 is laid on the table."
+            },
+            "number": 8036,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "Indo-Pacific Security Supplemental Appropriations Act, 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8036?format=json"
+        }
+    ],
+    "request": {
+        "billNumber": "815",
+        "billType": "hr",
+        "billUrl": "https://api.congress.gov/v3/bill/118/hr/815?format=json",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

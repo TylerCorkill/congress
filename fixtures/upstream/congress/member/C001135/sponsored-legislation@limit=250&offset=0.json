@@ -1,0 +1,387 @@
+{
+    "pagination": {
+        "count": 25
+    },
+    "request": {
+        "bioguideId": "c001135",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 118,
+            "introducedDate": "2024-11-12",
+            "latestAction": {
+                "actionDate": "2024-11-15",
+                "text": "Referred to the Subcommittee on Conservation, Research, and Biotechnology."
+            },
+            "number": "10112",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "CAP Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10112?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-18",
+            "latestAction": {
+                "actionDate": "2024-09-18",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "9644",
+            "policyArea": {
+                "name": "Housing and Community Development"
+            },
+            "title": "Transitional Housing Protection for the Homeless Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9644?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-10",
+            "latestAction": {
+                "actionDate": "2024-12-18",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Energy and Natural Resources."
+            },
+            "number": "9516",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Military Families National Parks Access Enhancement Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9516?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-09",
+            "latestAction": {
+                "actionDate": "2024-09-17",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "9496",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "To amend title 38, United States Code, to include a representative of the National Association of State Veterans Homes on the Geriatrics and Gerontology Advisory Committee of the Department of Veterans Affairs.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9496?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-11",
+            "latestAction": {
+                "actionDate": "2024-08-22",
+                "text": "Referred to the Subcommittee on Economic Opportunity."
+            },
+            "number": "9003",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Veterans Affairs Opportunity for Women-Owned Small Businesses Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9003?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-25",
+            "latestAction": {
+                "actionDate": "2024-06-25",
+                "text": "Referred to the House Committee on Education and the Workforce."
+            },
+            "number": "8821",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "HOPE with Fertility Services Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8821?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-07",
+            "latestAction": {
+                "actionDate": "2024-07-18",
+                "text": "Placed on the Union Calendar, Calendar No. 493."
+            },
+            "number": "8648",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Civil Rights Protection Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8648?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-16",
+            "latestAction": {
+                "actionDate": "2024-05-16",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "8428",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Deschutes River Conservancy Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8428?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-22",
+            "latestAction": {
+                "actionDate": "2024-08-30",
+                "text": "Referred to the Subcommittee on Conservation, Research, and Biotechnology."
+            },
+            "number": "7798",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "SWAT Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7798?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-29",
+            "latestAction": {
+                "actionDate": "2024-03-08",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "1037",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Providing the sense of the House of Representatives that in vitro fertilization (IVF) is necessary for women who cannot conceive naturally, and for other purposes.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1037?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-20",
+            "latestAction": {
+                "actionDate": "2024-02-20",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "7411",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Recover Pride in Service Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7411?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-06",
+            "latestAction": {
+                "actionDate": "2024-05-17",
+                "text": "Placed on the Union Calendar, Calendar No. 425."
+            },
+            "number": "7251",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Poison Control Centers Reauthorization Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7251?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-12-05",
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Referred to the House Committee on Education and the Workforce."
+            },
+            "number": "6587",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Opioid Crisis Workforce Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6587?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-07",
+            "latestAction": {
+                "actionDate": "2024-03-20",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Environment and Public Works."
+            },
+            "number": "6260",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "FOCUS Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6260?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-07",
+            "latestAction": {
+                "actionDate": "2024-03-20",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Environment and Public Works."
+            },
+            "number": "6261",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Impact of Crime on Public Building Usage Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6261?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-12",
+            "latestAction": {
+                "actionDate": "2023-09-15",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "5387",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "DIRECT Care for the Homeless Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5387?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-06",
+            "latestAction": {
+                "actionDate": "2023-12-06",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Veterans' Affairs."
+            },
+            "number": "3848",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Housing our Military Veterans Effectively Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3848?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-05",
+            "latestAction": {
+                "actionDate": "2023-09-05",
+                "text": "Referred to the House Committee on Education and the Workforce."
+            },
+            "number": "5344",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Jobs in the Woods Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5344?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-27",
+            "latestAction": {
+                "actionDate": "2023-07-28",
+                "text": "Referred to the Subcommittee on Highways and Transit."
+            },
+            "number": "4982",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Tolling Transparency Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4982?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-27",
+            "latestAction": {
+                "actionDate": "2023-07-28",
+                "text": "Referred to the Subcommittee on Highways and Transit."
+            },
+            "number": "4981",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "No Tolls on Oregon Roads Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4981?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-25",
+            "latestAction": {
+                "actionDate": "2023-07-25",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "4853",
+            "policyArea": {
+                "name": "Economics and Public Finance"
+            },
+            "title": "Legislative Reports on Estimates of Expenses and Impacts on Revenues of Bills and Laws Under PROMESA Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4853?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-11",
+            "latestAction": {
+                "actionDate": "2023-11-01",
+                "text": "Placed on the Union Calendar, Calendar No. 210."
+            },
+            "number": "4527",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Health DATA Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4527?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-06",
+            "latestAction": {
+                "actionDate": "2023-07-06",
+                "text": "Referred to the Committee on Oversight and Accountability, and in addition to the Committee on the Judiciary, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "4476",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Election Integrity Mail Reform Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4476?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-14",
+            "latestAction": {
+                "actionDate": "2023-06-16",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "4100",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "______ Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4100?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-07",
+            "latestAction": {
+                "actionDate": "2023-07-17",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "3895",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Fiscal Year 2023 Veterans Affairs Major Medical Facility Authorization Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3895?format=json"
+        }
+    ]
+}

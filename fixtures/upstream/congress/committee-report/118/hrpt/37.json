@@ -1,0 +1,44 @@
+{
+    "committeeReports": [
+        {
+            "associatedBill": [
+                {
+                    "congress": 118,
+                    "number": "298",
+                    "type": "HRES",
+                    "url": "https://api.congress.gov/v3/bill/118/hres/298?format=json"
+                }
+            ],
+            "chamber": "House",
+            "citation": "H. Rept. 118-37",
+            "committees": [
+                {
+                    "name": "Rules Committee",
+                    "systemCode": "hsru00",
+                    "url": "https://api.congress.gov/v3/committee/house/hsru00?format=json"
+                }
+            ],
+            "congress": 118,
+            "isConferenceReport": false,
+            "issueDate": "2023-04-17T04:00:00Z",
+            "number": 37,
+            "part": 1,
+            "reportType": "H.Rept.",
+            "sessionNumber": 1,
+            "text": {
+                "count": 2,
+                "url": "https://api.congress.gov/v3/committee-report/118/hrpt/37/text?format=json"
+            },
+            "title": "PROVIDING FOR CONSIDERATION OF THE BILL (H.R. 734) TO AMEND THE EDUCATION AMENDMENTS OF 1972 TO PROVIDE THAT FOR PURPOSES OF DETERMINING COMPLIANCE WITH TITLE IX OF SUCH ACT IN ATHLETICS, SEX SHALL BE RECOGNIZED BASED SOLELY ON A PERSON'S REPRODUCTIVE BIOLOGY AND GENETICS AT BIRTH, AND PROVIDING FOR CONSIDERATION OF THE JOINT RESOLUTION (H.J. RES. 42) DISAPPROVING THE ACTION OF THE DISTRICT OF COLUMBIA COUNCIL IN APPROVING THE COMPREHENSIVE POLICING AND JUSTICE REFORM AMENDMENT ACT OF 2022",
+            "type": "HRPT",
+            "updateDate": "2025-05-27T14:15:00Z"
+        }
+    ],
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "reportNumber": "37",
+        "reportType": "hrpt"
+    }
+}

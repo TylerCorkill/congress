@@ -1,0 +1,33 @@
+{
+    "committeePrint": [
+        {
+            "chamber": "House",
+            "citation": "118th Congress",
+            "committees": [
+                {
+                    "name": "Agriculture Committee",
+                    "systemCode": "hsag00",
+                    "url": "https://api.congress.gov/v3/committee/house/hsag00?format=json"
+                }
+            ],
+            "congress": 118,
+            "jacketNumber": 59985,
+            "text": {
+                "count": 2,
+                "url": "https://api.congress.gov/v3/committee-print/118/house/59985/text?format=json"
+            },
+            "title": "One Hundred Eighteenth Congress, Committee on Agriculture",
+            "updateDate": "2025-05-16T16:58:15Z"
+        }
+    ],
+    "pagination": {
+        "count": 1
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "59985"
+    }
+}

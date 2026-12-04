@@ -1,0 +1,120 @@
+{
+    "committeeMeeting": {
+        "chamber": "House",
+        "committees": [
+            {
+                "name": "House Energy and Commerce Subcommittee on Communications and Technology",
+                "systemCode": "hsif16",
+                "url": "https://api.congress.gov/v3/committee/house/hsif16?format=json"
+            }
+        ],
+        "congress": 118,
+        "date": "2023-12-05T15:30:00Z",
+        "eventId": "116654",
+        "location": {
+            "building": "Rayburn House Office Building",
+            "room": "2322"
+        },
+        "meetingDocuments": [
+            {
+                "description": "Hearing Notice",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Hearing Notice",
+                "url": "https://www.congress.gov/118/meeting/house/116654/documents/HHRG-118-IF16-20231205-SD945121433.pdf"
+            },
+            {
+                "description": "Hearing Memo",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Hearing Memo",
+                "url": "https://www.congress.gov/118/meeting/house/116654/documents/HHRG-118-IF16-20231205-SD19490161.pdf"
+            },
+            {
+                "description": "Opening Statement: Latta",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Opening Statement: Latta",
+                "url": "https://www.congress.gov/118/meeting/house/116654/documents/HHRG-118-IF16-MState-L000566-20231205.pdf"
+            },
+            {
+                "description": "Opening Statement: Matsui",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Opening Statement: Matsui",
+                "url": "https://www.congress.gov/118/meeting/house/116654/documents/HHRG-118-IF16-MState-M001163-20231205.pdf"
+            },
+            {
+                "description": "Opening Statement: Pallone",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Opening Statement: Pallone",
+                "url": "https://www.congress.gov/118/meeting/house/116654/documents/HHRG-118-IF16-MState-P000034-20231205.pdf"
+            },
+            {
+                "description": "Hearing Transcript",
+                "documentType": "Hearing: Transcript",
+                "format": "PDF",
+                "name": "Hearing Transcript",
+                "url": "https://www.congress.gov/118/meeting/house/116654/documents/HHRG-118-IF16-Transcript-20231205.pdf"
+            },
+            {
+                "description": "Opening Statement: Rodgers",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Opening Statement: Rodgers",
+                "url": "https://www.congress.gov/118/meeting/house/116654/documents/HHRG-118-IF16-MState-M001159-20231205.pdf"
+            }
+        ],
+        "meetingStatus": "Scheduled",
+        "title": "Oversight of the National Telecommunications and Information Administration",
+        "type": "Hearing",
+        "updateDate": "2026-04-20T15:59:04Z",
+        "videos": [
+            {
+                "name": "C&T Hearing: Oversight of the National Telecommunications and Information Administration (NTIA)",
+                "url": "https://www.congress.gov/event/118th-Congress/house-event/116654"
+            },
+            {
+                "name": "C&T Hearing: Oversight of the National Telecommunications and Information Administration (NTIA)",
+                "url": "https://www.youtube.com/watch?v=1u-N1Zh34mg"
+            }
+        ],
+        "witnessDocuments": [
+            {
+                "documentType": "Witness Support Document",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116654/witnesses/HHRG-118-IF16-Wstate-DavidsonA-20231205-SD161516155.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116654/witnesses/HHRG-118-IF16-TTF-DavidsonA-20231205.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116654/witnesses/HHRG-118-IF16-Bio-DavidsonA-20231205.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116654/witnesses/HHRG-118-IF16-Wstate-DavidsonA-20231205.pdf"
+            }
+        ],
+        "witnesses": [
+            {
+                "name": "The Honorable Alan Davidson",
+                "organization": "National Telecommunications and Information Administration",
+                "position": "Assistant Secretary of Commerce for Communications and Information and Administrator"
+            }
+        ]
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "eventId": "116654",
+        "format": "json"
+    }
+}

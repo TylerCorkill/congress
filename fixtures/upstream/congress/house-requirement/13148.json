@@ -1,0 +1,17 @@
+{
+    "houseRequirement": {
+        "activeRecord": true,
+        "frequency": "If specified circumstances arise.",
+        "legalAuthority": "22 U.S.C. 5701 note; Public Law 116–149, section 5(c)(3); (134 Stat. 670)",
+        "nature": "Reasons for a determination to not disclose the identity of a foreign person.",
+        "number": 13148,
+        "parentAgency": "Joint Responsibility",
+        "submittingAgency": "Joint Responsibility",
+        "submittingOfficial": "Director or Attorney General",
+        "updateDate": "2021-11-05"
+    },
+    "request": {
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

@@ -1,0 +1,80 @@
+{
+    "actions": [
+        {
+            "actionCode": "H32111",
+            "actionDate": "2023-01-26",
+            "actionTime": "14:00:19",
+            "sourceSystem": {
+                "code": 2,
+                "name": "House floor actions"
+            },
+            "text": "On agreeing to the Gaetz amendment (A001) Agreed to by voice vote. ",
+            "type": "Floor"
+        },
+        {
+            "actionCode": "H3A100",
+            "actionDate": "2023-01-26",
+            "actionTime": "13:52:53",
+            "sourceSystem": {
+                "code": 2,
+                "name": "House floor actions"
+            },
+            "text": "Amendment (A001) offered by Mr. Gaetz. (consideration: CR H362-363; text: CR H362)",
+            "type": "Floor"
+        },
+        {
+            "actionCode": "71000",
+            "actionDate": "2023-01-26",
+            "sourceSystem": {
+                "code": 9,
+                "name": "Library of Congress"
+            },
+            "text": "House amendment offered",
+            "type": "Floor"
+        },
+        {
+            "actionCode": "71500",
+            "actionDate": "2023-01-26",
+            "actionTime": "13:52:53",
+            "sourceSystem": {
+                "code": 9,
+                "name": "Library of Congress"
+            },
+            "text": "House amendment offered/reported by: Amendment (A001) offered by Mr. Gaetz.(consideration: CR H362-363; text: CR H362)",
+            "type": "NotUsed"
+        },
+        {
+            "actionCode": "72000",
+            "actionDate": "2023-01-26",
+            "actionTime": "14:00:19",
+            "sourceSystem": {
+                "code": 9,
+                "name": "Library of Congress"
+            },
+            "text": "House amendment agreed to: On agreeing to the Gaetz amendment (A001) Agreed to by voice vote.",
+            "type": "Floor"
+        },
+        {
+            "actionCode": "76000",
+            "actionDate": "2023-01-26",
+            "actionTime": "14:00:19",
+            "sourceSystem": {
+                "code": 9,
+                "name": "Library of Congress"
+            },
+            "text": "Amendment agreed to Committee of the Whole",
+            "type": "NotUsed"
+        }
+    ],
+    "pagination": {
+        "count": 6
+    },
+    "request": {
+        "amendmentNumber": "2",
+        "amendmentType": "hamdt",
+        "amendmentUrl": "https://api.congress.gov/v3/amendment/118/hamdt/2?format=json",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

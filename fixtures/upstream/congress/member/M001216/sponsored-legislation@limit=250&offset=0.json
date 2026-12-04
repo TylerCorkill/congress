@@ -1,0 +1,783 @@
+{
+    "pagination": {
+        "count": 53
+    },
+    "request": {
+        "bioguideId": "m001216",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-15",
+            "latestAction": {
+                "actionDate": "2026-05-15",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "8855",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "To amend title 18, United States Code, to establish nationwide concealed carry reciprocity for certain members of the Armed Forces, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8855?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-20",
+            "latestAction": {
+                "actionDate": "2026-04-20",
+                "text": "Referred to the House Committee on Ethics."
+            },
+            "number": "1197",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Providing for the expulsion of Representative Nancy Mace from the United States House of Representatives.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1197?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-15",
+            "latestAction": {
+                "actionDate": "2025-01-15",
+                "text": "Referred to the House Committee on Rules."
+            },
+            "number": "46",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Amending the Rules of the House of Representatives to exclude employees of the offices of Members who serve on certain committees of the House from the allotment of the number of employees of the office who may hold security clearances processed by the Office of House Security if such employees are members of the armed forces who hold a security clearance issued by the Department of Defense, and for other purposes.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/46?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-30",
+            "latestAction": {
+                "actionDate": "2026-06-30",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "1407",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Expressing the sense of the House of Representatives that the current design concept for the National Global War on Terrorism Memorial fails to adequately honor the profound sacrifice of members of the United States Armed Forces, and demanding a redesigned monument that clearly and unmistakably honors the valor, combat reality, and distinct sacrifice of post-9/11 veterans.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1407?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-21",
+            "latestAction": {
+                "actionDate": "2026-05-21",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "8983",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "PETS Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8983?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-09",
+            "latestAction": {
+                "actionDate": "2026-04-09",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "1160",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Praising the efforts of United States Combat Search and Rescue teams in the recovery of two United States Air Force Airmen who ejected over Iran.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1160?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-24",
+            "latestAction": {
+                "actionDate": "2026-03-24",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "8058",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "United States Secret Service Reserve Fund Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8058?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-05",
+            "latestAction": {
+                "actionDate": "2026-03-05",
+                "text": "Referred to the House Committee on Veterans' Affairs."
+            },
+            "number": "7838",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Veteran Artists Healing Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7838?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-12",
+            "latestAction": {
+                "actionDate": "2026-02-12",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "7551",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "HILTON Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7551?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-04",
+            "latestAction": {
+                "actionDate": "2026-02-04",
+                "text": "Referred to the House Committee on House Administration."
+            },
+            "number": "7369",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "United States Capitol Police Reserve Fund Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7369?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-02",
+            "latestAction": {
+                "actionDate": "2026-02-02",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "1031",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Condemning the Government of the Islamic Republic of Iran for its violent repression of peaceful protesters, its documented pattern of human rights abuses, and its sponsorship of extremist militant groups across the Middle East.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1031?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-15",
+            "latestAction": {
+                "actionDate": "2026-01-15",
+                "text": "Referred to the House Committee on the Budget."
+            },
+            "number": "7113",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To redesignate the Congressional Budget Office as the \"China Budget Office\".",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7113?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-15",
+            "latestAction": {
+                "actionDate": "2026-01-15",
+                "text": "Referred to the House Committee on the Budget."
+            },
+            "number": "1006",
+            "policyArea": {
+                "name": "Economics and Public Finance"
+            },
+            "title": "Removing the Director of the Congressional Budget Office.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1006?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-18",
+            "latestAction": {
+                "actionDate": "2025-12-18",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "6882",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "SAFE Services Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6882?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-12",
+            "latestAction": {
+                "actionDate": "2025-12-12",
+                "text": "Referred to the Committee on House Administration, and in addition to the Committee on Oversight and Government Reform, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "6692",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "FUBAR Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6692?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-05",
+            "latestAction": {
+                "actionDate": "2025-12-05",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "6492",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "ESOP Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6492?format=json"
+        },
+        {
+            "amendmentNumber": "90",
+            "congress": 119,
+            "introducedDate": "2025-09-10",
+            "latestAction": {
+                "actionDate": "2025-09-10",
+                "actionTime": "17:18:42",
+                "text": "On agreeing to the Mills amendment (A014) Agreed to by recorded vote: 222 - 210 (Roll no. 253)."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/hamdt/90?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-10",
+            "latestAction": {
+                "actionDate": "2025-09-10",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "5279",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "THE DON-ument Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5279?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-10",
+            "latestAction": {
+                "actionDate": "2025-09-10",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "695",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Honoring Charlie Kirk following his assassination on September 10, 2025, in Orem, Utah.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/695?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-10",
+            "latestAction": {
+                "actionDate": "2025-09-18",
+                "text": "Ordered to be Reported (Amended) by the Yeas and Nays: 27 - 20."
+            },
+            "number": "5244",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "To provide for the authorities of the Secretary of State.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5244?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-03",
+            "latestAction": {
+                "actionDate": "2025-09-03",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "5117",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "SPIN Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5117?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-27",
+            "latestAction": {
+                "actionDate": "2025-06-27",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "4236",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "FADS Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4236?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-09",
+            "latestAction": {
+                "actionDate": "2025-06-09",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "3848",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "CLOUD Aircraft Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3848?format=json"
+        },
+        {
+            "amendmentNumber": "836",
+            "congress": 118,
+            "introducedDate": "2023-12-13",
+            "latestAction": {
+                "actionDate": "2023-12-13",
+                "actionTime": "15:04:28",
+                "text": "On agreeing to the Mills amendment (A002) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/836?format=json"
+        },
+        {
+            "amendmentNumber": "735",
+            "congress": 118,
+            "introducedDate": "2023-11-14",
+            "latestAction": {
+                "actionDate": "2023-11-14",
+                "actionTime": "13:14:16",
+                "text": "On agreeing to the Mills amendment (A011) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/735?format=json"
+        },
+        {
+            "amendmentNumber": "741",
+            "congress": 118,
+            "introducedDate": "2023-11-14",
+            "latestAction": {
+                "actionDate": "2023-11-14",
+                "actionTime": "17:25:49",
+                "text": "On agreeing to the Mills amendment (A017) Failed by recorded vote: 186 - 247 (Roll no. 652)."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/741?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-27",
+            "latestAction": {
+                "actionDate": "2025-03-27",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "2454",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "No Citizenship for Alien Invaders Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2454?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-25",
+            "latestAction": {
+                "actionDate": "2025-03-25",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "2337",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "PARENT Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2337?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-10",
+            "latestAction": {
+                "actionDate": "2025-03-10",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "2006",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "DOGE Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2006?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-21",
+            "latestAction": {
+                "actionDate": "2025-02-21",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "1489",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Reinforcing Sanctions on Iranian Terrorists Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1489?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-14",
+            "latestAction": {
+                "actionDate": "2025-02-14",
+                "text": "Referred to the Subcommittee on Aviation."
+            },
+            "number": "1386",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "To establish a Department of State Domestic Protection Mission relating to unmanned aircraft system and unmanned aircraft.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1386?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-07",
+            "latestAction": {
+                "actionDate": "2025-02-07",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "1134",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Embassy Construction Integrity Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1134?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-06",
+            "latestAction": {
+                "actionDate": "2025-02-06",
+                "text": "Referred to the House Committee on Small Business."
+            },
+            "number": "1081",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Preventing SBA Assistance from Going to China Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1081?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-28",
+            "latestAction": {
+                "actionDate": "2025-01-28",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "800",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "DEI to DIE Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/800?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-10-01",
+            "latestAction": {
+                "actionDate": "2024-10-01",
+                "text": "Referred to the House Committee on Small Business."
+            },
+            "number": "9904",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Preventing SBA Assistance from Going to China Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9904?format=json"
+        },
+        {
+            "amendmentNumber": "1188",
+            "congress": 118,
+            "introducedDate": "2024-09-10",
+            "latestAction": {
+                "actionDate": "2024-09-10",
+                "actionTime": "17:47:25",
+                "text": "On agreeing to the Mills amendment (A005) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/1188?format=json"
+        },
+        {
+            "amendmentNumber": "1189",
+            "congress": 118,
+            "introducedDate": "2024-09-10",
+            "latestAction": {
+                "actionDate": "2024-09-10",
+                "actionTime": "17:53:50",
+                "text": "On agreeing to the Mills amendment (A006) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/1189?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-25",
+            "latestAction": {
+                "actionDate": "2024-06-25",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "1319",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Impeaching Joseph Robinette Biden, Jr., President of the United States, for high crimes and misdemeanors.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1319?format=json"
+        },
+        {
+            "amendmentNumber": "983",
+            "congress": 118,
+            "introducedDate": "2024-06-13",
+            "latestAction": {
+                "actionDate": "2024-06-13",
+                "actionTime": "17:58:02",
+                "text": "On agreeing to the Mills amendment (A025) Agreed to by recorded vote: 217 - 206 (Roll no. 273)."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/983?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-10",
+            "latestAction": {
+                "actionDate": "2024-05-10",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "1220",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Impeaching Joseph Robinette Biden, Jr., President of the United States, for high crimes and misdemeanors.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1220?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-07",
+            "latestAction": {
+                "actionDate": "2024-05-16",
+                "text": "Ordered to be Reported by Unanimous Consent."
+            },
+            "number": "7586",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "To establish a Department of State Domestic Protection Mission relating to unmanned aircraft system and unmanned aircraft.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7586?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-07",
+            "latestAction": {
+                "actionDate": "2024-02-07",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "7290",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "AFFAIR Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7290?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-12-07",
+            "latestAction": {
+                "actionDate": "2023-12-07",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "6682",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Prohibiting Nationalization of American Companies and Investments Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6682?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-08",
+            "latestAction": {
+                "actionDate": "2024-03-20",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Foreign Relations."
+            },
+            "number": "6306",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Embassy Construction Integrity Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6306?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-06",
+            "latestAction": {
+                "actionDate": "2023-11-06",
+                "text": "Referred to the Committee on Foreign Affairs, and in addition to the Committee on Armed Services, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "6247",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "To modify the scope of the Office of the Special Inspector General for Afghanistan Reconstruction.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6247?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-10-19",
+            "latestAction": {
+                "actionDate": "2023-10-25",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "797",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Condemning the Biden Administration for failing to fulfill the United States Government's duty to American citizens left stranded in Israel.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/797?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-10-02",
+            "latestAction": {
+                "actionDate": "2025-01-02",
+                "text": "Became Public Law No: 118-216."
+            },
+            "number": "5867",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To designate the facility of the United States Postal Service located at 109 Live Oaks Boulevard in Casselberry, Florida, as the \"Colonel Joseph William Kittinger II Post Office Building\".",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5867?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-19",
+            "latestAction": {
+                "actionDate": "2023-09-19",
+                "text": "Referred to the Committee on Foreign Affairs, and in addition to the Committee on Financial Services, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "5570",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "United States Legal Gold and Mining Partnership Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5570?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-08-25",
+            "latestAction": {
+                "actionDate": "2023-08-25",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "666",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Impeaching Lloyd James Austin III, Secretary of Defense, for high crimes and misdemeanors.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/666?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-30",
+            "latestAction": {
+                "actionDate": "2023-05-30",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "3750",
+            "policyArea": {
+                "name": "Economics and Public Finance"
+            },
+            "title": "To provide a 1-week extension of the public debt limit.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3750?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-04-28",
+            "latestAction": {
+                "actionDate": "2023-04-28",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "3020",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Reinforcing Sanctions on Iranian Terrorists Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3020?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-02-07",
+            "latestAction": {
+                "actionDate": "2023-02-07",
+                "text": "Referred to the Committee on Education and the Workforce, and in addition to the Committee on the Judiciary, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "863",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "To amend title 18, United States Code, to prohibit a publishing house from knowingly furnishing sexually explicit material to a school or an educational agency, to prohibit Federal funds from being provided to a school that obtains or an educational agency that distributes sexually explicit material, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/863?format=json"
+        },
+        {
+            "amendmentNumber": "183",
+            "congress": 118,
+            "introducedDate": "2023-05-25",
+            "latestAction": {
+                "actionDate": "2023-05-25",
+                "actionTime": "09:25:46",
+                "text": "On agreeing to the Mills amendment (A002) Agreed to by voice vote. "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/183?format=json"
+        }
+    ]
+}

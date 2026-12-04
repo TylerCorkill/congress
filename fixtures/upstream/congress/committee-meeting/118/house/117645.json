@@ -1,0 +1,155 @@
+{
+    "committeeMeeting": {
+        "chamber": "House",
+        "committees": [
+            {
+                "name": "House Veterans' Affairs Subcommittee on Disability Assistance and Memorial Affairs",
+                "systemCode": "hsvr09",
+                "url": "https://api.congress.gov/v3/committee/house/hsvr09?format=json"
+            }
+        ],
+        "congress": 118,
+        "date": "2024-09-18T14:15:00Z",
+        "eventId": "117645",
+        "hearingTranscript": [
+            {
+                "jacketNumber": 57431,
+                "url": "https://api.congress.gov/v3/hearing/118/house/57431?format=json"
+            },
+            {
+                "jacketNumber": 57943,
+                "url": "https://api.congress.gov/v3/hearing/118/house/57943?format=json"
+            }
+        ],
+        "location": {
+            "building": "Cannon House Office Building",
+            "room": "360"
+        },
+        "meetingDocuments": [
+            {
+                "description": "Hearing Notice",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Hearing Notice",
+                "url": "https://www.congress.gov/118/meeting/house/117645/documents/HHRG-118-VR09-20240918-SD001.pdf"
+            },
+            {
+                "description": "Statement for the Record - AFGE",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Statement for the Record - AFGE",
+                "url": "https://www.congress.gov/118/meeting/house/117645/documents/HHRG-118-VR09-20240918-SD005.pdf"
+            },
+            {
+                "description": "Witness List",
+                "documentType": "Hearing: Witness List",
+                "format": "PDF",
+                "name": "Witness List",
+                "url": "https://www.congress.gov/118/meeting/house/117645/documents/HHRG-118-VR09-WList-20240918.pdf"
+            },
+            {
+                "description": "Statement for the Record - National Organization of Veterans' Advocates, Inc.",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Statement for the Record - National Organization of Veterans' Advocates, Inc.",
+                "url": "https://www.congress.gov/118/meeting/house/117645/documents/HHRG-118-VR09-20240918-SD002.pdf"
+            },
+            {
+                "description": "Statement for the Record - Office of Inspector General, U.S. Department of Veterans Affairs",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Statement for the Record - Office of Inspector General, U.S. Department of Veterans Affairs",
+                "url": "https://www.congress.gov/118/meeting/house/117645/documents/HHRG-118-VR09-20240918-SD004.pdf"
+            },
+            {
+                "description": "Statement for the Record - Paralyzed Veterans of America",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Statement for the Record - Paralyzed Veterans of America",
+                "url": "https://www.congress.gov/118/meeting/house/117645/documents/HHRG-118-VR09-20240918-SD003.pdf"
+            },
+            {
+                "description": "Final Printed Hearing",
+                "documentType": "Hearing: Transcript",
+                "format": "PDF",
+                "name": "Final Printed Hearing",
+                "url": "https://www.congress.gov/118/meeting/house/117645/documents/HHRG-118-VR09-Transcript-20240918.pdf"
+            }
+        ],
+        "meetingStatus": "Scheduled",
+        "title": "Examining VA’s Challenges with Ensuring Quality Contracted Disability \r\nCompensation Examinations",
+        "type": "Hearing",
+        "updateDate": "2026-06-24T13:19:28Z",
+        "witnessDocuments": [
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117645/witnesses/HHRG-118-VR09-Wstate-GallucciR-20240918.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117645/witnesses/HHRG-118-VR09-Bio-GallucciR-20240918.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117645/witnesses/HHRG-118-VR09-TTF-GallucciR-20240918.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117645/witnesses/HHRG-118-VR09-Wstate-LondonJ-20240918.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117645/witnesses/HHRG-118-VR09-Bio-CurdaE-20240918.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117645/witnesses/HHRG-118-VR09-Wstate-CurdaE-20240918.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117645/witnesses/HHRG-118-VR09-Bio-LondonJ-20240918.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117645/witnesses/HHRG-118-VR09-Bio-FloresT-20240918.pdf"
+            }
+        ],
+        "witnesses": [
+            {
+                "name": "Ms. Tara Flores",
+                "organization": "U.S. Department of Veterans Affairs",
+                "position": "Director"
+            },
+            {
+                "name": "Mr. Ryan M. Gallucci",
+                "organization": "Veterans of Foreign Wars of the United States",
+                "position": "Director"
+            },
+            {
+                "name": "Mr. Jeffrey London",
+                "organization": "U.S. Department of Veterans Affairs",
+                "position": "Executive Director"
+            },
+            {
+                "name": "Ms. Elizabeth Curda",
+                "organization": "Government Accountability Office",
+                "position": "Director"
+            }
+        ]
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "eventId": "117645",
+        "format": "json"
+    }
+}

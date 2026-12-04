@@ -1,0 +1,17 @@
+{
+    "houseRequirement": {
+        "activeRecord": true,
+        "frequency": "Not later than March 31 of each fiscal year.",
+        "legalAuthority": "49 U.S.C. 44506 note; Public Law 114–113, title IX; (129 Stat. 2839)",
+        "nature": "Airport and airway trust fund operations.",
+        "number": 12259,
+        "parentAgency": "Department of Transportation",
+        "submittingAgency": "Federal Aviation Administration",
+        "submittingOfficial": "Administrator",
+        "updateDate": "2021-11-05"
+    },
+    "request": {
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

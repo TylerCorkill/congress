@@ -1,0 +1,205 @@
+{
+    "member": {
+        "bioguideId": "M001159",
+        "birthYear": "1969",
+        "cosponsoredLegislation": {
+            "count": 2399,
+            "url": "https://api.congress.gov/v3/member/M001159/cosponsored-legislation"
+        },
+        "currentMember": false,
+        "depiction": {
+            "attribution": "Collection of the U.S. House of Representatives <a href=\"https://history.house.gov/Collection/Detail/36507228889\" target=\"_blank\" rel=\"noopener\">About this object</a>",
+            "imageUrl": "https://www.congress.gov/img/member/6a676627c5d96ff79e3a8b71_200.jpg"
+        },
+        "directOrderName": "Cathy McMorris Rodgers",
+        "district": 5,
+        "firstName": "Cathy",
+        "honorificName": "Mrs.",
+        "invertedOrderName": "McMorris Rodgers, Cathy",
+        "lastName": "Rodgers",
+        "leadership": [
+            {
+                "congress": 113,
+                "type": "Republican Conference Chair"
+            },
+            {
+                "congress": 114,
+                "type": "Republican Conference Chair"
+            },
+            {
+                "congress": 115,
+                "type": "Republican Conference Chair"
+            }
+        ],
+        "middleName": "McMorris",
+        "partyHistory": [
+            {
+                "partyAbbreviation": "R",
+                "partyName": "Republican",
+                "startYear": 2005
+            }
+        ],
+        "previousNames": [
+            {
+                "directOrderName": "Cathy McMorris Rodgers",
+                "endDate": "2023-06-01T03:59:59Z",
+                "firstName": "Cathy",
+                "honorificName": "Mrs.",
+                "invertedOrderName": "McMorris Rodgers, Cathy",
+                "lastName": "Rodgers",
+                "middleName": "McMorris",
+                "startDate": "2019-01-03T05:00:00Z"
+            },
+            {
+                "directOrderName": "Cathy McMorris Rodgers",
+                "endDate": "2006-08-16T04:00:00Z",
+                "firstName": "Cathy",
+                "honorificName": "Miss",
+                "invertedOrderName": "McMorris, Cathy",
+                "lastName": "McMorris",
+                "startDate": "2005-01-03T05:00:00Z"
+            },
+            {
+                "directOrderName": "Cathy McMorris Rodgers",
+                "endDate": "2019-01-03T05:00:00Z",
+                "firstName": "Cathy",
+                "honorificName": "Mrs.",
+                "invertedOrderName": "McMorris Rodgers, Cathy",
+                "lastName": "McMorris Rodgers",
+                "startDate": "2006-08-16T04:00:00Z"
+            },
+            {
+                "directOrderName": "Cathy McMorris Rodgers",
+                "endDate": "2024-06-03T03:59:59Z",
+                "firstName": "Cathy",
+                "honorificName": "Mrs.",
+                "invertedOrderName": "McMorris Rodgers, Cathy",
+                "lastName": "Rodgers",
+                "middleName": "McMorris",
+                "startDate": "2023-06-01T04:00:00Z"
+            },
+            {
+                "directOrderName": "Cathy McMorris Rodgers",
+                "firstName": "Cathy",
+                "honorificName": "Mrs.",
+                "invertedOrderName": "McMorris Rodgers, Cathy",
+                "lastName": "Rodgers",
+                "middleName": "McMorris",
+                "startDate": "2024-06-03T04:00:00Z"
+            }
+        ],
+        "sponsoredLegislation": {
+            "count": 215,
+            "url": "https://api.congress.gov/v3/member/M001159/sponsored-legislation"
+        },
+        "state": "Washington",
+        "terms": [
+            {
+                "chamber": "House of Representatives",
+                "congress": 109,
+                "district": 5,
+                "endYear": 2007,
+                "memberType": "Representative",
+                "startYear": 2005,
+                "stateCode": "WA",
+                "stateName": "Washington"
+            },
+            {
+                "chamber": "House of Representatives",
+                "congress": 110,
+                "district": 5,
+                "endYear": 2009,
+                "memberType": "Representative",
+                "startYear": 2007,
+                "stateCode": "WA",
+                "stateName": "Washington"
+            },
+            {
+                "chamber": "House of Representatives",
+                "congress": 111,
+                "district": 5,
+                "endYear": 2011,
+                "memberType": "Representative",
+                "startYear": 2009,
+                "stateCode": "WA",
+                "stateName": "Washington"
+            },
+            {
+                "chamber": "House of Representatives",
+                "congress": 112,
+                "district": 5,
+                "endYear": 2013,
+                "memberType": "Representative",
+                "startYear": 2011,
+                "stateCode": "WA",
+                "stateName": "Washington"
+            },
+            {
+                "chamber": "House of Representatives",
+                "congress": 113,
+                "district": 5,
+                "endYear": 2015,
+                "memberType": "Representative",
+                "startYear": 2013,
+                "stateCode": "WA",
+                "stateName": "Washington"
+            },
+            {
+                "chamber": "House of Representatives",
+                "congress": 114,
+                "district": 5,
+                "endYear": 2017,
+                "memberType": "Representative",
+                "startYear": 2015,
+                "stateCode": "WA",
+                "stateName": "Washington"
+            },
+            {
+                "chamber": "House of Representatives",
+                "congress": 115,
+                "district": 5,
+                "endYear": 2019,
+                "memberType": "Representative",
+                "startYear": 2017,
+                "stateCode": "WA",
+                "stateName": "Washington"
+            },
+            {
+                "chamber": "House of Representatives",
+                "congress": 116,
+                "district": 5,
+                "endYear": 2021,
+                "memberType": "Representative",
+                "startYear": 2019,
+                "stateCode": "WA",
+                "stateName": "Washington"
+            },
+            {
+                "chamber": "House of Representatives",
+                "congress": 117,
+                "district": 5,
+                "endYear": 2023,
+                "memberType": "Representative",
+                "startYear": 2021,
+                "stateCode": "WA",
+                "stateName": "Washington"
+            },
+            {
+                "chamber": "House of Representatives",
+                "congress": 118,
+                "district": 5,
+                "endYear": 2025,
+                "memberType": "Representative",
+                "startYear": 2023,
+                "stateCode": "WA",
+                "stateName": "Washington"
+            }
+        ],
+        "updateDate": "2026-09-08T20:00:35Z"
+    },
+    "request": {
+        "bioguideId": "m001159",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

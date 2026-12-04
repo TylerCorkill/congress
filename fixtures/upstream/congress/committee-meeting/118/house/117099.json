@@ -1,0 +1,183 @@
+{
+    "committeeMeeting": {
+        "chamber": "House",
+        "committees": [
+            {
+                "name": "House Energy and Commerce Subcommittee on Communications and Technology",
+                "systemCode": "hsif16",
+                "url": "https://api.congress.gov/v3/committee/house/hsif16?format=json"
+            }
+        ],
+        "congress": 118,
+        "date": "2024-04-11T17:00:00Z",
+        "eventId": "117099",
+        "location": {
+            "building": "Rayburn House Office Building",
+            "room": "2123"
+        },
+        "meetingDocuments": [
+            {
+                "description": "Opening Statement: Anna G. Eshoo",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Opening Statement: Anna G. Eshoo",
+                "url": "https://www.congress.gov/118/meeting/house/117099/documents/HHRG-118-IF16-MState-E000215-20240411.pdf"
+            },
+            {
+                "description": "Opening Statement: Robert E. Latta",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Opening Statement: Robert E. Latta",
+                "url": "https://www.congress.gov/118/meeting/house/117099/documents/HHRG-118-IF16-MState-L000566-20240411.pdf"
+            },
+            {
+                "description": "Opening Statement: Cathy McMorris Rodgers",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Opening Statement: Cathy McMorris Rodgers",
+                "url": "https://www.congress.gov/118/meeting/house/117099/documents/HHRG-118-IF16-MState-M001159-20240411.pdf"
+            },
+            {
+                "description": "Hearing Notice",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Hearing Notice",
+                "url": "https://www.congress.gov/118/meeting/house/117099/documents/HHRG-118-IF16-20240411-SD15141919.pdf"
+            },
+            {
+                "description": "Hearing Memo",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Hearing Memo",
+                "url": "https://www.congress.gov/118/meeting/house/117099/documents/HHRG-118-IF16-20240411-SD845644.pdf"
+            },
+            {
+                "description": "Hearing Transcript",
+                "documentType": "Hearing: Transcript",
+                "format": "PDF",
+                "name": "Hearing Transcript",
+                "url": "https://www.congress.gov/118/meeting/house/117099/documents/HHRG-118-IF16-Transcript-20240411.pdf"
+            },
+            {
+                "description": "Opening Statement: Frank Pallone, Jr.",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Opening Statement: Frank Pallone, Jr.",
+                "url": "https://www.congress.gov/118/meeting/house/117099/documents/HHRG-118-IF16-MState-P000034-20240411.pdf"
+            },
+            {
+                "description": "Documents for the Record",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Documents for the Record",
+                "url": "https://www.congress.gov/118/meeting/house/117099/documents/HHRG-118-IF16-20240411-SD114945615.pdf"
+            },
+            {
+                "description": "Republican Staff Attendance",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Republican Staff Attendance",
+                "url": "https://www.congress.gov/118/meeting/house/117099/documents/HHRG-118-IF16-20240411-SD1594.pdf"
+            }
+        ],
+        "meetingStatus": "Scheduled",
+        "title": "Where Are We Now: Section 230 of the Communications Decency Act of 1996",
+        "type": "Hearing",
+        "updateDate": "2026-04-02T16:19:29Z",
+        "videos": [
+            {
+                "name": "C&T Hearing: Where Are We Now: Section 230 of the Communications Decency Act of 1996",
+                "url": "https://www.congress.gov/event/118th-Congress/house-event/117099"
+            },
+            {
+                "name": "C&T Hearing: Where Are We Now: Section 230 of the Communications Decency Act of 1996",
+                "url": "https://www.youtube.com/watch?v=cehM0zSCVOs"
+            }
+        ],
+        "witnessDocuments": [
+            {
+                "documentType": "Witness Support Document",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117099/witnesses/HHRG-118-IF16-Wstate-LearyM-20240411.pdf"
+            },
+            {
+                "documentType": "Witness Support Document",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117099/witnesses/HHRG-118-IF16-Wstate-StangerA-20240411-SD4944664.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117099/witnesses/HHRG-118-IF16-Wstate-StangerA-20240411.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117099/witnesses/HHRG-118-IF16-Bio-StangerA-20240411.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117099/witnesses/HHRG-118-IF16-TTF-StangerA-20240411.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117099/witnesses/HHRG-118-IF16-Wstate-FranksM-20240411.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117099/witnesses/HHRG-118-IF16-Bio-FranksM-20240411.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117099/witnesses/HHRG-118-IF16-TTF-FranksM-20240411.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117099/witnesses/HHRG-118-IF16-Wstate-LearyM-20240411.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117099/witnesses/HHRG-118-IF16-TTF-LearyM-20240411.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117099/witnesses/HHRG-118-IF16-Bio-LearyM-20240411.pdf"
+            },
+            {
+                "documentType": "Witness Support Document",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117099/witnesses/HHRG-118-IF16-Wstate-FranksM-20240411-SD844945524.pdf"
+            }
+        ],
+        "witnesses": [
+            {
+                "name": "Dr. Mary Franks",
+                "organization": "George Washington University Law School",
+                "position": "Professor of Intellectual Property, Technology, and Civil Rights Law"
+            },
+            {
+                "name": "Ms. Mary Leary",
+                "position": "Professor of Law, The Catholic University of America School of Law, and Visiting Professor of Law, The University of Georgia School of Law"
+            },
+            {
+                "name": "Dr. Allison Stanger",
+                "organization": "Middlebury College",
+                "position": "Professor of International Politics and Economics"
+            }
+        ]
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "eventId": "117099",
+        "format": "json"
+    }
+}

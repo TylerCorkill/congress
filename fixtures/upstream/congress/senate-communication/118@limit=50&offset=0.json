@@ -1,0 +1,563 @@
+{
+    "pagination": {
+        "count": 7278,
+        "next": "https://api.congress.gov/v3/senate-communication/118?offset=50&limit=50&format=json"
+    },
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "senateCommunications": [
+        {
+            "chamber": "Senate",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 6627,
+            "updateDate": "2026-08-10T13:15:10Z",
+            "url": "https://api.congress.gov/v3/senate-communication/118/ec/6627?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 6119,
+            "updateDate": "2026-08-10T13:14:32Z",
+            "url": "https://api.congress.gov/v3/senate-communication/118/ec/6119?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 6058,
+            "updateDate": "2026-08-10T13:14:32Z",
+            "url": "https://api.congress.gov/v3/senate-communication/118/ec/6058?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 6184,
+            "updateDate": "2026-08-10T13:14:32Z",
+            "url": "https://api.congress.gov/v3/senate-communication/118/ec/6184?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 6074,
+            "updateDate": "2026-08-10T13:14:32Z",
+            "url": "https://api.congress.gov/v3/senate-communication/118/ec/6074?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 6118,
+            "updateDate": "2026-08-10T13:14:32Z",
+            "url": "https://api.congress.gov/v3/senate-communication/118/ec/6118?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "communicationType": {
+                "code": "PM",
+                "name": "Presidential Message"
+            },
+            "congress": 118,
+            "number": 62,
+            "updateDate": "2026-08-10T13:14:10Z",
+            "url": "https://api.congress.gov/v3/senate-communication/118/pm/62?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 5937,
+            "updateDate": "2026-08-10T13:14:07Z",
+            "url": "https://api.congress.gov/v3/senate-communication/118/ec/5937?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 5923,
+            "updateDate": "2026-08-10T13:14:07Z",
+            "url": "https://api.congress.gov/v3/senate-communication/118/ec/5923?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 5636,
+            "updateDate": "2026-08-10T13:14:03Z",
+            "url": "https://api.congress.gov/v3/senate-communication/118/ec/5636?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 5705,
+            "updateDate": "2026-08-10T13:13:57Z",
+            "url": "https://api.congress.gov/v3/senate-communication/118/ec/5705?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 5708,
+            "updateDate": "2026-08-10T13:13:57Z",
+            "url": "https://api.congress.gov/v3/senate-communication/118/ec/5708?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 5474,
+            "updateDate": "2026-08-10T13:13:57Z",
+            "url": "https://api.congress.gov/v3/senate-communication/118/ec/5474?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 5473,
+            "updateDate": "2026-08-10T13:13:57Z",
+            "url": "https://api.congress.gov/v3/senate-communication/118/ec/5473?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 4883,
+            "updateDate": "2026-08-10T13:13:37Z",
+            "url": "https://api.congress.gov/v3/senate-communication/118/ec/4883?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 4846,
+            "updateDate": "2026-08-10T13:12:57Z",
+            "url": "https://api.congress.gov/v3/senate-communication/118/ec/4846?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 4391,
+            "updateDate": "2026-08-10T13:12:37Z",
+            "url": "https://api.congress.gov/v3/senate-communication/118/ec/4391?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 4322,
+            "updateDate": "2026-08-10T13:12:31Z",
+            "url": "https://api.congress.gov/v3/senate-communication/118/ec/4322?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 4323,
+            "updateDate": "2026-08-10T13:12:31Z",
+            "url": "https://api.congress.gov/v3/senate-communication/118/ec/4323?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 4321,
+            "updateDate": "2026-08-10T13:12:30Z",
+            "url": "https://api.congress.gov/v3/senate-communication/118/ec/4321?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 4320,
+            "updateDate": "2026-08-10T13:12:30Z",
+            "url": "https://api.congress.gov/v3/senate-communication/118/ec/4320?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 4305,
+            "updateDate": "2026-08-10T13:12:30Z",
+            "url": "https://api.congress.gov/v3/senate-communication/118/ec/4305?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 3319,
+            "updateDate": "2026-08-10T13:12:24Z",
+            "url": "https://api.congress.gov/v3/senate-communication/118/ec/3319?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 832,
+            "updateDate": "2026-08-10T13:12:08Z",
+            "url": "https://api.congress.gov/v3/senate-communication/118/ec/832?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 3445,
+            "updateDate": "2026-08-10T13:11:41Z",
+            "url": "https://api.congress.gov/v3/senate-communication/118/ec/3445?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 3438,
+            "updateDate": "2026-08-10T13:11:35Z",
+            "url": "https://api.congress.gov/v3/senate-communication/118/ec/3438?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "communicationType": {
+                "code": "PM",
+                "name": "Presidential Message"
+            },
+            "congress": 118,
+            "number": 35,
+            "updateDate": "2026-08-10T13:11:32Z",
+            "url": "https://api.congress.gov/v3/senate-communication/118/pm/35?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 3314,
+            "updateDate": "2026-08-10T13:11:30Z",
+            "url": "https://api.congress.gov/v3/senate-communication/118/ec/3314?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 3302,
+            "updateDate": "2026-08-10T13:11:25Z",
+            "url": "https://api.congress.gov/v3/senate-communication/118/ec/3302?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "communicationType": {
+                "code": "POM",
+                "name": "Petition or Memorial"
+            },
+            "congress": 118,
+            "number": 95,
+            "updateDate": "2026-08-10T13:11:22Z",
+            "url": "https://api.congress.gov/v3/senate-communication/118/pom/95?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "communicationType": {
+                "code": "PM",
+                "name": "Presidential Message"
+            },
+            "congress": 118,
+            "number": 15,
+            "updateDate": "2026-08-10T13:09:10Z",
+            "url": "https://api.congress.gov/v3/senate-communication/118/pm/15?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 904,
+            "updateDate": "2026-08-10T13:08:34Z",
+            "url": "https://api.congress.gov/v3/senate-communication/118/ec/904?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 758,
+            "updateDate": "2026-08-10T13:08:25Z",
+            "url": "https://api.congress.gov/v3/senate-communication/118/ec/758?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 771,
+            "updateDate": "2026-08-10T13:08:18Z",
+            "url": "https://api.congress.gov/v3/senate-communication/118/ec/771?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 640,
+            "updateDate": "2026-08-10T13:08:14Z",
+            "url": "https://api.congress.gov/v3/senate-communication/118/ec/640?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 709,
+            "updateDate": "2026-08-10T13:08:14Z",
+            "url": "https://api.congress.gov/v3/senate-communication/118/ec/709?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 339,
+            "updateDate": "2026-08-10T13:07:45Z",
+            "url": "https://api.congress.gov/v3/senate-communication/118/ec/339?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 239,
+            "updateDate": "2026-08-10T13:07:42Z",
+            "url": "https://api.congress.gov/v3/senate-communication/118/ec/239?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 14,
+            "updateDate": "2026-08-10T13:07:42Z",
+            "url": "https://api.congress.gov/v3/senate-communication/118/ec/14?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "communicationType": {
+                "code": "PM",
+                "name": "Presidential Message"
+            },
+            "congress": 118,
+            "number": 65,
+            "updateDate": "2025-01-04T11:15:11Z",
+            "url": "https://api.congress.gov/v3/senate-communication/118/pm/65?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "communicationType": {
+                "code": "POM",
+                "name": "Petition or Memorial"
+            },
+            "congress": 118,
+            "number": 195,
+            "updateDate": "2024-12-21T11:15:15Z",
+            "url": "https://api.congress.gov/v3/senate-communication/118/pom/195?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 7018,
+            "updateDate": "2024-12-21T11:15:15Z",
+            "url": "https://api.congress.gov/v3/senate-communication/118/ec/7018?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "communicationType": {
+                "code": "POM",
+                "name": "Petition or Memorial"
+            },
+            "congress": 118,
+            "number": 192,
+            "updateDate": "2024-12-21T11:15:15Z",
+            "url": "https://api.congress.gov/v3/senate-communication/118/pom/192?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "communicationType": {
+                "code": "POM",
+                "name": "Petition or Memorial"
+            },
+            "congress": 118,
+            "number": 193,
+            "updateDate": "2024-12-21T11:15:15Z",
+            "url": "https://api.congress.gov/v3/senate-communication/118/pom/193?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 7015,
+            "updateDate": "2024-12-21T11:15:15Z",
+            "url": "https://api.congress.gov/v3/senate-communication/118/ec/7015?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 7016,
+            "updateDate": "2024-12-21T11:15:15Z",
+            "url": "https://api.congress.gov/v3/senate-communication/118/ec/7016?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 7014,
+            "updateDate": "2024-12-21T11:15:15Z",
+            "url": "https://api.congress.gov/v3/senate-communication/118/ec/7014?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 7017,
+            "updateDate": "2024-12-21T11:15:15Z",
+            "url": "https://api.congress.gov/v3/senate-communication/118/ec/7017?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "communicationType": {
+                "code": "POM",
+                "name": "Petition or Memorial"
+            },
+            "congress": 118,
+            "number": 194,
+            "updateDate": "2024-12-21T11:15:15Z",
+            "url": "https://api.congress.gov/v3/senate-communication/118/pom/194?format=json"
+        },
+        {
+            "chamber": "Senate",
+            "communicationType": {
+                "code": "EC",
+                "name": "Executive Communication"
+            },
+            "congress": 118,
+            "number": 6989,
+            "updateDate": "2024-12-21T11:15:14Z",
+            "url": "https://api.congress.gov/v3/senate-communication/118/ec/6989?format=json"
+        }
+    ]
+}

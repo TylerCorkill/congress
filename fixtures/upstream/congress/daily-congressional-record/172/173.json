@@ -1,0 +1,67 @@
+{
+    "issue": {
+        "congress": 119,
+        "fullIssue": {
+            "articles": {
+                "count": 73,
+                "url": "https://api.congress.gov/v3/daily-congressional-record/172/173/articles?format=json"
+            },
+            "entireIssue": [
+                {
+                    "part": "1",
+                    "type": "PDF",
+                    "url": "https://www.congress.gov/119/crec/2026/11/16/172/173/CREC-2026-11-16.pdf"
+                }
+            ],
+            "sections": [
+                {
+                    "endPage": "D1030",
+                    "name": "Daily Digest",
+                    "startPage": "D1024",
+                    "text": [
+                        {
+                            "type": "PDF",
+                            "url": "https://www.congress.gov/119/crec/2026/11/16/172/173/CREC-2026-11-16-dailydigest.pdf"
+                        }
+                    ]
+                },
+                {
+                    "endPage": "E1214",
+                    "name": "Extensions of Remarks Section",
+                    "startPage": "E1213",
+                    "text": [
+                        {
+                            "part": "1",
+                            "type": "PDF",
+                            "url": "https://www.congress.gov/119/crec/2026/11/16/172/173/CREC-2026-11-16-extensions.pdf"
+                        }
+                    ]
+                },
+                {
+                    "endPage": "S5704",
+                    "name": "Senate Section",
+                    "startPage": "S5671",
+                    "text": [
+                        {
+                            "part": "1",
+                            "type": "PDF",
+                            "url": "https://www.congress.gov/119/crec/2026/11/16/172/173/CREC-2026-11-16-senate.pdf"
+                        }
+                    ]
+                }
+            ]
+        },
+        "issueDate": "2026-11-16T05:00:00Z",
+        "issueNumber": "173",
+        "sessionNumber": 2,
+        "updateDate": "2026-11-17T12:44:36Z",
+        "url": "https://api.congress.gov/v3/daily-congressional-record/172/173?format=json",
+        "volumeNumber": 172
+    },
+    "request": {
+        "contentType": "application/json",
+        "format": "json",
+        "issueNumber": "173",
+        "volumeNumber": "172"
+    }
+}

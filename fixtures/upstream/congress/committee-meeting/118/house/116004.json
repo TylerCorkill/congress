@@ -1,0 +1,279 @@
+{
+    "committeeMeeting": {
+        "chamber": "House",
+        "committees": [
+            {
+                "name": "House Energy and Commerce Subcommittee on Communications and Technology",
+                "systemCode": "hsif16",
+                "url": "https://api.congress.gov/v3/committee/house/hsif16?format=json"
+            }
+        ],
+        "congress": 118,
+        "date": "2023-05-23T14:00:00Z",
+        "eventId": "116004",
+        "hearingTranscript": [
+            {
+                "jacketNumber": 56073,
+                "url": "https://api.congress.gov/v3/hearing/118/house/56073?format=json"
+            },
+            {
+                "jacketNumber": 56125,
+                "url": "https://api.congress.gov/v3/hearing/118/house/56125?format=json"
+            }
+        ],
+        "location": {
+            "building": "Rayburn House Office Building",
+            "room": "2123"
+        },
+        "meetingDocuments": [
+            {
+                "description": "Documents for the Record - 05.23.23 C&T Hearing",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Documents for the Record - 05.23.23 C&T Hearing",
+                "url": "https://www.congress.gov/118/meeting/house/116004/documents/HHRG-118-IF16-20230523-SD89114464.pdf"
+            },
+            {
+                "description": "H.R.___, the NTIA Consolidated Reporting Act",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R.___, the NTIA Consolidated Reporting Act",
+                "url": "https://www.congress.gov/118/meeting/house/116004/documents/BILLS-118pih-HR___theNTIAConsolidat.pdf"
+            },
+            {
+                "description": "H.R.___, To direct the Assistant Secretary of Commerce for Communications and Information to publish data from the Broadband Equity, Access, and Deployment Program, and for other purposes",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R.___, To direct the Assistant Secretary of Commerce for Communications and Information to publish data from the Broadband Equity, Access, and Deployment Program, and for other purposes",
+                "url": "https://www.congress.gov/118/meeting/house/116004/documents/BILLS-118pih-HR___TodirecttheAssis.pdf"
+            },
+            {
+                "description": "H.R.___, the Improving Broadband Mapping",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R.___, the Improving Broadband Mapping",
+                "url": "https://www.congress.gov/118/meeting/house/116004/documents/BILLS-118pih-HR___theImprovingBroad.pdf"
+            },
+            {
+                "description": "H.R.___, the Artificial Intelligence Accountability Act",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R.___, the Artificial Intelligence Accountability Act",
+                "url": "https://www.congress.gov/118/meeting/house/116004/documents/BILLS-118pih-HR___theArtificialInte.pdf"
+            },
+            {
+                "description": "H.R.___, the Spectrum Coexistence Act",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R.___, the Spectrum Coexistence Act",
+                "url": "https://www.congress.gov/118/meeting/house/116004/documents/BILLS-118pih-HR___theSpectrumCoexis.pdf"
+            },
+            {
+                "description": "H.R.___, the Novel, Advanced Spectrum and Communications Technology Networks Promotion Act",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R.___, the Novel, Advanced Spectrum and Communications Technology Networks Promotion Act",
+                "url": "https://www.congress.gov/118/meeting/house/116004/documents/BILLS-118pih-HR___theNovelAdvanced.pdf"
+            },
+            {
+                "description": "H.Res.___, To express the sense of Congress with respect to WHOIS information accessibility, and for other purposes.",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.Res.___, To express the sense of Congress with respect to WHOIS information accessibility, and for other purposes.",
+                "url": "https://www.congress.gov/118/meeting/house/116004/documents/BILLS-118pih-HRes___Toexpressthese.pdf"
+            },
+            {
+                "description": "Hearing Memo",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Hearing Memo",
+                "url": "https://www.congress.gov/118/meeting/house/116004/documents/HHRG-118-IF16-20230523-SD502.pdf"
+            },
+            {
+                "description": "Opening Statement: Full Committee Ranking Member Pallone",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Opening Statement: Full Committee Ranking Member Pallone",
+                "url": "https://www.congress.gov/118/meeting/house/116004/documents/HHRG-118-IF16-MState-P000034-20230523.pdf"
+            },
+            {
+                "description": "Opening Statement: Subcommittee Chair Latta",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Opening Statement: Subcommittee Chair Latta",
+                "url": "https://www.congress.gov/118/meeting/house/116004/documents/HHRG-118-IF16-MState-L000566-20230523.pdf"
+            },
+            {
+                "description": "Opening Statement: Full Committee Chair Rodgers",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Opening Statement: Full Committee Chair Rodgers",
+                "url": "https://www.congress.gov/118/meeting/house/116004/documents/HHRG-118-IF16-MState-M001159-20230523.pdf"
+            },
+            {
+                "description": "Hearing Transcript",
+                "documentType": "Hearing: Transcript",
+                "format": "PDF",
+                "name": "Hearing Transcript",
+                "url": "https://www.congress.gov/118/meeting/house/116004/documents/HHRG-118-IF16-Transcript-20230523.pdf"
+            },
+            {
+                "description": "H.R.___, the Public Safety Communications Act",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R.___, the Public Safety Communications Act",
+                "url": "https://www.congress.gov/118/meeting/house/116004/documents/BILLS-118pih-HR___thePublicSafetyC.pdf"
+            },
+            {
+                "description": "H.R.___, the Commerce Spectrum Coordination Act of 2023",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R.___, the Commerce Spectrum Coordination Act of 2023",
+                "url": "https://www.congress.gov/118/meeting/house/116004/documents/BILLS-118pih-HR___theCommerceSpectr.pdf"
+            },
+            {
+                "description": "H.R.___, the Digital Economy Cybersecurity Advisory Act of 2023",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R.___, the Digital Economy Cybersecurity Advisory Act of 2023",
+                "url": "https://www.congress.gov/118/meeting/house/116004/documents/BILLS-118pih-HR___theDigitalEconomy.pdf"
+            },
+            {
+                "description": "Opening Statement: Subcommittee Ranking Member Matsui",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Opening Statement: Subcommittee Ranking Member Matsui",
+                "url": "https://www.congress.gov/118/meeting/house/116004/documents/HHRG-118-IF16-MState-M001163-20230523.pdf"
+            },
+            {
+                "description": "H.R. 1677, the Simplifying Management, Access, Reallocation, and Transfer of Spectrum (SMART Spectrum) Act",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 1677, the Simplifying Management, Access, Reallocation, and Transfer of Spectrum (SMART Spectrum) Act",
+                "url": "https://www.congress.gov/118/meeting/house/116004/documents/BILLS-118HR1677ih.pdf"
+            },
+            {
+                "description": "H.R. 1784, the Next Generation 9-1-1 Act of 2023",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 1784, the Next Generation 9-1-1 Act of 2023",
+                "url": "https://www.congress.gov/118/meeting/house/116004/documents/BILLS-118HR1784ih.pdf"
+            },
+            {
+                "description": "H.R.___, the National Telecommunication and Information Administration Reauthorization Act of 2023",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R.___, the National Telecommunication and Information Administration Reauthorization Act of 2023",
+                "url": "https://www.congress.gov/118/meeting/house/116004/documents/BILLS-118pih-HR___theNationalTeleco.pdf"
+            },
+            {
+                "description": "Hearing Notice",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Hearing Notice",
+                "url": "https://www.congress.gov/118/meeting/house/116004/documents/HHRG-118-IF16-20230523-SD098.pdf"
+            },
+            {
+                "description": "H.R.___, the Timely Evaluation of Acquisitions, Mergers, or Transactions with External Lawful Entities to Clear Owners and Management (TEAM TELECOM) Act",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R.___, the Timely Evaluation of Acquisitions, Mergers, or Transactions with External Lawful Entities to Clear Owners and Management (TEAM TELECOM) Act",
+                "url": "https://www.congress.gov/118/meeting/house/116004/documents/BILLS-118pih-HR___theTimelyEvaluati.pdf"
+            },
+            {
+                "description": "H.R.___, the Proper Leadership to Align Networks (PLAN) for Broadband Act",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R.___, the Proper Leadership to Align Networks (PLAN) for Broadband Act",
+                "url": "https://www.congress.gov/118/meeting/house/116004/documents/BILLS-118pih-HR___theProperLeadersh.pdf"
+            },
+            {
+                "description": "H.R.___, the Spectrum Relocation Enhancement Act",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R.___, the Spectrum Relocation Enhancement Act",
+                "url": "https://www.congress.gov/118/meeting/house/116004/documents/BILLS-118pih-HR___theSpectrumRelocati.pdf"
+            },
+            {
+                "description": "H.R.___, the Diaspora Link Act",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R.___, the Diaspora Link Act",
+                "url": "https://www.congress.gov/118/meeting/house/116004/documents/BILLS-118pih-HR___theDiasporaLinkAct.pdf"
+            },
+            {
+                "description": "H.R.___, the FirstNet Reauthorization Act",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R.___, the FirstNet Reauthorization Act",
+                "url": "https://www.congress.gov/118/meeting/house/116004/documents/BILLS-118pih-HR___theFirstNetReauth.pdf"
+            }
+        ],
+        "meetingStatus": "Scheduled",
+        "relatedItems": {
+            "bills": [
+                {
+                    "congress": 118,
+                    "number": "1677",
+                    "type": "HR",
+                    "url": "https://api.congress.gov/v3/bill/118/hr/1677?format=json"
+                },
+                {
+                    "congress": 118,
+                    "number": "1784",
+                    "type": "HR",
+                    "url": "https://api.congress.gov/v3/bill/118/hr/1784?format=json"
+                }
+            ]
+        },
+        "title": "Oversight and Reauthorization of the National Telecommunications and Information Administration",
+        "type": "Hearing",
+        "updateDate": "2026-04-20T15:58:09Z",
+        "videos": [
+            {
+                "name": "Oversight and Reauthorization of the National Telecommunications and Information Administration",
+                "url": "https://www.congress.gov/event/118th-Congress/house-event/116004"
+            },
+            {
+                "name": "Oversight and Reauthorization of the National Telecommunications and Information Administration",
+                "url": "https://www.youtube.com/watch?v=ZTVcQi980fk"
+            }
+        ],
+        "witnessDocuments": [
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116004/witnesses/HHRG-118-IF16-Wstate-DavidsonA-20230523.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116004/witnesses/HHRG-118-IF16-TTF-DavidsonA-20230523.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116004/witnesses/HHRG-118-IF16-Bio-DavidsonA-20230523.pdf"
+            },
+            {
+                "documentType": "Witness Support Document",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116004/witnesses/HHRG-118-IF16-Wstate-DavidsonA-20230523-SD16164894.pdf"
+            }
+        ],
+        "witnesses": [
+            {
+                "name": "The Honorable Alan Davidson",
+                "organization": "National Telecommunications and Information Administration",
+                "position": "Assistant Secretary of Commerce for Communications and Information and Administrator"
+            }
+        ]
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "eventId": "116004",
+        "format": "json"
+    }
+}

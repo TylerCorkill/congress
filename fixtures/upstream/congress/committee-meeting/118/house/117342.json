@@ -1,0 +1,190 @@
+{
+    "committeeMeeting": {
+        "chamber": "House",
+        "committees": [
+            {
+                "name": "House Energy and Commerce Subcommittee on Communications and Technology",
+                "systemCode": "hsif16",
+                "url": "https://api.congress.gov/v3/committee/house/hsif16?format=json"
+            }
+        ],
+        "congress": 118,
+        "date": "2024-05-22T14:00:00Z",
+        "eventId": "117342",
+        "location": {
+            "building": "Rayburn House Office Building",
+            "room": "2322"
+        },
+        "meetingDocuments": [
+            {
+                "description": "Hearing Notice",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Hearing Notice",
+                "url": "https://www.congress.gov/118/meeting/house/117342/documents/HHRG-118-IF16-20240522-SD191849894.pdf"
+            },
+            {
+                "description": "Hearing Memo",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Hearing Memo",
+                "url": "https://www.congress.gov/118/meeting/house/117342/documents/HHRG-118-IF16-20240522-SD55222.pdf"
+            },
+            {
+                "description": "Discussion Draft",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "Discussion Draft",
+                "url": "https://www.congress.gov/118/meeting/house/117342/documents/BILLS-118pih-Toprovideasunsetforsection230oftheCommunicationsActof1934andforotherpurposes.pdf"
+            },
+            {
+                "description": "Documents for the Record - 05.22.24",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Documents for the Record - 05.22.24",
+                "url": "https://www.congress.gov/118/meeting/house/117342/documents/HHRG-118-IF16-20240522-SD59464564.pdf"
+            },
+            {
+                "description": "Hearing Transcript",
+                "documentType": "Hearing: Transcript",
+                "format": "PDF",
+                "name": "Hearing Transcript",
+                "url": "https://www.congress.gov/118/meeting/house/117342/documents/HHRG-118-IF16-Transcript-20240522.pdf"
+            },
+            {
+                "description": "Opening Statement: Rodgers",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Opening Statement: Rodgers",
+                "url": "https://www.congress.gov/118/meeting/house/117342/documents/HHRG-118-IF16-MState-M001159-20240522.pdf"
+            },
+            {
+                "description": "Opening Statement: Latta",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Opening Statement: Latta",
+                "url": "https://www.congress.gov/118/meeting/house/117342/documents/HHRG-118-IF16-MState-L000566-20240522.pdf"
+            },
+            {
+                "description": "Opening Statement: Matsui",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Opening Statement: Matsui",
+                "url": "https://www.congress.gov/118/meeting/house/117342/documents/HHRG-118-IF16-MState-M001163-20240522.pdf"
+            },
+            {
+                "description": "Opening Statement: Pallone",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Opening Statement: Pallone",
+                "url": "https://www.congress.gov/118/meeting/house/117342/documents/HHRG-118-IF16-MState-P000034-20240522.pdf"
+            },
+            {
+                "description": "05.22.24 Member Attendance",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "05.22.24 Member Attendance",
+                "url": "https://www.congress.gov/118/meeting/house/117342/documents/HHRG-118-IF16-20240522-SD894946.pdf"
+            },
+            {
+                "description": "05.22.24 Rep Staff Attendance",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "05.22.24 Rep Staff Attendance",
+                "url": "https://www.congress.gov/118/meeting/house/117342/documents/HHRG-118-IF16-20240522-SD949422.pdf"
+            },
+            {
+                "description": "Democrat Staff Attendance - 05.22.24",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Democrat Staff Attendance - 05.22.24",
+                "url": "https://www.congress.gov/118/meeting/house/117342/documents/HHRG-118-IF16-20240522-SD293594.pdf"
+            }
+        ],
+        "meetingStatus": "Scheduled",
+        "title": "Legislative Proposal to Sunset Section 230 of the Communications Decency Act",
+        "type": "Hearing",
+        "updateDate": "2026-04-02T16:57:34Z",
+        "videos": [
+            {
+                "name": "C&T Legislative Hearing: Proposal to Sunset Section 230 of the Communications Decency Act",
+                "url": "https://www.congress.gov/event/118th-Congress/house-event/117342"
+            },
+            {
+                "name": "C&T Legislative Hearing: Proposal to Sunset Section 230 of the Communications Decency Act",
+                "url": "https://www.youtube.com/watch?v=5u03QyUeEas"
+            }
+        ],
+        "witnessDocuments": [
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117342/witnesses/HHRG-118-IF16-Bio-GoldbergC-20240522.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117342/witnesses/HHRG-118-IF16-TTF-GoldbergC-20240522.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117342/witnesses/HHRG-118-IF16-Wstate-BerkmanM-20240522.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117342/witnesses/HHRG-118-IF16-Wstate-TummarelloK-20240522.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117342/witnesses/HHRG-118-IF16-Bio-TummarelloK-20240522.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117342/witnesses/HHRG-118-IF16-TTF-TummarelloK-20240522.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117342/witnesses/HHRG-118-IF16-Bio-BerkmanM-20240522.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117342/witnesses/HHRG-118-IF16-Wstate-GoldbergC-20240522.pdf"
+            },
+            {
+                "documentType": "Witness Support Document",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117342/witnesses/HHRG-118-IF16-Wstate-GoldbergC-20240522-SD161949.pdf"
+            }
+        ],
+        "witnesses": [
+            {
+                "name": "Kate Tummarello",
+                "organization": "Engine",
+                "position": "Executive Director"
+            },
+            {
+                "name": "Carrie Goldberg",
+                "organization": "C.A. Goldberg, PLLC",
+                "position": "Founding Attorney"
+            },
+            {
+                "name": "Marc Berkman",
+                "organization": "Organization for Social Media Safety",
+                "position": "CEO"
+            }
+        ]
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "eventId": "117342",
+        "format": "json"
+    }
+}

@@ -1,0 +1,58 @@
+{
+    "houseRollCallVote": {
+        "congress": 118,
+        "identifier": 11822024493,
+        "legislationNumber": "4367",
+        "legislationType": "S",
+        "legislationUrl": "https://www.congress.gov/bill/118/senate-bill/4367",
+        "result": "Passed",
+        "rollCallNumber": 493,
+        "sessionNumber": 2,
+        "sourceDataURL": "https://clerk.house.gov/evs/2024/roll493.xml",
+        "startDate": "2024-12-10T14:02:00-05:00",
+        "updateDate": "2025-05-30T23:28:26-04:00",
+        "votePartyTotal": [
+            {
+                "nayTotal": 18,
+                "notVotingTotal": 9,
+                "party": {
+                    "name": "Republican",
+                    "type": "R"
+                },
+                "presentTotal": 0,
+                "voteParty": "R",
+                "yeaTotal": 192
+            },
+            {
+                "nayTotal": 0,
+                "notVotingTotal": 4,
+                "party": {
+                    "name": "Democrat",
+                    "type": "D"
+                },
+                "presentTotal": 0,
+                "voteParty": "D",
+                "yeaTotal": 207
+            },
+            {
+                "nayTotal": 0,
+                "notVotingTotal": 0,
+                "party": {
+                    "name": "Independent",
+                    "type": "I"
+                },
+                "presentTotal": 0,
+                "voteParty": "I",
+                "yeaTotal": 0
+            }
+        ],
+        "voteQuestion": "On Motion to Suspend the Rules and Pass, as Amended",
+        "voteType": "2/3 Yea-And-Nay"
+    },
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "session": "2"
+    }
+}

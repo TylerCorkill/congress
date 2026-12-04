@@ -1,0 +1,83 @@
+{
+    "issue": {
+        "congress": 118,
+        "fullIssue": {
+            "articles": {
+                "count": 196,
+                "url": "https://api.congress.gov/v3/daily-congressional-record/170/100/articles?format=json"
+            },
+            "entireIssue": [
+                {
+                    "part": "1",
+                    "type": "PDF",
+                    "url": "https://www.congress.gov/118/crec/2024/06/13/170/100/CREC-2024-06-13.pdf"
+                }
+            ],
+            "sections": [
+                {
+                    "endPage": "D628",
+                    "name": "Daily Digest",
+                    "startPage": "D617",
+                    "text": [
+                        {
+                            "type": "Formatted Text",
+                            "url": "https://www.congress.gov/118/crec/2024/06/13/d13jn4-1.htm"
+                        },
+                        {
+                            "type": "PDF",
+                            "url": "https://www.congress.gov/118/crec/2024/06/13/170/100/CREC-2024-06-13-dailydigest.pdf"
+                        }
+                    ]
+                },
+                {
+                    "endPage": "E631",
+                    "name": "Extensions of Remarks Section",
+                    "startPage": "E623",
+                    "text": [
+                        {
+                            "part": "1",
+                            "type": "PDF",
+                            "url": "https://www.congress.gov/118/crec/2024/06/13/170/100/CREC-2024-06-13-extensions.pdf"
+                        }
+                    ]
+                },
+                {
+                    "endPage": "H4064",
+                    "name": "House Section",
+                    "startPage": "H3977",
+                    "text": [
+                        {
+                            "part": "1",
+                            "type": "PDF",
+                            "url": "https://www.congress.gov/118/crec/2024/06/13/170/100/CREC-2024-06-13-house.pdf"
+                        }
+                    ]
+                },
+                {
+                    "endPage": "S4098",
+                    "name": "Senate Section",
+                    "startPage": "S4061",
+                    "text": [
+                        {
+                            "part": "1",
+                            "type": "PDF",
+                            "url": "https://www.congress.gov/118/crec/2024/06/13/170/100/CREC-2024-06-13-senate.pdf"
+                        }
+                    ]
+                }
+            ]
+        },
+        "issueDate": "2024-06-13T04:00:00Z",
+        "issueNumber": "100",
+        "sessionNumber": 2,
+        "updateDate": "2024-06-14T13:18:14Z",
+        "url": "https://api.congress.gov/v3/daily-congressional-record/170/100?format=json",
+        "volumeNumber": 170
+    },
+    "request": {
+        "contentType": "application/json",
+        "format": "json",
+        "issueNumber": "100",
+        "volumeNumber": "170"
+    }
+}

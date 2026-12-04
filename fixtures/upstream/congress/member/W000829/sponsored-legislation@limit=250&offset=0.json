@@ -1,0 +1,327 @@
+{
+    "pagination": {
+        "count": 21
+    },
+    "request": {
+        "bioguideId": "w000829",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-02",
+            "latestAction": {
+                "actionDate": "2026-11-12",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Small Business and Entrepreneurship."
+            },
+            "number": "10238",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Cybersecurity for Small Businesses Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10238?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-08-03",
+            "latestAction": {
+                "actionDate": "2026-08-03",
+                "text": "Referred to the House Committee on Small Business."
+            },
+            "number": "1477",
+            "policyArea": {
+                "name": "Sports and Recreation"
+            },
+            "title": "Honoring the contributions of small manufacturers of firearms to the economy, culture, and recreational heritage of the United States and supporting the designation of August 2026 as \"National Shooting Sports Month\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1477?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-21",
+            "latestAction": {
+                "actionDate": "2026-07-21",
+                "text": "Referred to the Committee on House Administration, and in addition to the Committee on the Judiciary, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "9822",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "SERVE Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9822?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-22",
+            "latestAction": {
+                "actionDate": "2025-07-22",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "4622",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "To provide for eligibility for veterans of Operation End Sweep for the Vietnam Service Medal.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4622?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-15",
+            "latestAction": {
+                "actionDate": "2026-11-12",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Small Business and Entrepreneurship."
+            },
+            "number": "9718",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Reshoring American Manufacturing Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9718?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-22",
+            "latestAction": {
+                "actionDate": "2026-06-22",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "9387",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "REAL Butter Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9387?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-27",
+            "latestAction": {
+                "actionDate": "2026-04-03",
+                "text": "Referred to the Subcommittee on Nutrition and Foreign Agriculture."
+            },
+            "number": "8157",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Risk-based Oversight for Integrity Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8157?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-25",
+            "latestAction": {
+                "actionDate": "2026-02-25",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "7719",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "SOS Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7719?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-11-10",
+            "latestAction": {
+                "actionDate": "2025-11-10",
+                "text": "Referred to the House Committee on Agriculture."
+            },
+            "number": "6018",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Bringing Assistance for Rural Needs During Shutdowns Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6018?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-11-07",
+            "latestAction": {
+                "actionDate": "2025-11-07",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "5989",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Supporting Troops’ Access to Recognition Services Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5989?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-10-24",
+            "latestAction": {
+                "actionDate": "2026-09-14",
+                "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 607."
+            },
+            "number": "5831",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To designate the facility of the United States Postal Service located at 306 South Main Street in Waupaca, Wisconsin, as the \"Master Sergeant Melvin O. Handrich Post Office Building\".",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5831?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-10-17",
+            "latestAction": {
+                "actionDate": "2025-10-17",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "5791",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "BLOOD Centers Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5791?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-04",
+            "latestAction": {
+                "actionDate": "2025-09-04",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committee on the Judiciary, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "5165",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Go Pack Go Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5165?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-29",
+            "latestAction": {
+                "actionDate": "2025-07-29",
+                "text": "Referred to the House Committee on Small Business."
+            },
+            "number": "622",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Honoring the contributions of small manufacturers of firearms to the economy, culture, and recreational heritage of the United States and supporting the designation of August 2025 as \"National Shooting Sports Month\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/622?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-17",
+            "latestAction": {
+                "actionDate": "2025-07-17",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "4546",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "FIRE Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4546?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-10",
+            "latestAction": {
+                "actionDate": "2025-12-04",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Small Business and Entrepreneurship."
+            },
+            "number": "4305",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "DUMP Red Tape Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4305?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-10",
+            "latestAction": {
+                "actionDate": "2025-06-10",
+                "text": "Referred to the Committee on the Judiciary, and in addition to the Committee on Oversight and Government Reform, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "3894",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "SAFE Cities Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3894?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-15",
+            "latestAction": {
+                "actionDate": "2025-09-09",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Commerce, Science, and Transportation."
+            },
+            "number": "3423",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Facility for Runway Operations and Safe Transportation Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3423?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-14",
+            "latestAction": {
+                "actionDate": "2025-03-14",
+                "text": "Referred to the Subcommittee on Highways and Transit."
+            },
+            "number": "2166",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Safe Routes Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2166?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-21",
+            "latestAction": {
+                "actionDate": "2025-02-21",
+                "text": "Referred to the Subcommittee on Highways and Transit."
+            },
+            "number": "1513",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Unplug the Electric Vehicle Charging Stations Program Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1513?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-07",
+            "latestAction": {
+                "actionDate": "2025-02-07",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "1150",
+            "policyArea": {
+                "name": "Animals"
+            },
+            "title": "SPEAR Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1150?format=json"
+        }
+    ]
+}

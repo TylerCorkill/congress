@@ -1,0 +1,100 @@
+{
+    "bill": {
+        "actions": {
+            "count": 69,
+            "url": "https://api.congress.gov/v3/bill/118/hr/815/actions?format=json"
+        },
+        "amendments": {
+            "count": 294,
+            "url": "https://api.congress.gov/v3/bill/118/hr/815/amendments?format=json"
+        },
+        "cboCostEstimates": [
+            {
+                "description": "As posted on the Senate Amendment Tracking System on\nFebruary 5, 2024, https://ats.senate.gov/Display.aspx?ID=1386\nIdentical language posted on the website of the Senate Committee on Appropriations, http://tinyurl.com/eepjt2y6\n",
+                "pubDate": "2024-02-07T15:28:00Z",
+                "title": "Senate Amendment 1386 to H.R. 815, the Emergency National Security Supplemental Appropriations Act of 2024",
+                "url": "https://www.cbo.gov/publication/59948"
+            },
+            {
+                "description": "As posted on the Senate Amendment Tracking System on February 7, 2024, https://ats.senate.gov/Display.aspx?ID=1388\nIdentical text posted on the website of the Senate Committee\non Appropriations, https://www.appropriations.senate.gov/imo/media/doc/national_security_a…\n",
+                "pubDate": "2024-02-08T22:25:00Z",
+                "title": "Senate Amendment 1388 to H.R. 815, the National Security Act, 2024",
+                "url": "https://www.cbo.gov/publication/59967"
+            }
+        ],
+        "committees": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hr/815/committees?format=json"
+        },
+        "congress": 118,
+        "constitutionalAuthorityStatementText": "<pre>\n[Congressional Record Volume 169, Number 22 (Thursday, February 2, 2023)]\n[House]\nFrom the Congressional Record Online through the Government Publishing Office [<a href=\"https://www.gpo.gov\">www.gpo.gov</a>]\nBy Mrs. RODGERS of Washington:\nH.R. 815.\nCongress has the power to enact this legislation pursuant\nto the following:\nArticle 1, section 8, Clauses 1 and 18 of the United States\nConstitution, to provide for the general welfare and make all\nlaws necessary and proper to carry out the powers of\nCongress.\nThe single subject of this legislation is:\nVeterans coverage for emergency care\n[Page H683]\n</pre>",
+        "cosponsors": {
+            "count": 6,
+            "countIncludingWithdrawnCosponsors": 6,
+            "url": "https://api.congress.gov/v3/bill/118/hr/815/cosponsors?format=json"
+        },
+        "introducedDate": "2023-02-02",
+        "latestAction": {
+            "actionDate": "2024-04-24",
+            "text": "Became Public Law No: 118-50."
+        },
+        "laws": [
+            {
+                "number": "118-50",
+                "type": "Public Law"
+            }
+        ],
+        "legislationUrl": "https://www.congress.gov/bill/118th-congress/house-bill/815",
+        "number": "815",
+        "originChamber": "House",
+        "originChamberCode": "H",
+        "policyArea": {
+            "name": "Economics and Public Finance"
+        },
+        "relatedBills": {
+            "count": 24,
+            "url": "https://api.congress.gov/v3/bill/118/hr/815/relatedbills?format=json"
+        },
+        "sponsors": [
+            {
+                "bioguideId": "M001159",
+                "district": 5,
+                "firstName": "Cathy",
+                "fullName": "Rep. McMorris Rodgers, Cathy [R-WA-5]",
+                "isByRequest": "N",
+                "lastName": "Rodgers",
+                "middleName": "McMorris",
+                "party": "R",
+                "state": "WA",
+                "url": "https://api.congress.gov/v3/member/M001159?format=json"
+            }
+        ],
+        "subjects": {
+            "count": 40,
+            "url": "https://api.congress.gov/v3/bill/118/hr/815/subjects?format=json"
+        },
+        "summaries": {
+            "count": 6,
+            "url": "https://api.congress.gov/v3/bill/118/hr/815/summaries?format=json"
+        },
+        "textVersions": {
+            "count": 7,
+            "url": "https://api.congress.gov/v3/bill/118/hr/815/text?format=json"
+        },
+        "title": "Making emergency supplemental appropriations for the fiscal year ending September 30, 2024, and for other purposes.",
+        "titles": {
+            "count": 44,
+            "url": "https://api.congress.gov/v3/bill/118/hr/815/titles?format=json"
+        },
+        "type": "HR",
+        "updateDate": "2025-09-12T15:41:02Z",
+        "updateDateIncludingText": "2025-09-12T15:41:02Z"
+    },
+    "request": {
+        "billNumber": "815",
+        "billType": "hr",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

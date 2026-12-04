@@ -1,0 +1,207 @@
+{
+    "pagination": {
+        "count": 13
+    },
+    "request": {
+        "bioguideId": "i000058",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-11-18",
+            "latestAction": {
+                "actionDate": "2026-11-30",
+                "text": "Sponsor introductory remarks on measure. (CR H6339-6340)"
+            },
+            "number": "11060",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Pardon Accountability and Victim Protection Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/11060?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-11-09",
+            "latestAction": {
+                "actionDate": "2026-11-09",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "10965",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Supporting After-School STEM Educators Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10965?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-16",
+            "latestAction": {
+                "actionDate": "2026-09-16",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "10445",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Inspectors General Modernization Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10445?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-15",
+            "latestAction": {
+                "actionDate": "2025-09-15",
+                "text": "Referred to the Committee on the Judiciary, and in addition to the Committees on Armed Services, and Energy and Commerce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "5361",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "George Floyd Justice in Policing Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5361?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-26",
+            "latestAction": {
+                "actionDate": "2025-03-26",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "2368",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Raise the Age Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2368?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-25",
+            "latestAction": {
+                "actionDate": "2024-09-25",
+                "text": "Referred to the Committee on Small Business, and in addition to the Committee on Oversight and Accountability, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "9832",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "CONTRACTS Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9832?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-08-02",
+            "latestAction": {
+                "actionDate": "2024-08-02",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "9261",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Continued Presence Improvement Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9261?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-25",
+            "latestAction": {
+                "actionDate": "2024-07-25",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "9154",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "Bankruptcy Administration Improvement Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9154?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-15",
+            "latestAction": {
+                "actionDate": "2024-02-15",
+                "text": "Referred to the Committee on Financial Services, and in addition to the Committee on House Administration, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "7378",
+            "policyArea": {
+                "name": "Civil Rights and Liberties, Minority Issues"
+            },
+            "title": "Frederick Douglass Congressional Gold Medal Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7378?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-06",
+            "latestAction": {
+                "actionDate": "2024-12-19",
+                "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 753."
+            },
+            "number": "6231",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Department of Homeland Security Policy Issuance Review Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6231?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-27",
+            "latestAction": {
+                "actionDate": "2023-07-27",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "4958",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Kenneth P. Thompson Begin Again Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4958?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-22",
+            "latestAction": {
+                "actionDate": "2023-11-14",
+                "text": "Received in the Senate and Read twice and referred to the Committee on the Judiciary."
+            },
+            "number": "3578",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "To make technical amendments to update statutory references to provisions reclassified to title 34, United States Code, and to correct related technical errors.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3578?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-04-26",
+            "latestAction": {
+                "actionDate": "2023-04-26",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "2870",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Raise the Age Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2870?format=json"
+        }
+    ]
+}

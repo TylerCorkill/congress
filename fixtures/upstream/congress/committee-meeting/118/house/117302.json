@@ -1,0 +1,141 @@
+{
+    "committeeMeeting": {
+        "chamber": "House",
+        "committees": [
+            {
+                "name": "House Energy and Commerce Subcommittee on Communications and Technology",
+                "systemCode": "hsif16",
+                "url": "https://api.congress.gov/v3/committee/house/hsif16?format=json"
+            }
+        ],
+        "congress": 118,
+        "date": "2024-05-15T14:30:00Z",
+        "eventId": "117302",
+        "location": {
+            "building": "Rayburn House Office Building",
+            "room": "2322"
+        },
+        "meetingDocuments": [
+            {
+                "description": "Documents for the Record",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Documents for the Record",
+                "url": "https://www.congress.gov/118/meeting/house/117302/documents/HMTG-118-IF16-20240515-SD494949.pdf"
+            },
+            {
+                "description": "Hearing Notice",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Hearing Notice",
+                "url": "https://www.congress.gov/118/meeting/house/117302/documents/HMTG-118-IF16-20240515-SD91551561.pdf"
+            },
+            {
+                "description": "Hearing Memo",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Hearing Memo",
+                "url": "https://www.congress.gov/118/meeting/house/117302/documents/HMTG-118-IF16-20240515-SD49422225.pdf"
+            },
+            {
+                "description": "Member Attendance - 05.15.24",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Member Attendance - 05.15.24",
+                "url": "https://www.congress.gov/118/meeting/house/117302/documents/HMTG-118-IF16-20240515-SD26464.pdf"
+            },
+            {
+                "description": "Republican Staff Attendance",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Republican Staff Attendance",
+                "url": "https://www.congress.gov/118/meeting/house/117302/documents/HMTG-118-IF16-20240515-SD9494894.pdf"
+            },
+            {
+                "description": "Hearing Transcript",
+                "documentType": "Hearing: Transcript",
+                "format": "PDF",
+                "name": "Hearing Transcript",
+                "url": "https://www.congress.gov/118/meeting/house/117302/documents/HMTG-118-IF16-Transcript-20240515.pdf"
+            },
+            {
+                "description": "Opening Statement: Frank Pallone, Jr.",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Opening Statement: Frank Pallone, Jr.",
+                "url": "https://www.congress.gov/118/meeting/house/117302/documents/HMTG-118-IF16-MState-P000034-20240515.pdf"
+            },
+            {
+                "description": "Opening Statement: Doris Matsui",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Opening Statement: Doris Matsui",
+                "url": "https://www.congress.gov/118/meeting/house/117302/documents/HMTG-118-IF16-MState-M001163-20240515.pdf"
+            },
+            {
+                "description": "Opening Statement: Cathy McMorris Rodgers",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Opening Statement: Cathy McMorris Rodgers",
+                "url": "https://www.congress.gov/118/meeting/house/117302/documents/HMTG-118-IF16-MState-M001159-20240515.pdf"
+            },
+            {
+                "description": "Opening Statement: Robert Latta",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Opening Statement: Robert Latta",
+                "url": "https://www.congress.gov/118/meeting/house/117302/documents/HMTG-118-IF16-MState-L000566-20240515.pdf"
+            }
+        ],
+        "meetingStatus": "Scheduled",
+        "title": "The Fiscal Year 2025 National Telecommunications and Information Administration Budget",
+        "type": "Meeting",
+        "updateDate": "2026-04-02T16:42:33Z",
+        "videos": [
+            {
+                "name": "C&T Hearing: The Fiscal Year 2025 National Telecommunications And Information Administration Budget",
+                "url": "https://www.congress.gov/event/118th-Congress/house-event/117302"
+            },
+            {
+                "name": "C&T Hearing: The Fiscal Year 2025 National Telecommunications And Information Administration Budget",
+                "url": "https://www.youtube.com/watch?v=n9Dv8oOLKAw"
+            }
+        ],
+        "witnessDocuments": [
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117302/witnesses/HMTG-118-IF16-Wstate-DavidsonA-20240515.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117302/witnesses/HMTG-118-IF16-Bio-DavidsonA-20240515.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117302/witnesses/HMTG-118-IF16-TTF-DavidsonA-20240515.pdf"
+            },
+            {
+                "documentType": "Witness Support Document",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117302/witnesses/HMTG-118-IF16-Wstate-DavidsonA-20240515-SD894498.pdf"
+            }
+        ],
+        "witnesses": [
+            {
+                "name": "The Honorable Alan Davidson",
+                "organization": "National Telecommunications and Information Administration",
+                "position": "Assistant Secretary of Commerce for Communications and Information and Administrator"
+            }
+        ]
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "eventId": "117302",
+        "format": "json"
+    }
+}

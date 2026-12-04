@@ -1,0 +1,928 @@
+{
+    "pagination": {
+        "count": 62
+    },
+    "request": {
+        "bioguideId": "l000598",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-15",
+            "latestAction": {
+                "actionDate": "2025-02-20",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "438",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "PFC Joseph P. Dwyer Peer Support Program Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/438?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-15",
+            "latestAction": {
+                "actionDate": "2025-02-20",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "439",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Veterans Foreign Medical Coverage Equality and Modernization Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/439?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-23",
+            "latestAction": {
+                "actionDate": "2026-07-23",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committee on Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "9913",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Safe Sips Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9913?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-29",
+            "latestAction": {
+                "actionDate": "2026-07-15",
+                "text": "Ordered to be Reported by the Yeas and Nays: 14 - 9."
+            },
+            "number": "1394",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Condemning prosecution policies that give preferential treatment to foreign nationals over United States citizens.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1394?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-06",
+            "latestAction": {
+                "actionDate": "2026-04-07",
+                "text": "Referred to the Subcommittee on Highways and Transit."
+            },
+            "number": "8200",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Interstate Ferry Fairness Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8200?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-13",
+            "latestAction": {
+                "actionDate": "2026-01-13",
+                "actionTime": "18:34:23",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "991",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Requesting return of official papers on H.R. 1834.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/991?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-30",
+            "latestAction": {
+                "actionDate": "2025-09-30",
+                "text": "Referred to the House Committee on Veterans' Affairs."
+            },
+            "number": "5643",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "To name the Department of Veterans Affairs medical center located in Northport, New York, as the Navy (SEAL) Lieutenant Michael P. Murphy VA Medical Center, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5643?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-30",
+            "latestAction": {
+                "actionDate": "2025-09-30",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "5641",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To designate the facility of the United States Postal Service located at 240 Main Street in Northport, New York, as the \"Coast Guard Petty Officer 3rd Class Nate Bruckenthal Post Office Building\".",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5641?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-30",
+            "latestAction": {
+                "actionDate": "2025-09-30",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "5642",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To designate the facility of the United States Postal Service located at 47 Echo Avenue in Miller Place, New York, as the \"Christopher Pendergast Post Office Building\".",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5642?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-26",
+            "latestAction": {
+                "actionDate": "2025-09-26",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "5588",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To designate the facility of the United States Postal Service located at 170 Main Street in Westhampton Beach, New York, as the \"Jolly 51 Memorial Post Office Building\".",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5588?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-26",
+            "latestAction": {
+                "actionDate": "2025-10-15",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "5589",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "To name the Department of Veterans Affairs clinic located in Riverhead, New York, as the \"Private First Class Garfield M. Langhorn VA Clinic\", and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5589?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-18",
+            "latestAction": {
+                "actionDate": "2025-12-02",
+                "text": "Referred to the Subcommittee on Conservation, Research, and Biotechnology."
+            },
+            "number": "5471",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Advancing Quality U.S. Aquaculture Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5471?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-18",
+            "latestAction": {
+                "actionDate": "2025-09-18",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "742",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Recognizing the 250th birthday of the United States Navy.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/742?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-11",
+            "latestAction": {
+                "actionDate": "2025-09-11",
+                "text": "Referred to the House Committee on Transportation and Infrastructure."
+            },
+            "number": "5321",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "To amend title 23, United States Code, with respect to the special rule for low emission and energy efficient vehicles facilities, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5321?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-08-29",
+            "latestAction": {
+                "actionDate": "2025-08-29",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "5064",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Save our Safety-Net Hospitals Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5064?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-10",
+            "latestAction": {
+                "actionDate": "2025-07-10",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "41",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Expressing the sense of Congress regarding the execution-style murders of United States citizens Ylli, Agron, and Mehmet Bytyqi in the Republic of Serbia in July 1999.",
+            "type": "HCONRES",
+            "url": "https://api.congress.gov/v3/bill/119/hconres/41?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-31",
+            "latestAction": {
+                "actionDate": "2025-02-05",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "835",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "9/11 Memorial and Museum Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/835?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-31",
+            "latestAction": {
+                "actionDate": "2025-01-31",
+                "text": "Referred to the House Committee on Small Business."
+            },
+            "number": "865",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Service-Disabled Veteran Opportunities in Small Business Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/865?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-28",
+            "latestAction": {
+                "actionDate": "2025-06-04",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Small Business and Entrepreneurship."
+            },
+            "number": "787",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Plain Language in Contracting Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/787?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-28",
+            "latestAction": {
+                "actionDate": "2025-02-26",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Energy and Natural Resources."
+            },
+            "number": "788",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "DOE and SBA Research Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/788?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-21",
+            "latestAction": {
+                "actionDate": "2025-04-08",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Veterans' Affairs."
+            },
+            "number": "586",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Vietnam Veterans Liver Fluke Cancer Study Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/586?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-21",
+            "latestAction": {
+                "actionDate": "2025-02-25",
+                "text": "Referred to the Subcommittee on Economic Opportunity."
+            },
+            "number": "585",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Supporting Veteran Families in Need Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/585?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-16",
+            "latestAction": {
+                "actionDate": "2025-01-16",
+                "text": "Referred to the House Committee on House Administration."
+            },
+            "number": "518",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Troops Before Politicians Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/518?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-09",
+            "latestAction": {
+                "actionDate": "2025-01-10",
+                "text": "Referred to the Subcommittee on Water Resources and Environment."
+            },
+            "number": "288",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Long Island Sound Restoration and Stewardship Reauthorization Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/288?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-09",
+            "latestAction": {
+                "actionDate": "2025-01-09",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "287",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Mobile Post Office Relief Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/287?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-09",
+            "latestAction": {
+                "actionDate": "2025-01-09",
+                "text": "Referred to the House Committee on Transportation and Infrastructure."
+            },
+            "number": "27",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Expressing opposition to Central Business District Tolling Program of New York City.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/27?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-03",
+            "latestAction": {
+                "actionDate": "2025-01-03",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "32",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "No Bailout for Sanctuary Cities Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/32?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-12-16",
+            "latestAction": {
+                "actionDate": "2024-12-16",
+                "text": "Referred to the House Committee on Veterans' Affairs."
+            },
+            "number": "10430",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Veterans Foreign Medical Coverage Equality and Modernization Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10430?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-27",
+            "latestAction": {
+                "actionDate": "2024-09-27",
+                "text": "Referred to the Committee on Armed Services, and in addition to the Committee on Education and the Workforce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "9869",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Gold Star Children Education Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9869?format=json"
+        },
+        {
+            "amendmentNumber": "1219",
+            "congress": 118,
+            "introducedDate": "2024-09-24",
+            "latestAction": {
+                "actionDate": "2024-09-24",
+                "actionTime": "16:58:35",
+                "text": "On agreeing to the LaLota amendment (A016) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/1219?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-23",
+            "latestAction": {
+                "actionDate": "2024-09-25",
+                "text": "Ordered to be Reported by Voice Vote."
+            },
+            "number": "9752",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Tren de Aragua Southwest Border Security Threat Assessment Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9752?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-08-13",
+            "latestAction": {
+                "actionDate": "2024-08-13",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "9351",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Save our Safety-Net Hospitals Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9351?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-07",
+            "latestAction": {
+                "actionDate": "2024-12-23",
+                "text": "Became Public Law No: 118-186."
+            },
+            "number": "8663",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "DETECT Fentanyl and Xylazine Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8663?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-03",
+            "latestAction": {
+                "actionDate": "2024-06-03",
+                "text": "Referred to the House Committee on Homeland Security."
+            },
+            "number": "8594",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Stop the Scam Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8594?format=json"
+        },
+        {
+            "amendmentNumber": "917",
+            "congress": 118,
+            "introducedDate": "2024-05-16",
+            "latestAction": {
+                "actionDate": "2024-05-16",
+                "actionTime": "15:23:07",
+                "text": "On agreeing to the LaLota amendment (A005) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/917?format=json"
+        },
+        {
+            "amendmentNumber": "909",
+            "congress": 118,
+            "introducedDate": "2024-05-15",
+            "latestAction": {
+                "actionDate": "2024-05-15",
+                "actionTime": "15:07:32",
+                "text": "On agreeing to the LaLota amendment (A003) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/909?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-20",
+            "latestAction": {
+                "actionDate": "2024-04-26",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "1165",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Expressing support for the designation of April as \"Co-Occurring Disorders Awareness Month\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1165?format=json"
+        },
+        {
+            "amendmentNumber": "885",
+            "congress": 118,
+            "introducedDate": "2024-04-17",
+            "latestAction": {
+                "actionDate": "2024-04-17",
+                "actionTime": "17:42:03",
+                "text": "On agreeing to the LaLota amendment (A003) Failed by recorded vote: 176 - 246, 1 Present (Roll no. 135)."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/885?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-15",
+            "latestAction": {
+                "actionDate": "2024-05-23",
+                "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 409."
+            },
+            "number": "7987",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Plain Language in Contracting Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7987?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-08",
+            "latestAction": {
+                "actionDate": "2024-03-08",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "1069",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Demanding that the Government of the People's Republic of China and the Chinese Communist Party immediately release Kai Li.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1069?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-01-16",
+            "latestAction": {
+                "actionDate": "2024-11-26",
+                "text": "Placed on the Union Calendar, Calendar No. 641."
+            },
+            "number": "6997",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "Disaster Contract Improvement Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6997?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-01-11",
+            "latestAction": {
+                "actionDate": "2024-01-11",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "6973",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "COPS on the Beat Grant Program Reauthorization and Parity Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6973?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-12-04",
+            "latestAction": {
+                "actionDate": "2023-12-04",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "6575",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Mobile Post Office Relief Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6575?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-08",
+            "latestAction": {
+                "actionDate": "2023-11-08",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "6304",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "Increased Cost of Compliance Modernization Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6304?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-01",
+            "latestAction": {
+                "actionDate": "2023-11-14",
+                "text": "Referred to the Subcommittee on Economic Development, Public Buildings, and Emergency Management."
+            },
+            "number": "6155",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "FEMA Caseworker Accountability Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6155?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-10-20",
+            "latestAction": {
+                "actionDate": "2023-10-25",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "803",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Honoring the American and Israeli civilians murdered and unaccounted for in the brutal attacks by Hamas terrorists.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/803?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-10-12",
+            "latestAction": {
+                "actionDate": "2023-10-25",
+                "text": "Referred to the House Committee on House Administration."
+            },
+            "number": "5942",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Troops Before Politicians Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5942?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-26",
+            "latestAction": {
+                "actionDate": "2024-09-23",
+                "text": "Received in the Senate and Read twice and referred to the Committee on the Judiciary."
+            },
+            "number": "5717",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "No Bailout for Sanctuary Cities Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5717?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-18",
+            "latestAction": {
+                "actionDate": "2024-02-29",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Small Business and Entrepreneurship."
+            },
+            "number": "3511",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Service-Disabled Veteran Opportunities in Small Business Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3511?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-13",
+            "latestAction": {
+                "actionDate": "2024-07-09",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Environment and Public Works."
+            },
+            "number": "5441",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Long Island Sound Restoration and Stewardship Reauthorization Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5441?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-17",
+            "latestAction": {
+                "actionDate": "2024-02-29",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Energy and Natural Resources."
+            },
+            "number": "4669",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "DOE and SBA Research Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4669?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-10",
+            "latestAction": {
+                "actionDate": "2023-07-10",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "4521",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Election Worker Tax Benefits Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4521?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-30",
+            "latestAction": {
+                "actionDate": "2024-09-18",
+                "text": "Received in the Senate."
+            },
+            "number": "4424",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Vietnam Veterans Liver Fluke Cancer Study Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4424?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-18",
+            "latestAction": {
+                "actionDate": "2023-05-18",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "424",
+            "policyArea": {
+                "name": "Arts, Culture, Religion"
+            },
+            "title": "Recognizing and commemorating the 100th anniversary of the birth of His Holiness Pramukh Swami Maharaj, the spiritual leader of the BAPS Swaminarayan Sanstha.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/424?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-10",
+            "latestAction": {
+                "actionDate": "2023-05-26",
+                "text": "Referred to the Subcommittee on Economic Opportunity."
+            },
+            "number": "3186",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Supporting Veteran Families in Need Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3186?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-05",
+            "latestAction": {
+                "actionDate": "2023-05-05",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "3098",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "SALT Fairness and Deficit Reduction Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3098?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-02",
+            "latestAction": {
+                "actionDate": "2023-05-02",
+                "text": "Referred to the Subcommittee on Transportation and Maritime Security."
+            },
+            "number": "3061",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Aviation Security Checkpoint Technology Fund Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3061?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-02",
+            "latestAction": {
+                "actionDate": "2023-05-02",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "38",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Expressing the sense of Congress regarding the execution-style murders of United States citizens Ylli, Agron, and Mehmet Bytyqi in the Republic of Serbia in July 1999.",
+            "type": "HCONRES",
+            "url": "https://api.congress.gov/v3/bill/118/hconres/38?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-04-28",
+            "latestAction": {
+                "actionDate": "2023-04-28",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "3015",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "SOFA Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3015?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-04-20",
+            "latestAction": {
+                "actionDate": "2023-07-18",
+                "text": "Subcommittee Consideration and Mark-up Session Held"
+            },
+            "number": "2768",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "PFC Joseph P. Dwyer Peer Support Program Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2768?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-03-14",
+            "latestAction": {
+                "actionDate": "2024-12-12",
+                "text": "Placed on the Union Calendar, Calendar No. 707."
+            },
+            "number": "1584",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Plum Island National Monument Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1584?format=json"
+        },
+        {
+            "amendmentNumber": "8",
+            "congress": 118,
+            "introducedDate": "2023-01-26",
+            "latestAction": {
+                "actionDate": "2023-01-26",
+                "actionTime": "14:37:00",
+                "text": "On agreeing to the LaLota amendment (A007) Agreed to by voice vote. "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/8?format=json"
+        }
+    ]
+}

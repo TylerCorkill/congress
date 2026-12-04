@@ -1,0 +1,17 @@
+{
+    "houseRequirement": {
+        "activeRecord": true,
+        "frequency": "Not later than December 19, 2019.",
+        "legalAuthority": "54 U.S.C. 308103 note; Public Law 111–11, section 7301(c) (as amended by Public Law 113–291, div. B, title XXX, section 3050(7)(B)); (128 Stat. 3799)",
+        "nature": "Preservation activities and changes in conditions of the Nation's Civil War Battlefields.",
+        "number": 12035,
+        "parentAgency": "Department of the Interior",
+        "submittingAgency": "Department of the Interior",
+        "submittingOfficial": "Secretary",
+        "updateDate": "2021-11-05"
+    },
+    "request": {
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

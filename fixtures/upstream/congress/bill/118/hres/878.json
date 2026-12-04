@@ -1,0 +1,70 @@
+{
+    "bill": {
+        "actions": {
+            "count": 13,
+            "url": "https://api.congress.gov/v3/bill/118/hres/878/actions?format=json"
+        },
+        "committees": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hres/878/committees?format=json"
+        },
+        "congress": 118,
+        "introducedDate": "2023-11-17",
+        "latestAction": {
+            "actionDate": "2023-12-01",
+            "actionTime": "11:01:00",
+            "text": "Motion to reconsider laid on the table Agreed to without objection."
+        },
+        "legislationUrl": "https://www.congress.gov/bill/118th-congress/house-resolution/878",
+        "number": "878",
+        "originChamber": "House",
+        "originChamberCode": "H",
+        "policyArea": {
+            "name": "Congress"
+        },
+        "relatedBills": {
+            "count": 3,
+            "url": "https://api.congress.gov/v3/bill/118/hres/878/relatedbills?format=json"
+        },
+        "sponsors": [
+            {
+                "bioguideId": "G000591",
+                "district": 3,
+                "firstName": "Michael",
+                "fullName": "Rep. Guest, Michael [R-MS-3]",
+                "isByRequest": "N",
+                "lastName": "Guest",
+                "party": "R",
+                "state": "MS",
+                "url": "https://api.congress.gov/v3/member/G000591?format=json"
+            }
+        ],
+        "subjects": {
+            "count": 4,
+            "url": "https://api.congress.gov/v3/bill/118/hres/878/subjects?format=json"
+        },
+        "summaries": {
+            "count": 2,
+            "url": "https://api.congress.gov/v3/bill/118/hres/878/summaries?format=json"
+        },
+        "textVersions": {
+            "count": 2,
+            "url": "https://api.congress.gov/v3/bill/118/hres/878/text?format=json"
+        },
+        "title": "Providing for the expulsion of Representative George Santos from the United States House of Representatives.",
+        "titles": {
+            "count": 2,
+            "url": "https://api.congress.gov/v3/bill/118/hres/878/titles?format=json"
+        },
+        "type": "HRES",
+        "updateDate": "2024-07-24T15:19:45Z",
+        "updateDateIncludingText": "2024-07-24T15:19:45Z"
+    },
+    "request": {
+        "billNumber": "878",
+        "billType": "hres",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

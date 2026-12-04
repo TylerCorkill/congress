@@ -1,0 +1,44 @@
+{
+    "committeeReports": [
+        {
+            "associatedBill": [
+                {
+                    "congress": 118,
+                    "number": "1376",
+                    "type": "HR",
+                    "url": "https://api.congress.gov/v3/bill/118/hr/1376?format=json"
+                }
+            ],
+            "chamber": "House",
+            "citation": "H. Rept. 118-32",
+            "committees": [
+                {
+                    "name": "Intelligence (Permanent Select) Committee",
+                    "systemCode": "hlig00",
+                    "url": "https://api.congress.gov/v3/committee/house/hlig00?format=json"
+                }
+            ],
+            "congress": 118,
+            "isConferenceReport": false,
+            "issueDate": "2023-03-30T04:00:00Z",
+            "number": 32,
+            "part": 1,
+            "reportType": "H.Rept.",
+            "sessionNumber": 1,
+            "text": {
+                "count": 2,
+                "url": "https://api.congress.gov/v3/committee-report/118/hrpt/32/text?format=json"
+            },
+            "title": "COVID-19 ORIGIN ACT OF 2023",
+            "type": "HRPT",
+            "updateDate": "2025-05-27T14:15:10Z"
+        }
+    ],
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "reportNumber": "32",
+        "reportType": "hrpt"
+    }
+}

@@ -1,0 +1,44 @@
+{
+    "committeeReports": [
+        {
+            "associatedBill": [
+                {
+                    "congress": 118,
+                    "number": "1163",
+                    "type": "HR",
+                    "url": "https://api.congress.gov/v3/bill/118/hr/1163?format=json"
+                }
+            ],
+            "chamber": "House",
+            "citation": "H. Rept. 118-34",
+            "committees": [
+                {
+                    "name": "Ways and Means Committee",
+                    "systemCode": "hswm00",
+                    "url": "https://api.congress.gov/v3/committee/house/hswm00?format=json"
+                }
+            ],
+            "congress": 118,
+            "isConferenceReport": false,
+            "issueDate": "2023-04-06T04:00:00Z",
+            "number": 34,
+            "part": 1,
+            "reportType": "H.Rept.",
+            "sessionNumber": 1,
+            "text": {
+                "count": 2,
+                "url": "https://api.congress.gov/v3/committee-report/118/hrpt/34/text?format=json"
+            },
+            "title": "PROTECTING TAXPAYERS AND VICTIMS OF UNEMPLOYMENT FRAUD ACT",
+            "type": "HRPT",
+            "updateDate": "2025-05-27T14:15:07Z"
+        }
+    ],
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "reportNumber": "34",
+        "reportType": "hrpt"
+    }
+}

@@ -1,0 +1,42 @@
+{
+    "committeePrint": [
+        {
+            "associatedBills": [
+                {
+                    "congress": 118,
+                    "number": "7023",
+                    "type": "HR",
+                    "url": "https://api.congress.gov/v3/bill/118/hr/7023?format=json"
+                }
+            ],
+            "chamber": "House",
+            "citation": "118-25",
+            "committees": [
+                {
+                    "name": "Rules Committee",
+                    "systemCode": "hsru00",
+                    "url": "https://api.congress.gov/v3/committee/house/hsru00?format=json"
+                }
+            ],
+            "congress": 118,
+            "jacketNumber": 55009,
+            "number": "25",
+            "text": {
+                "count": 4,
+                "url": "https://api.congress.gov/v3/committee-print/118/house/55009/text?format=json"
+            },
+            "title": "RULES COMMITTEE PRINT 118-25 TEXT OF H.R. 7023, CREATING CONFIDENCE IN CLEAN WATER PERMITTING ACT",
+            "updateDate": "2026-02-25T22:19:39Z"
+        }
+    ],
+    "pagination": {
+        "count": 1
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "55009"
+    }
+}

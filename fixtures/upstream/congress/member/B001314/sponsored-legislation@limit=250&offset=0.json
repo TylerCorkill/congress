@@ -1,0 +1,723 @@
+{
+    "pagination": {
+        "count": 48
+    },
+    "request": {
+        "bioguideId": "b001314",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-19",
+            "latestAction": {
+                "actionDate": "2026-05-21",
+                "text": "Ordered to be Reported in the Nature of a Substitute by the Yeas and Nays: 25 - 19."
+            },
+            "number": "8871",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "DME Scammer Prevention Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8871?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-15",
+            "latestAction": {
+                "actionDate": "2026-04-15",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committee on Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "8293",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Abolish the CMMI Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8293?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-23",
+            "latestAction": {
+                "actionDate": "2026-07-23",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "9895",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "American Dream Accounts Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9895?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-25",
+            "latestAction": {
+                "actionDate": "2026-06-25",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "9455",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "SMOOTH Payments Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9455?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-08",
+            "latestAction": {
+                "actionDate": "2026-06-08",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "9174",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Digital Assets Voluntary Disclosure Program Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9174?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-25",
+            "latestAction": {
+                "actionDate": "2026-02-25",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "7681",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "HSA’s For All Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7681?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-13",
+            "latestAction": {
+                "actionDate": "2026-02-13",
+                "text": "Referred to the Committee on the Judiciary, and in addition to the Committees on Energy and Commerce, and Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "7569",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Punishing Health Care Fraudsters Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7569?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-15",
+            "latestAction": {
+                "actionDate": "2025-12-15",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committees on Education and Workforce, and Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "6708",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "ICHRA Permanency Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6708?format=json"
+        },
+        {
+            "amendmentNumber": "128",
+            "congress": 119,
+            "introducedDate": "2025-12-11",
+            "latestAction": {
+                "actionDate": "2025-12-11",
+                "actionTime": "12:30:35",
+                "text": "On agreeing to the Bean (FL) amendment (A001) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/hamdt/128?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-10-31",
+            "latestAction": {
+                "actionDate": "2025-10-31",
+                "text": "Referred to the Committee on Ways and Means, and in addition to the Committee on Energy and Commerce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "5873",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "PROMPT Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5873?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-10-31",
+            "latestAction": {
+                "actionDate": "2025-10-31",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committee on Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "5872",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Medical License Verification Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5872?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-10-31",
+            "latestAction": {
+                "actionDate": "2025-10-31",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committee on Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "5871",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "We Want Our Healthcare Money Back Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5871?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-18",
+            "latestAction": {
+                "actionDate": "2025-09-19",
+                "text": "Referred to the Subcommittee on Aviation."
+            },
+            "number": "5455",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Aviation Funding Stability Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5455?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-25",
+            "latestAction": {
+                "actionDate": "2025-07-25",
+                "text": "Referred to the Committee on the Judiciary, and in addition to the Committee on Transportation and Infrastructure, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "4755",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "LEO K9 Protection Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4755?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-10",
+            "latestAction": {
+                "actionDate": "2025-07-10",
+                "text": "Referred to the Committee on Oversight and Government Reform, and in addition to the Committees on Ways and Means, and Financial Services, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "4311",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Delivering On Government Efficiency in Spending Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4311?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-24",
+            "latestAction": {
+                "actionDate": "2026-09-16",
+                "text": "Ordered to be Reported in the Nature of a Substitute by the Yeas and Nays: 25 - 15."
+            },
+            "number": "4093",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Apples to Apples Comparison Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4093?format=json"
+        },
+        {
+            "amendmentNumber": "672",
+            "congress": 118,
+            "introducedDate": "2023-11-08",
+            "latestAction": {
+                "actionDate": "2023-11-08",
+                "actionTime": "15:13:13",
+                "text": "On agreeing to the Bean (FL) amendment (A017) Failed by recorded vote: 205 - 220 (Roll no. 631)."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/672?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-29",
+            "latestAction": {
+                "actionDate": "2025-04-29",
+                "text": "Referred to the Committee on Veterans' Affairs, and in addition to the Committee on Natural Resources, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "3057",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "National POW/MIA Memorial and Museum Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3057?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-17",
+            "latestAction": {
+                "actionDate": "2025-04-17",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "2925",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Maritime Fuel Tax Parity Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2925?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-07",
+            "latestAction": {
+                "actionDate": "2025-04-07",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "2667",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Flexible Savings Arrangements for a Healthy Robust America Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2667?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-11",
+            "latestAction": {
+                "actionDate": "2025-03-11",
+                "text": "Referred to the Subcommittee on Water Resources and Environment."
+            },
+            "number": "2030",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Maintaining Cooperative Permitting Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2030?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-03",
+            "latestAction": {
+                "actionDate": "2025-03-03",
+                "text": "Referred to the House Committee on House Administration."
+            },
+            "number": "178",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Put Your Money Where Your Mouth Is Resolution",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/178?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-27",
+            "latestAction": {
+                "actionDate": "2025-02-27",
+                "text": "Referred to the Subcommittee on Highways and Transit."
+            },
+            "number": "1654",
+            "policyArea": {
+                "name": "Economics and Public Finance"
+            },
+            "title": "CUTS Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1654?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-25",
+            "latestAction": {
+                "actionDate": "2025-02-25",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "1554",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Freedom from Government Competition Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1554?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-13",
+            "latestAction": {
+                "actionDate": "2025-02-13",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "1280",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "DRAIN THE SWAMP Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1280?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-13",
+            "latestAction": {
+                "actionDate": "2025-02-13",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "1279",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "To amend title XIX of the Social Security Act to establish a community engagement requirement for certain individuals under the Medicaid program.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1279?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-06",
+            "latestAction": {
+                "actionDate": "2025-12-04",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+            },
+            "number": "1049",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Transparency in Reporting of Adversarial Contributions to Education Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1049?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-12-19",
+            "latestAction": {
+                "actionDate": "2024-12-19",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "10517",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "DRAIN THE SWAMP Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10517?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-12-06",
+            "latestAction": {
+                "actionDate": "2024-12-06",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "10317",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "To amend title XIX of the Social Security Act to establish a community engagement requirement for certain individuals under the Medicaid program.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10317?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-25",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "9802",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Medical License Verification Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9802?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-18",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "9645",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "We Want Our Healthcare Money Back Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9645?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-06",
+            "latestAction": {
+                "actionDate": "2024-12-19",
+                "text": "Placed on the Union Calendar, Calendar No. 785."
+            },
+            "number": "9457",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Transparent Telehealth Bills Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9457?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-08-20",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "9384",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "PROMPT Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9384?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-15",
+            "latestAction": {
+                "actionDate": "2024-12-10",
+                "text": "Reported by the Committee on Small Business. H. Rept. 118-855, Part I."
+            },
+            "number": "9033",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "LABOR Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9033?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-18",
+            "latestAction": {
+                "actionDate": "2024-06-18",
+                "text": "Referred to the Committee on Oversight and Accountability, and in addition to the Committees on Appropriations, and Transportation and Infrastructure, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "8777",
+            "policyArea": {
+                "name": "Economics and Public Finance"
+            },
+            "title": "CUTS Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8777?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-07",
+            "latestAction": {
+                "actionDate": "2024-07-05",
+                "text": "Placed on the Union Calendar, Calendar No. 476."
+            },
+            "number": "8649",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Transparency in Reporting of Adversarial Contributions to Education Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8649?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-20",
+            "latestAction": {
+                "actionDate": "2024-04-20",
+                "text": "Referred to the House Committee on Transportation and Infrastructure."
+            },
+            "number": "8101",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Maintaining Cooperative Permitting Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8101?format=json"
+        },
+        {
+            "amendmentNumber": "873",
+            "congress": 118,
+            "introducedDate": "2024-03-21",
+            "latestAction": {
+                "actionDate": "2024-03-21",
+                "actionTime": "16:11:47",
+                "text": "On agreeing to the Bean (FL) amendment (A006) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/873?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-01-11",
+            "latestAction": {
+                "actionDate": "2024-01-11",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "6958",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Cabinet Accountability and Transparency Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6958?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-15",
+            "latestAction": {
+                "actionDate": "2023-11-15",
+                "text": "Referred to the Committee on Education and the Workforce, and in addition to the Committee on the Judiciary, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "6419",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Ending Subsidies for Pro-Terrorist Activity on Campus Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6419?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-17",
+            "latestAction": {
+                "actionDate": "2023-12-04",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Small Business and Entrepreneurship."
+            },
+            "number": "4666",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "To require the Inspector General of the Small Business Administration to submit a quarterly report on fraud relating to certain COVID-19 loans.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4666?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-08-18",
+            "latestAction": {
+                "actionDate": "2023-08-18",
+                "text": "Referred to the House Committee on Education and the Workforce."
+            },
+            "number": "5224",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Missing Children's Assistance Reauthorization Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5224?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-08-01",
+            "latestAction": {
+                "actionDate": "2023-08-01",
+                "text": "Referred to the Committee on Education and the Workforce, and in addition to the Committee on Appropriations, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "5095",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "FREEZE Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5095?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-09",
+            "latestAction": {
+                "actionDate": "2024-05-07",
+                "text": "Became Public Law No: 118-58."
+            },
+            "number": "3947",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To designate the facility of the United States Postal Service located at 859 North State Road 21 in Melrose, Florida, as the \"Pamela Jane Rock Post Office Building\".",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3947?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-09",
+            "latestAction": {
+                "actionDate": "2023-06-09",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "485",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Expressing support for the designation of \"Batten Disease Awareness Day\" on June 9.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/485?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-25",
+            "latestAction": {
+                "actionDate": "2023-06-09",
+                "text": "Referred to the Subcommittee on Federal Lands."
+            },
+            "number": "3670",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "National POW/MIA Memorial and Museum Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3670?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-18",
+            "latestAction": {
+                "actionDate": "2023-05-18",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "3469",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To designate the facility of the United States Postal Service located at 100 Mathe Avenue in Interlachen, Florida, as the \"Pamela Jane Rock Post Office Building\".",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3469?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-04-20",
+            "latestAction": {
+                "actionDate": "2023-04-20",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "2744",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Freedom from Government Competition Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2744?format=json"
+        }
+    ]
+}

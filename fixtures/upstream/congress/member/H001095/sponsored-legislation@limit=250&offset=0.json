@@ -1,0 +1,456 @@
+{
+    "pagination": {
+        "count": 30
+    },
+    "request": {
+        "bioguideId": "h001095",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "amendmentNumber": "248",
+            "congress": 119,
+            "introducedDate": "2026-07-21",
+            "latestAction": {
+                "actionDate": "2026-07-21",
+                "actionTime": "21:26:29",
+                "text": "On agreeing to the Hunt amendment (A007) Agreed to by recorded vote: 215 - 214 (Roll no. 260)."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/hamdt/248?format=json"
+        },
+        {
+            "amendmentNumber": "247",
+            "congress": 119,
+            "introducedDate": "2026-07-21",
+            "latestAction": {
+                "actionDate": "2026-07-21",
+                "actionTime": "21:23:14",
+                "text": "On agreeing to the Hunt amendment (A006) Failed by recorded vote: 208 - 219 (Roll no. 259)."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/hamdt/247?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-09",
+            "latestAction": {
+                "actionDate": "2026-06-09",
+                "text": "Referred to the Committee on the Judiciary, and in addition to the Committee on Armed Services, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "9219",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "National Defense Infrastructure Protection Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9219?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-09",
+            "latestAction": {
+                "actionDate": "2026-02-09",
+                "text": "Referred to the Committee on House Administration, and in addition to the Committee on Rules, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "7431",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Congressional Civics Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7431?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-30",
+            "latestAction": {
+                "actionDate": "2026-01-30",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "146",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Proposing an amendment to the Constitution of the United States requiring Members of Congress to demonstrate competence in American civics.",
+            "type": "HJRES",
+            "url": "https://api.congress.gov/v3/bill/119/hjres/146?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-15",
+            "latestAction": {
+                "actionDate": "2026-01-15",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "7105",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Guaranteeing the States Protection Against Invasion Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7105?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-06",
+            "latestAction": {
+                "actionDate": "2026-01-06",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "6946",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Temporary Protected Status Reform Act of 2026.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6946?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-18",
+            "latestAction": {
+                "actionDate": "2025-12-18",
+                "text": "Referred to the Committee on the Judiciary, and in addition to the Committees on Education and Workforce, and Oversight and Government Reform, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "6865",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "American Dream Protection Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6865?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-09",
+            "latestAction": {
+                "actionDate": "2025-12-09",
+                "text": "Referred to the Committee on Education and Workforce, and in addition to the Committee on the Judiciary, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "6525",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "National Educator Safety and Accountability Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6525?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-04",
+            "latestAction": {
+                "actionDate": "2025-12-04",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "6443",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Afghan SIV Termination and Security Review Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6443?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-11-20",
+            "latestAction": {
+                "actionDate": "2026-03-26",
+                "text": "Ordered to be Reported (Amended) by Voice Vote."
+            },
+            "number": "6194",
+            "policyArea": {
+                "name": "Law"
+            },
+            "title": "Protecting Americans from Russian Litigation Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6194?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-11-12",
+            "latestAction": {
+                "actionDate": "2025-11-12",
+                "text": "Referred to the Committee on the Judiciary, and in addition to the Committee on Education and Workforce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "6035",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Second Amendment Restoration Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6035?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-30",
+            "latestAction": {
+                "actionDate": "2025-06-30",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "563",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Expressing support for the designation of July as \"American Pride Month\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/563?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-23",
+            "latestAction": {
+                "actionDate": "2025-05-23",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "3591",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Carla Walker Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3591?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-23",
+            "latestAction": {
+                "actionDate": "2025-09-10",
+                "text": "Ordered to be Reported (Amended) by the Yeas and Nays: 14 - 9."
+            },
+            "number": "3592",
+            "policyArea": {
+                "name": "Law"
+            },
+            "title": "Protect LNG Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3592?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-28",
+            "latestAction": {
+                "actionDate": "2025-04-28",
+                "text": "Referred to the Subcommittee on Coast Guard and Maritime Transportation."
+            },
+            "number": "3041",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "RIGED Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3041?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-02",
+            "latestAction": {
+                "actionDate": "2025-04-02",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "2599",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "POWER Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2599?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-01",
+            "latestAction": {
+                "actionDate": "2025-06-25",
+                "text": "Ordered to be Reported in the Nature of a Substitute by the Yeas and Nays: 25 - 18."
+            },
+            "number": "2556",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "CORE Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2556?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-06",
+            "latestAction": {
+                "actionDate": "2025-03-06",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "1926",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "To amend the Mineral Leasing Act to provide for commingling.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1926?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-12-12",
+            "latestAction": {
+                "actionDate": "2024-12-12",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "10393",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Carla Walker Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10393?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-10-18",
+            "latestAction": {
+                "actionDate": "2024-10-18",
+                "text": "Referred to the Committee on the Judiciary, and in addition to the Committee on Energy and Commerce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "10008",
+            "policyArea": {
+                "name": "Law"
+            },
+            "title": "Protect LNG Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10008?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-25",
+            "latestAction": {
+                "actionDate": "2024-09-25",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "1511",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Expressing support for the designation of September 2024 as \"National Prostate Cancer Awareness Month\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1511?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-12",
+            "latestAction": {
+                "actionDate": "2024-12-04",
+                "text": "Received in the Senate."
+            },
+            "number": "9563",
+            "policyArea": {
+                "name": "Law"
+            },
+            "title": "Protecting Americans from Russian Litigation Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9563?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-06",
+            "latestAction": {
+                "actionDate": "2024-09-06",
+                "text": "Referred to the Committee on Natural Resources, and in addition to the Committees on Energy and Commerce, Armed Services, and the Judiciary, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "9472",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "CORE Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9472?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-15",
+            "latestAction": {
+                "actionDate": "2024-09-20",
+                "text": "Became Public Law No: 118-81."
+            },
+            "number": "7377",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Royalty Resiliency Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7377?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-01-11",
+            "latestAction": {
+                "actionDate": "2024-01-11",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "6971",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Mandatory Removal Proceedings Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6971?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-27",
+            "latestAction": {
+                "actionDate": "2023-07-27",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "5005",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Safer Supervision Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5005?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-30",
+            "latestAction": {
+                "actionDate": "2023-06-30",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "571",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Expressing support for the designation of July as \"American Pride Month\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/571?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-15",
+            "latestAction": {
+                "actionDate": "2024-05-06",
+                "text": "Placed on the Union Calendar, Calendar No. 399."
+            },
+            "number": "3325",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Recruit and Retain Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3325?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-15",
+            "latestAction": {
+                "actionDate": "2024-03-15",
+                "text": "Referred to the Committee on Natural Resources, and in addition to the Committee on Foreign Affairs, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "1082",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Calling upon the International Seabed Authority to adopt regulations allowing the collection of critical minerals from the international seabed area, which will enable America to regain reliable and responsible supply chains, provide high-wage jobs for United States citizens, secure supply chains away from the People's Republic of China's dominance of the critical mineral supply chain, and for other purposes.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1082?format=json"
+        }
+    ]
+}

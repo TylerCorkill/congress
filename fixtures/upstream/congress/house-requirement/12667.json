@@ -1,0 +1,17 @@
+{
+    "houseRequirement": {
+        "activeRecord": true,
+        "frequency": "Not later than December 31, 2020, and annually thereafter for the subsequent 3 years.",
+        "legalAuthority": "38 U.S.C. 7601 note; Public Law 115–182, section 304(f) (as amended by Public Law 115–251. title II, section  211(b)(7)); (132 Stat. 3177)",
+        "nature": "Evaluation of the success of the pilot program.",
+        "number": 12667,
+        "parentAgency": "Department of Veterans Affairs",
+        "submittingAgency": "Department of Veterans Affairs",
+        "submittingOfficial": "Secretary",
+        "updateDate": "2021-11-05"
+    },
+    "request": {
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

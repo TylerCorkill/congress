@@ -1,0 +1,766 @@
+{
+    "cosponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-11-12",
+            "latestAction": {
+                "actionDate": "2025-02-21",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "1502",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "North Platte Canteen Congressional Gold Medal Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1502?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-11-09",
+            "latestAction": {
+                "actionDate": "2026-11-09",
+                "text": "Referred to the House Committee on Veterans' Affairs."
+            },
+            "number": "1653",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Honoring the service and sacrifice of America's veterans on Veterans Day, 2026.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1653?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-11-02",
+            "latestAction": {
+                "actionDate": "2026-07-15",
+                "text": "Ordered to be Reported in the Nature of a Substitute by the Yeas and Nays: 38 - 0."
+            },
+            "number": "9641",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Essential Caregivers Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9641?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-10-26",
+            "latestAction": {
+                "actionDate": "2026-10-26",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "1641",
+            "policyArea": {
+                "name": "Arts, Culture, Religion"
+            },
+            "title": "Honoring the contributions of Indian Americans and supporting the designation of July as \"Indian American Heritage Month\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1641?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-10-22",
+            "latestAction": {
+                "actionDate": "2026-05-11",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committees on Ways and Means, and Foreign Affairs, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "8730",
+            "policyArea": {
+                "name": "Foreign Trade and International Finance"
+            },
+            "title": "Connected Vehicle Security Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8730?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-10-01",
+            "latestAction": {
+                "actionDate": "2026-10-01",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "10656",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Nicholas Douglas Quets Border Travel Safety Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10656?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-28",
+            "latestAction": {
+                "actionDate": "2025-03-11",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "2036",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Credit for Caring Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2036?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-24",
+            "latestAction": {
+                "actionDate": "2026-09-24",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "1585",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Expressing support for \"National Public Lands Day\" and encouraging the people of the United States to visit public lands on this fee-free day and recognize their spiritual and cultural value, as well as their contribution to the economy of the United States.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1585?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-19",
+            "latestAction": {
+                "actionDate": "2026-05-15",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "1298",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Supporting the goals and ideals of \"National Charter Schools Week\", to be observed from May 10 through May 16, 2026.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1298?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-12",
+            "latestAction": {
+                "actionDate": "2026-10-05",
+                "text": "Placed on the Union Calendar, Calendar No. 736."
+            },
+            "number": "2283",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Recognizing Community Organizations for Veteran Engagement and Recovery Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2283?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-12",
+            "latestAction": {
+                "actionDate": "2026-09-15",
+                "text": "Placed on the Union Calendar, Calendar No. 729."
+            },
+            "number": "7083",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "CRUISE Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7083?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-12",
+            "latestAction": {
+                "actionDate": "2026-06-05",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "8737",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Never Fight Alone Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8737?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-04",
+            "latestAction": {
+                "actionDate": "2026-05-13",
+                "actionTime": "15:56:56",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "1252",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Resolution memorializing law enforcement officers killed in the line of duty.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1252?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-28",
+            "latestAction": {
+                "actionDate": "2026-12-02",
+                "actionTime": "16:08:52",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "5267",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "American Franchise Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5267?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-27",
+            "latestAction": {
+                "actionDate": "2026-04-27",
+                "text": "Referred to the House Committee on Veterans' Affairs."
+            },
+            "number": "8532",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "VA Home Loan Affordability Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8532?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-23",
+            "latestAction": {
+                "actionDate": "2026-09-14",
+                "text": "Received in the Senate and Read twice and referred to the Committee on the Judiciary."
+            },
+            "number": "8481",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Kayleigh’s Law Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8481?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-21",
+            "latestAction": {
+                "actionDate": "2025-11-19",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "6126",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "United States Foreign Service Commemorative Coin Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6126?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-20",
+            "latestAction": {
+                "actionDate": "2026-04-20",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "1190",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Supporting the designation of April 19 through April 25, 2026, as \"National Crime Victims' Rights Week\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1190?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-20",
+            "latestAction": {
+                "actionDate": "2026-04-20",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "1199",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Recognizing linemen, the profession of linemen, the contributions of these brave men and women who protect public safety, and expressing support for the designation of April 18, 2026, as \"National Lineman Appreciation Day\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1199?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-16",
+            "latestAction": {
+                "actionDate": "2026-04-16",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "8331",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Maverick Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8331?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-16",
+            "latestAction": {
+                "actionDate": "2026-09-17",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "7365",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To designate the facility of the United States Postal Service located at 1225 Kempsville Road in Virginia Beach, Virginia, as the \"Colonel Edward Shames Post Office Building\".",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7365?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-15",
+            "latestAction": {
+                "actionDate": "2026-04-15",
+                "text": "Referred to the Committee on Natural Resources, and in addition to the Committees on Transportation and Infrastructure, and Energy and Commerce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "8308",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "CERTAIN Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8308?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-15",
+            "latestAction": {
+                "actionDate": "2025-01-15",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "429",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "Rosie the Riveter Commemorative Coin Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/429?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-15",
+            "latestAction": {
+                "actionDate": "2026-06-18",
+                "text": "Placed on the Union Calendar, Calendar No. 609."
+            },
+            "number": "425",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "Repealing Big Brother Overreach Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/425?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-15",
+            "latestAction": {
+                "actionDate": "2025-12-12",
+                "text": "Became Public Law No: 119-53."
+            },
+            "number": "452",
+            "policyArea": {
+                "name": "Sports and Recreation"
+            },
+            "title": "Miracle on Ice Congressional Gold Medal Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/452?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-15",
+            "latestAction": {
+                "actionDate": "2025-01-15",
+                "text": "Referred to the Committee on Veterans' Affairs, and in addition to the Committee on Education and Workforce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "19",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "To acknowledge the courage and sacrifice of veterans of the Vietnam war and formally apologize for the treatment they received upon returning home.",
+            "type": "HJRES",
+            "url": "https://api.congress.gov/v3/bill/119/hjres/19?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-14",
+            "latestAction": {
+                "actionDate": "2025-01-14",
+                "text": "Referred to the House Committee on House Administration."
+            },
+            "number": "396",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "TRUST in Congress Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/396?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-17",
+            "latestAction": {
+                "actionDate": "2026-09-17",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "1559",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Expressing support for the designation of the week beginning on September 14, 2026, as \"National Hispanic-Serving Institutions Week\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1559?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-16",
+            "latestAction": {
+                "actionDate": "2026-09-16",
+                "text": "Referred to the Committee on Armed Services, and in addition to the Committee on Veterans' Affairs, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "1552",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Supporting the designation of the week of September 20 through September 26, 2026, as \"Gold Star Families Remembrance Week\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1552?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-14",
+            "latestAction": {
+                "actionDate": "2026-09-14",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committee on Science, Space, and Technology, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "1537",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Supporting the designation of the week of September 14 through September 18, 2026, as \"National Clean Energy Week\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1537?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-04",
+            "latestAction": {
+                "actionDate": "2025-02-13",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "1340",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "More Homes on the Market Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1340?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-08-31",
+            "latestAction": {
+                "actionDate": "2025-03-11",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "2033",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Military Spouse Hiring Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2033?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-08-31",
+            "latestAction": {
+                "actionDate": "2025-01-16",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committee on Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "539",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Chiropractic Medicare Coverage Modernization Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/539?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-08-31",
+            "latestAction": {
+                "actionDate": "2025-05-08",
+                "text": "Referred to the Committee on Oversight and Government Reform, and in addition to the Committee on Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "3305",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "LEO Fair Retirement Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3305?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-08-27",
+            "latestAction": {
+                "actionDate": "2026-08-27",
+                "text": "Referred to the Committee on Veterans' Affairs, and in addition to the Committees on Armed Services, and Foreign Affairs, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "1496",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Commemorating the fifth anniversary of the evacuation of Afghanistan, the Gulf war era, and honoring Gulf war era veterans.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1496?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-08-13",
+            "latestAction": {
+                "actionDate": "2026-08-13",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "10097",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Earn to Learn Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10097?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-08-06",
+            "latestAction": {
+                "actionDate": "2026-06-23",
+                "text": "Referred to the House Committee on Veterans' Affairs."
+            },
+            "number": "9404",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "VA Home Loan Navigator Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9404?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-08-03",
+            "latestAction": {
+                "actionDate": "2026-07-15",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "9701",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Daughters of the American Revolution Membership Integrity Act.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9701?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-30",
+            "latestAction": {
+                "actionDate": "2026-05-21",
+                "text": "Ordered to be Reported in the Nature of a Substitute by the Yeas and Nays: 44 - 0."
+            },
+            "number": "8163",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Provider Reimbursement Stability Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8163?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-22",
+            "latestAction": {
+                "actionDate": "2026-07-22",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "9823",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Alzheimer’s Early Detection Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9823?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-23",
+            "latestAction": {
+                "actionDate": "2026-12-02",
+                "actionTime": "16:17:44",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "4382",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "America’s Olympic and Paralympic Games Commemorative Coins Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4382?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-22",
+            "latestAction": {
+                "actionDate": "2025-12-19",
+                "text": "Referred to the Subcommittee on Economic Opportunity."
+            },
+            "number": "4594",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Military Learning for Credit Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4594?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-16",
+            "latestAction": {
+                "actionDate": "2026-07-16",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committees on Education and Workforce, and Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "9743",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "TRUTH in Coverage Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9743?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-15",
+            "latestAction": {
+                "actionDate": "2026-07-15",
+                "text": "Ordered to be Reported (Amended) by the Yeas and Nays: 15 - 8."
+            },
+            "number": "7651",
+            "policyArea": {
+                "name": "Law"
+            },
+            "title": "Chloe Cole Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7651?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-13",
+            "latestAction": {
+                "actionDate": "2026-06-24",
+                "text": "Ordered to be Reported in the Nature of a Substitute (Amended) by Voice Vote."
+            },
+            "number": "9250",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Great American Outdoors Act 250",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9250?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-14",
+            "latestAction": {
+                "actionDate": "2026-07-14",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "9680",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Replace UNRWA with Real Humanitarian Assistance Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9680?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-13",
+            "latestAction": {
+                "actionDate": "2026-01-21",
+                "text": "Subcommittee Hearings Held"
+            },
+            "number": "4105",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "VET Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4105?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-13",
+            "latestAction": {
+                "actionDate": "2026-06-11",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "9293",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "ReCement Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9293?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-13",
+            "latestAction": {
+                "actionDate": "2026-01-22",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "7230",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Buying American Cotton Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7230?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-13",
+            "latestAction": {
+                "actionDate": "2025-09-15",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committee on Education and Workforce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "5357",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "College Students Continuation of Mental Health Care Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5357?format=json"
+        }
+    ],
+    "pagination": {
+        "count": 690,
+        "next": "https://api.congress.gov/v3/member/C001133/cosponsored-legislation?offset=50&limit=50&format=json"
+    },
+    "request": {
+        "bioguideId": "c001133",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

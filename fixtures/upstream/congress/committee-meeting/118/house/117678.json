@@ -1,0 +1,92 @@
+{
+    "committeeMeeting": {
+        "chamber": "House",
+        "committees": [
+            {
+                "name": "House Veterans' Affairs Subcommittee on Technology Modernization",
+                "systemCode": "hsvr11",
+                "url": "https://api.congress.gov/v3/committee/house/hsvr11?format=json"
+            }
+        ],
+        "congress": 118,
+        "date": "2024-09-26T13:00:00Z",
+        "eventId": "117678",
+        "hearingTranscript": [
+            {
+                "jacketNumber": 58232,
+                "url": "https://api.congress.gov/v3/hearing/118/house/58232?format=json"
+            },
+            {
+                "jacketNumber": 57177,
+                "url": "https://api.congress.gov/v3/hearing/118/house/57177?format=json"
+            }
+        ],
+        "location": {
+            "building": "Cannon House Office Building",
+            "room": "360"
+        },
+        "meetingDocuments": [
+            {
+                "description": "Witness List",
+                "documentType": "Hearing: Witness List",
+                "format": "PDF",
+                "name": "Witness List",
+                "url": "https://www.congress.gov/118/meeting/house/117678/documents/HHRG-118-VR11-WList-20240926.pdf"
+            },
+            {
+                "description": "Hearing Notice",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Hearing Notice",
+                "url": "https://www.congress.gov/118/meeting/house/117678/documents/HHRG-118-VR11-20240926-SD001.pdf"
+            },
+            {
+                "description": "Final Printed Hearing",
+                "documentType": "Hearing: Transcript",
+                "format": "PDF",
+                "name": "Final Printed Hearing",
+                "url": "https://www.congress.gov/118/meeting/house/117678/documents/HHRG-118-VR11-Transcript-20240926.pdf"
+            }
+        ],
+        "meetingStatus": "Scheduled",
+        "title": "Ensuring Timely Access: Challenges in VA Scheduling",
+        "type": "Hearing",
+        "updateDate": "2026-07-14T21:19:29Z",
+        "witnessDocuments": [
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117678/witnesses/HHRG-118-VR11-Bio-HausmanMDM-20240926.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117678/witnesses/HHRG-118-VR11-Wstate-WatersC-20240926.pdf"
+            }
+        ],
+        "witnesses": [
+            {
+                "name": "Ms. Cherri Waters",
+                "organization": "U.S. Department of Veterans Affairs, Office of Information and Technology",
+                "position": "Executive Director, Health Portfolio"
+            },
+            {
+                "name": "Mr. Mark Hausman, M.D.",
+                "organization": "U.S. Department of Veterans Affairs, Veterans Health Administration",
+                "position": "Executive Director for Integrated Access"
+            },
+            {
+                "name": "Ms. Hillary Peabody",
+                "organization": "U.S. Department of Veterans Affairs, Veterans Health Administration",
+                "position": "Acting Assistant Under Secretary for Health for Integrated Veteran Care"
+            }
+        ]
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "eventId": "117678",
+        "format": "json"
+    }
+}

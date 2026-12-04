@@ -1,0 +1,769 @@
+{
+    "cosponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-11-11",
+            "latestAction": {
+                "actionDate": "2026-09-03",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "10279",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To designate the facility of the United States Postal Service located at 9995 Southeast Federal Highway in Hobe Sound, Florida, as the \"Special Operations Chief Petty Officer Aaron Carson Vaughn Post Office Building\".",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10279?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-10-05",
+            "latestAction": {
+                "actionDate": "2026-05-11",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committees on Ways and Means, and Foreign Affairs, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "8730",
+            "policyArea": {
+                "name": "Foreign Trade and International Finance"
+            },
+            "title": "Connected Vehicle Security Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8730?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-24",
+            "latestAction": {
+                "actionDate": "2026-09-24",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "10554",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "SCREEN Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10554?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-14",
+            "latestAction": {
+                "actionDate": "2026-11-03",
+                "text": "Became Public Law No: 119-138."
+            },
+            "number": "8205",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Accelerating Access to Critical Therapies for ALS Reauthorization Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8205?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-07",
+            "latestAction": {
+                "actionDate": "2026-05-13",
+                "actionTime": "15:56:56",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "1252",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Resolution memorializing law enforcement officers killed in the line of duty.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1252?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-27",
+            "latestAction": {
+                "actionDate": "2026-02-09",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "7450",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Disaster Zone Energy Affordability and Investment Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7450?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-21",
+            "latestAction": {
+                "actionDate": "2026-07-22",
+                "text": "Ordered to be Reported by Voice Vote."
+            },
+            "number": "8419",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To designate the facility of the United States Postal Service located at 3255 Northwest 94th Avenue in Coral Springs, Florida, as the \"Nancy Metayer Post Office Building\".",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8419?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-21",
+            "latestAction": {
+                "actionDate": "2026-12-02",
+                "actionTime": "16:08:52",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "5267",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "American Franchise Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5267?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-16",
+            "latestAction": {
+                "actionDate": "2026-05-21",
+                "text": "Received in the Senate."
+            },
+            "number": "1993",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "25th Anniversary of 9/11 Commemorative Coin Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1993?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-15",
+            "latestAction": {
+                "actionDate": "2025-01-15",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "450",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "FORCE Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/450?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-15",
+            "latestAction": {
+                "actionDate": "2025-12-12",
+                "text": "Became Public Law No: 119-53."
+            },
+            "number": "452",
+            "policyArea": {
+                "name": "Sports and Recreation"
+            },
+            "title": "Miracle on Ice Congressional Gold Medal Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/452?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-03",
+            "latestAction": {
+                "actionDate": "2026-12-02",
+                "actionTime": "13:38:42",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "1628",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "761st Tank Battalion Congressional Gold Medal Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1628?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-08-31",
+            "latestAction": {
+                "actionDate": "2026-12-02",
+                "actionTime": "16:17:44",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "4382",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "America’s Olympic and Paralympic Games Commemorative Coins Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4382?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-08-20",
+            "latestAction": {
+                "actionDate": "2026-04-20",
+                "text": "Referred to the Committee on Rules, and in addition to the Committee on the Budget, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "8380",
+            "policyArea": {
+                "name": "Economics and Public Finance"
+            },
+            "title": "To amend the Congressional Budget and Impoundment Control Act of 1974 to establish certain procedures for consideration of annual appropriation bills, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8380?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-08-13",
+            "latestAction": {
+                "actionDate": "2026-08-13",
+                "text": "Referred to the House Committee on House Administration."
+            },
+            "number": "1481",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Honoring the life and legacy of the Honorable Kay Granger, a Representative from the State of Texas.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1481?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-21",
+            "latestAction": {
+                "actionDate": "2026-07-21",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "1445",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Condemning the attack on the Argentine Jewish Mutual Association Jewish Community Center in Buenos Aires, Argentina, in July 1994, and encouraging accountability for the attack.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1445?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-14",
+            "latestAction": {
+                "actionDate": "2025-02-21",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "1502",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "North Platte Canteen Congressional Gold Medal Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1502?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-23",
+            "latestAction": {
+                "actionDate": "2025-01-16",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "516",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "To amend the Internal Revenue Code of 1986 to modify the railroad track maintenance credit.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/516?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-02",
+            "latestAction": {
+                "actionDate": "2026-12-02",
+                "actionTime": "12:38:22",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "3514",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Improving Seniors’ Timely Access to Care Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3514?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-25",
+            "latestAction": {
+                "actionDate": "2026-09-11",
+                "text": "Became Public Law No: 119-108."
+            },
+            "number": "5366",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Doug LaMalfa Federal Disaster Tax Relief Certainty Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5366?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-10",
+            "latestAction": {
+                "actionDate": "2026-02-10",
+                "text": "Referred to the Committee on Foreign Affairs, and in addition to the Committee on the Judiciary, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "7457",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Nigeria Religious Freedom and Accountability Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7457?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-09",
+            "latestAction": {
+                "actionDate": "2025-09-11",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "5309",
+            "policyArea": {
+                "name": "Civil Rights and Liberties, Minority Issues"
+            },
+            "title": "Congressional Tribute to Constance Baker Motley Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5309?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-02",
+            "latestAction": {
+                "actionDate": "2026-01-27",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "1022",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Supporting the contributions of Catholic schools in the United States and celebrating the 52nd annual National Catholic Schools Week.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1022?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-17",
+            "latestAction": {
+                "actionDate": "2025-12-18",
+                "text": "Referred to the Subcommittee on Counterterrorism and Intelligence."
+            },
+            "number": "6809",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Alyssa’s Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6809?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-16",
+            "latestAction": {
+                "actionDate": "2025-12-16",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "952",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Recognizing the self-determination of Gibraltar to determine its status as a British Overseas Territory.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/952?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-11-18",
+            "latestAction": {
+                "actionDate": "2026-01-16",
+                "text": "Placed on the Union Calendar, Calendar No. 393."
+            },
+            "number": "1723",
+            "policyArea": {
+                "name": "Native Americans"
+            },
+            "title": "Tribal Labor Sovereignty Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1723?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-11-17",
+            "latestAction": {
+                "actionDate": "2025-11-17",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "6068",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "PROTECT Florida Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6068?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-10-24",
+            "latestAction": {
+                "actionDate": "2025-12-01",
+                "text": "Received in the Senate."
+            },
+            "number": "58",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Denouncing the horrors of socialism.",
+            "type": "HCONRES",
+            "url": "https://api.congress.gov/v3/bill/119/hconres/58?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-10-24",
+            "latestAction": {
+                "actionDate": "2025-10-03",
+                "text": "Reported (Amended) by the Committee on Ways and Means. H. Rept. 119-333, Part I."
+            },
+            "number": "842",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Nancy Gardner Sewell Medicare Multi-Cancer Early Detection Screening Coverage Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/842?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-26",
+            "latestAction": {
+                "actionDate": "2025-03-03",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "1787",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "Roberto Clemente Commemorative Coin Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1787?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-18",
+            "latestAction": {
+                "actionDate": "2025-06-24",
+                "text": "Referred to the Committee on Foreign Affairs, and in addition to the Committee on the Judiciary, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "4119",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Polisario Front Terrorist Designation Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4119?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-18",
+            "latestAction": {
+                "actionDate": "2025-09-18",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "742",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Recognizing the 250th birthday of the United States Navy.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/742?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-16",
+            "latestAction": {
+                "actionDate": "2025-09-19",
+                "actionTime": "10:53:55",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "719",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Honoring the life and legacy of Charles Charlie James Kirk.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/719?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-15",
+            "latestAction": {
+                "actionDate": "2025-09-11",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "702",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Condemning in the strongest possible terms the September 10, 2025, assassination of Charlie Kirk.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/702?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-15",
+            "latestAction": {
+                "actionDate": "2025-09-11",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "700",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Condemning the assassination of Charlie Kirk and honoring his life and legacy.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/700?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-15",
+            "latestAction": {
+                "actionDate": "2025-09-15",
+                "text": "Referred to the House Committee on House Administration."
+            },
+            "number": "48",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Authorizing the use of the rotunda of the Capitol for the lying in honor of the remains of the late Charles James Kirk, a lifelong advocate for freedom of speech, civil political discourse, and the political engagement of youth.",
+            "type": "HCONRES",
+            "url": "https://api.congress.gov/v3/bill/119/hconres/48?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-08",
+            "latestAction": {
+                "actionDate": "2026-01-13",
+                "text": "Received in the Senate and Read twice and referred to the Committee on the Judiciary."
+            },
+            "number": "909",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Crime Victims Fund Stabilization Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/909?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-02",
+            "latestAction": {
+                "actionDate": "2025-06-27",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "4235",
+            "policyArea": {
+                "name": "Law"
+            },
+            "title": "To clarify the Holocaust Expropriated Art Recovery Act of 2016, to appropriately limit the application of defenses based on the passage of time and other non-merits defenses to claims under that Act.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4235?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-17",
+            "latestAction": {
+                "actionDate": "2025-07-17",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "597",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Condemning the attack on the Argentine Jewish Mutual Association Jewish Community Center in Buenos Aires, Argentina, in July 1994, and encouraging accountability for the attack.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/597?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-15",
+            "latestAction": {
+                "actionDate": "2025-07-16",
+                "text": "Referred to the Subcommittee on Border Security and Enforcement."
+            },
+            "number": "4393",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "DIGNIDAD (Dignity) Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4393?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-24",
+            "latestAction": {
+                "actionDate": "2026-09-16",
+                "text": "Received in the Senate. Read twice. Placed on Senate Legislative Calendar under General Orders. Calendar No. 622."
+            },
+            "number": "979",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "AM Radio for Every Vehicle Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/979?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-10",
+            "latestAction": {
+                "actionDate": "2025-04-02",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "2599",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "POWER Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2599?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-06",
+            "latestAction": {
+                "actionDate": "2025-06-06",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "483",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Recognizing the 250th birthday of the United States Army.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/483?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-15",
+            "latestAction": {
+                "actionDate": "2025-05-15",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "3469",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Tax Relief for Victims of Crimes, Scams, and Disasters Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3469?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-13",
+            "latestAction": {
+                "actionDate": "2025-02-26",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "166",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Expressing support for the Iranian people's desires for a democratic, secular, and nonnuclear Republic of Iran, and condemning the Iranian regime's terrorism, regional proxy war, internal suppression, and for other purposes.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/166?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-07",
+            "latestAction": {
+                "actionDate": "2025-05-07",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "395",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Establishing a \"Bill of Rights\" to support United States law enforcement personnel nationwide in their work to protect our communities.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/395?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-30",
+            "latestAction": {
+                "actionDate": "2025-03-11",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "2033",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Military Spouse Hiring Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2033?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-29",
+            "latestAction": {
+                "actionDate": "2025-04-29",
+                "text": "Referred to the Committee on Veterans' Affairs, and in addition to the Committee on Natural Resources, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "3057",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "National POW/MIA Memorial and Museum Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3057?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-24",
+            "latestAction": {
+                "actionDate": "2025-04-24",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "2998",
+            "policyArea": {
+                "name": "Foreign Trade and International Finance"
+            },
+            "title": "Secure E-Waste Export and Recycling Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2998?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-10",
+            "latestAction": {
+                "actionDate": "2026-01-26",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Veterans' Affairs."
+            },
+            "number": "1663",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "VSAFE Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1663?format=json"
+        }
+    ],
+    "pagination": {
+        "count": 2181,
+        "next": "https://api.congress.gov/v3/member/D000600/cosponsored-legislation?offset=50&limit=50&format=json"
+    },
+    "request": {
+        "bioguideId": "d000600",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

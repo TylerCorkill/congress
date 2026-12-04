@@ -1,0 +1,474 @@
+{
+    "pagination": {
+        "count": 31
+    },
+    "request": {
+        "bioguideId": "s001220",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-12",
+            "latestAction": {
+                "actionDate": "2026-07-14",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Commerce, Science, and Transportation."
+            },
+            "number": "8770",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "SAFEGUARDS Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8770?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-23",
+            "latestAction": {
+                "actionDate": "2026-07-23",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "9936",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "PERFORM Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9936?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-23",
+            "latestAction": {
+                "actionDate": "2026-09-16",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "9394",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "Civil Preparedness for Agroterrorism Exercise Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9394?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-29",
+            "latestAction": {
+                "actionDate": "2026-05-29",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "9079",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "TRUST Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9079?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-17",
+            "latestAction": {
+                "actionDate": "2025-09-17",
+                "text": "Referred to the House Committee on Science, Space, and Technology."
+            },
+            "number": "5447",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "SPACEPORT Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5447?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-27",
+            "latestAction": {
+                "actionDate": "2025-06-27",
+                "text": "Referred to the House Committee on Science, Space, and Technology."
+            },
+            "number": "560",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Commemorating the 65th anniversary of the Marshall Space Flight Center and recognizing its continued leadership in the development of the Space Launch System and human space exploration.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/560?format=json"
+        },
+        {
+            "amendmentNumber": "623",
+            "congress": 118,
+            "introducedDate": "2023-11-07",
+            "latestAction": {
+                "actionDate": "2023-11-07",
+                "actionTime": "16:05:47",
+                "text": "On agreeing to the Strong amendment (A012) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/623?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-08",
+            "latestAction": {
+                "actionDate": "2025-05-08",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "3312",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "SERVICE Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3312?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-18",
+            "latestAction": {
+                "actionDate": "2025-02-18",
+                "text": "Referred to the Committee on Agriculture, and in addition to the Committees on Foreign Affairs, and Intelligence (Permanent Select), for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "1438",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Protecting America’s Agricultural Land from Foreign Harm Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1438?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-13",
+            "latestAction": {
+                "actionDate": "2025-02-13",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "1351",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Promoting American Patriotism In Our Schools Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1351?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-07",
+            "latestAction": {
+                "actionDate": "2025-02-07",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "1146",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "No More Funding for NPR Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1146?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-31",
+            "latestAction": {
+                "actionDate": "2025-03-11",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "901",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Research Security and Accountability in DHS Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/901?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-23",
+            "latestAction": {
+                "actionDate": "2025-01-23",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "707",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Deport Illegal Voters Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/707?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-23",
+            "latestAction": {
+                "actionDate": "2025-03-12",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "706",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "DHS Biodetection Improvement Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/706?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-23",
+            "latestAction": {
+                "actionDate": "2025-01-24",
+                "text": "Referred to the Subcommittee on Aviation."
+            },
+            "number": "709",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "National Training Center for Counter-Unmanned Aircraft Systems Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/709?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-23",
+            "latestAction": {
+                "actionDate": "2025-03-11",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "708",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "SHIELD Against CCP Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/708?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-13",
+            "latestAction": {
+                "actionDate": "2025-01-13",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "37",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Recognizing the 4th anniversary of the Trump administration's Secretary of the Air Force announcing Redstone Arsenal in Huntsville, Alabama, as the preferred location for United States Space Command Headquarters.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/37?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-12-17",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the House Committee on Science, Space, and Technology."
+            },
+            "number": "10464",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "SPACEPORT Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10464?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-11-05",
+            "latestAction": {
+                "actionDate": "2024-11-06",
+                "text": "Referred to the Subcommittee on Economic Development, Public Buildings, and Emergency Management."
+            },
+            "number": "10101",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Huntsville Federal Courthouse Conveyance Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10101?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-11-01",
+            "latestAction": {
+                "actionDate": "2024-11-01",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "10081",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Deport Illegal Voters Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10081?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-19",
+            "latestAction": {
+                "actionDate": "2024-09-25",
+                "text": "Ordered to be Reported (Amended) by Voice Vote."
+            },
+            "number": "9710",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Small Modular Reactor Demonstration Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9710?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-18",
+            "latestAction": {
+                "actionDate": "2024-12-11",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "9668",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "SHIELD Against CCP Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9668?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-31",
+            "latestAction": {
+                "actionDate": "2024-05-31",
+                "text": "Referred to the Committee on the Judiciary, and in addition to the Committee on Transportation and Infrastructure, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "8590",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "National Training Center for Counter-Unmanned Aircraft Systems Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8590?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-26",
+            "latestAction": {
+                "actionDate": "2024-04-26",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "8140",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "SERVICE Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8140?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-01-31",
+            "latestAction": {
+                "actionDate": "2024-12-23",
+                "text": "Became Public Law No: 118-179."
+            },
+            "number": "7177",
+            "policyArea": {
+                "name": "Law"
+            },
+            "title": "To amend title 28, United States Code, to consolidate certain divisions in the Northern District of Alabama.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7177?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-02",
+            "latestAction": {
+                "actionDate": "2024-11-12",
+                "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 552."
+            },
+            "number": "6174",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "DHS Biodetection Improvement Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6174?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-20",
+            "latestAction": {
+                "actionDate": "2023-09-20",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "5609",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To prohibit the use of Federal funds for security protection for the former Director of the National Institute of Allergy and Infectious Diseases who served between January 1984 and December 2022.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5609?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-08-01",
+            "latestAction": {
+                "actionDate": "2023-08-01",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "5130",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Finish It Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5130?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-07",
+            "latestAction": {
+                "actionDate": "2023-06-07",
+                "text": "Referred to the Subcommittee on Border Security and Enforcement."
+            },
+            "number": "482",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Commending United States Border Patrol Chief Raul L. Ortiz on his retirement after 32 years of public service.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/482?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-16",
+            "latestAction": {
+                "actionDate": "2023-07-17",
+                "text": "Referred to the Subcommittee on the National Intelligence Enterprise."
+            },
+            "number": "3357",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Protecting America’s Agricultural Land from Foreign Harm Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3357?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-03-10",
+            "latestAction": {
+                "actionDate": "2023-03-13",
+                "text": "Referred to the Subcommittee on Border Security and Enforcement."
+            },
+            "number": "1531",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "To provide for the renewed availability of funds to construct the border wall upon the deployment of the National Guard to the southern land border of the United States, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1531?format=json"
+        }
+    ]
+}

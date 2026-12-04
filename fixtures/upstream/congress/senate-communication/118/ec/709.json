@@ -1,0 +1,30 @@
+{
+    "request": {
+        "communicationNum": "709",
+        "congress": "118",
+        "contentType": "application/json",
+        "execCommunicationType": "ec",
+        "format": "json"
+    },
+    "senateCommunication": {
+        "abstract": "A communication from the Management and Program Analyst, Federal Aviation Administration, Department of Transportation, transmitting, pursuant to law, the report of a rule entitled \"Amendment of Restricted Areas-R2204 Oliktok Point High and R-2204 Oliktok Point Low; AK\" ((RIN2120-AA66)(Docket No. FAA-2023-0307)) received in the Office of the President of the Senate on February 27, 2023; to the Committee on Commerce, Science, and Transportation.",
+        "chamber": "Senate",
+        "committees": [
+            {
+                "name": "Commerce, Science, and Transportation Committee",
+                "referralDate": "2023-03-15",
+                "systemCode": "sscm00",
+                "url": "https://api.congress.gov/v3/committee/senate/sscm00?format=json"
+            }
+        ],
+        "communicationType": {
+            "code": "EC",
+            "name": "Executive Communication"
+        },
+        "congress": 118,
+        "congressionalRecordDate": "2023-03-15",
+        "number": 709,
+        "sessionNumber": 1,
+        "updateDate": "2026-08-10T13:08:14Z"
+    }
+}

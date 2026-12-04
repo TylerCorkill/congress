@@ -1,0 +1,42 @@
+{
+    "committeePrint": [
+        {
+            "associatedBills": [
+                {
+                    "congress": 118,
+                    "number": "2670",
+                    "type": "HR",
+                    "url": "https://api.congress.gov/v3/bill/118/hr/2670?format=json"
+                }
+            ],
+            "chamber": "House",
+            "citation": "118-10",
+            "committees": [
+                {
+                    "name": "Rules Committee",
+                    "systemCode": "hsru00",
+                    "url": "https://api.congress.gov/v3/committee/house/hsru00?format=json"
+                }
+            ],
+            "congress": 118,
+            "jacketNumber": 52886,
+            "number": "10",
+            "text": {
+                "count": 4,
+                "url": "https://api.congress.gov/v3/committee-print/118/house/52886/text?format=json"
+            },
+            "title": "RULES COMMITTEE PRINT 118-10 TEXT OF H.R. 2670, THE NATIONAL DEFENSE AUTHORIZATION ACT FOR FISCAL YEAR 2024",
+            "updateDate": "2026-02-25T19:58:18Z"
+        }
+    ],
+    "pagination": {
+        "count": 1
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "52886"
+    }
+}

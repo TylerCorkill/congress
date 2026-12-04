@@ -1,0 +1,30 @@
+{
+    "request": {
+        "communicationNum": "14",
+        "congress": "118",
+        "contentType": "application/json",
+        "execCommunicationType": "ec",
+        "format": "json"
+    },
+    "senateCommunication": {
+        "abstract": "A communication from the Senior Congressional Liaison, Bureau of Consumer Financial Protection, transmitting, pursuant to law, the report of a rule entitled \"Truth in Lending (Regulation Z) Annual Threshold Adjustments (Credit Cards, HOEPA, and Qualified Mortgages)\" (12 CFR Part 1026) received during adjournment of the Senate in the Office of the President of the Senate on January 13, 2023; to the Committee on Banking, Housing, and Urban Affairs.",
+        "chamber": "Senate",
+        "committees": [
+            {
+                "name": "Banking, Housing, and Urban Affairs Committee",
+                "referralDate": "2023-01-24",
+                "systemCode": "ssbk00",
+                "url": "https://api.congress.gov/v3/committee/senate/ssbk00?format=json"
+            }
+        ],
+        "communicationType": {
+            "code": "EC",
+            "name": "Executive Communication"
+        },
+        "congress": 118,
+        "congressionalRecordDate": "2023-01-24",
+        "number": 14,
+        "sessionNumber": 1,
+        "updateDate": "2026-08-10T13:07:42Z"
+    }
+}

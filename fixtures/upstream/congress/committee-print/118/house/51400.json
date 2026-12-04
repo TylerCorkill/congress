@@ -1,0 +1,42 @@
+{
+    "committeePrint": [
+        {
+            "associatedBills": [
+                {
+                    "congress": 118,
+                    "number": "140",
+                    "type": "HR",
+                    "url": "https://api.congress.gov/v3/bill/118/hr/140?format=json"
+                }
+            ],
+            "chamber": "House",
+            "citation": "118-1",
+            "committees": [
+                {
+                    "name": "Rules Committee",
+                    "systemCode": "hsru00",
+                    "url": "https://api.congress.gov/v3/committee/house/hsru00?format=json"
+                }
+            ],
+            "congress": 118,
+            "jacketNumber": 51400,
+            "number": "1",
+            "text": {
+                "count": 4,
+                "url": "https://api.congress.gov/v3/committee-print/118/house/51400/text?format=json"
+            },
+            "title": "TEXT OF H.R. 140, THE PROTECTING SPEECH FROM GOVERNMENT INTERFERENCE ACT",
+            "updateDate": "2026-09-30T01:43:22Z"
+        }
+    ],
+    "pagination": {
+        "count": 1
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "51400"
+    }
+}

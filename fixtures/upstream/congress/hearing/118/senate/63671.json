@@ -1,0 +1,41 @@
+{
+    "hearing": {
+        "chamber": "Senate",
+        "citation": "S.Hrg.118-796",
+        "committees": [
+            {
+                "name": "Senate Armed Services Committee",
+                "systemCode": "ssas00",
+                "url": "https://api.congress.gov/v3/committee/senate/ssas00?format=json"
+            }
+        ],
+        "congress": 118,
+        "dates": [
+            {
+                "date": "2023-09-14"
+            }
+        ],
+        "formats": [
+            {
+                "type": "Formatted Text",
+                "url": "https://congress.gov/118/chrg/CHRG-118shrg63671/generated/CHRG-118shrg63671.htm"
+            },
+            {
+                "type": "PDF",
+                "url": "https://congress.gov/118/chrg/CHRG-118shrg63671/CHRG-118shrg63671.pdf"
+            }
+        ],
+        "jacketNumber": 63671,
+        "libraryOfCongressIdentifier": "LC76011",
+        "number": 796,
+        "title": "THE NOMINATION OF ADMIRAL LISA M. FRANCHETTI, USN FOR REAPPOINTMENT TO THE GRADE OF ADMIRAL AND TO BE CHIEF OF NAVAL OPERATIONS",
+        "updateDate": "2026-10-31T02:37:11Z"
+    },
+    "request": {
+        "chamber": "senate",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "63671"
+    }
+}

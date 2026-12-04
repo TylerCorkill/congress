@@ -1,0 +1,36 @@
+{
+    "committeeReports": [
+        {
+            "chamber": "House",
+            "citation": "H. Rept. 118-38",
+            "committees": [
+                {
+                    "name": "Ways and Means Committee",
+                    "systemCode": "hswm00",
+                    "url": "https://api.congress.gov/v3/committee/house/hswm00?format=json"
+                }
+            ],
+            "congress": 118,
+            "isConferenceReport": false,
+            "issueDate": "2023-04-21T04:00:00Z",
+            "number": 38,
+            "part": 1,
+            "reportType": "H.Rept.",
+            "sessionNumber": 1,
+            "text": {
+                "count": 2,
+                "url": "https://api.congress.gov/v3/committee-report/118/hrpt/38/text?format=json"
+            },
+            "title": "DISAPPROVING THE RULE SUBMITTED BY THE DEPARTMENT OF COMMERCE RELATING TO \"PROCEDURES COVERING SUSPENSION OF LIQUIDATION, DUTIES AND ESTIMATED DUTIES IN ACCORD WITH PRESIDENTIAL PROCLAMATION 10414\"",
+            "type": "HRPT",
+            "updateDate": "2025-05-27T14:15:00Z"
+        }
+    ],
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "reportNumber": "38",
+        "reportType": "hrpt"
+    }
+}

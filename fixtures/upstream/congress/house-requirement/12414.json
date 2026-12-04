@@ -1,0 +1,17 @@
+{
+    "houseRequirement": {
+        "activeRecord": true,
+        "frequency": "Not later than March 28, 2017.",
+        "legalAuthority": "Public Law 114–223, section 254(b); (130 Stat. 894)",
+        "nature": "Programs of rehabilitation conducted regarding veterans with service-connected disabilities.",
+        "number": 12414,
+        "parentAgency": "Department of Veterans Affairs",
+        "submittingAgency": "Department of Veterans Affairs",
+        "submittingOfficial": "Secretary of Veterans Affairs",
+        "updateDate": "2021-11-05"
+    },
+    "request": {
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

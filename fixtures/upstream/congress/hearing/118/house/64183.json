@@ -1,0 +1,44 @@
+{
+    "hearing": {
+        "associatedMeeting": {
+            "eventId": "116396",
+            "url": "https://api.congress.gov/v3/committee-meeting/118/house/116396?format=json"
+        },
+        "chamber": "House",
+        "citation": "H.Hrg.118",
+        "committees": [
+            {
+                "name": "House Energy and Commerce Committee",
+                "systemCode": "hsif00",
+                "url": "https://api.congress.gov/v3/committee/house/hsif00?format=json"
+            }
+        ],
+        "congress": 118,
+        "dates": [
+            {
+                "date": "2023-09-20"
+            }
+        ],
+        "formats": [
+            {
+                "type": "Formatted Text",
+                "url": "https://congress.gov/118/chrg/CHRG-118hhrg64183/generated/CHRG-118hhrg64183.htm"
+            },
+            {
+                "type": "PDF",
+                "url": "https://congress.gov/118/chrg/CHRG-118hhrg64183/CHRG-118hhrg64183.pdf"
+            }
+        ],
+        "jacketNumber": 64183,
+        "libraryOfCongressIdentifier": "LC76151",
+        "title": "AMERICAN HYDROPOWER: UNLEASHING RELIABLE, RENEWABLE, CLEAN POWER ACROSS THE U.S.",
+        "updateDate": "2026-11-18T03:21:36Z"
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "64183"
+    }
+}

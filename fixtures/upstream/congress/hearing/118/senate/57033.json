@@ -1,0 +1,41 @@
+{
+    "hearing": {
+        "chamber": "Senate",
+        "citation": "S.Hrg.118-438",
+        "committees": [
+            {
+                "name": "Senate Government Operations Committee",
+                "systemCode": "ssga00",
+                "url": "https://api.congress.gov/v3/committee/senate/ssga00?format=json"
+            }
+        ],
+        "congress": 118,
+        "dates": [
+            {
+                "date": "2024-09-25"
+            }
+        ],
+        "formats": [
+            {
+                "type": "Formatted Text",
+                "url": "https://congress.gov/118/chrg/CHRG-118shrg57033/generated/CHRG-118shrg57033.htm"
+            },
+            {
+                "type": "PDF",
+                "url": "https://congress.gov/118/chrg/CHRG-118shrg57033/CHRG-118shrg57033.pdf"
+            }
+        ],
+        "jacketNumber": 57033,
+        "libraryOfCongressIdentifier": "LC76085",
+        "number": 438,
+        "title": "FAA'S OVERSIGHT OF BOEING'S BROKEN SAFETY CULTURE",
+        "updateDate": "2026-12-02T04:06:34Z"
+    },
+    "request": {
+        "chamber": "senate",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "57033"
+    }
+}

@@ -1,0 +1,2382 @@
+{
+    "pagination": {
+        "count": 928,
+        "prev": "https://api.congress.gov/v3/member/P000595/sponsored-legislation?offset=500&limit=250&format=json"
+    },
+    "request": {
+        "bioguideId": "p000595",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 116,
+            "introducedDate": "2019-11-19",
+            "latestAction": {
+                "actionDate": "2019-11-19",
+                "text": "Submitted in the Senate, considered, and agreed to without amendment and with a preamble by Unanimous Consent. (consideration: CR S6679; text: CR S6675)"
+            },
+            "number": "433",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "A resolution designating February 1, 2020, as \"Blue Star Mother's Day\".",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/116/sres/433?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-03-12",
+            "latestAction": {
+                "actionDate": "2019-03-12",
+                "text": "Read twice and referred to the Committee on Environment and Public Works."
+            },
+            "number": "757",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Petroleum Coke Transparency and Public Health Protection Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/757?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-10-17",
+            "latestAction": {
+                "actionDate": "2019-10-17",
+                "text": "Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+            },
+            "number": "2643",
+            "policyArea": {
+                "name": "Law"
+            },
+            "title": "Judge Damon Keith Congressional Gold Medal Act of 2019",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/2643?format=json"
+        },
+        {
+            "amendmentNumber": "1254",
+            "congress": 116,
+            "introducedDate": "2019-12-04",
+            "latestAction": {
+                "actionDate": "2019-12-04",
+                "text": "Amendment SA 1254 agreed to in Senate by Unanimous Consent. (consideration: CR S6838; text: CR S6838)"
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/116/samdt/1254?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-04-09",
+            "latestAction": {
+                "actionDate": "2019-09-10",
+                "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 186."
+            },
+            "number": "1085",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Vehicle Innovation Act of 2019",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/1085?format=json"
+        },
+        {
+            "amendmentNumber": "1252",
+            "congress": 116,
+            "introducedDate": "2019-11-21",
+            "latestAction": {
+                "actionDate": "2019-11-21",
+                "text": "Amendment SA 1252 agreed to in Senate by Unanimous Consent. "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/116/samdt/1252?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-06-13",
+            "latestAction": {
+                "actionDate": "2019-11-06",
+                "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 292."
+            },
+            "number": "1874",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Bulb Replacement Improving Government with High-Efficiency Technology Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/1874?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-02-07",
+            "latestAction": {
+                "actionDate": "2019-07-25",
+                "text": "Committee Consideration and Mark-up Session Held."
+            },
+            "number": "406",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Federal Rotational Cyber Workforce Program Act of 2019",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/406?format=json"
+        },
+        {
+            "amendmentNumber": "1182",
+            "congress": 116,
+            "introducedDate": "2019-10-28",
+            "latestAction": {
+                "actionDate": "2019-10-31",
+                "text": "Amendment SA 1182 agreed to in Senate by Unanimous Consent. "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/116/samdt/1182?format=json"
+        },
+        {
+            "amendmentNumber": "1229",
+            "congress": 116,
+            "introducedDate": "2019-10-29",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/116/samdt/1229?format=json"
+        },
+        {
+            "amendmentNumber": "1013",
+            "congress": 116,
+            "introducedDate": "2019-10-23",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/116/samdt/1013?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-04-11",
+            "latestAction": {
+                "actionDate": "2019-04-11",
+                "text": "Referred to the Committee on the Judiciary. (text: CR S2439)"
+            },
+            "number": "159",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "A resolution designating April 24, 2019, as \"Meningitis B Awareness Day\".",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/116/sres/159?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-02-14",
+            "latestAction": {
+                "actionDate": "2019-02-14",
+                "text": "Read twice and referred to the Committee on Environment and Public Works."
+            },
+            "number": "492",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Disabled Veterans Rebuilding Infrastructure to Vitalize our Economy Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/492?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-05-14",
+            "latestAction": {
+                "actionDate": "2019-05-14",
+                "text": "Read twice and referred to the Committee on Rules and Administration."
+            },
+            "number": "1454",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Voting System Cybersecurity Act of 2019",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/1454?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2017-05-08",
+            "latestAction": {
+                "actionDate": "2017-05-08",
+                "text": "Read twice and referred to the Committee on Finance."
+            },
+            "number": "1067",
+            "policyArea": {
+                "name": "Social Welfare"
+            },
+            "title": "CONNECT Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/115/s/1067?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2018-07-19",
+            "latestAction": {
+                "actionDate": "2018-11-26",
+                "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 669."
+            },
+            "number": "3251",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Federal Acquisition Savings Act of 2018",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/115/s/3251?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-02-12",
+            "latestAction": {
+                "actionDate": "2019-02-12",
+                "text": "Read twice and referred to the Committee on Environment and Public Works."
+            },
+            "number": "446",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Great Lakes Fishery Research Authorization Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/116/s/446?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2017-03-08",
+            "latestAction": {
+                "actionDate": "2018-12-22",
+                "actionTime": "18:47:19",
+                "text": "Held at the desk."
+            },
+            "number": "573",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "National Criminal Justice Commission Act of 2018",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/115/s/573?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2017-01-12",
+            "latestAction": {
+                "actionDate": "2019-01-03",
+                "text": "Placed on the Union Calendar, Calendar No. 896."
+            },
+            "number": "141",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Space Weather Research and Forecasting Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/115/s/141?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2018-09-12",
+            "latestAction": {
+                "actionDate": "2018-11-26",
+                "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 671."
+            },
+            "number": "3437",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Federal Rotational Cyber Workforce Program Act of 2018",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/115/s/3437?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2018-06-07",
+            "latestAction": {
+                "actionDate": "2019-01-03",
+                "text": "Became Public Law No: 115-419."
+            },
+            "number": "3031",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Federal Personal Property Management Act of 2018",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/115/s/3031?format=json"
+        },
+        {
+            "amendmentNumber": "927",
+            "congress": 116,
+            "introducedDate": "2019-07-18",
+            "latestAction": {
+                "actionDate": "2019-07-18",
+                "text": "Amendment SA 927 agreed to in Senate by Unanimous Consent. "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/116/samdt/927?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2017-07-20",
+            "latestAction": {
+                "actionDate": "2018-08-01",
+                "text": "Committee on Veterans' Affairs. Hearings held. Hearings printed: S.Hrg. 115-616."
+            },
+            "number": "1596",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "BRAVE Act of 2017",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/115/s/1596?format=json"
+        },
+        {
+            "amendmentNumber": "834",
+            "congress": 116,
+            "introducedDate": "2019-06-20",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/116/samdt/834?format=json"
+        },
+        {
+            "amendmentNumber": "820",
+            "congress": 116,
+            "introducedDate": "2019-06-20",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/116/samdt/820?format=json"
+        },
+        {
+            "amendmentNumber": "790",
+            "congress": 116,
+            "introducedDate": "2019-06-19",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/116/samdt/790?format=json"
+        },
+        {
+            "amendmentNumber": "379",
+            "congress": 116,
+            "introducedDate": "2019-06-12",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/116/samdt/379?format=json"
+        },
+        {
+            "amendmentNumber": "751",
+            "congress": 116,
+            "introducedDate": "2019-06-18",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/116/samdt/751?format=json"
+        },
+        {
+            "amendmentNumber": "727",
+            "congress": 116,
+            "introducedDate": "2019-06-18",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/116/samdt/727?format=json"
+        },
+        {
+            "amendmentNumber": "686",
+            "congress": 116,
+            "introducedDate": "2019-06-18",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/116/samdt/686?format=json"
+        },
+        {
+            "amendmentNumber": "596",
+            "congress": 116,
+            "introducedDate": "2019-06-13",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/116/samdt/596?format=json"
+        },
+        {
+            "amendmentNumber": "531",
+            "congress": 116,
+            "introducedDate": "2019-06-13",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/116/samdt/531?format=json"
+        },
+        {
+            "amendmentNumber": "411",
+            "congress": 116,
+            "introducedDate": "2019-06-13",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/116/samdt/411?format=json"
+        },
+        {
+            "congress": 116,
+            "introducedDate": "2019-05-09",
+            "latestAction": {
+                "actionDate": "2019-05-09",
+                "text": "Submitted in the Senate, considered, and agreed to without amendment and with a preamble by Unanimous Consent. (consideration: CR S2774; text: CR S2773)"
+            },
+            "number": "199",
+            "policyArea": {
+                "name": "Law"
+            },
+            "title": "A resolution honoring the life and legacy of Judge Damon Jerome Keith.",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/116/sres/199?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2018-11-29",
+            "latestAction": {
+                "actionDate": "2018-11-29",
+                "text": "Read twice and referred to the Committee on Finance."
+            },
+            "number": "3697",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Workforce Development Through Post-Graduation Scholarships Act of 2018",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/115/s/3697?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2018-02-15",
+            "latestAction": {
+                "actionDate": "2018-02-15",
+                "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+            },
+            "number": "2431",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "ALERT Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/115/s/2431?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2018-10-11",
+            "latestAction": {
+                "actionDate": "2018-10-11",
+                "text": "Read twice and referred to the Committee on Environment and Public Works."
+            },
+            "number": "3606",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Disabled Veterans Rebuilding Infrastructure to Vitalize our Economy Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/115/s/3606?format=json"
+        },
+        {
+            "amendmentNumber": "1122",
+            "congress": 113,
+            "introducedDate": "2014-07-24",
+            "latestAction": {
+                "actionDate": "2014-07-24",
+                "actionTime": "13:41:50",
+                "text": "On agreeing to the Peters (MI) amendment (A007) Agreed to by voice vote. "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/113/hamdt/1122?format=json"
+        },
+        {
+            "amendmentNumber": "638",
+            "congress": 113,
+            "introducedDate": "2014-04-30",
+            "latestAction": {
+                "actionDate": "2014-04-30",
+                "actionTime": "18:24:20",
+                "text": "On agreeing to the Peters (MI) amendment (A021) Agreed to by voice vote. "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/113/hamdt/638?format=json"
+        },
+        {
+            "congress": 113,
+            "introducedDate": "2014-07-31",
+            "latestAction": {
+                "actionDate": "2014-08-15",
+                "text": "Referred to the Subcommittee on Public Lands and Environmental Regulation."
+            },
+            "number": "5366",
+            "policyArea": {
+                "name": "Arts, Culture, Religion"
+            },
+            "title": "National Historic Vehicle Register Act of 2014",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/113/hr/5366?format=json"
+        },
+        {
+            "congress": 113,
+            "introducedDate": "2014-07-09",
+            "latestAction": {
+                "actionDate": "2014-07-09",
+                "text": "Referred to the House Committee on Small Business."
+            },
+            "number": "5045",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Veterans Small Business Support Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/113/hr/5045?format=json"
+        },
+        {
+            "congress": 113,
+            "introducedDate": "2014-07-09",
+            "latestAction": {
+                "actionDate": "2014-07-18",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "5048",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Suicide Prevention for American Veterans Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/113/hr/5048?format=json"
+        },
+        {
+            "congress": 113,
+            "introducedDate": "2014-07-09",
+            "latestAction": {
+                "actionDate": "2014-08-25",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "5047",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Continuing Care for Veterans Act of 2014",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/113/hr/5047?format=json"
+        },
+        {
+            "congress": 113,
+            "introducedDate": "2014-07-09",
+            "latestAction": {
+                "actionDate": "2014-07-18",
+                "text": "Referred to the Subcommittee on Disability Assistance and Memorial Affairs."
+            },
+            "number": "5046",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Veterans Care Financial Protection Act of 2014",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/113/hr/5046?format=json"
+        },
+        {
+            "congress": 113,
+            "introducedDate": "2014-06-23",
+            "latestAction": {
+                "actionDate": "2014-06-23",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "4941",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Promise Zone Job Creation Act of 2014",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/113/hr/4941?format=json"
+        },
+        {
+            "congress": 113,
+            "introducedDate": "2014-05-01",
+            "latestAction": {
+                "actionDate": "2014-05-01",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "4556",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Small Business Access to Capital Act of 2014",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/113/hr/4556?format=json"
+        },
+        {
+            "congress": 113,
+            "introducedDate": "2014-03-13",
+            "latestAction": {
+                "actionDate": "2014-03-13",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "4244",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Small Business Health Insurance Affordability Act of 2014",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/113/hr/4244?format=json"
+        },
+        {
+            "congress": 113,
+            "introducedDate": "2014-02-11",
+            "latestAction": {
+                "actionDate": "2014-02-11",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "4056",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Federal Vehicle Repair Cost Savings Act of 2014",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/113/hr/4056?format=json"
+        },
+        {
+            "congress": 113,
+            "introducedDate": "2014-02-11",
+            "latestAction": {
+                "actionDate": "2014-02-20",
+                "text": "Referred to the Subcommittee on Border and Maritime Security."
+            },
+            "number": "4057",
+            "policyArea": {
+                "name": "Foreign Trade and International Finance"
+            },
+            "title": "Customs Plaza Construction Act of 2014",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/113/hr/4057?format=json"
+        },
+        {
+            "congress": 113,
+            "introducedDate": "2013-12-12",
+            "latestAction": {
+                "actionDate": "2013-12-12",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "3759",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Military Reserve Small Business Jobs Act of 2013",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/113/hr/3759?format=json"
+        },
+        {
+            "congress": 113,
+            "introducedDate": "2013-06-27",
+            "latestAction": {
+                "actionDate": "2013-06-27",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "2561",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "FAIR Student Credit Act of 2013",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/113/hr/2561?format=json"
+        },
+        {
+            "congress": 113,
+            "introducedDate": "2013-06-06",
+            "latestAction": {
+                "actionDate": "2013-06-07",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "2298",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Petroleum Coke Transparency and Public Health Study Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/113/hr/2298?format=json"
+        },
+        {
+            "congress": 113,
+            "introducedDate": "2013-04-26",
+            "latestAction": {
+                "actionDate": "2013-06-14",
+                "text": "Referred to the Subcommittee on Immigration and Border Security."
+            },
+            "number": "1784",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Domestic Refugee Resettlement Reform and Modernization Act of 2013",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/113/hr/1784?format=json"
+        },
+        {
+            "congress": 113,
+            "introducedDate": "2013-04-25",
+            "latestAction": {
+                "actionDate": "2013-04-25",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "1754",
+            "policyArea": {
+                "name": "Housing and Community Development"
+            },
+            "title": "Preserving American Homeownership Act of 2013",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/113/hr/1754?format=json"
+        },
+        {
+            "congress": 113,
+            "introducedDate": "2013-04-24",
+            "latestAction": {
+                "actionDate": "2013-04-24",
+                "text": "Referred to the Committee on the Budget, and in addition to the Committee on Rules, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "1715",
+            "policyArea": {
+                "name": "Economics and Public Finance"
+            },
+            "title": "Expedited Consideration of Cuts, Consolidations, and Savings Act of 2013",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/113/hr/1715?format=json"
+        },
+        {
+            "congress": 113,
+            "introducedDate": "2013-03-07",
+            "latestAction": {
+                "actionDate": "2013-03-21",
+                "text": "Referred to the Subcommittee on Energy."
+            },
+            "number": "1027",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Advanced Vehicle Technology Act of 2013",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/113/hr/1027?format=json"
+        },
+        {
+            "congress": 113,
+            "introducedDate": "2013-02-15",
+            "latestAction": {
+                "actionDate": "2013-02-15",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "790",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "Outsourcing Accountability Act of 2013",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/113/hr/790?format=json"
+        },
+        {
+            "congress": 113,
+            "introducedDate": "2013-03-13",
+            "latestAction": {
+                "actionDate": "2013-03-26",
+                "text": "Referred to the Subcommittee on Military Personnel."
+            },
+            "number": "116",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Expressing support for the designation of March 13 as \"K-9 Veterans Day\", in order to recognize the service and improve the treatment of military working dogs.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/113/hres/116?format=json"
+        },
+        {
+            "amendmentNumber": "1034",
+            "congress": 112,
+            "introducedDate": "2012-05-08",
+            "latestAction": {
+                "actionDate": "2012-05-08",
+                "actionTime": "18:03:52",
+                "text": "On agreeing to the Peters amendment (A001) Failed by recorded vote: 141 - 261 (Roll no. 202). "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/112/hamdt/1034?format=json"
+        },
+        {
+            "amendmentNumber": "1008",
+            "congress": 112,
+            "introducedDate": "2012-04-17",
+            "latestAction": {
+                "actionDate": "2012-04-17",
+                "actionTime": "18:27:18",
+                "text": "On agreeing to the Peters amendment (A004) Failed by recorded vote: 155 - 262 (Roll no. 160). "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/112/hamdt/1008?format=json"
+        },
+        {
+            "amendmentNumber": "982",
+            "congress": 112,
+            "introducedDate": "2012-03-08",
+            "latestAction": {
+                "actionDate": "2012-03-08",
+                "actionTime": "12:16:46",
+                "text": "On agreeing to the Peters amendment (A015) Failed by recorded vote: 175 - 239 (Roll no. 107). "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/112/hamdt/982?format=json"
+        },
+        {
+            "amendmentNumber": "914",
+            "congress": 112,
+            "introducedDate": "2012-02-02",
+            "latestAction": {
+                "actionDate": "2012-02-02",
+                "actionTime": "16:44:05",
+                "text": "On agreeing to the Peters amendment (A001) Failed by recorded vote: 174 - 244 (Roll no. 24). "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/112/hamdt/914?format=json"
+        },
+        {
+            "amendmentNumber": "885",
+            "congress": 112,
+            "introducedDate": "2011-12-01",
+            "latestAction": {
+                "actionDate": "2011-12-01",
+                "actionTime": "17:14:58",
+                "text": "On agreeing to the Peters amendment (A004) Failed by recorded vote: 179 - 243 (Roll no. 876). "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/112/hamdt/885?format=json"
+        },
+        {
+            "amendmentNumber": "497",
+            "congress": 112,
+            "introducedDate": "2011-06-23",
+            "latestAction": {
+                "actionDate": "2011-06-23",
+                "actionTime": "14:57:43",
+                "text": "On agreeing to the Peters amendment (A007) Agreed to by voice vote. "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/112/hamdt/497?format=json"
+        },
+        {
+            "amendmentNumber": "5",
+            "congress": 112,
+            "introducedDate": "2011-01-26",
+            "latestAction": {
+                "actionDate": "2011-01-26",
+                "actionTime": "13:35:12",
+                "text": "On agreeing to the Peters amendment (A001) Agreed to by recorded vote: 396 - 7 (Roll no. 23). "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/112/hamdt/5?format=json"
+        },
+        {
+            "congress": 112,
+            "introducedDate": "2012-06-29",
+            "latestAction": {
+                "actionDate": "2012-06-29",
+                "text": "Referred to the House Committee on Small Business."
+            },
+            "number": "6078",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Small Business Contracting Opportunities Expansion Act of 2012",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/112/hr/6078?format=json"
+        },
+        {
+            "congress": 112,
+            "introducedDate": "2012-06-08",
+            "latestAction": {
+                "actionDate": "2012-07-11",
+                "text": "Referred to the Subcommittee on Insurance, Housing and Community Opportunity."
+            },
+            "number": "5940",
+            "policyArea": {
+                "name": "Housing and Community Development"
+            },
+            "title": "Preserving American Homeownership Act of 2012",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/112/hr/5940?format=json"
+        },
+        {
+            "congress": 112,
+            "introducedDate": "2012-02-01",
+            "latestAction": {
+                "actionDate": "2012-02-09",
+                "text": "Referred to the Subcommittee on Capital Markets and Government Sponsored Enterprises."
+            },
+            "number": "3875",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "Outsourcing Accountability Act of 2012",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/112/hr/3875?format=json"
+        },
+        {
+            "congress": 112,
+            "introducedDate": "2012-01-31",
+            "latestAction": {
+                "actionDate": "2012-02-01",
+                "text": "Referred to the Subcommittee on Highways and Transit."
+            },
+            "number": "3854",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Transit Related Investment Improvement Act of 2012",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/112/hr/3854?format=json"
+        },
+        {
+            "congress": 112,
+            "introducedDate": "2011-10-14",
+            "latestAction": {
+                "actionDate": "2011-11-08",
+                "text": "Referred to the Subcommittee on Nutrition and Horticulture ."
+            },
+            "number": "3233",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Eliminate Auto Test (EAT) Act of 2011",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/112/hr/3233?format=json"
+        },
+        {
+            "congress": 112,
+            "introducedDate": "2011-04-12",
+            "latestAction": {
+                "actionDate": "2011-07-11",
+                "text": "Referred to the Subcommittee on Immigration Policy and Enforcement."
+            },
+            "number": "1475",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Domestic Refugee Resettlement Reform and Modernization Act of 2011",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/112/hr/1475?format=json"
+        },
+        {
+            "congress": 112,
+            "introducedDate": "2011-04-05",
+            "latestAction": {
+                "actionDate": "2011-04-07",
+                "text": "Referred to the Subcommittee on Energy and Environment."
+            },
+            "number": "1367",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Advanced Vehicle Technology Act of 2011",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/112/hr/1367?format=json"
+        },
+        {
+            "congress": 112,
+            "introducedDate": "2011-03-17",
+            "latestAction": {
+                "actionDate": "2011-03-17",
+                "text": "Referred to the Committee on the Budget, and in addition to the Committee on Rules, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "1155",
+            "policyArea": {
+                "name": "Economics and Public Finance"
+            },
+            "title": "Expedited Consideration of Terminations, Reductions, and Savings Act of 2011",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/112/hr/1155?format=json"
+        },
+        {
+            "congress": 112,
+            "introducedDate": "2012-07-25",
+            "latestAction": {
+                "actionDate": "2012-08-24",
+                "text": "Referred to the Subcommittee on Military Personnel."
+            },
+            "number": "740",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Expressing support for the designation of March 13 as \"K-9 Veterans Day\", in order to recognize the service and improve the treatment of military working dogs.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/112/hres/740?format=json"
+        },
+        {
+            "congress": 112,
+            "introducedDate": "2011-06-23",
+            "latestAction": {
+                "actionDate": "2011-06-23",
+                "text": "Referred to the House Committee on Rules."
+            },
+            "number": "330",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Amending the Rules of the House of Representatives to require that legislation and conference reports be available on the Internet for 72 hours before consideration by the House, and for other purposes.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/112/hres/330?format=json"
+        },
+        {
+            "congress": 112,
+            "introducedDate": "2011-05-10",
+            "latestAction": {
+                "actionDate": "2011-05-10",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "256",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Expressing support for designation of the week of May 8, 2011, through May 14, 2011, as Williams Syndrome Awareness Week.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/112/hres/256?format=json"
+        },
+        {
+            "congress": 112,
+            "introducedDate": "2011-04-15",
+            "latestAction": {
+                "actionDate": "2011-04-15",
+                "text": "Referred to the House Committee on Rules."
+            },
+            "number": "230",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Amending the Rules of the House of Representatives to provide that the House may not consider any reported bill until at least 72 hours after it is reported.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/112/hres/230?format=json"
+        },
+        {
+            "congress": 112,
+            "introducedDate": "2011-03-01",
+            "latestAction": {
+                "actionDate": "2011-03-01",
+                "text": "Referred to the House Committee on House Administration."
+            },
+            "number": "135",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Holding Congress Accountable Act of 2011",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/112/hres/135?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2018-08-22",
+            "latestAction": {
+                "actionDate": "2018-08-22",
+                "text": "Submitted in the Senate, considered, and agreed to without amendment and with a preamble by Unanimous Consent. (consideration: CR S5869; text: CR S5835)"
+            },
+            "number": "615",
+            "policyArea": {
+                "name": "Arts, Culture, Religion"
+            },
+            "title": "A resolution honoring the life and legacy of Aretha Franklin and the contributions of Aretha Franklin to music, civil rights, and the City of Detroit.",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/115/sres/615?format=json"
+        },
+        {
+            "amendmentNumber": "103",
+            "congress": 116,
+            "introducedDate": "2019-02-04",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/116/samdt/103?format=json"
+        },
+        {
+            "amendmentNumber": "94",
+            "congress": 116,
+            "introducedDate": "2019-01-31",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/116/samdt/94?format=json"
+        },
+        {
+            "amendmentNumber": "93",
+            "congress": 116,
+            "introducedDate": "2019-01-31",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/116/samdt/93?format=json"
+        },
+        {
+            "amendmentNumber": "77",
+            "congress": 116,
+            "introducedDate": "2019-01-29",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/116/samdt/77?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2017-07-19",
+            "latestAction": {
+                "actionDate": "2018-09-10",
+                "text": "Referred to the Subcommittee on Water, Power and Oceans."
+            },
+            "number": "1586",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Great Lakes Environmental Sensitivity Index Act of 2017",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/115/s/1586?format=json"
+        },
+        {
+            "amendmentNumber": "4180",
+            "congress": 115,
+            "introducedDate": "2018-12-22",
+            "latestAction": {
+                "actionDate": "2018-12-22",
+                "text": "Amendment SA 4180 agreed to in Senate by Unanimous Consent. "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/115/samdt/4180?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2017-07-12",
+            "latestAction": {
+                "actionDate": "2018-12-19",
+                "text": "By Senator Risch from Committee on Small Business and Entrepreneurship filed written report. Report No. 115-436."
+            },
+            "number": "1538",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Small Business Employee Ownership Promotion Enhancement Act of 2018",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/115/s/1538?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2017-03-30",
+            "latestAction": {
+                "actionDate": "2018-12-19",
+                "text": "By Senator Risch from Committee on Small Business and Entrepreneurship filed written report. Report No. 115-435."
+            },
+            "number": "791",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Small Business Innovation Protection Act of 2017",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/115/s/791?format=json"
+        },
+        {
+            "amendmentNumber": "4145",
+            "congress": 115,
+            "introducedDate": "2018-12-17",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/115/samdt/4145?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2018-03-14",
+            "latestAction": {
+                "actionDate": "2018-03-14",
+                "text": "Read twice and referred to the Committee on Agriculture, Nutrition, and Forestry."
+            },
+            "number": "2552",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Farm Service Agency Loan Flexibility Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/115/s/2552?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2018-03-22",
+            "latestAction": {
+                "actionDate": "2018-03-22",
+                "text": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "2620",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Federal Cyber Joint Duty Program Act of 2018",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/115/s/2620?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2018-03-06",
+            "latestAction": {
+                "actionDate": "2018-03-06",
+                "text": "Read twice and referred to the Committee on Foreign Relations."
+            },
+            "number": "2504",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "United States and Israel Space Cooperation Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/115/s/2504?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2018-06-18",
+            "latestAction": {
+                "actionDate": "2018-06-18",
+                "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+            },
+            "number": "3081",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Supporting Useful Career Counseling in Elementary and Secondary Schools (SUCCESS) Act of 2018",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/115/s/3081?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2018-09-27",
+            "latestAction": {
+                "actionDate": "2018-09-27",
+                "text": "Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+            },
+            "number": "3518",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "Small Business Mergers, Acquisitions, Sales, and Brokerage Simplification Act of 2018",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/115/s/3518?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2018-02-14",
+            "latestAction": {
+                "actionDate": "2018-02-14",
+                "text": "Read twice and referred to the Committee on Finance."
+            },
+            "number": "2427",
+            "policyArea": {
+                "name": "Foreign Trade and International Finance"
+            },
+            "title": "Self-Initiation Trade Enforcement Act of 2018",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/115/s/2427?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2017-06-07",
+            "latestAction": {
+                "actionDate": "2017-06-07",
+                "text": "Read twice and referred to the Committee on Finance."
+            },
+            "number": "1299",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Preventing Diabetes in Medicare Act of 2017",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/115/s/1299?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2017-02-07",
+            "latestAction": {
+                "actionDate": "2017-02-07",
+                "text": "Read twice and referred to the Committee on Agriculture, Nutrition, and Forestry."
+            },
+            "number": "322",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Pet and Women Safety Act of 2017",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/115/s/322?format=json"
+        },
+        {
+            "amendmentNumber": "3907",
+            "congress": 115,
+            "introducedDate": "2018-08-21",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/115/samdt/3907?format=json"
+        },
+        {
+            "amendmentNumber": "3870",
+            "congress": 115,
+            "introducedDate": "2018-08-21",
+            "latestAction": {
+                "actionDate": "2018-08-23",
+                "text": "Amendment SA 3870 agreed to in Senate by Unanimous Consent. "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/115/samdt/3870?format=json"
+        },
+        {
+            "amendmentNumber": "3504",
+            "congress": 115,
+            "introducedDate": "2018-07-24",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/115/samdt/3504?format=json"
+        },
+        {
+            "amendmentNumber": "3972",
+            "congress": 115,
+            "introducedDate": "2018-08-22",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/115/samdt/3972?format=json"
+        },
+        {
+            "amendmentNumber": "3864",
+            "congress": 115,
+            "introducedDate": "2018-08-21",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/115/samdt/3864?format=json"
+        },
+        {
+            "amendmentNumber": "3621",
+            "congress": 115,
+            "introducedDate": "2018-07-26",
+            "latestAction": {
+                "actionDate": "2018-07-31",
+                "text": "Amendment SA 3621 agreed to in Senate by Voice Vote. "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/115/samdt/3621?format=json"
+        },
+        {
+            "amendmentNumber": "3614",
+            "congress": 115,
+            "introducedDate": "2018-07-26",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/115/samdt/3614?format=json"
+        },
+        {
+            "amendmentNumber": "3581",
+            "congress": 115,
+            "introducedDate": "2018-07-25",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/115/samdt/3581?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2017-11-01",
+            "latestAction": {
+                "actionDate": "2017-11-01",
+                "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+            },
+            "number": "2055",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "YOUTH Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/115/s/2055?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2018-05-16",
+            "latestAction": {
+                "actionDate": "2018-05-16",
+                "text": "Read twice and referred to the Committee on Commerce, Science, and Transportation."
+            },
+            "number": "2859",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Secure Airport Public Spaces Act of 2018",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/115/s/2859?format=json"
+        },
+        {
+            "amendmentNumber": "3083",
+            "congress": 115,
+            "introducedDate": "2018-06-25",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/115/samdt/3083?format=json"
+        },
+        {
+            "amendmentNumber": "3164",
+            "congress": 115,
+            "introducedDate": "2018-06-26",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/115/samdt/3164?format=json"
+        },
+        {
+            "amendmentNumber": "2516",
+            "congress": 115,
+            "introducedDate": "2018-06-07",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/115/samdt/2516?format=json"
+        },
+        {
+            "amendmentNumber": "2517",
+            "congress": 115,
+            "introducedDate": "2018-06-07",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/115/samdt/2517?format=json"
+        },
+        {
+            "amendmentNumber": "2313",
+            "congress": 115,
+            "introducedDate": "2018-06-06",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/115/samdt/2313?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2017-05-24",
+            "latestAction": {
+                "actionDate": "2017-05-24",
+                "text": "Read twice and referred to the Committee on Environment and Public Works."
+            },
+            "number": "1226",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "LINES Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/115/s/1226?format=json"
+        },
+        {
+            "amendmentNumber": "2173",
+            "congress": 115,
+            "introducedDate": "2018-03-08",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/115/samdt/2173?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2017-05-08",
+            "latestAction": {
+                "actionDate": "2017-05-08",
+                "text": "Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+            },
+            "number": "1066",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "FAIR Student Credit Act of 2017",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/115/s/1066?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2017-04-27",
+            "latestAction": {
+                "actionDate": "2017-04-27",
+                "text": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "960",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Preserving Data in Government Act of 2017",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/115/s/960?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2017-05-24",
+            "latestAction": {
+                "actionDate": "2017-05-24",
+                "text": "Read twice and referred to the Committee on Commerce, Science, and Transportation."
+            },
+            "number": "1213",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "A bill to require the Secretary of Transportation to post a copy of the most recent response plan for each onshore oil pipeline on a publicly accessible website.",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/115/s/1213?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2017-04-25",
+            "latestAction": {
+                "actionDate": "2017-10-05",
+                "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 235."
+            },
+            "number": "938",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Procurement Fraud Prevention Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/115/s/938?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2017-05-24",
+            "latestAction": {
+                "actionDate": "2017-05-24",
+                "text": "Read twice and referred to the Committee on Energy and Natural Resources."
+            },
+            "number": "1225",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Vehicle Innovation Act of 2017",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/115/s/1225?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2017-05-16",
+            "latestAction": {
+                "actionDate": "2017-05-16",
+                "text": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "1128",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "Firefighters Retention Act of 2017",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/115/s/1128?format=json"
+        },
+        {
+            "amendmentNumber": "1117",
+            "congress": 115,
+            "introducedDate": "2017-10-17",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/115/samdt/1117?format=json"
+        },
+        {
+            "amendmentNumber": "950",
+            "congress": 115,
+            "introducedDate": "2017-09-12",
+            "latestAction": {
+                "actionDate": "2017-09-18",
+                "text": "Amendment SA 950 agreed to in Senate by Unanimous Consent. "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/115/samdt/950?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2017-06-28",
+            "latestAction": {
+                "actionDate": "2017-06-28",
+                "text": "Referred to the Committee on Veterans' Affairs. (text of measure as introduced: CR S3833-3834)"
+            },
+            "number": "205",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "A resolution honoring the 100th anniversary of Fort Custer in Augusta, Michigan.",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/115/sres/205?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2017-06-28",
+            "latestAction": {
+                "actionDate": "2017-06-28",
+                "text": "Referred to the Committee on Armed Services. (text of measure as introduced: CR S3833)"
+            },
+            "number": "204",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "A resolution honoring the 100th anniversary of Selfridge Air National Guard Base in Harrison Township, Michigan.",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/115/sres/204?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2017-03-23",
+            "latestAction": {
+                "actionDate": "2017-03-23",
+                "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+            },
+            "number": "718",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Making Education Affordable Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/115/s/718?format=json"
+        },
+        {
+            "amendmentNumber": "797",
+            "congress": 115,
+            "introducedDate": "2017-09-06",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/115/samdt/797?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2017-04-05",
+            "latestAction": {
+                "actionDate": "2017-04-05",
+                "text": "Read twice and referred to the Committee on Environment and Public Works."
+            },
+            "number": "859",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Great Lakes Fishery Research Authorization Act of 2017",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/115/s/859?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2017-02-15",
+            "latestAction": {
+                "actionDate": "2017-02-15",
+                "text": "Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+            },
+            "number": "380",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "Outsourcing Accountability Act of 2017",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/115/s/380?format=json"
+        },
+        {
+            "congress": 114,
+            "introducedDate": "2016-03-03",
+            "latestAction": {
+                "actionDate": "2016-03-10",
+                "text": "Committee on Small Business and Entrepreneurship. Hearings held. Hearings printed: S.Hrg. 114-635."
+            },
+            "number": "2626",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Higher Education Unmanned Aircraft Systems Modernization Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/114/s/2626?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2017-02-28",
+            "latestAction": {
+                "actionDate": "2017-02-28",
+                "text": "Referred to the Committee on Energy and Natural Resources. (text of measure as introduced: CR S1505)"
+            },
+            "number": "72",
+            "policyArea": {
+                "name": "Civil Rights and Liberties, Minority Issues"
+            },
+            "title": "A resolution celebrating the history of the Detroit River with the 16-year commemoration of the International Underground Railroad Memorial Monument, comprised of the Gateway to Freedom Monument in Detroit, Michigan, and the Tower of Freedom Monument in Windsor, Ontario, Canada.",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/115/sres/72?format=json"
+        },
+        {
+            "congress": 114,
+            "introducedDate": "2016-12-06",
+            "latestAction": {
+                "actionDate": "2016-12-06",
+                "text": "Referred to the Committee on Energy and Natural Resources. (text of measure as introduced in Senate: CR S6761)"
+            },
+            "number": "631",
+            "policyArea": {
+                "name": "Civil Rights and Liberties, Minority Issues"
+            },
+            "title": "A resolution celebrating the history of the Detroit River with the 15-year commemoration of the International Underground Railroad Memorial Monument, comprised of the Gateway to Freedom Monument in Detroit, Michigan, and the Tower of Freedom Monument in Windsor, Ontario, Canada.",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/114/sres/631?format=json"
+        },
+        {
+            "congress": 115,
+            "introducedDate": "2017-02-16",
+            "latestAction": {
+                "actionDate": "2017-02-16",
+                "text": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "412",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "State and Local Cyber Protection Act of 2017",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/115/s/412?format=json"
+        },
+        {
+            "congress": 114,
+            "introducedDate": "2016-01-27",
+            "latestAction": {
+                "actionDate": "2016-01-27",
+                "text": "Read twice and referred to the Committee on Environment and Public Works."
+            },
+            "number": "2466",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Improving Notification for Clean and Safe Drinking Water Act of 2016",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/114/s/2466?format=json"
+        },
+        {
+            "congress": 114,
+            "introducedDate": "2016-06-22",
+            "latestAction": {
+                "actionDate": "2016-06-22",
+                "text": "Read twice and referred to the Committee on Finance."
+            },
+            "number": "3082",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Preventing Diabetes in Medicare Act of 2016",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/114/s/3082?format=json"
+        },
+        {
+            "amendmentNumber": "21",
+            "congress": 115,
+            "introducedDate": "2017-01-05",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/115/samdt/21?format=json"
+        },
+        {
+            "congress": 114,
+            "introducedDate": "2016-07-13",
+            "latestAction": {
+                "actionDate": "2016-07-13",
+                "text": "Read twice and referred to the Committee on Finance."
+            },
+            "number": "3193",
+            "policyArea": {
+                "name": "Social Welfare"
+            },
+            "title": "CONNECT Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/114/s/3193?format=json"
+        },
+        {
+            "congress": 114,
+            "introducedDate": "2016-12-01",
+            "latestAction": {
+                "actionDate": "2016-12-14",
+                "text": "Became Public Law No: 114-276."
+            },
+            "number": "3492",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "A bill to designate the Traverse City VA Community-Based Outpatient Clinic of the Department of Veterans Affairs in Traverse City, Michigan, as the \"Colonel Demas T. Craw VA Clinic\".",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/114/s/3492?format=json"
+        },
+        {
+            "congress": 114,
+            "introducedDate": "2016-04-25",
+            "latestAction": {
+                "actionDate": "2016-12-20",
+                "text": "By Senator Vitter from Committee on Small Business and Entrepreneurship filed written report under authority of the order of the Senate of 12/10/2016. Report No. 114-419."
+            },
+            "number": "2846",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Small Business Innovation Protection Act of 2016",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/114/s/2846?format=json"
+        },
+        {
+            "congress": 114,
+            "introducedDate": "2016-04-19",
+            "latestAction": {
+                "actionDate": "2016-11-28",
+                "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 689."
+            },
+            "number": "2817",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Space Weather Research and Forecasting Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/114/s/2817?format=json"
+        },
+        {
+            "congress": 114,
+            "introducedDate": "2015-06-11",
+            "latestAction": {
+                "actionDate": "2015-06-11",
+                "text": "Read twice and referred to the Committee on Armed Services."
+            },
+            "number": "1567",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "A bill to amend title 10, United States Code, to provide for a review of the characterization or terms of discharge from the Armed Forces of individuals with mental health disorders alleged to affect terms of discharge.",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/114/s/1567?format=json"
+        },
+        {
+            "congress": 114,
+            "introducedDate": "2016-09-22",
+            "latestAction": {
+                "actionDate": "2016-09-22",
+                "text": "Read twice and referred to the Committee on Energy and Natural Resources. (Sponsor introductory remarks on measure: CR S6040)"
+            },
+            "number": "3381",
+            "policyArea": {
+                "name": "Arts, Culture, Religion"
+            },
+            "title": "National Historic Vehicle Register Act of 2016",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/114/s/3381?format=json"
+        },
+        {
+            "congress": 114,
+            "introducedDate": "2016-04-26",
+            "latestAction": {
+                "actionDate": "2016-04-26",
+                "text": "Read twice and referred to the Committee on Small Business and Entrepreneurship."
+            },
+            "number": "2855",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Small Business Innovation Research and Technology Transfer Inclusive Outreach Improvement Act of 2016",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/114/s/2855?format=json"
+        },
+        {
+            "congress": 114,
+            "introducedDate": "2016-02-23",
+            "latestAction": {
+                "actionDate": "2016-02-23",
+                "text": "Read twice and referred to the Committee on Environment and Public Works."
+            },
+            "number": "2569",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Great Lakes Fishery Research Authorization Act of 2016",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/114/s/2569?format=json"
+        },
+        {
+            "congress": 114,
+            "introducedDate": "2016-02-03",
+            "latestAction": {
+                "actionDate": "2016-02-03",
+                "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+            },
+            "number": "2491",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Children's Head Start Intervention for Life and Development Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/114/s/2491?format=json"
+        },
+        {
+            "congress": 114,
+            "introducedDate": "2016-02-24",
+            "latestAction": {
+                "actionDate": "2016-02-24",
+                "text": "Read twice and referred to the Committee on Commerce, Science, and Transportation."
+            },
+            "number": "2571",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Remotely Piloted Aircraft Mission Protection Act of 2016",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/114/s/2571?format=json"
+        },
+        {
+            "congress": 114,
+            "introducedDate": "2016-02-22",
+            "latestAction": {
+                "actionDate": "2016-02-22",
+                "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+            },
+            "number": "2560",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Making College Affordable and Accessible Act of 2016",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/114/s/2560?format=json"
+        },
+        {
+            "congress": 114,
+            "introducedDate": "2015-09-24",
+            "latestAction": {
+                "actionDate": "2015-09-24",
+                "text": "Read twice and referred to the Committee on Commerce, Science, and Transportation."
+            },
+            "number": "2080",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Pipeline Improvement and Preventing Spills Act of 2015",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/114/s/2080?format=json"
+        },
+        {
+            "congress": 114,
+            "introducedDate": "2016-03-10",
+            "latestAction": {
+                "actionDate": "2016-03-10",
+                "text": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "2665",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "State and Local Cyber Protection Act of 2016",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/114/s/2665?format=json"
+        },
+        {
+            "congress": 114,
+            "introducedDate": "2015-05-21",
+            "latestAction": {
+                "actionDate": "2015-05-21",
+                "text": "Read twice and referred to the Committee on Finance."
+            },
+            "number": "1444",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Distillery Excise Tax Reform Act of 2015",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/114/s/1444?format=json"
+        },
+        {
+            "congress": 114,
+            "introducedDate": "2015-11-05",
+            "latestAction": {
+                "actionDate": "2015-11-05",
+                "text": "Read twice and referred to the Committee on Armed Services."
+            },
+            "number": "2250",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "A bill to authorize the President to award the Medal of Honor to Major Charles S. Kettles of the United States Army for acts of valor during the Vietnam War.",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/114/s/2250?format=json"
+        },
+        {
+            "congress": 114,
+            "introducedDate": "2015-06-03",
+            "latestAction": {
+                "actionDate": "2015-06-03",
+                "text": "Read twice and referred to the Committee on Environment and Public Works."
+            },
+            "number": "1499",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Vehicle-to-Infrastructure Safety Technology Investment Flexibility Act of 2015",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/114/s/1499?format=json"
+        },
+        {
+            "congress": 114,
+            "introducedDate": "2015-05-12",
+            "latestAction": {
+                "actionDate": "2015-05-12",
+                "text": "Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+            },
+            "number": "1309",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "FAIR Student Credit Act of 2015",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/114/s/1309?format=json"
+        },
+        {
+            "congress": 114,
+            "introducedDate": "2015-04-28",
+            "latestAction": {
+                "actionDate": "2015-04-28",
+                "text": "Read twice and referred to the Committee on the Judiciary."
+            },
+            "number": "1119",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "National Criminal Justice Commission Act of 2015",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/114/s/1119?format=json"
+        },
+        {
+            "congress": 114,
+            "introducedDate": "2015-03-17",
+            "latestAction": {
+                "actionDate": "2015-03-17",
+                "text": "Read twice and referred to the Committee on the Budget."
+            },
+            "number": "759",
+            "policyArea": {
+                "name": "Economics and Public Finance"
+            },
+            "title": "Expedited Consideration of Cuts, Consolidations, and Savings Act of 2015",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/114/s/759?format=json"
+        },
+        {
+            "congress": 114,
+            "introducedDate": "2015-03-03",
+            "latestAction": {
+                "actionDate": "2015-03-03",
+                "text": "Read twice and referred to the Committee on Finance."
+            },
+            "number": "641",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Military Reserve Small Business Jobs Act of 2015",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/114/s/641?format=json"
+        },
+        {
+            "amendmentNumber": "741",
+            "congress": 111,
+            "introducedDate": "2010-07-28",
+            "latestAction": {
+                "actionDate": "2010-07-28",
+                "actionTime": "18:28:00",
+                "text": "On agreeing to the Peters amendment (A013) Agreed to by voice vote. "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/111/hamdt/741?format=json"
+        },
+        {
+            "amendmentNumber": "740",
+            "congress": 111,
+            "introducedDate": "2010-07-28",
+            "latestAction": {
+                "actionDate": "2010-07-28",
+                "actionTime": "18:24:10",
+                "text": "On agreeing to the Peters amendment (A012) Agreed to by voice vote. "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/111/hamdt/740?format=json"
+        },
+        {
+            "amendmentNumber": "531",
+            "congress": 111,
+            "introducedDate": "2009-12-11",
+            "latestAction": {
+                "actionDate": "2009-12-11",
+                "actionTime": "11:29:51",
+                "text": "On agreeing to the Peters amendment (A015) Agreed to by recorded vote: 228 - 198 (Roll no. 962). "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/111/hamdt/531?format=json"
+        },
+        {
+            "amendmentNumber": "489",
+            "congress": 111,
+            "introducedDate": "2009-10-29",
+            "latestAction": {
+                "actionDate": "2009-10-29",
+                "actionTime": "16:29:49",
+                "text": "On agreeing to the Peters amendment (A013) Agreed to by voice vote. "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/111/hamdt/489?format=json"
+        },
+        {
+            "amendmentNumber": "415",
+            "congress": 111,
+            "introducedDate": "2009-09-16",
+            "latestAction": {
+                "actionDate": "2009-09-16",
+                "actionTime": "13:49:22",
+                "text": "On agreeing to the Peters amendment (A004) Agreed to by voice vote. "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/111/hamdt/415?format=json"
+        },
+        {
+            "amendmentNumber": "201",
+            "congress": 111,
+            "introducedDate": "2009-06-10",
+            "latestAction": {
+                "actionDate": "2009-06-10",
+                "actionTime": "16:48:14",
+                "text": "On agreeing to the Peters amendment (A021) Agreed to by voice vote. "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/111/hamdt/201?format=json"
+        },
+        {
+            "amendmentNumber": "26",
+            "congress": 111,
+            "introducedDate": "2009-03-05",
+            "latestAction": {
+                "actionDate": "2009-03-05",
+                "actionTime": "17:38:40",
+                "text": "On agreeing to the Peters amendment (A003) Agreed to by recorded vote: 423 - 2 (Roll no. 102). "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/111/hamdt/26?format=json"
+        },
+        {
+            "congress": 111,
+            "introducedDate": "2010-07-20",
+            "latestAction": {
+                "actionDate": "2010-07-23",
+                "text": "Referred to the Subcommittee on Energy and Environment."
+            },
+            "number": "5780",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Reduce and End our Deficits Using Commonsense Eliminations in the Energy Program Act of 2010",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/111/hr/5780?format=json"
+        },
+        {
+            "congress": 111,
+            "introducedDate": "2010-05-18",
+            "latestAction": {
+                "actionDate": "2010-07-26",
+                "text": "Referred to the Subcommittee on Crime, Terrorism, and Homeland Security."
+            },
+            "number": "5337",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Animal Torture Prevention Act of 2010",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/111/hr/5337?format=json"
+        },
+        {
+            "congress": 111,
+            "introducedDate": "2010-05-13",
+            "latestAction": {
+                "actionDate": "2010-05-13",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "5302",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "State Small Business Credit Initiative Act of 2010",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/111/hr/5302?format=json"
+        },
+        {
+            "congress": 111,
+            "introducedDate": "2010-03-16",
+            "latestAction": {
+                "actionDate": "2010-03-16",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "4850",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "American Job Creation and Investment Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/111/hr/4850?format=json"
+        },
+        {
+            "congress": 111,
+            "introducedDate": "2009-12-16",
+            "latestAction": {
+                "actionDate": "2009-12-24",
+                "text": "Referred to the Subcommittee on Technology and Innovation."
+            },
+            "number": "4393",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "To authorize the Secretary of Commerce to reduce the matching requirement for participants in the Hollings Manufacturing Extension Partnership Program.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/111/hr/4393?format=json"
+        },
+        {
+            "congress": 111,
+            "introducedDate": "2009-07-17",
+            "latestAction": {
+                "actionDate": "2009-12-08",
+                "text": "Committee on Energy and Natural Resources Subcommittee on Energy. Hearings held."
+            },
+            "number": "3246",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Advanced Vehicle Technology Act of 2009",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/111/hr/3246?format=json"
+        },
+        {
+            "congress": 111,
+            "introducedDate": "2009-06-12",
+            "latestAction": {
+                "actionDate": "2009-06-12",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "2861",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "Shareholder Empowerment Act of 2009",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/111/hr/2861?format=json"
+        },
+        {
+            "congress": 111,
+            "introducedDate": "2009-05-06",
+            "latestAction": {
+                "actionDate": "2009-05-06",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "2285",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Vehicle Efficiency Heightening Investment Credit to Lift our Economy Act of 2009",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/111/hr/2285?format=json"
+        },
+        {
+            "congress": 111,
+            "introducedDate": "2009-04-02",
+            "latestAction": {
+                "actionDate": "2009-04-02",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "1957",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Helping Families Afford Tuition Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/111/hr/1957?format=json"
+        },
+        {
+            "congress": 111,
+            "introducedDate": "2009-03-16",
+            "latestAction": {
+                "actionDate": "2009-03-16",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "1527",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "To amend the Internal Revenue Code of 1986 to impose a higher rate of tax on bonuses paid by certain businesses owned by the Federal Government.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/111/hr/1527?format=json"
+        },
+        {
+            "congress": 111,
+            "introducedDate": "2009-03-12",
+            "latestAction": {
+                "actionDate": "2009-03-12",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "1500",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Helping Families Afford to Work Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/111/hr/1500?format=json"
+        },
+        {
+            "congress": 111,
+            "introducedDate": "2010-09-29",
+            "latestAction": {
+                "actionDate": "2010-09-29",
+                "text": "Referred to the House Committee on House Administration."
+            },
+            "number": "1707",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Holding Congress Accountable Resolution of 2010",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/111/hres/1707?format=json"
+        },
+        {
+            "congress": 111,
+            "introducedDate": "2010-07-29",
+            "latestAction": {
+                "actionDate": "2010-07-29",
+                "text": "Referred to the House Committee on Rules."
+            },
+            "number": "1579",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Establishing an earmark moratorium for fiscal year 2011.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/111/hres/1579?format=json"
+        },
+        {
+            "congress": 111,
+            "introducedDate": "2010-02-25",
+            "latestAction": {
+                "actionDate": "2010-04-23",
+                "text": "Referred to the Subcommittee on Military Personnel."
+            },
+            "number": "1119",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Expressing the sense of the House of Representatives that all Americans should participate in a moment of silence to reflect upon the service and sacrifice of members of the United States Armed Forces both at home and abroad.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/111/hres/1119?format=json"
+        },
+        {
+            "congress": 111,
+            "introducedDate": "2009-12-03",
+            "latestAction": {
+                "actionDate": "2010-02-24",
+                "actionTime": "12:32:15",
+                "text": "The title of the measure was amended. Agreed to without objection."
+            },
+            "number": "944",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Expressing the sense of the House of Representatives on the protection of members of vulnerable religious and ethnic minority communities in Iraq.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/111/hres/944?format=json"
+        },
+        {
+            "congress": 111,
+            "introducedDate": "2009-03-24",
+            "latestAction": {
+                "actionDate": "2009-05-04",
+                "actionTime": "15:18:30",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "283",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Honoring the life, achievements, and contributions of Rabbi Charles H. Rosenzveig.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/111/hres/283?format=json"
+        },
+        {
+            "congress": 111,
+            "introducedDate": "2009-03-24",
+            "latestAction": {
+                "actionDate": "2009-04-27",
+                "text": "Referred to the Subcommittee on Military Personnel."
+            },
+            "number": "284",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Expressing the sense of the House of Representatives that all Americans should participate in a moment of silence to reflect upon the service and sacrifice of members of the United States Armed Forces both at home and abroad.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/111/hres/284?format=json"
+        }
+    ]
+}

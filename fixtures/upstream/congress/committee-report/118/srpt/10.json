@@ -1,0 +1,36 @@
+{
+    "committeeReports": [
+        {
+            "chamber": "Senate",
+            "citation": "S. Rept. 118-10",
+            "committees": [
+                {
+                    "name": "Banking, Housing, and Urban Affairs Committee",
+                    "systemCode": "ssbk00",
+                    "url": "https://api.congress.gov/v3/committee/senate/ssbk00?format=json"
+                }
+            ],
+            "congress": 118,
+            "isConferenceReport": false,
+            "issueDate": "2023-04-18T04:00:00Z",
+            "number": 10,
+            "part": 1,
+            "reportType": "S.Rept.",
+            "sessionNumber": 1,
+            "text": {
+                "count": 2,
+                "url": "https://api.congress.gov/v3/committee-report/118/srpt/10/text?format=json"
+            },
+            "title": "REPORT ON THE ACTIVITIES OF THE COMMITTEE ON BANKING, HOUSING, AND URBAN AFFAIRS OF THE UNITED STATES SENATE DURING THE 117th CONGRESS PURSUANT TO Rule XXVI of the Standing Rules OF THE UNITED STATES SENATE",
+            "type": "SRPT",
+            "updateDate": "2025-05-27T14:16:21Z"
+        }
+    ],
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "reportNumber": "10",
+        "reportType": "srpt"
+    }
+}

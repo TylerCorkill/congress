@@ -1,0 +1,17 @@
+{
+    "houseRequirement": {
+        "activeRecord": true,
+        "frequency": "Not later than September 30, 2016.",
+        "legalAuthority": "42 U.S.C. 15703(e)(5); Public Law 114–52, section 3; (129 Stat. 496)",
+        "nature": "Strategic plan for the National Windstorm Impact Reduction Program.",
+        "number": 12200,
+        "parentAgency": "Independent Agencies, Boards, and Commissions",
+        "submittingAgency": "Interagency Coordinating Committee on Windstorm Impact Reduction",
+        "submittingOfficial": "Not specified",
+        "updateDate": "2021-11-05"
+    },
+    "request": {
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

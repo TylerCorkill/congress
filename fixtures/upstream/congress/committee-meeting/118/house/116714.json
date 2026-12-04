@@ -1,0 +1,69 @@
+{
+    "committeeMeeting": {
+        "chamber": "House",
+        "committees": [
+            {
+                "name": "House Transportation and Infrastructure Subcommittee on Water Resources and Environment",
+                "systemCode": "hspw02",
+                "url": "https://api.congress.gov/v3/committee/house/hspw02?format=json"
+            }
+        ],
+        "congress": 118,
+        "date": "2024-01-11T15:00:00Z",
+        "eventId": "116714",
+        "hearingTranscript": [
+            {
+                "jacketNumber": 55094,
+                "url": "https://api.congress.gov/v3/hearing/118/house/55094?format=json"
+            },
+            {
+                "jacketNumber": 55391,
+                "url": "https://api.congress.gov/v3/hearing/118/house/55391?format=json"
+            }
+        ],
+        "isManuallyCurated": true,
+        "location": {
+            "building": "Rayburn House Office Building",
+            "room": "2167"
+        },
+        "meetingDocuments": [
+            {
+                "documentType": "Hearing: Transcript",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116714/documents/CHRG-118hhrg55094.pdf"
+            },
+            {
+                "documentType": "Hearing: Member Roster",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116714/documents/CHRG-118hhrg55391.pdf"
+            },
+            {
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Hearing Notice",
+                "url": "https://www.congress.gov/118/meeting/house/116714/documents/HHRG-118-PW02-20240111-SD001.pdf"
+            }
+        ],
+        "meetingStatus": "Scheduled",
+        "title": "“Proposals for a Water Resources Development Act of 2024: Members’ Day Hearing”",
+        "type": "Hearing",
+        "updateDate": "2026-10-30T18:29:30Z",
+        "videos": [
+            {
+                "name": "Proposals for a Water Resources Development Act of 2024: Members’ Day Hearing",
+                "url": "https://www.congress.gov/event/118th-Congress/house-event/116714"
+            },
+            {
+                "name": "Proposals for a Water Resources Development Act of 2024: Members’ Day Hearing",
+                "url": "https://www.youtube.com/watch?v=uHJREs8Dq_8"
+            }
+        ]
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "eventId": "116714",
+        "format": "json"
+    }
+}

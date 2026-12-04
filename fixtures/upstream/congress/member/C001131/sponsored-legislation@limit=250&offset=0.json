@@ -1,0 +1,294 @@
+{
+    "pagination": {
+        "count": 19
+    },
+    "request": {
+        "bioguideId": "c001131",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-10-29",
+            "latestAction": {
+                "actionDate": "2026-10-29",
+                "text": "Referred to the Committee on Financial Services, and in addition to the Committees on the Judiciary, and Education and Workforce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "1642",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "Expressing the sense of the House of Representatives that Congress must refuse to provide any additional funds or exceptional regulatory support to companies or financial institutions facing insolvency or financial collapse due to exposures to acute stress within the artificial intelligence market and must provide support to all harmed Americans instead.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1642?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-24",
+            "latestAction": {
+                "actionDate": "2026-09-24",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "10538",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Ban Artificial Superintelligence Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10538?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-29",
+            "latestAction": {
+                "actionDate": "2026-04-29",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "8568",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Lowering Utility Bills Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8568?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-08-06",
+            "latestAction": {
+                "actionDate": "2026-08-06",
+                "text": "Referred to the Committee on Education and Workforce, and in addition to the Committee on Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "10044",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "AI Tax and Work Protection Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10044?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-23",
+            "latestAction": {
+                "actionDate": "2025-07-23",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committees on the Judiciary, and Education and Workforce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "4640",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Stop AI Price Gouging and Wage Fixing Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4640?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-24",
+            "latestAction": {
+                "actionDate": "2026-06-24",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "1384",
+            "policyArea": {
+                "name": "Civil Rights and Liberties, Minority Issues"
+            },
+            "title": "Expressing the sense of the House of Representatives that Congress must urgently take all appropriate measures to guarantee civil rights and fair political representation to all Americans.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1384?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-09",
+            "latestAction": {
+                "actionDate": "2026-06-09",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "9216",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Double the Wage for Overtime Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9216?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-26",
+            "latestAction": {
+                "actionDate": "2026-03-26",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "8097",
+            "policyArea": {
+                "name": "Sports and Recreation"
+            },
+            "title": "Home Team Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8097?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-17",
+            "latestAction": {
+                "actionDate": "2026-04-03",
+                "text": "Referred to the Subcommittee on Commodity Markets, Digital Assets, and Rural Development."
+            },
+            "number": "7955",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "BETS OFF Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7955?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-26",
+            "latestAction": {
+                "actionDate": "2026-02-26",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "7728",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Connect the Grid Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7728?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-08-19",
+            "latestAction": {
+                "actionDate": "2025-08-20",
+                "text": "Referred to the Subcommittee on Economic Development, Public Buildings, and Emergency Management."
+            },
+            "number": "4992",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "FEMA Critical Staffing Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4992?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-10-01",
+            "latestAction": {
+                "actionDate": "2024-10-01",
+                "text": "Referred to the Committee on the Judiciary, and in addition to the Committees on Foreign Affairs, Financial Services, and Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "1525",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Calling for comprehensive legislation that addresses United States policies contributing to forced migration and displacement, promotes an immigration system that addresses the root causes of migration, reaffirms United States commitment to asylum, and provides a roadmap to citizenship for immigrants living in the United States.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1525?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-12",
+            "latestAction": {
+                "actionDate": "2024-09-12",
+                "text": "Referred to the Committee on Education and the Workforce, and in addition to the Committee on Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "9557",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "American Energy Worker Opportunity Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9557?format=json"
+        },
+        {
+            "amendmentNumber": "919",
+            "congress": 118,
+            "introducedDate": "2024-05-22",
+            "latestAction": {
+                "actionDate": "2024-05-22",
+                "actionTime": "17:23:46",
+                "text": "On agreeing to the Casar amendment (A001) Failed by recorded vote: 204 - 209 (Roll no. 223)."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/919?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-14",
+            "latestAction": {
+                "actionDate": "2024-02-16",
+                "text": "Referred to the Subcommittee on Energy, Climate and Grid Security."
+            },
+            "number": "7348",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Connect the Grid Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7348?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-26",
+            "latestAction": {
+                "actionDate": "2024-01-11",
+                "text": "Referred to the Subcommittee on Nutrition, Foreign Agriculture, and Horticulture."
+            },
+            "number": "5701",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "No Photo for Food Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5701?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-27",
+            "latestAction": {
+                "actionDate": "2023-07-27",
+                "text": "Referred to the Committee on Agriculture, and in addition to the Committee on the Judiciary, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "4979",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Fairness for Small-Scale Farmers and Ranchers Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4979?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-27",
+            "latestAction": {
+                "actionDate": "2023-09-26",
+                "text": "Referred to the Subcommittee on Livestock, Dairy, and Poultry."
+            },
+            "number": "4978",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Agricultural Worker Justice Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4978?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-04-25",
+            "latestAction": {
+                "actionDate": "2023-04-25",
+                "text": "Referred to the House Committee on Agriculture."
+            },
+            "number": "2822",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Child Labor Exploitation Accountability Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2822?format=json"
+        }
+    ]
+}

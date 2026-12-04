@@ -1,0 +1,17 @@
+{
+    "houseRequirement": {
+        "activeRecord": true,
+        "frequency": "Biennially, beginning after January 12, 2008.",
+        "legalAuthority": "16 U.S.C. 1884(b); Public Law 94–265, section 408(b) (as added by Public Law 109–479, section 211); (120 Stat. 3618)",
+        "nature": "Deep sea coral research and technology program.",
+        "number": 10866,
+        "parentAgency": "Department of the Interior",
+        "submittingAgency": "Department of the Interior",
+        "submittingOfficial": "Secretary",
+        "updateDate": "2021-11-05"
+    },
+    "request": {
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

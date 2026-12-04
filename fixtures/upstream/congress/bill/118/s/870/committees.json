@@ -1,0 +1,14 @@
+{
+    "committees": [],
+    "pagination": {
+        "count": 0
+    },
+    "request": {
+        "billNumber": "870",
+        "billType": "s",
+        "billUrl": "https://api.congress.gov/v3/bill/118/s/870?format=json",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

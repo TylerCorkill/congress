@@ -1,0 +1,654 @@
+{
+    "pagination": {
+        "count": 43
+    },
+    "request": {
+        "bioguideId": "e000246",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-03",
+            "latestAction": {
+                "actionDate": "2026-04-21",
+                "text": "Placed on the Union Calendar, Calendar No. 536."
+            },
+            "number": "151",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Equal Representation Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/151?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-08",
+            "latestAction": {
+                "actionDate": "2026-09-08",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "10311",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Health Care Accountability Mission Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10311?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-04",
+            "latestAction": {
+                "actionDate": "2026-02-04",
+                "text": "Referred to the House Committee on House Administration."
+            },
+            "number": "7356",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To amend the Help America Vote Act of 2002 to prohibit the use of Federal funds for election administration in States that permit ballot harvesting.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7356?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-21",
+            "latestAction": {
+                "actionDate": "2026-01-21",
+                "text": "Referred to the House Committee on Veterans' Affairs."
+            },
+            "number": "7176",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Vets Connect Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7176?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-04",
+            "latestAction": {
+                "actionDate": "2026-01-13",
+                "text": "Referred to the Subcommittee on Forestry and Horticulture."
+            },
+            "number": "6436",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "To amend the Agricultural Act of 2014 to allow for the advance payment of assistance under Tree Assistance Program, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6436?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-15",
+            "latestAction": {
+                "actionDate": "2025-09-16",
+                "text": "Referred to the Subcommittee on Economic Development, Public Buildings, and Emergency Management."
+            },
+            "number": "711",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "Honoring the victims of Hurricane Helene and expressing condolences and support for the affected communities in western North Carolina, specifically North Carolina's 11th Congressional District, 1 year after the hurricane made landfall in the State on September 27, 2024.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/711?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-29",
+            "latestAction": {
+                "actionDate": "2025-06-24",
+                "text": "Subcommittee Hearings Held"
+            },
+            "number": "3627",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Justice for America’s Veterans and Survivors Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3627?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-23",
+            "latestAction": {
+                "actionDate": "2025-05-23",
+                "text": "Referred to the House Committee on Agriculture."
+            },
+            "number": "3584",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Stratton Ridge Air Force Memorial Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3584?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-26",
+            "latestAction": {
+                "actionDate": "2025-03-26",
+                "text": "Referred to the Subcommittee on Economic Development, Public Buildings, and Emergency Management."
+            },
+            "number": "2364",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "Helene Small Business Recovery Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2364?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-24",
+            "latestAction": {
+                "actionDate": "2025-03-24",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "2292",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Economic Opportunity for Distressed Communities Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2292?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-12",
+            "latestAction": {
+                "actionDate": "2025-02-25",
+                "text": "Sponsor introductory remarks on measure. (CR E160-161)"
+            },
+            "number": "1245",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "Disaster Survivors Fairness Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1245?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-07",
+            "latestAction": {
+                "actionDate": "2025-02-07",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "1119",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Unemployment Integrity Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1119?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-28",
+            "latestAction": {
+                "actionDate": "2025-01-29",
+                "text": "Referred to the Subcommittee on Economic Development, Public Buildings, and Emergency Management."
+            },
+            "number": "760",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "Restoring Access to Mountain Homes Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/760?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-22",
+            "latestAction": {
+                "actionDate": "2025-01-22",
+                "text": "Referred to the Subcommittee on Economic Development, Public Buildings, and Emergency Management."
+            },
+            "number": "611",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Justice for Victims of Sanctuary Cities Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/611?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-16",
+            "latestAction": {
+                "actionDate": "2025-10-03",
+                "text": "Placed on the Union Calendar, Calendar No. 273."
+            },
+            "number": "501",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "Promoting Resilient Buildings Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/501?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-16",
+            "latestAction": {
+                "actionDate": "2024-09-16",
+                "text": "Referred to the Committee on the Budget, and in addition to the Committees on Appropriations, Ways and Means, and Rules, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "1450",
+            "policyArea": {
+                "name": "Economics and Public Finance"
+            },
+            "title": "Reaffirming the House of Representatives priority over the collection and expenditure of revenue under the Origination Clause of the Constitution.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1450?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-10",
+            "latestAction": {
+                "actionDate": "2024-09-10",
+                "text": "Referred to the Committee on the Budget, and in addition to the Committees on Appropriations, and Rules, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "9519",
+            "policyArea": {
+                "name": "Economics and Public Finance"
+            },
+            "title": "Stop Bankrupting Our Country Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9519?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-08-02",
+            "latestAction": {
+                "actionDate": "2024-08-02",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "9249",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Show Me the Science Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9249?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-30",
+            "latestAction": {
+                "actionDate": "2024-07-30",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "9203",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Economic Opportunity for Distressed Communities Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9203?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-26",
+            "latestAction": {
+                "actionDate": "2024-06-26",
+                "text": "Referred to the Committee on Rules, and in addition to the Committee on the Budget, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "8840",
+            "policyArea": {
+                "name": "Economics and Public Finance"
+            },
+            "title": "Do Our Job Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8840?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-30",
+            "latestAction": {
+                "actionDate": "2024-05-01",
+                "text": "Referred to the Subcommittee on Highways and Transit."
+            },
+            "number": "8170",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "ARC Development Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8170?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-01",
+            "latestAction": {
+                "actionDate": "2024-02-01",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "7196",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Federal Parity for CASH Research Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7196?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-01-29",
+            "latestAction": {
+                "actionDate": "2024-05-14",
+                "text": "Read the second time. Placed on Senate Legislative Calendar under General Orders. Calendar No. 386."
+            },
+            "number": "7109",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Equal Representation Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7109?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-01-10",
+            "latestAction": {
+                "actionDate": "2024-01-19",
+                "text": "Referred to the Subcommittee on Economic Development, Public Buildings, and Emergency Management."
+            },
+            "number": "6931",
+            "policyArea": {
+                "name": "Water Resources Development"
+            },
+            "title": "NDSP Amendment Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6931?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-01-10",
+            "latestAction": {
+                "actionDate": "2024-01-19",
+                "text": "Referred to the Subcommittee on Economic Development, Public Buildings, and Emergency Management."
+            },
+            "number": "6932",
+            "policyArea": {
+                "name": "Water Resources Development"
+            },
+            "title": "Low-Head Dam Inventory Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6932?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-12-19",
+            "latestAction": {
+                "actionDate": "2024-01-02",
+                "text": "Referred to the Subcommittee on Economic Development, Public Buildings, and Emergency Management."
+            },
+            "number": "6851",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "Cooperation with ICE Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6851?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-30",
+            "latestAction": {
+                "actionDate": "2023-11-30",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "6520",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "No Representation Without Legal Immigration Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6520?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-09",
+            "latestAction": {
+                "actionDate": "2023-11-09",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "6335",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Voter Population Accuracy Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6335?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-09",
+            "latestAction": {
+                "actionDate": "2024-01-18",
+                "text": "Referred to the Subcommittee on Forestry."
+            },
+            "number": "6334",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "To authorize the Secretary of Agriculture to relocate a memorial honoring the 9 Air Force crew members who lost their lives in an airplane crash in the Cherokee and Nantahala National Forests during a training mission on August 31, 1982.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6334?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-06",
+            "latestAction": {
+                "actionDate": "2024-11-26",
+                "text": "Placed on the Union Calendar, Calendar No. 643."
+            },
+            "number": "6241",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "FULL Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6241?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-10-17",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Work and Welfare."
+            },
+            "number": "5967",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Unemployment Integrity Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5967?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-29",
+            "latestAction": {
+                "actionDate": "2023-10-02",
+                "text": "Referred to the Subcommittee on Highways and Transit."
+            },
+            "number": "5835",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "To amend title 40, United States Code, to increase the mileage of the Appalachian Development Highway System to provide for improvements to and expansion of Corridor K in North Carolina, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5835?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-14",
+            "latestAction": {
+                "actionDate": "2024-07-23",
+                "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 440."
+            },
+            "number": "5473",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "Promoting Resilient Buildings Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5473?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-08",
+            "latestAction": {
+                "actionDate": "2023-09-21",
+                "text": "Referred to the Subcommittee on Forestry."
+            },
+            "number": "5364",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "TREES Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5364?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-01",
+            "latestAction": {
+                "actionDate": "2023-09-05",
+                "text": "Referred to the Subcommittee on Highways and Transit."
+            },
+            "number": "5323",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Stop Pot Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5323?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-08-15",
+            "latestAction": {
+                "actionDate": "2023-08-18",
+                "text": "Referred to the Subcommittee on Environment, Manufacturing, and Critical Materials."
+            },
+            "number": "5210",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "MOTOR Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5210?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-08-01",
+            "latestAction": {
+                "actionDate": "2023-08-02",
+                "text": "Referred to the Subcommittee on Economic Development, Public Buildings, and Emergency Management."
+            },
+            "number": "5104",
+            "policyArea": {
+                "name": "Water Resources Development"
+            },
+            "title": "National Dam Safety Program Reauthorization Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5104?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-11",
+            "latestAction": {
+                "actionDate": "2023-07-11",
+                "text": "Referred to the House Committee on House Administration."
+            },
+            "number": "4544",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To amend the Help America Vote Act of 2002 to prohibit the use of Federal funds for election administration in States that permit ballot harvesting.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4544?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-04-25",
+            "latestAction": {
+                "actionDate": "2023-11-15",
+                "text": "Forwarded by Subcommittee to Full Committee by Voice Vote."
+            },
+            "number": "2830",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Veteran Improvement Commercial Driver License Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2830?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-04-10",
+            "latestAction": {
+                "actionDate": "2023-04-11",
+                "text": "Referred to the Subcommittee on Highways and Transit."
+            },
+            "number": "2551",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "To amend the Intermodal Surface Transportation Efficiency Act of 1991 to designate a portion of United States Route 74 in North Carolina as a future interstate, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2551?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-01-20",
+            "latestAction": {
+                "actionDate": "2023-01-27",
+                "text": "Referred to the Subcommittee on Innovation, Data, and Commerce."
+            },
+            "number": "413",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "TOTS Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/413?format=json"
+        },
+        {
+            "amendmentNumber": "860",
+            "congress": 118,
+            "introducedDate": "2024-03-12",
+            "latestAction": {
+                "actionDate": "2024-03-12",
+                "actionTime": "14:51:47",
+                "text": "On agreeing to the Edwards amendment (A001) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/860?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-12",
+            "latestAction": {
+                "actionDate": "2024-03-13",
+                "text": "Referred to the Subcommittee on Economic Development, Public Buildings, and Emergency Management."
+            },
+            "number": "7628",
+            "policyArea": {
+                "name": "Law"
+            },
+            "title": "Justice for Victims of Sanctuary Cities Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7628?format=json"
+        }
+    ]
+}

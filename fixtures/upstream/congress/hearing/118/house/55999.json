@@ -1,0 +1,44 @@
+{
+    "hearing": {
+        "associatedMeeting": {
+            "eventId": "116725",
+            "url": "https://api.congress.gov/v3/committee-meeting/118/house/116725?format=json"
+        },
+        "chamber": "House",
+        "citation": "H.Hrg.118",
+        "committees": [
+            {
+                "name": "House Banking, Currency, and Housing Committee",
+                "systemCode": "hsba00",
+                "url": "https://api.congress.gov/v3/committee/house/hsba00?format=json"
+            }
+        ],
+        "congress": 118,
+        "dates": [
+            {
+                "date": "2024-01-10"
+            }
+        ],
+        "formats": [
+            {
+                "type": "Formatted Text",
+                "url": "https://congress.gov/118/chrg/CHRG-118hhrg55999/generated/CHRG-118hhrg55999.htm"
+            },
+            {
+                "type": "PDF",
+                "url": "https://congress.gov/118/chrg/CHRG-118hhrg55999/CHRG-118hhrg55999.pdf"
+            }
+        ],
+        "jacketNumber": 55999,
+        "libraryOfCongressIdentifier": "LC75942",
+        "title": "EXAMINING THE DEPARTMENT OF LABOR FIDUCIARY RULE: IMPLICATIONS FOR RETIREMENT SAVINGS AND ACCESS",
+        "updateDate": "2026-10-31T03:07:05Z"
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "55999"
+    }
+}

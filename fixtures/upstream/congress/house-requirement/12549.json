@@ -1,0 +1,21 @@
+{
+    "houseRequirement": {
+        "activeRecord": true,
+        "frequency": "Not later than 3 years after the date of the Commission's first meeting.",
+        "legalAuthority": "Public Law 115–80, section 2(e); (131 Stat. 1263)",
+        "matchingCommunications": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/house-requirement/12549/matching-communications?format=json"
+        },
+        "nature": "Findings and recommendations of the commission.",
+        "number": 12549,
+        "parentAgency": "Independent Agencies, Boards, and Commissions",
+        "submittingAgency": "National Clinical Care Commission",
+        "submittingOfficial": "The Commission",
+        "updateDate": "2021-11-05"
+    },
+    "request": {
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

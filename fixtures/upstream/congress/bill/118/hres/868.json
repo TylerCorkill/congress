@@ -1,0 +1,75 @@
+{
+    "bill": {
+        "actions": {
+            "count": 3,
+            "url": "https://api.congress.gov/v3/bill/118/hres/868/actions?format=json"
+        },
+        "committees": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hres/868/committees?format=json"
+        },
+        "congress": 118,
+        "cosponsors": {
+            "count": 1,
+            "countIncludingWithdrawnCosponsors": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hres/868/cosponsors?format=json"
+        },
+        "introducedDate": "2023-11-14",
+        "latestAction": {
+            "actionDate": "2023-11-14",
+            "text": "Referred to the House Committee on Science, Space, and Technology."
+        },
+        "legislationUrl": "https://www.congress.gov/bill/118th-congress/house-resolution/868",
+        "number": "868",
+        "originChamber": "House",
+        "originChamberCode": "H",
+        "policyArea": {
+            "name": "Science, Technology, Communications"
+        },
+        "relatedBills": {
+            "count": 2,
+            "url": "https://api.congress.gov/v3/bill/118/hres/868/relatedbills?format=json"
+        },
+        "sponsors": [
+            {
+                "bioguideId": "C001114",
+                "district": 3,
+                "firstName": "John",
+                "fullName": "Rep. Curtis, John R. [R-UT-3]",
+                "isByRequest": "N",
+                "lastName": "Curtis",
+                "middleName": "R.",
+                "party": "R",
+                "state": "UT",
+                "url": "https://api.congress.gov/v3/member/C001114?format=json"
+            }
+        ],
+        "subjects": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hres/868/subjects?format=json"
+        },
+        "summaries": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hres/868/summaries?format=json"
+        },
+        "textVersions": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hres/868/text?format=json"
+        },
+        "title": "Expressing support for the designation of November 15, 2023, as \"National GIS Day\".",
+        "titles": {
+            "count": 2,
+            "url": "https://api.congress.gov/v3/bill/118/hres/868/titles?format=json"
+        },
+        "type": "HRES",
+        "updateDate": "2026-11-30T21:45:55Z",
+        "updateDateIncludingText": "2026-11-30T21:45:55Z"
+    },
+    "request": {
+        "billNumber": "868",
+        "billType": "hres",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

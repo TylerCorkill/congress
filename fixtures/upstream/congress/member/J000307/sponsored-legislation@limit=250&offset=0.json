@@ -1,0 +1,1010 @@
+{
+    "pagination": {
+        "count": 67
+    },
+    "request": {
+        "bioguideId": "j000307",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-10-06",
+            "latestAction": {
+                "actionDate": "2026-10-06",
+                "text": "Referred to the Committee on Financial Services, and in addition to the Committee on Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "10759",
+            "policyArea": {
+                "name": "Foreign Trade and International Finance"
+            },
+            "title": "Tariff Relief for American Development and Employment Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10759?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-24",
+            "latestAction": {
+                "actionDate": "2026-09-24",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "10560",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Skilled JOBS Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10560?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-30",
+            "latestAction": {
+                "actionDate": "2026-04-30",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "8614",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Safe Water in Schools Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8614?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-20",
+            "latestAction": {
+                "actionDate": "2026-07-20",
+                "text": "Referred to the Committee on Foreign Affairs, and in addition to the Committees on the Judiciary, Financial Services, Ways and Means, Oversight and Government Reform, and Energy and Commerce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "9783",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "CANADA FIRE Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9783?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-08",
+            "latestAction": {
+                "actionDate": "2026-06-08",
+                "text": "Referred to the Committee on Education and Workforce, and in addition to the Committee on Energy and Commerce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "1347",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Recognizing the roles and contributions of automotive workers in the United States, with particular recognition of their impact in Michigan, and expressing support for the designation of September 2026 as \"American Automotive Worker Recognition Month\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1347?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-04",
+            "latestAction": {
+                "actionDate": "2026-06-04",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "9149",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "National Diabetes Project Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9149?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-22",
+            "latestAction": {
+                "actionDate": "2026-05-22",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "1321",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Calling on the Government of Nigeria to ensure that all legal proceedings involving Mazi Nnamdi Kanu are conducted in full accordance with Nigeria's constitutional obligations and international human rights commitments.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1321?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-27",
+            "latestAction": {
+                "actionDate": "2026-03-27",
+                "text": "Referred to the Committee on House Administration, and in addition to the Committee on Oversight and Government Reform, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "8140",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Money Where Our Mouths Are Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8140?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-12",
+            "latestAction": {
+                "actionDate": "2026-03-12",
+                "text": "Referred to the Committee on the Judiciary, and in addition to the Committees on Armed Services, and Veterans' Affairs, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "7904",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Protecting America’s Working Dogs Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7904?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-07",
+            "latestAction": {
+                "actionDate": "2026-01-07",
+                "text": "Referred to the Committee on Education and Workforce, and in addition to the Committee on Armed Services, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "6964",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "To amend the National Security Act of 1947 to include school security as an element of the National Security Strategy, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6964?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-07",
+            "latestAction": {
+                "actionDate": "2026-01-07",
+                "text": "Referred to the Committee on Ways and Means, and in addition to the Committees on the Judiciary, and Education and Workforce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "6965",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "IMPROVE Safety for Schools Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6965?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-26",
+            "latestAction": {
+                "actionDate": "2025-12-26",
+                "text": "Referred to the House Committee on Appropriations."
+            },
+            "number": "6932",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "IDEAL Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6932?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-03",
+            "latestAction": {
+                "actionDate": "2025-12-03",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committee on Education and Workforce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "6396",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Kid PROOF Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6396?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-11-21",
+            "latestAction": {
+                "actionDate": "2025-11-22",
+                "text": "Referred to the Subcommittee on Economic Development, Public Buildings, and Emergency Management."
+            },
+            "number": "6264",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Path to Affordable Homes Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6264?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-10-28",
+            "latestAction": {
+                "actionDate": "2025-10-28",
+                "text": "Referred to the House Committee on Appropriations."
+            },
+            "number": "5851",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Keep America Flying Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5851?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-26",
+            "latestAction": {
+                "actionDate": "2025-09-26",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committees on Education and Workforce, and Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "5582",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Patients Deserve Price Tags Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5582?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-29",
+            "latestAction": {
+                "actionDate": "2026-02-12",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Energy and Natural Resources."
+            },
+            "number": "3617",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Securing America’s Critical Minerals Supply Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3617?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-01",
+            "latestAction": {
+                "actionDate": "2025-12-11",
+                "text": "Forwarded by Subcommittee to Full Committee (Amended) by Voice Vote."
+            },
+            "number": "3149",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "App Store Accountability Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3149?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-02",
+            "latestAction": {
+                "actionDate": "2025-06-12",
+                "text": "Became Public Law No: 119-15."
+            },
+            "number": "87",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Providing congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to \"California State Motor Vehicle and Engine Pollution Control Standards; Heavy-Duty Vehicle and Engine Emission Warranty and Maintenance Provisions; Advanced Clean Trucks; Zero Emission Airport Shuttle; Zero-Emission Power Train Certification; Waiver of Preemption; Notice of Decision\".",
+            "type": "HJRES",
+            "url": "https://api.congress.gov/v3/bill/119/hjres/87?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-27",
+            "latestAction": {
+                "actionDate": "2025-04-29",
+                "text": "Received in the Senate. Read twice. Placed on Senate Legislative Calendar under General Orders. Calendar No. 62."
+            },
+            "number": "2444",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Promoting Resilient Supply Chains Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2444?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-25",
+            "latestAction": {
+                "actionDate": "2025-03-25",
+                "text": "Referred to the Subcommittee on Coast Guard and Maritime Transportation."
+            },
+            "number": "2328",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Soo Locks Security and Economic Reporting Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2328?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-25",
+            "latestAction": {
+                "actionDate": "2025-03-25",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "2327",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Air National Guard Squadron Preservation Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2327?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-14",
+            "latestAction": {
+                "actionDate": "2025-03-14",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "223",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Honoring the 108th anniversary of Selfridge Air National Guard Base and the contributions of Selfridge Air National Guard Base to the military and national security of the United States.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/223?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-10",
+            "latestAction": {
+                "actionDate": "2025-03-10",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "1999",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Disclose GIFT Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1999?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-05",
+            "latestAction": {
+                "actionDate": "2025-03-05",
+                "text": "Referred to the Subcommittee on Water Resources and Environment."
+            },
+            "number": "194",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Expressing support for the designation of March 6, 2025, as \"Great Lakes Day\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/194?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-03",
+            "latestAction": {
+                "actionDate": "2025-03-03",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "1796",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Sickle Cell Disease and Other Heritable Blood Disorders Research, Surveillance, Prevention, and Treatment Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1796?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-24",
+            "latestAction": {
+                "actionDate": "2025-04-09",
+                "text": "Forwarded by Subcommittee to Full Committee (Amended) by Voice Vote."
+            },
+            "number": "1527",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Reforming Education for Veterans Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1527?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-28",
+            "latestAction": {
+                "actionDate": "2025-01-28",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "782",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Reignite Hope Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/782?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-12-11",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Trade."
+            },
+            "number": "10366",
+            "policyArea": {
+                "name": "Foreign Trade and International Finance"
+            },
+            "title": "AGOA Extension and Enhancement Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10366?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-12-11",
+            "latestAction": {
+                "actionDate": "2024-12-11",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "10364",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "App Store Accountability Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10364?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-12-11",
+            "latestAction": {
+                "actionDate": "2024-12-11",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "10365",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "PEPFAR Extension and Reform Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10365?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-09",
+            "latestAction": {
+                "actionDate": "2024-09-09",
+                "text": "Referred to the Committee on Oversight and Accountability, and in addition to the Committee on Foreign Affairs, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "1429",
+            "policyArea": {
+                "name": "Sports and Recreation"
+            },
+            "title": "Congratulating the Olympians and Paralympians of Michigan who competed in the 2024 Olympics and Paralympics in Paris, France.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1429?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-28",
+            "latestAction": {
+                "actionDate": "2024-07-23",
+                "text": "Forwarded by Subcommittee to Full Committee (Amended) by Voice Vote."
+            },
+            "number": "8893",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Preserving Veterans’ Legacy Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8893?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-27",
+            "latestAction": {
+                "actionDate": "2024-11-20",
+                "actionTime": "13:35:49",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "1328",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Recognizing the actions of the Rapid Support Forces and allied militias in the Darfur region of Sudan against non-Arab ethnic communities as acts of genocide.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1328?format=json"
+        },
+        {
+            "amendmentNumber": "996",
+            "congress": 118,
+            "introducedDate": "2024-06-14",
+            "latestAction": {
+                "actionDate": "2024-06-14",
+                "actionTime": "10:54:05",
+                "text": "On agreeing to the James amendment (A038) Agreed to by recorded vote: 272 - 144 (Roll no. 277)."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/996?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-07",
+            "latestAction": {
+                "actionDate": "2024-06-27",
+                "text": "Forwarded by Subcommittee to Full Committee (Amended) by Voice Vote."
+            },
+            "number": "8661",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Reforming Education for Veterans Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8661?format=json"
+        },
+        {
+            "amendmentNumber": "936",
+            "congress": 118,
+            "introducedDate": "2024-06-04",
+            "latestAction": {
+                "actionDate": "2024-06-04",
+                "actionTime": "13:38:39",
+                "text": "On agreeing to the James amendment (A009) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/936?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-03",
+            "latestAction": {
+                "actionDate": "2024-06-03",
+                "text": "Referred to the House Committee on Education and the Workforce."
+            },
+            "number": "8593",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "AFTER SCHOOL Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8593?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-24",
+            "latestAction": {
+                "actionDate": "2024-07-23",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "8571",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Protecting America’s Working Dogs Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8571?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-08",
+            "latestAction": {
+                "actionDate": "2024-05-16",
+                "text": "Ordered to be Reported (Amended) by Voice Vote."
+            },
+            "number": "8310",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Bipartisan BRIDGE to DRC Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8310?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-01",
+            "latestAction": {
+                "actionDate": "2024-09-23",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Environment and Public Works."
+            },
+            "number": "136",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to \"Multi-Pollutant Emissions Standards for Model Years 2027 and Later Light-Duty and Medium-Duty Vehicles\".",
+            "type": "HJRES",
+            "url": "https://api.congress.gov/v3/bill/118/hjres/136?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-02",
+            "latestAction": {
+                "actionDate": "2024-09-18",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Finance."
+            },
+            "number": "7858",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "TELEMH Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7858?format=json"
+        },
+        {
+            "amendmentNumber": "871",
+            "congress": 118,
+            "introducedDate": "2024-03-21",
+            "latestAction": {
+                "actionDate": "2024-03-21",
+                "actionTime": "15:58:06",
+                "text": "On agreeing to the James amendment (A004) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/871?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-06",
+            "latestAction": {
+                "actionDate": "2024-03-21",
+                "text": "Ordered to be Reported in the Nature of a Substitute (Amended) by the Yeas and Nays: 36 - 13."
+            },
+            "number": "7256",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "U.S.-South Africa Bilateral Relations Review Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7256?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-01-25",
+            "latestAction": {
+                "actionDate": "2024-09-10",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Foreign Relations."
+            },
+            "number": "7089",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Global Anti-Human Trafficking Enhancement Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7089?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-01-09",
+            "latestAction": {
+                "actionDate": "2024-01-09",
+                "text": "Referred to the House Committee on Education and the Workforce."
+            },
+            "number": "953",
+            "policyArea": {
+                "name": "Sports and Recreation"
+            },
+            "title": "Congratulating the University of Michigan Wolverines on their undefeated season and for winning the 2024 National Collegiate Athletic Association Division I College Football Playoff National Championship Game.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/953?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-29",
+            "latestAction": {
+                "actionDate": "2023-11-29",
+                "text": "Referred to the Committee on Financial Services, and in addition to the Committees on Foreign Affairs, the Judiciary, and Oversight and Accountability, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "6505",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "FREED Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6505?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-09",
+            "latestAction": {
+                "actionDate": "2024-05-07",
+                "actionTime": "17:09:37",
+                "text": "The Chair directed the Clerk to notify the Senate of the action of the House."
+            },
+            "number": "98",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the National Labor Relations Board relating to \"Standard for Determining Joint Employer Status\".",
+            "type": "HJRES",
+            "url": "https://api.congress.gov/v3/bill/118/hjres/98?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-01",
+            "latestAction": {
+                "actionDate": "2023-11-03",
+                "text": "Referred to the Subcommittee on Innovation, Data, and Commerce."
+            },
+            "number": "6149",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Protecting Kids on Social Media Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6149?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-01",
+            "latestAction": {
+                "actionDate": "2023-11-01",
+                "text": "Referred to the Committee on Education and the Workforce, and in addition to the Committee on Armed Services, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "6150",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "To amend the National Security Act of 1947 to include school security as an element of the National Security Strategy, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6150?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-01",
+            "latestAction": {
+                "actionDate": "2023-11-01",
+                "text": "Referred to the Committee on Ways and Means, and in addition to the Committees on the Judiciary, and Education and the Workforce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "6151",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "IMPROVE Safety for Schools Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6151?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-10-06",
+            "latestAction": {
+                "actionDate": "2023-10-25",
+                "text": "Referred to the House Committee on Education and the Workforce."
+            },
+            "number": "5902",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Disclose GIFT Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5902?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-05",
+            "latestAction": {
+                "actionDate": "2023-09-05",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "87",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Proposing an amendment to the Constitution of the United States to establish an upper limit on the age of eligibility for service as President, Vice President, or Member of Congress.",
+            "type": "HJRES",
+            "url": "https://api.congress.gov/v3/bill/118/hjres/87?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-05",
+            "latestAction": {
+                "actionDate": "2023-09-05",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "5346",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Creating Schedule F in the Excepted Service Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5346?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-05",
+            "latestAction": {
+                "actionDate": "2023-09-05",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "86",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Proposing an amendment to the Constitution of the United States to limit the number of years during which an individual may serve as a Member of Congress.",
+            "type": "HJRES",
+            "url": "https://api.congress.gov/v3/bill/118/hjres/86?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-11",
+            "latestAction": {
+                "actionDate": "2023-07-14",
+                "text": "Referred to the Subcommittee on Energy, Climate and Grid Security."
+            },
+            "number": "4548",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "BRIDGE to DRC Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4548?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-10",
+            "latestAction": {
+                "actionDate": "2023-07-10",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "4520",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Reignite Hope Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4520?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-17",
+            "latestAction": {
+                "actionDate": "2023-07-27",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Environment and Public Works."
+            },
+            "number": "3399",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Soo Locks Security and Economic Reporting Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3399?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-22",
+            "latestAction": {
+                "actionDate": "2023-06-22",
+                "text": "Referred to the Committee on House Administration, and in addition to the Committee on Oversight and Accountability, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "4287",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Money Where Our Mouths Are Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4287?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-14",
+            "latestAction": {
+                "actionDate": "2023-06-16",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "4101",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Road To Recovery Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4101?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-05",
+            "latestAction": {
+                "actionDate": "2023-11-02",
+                "text": "Subcommittee Hearings Held"
+            },
+            "number": "3816",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Veterans’ Entry to Apprenticeship Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3816?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-05",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Trade."
+            },
+            "number": "3095",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Address Iran’s Malign Posture Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3095?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-04-27",
+            "latestAction": {
+                "actionDate": "2023-04-27",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "2951",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "No American Tax Dollars To CCP Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2951?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-02-21",
+            "latestAction": {
+                "actionDate": "2023-02-21",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "145",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Opposing the Republic of South Africa's hosting of military exercises with the People's Republic of China and the Russian Federation, and calling on the Biden administration to conduct a thorough review of the United States-South Africa relationship.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/145?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-02-08",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Social Security."
+            },
+            "number": "875",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Protecting Social Security and Medicare Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/875?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-02-02",
+            "latestAction": {
+                "actionDate": "2023-02-02",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "95",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Honoring the 106th anniversary of Selfridge Air National Guard Base and the contributions of Selfridge Air National Guard Base to the military and national security of the United States.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/95?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-12",
+            "latestAction": {
+                "actionDate": "2024-03-12",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "7633",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "“Enhance Cooperation Against Terrorism Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7633?format=json"
+        }
+    ]
+}

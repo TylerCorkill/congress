@@ -1,0 +1,58 @@
+{
+    "houseRollCallVote": {
+        "congress": 118,
+        "identifier": 11822024478,
+        "legislationNumber": "915",
+        "legislationType": "HRES",
+        "legislationUrl": "https://www.congress.gov/bill/118/house-resolution/915",
+        "result": "Passed",
+        "rollCallNumber": 478,
+        "sessionNumber": 2,
+        "sourceDataURL": "https://clerk.house.gov/evs/2024/roll478.xml",
+        "startDate": "2024-11-21T10:54:00-05:00",
+        "updateDate": "2025-05-30T23:26:26-04:00",
+        "votePartyTotal": [
+            {
+                "nayTotal": 4,
+                "notVotingTotal": 25,
+                "party": {
+                    "name": "Republican",
+                    "type": "R"
+                },
+                "presentTotal": 0,
+                "voteParty": "R",
+                "yeaTotal": 190
+            },
+            {
+                "nayTotal": 2,
+                "notVotingTotal": 29,
+                "party": {
+                    "name": "Democrat",
+                    "type": "D"
+                },
+                "presentTotal": 0,
+                "voteParty": "D",
+                "yeaTotal": 182
+            },
+            {
+                "nayTotal": 0,
+                "notVotingTotal": 0,
+                "party": {
+                    "name": "Independent",
+                    "type": "I"
+                },
+                "presentTotal": 0,
+                "voteParty": "I",
+                "yeaTotal": 0
+            }
+        ],
+        "voteQuestion": "On Motion to Suspend the Rules and Agree",
+        "voteType": "2/3 Yea-And-Nay"
+    },
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "session": "2"
+    }
+}

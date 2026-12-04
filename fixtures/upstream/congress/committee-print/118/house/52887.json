@@ -1,0 +1,54 @@
+{
+    "committeePrint": [
+        {
+            "associatedBills": [
+                {
+                    "congress": 118,
+                    "number": "3559",
+                    "type": "HR",
+                    "url": "https://api.congress.gov/v3/bill/118/hr/3559?format=json"
+                },
+                {
+                    "congress": 118,
+                    "number": "3796",
+                    "type": "HR",
+                    "url": "https://api.congress.gov/v3/bill/118/hr/3796?format=json"
+                },
+                {
+                    "congress": 118,
+                    "number": "3935",
+                    "type": "HR",
+                    "url": "https://api.congress.gov/v3/bill/118/hr/3935?format=json"
+                }
+            ],
+            "chamber": "House",
+            "citation": "118-11",
+            "committees": [
+                {
+                    "name": "Rules Committee",
+                    "systemCode": "hsru00",
+                    "url": "https://api.congress.gov/v3/committee/house/hsru00?format=json"
+                }
+            ],
+            "congress": 118,
+            "jacketNumber": 52887,
+            "number": "11",
+            "text": {
+                "count": 4,
+                "url": "https://api.congress.gov/v3/committee-print/118/house/52887/text?format=json"
+            },
+            "title": "RULES COMMITTEE PRINT 118-11 TEXT OF H.R. 3935, SECURING GROWTH AND ROBUST LEADERSHIP IN AMERICAN AVIATION ACT",
+            "updateDate": "2026-02-25T20:03:20Z"
+        }
+    ],
+    "pagination": {
+        "count": 1
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "52887"
+    }
+}

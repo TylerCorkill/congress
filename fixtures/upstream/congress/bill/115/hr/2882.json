@@ -1,0 +1,75 @@
+{
+    "bill": {
+        "actions": {
+            "count": 4,
+            "url": "https://api.congress.gov/v3/bill/115/hr/2882/actions?format=json"
+        },
+        "committees": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/115/hr/2882/committees?format=json"
+        },
+        "congress": 115,
+        "constitutionalAuthorityStatementText": "<pre>[Congressional Record Volume 163, Number 99 (Monday, June 12, 2017)]\nFrom the Congressional Record Online through the Government Publishing Office [<a href='http://www.gpo.gov'>www.gpo.gov</a>]\nBy Mr. KILMER:\nH.R. 2882.\nCongress has the power to enact this legislation pursuant\nto the following:\nArticle 1, Section 8, Clause 1\nArticle 1, Section 8, Clause 3\nArticle 1, Section 8, Clause 18\n[Page H4855]\n</pre>",
+        "cosponsors": {
+            "count": 1,
+            "countIncludingWithdrawnCosponsors": 1,
+            "url": "https://api.congress.gov/v3/bill/115/hr/2882/cosponsors?format=json"
+        },
+        "introducedDate": "2017-06-12",
+        "latestAction": {
+            "actionDate": "2018-05-22",
+            "text": "Referred to the Subcommittee on Environment."
+        },
+        "legislationUrl": "https://www.congress.gov/bill/115th-congress/house-bill/2882",
+        "number": "2882",
+        "originChamber": "House",
+        "originChamberCode": "H",
+        "policyArea": {
+            "name": "Science, Technology, Communications"
+        },
+        "relatedBills": {
+            "count": 3,
+            "url": "https://api.congress.gov/v3/bill/115/hr/2882/relatedbills?format=json"
+        },
+        "sponsors": [
+            {
+                "bioguideId": "K000381",
+                "district": 6,
+                "firstName": "Derek",
+                "fullName": "Rep. Kilmer, Derek [D-WA-6]",
+                "isByRequest": "N",
+                "lastName": "Kilmer",
+                "party": "D",
+                "state": "WA",
+                "url": "https://api.congress.gov/v3/member/K000381?format=json"
+            }
+        ],
+        "subjects": {
+            "count": 11,
+            "url": "https://api.congress.gov/v3/bill/115/hr/2882/subjects?format=json"
+        },
+        "summaries": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/115/hr/2882/summaries?format=json"
+        },
+        "textVersions": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/115/hr/2882/text?format=json"
+        },
+        "title": "Ocean Acidification Innovation Act of 2017",
+        "titles": {
+            "count": 3,
+            "url": "https://api.congress.gov/v3/bill/115/hr/2882/titles?format=json"
+        },
+        "type": "HR",
+        "updateDate": "2025-08-11T16:33:21Z",
+        "updateDateIncludingText": "2025-08-11T16:33:21Z"
+    },
+    "request": {
+        "billNumber": "2882",
+        "billType": "hr",
+        "congress": "115",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

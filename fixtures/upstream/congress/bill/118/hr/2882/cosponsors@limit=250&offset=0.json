@@ -1,0 +1,103 @@
+{
+    "cosponsors": [
+        {
+            "bioguideId": "S001218",
+            "district": 1,
+            "firstName": "Melanie",
+            "fullName": "Rep. Stansbury, Melanie Ann [D-NM-1]",
+            "isOriginalCosponsor": true,
+            "lastName": "Stansbury",
+            "middleName": "Ann",
+            "party": "D",
+            "sponsorshipDate": "2023-04-26",
+            "state": "NM",
+            "url": "https://api.congress.gov/v3/member/S001218?format=json"
+        },
+        {
+            "bioguideId": "V000136",
+            "district": 2,
+            "firstName": "Gabe",
+            "fullName": "Rep. Vasquez, Gabe [D-NM-2]",
+            "isOriginalCosponsor": false,
+            "lastName": "Vasquez",
+            "party": "D",
+            "sponsorshipDate": "2023-09-01",
+            "state": "NM",
+            "url": "https://api.congress.gov/v3/member/V000136?format=json"
+        },
+        {
+            "bioguideId": "C001053",
+            "district": 4,
+            "firstName": "Tom",
+            "fullName": "Rep. Cole, Tom [R-OK-4]",
+            "isOriginalCosponsor": false,
+            "lastName": "Cole",
+            "party": "R",
+            "sponsorshipDate": "2023-09-13",
+            "state": "OK",
+            "url": "https://api.congress.gov/v3/member/C001053?format=json"
+        },
+        {
+            "bioguideId": "N000191",
+            "district": 2,
+            "firstName": "Joe",
+            "fullName": "Rep. Neguse, Joe [D-CO-2]",
+            "isOriginalCosponsor": false,
+            "lastName": "Neguse",
+            "party": "D",
+            "sponsorshipDate": "2023-10-20",
+            "state": "CO",
+            "url": "https://api.congress.gov/v3/member/N000191?format=json"
+        },
+        {
+            "bioguideId": "P000619",
+            "district": 0,
+            "firstName": "Mary",
+            "fullName": "Rep. Peltola, Mary Sattler [D-AK-At Large]",
+            "isOriginalCosponsor": false,
+            "lastName": "Peltola",
+            "middleName": "Sattler",
+            "party": "D",
+            "sponsorshipDate": "2023-11-13",
+            "state": "AK",
+            "url": "https://api.congress.gov/v3/member/P000619?format=json"
+        },
+        {
+            "bioguideId": "L000273",
+            "district": 3,
+            "firstName": "Teresa",
+            "fullName": "Rep. Leger Fernandez, Teresa [D-NM-3]",
+            "isOriginalCosponsor": false,
+            "lastName": "Leger Fernandez",
+            "party": "D",
+            "sponsorshipDate": "2023-11-14",
+            "state": "NM",
+            "url": "https://api.congress.gov/v3/member/L000273?format=json"
+        },
+        {
+            "bioguideId": "J000295",
+            "district": 14,
+            "firstName": "David",
+            "fullName": "Rep. Joyce, David P. [R-OH-14]",
+            "isOriginalCosponsor": false,
+            "lastName": "Joyce",
+            "middleName": "P.",
+            "party": "R",
+            "sponsorshipDate": "2023-12-01",
+            "state": "OH",
+            "url": "https://api.congress.gov/v3/member/J000295?format=json"
+        }
+    ],
+    "pagination": {
+        "count": 7,
+        "countIncludingWithdrawnCosponsors": 7
+    },
+    "request": {
+        "billNumber": "2882",
+        "billType": "hr",
+        "billUrl": "https://api.congress.gov/v3/bill/118/hr/2882?format=json",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

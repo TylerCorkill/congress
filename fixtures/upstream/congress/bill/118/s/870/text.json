@@ -1,0 +1,105 @@
+{
+    "pagination": {
+        "count": 5
+    },
+    "request": {
+        "billNumber": "870",
+        "billType": "s",
+        "billUrl": "https://api.congress.gov/v3/bill/118/s/870?format=json",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "textVersions": [
+        {
+            "date": null,
+            "formats": [
+                {
+                    "type": "Formatted Text",
+                    "url": "https://www.congress.gov/118/bills/s870/BILLS-118s870enr.htm"
+                },
+                {
+                    "type": "PDF",
+                    "url": "https://www.congress.gov/118/bills/s870/BILLS-118s870enr.pdf"
+                },
+                {
+                    "type": "Formatted XML",
+                    "url": "https://www.congress.gov/118/bills/s870/BILLS-118s870enr.xml"
+                }
+            ],
+            "type": "Enrolled Bill"
+        },
+        {
+            "date": "2024-05-08T04:00:00Z",
+            "formats": [
+                {
+                    "type": "Formatted Text",
+                    "url": "https://www.congress.gov/118/bills/s870/BILLS-118s870eah.htm"
+                },
+                {
+                    "type": "PDF",
+                    "url": "https://www.congress.gov/118/bills/s870/BILLS-118s870eah.pdf"
+                },
+                {
+                    "type": "Formatted XML",
+                    "url": "https://www.congress.gov/118/bills/s870/BILLS-118s870eah.xml"
+                }
+            ],
+            "type": "Engrossed Amendment House"
+        },
+        {
+            "date": "2023-04-20T04:00:00Z",
+            "formats": [
+                {
+                    "type": "Formatted Text",
+                    "url": "https://www.congress.gov/118/bills/s870/BILLS-118s870es.htm"
+                },
+                {
+                    "type": "PDF",
+                    "url": "https://www.congress.gov/118/bills/s870/BILLS-118s870es.pdf"
+                },
+                {
+                    "type": "Formatted XML",
+                    "url": "https://www.congress.gov/118/bills/s870/BILLS-118s870es.xml"
+                }
+            ],
+            "type": "Engrossed in Senate"
+        },
+        {
+            "date": "2023-03-21T04:00:00Z",
+            "formats": [
+                {
+                    "type": "Formatted Text",
+                    "url": "https://www.congress.gov/118/bills/s870/BILLS-118s870pcs.htm"
+                },
+                {
+                    "type": "PDF",
+                    "url": "https://www.congress.gov/118/bills/s870/BILLS-118s870pcs.pdf"
+                },
+                {
+                    "type": "Formatted XML",
+                    "url": "https://www.congress.gov/118/bills/s870/BILLS-118s870pcs.xml"
+                }
+            ],
+            "type": "Placed on Calendar Senate"
+        },
+        {
+            "date": "2024-07-10T03:59:59Z",
+            "formats": [
+                {
+                    "type": "Formatted Text",
+                    "url": "https://www.congress.gov/118/plaws/publ67/PLAW-118publ67.htm"
+                },
+                {
+                    "type": "PDF",
+                    "url": "https://www.congress.gov/118/plaws/publ67/PLAW-118publ67.pdf"
+                },
+                {
+                    "type": "United States Legislative Markup",
+                    "url": "https://www.congress.gov/118/plaws/publ67/PLAW-118publ67_uslm.xml"
+                }
+            ],
+            "type": "Public Law"
+        }
+    ]
+}

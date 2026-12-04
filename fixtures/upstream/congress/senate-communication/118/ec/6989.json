@@ -1,0 +1,30 @@
+{
+    "request": {
+        "communicationNum": "6989",
+        "congress": "118",
+        "contentType": "application/json",
+        "execCommunicationType": "ec",
+        "format": "json"
+    },
+    "senateCommunication": {
+        "abstract": "A communication from the Management Analyst, Federal Aviation Administration, Department of Transportation, transmitting, pursuant to law, the report of a rule entitled \"Airworthiness Directives; Airbus SAS Airplanes\" ((RIN2120-AA64)(Docket No. FAA-2024-2139)) received in the Office of the President of the Senate on December 20, 2024; to the Committee on Commerce, Science, and Transportation.",
+        "chamber": "Senate",
+        "committees": [
+            {
+                "name": "Commerce, Science, and Transportation Committee",
+                "referralDate": "2024-12-20",
+                "systemCode": "sscm00",
+                "url": "https://api.congress.gov/v3/committee/senate/sscm00?format=json"
+            }
+        ],
+        "communicationType": {
+            "code": "EC",
+            "name": "Executive Communication"
+        },
+        "congress": 118,
+        "congressionalRecordDate": "2024-12-20",
+        "number": 6989,
+        "sessionNumber": 2,
+        "updateDate": "2024-12-21T11:15:14Z"
+    }
+}

@@ -1,0 +1,17 @@
+{
+    "houseRequirement": {
+        "activeRecord": true,
+        "frequency": "Not later than 5 years after the date on which a contract is entered into.",
+        "legalAuthority": "38 U.S.C. 3001 note; Public Law 115–48, section 116(f)(2)(B); (131 Stat. 988)",
+        "nature": "Final assessment of the Department of Veterans Affairs high technology pilot program.",
+        "number": 12557,
+        "parentAgency": "Legislative Branch",
+        "submittingAgency": "Government Accountability Office",
+        "submittingOfficial": "Comptroller General",
+        "updateDate": "2021-11-05"
+    },
+    "request": {
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

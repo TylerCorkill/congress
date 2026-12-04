@@ -1,0 +1,30 @@
+{
+    "request": {
+        "communicationNum": "193",
+        "congress": "118",
+        "contentType": "application/json",
+        "execCommunicationType": "pom",
+        "format": "json"
+    },
+    "senateCommunication": {
+        "abstract": "A joint resolution adopted by the Legislature of the State of California requesting the federal Centers for Disease Control and Prevention conduct further investigation into the concerns raised regarding potential health impacts attributed to pollution in the Tijuana River; to the Committee on Health, Education, Labor, and Pensions.",
+        "chamber": "Senate",
+        "committees": [
+            {
+                "name": "Health, Education, Labor, and Pensions Committee",
+                "referralDate": "2024-12-20",
+                "systemCode": "sshr00",
+                "url": "https://api.congress.gov/v3/committee/senate/sshr00?format=json"
+            }
+        ],
+        "communicationType": {
+            "code": "POM",
+            "name": "Petition or Memorial"
+        },
+        "congress": 118,
+        "congressionalRecordDate": "2024-12-20",
+        "number": 193,
+        "sessionNumber": 2,
+        "updateDate": "2024-12-21T11:15:15Z"
+    }
+}

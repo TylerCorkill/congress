@@ -1,0 +1,458 @@
+{
+    "pagination": {
+        "count": 29
+    },
+    "relatedBills": [
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-08",
+                "text": "Referred to the Subcommittee on Border Security and Enforcement."
+            },
+            "number": 29,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "Border Safety and Security Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/29?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-08",
+                "text": "Referred to the Subcommittee on Border Security and Enforcement."
+            },
+            "number": 336,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "Finish the Wall Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/336?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Trade."
+            },
+            "number": 1401,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "END FENTANYL Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1401?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": 2432,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "Migrant Processing and Protection Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2432?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": 2436,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "Visa Overstays Penalties Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2436?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-04-10",
+                "text": "Referred to the House Committee on Homeland Security."
+            },
+            "number": 2557,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "CBP Workload Staffing Model Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2557?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-04-13",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": 2580,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "Ensuring United Families at the Border Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2580?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-04-25",
+                "text": "Referred to the Subcommittee on Transportation and Maritime Security."
+            },
+            "number": 2843,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "Crime Doesn’t Fly Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2843?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-03-18",
+                "text": "Became Public Law No: 118-43."
+            },
+            "number": 206,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "END FENTANYL Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/206?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Social Security."
+            },
+            "number": 319,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "Legal Workforce Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/319?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-08",
+                "text": "Referred to the Subcommittee on Border Security and Enforcement."
+            },
+            "number": 596,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "Anti-Border Corruption Improvement Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/596?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-05-05",
+                "text": "Placed on the Union Calendar, Calendar No. 30."
+            },
+            "number": 1690,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                },
+                {
+                    "identifiedBy": "House",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "ORDER Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1690?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-22",
+                "text": "Referred to the Subcommittee on Transportation and Maritime Security."
+            },
+            "number": 1703,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "SECURE Flights Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1703?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": 2417,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "Protection of Children Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2417?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": 2453,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "Immigration Parole Reform Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2453?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Trade."
+            },
+            "number": 2640,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                },
+                {
+                    "identifiedBy": "House",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "Border Security and Enforcement Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2640?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Trade."
+            },
+            "number": 2794,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                },
+                {
+                    "identifiedBy": "House",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "Border Reinforcement Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2794?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-02-16",
+                "text": "Read twice and referred to the Committee on the Judiciary."
+            },
+            "number": 505,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "Immigration Parole Reform Act of 2023",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/505?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-22",
+                "text": "Read twice and referred to the Committee on the Judiciary."
+            },
+            "number": 918,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "SECURE Flights Act of 2023",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/918?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-05-10",
+                "actionTime": "18:21:38",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": 383,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "House",
+                    "type": "Procedurally related"
+                },
+                {
+                    "identifiedBy": "House",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "Providing for consideration of the bill (H.R. 2) to secure the borders of the United States, and for other purposes, and providing for consideration of the bill (H.R. 1163) to provide incentives for States to recover fraudulently paid Federal and State unemployment compensation, and for other purposes.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/383?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-09-29",
+                "actionTime": "13:51:45",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": 5525,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "Continuing Appropriations and Border Security Enhancement Act, 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5525?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-07",
+                "text": "Sponsor introductory remarks on measure. (CR H6733-6734)"
+            },
+            "number": 6477,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "To amend the Immigration and Nationality Act to reform the process for inspection of applicants for admission.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6477?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-06-07",
+                "text": "Read twice and referred to the Committee on the Judiciary."
+            },
+            "number": 1857,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Related bill"
+                }
+            ],
+            "title": "ANTI-Drugs Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/1857?format=json"
+        },
+        {
+            "congress": 119,
+            "latestAction": {
+                "actionDate": "2026-07-07",
+                "text": "Referred to the Subcommittee on Transportation and Maritime Security."
+            },
+            "number": 9200,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Cross-Congress related bill"
+                }
+            ],
+            "title": "Secure the Border Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9200?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-01-11",
+                "text": "Committee on Banking, Housing, and Urban Affairs. Hearings held."
+            },
+            "number": 2824,
+            "relationshipDetails": [
+                {
+                    "identifiedBy": "CRS",
+                    "type": "Identical bill"
+                }
+            ],
+            "title": "Secure the Border Act of 2023",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/118/s/2824?format=json"
+        }
+    ],
+    "request": {
+        "billNumber": "2",
+        "billType": "hr",
+        "billUrl": "https://api.congress.gov/v3/bill/118/hr/2?format=json",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

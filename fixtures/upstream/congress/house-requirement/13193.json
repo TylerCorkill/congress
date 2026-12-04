@@ -1,0 +1,17 @@
+{
+    "houseRequirement": {
+        "activeRecord": true,
+        "frequency": "Not later than June 18, 2022.",
+        "legalAuthority": "Public Law 116–224, section 133(b); (134 Stat. 1084)",
+        "nature": "Study on United States plastic pollution data.",
+        "number": 13193,
+        "parentAgency": "Department of Commerce",
+        "submittingAgency": "National Oceanic and Atmospheric Administration",
+        "submittingOfficial": "Under Secretary of Commerce",
+        "updateDate": "2021-11-05"
+    },
+    "request": {
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

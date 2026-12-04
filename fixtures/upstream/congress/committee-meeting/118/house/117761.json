@@ -1,0 +1,358 @@
+{
+    "committeeMeeting": {
+        "chamber": "House",
+        "committees": [
+            {
+                "name": "House Veterans' Affairs Subcommittee on Health",
+                "systemCode": "hsvr03",
+                "url": "https://api.congress.gov/v3/committee/house/hsvr03?format=json"
+            }
+        ],
+        "congress": 118,
+        "date": "2024-12-17T19:30:00Z",
+        "eventId": "117761",
+        "hearingTranscript": [
+            {
+                "jacketNumber": 58137,
+                "url": "https://api.congress.gov/v3/hearing/118/house/58137?format=json"
+            }
+        ],
+        "location": {
+            "building": "Cannon House Office Building",
+            "room": "360"
+        },
+        "meetingDocuments": [
+            {
+                "description": "H.R. 10267, To improve the provision of care and services under the Veterans Community Care Program of the Department of Veterans Affairs, and for other purposes (Chairman Bost)",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 10267, To improve the provision of care and services under the Veterans Community Care Program of the Department of Veterans Affairs, and for other purposes (Chairman Bost)",
+                "url": "https://www.congress.gov/118/meeting/house/117761/documents/BILLS-11810267ih.pdf"
+            },
+            {
+                "description": "H.R. 3176, Veterans Health Care Freedom Act (Rep. Biggs)",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 3176, Veterans Health Care Freedom Act (Rep. Biggs)",
+                "url": "https://www.congress.gov/118/meeting/house/117761/documents/BILLS-1183176ih.pdf"
+            },
+            {
+                "description": "H.R. 6333, Veterans Emergency Care Reimbursement Act of 2023 (Rep. Dingell)",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 6333, Veterans Emergency Care Reimbursement Act of 2023 (Rep. Dingell)",
+                "url": "https://www.congress.gov/118/meeting/house/117761/documents/BILLS-1186333ih.pdf"
+            },
+            {
+                "description": "H.R. 8481, Emergency Community Care Notification Time Adjustment Act of 2024 (Rep. Mast)",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 8481, Emergency Community Care Notification Time Adjustment Act of 2024 (Rep. Mast)",
+                "url": "https://www.congress.gov/118/meeting/house/117761/documents/BILLS-1188481ih.pdf"
+            },
+            {
+                "description": "H.R. 10012, To amend title 38, United States Code, to include eyeglass lens fittings in the category of medical services authorized to be furnished to veterans under the Veterans Community Care Program, and for other purposes (Rep. Maloy)",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 10012, To amend title 38, United States Code, to include eyeglass lens fittings in the category of medical services authorized to be furnished to veterans under the Veterans Community Care Program, and for other purposes (Rep. Maloy)",
+                "url": "https://www.congress.gov/118/meeting/house/117761/documents/BILLS-11810012ih.pdf"
+            },
+            {
+                "description": "H.R. 9924, What Works for Preventing Veteran Suicide Act (Rep. Landsman)",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 9924, What Works for Preventing Veteran Suicide Act (Rep. Landsman)",
+                "url": "https://www.congress.gov/118/meeting/house/117761/documents/BILLS-1189924ih.pdf"
+            },
+            {
+                "description": "Witness List",
+                "documentType": "Hearing: Witness List",
+                "format": "PDF",
+                "name": "Witness List",
+                "url": "https://www.congress.gov/118/meeting/house/117761/documents/HHRG-118-VR03-WList-20241217.pdf"
+            },
+            {
+                "description": "Statement for the Record - Disabled American Veterans",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Statement for the Record - Disabled American Veterans",
+                "url": "https://www.congress.gov/118/meeting/house/117761/documents/HHRG-118-VR03-20241217-SD002.pdf"
+            },
+            {
+                "description": "H.R. 8347, Improving Menopause Care for Veterans Act of 2024 (Rep. Brownley)",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 8347, Improving Menopause Care for Veterans Act of 2024 (Rep. Brownley)",
+                "url": "https://www.congress.gov/118/meeting/house/117761/documents/BILLS-1188347ih.pdf"
+            },
+            {
+                "description": "Hearing Notice",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Hearing Notice",
+                "url": "https://www.congress.gov/118/meeting/house/117761/documents/HHRG-118-VR03-20241217-SD001.pdf"
+            },
+            {
+                "description": "H.R. 214, Veterans’ True Choice Act of 2023 (Rep. Steube)",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 214, Veterans’ True Choice Act of 2023 (Rep. Steube)",
+                "url": "https://www.congress.gov/118/meeting/house/117761/documents/BILLS-118214ih.pdf"
+            },
+            {
+                "description": "Statement for the Record - Paralyzed Veterans of America",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Statement for the Record - Paralyzed Veterans of America",
+                "url": "https://www.congress.gov/118/meeting/house/117761/documents/HHRG-118-VR03-20241217-SD005.pdf"
+            },
+            {
+                "description": "H.R. 10381, To amend title 38, United States Code, to authorize a joint scholarship program under which the Secretary of Veterans Affairs pays for medical education of an officer of the commissioned corps of the Public Health Service at the Uniformed Services University in return for a period of obligated service by such officer at a medical facility of the Department of Veterans Affairs, and for other purposes (Ranking Member Takano)",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 10381, To amend title 38, United States Code, to authorize a joint scholarship program under which the Secretary of Veterans Affairs pays for medical education of an officer of the commissioned corps of the Public Health Service at the Uniformed Services University in return for a period of obligated service by such officer at a medical facility of the Department of Veterans Affairs, and for other purposes (Ranking Member Takano)",
+                "url": "https://www.congress.gov/118/meeting/house/117761/documents/BILLS-11810381ih.pdf"
+            },
+            {
+                "description": "H.R. 5287, Veterans Access to Direct Primary Care Act (Rep. Roy)",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 5287, Veterans Access to Direct Primary Care Act (Rep. Roy)",
+                "url": "https://www.congress.gov/118/meeting/house/117761/documents/BILLS-1185287ih.pdf"
+            },
+            {
+                "description": "Statement for the Record - National Association for Behavioral Healthcare",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Statement for the Record - National Association for Behavioral Healthcare",
+                "url": "https://www.congress.gov/118/meeting/house/117761/documents/HHRG-118-VR03-20241217-SD008.pdf"
+            },
+            {
+                "description": "Statement for the Record - Special Operations Association of America",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Statement for the Record - Special Operations Association of America",
+                "url": "https://www.congress.gov/118/meeting/house/117761/documents/HHRG-118-VR03-20241217-SD004.pdf"
+            },
+            {
+                "description": "Statement for the Record - America's Warrior Partnership",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Statement for the Record - America's Warrior Partnership",
+                "url": "https://www.congress.gov/118/meeting/house/117761/documents/HHRG-118-VR03-20241217-SD007.pdf"
+            },
+            {
+                "description": "Statement for the Record - Concerned Veterans of America",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Statement for the Record - Concerned Veterans of America",
+                "url": "https://www.congress.gov/118/meeting/house/117761/documents/HHRG-118-VR03-20241217-SD006.pdf"
+            },
+            {
+                "description": "Statement for the Record - American Psychological Association, Association of Psychologist Leaders, Association of VA Social Workers, National Association of Veterans Affairs Physicians and Dentists, National Association of Veterans' Research and Education Foundations, Nurses Organization of Veterans Affairs, Veterans Affairs PA Association, and Veterans Healthcare Policy Institute",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Statement for the Record - American Psychological Association, Association of Psychologist Leaders, Association of VA Social Workers, National Association of Veterans Affairs Physicians and Dentists, National Association of Veterans' Research and Education Foundations, Nurses Organization of Veterans Affairs, Veterans Affairs PA Association, and Veterans Healthcare Policy Institute",
+                "url": "https://www.congress.gov/118/meeting/house/117761/documents/HHRG-118-VR03-20241217-SD003.pdf"
+            },
+            {
+                "description": "Final Printed Hearing",
+                "documentType": "Hearing: Transcript",
+                "format": "PDF",
+                "name": "Final Printed Hearing",
+                "url": "https://www.congress.gov/118/meeting/house/117761/documents/HHRG-118-VR03-Transcript-20241217.pdf"
+            }
+        ],
+        "meetingStatus": "Scheduled",
+        "title": "Legislative Hearing on: H.R. 214 Veterans’ True Choice Act of 2023 (Rep. Greg Steube); H.R. 3176 Veterans Health Care Freedom Act (Rep. Andy Biggs); H.R. 5287 Veterans Access to Direct Primary Care Act (Rep. Chip Roy); H.R. 8481 Emergency Community Care Notification Time Adjustment Act of 2024 (Rep. Brian Mast); H.R. 10012 To amend title 38, United States Code, to include eyeglass lens fittings in the category of medical services authorized to be furnished to veterans under the Veterans Community Care Program, and for other purposes (Rep. Celeste Maloy); H.R. 9924 What Works for Preventing Veteran Suicide Act (Rep. Greg Landsman); H.R. 8347 Improving Menopause Care for Veterans Act (Rep. Julia Brownley); H.R. 6333 Veterans Emergency Care Reimbursement Act (Rep. Debbie Dingell); Discussion Draft Supporting Medical Students and VA Workforce Act (Rep. Mark Takano); H.R. 10267 Complete the Mission Act of 2024 (Rep. Mike Bost",
+        "type": "Hearing",
+        "updateDate": "2026-10-05T19:33:28Z",
+        "witnessDocuments": [
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117761/witnesses/HHRG-118-VR03-TTF-MurrayP-20241217.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117761/witnesses/HHRG-118-VR03-Bio-MurrayP-20241217.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117761/witnesses/HHRG-118-VR03-Wstate-SelnickD-20241217.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117761/witnesses/HHRG-118-VR03-TTF-SelnickD-20241217.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117761/witnesses/HHRG-118-VR03-Bio-SelnickD-20241217.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117761/witnesses/HHRG-118-VR03-Wstate-MurrayP-20241217.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117761/witnesses/HHRG-118-VR03-Bio-PeabodyH-20241217.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117761/witnesses/HHRG-118-VR03-Bio-ScavellaE-20241217.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117761/witnesses/HHRG-118-VR03-Wstate-BurkeM-20241217.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117761/witnesses/HHRG-118-VR03-Wstate-PeabodyH-20241217.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117761/witnesses/HHRG-118-VR03-Bio-LyleC-20241217.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117761/witnesses/HHRG-118-VR03-Wstate-LyleC-20241217.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117761/witnesses/HHRG-118-VR03-TTF-LyleC-20241217.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117761/witnesses/HHRG-118-VR03-TTF-BurkeM-20241217.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117761/witnesses/HHRG-118-VR03-Bio-BurkeM-20241217.pdf"
+            }
+        ],
+        "witnesses": [
+            {
+                "name": "The Honorable Mike Bost",
+                "position": "Member of Congress"
+            },
+            {
+                "name": "The Honorable Celeste Maloy",
+                "position": "Member of Congress"
+            },
+            {
+                "name": "The Honorable Andy Biggs",
+                "position": "Member of Congress"
+            },
+            {
+                "name": "The Honorable Brian Mast",
+                "position": "Member of Congress"
+            },
+            {
+                "name": "The Honorable Chip Roy",
+                "position": "Member of Congress"
+            },
+            {
+                "name": "The Honorable W. Steube",
+                "position": "Member of Congress"
+            },
+            {
+                "name": "The Honorable Julia Brownley",
+                "position": "Member of Congress"
+            },
+            {
+                "name": "The Honorable Mark Takano",
+                "position": "Member of Congress"
+            },
+            {
+                "name": "The Honorable Greg Landsman",
+                "position": "Member of Congress"
+            },
+            {
+                "name": "Mr. Cole Lyle",
+                "organization": "The American Legion",
+                "position": "Director of Veterans Affairs & Rehabilitation"
+            },
+            {
+                "name": "Ms. Mary-Jean \"MJ\" Burke",
+                "organization": "American Federation of Government Employees",
+                "position": "First Executive Vice President, National Veterans Affairs Council"
+            },
+            {
+                "name": "The Honorable Celeste Maloy",
+                "position": "Member of Congress"
+            },
+            {
+                "name": "The Honorable W. Steube",
+                "position": "Member of Congress"
+            },
+            {
+                "name": "The Honorable Julia Brownley",
+                "position": "Member of Congress"
+            },
+            {
+                "name": "The Honorable Brian Mast",
+                "position": "Member of Congress"
+            },
+            {
+                "name": "The Honorable Andy Biggs",
+                "position": "Member of Congress"
+            },
+            {
+                "name": "The Honorable Chip Roy",
+                "position": "Member of Congress"
+            },
+            {
+                "name": "Ms. Hillary Peabody",
+                "organization": "Veterans Health Administration, U.S. Department of Veterans Affairs",
+                "position": "Acting Assistant Under Secretary for Health for Integrated Veteran Care"
+            },
+            {
+                "name": "The Honorable Mark Takano",
+                "position": "Member of Congress"
+            },
+            {
+                "name": "The Honorable Greg Landsman",
+                "position": "Member of Congress"
+            },
+            {
+                "name": "The Honorable Mike Bost",
+                "position": "Member of Congress"
+            },
+            {
+                "name": "Dr. Erica Scavella",
+                "organization": "Veterans Health Administration, U.S. Department of Veterans Affairs",
+                "position": "Assistant Under Secretary for Health for Clinical Services"
+            },
+            {
+                "name": "Mr. Patrick Murray",
+                "organization": "Veterans of Foreign Wars",
+                "position": "Director, National Legislative Service"
+            },
+            {
+                "name": "Mr. Darin Selnick",
+                "position": "Senior Veterans Affairs Advisor"
+            }
+        ]
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "eventId": "117761",
+        "format": "json"
+    }
+}

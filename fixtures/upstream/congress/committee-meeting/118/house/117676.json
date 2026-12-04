@@ -1,0 +1,215 @@
+{
+    "committeeMeeting": {
+        "chamber": "House",
+        "committees": [
+            {
+                "name": "House Veterans' Affairs",
+                "systemCode": "hsvr00",
+                "url": "https://api.congress.gov/v3/committee/house/hsvr00?format=json"
+            }
+        ],
+        "congress": 118,
+        "date": "2024-09-25T14:15:00Z",
+        "eventId": "117676",
+        "hearingTranscript": [
+            {
+                "jacketNumber": 58234,
+                "url": "https://api.congress.gov/v3/hearing/118/house/58234?format=json"
+            }
+        ],
+        "location": {
+            "building": "Cannon House Office Building",
+            "room": "360"
+        },
+        "meetingDocuments": [
+            {
+                "description": "Statement for the Record - Blue Star Families",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Statement for the Record - Blue Star Families",
+                "url": "https://www.congress.gov/118/meeting/house/117676/documents/HHRG-118-VR00-20240925-SD004.pdf"
+            },
+            {
+                "description": "Statement for the Record - Quality of Life Foundation",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Statement for the Record - Quality of Life Foundation",
+                "url": "https://www.congress.gov/118/meeting/house/117676/documents/HHRG-118-VR00-20240925-SD005.pdf"
+            },
+            {
+                "description": "Statement for the Record - PVA",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Statement for the Record - PVA",
+                "url": "https://www.congress.gov/118/meeting/house/117676/documents/HHRG-118-VR00-20240925-SD003.pdf"
+            },
+            {
+                "description": "Hearing Notice",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Hearing Notice",
+                "url": "https://www.congress.gov/118/meeting/house/117676/documents/HHRG-118-VR00-20240925-SD001.pdf"
+            },
+            {
+                "description": "Witness List",
+                "documentType": "Hearing: Witness List",
+                "format": "PDF",
+                "name": "Witness List",
+                "url": "https://www.congress.gov/118/meeting/house/117676/documents/HHRG-118-VR00-WList-20240925.pdf"
+            },
+            {
+                "description": "Statement for the Record - VFW",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Statement for the Record - VFW",
+                "url": "https://www.congress.gov/118/meeting/house/117676/documents/HHRG-118-VR00-20240925-SD002.pdf"
+            },
+            {
+                "description": "Final Printed Hearing",
+                "documentType": "Hearing: Transcript",
+                "format": "PDF",
+                "name": "Final Printed Hearing",
+                "url": "https://www.congress.gov/118/meeting/house/117676/documents/HHRG-118-VR00-Transcript-20240925.pdf"
+            }
+        ],
+        "meetingStatus": "Scheduled",
+        "title": "Everyday Heroes: Supporting the Veteran Caregiver Community",
+        "type": "Hearing",
+        "updateDate": "2026-07-08T16:56:51Z",
+        "witnessDocuments": [
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117676/witnesses/HHRG-118-VR00-Wstate-RichardsonPsyDC-20240925.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117676/witnesses/HHRG-118-VR00-Bio-RichardsonPsyDC-20240925.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117676/witnesses/HHRG-118-VR00-Wstate-ChismV-20240925.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117676/witnesses/HHRG-118-VR00-TTF-RichardsonPsyDC-20240925.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117676/witnesses/HHRG-118-VR00-Wstate-BroussardT-20240925.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117676/witnesses/HHRG-118-VR00-Wstate-RamchandR-20240925.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117676/witnesses/HHRG-118-VR00-TTF-PrudenJ-20240925.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117676/witnesses/HHRG-118-VR00-Bio-BroussardT-20240925.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117676/witnesses/HHRG-118-VR00-Wstate-PrudenJ-20240925.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117676/witnesses/HHRG-118-VR00-TTF-BroussardT-20240925.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117676/witnesses/HHRG-118-VR00-Wstate-SchwabS-20240925.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117676/witnesses/HHRG-118-VR00-Bio-SchwabS-20240925.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117676/witnesses/HHRG-118-VR00-Bio-DukeL-20240925.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117676/witnesses/HHRG-118-VR00-TTF-DukeL-20240925.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117676/witnesses/HHRG-118-VR00-Bio-RamchandR-20240925.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117676/witnesses/HHRG-118-VR00-TTF-RamchandR-20240925.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117676/witnesses/HHRG-118-VR00-TTF-SchwabS-20240925.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117676/witnesses/HHRG-118-VR00-Bio-PrudenJ-20240925.pdf"
+            }
+        ],
+        "witnesses": [
+            {
+                "name": "Ms. Laura Duke",
+                "organization": "U.S. Department of Veterans Affairs, Veterans Health Administration",
+                "position": "Chief Financial Officer"
+            },
+            {
+                "name": "Mr. Steve Schwab",
+                "organization": "Elizabeth Dole Foundation (EDF)",
+                "position": "CEO"
+            },
+            {
+                "name": "Mr. Jonathan Pruden",
+                "organization": "Wounded Warrior Project",
+                "position": "Special Advisor to the Chief of Staff – Warrior Care"
+            },
+            {
+                "name": "Mr. Troy Broussard",
+                "organization": "AARP",
+                "position": "State Director"
+            },
+            {
+                "name": "Dr. Colleen Richardson, Psy.D.",
+                "organization": "U.S. Department of Veterans Affairs, tive Director, Caregiver Support Program Veterans Health Administration",
+                "position": "Executive Director, Caregiver Support Program"
+            },
+            {
+                "name": "Ms. Vanessa Chism",
+                "position": "Elizabeth Dole Caregiver Fellow"
+            },
+            {
+                "name": "Dr. Rajeev Ramchand",
+                "organization": "RAND Epstein Family Veterans Research Institute",
+                "position": "Senior Behavioral Scientist and Codirector"
+            }
+        ]
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "eventId": "117676",
+        "format": "json"
+    }
+}

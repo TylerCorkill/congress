@@ -1,0 +1,41 @@
+{
+    "houseCommunication": {
+        "abstract": "A letter from the Director, Office of Legislative Affairs, Federal Deposit Insurance Corporation, transmitting the Corporation's joint final rule - Community Reinvestment Act Regulations Asset-Size Thresholds [Regulation BB; Docket No.: R-1795] (RIN: 3064-AF87) received January 13, 2023, pursuant to 5 U.S.C. 801(a)(1)(A); Public Law 104–121, section 251; (110 Stat. 868); to the Committee on Financial Services.",
+        "chamber": "House",
+        "committees": [
+            {
+                "name": "Financial Services Committee",
+                "referralDate": "2023-01-30",
+                "systemCode": "hsba00",
+                "url": "https://api.congress.gov/v3/committee/house/hsba00?format=xml"
+            }
+        ],
+        "communicationType": {
+            "code": "EC",
+            "name": "Executive Communication"
+        },
+        "congress": 118,
+        "congressionalRecordDate": "2023-01-30",
+        "isRulemaking": "True",
+        "legalAuthority": "5 U.S.C. 801(a)(1)(A); Public Law 104–121, section 251; (110 Stat. 868)",
+        "matchingRequirements": [
+            {
+                "number": 8070,
+                "url": "https://api.congress.gov/v3/house-requirement/8070"
+            }
+        ],
+        "number": 254,
+        "reportNature": "The Corporation's joint final rule - Community Reinvestment Act Regulations Asset-Size Thresholds [Regulation BB; Docket No.: R-1795] (RIN: 3064-AF87) received January 13, 2023.",
+        "sessionNumber": 1,
+        "submittingAgency": "Federal Deposit Insurance Corporation",
+        "submittingOfficial": "Director, Office of Legislative Affairs",
+        "updateDate": "2026-04-29"
+    },
+    "request": {
+        "communicationNum": "254",
+        "congress": "118",
+        "contentType": "application/json",
+        "execCommunicationType": "ec",
+        "format": "json"
+    }
+}

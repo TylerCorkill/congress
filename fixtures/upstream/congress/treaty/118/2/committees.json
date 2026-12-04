@@ -1,0 +1,18 @@
+{
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "treatyCommittees": [
+        {
+            "activities": [],
+            "chamber": "Senate",
+            "name": "Foreign Relations Committee",
+            "subcommittees": [],
+            "systemCode": "ssfr00",
+            "type": "Standing",
+            "url": "https://api.congress.gov/v3/committee/senate/ssfr00?format=json"
+        }
+    ]
+}

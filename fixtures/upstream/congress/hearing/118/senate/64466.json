@@ -1,0 +1,41 @@
+{
+    "hearing": {
+        "chamber": "Senate",
+        "citation": "S.Hrg.118-811",
+        "committees": [
+            {
+                "name": "Senate Finance Committee",
+                "systemCode": "ssfi00",
+                "url": "https://api.congress.gov/v3/committee/senate/ssfi00?format=json"
+            }
+        ],
+        "congress": 118,
+        "dates": [
+            {
+                "date": "2024-06-07"
+            }
+        ],
+        "formats": [
+            {
+                "type": "Formatted Text",
+                "url": "https://congress.gov/118/chrg/CHRG-118shrg64466/generated/CHRG-118shrg64466.htm"
+            },
+            {
+                "type": "PDF",
+                "url": "https://congress.gov/118/chrg/CHRG-118shrg64466/CHRG-118shrg64466.pdf"
+            }
+        ],
+        "jacketNumber": 64466,
+        "libraryOfCongressIdentifier": "LC76063",
+        "number": 811,
+        "title": "KEEPING THE PROMISE OF SOCIAL SECURITY FOR OHIO'S FIRST RESPONDERS AND PUBLIC SERVANTS",
+        "updateDate": "2026-12-02T04:06:30Z"
+    },
+    "request": {
+        "chamber": "senate",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "64466"
+    }
+}

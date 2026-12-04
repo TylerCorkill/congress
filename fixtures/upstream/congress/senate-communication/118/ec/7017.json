@@ -1,0 +1,30 @@
+{
+    "request": {
+        "communicationNum": "7017",
+        "congress": "118",
+        "contentType": "application/json",
+        "execCommunicationType": "ec",
+        "format": "json"
+    },
+    "senateCommunication": {
+        "abstract": "A communication from the Chief of the Immigration Law Division, Executive Office for Immigration Review, Department of Justice, transmitting, pursuant to law, the report of a rule entitled \"Security Bars and Processing; Delay of Effective Date\" ((RIN1125-AA81)(RIN1615-AC57)) received in the Office of the President of the Senate on December 20, 2024; to the Committee on the Judiciary.",
+        "chamber": "Senate",
+        "committees": [
+            {
+                "name": "Judiciary Committee",
+                "referralDate": "2024-12-20",
+                "systemCode": "ssju00",
+                "url": "https://api.congress.gov/v3/committee/senate/ssju00?format=json"
+            }
+        ],
+        "communicationType": {
+            "code": "EC",
+            "name": "Executive Communication"
+        },
+        "congress": 118,
+        "congressionalRecordDate": "2024-12-20",
+        "number": 7017,
+        "sessionNumber": 2,
+        "updateDate": "2024-12-21T11:15:15Z"
+    }
+}

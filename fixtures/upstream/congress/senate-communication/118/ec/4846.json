@@ -1,0 +1,30 @@
+{
+    "request": {
+        "communicationNum": "4846",
+        "congress": "118",
+        "contentType": "application/json",
+        "execCommunicationType": "ec",
+        "format": "json"
+    },
+    "senateCommunication": {
+        "abstract": "A communication from the Assistant General Counsel for Legislation, Regulation and Energy Efficiency, Department of Energy, transmitting, pursuant to law, the report of a rule entitled \"Energy Conservation Program: Energy Conservation Standards for Circulator Pumps\" (RIN1904-AD61) received in the Office of the President of the Senate on May 23, 2024; to the Committee on Energy and Natural Resources.",
+        "chamber": "Senate",
+        "committees": [
+            {
+                "name": "Energy and Natural Resources Committee",
+                "referralDate": "2024-06-04",
+                "systemCode": "sseg00",
+                "url": "https://api.congress.gov/v3/committee/senate/sseg00?format=json"
+            }
+        ],
+        "communicationType": {
+            "code": "EC",
+            "name": "Executive Communication"
+        },
+        "congress": 118,
+        "congressionalRecordDate": "2024-06-04",
+        "number": 4846,
+        "sessionNumber": 2,
+        "updateDate": "2026-08-10T13:12:57Z"
+    }
+}

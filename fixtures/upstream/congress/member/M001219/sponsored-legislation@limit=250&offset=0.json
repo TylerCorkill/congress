@@ -1,0 +1,940 @@
+{
+    "pagination": {
+        "count": 62
+    },
+    "request": {
+        "bioguideId": "m001219",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-30",
+            "latestAction": {
+                "actionDate": "2026-04-30",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "8625",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "USTDA Modernization Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8625?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-16",
+            "latestAction": {
+                "actionDate": "2026-04-16",
+                "text": "Referred to the House Committee on Small Business."
+            },
+            "number": "8343",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Territorial Small Business Development Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8343?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-16",
+            "latestAction": {
+                "actionDate": "2026-09-16",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "10407",
+            "policyArea": {
+                "name": "Families"
+            },
+            "title": "Childcare Cost Relief Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10407?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-16",
+            "latestAction": {
+                "actionDate": "2026-09-16",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "10408",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Guam-Federal Consultation Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10408?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-08-17",
+            "latestAction": {
+                "actionDate": "2026-08-17",
+                "text": "Referred to the Committee on the Judiciary, and in addition to the Committee on Energy and Commerce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "10115",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Radiation Exposure Compensation Reauthorization Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10115?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-23",
+            "latestAction": {
+                "actionDate": "2026-07-23",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "9923",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Biotechnology Diplomacy and Expertise Enhancement Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9923?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-29",
+            "latestAction": {
+                "actionDate": "2026-05-29",
+                "text": "Referred to the Committee on Foreign Affairs, and in addition to the Committee on Armed Services, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "1328",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Honoring the 80th anniversary of United States-Philippine relations.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1328?format=json"
+        },
+        {
+            "amendmentNumber": "203",
+            "congress": 119,
+            "introducedDate": "2026-04-30",
+            "latestAction": {
+                "actionDate": "2026-04-30",
+                "actionTime": "02:09:14",
+                "text": "On agreeing to the Moylan amendment (A025) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/hamdt/203?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-25",
+            "latestAction": {
+                "actionDate": "2026-02-25",
+                "text": "Referred to the Committee on Natural Resources, and in addition to the Committees on Financial Services, Foreign Affairs, and Energy and Commerce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "7673",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To amend the Organic Act of Guam to provide an exception to the \"public purpose\" requirement for certain land transfers in the case of a transfer restoring such land to the original landowner or heirs, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7673?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-25",
+            "latestAction": {
+                "actionDate": "2026-02-25",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "7672",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Parity for Pacific Radiation Survivors Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7672?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-22",
+            "latestAction": {
+                "actionDate": "2026-01-22",
+                "text": "Referred to the House Committee on Small Business."
+            },
+            "number": "7229",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Territorial SBA Loan Guaranty Adjustment Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7229?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-14",
+            "latestAction": {
+                "actionDate": "2026-01-14",
+                "text": "Referred to the House Committee on House Administration."
+            },
+            "number": "7073",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Equality in the Halls of Congress Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7073?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-04",
+            "latestAction": {
+                "actionDate": "2026-03-09",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+            },
+            "number": "6472",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Territorial Student Access to Higher Education Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6472?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-11-21",
+            "latestAction": {
+                "actionDate": "2026-01-21",
+                "text": "Ordered to be Reported (Amended) by the Yeas and Nays: 47 - 0."
+            },
+            "number": "6275",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "China AI Power Report Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6275?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-11-17",
+            "latestAction": {
+                "actionDate": "2025-12-02",
+                "text": "Referred to the Subcommittee on Commodity Markets, Digital Assets, and Rural Development."
+            },
+            "number": "6063",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Designating the Guam and Western Pacific USDA Rural Development Office Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6063?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-08-12",
+            "latestAction": {
+                "actionDate": "2025-08-12",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "4955",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "CLEAN Pacific Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4955?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-29",
+            "latestAction": {
+                "actionDate": "2025-07-30",
+                "text": "Referred to the Subcommittee on Coast Guard and Maritime Transportation."
+            },
+            "number": "4813",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "Noncontiguous Disaster Shipping Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4813?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-29",
+            "latestAction": {
+                "actionDate": "2025-07-29",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "4814",
+            "policyArea": {
+                "name": "Social Welfare"
+            },
+            "title": "Supplemental Security Income Equality Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4814?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-26",
+            "latestAction": {
+                "actionDate": "2025-06-26",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "552",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Supporting the designation of Guam War Survivors Remembrance Day.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/552?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-25",
+            "latestAction": {
+                "actionDate": "2025-06-25",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "545",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Supporting the designation of Guam War Survivors Remembrance Day.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/545?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-24",
+            "latestAction": {
+                "actionDate": "2025-06-24",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "541",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Supporting the designation of July 21, 2025, as \"Guam Liberation Day\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/541?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-11",
+            "latestAction": {
+                "actionDate": "2025-06-11",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "505",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Recognizing June 12, 2025, as this year's observance of \"Philippines Independence Day\" to honor the 127th anniversary of the independence of the Philippines.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/505?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-03",
+            "latestAction": {
+                "actionDate": "2025-06-04",
+                "text": "Referred to the Subcommittee on Coast Guard and Maritime Transportation."
+            },
+            "number": "463",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Condemning the illegal, international use of flag-of-convenience practices.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/463?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-29",
+            "latestAction": {
+                "actionDate": "2025-05-29",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "3646",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Guam Temporary Workforce Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3646?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-18",
+            "latestAction": {
+                "actionDate": "2025-03-18",
+                "text": "Referred to the Subcommittee on Aviation."
+            },
+            "number": "2216",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "To amend title 49, United States Code, to except from certain requirements relating to eligibility for essential air service Guam and the Northern Mariana Islands, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2216?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-14",
+            "latestAction": {
+                "actionDate": "2025-03-14",
+                "text": "Referred to the House Committee on Veterans' Affairs."
+            },
+            "number": "2149",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Correcting Guam’s History in the PACT Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2149?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-03",
+            "latestAction": {
+                "actionDate": "2025-03-03",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "183",
+            "policyArea": {
+                "name": "Arts, Culture, Religion"
+            },
+            "title": "Supporting the designation of March as National CHamoru Heritage and Culture Month.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/183?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-24",
+            "latestAction": {
+                "actionDate": "2025-02-24",
+                "text": "Referred to the Committee on Foreign Affairs, and in addition to the Committee on Armed Services, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "156",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Honoring the 25th anniversary of the partnership between Guam and the Republic of the Philippines under the State Partnership Program.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/156?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-24",
+            "latestAction": {
+                "actionDate": "2025-02-24",
+                "text": "Referred to the Subcommittee on Aviation."
+            },
+            "number": "1536",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "PIFAA",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1536?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-31",
+            "latestAction": {
+                "actionDate": "2025-01-31",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "878",
+            "policyArea": {
+                "name": "Social Welfare"
+            },
+            "title": "Katrina and Leslie Schaller Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/878?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-31",
+            "latestAction": {
+                "actionDate": "2025-01-31",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "876",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "To amend the Defense Base Act to exclude Guam.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/876?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-31",
+            "latestAction": {
+                "actionDate": "2025-04-08",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Veterans' Affairs."
+            },
+            "number": "877",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Deliver for Veterans Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/877?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-08-23",
+            "latestAction": {
+                "actionDate": "2024-08-24",
+                "text": "Referred to the Subcommittee on Aviation."
+            },
+            "number": "9407",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "To amend title 49, United States Code, to except from certain requirements relating to eligibility for essential air service Guam and the Northern Mariana Islands, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9407?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-28",
+            "latestAction": {
+                "actionDate": "2024-06-28",
+                "text": "Referred to the Committee on Oversight and Accountability, and in addition to the Committee on Natural Resources, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "8899",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Ko’ko’ BIRDS Stamp Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8899?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-28",
+            "latestAction": {
+                "actionDate": "2024-06-28",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "1335",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Supporting the designation of July 21, 2024, as \"Guam Liberation Day\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1335?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-18",
+            "latestAction": {
+                "actionDate": "2024-06-18",
+                "text": "Referred to the House Committee on Transportation and Infrastructure."
+            },
+            "number": "8786",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "PIFAA",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8786?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-11",
+            "latestAction": {
+                "actionDate": "2024-06-11",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "1290",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Recognizing June 12, 2024, as this year's observance of \"Philippines Independence Day\" to honor the 126th anniversary of the independence of the Philippines.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1290?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-14",
+            "latestAction": {
+                "actionDate": "2024-05-15",
+                "text": "Referred to the Subcommittee on Water Resources and Environment."
+            },
+            "number": "8391",
+            "policyArea": {
+                "name": "Water Resources Development"
+            },
+            "title": "To amend the Water Resources Development Act of 1986 with respect to cost sharing provisions for the territories and Indian Tribes, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8391?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-02",
+            "latestAction": {
+                "actionDate": "2024-04-02",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "7860",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "To direct the Secretary of Defense to periodically publish a report with respect to any human toxic exposures in Guam during the period beginning on August 15, 1958, and ending on July 31, 1980, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7860?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-29",
+            "latestAction": {
+                "actionDate": "2024-03-29",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "7843",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Guam EPA Cooperation Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7843?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-20",
+            "latestAction": {
+                "actionDate": "2024-03-20",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "1097",
+            "policyArea": {
+                "name": "Arts, Culture, Religion"
+            },
+            "title": "Supporting the designation of March as National CHamoru Heritage and Culture Month.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1097?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-23",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "7442",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Philippine Medicare Portability Study Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7442?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-12-12",
+            "latestAction": {
+                "actionDate": "2023-12-12",
+                "text": "Referred to the House Committee on Transportation and Infrastructure."
+            },
+            "number": "6729",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Allied Partnership and Port Modernization Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6729?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-12-11",
+            "latestAction": {
+                "actionDate": "2023-12-11",
+                "text": "Referred to the House Committee on Transportation and Infrastructure."
+            },
+            "number": "6707",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Port Modernization and Supply Chain Protection Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6707?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-12-11",
+            "latestAction": {
+                "actionDate": "2023-12-11",
+                "text": "Referred to the House Committee on Transportation and Infrastructure."
+            },
+            "number": "6709",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Incentivizing the Expansion of U.S. Ports Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6709?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-12-11",
+            "latestAction": {
+                "actionDate": "2024-01-02",
+                "text": "Referred to the Subcommittee on Water Resources and Environment."
+            },
+            "number": "6708",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "DEEP Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6708?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-12-06",
+            "latestAction": {
+                "actionDate": "2023-12-06",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "6638",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "To amend title 10, United States Code, adjust the number of cadets to be nominated to the United States Military Academy, United States Naval Academy, and United States Airforce Academy and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6638?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-24",
+            "latestAction": {
+                "actionDate": "2023-11-30",
+                "text": "Referred to the Subcommittee on Economic Development, Public Buildings, and Emergency Management."
+            },
+            "number": "6478",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "Typhoon Mawar Reconstruction Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6478?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-07",
+            "latestAction": {
+                "actionDate": "2024-01-18",
+                "text": "Subcommittee Hearings Held"
+            },
+            "number": "6273",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Guam Host Community Compensation Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6273?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-01",
+            "latestAction": {
+                "actionDate": "2024-11-20",
+                "actionTime": "13:23:09",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "837",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Reaffirming the ties between the United States and the Philippines.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/837?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-21",
+            "latestAction": {
+                "actionDate": "2024-01-11",
+                "text": "Referred to the Subcommittee on Livestock, Dairy, and Poultry."
+            },
+            "number": "5650",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "The Senator Jose ‘Pedo’ Terlaje HITA Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5650?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-20",
+            "latestAction": {
+                "actionDate": "2023-09-21",
+                "text": "Referred to the Subcommittee on Economic Development, Public Buildings, and Emergency Management."
+            },
+            "number": "5600",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "Guam Emergency Alert System Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5600?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-14",
+            "latestAction": {
+                "actionDate": "2023-09-20",
+                "text": "Sponsor introductory remarks on measure. (CR H4416-4417)"
+            },
+            "number": "5501",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Combatting Human-Trafficking of Innocent Lives Daily Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5501?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-13",
+            "latestAction": {
+                "actionDate": "2023-09-26",
+                "text": "Referred to the Subcommittee on Commodity Markets, Digital Assets, and Rural Development."
+            },
+            "number": "5445",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Designating the Guam and Western Pacific USDA Rural Development Office Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5445?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-08-08",
+            "latestAction": {
+                "actionDate": "2023-08-08",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "5168",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "To authorize the President to award the Medal of Honor to Joseph M. Perez for acts of valor while serving as a member of the Army during the Vietnam War.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5168?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-11",
+            "latestAction": {
+                "actionDate": "2023-09-12",
+                "text": "Referred to the Subcommittee on Oversight."
+            },
+            "number": "3251",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Equality in the Halls of Congress Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3251?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-03-23",
+            "latestAction": {
+                "actionDate": "2023-04-14",
+                "text": "Referred to the Subcommittee on Indian and Insular Affairs ."
+            },
+            "number": "1760",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "To extend the admission to Guam or the Commonwealth of the Northern Mariana Islands for certain nonimmigrant H-2B workers.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1760?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-02-24",
+            "latestAction": {
+                "actionDate": "2023-03-20",
+                "text": "Referred to the Subcommittee on Disability Assistance and Memorial Affairs."
+            },
+            "number": "1191",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Correcting Guam’s History in the PACT Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1191?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-02-07",
+            "latestAction": {
+                "actionDate": "2023-02-08",
+                "text": "Referred to the Subcommittee on Oversight, Investigations, and Accountability."
+            },
+            "number": "864",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Securing Guam’s Shores Reimbursement Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/864?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-02-06",
+            "latestAction": {
+                "actionDate": "2023-02-06",
+                "text": "Referred to the House Committee on Education and the Workforce."
+            },
+            "number": "842",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "To amend the Defense Base Act to exclude Guam.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/842?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-01-31",
+            "latestAction": {
+                "actionDate": "2023-02-21",
+                "text": "Referred to the Subcommittee on Indian and Insular Affairs ."
+            },
+            "number": "673",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Guam Excess Land Return Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/673?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-01-25",
+            "latestAction": {
+                "actionDate": "2024-09-25",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Veterans' Affairs."
+            },
+            "number": "522",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Deliver for Veterans Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/522?format=json"
+        }
+    ]
+}

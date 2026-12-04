@@ -1,0 +1,572 @@
+{
+    "pagination": {
+        "count": 38
+    },
+    "request": {
+        "bioguideId": "d000632",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "amendmentNumber": "374",
+            "congress": 118,
+            "introducedDate": "2023-09-27",
+            "latestAction": {
+                "actionDate": "2023-09-27",
+                "actionTime": "12:52:55",
+                "text": "On agreeing to the D'Esposito amendment (A023) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/374?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-12-19",
+            "latestAction": {
+                "actionDate": "2024-12-19",
+                "text": "Referred to the House Committee on House Administration."
+            },
+            "number": "10524",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "POLE Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10524?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-10-25",
+            "latestAction": {
+                "actionDate": "2024-11-08",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "10038",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "To direct the Secretary of Veterans Affairs to conduct a pilot program on the provision of naloxone to veterans and their caregivers, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10038?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-23",
+            "latestAction": {
+                "actionDate": "2024-12-20",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "9748",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Research Security and Accountability in DHS Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9748?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-16",
+            "latestAction": {
+                "actionDate": "2024-09-16",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "9601",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "SEAT Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9601?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-26",
+            "latestAction": {
+                "actionDate": "2024-07-26",
+                "text": "Referred to the House Committee on House Administration."
+            },
+            "number": "1393",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Requiring each full-time employee of the House of Representatives to complete active shooter training during each Congress, and for other purposes.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1393?format=json"
+        },
+        {
+            "amendmentNumber": "845",
+            "congress": 118,
+            "introducedDate": "2024-01-31",
+            "latestAction": {
+                "actionDate": "2024-01-31",
+                "actionTime": "16:38:49",
+                "text": "On agreeing to the D'Esposito amendment (A002) Agreed to by the Yeas and Nays: 267 - 158 (Roll no. 26)."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/845?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-23",
+            "latestAction": {
+                "actionDate": "2024-05-23",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "8528",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Safer Prisons Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8528?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-21",
+            "latestAction": {
+                "actionDate": "2024-05-21",
+                "text": "Referred to the Subcommittee on Counterterrorism, Law Enforcement, and Intelligence."
+            },
+            "number": "8477",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Supporting Law Enforcement Officers’ Ability to Combat Organized Retail Crime Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8477?format=json"
+        },
+        {
+            "amendmentNumber": "913",
+            "congress": 118,
+            "introducedDate": "2024-05-16",
+            "latestAction": {
+                "actionDate": "2024-05-16",
+                "actionTime": "14:43:17",
+                "text": "On agreeing to the D'Esposito amendment (A001) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/913?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-29",
+            "latestAction": {
+                "actionDate": "2024-05-20",
+                "text": "Received in the Senate and Read twice and referred to the Committee on the Judiciary."
+            },
+            "number": "8146",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Police Our Border Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8146?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-23",
+            "latestAction": {
+                "actionDate": "2024-09-18",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Finance."
+            },
+            "number": "8112",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "To amend title XIX of the Social Security Act to further require certain additional provider screening under the Medicaid program.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8112?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-12",
+            "latestAction": {
+                "actionDate": "2024-04-12",
+                "text": "Referred to the House Committee on Rules."
+            },
+            "number": "1138",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Upholding the Integrity of Our Institution Resolution",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1138?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-11",
+            "latestAction": {
+                "actionDate": "2024-04-11",
+                "text": "Referred to the Committee on the Judiciary, and in addition to the Committees on Oversight and Accountability, and Education and the Workforce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "7945",
+            "policyArea": {
+                "name": "Civil Rights and Liberties, Minority Issues"
+            },
+            "title": "Define to Defeat Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7945?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-10",
+            "latestAction": {
+                "actionDate": "2024-06-27",
+                "text": "Subcommittee Hearings Held"
+            },
+            "number": "7925",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Modernizing Access to Our Public Oceans Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7925?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-09",
+            "latestAction": {
+                "actionDate": "2024-04-09",
+                "text": "Referred to the Committee on the Judiciary, and in addition to the Committee on Foreign Affairs, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "1120",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Condemning Joanne Chesimard and those who celebrate her and her actions, and honoring the law enforcement members killed by her and groups she was connected to.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1120?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-26",
+            "latestAction": {
+                "actionDate": "2024-03-26",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "1107",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Expressing the sense of Congress that Israel must be in full support of any negotiation or agreement relating to the Israeli-Hamas conflict, including a two-state solution or similar long-term plan relating to Israel and Palestinians for it to move forward.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1107?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-23",
+            "latestAction": {
+                "actionDate": "2024-04-10",
+                "text": "Ordered to be Reported (Amended) by Voice Vote."
+            },
+            "number": "7433",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Law Enforcement Support and Transnational Repression Hotline Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7433?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-20",
+            "latestAction": {
+                "actionDate": "2024-02-20",
+                "text": "Referred to the House Committee on House Administration."
+            },
+            "number": "7413",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Election Worker Recruitment and Safety Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7413?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-07",
+            "latestAction": {
+                "actionDate": "2024-02-07",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "7277",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Halt Hate Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7277?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-01-17",
+            "latestAction": {
+                "actionDate": "2024-01-17",
+                "text": "Referred to the House Committee on Transportation and Infrastructure."
+            },
+            "number": "7012",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Transit Emergency Relief Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7012?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-01-12",
+            "latestAction": {
+                "actionDate": "2024-01-12",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "6988",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Jane’s Law",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6988?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-12-13",
+            "latestAction": {
+                "actionDate": "2023-12-13",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "933",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Expressing opposition to New York's Clean Slate Act.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/933?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-21",
+            "latestAction": {
+                "actionDate": "2024-04-16",
+                "actionTime": "17:00:57",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "883",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Expressing the sense of the House of Representatives that the slogan, \"from the river to the sea, Palestine will be free\" is antisemitic and its use must be condemned.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/883?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-10-11",
+            "latestAction": {
+                "actionDate": "2023-11-01",
+                "actionTime": "19:50:28",
+                "text": "Motion to reconsider laid on the table Agreed to without objection."
+            },
+            "number": "773",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Providing for the expulsion of Representative George Santos from the House of Representatives.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/773?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-12",
+            "latestAction": {
+                "actionDate": "2024-12-18",
+                "text": "Received in the Senate."
+            },
+            "number": "5401",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "9/11 Memorial and Museum Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5401?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-11",
+            "latestAction": {
+                "actionDate": "2023-12-12",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "3224",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "Countering Weapons of Mass Destruction Extension Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3224?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-24",
+            "latestAction": {
+                "actionDate": "2024-11-26",
+                "text": "Placed on the House Calendar, Calendar No. 96."
+            },
+            "number": "609",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Expressing opposition to Central Business District Tolling Program of New York City.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/609?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-18",
+            "latestAction": {
+                "actionDate": "2023-07-21",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "4701",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Protecting Americans from Fentanyl Trafficking Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4701?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-06",
+            "latestAction": {
+                "actionDate": "2023-07-06",
+                "text": "Referred to the House Committee on House Administration."
+            },
+            "number": "4479",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Positioning the Election Assistance Commission for the Future Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4479?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-14",
+            "latestAction": {
+                "actionDate": "2023-06-16",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "4089",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Safer Response Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4089?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-09",
+            "latestAction": {
+                "actionDate": "2023-06-12",
+                "text": "Referred to the Subcommittee on Aviation."
+            },
+            "number": "3958",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "To direct the Administrator of the Federal Aviation Administration to publish guidance and implementation procedures for unmanned aircraft systems with respect to environmental reviews, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3958?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-09",
+            "latestAction": {
+                "actionDate": "2023-06-09",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "3959",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "COVID–19 Commuter Benefits Distribution Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3959?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-04-26",
+            "latestAction": {
+                "actionDate": "2023-04-26",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "330",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Supporting the designation of the week of April 23 through April 29, 2023, as \"National Crime Victims' Rights Week\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/330?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-04-10",
+            "latestAction": {
+                "actionDate": "2023-04-10",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "285",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Establishing a \"Bill of Rights\" to support United States law enforcement personnel nationwide in their work to protect our communities.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/285?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-03-07",
+            "latestAction": {
+                "actionDate": "2023-09-12",
+                "text": "Referred to the Subcommittee on Oversight."
+            },
+            "number": "1391",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "No Fortune for Fraud Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1391?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-03-07",
+            "latestAction": {
+                "actionDate": "2023-03-07",
+                "text": "Referred to the House Committee on Rules."
+            },
+            "number": "201",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "No Fame for Fraud Resolution",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/201?format=json"
+        },
+        {
+            "amendmentNumber": "181",
+            "congress": 118,
+            "introducedDate": "2023-05-18",
+            "latestAction": {
+                "actionDate": "2023-05-18",
+                "actionTime": "10:47:33",
+                "text": "On agreeing to the D'Esposito amendment (A001) Agreed to by the Yeas and Nays: 268 - 156 (Roll no. 226). "
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/181?format=json"
+        }
+    ]
+}

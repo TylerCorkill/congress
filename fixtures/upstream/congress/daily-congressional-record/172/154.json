@@ -1,0 +1,59 @@
+{
+    "issue": {
+        "congress": 119,
+        "fullIssue": {
+            "articles": {
+                "count": 87,
+                "url": "https://api.congress.gov/v3/daily-congressional-record/172/154/articles?format=json"
+            },
+            "entireIssue": [
+                {
+                    "part": "1",
+                    "type": "PDF",
+                    "url": "https://www.congress.gov/119/crec/2026/09/29/172/154/CREC-2026-09-29.pdf"
+                }
+            ],
+            "sections": [
+                {
+                    "endPage": "D952",
+                    "name": "Daily Digest",
+                    "startPage": "D947",
+                    "text": [
+                        {
+                            "type": "Formatted Text",
+                            "url": "https://www.congress.gov/119/crec/2026/09/29/d29se6-1.htm"
+                        },
+                        {
+                            "type": "PDF",
+                            "url": "https://www.congress.gov/119/crec/2026/09/29/172/154/CREC-2026-09-29-dailydigest.pdf"
+                        }
+                    ]
+                },
+                {
+                    "endPage": "S5187",
+                    "name": "Senate Section",
+                    "startPage": "S5131",
+                    "text": [
+                        {
+                            "part": "1",
+                            "type": "PDF",
+                            "url": "https://www.congress.gov/119/crec/2026/09/29/172/154/CREC-2026-09-29-senate.pdf"
+                        }
+                    ]
+                }
+            ]
+        },
+        "issueDate": "2026-09-29T04:00:00Z",
+        "issueNumber": "154",
+        "sessionNumber": 2,
+        "updateDate": "2026-09-30T11:14:19Z",
+        "url": "https://api.congress.gov/v3/daily-congressional-record/172/154?format=json",
+        "volumeNumber": 172
+    },
+    "request": {
+        "contentType": "application/json",
+        "format": "json",
+        "issueNumber": "154",
+        "volumeNumber": "172"
+    }
+}

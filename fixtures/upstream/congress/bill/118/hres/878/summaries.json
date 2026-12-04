@@ -1,0 +1,29 @@
+{
+    "pagination": {
+        "count": 2
+    },
+    "request": {
+        "billNumber": "878",
+        "billType": "hres",
+        "billUrl": "https://api.congress.gov/v3/bill/118/hres/878?format=json",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "summaries": [
+        {
+            "actionDate": "2023-11-17",
+            "actionDesc": "Introduced in House",
+            "text": " <p>This resolution expels Representative George Santos from the House of Representatives.</p>",
+            "updateDate": "2023-12-11T14:50:03Z",
+            "versionCode": "00"
+        },
+        {
+            "actionDate": "2023-12-01",
+            "actionDesc": "Passed House",
+            "text": " <p>This resolution expels Representative George Santos from the House of Representatives. </p>",
+            "updateDate": "2023-12-11T15:31:13Z",
+            "versionCode": "53"
+        }
+    ]
+}

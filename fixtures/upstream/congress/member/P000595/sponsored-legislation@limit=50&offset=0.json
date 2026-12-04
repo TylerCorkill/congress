@@ -1,0 +1,535 @@
+{
+    "pagination": {
+        "count": 928,
+        "next": "https://api.congress.gov/v3/member/P000595/sponsored-legislation?offset=50&limit=50&format=json"
+    },
+    "request": {
+        "bioguideId": "p000595",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-12-02",
+            "latestAction": {
+                "actionDate": "2026-12-02",
+                "text": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "5846",
+            "policyArea": {
+                "name": null
+            },
+            "title": "A bill to amend chapter 3 of title 5, United States Code, to require the publication of settlement agreements, and for other purposes.",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/5846?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-12-01",
+            "latestAction": {
+                "actionDate": "2026-12-01",
+                "text": "Read twice and referred to the Committee on Commerce, Science, and Transportation."
+            },
+            "number": "5835",
+            "policyArea": {
+                "name": null
+            },
+            "title": "A bill to require SelectUSA to coordinate with State-level economic development organizations to increase foreign direct investment in semiconductor-related manufacturing and production.",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/5835?format=json"
+        },
+        {
+            "amendmentNumber": "7034",
+            "congress": 119,
+            "introducedDate": "2026-11-19",
+            "latestAction": {
+                "actionDate": "2026-11-19",
+                "text": "Amendment SA 7034 agreed to in Senate by Unanimous Consent."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/7034?format=json"
+        },
+        {
+            "amendmentNumber": "7033",
+            "congress": 119,
+            "introducedDate": "2026-11-19",
+            "latestAction": {
+                "actionDate": "2026-11-19",
+                "text": "Amendment SA 7033 agreed to in Senate by Unanimous Consent."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/7033?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-11-18",
+            "latestAction": {
+                "actionDate": "2026-11-18",
+                "text": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "5769",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "A bill to designate the facility of the United States Postal Service located at 117 West Lovett Street in Charlotte, Michigan, as the \"Francis C. Flaherty Post Office Building\".",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/5769?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-11-18",
+            "latestAction": {
+                "actionDate": "2026-11-18",
+                "text": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "5770",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "A bill to designate the facility of the United States Postal Service located at 324 Washington Avenue, Suite 1 in Grand Haven, Michigan, as the \"Ell Thomas Simantz Post Office Building\".",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/5770?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-11-17",
+            "latestAction": {
+                "actionDate": "2026-11-17",
+                "text": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "5725",
+            "policyArea": {
+                "name": null
+            },
+            "title": "Expanding Whistleblower Protections for Contractors Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/5725?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-30",
+            "latestAction": {
+                "actionDate": "2026-09-30",
+                "text": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "5648",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "TAG Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/5648?format=json"
+        },
+        {
+            "amendmentNumber": "6843",
+            "congress": 119,
+            "introducedDate": "2026-09-29",
+            "latestAction": {
+                "actionDate": "2026-09-29",
+                "text": "Amendment SA 6843 agreed to in Senate by Unanimous Consent."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/6843?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-24",
+            "latestAction": {
+                "actionDate": "2026-09-24",
+                "text": "Read twice and referred to the Committee on Armed Services."
+            },
+            "number": "5555",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "PFAS RAPID Response Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/5555?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-22",
+            "latestAction": {
+                "actionDate": "2026-09-22",
+                "text": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "5450",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "A bill to adjust the rail safety inspections General Schedule classification, and for other purposes.",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/5450?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-05",
+            "latestAction": {
+                "actionDate": "2026-08-10",
+                "actionTime": "11:10:09",
+                "text": "Held at the desk."
+            },
+            "number": "434",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Space Commerce Advisory Committee Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/434?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-30",
+            "latestAction": {
+                "actionDate": "2026-08-10",
+                "actionTime": "11:10:55",
+                "text": "Held at the desk."
+            },
+            "number": "2542",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Federal Building Threat Notification Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/2542?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-30",
+            "latestAction": {
+                "actionDate": "2026-08-07",
+                "text": "Resolution agreed to in Senate without amendment and with a preamble by Unanimous Consent. (consideration: CR S4553)"
+            },
+            "number": "820",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "A resolution designating August 7, 2026, as \"National Lighthouse Day\".",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/119/sres/820?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-08-08",
+            "latestAction": {
+                "actionDate": "2026-09-14",
+                "text": "Resolution agreed to in Senate without amendment and with a preamble by Unanimous Consent. (consideration: CR S4690)"
+            },
+            "number": "849",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "A resolution expressing support for the designation of the week of September 11 through September 17, 2026, as \"Patriot Week\".",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/119/sres/849?format=json"
+        },
+        {
+            "amendmentNumber": "6748",
+            "congress": 119,
+            "introducedDate": "2026-08-06",
+            "latestAction": {
+                "actionDate": "2026-08-06",
+                "text": "Amendment SA 6748 agreed to in Senate by Unanimous Consent."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/6748?format=json"
+        },
+        {
+            "amendmentNumber": "6595",
+            "congress": 119,
+            "introducedDate": "2026-07-13",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/6595?format=json"
+        },
+        {
+            "amendmentNumber": "6552",
+            "congress": 119,
+            "introducedDate": "2026-06-24",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/6552?format=json"
+        },
+        {
+            "amendmentNumber": "6419",
+            "congress": 119,
+            "introducedDate": "2026-06-24",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/6419?format=json"
+        },
+        {
+            "amendmentNumber": "6418",
+            "congress": 119,
+            "introducedDate": "2026-06-24",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/6418?format=json"
+        },
+        {
+            "amendmentNumber": "6417",
+            "congress": 119,
+            "introducedDate": "2026-06-24",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/6417?format=json"
+        },
+        {
+            "amendmentNumber": "6421",
+            "congress": 119,
+            "introducedDate": "2026-06-24",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/6421?format=json"
+        },
+        {
+            "amendmentNumber": "6420",
+            "congress": 119,
+            "introducedDate": "2026-06-24",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/6420?format=json"
+        },
+        {
+            "amendmentNumber": "6392",
+            "congress": 119,
+            "introducedDate": "2026-06-24",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/6392?format=json"
+        },
+        {
+            "amendmentNumber": "6393",
+            "congress": 119,
+            "introducedDate": "2026-06-24",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/6393?format=json"
+        },
+        {
+            "amendmentNumber": "6148",
+            "congress": 119,
+            "introducedDate": "2026-06-24",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/6148?format=json"
+        },
+        {
+            "amendmentNumber": "6081",
+            "congress": 119,
+            "introducedDate": "2026-06-24",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/6081?format=json"
+        },
+        {
+            "amendmentNumber": "6082",
+            "congress": 119,
+            "introducedDate": "2026-06-24",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/6082?format=json"
+        },
+        {
+            "amendmentNumber": "6086",
+            "congress": 119,
+            "introducedDate": "2026-06-24",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/6086?format=json"
+        },
+        {
+            "amendmentNumber": "6067",
+            "congress": 119,
+            "introducedDate": "2026-06-24",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/6067?format=json"
+        },
+        {
+            "amendmentNumber": "6036",
+            "congress": 119,
+            "introducedDate": "2026-06-24",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/6036?format=json"
+        },
+        {
+            "amendmentNumber": "6035",
+            "congress": 119,
+            "introducedDate": "2026-06-24",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/6035?format=json"
+        },
+        {
+            "amendmentNumber": "5941",
+            "congress": 119,
+            "introducedDate": "2026-06-23",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/5941?format=json"
+        },
+        {
+            "amendmentNumber": "5939",
+            "congress": 119,
+            "introducedDate": "2026-06-23",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/5939?format=json"
+        },
+        {
+            "amendmentNumber": "5940",
+            "congress": 119,
+            "introducedDate": "2026-06-23",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/5940?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-24",
+            "latestAction": {
+                "actionDate": "2026-06-24",
+                "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+            },
+            "number": "4885",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Shandra Eisenga Human Cell and Tissue Product Safety Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/4885?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-23",
+            "latestAction": {
+                "actionDate": "2026-06-23",
+                "text": "Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+            },
+            "number": "4861",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "Housing Financial Literacy Act of 2026",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/4861?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-17",
+            "latestAction": {
+                "actionDate": "2026-06-17",
+                "text": "Read twice and referred to the Committee on Agriculture, Nutrition, and Forestry."
+            },
+            "number": "4811",
+            "policyArea": {
+                "name": "Native Americans"
+            },
+            "title": "Tribal Conservation Priorities Inclusion Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/4811?format=json"
+        },
+        {
+            "amendmentNumber": "5798",
+            "congress": 119,
+            "introducedDate": "2026-06-04",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/5798?format=json"
+        },
+        {
+            "amendmentNumber": "5763",
+            "congress": 119,
+            "introducedDate": "2026-06-04",
+            "latestAction": {
+                "actionDate": "2026-06-05",
+                "text": "Amendment SA 5763 not agreed to in Senate by Yea-Nay Vote. 46 - 53. Record Vote Number: 155."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/5763?format=json"
+        },
+        {
+            "amendmentNumber": "5766",
+            "congress": 119,
+            "introducedDate": "2026-06-04",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/5766?format=json"
+        },
+        {
+            "amendmentNumber": "5765",
+            "congress": 119,
+            "introducedDate": "2026-06-04",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/5765?format=json"
+        },
+        {
+            "amendmentNumber": "5764",
+            "congress": 119,
+            "introducedDate": "2026-06-04",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/5764?format=json"
+        },
+        {
+            "amendmentNumber": "5565",
+            "congress": 119,
+            "introducedDate": "2026-06-04",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/5565?format=json"
+        },
+        {
+            "amendmentNumber": "5566",
+            "congress": 119,
+            "introducedDate": "2026-06-04",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/5566?format=json"
+        },
+        {
+            "amendmentNumber": "5560",
+            "congress": 119,
+            "introducedDate": "2026-06-04",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/5560?format=json"
+        },
+        {
+            "amendmentNumber": "5558",
+            "congress": 119,
+            "introducedDate": "2026-06-04",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/5558?format=json"
+        },
+        {
+            "amendmentNumber": "5559",
+            "congress": 119,
+            "introducedDate": "2026-06-04",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/5559?format=json"
+        },
+        {
+            "amendmentNumber": "5562",
+            "congress": 119,
+            "introducedDate": "2026-06-04",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/5562?format=json"
+        },
+        {
+            "amendmentNumber": "5557",
+            "congress": 119,
+            "introducedDate": "2026-06-04",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/5557?format=json"
+        }
+    ]
+}

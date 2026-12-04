@@ -1,0 +1,30 @@
+{
+    "request": {
+        "communicationNum": "4391",
+        "congress": "118",
+        "contentType": "application/json",
+        "execCommunicationType": "ec",
+        "format": "json"
+    },
+    "senateCommunication": {
+        "abstract": "A communication from the Acting Director, Wage and Hour Division, Department of Labor, transmitting, pursuant to law, the report of a rule entitled \"Defining and Delimiting the Exemptions for Executive, Administrative, Professional, Outside Sales, and Computer Employees\" (RIN1235-AA39) received in the Office of the President of the Senate on April 26, 2024; to the Committee on Health, Education, Labor, and Pensions.",
+        "chamber": "Senate",
+        "committees": [
+            {
+                "name": "Health, Education, Labor, and Pensions Committee",
+                "referralDate": "2024-05-07",
+                "systemCode": "sshr00",
+                "url": "https://api.congress.gov/v3/committee/senate/sshr00?format=json"
+            }
+        ],
+        "communicationType": {
+            "code": "EC",
+            "name": "Executive Communication"
+        },
+        "congress": 118,
+        "congressionalRecordDate": "2024-05-07",
+        "number": 4391,
+        "sessionNumber": 2,
+        "updateDate": "2026-08-10T13:12:37Z"
+    }
+}

@@ -1,0 +1,202 @@
+{
+    "committeeMeeting": {
+        "chamber": "House",
+        "committees": [
+            {
+                "name": "House Veterans' Affairs Subcommittee on Disability Assistance and Memorial Affairs",
+                "systemCode": "hsvr09",
+                "url": "https://api.congress.gov/v3/committee/house/hsvr09?format=json"
+            }
+        ],
+        "congress": 118,
+        "date": "2024-07-23T17:30:00Z",
+        "eventId": "117524",
+        "hearingTranscript": [
+            {
+                "jacketNumber": 56208,
+                "url": "https://api.congress.gov/v3/hearing/118/house/56208?format=json"
+            },
+            {
+                "jacketNumber": 56850,
+                "url": "https://api.congress.gov/v3/hearing/118/house/56850?format=json"
+            }
+        ],
+        "location": {
+            "building": "Cannon House Office Building",
+            "room": "360"
+        },
+        "meetingDocuments": [
+            {
+                "description": "Hearing Notice",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Hearing Notice",
+                "url": "https://www.congress.gov/118/meeting/house/117524/documents/HHRG-118-VR09-20240723-SD001.pdf"
+            },
+            {
+                "description": "Witness List",
+                "documentType": "Hearing: Witness List",
+                "format": "PDF",
+                "name": "Witness List",
+                "url": "https://www.congress.gov/118/meeting/house/117524/documents/HHRG-118-VR09-WList-20240723.pdf"
+            },
+            {
+                "description": "Final Printed Hearing",
+                "documentType": "Hearing: Transcript",
+                "format": "PDF",
+                "name": "Final Printed Hearing",
+                "url": "https://www.congress.gov/118/meeting/house/117524/documents/HHRG-118-VR09-Transcript-20240723.pdf"
+            }
+        ],
+        "meetingStatus": "Scheduled",
+        "title": "Is the Veterans Benefits Administration Properly Processing and Deciding Veterans Claims?",
+        "type": "Hearing",
+        "updateDate": "2026-03-18T16:12:27Z",
+        "witnessDocuments": [
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117524/witnesses/HHRG-118-VR09-Wstate-BurkeJrR-20240723.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117524/witnesses/HHRG-118-VR09-Bio-BurkeJrR-20240723.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117524/witnesses/HHRG-118-VR09-Bio-SmithK-20240723.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117524/witnesses/HHRG-118-VR09-Bio-MessengerK-20240723.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117524/witnesses/HHRG-118-VR09-Bio-BracciS-20240723.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117524/witnesses/HHRG-118-VR09-Wstate-BracciS-20240723.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117524/witnesses/HHRG-118-VR09-Bio-SmithK-20240723.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117524/witnesses/HHRG-118-VR09-Bio-MessengerK-20240723.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117524/witnesses/HHRG-118-VR09-Wstate-Parker-CooksL-20240723.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117524/witnesses/HHRG-118-VR09-Bio-CurdaE-20240723.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117524/witnesses/HHRG-118-VR09-Wstate-CurdaE-20240723.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117524/witnesses/HHRG-118-VR09-Bio-Parker-CooksL-20240723.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117524/witnesses/HHRG-118-VR09-Bio-BracciS-20240723.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117524/witnesses/HHRG-118-VR09-Wstate-BurkeJrR-20240723.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117524/witnesses/HHRG-118-VR09-Bio-BurkeJrR-20240723.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117524/witnesses/HHRG-118-VR09-Wstate-BracciS-20240723.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117524/witnesses/HHRG-118-VR09-TTF-Parker-CooksL-20240723.pdf"
+            }
+        ],
+        "witnesses": [
+            {
+                "name": "Mr. Ronald S. Burke Jr.",
+                "organization": "U.S. Department of Veterans Affairs",
+                "position": "Deputy Under Secretary"
+            },
+            {
+                "name": "Mr. Kenneth Smith",
+                "organization": "U.S. Department of Veterans Affairs",
+                "position": "Assistant Deputy Under Secretary"
+            },
+            {
+                "name": "Ms. Kristina Messenger",
+                "organization": "U.S. Department of Veterans Affairs",
+                "position": "Deputy Executive Director of Operations"
+            },
+            {
+                "name": "Mr. Stephen Bracci",
+                "organization": "U.S. Department of Veterans Affairs",
+                "position": "Director"
+            },
+            {
+                "name": "Mr. Ronald S. Burke Jr.",
+                "organization": "U.S. Department of Veterans Affairs",
+                "position": "Deputy Under Secretary"
+            },
+            {
+                "name": "Mr. Kenneth Smith",
+                "organization": "U.S. Department of Veterans Affairs",
+                "position": "Assistant Deputy Under Secretary"
+            },
+            {
+                "name": "Ms. Kristina Messenger",
+                "organization": "U.S. Department of Veterans Affairs",
+                "position": "Deputy Executive Director of Operations"
+            },
+            {
+                "name": "Mr. Stephen Bracci",
+                "organization": "U.S. Department of Veterans Affairs",
+                "position": "Director"
+            },
+            {
+                "name": "Ms. Elizabeth Curda",
+                "organization": "Government Accountability Office (GAO)",
+                "position": "Director"
+            },
+            {
+                "name": "Ms. Linda Parker-Cooks",
+                "organization": "American Federation of Government Employees (AFGE)",
+                "position": "President"
+            }
+        ]
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "eventId": "117524",
+        "format": "json"
+    }
+}

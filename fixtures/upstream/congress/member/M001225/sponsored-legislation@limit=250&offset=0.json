@@ -1,0 +1,651 @@
+{
+    "pagination": {
+        "count": 43
+    },
+    "request": {
+        "bioguideId": "m001225",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-11-12",
+            "latestAction": {
+                "actionDate": "2026-11-12",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "11023",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "RATES Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/11023?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-10-29",
+            "latestAction": {
+                "actionDate": "2026-10-29",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "10940",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "READI Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10940?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-24",
+            "latestAction": {
+                "actionDate": "2026-09-24",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "10583",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Garrett’s Law",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10583?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-26",
+            "latestAction": {
+                "actionDate": "2026-02-26",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "7741",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "E-Access Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7741?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-08-20",
+            "latestAction": {
+                "actionDate": "2026-08-20",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "10131",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "National Archives Protection Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10131?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-08-03",
+            "latestAction": {
+                "actionDate": "2026-08-03",
+                "text": "Referred to the Committee on Transportation and Infrastructure, and in addition to the Committee on Energy and Commerce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "10033",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "AV Emergency Response Coordination Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10033?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-09",
+            "latestAction": {
+                "actionDate": "2026-07-09",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "9635",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Getting Innovations to Patients During Shutdowns Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9635?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-25",
+            "latestAction": {
+                "actionDate": "2026-06-25",
+                "text": "Referred to the House Committee on Science, Space, and Technology."
+            },
+            "number": "9478",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Methane Removal Research and Innovation Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9478?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-11",
+            "latestAction": {
+                "actionDate": "2026-06-11",
+                "text": "Referred to the Committee on Financial Services, and in addition to the Committee on Transportation and Infrastructure, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "9291",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "Federal Flood Risk Management Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9291?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-18",
+            "latestAction": {
+                "actionDate": "2026-03-18",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "7985",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "CHATBOT Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7985?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-16",
+            "latestAction": {
+                "actionDate": "2026-09-16",
+                "text": "Ordered to be Reported by the Yeas and Nays: 36 - 0."
+            },
+            "number": "7945",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Nitrous Oxide Safety Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7945?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-16",
+            "latestAction": {
+                "actionDate": "2026-03-16",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "1117",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Expressing support for the designation of March as \"Multiple System Atrophy Awareness Month\" to strengthen public awareness of this neurodegenerative disorder.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1117?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-03",
+            "latestAction": {
+                "actionDate": "2026-03-03",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "7770",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Hearing Aid Assistance Tax Credit Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7770?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-09",
+            "latestAction": {
+                "actionDate": "2026-02-10",
+                "text": "Referred to the Subcommittee on Highways and Transit."
+            },
+            "number": "7440",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "To direct the Secretary of Transportation to convey all right, title, and interest to certain property to the San Mateo County Transit District.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7440?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-05",
+            "latestAction": {
+                "actionDate": "2026-02-05",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "7405",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Rail and Highway Transmission Planning Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7405?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-11",
+            "latestAction": {
+                "actionDate": "2025-12-11",
+                "text": "Referred to the House Committee on House Administration."
+            },
+            "number": "6661",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Staff Salary Schedule Improvement Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6661?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-04",
+            "latestAction": {
+                "actionDate": "2025-12-04",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "6473",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "The Facilitating Increased Resilience, Environmental Weatherization And Lowered Liability (FIREWALL) Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6473?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-11-21",
+            "latestAction": {
+                "actionDate": "2025-11-22",
+                "text": "Referred to the Subcommittee on Water Resources and Environment."
+            },
+            "number": "6276",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Dredging Coordination Improvement Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6276?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-11-20",
+            "latestAction": {
+                "actionDate": "2025-11-20",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committee on Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "6218",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "HEAR Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6218?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-11-10",
+            "latestAction": {
+                "actionDate": "2025-11-17",
+                "text": "Referred to the Subcommittee on Disability Assistance and Memorial Affairs."
+            },
+            "number": "6013",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Filipino Veterans Fairness Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6013?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-30",
+            "latestAction": {
+                "actionDate": "2025-09-30",
+                "text": "Referred to the Committee on Financial Services, and in addition to the Committee on Science, Space, and Technology, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "5650",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Weatherization Resilience and Adaptation Program Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5650?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-04",
+            "latestAction": {
+                "actionDate": "2025-09-05",
+                "text": "Referred to the Subcommittee on Economic Development, Public Buildings, and Emergency Management."
+            },
+            "number": "5154",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "REACT Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5154?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-14",
+            "latestAction": {
+                "actionDate": "2025-07-14",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "4376",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "AV Safety Data Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4376?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-10",
+            "latestAction": {
+                "actionDate": "2025-07-10",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "4344",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Resilient LEO PNT Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4344?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-25",
+            "latestAction": {
+                "actionDate": "2025-06-25",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "4144",
+            "policyArea": {
+                "name": "Water Resources Development"
+            },
+            "title": "Groundwater Rise and Infrastructure Preparedness Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4144?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-04",
+            "latestAction": {
+                "actionDate": "2025-06-05",
+                "text": "Referred to the Subcommittee on Railroads, Pipelines, and Hazardous Materials."
+            },
+            "number": "3729",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Battery and Regenerative Braking Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3729?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-04",
+            "latestAction": {
+                "actionDate": "2025-06-05",
+                "text": "Referred to the Subcommittee on Highways and Transit."
+            },
+            "number": "3728",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Language Access in Transit Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3728?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-04",
+            "latestAction": {
+                "actionDate": "2025-06-05",
+                "text": "Referred to the Subcommittee on Railroads, Pipelines, and Hazardous Materials."
+            },
+            "number": "3730",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "FARE Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3730?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-29",
+            "latestAction": {
+                "actionDate": "2025-05-30",
+                "text": "Referred to the Subcommittee on Highways and Transit."
+            },
+            "number": "3648",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Transit Captions Innovations Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3648?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-29",
+            "latestAction": {
+                "actionDate": "2025-05-30",
+                "text": "Referred to the Subcommittee on Railroads, Pipelines, and Hazardous Materials."
+            },
+            "number": "3647",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "SAFE CROSS Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3647?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-15",
+            "latestAction": {
+                "actionDate": "2025-05-15",
+                "text": "Referred to the Subcommittee on Highways and Transit."
+            },
+            "number": "3459",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Empty Lots to Housing Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3459?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-13",
+            "latestAction": {
+                "actionDate": "2026-02-10",
+                "text": "Forwarded by Subcommittee to Full Committee (Amended) by Voice Vote."
+            },
+            "number": "3360",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Driver Technology and Pedestrian Safety Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3360?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-01",
+            "latestAction": {
+                "actionDate": "2025-04-01",
+                "text": "Referred to the Subcommittee on Economic Development, Public Buildings, and Emergency Management."
+            },
+            "number": "2568",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Earthquake Resilience Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2568?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-04",
+            "latestAction": {
+                "actionDate": "2025-03-04",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "188",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Affirming the obligation of the President of the United States to comply with court orders.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/188?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-18",
+            "latestAction": {
+                "actionDate": "2025-02-18",
+                "text": "Referred to the Committee on Education and Workforce, and in addition to the Committee on Oversight and Government Reform, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "1428",
+            "policyArea": {
+                "name": "Social Welfare"
+            },
+            "title": "Poverty Line Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1428?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-10-25",
+            "latestAction": {
+                "actionDate": "2024-10-25",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "10051",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Driver Technology and Pedestrian Safety Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10051?format=json"
+        },
+        {
+            "amendmentNumber": "1212",
+            "congress": 118,
+            "introducedDate": "2024-09-24",
+            "latestAction": {
+                "actionDate": "2024-09-24",
+                "actionTime": "16:15:03",
+                "text": "On agreeing to the Mullin amendment (A009) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/1212?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-08-16",
+            "latestAction": {
+                "actionDate": "2024-08-17",
+                "text": "Referred to the Subcommittee on Economic Development, Public Buildings, and Emergency Management."
+            },
+            "number": "9375",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Earthquake Resilience Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9375?format=json"
+        },
+        {
+            "amendmentNumber": "1012",
+            "congress": 118,
+            "introducedDate": "2024-06-26",
+            "latestAction": {
+                "actionDate": "2024-06-26",
+                "actionTime": "13:44:04",
+                "text": "On agreeing to the Mullin amendment (A015) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/1012?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-12-06",
+            "latestAction": {
+                "actionDate": "2023-12-06",
+                "text": "Referred to the Committee on Education and the Workforce, and in addition to the Committee on Oversight and Accountability, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "6639",
+            "policyArea": {
+                "name": "Social Welfare"
+            },
+            "title": "Poverty Line Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6639?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-12-01",
+            "latestAction": {
+                "actionDate": "2023-12-11",
+                "text": "Referred to the Subcommittee on Aviation."
+            },
+            "number": "6556",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "SNORE Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6556?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-10-30",
+            "latestAction": {
+                "actionDate": "2023-11-09",
+                "text": "Referred to the Subcommittee on Disability Assistance and Memorial Affairs."
+            },
+            "number": "6121",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Filipino Veterans Fairness Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6121?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-22",
+            "latestAction": {
+                "actionDate": "2023-06-22",
+                "text": "Referred to the Committee on Financial Services, and in addition to the Committee on Science, Space, and Technology, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "4296",
+            "policyArea": {
+                "name": "Environmental Protection"
+            },
+            "title": "Weatherization Resilience and Adaptation Program Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4296?format=json"
+        }
+    ]
+}

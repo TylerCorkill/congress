@@ -1,0 +1,30 @@
+{
+    "request": {
+        "communicationNum": "4883",
+        "congress": "118",
+        "contentType": "application/json",
+        "execCommunicationType": "ec",
+        "format": "json"
+    },
+    "senateCommunication": {
+        "abstract": "A communication from the Deputy Assistant Secretary, Occupational Safety and Health Administration, Department of Labor, transmitting, pursuant to law, the report of a rule entitled \"Hazard Communication Standard\" (RIN1218-AC93) received in the Office of the President of the Senate on May 21, 2024; to the Committee on Health, Education, Labor, and Pensions.",
+        "chamber": "Senate",
+        "committees": [
+            {
+                "name": "Health, Education, Labor, and Pensions Committee",
+                "referralDate": "2024-06-04",
+                "systemCode": "sshr00",
+                "url": "https://api.congress.gov/v3/committee/senate/sshr00?format=json"
+            }
+        ],
+        "communicationType": {
+            "code": "EC",
+            "name": "Executive Communication"
+        },
+        "congress": 118,
+        "congressionalRecordDate": "2024-06-04",
+        "number": 4883,
+        "sessionNumber": 2,
+        "updateDate": "2026-08-10T13:13:37Z"
+    }
+}

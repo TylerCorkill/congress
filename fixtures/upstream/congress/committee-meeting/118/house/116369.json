@@ -1,0 +1,141 @@
+{
+    "committeeMeeting": {
+        "chamber": "House",
+        "committees": [
+            {
+                "name": "House Energy and Commerce Subcommittee on Oversight and Investigations",
+                "systemCode": "hsif02",
+                "url": "https://api.congress.gov/v3/committee/house/hsif02?format=json"
+            }
+        ],
+        "congress": 118,
+        "date": "2023-09-13T14:30:00Z",
+        "eventId": "116369",
+        "hearingTranscript": [
+            {
+                "jacketNumber": 63377,
+                "url": "https://api.congress.gov/v3/hearing/118/house/63377?format=json"
+            },
+            {
+                "jacketNumber": 62820,
+                "url": "https://api.congress.gov/v3/hearing/118/house/62820?format=json"
+            },
+            {
+                "jacketNumber": 63376,
+                "url": "https://api.congress.gov/v3/hearing/118/house/63376?format=json"
+            }
+        ],
+        "location": {
+            "building": "Rayburn House Office Building",
+            "room": "2322"
+        },
+        "meetingDocuments": [
+            {
+                "description": "Hearing Notice",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Hearing Notice",
+                "url": "https://www.congress.gov/118/meeting/house/116369/documents/HHRG-118-IF02-20230913-SD001.pdf"
+            },
+            {
+                "description": "Hearing Memo",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Hearing Memo",
+                "url": "https://www.congress.gov/118/meeting/house/116369/documents/HHRG-118-IF02-20230913-SD002.pdf"
+            },
+            {
+                "description": "H. Morgan Griffith Opening Statement",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "H. Morgan Griffith Opening Statement",
+                "url": "https://www.congress.gov/118/meeting/house/116369/documents/HHRG-118-IF02-MState-G000568-20230913.pdf"
+            },
+            {
+                "documentType": "Hearing: Member Roster",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116369/documents/HHRG-118-IF02-20230913-MbrRoster.pdf"
+            },
+            {
+                "description": "Kathy Castor Opening Statement",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Kathy Castor Opening Statement",
+                "url": "https://www.congress.gov/118/meeting/house/116369/documents/HHRG-118-IF02-MState-C001066-20230913.pdf"
+            },
+            {
+                "description": "Frank Pallone Jr. Opening Statement",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Frank Pallone Jr. Opening Statement",
+                "url": "https://www.congress.gov/118/meeting/house/116369/documents/HHRG-118-IF02-MState-P000034-20230913.pdf"
+            },
+            {
+                "description": "Documents for the Record",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Documents for the Record",
+                "url": "https://www.congress.gov/118/meeting/house/116369/documents/HHRG-118-IF02-20230913-SD003.pdf"
+            },
+            {
+                "description": "The Honorable Cathy McMorris Rodgers",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "The Honorable Cathy McMorris Rodgers",
+                "url": "https://www.congress.gov/118/meeting/house/116369/documents/HHRG-118-IF02-MState-M001159-20230913.pdf"
+            },
+            {
+                "description": "Documents for the Record",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Documents for the Record",
+                "url": "https://www.congress.gov/118/meeting/house/116369/documents/HHRG-118-IF02-20230913-SD004.pdf"
+            }
+        ],
+        "meetingStatus": "Scheduled",
+        "title": "Making the Grade?: Audit of the Environmental Protection Agency’s Clean School Bus \r\nProgram",
+        "type": "Hearing",
+        "updateDate": "2026-06-25T19:12:01Z",
+        "videos": [
+            {
+                "name": "O&I: Making the Grade?: Audit of the Environmental Protection Agency’s Clean School Bus Program",
+                "url": "https://www.congress.gov/event/118th-Congress/house-event/116369"
+            },
+            {
+                "name": "O&I: Making the Grade?: Audit of the Environmental Protection Agency’s Clean School Bus Program",
+                "url": "https://www.youtube.com/watch?v=sa8wplVa-tc"
+            }
+        ],
+        "witnessDocuments": [
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116369/witnesses/HHRG-118-IF02-Bio-ODonnellS-20230913.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116369/witnesses/HHRG-118-IF02-TTF-ODonnellS-20230913.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116369/witnesses/HHRG-118-IF02-Wstate-ODonnellS-20230913.pdf"
+            }
+        ],
+        "witnesses": [
+            {
+                "name": "The Honorable Sean O'Donnell",
+                "organization": "U.S. Environmental Protection Agency",
+                "position": "Inspector General"
+            }
+        ]
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "eventId": "116369",
+        "format": "json"
+    }
+}

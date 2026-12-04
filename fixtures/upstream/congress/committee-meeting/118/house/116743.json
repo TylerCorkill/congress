@@ -1,0 +1,170 @@
+{
+    "committeeMeeting": {
+        "chamber": "House",
+        "committees": [
+            {
+                "name": "House Energy and Commerce Subcommittee on Communications and Technology",
+                "systemCode": "hsif16",
+                "url": "https://api.congress.gov/v3/committee/house/hsif16?format=json"
+            }
+        ],
+        "congress": 118,
+        "date": "2024-01-17T19:00:00Z",
+        "eventId": "116743",
+        "location": {
+            "building": "Rayburn House Office Building",
+            "room": "2123"
+        },
+        "meetingDocuments": [
+            {
+                "description": "Opening Statement - Frank Pallone Jr.",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Opening Statement - Frank Pallone Jr.",
+                "url": "https://www.congress.gov/118/meeting/house/116743/documents/HMTG-118-IF16-MState-P000034-20240117.pdf"
+            },
+            {
+                "description": "Opening Statement - Robert E. Latta",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Opening Statement - Robert E. Latta",
+                "url": "https://www.congress.gov/118/meeting/house/116743/documents/HMTG-118-IF16-MState-L000566-20240117.pdf"
+            },
+            {
+                "description": "Opening Statement - Cathy McMorris Rodgers",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Opening Statement - Cathy McMorris Rodgers",
+                "url": "https://www.congress.gov/118/meeting/house/116743/documents/HMTG-118-IF16-MState-M001159-20240117.pdf"
+            },
+            {
+                "description": "Opening Statement - Doris Matsui",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Opening Statement - Doris Matsui",
+                "url": "https://www.congress.gov/118/meeting/house/116743/documents/HMTG-118-IF16-MState-M001163-20240117.pdf"
+            },
+            {
+                "description": "Hearing Transcript",
+                "documentType": "Hearing: Transcript",
+                "format": "PDF",
+                "name": "Hearing Transcript",
+                "url": "https://www.congress.gov/118/meeting/house/116743/documents/HMTG-118-IF16-Transcript-20240117.pdf"
+            },
+            {
+                "description": "Hearing Memo",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Hearing Memo",
+                "url": "https://www.congress.gov/118/meeting/house/116743/documents/HMTG-118-IF16-20240117-SD783983.pdf"
+            },
+            {
+                "description": "Hearing Notice",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Hearing Notice",
+                "url": "https://www.congress.gov/118/meeting/house/116743/documents/HMTG-118-IF16-20240117-SD4646464.pdf"
+            }
+        ],
+        "meetingStatus": "Rescheduled",
+        "title": "Strengthening American Communications Leadership with Open Radio Access Networks",
+        "type": "Meeting",
+        "updateDate": "2026-04-20T15:59:14Z",
+        "videos": [
+            {
+                "name": "C&T Hearing: Leveraging American Communications Leadership With Open Radio Access Networks",
+                "url": "https://www.congress.gov/event/118th-Congress/house-event/116743"
+            },
+            {
+                "name": "C&T Hearing: Leveraging American Communications Leadership With Open Radio Access Networks",
+                "url": "https://www.youtube.com/watch?v=q_DTCEiMaH0"
+            }
+        ],
+        "witnessDocuments": [
+            {
+                "documentType": "Witness Support Document",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116743/witnesses/HMTG-118-IF16-Wstate-BlumJ-20240117-SD94948.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116743/witnesses/HMTG-118-IF16-Bio-ToivoK-20240117.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116743/witnesses/HMTG-118-IF16-Wstate-ToivoK-20240117.pdf"
+            },
+            {
+                "documentType": "Witness Support Document",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116743/witnesses/HMTG-118-IF16-Wstate-BakerJ-20240117-SD489498.pdf"
+            },
+            {
+                "documentType": "Witness Support Document",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116743/witnesses/HMTG-118-IF16-Wstate-RinaldoD-20240117-SD19797.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116743/witnesses/HMTG-118-IF16-Bio-RinaldoD-20240117.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116743/witnesses/HMTG-118-IF16-Bio-BlumJ-20240117.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116743/witnesses/HMTG-118-IF16-Wstate-RinaldoD-20240117.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116743/witnesses/HMTG-118-IF16-Bio-BakerJ-20240117.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116743/witnesses/HMTG-118-IF16-Wstate-BakerJ-20240117.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/116743/witnesses/HMTG-118-IF16-Wstate-BlumJ-20240117.pdf"
+            }
+        ],
+        "witnesses": [
+            {
+                "name": "John Baker",
+                "organization": "Mavenir",
+                "position": "Senior Vice President of Ecosystem Business Development"
+            },
+            {
+                "name": "Jeff Blum",
+                "organization": "External & Government Affairs, DISH",
+                "position": "Executive Vice President"
+            },
+            {
+                "name": "Kristian Toivo",
+                "organization": "Telecom Infra Project",
+                "position": "Executive Director"
+            },
+            {
+                "name": "Diane Rinaldo",
+                "organization": "Open RAN Policy Coalition",
+                "position": "Executive Director"
+            }
+        ]
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "eventId": "116743",
+        "format": "json"
+    }
+}

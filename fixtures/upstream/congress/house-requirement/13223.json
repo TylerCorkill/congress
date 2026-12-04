@@ -1,0 +1,17 @@
+{
+    "houseRequirement": {
+        "activeRecord": true,
+        "frequency": "If specified circumstances arise.",
+        "legalAuthority": "Public Law 116–260, div. K, title VII, section 7040(b); (134 Stat. 1762)",
+        "nature": "Waiver of prohibition in relation to funds given to the Palestinian Authority.",
+        "number": 13223,
+        "parentAgency": "President of the United States",
+        "submittingAgency": "President of the United States",
+        "submittingOfficial": "President",
+        "updateDate": "2021-11-05"
+    },
+    "request": {
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

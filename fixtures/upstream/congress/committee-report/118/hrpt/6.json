@@ -1,0 +1,44 @@
+{
+    "committeeReports": [
+        {
+            "associatedBill": [
+                {
+                    "congress": 118,
+                    "number": "27",
+                    "type": "HJRES",
+                    "url": "https://api.congress.gov/v3/bill/118/hjres/27?format=json"
+                }
+            ],
+            "chamber": "House",
+            "citation": "H. Rept. 118-6",
+            "committees": [
+                {
+                    "name": "Transportation and Infrastructure Committee",
+                    "systemCode": "hspw00",
+                    "url": "https://api.congress.gov/v3/committee/house/hspw00?format=json"
+                }
+            ],
+            "congress": 118,
+            "isConferenceReport": false,
+            "issueDate": "2023-03-03T05:00:00Z",
+            "number": 6,
+            "part": 1,
+            "reportType": "H.Rept.",
+            "sessionNumber": 1,
+            "text": {
+                "count": 4,
+                "url": "https://api.congress.gov/v3/committee-report/118/hrpt/6/text?format=json"
+            },
+            "title": "PROVIDING FOR CONGRESSIONAL DISAPPROVAL UNDER CHAPTER 8 OF TITLE 5, UNITED STATES CODE, OF THE RULE SUBMITTED BY THE DEPARTMENT OF THE ARMY, CORPS OF ENGINEERS, DEPARTMENT OF DEFENSE AND THE ENVIRONMENTAL PROTECTION AGENCY RELATING TO ``REVISED DEFINITION OF `WATERS OF THE UNITED STATES'''",
+            "type": "HRPT",
+            "updateDate": "2025-05-27T14:16:55Z"
+        }
+    ],
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "reportNumber": "6",
+        "reportType": "hrpt"
+    }
+}

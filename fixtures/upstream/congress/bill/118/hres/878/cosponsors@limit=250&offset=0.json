@@ -1,0 +1,15 @@
+{
+    "cosponsors": [],
+    "pagination": {
+        "count": 0,
+        "countIncludingWithdrawnCosponsors": 0
+    },
+    "request": {
+        "billNumber": "878",
+        "billType": "hres",
+        "billUrl": "https://api.congress.gov/v3/bill/118/hres/878?format=json",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

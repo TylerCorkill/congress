@@ -1,0 +1,58 @@
+{
+    "houseRollCallVote": {
+        "congress": 118,
+        "identifier": 11822024479,
+        "legislationNumber": "3791",
+        "legislationType": "S",
+        "legislationUrl": "https://www.congress.gov/bill/118/senate-bill/3791",
+        "result": "Passed",
+        "rollCallNumber": 479,
+        "sessionNumber": 2,
+        "sourceDataURL": "https://clerk.house.gov/evs/2024/roll479.xml",
+        "startDate": "2024-12-03T19:00:00-05:00",
+        "updateDate": "2025-05-30T23:26:33-04:00",
+        "votePartyTotal": [
+            {
+                "nayTotal": 21,
+                "notVotingTotal": 23,
+                "party": {
+                    "name": "Republican",
+                    "type": "R"
+                },
+                "presentTotal": 0,
+                "voteParty": "R",
+                "yeaTotal": 175
+            },
+            {
+                "nayTotal": 0,
+                "notVotingTotal": 22,
+                "party": {
+                    "name": "Democrat",
+                    "type": "D"
+                },
+                "presentTotal": 0,
+                "voteParty": "D",
+                "yeaTotal": 191
+            },
+            {
+                "nayTotal": 0,
+                "notVotingTotal": 0,
+                "party": {
+                    "name": "Independent",
+                    "type": "I"
+                },
+                "presentTotal": 0,
+                "voteParty": "I",
+                "yeaTotal": 0
+            }
+        ],
+        "voteQuestion": "On Motion to Suspend the Rules and Pass, as Amended",
+        "voteType": "2/3 Yea-And-Nay"
+    },
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "session": "2"
+    }
+}

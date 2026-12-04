@@ -1,0 +1,34 @@
+{
+    "committeePrint": [
+        {
+            "chamber": "Senate",
+            "citation": "118-26",
+            "committees": [
+                {
+                    "name": "Foreign Relations Committee",
+                    "systemCode": "ssfr00",
+                    "url": "https://api.congress.gov/v3/committee/senate/ssfr00?format=json"
+                }
+            ],
+            "congress": 118,
+            "jacketNumber": 56851,
+            "number": "26",
+            "text": {
+                "count": 2,
+                "url": "https://api.congress.gov/v3/committee-print/118/senate/56851/text?format=json"
+            },
+            "title": "BUSINESS MEETINGS OF THE COMMITTEE ON FOREIGN RELATIONS UNITED STATES SENATE DURING THE ONE HUNDRED EIGHTEENTH CONGRESS First Session January 3, 2023 to January 3, 2024 Second Session January 3, 2024 to January 3, 2025",
+            "updateDate": "2025-08-19T13:58:18Z"
+        }
+    ],
+    "pagination": {
+        "count": 1
+    },
+    "request": {
+        "chamber": "senate",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "56851"
+    }
+}

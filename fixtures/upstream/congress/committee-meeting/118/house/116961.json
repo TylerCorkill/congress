@@ -1,0 +1,203 @@
+{
+    "committeeMeeting": {
+        "chamber": "House",
+        "committees": [
+            {
+                "name": "House Energy and Commerce Subcommittee on Communications and Technology",
+                "systemCode": "hsif16",
+                "url": "https://api.congress.gov/v3/committee/house/hsif16?format=json"
+            }
+        ],
+        "congress": 118,
+        "date": "2024-03-12T18:00:00Z",
+        "eventId": "116961",
+        "location": {
+            "building": "Rayburn House Office Building",
+            "room": "2123"
+        },
+        "meetingDocuments": [
+            {
+                "description": "H.R. 2864, the Countering CCP Drones Act (Stefanik)",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 2864, the Countering CCP Drones Act (Stefanik)",
+                "url": "https://www.congress.gov/118/meeting/house/116961/documents/BILLS-118HR2864ih.pdf"
+            },
+            {
+                "description": "HR 7589 - Final Passage",
+                "documentType": "Committee Recorded Vote",
+                "format": "PDF",
+                "name": "HR 7589 - Final Passage",
+                "url": "https://www.congress.gov/118/meeting/house/116961/documents/CRPT-118-IF16-Vote004-20240312.pdf"
+            },
+            {
+                "description": "Vote Summary - 03.12.24 C&T Markup",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Vote Summary - 03.12.24 C&T Markup",
+                "url": "https://www.congress.gov/118/meeting/house/116961/documents/HMTG-118-IF16-20240312-SD41616.pdf"
+            },
+            {
+                "description": "Markup Memo",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Markup Memo",
+                "url": "https://www.congress.gov/118/meeting/house/116961/documents/HMTG-118-IF16-20240312-SD4646464.pdf"
+            },
+            {
+                "description": "Markup Notice",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Markup Notice",
+                "url": "https://www.congress.gov/118/meeting/house/116961/documents/HMTG-118-IF16-20240312-SD55448494.pdf"
+            },
+            {
+                "description": "Amendment in the nature of a substitute to H.R. 820, the Foreign Adversary Communications Transparency Act",
+                "documentType": "Committee Amendment",
+                "format": "PDF",
+                "name": "Amendment in the nature of a substitute to H.R. 820, the Foreign Adversary Communications Transparency Act",
+                "url": "https://www.congress.gov/118/meeting/house/116961/documents/BILLS-118-HR820-A000372-Amdt-164646.pdf"
+            },
+            {
+                "description": "HR 820 - Final Passage",
+                "documentType": "Committee Recorded Vote",
+                "format": "PDF",
+                "name": "HR 820 - Final Passage",
+                "url": "https://www.congress.gov/118/meeting/house/116961/documents/CRPT-118-IF16-Vote002-20240312.pdf"
+            },
+            {
+                "description": "HR 1513 - Final Passage",
+                "documentType": "Committee Recorded Vote",
+                "format": "PDF",
+                "name": "HR 1513 - Final Passage",
+                "url": "https://www.congress.gov/118/meeting/house/116961/documents/CRPT-118-IF16-Vote003-20240312.pdf"
+            },
+            {
+                "description": "HR 2864 - Final Passage",
+                "documentType": "Committee Recorded Vote",
+                "format": "PDF",
+                "name": "HR 2864 - Final Passage",
+                "url": "https://www.congress.gov/118/meeting/house/116961/documents/CRPT-118-IF16-Vote001-20240312.pdf"
+            },
+            {
+                "description": "H.R. 820, the Foreign Adversary Communications Transparency Act (Stefanik)",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 820, the Foreign Adversary Communications Transparency Act (Stefanik)",
+                "url": "https://www.congress.gov/118/meeting/house/116961/documents/BILLS-118HR820ih.pdf"
+            },
+            {
+                "description": "H.R. 1513, the Future Uses of Technology Upholding Reliable and Enhancing Networks (FUTURE Networks) Act (Matsui)",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 1513, the Future Uses of Technology Upholding Reliable and Enhancing Networks (FUTURE Networks) Act (Matsui)",
+                "url": "https://www.congress.gov/118/meeting/house/116961/documents/BILLS-118HR1513ih.pdf"
+            },
+            {
+                "description": "H.R. 7589, the Removing Our Unsecure Technologies to Ensure Reliability and Security (ROUTERS) Act (Latta)",
+                "documentType": "Bills and Resolutions",
+                "format": "PDF",
+                "name": "H.R. 7589, the Removing Our Unsecure Technologies to Ensure Reliability and Security (ROUTERS) Act (Latta)",
+                "url": "https://www.congress.gov/118/meeting/house/116961/documents/BILLS-118HR7589ih.pdf"
+            },
+            {
+                "description": "Amendment in the nature of a substitute to H.R. 2864, the Countering CCP Drones Act",
+                "documentType": "Committee Amendment",
+                "format": "PDF",
+                "name": "Amendment in the nature of a substitute to H.R. 2864, the Countering CCP Drones Act",
+                "url": "https://www.congress.gov/118/meeting/house/116961/documents/BILLS-118-HR2864-L000566-Amdt-1165465.pdf"
+            },
+            {
+                "description": "Markup Transcript",
+                "documentType": "Hearing: Transcript",
+                "format": "PDF",
+                "name": "Markup Transcript",
+                "url": "https://www.congress.gov/118/meeting/house/116961/documents/HMTG-118-IF16-Transcript-20240312.pdf"
+            },
+            {
+                "description": "Opening Statement: Cathy McMorris Rodgers",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Opening Statement: Cathy McMorris Rodgers",
+                "url": "https://www.congress.gov/118/meeting/house/116961/documents/HMTG-118-IF16-MState-M001159-20240312.pdf"
+            },
+            {
+                "description": "Opening Statement: Robert Latta",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Opening Statement: Robert Latta",
+                "url": "https://www.congress.gov/118/meeting/house/116961/documents/HMTG-118-IF16-MState-L000566-20240312.pdf"
+            },
+            {
+                "description": "Member Attendance - 03.12.24",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Member Attendance - 03.12.24",
+                "url": "https://www.congress.gov/118/meeting/house/116961/documents/HMTG-118-IF16-20240312-SD894948.pdf"
+            },
+            {
+                "description": "Opening Statement: Doris Matsui",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Opening Statement: Doris Matsui",
+                "url": "https://www.congress.gov/118/meeting/house/116961/documents/HMTG-118-IF16-MState-M001163-20240312.pdf"
+            },
+            {
+                "description": "Opening Statement: Frank Pallone, Jr.",
+                "documentType": "Member Statements",
+                "format": "PDF",
+                "name": "Opening Statement: Frank Pallone, Jr.",
+                "url": "https://www.congress.gov/118/meeting/house/116961/documents/HMTG-118-IF16-MState-P000034-20240312.pdf"
+            }
+        ],
+        "meetingStatus": "Scheduled",
+        "relatedItems": {
+            "bills": [
+                {
+                    "congress": 118,
+                    "number": "820",
+                    "type": "HR",
+                    "url": "https://api.congress.gov/v3/bill/118/hr/820?format=json"
+                },
+                {
+                    "congress": 118,
+                    "number": "1513",
+                    "type": "HR",
+                    "url": "https://api.congress.gov/v3/bill/118/hr/1513?format=json"
+                },
+                {
+                    "congress": 118,
+                    "number": "2864",
+                    "type": "HR",
+                    "url": "https://api.congress.gov/v3/bill/118/hr/2864?format=json"
+                },
+                {
+                    "congress": 118,
+                    "number": "7589",
+                    "type": "HR",
+                    "url": "https://api.congress.gov/v3/bill/118/hr/7589?format=json"
+                }
+            ]
+        },
+        "title": "Subcommittee Markup of 4 Bills",
+        "type": "Meeting",
+        "updateDate": "2026-04-07T20:29:17Z",
+        "videos": [
+            {
+                "name": "Communications and Technology Markup of Four Bills",
+                "url": "https://www.congress.gov/event/118th-Congress/house-event/116961"
+            },
+            {
+                "name": "Communications and Technology Markup of Four Bills",
+                "url": "https://www.youtube.com/watch?v=0mtgjWyFYcU"
+            }
+        ]
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "eventId": "116961",
+        "format": "json"
+    }
+}

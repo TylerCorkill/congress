@@ -1,0 +1,17 @@
+{
+    "houseRequirement": {
+        "activeRecord": true,
+        "frequency": "Not later than October 2, 2015.",
+        "legalAuthority": "50 U.S.C. 167q; Mar. 3, 1925, ch. 426, section 19 (as added by Public Law 113–40, section 6(3)); (127 Stat. 544)",
+        "nature": "Federal agency helium acquisition strategy.",
+        "number": 11896,
+        "parentAgency": "Department of the Interior",
+        "submittingAgency": "Department of the Interior",
+        "submittingOfficial": "Secretary",
+        "updateDate": "2021-11-05"
+    },
+    "request": {
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

@@ -1,0 +1,864 @@
+{
+    "pagination": {
+        "count": 57
+    },
+    "request": {
+        "bioguideId": "a000379",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-12-02",
+            "latestAction": {
+                "actionDate": "2026-12-02",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "11186",
+            "policyArea": {
+                "name": null
+            },
+            "title": "To modernize fatality reporting systems, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/11186?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-11-19",
+            "latestAction": {
+                "actionDate": "2026-11-19",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "11083",
+            "policyArea": {
+                "name": null
+            },
+            "title": "PATHS Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/11083?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-10-01",
+            "latestAction": {
+                "actionDate": "2026-10-01",
+                "text": "Referred to the House Committee on Small Business."
+            },
+            "number": "10644",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Faith and Rural Small Business Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10644?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-30",
+            "latestAction": {
+                "actionDate": "2026-04-30",
+                "text": "Referred to the Committee on Agriculture, and in addition to the Committee on Energy and Commerce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "8596",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "FAIR Labels Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8596?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-14",
+            "latestAction": {
+                "actionDate": "2026-04-14",
+                "text": "Referred to the Committee on Financial Services, and in addition to the Committees on Foreign Affairs, and Energy and Commerce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "8258",
+            "policyArea": {
+                "name": "Foreign Trade and International Finance"
+            },
+            "title": "Strategic Assets Protection Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8258?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-22",
+            "latestAction": {
+                "actionDate": "2026-07-22",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "9828",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "Federal Employee Financial Protection Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9828?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-30",
+            "latestAction": {
+                "actionDate": "2026-06-30",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "1401",
+            "policyArea": {
+                "name": "Sports and Recreation"
+            },
+            "title": "Honoring John Wathan on his induction into the Kansas City Royals Hall of Fame.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1401?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-30",
+            "latestAction": {
+                "actionDate": "2026-06-30",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "9539",
+            "policyArea": {
+                "name": "Civil Rights and Liberties, Minority Issues"
+            },
+            "title": "Online Accessibility Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9539?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-15",
+            "latestAction": {
+                "actionDate": "2026-06-15",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "1367",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Honoring the tremendous effort undertaken by the good people of Kansas City, Missouri, Kansas, and surrounding communities in getting the heartland ready for the World Cup.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1367?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-09",
+            "latestAction": {
+                "actionDate": "2026-06-23",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "9212",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "VA Emergency Transportation Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9212?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-03",
+            "latestAction": {
+                "actionDate": "2026-06-03",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "9118",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Enhanced Alerts for Missing Loved Ones with Disabilities Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9118?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-24",
+            "latestAction": {
+                "actionDate": "2026-03-24",
+                "text": "Referred to the House Committee on Agriculture."
+            },
+            "number": "1132",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Expressing support for the designation of March 24, 2026, as \"National Agriculture Day\" and celebrating the importance of agriculture as one of the most impactful industries in the United States.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1132?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-26",
+            "latestAction": {
+                "actionDate": "2026-02-26",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "7727",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Sustaining Rural Healthcare Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7727?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-25",
+            "latestAction": {
+                "actionDate": "2026-02-25",
+                "text": "Referred to the Committee on the Judiciary, and in addition to the Committee on Education and Workforce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "7680",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Protect our Ballots Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7680?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-27",
+            "latestAction": {
+                "actionDate": "2026-01-27",
+                "text": "Referred to the Committee on Foreign Affairs, and in addition to the Committee on Armed Services, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "1020",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Honoring President Donald J. Trump for securing a historic strategic agreement establishing permanent United States sovereignty and control over critical military installations in Greenland, strengthening Arctic security, and countering malign Russian and Chinese influence.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1020?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-18",
+            "latestAction": {
+                "actionDate": "2025-12-18",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "6836",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Beginning Farmer Tax Incentive Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6836?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-11-10",
+            "latestAction": {
+                "actionDate": "2025-11-10",
+                "text": "Referred to the Committee on Financial Services, and in addition to the Committee on House Administration, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "5993",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "MACV–SOG Congressional Gold Medal Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5993?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-10-28",
+            "latestAction": {
+                "actionDate": "2025-10-28",
+                "text": "Referred to the Committee on Foreign Affairs, and in addition to the Committee on the Judiciary, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "5838",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Combatting the Persecution of Religious Groups in China Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5838?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-10-17",
+            "latestAction": {
+                "actionDate": "2026-01-26",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Small Business and Entrepreneurship."
+            },
+            "number": "5764",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "AI for Main Street Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5764?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-16",
+            "latestAction": {
+                "actionDate": "2025-10-01",
+                "text": "Referred to the Subcommittee on Economic Opportunity."
+            },
+            "number": "5387",
+            "policyArea": {
+                "name": "Housing and Community Development"
+            },
+            "title": "Saving the American Dream Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5387?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-08-01",
+            "latestAction": {
+                "actionDate": "2025-08-01",
+                "text": "Referred to the Committee on Agriculture, and in addition to the Committee on Oversight and Government Reform, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "4832",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Biomanufacturing and Jobs Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4832?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-17",
+            "latestAction": {
+                "actionDate": "2025-07-17",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "591",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "A resolution congratulating the members of the 509th and 131st Bomb Wings for successfully completing Operation Midnight Hammer.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/591?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-26",
+            "latestAction": {
+                "actionDate": "2025-06-26",
+                "text": "Referred to the House Committee on Small Business."
+            },
+            "number": "4153",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Supporting Trade and Rebuilding Opportunity for National Growth Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4153?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-29",
+            "latestAction": {
+                "actionDate": "2025-05-29",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "3618",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "American Land and Property Protection Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3618?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-14",
+            "latestAction": {
+                "actionDate": "2025-05-14",
+                "text": "Referred to the House Committee on House Administration."
+            },
+            "number": "3388",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Preventing Elected Leaders from Owning Securities and Investments (PELOSI) Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3388?format=json"
+        },
+        {
+            "amendmentNumber": "241",
+            "congress": 118,
+            "introducedDate": "2023-07-13",
+            "latestAction": {
+                "actionDate": "2023-07-13",
+                "actionTime": "19:34:00",
+                "text": "On agreeing to the Alford amendment (A026) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/241?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-18",
+            "latestAction": {
+                "actionDate": "2025-03-18",
+                "text": "Referred to the House Committee on Agriculture."
+            },
+            "number": "227",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Expressing support for the designation of March 18, 2025, as \"National Agriculture Day\" and celebrating the importance of agriculture as one of the most impactful industries in the United States.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/227?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-11",
+            "latestAction": {
+                "actionDate": "2025-05-21",
+                "text": "Placed on the Union Calendar, Calendar No. 80."
+            },
+            "number": "2027",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Returning SBA to Main Street Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2027?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-27",
+            "latestAction": {
+                "actionDate": "2025-03-28",
+                "text": "Referred to the Subcommittee on Livestock, Dairy, and Poultry."
+            },
+            "number": "1648",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "A–PLUS Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1648?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-26",
+            "latestAction": {
+                "actionDate": "2025-02-26",
+                "text": "Referred to the Committee on Small Business, and in addition to the Committee on Science, Space, and Technology, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "1590",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Rural Innovation and Small Business Support Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1590?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-13",
+            "latestAction": {
+                "actionDate": "2025-02-13",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "129",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Expressing support for the designation of February 9, 2025, as the first ever \"Gulf of America Day\" and celebrating the importance of changing the Gulf of Mexico to the Gulf of America.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/129?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-04",
+            "latestAction": {
+                "actionDate": "2026-07-13",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Small Business and Entrepreneurship."
+            },
+            "number": "915",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Small Business Technological Advancement Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/915?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-12-03",
+            "latestAction": {
+                "actionDate": "2024-12-03",
+                "text": "Referred to the House Committee on Small Business."
+            },
+            "number": "10269",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Small Business Technological Advancement Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10269?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-25",
+            "latestAction": {
+                "actionDate": "2024-09-25",
+                "text": "Referred to the Committee on Small Business, and in addition to the Committee on Science, Space, and Technology, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "9797",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Rural Innovation and Small Business Support Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9797?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-15",
+            "latestAction": {
+                "actionDate": "2024-12-10",
+                "text": "Reported by the Committee on Small Business. H. Rept. 118-852, Part I."
+            },
+            "number": "9030",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Regulatory Agenda Clarity Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9030?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-11",
+            "latestAction": {
+                "actionDate": "2024-04-11",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "7937",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "DEI DOA Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7937?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-19",
+            "latestAction": {
+                "actionDate": "2024-03-19",
+                "text": "Referred to the House Committee on Agriculture."
+            },
+            "number": "1086",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Expressing support for the designation of March 19, 2024, as \"National Agriculture Day\" and celebrating the importance of agriculture as one of the most impactful industries in the United States.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1086?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-03-08",
+            "latestAction": {
+                "actionDate": "2024-03-08",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "1067",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Recognizing the 175th anniversary of the organization of Laclede County, Missouri, and the city of Lebanon, Missouri.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1067?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-06",
+            "latestAction": {
+                "actionDate": "2024-02-06",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "7246",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "American Land and Property Protection Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7246?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-01-30",
+            "latestAction": {
+                "actionDate": "2024-08-29",
+                "text": "Referred to the Subcommittee on Livestock, Dairy, and Poultry."
+            },
+            "number": "7130",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "FAIR Labels Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7130?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-01-11",
+            "latestAction": {
+                "actionDate": "2024-01-11",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "959",
+            "policyArea": {
+                "name": "Sports and Recreation"
+            },
+            "title": "Recognizing the Kansas City Chiefs on the 54th anniversary of their first Super Bowl victory.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/959?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-01-11",
+            "latestAction": {
+                "actionDate": "2024-01-11",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "958",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Recognizing the 202d anniversary of the adoption of the Great Seal of the State of Missouri.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/958?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-12-12",
+            "latestAction": {
+                "actionDate": "2023-12-12",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "924",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Recognizing December 17, 2023, as the 30th anniversary of when the first B-2 stealth bomber touched down at Whiteman Air Force Base in Missouri.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/924?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-12-07",
+            "latestAction": {
+                "actionDate": "2023-12-07",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "919",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Recognizing the 83rd anniversary of the groundbreaking of Fort Leonard Wood, Missouri.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/919?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-30",
+            "latestAction": {
+                "actionDate": "2023-11-30",
+                "text": "Referred to the Committee on the Judiciary, and in addition to the Committee on Oversight and Accountability, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "6514",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Holding Agencies Accountable Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6514?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-10-26",
+            "latestAction": {
+                "actionDate": "2023-10-26",
+                "text": "Referred to the Committee on Foreign Affairs, and in addition to the Committee on the Judiciary, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "6069",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Combatting the Persecution of Religious Groups in China Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6069?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-08-25",
+            "latestAction": {
+                "actionDate": "2024-02-29",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Small Business and Entrepreneurship."
+            },
+            "number": "5265",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Small Business Administration Rural Performance Report Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5265?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-21",
+            "latestAction": {
+                "actionDate": "2024-01-11",
+                "text": "Referred to the Subcommittee on General Farm Commodities, Risk Management, and Credit."
+            },
+            "number": "5621",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "2023 WHIP+ Reauthorization Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5621?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-14",
+            "latestAction": {
+                "actionDate": "2023-09-15",
+                "text": "Referred to the Subcommittee on Economic Development, Public Buildings, and Emergency Management."
+            },
+            "number": "5465",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "Congressional Access to Bureaucratic Offices Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5465?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-08-04",
+            "latestAction": {
+                "actionDate": "2023-09-19",
+                "text": "Referred to the Subcommittee on Commodity Markets, Digital Assets, and Rural Development."
+            },
+            "number": "5134",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Biomanufacturing and Jobs Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5134?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-11",
+            "latestAction": {
+                "actionDate": "2023-07-11",
+                "text": "Referred to the Committee on Armed Services, and in addition to the Committee on Oversight and Accountability, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "4533",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Cost of Wokeism in the Military Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4533?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-11",
+            "latestAction": {
+                "actionDate": "2023-07-11",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "4532",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Defund Extremism Working Group Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4532?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-17",
+            "latestAction": {
+                "actionDate": "2023-05-17",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "3401",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "B–2 to B–21 Cost Analysis Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3401?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-03-24",
+            "latestAction": {
+                "actionDate": "2023-07-18",
+                "text": "Subcommittee Consideration and Mark-up Session Held"
+            },
+            "number": "1774",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "VA Emergency Transportation Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1774?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-03-21",
+            "latestAction": {
+                "actionDate": "2023-03-21",
+                "text": "Referred to the House Committee on Agriculture."
+            },
+            "number": "235",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Expressing support for the designation of March 21, 2023, as \"National Agriculture Day\" and celebrating the importance of agriculture as one of the most impactful industries in the United States.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/235?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-01-26",
+            "latestAction": {
+                "actionDate": "2023-03-13",
+                "text": "Referred to the Subcommittee on Livestock, Dairy, and Poultry."
+            },
+            "number": "530",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "A–PLUS Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/530?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-02-24",
+            "latestAction": {
+                "actionDate": "2023-03-24",
+                "text": "Sponsor introductory remarks on measure. (CR H1427)"
+            },
+            "number": "1168",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "School Lunch Affordability Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1168?format=json"
+        }
+    ]
+}

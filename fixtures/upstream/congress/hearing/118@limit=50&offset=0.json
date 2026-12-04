@@ -1,0 +1,387 @@
+{
+    "hearings": [
+        {
+            "chamber": "Senate",
+            "congress": 118,
+            "jacketNumber": 56047,
+            "number": 354,
+            "updateDate": "2026-12-02T04:19:25Z",
+            "url": "https://api.congress.gov/v3/hearing/118/senate/56047"
+        },
+        {
+            "chamber": "Senate",
+            "congress": 118,
+            "jacketNumber": 55525,
+            "number": 276,
+            "updateDate": "2026-12-02T04:19:25Z",
+            "url": "https://api.congress.gov/v3/hearing/118/senate/55525"
+        },
+        {
+            "chamber": "Senate",
+            "congress": 118,
+            "jacketNumber": 55393,
+            "number": 261,
+            "updateDate": "2026-12-02T04:19:25Z",
+            "url": "https://api.congress.gov/v3/hearing/118/senate/55393"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 55495,
+            "updateDate": "2026-12-02T04:19:23Z",
+            "url": "https://api.congress.gov/v3/hearing/118/house/55495"
+        },
+        {
+            "chamber": "Senate",
+            "congress": 118,
+            "jacketNumber": 60137,
+            "number": 628,
+            "updateDate": "2026-12-02T04:19:23Z",
+            "url": "https://api.congress.gov/v3/hearing/118/senate/60137"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 58136,
+            "updateDate": "2026-12-02T04:19:23Z",
+            "url": "https://api.congress.gov/v3/hearing/118/house/58136"
+        },
+        {
+            "chamber": "Senate",
+            "congress": 118,
+            "jacketNumber": 56404,
+            "number": 377,
+            "updateDate": "2026-12-02T04:19:23Z",
+            "url": "https://api.congress.gov/v3/hearing/118/senate/56404"
+        },
+        {
+            "chamber": "Senate",
+            "congress": 118,
+            "jacketNumber": 65531,
+            "number": 813,
+            "updateDate": "2026-12-02T04:06:37Z",
+            "url": "https://api.congress.gov/v3/hearing/118/senate/65531"
+        },
+        {
+            "chamber": "Senate",
+            "congress": 118,
+            "jacketNumber": 57737,
+            "number": 517,
+            "updateDate": "2026-12-02T04:06:35Z",
+            "url": "https://api.congress.gov/v3/hearing/118/senate/57737"
+        },
+        {
+            "chamber": "Senate",
+            "congress": 118,
+            "jacketNumber": 57033,
+            "number": 438,
+            "updateDate": "2026-12-02T04:06:34Z",
+            "url": "https://api.congress.gov/v3/hearing/118/senate/57033"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 58137,
+            "updateDate": "2026-12-02T04:06:34Z",
+            "url": "https://api.congress.gov/v3/hearing/118/house/58137"
+        },
+        {
+            "chamber": "Senate",
+            "congress": 118,
+            "jacketNumber": 56049,
+            "number": 356,
+            "updateDate": "2026-12-02T04:06:33Z",
+            "url": "https://api.congress.gov/v3/hearing/118/senate/56049"
+        },
+        {
+            "chamber": "Senate",
+            "congress": 118,
+            "jacketNumber": 57030,
+            "number": 435,
+            "updateDate": "2026-12-02T04:06:31Z",
+            "url": "https://api.congress.gov/v3/hearing/118/senate/57030"
+        },
+        {
+            "chamber": "Senate",
+            "congress": 118,
+            "jacketNumber": 64466,
+            "number": 811,
+            "updateDate": "2026-12-02T04:06:30Z",
+            "url": "https://api.congress.gov/v3/hearing/118/senate/64466"
+        },
+        {
+            "chamber": "Senate",
+            "congress": 118,
+            "jacketNumber": 55392,
+            "number": 260,
+            "updateDate": "2026-12-02T04:06:27Z",
+            "url": "https://api.congress.gov/v3/hearing/118/senate/55392"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 63376,
+            "updateDate": "2026-11-18T03:36:33Z",
+            "url": "https://api.congress.gov/v3/hearing/118/house/63376"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 62817,
+            "updateDate": "2026-11-18T03:34:34Z",
+            "url": "https://api.congress.gov/v3/hearing/118/house/62817"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 64183,
+            "updateDate": "2026-11-18T03:21:36Z",
+            "url": "https://api.congress.gov/v3/hearing/118/house/64183"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 58138,
+            "updateDate": "2026-11-14T03:21:35Z",
+            "url": "https://api.congress.gov/v3/hearing/118/house/58138"
+        },
+        {
+            "chamber": "Senate",
+            "congress": 118,
+            "jacketNumber": 58086,
+            "number": 534,
+            "updateDate": "2026-11-11T03:34:40Z",
+            "url": "https://api.congress.gov/v3/hearing/118/senate/58086"
+        },
+        {
+            "chamber": "Senate",
+            "congress": 118,
+            "jacketNumber": 64649,
+            "number": 812,
+            "updateDate": "2026-11-08T03:22:13Z",
+            "url": "https://api.congress.gov/v3/hearing/118/senate/64649"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 63377,
+            "updateDate": "2026-11-03T11:37:03Z",
+            "url": "https://api.congress.gov/v3/hearing/118/house/63377"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 55999,
+            "updateDate": "2026-10-31T03:07:05Z",
+            "url": "https://api.congress.gov/v3/hearing/118/house/55999"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 55865,
+            "updateDate": "2026-10-31T03:07:04Z",
+            "url": "https://api.congress.gov/v3/hearing/118/house/55865"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 56268,
+            "updateDate": "2026-10-31T03:07:03Z",
+            "url": "https://api.congress.gov/v3/hearing/118/house/56268"
+        },
+        {
+            "chamber": "Senate",
+            "congress": 118,
+            "jacketNumber": 64369,
+            "number": 809,
+            "updateDate": "2026-10-31T02:52:07Z",
+            "url": "https://api.congress.gov/v3/hearing/118/senate/64369"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 58134,
+            "updateDate": "2026-10-31T02:52:05Z",
+            "url": "https://api.congress.gov/v3/hearing/118/house/58134"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 58135,
+            "updateDate": "2026-10-31T02:50:11Z",
+            "url": "https://api.congress.gov/v3/hearing/118/house/58135"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 62820,
+            "updateDate": "2026-10-31T02:50:11Z",
+            "url": "https://api.congress.gov/v3/hearing/118/house/62820"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 62819,
+            "updateDate": "2026-10-31T02:37:11Z",
+            "url": "https://api.congress.gov/v3/hearing/118/house/62819"
+        },
+        {
+            "chamber": "Senate",
+            "congress": 118,
+            "jacketNumber": 63671,
+            "number": 796,
+            "updateDate": "2026-10-31T02:37:11Z",
+            "url": "https://api.congress.gov/v3/hearing/118/senate/63671"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 63703,
+            "updateDate": "2026-10-31T02:37:10Z",
+            "url": "https://api.congress.gov/v3/hearing/118/house/63703"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 53780,
+            "updateDate": "2026-10-30T14:38:56Z",
+            "url": "https://api.congress.gov/v3/hearing/118/house/53780"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 54329,
+            "updateDate": "2026-10-30T14:37:25Z",
+            "url": "https://api.congress.gov/v3/hearing/118/house/54329"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 58515,
+            "part": 2,
+            "updateDate": "2026-10-29T01:21:41Z",
+            "url": "https://api.congress.gov/v3/hearing/118/house/58515"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 64598,
+            "updateDate": "2026-10-15T10:31:07Z",
+            "url": "https://api.congress.gov/v3/hearing/118/house/64598"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 63968,
+            "updateDate": "2026-10-10T01:49:15Z",
+            "url": "https://api.congress.gov/v3/hearing/118/house/63968"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 64599,
+            "updateDate": "2026-10-10T01:49:15Z",
+            "url": "https://api.congress.gov/v3/hearing/118/house/64599"
+        },
+        {
+            "chamber": "Senate",
+            "congress": 118,
+            "jacketNumber": 64439,
+            "number": 810,
+            "updateDate": "2026-10-06T01:21:21Z",
+            "url": "https://api.congress.gov/v3/hearing/118/senate/64439"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 63916,
+            "updateDate": "2026-10-02T14:21:48Z",
+            "url": "https://api.congress.gov/v3/hearing/118/house/63916"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 56042,
+            "updateDate": "2026-09-25T02:06:24Z",
+            "url": "https://api.congress.gov/v3/hearing/118/house/56042"
+        },
+        {
+            "chamber": "Senate",
+            "congress": 118,
+            "jacketNumber": 63049,
+            "number": 778,
+            "updateDate": "2026-09-25T02:06:24Z",
+            "url": "https://api.congress.gov/v3/hearing/118/senate/63049"
+        },
+        {
+            "chamber": "Senate",
+            "congress": 118,
+            "jacketNumber": 63050,
+            "number": 779,
+            "updateDate": "2026-09-25T02:06:24Z",
+            "url": "https://api.congress.gov/v3/hearing/118/senate/63050"
+        },
+        {
+            "chamber": "Senate",
+            "congress": 118,
+            "jacketNumber": 1,
+            "number": 779,
+            "updateDate": "2026-09-25T02:06:24Z",
+            "url": "https://api.congress.gov/v3/hearing/118/senate/1"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 57177,
+            "updateDate": "2026-09-25T02:06:24Z",
+            "url": "https://api.congress.gov/v3/hearing/118/house/57177"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 57944,
+            "updateDate": "2026-09-25T02:06:24Z",
+            "url": "https://api.congress.gov/v3/hearing/118/house/57944"
+        },
+        {
+            "chamber": "Senate",
+            "congress": 118,
+            "jacketNumber": 63717,
+            "number": 798,
+            "updateDate": "2026-09-25T02:06:23Z",
+            "url": "https://api.congress.gov/v3/hearing/118/senate/63717"
+        },
+        {
+            "chamber": "Senate",
+            "congress": 118,
+            "jacketNumber": 62273,
+            "number": 745,
+            "updateDate": "2026-09-25T02:06:23Z",
+            "url": "https://api.congress.gov/v3/hearing/118/senate/62273"
+        },
+        {
+            "chamber": "Senate",
+            "congress": 118,
+            "jacketNumber": 60420,
+            "number": 659,
+            "updateDate": "2026-09-25T02:06:23Z",
+            "url": "https://api.congress.gov/v3/hearing/118/senate/60420"
+        },
+        {
+            "chamber": "House",
+            "congress": 118,
+            "jacketNumber": 52360,
+            "updateDate": "2026-09-25T02:06:22Z",
+            "url": "https://api.congress.gov/v3/hearing/118/house/52360"
+        }
+    ],
+    "pagination": {
+        "count": 2272,
+        "next": "https://api.congress.gov/v3/hearing/118?offset=50&limit=50&format=json"
+    },
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

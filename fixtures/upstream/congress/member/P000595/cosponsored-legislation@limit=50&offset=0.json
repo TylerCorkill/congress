@@ -1,0 +1,731 @@
+{
+    "cosponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-12-02",
+            "latestAction": {
+                "actionDate": "2026-09-14",
+                "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 578."
+            },
+            "number": "3175",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "CIPZIP Act of 2025",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/3175?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-11-20",
+            "latestAction": {
+                "actionDate": "2026-11-20",
+                "text": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "5820",
+            "policyArea": {
+                "name": "Finance and Financial Sector"
+            },
+            "title": "Pre-Payment Fraud Prevention and Treasury Data Access Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/5820?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-11-19",
+            "latestAction": {
+                "actionDate": "2026-11-19",
+                "text": "Read twice and referred to the Committee on Armed Services."
+            },
+            "number": "5794",
+            "policyArea": {
+                "name": null
+            },
+            "title": "Merit-Based Military Promotions Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/5794?format=json"
+        },
+        {
+            "amendmentNumber": "6895",
+            "congress": 119,
+            "introducedDate": "2026-11-18",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/6895?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-11-17",
+            "latestAction": {
+                "actionDate": "2026-11-17",
+                "text": "Submitted in the Senate, considered, and agreed to without amendment and with a preamble by Unanimous Consent. (consideration: CR S5711-5714; text: CR S5725)"
+            },
+            "number": "959",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "A resolution recognizing the death of John Davison \"Jay\" Rockefeller IV, former Senator for the State of West Virginia.",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/119/sres/959?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-11-16",
+            "latestAction": {
+                "actionDate": "2026-11-16",
+                "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+            },
+            "number": "5722",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Professional Student Degree Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/5722?format=json"
+        },
+        {
+            "amendmentNumber": "6882",
+            "congress": 119,
+            "introducedDate": "2026-11-10",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/6882?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-11-10",
+            "latestAction": {
+                "actionDate": "2026-11-10",
+                "text": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "5697",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Information Quality Assurance Act of 2026",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/5697?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-11-09",
+            "latestAction": {
+                "actionDate": "2026-03-04",
+                "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+            },
+            "number": "3990",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "PrEP Access and Coverage Act of 2026",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/3990?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-30",
+            "latestAction": {
+                "actionDate": "2026-09-30",
+                "text": "Submitted in the Senate, considered, and agreed to without amendment and with a preamble by Unanimous Consent. (consideration: CR S5299; text: CR S5272-5273)"
+            },
+            "number": "946",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "A resolution designating September 30, 2026, as \"National Veterans Suicide Prevention Day\".",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/119/sres/946?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-30",
+            "latestAction": {
+                "actionDate": "2026-09-30",
+                "text": "Submitted in the Senate, considered, and agreed to without amendment and with a preamble by Unanimous Consent. (consideration: CR S5299; text: CR S5271-5272)"
+            },
+            "number": "944",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "A resolution designating September 2026 as \"School Bus Safety Month\".",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/119/sres/944?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-29",
+            "latestAction": {
+                "actionDate": "2026-06-17",
+                "text": "Read twice and referred to the Committee on the Judiciary."
+            },
+            "number": "4814",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "A bill to require the Secretary of Homeland Security to designate Haiti for temporary protected status.",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/4814?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-29",
+            "latestAction": {
+                "actionDate": "2026-06-24",
+                "text": "Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+            },
+            "number": "4933",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Defenders of Bataan and Corregidor Congressional Gold Medal Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/4933?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-29",
+            "latestAction": {
+                "actionDate": "2026-09-29",
+                "text": "Referred to the Committee on Rules and Administration. (text: CR S5174)"
+            },
+            "number": "919",
+            "policyArea": {
+                "name": "Arts, Culture, Religion"
+            },
+            "title": "A resolution honoring the leadership of Lonnie G. Bunch III, Secretary of the Smithsonian Institution and recognizing his career as a public servant and the enduring value of the Smithsonian Institution to the people of the United States.",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/119/sres/919?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-28",
+            "latestAction": {
+                "actionDate": "2026-06-24",
+                "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+            },
+            "number": "4919",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Wage Theft Prevention and Wage Recovery Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/4919?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-28",
+            "latestAction": {
+                "actionDate": "2026-09-28",
+                "text": "Submitted in the Senate, considered, and agreed to without amendment and with a preamble by Unanimous Consent. (consideration: CR S5123; text: CR S5075)"
+            },
+            "number": "914",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "A resolution designating September 2026 as \"National Cholesterol Education Month\" and September 30, 2026, as \"LDL-C Awareness Day\".",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/119/sres/914?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-28",
+            "latestAction": {
+                "actionDate": "2026-09-28",
+                "text": "Submitted in the Senate, considered, and agreed to without amendment and with a preamble by Unanimous Consent. (consideration: CR S5064-5065; text: CR S5074-5075)"
+            },
+            "number": "913",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "A resolution relating to the death of the Honorable Nancy Kassebaum, former United States Senator for the State of Kansas.",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/119/sres/913?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-24",
+            "latestAction": {
+                "actionDate": "2026-09-24",
+                "text": "Referred to the Committee on Health, Education, Labor, and Pensions. (text: CR S5006)"
+            },
+            "number": "899",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "A resolution recognizing suicide as a serious public health problem and expressing support for the designation of September as \"National Suicide Prevention Month\".",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/119/sres/899?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-23",
+            "latestAction": {
+                "actionDate": "2026-09-23",
+                "text": "Submitted in the Senate, considered, and agreed to without amendment and with a preamble by Unanimous Consent. (consideration: CR S4958; text: CR S4951)"
+            },
+            "number": "895",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "A resolution designating the week of October 4, 2026, through October 10, 2026, as \"National Community Policing Week\".",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/119/sres/895?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-23",
+            "latestAction": {
+                "actionDate": "2026-09-23",
+                "text": "Submitted in the Senate, considered, and agreed to without amendment and with a preamble by Unanimous Consent. (consideration: CR S4958; text: CR S4951-4952)"
+            },
+            "number": "897",
+            "policyArea": {
+                "name": "Congress"
+            },
+            "title": "A resolution honoring the life, service, and legacy of the Honorable Jon Llewellyn Kyl, former Senator for the State of Arizona.",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/119/sres/897?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-22",
+            "latestAction": {
+                "actionDate": "2026-04-15",
+                "text": "Read twice and referred to the Committee on Finance."
+            },
+            "number": "4297",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Keep Public Funds in Public Schools Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/4297?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-22",
+            "latestAction": {
+                "actionDate": "2026-09-22",
+                "text": "Submitted in the Senate, considered, and agreed to without amendment and with a preamble by Unanimous Consent. (consideration: CR S4882; text: CR S4861-4862)"
+            },
+            "number": "870",
+            "policyArea": {
+                "name": "Arts, Culture, Religion"
+            },
+            "title": "A resolution recognizing Hispanic Heritage Month and celebrating the heritage and culture of Latinos in the United States and the immense contributions of Latinos to the United States.",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/119/sres/870?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-16",
+            "latestAction": {
+                "actionDate": "2026-04-29",
+                "text": "Read twice and referred to the Committee on Foreign Relations."
+            },
+            "number": "4436",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Protecting Human Rights and Public Health in Foreign Assistance Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/4436?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-16",
+            "latestAction": {
+                "actionDate": "2026-09-16",
+                "text": "Read twice and referred to the Committee on Environment and Public Works."
+            },
+            "number": "5407",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Visionary Intersections Modernization Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/5407?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-16",
+            "latestAction": {
+                "actionDate": "2026-09-16",
+                "text": "Referred to the Committee on Health, Education, Labor, and Pensions. (text: CR S4759)"
+            },
+            "number": "856",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "A resolution supporting the designation of September 19, 2026, as \"National Stillbirth Prevention and Awareness Day\", recognizing tens of thousands of families in the United States that have endured a stillbirth, and seizing the opportunity to keep other families from experiencing the same tragedy.",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/119/sres/856?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-15",
+            "latestAction": {
+                "actionDate": "2026-07-28",
+                "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 527."
+            },
+            "number": "1874",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Title VIII Nursing Workforce Reauthorization Act of 2026",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/1874?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-15",
+            "latestAction": {
+                "actionDate": "2026-09-15",
+                "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions. (text: CR S4737)"
+            },
+            "number": "853",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "A resolution recognizing suicide as a serious public health problem and expressing support for the designation of September 8, 2026, as \"988 Day\" and the role of 988 Suicide and Crisis Lifeline.",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/119/sres/853?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-14",
+            "latestAction": {
+                "actionDate": "2025-05-07",
+                "text": "Read twice and referred to the Committee on Commerce, Science, and Transportation."
+            },
+            "number": "1663",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Therapeutic Fraud Prevention Act of 2025",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/1663?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-14",
+            "latestAction": {
+                "actionDate": "2026-09-14",
+                "text": "Read twice and referred to the Committee on Finance. (text: CR S4673-4674)"
+            },
+            "number": "5390",
+            "policyArea": {
+                "name": "Foreign Trade and International Finance"
+            },
+            "title": "End Trump’s Tariff Tax Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/5390?format=json"
+        },
+        {
+            "amendmentNumber": "5806",
+            "congress": 119,
+            "introducedDate": "2026-06-04",
+            "latestAction": {
+                "actionDate": "2026-06-05",
+                "text": "Proposed amendment SA 5806 withdrawn in Senate."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/5806?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-08-07",
+            "latestAction": {
+                "actionDate": "2026-08-06",
+                "text": "Referred to the Committee on Foreign Relations."
+            },
+            "number": "841",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "A resolution celebrating the 35th anniversary of the independence of Ukraine from the former Soviet Union.",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/119/sres/841?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-08-06",
+            "latestAction": {
+                "actionDate": "2026-08-06",
+                "text": "Submitted in the Senate, considered, and agreed to without amendment and with a preamble by Unanimous Consent."
+            },
+            "number": "837",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "A resolution designating the week of August 22 through August 30, 2026, as \"National Park Week\".",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/119/sres/837?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-08-06",
+            "latestAction": {
+                "actionDate": "2026-08-06",
+                "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+            },
+            "number": "5283",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Momnibus Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/5283?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-08-06",
+            "latestAction": {
+                "actionDate": "2026-08-06",
+                "text": "Read twice and referred to the Committee on Commerce, Science, and Transportation."
+            },
+            "number": "5341",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "Strengthening Coast Guard Communities Act of 2026",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/5341?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-08-06",
+            "latestAction": {
+                "actionDate": "2026-08-06",
+                "text": "Read twice and referred to the Committee on Armed Services."
+            },
+            "number": "5300",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Honoring the Sacrifice of Troops in War Act of 2026",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/5300?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-08-04",
+            "latestAction": {
+                "actionDate": "2026-06-18",
+                "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+            },
+            "number": "4844",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "PFAS Alternatives Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/4844?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-08-03",
+            "latestAction": {
+                "actionDate": "2026-08-04",
+                "text": "Read the second time. Placed on Senate Legislative Calendar under General Orders. Calendar No. 536."
+            },
+            "number": "5221",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Stop Corrupt Trading Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/5221?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-30",
+            "latestAction": {
+                "actionDate": "2026-07-30",
+                "text": "Submitted in the Senate, considered, and agreed to without amendment and with a preamble by Unanimous Consent. (consideration: CR S4365; text: CR S4391)"
+            },
+            "number": "821",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "A resolution designating July 30, 2026, as \"National Whistleblower Appreciation Day\".",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/119/sres/821?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-30",
+            "latestAction": {
+                "actionDate": "2026-07-30",
+                "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+            },
+            "number": "5190",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Restoring Justice for Workers Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/5190?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-28",
+            "latestAction": {
+                "actionDate": "2025-02-24",
+                "text": "Read twice and referred to the Committee on Finance."
+            },
+            "number": "691",
+            "policyArea": {
+                "name": "Foreign Trade and International Finance"
+            },
+            "title": "Leveling the Playing Field 2.0 Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/691?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-23",
+            "latestAction": {
+                "actionDate": "2026-09-22",
+                "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 671."
+            },
+            "number": "4429",
+            "policyArea": {
+                "name": "Foreign Trade and International Finance"
+            },
+            "title": "Connected Vehicle Security Act of 2026",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/4429?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-23",
+            "latestAction": {
+                "actionDate": "2026-07-23",
+                "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+            },
+            "number": "5108",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "Right to IVF Act of 2026",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/5108?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-23",
+            "latestAction": {
+                "actionDate": "2026-09-17",
+                "text": "Resolution agreed to in Senate without amendment and with a preamble by Unanimous Consent. (consideration: CR S4790)"
+            },
+            "number": "816",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "A resolution honoring 35 years of independence for the countries of Central Asia and recognizing the importance of the United States growing relationship with Kazakhstan, Kyrgyzstan, Tajikistan, Turkmenistan, and Uzbekistan.",
+            "type": "SRES",
+            "url": "https://api.congress.gov/v3/bill/119/sres/816?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-21",
+            "latestAction": {
+                "actionDate": "2026-07-21",
+                "text": "Referred to the Committee on Health, Education, Labor, and Pensions. (text: CR S4196-4197)"
+            },
+            "number": "36",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "A concurrent resolution recognizing the significance of equal pay and the disparity in wages paid to men and to Black women.",
+            "type": "SCONRES",
+            "url": "https://api.congress.gov/v3/bill/119/sconres/36?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-16",
+            "latestAction": {
+                "actionDate": "2025-11-20",
+                "text": "Read twice and referred to the Committee on Finance. (Sponsor introductory remarks on measure: CR S8278-8279)"
+            },
+            "number": "3267",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "ASAP Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/3267?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-16",
+            "latestAction": {
+                "actionDate": "2026-07-16",
+                "text": "Read twice and referred to the Committee on Finance."
+            },
+            "number": "5022",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Cannabis Administration and Opportunity Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/5022?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-16",
+            "latestAction": {
+                "actionDate": "2026-07-16",
+                "text": "Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+            },
+            "number": "5025",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Lindsey O. Graham Sanctioning Russia Act of 2026",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/5025?format=json"
+        },
+        {
+            "amendmentNumber": "6600",
+            "congress": 119,
+            "introducedDate": "2026-07-13",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/6600?format=json"
+        },
+        {
+            "amendmentNumber": "5898",
+            "congress": 119,
+            "introducedDate": "2026-07-13",
+            "latestAction": null,
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/119/samdt/5898?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-13",
+            "latestAction": {
+                "actionDate": "2026-04-28",
+                "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+            },
+            "number": "4413",
+            "policyArea": {
+                "name": "Labor and Employment"
+            },
+            "title": "Protecting America’s Workers Act",
+            "type": "S",
+            "url": "https://api.congress.gov/v3/bill/119/s/4413?format=json"
+        }
+    ],
+    "pagination": {
+        "count": 3586,
+        "next": "https://api.congress.gov/v3/member/P000595/cosponsored-legislation?offset=50&limit=50&format=json"
+    },
+    "request": {
+        "bioguideId": "p000595",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

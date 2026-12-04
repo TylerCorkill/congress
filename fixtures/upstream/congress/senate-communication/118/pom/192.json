@@ -1,0 +1,30 @@
+{
+    "request": {
+        "communicationNum": "192",
+        "congress": "118",
+        "contentType": "application/json",
+        "execCommunicationType": "pom",
+        "format": "json"
+    },
+    "senateCommunication": {
+        "abstract": "A resolution adopted by the House of Representatives of the State of North Carolina urging the United States Congress to work closer with Germany on mutually beneficial trade relations to encourage increased investment and collaboration between German and American companies in the economy of both the United States and Germany, respectively; to the Committee on Foreign Relations.",
+        "chamber": "Senate",
+        "committees": [
+            {
+                "name": "Foreign Relations Committee",
+                "referralDate": "2024-12-20",
+                "systemCode": "ssfr00",
+                "url": "https://api.congress.gov/v3/committee/senate/ssfr00?format=json"
+            }
+        ],
+        "communicationType": {
+            "code": "POM",
+            "name": "Petition or Memorial"
+        },
+        "congress": 118,
+        "congressionalRecordDate": "2024-12-20",
+        "number": 192,
+        "sessionNumber": 2,
+        "updateDate": "2024-12-21T11:15:15Z"
+    }
+}

@@ -1,0 +1,41 @@
+{
+    "hearing": {
+        "chamber": "Senate",
+        "citation": "S.Hrg.118-812",
+        "committees": [
+            {
+                "name": "Senate Finance Committee",
+                "systemCode": "ssfi00",
+                "url": "https://api.congress.gov/v3/committee/senate/ssfi00?format=json"
+            }
+        ],
+        "congress": 118,
+        "dates": [
+            {
+                "date": "2024-06-12"
+            }
+        ],
+        "formats": [
+            {
+                "type": "PDF",
+                "url": "https://congress.gov/118/chrg/CHRG-118shrg64649/CHRG-118shrg64649.pdf"
+            },
+            {
+                "type": "Formatted Text",
+                "url": "https://congress.gov/118/chrg/CHRG-118shrg64649/generated/CHRG-118shrg64649.htm"
+            }
+        ],
+        "jacketNumber": 64649,
+        "libraryOfCongressIdentifier": "LC76129",
+        "number": 812,
+        "title": "YOUTH RESIDENTIAL TREATMENT FACILITIES: EXAMINING FAILURES AND EVALUATING SOLUTIONS",
+        "updateDate": "2026-11-08T03:22:13Z"
+    },
+    "request": {
+        "chamber": "senate",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "64649"
+    }
+}

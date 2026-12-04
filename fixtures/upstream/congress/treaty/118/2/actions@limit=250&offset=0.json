@@ -1,0 +1,23 @@
+{
+    "actions": [
+        {
+            "actionCode": "S05120",
+            "actionDate": "2024-12-18",
+            "committee": {
+                "name": "Foreign Relations Committee",
+                "systemCode": "ssfr00",
+                "url": "https://api.congress.gov/v3/committee/senate/ssfr00?format=json"
+            },
+            "text": "Received in the Senate and referred to the Committee on Foreign Relations by unanimous consent removing the injunction of secrecy.",
+            "type": "IntroReferral"
+        }
+    ],
+    "pagination": {
+        "count": 1
+    },
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

@@ -1,0 +1,71 @@
+{
+    "issue": {
+        "congress": 119,
+        "fullIssue": {
+            "articles": {
+                "count": 69,
+                "url": "https://api.congress.gov/v3/daily-congressional-record/172/149/articles?format=json"
+            },
+            "entireIssue": [
+                {
+                    "part": "1",
+                    "type": "PDF",
+                    "url": "https://www.congress.gov/119/crec/2026/09/21/172/149/CREC-2026-09-21.pdf"
+                }
+            ],
+            "sections": [
+                {
+                    "endPage": "D922",
+                    "name": "Daily Digest",
+                    "startPage": "D921",
+                    "text": [
+                        {
+                            "type": "Formatted Text",
+                            "url": "https://www.congress.gov/119/crec/2026/09/21/d21se6-1.htm"
+                        },
+                        {
+                            "type": "PDF",
+                            "url": "https://www.congress.gov/119/crec/2026/09/21/172/149/CREC-2026-09-21-dailydigest.pdf"
+                        }
+                    ]
+                },
+                {
+                    "endPage": "E962",
+                    "name": "Extensions of Remarks Section",
+                    "startPage": "E955",
+                    "text": [
+                        {
+                            "part": "1",
+                            "type": "PDF",
+                            "url": "https://www.congress.gov/119/crec/2026/09/21/172/149/CREC-2026-09-21-extensions.pdf"
+                        }
+                    ]
+                },
+                {
+                    "endPage": "H5995",
+                    "name": "House Section",
+                    "startPage": "H5991",
+                    "text": [
+                        {
+                            "part": "1",
+                            "type": "PDF",
+                            "url": "https://www.congress.gov/119/crec/2026/09/21/172/149/CREC-2026-09-21-house.pdf"
+                        }
+                    ]
+                }
+            ]
+        },
+        "issueDate": "2026-09-21T04:00:00Z",
+        "issueNumber": "149",
+        "sessionNumber": 2,
+        "updateDate": "2026-09-22T11:59:23Z",
+        "url": "https://api.congress.gov/v3/daily-congressional-record/172/149?format=json",
+        "volumeNumber": 172
+    },
+    "request": {
+        "contentType": "application/json",
+        "format": "json",
+        "issueNumber": "149",
+        "volumeNumber": "172"
+    }
+}

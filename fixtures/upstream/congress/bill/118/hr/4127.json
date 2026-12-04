@@ -1,0 +1,75 @@
+{
+    "bill": {
+        "actions": {
+            "count": 4,
+            "url": "https://api.congress.gov/v3/bill/118/hr/4127/actions?format=json"
+        },
+        "committees": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hr/4127/committees?format=json"
+        },
+        "congress": 118,
+        "constitutionalAuthorityStatementText": "<pre>\n[Congressional Record Volume 169, Number 104 (Wednesday, June 14, 2023)]\n[House]\nFrom the Congressional Record Online through the Government Publishing Office [<a href=\"https://www.gpo.gov\">www.gpo.gov</a>]\nBy Mr. PANETTA:\nH.R. 4127.\nCongress has the power to enact this legislation pursuant\nto the following:\nArticle I, Section 8, Clause 18\nThe single subject of this legislation is:\nAgriculture\n[Page H2934]\n</pre>",
+        "cosponsors": {
+            "count": 27,
+            "countIncludingWithdrawnCosponsors": 27,
+            "url": "https://api.congress.gov/v3/bill/118/hr/4127/cosponsors?format=json"
+        },
+        "introducedDate": "2023-06-14",
+        "latestAction": {
+            "actionDate": "2023-07-28",
+            "text": "Referred to the Subcommittee on General Farm Commodities, Risk Management, and Credit."
+        },
+        "legislationUrl": "https://www.congress.gov/bill/118th-congress/house-bill/4127",
+        "number": "4127",
+        "originChamber": "House",
+        "originChamberCode": "H",
+        "policyArea": {
+            "name": "Agriculture and Food"
+        },
+        "relatedBills": {
+            "count": 2,
+            "url": "https://api.congress.gov/v3/bill/118/hr/4127/relatedbills?format=json"
+        },
+        "sponsors": [
+            {
+                "bioguideId": "P000613",
+                "district": 19,
+                "firstName": "Jimmy",
+                "fullName": "Rep. Panetta, Jimmy [D-CA-19]",
+                "isByRequest": "N",
+                "lastName": "Panetta",
+                "party": "D",
+                "state": "CA",
+                "url": "https://api.congress.gov/v3/member/P000613?format=json"
+            }
+        ],
+        "subjects": {
+            "count": 4,
+            "url": "https://api.congress.gov/v3/bill/118/hr/4127/subjects?format=json"
+        },
+        "summaries": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hr/4127/summaries?format=json"
+        },
+        "textVersions": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hr/4127/text?format=json"
+        },
+        "title": "Fair Access to Agriculture Disaster Programs Act",
+        "titles": {
+            "count": 3,
+            "url": "https://api.congress.gov/v3/bill/118/hr/4127/titles?format=json"
+        },
+        "type": "HR",
+        "updateDate": "2024-11-05T16:15:29Z",
+        "updateDateIncludingText": "2026-11-26T17:27:38Z"
+    },
+    "request": {
+        "billNumber": "4127",
+        "billType": "hr",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

@@ -1,0 +1,462 @@
+{
+    "dailyCongressionalRecord": [
+        {
+            "congress": 119,
+            "issueDate": "2026-12-02T05:00:00Z",
+            "issueNumber": "182",
+            "sessionNumber": 2,
+            "updateDate": "2026-12-03T13:14:31Z",
+            "url": "https://api.congress.gov/v3/daily-congressional-record/172/182?format=json",
+            "volumeNumber": 172
+        },
+        {
+            "congress": 119,
+            "issueDate": "2026-12-01T05:00:00Z",
+            "issueNumber": "181",
+            "sessionNumber": 2,
+            "updateDate": "2026-12-02T15:18:35Z",
+            "url": "https://api.congress.gov/v3/daily-congressional-record/172/181?format=json",
+            "volumeNumber": 172
+        },
+        {
+            "congress": 119,
+            "issueDate": "2026-11-30T05:00:00Z",
+            "issueNumber": "180",
+            "sessionNumber": 2,
+            "updateDate": "2026-12-01T12:14:25Z",
+            "url": "https://api.congress.gov/v3/daily-congressional-record/172/180?format=json",
+            "volumeNumber": 172
+        },
+        {
+            "congress": 119,
+            "issueDate": "2026-11-27T05:00:00Z",
+            "issueNumber": "179",
+            "sessionNumber": 2,
+            "updateDate": "2026-11-28T08:03:42Z",
+            "url": "https://api.congress.gov/v3/daily-congressional-record/172/179?format=json",
+            "volumeNumber": 172
+        },
+        {
+            "congress": 119,
+            "issueDate": "2026-11-24T05:00:00Z",
+            "issueNumber": "178",
+            "sessionNumber": 2,
+            "updateDate": "2026-11-25T10:18:38Z",
+            "url": "https://api.congress.gov/v3/daily-congressional-record/172/178?format=json",
+            "volumeNumber": 172
+        },
+        {
+            "congress": 119,
+            "issueDate": "2026-11-20T05:00:00Z",
+            "issueNumber": "177",
+            "sessionNumber": 2,
+            "updateDate": "2026-11-21T11:44:34Z",
+            "url": "https://api.congress.gov/v3/daily-congressional-record/172/177?format=json",
+            "volumeNumber": 172
+        },
+        {
+            "congress": 119,
+            "issueDate": "2026-11-19T05:00:00Z",
+            "issueNumber": "176",
+            "sessionNumber": 2,
+            "updateDate": "2026-11-20T13:44:42Z",
+            "url": "https://api.congress.gov/v3/daily-congressional-record/172/176?format=json",
+            "volumeNumber": 172
+        },
+        {
+            "congress": 119,
+            "issueDate": "2026-11-18T05:00:00Z",
+            "issueNumber": "175",
+            "sessionNumber": 2,
+            "updateDate": "2026-11-19T13:59:41Z",
+            "url": "https://api.congress.gov/v3/daily-congressional-record/172/175?format=json",
+            "volumeNumber": 172
+        },
+        {
+            "congress": 119,
+            "issueDate": "2026-11-17T05:00:00Z",
+            "issueNumber": "174",
+            "sessionNumber": 2,
+            "updateDate": "2026-11-18T13:18:36Z",
+            "url": "https://api.congress.gov/v3/daily-congressional-record/172/174?format=json",
+            "volumeNumber": 172
+        },
+        {
+            "congress": 119,
+            "issueDate": "2026-11-16T05:00:00Z",
+            "issueNumber": "173",
+            "sessionNumber": 2,
+            "updateDate": "2026-11-17T12:44:36Z",
+            "url": "https://api.congress.gov/v3/daily-congressional-record/172/173?format=json",
+            "volumeNumber": 172
+        },
+        {
+            "congress": 119,
+            "issueDate": "2026-11-13T05:00:00Z",
+            "issueNumber": "172",
+            "sessionNumber": 2,
+            "updateDate": "2026-11-14T08:14:39Z",
+            "url": "https://api.congress.gov/v3/daily-congressional-record/172/172?format=json",
+            "volumeNumber": 172
+        },
+        {
+            "congress": 119,
+            "issueDate": "2026-11-12T05:00:00Z",
+            "issueNumber": "171",
+            "sessionNumber": 2,
+            "updateDate": "2026-11-13T13:14:38Z",
+            "url": "https://api.congress.gov/v3/daily-congressional-record/172/171?format=json",
+            "volumeNumber": 172
+        },
+        {
+            "congress": 119,
+            "issueDate": "2026-11-11T05:00:00Z",
+            "issueNumber": "170",
+            "sessionNumber": 2,
+            "updateDate": "2026-11-12T11:59:31Z",
+            "url": "https://api.congress.gov/v3/daily-congressional-record/172/170?format=json",
+            "volumeNumber": 172
+        },
+        {
+            "congress": 119,
+            "issueDate": "2026-11-10T05:00:00Z",
+            "issueNumber": "169",
+            "sessionNumber": 2,
+            "updateDate": "2026-11-11T19:59:36Z",
+            "url": "https://api.congress.gov/v3/daily-congressional-record/172/169?format=json",
+            "volumeNumber": 172
+        },
+        {
+            "congress": 119,
+            "issueDate": "2026-11-09T05:00:00Z",
+            "issueNumber": "168",
+            "sessionNumber": 2,
+            "updateDate": "2026-11-10T17:48:21Z",
+            "url": "https://api.congress.gov/v3/daily-congressional-record/172/168?format=json",
+            "volumeNumber": 172
+        },
+        {
+            "congress": 119,
+            "issueDate": "2026-11-05T05:00:00Z",
+            "issueNumber": "167",
+            "sessionNumber": 2,
+            "updateDate": "2026-11-06T10:19:15Z",
+            "url": "https://api.congress.gov/v3/daily-congressional-record/172/167?format=json",
+            "volumeNumber": 172
+        },
+        {
+            "congress": 119,
+            "issueDate": "2026-11-02T05:00:00Z",
+            "issueNumber": "166",
+            "sessionNumber": 2,
+            "updateDate": "2026-11-03T12:15:06Z",
+            "url": "https://api.congress.gov/v3/daily-congressional-record/172/166?format=json",
+            "volumeNumber": 172
+        },
+        {
+            "congress": 119,
+            "issueDate": "2026-10-29T04:00:00Z",
+            "issueNumber": "165",
+            "sessionNumber": 2,
+            "updateDate": "2026-10-30T10:49:04Z",
+            "url": "https://api.congress.gov/v3/daily-congressional-record/172/165?format=json",
+            "volumeNumber": 172
+        },
+        {
+            "congress": 119,
+            "issueDate": "2026-10-26T04:00:00Z",
+            "issueNumber": "164",
+            "sessionNumber": 2,
+            "updateDate": "2026-10-27T08:44:36Z",
+            "url": "https://api.congress.gov/v3/daily-congressional-record/172/164?format=json",
+            "volumeNumber": 172
+        },
+        {
+            "congress": 119,
+            "issueDate": "2026-10-22T04:00:00Z",
+            "issueNumber": "163",
+            "sessionNumber": 2,
+            "updateDate": "2026-10-23T14:29:24Z",
+            "url": "https://api.congress.gov/v3/daily-congressional-record/172/163?format=json",
+            "volumeNumber": 172
+        },
+        {
+            "congress": 119,
+            "issueDate": "2026-10-19T04:00:00Z",
+            "issueNumber": "162",
+            "sessionNumber": 2,
+            "updateDate": "2026-10-20T10:03:21Z",
+            "url": "https://api.congress.gov/v3/daily-congressional-record/172/162?format=json",
+            "volumeNumber": 172
+        },
+        {
+            "congress": 119,
+            "issueDate": "2026-10-15T04:00:00Z",
+            "issueNumber": "161",
+            "sessionNumber": 2,
+            "updateDate": "2026-10-16T10:29:17Z",
+            "url": "https://api.congress.gov/v3/daily-congressional-record/172/161?format=json",
+            "volumeNumber": 172
+        },
+        {
+            "congress": 119,
+            "issueDate": "2026-10-13T04:00:00Z",
+            "issueNumber": "160",
+            "sessionNumber": 2,
+            "updateDate": "2026-10-14T10:29:19Z",
+            "url": "https://api.congress.gov/v3/daily-congressional-record/172/160?format=json",
+            "volumeNumber": 172
+        },
+        {
+            "congress": 119,
+            "issueDate": "2026-10-09T04:00:00Z",
+            "issueNumber": "159",
+            "sessionNumber": 2,
+            "updateDate": "2026-10-10T11:59:19Z",
+            "url": "https://api.congress.gov/v3/daily-congressional-record/172/159?format=json",
+            "volumeNumber": 172
+        },
+        {
+            "congress": 119,
+            "issueDate": "2026-10-06T04:00:00Z",
+            "issueNumber": "158",
+            "sessionNumber": 2,
+            "updateDate": "2026-10-07T11:03:19Z",
+            "url": "https://api.congress.gov/v3/daily-congressional-record/172/158?format=json",
+            "volumeNumber": 172
+        },
+        {
+            "congress": 119,
+            "issueDate": "2026-10-05T04:00:00Z",
+            "issueNumber": "157",
+            "sessionNumber": 2,
+            "updateDate": "2026-10-06T11:59:21Z",
+            "url": "https://api.congress.gov/v3/daily-congressional-record/172/157?format=json",
+            "volumeNumber": 172
+        },
+        {
+            "congress": 119,
+            "issueDate": "2026-10-01T04:00:00Z",
+            "issueNumber": "156",
+            "sessionNumber": 2,
+            "updateDate": "2026-10-02T11:44:33Z",
+            "url": "https://api.congress.gov/v3/daily-congressional-record/172/156?format=json",
+            "volumeNumber": 172
+        },
+        {
+            "congress": 119,
+            "issueDate": "2026-09-30T04:00:00Z",
+            "issueNumber": "155",
+            "sessionNumber": 2,
+            "updateDate": "2026-10-01T17:59:22Z",
+            "url": "https://api.congress.gov/v3/daily-congressional-record/172/155?format=json",
+            "volumeNumber": 172
+        },
+        {
+            "congress": 119,
+            "issueDate": "2026-09-29T04:00:00Z",
+            "issueNumber": "154",
+            "sessionNumber": 2,
+            "updateDate": "2026-09-30T11:14:19Z",
+            "url": "https://api.congress.gov/v3/daily-congressional-record/172/154?format=json",
+            "volumeNumber": 172
+        },
+        {
+            "congress": 119,
+            "issueDate": "2026-09-28T04:00:00Z",
+            "issueNumber": "153",
+            "sessionNumber": 2,
+            "updateDate": "2026-09-29T14:59:25Z",
+            "url": "https://api.congress.gov/v3/daily-congressional-record/172/153?format=json",
+            "volumeNumber": 172
+        },
+        {
+            "congress": 119,
+            "issueDate": "2026-09-24T04:00:00Z",
+            "issueNumber": "152",
+            "sessionNumber": 2,
+            "updateDate": "2026-09-25T18:59:30Z",
+            "url": "https://api.congress.gov/v3/daily-congressional-record/172/152?format=json",
+            "volumeNumber": 172
+        },
+        {
+            "congress": 119,
+            "issueDate": "2026-09-23T04:00:00Z",
+            "issueNumber": "151",
+            "sessionNumber": 2,
+            "updateDate": "2026-09-24T14:29:29Z",
+            "url": "https://api.congress.gov/v3/daily-congressional-record/172/151?format=json",
+            "volumeNumber": 172
+        },
+        {
+            "congress": 119,
+            "issueDate": "2026-09-22T04:00:00Z",
+            "issueNumber": "150",
+            "sessionNumber": 2,
+            "updateDate": "2026-09-23T11:29:20Z",
+            "url": "https://api.congress.gov/v3/daily-congressional-record/172/150?format=json",
+            "volumeNumber": 172
+        },
+        {
+            "congress": 119,
+            "issueDate": "2026-09-16T04:00:00Z",
+            "issueNumber": "146",
+            "sessionNumber": 2,
+            "updateDate": "2026-09-22T16:14:34Z",
+            "url": "https://api.congress.gov/v3/daily-congressional-record/172/146?format=json",
+            "volumeNumber": 172
+        },
+        {
+            "congress": 119,
+            "issueDate": "2026-09-21T04:00:00Z",
+            "issueNumber": "149",
+            "sessionNumber": 2,
+            "updateDate": "2026-09-22T11:59:23Z",
+            "url": "https://api.congress.gov/v3/daily-congressional-record/172/149?format=json",
+            "volumeNumber": 172
+        },
+        {
+            "congress": 119,
+            "issueDate": "2026-09-18T04:00:00Z",
+            "issueNumber": "148",
+            "sessionNumber": 2,
+            "updateDate": "2026-09-19T10:33:17Z",
+            "url": "https://api.congress.gov/v3/daily-congressional-record/172/148?format=json",
+            "volumeNumber": 172
+        },
+        {
+            "congress": 119,
+            "issueDate": "2026-09-17T04:00:00Z",
+            "issueNumber": "147",
+            "sessionNumber": 2,
+            "updateDate": "2026-09-18T12:29:16Z",
+            "url": "https://api.congress.gov/v3/daily-congressional-record/172/147?format=json",
+            "volumeNumber": 172
+        },
+        {
+            "congress": 119,
+            "issueDate": "2026-09-15T04:00:00Z",
+            "issueNumber": "145",
+            "sessionNumber": 2,
+            "updateDate": "2026-09-16T20:44:38Z",
+            "url": "https://api.congress.gov/v3/daily-congressional-record/172/145?format=json",
+            "volumeNumber": 172
+        },
+        {
+            "congress": 119,
+            "issueDate": "2026-09-14T04:00:00Z",
+            "issueNumber": "144",
+            "sessionNumber": 2,
+            "updateDate": "2026-09-16T12:54:31Z",
+            "url": "https://api.congress.gov/v3/daily-congressional-record/172/144?format=json",
+            "volumeNumber": 172
+        },
+        {
+            "congress": 119,
+            "issueDate": "2026-09-10T04:00:00Z",
+            "issueNumber": "143",
+            "sessionNumber": 2,
+            "updateDate": "2026-09-11T09:59:22Z",
+            "url": "https://api.congress.gov/v3/daily-congressional-record/172/143?format=json",
+            "volumeNumber": 172
+        },
+        {
+            "congress": 119,
+            "issueDate": "2026-09-08T04:00:00Z",
+            "issueNumber": "142",
+            "sessionNumber": 2,
+            "updateDate": "2026-09-09T11:44:19Z",
+            "url": "https://api.congress.gov/v3/daily-congressional-record/172/142?format=json",
+            "volumeNumber": 172
+        },
+        {
+            "congress": 119,
+            "issueDate": "2026-09-03T04:00:00Z",
+            "issueNumber": "140",
+            "sessionNumber": 2,
+            "updateDate": "2026-09-08T19:00:56Z",
+            "url": "https://api.congress.gov/v3/daily-congressional-record/172/140?format=json",
+            "volumeNumber": 172
+        },
+        {
+            "congress": 119,
+            "issueDate": "2026-09-04T04:00:00Z",
+            "issueNumber": "141",
+            "sessionNumber": 2,
+            "updateDate": "2026-09-05T11:59:19Z",
+            "url": "https://api.congress.gov/v3/daily-congressional-record/172/141?format=json",
+            "volumeNumber": 172
+        },
+        {
+            "congress": 119,
+            "issueDate": "2026-09-02T04:00:00Z",
+            "issueNumber": "139",
+            "sessionNumber": 2,
+            "updateDate": "2026-09-03T11:29:21Z",
+            "url": "https://api.congress.gov/v3/daily-congressional-record/172/139?format=json",
+            "volumeNumber": 172
+        },
+        {
+            "congress": 119,
+            "issueDate": "2026-09-01T04:00:00Z",
+            "issueNumber": "138",
+            "sessionNumber": 2,
+            "updateDate": "2026-09-02T13:33:20Z",
+            "url": "https://api.congress.gov/v3/daily-congressional-record/172/138?format=json",
+            "volumeNumber": 172
+        },
+        {
+            "congress": 119,
+            "issueDate": "2026-08-31T04:00:00Z",
+            "issueNumber": "137",
+            "sessionNumber": 2,
+            "updateDate": "2026-09-01T18:14:22Z",
+            "url": "https://api.congress.gov/v3/daily-congressional-record/172/137?format=json",
+            "volumeNumber": 172
+        },
+        {
+            "congress": 119,
+            "issueDate": "2026-08-27T04:00:00Z",
+            "issueNumber": "136",
+            "sessionNumber": 2,
+            "updateDate": "2026-08-28T11:29:40Z",
+            "url": "https://api.congress.gov/v3/daily-congressional-record/172/136?format=json",
+            "volumeNumber": 172
+        },
+        {
+            "congress": 119,
+            "issueDate": "2026-08-24T04:00:00Z",
+            "issueNumber": "135",
+            "sessionNumber": 2,
+            "updateDate": "2026-08-25T11:14:41Z",
+            "url": "https://api.congress.gov/v3/daily-congressional-record/172/135?format=json",
+            "volumeNumber": 172
+        },
+        {
+            "congress": 119,
+            "issueDate": "2026-08-20T04:00:00Z",
+            "issueNumber": "134",
+            "sessionNumber": 2,
+            "updateDate": "2026-08-21T11:44:40Z",
+            "url": "https://api.congress.gov/v3/daily-congressional-record/172/134?format=json",
+            "volumeNumber": 172
+        },
+        {
+            "congress": 119,
+            "issueDate": "2026-08-17T04:00:00Z",
+            "issueNumber": "133",
+            "sessionNumber": 2,
+            "updateDate": "2026-08-18T08:14:38Z",
+            "url": "https://api.congress.gov/v3/daily-congressional-record/172/133?format=json",
+            "volumeNumber": 172
+        }
+    ],
+    "pagination": {
+        "count": 5904,
+        "next": "https://api.congress.gov/v3/daily-congressional-record?offset=50&limit=50&format=json"
+    },
+    "request": {
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

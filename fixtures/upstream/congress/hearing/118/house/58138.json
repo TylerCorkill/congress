@@ -1,0 +1,44 @@
+{
+    "hearing": {
+        "associatedMeeting": {
+            "eventId": "117760",
+            "url": "https://api.congress.gov/v3/committee-meeting/118/house/117760?format=json"
+        },
+        "chamber": "House",
+        "citation": "H.Hrg.118",
+        "committees": [
+            {
+                "name": "House Veterans' Affairs Committee",
+                "systemCode": "hsvr00",
+                "url": "https://api.congress.gov/v3/committee/house/hsvr00?format=json"
+            }
+        ],
+        "congress": 118,
+        "dates": [
+            {
+                "date": "2024-12-18"
+            }
+        ],
+        "formats": [
+            {
+                "type": "Formatted Text",
+                "url": "https://congress.gov/118/chrg/CHRG-118hhrg58138/generated/CHRG-118hhrg58138.htm"
+            },
+            {
+                "type": "PDF",
+                "url": "https://congress.gov/118/chrg/CHRG-118hhrg58138/CHRG-118hhrg58138.pdf"
+            }
+        ],
+        "jacketNumber": 58138,
+        "libraryOfCongressIdentifier": "LC76155",
+        "title": "RESTORING CONGRESSIONAL POWER OVER VA AFTER LOPER BRIGHT ENTERPRISES V. RAIMONDO",
+        "updateDate": "2026-11-14T03:21:35Z"
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "58138"
+    }
+}

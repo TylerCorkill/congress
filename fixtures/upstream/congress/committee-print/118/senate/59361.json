@@ -1,0 +1,34 @@
+{
+    "committeePrint": [
+        {
+            "chamber": "Senate",
+            "citation": "118-30",
+            "committees": [
+                {
+                    "name": "Agriculture, Nutrition, and Forestry Committee",
+                    "systemCode": "ssaf00",
+                    "url": "https://api.congress.gov/v3/committee/senate/ssaf00?format=json"
+                }
+            ],
+            "congress": 118,
+            "jacketNumber": 59361,
+            "number": "30",
+            "text": {
+                "count": 2,
+                "url": "https://api.congress.gov/v3/committee-print/118/senate/59361/text?format=json"
+            },
+            "title": "S.Prt. 118th Congress",
+            "updateDate": "2025-03-21T01:58:18Z"
+        }
+    ],
+    "pagination": {
+        "count": 1
+    },
+    "request": {
+        "chamber": "senate",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "59361"
+    }
+}

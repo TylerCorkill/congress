@@ -1,0 +1,41 @@
+{
+    "hearing": {
+        "chamber": "Senate",
+        "citation": "S.Hrg.118-628",
+        "committees": [
+            {
+                "name": "Senate Finance Committee",
+                "systemCode": "ssfi00",
+                "url": "https://api.congress.gov/v3/committee/senate/ssfi00?format=json"
+            }
+        ],
+        "congress": 118,
+        "dates": [
+            {
+                "date": "2023-05-17"
+            }
+        ],
+        "formats": [
+            {
+                "type": "PDF",
+                "url": "https://congress.gov/118/chrg/CHRG-118shrg60137/CHRG-118shrg60137.pdf"
+            },
+            {
+                "type": "Formatted Text",
+                "url": "https://congress.gov/118/chrg/CHRG-118shrg60137/generated/CHRG-118shrg60137.htm"
+            }
+        ],
+        "jacketNumber": 60137,
+        "libraryOfCongressIdentifier": "LC74467",
+        "number": 628,
+        "title": "IMPROVING HEALTH CARE ACCESS IN RURAL COMMUNITIES: OBSTACLES AND OPPORTUNITIES",
+        "updateDate": "2026-12-02T04:19:23Z"
+    },
+    "request": {
+        "chamber": "senate",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "60137"
+    }
+}

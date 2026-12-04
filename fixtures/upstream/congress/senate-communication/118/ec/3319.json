@@ -1,0 +1,30 @@
+{
+    "request": {
+        "communicationNum": "3319",
+        "congress": "118",
+        "contentType": "application/json",
+        "execCommunicationType": "ec",
+        "format": "json"
+    },
+    "senateCommunication": {
+        "abstract": "A communication from the Director, Office of Management and Budget, Executive Office of the President, transmitting, pursuant to law, the report of a rule entitled \"Memorandum, Use of Project Labor Agreements on Federal Construction Projects (Note: OMB has concluded that this memorandum is not a 'rule' within the meaning of 5 U.S.C. 804(3). Nevertheless, out of an abundance of caution, OMB is submitting it to each House of the Congress and to the Comptroller General consistent with the procedures set forth in 5 U.S.C. 801(a))\" received in the Office of the President of the Senate on December 20, 2023; to the Committee on Homeland Security and Governmental Affairs.",
+        "chamber": "Senate",
+        "committees": [
+            {
+                "name": "Homeland Security and Governmental Affairs Committee",
+                "referralDate": "2024-01-17",
+                "systemCode": "ssga00",
+                "url": "https://api.congress.gov/v3/committee/senate/ssga00?format=json"
+            }
+        ],
+        "communicationType": {
+            "code": "EC",
+            "name": "Executive Communication"
+        },
+        "congress": 118,
+        "congressionalRecordDate": "2024-01-17",
+        "number": 3319,
+        "sessionNumber": 2,
+        "updateDate": "2026-08-10T13:12:24Z"
+    }
+}

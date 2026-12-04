@@ -1,0 +1,21 @@
+{
+    "houseRequirement": {
+        "activeRecord": true,
+        "frequency": "Not later than October 24, 2023.",
+        "legalAuthority": "42 U.S.C. 1395m note; Pub L. 115-271, section 2001(c)(1); (132 Stat. 3925)",
+        "matchingCommunications": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/house-requirement/12803/matching-communications?format=json"
+        },
+        "nature": "Impact of the amendments made with respect to telehealth services.",
+        "number": 12803,
+        "parentAgency": "Department of Health and Human Services",
+        "submittingAgency": "Department of Health and Human Services",
+        "submittingOfficial": "Secretary",
+        "updateDate": "2021-11-05"
+    },
+    "request": {
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

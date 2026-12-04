@@ -1,0 +1,90 @@
+{
+    "bill": {
+        "actions": {
+            "count": 17,
+            "url": "https://api.congress.gov/v3/bill/118/hr/3058/actions?format=json"
+        },
+        "cboCostEstimates": [
+            {
+                "description": "As ordered reported by the House Committee on Ways and Means on November 30, 2023\n",
+                "pubDate": "2024-01-02T17:29:00Z",
+                "title": "H.R. 3058, Recruiting Families Using Data Act of 2023",
+                "url": "https://www.cbo.gov/publication/59858"
+            }
+        ],
+        "committeeReports": [
+            {
+                "citation": "H. Rept. 118-347",
+                "url": "https://api.congress.gov/v3/committee-report/118/HRPT/347?format=json"
+            }
+        ],
+        "committees": {
+            "count": 2,
+            "url": "https://api.congress.gov/v3/bill/118/hr/3058/committees?format=json"
+        },
+        "congress": 118,
+        "constitutionalAuthorityStatementText": "<pre>\n[Congressional Record Volume 169, Number 74 (Tuesday, May 2, 2023)]\n[House]\nFrom the Congressional Record Online through the Government Publishing Office [<a href=\"https://www.gpo.gov\">www.gpo.gov</a>]\nBy Mr. KILDEE:\nH.R. 3058.\nCongress has the power to enact this legislation pursuant\nto the following:\nArticle 1, Section 8\nThe single subject of this legislation is:\nThis bill would make the Title IV-B Diligent Recruitment\nPlan requirements more robust and require states to use a\ndata-driven approach to recruiting foster parents.\n[Page H2128]\n</pre>",
+        "cosponsors": {
+            "count": 6,
+            "countIncludingWithdrawnCosponsors": 6,
+            "url": "https://api.congress.gov/v3/bill/118/hr/3058/cosponsors?format=json"
+        },
+        "introducedDate": "2023-05-02",
+        "latestAction": {
+            "actionDate": "2024-01-22",
+            "text": "Received in the Senate and Read twice and referred to the Committee on Finance."
+        },
+        "legislationUrl": "https://www.congress.gov/bill/118th-congress/house-bill/3058",
+        "number": "3058",
+        "originChamber": "House",
+        "originChamberCode": "H",
+        "policyArea": {
+            "name": "Families"
+        },
+        "relatedBills": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hr/3058/relatedbills?format=json"
+        },
+        "sponsors": [
+            {
+                "bioguideId": "K000380",
+                "district": 8,
+                "firstName": "Daniel",
+                "fullName": "Rep. Kildee, Daniel T. [D-MI-8]",
+                "isByRequest": "N",
+                "lastName": "Kildee",
+                "middleName": "T.",
+                "party": "D",
+                "state": "MI",
+                "url": "https://api.congress.gov/v3/member/K000380?format=json"
+            }
+        ],
+        "subjects": {
+            "count": 8,
+            "url": "https://api.congress.gov/v3/bill/118/hr/3058/subjects?format=json"
+        },
+        "summaries": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/118/hr/3058/summaries?format=json"
+        },
+        "textVersions": {
+            "count": 4,
+            "url": "https://api.congress.gov/v3/bill/118/hr/3058/text?format=json"
+        },
+        "title": "Recruiting Families Using Data Act of 2023",
+        "titles": {
+            "count": 6,
+            "url": "https://api.congress.gov/v3/bill/118/hr/3058/titles?format=json"
+        },
+        "type": "HR",
+        "updateDate": "2025-12-05T08:30:21Z",
+        "updateDateIncludingText": "2026-12-03T17:27:28Z"
+    },
+    "request": {
+        "billNumber": "3058",
+        "billType": "hr",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

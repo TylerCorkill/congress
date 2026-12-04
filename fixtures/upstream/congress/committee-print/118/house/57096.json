@@ -1,0 +1,42 @@
+{
+    "committeePrint": [
+        {
+            "associatedBills": [
+                {
+                    "congress": 118,
+                    "number": "1425",
+                    "type": "HR",
+                    "url": "https://api.congress.gov/v3/bill/118/hr/1425?format=json"
+                }
+            ],
+            "chamber": "House",
+            "citation": "118-44",
+            "committees": [
+                {
+                    "name": "Rules Committee",
+                    "systemCode": "hsru00",
+                    "url": "https://api.congress.gov/v3/committee/house/hsru00?format=json"
+                }
+            ],
+            "congress": 118,
+            "jacketNumber": 57096,
+            "number": "44",
+            "text": {
+                "count": 4,
+                "url": "https://api.congress.gov/v3/committee-print/118/house/57096/text?format=json"
+            },
+            "title": "TEXT OF H.R. 1425, NO WHO PANDEMIC PREPAREDNESS TREATY WITHOUT SENATE APPROVAL ACT",
+            "updateDate": "2024-11-04T16:28:19Z"
+        }
+    ],
+    "pagination": {
+        "count": 1
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "57096"
+    }
+}

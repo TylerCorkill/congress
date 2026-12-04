@@ -1,0 +1,444 @@
+{
+    "pagination": {
+        "count": 29
+    },
+    "request": {
+        "bioguideId": "a000380",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-10-22",
+            "latestAction": {
+                "actionDate": "2026-10-22",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "10855",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "QUAHOGS Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10855?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-21",
+            "latestAction": {
+                "actionDate": "2026-09-21",
+                "text": "Referred to the House Committee on Transportation and Infrastructure."
+            },
+            "number": "10514",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "Disaster Relief Fairness Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10514?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-28",
+            "latestAction": {
+                "actionDate": "2026-04-28",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "1218",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Recognizing the importance of the special relationship between the United States and the United Kingdom and welcoming the visit of King Charles III to the United States.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1218?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-15",
+            "latestAction": {
+                "actionDate": "2026-04-22",
+                "text": "Ordered to be Reported by the Yeas and Nays: 39 - 5."
+            },
+            "number": "8288",
+            "policyArea": {
+                "name": "Foreign Trade and International Finance"
+            },
+            "title": "Strengthening Export Controls Compliance Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8288?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-06-11",
+            "latestAction": {
+                "actionDate": "2026-06-11",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "1358",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Honoring the victims and survivors of the December 13, 2025, mass shooting at Brown University in Providence, Rhode Island.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/1358?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-05-20",
+            "latestAction": {
+                "actionDate": "2026-05-20",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "103",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Directing the President, pursuant to section 5(c) of the War Powers Resolution, to remove United States Armed Forces from hostilities with Iran.",
+            "type": "HCONRES",
+            "url": "https://api.congress.gov/v3/bill/119/hconres/103?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-12",
+            "latestAction": {
+                "actionDate": "2026-03-12",
+                "text": "Referred to the House Committee on Science, Space, and Technology."
+            },
+            "number": "7896",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "NOAA Global Ocean Monitoring and Observing Research Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7896?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-02",
+            "latestAction": {
+                "actionDate": "2026-02-02",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "7307",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "SUPPLIES Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7307?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-15",
+            "latestAction": {
+                "actionDate": "2026-01-15",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "7088",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "NO NATO for Purchase Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7088?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-15",
+            "latestAction": {
+                "actionDate": "2026-01-15",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "7089",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "PARK Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7089?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-04",
+            "latestAction": {
+                "actionDate": "2025-12-04",
+                "text": "Referred to the Committee on the Judiciary, and in addition to the Committees on Energy and Commerce, and Financial Services, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "6425",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "National Strategy for Combating Scams Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6425?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-04",
+            "latestAction": {
+                "actionDate": "2025-12-04",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "6426",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "STOP Scams Against Seniors Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6426?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-04",
+            "latestAction": {
+                "actionDate": "2025-12-04",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "6424",
+            "policyArea": {
+                "name": "Social Welfare"
+            },
+            "title": "Social Security Survivor Benefits Equity Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6424?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-11-19",
+            "latestAction": {
+                "actionDate": "2025-11-19",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "6123",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Promoting Diplomacy with Australia Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6123?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-10-08",
+            "latestAction": {
+                "actionDate": "2025-10-08",
+                "text": "Referred to the House Committee on Education and Workforce."
+            },
+            "number": "5705",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "To authorize the reimbursement by the Federal Government of State funds used to maintain participation in the Special Supplemental Nutrition Program for Women, Infants, and Children in the event of a Government shutdown.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5705?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-18",
+            "latestAction": {
+                "actionDate": "2025-09-18",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "5453",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "RRLEF Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5453?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-10",
+            "latestAction": {
+                "actionDate": "2025-09-10",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "5252",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "HOPE Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5252?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-08-22",
+            "latestAction": {
+                "actionDate": "2025-08-22",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "5013",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "AUKUS Improvement Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5013?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-17",
+            "latestAction": {
+                "actionDate": "2025-07-18",
+                "text": "Referred to the Subcommittee on Economic Development, Public Buildings, and Emergency Management."
+            },
+            "number": "4482",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Stop NOAA Closures Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4482?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-12",
+            "latestAction": {
+                "actionDate": "2025-06-12",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "3945",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Firearm Destruction Licensure Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3945?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-09",
+            "latestAction": {
+                "actionDate": "2025-06-09",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "490",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Expressing support for the designation of the second Saturday in June as \"Veterans Get Outside Day\".",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/490?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-21",
+            "latestAction": {
+                "actionDate": "2025-05-21",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "3528",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "RUBIO Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3528?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-25",
+            "latestAction": {
+                "actionDate": "2025-03-25",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "248",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Emphasizing the importance and power of distributed ledger technologies (DLT) to support democratic governance, human rights, internet freedom, and transparency.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/248?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-13",
+            "latestAction": {
+                "actionDate": "2025-02-13",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "1277",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "First Rhode Island Regiment Congressional Gold Medal Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1277?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-12-19",
+            "latestAction": {
+                "actionDate": "2024-12-19",
+                "text": "Referred to the House Committee on Foreign Affairs."
+            },
+            "number": "1622",
+            "policyArea": {
+                "name": "International Affairs"
+            },
+            "title": "Emphasizing the importance and power of distributed ledger technologies (DLT) to support democratic governance, human rights, internet freedom, and transparency.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/1622?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-12-12",
+            "latestAction": {
+                "actionDate": "2024-12-12",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "10384",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "RRLEF Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10384?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-10-25",
+            "latestAction": {
+                "actionDate": "2024-10-25",
+                "text": "Referred to the House Committee on Science, Space, and Technology."
+            },
+            "number": "10035",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Blue Economy and Innovation Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10035?format=json"
+        },
+        {
+            "amendmentNumber": "1221",
+            "congress": 118,
+            "introducedDate": "2024-09-25",
+            "latestAction": {
+                "actionDate": "2024-09-25",
+                "actionTime": "13:04:43",
+                "text": "On agreeing to the Amo amendment (A002) Agreed to by voice vote."
+            },
+            "type": null,
+            "url": "https://api.congress.gov/v3/amendment/118/hamdt/1221?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-05-24",
+            "latestAction": {
+                "actionDate": "2024-05-24",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "8568",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "First Rhode Island Regiment Congressional Gold Medal Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8568?format=json"
+        }
+    ]
+}

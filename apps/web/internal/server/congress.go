@@ -16,7 +16,19 @@ import (
 	"unicode/utf16"
 )
 
-const apiBase = "https://api.congress.gov/v3"
+// apiBase is the congress.gov API root: CONGRESS_API_BASE (a fixture server in
+// tests and e2e runs), else https://api.congress.gov/v3. No trailing slash.
+var apiBase = envBase("CONGRESS_API_BASE", defaultAPIBase)
+
+const defaultAPIBase = "https://api.congress.gov/v3"
+
+// envBase reads a base URL from the environment, without its trailing slashes.
+func envBase(name, def string) string {
+	if v := strings.TrimSpace(os.Getenv(name)); v != "" {
+		def = v
+	}
+	return strings.TrimRight(def, "/")
+}
 
 func APIKey() string {
 	if k := os.Getenv("CONGRESS_API_KEY"); k != "" {

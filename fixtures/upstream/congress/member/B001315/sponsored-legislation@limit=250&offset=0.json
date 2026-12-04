@@ -1,0 +1,522 @@
+{
+    "pagination": {
+        "count": 34
+    },
+    "request": {
+        "bioguideId": "b001315",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-10",
+            "latestAction": {
+                "actionDate": "2026-05-04",
+                "text": "Placed on the Union Calendar, Calendar No. 550."
+            },
+            "number": "3863",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "VA Mental Health Outreach and Engagement Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3863?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-25",
+            "latestAction": {
+                "actionDate": "2026-03-25",
+                "text": "Referred to the Committee on Oversight and Government Reform, and in addition to the Committees on House Administration, and the Judiciary, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "8076",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "PREDICT Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8076?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-16",
+            "latestAction": {
+                "actionDate": "2026-04-03",
+                "text": "Referred to the Subcommittee on Nutrition and Foreign Agriculture."
+            },
+            "number": "7938",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Grocery, Farm, and Food Worker Stabilization Grant Program Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7938?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-09",
+            "latestAction": {
+                "actionDate": "2026-03-09",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "7864",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Gateway Arch National Park Boundary Revision Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7864?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-02-03",
+            "latestAction": {
+                "actionDate": "2026-02-03",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committee on Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "7324",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "More Behavioral Health Providers Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7324?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-30",
+            "latestAction": {
+                "actionDate": "2026-04-15",
+                "text": "Forwarded by Subcommittee to Full Committee by Voice Vote."
+            },
+            "number": "7280",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Veteran DATA Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7280?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-27",
+            "latestAction": {
+                "actionDate": "2026-02-12",
+                "text": "Referred to the Subcommittee on Oversight and Investigations."
+            },
+            "number": "7241",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Protect Veterans from the THIEF Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7241?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-10-28",
+            "latestAction": {
+                "actionDate": "2025-10-28",
+                "text": "Referred to the Committee on Ways and Means, and in addition to the Committee on Education and Workforce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "5841",
+            "policyArea": {
+                "name": "Social Welfare"
+            },
+            "title": "Boosting Benefits and COLAs for Seniors Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5841?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-26",
+            "latestAction": {
+                "actionDate": "2025-06-26",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "4159",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "To require the Secretary of Defense to issue regulations requiring that optional combat boots worn by members of the Armed Forces wear be made in America, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4159?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-23",
+            "latestAction": {
+                "actionDate": "2025-12-19",
+                "text": "Referred to the Subcommittee on Oversight and Investigations."
+            },
+            "number": "3578",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Improving Veterans’ Experience Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3578?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-05",
+            "latestAction": {
+                "actionDate": "2026-05-20",
+                "text": "Committee Hearings Held"
+            },
+            "number": "3183",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "SAFE STEPS for Veterans Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3183?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-01",
+            "latestAction": {
+                "actionDate": "2025-04-18",
+                "text": "Referred to the Subcommittee on General Farm Commodities, Risk Management, and Credit."
+            },
+            "number": "2536",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "New Producer Economic Security Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2536?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-18",
+            "latestAction": {
+                "actionDate": "2025-03-18",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "2173",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "Tools Tax Deduction Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2173?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-14",
+            "latestAction": {
+                "actionDate": "2025-03-14",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "2103",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Protect Postal Performance Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2103?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-11",
+            "latestAction": {
+                "actionDate": "2025-09-16",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Veterans' Affairs."
+            },
+            "number": "2034",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Edith Nourse Rogers STEM Scholarship Opportunity Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2034?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-03-06",
+            "latestAction": {
+                "actionDate": "2025-03-28",
+                "text": "Referred to the Subcommittee on Commodity Markets, Digital Assets, and Rural Development."
+            },
+            "number": "1906",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Rural Wellness Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1906?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-27",
+            "latestAction": {
+                "actionDate": "2025-02-27",
+                "text": "Referred to the Committee on Ways and Means, and in addition to the Committee on Oversight and Government Reform, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "1662",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "LEAP Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1662?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-14",
+            "latestAction": {
+                "actionDate": "2025-02-14",
+                "text": "Referred to the House Committee on Oversight and Government Reform."
+            },
+            "number": "1371",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Presidential Legacy Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1371?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-06",
+            "latestAction": {
+                "actionDate": "2025-02-06",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "1051",
+            "policyArea": {
+                "name": "Health"
+            },
+            "title": "To amend the Federal Food, Drug, and Cosmetic Act to allow for the approval of an abbreviated new drug application submitted by a subsequent applicant in the case of a failure by a first applicant to commence commercial marketing within a certain period, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1051?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-25",
+            "latestAction": {
+                "actionDate": "2024-10-22",
+                "text": "Referred to the Subcommittee on Oversight and Investigations."
+            },
+            "number": "9806",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Improving Veterans’ Experience Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9806?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-30",
+            "latestAction": {
+                "actionDate": "2024-07-30",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "9193",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Secure and Affordable Broadband Extension Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9193?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-26",
+            "latestAction": {
+                "actionDate": "2024-09-11",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "9179",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "SAFE STEPS for Veterans Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9179?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-07-25",
+            "latestAction": {
+                "actionDate": "2024-07-25",
+                "text": "Referred to the House Committee on Natural Resources."
+            },
+            "number": "9140",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "To direct the Secretary of the Interior to issue a report regarding the effects of mine subsidence.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9140?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-30",
+            "latestAction": {
+                "actionDate": "2024-04-30",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "8166",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "To require the Secretary of Defense to issue regulations requiring that optional combat boots worn by members of the armed forces wear be made in America, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8166?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-17",
+            "latestAction": {
+                "actionDate": "2024-04-17",
+                "text": "Referred to the House Committee on Oversight and Accountability."
+            },
+            "number": "8040",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To limit the closure or consolidation of any United States Postal Service processing and distribution center in Postal Service regions that have failed to meet certain delivery standards, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8040?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-12-12",
+            "latestAction": {
+                "actionDate": "2023-12-12",
+                "text": "Referred to the House Committee on Agriculture."
+            },
+            "number": "6720",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "To direct the Secretary of Agriculture to establish a grocery, farm, and food worker stabilization grant program.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6720?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-09-28",
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Ordered to be Reported in the Nature of a Substitute by Voice Vote."
+            },
+            "number": "5785",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "To amend title 38, United States Code, to modify the requirements of the Edith Nourse Rogers STEM Scholarship.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5785?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-08-25",
+            "latestAction": {
+                "actionDate": "2023-08-25",
+                "text": "Referred to the Committee on Appropriations, and in addition to the Committee on the Budget, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "5268",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "America Grows Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5268?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-21",
+            "latestAction": {
+                "actionDate": "2023-09-25",
+                "text": "Referred to the Subcommittee on Commodity Markets, Digital Assets, and Rural Development."
+            },
+            "number": "4239",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Rebuild Rural America Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4239?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-27",
+            "latestAction": {
+                "actionDate": "2023-07-27",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "4967",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "To amend the Internal Revenue Code of 1986 to allow for deductions for the performance of certain services by a taxpayer, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4967?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-13",
+            "latestAction": {
+                "actionDate": "2023-06-13",
+                "text": "Referred to the House Committee on Education and the Workforce."
+            },
+            "number": "4054",
+            "policyArea": {
+                "name": "Education"
+            },
+            "title": "Trauma Support and Mental Health in Schools Reauthorization Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4054?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-09",
+            "latestAction": {
+                "actionDate": "2023-07-28",
+                "text": "Referred to the Subcommittee on General Farm Commodities, Risk Management, and Credit."
+            },
+            "number": "3955",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Increasing Land Access, Security, and Opportunities Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3955?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-03-30",
+            "latestAction": {
+                "actionDate": "2023-05-08",
+                "text": "Referred to the Subcommittee on Federal Lands."
+            },
+            "number": "2415",
+            "policyArea": {
+                "name": "Public Lands and Natural Resources"
+            },
+            "title": "Springfield Race Riot National Historic Monument Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2415?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-03-10",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Health."
+            },
+            "number": "1536",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "LEAP Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/1536?format=json"
+        }
+    ]
+}

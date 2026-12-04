@@ -1,0 +1,30 @@
+{
+    "request": {
+        "communicationNum": "62",
+        "congress": "118",
+        "contentType": "application/json",
+        "execCommunicationType": "pm",
+        "format": "json"
+    },
+    "senateCommunication": {
+        "abstract": "A message from the President of the United States, transmitting, pursuant to law, a report of the continuation of the national emergency that was originally declared in Executive Order 13224 of September 23, 2001, with respect to persons who commit, threaten to commit, or support terrorism; to the Committee on Banking, Housing, and Urban Affairs.",
+        "chamber": "Senate",
+        "committees": [
+            {
+                "name": "Banking, Housing, and Urban Affairs Committee",
+                "referralDate": "2024-09-18",
+                "systemCode": "ssbk00",
+                "url": "https://api.congress.gov/v3/committee/senate/ssbk00?format=json"
+            }
+        ],
+        "communicationType": {
+            "code": "PM",
+            "name": "Presidential Message"
+        },
+        "congress": 118,
+        "congressionalRecordDate": "2024-09-18",
+        "number": 62,
+        "sessionNumber": 2,
+        "updateDate": "2026-08-10T13:14:10Z"
+    }
+}

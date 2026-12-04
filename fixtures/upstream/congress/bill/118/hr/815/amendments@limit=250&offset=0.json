@@ -1,0 +1,1827 @@
+{
+    "amendments": [
+        {
+            "congress": 118,
+            "number": "1906",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:22Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1906?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1905",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:22Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1905?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1904",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:22Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1904?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1903",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:22Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1903?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1902",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:22Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1902?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1901",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:22Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1901?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1900",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:22Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1900?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1899",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:21Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1899?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1898",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:21Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1898?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1897",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:21Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1897?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1896",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:21Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1896?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1895",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:22Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1895?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1894",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:22Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1894?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1893",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:21Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1893?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1892",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:21Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1892?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1891",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:21Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1891?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1890",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:21Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1890?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1889",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:21Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1889?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1888",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:21Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1888?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1887",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:21Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1887?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1886",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:21Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1886?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1885",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:21Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1885?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1884",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:21Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1884?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1883",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:21Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1883?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1882",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:21Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1882?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1881",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T11:42:28Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1881?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1880",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:21Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1880?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1879",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:21Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1879?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1878",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:21Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1878?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1877",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:21Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1877?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1876",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:20Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1876?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1875",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:20Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1875?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1874",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:20Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1874?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1873",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:20Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1873?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1872",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:20Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1872?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1871",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:20Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1871?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1870",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:20Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1870?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1869",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:20Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1869?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1868",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:20Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1868?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1867",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:20Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1867?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1866",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:20Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1866?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1865",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:20Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1865?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1864",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:20Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1864?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1863",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:20Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1863?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1862",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:19Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1862?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1861",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:19Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1861?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1860",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:19Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1860?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1859",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:19Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1859?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1858",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:19Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1858?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1857",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:19Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1857?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1856",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:20Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1856?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1855",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:20Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1855?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1854",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:20Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1854?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1853",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T11:42:27Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1853?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1852",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:19Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1852?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1851",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:19Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1851?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1850",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:19Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1850?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1849",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:19Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1849?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1848",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:19Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1848?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1847",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T12:24:19Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1847?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-04-23",
+                "text": "SA 1846 fell when SA 1845 fell."
+            },
+            "number": "1846",
+            "purpose": "To add an effective date.",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T14:30:48Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1846?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-04-23",
+                "text": "SA 1845 fell when SA 1844 (the instructions of the motion to refer) fell."
+            },
+            "number": "1845",
+            "purpose": "To add an effective date.",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T14:30:22Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1845?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-04-23",
+                "text": "SA 1844 fell when cloture invoked on the motion to concur in the House amendment to the Senate amendment to H.R. 815."
+            },
+            "number": "1844",
+            "purpose": "To add an effective date.",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T14:29:51Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1844?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-04-23",
+                "text": "SA 1843 fell when SA 1842 was withdrawn."
+            },
+            "number": "1843",
+            "purpose": "To add an effective date.",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T14:29:04Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1843?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-04-23",
+                "text": "Proposed amendment SA 1842 withdrawn in Senate."
+            },
+            "number": "1842",
+            "purpose": "To add an effective date.",
+            "type": "SAMDT",
+            "updateDate": "2024-04-24T14:28:28Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1842?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1613",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:36Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1613?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1612",
+            "type": "SAMDT",
+            "updateDate": "2024-03-15T07:36:45Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1612?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1611",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:36Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1611?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1610",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:36Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1610?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1609",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:36Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1609?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1608",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:36Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1608?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1607",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:35Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1607?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1606",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:35Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1606?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1605",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:34Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1605?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1604",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:34Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1604?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1603",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:35Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1603?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1602",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:35Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1602?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1601",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:35Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1601?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1600",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:35Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1600?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1599",
+            "type": "SAMDT",
+            "updateDate": "2024-03-15T07:34:53Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1599?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1598",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:35Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1598?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1597",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:35Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1597?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1596",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:35Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1596?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1595",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:36Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1595?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1593",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:37Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1593?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1592",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:37Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1592?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1591",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:37Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1591?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1590",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:37Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1590?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1589",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:37Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1589?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1588",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:37Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1588?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1587",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:37Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1587?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1586",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:37Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1586?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1585",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:37Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1585?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1584",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:37Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1584?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-02-11",
+                "text": "SA 1583 fell when SA 1582 fell."
+            },
+            "number": "1583",
+            "purpose": "To add an effective date.",
+            "type": "SAMDT",
+            "updateDate": "2024-03-15T07:26:17Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1583?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-02-11",
+                "text": "SA 1582 fell when SA 1581 (the instructions of the motion to commit) fell."
+            },
+            "number": "1582",
+            "purpose": "To add an effective date.",
+            "type": "SAMDT",
+            "updateDate": "2024-03-15T07:26:07Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1582?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-02-11",
+                "text": "Considered by Senate. (consideration: CR S838)"
+            },
+            "number": "1581",
+            "purpose": "To add an effective date.",
+            "type": "SAMDT",
+            "updateDate": "2024-03-15T07:25:58Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1581?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-02-12",
+                "text": "SA 1580 fell when SA 1579 was tabled."
+            },
+            "number": "1580",
+            "purpose": "To add an effective date.",
+            "type": "SAMDT",
+            "updateDate": "2024-03-15T07:26:51Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1580?format=json"
+        },
+        {
+            "congress": 118,
+            "description": "(null)",
+            "latestAction": {
+                "actionDate": "2024-02-12",
+                "text": "Motion to table amendment SA 1579 agreed to in Senate by Voice Vote."
+            },
+            "number": "1579",
+            "purpose": "To add an effective date.",
+            "type": "SAMDT",
+            "updateDate": "2024-03-19T13:18:26Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1579?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-02-12",
+                "text": "SA 1578 fell when SA 1577 was tabled."
+            },
+            "number": "1578",
+            "purpose": "To add an effective date.",
+            "type": "SAMDT",
+            "updateDate": "2024-03-15T07:25:50Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1578?format=json"
+        },
+        {
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-02-12",
+                "text": "Motion to table amendment SA 1577 agreed to in Senate by Voice Vote."
+            },
+            "number": "1577",
+            "purpose": "To add an effective date.",
+            "type": "SAMDT",
+            "updateDate": "2024-03-15T07:27:00Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1577?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1576",
+            "type": "SAMDT",
+            "updateDate": "2024-03-15T07:41:34Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1576?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1575",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:33Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1575?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1574",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:33Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1574?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1573",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:33Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1573?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1572",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:33Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1572?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1571",
+            "type": "SAMDT",
+            "updateDate": "2024-03-15T07:26:26Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1571?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1570",
+            "type": "SAMDT",
+            "updateDate": "2024-03-15T07:35:24Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1570?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1569",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:33Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1569?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1568",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:33Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1568?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1567",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:33Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1567?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1566",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:33Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1566?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1565",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:33Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1565?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1564",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:33Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1564?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1563",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:33Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1563?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1562",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:33Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1562?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1561",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:33Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1561?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1560",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:32Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1560?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1559",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:32Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1559?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1558",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:32Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1558?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1557",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:32Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1557?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1556",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:33Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1556?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1555",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:33Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1555?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1554",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:33Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1554?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1553",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:33Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1553?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1552",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:26Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1552?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1551",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:32Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1551?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1550",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:32Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1550?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1549",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:32Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1549?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1548",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:32Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1548?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1547",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:32Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1547?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1546",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:32Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1546?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1545",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:32Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1545?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1544",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:32Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1544?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1543",
+            "type": "SAMDT",
+            "updateDate": "2024-03-15T07:37:52Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1543?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1542",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:32Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1542?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1541",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:32Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1541?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1540",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:32Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1540?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1539",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:32Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1539?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1538",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:32Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1538?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1537",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:32Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1537?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1536",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:32Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1536?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1535",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:32Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1535?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1534",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:32Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1534?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1533",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:32Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1533?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1532",
+            "type": "SAMDT",
+            "updateDate": "2024-03-15T07:33:16Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1532?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1531",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:32Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1531?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1530",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:31Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1530?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1529",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:31Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1529?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1528",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:31Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1528?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1527",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:31Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1527?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1526",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:31Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1526?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1525",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:31Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1525?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1524",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:31Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1524?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1523",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:31Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1523?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1522",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:31Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1522?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1521",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:31Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1521?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1520",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:31Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1520?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1519",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:31Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1519?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1518",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:31Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1518?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1517",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:31Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1517?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1516",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:31Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1516?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1515",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:31Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1515?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1514",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:31Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1514?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1513",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:27Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1513?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1512",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:30Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1512?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1511",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:30Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1511?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1510",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:30Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1510?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1509",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:31Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1509?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1508",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:31Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1508?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1507",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:31Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1507?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1506",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:31Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1506?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1505",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:31Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1505?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1504",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:31Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1504?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1503",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:30Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1503?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1502",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:30Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1502?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1501",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:30Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1501?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1500",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:31Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1500?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1499",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:30Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1499?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1498",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:30Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1498?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1497",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:30Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1497?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1496",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:30Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1496?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1495",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:30Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1495?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1494",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:30Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1494?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1493",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:30Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1493?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1492",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:30Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1492?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1491",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:30Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1491?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1490",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:30Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1490?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1489",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:30Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1489?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1488",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:30Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1488?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1487",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:30Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1487?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1486",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:30Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1486?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1485",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:30Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1485?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1484",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:30Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1484?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1483",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:23Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1483?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1482",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:29Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1482?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1481",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:29Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1481?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1480",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:29Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1480?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1479",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:29Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1479?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1478",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:29Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1478?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1477",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:29Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1477?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1476",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:29Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1476?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1475",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:29Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1475?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1474",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:29Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1474?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1473",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:29Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1473?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1472",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:29Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1472?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1471",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:29Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1471?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1470",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:29Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1470?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1469",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:29Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1469?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1468",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:29Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1468?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1467",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:29Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1467?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1466",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:29Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1466?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1465",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:29Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1465?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1464",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:29Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1464?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1463",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:29Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1463?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1462",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:29Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1462?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1461",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:23Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1461?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1460",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:28Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1460?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1459",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:28Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1459?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1458",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:28Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1458?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1457",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:28Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1457?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1456",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:28Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1456?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1455",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:28Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1455?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1454",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:28Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1454?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1453",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:22Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1453?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1452",
+            "type": "SAMDT",
+            "updateDate": "2024-03-15T07:32:56Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1452?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1451",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:22Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1451?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1450",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:21Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1450?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1449",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:21Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1449?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1448",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:21Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1448?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1447",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:21Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1447?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1446",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:21Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1446?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1445",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:21Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1445?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1444",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:21Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1444?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1443",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:22Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1443?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1442",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:22Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1442?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1441",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:22Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1441?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1440",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:22Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1440?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1439",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:22Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1439?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1438",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:22Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1438?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1437",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:22Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1437?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1436",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:22Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1436?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1435",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:22Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1435?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1434",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:22Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1434?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1433",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:22Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1433?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1432",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:22Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1432?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1431",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:22Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1431?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1430",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:22Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1430?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1429",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:23Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1429?format=json"
+        },
+        {
+            "congress": 118,
+            "number": "1428",
+            "type": "SAMDT",
+            "updateDate": "2024-02-29T14:58:23Z",
+            "url": "https://api.congress.gov/v3/amendment/118/samdt/1428?format=json"
+        }
+    ],
+    "pagination": {
+        "count": 294,
+        "next": "https://api.congress.gov/v3/bill/118/hr/815/amendments?offset=250&limit=250&format=json"
+    },
+    "request": {
+        "billNumber": "815",
+        "billType": "hr",
+        "billUrl": "https://api.congress.gov/v3/bill/118/hr/815?format=json",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

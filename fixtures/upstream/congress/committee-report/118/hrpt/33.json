@@ -1,0 +1,44 @@
+{
+    "committeeReports": [
+        {
+            "associatedBill": [
+                {
+                    "congress": 118,
+                    "number": "42",
+                    "type": "HJRES",
+                    "url": "https://api.congress.gov/v3/bill/118/hjres/42?format=json"
+                }
+            ],
+            "chamber": "House",
+            "citation": "H. Rept. 118-33",
+            "committees": [
+                {
+                    "name": "Oversight and Government Reform Committee",
+                    "systemCode": "hsgo00",
+                    "url": "https://api.congress.gov/v3/committee/house/hsgo00?format=json"
+                }
+            ],
+            "congress": 118,
+            "isConferenceReport": false,
+            "issueDate": "2023-04-06T04:00:00Z",
+            "number": 33,
+            "part": 1,
+            "reportType": "H.Rept.",
+            "sessionNumber": 1,
+            "text": {
+                "count": 2,
+                "url": "https://api.congress.gov/v3/committee-report/118/hrpt/33/text?format=json"
+            },
+            "title": "DISAPPROVING THE ACTION OF THE DISTRICT OF COLUMBIA COUNCIL IN APPROVING THE COMPREHENSIVE POLICING AND JUSTICE REFORM AMENDMENT ACT OF 2022",
+            "type": "HRPT",
+            "updateDate": "2025-05-27T14:15:08Z"
+        }
+    ],
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "reportNumber": "33",
+        "reportType": "hrpt"
+    }
+}

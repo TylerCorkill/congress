@@ -1,0 +1,44 @@
+{
+    "committeeReports": [
+        {
+            "associatedBill": [
+                {
+                    "congress": 118,
+                    "number": "1115",
+                    "type": "HR",
+                    "url": "https://api.congress.gov/v3/bill/118/hr/1115?format=json"
+                }
+            ],
+            "chamber": "House",
+            "citation": "H. Rept. 118-23",
+            "committees": [
+                {
+                    "name": "Energy and Commerce Committee",
+                    "systemCode": "hsif00",
+                    "url": "https://api.congress.gov/v3/committee/house/hsif00?format=json"
+                }
+            ],
+            "congress": 118,
+            "isConferenceReport": false,
+            "issueDate": "2023-03-23T04:00:00Z",
+            "number": 23,
+            "part": 1,
+            "reportType": "H.Rept.",
+            "sessionNumber": 1,
+            "text": {
+                "count": 2,
+                "url": "https://api.congress.gov/v3/committee-report/118/hrpt/23/text?format=json"
+            },
+            "title": "PROMOTING INTERAGENCY COORDINATION FOR REVIEW OF NATURAL GAS PIPELINES ACT",
+            "type": "HRPT",
+            "updateDate": "2025-05-27T14:15:26Z"
+        }
+    ],
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "reportNumber": "23",
+        "reportType": "hrpt"
+    }
+}

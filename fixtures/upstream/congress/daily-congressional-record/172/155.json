@@ -1,0 +1,71 @@
+{
+    "issue": {
+        "congress": 119,
+        "fullIssue": {
+            "articles": {
+                "count": 139,
+                "url": "https://api.congress.gov/v3/daily-congressional-record/172/155/articles?format=json"
+            },
+            "entireIssue": [
+                {
+                    "part": "1",
+                    "type": "PDF",
+                    "url": "https://www.congress.gov/119/crec/2026/09/30/172/155/CREC-2026-09-30.pdf"
+                }
+            ],
+            "sections": [
+                {
+                    "endPage": "D960",
+                    "name": "Daily Digest",
+                    "startPage": "D954",
+                    "text": [
+                        {
+                            "type": "Formatted Text",
+                            "url": "https://www.congress.gov/119/crec/2026/09/30/d30se6-1.htm"
+                        },
+                        {
+                            "type": "PDF",
+                            "url": "https://www.congress.gov/119/crec/2026/09/30/172/155/CREC-2026-09-30-dailydigest.pdf"
+                        }
+                    ]
+                },
+                {
+                    "endPage": "E997",
+                    "name": "Extensions of Remarks Section",
+                    "startPage": "E997",
+                    "text": [
+                        {
+                            "part": "1",
+                            "type": "PDF",
+                            "url": "https://www.congress.gov/119/crec/2026/09/30/172/155/CREC-2026-09-30-extensions.pdf"
+                        }
+                    ]
+                },
+                {
+                    "endPage": "S5311",
+                    "name": "Senate Section",
+                    "startPage": "S5189",
+                    "text": [
+                        {
+                            "part": "1",
+                            "type": "PDF",
+                            "url": "https://www.congress.gov/119/crec/2026/09/30/172/155/CREC-2026-09-30-senate.pdf"
+                        }
+                    ]
+                }
+            ]
+        },
+        "issueDate": "2026-09-30T04:00:00Z",
+        "issueNumber": "155",
+        "sessionNumber": 2,
+        "updateDate": "2026-10-01T17:59:22Z",
+        "url": "https://api.congress.gov/v3/daily-congressional-record/172/155?format=json",
+        "volumeNumber": 172
+    },
+    "request": {
+        "contentType": "application/json",
+        "format": "json",
+        "issueNumber": "155",
+        "volumeNumber": "172"
+    }
+}

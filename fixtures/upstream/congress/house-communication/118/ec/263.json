@@ -1,0 +1,41 @@
+{
+    "houseCommunication": {
+        "abstract": "A letter from the Director, Regulatory Management Division, Environmental Protection Agency, transmitting the Agency's direct final rule - Air Plan Approval; Michigan; Base Year Emissions Inventory and Emissions Statement Rule for the 2015 Ozone Standard [EPA-R05-OAR-2020-0730; EPA-R05-OAR-2020-0731; FRL-9746-02-R5] received January 17, 2023, pursuant to 5 U.S.C. 801(a)(1)(A); Public Law 104–121, section 251; (110 Stat. 868); to the Committee on Energy and Commerce.",
+        "chamber": "House",
+        "committees": [
+            {
+                "name": "Energy and Commerce Committee",
+                "referralDate": "2023-01-30",
+                "systemCode": "hsif00",
+                "url": "https://api.congress.gov/v3/committee/house/hsif00?format=xml"
+            }
+        ],
+        "communicationType": {
+            "code": "EC",
+            "name": "Executive Communication"
+        },
+        "congress": 118,
+        "congressionalRecordDate": "2023-01-30",
+        "isRulemaking": "True",
+        "legalAuthority": "5 U.S.C. 801(a)(1)(A); Public Law 104–121, section 251; (110 Stat. 868)",
+        "matchingRequirements": [
+            {
+                "number": 8070,
+                "url": "https://api.congress.gov/v3/house-requirement/8070"
+            }
+        ],
+        "number": 263,
+        "reportNature": "The Agency's direct final rule - Air Plan Approval; Michigan; Base Year Emissions Inventory and Emissions Statement Rule for the 2015 Ozone Standard [EPA-R05-OAR-2020-0730; EPA-R05-OAR-2020-0731; FRL-9746-02-R5] received January 17, 2023.",
+        "sessionNumber": 1,
+        "submittingAgency": "Environmental Protection Agency",
+        "submittingOfficial": "Director, Regulatory Management Division",
+        "updateDate": "2026-04-29"
+    },
+    "request": {
+        "communicationNum": "263",
+        "congress": "118",
+        "contentType": "application/json",
+        "execCommunicationType": "ec",
+        "format": "json"
+    }
+}

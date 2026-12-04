@@ -1,0 +1,30 @@
+{
+    "houseRollCallVotes": [
+        {
+            "amendmentAuthor": "LaLota of New York Amendment No. 3",
+            "amendmentNumber": "885",
+            "amendmentType": "HAMDT",
+            "congress": 118,
+            "identifier": 11822024135,
+            "legislationUrl": "https://www.congress.gov/amendment/118/house-amendment/885",
+            "result": "Failed",
+            "rollCallNumber": 135,
+            "sessionNumber": 2,
+            "sourceDataURL": "https://clerk.house.gov/evs/2024/roll135.xml",
+            "startDate": "2024-04-17T17:37:00-04:00",
+            "updateDate": "2025-05-30T22:38:11-04:00",
+            "url": "https://api.congress.gov/v3/house-vote/118/2/135",
+            "voteType": "Recorded Vote"
+        }
+    ],
+    "pagination": {
+        "count": 517,
+        "next": "https://api.congress.gov/v3/house-vote/118/2?offset=1&limit=1&format=json"
+    },
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "session": "2"
+    }
+}

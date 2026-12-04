@@ -1,0 +1,104 @@
+{
+    "actions": [
+        {
+            "actionCode": "S05335",
+            "actionDate": "2025-01-03",
+            "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate.",
+            "type": "Floor"
+        },
+        {
+            "actionCode": "S05181",
+            "actionDate": "2024-07-23",
+            "text": "Placed on Senate Executive Calendar. Calendar No. 712. Subject to nominee's commitment to respond to requests to appear and testify before any duly constituted committee of the Senate.",
+            "type": "Calendars"
+        },
+        {
+            "actionCode": "S05140",
+            "actionDate": "2024-07-23",
+            "committees": [
+                {
+                    "name": "Homeland Security and Governmental Affairs Committee",
+                    "systemCode": "ssga00",
+                    "url": "https://api.congress.gov/v3/committee/senate/ssga00?format=json"
+                }
+            ],
+            "text": "Senate Committee on Homeland Security and Governmental Affairs discharged under the authority of the order of the Senate of 01/07/2009.",
+            "type": "Discharge"
+        },
+        {
+            "actionCode": "S05120",
+            "actionDate": "2024-06-13",
+            "committees": [
+                {
+                    "name": "Homeland Security and Governmental Affairs Committee",
+                    "systemCode": "ssga00",
+                    "url": "https://api.congress.gov/v3/committee/senate/ssga00?format=json"
+                }
+            ],
+            "text": "Referred sequentially to the Committee on Homeland Security and Governmental Affairs for 20 calendar days under authority of the order of the Senate of 01/07/2009.",
+            "type": "IntroReferral"
+        },
+        {
+            "actionCode": "S05155",
+            "actionDate": "2024-06-13",
+            "committees": [
+                {
+                    "name": "Finance Committee",
+                    "systemCode": "ssfi00",
+                    "url": "https://api.congress.gov/v3/committee/senate/ssfi00?format=json"
+                }
+            ],
+            "text": "Reported by Senator Wyden, Committee on Finance, without printed report.",
+            "type": "Committee"
+        },
+        {
+            "actionCode": "S05890",
+            "actionDate": "2024-06-13",
+            "committees": [
+                {
+                    "name": "Finance Committee",
+                    "systemCode": "ssfi00",
+                    "url": "https://api.congress.gov/v3/committee/senate/ssfi00?format=json"
+                }
+            ],
+            "text": "Committee on Finance. Ordered to be reported favorably.",
+            "type": "Committee"
+        },
+        {
+            "actionCode": "S05750",
+            "actionDate": "2024-06-04",
+            "committees": [
+                {
+                    "name": "Finance Committee",
+                    "systemCode": "ssfi00",
+                    "url": "https://api.congress.gov/v3/committee/senate/ssfi00?format=json"
+                }
+            ],
+            "text": "Committee on Finance. Hearings held. Hearings printed: S.Hrg. 118-808.",
+            "type": "Committee"
+        },
+        {
+            "actionCode": "S05120",
+            "actionDate": "2024-01-11",
+            "committees": [
+                {
+                    "name": "Finance Committee",
+                    "systemCode": "ssfi00",
+                    "url": "https://api.congress.gov/v3/committee/senate/ssfi00?format=json"
+                }
+            ],
+            "text": "Received in the Senate and referred sequentially to the Committee on Finance; when reported by the Committee on Finance, pursuant to an order of January 7, 2009, to be sequentially referred to the Committee on Homeland Security and Governmental Affairs for 20 calendar days.",
+            "type": "IntroReferral"
+        }
+    ],
+    "pagination": {
+        "count": 8
+    },
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "nominationUrl": "https://api.congress.gov/v3/nomination/118/1329?format=json",
+        "number": "1329"
+    }
+}

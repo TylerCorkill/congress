@@ -1,0 +1,20 @@
+{
+    "houseRequirement": {
+        "frequency": "Not later than January 1, 2015.",
+        "legalAuthority": "42 U.S.C. 1395w-5(f); Public Law 111–148, section 10331(f); (124 Stat. 967)",
+        "matchingCommunications": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/house-requirement/11475/matching-communications?format=json"
+        },
+        "nature": "Physician Compare internet website.",
+        "number": 11475,
+        "parentAgency": "Department of Health and Human Services",
+        "submittingAgency": "Department of Health and Human Services",
+        "submittingOfficial": "Secretary",
+        "updateDate": "2021-11-05"
+    },
+    "request": {
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

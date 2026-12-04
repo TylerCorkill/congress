@@ -1,0 +1,468 @@
+{
+    "actions": [
+        {
+            "actionCode": "E40000",
+            "actionDate": "2024-07-09",
+            "sourceSystem": {
+                "code": 9,
+                "name": "Library of Congress"
+            },
+            "text": "Became Public Law No: 118-67.",
+            "type": "President"
+        },
+        {
+            "actionCode": "36000",
+            "actionDate": "2024-07-09",
+            "sourceSystem": {
+                "code": 9,
+                "name": "Library of Congress"
+            },
+            "text": "Became Public Law No: 118-67.",
+            "type": "BecameLaw"
+        },
+        {
+            "actionCode": "E30000",
+            "actionDate": "2024-07-09",
+            "sourceSystem": {
+                "code": 9,
+                "name": "Library of Congress"
+            },
+            "text": "Signed by President.",
+            "type": "President"
+        },
+        {
+            "actionCode": "36000",
+            "actionDate": "2024-07-09",
+            "sourceSystem": {
+                "code": 9,
+                "name": "Library of Congress"
+            },
+            "text": "Signed by President.",
+            "type": "BecameLaw"
+        },
+        {
+            "actionCode": "E20000",
+            "actionDate": "2024-07-08",
+            "sourceSystem": {
+                "code": 2,
+                "name": "House floor actions"
+            },
+            "text": "Presented to President.",
+            "type": "Floor"
+        },
+        {
+            "actionCode": "28000",
+            "actionDate": "2024-07-08",
+            "sourceSystem": {
+                "code": 9,
+                "name": "Library of Congress"
+            },
+            "text": "Presented to President.",
+            "type": "President"
+        },
+        {
+            "actionDate": "2024-06-20",
+            "sourceSystem": {
+                "name": "Senate"
+            },
+            "text": "Message on Senate action sent to the House.",
+            "type": "Floor"
+        },
+        {
+            "actionDate": "2024-06-18",
+            "recordedVotes": [
+                {
+                    "chamber": "Senate",
+                    "congress": 118,
+                    "date": "2024-06-18T22:47:54Z",
+                    "rollNumber": 200,
+                    "sessionNumber": 2,
+                    "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1182/vote_118_2_00200.xml"
+                }
+            ],
+            "sourceSystem": {
+                "name": "Senate"
+            },
+            "text": "Senate agreed to the House amendments to S. 870 by Yea-Nay Vote. 88 - 2. Record Vote Number: 200. (consideration: CR S4142)",
+            "type": "ResolvingDifferences"
+        },
+        {
+            "actionCode": "20500",
+            "actionDate": "2024-06-18",
+            "recordedVotes": [
+                {
+                    "chamber": "Senate",
+                    "congress": 118,
+                    "date": "2024-06-18T22:47:54Z",
+                    "rollNumber": 200,
+                    "sessionNumber": 2,
+                    "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1182/vote_118_2_00200.xml"
+                }
+            ],
+            "sourceSystem": {
+                "code": 9,
+                "name": "Library of Congress"
+            },
+            "text": "Resolving differences -- Senate actions: Senate agreed to the House amendments to S. 870 by Yea-Nay Vote. 88 - 2. Record Vote Number: 200.",
+            "type": "NotUsed"
+        },
+        {
+            "actionDate": "2024-06-18",
+            "sourceSystem": {
+                "name": "Senate"
+            },
+            "text": "Motion by Senator Schumer to concur in the House amendment to S. 870 made in Senate. (CR S4125)",
+            "type": "Floor"
+        },
+        {
+            "actionDate": "2024-06-18",
+            "sourceSystem": {
+                "name": "Senate"
+            },
+            "text": "Measure laid before Senate by unanimous consent. (consideration: CR S4125-4142)",
+            "type": "Floor"
+        },
+        {
+            "actionDate": "2024-05-09",
+            "sourceSystem": {
+                "name": "Senate"
+            },
+            "text": "Message on House action received in Senate and at desk: House amendments to Senate bill.",
+            "type": "Floor"
+        },
+        {
+            "actionCode": "H38800",
+            "actionDate": "2024-05-08",
+            "actionTime": "18:27:23",
+            "sourceSystem": {
+                "code": 2,
+                "name": "House floor actions"
+            },
+            "text": "The title of the measure was amended. Agreed to without objection.",
+            "type": "Floor"
+        },
+        {
+            "actionCode": "H38310",
+            "actionDate": "2024-05-08",
+            "actionTime": "18:27:18",
+            "sourceSystem": {
+                "code": 2,
+                "name": "House floor actions"
+            },
+            "text": "Motion to reconsider laid on the table Agreed to without objection.",
+            "type": "Floor"
+        },
+        {
+            "actionCode": "H37300",
+            "actionDate": "2024-05-08",
+            "actionTime": "18:27:17",
+            "recordedVotes": [
+                {
+                    "chamber": "House",
+                    "congress": 118,
+                    "date": "2024-05-08T22:27:17Z",
+                    "rollNumber": 194,
+                    "sessionNumber": 2,
+                    "url": "https://clerk.house.gov/evs/2024/roll194.xml"
+                }
+            ],
+            "sourceSystem": {
+                "code": 2,
+                "name": "House floor actions"
+            },
+            "text": "On motion to suspend the rules and pass the bill, as amended Agreed to by the Yeas and Nays: (2/3 required): 393 - 13, 1 Present (Roll no. 194). (text: 5/7/2024 CR H2910-2919)",
+            "type": "Floor"
+        },
+        {
+            "actionCode": "8000",
+            "actionDate": "2024-05-08",
+            "actionTime": "18:27:17",
+            "recordedVotes": [
+                {
+                    "chamber": "House",
+                    "congress": 118,
+                    "date": "2024-05-08T22:27:17Z",
+                    "rollNumber": 194,
+                    "sessionNumber": 2,
+                    "url": "https://clerk.house.gov/evs/2024/roll194.xml"
+                }
+            ],
+            "sourceSystem": {
+                "code": 9,
+                "name": "Library of Congress"
+            },
+            "text": "Passed/agreed to in House: On motion to suspend the rules and pass the bill, as amended Agreed to by the Yeas and Nays: (2/3 required): 393 - 13, 1 Present (Roll no. 194). (text: 5/7/2024 CR H2910-2919)",
+            "type": "Floor"
+        },
+        {
+            "actionCode": "H30000",
+            "actionDate": "2024-05-08",
+            "actionTime": "18:21:13",
+            "sourceSystem": {
+                "code": 2,
+                "name": "House floor actions"
+            },
+            "text": "Considered as unfinished business. (consideration: CR H2986)",
+            "type": "Floor"
+        },
+        {
+            "actionCode": "H37220",
+            "actionDate": "2024-05-07",
+            "actionTime": "17:47:38",
+            "sourceSystem": {
+                "code": 2,
+                "name": "House floor actions"
+            },
+            "text": "At the conclusion of debate, the Yeas and Nays were demanded and ordered. Pursuant to the provisions of clause 8, rule XX, the Chair announced that further proceedings on the motion would be postponed.",
+            "type": "Floor"
+        },
+        {
+            "actionCode": "H8D000",
+            "actionDate": "2024-05-07",
+            "actionTime": "17:19:18",
+            "sourceSystem": {
+                "code": 2,
+                "name": "House floor actions"
+            },
+            "text": "DEBATE - The House proceeded with forty minutes of debate on S. 870.",
+            "type": "Floor"
+        },
+        {
+            "actionCode": "H30000",
+            "actionDate": "2024-05-07",
+            "actionTime": "17:19:16",
+            "sourceSystem": {
+                "code": 2,
+                "name": "House floor actions"
+            },
+            "text": "Considered under suspension of the rules. (consideration: CR H2910-2922)",
+            "type": "Floor"
+        },
+        {
+            "actionCode": "H30300",
+            "actionDate": "2024-05-07",
+            "actionTime": "17:19:00",
+            "sourceSystem": {
+                "code": 2,
+                "name": "House floor actions"
+            },
+            "text": "Mr. Kean (NJ) moved to suspend the rules and pass the bill, as amended.",
+            "type": "Floor"
+        },
+        {
+            "actionCode": "H15000",
+            "actionDate": "2023-04-24",
+            "actionTime": "14:10:30",
+            "sourceSystem": {
+                "code": 2,
+                "name": "House floor actions"
+            },
+            "text": "Held at the desk.",
+            "type": "Floor"
+        },
+        {
+            "actionCode": "H14000",
+            "actionDate": "2023-04-24",
+            "actionTime": "11:02:53",
+            "sourceSystem": {
+                "code": 2,
+                "name": "House floor actions"
+            },
+            "text": "Received in the House.",
+            "type": "Floor"
+        },
+        {
+            "actionDate": "2023-04-20",
+            "sourceSystem": {
+                "name": "Senate"
+            },
+            "text": "Message on Senate action sent to the House.",
+            "type": "Floor"
+        },
+        {
+            "actionDate": "2023-04-20",
+            "recordedVotes": [
+                {
+                    "chamber": "Senate",
+                    "congress": 118,
+                    "date": "2023-04-20T18:50:55Z",
+                    "rollNumber": 94,
+                    "sessionNumber": 1,
+                    "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1181/vote_118_1_00094.xml"
+                }
+            ],
+            "sourceSystem": {
+                "name": "Senate"
+            },
+            "text": "Passed Senate, under the order of 4/18/2023, having achieved 60 votes in the affirmative, without amendment by Yea-Nay Vote. 95 - 2. Record Vote Number: 94. (text: S1285)",
+            "type": "Floor"
+        },
+        {
+            "actionCode": "17000",
+            "actionDate": "2023-04-20",
+            "recordedVotes": [
+                {
+                    "chamber": "Senate",
+                    "congress": 118,
+                    "date": "2023-04-20T18:50:55Z",
+                    "rollNumber": 94,
+                    "sessionNumber": 1,
+                    "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1181/vote_118_1_00094.xml"
+                }
+            ],
+            "sourceSystem": {
+                "code": 9,
+                "name": "Library of Congress"
+            },
+            "text": "Passed/agreed to in Senate: Passed Senate, under the order of 4/18/2023, having achieved 60 votes in the affirmative, without amendment by Yea-Nay Vote. 95 - 2. Record Vote Number: 94.(text: S1285)",
+            "type": "Floor"
+        },
+        {
+            "actionDate": "2023-04-20",
+            "sourceSystem": {
+                "name": "Senate"
+            },
+            "text": "Considered by Senate. (consideration: CR S1277-1285)",
+            "type": "Floor"
+        },
+        {
+            "actionDate": "2023-04-19",
+            "sourceSystem": {
+                "name": "Senate"
+            },
+            "text": "Considered by Senate. (consideration: CR S1219, S1224-1227, S1238-1239)",
+            "type": "Floor"
+        },
+        {
+            "actionDate": "2023-04-18",
+            "sourceSystem": {
+                "name": "Senate"
+            },
+            "text": "Cloture motion on the measure withdrawn by unanimous consent in Senate.",
+            "type": "Floor"
+        },
+        {
+            "actionDate": "2023-04-18",
+            "sourceSystem": {
+                "name": "Senate"
+            },
+            "text": "Considered by Senate. (consideration: CR S1154-1161)",
+            "type": "Floor"
+        },
+        {
+            "actionDate": "2023-03-30",
+            "sourceSystem": {
+                "name": "Senate"
+            },
+            "text": "Cloture motion on the measure presented in Senate. (CR S1079)",
+            "type": "Floor"
+        },
+        {
+            "actionDate": "2023-03-30",
+            "sourceSystem": {
+                "name": "Senate"
+            },
+            "text": "Measure laid before Senate by motion. (consideration: CR S1063, S1078-1079)",
+            "type": "Floor"
+        },
+        {
+            "actionDate": "2023-03-30",
+            "sourceSystem": {
+                "name": "Senate"
+            },
+            "text": "Motion to proceed to consideration of measure agreed to in Senate by Voice Vote.",
+            "type": "Floor"
+        },
+        {
+            "actionDate": "2023-03-30",
+            "sourceSystem": {
+                "name": "Senate"
+            },
+            "text": "Motion to proceed to measure considered in Senate. (CR S1063)",
+            "type": "Floor"
+        },
+        {
+            "actionDate": "2023-03-29",
+            "sourceSystem": {
+                "name": "Senate"
+            },
+            "text": "Motion to proceed to measure considered in Senate. (CR S1017)",
+            "type": "Floor"
+        },
+        {
+            "actionDate": "2023-03-29",
+            "recordedVotes": [
+                {
+                    "chamber": "Senate",
+                    "congress": 118,
+                    "date": "2023-03-29T17:30:03Z",
+                    "rollNumber": 78,
+                    "sessionNumber": 1,
+                    "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1181/vote_118_1_00078.xml"
+                }
+            ],
+            "sourceSystem": {
+                "name": "Senate"
+            },
+            "text": "Cloture on the motion to proceed to the measure invoked in Senate by Yea-Nay Vote. 96 - 0. Record Vote Number: 78. (CR S1016-1017)",
+            "type": "Floor"
+        },
+        {
+            "actionDate": "2023-03-27",
+            "sourceSystem": {
+                "name": "Senate"
+            },
+            "text": "Cloture motion on the motion to proceed to the measure presented in Senate. (CR S946)",
+            "type": "Floor"
+        },
+        {
+            "actionDate": "2023-03-27",
+            "sourceSystem": {
+                "name": "Senate"
+            },
+            "text": "Motion to proceed to consideration of measure made in Senate. (CR S946)",
+            "type": "Floor"
+        },
+        {
+            "actionDate": "2023-03-21",
+            "calendarNumber": {
+                "calendar": "Senate Calendar of Business",
+                "number": "0028"
+            },
+            "sourceSystem": {
+                "name": "Senate"
+            },
+            "text": "Read the second time. Placed on Senate Legislative Calendar under General Orders. Calendar No. 28.",
+            "type": "Calendars"
+        },
+        {
+            "actionDate": "2023-03-16",
+            "sourceSystem": {
+                "name": "Senate"
+            },
+            "text": "Introduced in the Senate. Read the first time. Placed on Senate Legislative Calendar under Read the First Time.",
+            "type": "Calendars"
+        },
+        {
+            "actionCode": "10000",
+            "actionDate": "2023-03-16",
+            "sourceSystem": {
+                "code": 9,
+                "name": "Library of Congress"
+            },
+            "text": "Introduced in Senate",
+            "type": "IntroReferral"
+        }
+    ],
+    "pagination": {
+        "count": 41
+    },
+    "request": {
+        "billNumber": "870",
+        "billType": "s",
+        "billUrl": "https://api.congress.gov/v3/bill/118/s/870?format=json",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

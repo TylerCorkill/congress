@@ -1,0 +1,717 @@
+{
+    "pagination": {
+        "count": 47
+    },
+    "request": {
+        "bioguideId": "l000597",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "sponsoredLegislation": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-27",
+            "latestAction": {
+                "actionDate": "2026-07-13",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Energy and Natural Resources."
+            },
+            "number": "7258",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Energy Emergency Leadership Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7258?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-04-22",
+            "latestAction": {
+                "actionDate": "2026-04-22",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "8449",
+            "policyArea": {
+                "name": "Law"
+            },
+            "title": "Federal Diversity Jurisdiction Modernization Act of 2026",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/8449?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-15",
+            "latestAction": {
+                "actionDate": "2025-01-15",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "440",
+            "policyArea": {
+                "name": "Taxation"
+            },
+            "title": "READY Accounts Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/440?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-17",
+            "latestAction": {
+                "actionDate": "2026-09-17",
+                "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committee on the Judiciary, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "10500",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Unleashing American Pipelines Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10500?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-05",
+            "latestAction": {
+                "actionDate": "2026-12-02",
+                "text": "Signed by President."
+            },
+            "number": "7834",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Safe Cloud Storage Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7834?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-09-03",
+            "latestAction": {
+                "actionDate": "2026-09-03",
+                "text": "Referred to the House Committee on House Administration."
+            },
+            "number": "10276",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Ballots by Election Day Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/10276?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-07-23",
+            "latestAction": {
+                "actionDate": "2026-07-23",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "9915",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Stealth Bot Prohibition Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/9915?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-03-19",
+            "latestAction": {
+                "actionDate": "2026-03-19",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "152",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Proposing an amendment to the Constitution of the United States to ensure that only citizens are eligible to vote in Federal elections.",
+            "type": "HJRES",
+            "url": "https://api.congress.gov/v3/bill/119/hjres/152?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-16",
+            "latestAction": {
+                "actionDate": "2026-01-16",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "7140",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "CLEAR Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/7140?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-01-09",
+            "latestAction": {
+                "actionDate": "2026-01-13",
+                "text": "Ordered to be Reported (Amended) by Voice Vote."
+            },
+            "number": "6998",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Renewed Hope Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6998?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-12-15",
+            "latestAction": {
+                "actionDate": "2026-03-02",
+                "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 346."
+            },
+            "number": "6719",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "James T. Woods Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6719?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-11-25",
+            "latestAction": {
+                "actionDate": "2025-12-11",
+                "text": "Forwarded by Subcommittee to Full Committee by Voice Vote."
+            },
+            "number": "6289",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Promoting a Safe Internet for Minors Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/6289?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-10-31",
+            "latestAction": {
+                "actionDate": "2025-10-31",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "5883",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Safer Supervision Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5883?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-09-02",
+            "latestAction": {
+                "actionDate": "2025-09-03",
+                "text": "Referred to the Subcommittee on Aviation."
+            },
+            "number": "5087",
+            "policyArea": {
+                "name": "Transportation and Public Works"
+            },
+            "title": "FLIGHT Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/5087?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-08-08",
+            "latestAction": {
+                "actionDate": "2025-08-08",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "4929",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Enduring Justice for Victims of Trafficking Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4929?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-25",
+            "latestAction": {
+                "actionDate": "2025-07-25",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "4760",
+            "policyArea": {
+                "name": "Energy"
+            },
+            "title": "Cutting LNG Bunkering Red Tape Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4760?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-21",
+            "latestAction": {
+                "actionDate": "2025-07-21",
+                "text": "Referred to the House Committee on House Administration."
+            },
+            "number": "4567",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Supporting Military Voters Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4567?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-07-10",
+            "latestAction": {
+                "actionDate": "2025-07-10",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "4336",
+            "policyArea": {
+                "name": "Foreign Trade and International Finance"
+            },
+            "title": "CBP SPACE Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4336?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-27",
+            "latestAction": {
+                "actionDate": "2025-06-27",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "4235",
+            "policyArea": {
+                "name": "Law"
+            },
+            "title": "To clarify the Holocaust Expropriated Art Recovery Act of 2016, to appropriately limit the application of defenses based on the passage of time and other non-merits defenses to claims under that Act.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4235?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-17",
+            "latestAction": {
+                "actionDate": "2025-06-17",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "4040",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "SALONS Stories Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/4040?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-10",
+            "latestAction": {
+                "actionDate": "2025-06-10",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "3882",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "RIPPLE Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3882?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-06-09",
+            "latestAction": {
+                "actionDate": "2025-06-09",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "100",
+            "policyArea": {
+                "name": "Commerce"
+            },
+            "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Federal Trade Commission relating to ''Negative Option Rule''.",
+            "type": "HJRES",
+            "url": "https://api.congress.gov/v3/bill/119/hjres/100?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-20",
+            "latestAction": {
+                "actionDate": "2025-05-20",
+                "text": "Referred to the Committee on the Judiciary, and in addition to the Committee on Oversight and Government Reform, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "433",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "A resolution condemning former FBI Director James Comey's incitement of violence against President Donald J. Trump.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/119/hres/433?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-05-13",
+            "latestAction": {
+                "actionDate": "2025-05-13",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "3353",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Lieutenant Osvaldo Albarati Stopping Prison Contraband Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3353?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-30",
+            "latestAction": {
+                "actionDate": "2025-04-30",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "3111",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Fresh Start Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3111?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-29",
+            "latestAction": {
+                "actionDate": "2025-04-29",
+                "text": "Referred to the Committee on the Judiciary, and in addition to the Committee on Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "3070",
+            "policyArea": {
+                "name": "Immigration"
+            },
+            "title": "Canadian Snowbird Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/3070?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-04-09",
+            "latestAction": {
+                "actionDate": "2025-04-09",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "2784",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Stopping the Theft and Destruction of Broadband Act of 2025",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/2784?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-27",
+            "latestAction": {
+                "actionDate": "2025-02-27",
+                "text": "Referred to the Subcommittee on Counterterrorism and Intelligence."
+            },
+            "number": "1711",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "DHS Intelligence and Analysis Oversight and Transparency Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1711?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-02-12",
+            "latestAction": {
+                "actionDate": "2025-02-12",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "1257",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "OPIOIDS Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/1257?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2025-01-31",
+            "latestAction": {
+                "actionDate": "2025-01-31",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "868",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Prison Staff Safety Enhancement Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/119/hr/868?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-11-18",
+            "latestAction": {
+                "actionDate": "2024-11-18",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "10161",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Lieutenant Osvaldo Albarati Stopping Prison Contraband Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10161?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-11-18",
+            "latestAction": {
+                "actionDate": "2024-11-18",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "10160",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Prison Staff Safety Enhancement Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/10160?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-24",
+            "latestAction": {
+                "actionDate": "2024-12-11",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "9769",
+            "policyArea": {
+                "name": "Science, Technology, Communications"
+            },
+            "title": "Strengthening Cyber Resilience Against State-Sponsored Threats Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9769?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-20",
+            "latestAction": {
+                "actionDate": "2024-09-20",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "9732",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Protection of Child Victims from Online Predators Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9732?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-09-10",
+            "latestAction": {
+                "actionDate": "2024-09-10",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "9523",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Renewed Hope Act of 2024",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/9523?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-06-07",
+            "latestAction": {
+                "actionDate": "2024-12-19",
+                "text": "Received in the Senate and Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+            },
+            "number": "8664",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "DHS Intelligence and Analysis Oversight and Transparency Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/8664?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-09",
+            "latestAction": {
+                "actionDate": "2024-04-20",
+                "text": "Became Public Law No: 118-49."
+            },
+            "number": "7888",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Reforming Intelligence and Securing America Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7888?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-04-09",
+            "latestAction": {
+                "actionDate": "2024-04-09",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "7889",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "Supporting the Abused by Learning Options to Navigate Survivor Stories Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7889?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2024-02-13",
+            "latestAction": {
+                "actionDate": "2024-02-13",
+                "text": "Referred to the Committee on the Judiciary, and in addition to the Committee on Intelligence (Permanent Select), for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "7320",
+            "policyArea": {
+                "name": "Armed Forces and National Security"
+            },
+            "title": "Reforming Intelligence and Securing America Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/7320?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-11-14",
+            "latestAction": {
+                "actionDate": "2024-12-17",
+                "text": "Referred to the Subcommittee on Trade."
+            },
+            "number": "6409",
+            "policyArea": {
+                "name": "Foreign Trade and International Finance"
+            },
+            "title": "CBP SPACE Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/6409?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-28",
+            "latestAction": {
+                "actionDate": "2024-03-21",
+                "text": "Ordered to be Reported in the Nature of a Substitute (Amended) by the Yeas and Nays: 23 - 0."
+            },
+            "number": "5082",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "REPORT Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/5082?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-06",
+            "latestAction": {
+                "actionDate": "2023-07-26",
+                "text": "Received in the Senate."
+            },
+            "number": "4470",
+            "policyArea": {
+                "name": "Emergency Management"
+            },
+            "title": "Protecting and Securing Chemical Facilities from Terrorist Attacks Act of 2023",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4470?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-07-06",
+            "latestAction": {
+                "actionDate": "2023-07-06",
+                "text": "Referred to the Committee on House Administration, and in addition to the Committees on the Judiciary, Oversight and Accountability, Science, Space, and Technology, Ways and Means, and Education and the Workforce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+            },
+            "number": "4494",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "Ensuring Faith in Our Elections Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4494?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-06-21",
+            "latestAction": {
+                "actionDate": "2023-06-22",
+                "text": "Referred to the Subcommittee on Elections."
+            },
+            "number": "4251",
+            "policyArea": {
+                "name": "Government Operations and Politics"
+            },
+            "title": "To require the Comptroller General of the United States to conduct a study of the effectiveness of the Federal Government in carrying out its responsibilities under the Uniformed and Overseas Citizens Absentee Voting Act to promote access to voting for absent uniformed services voters and an analysis of means for improving access to voter registration information and assistance for members of the Armed Forces and their family members, and for other purposes.",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/4251?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-05-09",
+            "latestAction": {
+                "actionDate": "2023-05-09",
+                "text": "Referred to the House Committee on the Judiciary."
+            },
+            "number": "3150",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "OPIOIDS Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/3150?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-04-13",
+            "latestAction": {
+                "actionDate": "2023-11-02",
+                "text": "Ordered to be Reported in the Nature of a Substitute (Amended) by Voice Vote."
+            },
+            "number": "2601",
+            "policyArea": {
+                "name": "Crime and Law Enforcement"
+            },
+            "title": "National Human Trafficking Hotline Enhancement Act",
+            "type": "HR",
+            "url": "https://api.congress.gov/v3/bill/118/hr/2601?format=json"
+        },
+        {
+            "congress": 118,
+            "introducedDate": "2023-03-08",
+            "latestAction": {
+                "actionDate": "2023-03-13",
+                "text": "Referred to the Subcommittee on Nutrition, Foreign Agriculture, and Horticulture."
+            },
+            "number": "206",
+            "policyArea": {
+                "name": "Agriculture and Food"
+            },
+            "title": "Expressing support for the 88th Florida Strawberry Festival in Plant City, Florida, its cultural significance to the State of Florida, and the contributions of Plant City's strawberry industry to American agriculture.",
+            "type": "HRES",
+            "url": "https://api.congress.gov/v3/bill/118/hres/206?format=json"
+        }
+    ]
+}

@@ -1,0 +1,139 @@
+{
+    "committeeMeeting": {
+        "chamber": "House",
+        "committees": [
+            {
+                "name": "House Veterans' Affairs Subcommittee on Economic Opportunity",
+                "systemCode": "hsvr10",
+                "url": "https://api.congress.gov/v3/committee/house/hsvr10?format=json"
+            }
+        ],
+        "congress": 118,
+        "date": "2024-09-10T19:00:00Z",
+        "eventId": "117590",
+        "hearingTranscript": [
+            {
+                "jacketNumber": 58088,
+                "url": "https://api.congress.gov/v3/hearing/118/house/58088?format=json"
+            },
+            {
+                "jacketNumber": 57072,
+                "url": "https://api.congress.gov/v3/hearing/118/house/57072?format=json"
+            }
+        ],
+        "location": {
+            "building": "Cannon House Office Building",
+            "room": "360"
+        },
+        "meetingDocuments": [
+            {
+                "description": "Witness List",
+                "documentType": "Hearing: Witness List",
+                "format": "PDF",
+                "name": "Witness List",
+                "url": "https://www.congress.gov/118/meeting/house/117590/documents/HHRG-118-VR10-WList-20240910.pdf"
+            },
+            {
+                "description": "Statement for the Record - Western Governors' Association",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Statement for the Record - Western Governors' Association",
+                "url": "https://www.congress.gov/118/meeting/house/117590/documents/HHRG-118-VR10-20240910-SD002.pdf"
+            },
+            {
+                "description": "Hearing Notice",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Hearing Notice",
+                "url": "https://www.congress.gov/118/meeting/house/117590/documents/HHRG-118-VR10-20240910-SD001.pdf"
+            },
+            {
+                "description": "Final Printed Hearing",
+                "documentType": "Hearing: Transcript",
+                "format": "PDF",
+                "name": "Final Printed Hearing",
+                "url": "https://www.congress.gov/118/meeting/house/117590/documents/HHRG-118-VR10-Transcript-20240910.pdf"
+            }
+        ],
+        "meetingStatus": "Scheduled",
+        "title": "Mission Transition: Evaluating Mental Health Support Programs for Separating Servicemembers",
+        "type": "Hearing",
+        "updateDate": "2026-04-02T15:33:31Z",
+        "witnessDocuments": [
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117590/witnesses/HHRG-118-VR10-TTF-RodriguezJ-20240910.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117590/witnesses/HHRG-118-VR10-TTF-HundrupA-20240910.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117590/witnesses/HHRG-118-VR10-Wstate-RodriguezJ-20240910.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117590/witnesses/HHRG-118-VR10-Bio-OrsegaS-20240910.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117590/witnesses/HHRG-118-VR10-Wstate-HundrupA-20240910.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117590/witnesses/HHRG-118-VR10-Wstate-CohenM-20240910.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117590/witnesses/HHRG-118-VR10-Bio-RodriguezJ-20240910.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117590/witnesses/HHRG-118-VR10-Wstate-OrsegaS-20240910.pdf"
+            }
+        ],
+        "witnesses": [
+            {
+                "name": "Ms. Melissa Cohen",
+                "organization": "U.S. Department of Veterans Affairs",
+                "position": "Executive Director, Outreach"
+            },
+            {
+                "name": "Ms. Jill Debord",
+                "organization": "U.S. Department of Veterans Affairs",
+                "position": "Executive Director"
+            },
+            {
+                "name": "Ms. Susan Orsega",
+                "organization": "U.S. Department of Defense",
+                "position": "Deputy Assistant Secretary of Defense"
+            },
+            {
+                "name": "Ms. Alyssa Hundrup",
+                "organization": "Government Accountability Office",
+                "position": "Director of Health Care"
+            },
+            {
+                "name": "Mr. James Rodriguez",
+                "organization": "U.S. Department of Labor",
+                "position": "Assistant Secretary for Veterans’ Employment and Training Service"
+            }
+        ]
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "eventId": "117590",
+        "format": "json"
+    }
+}

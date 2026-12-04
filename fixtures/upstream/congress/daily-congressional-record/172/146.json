@@ -1,0 +1,79 @@
+{
+    "issue": {
+        "congress": 119,
+        "fullIssue": {
+            "articles": {
+                "count": 275,
+                "url": "https://api.congress.gov/v3/daily-congressional-record/172/146/articles?format=json"
+            },
+            "entireIssue": [
+                {
+                    "part": "1",
+                    "type": "PDF",
+                    "url": "https://www.congress.gov/119/crec/2026/09/16/172/146/CREC-2026-09-16.pdf"
+                }
+            ],
+            "sections": [
+                {
+                    "endPage": "D912",
+                    "name": "Daily Digest",
+                    "startPage": "D903",
+                    "text": [
+                        {
+                            "type": "PDF",
+                            "url": "https://www.congress.gov/119/crec/2026/09/16/172/146/CREC-2026-09-16-dailydigest.pdf"
+                        }
+                    ]
+                },
+                {
+                    "endPage": "E952",
+                    "name": "Extensions of Remarks Section",
+                    "startPage": "E935",
+                    "text": [
+                        {
+                            "part": "1",
+                            "type": "PDF",
+                            "url": "https://www.congress.gov/119/crec/2026/09/16/172/146/CREC-2026-09-16-extensions.pdf"
+                        }
+                    ]
+                },
+                {
+                    "endPage": "H5985",
+                    "name": "House Section",
+                    "startPage": "H5835",
+                    "text": [
+                        {
+                            "part": "1",
+                            "type": "PDF",
+                            "url": "https://www.congress.gov/119/crec/2026/09/16/172/146/CREC-2026-09-16-house.pdf"
+                        }
+                    ]
+                },
+                {
+                    "endPage": "S4763",
+                    "name": "Senate Section",
+                    "startPage": "S4743",
+                    "text": [
+                        {
+                            "part": "1",
+                            "type": "PDF",
+                            "url": "https://www.congress.gov/119/crec/2026/09/16/172/146/CREC-2026-09-16-senate.pdf"
+                        }
+                    ]
+                }
+            ]
+        },
+        "issueDate": "2026-09-16T04:00:00Z",
+        "issueNumber": "146",
+        "sessionNumber": 2,
+        "updateDate": "2026-09-22T16:14:34Z",
+        "url": "https://api.congress.gov/v3/daily-congressional-record/172/146?format=json",
+        "volumeNumber": 172
+    },
+    "request": {
+        "contentType": "application/json",
+        "format": "json",
+        "issueNumber": "146",
+        "volumeNumber": "172"
+    }
+}

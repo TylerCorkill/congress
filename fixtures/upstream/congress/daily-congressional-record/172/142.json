@@ -1,0 +1,83 @@
+{
+    "issue": {
+        "congress": 119,
+        "fullIssue": {
+            "articles": {
+                "count": 87,
+                "url": "https://api.congress.gov/v3/daily-congressional-record/172/142/articles?format=json"
+            },
+            "entireIssue": [
+                {
+                    "part": "1",
+                    "type": "PDF",
+                    "url": "https://www.congress.gov/119/crec/2026/09/08/172/142/CREC-2026-09-08.pdf"
+                }
+            ],
+            "sections": [
+                {
+                    "endPage": "D872",
+                    "name": "Daily Digest",
+                    "startPage": "D870",
+                    "text": [
+                        {
+                            "type": "Formatted Text",
+                            "url": "https://www.congress.gov/119/crec/2026/09/08/d08se6-1.htm"
+                        },
+                        {
+                            "type": "PDF",
+                            "url": "https://www.congress.gov/119/crec/2026/09/08/172/142/CREC-2026-09-08-dailydigest.pdf"
+                        }
+                    ]
+                },
+                {
+                    "endPage": "E887",
+                    "name": "Extensions of Remarks Section",
+                    "startPage": "E875",
+                    "text": [
+                        {
+                            "part": "1",
+                            "type": "PDF",
+                            "url": "https://www.congress.gov/119/crec/2026/09/08/172/142/CREC-2026-09-08-extensions.pdf"
+                        }
+                    ]
+                },
+                {
+                    "endPage": "H5521",
+                    "name": "House Section",
+                    "startPage": "H5517",
+                    "text": [
+                        {
+                            "part": "1",
+                            "type": "PDF",
+                            "url": "https://www.congress.gov/119/crec/2026/09/08/172/142/CREC-2026-09-08-house.pdf"
+                        }
+                    ]
+                },
+                {
+                    "endPage": "S4635",
+                    "name": "Senate Section",
+                    "startPage": "S4635",
+                    "text": [
+                        {
+                            "part": "1",
+                            "type": "PDF",
+                            "url": "https://www.congress.gov/119/crec/2026/09/08/172/142/CREC-2026-09-08-senate.pdf"
+                        }
+                    ]
+                }
+            ]
+        },
+        "issueDate": "2026-09-08T04:00:00Z",
+        "issueNumber": "142",
+        "sessionNumber": 2,
+        "updateDate": "2026-09-09T11:44:19Z",
+        "url": "https://api.congress.gov/v3/daily-congressional-record/172/142?format=json",
+        "volumeNumber": 172
+    },
+    "request": {
+        "contentType": "application/json",
+        "format": "json",
+        "issueNumber": "142",
+        "volumeNumber": "172"
+    }
+}

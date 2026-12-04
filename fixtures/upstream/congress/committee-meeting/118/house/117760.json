@@ -1,0 +1,145 @@
+{
+    "committeeMeeting": {
+        "chamber": "House",
+        "committees": [
+            {
+                "name": "House Veterans' Affairs",
+                "systemCode": "hsvr00",
+                "url": "https://api.congress.gov/v3/committee/house/hsvr00?format=json"
+            }
+        ],
+        "congress": 118,
+        "date": "2024-12-18T15:15:00Z",
+        "eventId": "117760",
+        "hearingTranscript": [
+            {
+                "jacketNumber": 58138,
+                "url": "https://api.congress.gov/v3/hearing/118/house/58138?format=json"
+            }
+        ],
+        "location": {
+            "building": "Cannon House Office Building",
+            "room": "360"
+        },
+        "meetingDocuments": [
+            {
+                "description": "Hearing Notice",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Hearing Notice",
+                "url": "https://www.congress.gov/118/meeting/house/117760/documents/HHRG-118-VR00-20241218-SD001.pdf"
+            },
+            {
+                "description": "Witness List",
+                "documentType": "Hearing: Witness List",
+                "format": "PDF",
+                "name": "Witness List",
+                "url": "https://www.congress.gov/118/meeting/house/117760/documents/HHRG-118-VR00-WList-20241218.pdf"
+            },
+            {
+                "description": "Statement for the Record - Americans for Prosperity",
+                "documentType": "Support Document",
+                "format": "PDF",
+                "name": "Statement for the Record - Americans for Prosperity",
+                "url": "https://www.congress.gov/118/meeting/house/117760/documents/HHRG-118-VR00-20241218-SD002.pdf"
+            },
+            {
+                "description": "Final Printed Hearing",
+                "documentType": "Hearing: Transcript",
+                "format": "PDF",
+                "name": "Final Printed Hearing",
+                "url": "https://www.congress.gov/118/meeting/house/117760/documents/HHRG-118-VR00-Transcript-20241218.pdf"
+            }
+        ],
+        "meetingStatus": "Scheduled",
+        "title": "Restoring Congressional Power over VA After Loper Bright Enterprises v. Raimondo",
+        "type": "Hearing",
+        "updateDate": "2026-10-30T00:49:40Z",
+        "witnessDocuments": [
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117760/witnesses/HHRG-118-VR00-TTF-SquitieriC-20241218.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117760/witnesses/HHRG-118-VR00-Bio-VecchioneJ-20241218.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117760/witnesses/HHRG-118-VR00-Wstate-WallachPhDP-20241218.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117760/witnesses/HHRG-118-VR00-Bio-GaffneyJ-20241218.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117760/witnesses/HHRG-118-VR00-Wstate-VecchioneJ-20241218.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117760/witnesses/HHRG-118-VR00-TTF-VecchioneJ-20241218.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117760/witnesses/HHRG-118-VR00-TTF-WallachPhDP-20241218.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117760/witnesses/HHRG-118-VR00-Wstate-SquitieriC-20241218.pdf"
+            },
+            {
+                "documentType": "Witness Biography",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117760/witnesses/HHRG-118-VR00-Bio-SquitieriC-20241218.pdf"
+            },
+            {
+                "documentType": "Witness Statement",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117760/witnesses/HHRG-118-VR00-Wstate-GaffneyJ-20241218.pdf"
+            },
+            {
+                "documentType": "Witness Truth in Testimony",
+                "format": "PDF",
+                "url": "https://www.congress.gov/118/meeting/house/117760/witnesses/HHRG-118-VR00-TTF-GaffneyJ-20241218.pdf"
+            }
+        ],
+        "witnesses": [
+            {
+                "name": "Mr. Chad Squitieri",
+                "organization": "Catholic University of America, Catholic University of America",
+                "position": "Assistant Professor of Law"
+            },
+            {
+                "name": "Dr. Philip Wallach, Ph.D.",
+                "organization": "American Enterprise Institute",
+                "position": "Senior Fellow, Social, Cultural, and Constitutional Studies"
+            },
+            {
+                "name": "Mr. John Vecchione",
+                "organization": "New Civil Liberties Alliance",
+                "position": "Senior Litigation Attorney"
+            },
+            {
+                "name": "Mr. Jonathan M. Gaffney",
+                "organization": "Congressional Research Service",
+                "position": "Supervisory Attorney, American Law Division"
+            }
+        ]
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "eventId": "117760",
+        "format": "json"
+    }
+}

@@ -1,0 +1,33 @@
+{
+    "committeePrint": [
+        {
+            "chamber": "House",
+            "citation": "118th Congress",
+            "committees": [
+                {
+                    "name": "Judiciary Committee",
+                    "systemCode": "hsju00",
+                    "url": "https://api.congress.gov/v3/committee/house/hsju00?format=json"
+                }
+            ],
+            "congress": 118,
+            "jacketNumber": 57154,
+            "text": {
+                "count": 2,
+                "url": "https://api.congress.gov/v3/committee-print/118/house/57154/text?format=json"
+            },
+            "title": "FEDERAL RULES OF BANKRUPTCY PROCEDURE",
+            "updateDate": "2025-02-04T17:28:18Z"
+        }
+    ],
+    "pagination": {
+        "count": 1
+    },
+    "request": {
+        "chamber": "house",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "57154"
+    }
+}

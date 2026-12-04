@@ -1,0 +1,41 @@
+{
+    "hearing": {
+        "chamber": "Senate",
+        "citation": "S.Hrg.118-798",
+        "committees": [
+            {
+                "name": "Senate Banking and Currency Committee",
+                "systemCode": "ssbk00",
+                "url": "https://api.congress.gov/v3/committee/senate/ssbk00?format=json"
+            }
+        ],
+        "congress": 118,
+        "dates": [
+            {
+                "date": "2024-09-12"
+            }
+        ],
+        "formats": [
+            {
+                "type": "Formatted Text",
+                "url": "https://congress.gov/118/chrg/CHRG-118shrg63717/generated/CHRG-118shrg63717.htm"
+            },
+            {
+                "type": "PDF",
+                "url": "https://congress.gov/118/chrg/CHRG-118shrg63717/CHRG-118shrg63717.pdf"
+            }
+        ],
+        "jacketNumber": 63717,
+        "libraryOfCongressIdentifier": "LC75812",
+        "number": 798,
+        "title": "PROTECTING AMERICANS' MONEY: COMBATTING SCAMS AND FRAUDS AGAINST SENIORS AND SAVERS",
+        "updateDate": "2026-09-25T02:06:23Z"
+    },
+    "request": {
+        "chamber": "senate",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "63717"
+    }
+}

@@ -1,0 +1,44 @@
+{
+    "committeeReports": [
+        {
+            "associatedBill": [
+                {
+                    "congress": 118,
+                    "number": "1130",
+                    "type": "HR",
+                    "url": "https://api.congress.gov/v3/bill/118/hr/1130?format=json"
+                }
+            ],
+            "chamber": "House",
+            "citation": "H. Rept. 118-18",
+            "committees": [
+                {
+                    "name": "Energy and Commerce Committee",
+                    "systemCode": "hsif00",
+                    "url": "https://api.congress.gov/v3/committee/house/hsif00?format=json"
+                }
+            ],
+            "congress": 118,
+            "isConferenceReport": false,
+            "issueDate": "2023-03-23T04:00:00Z",
+            "number": 18,
+            "part": 1,
+            "reportType": "H.Rept.",
+            "sessionNumber": 1,
+            "text": {
+                "count": 2,
+                "url": "https://api.congress.gov/v3/committee-report/118/hrpt/18/text?format=json"
+            },
+            "title": "UNLOCKING OUR DOMESTIC LNG POTENTIAL ACT OF 2023",
+            "type": "HRPT",
+            "updateDate": "2025-05-27T14:15:34Z"
+        }
+    ],
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "reportNumber": "18",
+        "reportType": "hrpt"
+    }
+}

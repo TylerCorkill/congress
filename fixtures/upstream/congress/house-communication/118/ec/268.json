@@ -1,0 +1,41 @@
+{
+    "houseCommunication": {
+        "abstract": "A letter from the Deputy Bureau Chief, Public Safety and Homeland Security Bureau, Federal Communications Commission, transmitting the Commission's final rule - Amendments to Part 4 of the Commission's Rules Concerning Disruptions to Communications [PS Docket No.: 15-80]; Improving 911 Reliability [PS Docket No.: 13-75]; New Part 4 of Commission's Rules Concerning Disruptions to Communications [ET Docket No.: 04-35] received January 17, 2023, pursuant to 5 U.S.C. 801(a)(1)(A); Public Law 104–121, section 251; (110 Stat. 868); to the Committee on Energy and Commerce.",
+        "chamber": "House",
+        "committees": [
+            {
+                "name": "Energy and Commerce Committee",
+                "referralDate": "2023-01-30",
+                "systemCode": "hsif00",
+                "url": "https://api.congress.gov/v3/committee/house/hsif00?format=xml"
+            }
+        ],
+        "communicationType": {
+            "code": "EC",
+            "name": "Executive Communication"
+        },
+        "congress": 118,
+        "congressionalRecordDate": "2023-01-30",
+        "isRulemaking": "True",
+        "legalAuthority": "5 U.S.C. 801(a)(1)(A); Public Law 104–121, section 251; (110 Stat. 868)",
+        "matchingRequirements": [
+            {
+                "number": 8070,
+                "url": "https://api.congress.gov/v3/house-requirement/8070"
+            }
+        ],
+        "number": 268,
+        "reportNature": "The Commission's final rule - Amendments to Part 4 of the Commission's Rules Concerning Disruptions to Communications [PS Docket No.: 15-80]; Improving 911 Reliability [PS Docket No.: 13-75]; New Part 4 of Commission's Rules Concerning Disruptions to Communications [ET Docket No.: 04-35] received January 17, 2023.",
+        "sessionNumber": 1,
+        "submittingAgency": "Federal Communications Commission",
+        "submittingOfficial": "Deputy Bureau Chief, Public Safety and Homeland Security Bureau",
+        "updateDate": "2026-04-29"
+    },
+    "request": {
+        "communicationNum": "268",
+        "congress": "118",
+        "contentType": "application/json",
+        "execCommunicationType": "ec",
+        "format": "json"
+    }
+}

@@ -1,0 +1,4315 @@
+{
+    "nominations": [
+        {
+            "citation": "PN1182",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1182,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-12-04",
+            "updateDate": "2026-04-15T15:18:07Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1182?format=json"
+        },
+        {
+            "citation": "PN1184",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1184,
+            "organization": "Marine Corps",
+            "partNumber": "00",
+            "receivedDate": "2023-12-04",
+            "updateDate": "2026-04-15T15:17:58Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1184?format=json"
+        },
+        {
+            "citation": "PN1189",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1189,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-12-07",
+            "updateDate": "2026-04-15T15:17:43Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1189?format=json"
+        },
+        {
+            "citation": "PN1188",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1188,
+            "organization": "Space Force",
+            "partNumber": "00",
+            "receivedDate": "2023-12-04",
+            "updateDate": "2026-04-15T15:17:43Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1188?format=json"
+        },
+        {
+            "citation": "PN1187",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1187,
+            "organization": "Space Force",
+            "partNumber": "00",
+            "receivedDate": "2023-12-04",
+            "updateDate": "2026-04-15T15:17:43Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1187?format=json"
+        },
+        {
+            "citation": "PN1185",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1185,
+            "organization": "Marine Corps",
+            "partNumber": "00",
+            "receivedDate": "2023-12-04",
+            "updateDate": "2026-04-15T15:17:43Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1185?format=json"
+        },
+        {
+            "citation": "PN1194",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1194,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-12-07",
+            "updateDate": "2026-04-15T15:17:42Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1194?format=json"
+        },
+        {
+            "citation": "PN1195",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1195,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-12-07",
+            "updateDate": "2026-04-15T15:17:42Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1195?format=json"
+        },
+        {
+            "citation": "PN1190",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1190,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-12-07",
+            "updateDate": "2026-04-15T15:17:42Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1190?format=json"
+        },
+        {
+            "citation": "PN1197",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1197,
+            "organization": "Navy",
+            "partNumber": "00",
+            "receivedDate": "2023-12-07",
+            "updateDate": "2026-04-15T15:17:42Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1197?format=json"
+        },
+        {
+            "citation": "PN1196",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1196,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-12-07",
+            "updateDate": "2026-04-15T15:17:42Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1196?format=json"
+        },
+        {
+            "citation": "PN1198",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1198,
+            "organization": "Navy",
+            "partNumber": "00",
+            "receivedDate": "2023-12-07",
+            "updateDate": "2026-04-15T15:17:42Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1198?format=json"
+        },
+        {
+            "citation": "PN1199",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1199,
+            "organization": "Navy",
+            "partNumber": "00",
+            "receivedDate": "2023-12-07",
+            "updateDate": "2026-04-15T15:17:41Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1199?format=json"
+        },
+        {
+            "citation": "PN362-2",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Placed on Senate Executive Calendar. Calendar No. 435."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 362,
+            "partNumber": "02",
+            "receivedDate": "2023-02-16",
+            "updateDate": "2026-04-15T15:14:23Z",
+            "url": "https://api.congress.gov/v3/nomination/118/362-2?format=json"
+        },
+        {
+            "citation": "PN876",
+            "congress": 118,
+            "description": "Harry Coker, Jr., of Kansas, to be National Cyber Director, vice Chris Inglis, resigned.",
+            "latestAction": {
+                "actionDate": "2023-12-12",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 59 - 40. Record Vote Number: 338."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 876,
+            "organization": "Executive Office of the President",
+            "partNumber": "00",
+            "receivedDate": "2023-07-25",
+            "updateDate": "2026-04-15T15:14:22Z",
+            "url": "https://api.congress.gov/v3/nomination/118/876?format=json"
+        },
+        {
+            "citation": "PN870",
+            "congress": 118,
+            "description": "J. Todd Inman, of Kentucky, to be a Member of the National Transportation Safety Board for a term expiring December 31, 2027, vice Bruce Landsberg, term expired.",
+            "latestAction": {
+                "actionDate": "2024-03-08",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 870,
+            "organization": "National Transportation Safety Board",
+            "partNumber": "00",
+            "receivedDate": "2023-07-25",
+            "updateDate": "2026-04-15T15:14:22Z",
+            "url": "https://api.congress.gov/v3/nomination/118/870?format=json"
+        },
+        {
+            "citation": "PN1021",
+            "congress": 118,
+            "description": "Ramona Villagomez Manglona, of the Northern Mariana Islands, to be Judge for the District Court for the Northern Mariana Islands for a term of ten years.  (Reappointment)",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1021,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-09-11",
+            "updateDate": "2026-04-15T15:14:21Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1021?format=json"
+        },
+        {
+            "citation": "PN904",
+            "congress": 118,
+            "description": "Richard E.N. Federico, of Kansas, to be United States Circuit Judge for the Tenth Circuit, vice Mary Beck Briscoe, retired.",
+            "latestAction": {
+                "actionDate": "2023-12-11",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 61 - 29. Record Vote Number: 336."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 904,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-07-27",
+            "updateDate": "2026-04-15T15:14:21Z",
+            "url": "https://api.congress.gov/v3/nomination/118/904?format=json"
+        },
+        {
+            "citation": "PN1049-8",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1049,
+            "organization": "Army",
+            "partNumber": "08",
+            "receivedDate": "2023-09-21",
+            "updateDate": "2026-04-15T15:14:19Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1049-8?format=json"
+        },
+        {
+            "citation": "PN1106",
+            "congress": 118,
+            "description": "John David Russell, of Oklahoma, to be United States District Judge for the Northern District of Oklahoma, vice John E. Dowdell, retired.",
+            "latestAction": {
+                "actionDate": "2023-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1106,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-10-24",
+            "updateDate": "2026-04-15T15:14:19Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1106?format=json"
+        },
+        {
+            "citation": "PN1108",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-07",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1108,
+            "organization": "Coast Guard",
+            "partNumber": "00",
+            "receivedDate": "2023-10-24",
+            "updateDate": "2026-04-15T15:14:13Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1108?format=json"
+        },
+        {
+            "citation": "PN1113",
+            "congress": 118,
+            "description": "Kurt Campbell, of the District of Columbia, to be Deputy Secretary of State, vice Wendy Ruth Sherman, resigned.",
+            "latestAction": {
+                "actionDate": "2024-02-06",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 92 - 5. Record Vote Number: 36."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1113,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-11-01",
+            "updateDate": "2026-04-15T15:14:12Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1113?format=json"
+        },
+        {
+            "citation": "PN1111",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-07",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1111,
+            "organization": "Coast Guard",
+            "partNumber": "00",
+            "receivedDate": "2023-10-26",
+            "updateDate": "2026-04-15T15:14:12Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1111?format=json"
+        },
+        {
+            "citation": "PN1192",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-03-23",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1192,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-12-07",
+            "updateDate": "2026-04-15T15:14:11Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1192?format=json"
+        },
+        {
+            "citation": "PN1191",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-03-23",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1191,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-12-07",
+            "updateDate": "2026-04-15T15:14:11Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1191?format=json"
+        },
+        {
+            "citation": "PN1193",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-03-23",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1193,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-12-07",
+            "updateDate": "2026-04-15T15:14:10Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1193?format=json"
+        },
+        {
+            "citation": "PN1200",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-05-02",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1200,
+            "organization": "Space Force",
+            "partNumber": "00",
+            "receivedDate": "2023-12-07",
+            "updateDate": "2026-04-15T15:14:08Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1200?format=json"
+        },
+        {
+            "citation": "PN143",
+            "congress": 118,
+            "description": "Kenneth M. Jarin, of Pennsylvania, to be a Member of the International Broadcasting Advisory Board for a term expiring January 1, 2027.  (New Position)",
+            "latestAction": {
+                "actionDate": "2023-12-06",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 143,
+            "organization": "International Broadcasting Advisory Board",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T15:11:48Z",
+            "url": "https://api.congress.gov/v3/nomination/118/143?format=json"
+        },
+        {
+            "citation": "PN141",
+            "congress": 118,
+            "description": "Jeffrey Gedmin, of the District of Columbia, to be a Member of the International Broadcasting Advisory Board for a term expiring January 1, 2025.  (New Position)",
+            "latestAction": {
+                "actionDate": "2023-12-06",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 141,
+            "organization": "International Broadcasting Advisory Board",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T15:11:48Z",
+            "url": "https://api.congress.gov/v3/nomination/118/141?format=json"
+        },
+        {
+            "citation": "PN140",
+            "congress": 118,
+            "description": "Kathleen Cunningham Matthews, of Maryland, to be a Member of the International Broadcasting Advisory Board for a term expiring January 1, 2027.  (New Position)",
+            "latestAction": {
+                "actionDate": "2023-12-06",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 140,
+            "organization": "International Broadcasting Advisory Board",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T15:11:48Z",
+            "url": "https://api.congress.gov/v3/nomination/118/140?format=json"
+        },
+        {
+            "citation": "PN142",
+            "congress": 118,
+            "description": "Kenneth M. Jarin, of Pennsylvania, to be Chair of the International Broadcasting Advisory Board.  (New Position)",
+            "latestAction": {
+                "actionDate": "2023-12-06",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 142,
+            "organization": "International Broadcasting Advisory Board",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T15:11:48Z",
+            "url": "https://api.congress.gov/v3/nomination/118/142?format=json"
+        },
+        {
+            "citation": "PN648",
+            "congress": 118,
+            "description": "Nathalie Rayes, of Massachusetts, to be Ambassador Extraordinary and Plenipotentiary of the United States of America to the Republic of Croatia.",
+            "latestAction": {
+                "actionDate": "2023-12-06",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 53 - 47. Record Vote Number: 331."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 648,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-05-15",
+            "updateDate": "2026-04-15T15:11:47Z",
+            "url": "https://api.congress.gov/v3/nomination/118/648?format=json"
+        },
+        {
+            "citation": "PN739",
+            "congress": 118,
+            "description": "Summer K. Mersinger, of South Dakota, to be a Commissioner of the Commodity Futures Trading Commission for a term expiring April 13, 2028.  (Reappointment)",
+            "latestAction": {
+                "actionDate": "2024-02-26",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 739,
+            "organization": "Commodity Futures Trading Commission",
+            "partNumber": "00",
+            "receivedDate": "2023-06-06",
+            "updateDate": "2026-04-15T15:11:47Z",
+            "url": "https://api.congress.gov/v3/nomination/118/739?format=json"
+        },
+        {
+            "citation": "PN152",
+            "congress": 118,
+            "description": "Dante Quintin Allen, of California, to be Commissioner of the Rehabilitation Services Administration, Department of Education, vice Mark Schultz.",
+            "latestAction": {
+                "actionDate": "2023-12-06",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 152,
+            "organization": "Department of Education",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T15:11:47Z",
+            "url": "https://api.congress.gov/v3/nomination/118/152?format=json"
+        },
+        {
+            "citation": "PN144",
+            "congress": 118,
+            "description": "Luis Manuel Botello, of Maryland, to be a Member of the International Broadcasting Advisory Board for a term expiring January 1, 2025.  (New Position)",
+            "latestAction": {
+                "actionDate": "2023-12-06",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 144,
+            "organization": "International Broadcasting Advisory Board",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T15:11:47Z",
+            "url": "https://api.congress.gov/v3/nomination/118/144?format=json"
+        },
+        {
+            "citation": "PN145",
+            "congress": 118,
+            "description": "Michelle Mai Selesky Giuda, of Virginia, to be a Member of the International Broadcasting Advisory Board for a term expiring January 1, 2027.  (New Position)",
+            "latestAction": {
+                "actionDate": "2023-12-06",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 145,
+            "organization": "International Broadcasting Advisory Board",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T15:11:47Z",
+            "url": "https://api.congress.gov/v3/nomination/118/145?format=json"
+        },
+        {
+            "citation": "PN1049-6",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-11-29",
+                "text": "Reported by Senator Reed, Committee on Armed Services, without printed report."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1049,
+            "partNumber": "06",
+            "receivedDate": "2023-09-21",
+            "updateDate": "2026-04-15T15:11:46Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1049-6?format=json"
+        },
+        {
+            "citation": "PN807",
+            "congress": 118,
+            "description": "Henry J. Kerner, of Virginia, to be a Member of the Merit Systems Protection Board for the term of seven years expiring March 1, 2030, vice Tristan Lynn Leavitt, term expired.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 807,
+            "organization": "Merit Systems Protection Board",
+            "partNumber": "00",
+            "receivedDate": "2023-07-11",
+            "updateDate": "2026-04-15T15:11:46Z",
+            "url": "https://api.congress.gov/v3/nomination/118/807?format=json"
+        },
+        {
+            "citation": "PN1015",
+            "congress": 118,
+            "description": "Basil Ivanhoe Gooden, of Virginia, to be Under Secretary of Agriculture for Rural Development, vice Xochitl Torres Small, resigned.",
+            "latestAction": {
+                "actionDate": "2024-02-26",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1015,
+            "organization": "Department of Agriculture",
+            "partNumber": "00",
+            "receivedDate": "2023-09-11",
+            "updateDate": "2026-04-15T15:11:46Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1015?format=json"
+        },
+        {
+            "citation": "PN1064",
+            "congress": 118,
+            "description": "Hampton Y. Dellinger, of North Carolina, to be Special Counsel, Office of Special Counsel, for the term of five years, vice Henry Kerner, term expired.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1064,
+            "organization": "Office of Special Counsel",
+            "partNumber": "00",
+            "receivedDate": "2023-10-03",
+            "updateDate": "2026-04-15T15:11:45Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1064?format=json"
+        },
+        {
+            "citation": "PN36",
+            "congress": 118,
+            "description": "Elizabeth H. Richard, of Virginia, a Career Member of the Senior Foreign Service, Class of Career Minister, to be Coordinator for Counterterrorism, with the rank and status of Ambassador at Large, vice Nathan Alexander Sales.",
+            "latestAction": {
+                "actionDate": "2023-12-19",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 49 - 15. Record Vote Number: 352."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 36,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-01-03",
+            "updateDate": "2026-04-15T15:09:46Z",
+            "url": "https://api.congress.gov/v3/nomination/118/36?format=json"
+        },
+        {
+            "citation": "PN197",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 197,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T15:09:45Z",
+            "url": "https://api.congress.gov/v3/nomination/118/197?format=json"
+        },
+        {
+            "citation": "PN203",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 203,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T15:09:44Z",
+            "url": "https://api.congress.gov/v3/nomination/118/203?format=json"
+        },
+        {
+            "citation": "PN202",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 202,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T15:09:44Z",
+            "url": "https://api.congress.gov/v3/nomination/118/202?format=json"
+        },
+        {
+            "citation": "PN209",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 209,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T15:09:44Z",
+            "url": "https://api.congress.gov/v3/nomination/118/209?format=json"
+        },
+        {
+            "citation": "PN198",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 198,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T15:09:44Z",
+            "url": "https://api.congress.gov/v3/nomination/118/198?format=json"
+        },
+        {
+            "citation": "PN200",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 200,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T15:09:44Z",
+            "url": "https://api.congress.gov/v3/nomination/118/200?format=json"
+        },
+        {
+            "citation": "PN201",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 201,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T15:09:44Z",
+            "url": "https://api.congress.gov/v3/nomination/118/201?format=json"
+        },
+        {
+            "citation": "PN199",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 199,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T15:09:44Z",
+            "url": "https://api.congress.gov/v3/nomination/118/199?format=json"
+        },
+        {
+            "citation": "PN212",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 212,
+            "organization": "Navy",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T15:09:43Z",
+            "url": "https://api.congress.gov/v3/nomination/118/212?format=json"
+        },
+        {
+            "citation": "PN211",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 211,
+            "organization": "Navy",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T15:09:43Z",
+            "url": "https://api.congress.gov/v3/nomination/118/211?format=json"
+        },
+        {
+            "citation": "PN210",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 210,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T15:09:43Z",
+            "url": "https://api.congress.gov/v3/nomination/118/210?format=json"
+        },
+        {
+            "citation": "PN291",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 291,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-01-31",
+            "updateDate": "2026-04-15T15:09:43Z",
+            "url": "https://api.congress.gov/v3/nomination/118/291?format=json"
+        },
+        {
+            "citation": "PN290",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 290,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-01-31",
+            "updateDate": "2026-04-15T15:09:43Z",
+            "url": "https://api.congress.gov/v3/nomination/118/290?format=json"
+        },
+        {
+            "citation": "PN359",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 359,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-02-16",
+            "updateDate": "2026-04-15T15:09:42Z",
+            "url": "https://api.congress.gov/v3/nomination/118/359?format=json"
+        },
+        {
+            "citation": "PN292",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 292,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-01-31",
+            "updateDate": "2026-04-15T15:09:42Z",
+            "url": "https://api.congress.gov/v3/nomination/118/292?format=json"
+        },
+        {
+            "citation": "PN361",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 361,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-02-16",
+            "updateDate": "2026-04-15T15:09:42Z",
+            "url": "https://api.congress.gov/v3/nomination/118/361?format=json"
+        },
+        {
+            "citation": "PN360",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 360,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-02-16",
+            "updateDate": "2026-04-15T15:09:42Z",
+            "url": "https://api.congress.gov/v3/nomination/118/360?format=json"
+        },
+        {
+            "citation": "PN310",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 310,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-02-13",
+            "updateDate": "2026-04-15T15:09:42Z",
+            "url": "https://api.congress.gov/v3/nomination/118/310?format=json"
+        },
+        {
+            "citation": "PN365-1",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 365,
+            "organization": "Navy",
+            "partNumber": "01",
+            "receivedDate": "2023-02-16",
+            "updateDate": "2026-04-15T15:09:40Z",
+            "url": "https://api.congress.gov/v3/nomination/118/365-1?format=json"
+        },
+        {
+            "citation": "PN363",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 363,
+            "organization": "Marine Corps",
+            "partNumber": "00",
+            "receivedDate": "2023-02-16",
+            "updateDate": "2026-04-15T15:09:40Z",
+            "url": "https://api.congress.gov/v3/nomination/118/363?format=json"
+        },
+        {
+            "citation": "PN364",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 364,
+            "organization": "Navy",
+            "partNumber": "00",
+            "receivedDate": "2023-02-16",
+            "updateDate": "2026-04-15T15:09:40Z",
+            "url": "https://api.congress.gov/v3/nomination/118/364?format=json"
+        },
+        {
+            "citation": "PN369",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 369,
+            "organization": "Navy",
+            "partNumber": "00",
+            "receivedDate": "2023-02-16",
+            "updateDate": "2026-04-15T15:09:39Z",
+            "url": "https://api.congress.gov/v3/nomination/118/369?format=json"
+        },
+        {
+            "citation": "PN367",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 367,
+            "organization": "Navy",
+            "partNumber": "00",
+            "receivedDate": "2023-02-16",
+            "updateDate": "2026-04-15T15:09:39Z",
+            "url": "https://api.congress.gov/v3/nomination/118/367?format=json"
+        },
+        {
+            "citation": "PN368",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 368,
+            "organization": "Navy",
+            "partNumber": "00",
+            "receivedDate": "2023-02-16",
+            "updateDate": "2026-04-15T15:09:39Z",
+            "url": "https://api.congress.gov/v3/nomination/118/368?format=json"
+        },
+        {
+            "citation": "PN372",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 372,
+            "organization": "Navy",
+            "partNumber": "00",
+            "receivedDate": "2023-02-16",
+            "updateDate": "2026-04-15T15:09:38Z",
+            "url": "https://api.congress.gov/v3/nomination/118/372?format=json"
+        },
+        {
+            "citation": "PN370-1",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 370,
+            "organization": "Navy",
+            "partNumber": "01",
+            "receivedDate": "2023-02-16",
+            "updateDate": "2026-04-15T15:09:38Z",
+            "url": "https://api.congress.gov/v3/nomination/118/370-1?format=json"
+        },
+        {
+            "citation": "PN379",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 379,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-02-27",
+            "updateDate": "2026-04-15T15:09:38Z",
+            "url": "https://api.congress.gov/v3/nomination/118/379?format=json"
+        },
+        {
+            "citation": "PN373",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 373,
+            "organization": "Navy",
+            "partNumber": "00",
+            "receivedDate": "2023-02-16",
+            "updateDate": "2026-04-15T15:09:38Z",
+            "url": "https://api.congress.gov/v3/nomination/118/373?format=json"
+        },
+        {
+            "citation": "PN371",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 371,
+            "organization": "Navy",
+            "partNumber": "00",
+            "receivedDate": "2023-02-16",
+            "updateDate": "2026-04-15T15:09:38Z",
+            "url": "https://api.congress.gov/v3/nomination/118/371?format=json"
+        },
+        {
+            "citation": "PN389",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 389,
+            "organization": "Marine Corps",
+            "partNumber": "00",
+            "receivedDate": "2023-03-14",
+            "updateDate": "2026-04-15T15:09:37Z",
+            "url": "https://api.congress.gov/v3/nomination/118/389?format=json"
+        },
+        {
+            "citation": "PN488",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 488,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-03-30",
+            "updateDate": "2026-04-15T15:09:35Z",
+            "url": "https://api.congress.gov/v3/nomination/118/488?format=json"
+        },
+        {
+            "citation": "PN487",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 487,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-03-30",
+            "updateDate": "2026-04-15T15:09:35Z",
+            "url": "https://api.congress.gov/v3/nomination/118/487?format=json"
+        },
+        {
+            "citation": "PN493",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 493,
+            "organization": "Navy",
+            "partNumber": "00",
+            "receivedDate": "2023-03-30",
+            "updateDate": "2026-04-15T15:09:34Z",
+            "url": "https://api.congress.gov/v3/nomination/118/493?format=json"
+        },
+        {
+            "citation": "PN492",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 492,
+            "organization": "Navy",
+            "partNumber": "00",
+            "receivedDate": "2023-03-30",
+            "updateDate": "2026-04-15T15:09:34Z",
+            "url": "https://api.congress.gov/v3/nomination/118/492?format=json"
+        },
+        {
+            "citation": "PN490",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 490,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-03-30",
+            "updateDate": "2026-04-15T15:09:34Z",
+            "url": "https://api.congress.gov/v3/nomination/118/490?format=json"
+        },
+        {
+            "citation": "PN489",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 489,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-03-30",
+            "updateDate": "2026-04-15T15:09:34Z",
+            "url": "https://api.congress.gov/v3/nomination/118/489?format=json"
+        },
+        {
+            "citation": "PN491",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 491,
+            "organization": "Marine Corps",
+            "partNumber": "00",
+            "receivedDate": "2023-03-30",
+            "updateDate": "2026-04-15T15:09:34Z",
+            "url": "https://api.congress.gov/v3/nomination/118/491?format=json"
+        },
+        {
+            "citation": "PN588",
+            "congress": 118,
+            "description": "Loren L. AliKhan, of the District of Columbia, to be United States District Judge for the District of Columbia, vice Amy Berman Jackson, retired.",
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 51 - 50. Record Vote Number: 328."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 588,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-05-04",
+            "updateDate": "2026-04-15T15:09:31Z",
+            "url": "https://api.congress.gov/v3/nomination/118/588?format=json"
+        },
+        {
+            "citation": "PN880-2",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 880,
+            "organization": "Army",
+            "partNumber": "02",
+            "receivedDate": "2023-07-25",
+            "updateDate": "2026-04-15T15:09:26Z",
+            "url": "https://api.congress.gov/v3/nomination/118/880-2?format=json"
+        },
+        {
+            "citation": "PN1048",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1048,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-09-21",
+            "updateDate": "2026-04-15T15:09:24Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1048?format=json"
+        },
+        {
+            "citation": "PN1049-1",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-10-26",
+                "text": "Placed on Senate Executive Calendar. Calendar No. 384."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1049,
+            "partNumber": "01",
+            "receivedDate": "2023-09-21",
+            "updateDate": "2026-04-15T15:09:23Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1049-1?format=json"
+        },
+        {
+            "citation": "PN1049-3",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-11-29",
+                "text": "Placed on Senate Executive Calendar. Calendar No. 417."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1049,
+            "partNumber": "03",
+            "receivedDate": "2023-09-21",
+            "updateDate": "2026-04-15T15:09:23Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1049-3?format=json"
+        },
+        {
+            "citation": "PN1050",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1050,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-09-21",
+            "updateDate": "2026-04-15T15:09:22Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1050?format=json"
+        },
+        {
+            "citation": "PN1051",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1051,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-09-21",
+            "updateDate": "2026-04-15T15:09:22Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1051?format=json"
+        },
+        {
+            "citation": "PN1068",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1068,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-10-17",
+            "updateDate": "2026-04-15T15:09:21Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1068?format=json"
+        },
+        {
+            "citation": "PN1052-1",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1052,
+            "organization": "Army",
+            "partNumber": "01",
+            "receivedDate": "2023-09-21",
+            "updateDate": "2026-04-15T15:09:21Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1052-1?format=json"
+        },
+        {
+            "citation": "PN1054",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1054,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-09-27",
+            "updateDate": "2026-04-15T15:09:21Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1054?format=json"
+        },
+        {
+            "citation": "PN1071",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1071,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-10-17",
+            "updateDate": "2026-04-15T15:09:20Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1071?format=json"
+        },
+        {
+            "citation": "PN1069",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1069,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-10-17",
+            "updateDate": "2026-04-15T15:09:20Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1069?format=json"
+        },
+        {
+            "citation": "PN1073",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1073,
+            "organization": "Space Force",
+            "partNumber": "00",
+            "receivedDate": "2023-10-17",
+            "updateDate": "2026-04-15T15:09:20Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1073?format=json"
+        },
+        {
+            "citation": "PN1110",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1110,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-10-26",
+            "updateDate": "2026-04-15T15:09:20Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1110?format=json"
+        },
+        {
+            "citation": "PN1114",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1114,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-11-01",
+            "updateDate": "2026-04-15T15:09:18Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1114?format=json"
+        },
+        {
+            "citation": "PN1137",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1137,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-11-06",
+            "updateDate": "2026-04-15T15:09:17Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1137?format=json"
+        },
+        {
+            "citation": "PN1135",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1135,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-11-06",
+            "updateDate": "2026-04-15T15:09:17Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1135?format=json"
+        },
+        {
+            "citation": "PN1136",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-05",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1136,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-11-06",
+            "updateDate": "2026-04-15T15:09:17Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1136?format=json"
+        },
+        {
+            "citation": "PN309",
+            "congress": 118,
+            "description": "Heather Roach Variava, of Iowa, a Career Member of the Senior Foreign Service, Class of Minister-Counselor, to be Ambassador Extraordinary and Plenipotentiary of the United States of America to the Lao People's Democratic Republic.",
+            "latestAction": {
+                "actionDate": "2023-11-29",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 309,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-02-13",
+            "updateDate": "2026-04-15T15:01:11Z",
+            "url": "https://api.congress.gov/v3/nomination/118/309?format=json"
+        },
+        {
+            "citation": "PN374",
+            "congress": 118,
+            "description": "Vernelle Trim FitzPatrick, of Virginia, a Career Member of the Senior Foreign Service, Class of Counselor, to be Ambassador Extraordinary and Plenipotentiary of the United States of America to the Gabonese Republic.",
+            "latestAction": {
+                "actionDate": "2023-11-29",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 374,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-02-27",
+            "updateDate": "2026-04-15T15:01:11Z",
+            "url": "https://api.congress.gov/v3/nomination/118/374?format=json"
+        },
+        {
+            "citation": "PN32",
+            "congress": 118,
+            "description": "Ann Marie Yastishock, of Pennsylvania, a Career Member of the Senior Foreign Service, Class of Minister-Counselor, to be Ambassador Extraordinary and Plenipotentiary of the United States of America to the Independent State of Papua New Guinea, and to serve concurrently and without additional compensation as Ambassador Extraordinary and Plenipotentiary of the United States of America to the Solomon Islands and Ambassador Extraordinary and Plenipotentiary of the United States of America to the Republic of Vanuatu.",
+            "latestAction": {
+                "actionDate": "2023-11-29",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 32,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-01-03",
+            "updateDate": "2026-04-15T15:01:11Z",
+            "url": "https://api.congress.gov/v3/nomination/118/32?format=json"
+        },
+        {
+            "citation": "PN868",
+            "congress": 118,
+            "description": "Jon M. Holladay, of Virginia, to be Chief Financial Officer, Department of Agriculture, vice Jon M. Holladay.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 868,
+            "organization": "Department of Agriculture",
+            "partNumber": "00",
+            "receivedDate": "2023-07-25",
+            "updateDate": "2026-04-15T15:01:10Z",
+            "url": "https://api.congress.gov/v3/nomination/118/868?format=json"
+        },
+        {
+            "citation": "PN445",
+            "congress": 118,
+            "description": "John Joseph Sullivan, of Maryland, to be a Member of the Board of Directors of the United States Institute of Peace for a term of four years, vice Stephen J. Hadley, term expired.",
+            "latestAction": {
+                "actionDate": "2024-05-02",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 445,
+            "organization": "United States Institute of Peace",
+            "partNumber": "00",
+            "receivedDate": "2023-03-21",
+            "updateDate": "2026-04-15T15:01:10Z",
+            "url": "https://api.congress.gov/v3/nomination/118/445?format=json"
+        },
+        {
+            "citation": "PN444",
+            "congress": 118,
+            "description": "Kara C. McDonald, of Virginia, a Career Member of the Senior Foreign Service, Class of Counselor, to be Ambassador Extraordinary and Plenipotentiary of the United States of America to the Republic of Lithuania.",
+            "latestAction": {
+                "actionDate": "2023-11-29",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 444,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-03-21",
+            "updateDate": "2026-04-15T15:01:10Z",
+            "url": "https://api.congress.gov/v3/nomination/118/444?format=json"
+        },
+        {
+            "citation": "PN907",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-11-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 907,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-07-27",
+            "updateDate": "2026-04-15T15:01:10Z",
+            "url": "https://api.congress.gov/v3/nomination/118/907?format=json"
+        },
+        {
+            "citation": "PN883",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-12-19",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 883,
+            "organization": "Navy",
+            "partNumber": "00",
+            "receivedDate": "2023-07-25",
+            "updateDate": "2026-04-15T15:01:10Z",
+            "url": "https://api.congress.gov/v3/nomination/118/883?format=json"
+        },
+        {
+            "citation": "PN1022",
+            "congress": 118,
+            "description": "Micah W.J. Smith, of Hawaii, to be United States District Judge for the District of Hawaii, vice J. Michael Seabright, retiring.",
+            "latestAction": {
+                "actionDate": "2023-11-29",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 57 - 41. Record Vote Number: 320."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1022,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-09-11",
+            "updateDate": "2026-04-15T15:01:10Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1022?format=json"
+        },
+        {
+            "citation": "PN908",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-11-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 908,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-07-27",
+            "updateDate": "2026-04-15T15:01:10Z",
+            "url": "https://api.congress.gov/v3/nomination/118/908?format=json"
+        },
+        {
+            "citation": "PN1053",
+            "congress": 118,
+            "description": "Shanlyn A.S. Park, of Hawaii, to be United States District Judge for the District of Hawaii, vice Leslie E. Kobayashi, retiring.",
+            "latestAction": {
+                "actionDate": "2023-11-30",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 53 - 45. Record Vote Number: 324."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1053,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-09-27",
+            "updateDate": "2026-04-15T15:01:09Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1053?format=json"
+        },
+        {
+            "citation": "PN1049-2",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-09-21",
+                "text": "Received in the Senate and referred to the Committee on Armed Services."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1049,
+            "partNumber": "02",
+            "receivedDate": "2023-09-21",
+            "updateDate": "2026-04-15T15:01:09Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1049-2?format=json"
+        },
+        {
+            "citation": "PN1107",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-11-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1107,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-10-24",
+            "updateDate": "2026-04-15T15:01:09Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1107?format=json"
+        },
+        {
+            "citation": "PN1023",
+            "congress": 118,
+            "description": "Jamel Semper, of New Jersey, to be United States District Judge for the District of New Jersey, vice John Michael Vazquez, resigned.",
+            "latestAction": {
+                "actionDate": "2023-11-29",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 54 - 44. Record Vote Number: 322."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1023,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-09-18",
+            "updateDate": "2026-04-15T15:01:09Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1023?format=json"
+        },
+        {
+            "citation": "PN1119",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-11-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1119,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-11-01",
+            "updateDate": "2026-04-15T15:01:07Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1119?format=json"
+        },
+        {
+            "citation": "PN1121",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-11-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1121,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-11-01",
+            "updateDate": "2026-04-15T15:01:06Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1121?format=json"
+        },
+        {
+            "citation": "PN1120",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-11-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1120,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-11-01",
+            "updateDate": "2026-04-15T15:01:06Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1120?format=json"
+        },
+        {
+            "citation": "PN1122",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-11-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1122,
+            "organization": "Space Force",
+            "partNumber": "00",
+            "receivedDate": "2023-11-01",
+            "updateDate": "2026-04-15T15:01:04Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1122?format=json"
+        },
+        {
+            "citation": "PN1123",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-11-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1123,
+            "organization": "Space Force",
+            "partNumber": "00",
+            "receivedDate": "2023-11-01",
+            "updateDate": "2026-04-15T15:01:03Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1123?format=json"
+        },
+        {
+            "citation": "PN1124",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-11-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1124,
+            "organization": "Space Force",
+            "partNumber": "00",
+            "receivedDate": "2023-11-01",
+            "updateDate": "2026-04-15T15:01:01Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1124?format=json"
+        },
+        {
+            "citation": "PN1125",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-11-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1125,
+            "organization": "Space Force",
+            "partNumber": "00",
+            "receivedDate": "2023-11-01",
+            "updateDate": "2026-04-15T15:00:59Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1125?format=json"
+        },
+        {
+            "citation": "PN1131",
+            "congress": 118,
+            "description": "Jacqueline Becerra, of Florida, to be United States District Judge for the Southern District of Florida, vice Marcia G. Cooke, retired.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1131,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-11-06",
+            "updateDate": "2026-04-15T15:00:57Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1131?format=json"
+        },
+        {
+            "citation": "PN1126",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-11-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1126,
+            "organization": "Space Force",
+            "partNumber": "00",
+            "receivedDate": "2023-11-01",
+            "updateDate": "2026-04-15T15:00:57Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1126?format=json"
+        },
+        {
+            "citation": "PN1130",
+            "congress": 118,
+            "description": "Jacquelyn D. Austin, of South Carolina, to be United States District Judge for the District of South Carolina, vice J. Michelle Childs, elevated.",
+            "latestAction": {
+                "actionDate": "2024-01-24",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 80 - 17. Record Vote Number: 20."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1130,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-11-06",
+            "updateDate": "2026-04-15T15:00:57Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1130?format=json"
+        },
+        {
+            "citation": "PN1134",
+            "congress": 118,
+            "description": "Julie Simone Sneed, of Florida, to be United States District Judge for the Middle District of Florida, vice Roy Bale Dalton, Jr., retired.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1134,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-11-06",
+            "updateDate": "2026-04-15T15:00:57Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1134?format=json"
+        },
+        {
+            "citation": "PN1132",
+            "congress": 118,
+            "description": "Melissa Damian, of Florida, to be United States District Judge for the Southern District of Florida, vice Ursula Namcusi Ungaro, retired.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1132,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-11-06",
+            "updateDate": "2026-04-15T15:00:57Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1132?format=json"
+        },
+        {
+            "citation": "PN1133",
+            "congress": 118,
+            "description": "David Seymour Leibowitz, of Florida, to be United States District Judge for the Southern District of Florida, vice Frederico A. Moreno, retired.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1133,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-11-06",
+            "updateDate": "2026-04-15T15:00:57Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1133?format=json"
+        },
+        {
+            "citation": "PN1142",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-11-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1142,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-11-06",
+            "updateDate": "2026-04-15T15:00:56Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1142?format=json"
+        },
+        {
+            "citation": "PN1140",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-11-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1140,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-11-06",
+            "updateDate": "2026-04-15T15:00:56Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1140?format=json"
+        },
+        {
+            "citation": "PN1141",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-11-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1141,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-11-06",
+            "updateDate": "2026-04-15T15:00:56Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1141?format=json"
+        },
+        {
+            "citation": "PN1138",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-11-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1138,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-11-06",
+            "updateDate": "2026-04-15T15:00:56Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1138?format=json"
+        },
+        {
+            "citation": "PN1143",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-11-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1143,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-11-06",
+            "updateDate": "2026-04-15T15:00:56Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1143?format=json"
+        },
+        {
+            "citation": "PN1144",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-11-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1144,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-11-06",
+            "updateDate": "2026-04-15T15:00:55Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1144?format=json"
+        },
+        {
+            "citation": "PN1145",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-11-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1145,
+            "organization": "Marine Corps",
+            "partNumber": "00",
+            "receivedDate": "2023-11-06",
+            "updateDate": "2026-04-15T15:00:53Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1145?format=json"
+        },
+        {
+            "citation": "PN1146",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-11-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1146,
+            "organization": "Navy",
+            "partNumber": "00",
+            "receivedDate": "2023-11-06",
+            "updateDate": "2026-04-15T15:00:52Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1146?format=json"
+        },
+        {
+            "citation": "PN1147",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-11-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1147,
+            "organization": "Navy",
+            "partNumber": "00",
+            "receivedDate": "2023-11-06",
+            "updateDate": "2026-04-15T15:00:52Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1147?format=json"
+        },
+        {
+            "citation": "PN1151",
+            "congress": 118,
+            "description": "Kirk Edward Sherriff, of California, to be United States District Judge for the Eastern District of California, vice Ana Isabel de Alba, elevated.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1151,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-11-15",
+            "updateDate": "2026-04-15T15:00:51Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1151?format=json"
+        },
+        {
+            "citation": "PN172",
+            "congress": 118,
+            "description": "Julia E. Kobick, of Massachusetts, to be United States District Judge for the District of Massachusetts, vice William G. Young, retired.",
+            "latestAction": {
+                "actionDate": "2023-11-07",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 52 - 46. Record Vote Number: 297."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 172,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:59:32Z",
+            "url": "https://api.congress.gov/v3/nomination/118/172?format=json"
+        },
+        {
+            "citation": "PN238-3",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-11-02",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 238,
+            "organization": "Army",
+            "partNumber": "03",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:59:32Z",
+            "url": "https://api.congress.gov/v3/nomination/118/238-3?format=json"
+        },
+        {
+            "citation": "PN84",
+            "congress": 118,
+            "description": "Kenly Kiya Kato, of California, to be United States District Judge for the Central District of California, vice Beverly Reid O'Connell, deceased.",
+            "latestAction": {
+                "actionDate": "2023-11-07",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 51 - 46. Record Vote Number: 295."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 84,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-01-03",
+            "updateDate": "2026-04-15T14:59:32Z",
+            "url": "https://api.congress.gov/v3/nomination/118/84?format=json"
+        },
+        {
+            "citation": "PN741",
+            "congress": 118,
+            "description": "Marjorie A. Rollinson, of Virginia, to be Chief Counsel for the Internal Revenue Service and an Assistant General Counsel in the Department of the Treasury, vice Michael J. Desmond.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 741,
+            "organization": "Department of the Treasury",
+            "partNumber": "00",
+            "receivedDate": "2023-06-06",
+            "updateDate": "2026-04-15T14:59:32Z",
+            "url": "https://api.congress.gov/v3/nomination/118/741?format=json"
+        },
+        {
+            "citation": "PN174",
+            "congress": 118,
+            "description": "Ramon Ernesto Reyes, Jr., of New York, to be United States District Judge for the Eastern District of New York, vice Kiyo A. Matsumoto, retired.",
+            "latestAction": {
+                "actionDate": "2023-11-08",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 51 - 48. Record Vote Number: 299."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 174,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-01-23",
+            "updateDate": "2026-04-15T14:59:32Z",
+            "url": "https://api.congress.gov/v3/nomination/118/174?format=json"
+        },
+        {
+            "citation": "PN649",
+            "congress": 118,
+            "description": "Monica M. Bertagnolli, of Massachusetts, to be Director of the National Institutes of Health, vice Francis S. Collins.",
+            "latestAction": {
+                "actionDate": "2023-11-07",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 62 - 36. Record Vote Number: 293."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 649,
+            "organization": "Department of Health and Human Services",
+            "partNumber": "00",
+            "receivedDate": "2023-05-15",
+            "updateDate": "2026-04-15T14:59:32Z",
+            "url": "https://api.congress.gov/v3/nomination/118/649?format=json"
+        },
+        {
+            "citation": "PN838",
+            "congress": 118,
+            "description": "Jeff Rezmovic, of Maryland, to be Chief Financial Officer, Department of Homeland Security, vice Troy D. Edgar.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 838,
+            "organization": "Department of Homeland Security",
+            "partNumber": "00",
+            "receivedDate": "2023-07-12",
+            "updateDate": "2026-04-15T14:59:31Z",
+            "url": "https://api.congress.gov/v3/nomination/118/838?format=json"
+        },
+        {
+            "citation": "PN744",
+            "congress": 118,
+            "description": "Suzanne Elizabeth Summerlin, of Florida, to be General Counsel of the Federal Labor Relations Authority for a term of five years, vice Julia Akins Clark, term expired.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 744,
+            "organization": "Federal Labor Relations Authority",
+            "partNumber": "00",
+            "receivedDate": "2023-06-06",
+            "updateDate": "2026-04-15T14:59:31Z",
+            "url": "https://api.congress.gov/v3/nomination/118/744?format=json"
+        },
+        {
+            "citation": "PN900",
+            "congress": 118,
+            "description": "Martin O'Malley, of Maryland, to be Commissioner of Social Security for the remainder of the term expiring January 19, 2025, vice Andrew M. Saul.",
+            "latestAction": {
+                "actionDate": "2023-12-18",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 50 - 11. Record Vote Number: 347."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 900,
+            "organization": "Social Security Administration",
+            "partNumber": "00",
+            "receivedDate": "2023-07-26",
+            "updateDate": "2026-04-15T14:59:30Z",
+            "url": "https://api.congress.gov/v3/nomination/118/900?format=json"
+        },
+        {
+            "citation": "PN1055",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-11-02",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1055,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-09-27",
+            "updateDate": "2026-04-15T14:59:30Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1055?format=json"
+        },
+        {
+            "citation": "PN1058",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-11-02",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1058,
+            "organization": "Navy",
+            "partNumber": "00",
+            "receivedDate": "2023-09-27",
+            "updateDate": "2026-04-15T14:59:30Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1058?format=json"
+        },
+        {
+            "citation": "PN1057",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-11-02",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1057,
+            "organization": "Marine Corps",
+            "partNumber": "00",
+            "receivedDate": "2023-09-27",
+            "updateDate": "2026-04-15T14:59:30Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1057?format=json"
+        },
+        {
+            "citation": "PN1059",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-11-02",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1059,
+            "organization": "Space Force",
+            "partNumber": "00",
+            "receivedDate": "2023-09-27",
+            "updateDate": "2026-04-15T14:59:30Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1059?format=json"
+        },
+        {
+            "citation": "PN1060",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-11-02",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1060,
+            "organization": "Space Force",
+            "partNumber": "00",
+            "receivedDate": "2023-09-27",
+            "updateDate": "2026-04-15T14:59:30Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1060?format=json"
+        },
+        {
+            "citation": "PN1078",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-11-02",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1078,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-10-19",
+            "updateDate": "2026-04-15T14:59:29Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1078?format=json"
+        },
+        {
+            "citation": "PN1087",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-11-02",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1087,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-10-19",
+            "updateDate": "2026-04-15T14:59:28Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1087?format=json"
+        },
+        {
+            "citation": "PN1081",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-11-02",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1081,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-10-19",
+            "updateDate": "2026-04-15T14:59:28Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1081?format=json"
+        },
+        {
+            "citation": "PN1082",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-11-02",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1082,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-10-19",
+            "updateDate": "2026-04-15T14:59:28Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1082?format=json"
+        },
+        {
+            "citation": "PN1089",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-11-02",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1089,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-10-19",
+            "updateDate": "2026-04-15T14:59:27Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1089?format=json"
+        },
+        {
+            "citation": "PN1088",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-11-02",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1088,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-10-19",
+            "updateDate": "2026-04-15T14:59:27Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1088?format=json"
+        },
+        {
+            "citation": "PN1090",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-11-02",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1090,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-10-19",
+            "updateDate": "2026-04-15T14:59:27Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1090?format=json"
+        },
+        {
+            "citation": "PN1091",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-11-02",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1091,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-10-19",
+            "updateDate": "2026-04-15T14:59:26Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1091?format=json"
+        },
+        {
+            "citation": "PN1094",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-11-02",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1094,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-10-19",
+            "updateDate": "2026-04-15T14:59:26Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1094?format=json"
+        },
+        {
+            "citation": "PN1093",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-11-02",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1093,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-10-19",
+            "updateDate": "2026-04-15T14:59:26Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1093?format=json"
+        },
+        {
+            "citation": "PN1092",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-11-02",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 1092,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-10-19",
+            "updateDate": "2026-04-15T14:59:26Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1092?format=json"
+        },
+        {
+            "citation": "PN830",
+            "congress": 118,
+            "description": "Patricia L. Lee, of South Carolina, to be a Member of the Defense Nuclear Facilities Safety Board for a term expiring October 18, 2027, vice Joseph Bruce Hamilton, term expired.",
+            "latestAction": {
+                "actionDate": "2024-07-09",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 54 - 41. Record Vote Number: 205."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 830,
+            "organization": "Defense Nuclear Facilities Safety Board",
+            "partNumber": "00",
+            "receivedDate": "2023-07-12",
+            "updateDate": "2026-04-15T14:58:38Z",
+            "url": "https://api.congress.gov/v3/nomination/118/830?format=json"
+        },
+        {
+            "citation": "PN452",
+            "congress": 118,
+            "description": "Matthew James Maddox, of Maryland, to be United States District Judge for the District of Maryland, vice Paul William Grimm, retired.",
+            "latestAction": {
+                "actionDate": "2023-10-31",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 55 - 42. Record Vote Number: 274."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 452,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-03-21",
+            "updateDate": "2026-04-15T14:58:38Z",
+            "url": "https://api.congress.gov/v3/nomination/118/452?format=json"
+        },
+        {
+            "citation": "PN370-2",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2024-05-02",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 370,
+            "organization": "Navy",
+            "partNumber": "02",
+            "receivedDate": "2023-02-16",
+            "updateDate": "2026-04-15T14:58:38Z",
+            "url": "https://api.congress.gov/v3/nomination/118/370-2?format=json"
+        },
+        {
+            "citation": "PN238-2",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-01-26",
+                "text": "Received in the Senate and referred to the Committee on Armed Services."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 238,
+            "partNumber": "02",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:58:38Z",
+            "url": "https://api.congress.gov/v3/nomination/118/238-2?format=json"
+        },
+        {
+            "citation": "PN1020",
+            "congress": 118,
+            "description": "John A. Kazen, of Texas, to be United States District Judge for the Southern District of Texas, vice Vanessa D. Gilmore, retired.",
+            "latestAction": {
+                "actionDate": "2024-01-09",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 83 - 14. Record Vote Number: 2."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1020,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-09-11",
+            "updateDate": "2026-04-15T14:58:37Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1020?format=json"
+        },
+        {
+            "citation": "PN1062",
+            "congress": 118,
+            "description": "Jacob J. Lew, of New York, to be Ambassador Extraordinary and Plenipotentiary of the United States of America to the State of Israel.",
+            "latestAction": {
+                "actionDate": "2023-10-31",
+                "text": "Confirmed by the Senate by Yea-Nay Vote. 53 - 43. Record Vote Number: 276."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1062,
+            "organization": "Department of State",
+            "partNumber": "00",
+            "receivedDate": "2023-09-28",
+            "updateDate": "2026-04-15T14:58:33Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1062?format=json"
+        },
+        {
+            "citation": "PN871",
+            "congress": 118,
+            "description": "Rion J. Ramirez, of Washington, to be a Member of the Board of Trustees of the Morris K. Udall and Stewart L. Udall Foundation for a term expiring May 26, 2025, vice Charles P. Rose, term expired.",
+            "latestAction": {
+                "actionDate": "2023-12-20",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 871,
+            "organization": "Morris K. Udall and Stewart L. Udall Foundation",
+            "partNumber": "00",
+            "receivedDate": "2023-07-25",
+            "updateDate": "2026-04-15T14:57:08Z",
+            "url": "https://api.congress.gov/v3/nomination/118/871?format=json"
+        },
+        {
+            "citation": "PN770",
+            "congress": 118,
+            "description": "Philip S. Hadji, of the District of Columbia, to be a Judge of the United States Court of Federal Claims for a term of fifteen years, vice Lydia Kay Griggsby, elevated.",
+            "latestAction": {
+                "actionDate": "2023-09-21",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 770,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-06-08",
+            "updateDate": "2026-04-15T14:57:08Z",
+            "url": "https://api.congress.gov/v3/nomination/118/770?format=json"
+        },
+        {
+            "citation": "PN809",
+            "congress": 118,
+            "description": "Judith E. Pipe, of the District of Columbia, to be an Associate Judge of the Superior Court of the District of Columbia for the term of fifteen years, vice Michael L. Rankin, retired.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 809,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-07-11",
+            "updateDate": "2026-04-15T14:57:08Z",
+            "url": "https://api.congress.gov/v3/nomination/118/809?format=json"
+        },
+        {
+            "citation": "PN808",
+            "congress": 118,
+            "description": "Katherine E. Oler, of the District of Columbia, to be an Associate Judge of the Superior Court of the District of Columbia for the term of fifteen years, vice John M. Campbell, retired.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 808,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-07-11",
+            "updateDate": "2026-04-15T14:57:08Z",
+            "url": "https://api.congress.gov/v3/nomination/118/808?format=json"
+        },
+        {
+            "citation": "PN810",
+            "congress": 118,
+            "description": "Charles J. Willoughby, Jr., of the District of Columbia, to be an Associate Judge of the Superior Court of the District of Columbia for the term of fifteen years, William M. Jackson, retired.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 810,
+            "organization": "The Judiciary",
+            "partNumber": "00",
+            "receivedDate": "2023-07-11",
+            "updateDate": "2026-04-15T14:57:08Z",
+            "url": "https://api.congress.gov/v3/nomination/118/810?format=json"
+        },
+        {
+            "citation": "PN1044",
+            "congress": 118,
+            "description": "Spencer Bachus III, of Alabama, to be a Member of the Board of Directors of the Export-Import Bank of the United States for a term expiring January 20, 2027.  (Reappointment)",
+            "latestAction": {
+                "actionDate": "2023-12-20",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1044,
+            "organization": "Export-Import Bank of the United States",
+            "partNumber": "00",
+            "receivedDate": "2023-09-21",
+            "updateDate": "2026-04-15T14:57:07Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1044?format=json"
+        },
+        {
+            "citation": "PN1043",
+            "congress": 118,
+            "description": "Melissa Griffin Dalton, of Virginia, to be Under Secretary of the Air Force, vice Gina Maria Ortiz Jones.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1043,
+            "organization": "Department of Defense",
+            "partNumber": "00",
+            "receivedDate": "2023-09-21",
+            "updateDate": "2026-04-15T14:57:07Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1043?format=json"
+        },
+        {
+            "citation": "PN1017",
+            "congress": 118,
+            "description": "Thomas G. Day, of Virginia, to be a Commissioner of the Postal Regulatory Commission for a term expiring October 14, 2028, vice Mark D. Acton, term expired.",
+            "latestAction": {
+                "actionDate": "2023-09-28",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1017,
+            "organization": "Postal Regulatory Commission",
+            "partNumber": "00",
+            "receivedDate": "2023-09-11",
+            "updateDate": "2026-04-15T14:57:07Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1017?format=json"
+        },
+        {
+            "citation": "PN1045",
+            "congress": 118,
+            "description": "Tanya F. Otsuka, of Virginia, to be a Member of the National Credit Union Administration Board for a term expiring August 2, 2029, vice Rodney Hood, term expired.",
+            "latestAction": {
+                "actionDate": "2023-12-20",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1045,
+            "organization": "National Credit Union Administration",
+            "partNumber": "00",
+            "receivedDate": "2023-09-21",
+            "updateDate": "2026-04-15T14:57:07Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1045?format=json"
+        },
+        {
+            "citation": "PN1047",
+            "congress": 118,
+            "description": "David O. Barnett, Jr., of New Mexico, to be United States Marshal for the District of New Mexico for the term of four years, vice Sonya K. Chavez, term expired.",
+            "latestAction": {
+                "actionDate": "2024-01-03",
+                "text": "Returned to the President under the provisions of Senate Rule XXXI, paragraph 6 of the Standing Rules of the Senate."
+            },
+            "nominationType": {
+                "isCivilian": true
+            },
+            "number": 1047,
+            "organization": "Department of Justice",
+            "partNumber": "00",
+            "receivedDate": "2023-09-21",
+            "updateDate": "2026-04-15T14:57:06Z",
+            "url": "https://api.congress.gov/v3/nomination/118/1047?format=json"
+        },
+        {
+            "citation": "PN238-1",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 238,
+            "organization": "Army",
+            "partNumber": "01",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:56:02Z",
+            "url": "https://api.congress.gov/v3/nomination/118/238-1?format=json"
+        },
+        {
+            "citation": "PN257",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 257,
+            "organization": "Marine Corps",
+            "partNumber": "00",
+            "receivedDate": "2023-01-26",
+            "updateDate": "2026-04-15T14:56:02Z",
+            "url": "https://api.congress.gov/v3/nomination/118/257?format=json"
+        },
+        {
+            "citation": "PN312",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 312,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-02-13",
+            "updateDate": "2026-04-15T14:56:00Z",
+            "url": "https://api.congress.gov/v3/nomination/118/312?format=json"
+        },
+        {
+            "citation": "PN313",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 313,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-02-13",
+            "updateDate": "2026-04-15T14:56:00Z",
+            "url": "https://api.congress.gov/v3/nomination/118/313?format=json"
+        },
+        {
+            "citation": "PN315",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 315,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-02-13",
+            "updateDate": "2026-04-15T14:56:00Z",
+            "url": "https://api.congress.gov/v3/nomination/118/315?format=json"
+        },
+        {
+            "citation": "PN316",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 316,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-02-13",
+            "updateDate": "2026-04-15T14:56:00Z",
+            "url": "https://api.congress.gov/v3/nomination/118/316?format=json"
+        },
+        {
+            "citation": "PN314",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 314,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-02-13",
+            "updateDate": "2026-04-15T14:56:00Z",
+            "url": "https://api.congress.gov/v3/nomination/118/314?format=json"
+        },
+        {
+            "citation": "PN319",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 319,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-02-13",
+            "updateDate": "2026-04-15T14:55:59Z",
+            "url": "https://api.congress.gov/v3/nomination/118/319?format=json"
+        },
+        {
+            "citation": "PN320",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 320,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-02-13",
+            "updateDate": "2026-04-15T14:55:59Z",
+            "url": "https://api.congress.gov/v3/nomination/118/320?format=json"
+        },
+        {
+            "citation": "PN318",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 318,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-02-13",
+            "updateDate": "2026-04-15T14:55:59Z",
+            "url": "https://api.congress.gov/v3/nomination/118/318?format=json"
+        },
+        {
+            "citation": "PN317",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 317,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-02-13",
+            "updateDate": "2026-04-15T14:55:59Z",
+            "url": "https://api.congress.gov/v3/nomination/118/317?format=json"
+        },
+        {
+            "citation": "PN322",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 322,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-02-13",
+            "updateDate": "2026-04-15T14:55:58Z",
+            "url": "https://api.congress.gov/v3/nomination/118/322?format=json"
+        },
+        {
+            "citation": "PN324",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 324,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-02-13",
+            "updateDate": "2026-04-15T14:55:58Z",
+            "url": "https://api.congress.gov/v3/nomination/118/324?format=json"
+        },
+        {
+            "citation": "PN323",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 323,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-02-13",
+            "updateDate": "2026-04-15T14:55:58Z",
+            "url": "https://api.congress.gov/v3/nomination/118/323?format=json"
+        },
+        {
+            "citation": "PN321",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 321,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-02-13",
+            "updateDate": "2026-04-15T14:55:58Z",
+            "url": "https://api.congress.gov/v3/nomination/118/321?format=json"
+        },
+        {
+            "citation": "PN328",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 328,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-02-13",
+            "updateDate": "2026-04-15T14:55:57Z",
+            "url": "https://api.congress.gov/v3/nomination/118/328?format=json"
+        },
+        {
+            "citation": "PN325",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 325,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-02-13",
+            "updateDate": "2026-04-15T14:55:57Z",
+            "url": "https://api.congress.gov/v3/nomination/118/325?format=json"
+        },
+        {
+            "citation": "PN327",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 327,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-02-13",
+            "updateDate": "2026-04-15T14:55:57Z",
+            "url": "https://api.congress.gov/v3/nomination/118/327?format=json"
+        },
+        {
+            "citation": "PN326",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 326,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-02-13",
+            "updateDate": "2026-04-15T14:55:57Z",
+            "url": "https://api.congress.gov/v3/nomination/118/326?format=json"
+        },
+        {
+            "citation": "PN329",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 329,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-02-13",
+            "updateDate": "2026-04-15T14:55:56Z",
+            "url": "https://api.congress.gov/v3/nomination/118/329?format=json"
+        },
+        {
+            "citation": "PN332",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 332,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-02-13",
+            "updateDate": "2026-04-15T14:55:55Z",
+            "url": "https://api.congress.gov/v3/nomination/118/332?format=json"
+        },
+        {
+            "citation": "PN331",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 331,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-02-13",
+            "updateDate": "2026-04-15T14:55:55Z",
+            "url": "https://api.congress.gov/v3/nomination/118/331?format=json"
+        },
+        {
+            "citation": "PN330",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 330,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-02-13",
+            "updateDate": "2026-04-15T14:55:55Z",
+            "url": "https://api.congress.gov/v3/nomination/118/330?format=json"
+        },
+        {
+            "citation": "PN339",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 339,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-02-13",
+            "updateDate": "2026-04-15T14:55:54Z",
+            "url": "https://api.congress.gov/v3/nomination/118/339?format=json"
+        },
+        {
+            "citation": "PN333",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 333,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-02-13",
+            "updateDate": "2026-04-15T14:55:54Z",
+            "url": "https://api.congress.gov/v3/nomination/118/333?format=json"
+        },
+        {
+            "citation": "PN338",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 338,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-02-13",
+            "updateDate": "2026-04-15T14:55:54Z",
+            "url": "https://api.congress.gov/v3/nomination/118/338?format=json"
+        },
+        {
+            "citation": "PN337",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 337,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-02-13",
+            "updateDate": "2026-04-15T14:55:54Z",
+            "url": "https://api.congress.gov/v3/nomination/118/337?format=json"
+        },
+        {
+            "citation": "PN335",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 335,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-02-13",
+            "updateDate": "2026-04-15T14:55:54Z",
+            "url": "https://api.congress.gov/v3/nomination/118/335?format=json"
+        },
+        {
+            "citation": "PN334",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 334,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-02-13",
+            "updateDate": "2026-04-15T14:55:54Z",
+            "url": "https://api.congress.gov/v3/nomination/118/334?format=json"
+        },
+        {
+            "citation": "PN342",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 342,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-02-13",
+            "updateDate": "2026-04-15T14:55:53Z",
+            "url": "https://api.congress.gov/v3/nomination/118/342?format=json"
+        },
+        {
+            "citation": "PN341",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 341,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-02-13",
+            "updateDate": "2026-04-15T14:55:53Z",
+            "url": "https://api.congress.gov/v3/nomination/118/341?format=json"
+        },
+        {
+            "citation": "PN343",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 343,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-02-13",
+            "updateDate": "2026-04-15T14:55:53Z",
+            "url": "https://api.congress.gov/v3/nomination/118/343?format=json"
+        },
+        {
+            "citation": "PN340",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 340,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-02-13",
+            "updateDate": "2026-04-15T14:55:53Z",
+            "url": "https://api.congress.gov/v3/nomination/118/340?format=json"
+        },
+        {
+            "citation": "PN344",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 344,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-02-13",
+            "updateDate": "2026-04-15T14:55:53Z",
+            "url": "https://api.congress.gov/v3/nomination/118/344?format=json"
+        },
+        {
+            "citation": "PN345",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 345,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-02-13",
+            "updateDate": "2026-04-15T14:55:53Z",
+            "url": "https://api.congress.gov/v3/nomination/118/345?format=json"
+        },
+        {
+            "citation": "PN346",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 346,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-02-13",
+            "updateDate": "2026-04-15T14:55:52Z",
+            "url": "https://api.congress.gov/v3/nomination/118/346?format=json"
+        },
+        {
+            "citation": "PN347",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 347,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-02-13",
+            "updateDate": "2026-04-15T14:55:42Z",
+            "url": "https://api.congress.gov/v3/nomination/118/347?format=json"
+        },
+        {
+            "citation": "PN348",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 348,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-02-13",
+            "updateDate": "2026-04-15T14:55:32Z",
+            "url": "https://api.congress.gov/v3/nomination/118/348?format=json"
+        },
+        {
+            "citation": "PN351",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 351,
+            "organization": "Navy",
+            "partNumber": "00",
+            "receivedDate": "2023-02-13",
+            "updateDate": "2026-04-15T14:55:13Z",
+            "url": "https://api.congress.gov/v3/nomination/118/351?format=json"
+        },
+        {
+            "citation": "PN349",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 349,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-02-13",
+            "updateDate": "2026-04-15T14:55:13Z",
+            "url": "https://api.congress.gov/v3/nomination/118/349?format=json"
+        },
+        {
+            "citation": "PN350",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 350,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-02-13",
+            "updateDate": "2026-04-15T14:55:13Z",
+            "url": "https://api.congress.gov/v3/nomination/118/350?format=json"
+        },
+        {
+            "citation": "PN353",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 353,
+            "organization": "Navy",
+            "partNumber": "00",
+            "receivedDate": "2023-02-13",
+            "updateDate": "2026-04-15T14:55:12Z",
+            "url": "https://api.congress.gov/v3/nomination/118/353?format=json"
+        },
+        {
+            "citation": "PN380",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 380,
+            "organization": "Air Force",
+            "partNumber": "00",
+            "receivedDate": "2023-02-27",
+            "updateDate": "2026-04-15T14:55:07Z",
+            "url": "https://api.congress.gov/v3/nomination/118/380?format=json"
+        },
+        {
+            "citation": "PN381",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 381,
+            "organization": "Navy",
+            "partNumber": "00",
+            "receivedDate": "2023-02-27",
+            "updateDate": "2026-04-15T14:55:07Z",
+            "url": "https://api.congress.gov/v3/nomination/118/381?format=json"
+        },
+        {
+            "citation": "PN404",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 404,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-03-14",
+            "updateDate": "2026-04-15T14:55:06Z",
+            "url": "https://api.congress.gov/v3/nomination/118/404?format=json"
+        },
+        {
+            "citation": "PN397",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 397,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-03-14",
+            "updateDate": "2026-04-15T14:55:06Z",
+            "url": "https://api.congress.gov/v3/nomination/118/397?format=json"
+        },
+        {
+            "citation": "PN400",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 400,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-03-14",
+            "updateDate": "2026-04-15T14:55:06Z",
+            "url": "https://api.congress.gov/v3/nomination/118/400?format=json"
+        },
+        {
+            "citation": "PN398",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 398,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-03-14",
+            "updateDate": "2026-04-15T14:55:06Z",
+            "url": "https://api.congress.gov/v3/nomination/118/398?format=json"
+        },
+        {
+            "citation": "PN399",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 399,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-03-14",
+            "updateDate": "2026-04-15T14:55:06Z",
+            "url": "https://api.congress.gov/v3/nomination/118/399?format=json"
+        },
+        {
+            "citation": "PN410",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 410,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-03-14",
+            "updateDate": "2026-04-15T14:55:05Z",
+            "url": "https://api.congress.gov/v3/nomination/118/410?format=json"
+        },
+        {
+            "citation": "PN408",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 408,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-03-14",
+            "updateDate": "2026-04-15T14:55:05Z",
+            "url": "https://api.congress.gov/v3/nomination/118/408?format=json"
+        },
+        {
+            "citation": "PN411",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 411,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-03-14",
+            "updateDate": "2026-04-15T14:55:05Z",
+            "url": "https://api.congress.gov/v3/nomination/118/411?format=json"
+        },
+        {
+            "citation": "PN409",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 409,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-03-14",
+            "updateDate": "2026-04-15T14:55:05Z",
+            "url": "https://api.congress.gov/v3/nomination/118/409?format=json"
+        },
+        {
+            "citation": "PN406",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 406,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-03-14",
+            "updateDate": "2026-04-15T14:55:05Z",
+            "url": "https://api.congress.gov/v3/nomination/118/406?format=json"
+        },
+        {
+            "citation": "PN407",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 407,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-03-14",
+            "updateDate": "2026-04-15T14:55:05Z",
+            "url": "https://api.congress.gov/v3/nomination/118/407?format=json"
+        },
+        {
+            "citation": "PN405",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 405,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-03-14",
+            "updateDate": "2026-04-15T14:55:05Z",
+            "url": "https://api.congress.gov/v3/nomination/118/405?format=json"
+        },
+        {
+            "citation": "PN415",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 415,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-03-14",
+            "updateDate": "2026-04-15T14:55:04Z",
+            "url": "https://api.congress.gov/v3/nomination/118/415?format=json"
+        },
+        {
+            "citation": "PN414",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 414,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-03-14",
+            "updateDate": "2026-04-15T14:55:04Z",
+            "url": "https://api.congress.gov/v3/nomination/118/414?format=json"
+        },
+        {
+            "citation": "PN413",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 413,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-03-14",
+            "updateDate": "2026-04-15T14:55:04Z",
+            "url": "https://api.congress.gov/v3/nomination/118/413?format=json"
+        },
+        {
+            "citation": "PN412",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 412,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-03-14",
+            "updateDate": "2026-04-15T14:55:04Z",
+            "url": "https://api.congress.gov/v3/nomination/118/412?format=json"
+        },
+        {
+            "citation": "PN416",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 416,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-03-14",
+            "updateDate": "2026-04-15T14:55:03Z",
+            "url": "https://api.congress.gov/v3/nomination/118/416?format=json"
+        },
+        {
+            "citation": "PN419",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 419,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-03-14",
+            "updateDate": "2026-04-15T14:55:03Z",
+            "url": "https://api.congress.gov/v3/nomination/118/419?format=json"
+        },
+        {
+            "citation": "PN421",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 421,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-03-14",
+            "updateDate": "2026-04-15T14:55:03Z",
+            "url": "https://api.congress.gov/v3/nomination/118/421?format=json"
+        },
+        {
+            "citation": "PN420",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 420,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-03-14",
+            "updateDate": "2026-04-15T14:55:03Z",
+            "url": "https://api.congress.gov/v3/nomination/118/420?format=json"
+        },
+        {
+            "citation": "PN418",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 418,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-03-14",
+            "updateDate": "2026-04-15T14:55:03Z",
+            "url": "https://api.congress.gov/v3/nomination/118/418?format=json"
+        },
+        {
+            "citation": "PN417",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 417,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-03-14",
+            "updateDate": "2026-04-15T14:55:03Z",
+            "url": "https://api.congress.gov/v3/nomination/118/417?format=json"
+        },
+        {
+            "citation": "PN422",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 422,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-03-14",
+            "updateDate": "2026-04-15T14:55:03Z",
+            "url": "https://api.congress.gov/v3/nomination/118/422?format=json"
+        },
+        {
+            "citation": "PN423",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 423,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-03-14",
+            "updateDate": "2026-04-15T14:55:02Z",
+            "url": "https://api.congress.gov/v3/nomination/118/423?format=json"
+        },
+        {
+            "citation": "PN424",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 424,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-03-14",
+            "updateDate": "2026-04-15T14:55:02Z",
+            "url": "https://api.congress.gov/v3/nomination/118/424?format=json"
+        },
+        {
+            "citation": "PN425",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 425,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-03-14",
+            "updateDate": "2026-04-15T14:55:02Z",
+            "url": "https://api.congress.gov/v3/nomination/118/425?format=json"
+        },
+        {
+            "citation": "PN426",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 426,
+            "organization": "Army",
+            "partNumber": "00",
+            "receivedDate": "2023-03-14",
+            "updateDate": "2026-04-15T14:55:02Z",
+            "url": "https://api.congress.gov/v3/nomination/118/426?format=json"
+        },
+        {
+            "citation": "PN427",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 427,
+            "organization": "Navy",
+            "partNumber": "00",
+            "receivedDate": "2023-03-14",
+            "updateDate": "2026-04-15T14:55:02Z",
+            "url": "https://api.congress.gov/v3/nomination/118/427?format=json"
+        },
+        {
+            "citation": "PN428",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 428,
+            "organization": "Navy",
+            "partNumber": "00",
+            "receivedDate": "2023-03-14",
+            "updateDate": "2026-04-15T14:55:01Z",
+            "url": "https://api.congress.gov/v3/nomination/118/428?format=json"
+        },
+        {
+            "citation": "PN429",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 429,
+            "organization": "Navy",
+            "partNumber": "00",
+            "receivedDate": "2023-03-14",
+            "updateDate": "2026-04-15T14:55:01Z",
+            "url": "https://api.congress.gov/v3/nomination/118/429?format=json"
+        },
+        {
+            "citation": "PN432",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 432,
+            "organization": "Space Force",
+            "partNumber": "00",
+            "receivedDate": "2023-03-14",
+            "updateDate": "2026-04-15T14:55:00Z",
+            "url": "https://api.congress.gov/v3/nomination/118/432?format=json"
+        },
+        {
+            "citation": "PN431",
+            "congress": 118,
+            "latestAction": {
+                "actionDate": "2023-03-30",
+                "text": "Confirmed by the Senate by Voice Vote."
+            },
+            "nominationType": {
+                "isMilitary": true
+            },
+            "number": 431,
+            "organization": "Navy",
+            "partNumber": "00",
+            "receivedDate": "2023-03-14",
+            "updateDate": "2026-04-15T14:55:00Z",
+            "url": "https://api.congress.gov/v3/nomination/118/431?format=json"
+        }
+    ],
+    "pagination": {
+        "count": 2308,
+        "next": "https://api.congress.gov/v3/nomination/118?offset=500&limit=250&format=json",
+        "prev": "https://api.congress.gov/v3/nomination/118?offset=0&limit=250&format=json"
+    },
+    "request": {
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

@@ -1,0 +1,41 @@
+{
+    "hearing": {
+        "chamber": "Senate",
+        "citation": "S.Hrg.118-779",
+        "committees": [
+            {
+                "name": "Senate Judiciary Committee",
+                "systemCode": "ssju00",
+                "url": "https://api.congress.gov/v3/committee/senate/ssju00?format=json"
+            }
+        ],
+        "congress": 118,
+        "dates": [
+            {
+                "date": "2024-09-17"
+            }
+        ],
+        "formats": [
+            {
+                "type": "Formatted Text",
+                "url": "https://congress.gov/118/chrg/CHRG-118shrg63050/generated/CHRG-118shrg63050.htm"
+            },
+            {
+                "type": "PDF",
+                "url": "https://congress.gov/118/chrg/CHRG-118shrg63050/CHRG-118shrg63050.pdf"
+            }
+        ],
+        "jacketNumber": 63050,
+        "libraryOfCongressIdentifier": "LC75828",
+        "number": 779,
+        "title": "OVERSIGHT OF AI: INSIDERS' PERSPECTIVES",
+        "updateDate": "2026-09-25T02:06:24Z"
+    },
+    "request": {
+        "chamber": "senate",
+        "congress": "118",
+        "contentType": "application/json",
+        "format": "json",
+        "jacketNumber": "63050"
+    }
+}
