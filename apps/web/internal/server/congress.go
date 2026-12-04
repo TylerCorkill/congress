@@ -98,7 +98,8 @@ func congressAPI(apiPath string, params map[string]string, fresh bool, before fu
 		u := fmt.Sprintf("%s/%s?%s&api_key=%s", apiBase, apiPath, qs, formEscape(APIKey()))
 		req, err := http.NewRequest(http.MethodGet, u, nil)
 		if err != nil {
-			return nil, err
+			// A malformed CONGRESS_API_BASE: the parse error quotes the URL, key included.
+			return nil, fmt.Errorf("bad upstream URL: %w", stripURL(err))
 		}
 		req.Header.Set("Accept", "application/json")
 		res, err := client.Do(req)

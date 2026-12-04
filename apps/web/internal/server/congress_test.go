@@ -300,9 +300,14 @@ func TestCongressAPIErrors(t *testing.T) {
 	if err == nil || !strings.HasPrefix(err.Error(), "fetch failed: ") || strings.Contains(err.Error(), "secret") || strings.Contains(err.Error(), "api_key") {
 		t.Errorf("transport error: %v", err)
 	}
-	apiBase = "http://bad host/v3"
-	if _, err := CongressAPI(v, "bill/1", nil, false); err == nil {
-		t.Error("bad base URL: no error")
+	// Neither does a malformed CONGRESS_API_BASE's parse error.
+	for _, base := range []string{"http://bad host/v3", "http://[::1/v3", "http://x/%zz", "http://x:port/v3", "\x7f://x"} {
+		apiBase = base
+		_, err = CongressAPI(v, "bill/1", map[string]string{"q": "secret-query"}, false)
+		if err == nil || !strings.HasPrefix(err.Error(), "bad upstream URL: ") ||
+			strings.Contains(err.Error(), "secret") || strings.Contains(err.Error(), "api_key") {
+			t.Errorf("bad base %q: %v", base, err)
+		}
 	}
 }
 
