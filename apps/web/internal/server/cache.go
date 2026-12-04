@@ -31,6 +31,10 @@ func cacheDirFor(api, senate string) string {
 	return dir + "-" + hex.EncodeToString(h[:4])
 }
 
+// now is the clock the cache, the rate limits and CurrentCongress read (a fake one
+// in tests).
+var now = time.Now
+
 const (
 	Hour = time.Hour
 	Day  = 24 * time.Hour
@@ -96,11 +100,11 @@ func Cached(key string, ttl time.Duration, fresh bool, produce func() (json.RawM
 	if err != nil {
 		return Fetched{}, err
 	}
-	now := time.Now()
-	if err := write(file, cacheEntry{float64(now.UnixMilli()), key, body}); err != nil {
+	at := now()
+	if err := write(file, cacheEntry{float64(at.UnixMilli()), key, body}); err != nil {
 		log.Printf("cache write %s: %v", key, err) // still serve the response
 	}
-	return Fetched{body, now, ttl}, nil
+	return Fetched{body, at, ttl}, nil
 }
 
 // ReadCached returns the body cached under key if it is younger than ttl, without
@@ -120,7 +124,7 @@ func readCached(file string, ttl time.Duration) (Fetched, bool) {
 		return Fetched{}, false
 	}
 	var e cacheEntry
-	if json.Unmarshal(data, &e) != nil || e.Body == nil || float64(time.Now().UnixMilli())-e.T >= float64(ttl.Milliseconds()) {
+	if json.Unmarshal(data, &e) != nil || e.Body == nil || float64(now().UnixMilli())-e.T >= float64(ttl.Milliseconds()) {
 		return Fetched{}, false
 	}
 	return Fetched{e.Body, time.UnixMilli(int64(e.T)), ttl}, true

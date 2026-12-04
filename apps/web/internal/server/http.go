@@ -130,6 +130,11 @@ func jsNumber(s string) float64 {
 		}
 		return math.NaN()
 	}
+	// ParseFloat also takes Go's digit separators ("1_000") and hex floats ("+0x1p4"),
+	// which Number() doesn't.
+	if strings.ContainsAny(t, "_xX") {
+		return math.NaN()
+	}
 	if f, err := strconv.ParseFloat(t, 64); err == nil || errors.Is(err, strconv.ErrRange) {
 		return f
 	}
