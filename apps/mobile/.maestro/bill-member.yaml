@@ -1,0 +1,31 @@
+# Bills list → a bill → its sponsor's member page.
+appId: io.github.tylercorkill.congress
+name: Bills list to a bill to its sponsor
+tags: [smoke]
+---
+- runFlow: subflows/launch.yaml
+- tapOn: Bills
+- extendedWaitUntil:
+    visible:
+      id: bill-row
+    timeout: 60000
+- tapOn:
+    id: bill-row
+    index: 0
+# The sponsor is in the bill's header, near the top once it loads.
+- extendedWaitUntil:
+    visible:
+      id: sponsor-link
+    timeout: 60000
+- tapOn:
+    id: sponsor-link
+# The member page: its Sponsored tab, below the profile and fingerprint.
+- runFlow: subflows/at-detail.yaml
+- scrollUntilVisible:
+    element:
+      id: tab-sponsored
+    direction: DOWN
+    timeout: 60000
+- runFlow: subflows/back.yaml
+- assertVisible:
+    id: sponsor-link

@@ -3,8 +3,8 @@
 import Link from 'next/link';
 import { useMemo, type ReactNode } from 'react';
 import { sanitize } from '@/lib/sanitize';
-import { safeUrl, uniqBy } from '@/lib/format';
-import { toError } from '@/lib/fetching';
+import { safeUrl, uniqBy } from '@congress/core/format';
+import { toError } from '@congress/core/fetching';
 import { ErrorBox as ErrorMessage, LinkButton } from '@congress/ui';
 
 // Small app-aware building blocks. The app-independent ones come from @congress/ui

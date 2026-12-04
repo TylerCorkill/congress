@@ -1,0 +1,10 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "codegen": {
+      "inputs": ["src/tokens.css", "scripts/native-tokens.mjs"],
+      "outputs": ["src/tokens.generated.ts"]
+    }
+  }
+}

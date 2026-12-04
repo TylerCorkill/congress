@@ -6,10 +6,11 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useState } from 'react';
 import { Button, Dialog, Modal, ModalOverlay } from 'react-aria-components';
 import { SearchField, Select } from '@congress/ui';
-import { CURRENT_CONGRESS, congressFirstYear, ordinal } from '@/lib/format';
-import { SECTIONS, activeTab, sectionOf, type Section } from '@/lib/sections';
-import { withParams } from '@/lib/routes';
-import { useDemoKey } from '@/store/hooks';
+import { CURRENT_CONGRESS, congressFirstYear, ordinal } from '@congress/core/format';
+import { SECTIONS, activeTab, sectionOf, type Section } from '@congress/core/sections';
+import { parseCongressParam } from '@congress/core/routeParams';
+import { withParams } from '@congress/core/routes';
+import { useDemoKey } from '@congress/core/store';
 
 // The navy masthead (#4 "On every page"): seal and wordmark, the six sections, search and
 // the Congress picker. Under 48rem it folds into the wordmark, a Demo pill, a search link
@@ -30,9 +31,7 @@ export function Seal({ className = 'size-7' }: { className?: string }) {
 
 // The Congress the page shows (?congress=), else the current one.
 export function useCongressParam() {
-  const sp = useSearchParams();
-  const c = Number(sp.get('congress'));
-  return Number.isInteger(c) && c >= 93 && c <= CURRENT_CONGRESS ? c : CURRENT_CONGRESS;
+  return parseCongressParam(useSearchParams().get('congress'));
 }
 
 // Picking a Congress: a list that takes ?congress= keeps its tab and drops its paging;

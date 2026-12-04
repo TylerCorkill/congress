@@ -1,0 +1,14 @@
+# The header's back button: "Navigate up" on Android, "Back" on iOS. (Android's system
+# navigation bar also has a "Back" button, so the platforms can't share one selector.)
+appId: io.github.tylercorkill.congress
+---
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn: Navigate up
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn: Back

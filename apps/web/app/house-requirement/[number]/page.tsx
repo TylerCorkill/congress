@@ -1,10 +1,11 @@
 import { notFound } from 'next/navigation';
 import { RequirementView } from '@/components/browse/details';
-import { num, type SearchParams } from '@/lib/params';
+import type { SearchParams } from '@congress/core/params';
+import { parseRequirementRoute } from '@congress/core/routeParams';
 
 export default async function RequirementPage({ params, searchParams }: { params: Promise<{ number: string }>; searchParams: Promise<SearchParams> }) {
-  const p = await params;
-  const sp = await searchParams;
-  if (!/^\d+$/.test(p.number)) notFound();
-  return <RequirementView key={p.number} number={Number(p.number)} offset={num(sp, 'offset')} />;
+  const r = parseRequirementRoute(await params, await searchParams);
+  if (!r) notFound();
+  const { key, ...props } = r;
+  return <RequirementView key={key} {...props} />;
 }

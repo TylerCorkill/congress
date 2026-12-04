@@ -1,60 +1,36 @@
 'use client';
 
 import Link from 'next/link';
-import { useMemo } from 'react';
-import { useGetSenateVoteListQuery, useGetSenateVoteQuery } from '@/store/senateApi';
-import { useDemoKey } from '@/store/hooks';
-import { day, join, ordinal } from '@/lib/format';
-import { senateVoteHref, votesHref } from '@/lib/routes';
-import { senateVoteRow } from '@/lib/votes';
+import { join } from '@congress/core/format';
+import { totalsTiles } from '@congress/core/votes';
+import { useSenateVote } from '@congress/core/views/senateVote';
 import { Breadcrumbs, DetailHeader, LegendItems, OpenOn, Panel, PanelHead, SourceCard, StatTiles } from '../page';
 import { ErrorBox, Loading } from '../ui';
-import { measureHref, MemberVotes, PartyTable, partyTotalsOf, ResultPill, RollNav, SeatGrid, totalsTiles, useSenateBioguide, withBioguide } from './votes/parts';
+import { MemberVotes, PartyTable, ResultPill, RollNav, SeatGrid } from './votes/parts';
 
-// A Senate roll call (/vote/senate/{congress}/{session}/{roll}) from senate.gov's XML
-// (app/api/vote/senate). The measure's link comes from the session's vote menu (one cached
-// request, which also bounds the "next vote" link); the vote's own document is the fallback.
-export function SenateVoteView({ congress, session, roll }: { congress: number; session: number; roll: number }) {
-  const demoKey = useDemoKey();
-  const q = useGetSenateVoteQuery({ congress, session, roll });
-  const list = useGetSenateVoteListQuery({ congress, session });
-  const ids = useSenateBioguide(congress, !demoKey);
-  const data = useMemo(() => (q.data ? withBioguide(q.data, ids) : undefined), [q.data, ids]);
+// A Senate roll call (/vote/senate/{congress}/{session}/{roll}). The vote, the measure and
+// the senators' Bioguide IDs come from useSenateVote (@congress/core/views/senateVote).
+export function SenateVoteView(props: { congress: number; session: number; roll: number }) {
+  const v = useSenateVote(props);
+  const { roll, data, measure, date, demoKey } = v;
 
-  const item = list.data?.votes.find((v) => v.roll === roll);
-  const row = item ? senateVoteRow(congress, session, item) : undefined;
-  const last = list.data?.votes.length ? Math.max(...list.data.votes.map((v) => v.roll)) : undefined;
-  // Menu titles often repeat the number ("H.R. 3684, As Amended; ..."): show it once.
-  const measure = row?.issue ? { label: row.title && !row.title.startsWith(row.issue) ? `${row.issue} · ${row.title}` : row.title || row.issue, href: measureHref(row) } : null;
-  // XML dates read "August 10, 2021,  12:00 PM"; the menu has the ISO day.
-  const date = row?.date ? day(row.date) : String(data?.date || '').match(/^[A-Za-z]+ \d+, \d{4}/)?.[0] || '';
-
-  const crumbs = (
-    <Breadcrumbs
-      items={[
-        ['Votes', votesHref()],
-        ['Senate', votesHref({ chamber: 'senate' })],
-        [`${ordinal(congress)}, ${ordinal(session)} session`, votesHref({ chamber: 'senate', congress, session })],
-        [`Vote ${roll}`, null],
-      ]}
-    />
-  );
-  if (q.isLoading)
+  const crumbs = <Breadcrumbs items={v.crumbs} />;
+  if (v.status === 'loading')
     return (
       <>
         {crumbs}
         <Loading msg={`Loading Senate roll call ${roll}…`} />
       </>
     );
-  if (q.error || !data)
+  if (!data)
     return (
       <>
         {crumbs}
-        <ErrorBox error={q.error || 'Roll call not found.'} />
+        <ErrorBox error={v.error} />
       </>
     );
 
-  const parties = partyTotalsOf(data.members);
+  const parties = v.parties;
   return (
     <>
       {crumbs}
@@ -83,7 +59,7 @@ export function SenateVoteView({ congress, session, roll }: { congress: number; 
         }
         actions={
           <>
-            <RollNav roll={roll} last={last} href={(r) => senateVoteHref(congress, session, r)} />
+            <RollNav roll={roll} last={v.last} href={v.rollHref} />
             <OpenOn url={data.source} label="Open on senate.gov" />
           </>
         }
@@ -109,7 +85,7 @@ export function SenateVoteView({ congress, session, roll }: { congress: number; 
         title="How senators voted"
         note={demoKey ? 'Senators link to their member pages with an API key (matching them needs the member list).' : undefined}
       />
-      <SourceCard apiPath={`vote/senate/${congress}/${session}/${roll}`} senate />
+      <SourceCard apiPath={v.apiPath} senate />
     </>
   );
 }

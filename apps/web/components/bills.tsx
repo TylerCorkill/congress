@@ -2,25 +2,17 @@
 
 import Link from 'next/link';
 import { Party, Pill, type PillTone } from '@congress/ui';
-import { fmtDate, label, lc } from '@/lib/format';
-import { billHref, memberHref } from '@/lib/routes';
-import { stageClass, stageFromLatest } from '@/lib/status';
+import { fmtDate, label, lc } from '@congress/core/format';
+import { billHref, memberHref } from '@congress/core/routes';
+import { stageClass } from '@congress/core/status';
+import { billStage, sponsorName, sponsorTag, stageText, supportersText, type BillLike, type SponsorLike } from '@congress/core/bills';
 
 // Bill pieces shared by the Bills list, the bill page, search and member pages.
 
-// Stage names as the #4 designs show them.
-const STAGE_TEXT: Record<string, string> = { Committee: 'In committee', Law: 'Became law' };
-export const stageText = (stage: string) => STAGE_TEXT[stage] ?? stage;
+export { billStage, sponsorName, sponsorTag, stageText, type BillLike, type SponsorLike } from '@congress/core/bills';
+
 export const BillStage = ({ stage }: { stage: string }) => <Pill tone={(stageClass(stage) || 'neutral') as PillTone}>{stageText(stage)}</Pill>;
 
-// A sponsor as the API gives it: fullName "Rep. DeFazio, Peter A. [D-OR-4]".
-export type SponsorLike = { bioguideId?: string; fullName?: string; firstName?: string; lastName?: string; party?: string; state?: string; district?: number | string | null };
-export const sponsorName = (s: SponsorLike) => (s.fullName ? s.fullName.replace(/\s*\[.*\]$/, '') : [s.firstName, s.lastName].filter(Boolean).join(' '));
-// "D-OR-4", "R-TX", or what the bracket in fullName says.
-export function sponsorTag(s: SponsorLike): string {
-  if (s.party && s.state) return [s.party, s.state, s.district || null].filter(Boolean).join('-');
-  return s.fullName?.match(/\[(.*)\]$/)?.[1] ?? s.party ?? '';
-}
 // Sponsor name (a member link) and party tag.
 export function SponsorLine({ s, link = true }: { s: SponsorLike; link?: boolean }) {
   const name = sponsorName(s);
@@ -46,7 +38,7 @@ export function SupportersChip({ n }: { n: number | null | undefined }) {
         …
       </span>
     );
-  const text = n == null ? 'Supporter count unavailable' : `${n} supporter${n === 1 ? '' : 's'}: sponsor + ${Math.max(0, n - 1)} cosponsor${n === 2 ? '' : 's'}`;
+  const text = supportersText(n);
   return (
     <span className="inline-flex min-w-[52px] items-center justify-end gap-1 text-small font-semibold whitespace-nowrap tabular-nums" title={text} aria-label={text}>
       <svg viewBox="0 0 16 16" aria-hidden="true" className="h-[13px] w-[13px] fill-none stroke-muted stroke-[1.6]">
@@ -57,17 +49,6 @@ export function SupportersChip({ n }: { n: number | null | undefined }) {
     </span>
   );
 }
-
-type BillLike = {
-  congress?: number;
-  type?: string;
-  number?: string;
-  title?: string;
-  latestAction?: { actionDate?: string; text?: string };
-  laws?: unknown[];
-};
-
-export const billStage = (b: BillLike) => (b.laws?.length ? 'Law' : stageFromLatest(b.latestAction));
 
 // A bill in a plain list (member pages).
 export function BillRow({ b, supporters, showSupporters = false }: { b: BillLike; supporters?: number | null; showSupporters?: boolean }) {

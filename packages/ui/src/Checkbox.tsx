@@ -1,7 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { Checkbox as RACCheckbox, Switch as RACSwitch, type CheckboxProps, type SwitchProps } from 'react-aria-components';
+import { Checkbox as RACCheckbox, Switch as RACSwitch, type CheckboxProps as RACCheckboxProps, type SwitchProps as RACSwitchProps } from 'react-aria-components';
 import { Check } from './icons';
 import { withBase } from './styles';
 
@@ -9,8 +9,11 @@ const row = 'group flex cursor-pointer items-center gap-2 text-body text-ink dat
 // The ring goes on the box, not the whole row.
 const ring = 'group-data-focus-visible:outline-2 group-data-focus-visible:outline-offset-2 group-data-focus-visible:outline-solid group-data-focus-visible:outline-accent';
 
+export type CheckboxProps = Omit<RACCheckboxProps, 'children'> & { children?: ReactNode };
+export type SwitchProps = Omit<RACSwitchProps, 'children'> & { children?: ReactNode };
+
 // A checkbox with its label. Space toggles.
-export function Checkbox({ className, children, ...props }: Omit<CheckboxProps, 'children'> & { children?: ReactNode }) {
+export function Checkbox({ className, children, ...props }: CheckboxProps) {
   return (
     <RACCheckbox {...props} className={withBase(className, row)}>
       <span
@@ -26,7 +29,7 @@ export function Checkbox({ className, children, ...props }: Omit<CheckboxProps, 
 }
 
 // An on/off setting that applies at once (e.g. "Show supporter counts"). Space toggles.
-export function Switch({ className, children, ...props }: Omit<SwitchProps, 'children'> & { children?: ReactNode }) {
+export function Switch({ className, children, ...props }: SwitchProps) {
   return (
     <RACSwitch {...props} className={withBase(className, row)}>
       <span

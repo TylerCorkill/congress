@@ -1,8 +1,10 @@
 'use client';
 
-import type { ReactNode } from 'react';
 import { ToggleButton, ToggleButtonGroup } from 'react-aria-components';
+import type { SegmentedControlProps } from './SegmentedControl.types';
 import { cx, focusRing } from './styles';
+
+export type { SegmentedControlProps };
 
 // One choice out of a few, side by side (cosponsor filter, vote filter, chart split).
 // React Aria ToggleButtonGroup in single selection: Tab moves into the group, the arrow
@@ -13,13 +15,7 @@ export function SegmentedControl<K extends string>({
   onChange,
   className,
   'aria-label': ariaLabel,
-}: {
-  options: [K, ReactNode][];
-  value: K;
-  onChange: (k: K) => void;
-  className?: string;
-  'aria-label': string;
-}) {
+}: SegmentedControlProps<K>) {
   return (
     <ToggleButtonGroup
       aria-label={ariaLabel}

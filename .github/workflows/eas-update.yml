@@ -1,0 +1,53 @@
+# An over-the-air JS update (EAS Update) to the builds of one profile's channel. Only
+# binaries with the same runtime version (app.config.ts: fingerprint policy) take it, so
+# an update never reaches a build whose native code differs. The bundle is made with the
+# profile's env from eas.json, the same as the build's, so the fingerprints match.
+name: EAS update
+
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: Build profile whose channel gets the update
+        type: choice
+        options: [production, preview]
+        default: preview
+      message:
+        description: Update message
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      PROFILE: ${{ inputs.profile }}
+      MESSAGE: ${{ inputs.message }}
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+    steps:
+      - name: Check for EXPO_TOKEN
+        run: |
+          if [ -z "$EXPO_TOKEN" ]; then
+            echo "::error::Set the EXPO_TOKEN repository secret (see apps/mobile/RELEASE.md)."
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - run: npm ci
+      - run: npx turbo run codegen --filter=@congress/mobile^...
+      - name: Profile env from eas.json
+        working-directory: apps/mobile
+        run: jq -r --arg p "$PROFILE" '.build[$p].env // {} | to_entries[] | "\(.key)=\(.value)"' eas.json >> "$GITHUB_ENV"
+      - name: eas update
+        working-directory: apps/mobile
+        run: eas update --channel "$PROFILE" --message "$MESSAGE" --non-interactive

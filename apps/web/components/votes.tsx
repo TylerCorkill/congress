@@ -2,32 +2,16 @@
 
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
-import { useGetHouseVoteMemberVotesQuery } from '@congress/api/generated';
-import { useGetSenateVoteQuery } from '@/store/senateApi';
-import { day, partyKey, STATES, type PartyKey } from '@/lib/format';
-import { houseRollCall, type RollCall, type VoteCast } from '@/lib/votes';
-import { memberHref, voteHref } from '@/lib/routes';
+import { day, STATES, type PartyKey } from '@congress/core/format';
+import { tallyByParty, type RollCall, type VoteCast, type VoteRef } from '@congress/core/votes';
+import { useRollCall } from '@congress/core/views/rollCall';
+import { memberHref, voteHref } from '@congress/core/routes';
 import { SearchField, SegmentedControl, VoteTag } from '@congress/ui';
 import { Empty, ErrorBox, Loading, Party, Pill, Spacer } from './ui';
 
-export type VoteRef = { chamber: 'House' | 'Senate'; congress: number; session: number; roll: number; label?: string; date?: string; url?: string };
-
-// Load one roll call: House through the generated congress.gov endpoint, Senate
-// through the senate.gov route.
-export function useRollCall(ref: VoteRef, skip = false) {
-  const isHouse = ref.chamber === 'House';
-  const house = useGetHouseVoteMemberVotesQuery({ congress: ref.congress, session: ref.session as 1 | 2, voteNumber: ref.roll }, { skip: skip || !isHouse });
-  const senate = useGetSenateVoteQuery({ congress: ref.congress, session: ref.session, roll: ref.roll }, { skip: skip || isHouse });
-  const data = useMemo<RollCall | undefined>(() => {
-    if (isHouse) {
-      const v = house.data?.houseRollCallVoteMemberVotes;
-      return v ? houseRollCall(v) : undefined;
-    }
-    return senate.data;
-  }, [isHouse, house.data, senate.data]);
-  const q = isHouse ? house : senate;
-  return { data, error: q.error, isLoading: q.isLoading || q.isFetching };
-}
+export type { VoteRef } from '@congress/core/votes';
+export { tallyByParty } from '@congress/core/votes';
+export { useRollCall } from '@congress/core/views/rollCall';
 
 const CATS: VoteCast[] = ['Yes', 'No', 'Present', 'Not Voting'];
 const PARTY_ROWS: [PartyKey, string][] = [
@@ -35,20 +19,6 @@ const PARTY_ROWS: [PartyKey, string][] = [
   ['R', 'Republicans'],
   ['I', 'Independents'],
 ];
-
-export function tallyByParty(data: RollCall) {
-  const t: Record<PartyKey | 'all', Record<VoteCast, number>> = {
-    D: { Yes: 0, No: 0, Present: 0, 'Not Voting': 0 },
-    R: { Yes: 0, No: 0, Present: 0, 'Not Voting': 0 },
-    I: { Yes: 0, No: 0, Present: 0, 'Not Voting': 0 },
-    all: { Yes: 0, No: 0, Present: 0, 'Not Voting': 0 },
-  };
-  for (const m of data.members) {
-    t[partyKey(m.party)][m.vote]++;
-    t.all[m.vote]++;
-  }
-  return t;
-}
 
 // Party tally, a Yes/No/Present/Not Voting filter and the member list for one roll call.
 // summary={false} drops the result line and party table (the roll-call pages show their own).

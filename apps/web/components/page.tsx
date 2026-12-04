@@ -3,8 +3,8 @@
 import Link from 'next/link';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Button, LinkButton, cx } from '@congress/ui';
-import { safeUrl } from '@/lib/format';
-import { useDemoKey, useFetchedAt } from '@/store/hooks';
+import { safeUrl } from '@congress/core/format';
+import { useDemoKey, useFetchedAt } from '@congress/core/store';
 import { ago, useClock } from './shell/Chrome';
 
 // Page building blocks from the #4 designs (Congress App — Navigation & UI). Every page is
@@ -138,12 +138,7 @@ export function RefreshButton({ onRefresh, busy }: { onRefresh: () => void; busy
   );
 }
 
-// A counter for useAsync deps: bump it to reload (with { fresh: true } where the loader
-// can pass forceRefetch).
-export function useRefresh() {
-  const [n, setN] = useState(0);
-  return [n, () => setN((x) => x + 1)] as const;
-}
+export { useRefresh } from '@congress/core/fetching';
 
 // ---------- layout ----------
 

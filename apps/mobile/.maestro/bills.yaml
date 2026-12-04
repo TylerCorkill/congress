@@ -1,0 +1,20 @@
+# Bills list → a bill → Back to the list.
+appId: io.github.tylercorkill.congress
+name: Bills list to a bill and back
+tags: [smoke]
+---
+- runFlow: subflows/launch.yaml
+- tapOn: Bills
+- extendedWaitUntil:
+    visible:
+      id: bill-row
+    timeout: 60000
+- tapOn:
+    id: bill-row
+    index: 0
+- runFlow: subflows/at-detail.yaml
+- runFlow: subflows/back.yaml
+- assertVisible:
+    id: bill-row
+    index: 0
+- runFlow: subflows/at-root.yaml

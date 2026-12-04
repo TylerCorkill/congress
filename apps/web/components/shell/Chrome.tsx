@@ -3,9 +3,9 @@
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { activeTab, sectionOf } from '@/lib/sections';
-import { withParams } from '@/lib/routes';
-import { useDemoKey, useLastFetched, useRateLimit } from '@/store/hooks';
+import { activeTab, sectionOf } from '@congress/core/sections';
+import { withParams } from '@congress/core/routes';
+import { useDemoKey, useLastFetched, useRateLimit } from '@congress/core/store';
 
 // The parts of the page frame under and after the masthead: the section's tab row, the
 // demo-key / rate-limit banner and the footer.

@@ -13,7 +13,8 @@
     "codegen": "node openapi/patch.mjs && rtk-query-codegen-openapi openapi-config.ts",
     "typecheck": "tsc --noEmit",
     "spec:update": "curl -fsSL https://raw.githubusercontent.com/LibraryOfCongress/api.congress.gov/main/Documentation/openapi.json -o openapi/congress.json",
-    "sample": "node openapi/sample.mjs"
+    "sample": "node openapi/sample.mjs",
+    "verify:native": "esbuild scripts/verify-native.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/verify-native.mjs && node node_modules/.cache/verify-native.mjs"
   },
   "peerDependencies": {
     "@reduxjs/toolkit": "2.16.0",
@@ -23,6 +24,7 @@
     "@congress/tsconfig": "*",
     "@reduxjs/toolkit": "2.16.0",
     "@rtk-query/codegen-openapi": "2.2.0",
+    "@types/node": "26.6.11",
     "@types/react": "19.3.3",
     "esbuild": "0.28.2",
     "esbuild-runner": "2.2.2",

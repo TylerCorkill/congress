@@ -59,14 +59,16 @@ var client = &http.Client{Timeout: 2 * time.Minute}
 
 // CongressAPI GETs an api.congress.gov path as JSON, through the disk cache.
 // format=json is always sent (the API defaults to XML) and the key is added
-// here, server-side. params holds one value per name.
-func CongressAPI(apiPath string, params map[string]string, fresh bool) (Fetched, error) {
-	return congressAPI(apiPath, params, fresh, nil)
+// here, server-side. params holds one value per name. An uncached fetch first
+// spends one of v's upstream tokens (limit.go).
+func CongressAPI(v *Visitor, apiPath string, params map[string]string, fresh bool) (Fetched, error) {
+	return congressAPI(apiPath, params, fresh, v.Upstream)
 }
 
-// congressAPI is CongressAPI with wait, if set, called before each upstream request
-// (not for cache hits): the fingerprint build paces itself with it.
-func congressAPI(apiPath string, params map[string]string, fresh bool, wait func()) (Fetched, error) {
+// congressAPI is CongressAPI with before, if set, called before each upstream request
+// (not for cache hits); its error is returned instead of fetching. The fingerprint
+// build paces itself with it.
+func congressAPI(apiPath string, params map[string]string, fresh bool, before func() error) (Fetched, error) {
 	q := map[string]string{}
 	for k, v := range params {
 		q[k] = v
@@ -76,8 +78,10 @@ func congressAPI(apiPath string, params map[string]string, fresh bool, wait func
 	delete(q, "fresh")
 	qs := encodeSorted(q)
 	return Cached(apiPath+"?"+qs, TTLFor(apiPath), fresh, func() (json.RawMessage, error) {
-		if wait != nil {
-			wait()
+		if before != nil {
+			if err := before(); err != nil {
+				return nil, err
+			}
 		}
 		u := fmt.Sprintf("%s/%s?%s&api_key=%s", apiBase, apiPath, qs, formEscape(APIKey()))
 		req, err := http.NewRequest(http.MethodGet, u, nil)
