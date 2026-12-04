@@ -1,0 +1,49 @@
+import { describe, expect, test } from '@jest/globals';
+import { billStage, sponsorName, sponsorTag, stageText, supportersText } from './bills';
+
+test('stageText renames only Committee and Law', () => {
+  expect(stageText('Committee')).toBe('In committee');
+  expect(stageText('Law')).toBe('Became law');
+  expect(stageText('Passed House')).toBe('Passed House');
+});
+
+describe('sponsorName', () => {
+  test.each([
+    [{ fullName: 'Rep. DeFazio, Peter A. [D-OR-4]' }, 'Rep. DeFazio, Peter A.'],
+    [{ fullName: 'Sen. Wyden, Ron' }, 'Sen. Wyden, Ron'],
+    [{ firstName: 'Ron', lastName: 'Wyden' }, 'Ron Wyden'],
+    [{ lastName: 'Wyden' }, 'Wyden'],
+    [{}, ''],
+  ])('%j', (s, out) => {
+    expect(sponsorName(s)).toBe(out);
+  });
+});
+
+describe('sponsorTag', () => {
+  test.each([
+    [{ party: 'D', state: 'OR', district: 4 }, 'D-OR-4'],
+    [{ party: 'R', state: 'TX', district: null }, 'R-TX'],
+    [{ party: 'R', state: 'TX', district: '0' }, 'R-TX-0'],
+    [{ fullName: 'Rep. X [D-OR-4]' }, 'D-OR-4'],
+    [{ fullName: 'Rep. X', party: 'D' }, 'D'],
+    [{ fullName: 'Rep. X [I-VT]', party: 'I' }, 'I-VT'],
+    [{ fullName: 'Rep. X' }, ''],
+    [{}, ''],
+  ])('%j', (s, out) => {
+    expect(sponsorTag(s)).toBe(out);
+  });
+});
+
+test('supportersText', () => {
+  expect(supportersText(null)).toBe('Supporter count unavailable');
+  expect(supportersText(1)).toBe('1 supporter: sponsor + 0 cosponsors');
+  expect(supportersText(2)).toBe('2 supporters: sponsor + 1 cosponsor');
+  expect(supportersText(5)).toBe('5 supporters: sponsor + 4 cosponsors');
+  expect(supportersText(0)).toBe('0 supporters: sponsor + 0 cosponsors');
+});
+
+test('billStage', () => {
+  expect(billStage({ laws: [{}] })).toBe('Law');
+  expect(billStage({ laws: [], latestAction: { text: 'Passed House' } })).toBe('Passed House');
+  expect(billStage({})).toBe('Introduced');
+});

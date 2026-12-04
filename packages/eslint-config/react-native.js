@@ -34,5 +34,5 @@ export default defineConfig([
   },
   // Metro and Babel configs are CommonJS, loaded by Node.
   { files: ['**/*.config.js', '**/*.config.cjs'], rules: { '@typescript-eslint/no-require-imports': 'off' } },
-  globalIgnores(['.expo/**', 'android/**', 'ios/**', 'dist/**', 'web-build/**']),
+  globalIgnores(['coverage/**', '.expo/**', 'android/**', 'ios/**', 'dist/**', 'web-build/**']),
 ]);

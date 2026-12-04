@@ -16,5 +16,7 @@ export default defineConfig([
   ...nextVitals,
   ...nextTs,
   { rules: nextOnly },
-  globalIgnores(['dist/**', 'storybook-static/**']),
+  // Config and setup files for Node (Jest configs and presets) are CommonJS.
+  { files: ['**/*.cjs'], rules: { '@typescript-eslint/no-require-imports': 'off' } },
+  globalIgnores(['dist/**', 'storybook-static/**', 'coverage/**']),
 ]);

@@ -200,10 +200,10 @@ func (v *Visitor) take(which func(*visitorState) *bucket, l limit, what string, 
 	if l.off() && !total {
 		return nil
 	}
-	now := time.Now()
+	at := now()
 	limitMu.Lock()
 	defer limitMu.Unlock()
-	sweep(now)
+	sweep(at)
 	s := visitors[v.key]
 	if s == nil {
 		s = &visitorState{}
@@ -211,16 +211,16 @@ func (v *Visitor) take(which func(*visitorState) *bucket, l limit, what string, 
 	}
 	b := which(s)
 	if !l.off() {
-		if wait, ok := b.take(now, l.rate, l.burst); !ok {
-			return v.refuse(s, now, wait, fmt.Sprintf("too many %s from this address", what))
+		if wait, ok := b.take(at, l.rate, l.burst); !ok {
+			return v.refuse(s, at, wait, fmt.Sprintf("too many %s from this address", what))
 		}
 	}
 	if total {
-		if wait, ok := totalUpstream.take(now, totalLimit.rate, totalLimit.burst); !ok {
+		if wait, ok := totalUpstream.take(at, totalLimit.rate, totalLimit.burst); !ok {
 			if !l.off() {
 				b.tokens++ // not spent after all
 			}
-			return v.refuse(s, now, wait, "the server's hourly budget of congress.gov requests is spent")
+			return v.refuse(s, at, wait, "the server's hourly budget of congress.gov requests is spent")
 		}
 	}
 	return nil
@@ -289,7 +289,7 @@ const (
 var (
 	statsMu    sync.Mutex
 	stats      = map[string]*clientCounts{}
-	statsStart = time.Now()
+	statsStart = now()
 )
 
 func counts(label string) *clientCounts {
@@ -313,7 +313,7 @@ func countRequest(v *Visitor) {
 	c := counts(v.label())
 	c.requests++
 	c.upstream += v.upstream
-	flushStats(time.Now())
+	flushStats(now())
 }
 
 func countLimited(label string) {

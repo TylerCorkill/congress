@@ -1,0 +1,251 @@
+import { afterEach, describe, expect, jest, test } from '@jest/globals';
+import { act, waitFor } from '@testing-library/react';
+import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
+import { renderHookWithStore } from '@congress/test-utils/render';
+import { fingerprint, fingerprintEmpty, fingerprintPending, fpMember } from '@congress/test-utils/fixtures/fingerprint';
+import type { FPScope } from '../fingerprint';
+import { CURRENT_CONGRESS } from '../format';
+import { loadFingerprint, useFingerprintView } from './fingerprint';
+
+let stub: FetchStub;
+afterEach(() => {
+  stub?.restore();
+  jest.useRealTimers();
+});
+
+const none: FPScope = { party: '', state: '', chamber: '' };
+const settled = (r: { result: { current: { q: { loading: boolean } } } }) => waitFor(() => expect(r.result.current.q.loading).toBe(false));
+const props = (congress: number, scope: Partial<FPScope> = {}, area = '', offset = 0) => ({ congress, scope: { ...none, ...scope }, area, offset });
+
+describe('loadFingerprint', () => {
+  test('loads once per Congress, then serves the module cache; X-Fetched-At or now', async () => {
+    stub = stubFetch({ '/api/fingerprint/101': { body: fingerprint(), headers: { 'X-Fetched-At': '1700000000000' } }, '/api/fingerprint/102': { body: fingerprint() } });
+    const a = await loadFingerprint(101);
+    expect(a.at).toBe(1700000000000);
+    expect(await loadFingerprint(101)).toBe(a);
+    expect(stub.callsTo('/api/fingerprint/101')).toHaveLength(1);
+    const b = await loadFingerprint(102);
+    expect(b.at).toBeGreaterThan(1700000000000);
+    // fresh bypasses the cache and asks for a rebuild on the first request only
+    await loadFingerprint(101, { fresh: true });
+    expect(stub.callsTo('/api/fingerprint/101')[1]?.query.get('fresh')).toBe('1');
+  });
+
+  test('polls while the server answers 202, reporting progress', async () => {
+    jest.useFakeTimers();
+    let n = 0;
+    stub = stubFetch({
+      '/api/fingerprint/103': () => (++n < 3 ? { status: 202, body: fingerprintPending({ done: n }) } : { body: fingerprint() }),
+    });
+    const seen: number[] = [];
+    const p = loadFingerprint(103, { fresh: true, onProgress: (x) => seen.push(x.done) });
+    await jest.advanceTimersByTimeAsync(5000);
+    await expect(p).resolves.toMatchObject({ data: { congress: 119 } });
+    expect(seen).toEqual([1, 2]);
+    // fresh=1 only on the first request
+    expect(stub.callsTo('/api/fingerprint/103').map((c) => c.query.get('fresh'))).toEqual(['1', null, null]);
+  });
+
+  test('202 without onProgress still polls', async () => {
+    jest.useFakeTimers();
+    let n = 0;
+    stub = stubFetch({ '/api/fingerprint/104': () => (++n < 2 ? { status: 202, body: fingerprintPending() } : { body: fingerprint() }) });
+    const p = loadFingerprint(104);
+    await jest.advanceTimersByTimeAsync(2500);
+    await expect(p).resolves.toBeTruthy();
+  });
+
+  test('aborting while waiting rejects with AbortError', async () => {
+    jest.useFakeTimers();
+    stub = stubFetch({ '/api/fingerprint/105': { status: 202, body: fingerprintPending() } });
+    const ctrl = new AbortController();
+    const p = loadFingerprint(105, { signal: ctrl.signal });
+    const assertion = expect(p).rejects.toMatchObject({ name: 'AbortError' });
+    await jest.advanceTimersByTimeAsync(100);
+    ctrl.abort();
+    await assertion;
+  });
+
+  test('error bodies: JSON error, and a non-JSON body falls back to the status', async () => {
+    stub = stubFetch({
+      '/api/fingerprint/106': { status: 403, body: { error: 'Needs an API key' } },
+      '/api/fingerprint/107': { status: 502, text: '<html>bad gateway</html>' },
+      '/api/fingerprint/108': { status: 500, body: {} },
+    });
+    await expect(loadFingerprint(106)).rejects.toThrow('Needs an API key');
+    await expect(loadFingerprint(107)).rejects.toThrow('Request failed (502)');
+    await expect(loadFingerprint(108)).rejects.toThrow('Request failed (500)');
+  });
+});
+
+describe('useFingerprintView', () => {
+  test('whole Congress: head, crumbs, kpis, split', async () => {
+    stub = stubFetch({ '/api/fingerprint/109': { body: fingerprint() } });
+    const { result } = renderHookWithStore(() => useFingerprintView(props(109)));
+    expect(result.current.q.loading).toBe(true);
+    expect(result.current.view).toBeNull();
+    expect(result.current.head.title).toBe('Legislative fingerprint');
+    expect(result.current.head.action).toEqual(['Open the bills list', '/?congress=109']);
+    expect(result.current.scopeLabel).toBe('Whole Congress');
+    expect(result.current.crumbs).toEqual([['Members', '/members'], ['Fingerprints', `/fingerprint/${CURRENT_CONGRESS}`], ['109th Congress', null]]);
+    await waitFor(() => expect(result.current.view).toBeTruthy());
+    const v = result.current.view!;
+    expect(v.total).toBe(6);
+    expect(v.split).toBe(true);
+    expect(v.kpis[0]).toEqual(['6', 'Bills and resolutions', 'introduced']);
+    expect(v.kpis[1]).toEqual(['4', 'Members who sponsored', 'of 4 who served']);
+    expect(v.picked).toBeNull();
+    expect(v.partyBase).toBe(v.congressBills);
+    expect(result.current.at).toBeGreaterThan(0);
+    expect(result.current.congressOptions[0]?.id).toBe(String(CURRENT_CONGRESS));
+  });
+
+  test('the current Congress reads "introduced so far" and drops the congress param', async () => {
+    stub = stubFetch({ [`/api/fingerprint/${CURRENT_CONGRESS}`]: { body: fingerprint() } });
+    const { result } = renderHookWithStore(() => useFingerprintView(props(CURRENT_CONGRESS)));
+    await waitFor(() => expect(result.current.view).toBeTruthy());
+    expect(result.current.view?.kpis[0]?.[2]).toBe('introduced so far');
+    expect(result.current.head.action[1]).toBe('/');
+    expect(result.current.crumbs[1]).toEqual(['Fingerprints', null]);
+  });
+
+  test('a party, with a chamber: head, base and kpi sub-lines', async () => {
+    stub = stubFetch({ '/api/fingerprint/110': { body: fingerprint() } });
+    const { result } = renderHookWithStore(() => useFingerprintView(props(110, { party: 'R', chamber: 'house' })));
+    await waitFor(() => expect(result.current.view).toBeTruthy());
+    expect(result.current.head.title).toBe('Republican fingerprint');
+    expect(result.current.head.eyebrow).toBe('110th Congress · Republicans · House');
+    expect(result.current.head.blurb).toContain('in the House of the 110th Congress');
+    expect(result.current.head.action[1]).toBe('/members?party=R&chamber=house&congress=110&current=all');
+    expect(result.current.view?.split).toBe(false);
+    expect(result.current.view?.kpis[0]?.[2]).toContain('of the House’s');
+    expect(result.current.view?.kpis[1]?.[1]).toBe('Republicans who sponsored');
+    expect(result.current.scopeLabel).toBe('Republicans · House');
+    expect(result.current.crumbs.at(-1)).toEqual(['Republicans', null]);
+  });
+
+  test('a party in the current Congress links to current members', async () => {
+    stub = stubFetch({});
+    const { result } = renderHookWithStore(() => useFingerprintView(props(CURRENT_CONGRESS, { party: 'D' })));
+    await settled({ result });
+    expect(result.current.head.action[1]).toBe('/members?party=D');
+    expect(result.current.head.blurb).toContain(`with a Democratic sponsor in the ${CURRENT_CONGRESS}`);
+  });
+
+  test('a state and a state party; delegation wording', async () => {
+    stub = stubFetch({ '/api/fingerprint/111': { body: fingerprint() } });
+    const s = renderHookWithStore(() => useFingerprintView(props(111, { state: 'TX' })));
+    await waitFor(() => expect(s.result.current.view).toBeTruthy());
+    expect(s.result.current.head.title).toBe('Texas’s legislative fingerprint');
+    expect(s.result.current.head.blurb).toContain('senators and representatives');
+    expect(s.result.current.view?.kpis[1]?.[2]).toBe('the whole delegation');
+    const sp = renderHookWithStore(() => useFingerprintView(props(111, { state: 'TX', party: 'R', chamber: 'senate' })));
+    await waitFor(() => expect(sp.result.current.view).toBeTruthy());
+    expect(sp.result.current.head.title).toBe('Texas Republicans');
+    expect(sp.result.current.head.blurb).toContain('senators in the');
+    expect(sp.result.current.crumbs.map((c) => c[0])).toEqual(['Members', 'Fingerprints', '111th Congress', 'Texas', 'Republicans']);
+    expect(sp.result.current.view?.partyBase.length).toBeGreaterThan(0);
+    const sh = renderHookWithStore(() => useFingerprintView(props(111, { state: 'TX', party: 'D', chamber: 'house' })));
+    await settled(sh);
+    expect(sh.result.current.head.blurb).toContain('representatives');
+    const sc = renderHookWithStore(() => useFingerprintView(props(111, { state: 'TX', chamber: 'senate' })));
+    await settled(sc);
+    expect(sc.result.current.head.blurb).toContain('senators in the');
+    const sch = renderHookWithStore(() => useFingerprintView(props(111, { state: 'TX', chamber: 'house' })));
+    await settled(sch);
+    expect(sch.result.current.head.eyebrow).toContain('House');
+    expect(sch.result.current.head.blurb).toContain('representatives');
+    const sd = renderHookWithStore(() => useFingerprintView(props(111, { state: 'TX', party: 'D' })));
+    await settled(sd);
+    expect(sd.result.current.head.blurb).toContain('senators and representatives');
+  });
+
+  test('a partial delegation and a picked area', async () => {
+    stub = stubFetch({ '/api/fingerprint/112': { body: fingerprint() } });
+    const { result } = renderHookWithStore(() => useFingerprintView(props(112, { state: 'OR' }, 'Taxation')));
+    await waitFor(() => expect(result.current.view).toBeTruthy());
+    expect(result.current.view?.picked).toBe('Taxation');
+    expect(result.current.view?.areaBills.length).toBeGreaterThan(0);
+    expect(result.current.view?.kpis[1]?.[2]).toBe('the whole delegation');
+    const none2 = renderHookWithStore(() => useFingerprintView(props(112, { state: 'OR' }, 'Nonexistent')));
+    await waitFor(() => expect(none2.result.current.view).toBeTruthy());
+    expect(none2.result.current.view?.picked).toBeNull();
+    expect(none2.result.current.view?.areaBills).toEqual([]);
+    const base = fingerprint();
+    stub.set({ '/api/fingerprint/90': { body: { ...base, members: [...base.members, fpMember({ bioguideId: 'Z1', state: 'TX', name: 'Idle, Ivy' })] } } });
+    const partial = renderHookWithStore(() => useFingerprintView(props(90, { state: 'TX' })));
+    await waitFor(() => expect(partial.result.current.view).toBeTruthy());
+    expect(partial.result.current.view?.kpis[1]?.[2]).toBe('of 3 in the delegation');
+    stub.set({ '/api/fingerprint/91': { body: base } });
+    const ch = renderHookWithStore(() => useFingerprintView(props(91, { chamber: 'senate' })));
+    expect(ch.result.current.head.eyebrow).toMatch(/^91st Congress · \d{4}–\d{4} · Senate$/);
+    expect(ch.result.current.head.blurb).toContain('in the Senate in the 91st Congress');
+    await settled(ch);
+  });
+
+  test('an empty Congress has zero percentages', async () => {
+    stub = stubFetch({ '/api/fingerprint/113': { body: fingerprintEmpty() } });
+    const { result } = renderHookWithStore(() => useFingerprintView(props(113, { party: 'D' })));
+    await waitFor(() => expect(result.current.view).toBeTruthy());
+    expect(result.current.view?.kpis[2]).toEqual(['0', 'Passed a chamber', '0% of them']);
+  });
+
+  test('demo key: nothing is loaded', () => {
+    stub = stubFetch({});
+    const { result } = renderHookWithStore(() => useFingerprintView(props(114)), { config: { demoKey: true } });
+    expect(result.current.demo).toBe(true);
+    expect(result.current.q.loading).toBe(false);
+    expect(stub.calls).toHaveLength(0);
+  });
+
+  test('errors, retry and rebuild', async () => {
+    let calls = 0;
+    stub = stubFetch({ '/api/fingerprint/115': () => (++calls === 1 ? { status: 500, body: { error: 'oops' } } : { body: fingerprint() }) });
+    const { result } = renderHookWithStore(() => useFingerprintView(props(115)));
+    await waitFor(() => expect(result.current.q.error?.message).toBe('oops'));
+    act(() => result.current.retry());
+    await waitFor(() => expect(result.current.view).toBeTruthy());
+    act(() => result.current.rebuild());
+    expect(result.current.progress).toBeNull();
+    await waitFor(() => expect(stub.callsTo('/api/fingerprint/115').some((c) => c.query.get('fresh') === '1')).toBe(true));
+  });
+
+  test('progress while building', async () => {
+    jest.useFakeTimers();
+    let n = 0;
+    stub = stubFetch({ '/api/fingerprint/116': () => (++n < 2 ? { status: 202, body: fingerprintPending({ done: 7, total: 9 }) } : { body: fingerprint() }) });
+    const { result } = renderHookWithStore(() => useFingerprintView(props(116)));
+    await act(async () => {
+      await jest.advanceTimersByTimeAsync(10);
+    });
+    expect(result.current.progress).toEqual({ building: true, done: 7, total: 9 });
+    await act(async () => {
+      await jest.advanceTimersByTimeAsync(2500);
+    });
+    expect(result.current.view).toBeTruthy();
+  });
+
+  test('navigator actions', async () => {
+    stub = stubFetch({ '/api/fingerprint/117': { body: fingerprint() } });
+    const { result, navigator } = renderHookWithStore(() => useFingerprintView(props(117, { state: 'TX', chamber: 'house' }, 'Health', 100)));
+    await waitFor(() => expect(result.current.view).toBeTruthy());
+    const opts = { scroll: false };
+    act(() => result.current.go({ party: 'R' }));
+    expect(navigator.push).toHaveBeenLastCalledWith('/fingerprint/117?party=R&state=TX&chamber=house', opts);
+    act(() => result.current.go({ congress: 116 }));
+    expect(navigator.push).toHaveBeenLastCalledWith('/fingerprint/116?state=TX&chamber=house', opts);
+    act(() => result.current.pickArea('Health'));
+    expect(navigator.push).toHaveBeenLastCalledWith('/fingerprint/117?state=TX&chamber=house', opts);
+    act(() => result.current.pickArea('Taxation'));
+    expect(navigator.push).toHaveBeenLastCalledWith('/fingerprint/117?state=TX&chamber=house&area=Taxation', opts);
+    expect(result.current.href({ offset: 20 })).toContain('offset=20');
+  });
+
+  test('pickArea before load', async () => {
+    stub = stubFetch({});
+    const { result, navigator } = renderHookWithStore(() => useFingerprintView(props(118)));
+    await settled({ result });
+    act(() => result.current.pickArea('Taxation'));
+    expect(navigator.push).toHaveBeenCalledWith('/fingerprint/118?area=Taxation', { scroll: false });
+  });
+});

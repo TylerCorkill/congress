@@ -1,0 +1,329 @@
+import { describe, expect, test } from '@jest/globals';
+import { DAY_MS } from '../format';
+import type { Mark, Tip } from './scene';
+import {
+  barRows,
+  calendarScene,
+  calendarTable,
+  CALENDAR_SHADES,
+  congressBarsScene,
+  congressBarsTable,
+  fitName,
+  marginBarsScene,
+  marginBarsTable,
+  marginsScene,
+  marginsTable,
+  monthBarsScene,
+  monthBarsTable,
+  partyMapScene,
+  partyMapTable,
+  QUADRANTS,
+  recordScene,
+  recordTable,
+  RECORD_LEGEND,
+  shareBar,
+  squarify,
+  treemapScene,
+  treemapTable,
+  type BarRow,
+  type RecordIssueBar,
+  type Tile,
+} from './viz';
+
+const T = (d: string) => Date.parse(d + 'T00:00:00Z');
+const tip = (s: string): Tip => [{ text: s }];
+const flat = (marks: Mark[]): Mark[] => marks.flatMap((m) => (m.kind === 'g' ? flat(m.marks) : [m]));
+const texts = (marks: Mark[]) => flat(marks).flatMap((m) => (m.kind === 'text' ? [m.text] : []));
+
+describe('party map', () => {
+  const points = [
+    { d: 0.9, r: 0.9, passed: true, tip: tip('a') },
+    { d: 0.1, r: 0.9, passed: false, tip: tip('b') },
+    { d: 0.9, r: 0.1, passed: true, tip: tip('c'), color: 'red' },
+    { d: 0.1, r: 0.1, passed: false, tip: tip('d') },
+    { d: 0.2, r: 0.2, passed: false, tip: tip('e') },
+  ];
+  test('scene: failed drawn last, colors, targets, quadrant counts', () => {
+    const sc = partyMapScene({ points }, 600);
+    expect(sc.label).toBe('Each roll call by the share of Democrats and Republicans voting Yea');
+    expect(sc.w).toBe(600);
+    expect(sc.h).toBe(10 + 440 + 42);
+    expect(sc.targets.map((t) => t.pick)).toEqual([0, 2, 1, 3, 4]);
+    const dots = flat(sc.marks).filter((m) => m.kind === 'circle');
+    expect(dots.map((d) => d.style?.fill)).toEqual(['var(--c-pass)', 'red', 'var(--c-fail)', 'var(--c-fail)', 'var(--c-fail)']);
+    expect(texts(sc.marks)).toEqual(expect.arrayContaining(['Consensus', '1 vote', '2 votes', 'Democrats voting Yea →', 'Republicans voting Yea →', '50%']));
+    expect(partyMapScene({ points: [], label: 'custom' }, 100)).toMatchObject({ label: 'custom', h: 10 + 200 + 42 });
+  });
+  test('table counts per quadrant', () => {
+    expect(partyMapTable({ points }).rows).toEqual([['Consensus', 1], ['Republican party line', 1], ['Democratic party line', 1], ['Both against', 2]]);
+    expect(QUADRANTS).toHaveLength(4);
+  });
+});
+
+describe('margin bars', () => {
+  const bar = (d: string, margin: number) => ({ t: T(d), margin, color: 'blue', tip: tip(String(margin)) });
+  test('scene with positive, negative and tied bars', () => {
+    const bars = [bar('2025-01-10', 50), bar('2025-01-11', -30), bar('2025-02-01', 0), bar('2025-03-05', 4)];
+    const sc = marginBarsScene({ bars }, 600);
+    expect(sc.targets.map((t) => t.pick)).toEqual([0, 1, 2, 3]);
+    expect(texts(sc.marks)).toEqual(expect.arrayContaining(['+60', '0', '-40', 'Jan', 'Feb', 'Mar']));
+    expect(texts(sc.marks).some((t) => t.startsWith('-'))).toBe(true);
+    const bodies = flat(sc.marks).filter((m) => m.kind === 'rect' && m.cls !== 'hit');
+    expect(bodies).toHaveLength(4);
+    // The tie is a 1px sliver.
+    expect(bodies[2]).toMatchObject({ height: 1 });
+  });
+  test('only positive margins, empty, custom label, months thinned when crowded', () => {
+    expect(marginBarsScene({ bars: [] }, 300)).toMatchObject({ targets: [], label: 'Each roll call by date; bar height is Yes minus No' });
+    expect(marginBarsScene({ bars: [bar('2025-01-01', 3)], label: 'x' }, 300).label).toBe('x');
+    const crowded = Array.from({ length: 120 }, (_, i) => bar(new Date(T('2025-01-01') + i * 3 * DAY_MS).toISOString().slice(0, 10), 5));
+    const months = texts(marginBarsScene({ bars: crowded }, 400).marks).filter((t) => /^[A-Z][a-z]{2}$/.test(t));
+    expect(months.length).toBeLessThan(13);
+    expect(months.length).toBeGreaterThanOrEqual(1);
+  });
+  test('table', () => {
+    expect(marginBarsTable({ bars: [bar('2025-01-10', 5), bar('2025-01-11', -2), bar('2025-01-12', 0)] }).rows).toEqual([
+      ['Jan 10, 2025', '+5'],
+      ['Jan 11, 2025', '-2'],
+      ['Jan 12, 2025', '0'],
+    ]);
+  });
+});
+
+describe('bar rows', () => {
+  const rows: BarRow[] = [
+    { key: 'a', label: 'A', n: 50, color: 'x' },
+    { key: 'b', label: 'B', n: 1, color: 'y', note: 'n' },
+    { key: 'c', label: 'C', n: 0, color: 'z' },
+  ];
+  test('barRows', () => {
+    expect(barRows(rows).map((r) => r.fill)).toEqual([1, 0.02, 0]);
+    expect(barRows(rows, 1000).map((r) => r.fill)).toEqual([0.05, 0.006, 0]);
+    expect(barRows([])).toEqual([]);
+    expect(barRows([{ key: 'a', label: 'A', n: 0, color: 'x' }])[0].fill).toBe(0);
+  });
+  test('shareBar', () => {
+    expect(shareBar(rows).map((r) => r.share)).toEqual([50 / 51, 1 / 51, 0]);
+    expect(shareBar([{ key: 'a', label: 'A', n: 0, color: 'x' }])[0].share).toBe(0);
+  });
+});
+
+describe('senate margins', () => {
+  const v = (d: string, margin: number, kind: 'confirm' | 'cloture', passed: boolean) => ({ t: T(d), margin, kind, passed, tip: tip(`${margin}`) });
+  test('scene: kinds, outcomes, 20-step grid on a wide range', () => {
+    const votes = [v('2025-01-10', 90, 'confirm', true), v('2025-02-10', -50, 'cloture', false), v('2025-03-10', 10, 'cloture', true)];
+    const sc = marginsScene({ votes, start: T('2025-01-01'), end: T('2025-04-01') }, 600);
+    expect(sc.targets.map((t) => t.pick)).toEqual([0, 1, 2]);
+    const dots = flat(sc.marks).filter((m) => m.kind === 'circle');
+    expect(dots[0].style).toEqual({ fill: 'var(--c-pass)' });
+    expect(dots[1].style).toEqual({ fill: 'var(--surface)', stroke: 'var(--c-fail)', strokeWidth: 2 });
+    expect(texts(sc.marks)).toEqual(expect.arrayContaining(['+80', '0', '-40', 'Feb']));
+    expect(texts(sc.marks)).not.toContain('+70');
+  });
+  test('scene: default range uses a 10 step; empty votes; zero-length range', () => {
+    const sc = marginsScene({ votes: [v('2025-01-10', 20, 'confirm', true)], start: T('2025-01-10'), end: T('2025-01-10') }, 400);
+    expect(texts(sc.marks)).toEqual(expect.arrayContaining(['-10', '+10', '+60']));
+    expect(marginsScene({ votes: [], start: T('2025-01-01'), end: T('2025-02-01') }, 400).targets).toEqual([]);
+  });
+  test('table', () => {
+    expect(marginsTable({ votes: [v('2025-01-10', 90, 'confirm', true), v('2025-02-10', -5, 'cloture', false)] }).rows).toEqual([
+      ['Jan 10, 2025', 'Confirmation', '+90', 'Passed'],
+      ['Feb 10, 2025', 'Cloture', '-5', 'Failed'],
+    ]);
+  });
+});
+
+describe('calendar', () => {
+  type M = { title?: string };
+  const start = T('2025-01-06'); // a Monday
+  const day = (n: number) => start + n * DAY_MS;
+  const strips = () => [
+    {
+      name: 'House',
+      days: new Map<number, M[]>([
+        [day(0), [{ title: 'One' }]],
+        [day(1), Array.from({ length: 7 }, (_, i) => ({ title: `m${i}` }))],
+        [day(2), [{}, { title: 'Two' }]],
+        [day(3), []],
+        [day(40), [{ title: 'Late' }]],
+      ]),
+    },
+    { name: 'Senate', days: new Map<number, M[]>() },
+  ];
+
+  test('scene: shading levels, today, picks, tips', () => {
+    const sc = calendarScene({ strips: strips(), start, weeks: 8, today: day(2) }, 400);
+    expect(sc.label).toBe('Committee meetings per day');
+    expect(sc.targets).toHaveLength(2 * 8 * 7);
+    const picked = sc.targets.filter((t) => t.pick);
+    expect(picked.map((t) => t.pick!.list.length)).toEqual([1, 7, 2, 1]);
+    expect(picked[0].pick).toMatchObject({ t: day(0), strip: 'House' });
+    expect(picked[1].tip).toEqual([
+      { head: [{ b: 'House · Jan 7, 2025' }] },
+      { text: '7 meetings' },
+      { list: ['m0', 'm1', 'm2', 'm3', 'm4'] },
+      { text: 'and 2 more', muted: true },
+      { hint: 'Click to list them' },
+    ]);
+    expect(picked[0].tip[1]).toEqual({ text: '1 meeting' });
+    expect(picked[2].tip[2]).toEqual({ list: ['Untitled', 'Two'] });
+    expect(sc.targets[3].tip[1]).toEqual({ text: 'No meetings' });
+    const cells = flat(sc.marks).filter((m) => m.kind === 'rect');
+    expect(cells.filter((c) => c.style?.stroke === 'var(--text)')).toHaveLength(2); // today in both strips
+    expect(cells.map((c) => c.style?.fillOpacity).filter(Boolean)).toEqual([0.25, 0.7, 0.25, 0.25]);
+    expect(texts(sc.marks)).toEqual(expect.arrayContaining(['House', 'Mon', 'Wed', 'Fri', 'Jan', 'Feb']));
+    expect(texts(sc.marks)).toContain('Senate');
+    expect(texts(sc.marks)).toContain('0 meetings');
+  });
+
+  test('1 meeting total is singular; wide and narrow cell sizes; first month label dropped when it would collide', () => {
+    const one = [{ name: 'House', days: new Map<number, M[]>([[start, [{ title: 'x' }]]]) }];
+    expect(texts(calendarScene({ strips: one, start, weeks: 4, today: 0 }, 1000).marks)).toContain('1 meeting');
+    const wide = calendarScene({ strips: one, start, weeks: 4, today: 0 }, 1000);
+    const narrow = calendarScene({ strips: one, start, weeks: 52, today: 0 }, 200);
+    expect(wide.h).toBeGreaterThan(narrow.h);
+    const m = start + 21 * DAY_MS; // Monday Jan 27: week 1 starts Feb 3
+    const labels = texts(calendarScene({ strips: one, start: m, weeks: 3, today: 0 }, 400).marks).filter((t) => /^(Jan|Feb)$/.test(t));
+    expect(labels).toEqual(['Feb']);
+  });
+
+  test('table lists days with meetings, sorted', () => {
+    const t = calendarTable({ strips: strips(), start, weeks: 8, today: 0 });
+    expect(t.rows).toEqual([
+      ['House', 'Jan 6, 2025', 1],
+      ['House', 'Jan 7, 2025', 7],
+      ['House', 'Jan 8, 2025', 2],
+      ['House', 'Feb 15, 2025', 1],
+    ]);
+    expect(t.numeric).toEqual([false, false, true]);
+  });
+
+  test('shade legend', () => {
+    expect(CALENDAR_SHADES).toHaveLength(5);
+    expect(CALENDAR_SHADES[0].color).toBe('var(--surface-2)');
+    expect(CALENDAR_SHADES[4]).toMatchObject({ color: 'var(--accent)', opacity: 1 });
+  });
+});
+
+describe('record', () => {
+  const issue = (label: string, pages: Partial<RecordIssueBar['pages']>): RecordIssueBar => ({
+    label,
+    short: 'Jan 1',
+    pages: { senate: 0, house: 0, ext: 0, digest: 0, ...pages },
+    tip: tip(label),
+  });
+  test('scene stacks sections and skips empty ones', () => {
+    const issues = [issue('A', { senate: 10, house: 20, ext: 5, digest: 5 }), issue('B', { senate: 3 }), issue('C', {}), { ...issue('D', {}), pages: {} as RecordIssueBar['pages'] }];
+    const sc = recordScene({ issues }, 600);
+    expect(sc.targets.map((t) => t.pick)).toEqual([0, 1, 2, 3]);
+    const segs = flat(sc.marks).filter((m) => m.kind === 'rect' && m.cls === 'seg');
+    expect(segs).toHaveLength(4 + 1);
+    expect(texts(sc.marks)).toEqual(expect.arrayContaining(['A', 'B', 'Jan 1', '0', '40']));
+    expect(recordScene({ issues: [] }, 300).targets).toEqual([]);
+  });
+  test('labels thinned when crowded', () => {
+    const issues = Array.from({ length: 100 }, (_, i) => issue(`I${i}`, { house: i }));
+    const labels = texts(recordScene({ issues }, 400).marks).filter((t) => /^I\d+$/.test(t));
+    expect(labels.length).toBeLessThan(100);
+    expect(labels[0]).toBe('I0');
+  });
+  test('table and legend', () => {
+    const t = recordTable({ issues: [issue('A', { senate: 2, ext: 1 }), { ...issue('B', {}), pages: {} as RecordIssueBar['pages'] }] });
+    expect(t.columns).toEqual(['Issue', 'Date', 'Senate', 'House', 'Extensions of Remarks', 'Daily Digest']);
+    expect(t.rows).toEqual([['A', 'Jan 1', 2, 0, 1, 0], ['B', 'Jan 1', 0, 0, 0, 0]]);
+    expect(RECORD_LEGEND.map((l) => l.text)).toEqual(['Senate', 'House', 'Extensions of Remarks', 'Daily Digest']);
+  });
+});
+
+describe('squarify', () => {
+  const tile = (key: string, n: number, split?: Tile['split']): Tile => ({ key, name: key, n, tip: tip(key), split });
+  test('fills the box with areas proportional to value (landscape)', () => {
+    const out = squarify([tile('a', 6), tile('b', 6), tile('c', 4), tile('d', 3), tile('e', 2), tile('f', 2), tile('g', 1)], 0, 0, 600, 400);
+    expect(out).toHaveLength(7);
+    expect(out.reduce((n, p) => n + p.w * p.h, 0)).toBeCloseTo(600 * 400);
+    const a = out.find((p) => p.key === 'a')!;
+    expect(a.w * a.h).toBeCloseTo((6 / 24) * 600 * 400);
+    for (const p of out) {
+      expect(p.x).toBeGreaterThanOrEqual(-1e-9);
+      expect(p.x + p.w).toBeLessThanOrEqual(600 + 1e-9);
+      expect(p.y + p.h).toBeLessThanOrEqual(400 + 1e-9);
+    }
+  });
+  test('portrait box, empty list and zero totals', () => {
+    const out = squarify([tile('a', 5), tile('b', 3), tile('c', 1)], 0, 0, 100, 300);
+    expect(out.reduce((n, p) => n + p.w * p.h, 0)).toBeCloseTo(100 * 300);
+    expect(squarify([], 0, 0, 10, 10)).toEqual([]);
+    expect(squarify([tile('a', 0)], 0, 0, 10, 10)[0]).toMatchObject({ a: 0 });
+  });
+});
+
+describe('treemap', () => {
+  const tile = (key: string, n: number, split?: Tile['split']): Tile => ({ key, name: `${key} policy area name`, n, tip: tip(key), split });
+  test('fitName', () => {
+    expect(fitName('Short', 200)).toBe('Short');
+    expect(fitName('A very long policy area name', 100)).toBe('A very long…');
+    expect(fitName('A very long policy area name', 100, 14)).toBe('A ver…');
+  });
+  test('scene: labels, strips, selection, small tiles, zero tiles dropped', () => {
+    const tiles = [tile('big', 60, { D: 30, R: 20, I: 0 }), tile('mid', 30, { D: 0, R: 0, I: 0 }), tile('small', 1), tile('tiny', 1), tile('zero', 0)];
+    const sc = treemapScene({ tiles, selected: 'mid' }, 600);
+    expect(sc.h).toBe(240);
+    expect(sc.label).toBe('Sponsored bills by policy area');
+    expect(sc.targets.map((t) => t.pick)).toEqual(['big', 'mid', 'small', 'tiny']);
+    const outlines = flat(sc.marks).filter((m) => m.kind === 'rect' && m.style?.stroke === 'var(--text)');
+    expect(outlines).toHaveLength(1);
+    // D and R segments only (I is zero); the empty split draws none.
+    const strips = sc.marks.flatMap((m) => (m.kind === 'g' ? m.marks.filter((c) => c.kind === 'g' && c.hidden) : []));
+    expect(strips).toHaveLength(1);
+    expect(strips[0].kind === 'g' && strips[0].marks).toHaveLength(2);
+    expect(texts(sc.marks)).toEqual(expect.arrayContaining(['60']));
+    expect(texts(sc.marks).filter((t) => t === '1')).toHaveLength(0);
+  });
+  test('scene: a single tile, custom height and label', () => {
+    const sc = treemapScene({ tiles: [tile('one', 5)], selected: null, height: 100, label: 'L' }, 300, 9);
+    expect(sc).toMatchObject({ h: 100, label: 'L' });
+    expect(sc.marks).toHaveLength(1);
+    expect(treemapScene({ tiles: [], selected: null }, 300).marks).toEqual([]);
+  });
+  test('table with and without party splits', () => {
+    expect(treemapTable({ tiles: [tile('a', 3), tile('z', 0)] })).toMatchObject({ columns: ['Policy area', 'Bills'], rows: [['a policy area name', 3]], numeric: [false, true] });
+    const t = treemapTable({ tiles: [tile('a', 3, { D: 1, R: 2, I: 0 }), tile('b', 2)] });
+    expect(t.columns).toEqual(['Policy area', 'Bills', 'D', 'R', 'I']);
+    expect(t.rows).toEqual([['a policy area name', 3, 1, 2, 0], ['b policy area name', 2, '', '', '']]);
+    expect(t.numeric).toEqual([false, true, true, true, true]);
+  });
+});
+
+describe('month bars', () => {
+  test('scene, singular, empty', () => {
+    const months = [{ t: T('2025-01-01'), n: 1 }, { t: T('2025-02-01'), n: 4 }, { t: T('2025-03-01'), n: 0 }];
+    const sc = monthBarsScene({ months }, 300);
+    expect(sc.targets.map((t) => t.tip[1])).toEqual([{ text: '1 bill introduced' }, { text: '4 bills introduced' }, { text: '0 bills introduced' }]);
+    expect(sc.targets[0].tip[0]).toEqual({ head: [{ b: 'January 2025' }] });
+    expect(texts(sc.marks)).toEqual(['Jan 2025', 'Mar 2025']);
+    expect(monthBarsScene({ months: [] }, 300)).toMatchObject({ marks: [], targets: [], h: 72 });
+    expect(monthBarsTable({ months }).rows).toEqual([['Jan 2025', 1], ['Feb 2025', 4], ['Mar 2025', 0]]);
+  });
+});
+
+describe('congress bars', () => {
+  const rows = [{ congress: 117, n: 3 }, { congress: 118, n: 0 }, { congress: 119, n: 1 }];
+  test('wide bars label every Congress; pickable adds picks for non-empty bars', () => {
+    const sc = congressBarsScene({ rows, pickable: true }, 300);
+    expect(texts(sc.marks)).toEqual(['117th', '118th', '119th']);
+    expect(sc.targets.map((t) => t.pick)).toEqual([117, undefined, 119]);
+    expect(sc.targets[0].tip).toEqual([{ head: [{ b: '117th Congress' }] }, { text: '3 bills introduced' }, { hint: 'Click to show this Congress' }]);
+    expect(sc.targets[2].tip[1]).toEqual({ text: '1 bill introduced' });
+  });
+  test('narrow bars label only the ends; not pickable by default', () => {
+    const many = Array.from({ length: 20 }, (_, i) => ({ congress: 100 + i, n: i }));
+    const sc = congressBarsScene({ rows: many }, 200);
+    expect(texts(sc.marks)).toEqual(['100th', '119th']);
+    expect(sc.targets.every((t) => t.pick === undefined)).toBe(true);
+    expect(texts(congressBarsScene({ rows: [{ congress: 101, n: 1 }] }, 20).marks)).toEqual(['101st']);
+    expect(congressBarsScene({ rows: [] }, 100)).toMatchObject({ marks: [], h: 72 });
+  });
+  test('table', () => {
+    expect(congressBarsTable({ rows }).rows).toEqual([['117th', 3], ['118th', 0], ['119th', 1]]);
+  });
+});

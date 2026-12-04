@@ -14,20 +14,27 @@
     "typecheck": "tsc --noEmit",
     "spec:update": "curl -fsSL https://raw.githubusercontent.com/LibraryOfCongress/api.congress.gov/main/Documentation/openapi.json -o openapi/congress.json",
     "sample": "node openapi/sample.mjs",
-    "verify:native": "esbuild scripts/verify-native.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/verify-native.mjs && node node_modules/.cache/verify-native.mjs"
+    "verify:native": "esbuild scripts/verify-native.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/verify-native.mjs && node node_modules/.cache/verify-native.mjs",
+    "test": "jest",
+    "test:coverage": "jest --coverage"
   },
   "peerDependencies": {
     "@reduxjs/toolkit": "2.16.0",
     "react": "19.3.1"
   },
   "devDependencies": {
+    "@congress/test-utils": "*",
     "@congress/tsconfig": "*",
+    "@jest/globals": "30.5.2",
     "@reduxjs/toolkit": "2.16.0",
     "@rtk-query/codegen-openapi": "2.2.0",
+    "@swc/core": "1.16.22",
+    "@swc/jest": "0.2.39",
     "@types/node": "26.6.11",
     "@types/react": "19.3.3",
     "esbuild": "0.28.2",
     "esbuild-runner": "2.2.2",
+    "jest": "30.5.2",
     "react": "19.3.1",
     "typescript": "6.0.3"
   }

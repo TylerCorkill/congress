@@ -1,0 +1,280 @@
+import { afterEach, describe, expect, test } from '@jest/globals';
+import { act, waitFor } from '@testing-library/react';
+import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
+import { renderHookWithStore } from '@congress/test-utils/render';
+import { makeStore } from '../store';
+import { useBoundRecord, useCrsReport, useDailyRecord, useRequirement } from './records';
+
+let stub: FetchStub;
+afterEach(() => stub?.restore());
+
+describe('useRequirement', () => {
+  const Q = '/api/cg/house-requirement/8070';
+  test('model, inactive/agency facts and the matching-communications list', async () => {
+    stub = stubFetch({
+      [Q]: { body: { houseRequirement: { nature: 'Annual report', activeRecord: true, submittingOfficial: 'Sec.', submittingAgency: 'Dept', parentAgency: 'Dept', frequency: 'Annually', legalAuthority: '5 USC' } } },
+      [`${Q}/matching-communications`]: { body: { matchingCommunications: [{ number: 1 }], pagination: { count: 4 } } },
+    });
+    const { result } = renderHookWithStore(() => useRequirement({ number: 8070 }));
+    expect(result.current.m).toBeUndefined();
+    await waitFor(() => expect(result.current.m).toBeTruthy());
+    const m = result.current.m!;
+    expect(m.title).toBe('Annual report');
+    expect(m.active).toBe(true);
+    expect(m.eyebrow).toBe('House reporting requirement 8070');
+    expect(m.facts.find((f) => f.k === 'Parent agency')?.v).toBe(false);
+    expect(m.apiPath).toBe('house-requirement/8070');
+    const { comms } = result.current;
+    expect(comms.oldestFirst).toBe(true);
+    expect(comms.hrefFor(0)).toBe('/house-requirement/8070');
+    expect(comms.hrefFor(50)).toBe('/house-requirement/8070?offset=50');
+    expect(comms.empty).toContain('No communications');
+    const store = makeStore({ config: { demoKey: false } });
+    expect(await comms.fetchPage(store.dispatch, 0, 5)).toEqual({ items: [{ number: 1 }], total: 4 });
+    act(() => result.current.refresh());
+    await waitFor(() => expect(stub.callsTo(Q)).toHaveLength(2));
+    expect(result.current.refreshing).toBe(false);
+  });
+
+  test('a bare requirement; an empty matching list', async () => {
+    stub = stubFetch({ '/api/cg/house-requirement/1': { body: { houseRequirement: { parentAgency: 'Parent' } } }, '/api/cg/house-requirement/1/matching-communications': { body: {} } });
+    const { result } = renderHookWithStore(() => useRequirement({ number: 1 }));
+    await waitFor(() => expect(result.current.m).toBeTruthy());
+    expect(result.current.m?.title).toBe('Requirement 1');
+    expect(result.current.m?.active).toBe(false);
+    expect(result.current.m?.facts.find((f) => f.k === 'Parent agency')?.v).toBe('Parent');
+    const store = makeStore({ config: { demoKey: false } });
+    expect(await result.current.comms.fetchPage(store.dispatch, 0, 5)).toEqual({ items: [], total: 0 });
+  });
+});
+
+describe('useCrsReport', () => {
+  const crs = {
+    CRSReport: {
+      id: 'R1',
+      title: 'A report',
+      contentType: 'Reports',
+      status: 'Archived',
+      publishDate: '2025-01-01',
+      updateDate: '2025-02-01',
+      currentVersion: 3,
+      version: 1,
+      summary: '<p>Summary</p>',
+      authors: [{ author: 'A' }, { author: 'A' }, { author: 'B' }],
+      topics: [{ topic: 'Taxes' }, {}],
+      formats: [{ url: 'https://crs.gov/x.pdf', format: 'PDF' }, { url: 'ftp://bad' }],
+      relatedMaterials: [
+        { congress: 119, type: 'HR', number: 1, title: 'A bill', URL: 'https://api.congress.gov/v3/bill/119/hr/1?format=json' },
+        { congress: 119, type: 'S', number: 2, title: 'Another' },
+        { type: 'Public Law', number: '119-1', title: 'A law' },
+        { type: 'Private Law', number: '119-2' },
+      ],
+    },
+  };
+
+  test('model', async () => {
+    stub = stubFetch({ '/api/cg/crsreport/R1': { body: crs } });
+    const { result } = renderHookWithStore(() => useCrsReport({ id: 'R1' }));
+    await waitFor(() => expect(result.current.m).toBeTruthy());
+    const m = result.current.m!;
+    expect(m.eyebrow).toBe('CRS report R1');
+    expect(m.status).toBe('Archived');
+    expect(m.summaryHtml).toBe(true);
+    expect(m.topics).toEqual(['Taxes', '']);
+    expect(m.formats).toHaveLength(1);
+    expect(m.nothing).toBe(false);
+    expect(m.facts.find((f) => f.k === 'Authors')?.v).toBe('A, B');
+    expect(m.facts.find((f) => f.k === 'Version')?.v).toBe(3);
+    expect(m.linked[0]?.items.map((i) => i.label)).toEqual(['H.R. 1', 'S. 2']);
+    expect(m.linked[0]?.items[0]?.href).toBe('/bill/119/hr/1');
+    expect(m.linked[1]?.items.map((i) => i.label)).toEqual(['Public Law 119-1', 'Private Law 119-2']);
+    expect(m.apiPath).toBe('crsreport/R1');
+    act(() => result.current.refresh());
+    await waitFor(() => expect(stub.callsTo('/api/cg/crsreport/R1')).toHaveLength(2));
+  });
+
+  test('a bare report: plain summary, nothing to show, version fallback', async () => {
+    stub = stubFetch({ '/api/cg/crsreport/R2': { body: { CRSReport: { version: 2 } } }, '/api/cg/crsreport/R3': { body: { CRSReport: { summary: 'plain', contentType: 'Insight' } } } });
+    const a = renderHookWithStore(() => useCrsReport({ id: 'R2' }));
+    await waitFor(() => expect(a.result.current.m).toBeTruthy());
+    expect(a.result.current.m?.nothing).toBe(true);
+    expect(a.result.current.m?.title).toBe('');
+    expect(a.result.current.m?.summary).toBeNull();
+    expect(a.result.current.m?.summaryHtml).toBe(false);
+    expect(a.result.current.m?.status).toBeNull();
+    expect(a.result.current.m?.eyebrow).toBe('CRS report R2');
+    expect(a.result.current.m?.facts.find((f) => f.k === 'Version')?.v).toBe(2);
+    const b = renderHookWithStore(() => useCrsReport({ id: 'R3' }));
+    await waitFor(() => expect(b.result.current.m).toBeTruthy());
+    expect(b.result.current.m?.summaryHtml).toBe(false);
+    expect(b.result.current.m?.eyebrow).toBe('CRS insight R3');
+    expect(b.result.current.m?.nothing).toBe(false);
+  });
+
+  test('status Active is not shown', async () => {
+    stub = stubFetch({ '/api/cg/crsreport/R4': { body: { CRSReport: { status: 'Active', topics: [{ topic: 't' }] } } } });
+    const { result } = renderHookWithStore(() => useCrsReport({ id: 'R4' }));
+    await waitFor(() => expect(result.current.m).toBeTruthy());
+    expect(result.current.m?.status).toBeNull();
+    expect(result.current.m?.nothing).toBe(false);
+  });
+});
+
+const D = '/api/cg/daily-congressional-record/170/5';
+const issue = {
+  issue: {
+    issueDate: '2024-01-03',
+    congress: '118',
+    sessionNumber: 2,
+    fullIssue: {
+      entireIssue: [{ type: 'PDF', url: 'https://x.gov/full.pdf' }, { type: 'Formatted Text', part: '1', url: 'https://x.gov/full.txt' }, { type: 'bad', url: 'ftp://x' }],
+      sections: [
+        { name: 'Senate', startPage: 'S1', endPage: 'S10', text: [{ type: 'PDF', url: 'https://x.gov/s.pdf' }] },
+        { name: 'House', startPage: 'H1', endPage: 'H5' },
+      ],
+    },
+  },
+};
+const articles = {
+  articles: [
+    {
+      name: 'Senate',
+      sectionArticles: [
+        { title: 'Remarks; Congressional Record Vol. 170, No. 5', startPage: 'S1', endPage: 'S2', text: [{ type: 'PDF', url: 'https://x.gov/a.pdf' }, { type: 'PDF', url: 'https://x.gov/a.pdf' }, { type: 'HTML', url: 'https://x.gov/a.htm' }, { url: 'ftp://x' }] },
+        { title: 'Other thing', startPage: 'S3' },
+      ],
+    },
+    { name: 'House', sectionArticles: [{ title: 'House remarks', startPage: 'H1' }] },
+    { name: 'Daily Digest', sectionArticles: [] },
+    { name: 'Misc' },
+  ],
+};
+
+describe('useDailyRecord', () => {
+  const routes = () => ({
+    [D]: { body: issue },
+    '/api/cg/daily-congressional-record/170/6': { body: issue },
+    [`${D}/articles`]: { body: articles },
+  });
+
+  test('model, articles, filters and counts', async () => {
+    stub = stubFetch(routes());
+    const { result } = renderHookWithStore(() => useDailyRecord({ volume: 170, issue: 5 }));
+    expect(result.current.count).toBeUndefined();
+    await waitFor(() => expect(result.current.m).toBeTruthy());
+    await waitFor(() => expect(result.current.hasArticles).toBe(true));
+    await waitFor(() => expect(result.current.m?.nextHref).toBe('/daily-congressional-record/170/6'));
+    const m = result.current.m!;
+    expect(m.title).toContain('2024');
+    expect(m.sub).toBe('118th Congress, session 2');
+    expect(m.prevHref).toBe('/daily-congressional-record/170/4');
+    expect(m.fullPdf).toBe('https://x.gov/full.pdf');
+    expect(m.entire).toEqual([{ url: 'https://x.gov/full.txt', label: 'Entire issue (Formatted Text · part 1)' }]);
+    expect(m.sections).toHaveLength(2);
+    expect(m.congress).toBe(118);
+    expect(result.current.present).toEqual(['senate', 'house']);
+    expect(result.current.sectionOptions).toEqual([['all', 'All'], ['senate', 'Senate'], ['house', 'House']]);
+    expect(result.current.count).toBe('3');
+    expect(result.current.groups.map((g) => g.name)).toEqual(['Senate', 'House']);
+    expect(result.current.groups[0]?.rows[0]).toEqual({ title: 'Remarks', pages: 'S1–S2', links: [{ url: 'https://x.gov/a.pdf', label: 'PDF' }, { url: 'https://x.gov/a.htm', label: 'Text' }] });
+    expect(result.current.empty).toBe('No articles match.');
+    act(() => result.current.setFilter('other'));
+    expect(result.current.count).toBe('1 of 3');
+    expect(result.current.groups).toHaveLength(1);
+    act(() => result.current.setFilter(''));
+    act(() => result.current.setSection('house'));
+    expect(result.current.count).toBe('1 of 3');
+    expect(result.current.groups.map((g) => g.name)).toEqual(['House']);
+    expect(result.current.section).toBe('house');
+    act(() => result.current.refresh());
+    await waitFor(() => expect(stub.callsTo(D)).toHaveLength(2));
+    expect(stub.callsTo(`${D}/articles`).some((c) => c.headers['cache-control'] === 'no-cache')).toBe(true);
+  });
+
+  test('the latest issue has no next; the first has no previous; demo key links next without checking', async () => {
+    stub = stubFetch({
+      '/api/cg/daily-congressional-record/170/1': { body: { issue: { issueDate: '2024-01-03' } } },
+      '/api/cg/daily-congressional-record/170/2': { status: 404, body: { error: 'none' } },
+      '/api/cg/daily-congressional-record/170/1/articles': { body: { articles: [] } },
+    });
+    const { result } = renderHookWithStore(() => useDailyRecord({ volume: 170, issue: 1 }));
+    await waitFor(() => expect(result.current.m).toBeTruthy());
+    await waitFor(() => expect(result.current.articles.loading).toBe(false));
+    await waitFor(() => expect(stub.callsTo('/api/cg/daily-congressional-record/170/2')).toHaveLength(1));
+    expect(result.current.m?.prevHref).toBeNull();
+    expect(result.current.m?.nextHref).toBeNull();
+    expect(result.current.m?.sub).toBeUndefined();
+    expect(result.current.m?.fullPdf).toBeNull();
+    expect(result.current.m?.sections).toEqual([]);
+    expect(result.current.empty).toBe('No articles have been published for this issue.');
+    expect(result.current.hasArticles).toBe(false);
+    expect(result.current.count).toBe('0');
+    stub.restore();
+    stub = stubFetch({ '/api/cg/daily-congressional-record/170/1': { body: { issue: { issueDate: '2024-01-03' } } }, '/api/cg/daily-congressional-record/170/1/articles': { body: {} } });
+    const demo = renderHookWithStore(() => useDailyRecord({ volume: 170, issue: 1 }), { config: { demoKey: true } });
+    await waitFor(() => expect(demo.result.current.m).toBeTruthy());
+    expect(demo.result.current.m?.nextHref).toBe('/daily-congressional-record/170/2');
+    act(() => demo.result.current.refresh());
+    await waitFor(() => expect(stub.callsTo('/api/cg/daily-congressional-record/170/1')).toHaveLength(2));
+    expect(stub.callsTo('/api/cg/daily-congressional-record/170/2')).toHaveLength(0);
+  });
+});
+
+describe('useDailyRecord (untitled articles)', () => {
+  test('a section with no name and an article with no title', async () => {
+    stub = stubFetch({
+      '/api/cg/daily-congressional-record/170/9': { body: { issue: { issueDate: '2024-01-03' } } },
+      '/api/cg/daily-congressional-record/170/9/articles': { body: { articles: [{ sectionArticles: [{ startPage: 'X1' }] }] } },
+    });
+    const { result } = renderHookWithStore(() => useDailyRecord({ volume: 170, issue: 9 }), { config: { demoKey: true } });
+    await waitFor(() => expect(result.current.groups).toHaveLength(1));
+    expect(result.current.groups[0]).toEqual({ name: '', rows: [{ title: '', pages: 'X1', links: [] }] });
+    expect(result.current.present).toEqual([]);
+  });
+});
+
+describe('useBoundRecord', () => {
+  const B = '/api/cg/bound-congressional-record/2024/1/3';
+  test('model with sections and the digest fallback', async () => {
+    stub = stubFetch({
+      [B]: {
+        body: {
+          boundCongressionalRecord: [
+            {
+              date: '2024-01-03',
+              volumeNumber: 170,
+              congress: '118',
+              sessionNumber: 2,
+              sections: [{ name: 'Senate', startPage: '1', endPage: '5', text: [{ type: 'PDF', url: 'https://x.gov/s.pdf' }] }, { name: 'Daily Digest', startPage: '6', endPage: '7' }],
+              dailyDigest: { text: [{ type: 'PDF', url: 'https://x.gov/d.pdf' }] },
+            },
+          ],
+        },
+      },
+    });
+    const { result } = renderHookWithStore(() => useBoundRecord({ year: 2024, month: 1, day: 3 }));
+    await waitFor(() => expect(result.current.m).toBeTruthy());
+    const m = result.current.m!;
+    expect(m.eyebrow).toBe('Bound Congressional Record · Volume 170');
+    expect(m.sub).toBe('118th Congress, session 2');
+    expect(m.sections.find((s) => s.key === 'digest')?.pdf).toHaveLength(1);
+    expect(m.apiPath).toBe('bound-congressional-record/2024/1/3');
+    act(() => result.current.refresh());
+    await waitFor(() => expect(stub.callsTo(B)).toHaveLength(2));
+  });
+
+  test('sparse rows, and an empty day has no model', async () => {
+    stub = stubFetch({
+      [B]: { body: { boundCongressionalRecord: [{ date: '2024-01-03', volumeNumber: 170 }, { date: '2024-01-03', volumeNumber: 170, sections: [{ name: 'Senate' }, { name: 'Daily Digest' }] }] } },
+      '/api/cg/bound-congressional-record/2024/1/4': { body: { boundCongressionalRecord: [] } },
+    });
+    const a = renderHookWithStore(() => useBoundRecord({ year: 2024, month: 1, day: 3 }));
+    await waitFor(() => expect(a.result.current.m).toBeTruthy());
+    expect(a.result.current.m?.sub).toBeUndefined();
+    expect(a.result.current.m?.sections).toHaveLength(2);
+    expect(a.result.current.refreshing).toBe(false);
+    const b = renderHookWithStore(() => useBoundRecord({ year: 2024, month: 1, day: 4 }));
+    await waitFor(() => expect(b.result.current.q.isSuccess).toBe(true));
+    expect(b.result.current.m).toBeUndefined();
+  });
+});

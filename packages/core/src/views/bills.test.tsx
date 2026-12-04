@@ -1,0 +1,188 @@
+import { afterEach, describe, expect, test } from '@jest/globals';
+import { act, waitFor } from '@testing-library/react';
+import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
+import { renderHookWithStore } from '@congress/test-utils/render';
+import { billDetail, billDetailSparse, billEnvelope, billListItem, billListItemSparse, billsEnvelope } from '@congress/test-utils/fixtures/bills';
+import { CURRENT_CONGRESS } from '../format';
+import { parseBillsParams } from '../routeParams';
+import { useBillsView } from './bills';
+
+let stub: FetchStub;
+afterEach(() => stub?.restore());
+
+const params = (sp: Record<string, string> = {}) => parseBillsParams(sp);
+const C = CURRENT_CONGRESS;
+
+const items = [
+  billListItem({ number: '1', latestAction: { actionDate: '2025-01-01', text: 'Older action' } }),
+  billListItem({ number: '2', title: 'Second bill', latestAction: { actionDate: '2025-06-01', text: 'Newer action' } }),
+  billListItemSparse({ type: 'S', number: '3' }),
+];
+
+function routes() {
+  return {
+    [`/api/cg/bill/${C}`]: { body: billsEnvelope(items, { pagination: { count: 120 } }) },
+    [`/api/cg/bill/${C}/hr`]: { body: billsEnvelope(items) },
+    [`/api/cg/law/${C}`]: { body: billsEnvelope([billListItem()]) },
+    [`/api/cg/bill/${C}/hr/1`]: { body: billEnvelope(billDetail({ cosponsors: { count: 3, countIncludingWithdrawnCosponsors: 3, url: '' } })) },
+    [`/api/cg/bill/${C}/hr/2`]: { body: billEnvelope(billDetailSparse({ sponsors: undefined })) },
+    [`/api/cg/bill/${C}/s/3`]: { status: 500, body: { error: 'x' } },
+  };
+}
+
+describe('useBillsView', () => {
+  test('loading, then list with details enriched', async () => {
+    stub = stubFetch(routes());
+    const { result } = renderHookWithStore(() => useBillsView(params()));
+    expect(result.current.body).toBe('loading');
+    await waitFor(() => expect(result.current.body).toBe('list'));
+    expect(result.current.total).toBe(120);
+    expect(result.current.stale).toBe(false);
+    expect(result.current.chamber).toBe('both');
+    expect(result.current.sort).toBe('updated');
+    expect(result.current.clearHref).toBeUndefined();
+    expect(result.current.url).toBe('/');
+    expect(result.current.siteHref).toContain('congress.gov/search');
+    await waitFor(() => expect(result.current.details.size).toBe(3));
+    expect(result.current.details.get(`${C}-hr-1`)).toMatchObject({ supporters: 4 });
+    expect(result.current.details.get(`${C}-hr-2`)).toEqual({ supporters: 0, sponsor: undefined });
+    expect(result.current.counted).toBe(3);
+  });
+
+  test('demo key skips detail lookups and disables the supporters sort', async () => {
+    stub = stubFetch(routes());
+    const { result } = renderHookWithStore(() => useBillsView(params({ sort: 'supporters' })), { config: { demoKey: true } });
+    await waitFor(() => expect(result.current.body).toBe('list'));
+    expect(result.current.enrich).toBe(false);
+    expect(stub.callsTo(`/api/cg/bill/${C}/hr/1`)).toHaveLength(0);
+  });
+
+  test('error body', async () => {
+    stub = stubFetch({ [`/api/cg/bill/${C}`]: { status: 500, body: { error: 'x' } } });
+    const { result } = renderHookWithStore(() => useBillsView(params()));
+    await waitFor(() => expect(result.current.body).toBe('error'));
+  });
+
+  test('empty body, and the filter needle', async () => {
+    stub = stubFetch({ ...routes(), [`/api/cg/bill/${C}`]: { body: billsEnvelope([]) } });
+    const empty = renderHookWithStore(() => useBillsView(params()));
+    await waitFor(() => expect(empty.result.current.body).toBe('empty'));
+    expect(empty.result.current.total).toBe(0);
+  });
+
+  test('filter this page matches title, action and sponsor', async () => {
+    stub = stubFetch(routes());
+    const { result } = renderHookWithStore(() => useBillsView(params()));
+    await waitFor(() => expect(result.current.details.size).toBe(3));
+    act(() => result.current.setQ('second'));
+    expect(result.current.shown).toHaveLength(1);
+    act(() => result.current.setQ('arrington'));
+    expect(result.current.shown.map((b) => b.number)).toEqual(['1']);
+    act(() => result.current.setQ('zzzz'));
+    expect(result.current.body).toBe('empty');
+  });
+
+  test('action sorts reorder the page', async () => {
+    stub = stubFetch(routes());
+    const newest = renderHookWithStore(() => useBillsView(params({ sort: 'action' })));
+    await waitFor(() => expect(newest.result.current.body).toBe('list'));
+    expect(newest.result.current.shown.map((b) => b.number)).toEqual(['2', '1', '3']);
+    const oldest = renderHookWithStore(() => useBillsView(params({ sort: 'action-asc' })));
+    await waitFor(() => expect(oldest.result.current.body).toBe('list'));
+    expect(oldest.result.current.shown.map((b) => b.number)).toEqual(['3', '1', '2']);
+  });
+
+  test('supporters sort counts first, then sorts with unknowns last', async () => {
+    stub = stubFetch(routes());
+    const seen = new Set<string>();
+    const { result } = renderHookWithStore(() => {
+      const v = useBillsView(params({ sort: 'supporters' }));
+      seen.add(v.body);
+      return v;
+    });
+    await waitFor(() => expect(result.current.body).toBe('list'));
+    expect(result.current.shown.map((b) => b.number)).toEqual(['1', '2', '3']);
+    expect(seen.has('counting')).toBe(true);
+  });
+
+  test('type law uses the laws list and hides date chips; a bill type uses its list', async () => {
+    stub = stubFetch(routes());
+    const law = renderHookWithStore(() => useBillsView(params({ type: 'law', from: '2025-01-01', to: '2025-02-01' })));
+    await waitFor(() => expect(law.result.current.body).toBe('list'));
+    expect(law.result.current.chips.map((c) => c.label)).toEqual(['Became law']);
+    expect(law.result.current.siteHref).toContain('public-laws');
+    const hr = renderHookWithStore(() => useBillsView(params({ type: 'hr', from: '2025-01-01', to: '2025-02-01', congress: String(C) })));
+    await waitFor(() => expect(hr.result.current.body).toBe('list'));
+    expect(hr.result.current.chips.map((c) => c.label)).toEqual(['House bills (H.R.)', expect.stringContaining('Updated since'), expect.stringContaining('Updated until')]);
+    expect(stub.callsTo(`/api/cg/bill/${C}/hr`)[0]?.query.get('fromDateTime')).toBe('2025-01-01T00:00:00Z');
+  });
+
+  test('an older Congress and non-default limit and sort make chips and a clear link', async () => {
+    stub = stubFetch({ '/api/cg/bill/118': { body: billsEnvelope([]) } });
+    const { result } = renderHookWithStore(() => useBillsView(params({ congress: '118', sort: 'updated-asc', limit: '20', offset: '20' })));
+    expect(result.current.chips[0]?.label).toContain('118th');
+    expect(result.current.clearHref).toBe('/?congress=118');
+    expect(result.current.pageHref(0)).toBe('/?congress=118&sort=updated-asc&limit=20');
+    expect(result.current.pageHref(40)).toContain('offset=40');
+    expect(result.current.url).toContain('offset=20');
+    await waitFor(() => expect(result.current.body).toBe('empty'));
+  });
+
+  test('picking Both when there is no chamber changes nothing', () => {
+    stub = stubFetch({});
+    const { result, navigator } = renderHookWithStore(() => useBillsView(params()));
+    act(() => result.current.setChamber('both'));
+    expect(navigator.push).not.toHaveBeenCalled();
+    act(() => result.current.setChamber('house'));
+    expect(navigator.push).toHaveBeenCalledTimes(1);
+  });
+
+  test('unknown sort falls back to updated', () => {
+    stub = stubFetch({});
+    const { result } = renderHookWithStore(() => useBillsView(params({ sort: 'nope' })));
+    expect(result.current.sort).toBe('updated');
+  });
+
+  test('navigator actions', async () => {
+    stub = stubFetch(routes());
+    const { result, navigator } = renderHookWithStore(() => useBillsView(params({ chamber: 'house', type: 'hr', from: '2025-01-01', to: '2025-02-01' })));
+    const opts = { scroll: false };
+    act(() => result.current.setType('hjres'));
+    expect(navigator.push).toHaveBeenLastCalledWith('/?chamber=house&type=hjres&from=2025-01-01&to=2025-02-01', opts);
+    act(() => result.current.setSort('supporters'));
+    expect(navigator.push).toHaveBeenLastCalledWith(expect.stringContaining('sort=supporters'), opts);
+    act(() => result.current.setSort('updated'));
+    expect(navigator.push).toHaveBeenLastCalledWith(expect.not.stringContaining('sort='), opts);
+    act(() => result.current.setLimit(20));
+    expect(navigator.push).toHaveBeenLastCalledWith(expect.stringContaining('limit=20'), opts);
+    act(() => result.current.setLimit(50));
+    expect(navigator.push).toHaveBeenLastCalledWith(expect.not.stringContaining('limit='), opts);
+    // chamber: same is a no-op, 'both' clears, senate keeps the kind
+    navigator.push.mockClear();
+    act(() => result.current.setChamber('house'));
+    expect(navigator.push).not.toHaveBeenCalled();
+    act(() => result.current.setChamber('senate'));
+    expect(navigator.push).toHaveBeenLastCalledWith(expect.stringContaining('chamber=senate&type=s'), opts);
+    act(() => result.current.setChamber('both'));
+    expect(navigator.push).toHaveBeenLastCalledWith(expect.not.stringContaining('chamber='), opts);
+    // range: unchanged is a no-op
+    navigator.push.mockClear();
+    act(() => result.current.setRange({ from: '2025-01-01', to: '2025-02-01' }));
+    expect(navigator.push).not.toHaveBeenCalled();
+    act(() => result.current.setRange({ from: '', to: '' }));
+    expect(navigator.push).toHaveBeenCalledTimes(1);
+    expect(result.current.hrefWith({ type: '' })).toContain('chamber=house');
+  });
+
+  test('details load skips non-bill types (throws, stored null)', async () => {
+    stub = stubFetch({ ...routes(), [`/api/cg/bill/${C}`]: { body: billsEnvelope([billListItem({ type: 'XX', number: '9' })]) } });
+    const { result } = renderHookWithStore(() => useBillsView(params()));
+    await waitFor(() => expect(result.current.details.get(`${C}-xx-9`)).toBeNull());
+  });
+
+  test('unmatched type chip uses the raw type', () => {
+    stub = stubFetch({});
+    const { result } = renderHookWithStore(() => useBillsView({ ...params(), type: 'weird' }));
+    expect(result.current.chips[0]?.label).toBe('weird (weird)');
+  });
+});

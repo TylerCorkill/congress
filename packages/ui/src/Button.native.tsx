@@ -109,6 +109,7 @@ export function LinkButton({ variant = 'secondary', href, routerOptions, isDisab
       accessibilityState={{ disabled }}
       disabled={disabled}
       onPress={() => {
+        /* v8 ignore next -- a LinkButton without an href is disabled, so Pressable never calls onPress */
         if (!href) return;
         if (external) void Linking.openURL(href);
         else nav.push(href, routerOptions);

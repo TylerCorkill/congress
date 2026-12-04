@@ -5,7 +5,6 @@ import (
 	"io"
 	"math"
 	"net/http"
-	"net/url"
 	"regexp"
 	"strings"
 	"sync"
@@ -100,6 +99,9 @@ func normalizeVote(v string) string {
 	return "Not Voting"
 }
 
+// senateBase is a variable so tests can point it at an httptest server.
+var senateBase = "https://www.senate.gov"
+
 func fetchXML(u string) (string, error) {
 	req, err := http.NewRequest(http.MethodGet, u, nil)
 	if err != nil {
@@ -112,18 +114,14 @@ func fetchXML(u string) (string, error) {
 	}
 	defer res.Body.Close()
 	if res.StatusCode < 200 || res.StatusCode > 299 {
-		host := u
-		if p, err := url.Parse(u); err == nil {
-			host = p.Host
-		}
-		return "", Errorf(res.StatusCode, fmt.Sprintf("Could not load roll call (%d) from %s", res.StatusCode, host))
+		return "", Errorf(res.StatusCode, fmt.Sprintf("Could not load roll call (%d) from %s", res.StatusCode, req.URL.Host))
 	}
 	body, err := io.ReadAll(res.Body)
 	return string(body), err
 }
 
 func SenateVote(congress, session, roll int) (*RollCall, error) {
-	u := fmt.Sprintf("https://www.senate.gov/legislative/LIS/roll_call_votes/vote%d%d/vote_%d_%d_%05d.xml", congress, session, congress, session, roll)
+	u := fmt.Sprintf(senateBase+"/legislative/LIS/roll_call_votes/vote%d%d/vote_%d_%d_%05d.xml", congress, session, congress, session, roll)
 	xml, err := fetchXML(u)
 	if err != nil {
 		return nil, err
@@ -161,7 +159,7 @@ var months = map[string]int{"Jan": 1, "Feb": 2, "Mar": 3, "Apr": 4, "May": 5, "J
 // SenateVoteListFor is the Senate's per-session vote menu: one entry per roll call
 // with its tally. vote_date is "20-Nov"; the year comes from congress_year.
 func SenateVoteListFor(congress, session int) (*SenateVoteList, error) {
-	u := fmt.Sprintf("https://www.senate.gov/legislative/LIS/roll_call_lists/vote_menu_%d_%d.xml", congress, session)
+	u := fmt.Sprintf(senateBase+"/legislative/LIS/roll_call_lists/vote_menu_%d_%d.xml", congress, session)
 	xml, err := fetchXML(u)
 	if err != nil {
 		return nil, err

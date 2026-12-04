@@ -1,0 +1,219 @@
+import { afterEach, describe, expect, test } from '@jest/globals';
+import { act, waitFor } from '@testing-library/react';
+import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
+import { renderHookWithStore } from '@congress/test-utils/render';
+import { memberDetail, memberDetailSparse, memberEnvelope, sponsoredEnvelope, sponsoredItem, sponsoredItemSparse } from '@congress/test-utils/fixtures/members';
+import { FILTER_PAGE, useMember, useMemberFingerprint } from './member';
+
+let stub: FetchStub;
+afterEach(() => stub?.restore());
+
+const M = '/api/cg/member/W000779';
+const params = (o: Partial<Parameters<typeof useMember>[0]> = {}) => ({ id: 'W000779', tab: 'sponsored' as const, offset: 0, fp: 0, ...o });
+
+describe('useMember', () => {
+  test('loads the member and the sponsored list', async () => {
+    stub = stubFetch({
+      [M]: { body: memberEnvelope() },
+      [`${M}/sponsored-legislation`]: { body: sponsoredEnvelope([sponsoredItem(), sponsoredItemSparse(), { congress: 119, title: 'amendment' }], { pagination: { count: 3 } }) },
+    });
+    const { result } = renderHookWithStore(() => useMember(params()));
+    expect(result.current.status).toBe('loading');
+    expect(result.current.member).toBeNull();
+    await waitFor(() => expect(result.current.status).toBe('ready'));
+    await waitFor(() => expect(result.current.member?.bills).toHaveLength(2));
+    const m = result.current.member!;
+    expect(m.name).toBe('Ron Wyden');
+    expect(m.eyebrow).toBe('Senator · Oregon · Current member');
+    expect(m.senator).toBe(true);
+    expect(m.chamberName).toBe('Senate');
+    expect(m.since).toBe(2025);
+    expect(m.party).toBe('Democratic');
+    expect(m.partyKey).toBe('D');
+    expect(m.stateCode).toBe('OR');
+    expect(m.sponsoredCount).toBe(1200);
+    expect(m.tabCounts).toEqual({ sponsored: 1200, cosponsored: 3400 });
+    expect(m.total).toBe(3);
+    expect(m.linked.map((g) => g.items.length)).toEqual([1, 1, 1]);
+    expect(m.linked[1]?.items[0]?.label).toBe('Chair · 118th Congress (current)');
+    expect(result.current.crumbs).toEqual([['Members', '/members'], ['Oregon', '/members?state=OR'], ['W000779', null]]);
+    expect(result.current.refreshing).toBe(false);
+    expect(stub.callsTo(`${M}/cosponsored-legislation`)).toHaveLength(0);
+  });
+
+  test('cosponsored tab and a sparse former House member', async () => {
+    stub = stubFetch({
+      '/api/cg/member/X000001': { body: memberEnvelope(memberDetailSparse()) },
+      '/api/cg/member/X000001/cosponsored-legislation': { body: { cosponsoredLegislation: [sponsoredItem()], pagination: { count: 1 } } },
+    });
+    const { result } = renderHookWithStore(() => useMember(params({ id: 'X000001', tab: 'cosponsored', offset: 50, fp: 118 })));
+    await waitFor(() => expect(result.current.member?.bills).toHaveLength(1));
+    const m = result.current.member!;
+    expect(m.name).toBe('Jane Doe');
+    expect(m.eyebrow).toBe('Representative · Ohio · Former member');
+    expect(m.senator).toBe(false);
+    expect(m.since).toBeUndefined();
+    expect(m.party).toBe('');
+    expect(m.partyKey).toBeNull();
+    expect(m.photo).toBeUndefined();
+    expect(m.sponsoredCount).toBe(0);
+    expect(m.linked[1]?.items).toEqual([]);
+    expect(result.current.tabHref('cosponsored', 0, 0)).toBe('/member/X000001?tab=cosponsored');
+    expect(result.current.tabHref('sponsored', 50)).toBe('/member/X000001?offset=50&fp=118');
+  });
+
+  test('a name without directOrderName, a member without state', async () => {
+    stub = stubFetch({
+      [M]: { body: memberEnvelope(memberDetail({ directOrderName: undefined, state: undefined, terms: [{ chamber: 'House of Representatives', startYear: 2001 }], leadership: [{ type: 'Whip' }] })) },
+      [`${M}/sponsored-legislation`]: { body: sponsoredEnvelope([]) },
+    });
+    const { result } = renderHookWithStore(() => useMember(params()));
+    await waitFor(() => expect(result.current.status).toBe('ready'));
+    const m = result.current.member!;
+    expect(m.name).toBe('Ron Wyden');
+    expect(m.linked[0]?.items).toEqual([]);
+    expect(m.linked[1]?.items[0]?.label).toBe('Whip');
+    expect(result.current.crumbs).toHaveLength(2);
+  });
+
+  test('terms without start years or a member type; party history without a start year', async () => {
+    stub = stubFetch({
+      [M]: { body: memberEnvelope(memberDetail({ terms: [{ chamber: 'Senate' }, { chamber: 'Senate' }], partyHistory: [{ partyName: 'Independent', partyAbbreviation: 'I' }] })) },
+      [`${M}/sponsored-legislation`]: { body: sponsoredEnvelope([]) },
+    });
+    const { result } = renderHookWithStore(() => useMember(params()));
+    await waitFor(() => expect(result.current.status).toBe('ready'));
+    expect(result.current.member?.eyebrow).toContain('Senator');
+    expect(result.current.member?.linked[2]?.items[0]?.label).toBe('Independent');
+  });
+
+  test('errors: failed request and member missing from the envelope', async () => {
+    stub = stubFetch({ [M]: { status: 404, body: { error: 'nope' } }, [`${M}/sponsored-legislation`]: { body: sponsoredEnvelope() } });
+    const { result } = renderHookWithStore(() => useMember(params()));
+    await waitFor(() => expect(result.current.status).toBe('error'));
+    expect(result.current.error).not.toBe('Member not found.');
+    stub.restore();
+    stub = stubFetch({ '/api/cg/member/Q1': { body: {} } });
+    const q = renderHookWithStore(() => useMember(params({ id: 'Q1', tab: 'cosponsored' })));
+    await waitFor(() => expect(q.result.current.status).toBe('error'));
+    expect(q.result.current.error).toBe('Member not found.');
+  });
+
+  test('picks, show more, tab and congress navigation', async () => {
+    stub = stubFetch({ [M]: { body: memberEnvelope() }, [`${M}/sponsored-legislation`]: { body: sponsoredEnvelope() } });
+    const { result, navigator } = renderHookWithStore(() => useMember(params({ fp: 118 })));
+    await waitFor(() => expect(result.current.status).toBe('ready'));
+    const list = [sponsoredItem()];
+    act(() => result.current.pick('Taxation', list, 'note'));
+    expect(result.current.fpPick).toBe('Taxation');
+    expect(result.current.filtered).toEqual({ bills: list, note: 'note', shown: FILTER_PAGE });
+    act(() => result.current.showMore());
+    expect(result.current.filtered?.shown).toBe(2 * FILTER_PAGE);
+    act(() => result.current.pick(null, [], ''));
+    expect(result.current.filtered).toBeNull();
+    act(() => result.current.showMore());
+    expect(result.current.filtered).toBeNull();
+    act(() => result.current.pick('A', list, 'n'));
+    act(() => result.current.clearPick());
+    expect(result.current.fpPick).toBeNull();
+    act(() => result.current.pick('A', list, 'n'));
+    act(() => result.current.setFingerprintCongress(117));
+    expect(result.current.filtered).toBeNull();
+    expect(navigator.push).toHaveBeenLastCalledWith('/member/W000779?fp=117', { scroll: false });
+    act(() => result.current.setTab('cosponsored'));
+    expect(navigator.push).toHaveBeenLastCalledWith('/member/W000779?tab=cosponsored&fp=118', { scroll: false });
+  });
+
+  test('refresh refetches the member and list, and reports refreshing', async () => {
+    stub = stubFetch({ [M]: { body: memberEnvelope() }, [`${M}/sponsored-legislation`]: { body: sponsoredEnvelope() } });
+    const { result } = renderHookWithStore(() => useMember(params()));
+    await waitFor(() => expect(result.current.member?.bills).toHaveLength(2));
+    act(() => result.current.refresh());
+    await waitFor(() => expect(stub.callsTo(M)).toHaveLength(2));
+    await waitFor(() => expect(result.current.refreshing).toBe(false));
+    expect(stub.callsTo(`${M}/sponsored-legislation`)).toHaveLength(2);
+  });
+
+  test('refresh with an uninitialised list only refetches the member', async () => {
+    stub = stubFetch({ [M]: { body: memberEnvelope() } });
+    const { result } = renderHookWithStore(() => useMember(params({ tab: 'cosponsored' })));
+    await waitFor(() => expect(result.current.status).toBe('ready'));
+    act(() => result.current.refresh());
+    await waitFor(() => expect(stub.callsTo(M)).toHaveLength(2));
+  });
+});
+
+const items = (congress: number, n: number, over = {}) =>
+  Array.from({ length: n }, (_, i) => sponsoredItem({ congress, number: String(congress * 1000 + i), policyArea: { name: i % 2 ? 'Health' : 'Taxation' }, latestAction: i === 0 ? { actionDate: '2025-01-01', text: 'Became Public Law No: 1.' } : undefined, ...over }));
+
+describe('useMemberFingerprint', () => {
+  const route = (list: ReturnType<typeof items>, pagination: Record<string, unknown> = { count: list.length }) => ({
+    [`${M}/sponsored-legislation`]: { body: sponsoredEnvelope(list, { pagination }) },
+  });
+  const run = (o: Partial<Parameters<typeof useMemberFingerprint>[0]> = {}) =>
+    renderHookWithStore(() => useMemberFingerprint({ id: 'W000779', total: 40, state: 'OR', party: 'D', fp: 0, ...o }));
+
+  test('career view: blurb, options, compare links, area list', async () => {
+    stub = stubFetch(route([...items(119, 10), ...items(118, 10), { congress: 118, title: 'amendment' } as never]));
+    const { result } = run();
+    expect(result.current.q.loading).toBe(true);
+    expect(result.current.usable).toEqual([]);
+    await waitFor(() => expect(result.current.usable).toEqual([119, 118]));
+    const f = result.current;
+    expect(f.congress).toBeNull();
+    expect(f.span).toBe('118th–119th');
+    expect(f.items).toHaveLength(20);
+    expect(f.blurb).toContain('20 bills and resolutions sponsored across 2 congresses');
+    expect(f.blurb).toContain('became law');
+    expect(f.congressOptions[0]).toEqual({ id: 'all', label: 'All congresses (118th–119th)' });
+    expect(f.congressOptions.map((o) => o.id)).toEqual(['all', '119', '118']);
+    expect(f.compare?.lead).toBe('In the 119th Congress, compare with ');
+    expect(f.compare?.links.map((l) => l.label)).toEqual(['Oregon', 'Oregon Democrats', 'all Democrats', 'the whole 119th Congress']);
+    const a = f.areaList('Health');
+    expect(a.list).toHaveLength(10);
+    expect(a.note).toBe('10 sponsored across all congresses (118th–119th) · Health');
+    expect(f.oldest).toBe(118);
+    expect(typeof f.now).toBe('number');
+  });
+
+  test('one Congress chosen', async () => {
+    stub = stubFetch(route([...items(119, 3), ...items(118, 3)]));
+    const { result } = run({ fp: 118, party: null });
+    await waitFor(() => expect(result.current.usable).toHaveLength(2));
+    expect(result.current.congress).toBe(118);
+    expect(result.current.items).toHaveLength(3);
+    expect(result.current.blurb).toBe('3 bills and resolutions sponsored, by policy area. Click a tile to list its bills below.');
+    expect(result.current.compare?.lead).toBe('Compare with ');
+    expect(result.current.compare?.links.map((l) => l.label)).toEqual(['Oregon', 'the whole 118th Congress']);
+    expect(result.current.areaList('Taxation').note).toBe('2 sponsored in the 118th Congress · Taxation');
+  });
+
+  test('single Congress, no laws, unknown state: singular wording, no compare', async () => {
+    stub = stubFetch(route([sponsoredItem({ congress: 119, latestAction: undefined })]));
+    const { result } = run({ state: '', party: null });
+    await waitFor(() => expect(result.current.usable).toEqual([119]));
+    expect(result.current.span).toBe('119th');
+    expect(result.current.blurb).toBe('1 bills and resolutions sponsored across 1 Congress, by policy area. Click a tile to list its bills below.');
+    expect(result.current.compare).toBeNull();
+    const unknown = run({ state: 'ZZ', fp: 0 });
+    await waitFor(() => expect(unknown.result.current.usable).toEqual([119]));
+    expect(unknown.result.current.compare?.links[0]?.label).toBe('ZZ');
+  });
+
+  test('empty list: no compare, congress options only "all"', async () => {
+    stub = stubFetch(route([]));
+    const { result } = run({ total: 0 });
+    await waitFor(() => expect(result.current.q.loading).toBe(false));
+    expect(result.current.compare).toBeNull();
+    expect(result.current.congress).toBeNull();
+  });
+
+  test('a capped load drops the oldest, possibly incomplete Congress', async () => {
+    const page = (offset: number) => ({ body: sponsoredEnvelope(items(offset ? 118 : 119, 250).map((b, i) => ({ ...b, number: `${offset}-${i}` })), { pagination: { count: 2000, next: 'x' } }) });
+    stub = stubFetch({ [`${M}/sponsored-legislation`]: (c) => page(Number(c.query.get('offset'))) });
+    const { result } = run({ total: 5000 });
+    await waitFor(() => expect(result.current.usable).toEqual([119]));
+    expect(result.current.blurb).toContain('Partial: the most recent');
+    expect(result.current.blurb).toContain('of 5,000 sponsored items loaded');
+  });
+});

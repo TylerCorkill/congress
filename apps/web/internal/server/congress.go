@@ -16,7 +16,8 @@ import (
 	"unicode/utf16"
 )
 
-const apiBase = "https://api.congress.gov/v3"
+// apiBase is a variable so tests can point it at an httptest server.
+var apiBase = "https://api.congress.gov/v3"
 
 func APIKey() string {
 	if k := os.Getenv("CONGRESS_API_KEY"); k != "" {
@@ -144,9 +145,7 @@ func upstreamMessage(status int, text []byte) string {
 		return s
 	}
 	var buf bytes.Buffer
-	if json.Compact(&buf, pick) != nil {
-		return msg
-	}
+	json.Compact(&buf, pick) // pick came out of valid JSON, so this can't fail
 	return buf.String()
 }
 

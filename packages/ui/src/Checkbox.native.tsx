@@ -12,8 +12,8 @@ type NativeExtras = { style?: StyleProp<ViewStyle>; testID?: string };
 export type CheckboxProps = CheckboxCommonProps & NativeExtras;
 export type SwitchProps = SwitchCommonProps & NativeExtras;
 
-function useToggle(isSelected: boolean | undefined, defaultSelected = false, onChange?: (v: boolean) => void): [boolean, () => void] {
-  const [own, setOwn] = useState(defaultSelected);
+function useToggle(isSelected: boolean | undefined, defaultSelected: boolean | undefined, onChange?: (v: boolean) => void): [boolean, () => void] {
+  const [own, setOwn] = useState(defaultSelected ?? false);
   const on = isSelected ?? own;
   return [
     on,

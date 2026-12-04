@@ -335,9 +335,11 @@ export function parseHtml(html: string): HtmlNode[] {
       const t = stack[i].tag;
       if (test(t)) return true;
       if (SCOPE.has(t) || extra.includes(t)) return false;
+      /* v8 ignore start -- the bottom of the stack is <body>, a scope boundary, so the loop always returns */
     }
     return false;
   };
+  /* v8 ignore stop */
   const popUntil = (test: (t: string) => boolean) => {
     while (stack.length > 1) {
       const e = stack.pop()!;

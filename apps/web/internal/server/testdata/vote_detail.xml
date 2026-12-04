@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<roll_call_vote>
+  <congress>119</congress>
+  <vote_date>November 20, 2025,  04:15 PM</vote_date>
+  <vote_question_text>On the Nomination (Confirmation: Jane &amp; Co &lt;Doe&gt;)</vote_question_text>
+  <vote_title>A &quot;quoted&quot; title</vote_title>
+  <vote_result_text>Nomination Confirmed (51-47)</vote_result_text>
+  <majority_requirement>1/2</majority_requirement>
+  <document>
+    <document_name>PN1272-5
+       Extra</document_name>
+    <document_title>Jane Doe, of Ohio</document_title>
+  </document>
+  <members>
+    <member>
+      <member_full>Alpha (R-AL)</member_full>
+      <last_name>Alpha</last_name>
+      <first_name>Al</first_name>
+      <party>R</party>
+      <state>AL</state>
+      <vote_cast>Yea</vote_cast>
+      <lis_member_id>S001</lis_member_id>
+    </member>
+    <member>
+      <last_name>Beta</last_name>
+      <first_name>Bea</first_name>
+      <party>D</party>
+      <state>CA</state>
+      <vote_cast>Nay</vote_cast>
+      <lis_member_id>S002</lis_member_id>
+    </member>
+    <member>
+      <last_name>Gamma</last_name>
+      <first_name></first_name>
+      <party>I</party>
+      <state>VT</state>
+      <vote_cast>Present</vote_cast>
+      <lis_member_id>S003</lis_member_id>
+    </member>
+    <member>
+      <last_name>Delta</last_name>
+      <first_name>Dee</first_name>
+      <party>D</party>
+      <state>NY</state>
+      <vote_cast>Not Voting</vote_cast>
+      <lis_member_id>S004</lis_member_id>
+    </member>
+  </members>
+</roll_call_vote>

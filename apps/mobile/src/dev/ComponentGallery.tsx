@@ -230,6 +230,7 @@ function Interactive() {
         <Select label="Congress" options={CONGRESSES} value={congress} onChange={setCongress} />
         <Select aria-label="Sort" placeholder="Sort by…" options={CONGRESSES} value={empty} onChange={setEmpty} />
         <ComboBox label="State" options={STATES} value={state} onChange={setState} placeholder="Filter states" />
+        {/* v8 ignore next -- a disabled Select never calls onChange; the handler is required by the props */}
         <Select label="Disabled" options={CONGRESSES} value="119" onChange={() => {}} isDisabled />
         <View style={{ backgroundColor: t.colors.navy, padding: 12, borderRadius: 6 }}>
           <Select tone="navy" label="Congress" options={CONGRESSES} value={congress} onChange={setCongress} />

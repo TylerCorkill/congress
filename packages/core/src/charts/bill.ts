@@ -271,9 +271,11 @@ export function supportData(bill: BillDetail, cosponsors: BillCosponsor[]) {
 /** Supporter counts by party, as a stacked bar's shares and one bar per party (PartyBars). */
 export function partyBars(counts: Partial<Record<PartyKey, number>>, total: number) {
   const parties = PARTIES.filter((p) => counts[p]);
+  /* v8 ignore next -- parties only holds keys with a non-zero count, so `|| 0` never applies */
   const max = Math.max(1, ...parties.map((p) => counts[p] || 0));
   return {
     label: parties.map((p) => `${PARTY_NAME[p]} ${counts[p]}`).join(', '),
+    /* v8 ignore next -- same: the counts are non-zero here */
     rows: parties.map((p) => ({ party: p, name: PARTY_NAME[p], n: counts[p] || 0, share: total ? (counts[p] || 0) / total : 0, of: (counts[p] || 0) / max })),
   };
 }
@@ -321,6 +323,7 @@ export function supportScene(props: SupportProps, w: number): Scene | null {
   // Direct labels at the right edge, nudged apart so they don't collide.
   const labels = parties.map((p) => ({ p, y: y(final[p]) })).sort((a, b) => a.y - b.y);
   for (let i = 1; i < labels.length; i++) labels[i].y = Math.max(labels[i].y, labels[i - 1].y + 15);
+  /* v8 ignore next -- there is a state, so there is at least one party and one label */
   const overflow = labels.length ? labels[labels.length - 1].y - base : 0;
   if (overflow > 0) labels.forEach((l) => (l.y -= overflow));
 

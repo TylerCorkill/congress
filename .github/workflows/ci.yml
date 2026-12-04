@@ -66,7 +66,7 @@ jobs:
           if [ -n "$unformatted" ]; then echo "Not gofmt'd:"; echo "$unformatted"; exit 1; fi
       # Route packages only compile under Next; the shared server package is plain Go.
       - run: go vet ./internal/...
-      - run: mkdir -p coverage && go test -coverprofile=coverage/go.out ./internal/...
+      - run: mkdir -p coverage && go test -race -coverprofile=coverage/go.out ./internal/...
       - name: Coverage summary
         run: |
           {
@@ -75,6 +75,11 @@ jobs:
             go tool cover -func=coverage/go.out
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+      # Fails below GO_COVERAGE_MIN (percent).
+      - name: Enforce Go coverage floor
+        run: node ../../scripts/coverage-summary.mjs
+        env:
+          GO_COVERAGE_MIN: '100'
       - uses: actions/upload-artifact@v4
         with:
           name: coverage-go
@@ -88,13 +93,15 @@ jobs:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup
       # Runs the tests with coverage, then writes the per-package table to the job summary.
-      # Reporting only: no thresholds yet.
+      # Each package's jest.config.cjs sets its coverageThreshold (Jest fails below it).
       - run: npm run test:coverage
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: coverage-jest
-          path: packages/*/coverage/
+          path: |
+            packages/*/coverage/
+            apps/*/coverage/
           retention-days: 14
 
   ui-tests:

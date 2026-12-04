@@ -3,5 +3,5 @@
   // native side (*.native.tsx, src/native) is checked by tsconfig.native.json.
   "extends": "@congress/tsconfig/react-library.json",
   "include": ["src", ".storybook"],
-  "exclude": ["src/**/*.native.ts", "src/**/*.native.tsx", "src/native"]
+  "exclude": ["src/**/*.native.ts", "src/**/*.native.tsx", "src/**/*.native.test.tsx", "src/native"]
 }
