@@ -270,13 +270,12 @@ export function supportData(bill: BillDetail, cosponsors: BillCosponsor[]) {
 
 /** Supporter counts by party, as a stacked bar's shares and one bar per party (PartyBars). */
 export function partyBars(counts: Partial<Record<PartyKey, number>>, total: number) {
+  // Only parties with a non-zero count, so counts[p]! below is a number.
   const parties = PARTIES.filter((p) => counts[p]);
-  /* v8 ignore next -- parties only holds keys with a non-zero count, so `|| 0` never applies */
-  const max = Math.max(1, ...parties.map((p) => counts[p] || 0));
+  const max = Math.max(1, ...parties.map((p) => counts[p]!));
   return {
     label: parties.map((p) => `${PARTY_NAME[p]} ${counts[p]}`).join(', '),
-    /* v8 ignore next -- same: the counts are non-zero here */
-    rows: parties.map((p) => ({ party: p, name: PARTY_NAME[p], n: counts[p] || 0, share: total ? (counts[p] || 0) / total : 0, of: (counts[p] || 0) / max })),
+    rows: parties.map((p) => ({ party: p, name: PARTY_NAME[p], n: counts[p]!, share: total ? counts[p]! / total : 0, of: counts[p]! / max })),
   };
 }
 

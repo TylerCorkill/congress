@@ -217,8 +217,16 @@ function BillLookup({ r, congress }: { r: Extract<Reading, { kind: 'bill' }>; co
         sub={!missing && q.error ? <ErrorBox error={q.error} /> : undefined}
       />
     );
-  /* v8 ignore next -- billStage() always returns a stage for a loaded bill, so the stage guard never fails */
-  return <LinkRow href={hrefOf(r, congress)} lead={ordinal(congress)} text={bill.title || label(r.type, r.number)} sub={meta} aside={stage && <BillStage stage={stage} />} />;
+  return (
+    <LinkRow
+      href={hrefOf(r, congress)}
+      lead={ordinal(congress)}
+      text={bill.title || label(r.type, r.number)}
+      sub={meta}
+      /* v8 ignore next -- billStage() always returns a stage for a loaded bill, so the stage guard never fails */
+      aside={stage && <BillStage stage={stage} />}
+    />
+  );
 }
 
 // ---------- members by name ----------

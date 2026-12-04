@@ -156,9 +156,7 @@ type HousePartyTotal = { yeaTotal?: number; nayTotal?: number; presentTotal?: nu
 export function houseVoteRow(v: HouseVoteLike, detail?: (HouseVoteLike & { voteQuestion?: string; votePartyTotal?: HousePartyTotal[] }) | null): VoteRow {
   const d = detail || undefined;
   const totals = d?.votePartyTotal;
-  // sum() only runs when totals is non-empty, so the `|| []` fallback never applies.
-  /* v8 ignore next */
-  const sum = (k: 'yeaTotal' | 'nayTotal') => (totals || []).reduce((n, p) => n + (p[k] || 0), 0);
+  const sum = (rows: HousePartyTotal[], k: 'yeaTotal' | 'nayTotal') => rows.reduce((n, p) => n + (p[k] || 0), 0);
   const type = v.legislationType || '';
   return {
     chamber: 'House',
@@ -172,8 +170,8 @@ export function houseVoteRow(v: HouseVoteLike, detail?: (HouseVoteLike & { voteQ
     title: '',
     kind: v.voteType,
     result: d?.result || v.result || '',
-    yes: totals?.length ? sum('yeaTotal') : undefined,
-    no: totals?.length ? sum('nayTotal') : undefined,
+    yes: totals?.length ? sum(totals, 'yeaTotal') : undefined,
+    no: totals?.length ? sum(totals, 'nayTotal') : undefined,
   };
 }
 

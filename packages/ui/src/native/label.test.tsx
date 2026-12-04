@@ -38,5 +38,7 @@ describe('textOf', () => {
   test('elements without text, and nothing, give an empty string', () => {
     expect(textOf(<View />)).toBe('');
     expect(textOf(null)).toBe('');
+    // Children.toArray keeps a bigint child; textOf reads only strings, numbers and elements.
+    expect(textOf(10n)).toBe('');
   });
 });

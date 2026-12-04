@@ -105,8 +105,7 @@ export function ItemList<T, D>({ items, cfg, details, empty = 'Nothing found.', 
         shown.map(({ k, r, pending }, i) => <RowView key={k} r={r} pending={pending} first={i === 0} />)
       ) : (
         <Empty>
-          {/* v8 ignore next -- this list is never filtered here, so it is empty only when there are no items */}
-          {items.length ? 'Nothing on this page matches.' : empty}
+          {empty}
         </Empty>
       )}
     </View>

@@ -86,8 +86,7 @@ export function stateTiles(fp: Fingerprint, members: FPMember[], bills: FPBill[]
     const value = measure === 'per' ? per : people ? n : null;
     const text = value == null ? undefined : measure === 'per' ? (per! >= 10 ? Math.round(per!).toString() : per!.toFixed(1)) : n.toLocaleString();
     const label = people
-      ? /* v8 ignore next -- the inner `people ?` is always true here */
-        `${stateName(code)}: ${n.toLocaleString()} bill${n === 1 ? '' : 's'} from ${people} ${party ? PARTY_NAME[party] : 'member' + (people === 1 ? '' : 's')}${people ? `, ${(n / people).toFixed(1)} per member` : ''}`
+      ? `${stateName(code)}: ${n.toLocaleString()} bill${n === 1 ? '' : 's'} from ${people} ${party ? PARTY_NAME[party] : 'member' + (people === 1 ? '' : 's')}, ${(n / people).toFixed(1)} per member`
       : `${stateName(code)}: no ${who} in the delegation`;
     return { code, col, row, value, text, label, href: stateHref(code) };
   });

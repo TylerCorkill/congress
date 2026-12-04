@@ -26,7 +26,6 @@ export function label(children: ReactNode, style: StyleProp<TextStyle>, maxFontS
 /** The text of a node, for an accessibility label ('' when it holds elements only). */
 export function textOf(node: ReactNode): string {
   return Children.toArray(node)
-    /* v8 ignore next -- Children.toArray leaves only strings, numbers and elements */
     .map((c) => (typeof c === 'string' || typeof c === 'number' ? String(c) : isValidElement<{ children?: ReactNode }>(c) ? textOf(c.props.children) : ''))
     .join('');
 }
