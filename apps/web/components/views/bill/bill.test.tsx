@@ -184,8 +184,10 @@ describe('SummariesTab and TextTab', () => {
 
   test('summaries: loading, a latest with older folded, none, and error', async () => {
     stub = stubFetch({ [`${B}/summaries`]: { body: { summaries: [{ actionDesc: 'New', actionDate: '2025-02-01', updateDate: '2025-02-02', text: '<p>new</p>' }, { actionDate: '2025-01-01', updateDate: '2025-01-02' }, { actionDesc: '', updateDate: '2024-01-01' }] } } });
+    const release = stub.hold();
     const { unmount } = renderWithStore(<SummariesTab arg={arg} />);
     expect(screen.getByText('Loading summaries…')).toBeInTheDocument();
+    release();
     expect(await screen.findByText(/New · Feb 1, 2025/)).toBeInTheDocument();
     expect(screen.getAllByText(/Summary ·/).length).toBeGreaterThan(0);
     unmount();
@@ -208,8 +210,10 @@ describe('SummariesTab and TextTab', () => {
 
   test('text versions: loading, links with safe urls only, no type or date, none, error', async () => {
     stub = stubFetch({ [`${B}/text`]: { body: { textVersions: [{ type: 'Enrolled', date: '2025-07-04', formats: [{ type: 'PDF', url: 'https://x.gov/a.pdf' }, { url: 'https://x.gov/b' }, { type: 'Bad', url: 'javascript:x' }] }, { formats: undefined }] } } });
+    const release = stub.hold();
     const { unmount } = renderWithStore(<TextTab arg={arg} />);
     expect(screen.getByText('Loading text versions…')).toBeInTheDocument();
+    release();
     expect(await screen.findByRole('link', { name: 'PDF ↗' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Link ↗' })).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Bad ↗' })).toBeNull();

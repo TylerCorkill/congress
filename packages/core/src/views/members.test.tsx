@@ -17,8 +17,10 @@ const all = [memberListItem(), memberListItemHouse(), memberListItemSparse()];
 describe('useMembersView', () => {
   test('the Congress list: loads, sorts by name, defaults to current members', async () => {
     stub = stubFetch({ [`/api/cg/member/congress/${C}`]: { body: membersEnvelope(all) } });
+    const release = stub.hold();
     const { result } = renderHookWithStore(() => useMembersView(params()));
     expect(result.current.loading).toBe(true);
+    release();
     expect(result.current.eyebrow).toBe(`${ordinal(C)} Congress`);
     await waitFor(() => expect(result.current.loading).toBe(false));
     expect(result.current.status).toBe('current');

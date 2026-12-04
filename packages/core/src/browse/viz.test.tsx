@@ -134,8 +134,10 @@ describe('useNominationMargins', () => {
       '/api/votes/senate/119/1': { body: senateVoteList({ votes: [senateVoteListItem({ issue: 'PN12-3', question: 'On the Nomination', result: 'Confirmed', yeas: 52, nays: 46 }), senateVoteListItem({ issue: 'H.R. 1' })] }) },
       '/api/votes/senate/119/2': { body: senateVoteList({ votes: [senateVoteListItem({ roll: 2, issue: 'PN5', question: 'On the Cloture Motion', result: 'Cloture Motion Agreed to', yeas: 60, nays: 40, title: '' })] }) },
     });
+    const release = stub.hold();
     const { result } = renderHookWithStore(() => useNominationMargins({ congress: 119 }));
     expect(result.current.loading).toBe(true);
+    release();
     await waitFor(() => expect(result.current.loading).toBe(false));
     expect(result.current.votes).toHaveLength(2);
     expect(result.current.confirmations).toBe(1);

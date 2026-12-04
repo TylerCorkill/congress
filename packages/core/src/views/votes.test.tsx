@@ -45,8 +45,10 @@ describe('useVotesView', () => {
   test('default session probes the later one; both chambers merge and sort newest first', async () => {
     clock(secondYear);
     stub = stubFetch({ [`${H}/2`]: list(2), ...detailRoutes(2), ...senateRoutes(2) });
+    const release = stub.hold();
     const { result } = renderHookWithStore(() => useVotesView(params()));
     expect(result.current.loading).toBe(true);
+    release();
     await waitFor(() => expect(result.current.loading).toBe(false));
     expect(result.current.session).toBe(2);
     expect(result.current.eyebrow).toContain('2nd session');

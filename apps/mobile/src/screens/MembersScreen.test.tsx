@@ -22,8 +22,10 @@ const wide = () => jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 1024, 
 describe('MembersScreen', () => {
   test('loading, then current members; rows link to the member', async () => {
     stub = stubFetch({ [`/api/cg/member/congress/${C}`]: { delay: 30, body: membersEnvelope(all) } });
+    const release = stub.hold();
     const { navigator } = await renderWithStore(<MembersScreen params={params()} />);
     expect(screen.getByText('Loading members…')).toBeTruthy();
+    release();
     const rows = await screen.findAllByTestId('member-row');
     expect(rows).toHaveLength(1);
     expect(screen.getByText('1 members')).toBeTruthy();

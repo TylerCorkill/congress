@@ -106,8 +106,10 @@ describe('useMemberMatches', () => {
 
   test('matches accent-insensitively, formats rows', async () => {
     stub = stubFetch(route);
+    const release = stub.hold();
     const { result } = renderHookWithStore(() => useMemberMatches('warren, ', 119));
     expect(result.current.loading).toBe(true);
+    release();
     await waitFor(() => expect(result.current.loading).toBe(false));
     expect(result.current.total).toBe(2);
     expect(result.current.rows[0]).toMatchObject({ key: 'W000779', href: '/member/W000779', chamber: 'Senate', sub: 'Democratic · Massachusetts', tag: 'D-MA' });

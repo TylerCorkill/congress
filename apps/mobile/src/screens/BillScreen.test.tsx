@@ -67,8 +67,10 @@ const routes = () => ({
 describe('BillScreen', () => {
   test('loads the bill; every tab and control', async () => {
     stub = stubFetch(routes());
+    const release = stub.hold();
     const { navigator } = await renderWithStore(<BillScreen {...props} />);
     expect(screen.getByText('Loading H.R. 1…')).toBeTruthy();
+    release();
     expect(await screen.findByText('One Big Beautiful Bill Act')).toBeTruthy();
     await waitFor(() => expect(screen.queryByText('Loading amendments…')).toBeNull());
     await fireEvent.press(screen.getByTestId('chart:ProgressChart'));

@@ -21,8 +21,10 @@ const listRoutes = () => ({
 describe('BillsView', () => {
   test('lists bills with their stage, then fills in sponsors and supporter counts', async () => {
     stub = stubFetch(listRoutes());
+    const release = stub.hold();
     renderWithStore(<BillsView {...params()} />);
     expect(screen.getByText('Loading bills…')).toBeInTheDocument();
+    release();
     expect(await screen.findAllByText('One Big Beautiful Bill Act')).not.toHaveLength(0);
     expect(screen.getByText('A bill with little data')).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 1, name: 'Bills' })).toBeInTheDocument();

@@ -29,8 +29,10 @@ const routes = (over: StubRoutes = {}): StubRoutes => ({
 describe('MemberView', () => {
   test('shows the member: header, terms, sponsored list and fingerprint', async () => {
     stub = stubFetch(routes());
+    const release = stub.hold();
     renderWithStore(<MemberView {...props()} />);
     expect(screen.getByText('Loading member…')).toBeInTheDocument();
+    release();
     expect(await screen.findByRole('heading', { level: 1, name: 'Ron Wyden' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Official website ↗' })).toHaveAttribute('href', 'https://www.wyden.senate.gov');
     expect(screen.getByRole('link', { name: '(202) 224-5244' })).toHaveAttribute('href', 'tel:2022245244');
@@ -174,8 +176,10 @@ describe('MemberView', () => {
 
   test('a small member shows the short loading message; a failed fingerprint load shows its error', async () => {
     stub = stubFetch(routes({ [M]: { body: memberEnvelope(memberDetail({ sponsoredLegislation: { count: 4 } })) }, [`${M}/sponsored-legislation`]: { body: sponsoredEnvelope(items, { pagination: { count: 4 } }), delay: 50 } }));
+    const release = stub.hold(`${M}/sponsored-legislation`);
     const { unmount } = renderWithStore(<MemberView {...props()} />);
     expect(await screen.findByText('Loading sponsored bills…')).toBeInTheDocument();
+    release();
     unmount();
     stub.restore();
     stub = stubFetch(routes({ [`${M}/sponsored-legislation`]: { status: 500, body: { error: 'fp failed' } } }));

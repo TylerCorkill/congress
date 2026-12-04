@@ -31,8 +31,10 @@ const routes = () => ({
 describe('MemberScreen', () => {
   test('loading, then the member, fingerprint and sponsored bills; every control', async () => {
     stub = stubFetch(routes());
+    const release = stub.hold();
     const { navigator } = await renderWithStore(<MemberScreen {...props()} />);
     expect(screen.getByText('Loading member…')).toBeTruthy();
+    release();
     expect(await screen.findByText('Ron Wyden')).toBeTruthy();
     await waitFor(() => expect(screen.getByText('Legislative fingerprint')).toBeTruthy());
     await waitFor(() => expect(screen.getAllByTestId('bill-row').length).toBeGreaterThan(0));

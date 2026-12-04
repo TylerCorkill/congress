@@ -17,8 +17,10 @@ describe('SenateVoteView', () => {
       '/api/votes/senate/119/1': { body: senateVoteList() },
       '/api/cg/member/congress/119': { body: membersEnvelope([memberListItem()]) },
     });
+    const release = stub.hold();
     renderWithStore(<SenateVoteView {...props} />);
     expect(screen.getByText('Loading Senate roll call 372…')).toBeInTheDocument();
+    release();
     expect(await screen.findByRole('heading', { level: 1, name: 'On the Nomination' })).toBeInTheDocument();
     expect(screen.getByText(/Senate record vote 372 · /)).toBeInTheDocument();
     expect(screen.getByText('Nomination Confirmed')).toBeInTheDocument();

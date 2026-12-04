@@ -16,8 +16,10 @@ const former = () => memberListItemHouse();
 describe('MembersView', () => {
   test('lists the Congress, marks former members and links each to its page', async () => {
     stub = stubFetch({ '/api/cg/member/congress/119': { body: membersEnvelope([current(), former(), memberListItemSparse()]) } });
+    const release = stub.hold();
     renderWithStore(<MembersView {...params({ status: 'all' })} />);
     expect(screen.getByText('Loading members…')).toBeInTheDocument();
+    release();
     expect(await screen.findByText('Ron Wyden')).toBeInTheDocument();
     expect(screen.getByText('119th Congress', { selector: 'div' })).toBeInTheDocument();
     expect(screen.getAllByText('3 members').length).toBeGreaterThan(0);

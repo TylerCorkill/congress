@@ -36,8 +36,10 @@ const params = (sp: Record<string, string> = {}) => parseBillsParams(sp);
 describe('BillsScreen', () => {
   test('lists bills with supporters and sponsors, links the rows', async () => {
     stub = stubFetch(routes());
+    const release = stub.hold();
     const { navigator } = await renderWithStore(<BillsScreen params={params()} />);
     expect(screen.getByText('Loading bills…')).toBeTruthy();
+    release();
     expect((await screen.findAllByTestId('bill-row')).length).toBe(3);
     await waitFor(() => expect(screen.getAllByLabelText(/supporters/i).length).toBeGreaterThan(0));
     await fireEvent.press(screen.getAllByTestId('bill-row')[0]);
@@ -53,16 +55,22 @@ describe('BillsScreen', () => {
     await screen.findAllByTestId('bill-row');
     const refreshing = () => screen.container.queryAll((i) => !!(i.props.refreshControl as unknown))[0].props.refreshControl as { props: { refreshing: boolean; onRefresh: () => void } };
     expect(refreshing().props.refreshing).toBe(false);
-    await act(() => refreshing().props.onRefresh());
+    const release = stub.hold(`/api/cg/bill/${C}`);
+    await act(async () => {
+      refreshing().props.onRefresh();
+    });
     await waitFor(() => expect(refreshing().props.refreshing).toBe(true));
+    release();
     await waitFor(() => expect(refreshing().props.refreshing).toBe(false));
     expect(screen.getAllByTestId('bill-row').length).toBe(3);
   });
 
   test('counting, then list (the header shows progress)', async () => {
     stub = stubFetch({ ...routes(), [`/api/cg/bill/${C}/hr/1`]: { delay: 50, body: billEnvelope(billDetail()) } });
+    const release = stub.hold(`/api/cg/bill/${C}/hr/1`);
     await renderWithStore(<BillsScreen params={params({ sort: 'supporters' })} />);
     expect(await screen.findByText(/Counting supporters/)).toBeTruthy();
+    release();
     await screen.findAllByTestId('bill-row');
   });
 

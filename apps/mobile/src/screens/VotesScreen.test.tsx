@@ -39,8 +39,10 @@ const routes = () => ({
 describe('VotesScreen', () => {
   test('lists House and Senate roll calls with charts and links', async () => {
     stub = stubFetch(routes());
+    const release = stub.hold();
     const { navigator } = await renderWithStore(<VotesScreen {...params()} />);
     expect(screen.getByText('Loading roll calls…')).toBeTruthy();
+    release();
     const rows = await screen.findAllByTestId('vote-row');
     expect(rows.length).toBeGreaterThan(2);
     await waitFor(() => expect(screen.getByText(/mapped/)).toBeTruthy());

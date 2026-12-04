@@ -62,8 +62,10 @@ const amendmentRoutes = (): StubRoutes => ({
 describe('AmendmentScreen', () => {
   test('everything', async () => {
     stub = stubFetch(amendmentRoutes());
+    const release = stub.hold();
     await renderWithStore(<AmendmentScreen congress={119} type="hamdt" number="12" />);
     expect(screen.getByText('Loading H.Amdt. 12…')).toBeTruthy();
+    release();
     expect(await screen.findByText('Strike section 5')).toBeTruthy();
     await waitFor(() => expect(screen.queryByText('Loading the roll call…')).toBeNull(), { timeout: 3000 });
     await sweep();
@@ -149,8 +151,10 @@ const committeeRoutes = (): StubRoutes => ({
 describe('CommitteeScreen', () => {
   test('tabs, subcommittees, about and former', async () => {
     stub = stubFetch(committeeRoutes());
+    const release = stub.hold();
     const { navigator } = await renderWithStore(<CommitteeScreen chamber="house" code="hswm00" tab="bills" offset={0} />);
     expect(screen.getByText('Loading committee…')).toBeTruthy();
+    release();
     expect(await screen.findByText('Former committee')).toBeTruthy();
     await waitFor(() => expect(screen.getAllByTestId('collection-row').length).toBeGreaterThan(0));
     await sweep();
@@ -453,8 +457,10 @@ describe('Nomination and Treaty screens', () => {
       [`${N}/1`]: { body: { nominees: [{ prefix: 'Hon.', firstName: 'Jane', lastName: 'Roe', state: 'OH', effectiveDate: '2025-03-02', predecessorName: 'John Doe' }, { firstName: 'Solo' }] } },
       [`${N}/2`]: { status: 500, body: { error: 'x' } },
     });
+    const release = stub.hold();
     await renderWithStore(<NominationScreen congress={119} id="1272-5" />);
     expect(screen.getByText('Loading PN1272-5…')).toBeTruthy();
+    release();
     expect(await screen.findByText('Nominees')).toBeTruthy();
     await waitFor(() => expect(screen.queryByText('Loading the roll call…')).toBeNull(), { timeout: 3000 });
     await sweep();

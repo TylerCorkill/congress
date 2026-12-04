@@ -41,8 +41,10 @@ describe('SenateVoteScreen', () => {
       '/api/votes/senate/119/1': { body: senateVoteList({ votes: [senateVoteListItem({ issue: 'H.R. 1', title: 'H.R. 1, As Amended' })] }) },
       '/api/cg/member/congress/119': { body: membersEnvelope([memberListItem()]) },
     });
+    const release = stub.hold();
     await renderWithStore(<SenateVoteScreen congress={119} session={1} roll={372} />);
     expect(screen.getByText('Loading Senate roll call 372…')).toBeTruthy();
+    release();
     expect(await screen.findByText('The chamber')).toBeTruthy();
     expect(await screen.findByTestId('measure-link')).toBeTruthy();
     await sweep();
@@ -87,8 +89,10 @@ describe('HouseVoteScreen', () => {
       [`${H}/members`]: { body: houseVoteMembersEnvelope() },
       '/api/cg/house-vote/119/1': { body: houseVotesEnvelope(undefined, { pagination: { count: 190 } }) },
     });
+    const release = stub.hold();
     await renderWithStore(<HouseVoteScreen congress={119} session={1} roll={190} />);
     expect(screen.getByText('Loading roll call 190…')).toBeTruthy();
+    release();
     expect(await screen.findByText('How representatives voted')).toBeTruthy();
     await screen.findByText('Yes (216)', {}, { timeout: 3000 }).catch(() => undefined);
     await sweep();

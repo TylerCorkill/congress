@@ -71,8 +71,10 @@ const routes = (over: StubRoutes = {}): StubRoutes => ({
 describe('BillView', () => {
   test('loading, then the page: header, progress, tabs and rail', async () => {
     stub = stubFetch(routes());
+    const release = stub.hold();
     renderWithStore(<BillView {...props} />);
     expect(screen.getByText('Loading H.R. 1…')).toBeInTheDocument();
+    release();
     expect(await screen.findByRole('heading', { level: 1, name: 'One Big Beautiful Bill Act' })).toBeInTheDocument();
     expect(screen.getByRole('navigation', { name: 'Breadcrumb' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Open on congress.gov' })).toHaveAttribute('href', 'https://www.congress.gov/bill/119th-congress/house-bill/1');

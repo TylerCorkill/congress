@@ -87,7 +87,9 @@ describe('ChartGallery', () => {
 
   test('a bill still loading', async () => {
     stub = stubFetch({ [B]: { delay: 50, body: billEnvelope() }, [`${B}/actions`]: { delay: 50, body: actionsEnvelope() } });
+    const release = stub.hold();
     await renderWithStore(<ChartGallery only="bill" />);
     expect(screen.getByText('Loading H.R. 82…')).toBeTruthy();
+    release();
   });
 });

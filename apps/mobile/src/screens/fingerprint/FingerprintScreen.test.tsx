@@ -31,8 +31,10 @@ const sweep = async () => {
 describe('FingerprintScreen', () => {
   test('whole Congress: totals, charts, by party, by state, picking an area lists its bills', async () => {
     stub = stubFetch({ '/api/fingerprint/101': { delay: 20, body: big() } });
+    const release = stub.hold();
     await renderWithStore(<FingerprintScreen {...props(101)} />);
     expect(screen.getByText('Loading the fingerprint…')).toBeTruthy();
+    release();
     expect(await screen.findByLabelText('Totals')).toBeTruthy();
     expect(screen.getByText('By party')).toBeTruthy();
     expect(screen.getByText('By state')).toBeTruthy();

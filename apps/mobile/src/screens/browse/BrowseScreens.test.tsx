@@ -92,8 +92,10 @@ describe('CollectionScreen states', () => {
   const amendments = CASES[0];
   test('loading, error, empty and filtered-out', async () => {
     stub = stubFetch({ ...routesFor(amendments), [`/api/cg/amendment/${C}`]: { delay: 30, body: { amendments: [amendments.item], pagination: { count: 1 } } } });
+    const release = stub.hold();
     await renderWithStore(<CollectionScreen colKey="amendments" params={{}} />);
     expect(screen.getByText('Loading amendments…')).toBeTruthy();
+    release();
     await screen.findAllByTestId('collection-row');
     await fireEvent.press(screen.getByText(/^Filters/));
     await fireEvent.changeText(screen.getByLabelText('Filter this page'), 'zzzz');

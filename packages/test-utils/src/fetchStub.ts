@@ -62,6 +62,13 @@ export type FetchStub = {
   callsTo(pathOrRe: string | RegExp): StubCall[];
   /** Add or replace routes after creation. */
   set(routes: StubRoutes): void;
+  /**
+   * Hold replies (made now or later) until the returned function is called: every reply, or only
+   * the calls to one pathname (exact or RegExp). Use it to see a loading state for certain:
+   * `const release = stub.hold(); render(...); expect(loading); release();`. A `delay` is not
+   * enough for that: a slow machine can take longer to render than the delay.
+   */
+  hold(pathOrRe?: string | RegExp): () => void;
   /** The underlying jest.spyOn mock. */
   mock: ReturnType<typeof jest.spyOn>;
   /** Restore the real fetch (call in afterEach). */
@@ -95,6 +102,17 @@ export function stubFetch(routes: StubRoutes = {}): FetchStub {
   };
   set(routes);
 
+  const holds = new Set<{ test: (c: StubCall) => boolean; until: Promise<void> }>();
+  const hold = (p?: string | RegExp) => {
+    let release!: () => void;
+    const h = { test: (c: StubCall) => (p === undefined ? true : typeof p === 'string' ? c.path === p : p.test(c.path)), until: new Promise<void>((r) => (release = r)) };
+    holds.add(h);
+    return () => {
+      holds.delete(h);
+      release();
+    };
+  };
+
   const mock = jest.spyOn(globalThis, 'fetch').mockImplementation(async (input: RequestInfo | URL, init?: RequestInit) => {
     const req = input instanceof Request ? input : new Request(input instanceof URL ? input.href : input, init);
     const url = new URL(req.url);
@@ -110,6 +128,7 @@ export function stubFetch(routes: StubRoutes = {}): FetchStub {
       : typeof hit.route === 'function'
         ? await hit.route(call)
         : hit.route;
+    for (const h of [...holds]) if (h.test(call)) await h.until;
     if (reply.error) throw reply.error;
     if (reply.delay) await new Promise((r) => setTimeout(r, reply.delay));
     const status = reply.status ?? 200;
@@ -129,6 +148,7 @@ export function stubFetch(routes: StubRoutes = {}): FetchStub {
     unmatched,
     callsTo: (p) => calls.filter((c) => (typeof p === 'string' ? c.path === p : p.test(c.path))),
     set,
+    hold,
     mock,
     restore: () => mock.mockRestore(),
   };
