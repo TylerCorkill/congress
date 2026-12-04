@@ -45,7 +45,7 @@
     "@congress/eslint-config": "*",
     "@congress/tsconfig": "*",
     "@types/react": "19.3.3",
-    "eslint": "9.39.5",
+    "eslint": "10.16.0",
     "typescript": "7.0.2"
   },
   "expo": {
