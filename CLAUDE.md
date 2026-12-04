@@ -15,7 +15,7 @@ npm run mobile:e2e     # Maestro smoke flows (apps/mobile/.maestro) on the boote
 npm run build && npm start
 npm run typecheck      # turbo run typecheck (tsc --noEmit in each package)
 npm run lint           # turbo run lint (eslint, shared flat configs)
-(cd apps/web && gofmt -l app internal && go vet ./internal/...)   # Go route handlers (route packages only compile under Next)
+(cd apps/web && gofmt -l app internal && go vet ./internal/... && go test -race ./internal/...)   # Go route handlers (route packages only compile under Next; tests use httptest upstreams and the recorded senate.gov XML in fixtures/upstream)
 npm run codegen        # turbo run codegen: openapi/patch.mjs, then RTK Query codegen → packages/congress-api/src/congressApi.generated.ts; tokens.css → packages/ui/src/tokens.generated.ts
 npm run spec:update    # re-download the official spec to packages/congress-api/openapi/congress.json
 npm run sample         # re-sample the live API → openapi/observed.json (needs a real key in apps/web/.env, ~600 requests)

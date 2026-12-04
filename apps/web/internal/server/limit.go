@@ -98,16 +98,24 @@ type visitorState struct {
 }
 
 var (
-	requestLimit   = limitFromEnv("API_RATE_LIMIT", 600, time.Minute)
-	upstreamLimit  = limitFromEnv("API_UPSTREAM_LIMIT", 1000, time.Hour)
-	totalLimit     = limitFromEnv("API_UPSTREAM_LIMIT_TOTAL", 4000, time.Hour)
-	trustedProxies = parsePrefixes(os.Getenv("API_TRUSTED_PROXIES"))
+	requestLimit, upstreamLimit, totalLimit limit
+	trustedProxies                          []netip.Prefix
 
 	limitMu       sync.Mutex
 	visitors      = map[string]*visitorState{}
 	totalUpstream bucket
 	lastSweep     time.Time
 )
+
+func init() { loadLimits() }
+
+// loadLimits reads the limits and trusted proxies from the environment.
+func loadLimits() {
+	requestLimit = limitFromEnv("API_RATE_LIMIT", 600, time.Minute)
+	upstreamLimit = limitFromEnv("API_UPSTREAM_LIMIT", 1000, time.Hour)
+	totalLimit = limitFromEnv("API_UPSTREAM_LIMIT_TOTAL", 4000, time.Hour)
+	trustedProxies = parsePrefixes(os.Getenv("API_TRUSTED_PROXIES"))
+}
 
 func parsePrefixes(s string) []netip.Prefix {
 	if strings.TrimSpace(s) == "" {
@@ -200,10 +208,10 @@ func (v *Visitor) take(which func(*visitorState) *bucket, l limit, what string, 
 	if l.off() && !total {
 		return nil
 	}
-	now := time.Now()
+	t := now()
 	limitMu.Lock()
 	defer limitMu.Unlock()
-	sweep(now)
+	sweep(t)
 	s := visitors[v.key]
 	if s == nil {
 		s = &visitorState{}
@@ -211,16 +219,16 @@ func (v *Visitor) take(which func(*visitorState) *bucket, l limit, what string, 
 	}
 	b := which(s)
 	if !l.off() {
-		if wait, ok := b.take(now, l.rate, l.burst); !ok {
-			return v.refuse(s, now, wait, fmt.Sprintf("too many %s from this address", what))
+		if wait, ok := b.take(t, l.rate, l.burst); !ok {
+			return v.refuse(s, t, wait, fmt.Sprintf("too many %s from this address", what))
 		}
 	}
 	if total {
-		if wait, ok := totalUpstream.take(now, totalLimit.rate, totalLimit.burst); !ok {
+		if wait, ok := totalUpstream.take(t, totalLimit.rate, totalLimit.burst); !ok {
 			if !l.off() {
 				b.tokens++ // not spent after all
 			}
-			return v.refuse(s, now, wait, "the server's hourly budget of congress.gov requests is spent")
+			return v.refuse(s, t, wait, "the server's hourly budget of congress.gov requests is spent")
 		}
 	}
 	return nil
@@ -289,7 +297,7 @@ const (
 var (
 	statsMu    sync.Mutex
 	stats      = map[string]*clientCounts{}
-	statsStart = time.Now()
+	statsStart = now()
 )
 
 func counts(label string) *clientCounts {
@@ -313,7 +321,7 @@ func countRequest(v *Visitor) {
 	c := counts(v.label())
 	c.requests++
 	c.upstream += v.upstream
-	flushStats(time.Now())
+	flushStats(now())
 }
 
 func countLimited(label string) {
