@@ -1,0 +1,26 @@
+# Shared job setup: Node from .nvmrc with the npm cache, optionally Go from apps/web/go.mod
+# (next build compiles the Go route handlers), then `npm ci`. Check out the repo first.
+name: Setup
+description: Node (+ Go) and workspace dependencies
+inputs:
+  go:
+    description: Also install Go
+    default: 'false'
+  install:
+    description: Run npm ci
+    default: 'true'
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version-file: .nvmrc
+        cache: npm
+    - if: inputs.go == 'true'
+      uses: actions/setup-go@v5
+      with:
+        go-version-file: apps/web/go.mod
+        cache: false # no module dependencies (no go.sum)
+    - if: inputs.install == 'true'
+      shell: bash
+      run: npm ci --no-audit --no-fund

@@ -44,6 +44,14 @@
         "codegen"
       ]
     },
+    "test": {
+      "dependsOn": [
+        "^transit",
+        "^codegen",
+        "codegen"
+      ],
+      "outputs": []
+    },
     "lint": {
       "dependsOn": [
         "^transit",
