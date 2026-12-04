@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, jest, test } from '@jest/globals';
 import { router } from 'expo-router';
-import { redirectSystemPath } from './+native-intent';
+import { redirectSystemPath } from '../../app/+native-intent';
 
 describe('redirectSystemPath', () => {
   beforeEach(() => {

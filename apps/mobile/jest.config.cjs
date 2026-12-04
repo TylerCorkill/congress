@@ -1,6 +1,6 @@
 // Unit tests for @congress/mobile. Two projects:
 //   node  `*.node.test.ts`: app.config.ts (plain Node, SWC)
-//   expo  every other test in src/ and app/: React Native under jest-expo + @testing-library/react-native
+//   expo  every other test in src/ and __tests__/ (route tests live in __tests__/app/: Expo Router bundles every file under app/): React Native under jest-expo + @testing-library/react-native
 // `~/` is src/ (as in tsconfig.json and Metro). Coverage: src/, app/ and app.config.ts.
 const node = require('@congress/test-utils/jest/node');
 const expo = require('@congress/test-utils/jest/expo');
@@ -23,7 +23,7 @@ module.exports = {
       rootDir: __dirname,
       coveragePathIgnorePatterns: NOT_EXPO,
       setupFilesAfterEnv: [...expo.setupFilesAfterEnv, '<rootDir>/jest.setup.cjs'],
-      testMatch: ['<rootDir>/{src,app}/**/*.test.{ts,tsx}'],
+      testMatch: ['<rootDir>/{src,__tests__}/**/*.test.{ts,tsx}'],
       testPathIgnorePatterns: ['/node_modules/', '\\.node\\.test\\.ts$'],
       moduleNameMapper: { ...expo.moduleNameMapper, '^~/(.*)$': '<rootDir>/src/$1' },
     },

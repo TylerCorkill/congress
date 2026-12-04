@@ -24,9 +24,9 @@ jest.mock('~/providers', () => {
 });
 jest.mock('~/config', () => ({}));
 
-import RootLayout from './_layout';
-import TabsLayout from './(tabs)/_layout';
-import TabStack, { unstable_settings } from './(tabs)/(bills,members,votes,browse,search)/_layout';
+import RootLayout from '../../app/_layout';
+import TabsLayout from '../../app/(tabs)/_layout';
+import TabStack, { unstable_settings } from '../../app/(tabs)/(bills,members,votes,browse,search)/_layout';
 
 describe('layouts', () => {
   test('root layout wraps a stack of the tabs and the not-found screen in the providers', async () => {

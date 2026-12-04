@@ -5,8 +5,8 @@ import { render, screen } from '@testing-library/react-native';
 jest.mock('~/charts/Gallery', () => require('@congress/test-utils/fixtures/mobile-stubs').stubModule());
 jest.mock('~/dev/ComponentGallery', () => require('@congress/test-utils/fixtures/mobile-stubs').stubModule());
 
-import ChartsRoute from './(tabs)/(bills,members,votes,browse,search)/dev/charts';
-import ComponentsRoute from './(tabs)/(bills,members,votes,browse,search)/dev/components';
+import ChartsRoute from '../../app/(tabs)/(bills,members,votes,browse,search)/dev/charts';
+import ComponentsRoute from '../../app/(tabs)/(bills,members,votes,browse,search)/dev/components';
 
 const g = globalThis as { __DEV__?: boolean };
 const dev = g.__DEV__;

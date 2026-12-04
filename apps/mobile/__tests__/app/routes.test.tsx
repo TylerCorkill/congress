@@ -17,7 +17,7 @@ jest.mock('~/screens/MembersScreen', () => require('@congress/test-utils/fixture
 jest.mock('~/screens/SearchScreen', () => require('@congress/test-utils/fixtures/mobile-stubs').stubModule());
 jest.mock('~/screens/VotesScreen', () => require('@congress/test-utils/fixtures/mobile-stubs').stubModule());
 
-const R = './(tabs)/(bills,members,votes,browse,search)';
+const R = '../../app/(tabs)/(bills,members,votes,browse,search)';
 type Route = { default: ComponentType };
 type Case = [name: string, load: () => Route, screen: string, valid: Record<string, string>, props: Record<string, unknown>];
 
