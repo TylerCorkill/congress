@@ -24,6 +24,7 @@
   },
   "devDependencies": {
     "@congress/eslint-config": "*",
+    "@congress/test-utils": "*",
     "@congress/tsconfig": "*",
     "@jest/globals": "30.5.2",
     "@reduxjs/toolkit": "2.16.0",

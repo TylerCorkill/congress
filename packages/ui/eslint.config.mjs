@@ -6,7 +6,7 @@ import reactNative from '@congress/eslint-config/react-native';
 // Native; native files (*.native.tsx, src/native) get the react-native rules, which ban
 // React Aria and react-dom. Shared files (*.types.ts, cx.ts, classes.ts) are checked as web
 // code, so they can't pull in either platform.
-const NATIVE = ['src/**/*.native.ts', 'src/**/*.native.tsx', 'src/native/**'];
+const NATIVE = ['src/**/*.native.ts', 'src/**/*.native.tsx', 'src/**/*.native.test.tsx', 'src/native/**'];
 
 export default defineConfig([
   {

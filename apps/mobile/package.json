@@ -8,7 +8,9 @@
     "ios": "expo run:ios",
     "android": "expo run:android",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "jest",
+    "test:coverage": "jest --coverage"
   },
   "dependencies": {
     "@congress/api": "*",
@@ -43,9 +45,14 @@
   },
   "devDependencies": {
     "@congress/eslint-config": "*",
+    "@congress/test-utils": "*",
     "@congress/tsconfig": "*",
+    "@jest/globals": "30.5.2",
+    "@swc/core": "1.16.22",
+    "@swc/jest": "0.2.39",
     "@types/react": "19.3.3",
     "eslint": "9.39.5",
+    "jest": "30.5.2",
     "typescript": "6.0.3"
   },
   "expo": {

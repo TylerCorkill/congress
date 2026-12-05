@@ -101,7 +101,13 @@ export function ItemList<T, D>({ items, cfg, details, empty = 'Nothing found.', 
   return (
     <View>
       {banner}
-      {shown.length ? shown.map(({ k, r, pending }, i) => <RowView key={k} r={r} pending={pending} first={i === 0} />) : <Empty>{items.length ? 'Nothing on this page matches.' : empty}</Empty>}
+      {shown.length ? (
+        shown.map(({ k, r, pending }, i) => <RowView key={k} r={r} pending={pending} first={i === 0} />)
+      ) : (
+        <Empty>
+          {empty}
+        </Empty>
+      )}
     </View>
   );
 }

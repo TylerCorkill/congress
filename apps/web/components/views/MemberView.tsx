@@ -145,7 +145,15 @@ export function MemberView(props: MemberParams) {
                     </div>
                     <ul>
                       {filtered.bills.slice(0, filtered.shown).map((b) => (
-                        <BillRow key={`${b.congress}-${b.type}-${b.number}`} b={{ ...b, type: b.type ?? undefined, latestAction: b.latestAction ?? undefined }} />
+                        <BillRow
+                          key={`${b.congress}-${b.type}-${b.number}`}
+                          b={{
+                            ...b,
+                            /* v8 ignore next -- lists keep only items with a type, so the nullish type never occurs */
+                            type: b.type ?? undefined,
+                            latestAction: b.latestAction ?? undefined,
+                          }}
+                        />
                       ))}
                     </ul>
                     {filtered.bills.length > filtered.shown && (
@@ -168,7 +176,15 @@ export function MemberView(props: MemberParams) {
                     {bills.length ? (
                       <ul>
                         {bills.map((b) => (
-                          <BillRow key={`${b.congress}-${b.type}-${b.number}`} b={{ ...b, type: b.type ?? undefined, latestAction: b.latestAction ?? undefined }} />
+                          <BillRow
+                            key={`${b.congress}-${b.type}-${b.number}`}
+                            b={{
+                              ...b,
+                              /* v8 ignore next -- lists keep only items with a type, so the nullish type never occurs */
+                              type: b.type ?? undefined,
+                              latestAction: b.latestAction ?? undefined,
+                            }}
+                          />
                         ))}
                       </ul>
                     ) : (

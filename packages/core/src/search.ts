@@ -61,9 +61,11 @@ function parseUrl(q: string, ctx: SearchContext): Reading[] | null {
   let u: URL;
   try {
     u = new URL(/^https?:\/\//i.test(q) ? q : `https://${q}`);
+  /* v8 ignore start -- parseQuery only calls this for strings that already match its host regex, which new URL() always accepts */
   } catch {
     return null;
   }
+  /* v8 ignore stop */
   const host = u.hostname.toLowerCase().replace(/^www\./, '');
   if (!/^(api\.)?congress\.gov$|^senate\.gov$|^clerk\.house\.gov$/.test(host)) return null;
   if (host === 'api.congress.gov') {

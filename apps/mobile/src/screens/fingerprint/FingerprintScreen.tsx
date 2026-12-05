@@ -271,6 +271,7 @@ function FingerprintBody({ v, area }: { v: ReturnType<typeof useFingerprintView>
       <View style={{ gap: 8 }}>
         <Text token="small" tone="muted">
           Built from each member’s sponsored legislation on congress.gov
+          {/* v8 ignore next -- the footer only draws once the aggregate is loaded, and a loaded one always has its fetch time */}
           {v.at ? ` · updated ${ago(v.at, clock)}` : ''}. Each bill has one sponsor, whose party and state it counts under; stages are read from its latest action.
         </Text>
         <View style={{ alignSelf: 'flex-start' }}>

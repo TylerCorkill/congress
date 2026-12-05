@@ -1,8 +1,10 @@
 // Prints one Markdown table of test coverage across the monorepo, from what the test runs left:
 //   packages/*/coverage/coverage-summary.json   Jest (`npm run test:coverage`)
+//   apps/*/coverage/coverage-summary.json       Jest, too
 //   apps/web/coverage/go.out                    Go (`go test -coverprofile=coverage/go.out ./internal/...`)
 // A package without a report is skipped. In GitHub Actions the table is also appended to the
-// job summary ($GITHUB_STEP_SUMMARY). Reporting only: it never fails on a low number.
+// job summary ($GITHUB_STEP_SUMMARY). It reports; the only failure is Go coverage below
+// GO_COVERAGE_MIN (percent, default 0). Jest enforces its own thresholds (coverageThreshold).
 import { appendFileSync, existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -11,6 +13,7 @@ const pct = (covered, total) => (total === 0 ? '–' : `${((100 * covered) / tot
 const cell = ({ covered, total }) => `${pct(covered, total)} (${covered}/${total})`;
 
 const rows = [];
+let goPct = null;
 
 for (const dir of ['packages', 'apps']) {
   for (const name of readdirSync(join(root, dir)).sort()) {
@@ -36,6 +39,7 @@ if (existsSync(goProfile)) {
   const total = [...blocks.values()].reduce((s, b) => s + b.n, 0);
   const covered = [...blocks.values()].reduce((s, b) => s + (b.hit ? b.n : 0), 0);
   rows.push(['@congress/web internal/server (Go)', cell({ covered, total }), '–', '–', '–']);
+  goPct = total === 0 ? 100 : (100 * covered) / total;
 }
 
 if (rows.length === 0) {
@@ -56,3 +60,9 @@ const table = [
 
 console.log(table);
 if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, table + '\n');
+
+const goMin = Number(process.env.GO_COVERAGE_MIN ?? 0);
+if (goPct !== null && goPct < goMin) {
+  console.error(`Go coverage ${goPct.toFixed(1)}% is below GO_COVERAGE_MIN=${goMin}%.`);
+  process.exit(1);
+}

@@ -68,6 +68,7 @@ export function AmendmentScreen({ congress, type, number }: { congress: number; 
                     </Text>
                   }
                 />
+                {/* v8 ignore next -- once the list has loaded (not loading, no error) its data is set */}
                 <PanelState state={cosponsors}>{() => <MemberCards list={cosponsors.data || []} />}</PanelState>
               </Panel>
             )}

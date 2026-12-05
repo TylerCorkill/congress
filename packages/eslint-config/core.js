@@ -32,4 +32,25 @@ export default defineConfig([
       'no-restricted-globals': ['error', ...BROWSER_ONLY.map((name) => ({ name, message: `${name} is browser-only; @congress/core also runs on React Native.` }))],
     },
   },
+  // Tests run in jsdom (*.test.tsx) and may use react-dom, @testing-library/* and DOM globals; the
+  // production code keeps the bans above. The other bans (next, react-aria-components, @congress/ui, `@/`) stay.
+  {
+    files: ['**/*.test.ts', '**/*.test.tsx'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            { name: 'react-aria-components', message: 'core holds logic and hooks only: render in @congress/ui or the apps.' },
+            { name: '@congress/ui', message: 'core holds logic and hooks only: render in the apps.' },
+          ],
+          patterns: [
+            { group: ['next', 'next/*'], message: 'core must not import Next.js: inject what it needs (see @congress/core/nav).' },
+            { group: ['@/*'], message: 'core must not import from an app.' },
+          ],
+        },
+      ],
+      'no-restricted-globals': 'off',
+    },
+  },
 ]);

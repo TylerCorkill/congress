@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<vote_summary>
+  <congress>119</congress>
+  <session>1</session>
+  <congress_year>2025</congress_year>
+  <votes>
+    <vote>
+      <vote_number>00012</vote_number>
+      <vote_date>20-Nov</vote_date>
+      <issue>PN1272-5</issue>
+      <question>On the Nomination <a href="x">Confirmation:</a>
+         Jane   Doe</question>
+      <result>Confirmed</result>
+      <vote_tally><yeas>51</yeas><nays>47</nays></vote_tally>
+      <title>Jane Doe, of Ohio</title>
+    </vote>
+    <vote>
+      <vote_number>1</vote_number>
+      <vote_date>3-Jan</vote_date>
+      <issue>H.R. 1</issue>
+      <question>On Passage</question>
+      <result>Passed</result>
+      <yeas>x</yeas>
+      <nays>Infinity</nays>
+      <title>Big bill</title>
+    </vote>
+    <vote>
+      <vote_number>2</vote_number>
+      <vote_date>garbage</vote_date>
+      <issue></issue>
+      <question></question>
+      <result></result>
+      <title></title>
+    </vote>
+    <vote>
+      <vote_number>3</vote_number>
+      <vote_date>5-Foo</vote_date>
+    </vote>
+  </votes>
+</vote_summary>

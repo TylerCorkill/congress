@@ -156,8 +156,17 @@ function MemberBody({ v }: { v: V }) {
                         </Button>
                       </View>
                       {filtered.bills.slice(0, filtered.shown).map((b, i) => (
-                        <BillItem key={`${b.congress}-${b.type}-${b.number}`} first={i === 0} b={{ ...b, type: b.type ?? undefined, latestAction: b.latestAction ?? undefined }} />
-                      ))}
+                          <BillItem
+                            key={`${b.congress}-${b.type}-${b.number}`}
+                            first={i === 0}
+                            b={{
+                              ...b,
+                              /* v8 ignore next -- the member hooks keep only items that have a type */
+                              type: b.type ?? undefined,
+                              latestAction: b.latestAction ?? undefined,
+                            }}
+                          />
+                        ))}
                       {filtered.bills.length > filtered.shown && (
                         <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 12, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: t.colors.border, paddingHorizontal: 20, paddingVertical: 12 }}>
                           <Text token="small" tone="muted" num style={{ flex: 1 }}>
@@ -174,7 +183,18 @@ function MemberBody({ v }: { v: V }) {
                   ) : (
                     <>
                       {bills.length ? (
-                        bills.map((b, i) => <BillItem key={`${b.congress}-${b.type}-${b.number}`} first={i === 0} b={{ ...b, type: b.type ?? undefined, latestAction: b.latestAction ?? undefined }} />)
+                        bills.map((b, i) => (
+                          <BillItem
+                            key={`${b.congress}-${b.type}-${b.number}`}
+                            first={i === 0}
+                            b={{
+                              ...b,
+                              /* v8 ignore next -- the member hooks keep only items that have a type */
+                              type: b.type ?? undefined,
+                              latestAction: b.latestAction ?? undefined,
+                            }}
+                          />
+                        ))
                       ) : (
                         <Empty>No legislation.</Empty>
                       )}

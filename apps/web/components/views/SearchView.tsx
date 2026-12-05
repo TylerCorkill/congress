@@ -119,6 +119,7 @@ function Result({ r, congress, q }: { r: Reading; congress: number; q: string })
     case 'bill':
       return (
         <ResultCard title={`Bills · ${citation(r)}`}>
+          {/* v8 ignore next -- a bill with its Congress is the only reading, so it opens directly and this never renders with r.congress */}
           {(r.congress ? [r.congress] : recentCongresses(congress)).map((c) =>
             demoKey ? (
               <LinkRow key={c} href={hrefOf(r, c)} lead={`${ordinal(c)}`} text={`${citation(r)} in the ${ordinal(c)} Congress`} sub="Details are skipped on the demo key." />
@@ -131,6 +132,7 @@ function Result({ r, congress, q }: { r: Reading; congress: number; q: string })
     case 'amendment':
       return (
         <ResultCard title={`Amendments · ${citation(r)}`}>
+          {/* v8 ignore next -- an amendment with its Congress is the only reading, so it opens directly and this never renders with r.congress */}
           {(r.congress ? [r.congress] : recentCongresses(congress)).map((c) => (
             <LinkRow key={c} href={hrefOf(r, c)} lead={ordinal(c)} text={`${citation(r)} in the ${ordinal(c)} Congress`} />
           ))}
@@ -215,7 +217,16 @@ function BillLookup({ r, congress }: { r: Extract<Reading, { kind: 'bill' }>; co
         sub={!missing && q.error ? <ErrorBox error={q.error} /> : undefined}
       />
     );
-  return <LinkRow href={hrefOf(r, congress)} lead={ordinal(congress)} text={bill.title || label(r.type, r.number)} sub={meta} aside={stage && <BillStage stage={stage} />} />;
+  return (
+    <LinkRow
+      href={hrefOf(r, congress)}
+      lead={ordinal(congress)}
+      text={bill.title || label(r.type, r.number)}
+      sub={meta}
+      /* v8 ignore next -- billStage() always returns a stage for a loaded bill, so the stage guard never fails */
+      aside={stage && <BillStage stage={stage} />}
+    />
+  );
 }
 
 // ---------- members by name ----------

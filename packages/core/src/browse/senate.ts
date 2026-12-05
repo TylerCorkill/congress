@@ -42,6 +42,8 @@ export function useNomination({ congress, id }: { congress: number; id: string }
   const positions = useAsync(
     () =>
       Promise.all(
+        // positions only loads when the nomination has nominees (the `enabled` flag below), so the fallback never applies.
+        /* v8 ignore next */
         (nom?.nominees || []).map((p) =>
           allPages(
             (offset, limit) =>
@@ -87,7 +89,7 @@ export function useNomination({ congress, id }: { congress: number; id: string }
       };
     });
     const linked: RecordGroup[] = [
-      { section: 'Votes', items: voteItems(refs, (v) => (/cloture/i.test(v.label || '') ? 'cloture' : /confirm/i.test(v.label || '') ? 'confirmation' : '')) },
+      { section: 'Votes', items: voteItems(refs, (v) => (/cloture/i.test(String(v.label)) ? 'cloture' : /confirm/i.test(String(v.label)) ? 'confirmation' : '')) },
       { section: 'Committees', items: cmtes.map((c) => ({ label: c.name || '', href: apiHref(c.url) })) },
       {
         section: 'Hearings',

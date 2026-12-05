@@ -1,0 +1,217 @@
+import { beforeEach, describe, expect, test } from '@jest/globals';
+import userEvent from '@testing-library/user-event';
+import { renderWithStore, screen } from '@congress/test-utils/render';
+import * as vizHooks from '@congress/core/browse/viz';
+import type { VizProps } from '@congress/core/browse/viz';
+import { HouseVotesViz, MeetingsViz, NominationsViz, RecordViz } from './index';
+import { NeedKey, VizCard } from './shared';
+import * as recordExports from './record';
+
+const { router } = jest.requireMock<{ router: { push: jest.Mock } }>('next/navigation');
+
+jest.mock('@congress/core/browse/viz', () => ({
+  ...jest.requireActual<object>('@congress/core/browse/viz'),
+  meetingLine: jest.fn((m: { title: string }) => ({ when: 'Jan 3', href: '/meeting/1', title: m.title, sub: 'Sub', status: 'Cancelled' })),
+  useMeetingsViz: jest.fn(),
+  useNominationPipeline: jest.fn(),
+  useNominationMargins: jest.fn(),
+  useRecordViz: jest.fn(),
+  useHouseVotesViz: jest.fn(),
+}));
+jest.mock('../../charts/viz', () => ({
+  PartyMap: ({ points, onSelect }: { points: unknown[]; onSelect: (i: number) => void }) => <button onClick={() => onSelect(0)}>party map {points.length}</button>,
+  MarginsChart: ({ votes, onSelect }: { votes: unknown[]; onSelect: (i: number) => void }) => <button onClick={() => onSelect(0)}>margins {votes.length}</button>,
+  CalendarHeatmap: ({ onPick }: { onPick: (p: unknown) => void }) => <button onClick={() => onPick({ date: 'd' })}>calendar</button>,
+  RecordChart: ({ issues, onSelect }: { issues: unknown[]; onSelect: (i: number) => void }) => <button onClick={() => onSelect(0)}>record chart {issues.length}</button>,
+}));
+jest.mock('next/navigation', () => {
+  const router = { push: jest.fn(), replace: jest.fn() };
+  return { router, useRouter: () => router, notFound: () => { throw new Error('NEXT_NOT_FOUND'); } };
+});
+
+const set = (fn: unknown, value: unknown) => (fn as jest.Mock).mockReturnValue(value);
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- one props object stands in for every chart's own item and detail types
+const base: VizProps<any, any> = { congress: 119, sub: '', total: 3, items: [], details: new Map(), showItems: jest.fn(), clearSignal: 0 };
+beforeEach(() => {
+  router.push.mockReset();
+  document.body.innerHTML = '';
+});
+
+describe('shared', () => {
+  test('VizCard with and without a status or actions; NeedKey', () => {
+    const { rerender } = renderWithStore(<VizCard title="T" blurb="B">kid</VizCard>);
+    expect(screen.getByText('kid')).toBeInTheDocument();
+    rerender(<VizCard title="T" blurb="B" status="3 of 4" actions={<button>Go</button>}>kid</VizCard>);
+    expect(screen.getByText('3 of 4')).toBeInTheDocument();
+    rerender(<VizCard title="T" blurb="B" actions={<button>Go</button>}>kid</VizCard>);
+    expect(screen.getByRole('button', { name: 'Go' })).toBeInTheDocument();
+    rerender(<NeedKey />);
+    expect(screen.getByText(/needs a congress.gov API key/)).toBeInTheDocument();
+  });
+
+  test('record re-exports the page helpers', () => {
+    expect(typeof recordExports.pageNum).toBe('function');
+    expect(typeof recordExports.recordPages).toBe('function');
+  });
+});
+
+describe('HouseVotesViz', () => {
+  const v = (over = {}) => ({ title: 'Party lines', blurb: 'b', demoKey: false, status: '3 mapped', canMapAll: true, mapping: false, mapLabel: 'Map all', mapAll: jest.fn(), points: [{ href: '/house-vote/119/1/1' }], label: 'lbl', ...over });
+
+  test('draws the map, maps all and opens a vote', async () => {
+    const user = userEvent.setup();
+    const model = v();
+    set(vizHooks.useHouseVotesViz, model);
+    renderWithStore(<HouseVotesViz {...base} />);
+    await user.click(screen.getByRole('button', { name: 'Map all' }));
+    expect(model.mapAll).toHaveBeenCalled();
+    await user.click(screen.getByRole('button', { name: 'party map 1' }));
+    expect(router.push).toHaveBeenCalledWith('/house-vote/119/1/1');
+  });
+
+  test('demo key needs a key; nothing to map hides the button', () => {
+    set(vizHooks.useHouseVotesViz, v({ demoKey: true, canMapAll: false }));
+    renderWithStore(<HouseVotesViz {...base} />);
+    expect(screen.getByText(/needs a congress.gov API key/)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Map all' })).toBeNull();
+  });
+});
+
+describe('MeetingsViz', () => {
+  const meeting = { href: '/meeting/1', title: 'Hearing' };
+  const v = (over = {}) => ({
+    title: 'Calendar',
+    blurb: 'b',
+    demoKey: false,
+    count: '5 meetings',
+    canFill: true,
+    fillHint: 'Fetch details',
+    filling: false,
+    fillIn: jest.fn(),
+    fillLabel: 'Fill in',
+    upcoming: [meeting],
+    strips: [{}],
+    start: 0,
+    weeks: 4,
+    today: 'd',
+    setPicked: jest.fn(),
+    picked: { date: 'd' },
+    pickedTitle: 'Jan 3',
+    pickedList: [{ ...meeting, href: '/meeting/2' }],
+    ...over,
+  });
+
+  test('upcoming meetings, the calendar, a picked day and filling in', async () => {
+    const user = userEvent.setup();
+    const model = v();
+    set(vizHooks.useMeetingsViz, model);
+    renderWithStore(<MeetingsViz {...base} />);
+    expect(screen.getByText('Coming up')).toBeInTheDocument();
+    expect(screen.getAllByText('Cancelled').length).toBeGreaterThan(0);
+    expect(screen.getByRole('heading', { name: 'Jan 3' })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'calendar' }));
+    expect(model.setPicked).toHaveBeenCalled();
+    await user.click(screen.getByRole('button', { name: 'Fill in' }));
+    expect(model.fillIn).toHaveBeenCalled();
+  });
+
+  test('waiting for details, nothing upcoming or picked, no fill, no status; demo key', () => {
+    const { rerender } = renderWithStore(<MeetingsViz {...base} />);
+    set(vizHooks.useMeetingsViz, v({ strips: [], upcoming: [], picked: null, canFill: false }));
+    rerender(<MeetingsViz {...base} />);
+    expect(screen.getByText('Waiting for meeting details…')).toBeInTheDocument();
+    expect(screen.queryByText('Coming up')).toBeNull();
+    set(vizHooks.useMeetingsViz, v({ demoKey: true }));
+    rerender(<MeetingsViz {...base} />);
+    expect(screen.getByText(/needs a congress.gov API key/)).toBeInTheDocument();
+  });
+});
+
+describe('RecordViz', () => {
+  test('a chart that opens an issue, or a loader', async () => {
+    const user = userEvent.setup();
+    set(vizHooks.useRecordViz, { title: 'Pages', blurb: 'b', list: [{ href: '/record/170/1' }], bars: [{}] });
+    const { rerender } = renderWithStore(<RecordViz {...base} />);
+    await user.click(screen.getByRole('button', { name: 'record chart 1' }));
+    expect(router.push).toHaveBeenCalledWith('/record/170/1');
+    set(vizHooks.useRecordViz, { title: 'Pages', blurb: 'b', list: [], bars: [] });
+    rerender(<RecordViz {...base} />);
+    expect(screen.getByText('Loading issues…')).toBeInTheDocument();
+  });
+});
+
+describe('NominationsViz', () => {
+  const stages = [
+    { key: 'a', label: 'In committee', n: 5, share: 0.5, color: 'red', note: 'a note' },
+    { key: 'b', label: 'Confirmed', n: 5, share: 0.5, color: 'green' },
+    { key: 'c', label: 'Withdrawn', n: 0, share: 0, color: 'grey' },
+  ];
+  const pipeline = (over = {}) => ({ q: { loading: false }, stages, picked: null, title: 'Pipeline', blurb: 'b', legend: '10 nominations', loadingMsg: 'Loading nominations…', splits: [['stage', 'Stage'], ['kind', 'Kind']], split: 'stage', setSplit: jest.fn(), pick: jest.fn<(k: string) => boolean>(() => true), ...over });
+  const margins = (over = {}) => ({ loading: false, error: undefined, votes: [{ href: '/vote/senate/119/1/5' }], median: 4, confirmations: 2, close: 1, start: 0, end: 1, title: 'Margins', blurb: 'b', empty: 'No votes.', ...over });
+
+  test('the pipeline picks a stage and the margins chart opens a vote', async () => {
+    const user = userEvent.setup();
+    const p = pipeline();
+    set(vizHooks.useNominationPipeline, p);
+    set(vizHooks.useNominationMargins, margins());
+    const items = document.createElement('div');
+    items.id = 'items';
+    items.scrollIntoView = jest.fn();
+    document.body.appendChild(items);
+    renderWithStore(<NominationsViz {...base} />, { config: { demoKey: false } });
+    await user.click(screen.getByRole('button', { name: 'In committee: 5' }));
+    expect(p.pick).toHaveBeenCalledWith('a');
+    expect(items.scrollIntoView).toHaveBeenCalled();
+    await user.click(screen.getByRole('button', { name: 'Confirmed: 5' }));
+    await user.click(screen.getByRole('button', { name: /^Confirmed\s*5$/ }));
+    await user.click(screen.getByRole('radio', { name: 'Kind' }));
+    expect(p.setSplit).toHaveBeenCalledWith('kind');
+    expect(screen.getByText(/confirmation votes/)).toBeInTheDocument();
+    expect(screen.getByText('+4')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'margins 1' }));
+    expect(router.push).toHaveBeenCalledWith('/vote/senate/119/1/5');
+  });
+
+  test('a pick that is declined, a picked stage dims others, and no #items to scroll to', async () => {
+    const user = userEvent.setup();
+    const p = pipeline({ picked: 'a', pick: jest.fn<(k: string) => boolean>(() => false) });
+    set(vizHooks.useNominationPipeline, p);
+    set(vizHooks.useNominationMargins, margins({ median: -2, confirmations: 0 }));
+    renderWithStore(<NominationsViz {...base} />, { config: { demoKey: false } });
+    await user.click(screen.getByRole('button', { name: 'Confirmed: 5' }));
+    expect(p.pick).toHaveBeenCalledWith('b');
+    expect(screen.queryByText(/confirmation votes/)).toBeNull();
+  });
+
+  test('a picked stage with no #items element and a median of zero', async () => {
+    const user = userEvent.setup();
+    set(vizHooks.useNominationPipeline, pipeline());
+    set(vizHooks.useNominationMargins, margins({ median: 0, close: 0 }));
+    renderWithStore(<NominationsViz {...base} />, { config: { demoKey: false } });
+    await user.click(screen.getByRole('button', { name: 'In committee: 5' }));
+    expect(screen.getByText('margins 1')).toBeInTheDocument();
+  });
+
+  test('loading, error and empty states', () => {
+    set(vizHooks.useNominationPipeline, pipeline({ q: { loading: true } }));
+    set(vizHooks.useNominationMargins, margins({ loading: true }));
+    const { rerender } = renderWithStore(<NominationsViz {...base} />, { config: { demoKey: false } });
+    expect(screen.getByText('Loading nominations…')).toBeInTheDocument();
+    expect(screen.getByText('Loading Senate votes…')).toBeInTheDocument();
+    set(vizHooks.useNominationPipeline, pipeline({ q: { loading: false, error: 'pipeline broke' } }));
+    set(vizHooks.useNominationMargins, margins({ votes: [], error: 'margins broke' }));
+    rerender(<NominationsViz {...base} />);
+    expect(screen.getByText(/pipeline broke/)).toBeInTheDocument();
+    expect(screen.getByText(/margins broke/)).toBeInTheDocument();
+    set(vizHooks.useNominationMargins, margins({ votes: [], error: undefined }));
+    rerender(<NominationsViz {...base} />);
+    expect(screen.getByText('No votes.')).toBeInTheDocument();
+  });
+
+  test('the pipeline needs a key on the demo key', () => {
+    set(vizHooks.useNominationPipeline, pipeline());
+    set(vizHooks.useNominationMargins, margins());
+    renderWithStore(<NominationsViz {...base} />, { config: { demoKey: true } });
+    expect(screen.getByText(/needs a congress.gov API key/)).toBeInTheDocument();
+  });
+});

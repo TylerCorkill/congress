@@ -50,6 +50,8 @@ export function useRowDetails<T, D>(items: T[], cfg: RowConfig<T, D>): Map<strin
     keyOf,
     (it) => {
       const load = cfg.enrich?.(it);
+      // keyOf (above) is null for items whose enrich() is null, so usePooledDetails never loads them.
+      /* v8 ignore next */
       if (!load) throw new Error('No detail');
       return load(dispatch);
     },

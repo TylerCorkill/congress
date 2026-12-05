@@ -1,0 +1,182 @@
+import { afterEach, describe, expect, jest, test } from '@jest/globals';
+import {
+  AMDT_LABEL, BILL_TYPES, CURRENT_CONGRESS, DAY_MS, PARTY_NAME, STATES, TYPE_LABEL, TYPE_NAME, amdtLabel, clip, congressFirstYear, congressStart, dateTime,
+  day, daysBetween, displayName, fmtDate, fmtDay, fmtMonthDay, isBillChamber, isBillType, join, label, lc, legLabel, longDay, median, ordinal, partyKey,
+  plural, safeUrl, stateCode, stripTags, toT, todayIso, typeInChamber, uniqBy,
+} from './format';
+
+afterEach(() => {
+  jest.useRealTimers();
+});
+
+describe('CURRENT_CONGRESS (computed at module load)', () => {
+  const at = async (iso: string) => {
+    jest.useFakeTimers({ now: new Date(iso) });
+    let value = 0;
+    await jest.isolateModulesAsync(async () => {
+      value = (await import('./format')).CURRENT_CONGRESS;
+    });
+    return value;
+  };
+  test.each([
+    ['2025-01-02T12:00:00Z', 119],
+    ['2026-12-31T12:00:00Z', 119],
+    ['2027-06-01T12:00:00Z', 120],
+    ['2023-01-01T12:00:00Z', 118],
+  ])('%s is the %ith Congress', async (iso, c) => {
+    expect(await at(iso)).toBe(c);
+  });
+  test('the statically imported value is a plausible Congress', () => {
+    expect(CURRENT_CONGRESS).toBeGreaterThanOrEqual(119);
+  });
+});
+
+describe('bill types', () => {
+  test('constants line up', () => {
+    expect(BILL_TYPES.every((t) => TYPE_LABEL[t] && TYPE_NAME[t])).toBe(true);
+    expect(AMDT_LABEL.samdt).toBe('S.Amdt.');
+    expect(PARTY_NAME.D).toBe('Democrats');
+  });
+  test('isBillType / isBillChamber', () => {
+    expect(isBillType('hr')).toBe(true);
+    expect(isBillType('HR')).toBe(false);
+    expect(isBillChamber('house')).toBe(true);
+    expect(isBillChamber('senate')).toBe(true);
+    expect(isBillChamber('joint')).toBe(false);
+  });
+  test.each([
+    ['hr', 'house', 'hr'], ['hres', 'house', 'hres'], ['s', 'house', 'hr'], ['sjres', 'house', 'hjres'], ['sconres', 'house', 'hconres'],
+    ['hr', 'senate', 's'], ['s', 'senate', 's'], ['hjres', 'senate', 'sjres'], ['hres', 'senate', 'sres'],
+    ['', 'house', 'hr'], ['all', 'senate', 's'], ['law', 'house', 'hr'],
+  ] as const)('typeInChamber(%s, %s) = %s', (type, chamber, out) => {
+    expect(typeInChamber(type, chamber)).toBe(out);
+  });
+});
+
+test('stateCode', () => {
+  expect(stateCode('Oregon')).toBe('OR');
+  expect(stateCode('Nowhere')).toBe('');
+  expect(stateCode()).toBe('');
+  expect(Object.keys(STATES)).toHaveLength(56);
+});
+
+test('congressFirstYear / congressStart', () => {
+  expect(congressFirstYear(1)).toBe(1789);
+  expect(congressFirstYear(119)).toBe(2025);
+  expect(congressStart(119)).toBe(Date.UTC(2025, 0, 3));
+});
+
+describe('labels', () => {
+  test('lc', () => {
+    expect(lc('HR')).toBe('hr');
+    expect(lc(undefined)).toBe('');
+    expect(lc(null)).toBe('');
+  });
+  test('label', () => {
+    expect(label('HR', 12)).toBe('H.R. 12');
+    expect(label('xyz', 1)).toBe('XYZ 1');
+    expect(label(undefined, undefined)).toBe(' ');
+  });
+  test('amdtLabel', () => {
+    expect(amdtLabel('SAMDT', 5)).toBe('S.Amdt. 5');
+    expect(amdtLabel('zz', 5)).toBe('ZZ 5');
+    expect(amdtLabel(undefined, undefined)).toBe(' ');
+  });
+  test('legLabel picks bill or amendment wording', () => {
+    expect(legLabel('hamdt', 3)).toBe('H.Amdt. 3');
+    expect(legLabel('hr', 3)).toBe('H.R. 3');
+  });
+});
+
+describe('ordinal', () => {
+  test.each([[1, '1st'], [2, '2nd'], [3, '3rd'], [4, '4th'], [11, '11th'], [12, '12th'], [13, '13th'], [21, '21st'], [101, '101st'], [111, '111th'], [119, '119th'], [0, '0th']])('%i', (n, s) => {
+    expect(ordinal(n)).toBe(s);
+  });
+});
+
+test.each([['D', 'D'], ['Democratic', 'D'], ['r', 'R'], ['Republican', 'R'], ['I', 'I'], ['ID', 'I'], ['', 'I'], [undefined, 'I'], [null, 'I']])('partyKey(%s)', (p, k) => {
+  expect(partyKey(p)).toBe(k);
+});
+
+test.each([
+  ['Wyden, Ron', 'Ron Wyden'], ['Smith, John A., Jr.', 'John A., Jr. Smith'], ['Cher', 'Cher'], ['', ''], [undefined, ''],
+])('displayName(%s)', (n, out) => {
+  expect(displayName(n)).toBe(out);
+});
+
+test('plural and join', () => {
+  expect(plural(1, 'bill')).toBe('1 bill');
+  expect(plural(2, 'bill')).toBe('2 bills');
+  expect(plural(1234, 'bill')).toBe('1,234 bills');
+  expect(join('a', '', null, undefined, 0, 'b')).toBe('a · b');
+});
+
+describe('dates', () => {
+  test('fmtDate', () => {
+    expect(fmtDate('2025-01-03')).toBe('Jan 3, 2025');
+    expect(fmtDate('2025-01-03T15:00:00Z')).toBe('Jan 3, 2025');
+    expect(fmtDate('not a date')).toBe('not a date');
+    expect(fmtDate('')).toBe('');
+    expect(fmtDate(null)).toBe('');
+    expect(fmtDate()).toBe('');
+  });
+  test('day', () => {
+    expect(day('2025-01-03T00:00:00-05:00')).toBe('Jan 3, 2025');
+    expect(day(null)).toBe('');
+  });
+  test('longDay', () => {
+    expect(longDay('2025-01-03T00:00:00-05:00')).toBe('Friday, January 3, 2025');
+    expect(longDay(undefined)).toBe('');
+  });
+  test('dateTime is shown in Eastern time', () => {
+    expect(dateTime('2025-01-03T15:30:00Z')).toBe('Jan 3, 2025, 10:30 AM ET');
+    expect(dateTime('garbage')).toBe('');
+    expect(dateTime(null)).toBe('');
+    expect(dateTime(undefined)).toBe('');
+  });
+  test('toT, fmtDay, fmtMonthDay, daysBetween', () => {
+    expect(toT('2025-01-03T12:00:00')).toBe(Date.UTC(2025, 0, 3));
+    expect(fmtDay(Date.UTC(2025, 0, 3))).toBe('Jan 3, 2025');
+    expect(fmtMonthDay(Date.UTC(2025, 0, 3))).toBe('Jan 3');
+    expect(daysBetween('2025-01-03', '2025-01-13')).toBe(10);
+    expect(DAY_MS).toBe(86400000);
+  });
+  test('todayIso is the Eastern calendar day', () => {
+    jest.useFakeTimers({ now: new Date('2025-06-01T02:00:00Z') });
+    expect(todayIso()).toBe('2025-05-31');
+    jest.setSystemTime(new Date('2025-06-01T12:00:00Z'));
+    expect(todayIso()).toBe('2025-06-01');
+  });
+});
+
+describe('text helpers', () => {
+  test('clip', () => {
+    expect(clip('  a   b\n c ')).toBe('a b c');
+    expect(clip('hello brave new world', 12)).toBe('hello…');
+    expect(clip('abcdefghijkl', 5)).toBe('abcd…');
+    expect(clip(undefined)).toBe('');
+    expect(clip('x'.repeat(300)).length).toBe(240);
+  });
+  test('stripTags', () => {
+    expect(stripTags('<p>a<b>b</b></p>')).toBe(' a b  ');
+    expect(stripTags(null)).toBe('');
+  });
+  test('safeUrl', () => {
+    expect(safeUrl('https://x.gov/a')).toBe('https://x.gov/a');
+    expect(safeUrl('HTTP://x')).toBe('HTTP://x');
+    expect(safeUrl('javascript:alert(1)')).toBeNull();
+    expect(safeUrl('')).toBeNull();
+    expect(safeUrl(undefined)).toBeNull();
+  });
+  test('uniqBy keeps the first of each key', () => {
+    expect(uniqBy([{ k: 1, v: 'a' }, { k: 2, v: 'b' }, { k: 1, v: 'c' }], (x) => x.k)).toEqual([{ k: 1, v: 'a' }, { k: 2, v: 'b' }]);
+  });
+});
+
+test('median', () => {
+  expect(median([])).toBeNull();
+  expect(median([3])).toBe(3);
+  expect(median([5, 1, 3])).toBe(3);
+  expect(median([1, 2, 4, 9])).toBe(3);
+  expect(median([1, 2])).toBe(2);
+});

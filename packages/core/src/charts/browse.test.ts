@@ -1,0 +1,269 @@
+import { describe, expect, test } from '@jest/globals';
+import { DAY_MS, toT } from '../format';
+import type { PartyLinePoint } from '../views/votes';
+import type { SenateVoteList, VoteRow } from '../votes';
+import {
+  calMeetings,
+  CHAMBER_COLOR,
+  houseVotePoints,
+  marginsSummary,
+  meetingCalendar,
+  nominationVotes,
+  nomSplits,
+  nomStages,
+  nomStatusKey,
+  partyLinePoints,
+  recordIssues,
+  rollCallTip,
+  voteMarginBars,
+  type CalMeeting,
+} from './browse';
+
+// Loosely typed inputs: these functions read a handful of fields of large generated types.
+const cast = <T>(v: unknown) => v as T;
+type Args<F> = F extends (...a: infer A) => unknown ? A : never;
+
+const row = (o: Partial<VoteRow> = {}): VoteRow => ({ chamber: 'House', congress: 119, session: 1, roll: 5, date: '2025-01-06', question: 'On Passage', issue: '', title: '', result: 'Passed', ...o });
+
+describe('rollCallTip / voteMarginBars / partyLinePoints', () => {
+  test('tip lines: legislation, issue fallback, tally', () => {
+    const tip = rollCallTip(row({ leg: ['hr', '1'], yes: 218, no: 210 }));
+    expect(tip).toEqual([{ head: [{ b: 'House roll call 5 · Jan 6, 2025' }] }, { text: 'On Passage · H.R. 1' }, { text: 'Passed · 218–210', muted: true }]);
+    expect(rollCallTip(row({ chamber: 'Senate', issue: 'PN12' }))[1]).toEqual({ text: 'On Passage · PN12' });
+    expect(rollCallTip(row())[2]).toEqual({ text: 'Passed', muted: true });
+  });
+  test('margin bars', () => {
+    const bars = voteMarginBars([row({ yes: 10, no: 4 }), row({ chamber: 'Senate' })]);
+    expect(bars.map((b) => [b.margin, b.color, b.t])).toEqual([
+      [6, CHAMBER_COLOR.House, Date.UTC(2025, 0, 6)],
+      [0, CHAMBER_COLOR.Senate, Date.UTC(2025, 0, 6)],
+    ]);
+    expect(bars[0].tip[3]).toEqual({ hint: 'Click to open' });
+  });
+  test('party-line points', () => {
+    const p: PartyLinePoint = { row: row({ chamber: 'Senate' }), d: 0.96, r: 0.04, passed: true, href: '/x', D: [48, 2], R: [2, 48] };
+    const [pt] = partyLinePoints([p]);
+    expect(pt).toMatchObject({ d: 0.96, r: 0.04, passed: true, color: CHAMBER_COLOR.Senate, href: '/x' });
+    expect(pt.tip[3]).toEqual({ hint: 'Click to open' });
+    expect(pt.tip[4]).toEqual({
+      table: [
+        ['var(--c-R)', 'Republicans', '2–48', '4% yea'],
+        ['var(--c-D)', 'Democrats', '48–2', '96% yea'],
+      ],
+    });
+  });
+});
+
+describe('houseVotePoints', () => {
+  const vote = (o: Record<string, unknown> = {}) => ({
+    houseRollCallVote: {
+      congress: 119,
+      sessionNumber: 1,
+      rollCallNumber: 7,
+      startDate: '2025-01-06T20:30:00Z',
+      voteQuestion: 'On Motion',
+      result: 'Passed',
+      legislationType: 'HR',
+      legislationNumber: '12',
+      votePartyTotal: [
+        { party: { type: 'D' }, yeaTotal: 200, nayTotal: 10 },
+        { voteParty: 'R', yeaTotal: 5, nayTotal: 205 },
+      ],
+      ...o,
+    },
+  });
+  test('skips missing, duplicate and quorum calls', () => {
+    const details = [
+      cast<Args<typeof houseVotePoints>[0] extends Iterable<infer D> ? D : never>(vote()),
+      null,
+      undefined,
+      cast<never>({}),
+      cast<never>(vote()), // duplicate session-roll
+      cast<never>(vote({ rollCallNumber: 8, votePartyTotal: [] })), // quorum call
+      cast<never>(vote({ rollCallNumber: 9, result: 'Failed', legislationType: undefined })),
+    ];
+    const pts = houseVotePoints(details);
+    expect(pts).toHaveLength(2);
+    expect(pts[0]).toMatchObject({ d: 200 / 210, r: 5 / 210, passed: true, href: '/house-vote/119/1/7' });
+    expect(pts[0].tip[0]).toEqual({ head: [{ b: expect.stringMatching(/^Roll 7 · Jan 6, 2025, 3:30 PM ET$/) }] });
+    expect(pts[0].tip[1]).toEqual({ text: 'On Motion · H.R. 12' });
+    expect(pts[0].tip[3]).toEqual({
+      table: [
+        ['var(--c-R)', 'Republicans', '5–205', '2% yea'],
+        ['var(--c-D)', 'Democrats', '200–10', '95% yea'],
+      ],
+    });
+    expect(pts[1]).toMatchObject({ passed: false, href: '/house-vote/119/1/9' });
+    expect(pts[1].tip[1]).toEqual({ text: 'On Motion' });
+  });
+  test('missing result text and an empty list', () => {
+    const [p] = houseVotePoints([cast<never>(vote({ result: undefined }))]);
+    expect(p.tip[2]).toEqual({ text: '', muted: true });
+    expect(p.passed).toBe(true);
+    expect(houseVotePoints([])).toEqual([]);
+  });
+});
+
+describe('nominations', () => {
+  const nom = (o: Record<string, unknown> = {}) => cast<Parameters<typeof nomSplits>[0][number]>({ ...o });
+  const act = (text: string, actionDate?: string) => ({ latestAction: { text, actionDate } });
+
+  test.each([
+    ['Confirmed by the Senate', 'confirmed'],
+    ['Withdrawn by President', 'withdrawn'],
+    ['Returned to the President under Rule', 'returned'],
+    ['Rejected by the Senate', 'rejected'],
+    ['Failed of confirmation', 'rejected'],
+    ['Reported by Mr. X', 'calendar'],
+    ['Placed on the Executive Calendar', 'calendar'],
+    ['Discharged from committee', 'calendar'],
+    ['Hearings held', 'hearing'],
+    ['Hearing held', 'hearing'],
+    ['Referred to committee', 'committee'],
+    ['', 'committee'],
+  ])('%s -> %s', (text, key) => expect(nomStatusKey(nom(act(text)))).toBe(key));
+  test('no latest action', () => expect(nomStatusKey(nom())).toBe('committee'));
+
+  test('splits: all, civilian, military and the four busiest civilian organizations', () => {
+    const list = [
+      ...Array.from({ length: 3 }, () => nom({ organization: 'Dept A' })),
+      ...Array.from({ length: 2 }, () => nom({ organization: 'Dept B' })),
+      nom({ organization: 'Dept C' }),
+      nom({ organization: 'Dept D' }),
+      nom({ organization: 'Dept E' }),
+      nom({ organization: 'Navy', nominationType: { isMilitary: true } }),
+      nom({}),
+    ];
+    const splits = nomSplits(list);
+    expect(splits.map((s) => [s[0], s[1]])).toEqual([['all', 'All'], ['civ', 'Civilian'], ['mil', 'Military'], ['org:Dept A', 'Dept A'], ['org:Dept B', 'Dept B'], ['org:Dept C', 'Dept C'], ['org:Dept D', 'Dept D']]);
+    const [all, civ, mil, a] = splits;
+    expect([list.filter(all[2]).length, list.filter(civ[2]).length, list.filter(mil[2]).length, list.filter(a[2]).length]).toEqual([10, 9, 1, 3]);
+    expect(nomSplits([])).toHaveLength(3);
+  });
+
+  test('stages: counts, median waits, shares; empty stages hidden except committee and confirmed', () => {
+    const list = [
+      nom({ receivedDate: '2025-01-01', ...act('Referred to committee') }),
+      nom({ receivedDate: '2025-01-03', ...act('Referred to committee') }),
+      nom({ ...act('Referred to committee') }), // no received date: left out of the median
+      nom({ receivedDate: '2025-01-01', ...act('Confirmed', '2025-01-02') }),
+      nom({ receivedDate: '2025-01-01', ...act('Withdrawn', '2025-01-11') }),
+    ];
+    const stages = nomStages(list, '2025-01-11');
+    expect(stages.map((s) => [s.key, s.n])).toEqual([['committee', 3], ['confirmed', 1], ['withdrawn', 1]]);
+    expect(stages[0].note).toBe('median 9 days waiting');
+    expect(stages[1].note).toBe('median 1 day to confirm');
+    expect(stages[2].note).toBe('median 10 days until withdrawn');
+    expect(stages.map((s) => s.share)).toEqual([0.6, 0.2, 0.2]);
+    const none = nomStages([], '2025-01-11');
+    expect(none.map((s) => [s.key, s.n, s.note, s.share])).toEqual([['committee', 0, '', 0], ['confirmed', 0, '', 0]]);
+  });
+
+  test('votes on nominations from session lists', () => {
+    const item = (o: Record<string, unknown>) => ({ roll: 1, date: '2025-02-03', issue: 'PN12-3', question: 'On the Nomination', result: 'Nomination Confirmed', title: 'A title', yeas: 51, nays: 49, ...o });
+    const lists = [
+      undefined,
+      cast<SenateVoteList>({ votes: [item({}), item({ roll: 2, question: 'On the Cloture Motion', result: 'Cloture Motion Rejected', title: '', yeas: 40, nays: 55, issue: 'PN7' }), item({ issue: 'S. 5' }), item({ question: 'On Passage' }), item({ date: '' })] }),
+      cast<SenateVoteList>({}),
+    ];
+    const out = nominationVotes(lists, 119);
+    expect(out).toHaveLength(2);
+    expect(out[0]).toMatchObject({ kind: 'confirm', margin: 2, passed: true, href: '/nomination/119/12-3', t: Date.UTC(2025, 1, 3) });
+    expect(out[0].tip).toEqual([
+      { head: [{ b: 'A title' }] },
+      { text: 'Feb 3, 2025 · Senate roll call 1' },
+      { text: '51–49 · Nomination Confirmed' },
+      { hint: 'Click to open PN12-3' },
+    ]);
+    expect(out[1]).toMatchObject({ kind: 'cloture', margin: -15, passed: false, href: '/nomination/119/7' });
+    expect(out[1].tip[0]).toEqual({ head: [{ b: 'PN7' }] });
+    expect(nominationVotes([], 119)).toEqual([]);
+  });
+
+  test('summary', () => {
+    const v = (kind: 'confirm' | 'cloture', margin: number) => ({ t: 0, margin, kind, passed: true, tip: [] });
+    expect(marginsSummary([v('confirm', 50), v('confirm', -5), v('confirm', 10), v('cloture', 1)])).toEqual({ confirmations: 3, median: 10, close: 2 });
+    expect(marginsSummary([])).toEqual({ confirmations: 0, median: null, close: 0 });
+  });
+});
+
+describe('committee meetings', () => {
+  const detail = (o: Record<string, unknown> = {}) => ({
+    committeeMeeting: { eventId: '100', congress: 119, chamber: 'House', date: '2025-01-15T15:00:00Z', title: 'Hearing', meetingStatus: 'Scheduled', committees: [{ name: 'Rules' }, { name: '' }, { name: 'Ways' }], ...o },
+  });
+  test('calMeetings dedupes by event and shapes meetings', () => {
+    const map = calMeetings([cast<never>(detail()), null, undefined, cast<never>({}), cast<never>(detail({ eventId: undefined })), cast<never>(detail({ title: 'dup' })), cast<never>(detail({ eventId: '101', chamber: undefined, date: undefined, committees: undefined, title: undefined }))]);
+    expect([...map.keys()]).toEqual(['100', '101']);
+    expect(map.get('100')).toEqual({ date: '2025-01-15T15:00:00Z', title: 'Hearing', chamber: 'House', status: 'Scheduled', committees: 'Rules, Ways', href: '/committee-meeting/119/house/100' });
+    expect(map.get('101')).toMatchObject({ date: '', chamber: '', committees: '', href: '/committee-meeting/119//101' });
+  });
+
+  const m = (o: Partial<CalMeeting>): CalMeeting => ({ date: '2025-01-15T15:00:00Z', chamber: 'House', committees: '', href: '/m', ...o });
+  test('calendar window, strips (House first), upcoming', () => {
+    const now = Date.parse('2025-01-15T12:00:00Z');
+    const meetings = [
+      m({ title: 'a', chamber: 'Senate' }),
+      m({ title: 'b', chamber: 'House', date: '2025-01-14T15:00:00Z' }), // before now: not upcoming
+      m({ title: 'c', chamber: 'House', date: '2025-01-15T03:00:00Z' }), // Jan 14 evening Eastern
+      m({ title: 'd', chamber: 'House', status: 'Canceled' }),
+      m({ title: 'e', chamber: 'House', status: 'Postponed' }),
+      m({ title: 'f', chamber: 'House', date: '' }),
+      m({ title: 'g', chamber: 'Joint', date: '2025-01-16T15:00:00Z' }),
+      m({ title: 'h', chamber: 'House', date: '2025-01-15T10:00:00Z' }), // inside the 3 hour grace
+      m({ title: 'i', chamber: 'Alpha', date: '2025-01-17T15:00:00Z' }),
+    ];
+    const cal = meetingCalendar(meetings, '2025-01-15', now);
+    expect(cal.today).toBe(toT('2025-01-15'));
+    expect(cal.weeks).toBe(16);
+    // Monday of that week is Jan 13; the window starts 13 weeks earlier.
+    expect(cal.start).toBe(toT('2025-01-13') - 13 * 7 * DAY_MS);
+    expect(cal.strips.map((s) => s.name)).toEqual(['House', 'Alpha', 'Joint', 'Senate']);
+    const house = cal.strips[0].days;
+    expect(house.get(toT('2025-01-14'))!.map((x) => x.title)).toEqual(['b', 'c']);
+    expect(house.get(toT('2025-01-15'))!.map((x) => x.title)).toEqual(['h']);
+    expect(cal.upcoming.map((x) => x.title)).toEqual(['h', 'a', 'g', 'i']);
+  });
+  test('sundays, order of chamber comparison and a long list', () => {
+    const many = Array.from({ length: 10 }, (_, i) => m({ title: String(i), date: `2025-02-${10 + i}T15:00:00Z`, chamber: i % 2 ? 'Senate' : 'House' }));
+    const cal = meetingCalendar(many.reverse(), '2025-01-19', Date.parse('2025-01-01T00:00:00Z'));
+    expect(cal.start).toBe(toT('2025-01-13') - 13 * 7 * DAY_MS); // Sunday Jan 19 belongs to the week of Jan 13
+    expect(cal.strips.map((s) => s.name)).toEqual(['House', 'Senate']);
+    expect(cal.upcoming).toHaveLength(6);
+    expect(cal.upcoming.map((x) => x.title)).toEqual(['0', '1', '2', '3', '4', '5']);
+    expect(meetingCalendar([], '2025-01-15', 0).strips).toEqual([]);
+  });
+  test('chambers sort House first whichever side it is compared from', () => {
+    const cal = meetingCalendar([m({ chamber: 'Senate' }), m({ chamber: 'House' }), m({ chamber: 'Joint' })], '2025-01-15', 0);
+    expect(cal.strips.map((s) => s.name)).toEqual(['House', 'Joint', 'Senate']);
+    const cal2 = meetingCalendar([m({ chamber: 'Joint' }), m({ chamber: 'House' }), m({ chamber: 'Senate' })], '2025-01-15', 0);
+    expect(cal2.strips.map((s) => s.name)).toEqual(['House', 'Joint', 'Senate']);
+  });
+});
+
+describe('recordIssues', () => {
+  const issue = (num: number, date: string, sections: unknown[] | undefined, vol = 171) => cast<never>({ issue: { volumeNumber: vol, issueNumber: num, issueDate: date, fullIssue: sections ? { sections } : undefined } });
+  test('bars sorted oldest first, with page counts, tips and links', () => {
+    const out = recordIssues([
+      issue(2, '2025-01-03T00:00:00', [{ name: 'Senate', startPage: 'S10', endPage: 'S19' }, { name: 'House', startPage: 'H5', endPage: 'H5' }, { name: 'Extensions of Remarks', startPage: 'E1', endPage: 'E4' }, { name: 'Daily Digest', startPage: 'D1', endPage: 'D2' }, { name: 'Other', startPage: '1', endPage: '2' }]),
+      null,
+      undefined,
+      cast<never>({}),
+      issue(1, '2025-01-02T00:00:00', undefined),
+      issue(2, '2025-01-03T00:00:00', [{ name: 'Senate', startPage: 'S1', endPage: 'S2' }]), // same key: replaces
+    ]);
+    expect(out.map((o) => o.date)).toEqual(['2025-01-02', '2025-01-03']);
+    expect(out[0].bar.pages).toEqual({ senate: 0, house: 0, ext: 0, digest: 0 });
+    expect(out[0].bar.tip[2]).toEqual({ table: [] });
+    expect(out[1].bar.pages).toEqual({ senate: 2, house: 0, ext: 0, digest: 0 });
+    expect(out[1]).toMatchObject({ href: '/daily-congressional-record/171/2' });
+    expect(out[1].bar).toMatchObject({ label: 'No. 2', short: 'Jan 3' });
+    expect(out[1].bar.tip).toEqual([
+      { head: [{ b: 'Friday, January 3, 2025' }] },
+      { text: 'Vol. 171, No. 2 · 2 pages' },
+      { table: [['var(--accent)', 'Senate', 2]] },
+      { hint: 'Click to open the issue' },
+    ]);
+    const full = recordIssues([issue(3, '2025-01-04T00:00:00', [{ name: 'Senate', startPage: 'S10', endPage: 'S19' }, { name: 'House', startPage: 'H5', endPage: 'H5' }])]);
+    expect(full[0].bar.pages).toEqual({ senate: 10, house: 1, ext: 0, digest: 0 });
+  });
+});

@@ -64,7 +64,7 @@ type FingerprintPending struct {
 }
 
 // CurrentCongress is the Congress sitting now (lib/format.ts CURRENT_CONGRESS).
-func CurrentCongress() int { return (time.Now().Year()-1789)/2 + 1 }
+func CurrentCongress() int { return (now().Year()-1789)/2 + 1 }
 
 func congressFirstYear(c int) int { return 1789 + 2*(c-1) }
 
@@ -131,10 +131,16 @@ func FingerprintFor(c int, fresh bool) (any, error) {
 // requests an hour with everything else, so it stays at 4 a second.
 var upstream = time.NewTicker(250 * time.Millisecond)
 
+// pace blocks until the next upstream slot; sleep waits out a throttled retry. Tests replace both.
+var (
+	pace  = func() { <-upstream.C }
+	sleep = time.Sleep
+)
+
 // throttled is CongressAPI at the upstream pace, retrying a 429 or 5xx twice.
 func throttled(apiPath string, params map[string]string, fresh bool) (Fetched, error) {
 	for attempt := 0; ; attempt++ {
-		f, err := congressAPI(apiPath, params, fresh, func() error { <-upstream.C; return nil })
+		f, err := congressAPI(apiPath, params, fresh, func() error { pace(); return nil })
 		var he *HttpError
 		if err == nil || attempt >= 2 || !errors.As(err, &he) || (he.Status != http.StatusTooManyRequests && he.Status < 500) {
 			return f, err
@@ -143,7 +149,7 @@ func throttled(apiPath string, params map[string]string, fresh bool) (Fetched, e
 		if s, e := strconv.Atoi(he.RetryAfter); e == nil && s > 0 && s <= 600 {
 			wait = time.Duration(s) * time.Second
 		}
-		time.Sleep(wait)
+		sleep(wait)
 	}
 }
 

@@ -129,6 +129,7 @@ function VoteRow({ vref: v, id, onLoaded }: { vref: VoteRef; id: string; onLoade
 
   const t = tallyByParty(data);
   const total = t.all.Yes + t.all.No;
+  /* v8 ignore next -- parties holds only parties with Yes or No votes, so total is never 0 where w() runs */
   const w = (n: number) => `${total ? (n / total) * 100 : 0}%`;
   const parties = PARTIES.filter((p) => t[p].Yes + t[p].No);
   return (

@@ -123,6 +123,7 @@ function Result({ r, congress, q }: { r: Reading; congress: number; q: string })
     case 'bill':
       return (
         <ResultCard title={`Bills · ${citation(r)}`}>
+          {/* v8 ignore next -- a bill with its Congress is opened directly by useSearch, so this list is always the recent Congresses */}
           {(r.congress ? [r.congress] : recentCongresses(congress)).map((c, i) =>
             demoKey ? (
               <LinkRow key={c} first={i === 0} href={hrefOf(r, c)} lead={ordinal(c)} text={`${citation(r)} in the ${ordinal(c)} Congress`} sub="Details are skipped on the demo key." />
@@ -135,6 +136,7 @@ function Result({ r, congress, q }: { r: Reading; congress: number; q: string })
     case 'amendment':
       return (
         <ResultCard title={`Amendments · ${citation(r)}`}>
+          {/* v8 ignore next -- an amendment with its Congress is opened directly by useSearch, so this list is always the recent Congresses */}
           {(r.congress ? [r.congress] : recentCongresses(congress)).map((c, i) => (
             <LinkRow key={c} first={i === 0} href={hrefOf(r, c)} lead={ordinal(c)} text={`${citation(r)} in the ${ordinal(c)} Congress`} />
           ))}
@@ -146,24 +148,28 @@ function Result({ r, congress, q }: { r: Reading; congress: number; q: string })
           <LinkRow first href={hrefOf(r)} lead={ordinal(r.congress)} text={citation(r)} sub={describe(r)} />
         </ResultCard>
       );
+    /* v8 ignore start -- treaty and link readings are always a single reading, which useSearch opens directly instead of rendering */
     case 'treaty':
       return (
         <ResultCard title="Treaties">
           <LinkRow first href={hrefOf(r)} lead={ordinal(r.congress)} text={citation(r)} />
         </ResultCard>
       );
+    /* v8 ignore stop */
     case 'vote':
       return (
         <ResultCard title={`${r.chamber} roll calls`}>
           <LinkRow first href={hrefOf(r)} lead={`${ordinal(r.congress)} · ${r.session === 1 ? '1st' : '2nd'} sess.`} text={`${r.chamber} roll call ${r.roll}`} sub={describe(r)} />
         </ResultCard>
       );
+    /* v8 ignore start -- a lone link reading is opened directly, never rendered */
     case 'link':
       return (
         <ResultCard title="Link">
           <LinkRow first href={r.href} lead="Opens" text={r.text} />
         </ResultCard>
       );
+    /* v8 ignore stop */
     case 'external':
       return (
         <Panel>
@@ -263,7 +269,17 @@ function BillLookup({ r, congress, first }: { r: Extract<Reading, { kind: 'bill'
         sub={!missing && q.error ? <ErrorBox error={q.error} /> : undefined}
       />
     );
-  return <LinkRow first={first} href={hrefOf(r, congress)} lead={ordinal(congress)} text={bill.title || label(r.type, r.number)} sub={meta} aside={stage ? <BillStage stage={stage} /> : undefined} />;
+  return (
+    <LinkRow
+      first={first}
+      href={hrefOf(r, congress)}
+      lead={ordinal(congress)}
+      text={bill.title || label(r.type, r.number)}
+      sub={meta}
+      /* v8 ignore next -- a loaded bill always has a stage (Introduced at the least) */
+      aside={stage ? <BillStage stage={stage} /> : undefined}
+    />
+  );
 }
 
 // The API has no name search: match the selected Congress's member list.

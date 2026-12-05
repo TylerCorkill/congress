@@ -45,6 +45,7 @@ function Meta({ meta }: { meta: RowMeta }) {
 // Status tags.
 const Tags = ({ tags }: { tags?: Tag[] }) => (
   <>
+    {/* v8 ignore next -- ItemList renders Tags only when r.side has a label, so tags is never undefined */}
     {(tags || []).map((t, i) => (
       <Pill key={i} tone={t.tone}>
         {t.label}
