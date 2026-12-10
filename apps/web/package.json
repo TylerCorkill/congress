@@ -28,7 +28,7 @@
     "@congress/test-utils": "*",
     "@congress/tsconfig": "*",
     "@jest/globals": "30.5.2",
-    "@swc/core": "1.16.22",
+    "@swc/core": "1.16.30",
     "@swc/jest": "0.2.39",
     "@tailwindcss/postcss": "4.3.5",
     "@types/node": "26.6.11",
