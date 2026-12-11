@@ -1,9 +1,9 @@
 # Every check a change must pass, on pull requests, the merge queue and main:
-#   build      web (next build, with the Go route handlers) and the mobile JS bundle (expo export)
-#   test       unit (Jest in each package, `go test`), component (every Storybook story renders
-#              and passes axe, light and dark), E2E web and mobile (placeholders for now);
-#              unit and Go coverage go to the job summaries and the coverage-* artifacts
-#   static     lint, typecheck (all workspaces), gofmt + go vet
+#   build      web (next build) and the mobile JS bundle (expo export)
+#   test       unit (Jest in each package), component (every Storybook story renders and passes
+#              axe, light and dark), E2E web and mobile (placeholders for now); unit coverage
+#              goes to the job summary and the coverage-jest artifact
+#   static     lint, typecheck (all workspaces)
 #   links      relative links in the docs, and every same-origin link the built app renders
 # "CI passed" depends on all of them and is the one check to require in branch protection,
 # so jobs can be added or renamed here without touching the repository settings.
@@ -48,44 +48,6 @@ jobs:
       - uses: ./.github/actions/setup
       - run: npm run typecheck
 
-  go:
-    name: Go (gofmt, vet, test)
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: apps/web
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
-        with:
-          go-version-file: apps/web/go.mod
-          cache: false # no module dependencies (no go.sum)
-      - name: gofmt
-        run: |
-          unformatted="$(gofmt -l app internal)"
-          if [ -n "$unformatted" ]; then echo "Not gofmt'd:"; echo "$unformatted"; exit 1; fi
-      # Route packages only compile under Next; the shared server package is plain Go.
-      - run: go vet ./internal/...
-      - run: mkdir -p coverage && go test -race -coverprofile=coverage/go.out ./internal/...
-      - name: Coverage summary
-        run: |
-          {
-            echo '### Go coverage (internal/server)'
-            echo '```'
-            go tool cover -func=coverage/go.out
-            echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"
-      # Fails below GO_COVERAGE_MIN (percent).
-      - name: Enforce Go coverage floor
-        run: node ../../scripts/coverage-summary.mjs
-        env:
-          GO_COVERAGE_MIN: '100'
-      - uses: actions/upload-artifact@v4
-        with:
-          name: coverage-go
-          path: apps/web/coverage/
-          retention-days: 14
-
   unit:
     name: Unit tests (Jest)
     runs-on: ubuntu-latest
@@ -127,11 +89,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup
-        with:
-          go: 'true'
       - run: npm run build
-      # For the link check. A tarball keeps the Go server executable's mode, which
-      # artifacts drop. .next/cache is build cache, not needed to run.
+      # For the link check. .next/cache is build cache, not needed to run.
       - run: tar -czf web-build.tgz -C apps/web --exclude=.next/cache .next
       - uses: actions/upload-artifact@v4
         with:
@@ -218,7 +177,7 @@ jobs:
   ci-passed:
     name: CI passed
     if: always()
-    needs: [lint, typecheck, go, unit, ui-tests, web-build, mobile-bundle, links, e2e-web, e2e-mobile]
+    needs: [lint, typecheck, unit, ui-tests, web-build, mobile-bundle, links, e2e-web, e2e-mobile]
     runs-on: ubuntu-latest
     steps:
       - name: Every required job succeeded
