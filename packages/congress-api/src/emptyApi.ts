@@ -43,7 +43,7 @@ export function apiBaseQuery(path: string): BaseQueryFn<string | FetchArgs, unkn
   };
 }
 
-// What the server tells a client at startup (app/api/config/route.go).
+// What the server tells a client at startup (apps/web/app/api/config/route.ts).
 export type ServerConfig = {
   // The server has no CONGRESS_API_KEY and uses the shared DEMO_KEY (~10 requests an
   // hour): skip per-item detail lookups.

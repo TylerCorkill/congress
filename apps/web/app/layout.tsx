@@ -14,7 +14,7 @@ import { TooltipLayer } from '@/components/charts/tooltip';
 const sans = Public_Sans({ subsets: ['latin'], variable: '--font-public-sans' });
 const serif = Source_Serif_4({ subsets: ['latin'], axes: ['opsz'], variable: '--font-source-serif' });
 
-// The Go API routes (internal/server) read the same variable.
+// The API routes (lib/server) read the same variable.
 const isDemoKey = () => !process.env.CONGRESS_API_KEY;
 
 export const metadata: Metadata = {

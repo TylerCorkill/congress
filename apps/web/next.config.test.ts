@@ -10,8 +10,8 @@ describe('next.config', () => {
     ]);
   });
 
-  test('transpiles the workspace packages and enables Go routes', () => {
+  test('transpiles the workspace packages', () => {
     expect(nextConfig.transpilePackages).toEqual(['@congress/api', '@congress/core', '@congress/ui']);
-    expect(nextConfig.experimental).toEqual({ goRoutes: true });
+    expect(nextConfig.experimental).toBeUndefined();
   });
 });
