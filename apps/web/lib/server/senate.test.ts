@@ -1,0 +1,123 @@
+import { describe, expect, test } from '@jest/globals';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import { HttpError } from './errors';
+import { normalizeVote, senateVote, senateVoteList, xmlText } from './senate';
+import { serverTest, stubFetch } from './testkit';
+
+serverTest();
+
+const fixture = (name: string) => readFileSync(path.join(__dirname, 'testdata', name), 'utf8');
+
+describe('xmlText', () => {
+  test.each([
+    ['<a>x</a>', 'x'],
+    ['<a> x &amp;lt; &lt;&gt;&quot;&apos;&amp; </a>', `x &lt; <>"'&`],
+    ['<a id="1">y</a><a>z</a>', 'y'],
+    ['<ab>no</ab>', ''],
+    ['<a>\n multi\n line </a>', 'multi\n line'],
+    ['', ''],
+  ])('%j', (xml, want) => expect(xmlText(xml, 'a')).toBe(want));
+});
+
+test.each([
+  ['Yea', 'Yes'], ['aye', 'Yes'], ['Nay', 'No'], ['No', 'No'], ['Present', 'Present'], ['Present, Giving Live Pair', 'Present'], ['Not Voting', 'Not Voting'], ['', 'Not Voting'],
+])('normalizeVote(%j)', (v, want) => expect(normalizeVote(v)).toBe(want));
+
+describe('senateVote', () => {
+  test('parses a roll call', async () => {
+    const calls = stubFetch(() => new Response(fixture('vote_detail.xml')));
+    const v = await senateVote(119, 1, 12);
+    expect(calls[0].url).toBe('https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00012.xml');
+    expect(calls[0].init?.headers).toEqual({ 'User-Agent': 'Mozilla/5.0 (congress-tracker)' });
+    expect(v).toEqual({
+      chamber: 'Senate',
+      congress: 119,
+      session: 1,
+      roll: 12,
+      question: 'On the Nomination (Confirmation: Jane & Co <Doe>)',
+      description: 'A "quoted" title',
+      result: 'Nomination Confirmed (51-47)',
+      date: 'November 20, 2025,  04:15 PM',
+      source: 'https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00012.xml',
+      document: 'PN1272-5 Extra',
+      documentTitle: 'Jane Doe, of Ohio',
+      majority: '1/2',
+      members: [
+        { lisId: 'S001', name: 'Al Alpha', party: 'R', state: 'AL', vote: 'Yes' },
+        { lisId: 'S002', name: 'Bea Beta', party: 'D', state: 'CA', vote: 'No' },
+        { lisId: 'S003', name: 'Gamma', party: 'I', state: 'VT', vote: 'Present' },
+        { lisId: 'S004', name: 'Dee Delta', party: 'D', state: 'NY', vote: 'Not Voting' },
+      ],
+    });
+    expect(Object.keys(v)).toEqual(['chamber', 'congress', 'session', 'roll', 'question', 'description', 'result', 'date', 'source', 'document', 'documentTitle', 'majority', 'members']);
+  });
+
+  test('leaves out what the XML lacks', async () => {
+    stubFetch(() => new Response('<roll_call_vote><vote_question_text>Q</vote_question_text></roll_call_vote>'));
+    expect(await senateVote(119, 1, 1)).toEqual({
+      chamber: 'Senate', congress: 119, session: 1, roll: 1, question: 'Q', description: '', result: '', date: '',
+      source: 'https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00001.xml', members: [],
+    });
+  });
+
+  test('an upstream error keeps its status', async () => {
+    stubFetch(() => new Response('gone', { status: 404 }));
+    await expect(senateVote(119, 1, 9999)).rejects.toEqual(new HttpError(404, 'Could not load roll call (404) from www.senate.gov'));
+  });
+
+  test('a network failure', async () => {
+    stubFetch(() => {
+      throw new TypeError('fetch failed', { cause: new Error('ECONNRESET') });
+    });
+    await expect(senateVote(119, 1, 1)).rejects.toThrow('fetch failed: ECONNRESET');
+  });
+});
+
+describe('senateVoteList', () => {
+  test('parses a vote menu', async () => {
+    const calls = stubFetch(() => new Response(fixture('vote_list.xml')));
+    const list = await senateVoteList(119, 1);
+    expect(calls[0].url).toBe('https://www.senate.gov/legislative/LIS/roll_call_lists/vote_menu_119_1.xml');
+    const blank = { date: '', issue: '', question: '', result: '', title: '', yeas: 0, nays: 0 };
+    expect(list).toEqual({
+      chamber: 'Senate',
+      congress: 119,
+      session: 1,
+      source: 'https://www.senate.gov/legislative/LIS/roll_call_lists/vote_menu_119_1.xml',
+      votes: [
+        // vote 12 keeps its tally in a nested element the regexes read directly.
+        { roll: 12, date: '2025-11-20', issue: 'PN1272-5', question: 'On the Nomination Confirmation: Jane Doe', result: 'Confirmed', title: 'Jane Doe, of Ohio', yeas: 51, nays: 47 },
+        { roll: 1, date: '2025-01-03', issue: 'H.R. 1', question: 'On Passage', result: 'Passed', title: 'Big bill', yeas: 0, nays: 0 },
+        { ...blank, roll: 2 },
+        { ...blank, roll: 3 },
+      ],
+    });
+  });
+
+  test('dates, numbers and questions', async () => {
+    const vote = (body: string) => `<vote>${body}</vote>`;
+    stubFetch(
+      () =>
+        new Response(
+          '<congress_year>2025</congress_year>' +
+            vote('<vote_number>00007</vote_number><vote_date>3-Feb</vote_date><question><measure>On   the</measure> Motion</question><yeas>1e999</yeas><nays>x</nays>') +
+            vote('<vote_date>3-Bad</vote_date>') +
+            vote('<vote_date>nodash</vote_date>') +
+            vote('<vote_date>1-constructor</vote_date>'),
+        ),
+    );
+    const { votes } = await senateVoteList(119, 1);
+    expect(votes.map((v) => [v.roll, v.date, v.question, v.yeas, v.nays])).toEqual([
+      [7, '2025-02-03', 'On the Motion', 0, 0],
+      [0, '', '', 0, 0],
+      [0, '', '', 0, 0],
+      [0, '', '', 0, 0],
+    ]);
+  });
+
+  test('no year, no dates', async () => {
+    stubFetch(() => new Response('<vote><vote_date>3-Feb</vote_date></vote>'));
+    expect((await senateVoteList(119, 1)).votes[0].date).toBe('');
+  });
+});
