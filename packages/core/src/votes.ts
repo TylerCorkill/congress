@@ -28,7 +28,7 @@ export type RollCall = {
   result: string;
   date: string;
   source: string;
-  // Senate only (internal/server/senate.go): the measure ("H.R. 3684"), its title, and
+  // Senate only (apps/web/lib/server/senate.ts): the measure ("H.R. 3684"), its title, and
   // the majority required ("1/2", "3/5").
   document?: string;
   documentTitle?: string;
