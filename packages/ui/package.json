@@ -55,7 +55,7 @@
     "react-native-safe-area-context": "~5.11.1",
     "storybook": "11.0.1",
     "tailwindcss": "4.3.5",
-    "typescript": "6.0.3",
+    "typescript": "7.0.2",
     "vite": "8.4.1",
     "wait-on": "9.5.1"
   },
