@@ -1,6 +1,6 @@
 import type { RollCall, SenateVoteList, SenateVoteListItem, VoteMember } from '@congress/core/votes';
 
-// Senate fixtures (apps/web/app/api/vote/senate and votes/senate, internal/server/senate.go):
+// Senate fixtures (apps/web/app/api/vote/senate and votes/senate, apps/web/lib/server/senate.ts):
 // a roll call with its members, and a session's vote list. Also a House-shaped RollCall.
 
 export const voteMember = (over: Partial<VoteMember> = {}): VoteMember => ({
