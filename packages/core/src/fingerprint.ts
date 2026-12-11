@@ -4,11 +4,11 @@ import { stageFromLatest, type Stage } from './status';
 
 // The legislative fingerprint of a Congress (/fingerprint/{congress}): one aggregate per
 // Congress, built server-side from every member's sponsored legislation
-// (internal/server/fingerprint.go; its structs mirror these types, keep them in step).
+// (apps/web/lib/server/fingerprint.ts, which builds these types).
 // Every scope (party, state, party in a state, chamber) is a cut of it, made here. Pure
 // and server-safe; the loader (loadFingerprint) is in views/fingerprint.ts.
 
-export const FIRST_CONGRESS = 93; // server.FirstFingerprintCongress
+export const FIRST_CONGRESS = 93;
 
 export type FPMember = {
   bioguideId: string;
@@ -31,7 +31,7 @@ export type FPBill = {
   title: string;
   /** Index into areas; -1 when congress.gov hasn't assigned one yet. */
   area: number;
-  /** stageFromLatest of the bill's latest action (computed in Go). */
+  /** stageFromLatest of the bill's latest action (computed by the server). */
   stage: Stage;
   /** YYYY-MM-DD */
   introduced: string;
