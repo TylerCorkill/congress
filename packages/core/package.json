@@ -31,7 +31,7 @@
     "@swc/core": "1.16.30",
     "@swc/jest": "0.2.39",
     "@types/react": "19.3.3",
-    "eslint": "10.16.0",
+    "eslint": "10.17.0",
     "jest": "30.5.2",
     "react": "19.3.1",
     "react-redux": "9.3.1",
