@@ -30,7 +30,7 @@
     "@rtk-query/codegen-openapi": "2.2.0",
     "@swc/core": "1.16.30",
     "@swc/jest": "0.2.39",
-    "@types/node": "26.6.11",
+    "@types/node": "26.6.12",
     "@types/react": "19.3.3",
     "esbuild": "0.28.2",
     "esbuild-runner": "2.2.2",
