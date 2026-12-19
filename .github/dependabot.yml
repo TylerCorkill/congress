@@ -34,9 +34,12 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "react-native" # 0.x: a minor is the breaking step
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      # Pinned exactly in the root `overrides`, so even a patch bump leaves the
+      # lockfile out of step with package.json and `npm ci` fails: all versions.
       - dependency-name: "react-native-reanimated"
-        update-types: ["version-update:semver-major", "version-update:semver-minor"]
       - dependency-name: "react-native-worklets"
+      # Versioned with react-native: a newer one installs a second react-native.
+      - dependency-name: "@react-native/*"
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
       - dependency-name: "react-native-gesture-handler"
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
