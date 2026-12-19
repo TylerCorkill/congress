@@ -2,6 +2,7 @@
   "name": "@congress/test-utils",
   "version": "0.0.0",
   "private": true,
+  "license": "AGPL-3.0-or-later",
   "description": "Shared test infrastructure: Jest presets, a fetch stub, render helpers and typed fixtures",
   "type": "module",
   "exports": {

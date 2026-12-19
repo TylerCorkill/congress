@@ -2,6 +2,7 @@
   "name": "@congress/tsconfig",
   "version": "0.0.0",
   "private": true,
+  "license": "AGPL-3.0-or-later",
   "description": "Shared TypeScript configs: base, nextjs, react-library, react-native",
   "files": ["base.json", "nextjs.json", "react-library.json", "react-native.json"]
 }
