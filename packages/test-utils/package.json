@@ -22,7 +22,7 @@
     "@congress/eslint-config": "*",
     "@congress/tsconfig": "*",
     "@jest/globals": "30.5.2",
-    "@react-native/jest-preset": "0.89.0",
+    "@react-native/jest-preset": "0.88.2",
     "@swc/core": "1.16.31",
     "@swc/jest": "0.2.39",
     "@testing-library/dom": "10.4.2",
