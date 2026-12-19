@@ -97,3 +97,7 @@ only about 10 requests an hour.
 - The API's bound Congressional Record endpoints for a year or month currently
   return server errors, so the Bound Record page's year filter does too; the
   unfiltered list and single days work.
+
+## License
+
+[GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0-or-later): version 3 or, at your option, any later version.

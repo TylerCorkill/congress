@@ -2,6 +2,7 @@
   "name": "@congress/eslint-config",
   "version": "0.0.0",
   "private": true,
+  "license": "AGPL-3.0-or-later",
   "description": "Shared ESLint flat configs: next (Next.js core-web-vitals + TypeScript), react-library, core (react-library plus the platform rules of @congress/core), and react-native (apps/mobile)",
   "type": "module",
   "exports": {

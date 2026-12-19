@@ -2,6 +2,7 @@
   "name": "congress-tracker",
   "version": "2.0.0",
   "private": true,
+  "license": "AGPL-3.0-or-later",
   "description": "Track bills, their status, and which members of Congress support them (api.congress.gov)",
   "type": "module",
   "workspaces": [
