@@ -18,7 +18,7 @@
     "@congress/core": "*",
     "@congress/ui": "*",
     "@reduxjs/toolkit": "2.16.0",
-    "next": "16.5.1",
+    "next": "16.5.2",
     "react": "19.3.1",
     "react-aria-components": "1.23.0",
     "react-dom": "19.3.1",
