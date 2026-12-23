@@ -38,6 +38,6 @@
     "eslint": "10.17.0",
     "jest": "30.5.2",
     "tailwindcss": "4.3.5",
-    "typescript": "7.0.2"
+    "typescript": "7.1.2"
   }
 }
