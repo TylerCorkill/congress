@@ -12,7 +12,7 @@
     "./react-native": "./react-native.js"
   },
   "dependencies": {
-    "eslint-config-next": "16.5.2"
+    "eslint-config-next": "16.5.3"
   },
   "peerDependencies": {
     "eslint": "^9.39.5"
