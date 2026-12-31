@@ -1,20 +1,46 @@
-import type { ComponentType } from 'react';
+import { useState, type ComponentType, type ReactNode } from 'react';
 import { Pressable, View } from 'react-native';
 import type { CalMeeting } from '@congress/core/charts/browse';
-import { meetingLine, useHouseVotesViz, useMeetingsViz, useNominationMargins, useNominationPipeline, useRecordViz, type VizProps } from '@congress/core/browse/viz';
+import { meetingLine, NOMINATION_PIPELINE, useHouseVotesViz, useMeetingsViz, useNominationMargins, useNominationPipeline, useRecordViz, type VizProps } from '@congress/core/browse/viz';
 import { meetingStatusTag } from '@congress/core/browse/rows';
 import { useNavigator } from '@congress/core/nav';
-import { Button, Loading, SegmentedControl, Select } from '@congress/ui';
+import { useDemoKey } from '@congress/core/store';
+import { Button, Loading, RecordSection, SegmentedControl, Select } from '@congress/ui';
 import { Text, useTheme } from '@congress/ui/native';
 import { CalendarHeatmap, MarginsChart, PartyMap, RecordChart } from '~/charts';
 import { ErrorBox } from '~/components/common';
-import { ChartCard, KeyRequired, LinkText, NeedsKey, Panel, PanelHead, Tags } from './kit';
+import { KeyRequired, LinkText, NeedsKey, Panel, PanelHead, Tags } from './kit';
 
 // The charts above a Browse collection's list (the web's components/browse/viz), keyed
 // by collection in COLLECTION_VIZ. Data: @congress/core/browse/viz; drawing: ~/charts.
 
 type Viz = ComponentType<VizProps<unknown, unknown>>;
 const viz = <T, D>(c: ComponentType<VizProps<T, D>>) => c as unknown as Viz;
+
+// A collection chart on the page background: heading and note, then one row with the status
+// text and "Hide chart", then the chart.
+function ChartSection({ title, blurb, status, hideable = false, children }: { title: string; blurb: string; status?: string | false; hideable?: boolean; children: ReactNode }) {
+  const [hidden, setHidden] = useState(false);
+  return (
+    <RecordSection title={title} note={blurb}>
+      {status || hideable ? (
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 16, rowGap: 4 }}>
+          {!hidden && status ? (
+            <Text token="small" tone="muted" num>
+              {status}
+            </Text>
+          ) : null}
+          {hideable && (
+            <Button variant="quiet" onPress={() => setHidden((h) => !h)}>
+              {hidden ? 'Show chart' : 'Hide chart'}
+            </Button>
+          )}
+        </View>
+      ) : null}
+      {hidden ? null : <View style={{ gap: 12 }}>{children}</View>}
+    </RecordSection>
+  );
+}
 
 // ---------- House roll calls ----------
 
@@ -42,11 +68,17 @@ function HouseVotesViz({ congress, sub, total, details }: VizProps<unknown, neve
 // ---------- nominations ----------
 
 function NominationsViz({ congress, total, showItems, clearSignal }: VizProps<unknown, unknown>) {
+  const demoKey = useDemoKey();
   return (
     <>
-      <NeedsKey what="This chart">
+      {/* The stages read every nomination, which the demo key can't: they don't load at all. */}
+      {demoKey ? (
+        <ChartSection {...NOMINATION_PIPELINE}>
+          <KeyRequired />
+        </ChartSection>
+      ) : (
         <NominationPipeline congress={congress} total={total} showItems={showItems} clearSignal={clearSignal} />
-      </NeedsKey>
+      )}
       <NominationMargins congress={congress} />
     </>
   );
@@ -57,16 +89,7 @@ function NominationPipeline({ congress, total, showItems, clearSignal }: Pick<Vi
   const v = useNominationPipeline({ congress, total, showItems, clearSignal });
   const { q, stages, picked } = v;
   return (
-    <ChartCard
-      title={v.title}
-      blurb={v.blurb}
-      legend={
-        <Text token="small" tone="muted" num>
-          {v.legend}
-        </Text>
-      }
-      hideable
-    >
+    <ChartSection title={v.title} blurb={v.blurb} status={!q.error && v.legend} hideable>
       {q.loading ? (
         <Loading msg={v.loadingMsg} />
       ) : q.error ? (
@@ -128,7 +151,7 @@ function NominationPipeline({ congress, total, showItems, clearSignal }: Pick<Vi
           </View>
         </>
       )}
-    </ChartCard>
+    </ChartSection>
   );
 }
 
@@ -137,18 +160,7 @@ function NominationMargins({ congress }: { congress: number }) {
   const v = useNominationMargins({ congress });
   const { votes, median: m } = v;
   return (
-    <ChartCard
-      title={v.title}
-      blurb={v.blurb}
-      legend={
-        !v.loading && votes.length > 0 ? (
-          <Text token="small" tone="muted" num>
-            {`${votes.length.toLocaleString()} votes`}
-          </Text>
-        ) : null
-      }
-      hideable={votes.length > 0}
-    >
+    <ChartSection title={v.title} blurb={v.blurb} status={!v.loading && votes.length > 0 && `${votes.length.toLocaleString()} votes`} hideable={votes.length > 0}>
       {v.loading ? (
         <Loading msg="Loading Senate votes…" />
       ) : !votes.length ? (
@@ -177,7 +189,7 @@ function NominationMargins({ congress }: { congress: number }) {
           <MarginsChart votes={votes} start={v.start} end={v.end} onSelect={(i) => nav.push(votes[i].href)} />
         </>
       )}
-    </ChartCard>
+    </ChartSection>
   );
 }
 
@@ -205,22 +217,18 @@ function MeetingLine({ m, first }: { m: CalMeeting; first: boolean }) {
 
 function MeetingsViz({ congress, sub, details }: VizProps<unknown, never>) {
   const v = useMeetingsViz({ congress, sub, details });
+  // No count before the first meeting arrives: "0 meetings loaded" would read as a result.
   return (
-    <ChartCard hideable title={v.title} blurb={v.blurb}>
+    <ChartSection hideable title={v.title} blurb={v.blurb} status={!v.demoKey && v.strips.length > 0 && v.count}>
       {v.demoKey ? (
         <KeyRequired />
       ) : (
         <>
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 12 }}>
-            <Text token="small" tone="muted" num>
-              {v.count}
-            </Text>
-            {v.canFill && (
-              <Button variant="primary" isDisabled={v.filling} onPress={() => void v.fillIn()} accessibilityHint={v.fillHint} style={{ marginLeft: 'auto' }}>
-                {v.fillLabel}
-              </Button>
-            )}
-          </View>
+          {v.canFill && (
+            <Button variant="primary" isDisabled={v.filling} onPress={() => void v.fillIn()} accessibilityHint={v.fillHint} style={{ alignSelf: 'flex-start' }}>
+              {v.fillLabel}
+            </Button>
+          )}
           {v.upcoming.length > 0 && (
             <View>
               <Text token="label" tone="muted" caps accessibilityRole="header">
@@ -244,7 +252,7 @@ function MeetingsViz({ congress, sub, details }: VizProps<unknown, never>) {
           )}
         </>
       )}
-    </ChartCard>
+    </ChartSection>
   );
 }
 
@@ -254,9 +262,9 @@ function RecordViz({ details }: VizProps<unknown, never>) {
   const nav = useNavigator();
   const v = useRecordViz({ details });
   return (
-    <ChartCard hideable title={v.title} blurb={v.blurb}>
+    <ChartSection hideable title={v.title} blurb={v.blurb}>
       <NeedsKey>{v.list.length ? <RecordChart issues={v.bars} onSelect={(i) => nav.push(v.list[i].href)} /> : <Loading msg="Loading issues…" />}</NeedsKey>
-    </ChartCard>
+    </ChartSection>
   );
 }
 

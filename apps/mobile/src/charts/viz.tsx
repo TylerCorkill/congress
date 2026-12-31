@@ -149,7 +149,7 @@ export function MarginsChart({ votes, start, end, onSelect }: { votes: MarginVot
   return (
     <>
       <Legend items={MARGINS_LEGEND} />
-      <ChartBox scene={scene} onLayout={onLayout} onPick={onSelect} table={() => marginsTable({ votes })} />
+      <ChartBox scene={scene} onLayout={onLayout} onPage onPick={onSelect} table={() => marginsTable({ votes })} />
     </>
   );
 }
@@ -170,7 +170,7 @@ export function CalendarHeatmap<M extends CalendarMeeting>({ strips, start, week
         ))}
         <Text style={[t.text('small'), { color: t.colors.muted }]}>More</Text>
       </View>
-      <ChartBox scene={scene} onLayout={onLayout} onPick={onPick} table={() => calendarTable({ strips, start, weeks, today })} />
+      <ChartBox scene={scene} onLayout={onLayout} onPage onPick={onPick} table={() => calendarTable({ strips, start, weeks, today })} />
     </>
   );
 }
@@ -183,7 +183,7 @@ export function RecordChart({ issues, onSelect }: { issues: RecordIssueBar[]; on
   return (
     <>
       <Legend items={RECORD_LEGEND} />
-      <ChartBox scene={scene} onLayout={onLayout} onPick={onSelect} table={() => recordTable({ issues })} />
+      <ChartBox scene={scene} onLayout={onLayout} onPage onPick={onSelect} table={() => recordTable({ issues })} />
     </>
   );
 }

@@ -4,7 +4,7 @@ import * as WebBrowser from 'expo-web-browser';
 import { fireEvent, renderWithStore, screen } from '@congress/test-utils/native';
 import * as store from '@congress/core/store';
 import { MemberCards } from './parts';
-import { Breadcrumbs, ChartCard, CitedText, DetailHeader, LinkedRecords, Tags, PanelHead, ProgressStrip, SourceCard, StatTiles, useGo } from './kit';
+import { Breadcrumbs, ChartCard, CitedText, DetailHeader, LinkedRecords, NeedsKey, Tags, PanelHead, ProgressStrip, SourceCard, StatTiles, useGo } from './kit';
 
 jest.mock('@congress/core/store', () => ({ ...jest.requireActual<object>('@congress/core/store'), useFetchedAt: jest.fn(() => undefined) }));
 const useFetchedAt = store.useFetchedAt as jest.Mock;
@@ -176,6 +176,26 @@ describe('ChartCard', () => {
       </ChartCard>,
     );
     expect(screen.getByText('Hide chart')).toBeTruthy();
+  });
+});
+
+describe('NeedsKey', () => {
+  test('on the demo key it says what needs a key; with a key it shows its content', async () => {
+    await renderWithStore(
+      <NeedsKey what="The calendar">
+        <RNText>calendar</RNText>
+      </NeedsKey>,
+      { config: { demoKey: true } },
+    );
+    expect(screen.getByText(/^The calendar needs a congress.gov API key/)).toBeTruthy();
+    expect(screen.queryByText('calendar')).toBeNull();
+    await renderWithStore(
+      <NeedsKey>
+        <RNText>chart</RNText>
+      </NeedsKey>,
+      { config: { demoKey: false } },
+    );
+    expect(screen.getByText('chart')).toBeTruthy();
   });
 });
 

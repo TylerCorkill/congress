@@ -81,6 +81,12 @@ export function useHouseVotesViz({ congress, sub, total, details }: Pick<VizProp
 
 type NominationItem = NonNullable<G.GetNominationsByCongressApiResponse['nominations']>[number];
 
+/** The stages chart's heading, which shows with the demo key too (the chart doesn't load). */
+export const NOMINATION_PIPELINE = {
+  title: 'Where nominations stand',
+  blurb: 'Every nomination in this Congress by its latest action; waits run from the day the Senate received it. Click a stage to list those nominations.',
+};
+
 export function useNominationPipeline({ congress, total, showItems, clearSignal }: Pick<VizProps<NominationItem, unknown>, 'congress' | 'total' | 'showItems' | 'clearSignal'>) {
   const dispatch = useAppDispatch();
   const now = useNow();
@@ -120,8 +126,7 @@ export function useNominationPipeline({ congress, total, showItems, clearSignal 
   };
   return {
     q,
-    title: 'Where nominations stand',
-    blurb: 'Every nomination in this Congress by its latest action; waits run from the day the Senate received it. Click a stage to list those nominations.',
+    ...NOMINATION_PIPELINE,
     legend: q.loading ? `Loaded ${loaded.toLocaleString()} of ${total.toLocaleString()}` : `${subset.length.toLocaleString()} nominations`,
     loadingMsg: `Loading ${total.toLocaleString()} nominations…`,
     splits: splits.map(([k, n]) => [k, n] as [string, string]),
