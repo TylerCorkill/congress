@@ -464,20 +464,46 @@ describe('Record pages', () => {
     expect(screen.getByText('Inactive')).toBeInTheDocument();
   });
 
-  const crs = (over = {}) => ({ crumbs, eyebrow: 'CRS', status: 'Active', title: 'A report', facts, linked, apiPath: 'crsreport/R1', formats: [{ url: 'https://www.congress.gov/crs.pdf', label: 'PDF' }], summary: '<p>Sum</p>', summaryHtml: true, topics: ['Tax'], nothing: false, ...over });
-  test('CrsView variations', () => {
-    set(recordHooks.useCrsReport, { q: ok, m: crs() });
+  const crs = (over = {}) => ({
+    band: { number: 'CRS Report R1', status: 'Published June 3' },
+    title: 'A report',
+    read: [{ label: 'Read the report', url: 'https://x.gov/a' }, { label: 'Open the PDF', url: 'https://x.gov/a.pdf' }],
+    glance: [{ label: 'Number', values: [{ text: 'R1' }] }],
+    linked: [
+      { section: 'Related legislation', items: [{ href: '/bill/119/hr/1', label: 'H.R. 1', sub: 'A bill' }] },
+      { section: 'Laws', items: [{ label: 'Public Law 119-1' }] },
+      { section: 'Empty group', items: [] },
+    ],
+    summary: '<p>Sum</p>',
+    summaryHtml: true,
+    topics: ['Tax'],
+    nothing: false,
+    apiPath: 'crsreport/R1',
+    ...over,
+  });
+  test('CrsView: read it, the record and the other reports', () => {
+    const other = { href: '/crsreport/R2', number: 'R2', title: 'Another', type: 'Report', status: 'Active', date: 'Dec 30' };
+    set(recordHooks.useCrsReport, { q: ok, m: crs(), others: [other, { ...other, href: '/crsreport/R3', number: 'R3', status: '', date: '' }], allHref: '/browse/crs' });
     const { unmount } = renderWithStore(<CrsView id="R1" />);
-    expect(screen.getByText('Summary')).toBeInTheDocument();
-    expect(screen.getByText('Tax')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Read the report' })).toHaveAttribute('href', 'https://x.gov/a');
+    expect(screen.getByRole('link', { name: 'Open the PDF' })).toBeInTheDocument();
+    expect(screen.getByText('Sum')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'H.R. 1' })).toHaveAttribute('href', '/bill/119/hr/1');
+    expect(screen.getByText('Public Law 119-1')).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Empty group' })).toBeNull();
+    expect(screen.getByRole('heading', { name: 'Other reports' })).toBeInTheDocument();
+    expect(screen.getAllByRole('link', { name: 'Another' })[0]).toHaveAttribute('href', '/crsreport/R2');
+    expect(screen.getByRole('link', { name: 'All CRS reports' })).toHaveAttribute('href', '/browse/crs');
     unmount();
-    set(recordHooks.useCrsReport, { q: ok, m: crs({ summaryHtml: false, summary: 'Plain summary', status: '' }) });
+    set(recordHooks.useCrsReport, { q: ok, m: crs({ summaryHtml: false, summary: 'Plain summary' }), others: [], allHref: '/browse/crs' });
     const r2 = renderWithStore(<CrsView id="R1" />);
     expect(screen.getByText('Plain summary')).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Other reports' })).toBeNull();
     r2.unmount();
-    set(recordHooks.useCrsReport, { q: ok, m: crs({ formats: [], summary: '', topics: [], nothing: true }) });
+    set(recordHooks.useCrsReport, { q: ok, m: crs({ read: [], summary: null, topics: [], linked: [], nothing: true }), others: [], allHref: '/browse/crs' });
     renderWithStore(<CrsView id="R1" />);
     expect(screen.getByText('No documents have been published for this record yet.')).toBeInTheDocument();
+    for (const name of ['Read it', 'Summary', 'Topics']) expect(screen.queryByRole('heading', { name })).toBeNull();
   });
 
   const card = (over = {}) => ({ key: 'senate', name: 'Senate', range: 'S1-S10', pages: 10, share: 1, color: 'red', pdf: [{ url: 'https://x.gov/p.pdf', label: 'PDF' }], text: [{ url: 'https://x.gov/t', label: 'Text' }], ...over });
