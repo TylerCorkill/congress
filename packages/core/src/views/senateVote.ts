@@ -1,11 +1,15 @@
 'use client';
 
 import { useMemo } from 'react';
+import { useGetBillQuery } from '@congress/api/generated';
+import { useNow } from '../fetching';
 import { day, ordinal } from '../format';
+import { citationHref } from '../citations';
 import { senateVoteHref, votesHref } from '../routes';
 import { useDemoKey, useGetSenateVoteListQuery, useGetSenateVoteQuery } from '../store';
 import type { Crumb } from '../ui';
-import { measureHref, partyTotalsOf, senateVoteRow, withBioguide } from '../votes';
+import { splitSentence, statusSentence } from '../voteSentences';
+import { citedBill, measureHref, partyTotalsOf, senateVoteRow, senateVoteTime, voteFacts, voteQuestionText, voteTitle, withBioguide } from '../votes';
 import { useSenateBioguide } from './rollCall';
 
 // A Senate roll call (/vote/senate/{congress}/{session}/{roll}, params from
@@ -13,6 +17,10 @@ import { useSenateBioguide } from './rollCall';
 // measure's link comes from the session's vote menu (one cached request, which also bounds
 // the "next vote" link); the vote's own document is the fallback. The web view is
 // apps/web/components/views/SenateVoteView.tsx.
+//
+// The vote page's words (number, title, statusSentence, splitSentence, facts) match
+// useHouseVote's. A bill's title comes from one bill request (skipped on the DEMO_KEY), never
+// from senate.gov's text; nothing waits for it.
 
 export function useSenateVote({ congress, session, roll }: { congress: number; session: number; roll: number }) {
   const demoKey = useDemoKey();
@@ -36,7 +44,37 @@ export function useSenateVote({ congress, session, roll }: { congress: number; s
   ];
   const parties = useMemo(() => (data ? partyTotalsOf(data.members) : []), [data]);
 
+  const now = useNow();
+  // The measure voted on; for an amendment vote, what it amends.
+  const cite = data?.amendmentTo || data?.document || row?.issue || '';
+  const bill = citedBill(cite);
+  const billQ = useGetBillQuery({ congress, billType: bill?.type ?? 'hr', billNumber: bill?.number ?? 0 }, { skip: demoKey || !bill });
+  const amendment = data?.amendment ? { label: data.amendment, href: citationHref('leg', data.amendment.replace(/\s*\d+$/, ''), data.amendment.match(/\d+$/)?.[0] ?? '', congress) } : null;
+  const questionShort = data?.questionShort || data?.question || '';
+  const question = voteQuestionText(questionShort, data?.amendment);
+  const result = data?.resultShort || data?.result || '';
+  const when = senateVoteTime(data?.date, row?.date);
+  const number = `Senate vote ${roll}`;
+
   return {
+    number,
+    title: data
+      ? voteTitle({
+          measure: cite || data.amendment || '',
+          bill,
+          billTitle: billQ.currentData?.bill?.title,
+          question,
+          menuTitle: row?.title,
+          documentTitle: data.documentTitle,
+          description: data.description,
+        }) || number
+      : '',
+    statusSentence: data ? statusSentence({ chamber: 'Senate', question: questionShort, result, totals: parties, date: when.day }, new Date(now)) : '',
+    splitSentence: splitSentence(parties, { impeachment: /^(not )?guilty$/i.test(data?.resultShort || '') }),
+    /** "At a glance". */
+    facts: data
+      ? voteFacts({ chamber: 'Senate', congress, session, measure: cite, bill, amendment, question, result: row?.result || result, majority: data.majority, date: when.date, time: when.time })
+      : [],
     congress,
     session,
     roll,

@@ -89,6 +89,39 @@ export const houseVoteMembers = (over: Partial<HouseVoteMembers> = {}): HouseVot
   ...over,
 });
 
+/** House vote 355 of 2026: the farm bill's passage (H.R. 11270), 376 to 43. */
+export const houseVote355 = (over: Partial<HouseVoteDetail> = {}): HouseVoteDetail =>
+  houseVoteDetail({
+    sessionNumber: 2,
+    rollCallNumber: 355,
+    startDate: '2026-12-11T10:53:00-05:00',
+    result: 'Passed',
+    voteType: 'Yea-and-Nay',
+    voteQuestion: 'On Passage',
+    legislationType: 'HR',
+    legislationNumber: '11270',
+    votePartyTotal: [
+      { party: { name: 'Republican', type: 'R' }, voteParty: 'R', yeaTotal: 168, nayTotal: 43, presentTotal: 0, notVotingTotal: 6 },
+      { party: { name: 'Democratic', type: 'D' }, voteParty: 'D', yeaTotal: 207, nayTotal: 0, presentTotal: 0, notVotingTotal: 6 },
+      { party: { name: 'Independent', type: 'I' }, voteParty: 'I', yeaTotal: 1, nayTotal: 0, presentTotal: 0, notVotingTotal: 0 },
+    ],
+    ...over,
+  });
+
+/** The election of the Speaker: members vote a candidate's name. */
+export const houseVoteMembersSpeaker = (over: Partial<HouseVoteMembers> = {}): HouseVoteMembers =>
+  houseVoteMembers({
+    voteQuestion: 'Election of the Speaker',
+    result: 'Johnson (LA)',
+    results: [
+      { bioguideID: 'A000375', firstName: 'Jodey', lastName: 'Arrington', voteCast: 'Johnson (LA)', voteParty: 'R', voteState: 'TX' },
+      { bioguideID: 'P000197', firstName: 'Nancy', lastName: 'Pelosi', voteCast: 'Jeffries', voteParty: 'D', voteState: 'CA' },
+      { bioguideID: 'M000001', firstName: 'Pat', lastName: 'Present', voteCast: 'Present', voteParty: 'I', voteState: 'VT' },
+      { bioguideID: 'N000001', firstName: 'Nora', lastName: 'Absent', voteCast: 'Not Voting', voteParty: 'D', voteState: 'NY' },
+    ],
+    ...over,
+  });
+
 /** No result rows and none of the optional fields. */
 export const houseVoteMembersSparse = (over: Partial<HouseVoteMembers> = {}): HouseVoteMembers => ({
   ...houseVoteDetailSparse(),

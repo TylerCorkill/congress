@@ -43,8 +43,9 @@ export const fingerprintGET = (req: Request, congress: string, keepAlive: (p: Pr
 export const senateVoteGET = (req: Request, p: { congress: string; session: string; roll: string }) =>
   serve(req, async (v) => {
     const [c, s, roll] = [int(p.congress), int(p.session), int(p.roll)];
-    // v2: entries before document/majority were added lack them.
-    return cached(`vote/senate/v2/${c}/${s}/${roll}`, 30 * DAY, false, () => {
+    // v3: earlier entries lack the short question and result, amendment and last names, and count
+    // Guilty and Not Guilty as not voting.
+    return cached(`vote/senate/v3/${c}/${s}/${roll}`, 30 * DAY, false, () => {
       v.upstream();
       return senateVote(c, s, roll);
     });

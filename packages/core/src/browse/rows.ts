@@ -101,4 +101,4 @@ export const amendmentOutcome = (text = ''): [string, Tone] | null =>
   /not agreed|failed|rejected|tabled|fell|ruled out of order|withdrawn/i.test(text) ? ['Rejected', 'bad'] : /agreed to|adopted/i.test(text) ? ['Adopted', 'law'] : null;
 export const cmteNames = (list?: { name?: string }[]) => (list || []).map((c) => c.name).filter(Boolean).join(', ');
 export const voteResultTone = (r?: string): Tone => (/pass|agreed/i.test(r || '') ? 'law' : /fail/i.test(r || '') ? 'bad' : 'neutral');
-export const treatyHref = (c: unknown, n: unknown, suffix?: string | null) => `/treaty/${c}/${n}${suffix ? '/' + suffix : ''}`;
+export { treatyHref } from '../routes';

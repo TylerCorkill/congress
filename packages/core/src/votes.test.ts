@@ -1,7 +1,8 @@
 import { describe, expect, test } from '@jest/globals';
 import type { HouseVoteMembers } from '@congress/api/generated';
+import { houseVoteMembersSpeaker } from '@congress/test-utils/fixtures/houseVotes';
 import {
-  crossedSet, houseRollCall, houseShares, houseVoteRow, measureHref, normName, normalizeVote, partyTotalsOf, senateVoteRow,
+  billRef, byLastName, citedBill, crossedSet, houseRollCall, houseVoteTime, senateVoteTime, voteFacts, voteQuestionText, voteTitle, houseShares, houseVoteRow, measureHref, normName, normalizeVote, partyTotalsOf, senateVoteRow,
   tallyByParty, totalsTiles, voteKey, voteOutcome, withBioguide, type RollCall, type VoteMember,
 } from './votes';
 
@@ -20,7 +21,7 @@ describe('houseRollCall', () => {
     expect(houseRollCall(v)).toEqual({
       chamber: 'House', congress: 119, session: 1, roll: 7, question: 'On Passage', description: 'Yea-and-Nay', result: 'Passed',
       date: '2025-01-03T12:00:00-05:00', source: 'https://x',
-      members: [{ bioguideId: 'A1', name: 'Ann Lee', party: 'D', state: 'CA', vote: 'Yes' }],
+      members: [{ bioguideId: 'A1', name: 'Ann Lee', lastName: 'Lee', party: 'D', state: 'CA', vote: 'Yes' }],
     });
   });
   test('defaults a sparse record', () => {
@@ -28,11 +29,24 @@ describe('houseRollCall', () => {
     expect(r).toMatchObject({ congress: 0, session: 0, roll: 0, question: '', description: '', result: '', date: '', source: '' });
     expect(r.members[0]).toMatchObject({ name: '', party: '', state: '', vote: 'Not Voting' });
     expect(houseRollCall({} as HouseVoteMembers).members).toEqual([]);
+    expect(r.members[0]).not.toHaveProperty('lastName');
+    expect(r.members[0]).not.toHaveProperty('cast');
+  });
+  test('keeps a candidate name as cast, and nothing for Present or Not Voting', () => {
+    const { members } = houseRollCall(houseVoteMembersSpeaker());
+    expect(members.map((x) => [x.lastName, x.vote, x.cast])).toEqual([
+      ['Arrington', 'Not Voting', 'Johnson (LA)'],
+      ['Pelosi', 'Not Voting', 'Jeffries'],
+      ['Present', 'Present', undefined],
+      ['Absent', 'Not Voting', undefined],
+    ]);
+    expect(members[3]).not.toHaveProperty('cast');
   });
 });
 
 test.each([
-  ['Yea', 'Yes'], ['AYE', 'Yes'], ['Nay', 'No'], ['no', 'No'], ['Present', 'Present'], ['Not Voting', 'Not Voting'], [undefined, 'Not Voting'],
+  ['Yea', 'Yes'], ['AYE', 'Yes'], ['Yes', 'Yes'], ['Guilty', 'Yes'], ['Nay', 'No'], ['no', 'No'], ['Not Guilty', 'No'], ['Present', 'Present'],
+  ['Not Voting', 'Not Voting'], ['Jeffries', 'Not Voting'], [undefined, 'Not Voting'],
 ])('normalizeVote(%s) = %s', (input, out) => {
   expect(normalizeVote(input)).toBe(out);
 });
@@ -158,5 +172,79 @@ describe('withBioguide', () => {
       m('Mononym', 'D', 'Yes'), m('Has Id', 'D', 'Yes', 'CA', 'Z9'),
     ]);
     expect(withBioguide(d, ids).members.map((x) => x.bioguideId)).toEqual(['C1', 'P1', 'P1', undefined, 'Z9']);
+  });
+});
+
+describe('a roll call in words', () => {
+  test('billRef and citedBill take either chamber\'s wording', () => {
+    expect(billRef('HR', '1')).toEqual({ type: 'hr', number: 1 });
+    expect(citedBill('H.J. Res. 213')).toEqual({ type: 'hjres', number: 213 });
+    expect(citedBill('S.Con.Res. 40')).toEqual({ type: 'sconres', number: 40 });
+    expect(citedBill('S. 2')).toEqual({ type: 's', number: 2 });
+    for (const cite of ['PN1272-16', 'Treaty Doc. 117-3', 'S.Amdt. 6883', '']) expect(citedBill(cite)).toBeNull();
+    expect(billRef(undefined, 1)).toBeNull();
+    expect(billRef('HR', undefined)).toBeNull();
+  });
+
+  test('voteQuestionText', () => {
+    expect(voteQuestionText('On Passage of the Bill')).toBe('On passage of the bill');
+    expect(voteQuestionText('On Motion to Recommit')).toBe('On motion to recommit');
+    expect(voteQuestionText('On the Cloture Motion', 'S.Amdt. 1')).toBe('On the cloture motion S.Amdt. 1');
+    expect(voteQuestionText('On the Amendment S.Amdt. 1', 'S.Amdt. 1')).toBe('On the Amendment S.Amdt. 1');
+    expect(voteQuestionText('On Overriding the Veto')).toBe('On Overriding the Veto');
+    expect(voteQuestionText('', 'S.Amdt. 1')).toBe('');
+  });
+
+  test.each([
+    ['a bill with its title', { bill: { type: 'hr' as const, number: 1 }, billTitle: 'T', menuTitle: 'no' }, 'T'],
+    ['a bill without', { bill: { type: 'hr' as const, number: 1 }, menuTitle: 'no' }, 'H.R. 1'],
+    ['no measure', { measure: '', menuTitle: 'no' }, 'Q'],
+    ['a nomination', { measure: 'PN1', documentTitle: 'Confirmation: Jane Roe' }, 'Jane Roe'],
+    ['a nomination from the menu', { measure: 'PN1', menuTitle: 'Motion to Invoke Cloture: Jane Roe' }, 'Jane Roe'],
+    ['a nomination from its description', { measure: 'PN1', description: 'Confirmation: Jane Roe' }, 'Jane Roe'],
+    ['a nomination with nothing', { measure: 'PN1' }, 'Q'],
+    ['a repeated number', { measure: 'Treaty Doc. 1-2', menuTitle: 'Treaty Doc. 1-2; A treaty' }, 'A treaty'],
+    ['only the number', { measure: 'Treaty Doc. 1-2', menuTitle: 'Treaty Doc. 1-2', documentTitle: 'Doc' }, 'Doc'],
+    ['a description', { measure: 'Treaty Doc. 1-2', description: 'D' }, 'D'],
+    ['nothing', { measure: 'Treaty Doc. 1-2' }, 'Q'],
+  ])('voteTitle: %s', (_name, src, title) => {
+    expect(voteTitle({ measure: 'H.R. 1', question: 'Q', ...src })).toBe(title);
+  });
+
+  const facts = (over: Partial<Parameters<typeof voteFacts>[0]>) =>
+    voteFacts({ chamber: 'Senate', congress: 119, session: 1, measure: '', bill: null, question: '', result: '', date: '', time: '', ...over });
+
+  test.each([
+    ['1/2', 'A simple majority'], ['3/5', 'Three fifths'], ['2/3', 'Two thirds'], ['3/4', 'Three quarters'], ['1/4', '1/4'],
+  ])('majority %s', (majority, text) => {
+    expect(facts({ majority })[0]).toEqual({ label: 'Needed', text });
+  });
+
+  test('linked measures', () => {
+    expect(facts({ measure: 'TDoc 118-4A' })[0]).toEqual({ label: 'Treaty', text: 'TDoc 118-4A', href: '/treaty/118/4/A' });
+    expect(facts({ measure: 'PN odd' })[0]).toEqual({ label: 'Nomination', text: 'PN odd' });
+    expect(facts({ measure: 'S.Amdt. 1' }).map((f) => f.label)).toEqual(['Session']);
+  });
+
+  test('house and senate times, in Eastern', () => {
+    // 02:00 UTC is 10 p.m. the day before in July.
+    expect(houseVoteTime('2025-07-04T02:00:00Z')).toEqual({ day: '2025-07-03', date: 'July 3, 2025', time: '10:00 p.m.' });
+    expect(houseVoteTime('2025-01-03T00:05:00-05:00').time).toBe('12:05 a.m.');
+    expect(houseVoteTime('2025-01-03T12:00:00-05:00').time).toBe('12:00 p.m.');
+    expect(houseVoteTime('junk')).toEqual({ day: '', date: '', time: '' });
+    expect(houseVoteTime(undefined).day).toBe('');
+    expect(senateVoteTime('February 5, 2020,  04:09 PM')).toEqual({ day: '2020-02-05', date: 'February 5, 2020', time: '4:09 p.m.' });
+    expect(senateVoteTime('February 5, 2020')).toEqual({ day: '2020-02-05', date: 'February 5, 2020', time: '' });
+    expect(senateVoteTime('Smarch 5, 2020')).toEqual({ day: '', date: '', time: '' });
+    expect(senateVoteTime(undefined, '2020-02-06')).toEqual({ day: '2020-02-06', date: 'February 6, 2020', time: '' });
+  });
+
+  test('byLastName: last name, state, then full name', () => {
+    const who = (name: string, lastName: string | undefined, state = 'CA'): VoteMember => ({ ...m(name, 'D', 'Yes', state), lastName });
+    const sorted = [
+      who('Chris Van Hollen', 'Van Hollen', 'MD'), who('Zed Adams', 'Adams', 'TX'), who('Catherine Cortez Masto', 'Cortez Masto', 'NV'), who('Amy Adams', 'Adams', 'TX'),
+      who('Bo Adams', 'Adams', 'AL'), who('Durbin', undefined, 'IL'), who('Ernst', undefined, 'IA'),
+    ].sort(byLastName);
+    expect(sorted.map((x) => x.name)).toEqual(['Bo Adams', 'Amy Adams', 'Zed Adams', 'Catherine Cortez Masto', 'Durbin', 'Ernst', 'Chris Van Hollen']);
   });
 });
