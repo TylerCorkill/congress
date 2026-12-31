@@ -100,6 +100,55 @@ describe('Checkbox and Switch', () => {
     );
     expect(screen.getByRole('switch', { name: 'Counts' })).toBeDisabled();
   });
+  const control = (role: string) => screen.getByRole(role).closest('label')!.querySelector('[aria-hidden="true"]')!;
+  test('a square box in a 44px row: filled when checked or indeterminate, dashed and unfilled when disabled', () => {
+    const { rerender } = render(<Checkbox>Agree</Checkbox>);
+    expect(screen.getByRole('checkbox').closest('label')).toHaveClass('min-h-11', 'min-w-11', 'data-disabled:text-muted');
+    expect(control('checkbox')).toHaveClass('size-4.5', 'border', 'border-line-strong', 'group-data-focus-visible:outline-3');
+    expect(control('checkbox').className).not.toMatch(/rounded/);
+    expect(control('checkbox').children).toHaveLength(0);
+    rerender(<Checkbox isSelected>Agree</Checkbox>);
+    expect(control('checkbox')).toHaveClass('bg-accent', 'border-accent');
+    expect(control('checkbox').querySelector('svg')).not.toBeNull();
+    rerender(
+      <Checkbox isSelected isIndeterminate>
+        Agree
+      </Checkbox>,
+    );
+    expect(control('checkbox').querySelector('svg')).toBeNull();
+    expect(control('checkbox').querySelector('span')).toHaveClass('bg-current');
+    rerender(
+      <Checkbox isSelected isDisabled>
+        Agree
+      </Checkbox>,
+    );
+    expect(control('checkbox')).toHaveClass('border-dashed', 'text-muted');
+    expect(control('checkbox')).not.toHaveClass('bg-accent');
+    expect(control('checkbox').querySelector('svg')).not.toBeNull();
+  });
+  test('Switch: Space toggles; a square track and thumb that does not slide; on moves the thumb and fills the track', async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(<Switch>Counts</Switch>);
+    const thumb = () => control('switch').firstElementChild!;
+    expect(screen.getByRole('switch').closest('label')).toHaveClass('min-h-11', 'min-w-11');
+    expect(control('switch')).toHaveClass('border-line-strong', 'bg-surface', 'group-data-focus-visible:outline-3');
+    expect(thumb()).toHaveClass('bg-line-strong');
+    expect(thumb()).not.toHaveClass('translate-x-4');
+    await user.tab();
+    await user.keyboard(' ');
+    expect(screen.getByRole('switch')).toBeChecked();
+    expect(control('switch')).toHaveClass('bg-accent');
+    expect(thumb()).toHaveClass('bg-on-accent', 'translate-x-4');
+    expect(control('switch').outerHTML).not.toMatch(/transition|rounded/);
+    rerender(
+      <Switch isSelected isDisabled>
+        Counts
+      </Switch>,
+    );
+    expect(control('switch')).toHaveClass('border-dashed');
+    expect(control('switch')).not.toHaveClass('bg-accent');
+    expect(thumb()).toHaveClass('bg-muted', 'translate-x-4');
+  });
 });
 
 describe('Pagination', () => {
@@ -182,6 +231,13 @@ describe('Progress', () => {
     expect(container.querySelector('[style*="width: 24%"]')).toBeInTheDocument();
     rerender(<ProgressBar label="Counting" value={50} valueLabel="all done" />);
     expect(screen.getByText('all done')).toBeInTheDocument();
+  });
+  test('ProgressBar is square, a mark fill on a border track, with no animation', () => {
+    const { container } = render(<ProgressBar label="Counting" value={25} />);
+    const fill = container.querySelector('[style*="width: 25%"]')!;
+    expect(fill).toHaveClass('bg-mark');
+    expect(fill.parentElement).toHaveClass('h-2', 'bg-line');
+    expect(container.innerHTML).not.toMatch(/rounded|transition/);
   });
 });
 
@@ -298,6 +354,26 @@ describe('Select and ComboBox', () => {
     expect(onChange).toHaveBeenCalledWith('hr');
     rerender(<ComboBox aria-label="State" options={options} value="" onChange={onChange} isDisabled />);
     expect(screen.getByRole('combobox', { name: 'State' })).toBeDisabled();
+  });
+  test('ComboBox says No matches, and picks or restores from the keyboard', async () => {
+    const user = userEvent.setup();
+    const onChange = jest.fn();
+    render(<ComboBox label="State" options={options} value="" onChange={onChange} />);
+    const input = screen.getByRole('combobox', { name: /State/ });
+    await user.tab();
+    await user.clear(input);
+    await user.type(input, 'zz');
+    expect(await screen.findByText('No matches')).toHaveClass('min-h-11', 'text-muted');
+    await user.keyboard('{Enter}');
+    expect(screen.queryByText('No matches')).toBeNull();
+    expect(input).toHaveValue('All');
+    expect(onChange).not.toHaveBeenCalled();
+    await user.clear(input);
+    await user.type(input, 'zz{Escape}');
+    expect(screen.queryByRole('listbox')).toBeNull();
+    await user.clear(input);
+    await user.type(input, 'hou{ArrowDown}{Enter}');
+    expect(onChange).toHaveBeenCalledWith('hr');
   });
 });
 
@@ -493,6 +569,19 @@ describe('Tooltip', () => {
     expect(await screen.findByRole('tooltip')).toHaveTextContent('Mark as seen');
     await user.keyboard('{Escape}');
     expect(screen.queryByRole('tooltip')).toBeNull();
+  });
+  test('a square masthead bubble with an outline: no arrow, shadow or fade', async () => {
+    const user = userEvent.setup();
+    render(
+      <Tooltip content="Hint">
+        <Button>Seen</Button>
+      </Tooltip>,
+    );
+    await user.tab();
+    const tip = await screen.findByRole('tooltip');
+    expect(tip).toHaveClass('bg-masthead', 'text-on-masthead', 'border', 'border-line-strong');
+    expect(tip.className).not.toMatch(/shadow|rounded|transition|animate/);
+    expect(tip.querySelector('svg')).toBeNull();
   });
   test('defaults: shows on focus', async () => {
     const user = userEvent.setup();

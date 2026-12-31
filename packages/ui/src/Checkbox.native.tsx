@@ -6,8 +6,9 @@ import { label, textOf } from './native/label';
 import { useFocusRing } from './native/Text';
 import { MIN_TOUCH, useTheme } from './native/theme';
 
-// Native Checkbox and Switch with the web's look (Checkbox.tsx): an 18px box / a 36×20
-// track beside the label, the whole row pressable (44pt tall), role checkbox / switch.
+// Native Checkbox and Switch with the web's look (Checkbox.tsx): a square 18px box / a square
+// 36×20 track beside the label, the whole row pressable (44pt both ways), role checkbox /
+// switch. Disabled: a dashed outline, no fill and muted text.
 type NativeExtras = { style?: StyleProp<ViewStyle>; testID?: string };
 export type CheckboxProps = CheckboxCommonProps & NativeExtras;
 export type SwitchProps = SwitchCommonProps & NativeExtras;
@@ -56,10 +57,10 @@ function Row({
       onPress={onPress}
       testID={testID}
       {...focus.handlers}
-      style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: MIN_TOUCH, alignSelf: 'flex-start' }, pressed && { opacity: 0.7 }, isDisabled && { opacity: 0.5 }, style]}
+      style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: MIN_TOUCH, minWidth: MIN_TOUCH, alignSelf: 'flex-start' }, pressed && { opacity: 0.7 }, style]}
     >
-      <View style={focus.ring && { ...focus.ring, borderRadius: 4 }}>{control}</View>
-      {label(children, [t.text('body'), { color: t.colors.text, flexShrink: 1 }])}
+      <View style={focus.ring}>{control}</View>
+      {label(children, [t.text('body'), { color: isDisabled ? t.colors.muted : t.colors.text, flexShrink: 1 }])}
     </Pressable>
   );
 }
@@ -68,7 +69,8 @@ function Row({
 export function Checkbox({ isSelected, defaultSelected, onChange, isIndeterminate, isDisabled, children, 'aria-label': ariaLabel, style, testID }: CheckboxProps) {
   const t = useTheme();
   const [on, toggle] = useToggle(isSelected, defaultSelected, onChange);
-  const filled = on || isIndeterminate;
+  const filled = !isDisabled && (on || isIndeterminate);
+  const mark = isDisabled ? t.colors.muted : t.colors.onAccent;
   return (
     <Row
       role="checkbox"
@@ -83,15 +85,15 @@ export function Checkbox({ isSelected, defaultSelected, onChange, isIndeterminat
           style={{
             width: 18,
             height: 18,
-            borderRadius: t.radii.tag,
-            borderWidth: 2,
+            borderWidth: 1,
+            borderStyle: isDisabled ? 'dashed' : 'solid',
             borderColor: filled ? t.colors.accent : t.colors.borderStrong,
-            backgroundColor: filled ? t.colors.accent : t.colors.surface,
+            backgroundColor: filled ? t.colors.accent : isDisabled ? 'transparent' : t.colors.surface,
             alignItems: 'center',
             justifyContent: 'center',
           }}
         >
-          {isIndeterminate ? <View style={{ width: 8, height: 2, backgroundColor: t.colors.onAccent }} /> : on ? <Check color={t.colors.onAccent} size={14} strokeWidth={2.5} /> : null}
+          {isIndeterminate ? <View style={{ width: 8, height: 2, backgroundColor: mark }} /> : on ? <Check color={mark} size={14} strokeWidth={2.5} /> : null}
         </View>
       }
     >
@@ -104,6 +106,7 @@ export function Checkbox({ isSelected, defaultSelected, onChange, isIndeterminat
 export function Switch({ isSelected, defaultSelected, onChange, isDisabled, children, 'aria-label': ariaLabel, style, testID }: SwitchProps) {
   const t = useTheme();
   const [on, toggle] = useToggle(isSelected, defaultSelected, onChange);
+  const filled = !isDisabled && on;
   return (
     <Row
       role="switch"
@@ -118,15 +121,15 @@ export function Switch({ isSelected, defaultSelected, onChange, isDisabled, chil
           style={{
             width: 36,
             height: 20,
-            borderRadius: 999,
-            borderWidth: 2,
-            borderColor: on ? t.colors.accent : t.colors.borderStrong,
-            backgroundColor: on ? t.colors.accent : t.colors.surface2,
+            borderWidth: 1,
+            borderStyle: isDisabled ? 'dashed' : 'solid',
+            borderColor: filled ? t.colors.accent : t.colors.borderStrong,
+            backgroundColor: filled ? t.colors.accent : isDisabled ? 'transparent' : t.colors.surface,
             paddingHorizontal: 2,
             justifyContent: 'center',
           }}
         >
-          <View style={{ width: 12, height: 12, borderRadius: 999, backgroundColor: on ? t.colors.onAccent : t.colors.muted, transform: [{ translateX: on ? 16 : 0 }] }} />
+          <View style={{ width: 14, height: 14, backgroundColor: isDisabled ? t.colors.muted : on ? t.colors.onAccent : t.colors.borderStrong, transform: [{ translateX: on ? 16 : 0 }] }} />
         </View>
       }
     >

@@ -70,6 +70,18 @@ function ComboDemo() {
   return <ComboBox label="State" options={states} value={v} onChange={setV} placeholder="Type a state…" className="w-64" />;
 }
 export const Combo: Story = { args, render: () => <ComboDemo /> };
+export const ComboNoMatches: Story = {
+  args,
+  render: () => <ComboDemo />,
+  play: async ({ canvasElement }) => {
+    const input = within(canvasElement).getByRole('combobox', { name: /State/ });
+    await userEvent.click(input);
+    await userEvent.clear(input);
+    await userEvent.type(input, 'zz');
+    await screen.findByText('No matches');
+  },
+};
+export const ComboDisabled: Story = { args, render: () => <ComboBox label="State" options={states} value="OR" onChange={() => {}} isDisabled className="w-64" /> };
 
 export const Navy: Story = {
   args,
