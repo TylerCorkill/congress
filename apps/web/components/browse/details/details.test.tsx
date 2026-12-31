@@ -452,16 +452,40 @@ describe('committee pages', () => {
 describe('Record pages', () => {
   const comms = { oldestFirst: false, cfg: { row: () => ({}) }, deps: [], empty: 'None', fetchPage: async () => ({ items: [], total: 0 }), hrefFor: (o: number) => `/x?o=${o}` };
 
-  test('RequirementView active and inactive', () => {
-    set(detailHooks.useSubList, { q: { loading: false }, items: [], details: new Map(), total: 0, pageSize: 50, paged: false });
-    const m = { crumbs, eyebrow: 'Requirement', active: true, title: 'Req 1', facts, apiPath: 'house-requirement/1' };
-    set(recordHooks.useRequirement, { q: ok, m, comms });
-    const { unmount } = renderWithStore(<RequirementView number={1} offset={0} />);
-    expect(screen.getByText('Active')).toBeInTheDocument();
-    unmount();
-    set(recordHooks.useRequirement, { q: ok, m: { ...m, active: false }, comms });
-    renderWithStore(<RequirementView number={1} offset={0} />);
+  test('RequirementView: the matched communications, newest first', async () => {
+    const m = { band: { number: 'House requirement 8070', status: '1 communication has been matched to it.' }, title: 'Review of rules', glance: [{ label: 'Status', values: [{ text: 'Inactive' }] }], apiPath: 'house-requirement/8070' };
+    const cfg = { keyOf: () => 'k', row: () => ({ href: '/house-communication/119/ec/1', num: 'EC-1', title: 'A rule' }) };
+    const refresh = jest.fn();
+    set(recordHooks.useRequirement, { q: ok, m, comms: { ...comms, cfg }, allHref: '/browse/house-communications', refresh });
+    const list = (over = {}) => set(detailHooks.useSubList, { q: { loading: false }, items: [{}], details: new Map(), total: 120, pageSize: 50, ...over });
+    list();
+    const view = <RequirementView number={8070} offset={0} />;
+    const { rerender } = renderWithStore(view);
+    expect(screen.getByRole('heading', { level: 1, name: 'Review of rules' })).toBeInTheDocument();
     expect(screen.getByText('Inactive')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'A rule' })).toHaveAttribute('href', '/house-communication/119/ec/1');
+    expect(screen.getByText('Page 1 of 3')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Older' })).toHaveAttribute('href', '/x?o=50');
+    expect(screen.getByRole('link', { name: 'All House communications' })).toHaveAttribute('href', '/browse/house-communications');
+
+    list({ q: { loading: true } });
+    rerender(<RequirementView number={8070} offset={0} />);
+    expect(screen.getByText('Loading communications')).toBeInTheDocument();
+
+    list({ q: { loading: false, error: new Error('boom') } });
+    rerender(<RequirementView number={8070} offset={0} />);
+    expect(screen.getByRole('alert')).toHaveTextContent('boom');
+    await userEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    expect(refresh).toHaveBeenCalled();
+
+    list({ items: [], total: 0 });
+    rerender(<RequirementView number={8070} offset={0} />);
+    expect(screen.getByText('None')).toBeInTheDocument();
+
+    list({ items: [], total: 120 });
+    rerender(<RequirementView number={8070} offset={500} />);
+    expect(screen.getByText('There are no communications on this page.')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Newer' })).toBeInTheDocument();
   });
 
   const crs = (over = {}) => ({

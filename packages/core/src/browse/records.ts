@@ -9,6 +9,7 @@ import { day, join, lc, legLabel, longDay, ordinal, safeUrl, uniqBy } from '../f
 import { apiHref, collectionHref, legHref, withParams } from '../routes';
 import { useAppDispatch, useDemoKey, type AppDispatch } from '../store';
 import { houseCommRows } from './collections';
+import { listRows, type RowConfig } from './rows';
 import { factDate, pageFacts, stepDate } from './recordPage';
 import { opts, refetchAll, run, sectionCrumbs, useAll, type Fact, type RecordGroup } from './details';
 import { pageNum } from './record';
@@ -19,14 +20,55 @@ import { pageNum } from './record';
 
 // ---------- House requirement ----------
 
+export const REQUIREMENT_WORDS = {
+  list: 'Matched communications',
+  all: 'All House communications',
+  none: 'No communications have been matched to this requirement.',
+  /** An `?offset=` past the last row. */
+  past: 'There are no communications on this page.',
+  pager: ['Newer', 'Older'] as [string, string],
+};
+
+// How many communications are matched, as a sentence; nothing when the API gives no count.
+function matchedSentence(count: number | undefined) {
+  if (count == null) return undefined;
+  if (!count) return 'No communications have been matched to it.';
+  return count === 1 ? '1 communication has been matched to it.' : `${count.toLocaleString('en-US')} communications have been matched to it.`;
+}
+
+/** The matched communications as rows of the record list. */
+export function requirementRecords<T, D>(items: T[], cfg: RowConfig<T, D>, details: Map<string, D | null>, demoKey: boolean) {
+  return listRows(items, cfg, details, demoKey).map(({ k, r, pending }) => ({
+    key: k,
+    href: r.href || undefined,
+    number: r.num || '',
+    title: r.title || r.fallback || 'Untitled',
+    meta: r.line || undefined,
+    status: r.status || undefined,
+    date: r.date || undefined,
+    loading: pending && !r.title,
+  }));
+}
+
 export function useRequirement({ number }: { number: number }) {
   const [n, bump] = useRefresh();
   const q = G.useGetHouseRequirementByNumberQuery({ requirementNumber: number });
   const r = q.data?.houseRequirement;
   const m = useMemo(() => {
     if (!r) return undefined;
+    const from = [r.submittingOfficial, r.submittingAgency].filter((x, i, all) => !!x && all.indexOf(x) === i);
     return {
       r,
+      /** The title band: the line above the title and the sentence under it. */
+      band: { number: `House requirement ${number}`, status: matchedSentence(r.matchingCommunications?.count) },
+      /** "At a glance". */
+      glance: pageFacts([
+        ['From', from.map((text) => ({ text: text! }))],
+        ['Frequency', r.frequency],
+        ['Legal authority', r.legalAuthority],
+        ['Status', r.activeRecord == null ? '' : r.activeRecord ? 'Active' : 'Inactive'],
+        ['Parent agency', r.parentAgency !== r.submittingAgency && r.parentAgency],
+      ]),
       crumbs: sectionCrumbs('requirements', [[`Requirement ${number}`, null]]),
       eyebrow: `House reporting requirement ${number}`,
       active: !!r.activeRecord,
@@ -46,7 +88,7 @@ export function useRequirement({ number }: { number: number }) {
     oldestFirst: true,
     deps: [number],
     refresh: n,
-    empty: 'No communications have been matched to this requirement.',
+    empty: REQUIREMENT_WORDS.none,
     hrefFor: (o: number) => withParams(`/house-requirement/${number}`, { offset: o || '' }),
     fetchPage: async (d: Parameters<typeof run>[0], offset: number, limit: number) => {
       const res = await run<G.GetHouseRequirementMatchingCommunicationsApiResponse>(
@@ -60,6 +102,7 @@ export function useRequirement({ number }: { number: number }) {
     q,
     m,
     comms,
+    allHref: collectionHref('house-communications'),
     refreshing: q.isFetching && !q.isLoading,
     refresh: () => {
       bump();
