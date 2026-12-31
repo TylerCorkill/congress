@@ -160,5 +160,7 @@ describe('party tags', () => {
       />,
     );
     expect(screen.getByText('(I-\u2060VT)')).toBeTruthy();
+    await renderWithStore(<RecordRow {...full} meta={['Angus King (I-ME)', <View key="v" />]} />);
+    expect(screen.getByText('Angus King (I-\u2060ME)')).toBeTruthy();
   });
 });
