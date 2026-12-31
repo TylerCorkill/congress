@@ -2,29 +2,22 @@
 
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
-import { STATES, type PartyKey } from '@congress/core/format';
+import { STATES } from '@congress/core/format';
 import { tallyByParty, type RollCall, type VoteCast } from '@congress/core/votes';
 import { memberHref } from '@congress/core/routes';
 import { SearchField, SegmentedControl, VoteTag } from '@congress/ui';
-import { Empty, Party, Pill, Spacer } from './ui';
+import { Empty, Party, Spacer } from './ui';
 
 export type { VoteRef } from '@congress/core/votes';
 export { tallyByParty } from '@congress/core/votes';
 export { useRollCall } from '@congress/core/views/rollCall';
 
 const CATS: VoteCast[] = ['Yes', 'No', 'Present', 'Not Voting'];
-const PARTY_ROWS: [PartyKey, string][] = [
-  ['D', 'Democrats'],
-  ['R', 'Republicans'],
-  ['I', 'Independents'],
-];
-
-// Party tally, a Yes/No/Present/Not Voting filter and the member list for one roll call.
+// A Yes/No/Present/Not Voting filter and the member list for one roll call.
 export function VoteBreakdown({ data }: { data: RollCall }) {
   const [filter, setFilter] = useState<VoteCast>('Yes');
   const [q, setQ] = useState('');
   const t = useMemo(() => tallyByParty(data), [data]);
-  const rows = PARTY_ROWS.filter(([p]) => CATS.some((c) => t[p][c]));
   const needle = q.toLowerCase();
   const list = data.members
     .filter((m) => m.vote === filter && (!needle || `${m.name} ${m.state} ${STATES[m.state] || ''}`.toLowerCase().includes(needle)))
@@ -32,38 +25,6 @@ export function VoteBreakdown({ data }: { data: RollCall }) {
 
   return (
     <>
-      <div className="mb-1.5 flex flex-wrap items-center gap-3 text-small">
-        <Pill tone={/pass|agreed|confirmed/i.test(data.result) ? 'law' : /fail|reject/i.test(data.result) ? 'bad' : 'neutral'}>{data.result}</Pill>
-        <span className="text-muted">{data.question}</span>
-        <Spacer />
-        {data.source && (
-          <a href={data.source} target="_blank" rel="noopener">
-            Source ↗
-          </a>
-        )}
-      </div>
-      <table className="tally">
-        <thead>
-          <tr>
-            <th>Party</th>
-            <th>Yes</th>
-            <th>No</th>
-            <th>Present</th>
-            <th>Not voting</th>
-          </tr>
-        </thead>
-        <tbody>
-          {[...rows, ['all', 'Total'] as const].map(([p, name]) => (
-            <tr key={p}>
-              <td>{name}</td>
-              <td className="text-yes">{t[p].Yes}</td>
-              <td className="text-no">{t[p].No}</td>
-              <td>{t[p].Present}</td>
-              <td>{t[p]['Not Voting']}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
       <div className="mb-2.5 flex flex-wrap items-center gap-3">
         <SegmentedControl aria-label="Show members who voted" options={CATS.map((c) => [c, `${c} (${t.all[c]})`])} value={filter} onChange={setFilter} />
         <Spacer />

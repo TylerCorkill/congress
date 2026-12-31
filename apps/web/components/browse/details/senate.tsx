@@ -13,7 +13,7 @@ import { factItems, linkedGroups } from './recordParts';
 // Routes mirror the congress.gov API path (app/nomination/[congress]/[id], ...), so apiHref() links straight here.
 
 export function NominationView({ congress, id }: { congress: number; id: string }) {
-  const { q, m, actions, positions, nominees, refs, votesTitle, votesNote } = useNomination({ congress, id });
+  const { q, m, actions, positions, nominees, refs, votesTitle, votesNote, refresh } = useNomination({ congress, id });
   return (
     <Main q={{ ...q, data: m }} msg={`Loading PN${id}…`} notFound="Nomination not found.">
       {({ n, ...m }) => {
@@ -49,7 +49,7 @@ export function NominationView({ congress, id }: { congress: number; id: string 
             >
               {!!n.nominees?.length && (
                 <ListPanel title="Nominees">
-                  <PanelState state={positions}>
+                  <PanelState state={positions} onRetry={refresh}>
                     {() =>
                       nominees.map((p, i) => (
                         <div key={i} className="border-t border-line first:border-t-0">
@@ -77,7 +77,7 @@ export function NominationView({ congress, id }: { congress: number; id: string 
                 </ListPanel>
               )}
               <RollCallsPanel title={votesTitle} refs={refs} loading={actions.loading} note={votesNote} />
-              {!!n.actions?.count && <ActionsPanel state={actions} congress={congress} />}
+              {!!n.actions?.count && <ActionsPanel state={actions} congress={congress} onRetry={refresh} />}
             </DetailLayout>
           </>
         );
@@ -89,7 +89,7 @@ export function NominationView({ congress, id }: { congress: number; id: string 
 // ---------- treaty ----------
 
 export function TreatyView({ congress, number, suffix }: { congress: number; number: number; suffix?: string }) {
-  const { q, name, m, actions, refs, votesTitle } = useTreaty({ congress, number, suffix });
+  const { q, name, m, actions, refs, votesTitle, refresh } = useTreaty({ congress, number, suffix });
   return (
     <Main q={{ ...q, data: m }} msg={`Loading ${name}…`} notFound="Treaty not found.">
       {({ t, ...m }) => {
@@ -154,7 +154,7 @@ export function TreatyView({ congress, number, suffix }: { congress: number; num
               )}
               {m.resolution && <ResolutionPanel html={m.resolution} long={m.resolutionLong} />}
               <RollCallsPanel title={votesTitle} refs={refs} loading={actions.loading} />
-              {!!t.actions?.count && <ActionsPanel state={actions} congress={m.actionsCongress} />}
+              {!!t.actions?.count && <ActionsPanel state={actions} congress={m.actionsCongress} onRetry={refresh} />}
             </DetailLayout>
           </>
         );
