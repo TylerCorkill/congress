@@ -77,11 +77,11 @@ export function useOpen() {
   };
 }
 
-/** A link inside running text: accent, medium weight. external adds ↗︎ and opens the browser. */
+/** A link inside running text: accent, underlined. external adds ↗︎ and opens the browser. */
 export function TextLink({ href, children, token, weight = 500, external = false, testID }: { href: string; children: ReactNode; token?: TypeToken; weight?: TextProps['weight']; external?: boolean; testID?: string }) {
   const open = useOpen();
   return (
-    <Text token={token} weight={weight} tone="accent" accessibilityRole="link" onPress={() => open(href)} testID={testID}>
+    <Text token={token} weight={weight} tone="accent" accessibilityRole="link" onPress={() => open(href)} testID={testID} style={{ textDecorationLine: 'underline' }}>
       {children}
       {external ? ' ↗︎' : ''}
     </Text>
@@ -95,7 +95,7 @@ export function CitedText({ text, congress, date, token = 'control', tone = 'tex
     <Text token={token} tone={tone} family={family}>
       {citationSegments(text, congress, date).map((s, i) =>
         s.href ? (
-          <Text key={i} token={token} weight={500} tone="accent" accessibilityRole="link" onPress={() => open(s.href)}>
+          <Text key={i} token={token} family={family} tone="accent" accessibilityRole="link" onPress={() => open(s.href)} style={{ textDecorationLine: 'underline' }}>
             {s.text}
           </Text>
         ) : (

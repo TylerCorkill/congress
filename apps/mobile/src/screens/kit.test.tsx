@@ -127,6 +127,13 @@ describe('links', () => {
     await renderWithStore(<CitedText text={null} congress={119} token="small" tone="muted" />);
   });
 
+  test('a citation is underlined and in the face of the text around it', async () => {
+    await renderWithStore(<CitedText text="Passed with H.R. 5 and more" congress={119} token="reading" family="serif" />);
+    const link = screen.getByRole('link', { name: /H\.R\. 5/ });
+    expect(link).toHaveStyle({ textDecorationLine: 'underline', color: colors.light.accent });
+    expect(link).toHaveStyle({ fontFamily: StyleSheet.flatten(screen.getByText(/Passed with/).props.style).fontFamily });
+  });
+
   test('RowLink is a link when it has an href or handler, inert otherwise', async () => {
     const onPress = jest.fn();
     const { navigator } = await renderWithStore(
