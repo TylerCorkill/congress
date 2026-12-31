@@ -14,13 +14,14 @@ import {
 } from '@congress/api/generated';
 import type { BillAction, BillDetail } from '@congress/api/types';
 import { stageText } from '../bills';
+import { chartRow, type VoteChartRow } from '../charts/bill';
 import { allPages, toError, useAsync, useKeyedPool, useNow, useRefresh } from '../fetching';
-import { currentCongress, day, label, legLabel, ordinal, type BillType } from '../format';
+import { clip, currentCongress, day, label, legLabel, ordinal, type BillType } from '../format';
 import { htmlBlocks, sanitizedTree } from '../html';
 import type { BillParams, BillTab } from '../routeParams';
 import { apiHref, billHref, voteHref, withParams } from '../routes';
 import { useNavigator } from '../nav';
-import { billStatus } from '../sentences';
+import { actionSentence, billStatus } from '../sentences';
 import { milestonesFromActions, progressFromActions, stagesFor, type Stage } from '../status';
 import { senateApi, useAppDispatch, useDemoKey } from '../store';
 import type { Crumb, LinkedGroup } from '../ui';
@@ -221,6 +222,28 @@ export function useWhatItWouldDo(bill: BillDetail, arg: BillArg, refreshKey = 0)
 // ---------- the vote to show ----------
 
 export const ROLL_CALL_FAILED = 'The roll call could not be loaded.';
+export const HOUSE_VOTES_FROM = 'The congress.gov API has House roll calls from the 115th Congress (2017) on.';
+
+export const BILL_SECTIONS = { would: 'What it would do', vote: 'The vote', story: 'How it got here' };
+/** Where "What it would do" is from, for the page to say. */
+export const WOULD_SOURCE = {
+  crs: 'From the Congressional Research Service summary.',
+  'official-title': 'From the bill\u2019s official title.',
+  'display-title': 'From the bill\u2019s title.',
+};
+export const VOTE_MEMBERS_LINK = 'See how each member voted';
+export const otherVotesLabel = (n: number) => (n === 1 ? 'Show the other vote' : `Show the other ${n.toLocaleString('en-US')} votes`);
+export const HIDE_OTHER_VOTES = 'Hide the other votes';
+
+/** "The vote" for a bill with no roll call that a chamber passed anyway; else undefined. */
+export function unrecordedPassage(actions: BillAction[], type: string): string | undefined {
+  if (actions.some((a) => a.recordedVotes?.length)) return undefined;
+  const { reached } = progressFromActions(actions, type);
+  const chambers = (['House', 'Senate'] as const).filter((c) => reached.has(`Passed ${c}`)).map((c) => `the ${c}`);
+  if (!chambers.length) return undefined;
+  const who = chambers.join(' and ').replace('the', 'The');
+  return `${who} ${/res$/i.test(type) ? 'agreed to' : 'passed'} it without a recorded vote, so there is no list of how members voted.`;
+}
 
 type RollSummary = { question: string; result: string; parties: PartyTotals[]; splitSentence: string };
 
@@ -234,6 +257,8 @@ export type BillVoteRow = {
   number: string;
   /** "Jul 3, 2025" */
   date: string;
+  /** The same as the API has it, for sorting and charts. */
+  isoDate: string;
   /** The action's text, for when the roll call itself isn't shown. */
   label: string;
   /** 'link': the DEMO_KEY, so only the link; 'error': show failedText and officialHref. */
@@ -260,13 +285,14 @@ function billVoteRow(v: BillVote, demoKey: boolean, data: RollSummary | null | u
     href: voteHref(v.chamber, v.congress, v.session, v.roll),
     number: `${v.chamber} vote ${v.roll}`,
     date: v.date ? day(v.date) : '',
+    isoDate: v.date ?? '',
     label: v.label ?? '',
     ...(demoKey
       ? { status: 'link' }
       : data
         ? { status: 'ready', ...data, yes: sum('yes'), no: sum('no') }
         : data === null
-          ? { status: 'error', failedText: ROLL_CALL_FAILED, ...(v.url ? { officialHref: v.url } : {}) }
+          ? { status: 'error', failedText: v.chamber === 'House' && v.congress < 115 ? HOUSE_VOTES_FROM : ROLL_CALL_FAILED, ...(v.url ? { officialHref: v.url } : {}) }
           : { status: 'loading' }),
   };
 }
@@ -307,14 +333,35 @@ function useRollSummaries(votes: BillVote[], enabled: boolean, attempt: number) 
  * "The vote": the chosen roll call in full and the others, newest first. The others load only
  * once `open`. A refresh tries the failed ones again. No requests with the DEMO_KEY.
  */
-export function useBillVoteSection(votes: BillVote[], open: boolean, refreshKey = 0): { chosen: BillVoteRow | undefined; others: BillVoteRow[] } {
+export function useBillVoteSection(
+  votes: BillVote[],
+  open: boolean,
+  refreshKey = 0,
+): {
+  chosen: BillVoteRow | undefined;
+  others: BillVoteRow[];
+  /** Yes share by party: the loaded roll calls, oldest first, `keys` naming each row's vote. */
+  chart: { rows: VoteChartRow[]; keys: string[]; loading: boolean };
+} {
   const demoKey = useDemoKey();
   const { chosen, others } = useMemo(() => chooseVote(votes), [votes]);
   const first = useRollSummaries(chosen ? [chosen] : [], !demoKey, refreshKey);
   const rest = useRollSummaries(others, open && !demoKey, refreshKey);
+  const chosenRow = chosen && billVoteRow(chosen, demoKey, first.get(voteId(chosen)));
+  const otherRows = others.map((v) => billVoteRow(v, demoKey, rest.get(voteId(v))));
+  // chooseVote's order is newest first apart from the chosen one, so sort them all again.
+  const all = chosenRow ? [chosenRow, ...otherRows] : [];
+  const loaded = all.filter((r) => r.status === 'ready').sort((a, b) => a.isoDate.localeCompare(b.isoDate) || a.roll - b.roll);
   return {
-    chosen: chosen && billVoteRow(chosen, demoKey, first.get(voteId(chosen))),
-    others: others.map((v) => billVoteRow(v, demoKey, rest.get(voteId(v)))),
+    chosen: chosenRow,
+    others: otherRows,
+    chart: {
+      rows: loaded.map((r) =>
+        chartRow({ chamber: r.chamber, roll: r.roll, date: r.isoDate }, r.question!, r.result!, Object.fromEntries(r.parties!.map((t) => [t.party, { yes: t.yes, no: t.no }]))),
+      ),
+      keys: loaded.map((r) => r.key),
+      loading: all.some((r) => r.status === 'loading'),
+    },
   };
 }
 
@@ -348,6 +395,9 @@ export function useBill({ congress, type, number }: BillParams) {
     error: billQ.error || actionsQ.error || 'Bill not found.',
     bill,
     actions,
+    /** The actions alone, for a page that shows the bill before they arrive. */
+    actionsStatus: (actions ? 'ready' : actionsQ.error ? 'error' : 'loading') as 'loading' | 'error' | 'ready',
+    actionsError: actionsQ.error,
     refreshKey,
     busy: billQ.isFetching || actionsQ.loading,
     onRefresh: () => {
@@ -363,7 +413,7 @@ export function useBillPage({
   arg,
   refreshKey,
   tab: asked,
-  defaultTab = 'actions',
+  story = false,
 }: {
   bill: BillDetail;
   actions: BillAction[];
@@ -371,14 +421,19 @@ export function useBillPage({
   refreshKey: number;
   /** The address's ?tab= (parseBillRoute), when it names one. */
   tab?: BillTab;
-  /** The tab an address without one opens; it adds nothing to the address. */
-  defaultTab?: BillTab;
+  /** The page tells the actions and votes in its own sections, not in tabs, and opens on
+   *  Cosponsors. */
+  story?: boolean;
 }) {
   const { congress, billType: type, billNumber: number } = arg;
   const dispatch = useAppDispatch();
   const demoKey = useDemoKey();
   const nav = useNavigator();
-  const tab = asked ?? defaultTab;
+  // With the story, ?tab=actions and ?tab=votes name a section of the page.
+  const section = story && (asked === 'actions' || asked === 'votes') ? asked : undefined;
+  // The tab an address without one opens; it adds nothing to the address.
+  const defaultTab: BillTab = story ? 'cosponsors' : 'actions';
+  const tab = section ? defaultTab : (asked ?? defaultTab);
   const tabHref = (t: BillTab) => withParams(billHref(congress, type, number), { tab: t === defaultTab ? '' : t });
   const name = label(type, number);
 
@@ -437,6 +492,8 @@ export function useBillPage({
   const committeesQ = useGetBillCommitteesQuery(arg, { skip: demoKey });
   const relatedCount = bill.relatedBills?.count ?? 0;
   const relatedQ = useGetBillRelatedBillsQuery({ ...arg, limit: 250 }, { skip: !relatedCount || (demoKey && tab !== 'related') });
+  useRefetchOn(refreshKey, committeesQ);
+  useRefetchOn(refreshKey, relatedQ);
   const committees = committeesQ.data?.committees ?? [];
   const related = relatedQ.data?.relatedBills ?? [];
 
@@ -453,7 +510,7 @@ export function useBillPage({
 
   const lawText = bill.laws?.map((l) => `${l.type} ${l.number}`).join(', ');
   const committee = committees[0];
-  const tabs: [key: BillTab, label: string, count?: number][] = [
+  const allTabs: [key: BillTab, label: string, count?: number][] = [
     ['actions', 'Actions', uniqActions.length],
     ['cosponsors', 'Cosponsors', cosponsorCount],
     ['votes', 'Votes', votes.length],
@@ -462,6 +519,7 @@ export function useBillPage({
     ['text', 'Text', bill.textVersions?.count ?? 0],
     ['related', 'Related bills', relatedCount],
   ];
+  const tabs = story ? allTabs.filter(([k]) => k !== 'actions' && k !== 'votes') : allTabs;
 
   const linked: LinkedGroup[] = [
     { section: 'Law', items: (bill.laws ?? []).map((l) => ({ label: `${l.type} ${l.number}`, href: withParams('/', { congress, type: 'law' }) })) },
@@ -511,6 +569,7 @@ export function useBillPage({
     amendmentsQ,
     relatedQ,
     tabs,
+    section,
     tab,
     tabHref,
     setTab: (t: BillTab) => {
@@ -531,8 +590,9 @@ export function useBillSummaries(arg: GetBillSummariesApiArg) {
 }
 
 // The Text tab: text versions, newest first.
-export function useBillTexts(arg: GetBillTextsApiArg) {
+export function useBillTexts(arg: GetBillTextsApiArg, refreshKey = 0) {
   const q = useGetBillTextsQuery(arg);
+  useRefetchOn(refreshKey, q);
   const list = useMemo(() => [...(q.data?.textVersions || [])].sort((a, b) => String(b.date ?? '').localeCompare(String(a.date ?? ''))), [q.data]);
   return { q, list };
 }
@@ -554,3 +614,69 @@ export const actionsNewestFirst = (actions: BillAction[]) =>
 export type AmendmentOutcome = 'Adopted' | 'Rejected' | 'Other';
 export const billAmendmentOutcome = (text = ''): AmendmentOutcome =>
   /not agreed|failed|rejected|tabled|fell|ruled out of order/i.test(text) ? 'Rejected' : /agreed to|adopted/i.test(text) ? 'Adopted' : 'Other';
+
+// ---------- the vote's words ----------
+
+export const MORE_SUMMARY_LINK = 'Read more under Summaries';
+export const VOTE_NEEDS_KEY = 'Needs an API key';
+
+/** "House vote 355, Dec 11, 2026. On Passage: Passed." */
+export function voteLine({ number, date, question, result }: BillVoteRow): string {
+  const said = [question, result].filter(Boolean).join(': ');
+  return `${[number, date].filter(Boolean).join(', ')}.${said ? ` ${said.replace(/\.$/, '')}.` : ''}`;
+}
+
+/** Whether a party table has anything to show (a quorum call has no yes or no). */
+export const hasPartyVotes = (parties: PartyTotals[]) => parties.some((p) => p.yes || p.no || p.present);
+
+/** One of the other votes as a list row. Before the roll call is in, its action's text names it. */
+export function voteListItem(r: BillVoteRow) {
+  return {
+    key: r.key,
+    number: r.number,
+    date: r.date,
+    title: r.question || clip(r.label, 220),
+    href: r.href,
+    yes: r.yes,
+    no: r.no,
+    totalsPending: r.status === 'loading',
+    noTotalsReason: r.status === 'link' ? VOTE_NEEDS_KEY : r.failedText,
+    result: r.result,
+    testID: `bill-vote-${r.key}`,
+  };
+}
+
+// ---------- how it got here ----------
+
+export const FIRST_ACTIONS = 25;
+export const NO_ACTIONS = 'No actions recorded yet.';
+export const allActionsLabel = (n: number) => `All actions (${n.toLocaleString('en-US')})`;
+export const FEWER_ACTIONS = 'Fewer actions';
+
+export type BillActionRow = {
+  /** "Dec 11, 2026" */
+  date: string;
+  isoDate: string;
+  /** A plain sentence, else the official text. */
+  text: string;
+  /** The official text, when `text` isn't it. */
+  official?: string;
+  chamber: string;
+  committees: { name: string; href: string | null }[];
+};
+
+/** A bill's actions as the list shows them, newest first. */
+export function billActionRows(actions: BillAction[], bill: { type: string; congress: number }, now: number): BillActionRow[] {
+  const about = { ...bill, currentCongress: currentCongress(now) };
+  return actionsNewestFirst(actions).map((a) => {
+    const said = actionSentence(a, about);
+    return {
+      date: a.actionDate ? day(a.actionDate) : '',
+      isoDate: a.actionDate ?? '',
+      text: said?.text ?? '',
+      ...(said?.plain ? { official: a.text } : {}),
+      chamber: actionChamber(a),
+      committees: (a.committees ?? []).map((c) => ({ name: c.name ?? '', href: apiHref(c.url) })),
+    };
+  });
+}
