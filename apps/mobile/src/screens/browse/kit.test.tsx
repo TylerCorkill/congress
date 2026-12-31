@@ -205,6 +205,11 @@ describe('CitedText', () => {
     expect(navigator.push).toHaveBeenCalledWith('/bill/119/hr/12');
     expect(screen.getByText('Mar 1 · ')).toBeTruthy();
   });
+
+  test('with nothing to lead with, only the text is drawn', async () => {
+    await renderWithStore(<CitedText text="Read twice." congress={119} />);
+    expect(screen.getByText('Read twice.')).toBeTruthy();
+  });
 });
 
 describe('Tags', () => {

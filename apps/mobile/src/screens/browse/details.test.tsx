@@ -7,7 +7,7 @@ import { houseVoteMembersEnvelope } from '@congress/test-utils/fixtures/houseVot
 import { rollCall } from '@congress/test-utils/fixtures/senate';
 import { AmendmentScreen } from './AmendmentScreen';
 import { CommitteeScreen, HearingScreen, MeetingScreen, PrintScreen, ReportScreen } from './CommitteeScreens';
-import { BoundRecordScreen, CommunicationScreen, CrsScreen, DailyRecordScreen, RequirementScreen } from './RecordScreens';
+import { CommunicationScreen, CrsScreen, RequirementScreen } from './RecordScreens';
 import { NominationScreen, TreatyScreen } from './SenateScreens';
 
 jest.mock('~/charts', () => require('@congress/test-utils/fixtures/mobile-stubs').stubCharts(jest.requireActual('~/charts')));
@@ -352,91 +352,6 @@ describe('CrsScreen', () => {
     await waitFor(() => expect(screen.queryByText('Loading R2…')).toBeNull());
     await renderWithStore(<CrsScreen id="R3" />);
     await screen.findByText('plain');
-  });
-});
-
-describe('Congressional Record screens', () => {
-  const D = '/api/cg/daily-congressional-record/170/5';
-  test('an issue with sections, articles, paging and filters', async () => {
-    stub = stubFetch({
-      [D]: {
-        body: {
-          issue: {
-            issueDate: '2024-01-03',
-            congress: '118',
-            sessionNumber: 2,
-            fullIssue: {
-              entireIssue: [{ type: 'PDF', url: 'https://x.gov/full.pdf' }, { type: 'Formatted Text', part: '1', url: 'https://x.gov/full.txt' }],
-              sections: [{ name: 'Senate', startPage: 'S1', endPage: 'S10', text: [{ type: 'PDF', url: 'https://x.gov/s.pdf' }] }, { name: 'House', startPage: 'H1', endPage: 'H5' }],
-            },
-          },
-        },
-      },
-      '/api/cg/daily-congressional-record/170/6': { body: { issue: { issueDate: '2024-01-04' } } },
-      '/api/cg/daily-congressional-record/170/4': { body: { issue: { issueDate: '2024-01-02' } } },
-      [`${D}/articles`]: {
-        body: {
-          articles: [
-            { name: 'Senate', sectionArticles: [{ title: 'Remarks; Congressional Record Vol. 170, No. 5', startPage: 'S1', endPage: 'S2', text: [{ type: 'PDF', url: 'https://x.gov/a.pdf' }] }, { title: 'Other thing', startPage: 'S3' }] },
-            { name: 'House', sectionArticles: [{ title: 'House remarks', startPage: 'H1' }] },
-          ],
-        },
-      },
-    });
-    await renderWithStore(<DailyRecordScreen volume={170} issue={5} />);
-    expect((await screen.findAllByText('Articles'))[0]).toBeTruthy();
-    await waitFor(() => expect(screen.getAllByText(/Other thing/).length).toBeGreaterThan(0));
-    await fireEvent.changeText(screen.getByLabelText('Filter'), 'zzz');
-    await fireEvent.changeText(screen.getByLabelText('Filter'), '');
-    await sweep();
-  });
-
-  test('a section of a single page says "1 page", not "1 pages"', async () => {
-    stub = stubFetch({
-      '/api/cg/daily-congressional-record/170/7': { body: { issue: { issueDate: '2024-01-05', fullIssue: { sections: [{ name: 'Senate', startPage: 'S5', endPage: 'S5' }, { name: 'House', startPage: 'H1', endPage: 'H3' }] } } } },
-      '/api/cg/daily-congressional-record/170/7/articles': { body: { articles: [] } },
-    });
-    await renderWithStore(<DailyRecordScreen volume={170} issue={7} />);
-    expect(await screen.findByText(/ · 1 page$/)).toBeTruthy();
-    expect(screen.getByText(/ · 3 pages$/)).toBeTruthy();
-  });
-
-  test('articles still loading say so under the issue', async () => {
-    const I = '/api/cg/daily-congressional-record/170/8';
-    stub = stubFetch({ [I]: { body: { issue: { issueDate: '2024-01-08' } } }, [`${I}/articles`]: { body: { articles: [] } } });
-    const release = stub.hold(`${I}/articles`);
-    await renderWithStore(<DailyRecordScreen volume={170} issue={8} />);
-    await screen.findAllByText('Articles');
-    expect(screen.getByText('Loading…')).toBeTruthy();
-    await act(async () => release());
-    await waitFor(() => expect(screen.queryByText('Loading…')).toBeNull());
-  });
-
-  test('an empty issue; articles failing', async () => {
-    stub = stubFetch({ '/api/cg/daily-congressional-record/170/1': { body: { issue: { issueDate: '2024-01-03' } } }, '/api/cg/daily-congressional-record/170/1/articles': { status: 500, body: { error: 'x' } }, '/api/cg/daily-congressional-record/170/2': { status: 404, body: { error: 'none' } } });
-    await renderWithStore(<DailyRecordScreen volume={170} issue={1} />);
-    await screen.findAllByText('Articles');
-    await waitFor(() => expect(screen.queryByText('Loading…')).toBeNull(), { timeout: 3000 });
-    stub.restore();
-    stub = stubFetch({ '/api/cg/daily-congressional-record/170/1': { body: { issue: { issueDate: '2024-01-03' } } }, '/api/cg/daily-congressional-record/170/1/articles': { body: { articles: [] } } });
-    await renderWithStore(<DailyRecordScreen volume={170} issue={1} />, { config: { demoKey: true } });
-    await screen.findAllByText('Articles');
-  });
-
-  test('a bound record, sparse, and an empty day', async () => {
-    const B = '/api/cg/bound-congressional-record/2024/1/3';
-    stub = stubFetch({
-      [B]: { body: { boundCongressionalRecord: [{ date: '2024-01-03', volumeNumber: 170, congress: '118', sessionNumber: 2, sections: [{ name: 'Senate', startPage: '1', endPage: '5', text: [{ type: 'PDF', url: 'https://x.gov/s.pdf' }] }, { name: 'Daily Digest', startPage: '6', endPage: '7' }], dailyDigest: { text: [{ type: 'PDF', url: 'https://x.gov/d.pdf' }] } }] } },
-      '/api/cg/bound-congressional-record/2024/1/4': { body: { boundCongressionalRecord: [{ date: '2024-01-04', volumeNumber: 170 }] } },
-      '/api/cg/bound-congressional-record/2024/1/5': { body: { boundCongressionalRecord: [] } },
-    });
-    await renderWithStore(<BoundRecordScreen year={2024} month={1} day={3} />);
-    await screen.findByLabelText('Sections');
-    await sweep();
-    await renderWithStore(<BoundRecordScreen year={2024} month={1} day={4} />);
-    await waitFor(() => expect(screen.queryByText('Loading bound Record…')).toBeNull());
-    await renderWithStore(<BoundRecordScreen year={2024} month={1} day={5} />);
-    await waitFor(() => expect(screen.queryByText('Loading bound Record…')).toBeNull());
   });
 });
 

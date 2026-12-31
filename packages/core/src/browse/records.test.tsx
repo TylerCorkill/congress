@@ -157,35 +157,26 @@ describe('useDailyRecord', () => {
     [`${D}/articles`]: { body: articles },
   });
 
-  test('model, articles, filters and counts', async () => {
+  test('the model, the articles, the section choice and a refresh', async () => {
     stub = stubFetch(routes());
     const { result } = renderHookWithStore(() => useDailyRecord({ volume: 170, issue: 5 }));
-    expect(result.current.count).toBeUndefined();
+    expect(result.current.m).toBeUndefined();
     await waitFor(() => expect(result.current.m).toBeTruthy());
     await waitFor(() => expect(result.current.hasArticles).toBe(true));
     await waitFor(() => expect(result.current.m?.nextHref).toBe('/daily-congressional-record/170/6'));
     const m = result.current.m!;
     expect(m.title).toContain('2024');
-    expect(m.sub).toBe('118th Congress, session 2');
     expect(m.prevHref).toBe('/daily-congressional-record/170/4');
     expect(m.fullPdf).toBe('https://x.gov/full.pdf');
-    expect(m.entire).toEqual([{ url: 'https://x.gov/full.txt', label: 'Entire issue (Formatted Text · part 1)' }]);
-    expect(m.sections).toHaveLength(2);
     expect(m.congress).toBe(118);
     expect(result.current.present).toEqual(['senate', 'house']);
-    expect(result.current.sectionOptions).toEqual([['all', 'All'], ['senate', 'Senate'], ['house', 'House']]);
-    expect(result.current.count).toBe('3');
-    expect(result.current.groups.map((g) => g.name)).toEqual(['Senate', 'House']);
-    expect(result.current.groups[0]?.rows[0]).toEqual({ title: 'Remarks', pages: 'S1–S2', links: [{ url: 'https://x.gov/a.pdf', label: 'PDF' }, { url: 'https://x.gov/a.htm', label: 'Text' }] });
-    expect(result.current.empty).toBe('No articles match.');
-    act(() => result.current.setFilter('other'));
-    expect(result.current.count).toBe('1 of 3');
-    expect(result.current.groups).toHaveLength(1);
-    act(() => result.current.setFilter(''));
-    act(() => result.current.setSection('house'));
-    expect(result.current.count).toBe('1 of 3');
-    expect(result.current.groups.map((g) => g.name)).toEqual(['House']);
-    expect(result.current.section).toBe('house');
+    expect(result.current.choices).toEqual([['all', 'Everything'], ['senate', 'Senate'], ['house', 'House']]);
+    // the title loses its "Congressional Record Vol." tail; a file listed twice is one link, PDF first
+    expect(result.current.rows[0]).toEqual({ page: 'Page S1', title: 'Remarks', part: 'Senate', links: [{ url: 'https://x.gov/a.pdf', label: 'PDF' }, { url: 'https://x.gov/a.htm', label: 'Text' }] });
+    // the same rows from one render to the next, so a screen need not redraw them
+    const kept = result.current.rows[0];
+    act(() => result.current.showAll());
+    expect(result.current.rows[0]).toBe(kept);
     act(() => result.current.refresh());
     await waitFor(() => expect(stub.callsTo(D)).toHaveLength(2));
     expect(stub.callsTo(`${D}/articles`).some((c) => c.headers['cache-control'] === 'no-cache')).toBe(true);
@@ -203,12 +194,9 @@ describe('useDailyRecord', () => {
     await waitFor(() => expect(stub.callsTo('/api/cg/daily-congressional-record/170/2')).toHaveLength(1));
     expect(result.current.m?.prevHref).toBeNull();
     expect(result.current.m?.nextHref).toBeNull();
-    expect(result.current.m?.sub).toBeUndefined();
+    expect(result.current.m?.sentence).toBe('');
     expect(result.current.m?.fullPdf).toBeNull();
-    expect(result.current.m?.sections).toEqual([]);
-    expect(result.current.empty).toBe('No articles have been published for this issue.');
     expect(result.current.hasArticles).toBe(false);
-    expect(result.current.count).toBe('0');
     stub.restore();
     stub = stubFetch({ '/api/cg/daily-congressional-record/170/1': { body: { issue: { issueDate: '2024-01-03' } } }, '/api/cg/daily-congressional-record/170/1/articles': { body: {} } });
     const demo = renderHookWithStore(() => useDailyRecord({ volume: 170, issue: 1 }), { config: { demoKey: true } });
@@ -227,8 +215,7 @@ describe('useDailyRecord (untitled articles)', () => {
       '/api/cg/daily-congressional-record/170/9/articles': { body: { articles: [{ sectionArticles: [{ startPage: 'X1' }] }] } },
     });
     const { result } = renderHookWithStore(() => useDailyRecord({ volume: 170, issue: 9 }), { config: { demoKey: true } });
-    await waitFor(() => expect(result.current.groups).toHaveLength(1));
-    expect(result.current.groups[0]).toEqual({ name: '', rows: [{ title: '', pages: 'X1', links: [] }] });
+    await waitFor(() => expect(result.current.rows).toEqual([{ page: 'Page X1', title: '', part: '', links: [] }]));
     expect(result.current.present).toEqual([]);
   });
 });
@@ -255,9 +242,9 @@ describe('useBoundRecord', () => {
     const { result } = renderHookWithStore(() => useBoundRecord({ year: 2024, month: 1, day: 3 }));
     await waitFor(() => expect(result.current.m).toBeTruthy());
     const m = result.current.m!;
-    expect(m.eyebrow).toBe('Bound Congressional Record · Volume 170');
-    expect(m.sub).toBe('118th Congress, session 2');
-    expect(m.sections.find((s) => s.key === 'digest')?.pdf).toHaveLength(1);
+    expect(m.band).toEqual({ number: 'Congressional Record, Volume 170', status: '118th Congress, second session' });
+    // the digest's files come from the day's own when its section has none
+    expect(m.parts.find((p) => p.name === 'Daily Digest')?.files).toHaveLength(1);
     expect(m.apiPath).toBe('bound-congressional-record/2024/1/3');
     act(() => result.current.refresh());
     await waitFor(() => expect(stub.callsTo(B)).toHaveLength(2));
@@ -270,8 +257,8 @@ describe('useBoundRecord', () => {
     });
     const a = renderHookWithStore(() => useBoundRecord({ year: 2024, month: 1, day: 3 }));
     await waitFor(() => expect(a.result.current.m).toBeTruthy());
-    expect(a.result.current.m?.sub).toBeUndefined();
-    expect(a.result.current.m?.sections).toHaveLength(2);
+    expect(a.result.current.m?.band.status).toBeUndefined();
+    expect(a.result.current.m?.parts).toHaveLength(2);
     expect(a.result.current.refreshing).toBe(false);
     const b = renderHookWithStore(() => useBoundRecord({ year: 2024, month: 1, day: 4 }));
     await waitFor(() => expect(b.result.current.q.isSuccess).toBe(true));
@@ -583,6 +570,21 @@ describe('useDailyRecord (the flat list)', () => {
       ['Senate', ['PDF 1', 'PDF 2']],
       ['Extensions of Remarks', ['Text']],
       ['Entire issue', ['PDF']],
+    ]);
+  });
+
+  test('parts of no known name keep theirs, one with none is "Section", and repeated files are numbered', async () => {
+    const link = (url: string) => ({ type: 'PDF', url });
+    stub = stubFetch({
+      [Q]: { body: { issue: { fullIssue: { sections: [{ name: 'Front Matter', text: [link('https://x.gov/a.pdf'), link('https://x.gov/a.pdf')] }, { text: [link('https://x.gov/b.pdf')] }, { name: 'Front Matter', text: [link('https://x.gov/c.pdf'), { type: 'Formatted Text', url: 'https://x.gov/1.htm' }, { type: 'Formatted Text', url: 'https://x.gov/2.htm' }] }] } } } },
+      [`${Q}/articles`]: { body: {} },
+    });
+    const { result } = render();
+    await waitFor(() => expect(result.current.m).toBeTruthy());
+    expect(result.current.m?.tiles).toEqual([]);
+    expect(result.current.m?.files.map((f) => [f.name, f.links.map((x) => x.label)])).toEqual([
+      ['Front Matter', ['PDF 1', 'PDF 2', 'Text 1', 'Text 2']],
+      ['Section', ['PDF']],
     ]);
   });
 

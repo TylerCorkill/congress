@@ -224,7 +224,7 @@ export const recordSectionKey = (name: unknown): RecordSectionKey | null => {
   const s = String(name || '');
   return /senate/i.test(s) ? 'senate' : /house/i.test(s) ? 'house' : /extension/i.test(s) ? 'ext' : /digest/i.test(s) ? 'digest' : null;
 };
-const SECTION_META = Object.fromEntries(RECORD_SECTIONS.map(([k, n, c]) => [k, { name: n, color: c }])) as Record<RecordSectionKey, { name: string; color: string }>;
+const SECTION_NAME = Object.fromEntries(RECORD_SECTIONS.map(([k, n]) => [k, n])) as Record<RecordSectionKey, string>;
 export const RECORD_SHORT: Record<RecordSectionKey, string> = { senate: 'Senate', house: 'House', ext: 'Extensions', digest: 'Digest' };
 
 export type RecordTextLink = { type?: string; url?: string; part?: string };
@@ -232,26 +232,13 @@ type SectionRow = { name?: string; startPage?: string | number; endPage?: string
 export const isPdf = (t: RecordTextLink) => /pdf/i.test(String(t.type));
 export const pageRange = (a?: string | number, b?: string | number) => (a ? `${a}${b && b !== a ? '–' + b : ''}` : '');
 
-/** One card per Record section (parts of a section merge): page range, pages, a bar against the longest, and its links. */
-export type RecordSectionCard = {
-  key: RecordSectionKey | null;
-  name: string;
-  range: string;
-  pages: number;
-  /** The bar's length, 0–1 of the longest section. */
-  share: number;
-  color: string;
-  pdf: { url: string; label: string }[];
-  text: { url: string; label: string }[];
-};
-
-// A Record's sections with the parts of each merged: the first start page, the last end page.
+// The rows of a day, parts of the same section merged: its pages added up, and its links.
 function mergeSections(rows: SectionRow[]) {
   const groups = new Map<string, { key: RecordSectionKey | null; name: string; start?: string | number; end?: string | number; pages: number; links: RecordTextLink[] }>();
   for (const s of rows) {
     const key = recordSectionKey(s.name);
     const id = key || String(s.name);
-    const g = groups.get(id) || { key, name: key ? SECTION_META[key].name : String(s.name || 'Section'), start: s.startPage, end: s.endPage, pages: 0, links: [] };
+    const g = groups.get(id) || { key, name: key ? SECTION_NAME[key] : String(s.name || 'Section'), start: s.startPage, end: s.endPage, pages: 0, links: [] };
     g.end = s.endPage ?? g.end;
     if (s.startPage && s.endPage) g.pages += Math.max(1, pageNum(s.endPage) - pageNum(s.startPage) + 1);
     g.links.push(...(s.text || []).filter((t) => safeUrl(t.url)));
@@ -271,20 +258,6 @@ const pdfAndText = (links: RecordTextLink[]) => {
     text: text.map((t, i) => ({ url: t.url!, label: `Text${text.length > 1 ? ` ${i + 1}` : ''}` })),
   };
 };
-
-export function recordSectionCards(rows: SectionRow[]): RecordSectionCard[] {
-  const list = mergeSections(rows);
-  const max = Math.max(1, ...list.map((g) => g.pages));
-  return list.map((g) => ({
-    key: g.key,
-    name: g.name,
-    range: pageRange(g.start, g.end),
-    pages: g.pages,
-    share: g.pages / max,
-    color: g.key ? SECTION_META[g.key].color : 'var(--c-other)',
-    ...pdfAndText(g.links),
-  }));
-}
 
 // ---------- Bound Record day ----------
 
@@ -430,16 +403,10 @@ export function useDailyRecord({ volume, issue }: { volume: number; issue: numbe
     const whole = pdfAndText(others);
     return {
       r,
-      crumbs: sectionCrumbs('daily-record', [[`Volume ${volume}, Issue ${issue}`, null]]),
-      eyebrow: `Congressional Record · Volume ${volume}, Issue ${issue}`,
       title: longDay(r.issueDate),
-      sub: r.congress ? `${ordinal(congress)} Congress, session ${r.sessionNumber}` : undefined,
       prevHref: issue > 1 ? `/daily-congressional-record/${volume}/${issue - 1}` : null,
       nextHref: demoKey || !!next.data?.issue ? `/daily-congressional-record/${volume}/${issue + 1}` : null,
       fullPdf: fullPdf?.url || null,
-      /** The other whole-issue files. */
-      entire: entire.filter((x) => x !== fullPdf).map((x) => ({ url: x.url!, label: `Entire issue (${join(x.type, x.part && `part ${x.part}`)})` })),
-      sections: recordSectionCards(full.sections || []),
       congress,
       /** The line over the date. */
       volumeLine: `Congressional Record, Volume ${volume}, No. ${issue}`,
@@ -472,29 +439,19 @@ export function useDailyRecord({ volume, issue }: { volume: number; issue: numbe
   const total = list.reduce((k, s) => k + (s.sectionArticles?.length || 0), 0);
   const present = RECORD_SECTIONS.map(([k]) => k).filter((k) => list.some((s) => recordSectionKey(s.name) === k && s.sectionArticles?.length));
   const needle = lc(filter).trim();
-  const groups = list
-    .filter((s) => section === 'all' || recordSectionKey(s.name) === section)
-    .map((s) => ({
-      name: s.name || '',
-      rows: (s.sectionArticles || [])
-        .filter((a) => !needle || lc(a.title).includes(needle))
-        .map((a) => ({
-          title: articleTitle(a.title),
-          pages: pageRange(a.startPage, a.endPage),
-          links: articleLinks(a.text),
-        })),
-    }))
-    .filter((g) => g.rows.length);
-  const shown = groups.reduce((k, g) => k + g.rows.length, 0);
-
-  const rows: DailyArticle[] = list
-    .filter((s) => section === 'all' || recordSectionKey(s.name) === section)
-    .flatMap((s) => {
-      const key = recordSectionKey(s.name);
-      const part = key ? SECTION_META[key].name : String(s.name || '');
-      return (s.sectionArticles || []).map((a) => ({ page: a.startPage ? `Page ${a.startPage}` : '', title: articleTitle(a.title), part, links: pdfFirst(articleLinks(a.text)) }));
-    })
-    .filter((a) => !needle || lc(a.title).includes(needle));
+  // Kept until the list, the section or the search changes, so a screen can skip redrawing rows.
+  const rows = useMemo(
+    (): DailyArticle[] =>
+      list
+        .filter((s) => section === 'all' || recordSectionKey(s.name) === section)
+        .flatMap((s) => {
+          const key = recordSectionKey(s.name);
+          const part = key ? SECTION_NAME[key] : String(s.name || '');
+          return (s.sectionArticles || []).map((a) => ({ page: a.startPage ? `Page ${a.startPage}` : '', title: articleTitle(a.title), part, links: pdfFirst(articleLinks(a.text)) }));
+        })
+        .filter((a) => !needle || lc(a.title).includes(needle)),
+    [list, section, needle],
+  );
   const visible = all ? rows : rows.slice(0, FIRST_ARTICLES);
   const num = (k: number) => k.toLocaleString('en-US');
   const line =
@@ -531,13 +488,9 @@ export function useDailyRecord({ volume, issue }: { volume: number; issue: numbe
     choices: [['all', 'Everything'], ...present.map((k) => [k, RECORD_SHORT[k]] as [RecordSectionKey, string])] as ['all' | RecordSectionKey, string][],
     /** Loads the articles again after they failed. */
     retry: bump,
-    /** Sections with articles: the segmented filter (with "All") when more than one. */
+    /** Parts with articles: the Section choice shows with more than one. */
     present,
-    sectionOptions: [['all', 'All'], ...present.map((k) => [k, RECORD_SHORT[k]] as [RecordSectionKey, string])] as ['all' | RecordSectionKey, string][],
-    groups,
     hasArticles: list.length > 0,
-    count: articles.loading ? undefined : needle || section !== 'all' ? `${shown.toLocaleString()} of ${total.toLocaleString()}` : total.toLocaleString(),
-    empty: list.length ? 'No articles match.' : 'No articles have been published for this issue.',
     refreshing: q.isFetching && !q.isLoading,
     refresh: () => {
       bump();
@@ -562,7 +515,6 @@ export function useBoundRecord({ year, month, day: dd }: { year: number; month: 
     const session = Number(first.sessionNumber) || 0;
     const sessionWord = SESSIONS[session - 1];
     return {
-      first,
       /** The title band: the line above the date and the sentence under it. */
       band: {
         number: `Congressional Record${volume && `, Volume ${volume}`}`,
@@ -576,11 +528,7 @@ export function useBoundRecord({ year, month, day: dd }: { year: number; month: 
         { label: 'Session', value: session ? (sessionWord ?? String(session)) : '' },
         { label: 'Pages', value: boundPages(sections) },
       ],
-      crumbs: sectionCrumbs('bound-record', [[longDay(first.date), null]]),
-      eyebrow: `Bound Congressional Record · Volume ${first.volumeNumber}`,
       title: longDay(first.date),
-      sub: first.congress ? `${ordinal(Number(first.congress))} Congress, session ${first.sessionNumber}` : undefined,
-      sections: recordSectionCards(sections),
       empty: 'No sections have been published for this day yet.',
       apiPath: `bound-congressional-record/${year}/${month}/${dd}`,
     };
