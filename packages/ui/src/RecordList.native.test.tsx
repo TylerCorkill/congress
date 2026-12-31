@@ -142,3 +142,23 @@ describe('RecordList', () => {
     expect(byRole('list')).toHaveLength(0);
   });
 });
+
+describe('party tags', () => {
+  test('a row keeps "(R-PA)" whole, in a plain line or inside elements', async () => {
+    await renderWithStore(<RecordRow {...full} meta="Glenn Thompson (R-PA), 12 supporters" />);
+    expect(screen.getByText('Glenn Thompson (R-\u2060PA), 12 supporters')).toBeTruthy();
+    await renderWithStore(
+      <RecordRow
+        {...full}
+        meta={
+          <RNText>
+            <RNText>(I-VT)</RNText>
+            {' and '}
+            <View />
+          </RNText>
+        }
+      />,
+    );
+    expect(screen.getByText('(I-\u2060VT)')).toBeTruthy();
+  });
+});

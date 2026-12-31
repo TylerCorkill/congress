@@ -6,7 +6,7 @@ import { citation, congressGovSearch, describe, hrefOf, type Reading } from '@co
 import { useDemoKey } from '@congress/core/store';
 import { recentCongresses, SEARCH_EXAMPLES, SEARCH_RECENT, useBillLookup, useMemberMatches, useSearch } from '@congress/core/views/search';
 import { Button, Loading, Party, SearchField } from '@congress/ui';
-import { MIN_TOUCH, Text, useLargeText, useTheme } from '@congress/ui/native';
+import { MIN_TOUCH, Text, useLargeText, useTheme, keepTags } from '@congress/ui/native';
 import { ErrorBox } from '~/components/common';
 import { rowLabel } from './bills';
 import { CapsHead, CongressPicker, Eyebrow, Panel, RowLink, ScreenScroll, TextLink, useOpen } from './kit';
@@ -235,7 +235,7 @@ function LinkRow({ href, lead, text, sub, aside, first, a11y }: { href: string |
         {sub ? (
           typeof sub === 'string' ? (
             <Text token="small" tone="muted">
-              {sub}
+              {keepTags(sub)}
             </Text>
           ) : (
             sub
