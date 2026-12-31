@@ -14,6 +14,7 @@ import { API_ORIGIN } from './config';
 import { useAppFonts } from './fonts';
 import { ExpoNavigatorProvider } from './navigation';
 import { face, useTheme, type Theme } from './theme';
+import { useSideInsets } from './insets';
 
 // Everything above the routes (app/_layout.tsx): fonts, the server's config, the Redux
 // store, the Navigator for @congress/core's view-models, and the theme (navigation colours,
@@ -67,8 +68,9 @@ function navTheme(t: Theme): NavTheme {
 
 function Unreachable({ error, onRetry }: { error: string; onRetry: () => void }) {
   const t = useTheme();
+  const sides = useSideInsets();
   return (
-    <View style={{ flex: 1, justifyContent: 'center', gap: 16, padding: 24, backgroundColor: t.colors.bg }}>
+    <View style={{ flex: 1, justifyContent: 'center', gap: 16, paddingVertical: 24, paddingLeft: 24 + sides.paddingLeft, paddingRight: 24 + sides.paddingRight, backgroundColor: t.colors.bg }}>
       <Text token="title" family="serif" accessibilityRole="header">
         Can’t reach the server
       </Text>

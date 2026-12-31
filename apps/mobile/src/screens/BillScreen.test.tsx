@@ -73,6 +73,9 @@ describe('BillScreen', () => {
     release();
     expect(await screen.findByText('One Big Beautiful Bill Act')).toBeTruthy();
     await waitFor(() => expect(screen.queryByText('Loading amendments…')).toBeNull());
+    // at large text sizes the Sponsor line wraps, and a long name wraps inside it
+    expect(screen.getByTestId('sponsor')).toHaveStyle({ flexWrap: 'wrap', flexShrink: 1 });
+    expect(screen.getAllByTestId('sponsor-link')[0].parent).toHaveStyle({ flexShrink: 1 });
     await fireEvent.press(screen.getByTestId('chart:ProgressChart'));
     await pressInAll(screen, fireEvent as never);
     await scrollAndRefresh(screen, act);

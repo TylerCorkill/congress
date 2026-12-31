@@ -12,6 +12,7 @@ import { Screen, Text, useTheme } from '@congress/ui/native';
 import { hideChartTip, MarginBars, PartyMap } from '~/charts';
 import { ChartCard, CongressPicker, DemoBanner, Footer, KeyRequired, LegendItems, PageHeader, Panel, PanelHead, RowLink, TextLink } from './kit';
 import { ResultPill } from './votes/parts';
+import { useSideInsets } from '~/insets';
 
 // /votes: House and Senate roll calls of one session side by side. useVotesView
 // (@congress/core/views/votes) drawn natively, at parity with
@@ -21,6 +22,7 @@ import { ResultPill } from './votes/parts';
 
 export function VotesScreen(props: VotesParams) {
   const t = useTheme();
+  const sides = useSideInsets();
   const nav = useNavigator();
   const v = useVotesView(props);
   const { sort, offset, demoKey, loading, errors, page, houseTotal, houseLoaded } = v;
@@ -107,7 +109,7 @@ export function VotesScreen(props: VotesParams) {
   );
 
   return (
-    <Screen>
+    <Screen style={sides}>
       <Stack.Screen options={{ title: 'Votes' }} />
       <FlatList
         data={loading ? [] : page}

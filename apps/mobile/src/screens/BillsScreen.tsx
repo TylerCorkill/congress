@@ -13,6 +13,7 @@ import { hideChartTip } from '~/charts';
 import { ErrorBox, openExternal } from '~/components/common';
 import { BillStage, SponsorLine, SupportersChip } from './bills';
 import { CongressPicker, DemoBanner, FilterChips, FilterGroup, FilterPanel, FiltersButton, Footer, PageHeader, RowLink, Sheet } from './kit';
+import { useSideInsets } from '~/insets';
 
 // The Bills list (/): useBillsView (@congress/core/views/bills) drawn natively, at parity
 // with apps/web/components/views/BillsView.tsx: Chamber / Type / Updated / Sort / "Filter
@@ -21,6 +22,7 @@ import { CongressPicker, DemoBanner, FilterChips, FilterGroup, FilterPanel, Filt
 
 export function BillsScreen({ params }: { params: BillsParams }) {
   const t = useTheme();
+  const sides = useSideInsets();
   const v = useBillsView(params);
   const { query, bills, chips, offset, limit, total } = v;
   const [sheet, setSheet] = useState(false);
@@ -76,7 +78,7 @@ export function BillsScreen({ params }: { params: BillsParams }) {
   );
 
   return (
-    <Screen>
+    <Screen style={sides}>
       <Stack.Screen options={{ title: 'Bills' }} />
       {t.wide ? (
         <View style={{ flex: 1, padding: 24, gap: 16 }}>

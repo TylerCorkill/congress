@@ -177,6 +177,9 @@ describe('headers', () => {
     expect(navigator.push).toHaveBeenCalledWith('/', undefined);
     expect(screen.getByText('No link')).toBeTruthy();
     expect(screen.getByText('Current')).toBeTruthy();
+    // at large text sizes a crumb wider than the row wraps inside it
+    expect(screen.getByText('Current')).toHaveStyle({ flexShrink: 1 });
+    expect(screen.getByText('Current').parent).toHaveStyle({ flexShrink: 1 });
   });
 
   test('DetailHeader with and without extras, sizes', async () => {

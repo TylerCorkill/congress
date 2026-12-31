@@ -9,6 +9,7 @@ import { Avatar, Button, ComboBox, Empty, Loading, Pagination, Party, SegmentedC
 import { Screen, Text, useTheme } from '@congress/ui/native';
 import { ErrorBox } from '~/components/common';
 import { CongressPicker, DemoBanner, FilterChips, FilterGroup, FilterPanel, FiltersButton, Footer, PageHeader, Panel, RowLink, Sheet, TextLink } from './kit';
+import { useSideInsets } from '~/insets';
 
 // /members: useMembersView (@congress/core/views/members) drawn natively, at parity with
 // apps/web/components/views/MembersView.tsx: State / Chamber / Party / Serving filters and
@@ -19,6 +20,7 @@ type View_ = ReturnType<typeof useMembersView>;
 
 export function MembersScreen({ params }: { params: MembersParams }) {
   const t = useTheme();
+  const sides = useSideInsets();
   const v = useMembersView(params);
   const { offset, loading, error, list, page, chips } = v;
   const [sheet, setSheet] = useState(false);
@@ -86,7 +88,7 @@ export function MembersScreen({ params }: { params: MembersParams }) {
   );
 
   return (
-    <Screen>
+    <Screen style={sides}>
       <Stack.Screen options={{ title: 'Members' }} />
       {t.wide ? (
         <View style={{ flex: 1, padding: 24, gap: 16 }}>
