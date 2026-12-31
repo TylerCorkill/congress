@@ -102,7 +102,7 @@ function Support({ bill, cosponsors }: { bill: BillDetail; cosponsors: BillCospo
   const t = useTheme();
   const large = useLargeText();
   const { sponsor, active, supporters, counts, bipartisan, events, start, end } = useMemo(() => supportData(bill, cosponsors), [bill, cosponsors]);
-  const beside = t.wide && !large;
+  const beside = t.step !== 'phone' && !large;
   const column = { flex: beside ? 1 : undefined, gap: 10, minWidth: 0 };
   return (
     <View style={{ flexDirection: beside ? 'row' : 'column', gap: 24 }}>

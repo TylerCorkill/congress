@@ -324,9 +324,6 @@ function supportSentence(events: SupportEvent[], states: ReturnType<typeof suppo
   return `Support over time, ${from === to ? `on ${from}` : `from ${from} to ${to}`}, ${who}${split}`;
 }
 
-export const supportLegend = ({ events }: SupportProps): LegendItem[] =>
-  PARTIES.filter((p) => events.some((e) => e.party === p)).map((p) => ({ color: partyColor(p), text: PARTY_NAME[p] }));
-
 /** null when there are no events. */
 export function supportScene(props: SupportProps, w: number): Scene | null {
   const { start, end } = props;

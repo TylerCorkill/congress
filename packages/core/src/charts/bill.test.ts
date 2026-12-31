@@ -12,7 +12,6 @@ import {
   progressScene,
   progressTable,
   supportData,
-  supportLegend,
   supportScene,
   supportTable,
   voteChartRow,
@@ -290,9 +289,8 @@ describe('support scene', () => {
     expect(supportScene({ events: [], start: 0, end: 0 }, 600)).toBeNull();
   });
 
-  test('legend, table and scrub', () => {
+  test('table and scrub', () => {
     const props = { events, start: T('2025-01-01'), end: T('2025-03-01') };
-    expect(supportLegend(props).map((l) => l.text)).toEqual(['Democrats', 'Republicans', 'Independents']);
     const sc = supportScene(props, 800)!;
     expect(sc.label).toBe('Support over time, from Jan 1, 2025 to Mar 1, 2025, 6 active cosponsors: 3 Democrats, 2 Republicans, 1 Independent');
     expect(sc.h).toBe(10 + 210 + 24);

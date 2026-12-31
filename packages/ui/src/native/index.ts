@@ -10,5 +10,6 @@ export { FACES, face, LARGE_TEXT, makeTheme, maxScale, MIN_TOUCH, num, resolveCo
 export type { FontFamily, FontWeight, Theme } from './theme';
 export { boxChildren, inText, keepTags, Screen, Text, useFocusRing } from './Text';
 export type { TextProps } from './Text';
+export { StackRows } from './stackRows';
 export { fieldBox, fieldLabel, fieldPlaceholder, fieldText, focusedField } from './field';
 export { buttonLook } from '../Button.native';
