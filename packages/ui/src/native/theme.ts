@@ -39,6 +39,16 @@ export const num: TextStyle = { fontVariant: ['tabular-nums', 'lining-nums'] };
  */
 export const maxScale = { control: 1.6, tag: 1.4, chart: 1.3 } as const;
 
+/**
+ * The system font scale from which layouts give up side-by-side arrangements: one column, frames
+ * stacked, tables as labeled blocks. Above iOS's largest ordinary size (about 1.35) and under its
+ * first accessibility size (about 1.8); Android's sizes go up to 2.
+ */
+export const LARGE_TEXT = 1.5;
+
+/** Whether the system text is large enough (LARGE_TEXT) to lay out for. */
+export const useLargeText = () => useWindowDimensions().fontScale >= LARGE_TEXT;
+
 /** The smallest touch target (Apple HIG and Material: 44pt / 48dp; 44 here). */
 export const MIN_TOUCH = 44;
 

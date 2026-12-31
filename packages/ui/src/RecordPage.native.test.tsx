@@ -5,7 +5,7 @@ import { DetailLayout, FactList, Frame, RecordSection } from './RecordPage.nativ
 import { colors, type } from './tokens.generated';
 
 jest.mock('react-native/Libraries/Utilities/useWindowDimensions', () => ({ __esModule: true, default: jest.fn() }));
-const width = (w: number) => jest.mocked(useWindowDimensions).mockReturnValue({ width: w, height: 800, scale: 1, fontScale: 1 });
+const width = (w: number, fontScale = 1) => jest.mocked(useWindowDimensions).mockReturnValue({ width: w, height: 800, scale: 1, fontScale });
 width(390);
 
 type Node = { props: { style?: unknown }; parent: Node | null };
@@ -72,6 +72,14 @@ describe('FactList', () => {
     for (const text of ['Bill', 'H.R. 1', 'Cosponsors', '0']) expect(screen.getByText(text)).toBeTruthy();
     for (const text of ['Undefined', 'Null', 'False', 'Empty']) expect(screen.queryByText(text)).toBeNull();
   });
+  test('with large text the label goes over the value', async () => {
+    width(390, 2);
+    await render(<FactList facts={[{ label: 'Result', value: 'Passed' }]} />);
+    const label = screen.getByText('Result');
+    expect(flat(label.parent!).flexDirection).toBe('column');
+    expect(flat(label).width).toBeUndefined();
+    width(390);
+  });
   test('no facts: nothing', async () => {
     const { toJSON } = await render(<FactList facts={[{ label: 'A', value: null }]} />);
     expect(toJSON()).toBeNull();
@@ -114,6 +122,16 @@ describe('DetailLayout', () => {
     expect(flat(root)).toMatchObject({ flexDirection: 'row', gap: 64 });
     expect(flat(column)).toMatchObject({ flex: 1, gap: 48 });
     expect(flat(aside).width).toBe(350);
+    width(390);
+  });
+  test.each([820, 1360])('large text at %i: stacked', async (w) => {
+    width(w, 2);
+    await page();
+    const { root, aside, frame } = parts();
+    expect(flat(root)).toEqual({ gap: 40 });
+    expect(flat(aside).flexDirection).toBeUndefined();
+    expect(flat(aside).width).toBeUndefined();
+    expect(flat(frame).flexGrow).toBeUndefined();
     width(390);
   });
   test('no aside: only the sections', async () => {

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, jest, test } from '@jest/globals';
-import { Dimensions, type ScaledSize } from 'react-native';
+import { Dimensions, type ScaledSize, StyleSheet } from 'react-native';
 import { Stack } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { colors } from '@congress/ui/tokens';
@@ -363,6 +363,54 @@ describe('both chambers', () => {
     await view.rerender(<SenateVoteScreen congress={119} session={1} roll={373} />);
     await waitFor(() => expect(screen.getByLabelText('Name or state').props.value).toBe(''));
   });
+});
+
+describe.each([
+  [390, 'phone', 1, 20],
+  [820, 'tablet', 2, 40],
+  [1180, 'desktop', 3, 60],
+] as const)('layout at %ipx (%s)', (width, step, columns, first) => {
+  const S301 = '/api/vote/senate/119/2/301';
+  const H355 = '/api/cg/house-vote/119/2/355';
+  // The box that holds the frames: from the "By party" title, up through its two lines.
+  const aside = () => StyleSheet.flatten(screen.getByRole('header', { name: 'By party' }).parent!.parent!.parent!.props.style) ?? {};
+  const check = async () => {
+    await screen.findByText('Name or state', { includeHiddenElements: true });
+    if (step === 'phone') expect(aside().flexDirection).toBeUndefined();
+    if (step === 'tablet') expect(aside()).toMatchObject({ flexDirection: 'row', flexWrap: 'wrap' });
+    if (step === 'desktop') expect(aside().width).toBe(350);
+    expect(screen.getAllByTestId('member-column')).toHaveLength(columns);
+    expect(screen.getByText(new RegExp(`^Showing ${first} of `))).toBeTruthy();
+  };
+
+  test('the Senate screen', async () => {
+    size(width);
+    stub = stubFetch({ [S301]: { body: senateVote301() }, '/api/votes/senate/119/2': { body: senateVoteListEmpty() } });
+    await renderWithStore(<SenateVoteScreen congress={119} session={2} roll={301} />, { config: { demoKey: true } });
+    await check();
+  });
+
+  test('the House screen', async () => {
+    size(width);
+    stub = stubFetch({
+      [H355]: { body: houseVoteEnvelope(houseVote355()) },
+      [`${H355}/members`]: { body: houseVoteMembersEnvelope(houseVoteMembers({ results: Array.from({ length: 100 }, (_, i) => ({ bioguideID: `X${i}`, firstName: 'Pat', lastName: `L${i}`, voteCast: 'Aye', voteParty: 'R', voteState: 'TX' })) })) },
+      '/api/cg/house-vote/119/2': { body: houseVotesEnvelope() },
+    });
+    await renderWithStore(<HouseVoteScreen congress={119} session={2} roll={355} />, { config: { demoKey: true } });
+    await check();
+  });
+});
+
+test('with large text the two frames of a quorum call stack on a tablet', async () => {
+  jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 820, height: 1180, scale: 2, fontScale: 2 } as ScaledSize);
+  stub = stubFetch({
+    '/api/vote/senate/119/1/372': { body: rollCall({ members: [voteMember({ vote: 'Present' })] }) },
+    '/api/votes/senate/119/1': { body: senateVoteListEmpty() },
+  });
+  await renderWithStore(<SenateVoteScreen congress={119} session={1} roll={372} />, { config: { demoKey: true } });
+  await screen.findByText('At a glance');
+  expect(StyleSheet.flatten(screen.getByTestId('vote-frames').props.style).flexDirection).toBe('column');
 });
 
 describe('parts', () => {

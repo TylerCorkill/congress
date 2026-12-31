@@ -2,7 +2,7 @@ import { afterEach, describe, expect, jest, test } from '@jest/globals';
 import { Dimensions, useColorScheme } from 'react-native';
 import { renderHook } from '@congress/test-utils/native';
 import { breakpoints, colors, ramps, type } from '../tokens.generated';
-import { FACES, face, makeTheme, maxScale, MIN_TOUCH, num, resolveColor, slopFor, useTheme } from './theme';
+import { FACES, face, LARGE_TEXT, makeTheme, maxScale, MIN_TOUCH, num, resolveColor, slopFor, useLargeText, useTheme } from './theme';
 
 jest.mock('react-native/Libraries/Utilities/useColorScheme', () => ({ __esModule: true, default: jest.fn(() => 'light') }));
 const scheme = useColorScheme as jest.Mock;
@@ -174,5 +174,18 @@ describe('useTheme', () => {
     const first = result.current;
     await rerender({});
     expect(result.current).toBe(first);
+  });
+});
+
+describe('useLargeText', () => {
+  test.each([
+    [1, false],
+    [1.353, false],
+    [LARGE_TEXT, true],
+    [3.571, true],
+  ])('at a font scale of %f: %s', async (fontScale, large) => {
+    Dimensions.set({ window: { width: 390, height: 800, scale: 2, fontScale } });
+    const { result } = await renderHook(() => useLargeText());
+    expect(result.current).toBe(large);
   });
 });

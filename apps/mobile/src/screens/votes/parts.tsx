@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { AccessibilityInfo, Platform, StyleSheet, View } from 'react-native';
 import { partyKey } from '@congress/core/format';
-import { countLine, FIRST_ROWS, firstRows, GROUPINGS, isCandidateVote, memberList, partyState, voteChoices, voteWord, type MemberGrouping, type VoteChoice } from '@congress/core/memberList';
+import { COLUMNS, countLine, FIRST_ROWS, firstRows, GROUPINGS, isCandidateVote, memberList, partyState, splitColumns, voteChoices, voteWord, type MemberGrouping, type VoteChoice } from '@congress/core/memberList';
 import { memberHref } from '@congress/core/routes';
 import { voteOutcome, type VoteMember } from '@congress/core/votes';
 import { Button, LinkButton, Pill, RadioGroup, SearchField, Select, type PillTone } from '@congress/ui';
-import { MIN_TOUCH, Text, useTheme } from '@congress/ui/native';
+import { MIN_TOUCH, Text, useLargeText, useTheme } from '@congress/ui/native';
 import { RowLink } from '../kit';
 
 // Pieces shared by the roll-call screens (/vote/senate/..., /house-vote/...), the bill's
@@ -42,8 +42,9 @@ const PARTY_TONE = { D: 'dem', R: 'rep', I: 'ind' } as const;
 const VOTE_TONE = { Yes: 'yes', No: 'no', Present: 'muted', 'Not Voting': 'muted' } as const;
 
 /**
- * Every member's vote: a "Name or state" search, the vote choice, grouping, and the first 20 rows
- * until "Show all". It draws no title: put it in a RecordSection. Its logic and wording are
+ * Every member's vote: a "Name or state" search, the vote choice, grouping, and the first 20, 40
+ * or 60 rows (phone, from 700, from 1100) until "Show all". The names read down one, two or three
+ * columns, one with large text. It draws no title: put it in a RecordSection. Its logic and wording are
  * @congress/core/memberList (the web's MemberVoteList).
  */
 export function MemberVoteList({ members, note }: { members: VoteMember[]; note?: ReactNode }) {
@@ -51,10 +52,13 @@ export function MemberVoteList({ members, note }: { members: VoteMember[]; note?
   const [vote, setVote] = useState<VoteChoice>('all');
   const [group, setGroup] = useState<MemberGrouping>('none');
   const [all, setAll] = useState(false);
+  // The list stays mounted as the window changes, so the search and the choices are kept.
+  const { step } = useTheme();
+  const columns = useLargeText() ? 1 : COLUMNS[step];
   const candidates = useMemo(() => isCandidateVote(members), [members]);
   const choices = useMemo(() => voteChoices(members), [members]);
   const list = useMemo(() => memberList(members, { query, vote, group }), [members, query, vote, group]);
-  const limit = FIRST_ROWS.phone;
+  const limit = FIRST_ROWS[step];
   const groups = all ? list.groups : firstRows(list.groups, limit);
   const shown = all ? list.matched : Math.min(limit, list.matched);
 
@@ -79,9 +83,15 @@ export function MemberVoteList({ members, note }: { members: VoteMember[]; note?
               {g.heading}, {g.total}
             </Text>
           ) : null}
-          {g.members.map((m, i) => (
-            <MemberRow key={m.bioguideId || m.lisId || `${m.name}-${i}`} m={m} />
-          ))}
+          <View style={{ flexDirection: 'row', alignItems: 'flex-start', columnGap: 32 }}>
+            {splitColumns(g.members, columns).map((column, c) => (
+              <View key={c} testID="member-column" style={{ flex: 1, minWidth: 0 }}>
+                {column.map((m, i) => (
+                  <MemberRow key={m.bioguideId || m.lisId || `${m.name}-${i}`} m={m} />
+                ))}
+              </View>
+            ))}
+          </View>
         </View>
       ))}
       {shown < list.matched && <Button variant="primary" style={{ alignSelf: 'flex-start' }} onPress={() => setAll(true)}>{`Show all ${list.matched}`}</Button>}
@@ -115,11 +125,13 @@ function ResultLine({ text }: { text: string }) {
 // One element to a screen reader: "Ted Cruz (R-TX), Yes". A link with a Bioguide ID.
 function MemberRow({ m }: { m: VoteMember }) {
   const t = useTheme();
+  // With large text the vote goes under the name.
+  const large = useLargeText();
   const label = `${m.name} ${partyState(m)}, ${voteWord(m)}`;
-  const style = { flexDirection: 'row' as const, alignItems: 'center' as const, gap: 12, minHeight: MIN_TOUCH, paddingVertical: 8, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: t.colors.border };
+  const style = { flexDirection: large ? ('column' as const) : ('row' as const), alignItems: large ? ('flex-start' as const) : ('center' as const), gap: large ? 4 : 12, minHeight: MIN_TOUCH, paddingVertical: 8, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: t.colors.border };
   const body = (
     <>
-      <View style={{ flex: 1, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', columnGap: 8 }}>
+      <View style={[{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', columnGap: 8 }, !large && { flex: 1 }]}>
         <Text token="item" family="serif">
           {m.name}
         </Text>
@@ -127,7 +139,7 @@ function MemberRow({ m }: { m: VoteMember }) {
           {partyState(m)}
         </Text>
       </View>
-      <Text token="small" weight={700} tone={m.cast ? 'text' : VOTE_TONE[m.vote]} style={{ flexShrink: 1, textAlign: 'right' }}>
+      <Text token="small" weight={700} tone={m.cast ? 'text' : VOTE_TONE[m.vote]} style={!large && { flexShrink: 1, textAlign: 'right' }}>
         {voteWord(m)}
       </Text>
     </>
