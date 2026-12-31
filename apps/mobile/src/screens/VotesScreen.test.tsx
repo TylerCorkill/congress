@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, jest, test } from '@jest/globals';
-import { Dimensions, type ScaledSize } from 'react-native';
+import { Dimensions, ScrollView, type ScaledSize } from 'react-native';
 import { act, fireEvent, renderWithStore, screen, waitFor } from '@congress/test-utils/native';
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import { pressInAll, scrollAndRefresh, tapAll } from '@congress/test-utils/fixtures/mobile-helpers';
@@ -111,6 +111,29 @@ describe('VotesScreen', () => {
     await fireEvent.changeText(field, 'zzzz');
     expect(rows()).toHaveLength(0);
     expect(screen.getByText(VOTES_TEXT.noMatches)).toBeTruthy();
+  });
+
+  test('a change of width goes back to the same part of the list', async () => {
+    const native = require('@react-native/jest-preset/jest/MockNativeMethods').default as { measureLayout: jest.Mock<(inner: unknown, cb: (x: number, y: number, w: number, h: number) => void) => void> };
+    let height = 4000;
+    native.measureLayout.mockImplementation((_inner, cb) => cb(0, 600, 0, height));
+    const proto = ScrollView.prototype as unknown as Record<string, jest.Mock>;
+    proto.getInnerViewRef.mockReturnValue({});
+    const window = Dimensions.get('window');
+    const sized = (width: number) => act(() => Dimensions.set({ window: { width, height: 900, scale: 2, fontScale: 1 } }));
+    await sized(390);
+    stub = stubFetch(routes());
+    await renderWithStore(<VotesScreen {...params()} />);
+    await loaded();
+    // A quarter of the way down the list, then wide, where it is half as tall.
+    const [scroller] = screen.container.queryAll((i) => typeof i.props.onScroll === 'function' && !!i.props.refreshControl);
+    await fireEvent.scroll(scroller, { nativeEvent: { contentOffset: { x: 0, y: 1600 }, layoutMeasurement: { width: 390, height: 800 } } });
+    proto.scrollTo.mockClear();
+    height = 2000;
+    await sized(820);
+    await act(() => new Promise((done) => setTimeout(done, 200)));
+    expect(proto.scrollTo).toHaveBeenLastCalledWith({ y: 1100, animated: false });
+    await act(() => Dimensions.set({ window }));
   });
 
   test('the map waits for the button, then counts its votes', async () => {
