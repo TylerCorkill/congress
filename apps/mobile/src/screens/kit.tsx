@@ -127,7 +127,7 @@ export function PageHeader({ eyebrow, title, blurb, actions }: { eyebrow?: React
   return (
     <View style={{ gap: 6 }}>
       {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
-      <Text token="display" family="serif" accessibilityRole="header">
+      <Text token="displaySm" family="serif" accessibilityRole="header">
         {title}
       </Text>
       {blurb ? <Text tone="muted">{blurb}</Text> : null}
@@ -181,7 +181,7 @@ export function DetailHeader({ eyebrow, status, title, sub, actions, lead, size 
             {status}
           </View>
         ) : null}
-        <Text token={size === 'md' && !t.wide ? 'title' : 'display'} family="serif" accessibilityRole="header">
+        <Text token={size === 'md' && !t.wide ? 'title' : 'displaySm'} family="serif" accessibilityRole="header">
           {title}
         </Text>
         {sub ? <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 16, rowGap: 6 }}>{sub}</View> : null}
@@ -596,12 +596,12 @@ export function ProgressStrip({ steps, label = 'Progress' }: { steps: { label: s
               numberOfLines={s.label.includes(' ') ? 2 : 1}
               adjustsFontSizeToFit
               minimumFontScale={0.7}
-              style={[t.text('caption', { weight: s.done ? 600 : 400 }), { color: s.done ? t.colors.text : t.colors.muted, textAlign: 'center', alignSelf: 'stretch' }]}
+              style={[t.text('chart', { weight: s.done ? 600 : 400 }), { color: s.done ? t.colors.text : t.colors.muted, textAlign: 'center', alignSelf: 'stretch' }]}
             >
               {s.label}
             </RNText>
             {s.date ? (
-              <Text token="caption" tone="muted" num style={{ textAlign: 'center' }}>
+              <Text token="chart" tone="muted" num style={{ textAlign: 'center' }}>
                 {s.date}
               </Text>
             ) : null}

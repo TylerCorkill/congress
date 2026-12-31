@@ -1,7 +1,7 @@
 import { memo, useMemo, useState, type ReactElement } from 'react';
 import { Pressable, useWindowDimensions } from 'react-native';
 import Svg, { Circle, G, Line, Path, Rect, Text as SvgText } from 'react-native-svg';
-import type { Palette } from '@congress/ui/tokens';
+import { type, type Palette } from '@congress/ui/tokens';
 import { tipText, type Mark, type MarkStyle, type Scene } from '@congress/core/charts/scene';
 import { FACES, useTheme } from '~/theme';
 import { resolveColor } from './colors';
@@ -17,17 +17,17 @@ import { hideChartTip, showChartTip, useChartId, useChartTip } from './tip';
 /** How much chart text follows the system font size: up to 1.35×, so labels stay in their margins. */
 export const useChartFontScale = () => Math.min(1.35, Math.max(1, useWindowDimensions().fontScale));
 
-type ClassStyle = MarkStyle & { strokeDasharray?: number[]; strokeOpacity?: number; strokeLinecap?: 'round'; strokeLinejoin?: 'round'; font?: 'caption' | 'label'; weight?: 400 | 500 | 600; none?: boolean };
+type ClassStyle = MarkStyle & { strokeDasharray?: number[]; strokeOpacity?: number; strokeLinecap?: 'round'; strokeLinejoin?: 'round'; font?: 'chart'; weight?: 400 | 500 | 700; none?: boolean };
 
 // app/globals.css's `.chart .<class>` rules.
 const CLASS_STYLES: Record<string, ClassStyle> = {
   grid: { stroke: 'var(--border)', strokeWidth: 1 },
   'grid base': { stroke: 'var(--muted)', strokeOpacity: 0.5, strokeWidth: 1 },
   'grid mid': { stroke: 'var(--muted)', strokeOpacity: 0.6, strokeWidth: 1, strokeDasharray: [3, 3] },
-  tick: { fill: 'var(--muted)', font: 'caption', weight: 500 },
-  'tick faint': { fill: 'var(--muted)', font: 'caption', weight: 500, opacity: 0.75 },
-  lbl: { fill: 'var(--text)', font: 'label', weight: 600 },
-  'lbl off': { fill: 'var(--muted)', font: 'label', weight: 400 },
+  tick: { fill: 'var(--muted)', font: 'chart', weight: 500 },
+  'tick faint': { fill: 'var(--muted)', font: 'chart', weight: 500, opacity: 0.75 },
+  lbl: { fill: 'var(--text)', font: 'chart', weight: 700 },
+  'lbl off': { fill: 'var(--muted)', font: 'chart', weight: 400 },
   track: { stroke: 'var(--border)', strokeWidth: 1, strokeDasharray: [2, 4] },
   bar: { opacity: 0.4 },
   dot: { stroke: 'var(--surface)', strokeWidth: 2 },
@@ -41,7 +41,7 @@ const CLASS_STYLES: Record<string, ClassStyle> = {
 };
 // 'grid ' / 'lbl ' (an empty modifier) is the plain class.
 const classStyle = (cls?: string): ClassStyle => (cls ? (CLASS_STYLES[cls.trim().replace(/\s+/g, ' ')] ?? CLASS_STYLES[cls.trim().split(' ')[0]] ?? {}) : {});
-const FONT_PX = { caption: 11, label: 12 } as const;
+const FONT_PX = { chart: type.phone.chart.fontSize } as const;
 
 function drawMarks(marks: Mark[], palette: Palette, scale: number, keyPrefix = ''): ReactElement[] {
   const out: ReactElement[] = [];
@@ -76,7 +76,7 @@ function drawMarks(marks: Mark[], palette: Palette, scale: number, keyPrefix = '
         out.push(<Path key={key} {...paint} fill={paint.fill ?? 'none'} d={m.d} />);
         break;
       case 'text': {
-        const font = c.font ?? 'caption';
+        const font = c.font ?? 'chart';
         out.push(
           <SvgText
             key={key}

@@ -31,7 +31,7 @@ export function HubScreen() {
       <ScrollView contentContainerStyle={{ padding: t.spacing.card, gap: t.spacing.card, paddingBottom: t.spacing.section * 2 }}>
         <View style={{ gap: 6 }}>
           <Eyebrow>Browse</Eyebrow>
-          <Text token={t.wide ? 'display' : 'title'} family="serif" accessibilityRole="header">
+          <Text token={t.wide ? 'displaySm' : 'title'} family="serif" accessibilityRole="header">
             All collections
           </Text>
           <Text tone="muted">Every congress.gov collection this app reads, by section.</Text>
@@ -165,7 +165,7 @@ export function CollectionScreen({ colKey, params }: { colKey: string; params: R
       <SectionTabs colKey={colKey} />
       <View style={{ gap: 6 }}>
         {v.eyebrow ? <Eyebrow>{v.eyebrow}</Eyebrow> : null}
-        <Text token={t.wide ? 'display' : 'title'} family="serif" accessibilityRole="header">
+        <Text token={t.wide ? 'displaySm' : 'title'} family="serif" accessibilityRole="header">
           {col.title}
         </Text>
         <Text tone="muted">{col.blurb}</Text>

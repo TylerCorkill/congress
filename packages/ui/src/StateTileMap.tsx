@@ -47,7 +47,7 @@ export function StateTileMap({
             const body = (
               <>
                 {t.code}{' '}
-                <span className="num text-caption font-normal">
+                <span className="num text-chart font-normal">
                   {t.value == null ? <span aria-hidden="true">—</span> : shown}
                 </span>
                 <span className="sr-only">. {t.label}</span>

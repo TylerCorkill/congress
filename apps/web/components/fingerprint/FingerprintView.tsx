@@ -152,7 +152,7 @@ export function FingerprintView(props: FingerprintParams) {
       <section aria-label="Totals" className="grid grid-cols-2 gap-3 md:grid-cols-[repeat(auto-fit,minmax(13rem,1fr))] md:gap-4">
         {kpis.map(([n, label, sub]) => (
           <div key={label} className="flex min-w-0 flex-col gap-0.5 rounded-card border border-line bg-surface px-4 py-4 shadow-card md:px-6 md:py-5">
-            <span className="num text-display-xl font-bold">{n}</span>
+            <span className="num text-display-md font-bold">{n}</span>
             <span className="text-body font-medium">{label}</span>
             <span className="text-small text-muted">{sub}</span>
           </div>

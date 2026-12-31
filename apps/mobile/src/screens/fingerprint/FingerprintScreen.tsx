@@ -175,7 +175,7 @@ function FingerprintBody({ v, area }: { v: ReturnType<typeof useFingerprintView>
             accessibilityLabel={`${n} ${label}, ${sub}`}
             style={[{ flexGrow: 1, flexBasis: t.wide ? 200 : '45%', gap: 2, borderWidth: StyleSheet.hairlineWidth, borderColor: t.colors.border, backgroundColor: t.colors.surface, borderRadius: t.radii.card, paddingHorizontal: t.wide ? 24 : 16, paddingVertical: t.wide ? 20 : 16 }, t.shadow.card]}
           >
-            <Text token="displayXl" weight={700} num>
+            <Text token="displayMd" weight={700} num>
               {n}
             </Text>
             <Text weight={500}>{label}</Text>

@@ -89,7 +89,7 @@ export function DetailHeader({
             {status}
           </div>
         )}
-        <h1 className={size === 'md' ? 'text-title md:text-display' : undefined}>{title}</h1>
+        <h1 className={size === 'md' ? 'text-title md:text-display-sm' : undefined}>{title}</h1>
         {sub && <div className="text-body text-muted">{sub}</div>}
       </div>
       {actions && <div className="flex flex-[1_1_240px] flex-wrap justify-end gap-2 max-md:justify-start">{actions}</div>}
@@ -480,7 +480,12 @@ export function FactList({ facts }: { facts: { k: string; v: ReactNode }[] }) {
 // Progress strip of dots (bill, treaty): done stages in accent, the final one in success.
 export function ProgressStrip({ steps, label = 'Progress' }: { steps: { label: string; date?: string; done: boolean; final?: boolean; halted?: boolean }[]; label?: string }) {
   return (
-    <ol aria-label={label} className="m-0 grid list-none gap-2 rounded-card border border-line bg-surface px-4 py-5 text-center" style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }}>
+    // Three to a row on a phone, where a longer strip's labels would run into each other.
+    <ol
+      aria-label={label}
+      className="m-0 grid list-none grid-cols-3 gap-x-2 gap-y-4 rounded-card border border-line bg-surface px-4 py-5 text-center md:grid-cols-(--strip)"
+      style={{ '--strip': `repeat(${steps.length}, minmax(0, 1fr))` } as React.CSSProperties}
+    >
       {steps.map((s, i) => (
         <li key={i} className={cx('flex flex-col items-center gap-1.5 text-small', s.done ? 'font-semibold text-ink' : 'text-muted')}>
           <span

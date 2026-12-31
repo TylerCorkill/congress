@@ -144,7 +144,7 @@ export function DetailHeader({ eyebrow, status, title, sub, actions }: { eyebrow
           {status}
         </View>
       )}
-      <Text token={t.wide ? 'display' : 'title'} family="serif" accessibilityRole="header" selectable>
+      <Text token={t.wide ? 'displaySm' : 'title'} family="serif" accessibilityRole="header" selectable>
         {title}
       </Text>
       {typeof sub === 'string' ? sub ? <Text tone="muted">{sub}</Text> : null : sub}
@@ -434,11 +434,11 @@ export function ProgressStrip({ steps, label = 'Progress' }: { steps: Step[]; la
               backgroundColor: s.halted ? t.colors.danger : s.done ? (s.final ? t.colors.success : t.colors.accent) : t.colors.surface,
             }}
           />
-          <Text token="caption" weight={s.done ? 600 : 400} tone={s.done ? 'text' : 'muted'} style={{ textAlign: 'center' }}>
+          <Text token="chart" weight={s.done ? 600 : 400} tone={s.done ? 'text' : 'muted'} style={{ textAlign: 'center' }}>
             {s.label}
           </Text>
           {s.date ? (
-            <Text token="caption" tone="muted" num style={{ textAlign: 'center' }}>
+            <Text token="chart" tone="muted" num style={{ textAlign: 'center' }}>
               {s.date}
             </Text>
           ) : null}

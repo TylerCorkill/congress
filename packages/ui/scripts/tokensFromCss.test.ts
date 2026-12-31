@@ -175,3 +175,52 @@ describe('generate', () => {
     expect(render(parseTokens(REAL))).toBe(readFileSync(join(__dirname, '../src/tokens.generated.ts'), 'utf8'));
   });
 });
+
+describe('the type scale of tokens.css', () => {
+  // name: [desktop, tablet, phone] px, line height, tracking (em), weight
+  const TABLE = {
+    wordmark: [80, 60, 36, 1.1, -0.03, 400],
+    display: [64, 54, 42, 1.12, -0.02, 400],
+    displayMd: [48, 42, 32, 1.15, -0.02, 400],
+    displaySm: [36, 32, 28, 1.22, -0.02, 400],
+    section: [34, 32, 28, 1.22, -0.02, 400],
+    panel: [24, 24, 24, 1.25, -0.02, 400],
+    item: [20, 19, 19, 1.4, 0, 400],
+    lede: [21, 20, 19, 1.65, 0, 400],
+    standfirst: [21, 20, 18, 1.6, 0, 400],
+    reading: [18, 18, 18, 1.7, 0, 400],
+    voteTotal: [76, 72, 58, 1, -0.03, 400],
+    figure: [38, 34, 30, 1.25, 0, 400],
+    figureSm: [24, 24, 24, 1.25, 0, 400],
+    body: [17, 17, 17, 1.55, 0, 400],
+    bodyStrong: [17, 17, 17, 1.55, 0, 700],
+    small: [16, 16, 16, 1.5, 0, 400],
+    caption: [15, 15, 15, 1.5, 0, 400],
+    chart: [13, 13, 13, 1.2, 0, 400],
+    label: [13, 13, 13, 1.35, 0.08, 700],
+  } as const;
+  const ALIASES = { displayXl: 'displayMd', title: 'panel', heading: 'bodyStrong', bodyLg: 'body', control: 'small' } as const;
+  const { type } = parseTokens(REAL);
+  const round2 = (n: number) => Math.round(n * 100) / 100;
+  const STEPS = [
+    ['desktop', 0],
+    ['tablet', 1],
+    ['phone', 2],
+  ] as const;
+
+  test.each(STEPS)('%s matches the design table', (step, column) => {
+    for (const [name, row] of Object.entries(TABLE)) {
+      const fontSize = row[column];
+      const [, , , lineHeight, tracking, fontWeight] = row;
+      expect([name, type[step][name]]).toEqual([
+        name,
+        { fontSize, lineHeight: round2(lineHeight * fontSize), fontWeight, letterSpacing: round2(tracking * fontSize) },
+      ]);
+    }
+  });
+
+  test.each(['desktop', 'tablet', 'phone'] as const)('%s: an old name is its new style, and there are no other styles', (step) => {
+    for (const [old, name] of Object.entries(ALIASES)) expect(type[step][old]).toEqual(type[step][name]);
+    expect(Object.keys(type[step]).sort()).toEqual([...Object.keys(TABLE), ...Object.keys(ALIASES)].sort());
+  });
+});

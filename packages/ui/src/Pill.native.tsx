@@ -69,7 +69,7 @@ export function Party({ party, children, style }: PartyProps & Styled) {
   const t = useTheme();
   const [bg, fg] = PARTY[partyOf(party)];
   return (
-    <Tag bg={bg} fg={fg} token="caption" weight={700} radius={t.radii.tag} px={t.spacing.tagX} py={t.spacing.tagY} style={style}>
+    <Tag bg={bg} fg={fg} token="chart" weight={700} radius={t.radii.tag} px={t.spacing.tagX} py={t.spacing.tagY} style={style}>
       {children ?? party}
     </Tag>
   );
@@ -87,7 +87,7 @@ export function VoteTag({ vote, children, style }: VoteTagProps & Styled) {
   const t = useTheme();
   const [bg, fg] = VOTE[vote];
   return (
-    <Tag bg={bg} fg={fg} token="caption" weight={700} radius={t.radii.tag} px={t.spacing.tagX} py={t.spacing.tagY} style={style}>
+    <Tag bg={bg} fg={fg} token="chart" weight={700} radius={t.radii.tag} px={t.spacing.tagX} py={t.spacing.tagY} style={style}>
       {children ?? vote}
     </Tag>
   );
@@ -96,7 +96,7 @@ export function VoteTag({ vote, children, style }: VoteTagProps & Styled) {
 /** Small count marker (e.g. a number of new items). */
 export function Badge({ children, style }: BadgeProps & Styled) {
   return (
-    <Tag bg="danger" fg="onAccent" token="caption" weight={700} radius={999} px={6} py={1} style={[{ minWidth: 18, alignItems: 'center' }, style]}>
+    <Tag bg="danger" fg="onAccent" token="chart" weight={700} radius={999} px={6} py={1} style={[{ minWidth: 18, alignItems: 'center' }, style]}>
       {children}
     </Tag>
   );

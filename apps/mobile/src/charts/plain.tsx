@@ -127,7 +127,7 @@ export function StateTileMap({ tiles, legend = ['Fewer', 'More'], 'aria-label': 
             const body = (
               <>
                 <Text style={[t.text('small', { weight: 700 }), { color: fg, lineHeight: 16 }]}>{tile.code}</Text>
-                <Text style={[t.text('caption', { weight: 400 }), { color: fg }]}>{shown}</Text>
+                <Text style={[t.text('chart', { weight: 400 }), { color: fg }]}>{shown}</Text>
               </>
             );
             const a11y = `${tile.code} ${tile.value == null ? '' : shown}. ${tile.label}`;

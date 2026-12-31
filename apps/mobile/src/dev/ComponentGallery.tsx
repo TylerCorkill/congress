@@ -89,7 +89,7 @@ function Stories({ mod, fill }: { mod: StoryModule; fill?: boolean }) {
     <View style={{ gap: 12 }}>
       {stories.map(([name, args]) => (
         <View key={name} style={{ gap: 6 }}>
-          <Text token="caption" tone="muted">
+          <Text token="chart" tone="muted">
             {name}
           </Text>
           <View style={{ alignItems: fill ? 'stretch' : 'flex-start', borderLeftWidth: 2, borderLeftColor: t.colors.border, paddingLeft: 10 }}>
@@ -371,7 +371,7 @@ export function ComponentGallery({ only }: { only?: string[] }) {
     <OnlyContext value={only?.length ? only : null}>
     <Screen>
       <ScrollView contentContainerStyle={{ padding: t.spacing.card, paddingBottom: 48, maxWidth: 960, width: '100%', alignSelf: 'center' }}>
-        <Text token="display" family="serif" accessibilityRole="header">
+        <Text token="displaySm" family="serif" accessibilityRole="header">
           Components
         </Text>
         <Text tone="muted" style={{ marginBottom: 12 }}>
