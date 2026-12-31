@@ -35,6 +35,7 @@ import {
   SourceCard,
   TextLink,
   ago,
+  measureTop,
   rowStyle,
   useClock,
   useOpen,
@@ -535,7 +536,25 @@ describe('DemoBanner and Footer', () => {
   });
 });
 
+test('measureTop gives how far down the window a mounted view starts', () => {
+  const set = jest.fn();
+  measureTop(null, set);
+  expect(set).not.toHaveBeenCalled();
+  measureTop({ measureInWindow: (done) => done(0, 108) }, set);
+  expect(set).toHaveBeenCalledWith(108);
+});
+
 describe('ScreenScroll', () => {
+  test('keeps a focused field above the keyboard, measured from where the screen starts', async () => {
+    await renderWithStore(
+      <ScreenScroll title="Plain" testID="scroll">
+        <RNText>body</RNText>
+      </ScreenScroll>,
+    );
+    await fireEvent(screen.getByTestId('keyboard-box'), 'layout');
+    expect(screen.getByTestId('scroll').props.automaticallyAdjustKeyboardInsets).toBe(true);
+  });
+
   test('wraps content with the banner and footer; pull to refresh; share header', async () => {
     const onRefresh = jest.fn();
     await renderWithStore(

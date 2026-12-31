@@ -219,6 +219,16 @@ describe('MemberVoteList on a tablet and with large text', () => {
     expect(columns()).toHaveLength(6);
   });
 
+  test.each([
+    [390, 1, undefined],
+    [820, 1, 'row'],
+    [820, 2, undefined],
+  ])('at %ipx, text scale %d, the controls share a row only with room for it', async (width, scale, direction) => {
+    await resize(width, scale);
+    await renderWithStore(<MemberVoteList members={houseVote355Members()} />);
+    expect(StyleSheet.flatten(screen.getByTestId('member-controls').props.style).flexDirection).toBe(direction);
+  });
+
   test('a rotation keeps the search text, the choice and the grouping', async () => {
     await resize(820);
     await show(small);

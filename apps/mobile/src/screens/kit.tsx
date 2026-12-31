@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ComponentRef, type ReactNode, type RefObject } from 'react';
-import { Linking, Modal, Pressable, RefreshControl, ScrollView, StyleSheet, Text as RNText, View, type StyleProp, type ViewStyle } from 'react-native';
+import { KeyboardAvoidingView, Linking, Modal, Platform, Pressable, RefreshControl, ScrollView, StyleSheet, Text as RNText, View, type StyleProp, type ViewStyle } from 'react-native';
 import type { ScrollViewInstance } from 'react-native';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -639,6 +639,11 @@ export const useScrollTo = () => useContext(ScrollToContext);
 // How far the fills above and below a banded screen reach: further than any overscroll.
 const OVERSCROLL = 1000;
 
+/** Calls `set` with a view's distance from the top of the window, once it is mounted. */
+export function measureTop(view: { measureInWindow: (done: (x: number, y: number) => void) => void } | null, set: (y: number) => void) {
+  view?.measureInWindow((_x, y) => set(y));
+}
+
 // A screen: its header title (with a Share button for the page's web URL), the banner,
 // content in a scroll view with pull to refresh (a forced refetch), and the footer.
 // `band` (a record page's RecordHero) runs edge to edge above the padded content. Then
@@ -664,6 +669,9 @@ export function ScreenScroll({
   const t = useTheme();
   const href = useCurrentHref();
   const ref = useRef<ScrollViewInstance>(null);
+  // How far down the window the screen starts (under the header), for KeyboardAvoidingView.
+  const box = useRef<ComponentRef<typeof View>>(null);
+  const [top, setTop] = useState(0);
   const scrollTo = useCallback<ScrollTo>((target) => {
     const sv = ref.current;
     const inner = sv?.getInnerViewRef();
@@ -685,32 +693,39 @@ export function ScreenScroll({
     <Screen style={band ? undefined : sides}>
       <Stack.Screen options={{ title, headerRight: share ? () => <ShareButton href={href} title={title} /> : undefined }} />
       <ScrollToContext value={scrollTo}>
-      <ScrollView
-        ref={ref}
-        testID={testID}
-        style={band ? { backgroundColor: t.colors.masthead } : undefined}
-        contentContainerStyle={band ? { flexGrow: 1, backgroundColor: t.colors.bg } : pad}
-        onScrollBeginDrag={() => hideChartTip()}
-        keyboardShouldPersistTaps="handled"
-        refreshControl={
-          // Android draws the arrow on its own disc: masthead under a banded screen's.
-          onRefresh ? <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={spinner} colors={[spinner]} progressBackgroundColor={band ? t.colors.masthead : undefined} /> : undefined
-        }
-      >
-        {band ? (
-          <>
-            <View testID="band-inset" style={[{ backgroundColor: t.colors.band }, sides]}>
-              {band}
-            </View>
-            <View testID="content-inset" style={sides}>
-              <View style={pad}>{content}</View>
-            </View>
-            <View testID="overscroll-fill" pointerEvents="none" style={{ position: 'absolute', top: '100%', left: 0, right: 0, height: OVERSCROLL, backgroundColor: t.colors.bg }} />
-          </>
-        ) : (
-          content
-        )}
-      </ScrollView>
+      {/* Keeps a focused field above the keyboard: the inset on iOS, padding on Android,
+          whose edge-to-edge window the keyboard covers without resizing it. */}
+      <View ref={box} testID="keyboard-box" style={{ flex: 1 }} onLayout={() => measureTop(box.current, setTop)}>
+        <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'android' ? 'padding' : undefined} keyboardVerticalOffset={top}>
+          <ScrollView
+            ref={ref}
+            testID={testID}
+            style={band ? { backgroundColor: t.colors.masthead } : undefined}
+            contentContainerStyle={band ? { flexGrow: 1, backgroundColor: t.colors.bg } : pad}
+            onScrollBeginDrag={() => hideChartTip()}
+            keyboardShouldPersistTaps="handled"
+            automaticallyAdjustKeyboardInsets
+            refreshControl={
+              // Android draws the arrow on its own disc: masthead under a banded screen's.
+              onRefresh ? <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={spinner} colors={[spinner]} progressBackgroundColor={band ? t.colors.masthead : undefined} /> : undefined
+            }
+          >
+            {band ? (
+              <>
+                <View testID="band-inset" style={[{ backgroundColor: t.colors.band }, sides]}>
+                  {band}
+                </View>
+                <View testID="content-inset" style={sides}>
+                  <View style={pad}>{content}</View>
+                </View>
+                <View testID="overscroll-fill" pointerEvents="none" style={{ position: 'absolute', top: '100%', left: 0, right: 0, height: OVERSCROLL, backgroundColor: t.colors.bg }} />
+              </>
+            ) : (
+              content
+            )}
+          </ScrollView>
+        </KeyboardAvoidingView>
+      </View>
       </ScrollToContext>
     </Screen>
   );
