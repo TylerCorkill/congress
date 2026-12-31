@@ -1,7 +1,7 @@
 import type { HouseVoteMembers } from '@congress/api/generated';
 import { citationHref } from './citations';
-import { partyKey, type PartyKey } from './format';
-import { legHref } from './routes';
+import { isBillType, label, ordinal, partyKey, type BillType, type PartyKey } from './format';
+import { billHref, legHref, treatyHref, votesHref } from './routes';
 
 // One roll call in the shape the vote breakdown renders, from either chamber:
 // House roll calls come from the generated congress.gov house-vote endpoints
@@ -277,6 +277,145 @@ export function crossedSet(members: VoteMember[]) {
   }
   return new Set(members.filter((m) => (m.vote === 'Yes' || m.vote === 'No') && maj.has(partyKey(m.party)) && maj.get(partyKey(m.party)) !== m.vote));
 }
+
+// ---------- a roll call's title and facts ----------
+
+// What the vote pages and the Votes list call a vote, so it has the same title in both.
+
+export type BillRef = { type: BillType; number: number };
+
+/** The bill or resolution a type and number name ("HR" or "H.J.Res.", "3684"); null for anything else. */
+export function billRef(type: string | undefined, number: string | number | undefined): BillRef | null {
+  const t = String(type ?? '').replace(/[.\s]/g, '').toLowerCase();
+  return isBillType(t) && /^\d+$/.test(String(number)) ? { type: t, number: Number(number) } : null;
+}
+
+/** billRef of a citation as senate.gov writes it ("H.R. 3684", "S.J.Res. 5"). */
+export function citedBill(cite: string): BillRef | null {
+  const m = cite.match(/^(.*?)\s*(\d+)$/);
+  return m ? billRef(m[1], m[2]) : null;
+}
+
+// Question wordings shown sentence-cased; any other keeps the official casing.
+const QUESTIONS = [
+  'On passage', 'On passage of the bill', 'On the nomination', 'On the cloture motion', 'On the motion to proceed',
+  'On the motion to table', 'On the resolution', 'On the joint resolution', 'On the concurrent resolution',
+  'On the amendment', 'On agreeing to the resolution', 'On agreeing to the amendment', 'On motion to recommit',
+  'On motion to suspend the rules and pass',
+];
+
+/** A vote's question as shown, naming the amendment ("S.Amdt. 6883") when it was on one. */
+export function voteQuestionText(question: string, amendment?: string): string {
+  const q = QUESTIONS.find((s) => s.toLowerCase() === question.toLowerCase()) ?? question;
+  return q && amendment && !q.includes(amendment) ? `${q} ${amendment}` : q;
+}
+
+export type VoteTitleSource = {
+  /** The measure voted on, as cited ("PN12-3", "Treaty Doc. 117-3"); '' when none. */
+  measure: string;
+  /** The bill or resolution voted on or amended, and its title once loaded. */
+  bill?: BillRef | null;
+  billTitle?: string;
+  /** As shown (voteQuestionText). */
+  question: string;
+  // senate.gov's text: the vote menu's title, the document's title and the vote's description.
+  menuTitle?: string;
+  documentTitle?: string;
+  description?: string;
+};
+
+const unprefixed = (s = '') => s.replace(/^(Confirmation|Motion to Invoke Cloture):\s*/i, '');
+
+/**
+ * What a vote was about. A bill's title comes only from the bill (senate.gov's text can be out of
+ * date), else its citation. A nomination takes its document's title; anything else the menu title
+ * without a repeat of the number. With no measure, the question.
+ */
+export function voteTitle({ measure, bill, billTitle, question, menuTitle = '', documentTitle, description }: VoteTitleSource): string {
+  if (bill) return billTitle || label(bill.type, bill.number);
+  if (!measure) return question;
+  if (/^PN/i.test(measure)) return unprefixed(documentTitle) || unprefixed(menuTitle) || unprefixed(description) || question;
+  const menu = menuTitle.startsWith(measure) ? menuTitle.slice(measure.length).replace(/^[\s;:,.·-]+/, '') : menuTitle;
+  return menu || documentTitle || description || question;
+}
+
+/** One "At a glance" fact. */
+export type VoteFact = { label: string; text: string; href?: string };
+
+const NEEDED: Record<string, string> = { '1/2': 'A simple majority', '3/5': 'Three fifths', '2/3': 'Two thirds', '3/4': 'Three quarters' };
+
+// A cited nomination or treaty as a fact; bills come from `bill`.
+function measureFact(congress: number, cite: string): VoteFact | null {
+  if (/^PN/i.test(cite)) return { label: 'Nomination', text: cite, href: measureHref({ congress, issue: cite }) ?? undefined };
+  const t = cite.match(/^(?:Treaty Doc\.|TDoc)\s*(\d+)-(\d+)([A-Z])?$/i);
+  return t ? { label: 'Treaty', text: cite, href: treatyHref(t[1], t[2], t[3]) } : null;
+}
+
+export type VoteFactsSource = {
+  chamber: 'House' | 'Senate';
+  congress: number;
+  session: number;
+  measure: string;
+  bill: BillRef | null;
+  amendment?: { label: string; href: string | null } | null;
+  question: string;
+  result: string;
+  /** Senate: the majority required ("1/2"). */
+  majority?: string;
+  /** House: "Yea-and-Nay". */
+  voteType?: string;
+  /** "December 11, 2026" and "10:53 a.m.", Eastern. */
+  date: string;
+  time: string;
+};
+
+/** The "At a glance" facts, each left out when missing. */
+export function voteFacts(v: VoteFactsSource): VoteFact[] {
+  const fact = (name: string, text: string | undefined, href?: string | null): VoteFact | null =>
+    text ? { label: name, text, ...(href ? { href } : {}) } : null;
+  return [
+    v.bill ? fact('Bill', label(v.bill.type, v.bill.number), billHref(v.congress, v.bill.type, v.bill.number)) : measureFact(v.congress, v.measure),
+    fact('Amendment', v.amendment?.label, v.amendment?.href),
+    fact('Question', v.question),
+    fact('Result', v.result),
+    fact('Needed', v.majority && (NEEDED[v.majority] ?? v.majority)),
+    fact('Vote type', v.voteType),
+    fact('Date', v.date),
+    fact('Time', v.time),
+    fact('Session', `${ordinal(v.congress)} Congress, ${ordinal(v.session)} session`, votesHref({ chamber: v.chamber === 'House' ? 'house' : 'senate', congress: v.congress, session: v.session })),
+  ].filter((f): f is VoteFact => !!f);
+}
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const clock = (h: number, minute: string, pm: boolean) => `${h}:${minute} ${pm ? 'p.m.' : 'a.m.'}`;
+const longDate = (ymd: string) => `${MONTHS[Number(ymd.slice(5, 7)) - 1]} ${Number(ymd.slice(8, 10))}, ${ymd.slice(0, 4)}`;
+
+/** A roll call's day and time in Eastern time: the YYYY-MM-DD, "December 11, 2026" and "10:53 a.m.". */
+export type VoteTime = { day: string; date: string; time: string };
+const at = (day: string, time: string): VoteTime => ({ day, date: day ? longDate(day) : '', time });
+
+/** A House roll call's startDate, an instant with its offset. */
+export function houseVoteTime(startDate: string | undefined): VoteTime {
+  const t = new Date(startDate || '');
+  if (Number.isNaN(t.getTime())) return at('', '');
+  const zone = { timeZone: 'America/New_York' };
+  const [h, minute] = t.toLocaleTimeString('en-GB', { ...zone, hour: '2-digit', minute: '2-digit' }).split(':');
+  return at(t.toLocaleDateString('en-CA', zone), clock(Number(h) % 12 || 12, minute, Number(h) >= 12));
+}
+
+/** A Senate roll call's date, already Eastern ("December 10, 2026,  11:50 AM"). menuDay (YYYY-MM-DD) wins. */
+export function senateVoteTime(xmlDate: string | undefined, menuDay?: string): VoteTime {
+  const m = String(xmlDate || '').match(/^([A-Za-z]+) (\d{1,2}), (\d{4})(?:,\s*(\d{1,2}):(\d{2})\s*([AP])M)?/);
+  const month = m ? MONTHS.indexOf(m[1]) + 1 : 0;
+  const day = month ? `${m![3]}-${String(month).padStart(2, '0')}-${m![2].padStart(2, '0')}` : '';
+  return at(menuDay || day, m?.[4] ? clock(Number(m[4]), m[5], m[6] === 'P') : '');
+}
+
+const collator = new Intl.Collator('en');
+
+/** Members by last name, then state, then full name. */
+export const byLastName = (a: VoteMember, b: VoteMember) =>
+  collator.compare(a.lastName || a.name, b.lastName || b.name) || collator.compare(a.state, b.state) || collator.compare(a.name, b.name);
 
 // ---------- Senate Bioguide IDs ----------
 

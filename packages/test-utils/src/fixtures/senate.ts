@@ -54,6 +54,32 @@ export const rollCallSparse = (over: Partial<RollCall> = {}): RollCall => ({
   ...over,
 });
 
+// [party, yes, no, not voting] as members.
+const tally = (rows: [string, number, number, number][]) =>
+  rows.flatMap(([party, ...counts]) =>
+    counts.flatMap((n, i) =>
+      Array.from({ length: n }, (_, k) => {
+        const lastName = `${party}${i}-${k}`;
+        return voteMember({ name: lastName, lastName, party, vote: (['Yes', 'No', 'Not Voting'] as const)[i], lisId: lastName, bioguideId: undefined });
+      }),
+    ),
+  );
+
+/** Senate vote 301 of 2026: the confirmation of PN1272-16, 51 to 46. */
+export const senateVote301 = (over: Partial<RollCall> = {}): RollCall =>
+  rollCall({
+    session: 2,
+    roll: 301,
+    question: 'On the Nomination PN1272-16',
+    description: 'Confirmation: Zachary Paul West, of Oklahoma, to be U.S. District Judge for the Eastern District of Oklahoma',
+    result: 'Nomination Confirmed (51-46)',
+    date: 'December 10, 2026,  11:50 AM',
+    document: 'PN1272-16',
+    documentTitle: 'Zachary Paul West, of Oklahoma, to be United States District Judge for the Eastern District of Oklahoma',
+    members: tally([['R', 51, 0, 2], ['D', 0, 44, 1], ['I', 0, 2, 0]]),
+    ...over,
+  });
+
 export const senateVoteListItem = (over: Partial<SenateVoteListItem> = {}): SenateVoteListItem => ({
   roll: 372,
   date: '2025-07-15',
