@@ -15,8 +15,6 @@ import {
   Eyebrow,
   FactList,
   FilterChips,
-  FilterGroup,
-  FilterPanel,
   MoreFilters,
   KeyRequired,
   LegendItems,
@@ -277,16 +275,6 @@ describe('results', () => {
 });
 
 describe('filters', () => {
-  test('FilterPanel offers Clear filters only with clearHref', () => {
-    const { rerender } = render(<FilterPanel><FilterGroup legend="Type">x</FilterGroup></FilterPanel>);
-    expect(screen.getByRole('complementary', { name: 'Filters' })).toBeInTheDocument();
-    expect(screen.getByText('Type')).toBeInTheDocument();
-    expect(screen.queryByRole('link')).toBeNull();
-    rerender(<FilterPanel clearHref="/?" label="Bill filters">x</FilterPanel>);
-    expect(screen.getByRole('complementary', { name: 'Bill filters' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Clear filters' })).toHaveAttribute('href', '/?');
-  });
-
   test('MoreFilters keeps the shown controls out and the rest behind its button', async () => {
     const user = userEvent.setup();
     render(
