@@ -3,7 +3,6 @@ import { afterEach, describe, expect, jest, test } from '@jest/globals';
 import * as WebBrowser from 'expo-web-browser';
 import { fireEvent, renderWithStore, screen } from '@congress/test-utils/native';
 import * as store from '@congress/core/store';
-import { MemberCards } from './parts';
 import { Breadcrumbs, ChartCard, CitedText, DetailHeader, LinkedRecords, Tags, PanelHead, ProgressStrip, SourceCard, StatTiles, useGo } from './kit';
 
 jest.mock('@congress/core/store', () => ({ ...jest.requireActual<object>('@congress/core/store'), useFetchedAt: jest.fn(() => undefined) }));
@@ -197,13 +196,3 @@ describe('Tags', () => {
   });
 });
 
-describe('MemberCards', () => {
-  test('a cosponsor shows state and district, and no party when there is none; nobody means no cards', async () => {
-    const { navigator } = await renderWithStore(<MemberCards list={[{ bioguideId: 'C1', fullName: 'Rep. C [D-CA-12]', state: 'CA', district: 12 }, { bioguideId: 'C2', firstName: 'D', lastName: 'E', party: 'R', state: 'TX' }] as never} />);
-    expect(screen.getByLabelText('Rep. C, , CA-12')).toBeTruthy();
-    await fireEvent.press(screen.getByLabelText('D E, R, TX'));
-    expect(navigator.push).toHaveBeenCalledWith('/member/C2');
-    const empty = await renderWithStore(<MemberCards />);
-    expect(empty.toJSON()).toBeTruthy();
-  });
-});

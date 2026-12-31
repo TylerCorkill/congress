@@ -69,12 +69,12 @@ export function AmendmentScreen({ congress, type, number }: { congress: number; 
                   }
                 />
                 {/* v8 ignore next -- once the list has loaded (not loading, no error) its data is set */}
-                <PanelState state={cosponsors}>{() => <MemberCards list={cosponsors.data || []} />}</PanelState>
+                <PanelState state={cosponsors} onRetry={v.refresh}>{() => <MemberCards list={cosponsors.data || []} />}</PanelState>
               </Panel>
             )}
             {!!a.amendmentsToAmendment?.count && (
               <ListPanel title="Amendments to this amendment">
-                <PanelState state={amendments}>
+                <PanelState state={amendments} onRetry={v.refresh}>
                   {() =>
                     v.amendmentItems.map((x, i) => (
                       <ListRow key={x.key} first={i === 0}>
@@ -93,7 +93,7 @@ export function AmendmentScreen({ congress, type, number }: { congress: number; 
             )}
             {!!a.textVersions?.count && (
               <ListPanel title="Text">
-                <PanelState state={{ loading: text.isLoading, error: text.error }}>
+                <PanelState state={{ loading: text.isLoading, error: text.error }} onRetry={v.refresh}>
                   {() =>
                     (text.data?.textVersions || []).map((tv, i) => (
                       <ListRow key={i} first={i === 0} style={{ gap: 8 }}>
@@ -110,7 +110,7 @@ export function AmendmentScreen({ congress, type, number }: { congress: number; 
                 </PanelState>
               </ListPanel>
             )}
-            {!!a.actions?.count && <ActionsPanel state={actions} congress={congress} />}
+            {!!a.actions?.count && <ActionsPanel state={actions} congress={congress} onRetry={v.refresh} />}
           </DetailLayout>
         </>
       )}
