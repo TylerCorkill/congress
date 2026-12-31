@@ -5,7 +5,7 @@ import type * as G from '@congress/api/generated';
 import type { CalMeeting } from '@congress/core/charts/browse';
 import { meetingLine, useMeetingsViz } from '@congress/core/browse/viz';
 import { CalendarHeatmap } from '../../charts/viz';
-import { Button, Tooltip } from '@congress/ui';
+import { Button, ErrorBox as ErrorMessage, Tooltip } from '@congress/ui';
 import { Loading } from '../../ui';
 import { MeetingStatusPill } from '../common';
 import { KeyRequired } from '../../page';
@@ -40,7 +40,10 @@ export function MeetingsViz({ congress, sub, details }: VizProps<MeetingItem, Me
         <KeyRequired />
       ) : (
         <>
-          {v.canFill && (
+          {v.fillError && (
+            <ErrorMessage action={<Button onPress={v.fillIn}>Try again</Button>}>{v.fillError.message}</ErrorMessage>
+          )}
+          {v.canFill && !v.fillError && (
             <Tooltip content={v.fillHint}>
               <Button variant="primary" isDisabled={v.filling} onPress={v.fillIn} className="self-start">
                 {v.fillLabel}

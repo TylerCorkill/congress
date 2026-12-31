@@ -6,6 +6,7 @@ import type { SenateVoteList } from '../votes';
 import { houseShares, voteOutcome, type VoteRow } from '../votes';
 import type { PartyLinePoint } from '../views/votes';
 import type { CalendarMeeting, CalendarProps, CalendarStrip, MarginBar, MarginVote, PartyPoint, RecordIssueBar } from './viz';
+import { nominationStage } from '../browse/outcomes';
 import { RECORD_SECTIONS } from './viz';
 import type { DataTable, LegendItem, Tip } from './scene';
 
@@ -101,25 +102,23 @@ export function houseVotePoints(details: Iterable<HouseVoteDetail | null | undef
 
 type NominationItem = NonNullable<G.GetNominationsByCongressApiResponse['nominations']>[number];
 
-// Stages in pipeline order: key, label, color (only Confirmed stands out), how the wait is described.
-export const NOM_STATUS: [key: string, label: string, color: string, wait: string][] = [
-  ['committee', 'In committee', 'var(--mark)', 'waiting'],
-  ['hearing', 'Hearing held', 'var(--mark)', 'waiting'],
-  ['calendar', 'Reported, awaiting floor', 'var(--mark)', 'waiting'],
-  ['confirmed', 'Confirmed', 'var(--text)', 'to confirm'],
-  ['withdrawn', 'Withdrawn', 'var(--mark)', 'until withdrawn'],
-  ['returned', 'Returned to the President', 'var(--mark)', 'until returned'],
-  ['rejected', 'Rejected', 'var(--mark)', 'until rejected'],
-];
-export function nomStatusKey(n: NominationItem) {
-  const t = n.latestAction?.text || '';
-  if (/confirmed/i.test(t)) return 'confirmed';
-  if (/withdraw/i.test(t)) return 'withdrawn';
-  if (/returned to the president/i.test(t)) return 'returned';
-  if (/rejected|failed/i.test(t)) return 'rejected';
-  if (/reported|placed on .*calendar|discharged/i.test(t)) return 'calendar';
-  if (/hearings? held/i.test(t)) return 'hearing';
-  return 'committee';
+// The stages of "Where they stand", in the order that settles a tie: key, label and how the
+// median wait ends ('' = none). The stage itself is the list rows' (browse/outcomes.ts), so a
+// motion is never read as a confirmation; "Heard or reported" covers two of them.
+export const NOM_STATUS = [
+  ['confirmed', 'Confirmed', 'to confirm'],
+  ['calendar', 'On the calendar', 'waiting'],
+  ['committee', 'In committee', 'waiting'],
+  ['returned', 'Returned', 'until returned'],
+  ['withdrawn', 'Withdrawn', 'until withdrawn'],
+  ['heard', 'Heard or reported', 'waiting'],
+  ['rejected', 'Rejected', 'until rejected'],
+  ['other', 'Other', ''],
+] as const;
+export type NomStatusKey = (typeof NOM_STATUS)[number][0];
+export function nomStatusKey(n: NominationItem): NomStatusKey {
+  const stage = nominationStage(n.latestAction?.text);
+  return stage === 'hearing' || stage === 'reported' ? 'heard' : stage;
 }
 
 export type NomSplit = readonly [key: string, label: string, test: (n: NominationItem) => boolean];
@@ -134,19 +133,27 @@ export function nomSplits(all: NominationItem[]): NomSplit[] {
   return [['all', 'All', () => true], ['civ', 'Civilian', (n) => !n.nominationType?.isMilitary], ['mil', 'Military', (n) => !!n.nominationType?.isMilitary], ...top];
 }
 
-export type NomStage = { key: string; label: string; n: number; color: string; note: string; list: NominationItem[]; share: number };
-/** The pipeline's stages for a subset of nominations; `today` is YYYY-MM-DD (Eastern). */
+export type NomStage = { key: NomStatusKey; label: string; n: number; note: string; list: NominationItem[] };
+/** The stages of a subset of nominations, largest first with "Other" last; "Rejected" and
+ *  "Other" only when they have any. `today` is YYYY-MM-DD (Eastern). */
 export function nomStages(subset: NominationItem[], today: string): NomStage[] {
-  const stages = NOM_STATUS.map(([key, lbl, color, waitWord]) => {
+  return NOM_STATUS.map(([key, label, wait]) => {
     const list = subset.filter((n) => nomStatusKey(n) === key);
-    const end = (n: NominationItem) => (waitWord === 'waiting' ? today : n.latestAction?.actionDate);
-    const m = median(list.filter((n) => n.receivedDate && end(n)).map((n) => daysBetween(n.receivedDate, end(n))));
-    return { key, label: lbl, n: list.length, color, list, share: 0, note: m == null ? '' : `median ${m.toLocaleString()} day${m === 1 ? '' : 's'} ${waitWord}` };
-  }).filter((r) => r.n || ['committee', 'confirmed'].includes(r.key));
-  const sum = stages.reduce((a, r) => a + r.n, 0) || 1;
-  for (const st of stages) st.share = st.n / sum;
-  return stages;
+    const end = (n: NominationItem) => (wait === 'waiting' ? today : n.latestAction?.actionDate);
+    const m = wait ? median(list.filter((n) => n.receivedDate && end(n)).map((n) => daysBetween(n.receivedDate, end(n)))) : null;
+    return { key, label, n: list.length, list, note: m == null ? '' : `median ${m.toLocaleString()} day${m === 1 ? '' : 's'} ${wait}` };
+  })
+    .filter((r) => r.n || (r.key !== 'rejected' && r.key !== 'other'))
+    .sort((a, b) => Number(a.key === 'other') - Number(b.key === 'other') || b.n - a.n);
 }
+
+/** The stages as a table: the bar list's numbers. */
+export const nomStagesTable = (stages: NomStage[]): DataTable => ({
+  caption: 'Nominations by where they stand',
+  columns: ['Stage', 'Nominations', 'Median wait'],
+  rows: stages.map((r) => [r.label, r.n, r.note.replace(/^median /, '') || '—']),
+  numeric: [false, true, false],
+});
 
 /** Senate cloture and confirmation votes on nominations, from the session vote lists. */
 export function nominationVotes(lists: (SenateVoteList | undefined)[], congress: number): (MarginVote & { href: string })[] {

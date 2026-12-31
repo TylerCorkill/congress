@@ -1,7 +1,5 @@
 import { afterEach, describe, expect, jest, test } from '@jest/globals';
-import { StyleSheet } from 'react-native';
 import { fireEvent, renderWithStore, screen } from '@congress/test-utils/native';
-import { holdPress } from '@congress/test-utils/fixtures/mobile-helpers';
 import * as vizHooks from '@congress/core/browse/viz';
 import { COLLECTION_VIZ } from './viz';
 
@@ -64,17 +62,21 @@ describe('House roll-call map', () => {
 });
 
 describe('nominations by stage', () => {
-  const stage = (key: string, over: object = {}) => ({ key, label: key, n: 3, share: 0.5, color: 'var(--c-D)', note: '', list: [], ...over });
+  const bar = (label: string, over: object = {}) => ({ id: label, label, value: 3, disabled: false, ...over });
+  const table = () => ({ caption: 'Nominations by where they stand', columns: ['Stage'], rows: [['pending']] });
   const pipeline = (over: object = {}) => ({
     q: { loading: false, error: null },
-    title: 'Where nominations stand',
+    title: 'Where they stand',
     blurb: '',
     legend: '6 nominations',
     loadingMsg: 'Loading 6 nominations…',
     splits: [['all', 'All'], ['civ', 'Civilian']],
     split: 'all',
     setSplit: jest.fn(),
-    stages: [stage('pending'), stage('confirmed'), stage('empty', { n: 0 })],
+    bars: [bar('pending'), bar('confirmed'), bar('empty', { value: 0, disabled: true })],
+    table,
+    empty: '',
+    retry: jest.fn(),
     picked: null,
     pick: jest.fn(),
     ...over,
@@ -105,31 +107,40 @@ describe('nominations by stage', () => {
     expect(screen.getByRole('combobox', { name: /Group nominations by/ })).toBeTruthy();
   });
 
-  test('a stage is picked from the bar or its legend entry; one with nothing in it is disabled; a held press shades the entry', async () => {
+  test('a stage is chosen and chosen again to clear it; one with nothing in it is plain; the table opens', async () => {
     hook('useNominationMargins').mockReturnValue(margins());
     const pick = jest.fn();
-    hook('useNominationPipeline').mockReturnValue(pipeline({ pick, stages: [stage('pending', { note: 'Waiting 12 days' }), stage('empty', { n: 0 })] }));
+    hook('useNominationPipeline').mockReturnValue(pipeline({ pick, bars: [bar('pending', { note: 'median 12 days waiting' }), bar('empty', { value: 0, disabled: true })] }));
     await render('nominations');
-    await fireEvent.press(screen.getByLabelText('pending: 3'));
+    await fireEvent.press(screen.getByRole('togglebutton', { name: 'pending, 3, median 12 days waiting' }));
     expect(pick).toHaveBeenLastCalledWith('pending');
-    expect(screen.getByText('Waiting 12 days')).toBeTruthy();
-    const entries = screen.getAllByRole('button').filter((b) => b.props.accessibilityState?.selected !== undefined && !b.props.accessibilityLabel);
-    const [pending, empty] = entries;
-    expect(empty.props.accessibilityState).toMatchObject({ disabled: true });
-    const bg = () => StyleSheet.flatten(pending.props.style).backgroundColor;
-    expect(bg()).toBe('transparent');
-    await holdPress(fireEvent, pending);
-    expect(bg()).not.toBe('transparent');
-    await fireEvent.press(pending);
+    expect(screen.getAllByRole('togglebutton')).toHaveLength(1);
+    await fireEvent.press(screen.getByRole('button', { name: 'View as table' }));
+    expect(screen.getByLabelText('Nominations by where they stand')).toBeTruthy();
+  });
+
+  test('the chosen stage reports it, and pressing it again picks it once more to clear', async () => {
+    hook('useNominationMargins').mockReturnValue(margins());
+    const pick = jest.fn();
+    hook('useNominationPipeline').mockReturnValue(pipeline({ pick, picked: 'pending' }));
+    await render('nominations');
+    const chosen = screen.getByRole('togglebutton', { name: 'pending, 3' });
+    expect(chosen.props.accessibilityState).toMatchObject({ checked: true });
+    await fireEvent.press(chosen);
     expect(pick).toHaveBeenLastCalledWith('pending');
   });
 
-  test('the picked stage is highlighted and the others fade', async () => {
+  test('a failed load offers "Try again"; an empty Congress says so', async () => {
     hook('useNominationMargins').mockReturnValue(margins());
-    hook('useNominationPipeline').mockReturnValue(pipeline({ picked: 'pending', stages: [stage('pending'), stage('confirmed')] }));
+    const retry = jest.fn();
+    hook('useNominationPipeline').mockReturnValue(pipeline({ retry, q: { loading: false, error: new Error('Pipeline down') } }));
     await render('nominations');
-    expect(StyleSheet.flatten(screen.getByLabelText('pending: 3').props.style).opacity).toBe(1);
-    expect(StyleSheet.flatten(screen.getByLabelText('confirmed: 3').props.style).opacity).toBe(0.35);
+    await fireEvent.press(screen.getByRole('button', { name: 'Try again' }));
+    expect(retry).toHaveBeenCalled();
+    hook('useNominationPipeline').mockReturnValue(pipeline({ empty: 'No nominations in this Congress yet.' }));
+    await render('nominations');
+    expect(screen.getByText('No nominations in this Congress yet.')).toBeTruthy();
+    expect(screen.queryByText('6 nominations')).toBeNull();
   });
 });
 
@@ -166,7 +177,7 @@ describe('a chart section', () => {
 });
 
 describe('Senate vote margins', () => {
-  const pipeline = { q: { loading: false, error: null }, title: 'Stages', blurb: '', legend: '', loadingMsg: '', splits: [['all', 'All']], split: 'all', setSplit: jest.fn(), stages: [], picked: null, pick: jest.fn() };
+  const pipeline = { q: { loading: false, error: null }, title: 'Stages', blurb: '', legend: '', loadingMsg: '', splits: [['all', 'All']], split: 'all', setSplit: jest.fn(), bars: [], table: () => ({ caption: '', columns: [], rows: [] }), empty: '', picked: null, pick: jest.fn() };
   const margins = (over: object = {}) => ({ loading: false, error: null, votes: [], median: null, confirmations: 0, close: 0, start: 0, end: 1, title: 'Margins', blurb: '', empty: 'No Senate votes yet.', ...over });
   const votes = [{ href: '/vote/senate/119/1/5' }, { href: '/vote/senate/119/1/6' }];
 
@@ -201,6 +212,24 @@ describe('Senate vote margins', () => {
     hook('useNominationMargins').mockReturnValue(margins({ votes, median: null, confirmations: 0 }));
     await render('nominations');
     expect(screen.queryByText(/confirmation votes/)).toBeNull();
+  });
+});
+
+describe('chart loading failures', () => {
+  test('the margins chart and the calendar fill offer "Try again"', async () => {
+    const retry = jest.fn();
+    hook('useNominationPipeline').mockReturnValue({ q: { loading: true, error: null }, title: 'Stages', blurb: '', legend: '', loadingMsg: 'Loading…', empty: '' });
+    hook('useNominationMargins').mockReturnValue({ loading: false, error: new Error('Votes down'), retry, votes: [], median: null, confirmations: 0, close: 0, start: 0, end: 1, title: 'Margins', blurb: '', empty: '' });
+    await render('nominations');
+    await fireEvent.press(screen.getByRole('button', { name: 'Try again' }));
+    expect(retry).toHaveBeenCalled();
+
+    const fillIn = jest.fn();
+    hook('useMeetingsViz').mockReturnValue({ demoKey: false, title: 'Calendar', blurb: '', count: '', canFill: true, fillIn, fillError: new Error('List down'), upcoming: [], strips: [{}], picked: null });
+    await render('meetings');
+    expect(screen.getByText('List down')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'Try again' }));
+    expect(fillIn).toHaveBeenCalled();
   });
 });
 

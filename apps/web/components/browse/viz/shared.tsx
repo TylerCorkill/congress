@@ -19,8 +19,9 @@ export function ChartSection({ title, blurb, status, hideable = false, children 
       {(status || hideable) && (
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
           {!hidden && status && <span className="num text-small text-muted">{status}</span>}
+          {/* pulled left by its padding and border, so its words start where the heading does */}
           {hideable && (
-            <Button variant="quiet" aria-expanded={!hidden} onPress={() => setHidden((h) => !h)}>
+            <Button variant="quiet" className="-ml-2.25" aria-expanded={!hidden} onPress={() => setHidden((h) => !h)}>
               {hidden ? 'Show chart' : 'Hide chart'}
             </Button>
           )}

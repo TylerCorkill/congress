@@ -17,8 +17,8 @@ import {
   meetingCalendarTable,
   nominationVotes,
   nomSplits,
-  NOM_STATUS,
   nomStages,
+  nomStagesTable,
   nomStatusKey,
   partyLinePoints,
   recordIssues,
@@ -116,21 +116,28 @@ describe('nominations', () => {
   const nom = (o: Record<string, unknown> = {}) => cast<Parameters<typeof nomSplits>[0][number]>({ ...o });
   const act = (text: string, actionDate?: string) => ({ latestAction: { text, actionDate } });
 
+  // Real action texts, one per rule.
   test.each([
-    ['Confirmed by the Senate', 'confirmed'],
-    ['Withdrawn by President', 'withdrawn'],
-    ['Returned to the President under Rule', 'returned'],
-    ['Rejected by the Senate', 'rejected'],
-    ['Failed of confirmation', 'rejected'],
-    ['Reported by Mr. X', 'calendar'],
-    ['Placed on the Executive Calendar', 'calendar'],
-    ['Discharged from committee', 'calendar'],
-    ['Hearings held', 'hearing'],
-    ['Hearing held', 'hearing'],
-    ['Referred to committee', 'committee'],
+    ['Confirmed by the Senate by Yea-Nay Vote. 52 - 46. Record Vote Number: 274.', 'confirmed'],
+    ['Received message of withdrawal of nomination from the President.', 'withdrawn'],
+    ['Returned to the President under the provisions of Senate Rule XXXI, paragraph 6, of the Standing Rules of the Senate.', 'returned'],
+    ['Nomination rejected by the Senate by Yea-Nay Vote. 49 - 50.', 'rejected'],
+    ['Placed on Senate Executive Calendar. Calendar No. 1.', 'calendar'], // PN1478's form
+    ['By unanimous consent agreement, vote to be determined.', 'calendar'],
+    ['Received in the Senate and referred sequentially to the Committee on Armed Services; when reported by the Committee, to the Committee on Homeland Security and Governmental Affairs.', 'committee'],
+    ['Committee on Foreign Relations. Hearings held.', 'heard'],
+    ['Committee on the Judiciary. Reported by Senator Grassley without printed report.', 'heard'],
+    ['Committee on Armed Services. Discharged by Unanimous Consent.', 'heard'],
+    ['Received in the Senate and referred to the Committee on Foreign Relations.', 'committee'],
     ['', 'committee'],
+    // PN11-22: a motion after the confirmation, which is not read as one.
+    ['Motion by Senator Thune to reconsider tabled in Senate by Yea-Nay Vote. 52 - 47.', 'other'],
   ])('%s -> %s', (text, key) => expect(nomStatusKey(nom(act(text)))).toBe(key));
   test('no latest action', () => expect(nomStatusKey(nom())).toBe('committee'));
+  test('a failed cloture vote or motion is not a rejection', () => {
+    for (const text of ['Cloture on the nomination not invoked in Senate by Yea-Nay Vote. 48 - 50.', 'Cloture motion on the nomination rejected in Senate.', 'Motion to proceed to executive session to consider the nomination rejected in Senate.'])
+      expect(nomStatusKey(nom(act(text)))).toBe('other');
+  });
 
   test('splits: all, civilian, military and the four busiest civilian organizations', () => {
     const list = [
@@ -149,26 +156,45 @@ describe('nominations', () => {
     expect(nomSplits([])).toHaveLength(3);
   });
 
-  test('stages: counts, median waits, shares; empty stages hidden except committee and confirmed', () => {
-    const list = [
-      nom({ receivedDate: '2025-01-01', ...act('Referred to committee') }),
-      nom({ receivedDate: '2025-01-03', ...act('Referred to committee') }),
-      nom({ ...act('Referred to committee') }), // no received date: left out of the median
-      nom({ receivedDate: '2025-01-01', ...act('Confirmed', '2025-01-02') }),
-      nom({ receivedDate: '2025-01-01', ...act('Withdrawn', '2025-01-11') }),
+  // Every stage, with a different count for each so the order shows.
+  const every = () => {
+    const from = (n: number, text: string, actionDate?: string) => Array.from({ length: n }, () => nom({ receivedDate: '2025-01-01', ...act(text, actionDate) }));
+    return [
+      ...from(8, 'Confirmed by the Senate by Voice Vote.', '2025-01-02'),
+      ...from(7, 'Placed on Senate Executive Calendar.'),
+      ...from(6, 'Received in the Senate and referred to the Committee on Foreign Relations.'),
+      ...from(5, 'Returned to the President under Rule XXXI.', '2025-01-11'),
+      ...from(4, 'Received message of withdrawal of nomination from the President.', '2025-01-06'),
+      ...from(2, 'Committee on Foreign Relations. Hearings held.'),
+      ...from(1, 'Committee on the Judiciary. Reported by Senator Grassley without printed report.'),
+      ...from(2, 'Nomination rejected by the Senate by Yea-Nay Vote. 49 - 50.', '2025-01-03'),
+      ...from(9, 'Considered by Senate.'),
     ];
+  };
+
+  test('stages: every one counted, largest first with Other last, median waits', () => {
+    const list = every();
     const stages = nomStages(list, '2025-01-11');
-    expect(stages.map((s) => [s.key, s.n])).toEqual([['committee', 3], ['confirmed', 1], ['withdrawn', 1]]);
-    expect(stages[0].note).toBe('median 9 days waiting');
-    expect(stages[1].note).toBe('median 1 day to confirm');
-    expect(stages[2].note).toBe('median 10 days until withdrawn');
-    expect(stages.map((s) => s.share)).toEqual([0.6, 0.2, 0.2]);
-    const none = nomStages([], '2025-01-11');
-    expect(none.map((s) => [s.key, s.n, s.note, s.share])).toEqual([['committee', 0, '', 0], ['confirmed', 0, '', 0]]);
+    expect(stages.map((s) => [s.label, s.n, s.note])).toEqual([
+      ['Confirmed', 8, 'median 1 day to confirm'],
+      ['On the calendar', 7, 'median 10 days waiting'],
+      ['In committee', 6, 'median 10 days waiting'],
+      ['Returned', 5, 'median 10 days until returned'],
+      ['Withdrawn', 4, 'median 5 days until withdrawn'],
+      ['Heard or reported', 3, 'median 10 days waiting'],
+      ['Rejected', 2, 'median 2 days until rejected'],
+      ['Other', 9, ''],
+    ]);
+    expect(stages.reduce((n, s) => n + s.list.length, 0)).toBe(list.length);
+    expect(nomStagesTable(stages).rows.map((r) => r[2])).toContain('1 day to confirm');
+    expect(nomStagesTable(stages).rows.at(-1)).toEqual(['Other', 9, '—']);
   });
 
-  test('stage colors: mark, with Confirmed in text', () => {
-    expect(NOM_STATUS.map(([key, , color]) => [key, color])).toEqual(NOM_STATUS.map(([key]) => [key, key === 'confirmed' ? 'var(--text)' : 'var(--mark)']));
+  test('stages: six show at zero, in the set order; Rejected and Other only with any', () => {
+    const none = nomStages([], '2025-01-11');
+    expect(none.map((s) => [s.label, s.n, s.note])).toEqual(['Confirmed', 'On the calendar', 'In committee', 'Returned', 'Withdrawn', 'Heard or reported'].map((l) => [l, 0, '']));
+    // no received date: counted, left out of the median
+    expect(nomStages([nom(act('Referred to committee'))], '2025-01-11')[0]).toMatchObject({ key: 'committee', n: 1, note: '' });
   });
 
   test('votes on nominations from session lists', () => {

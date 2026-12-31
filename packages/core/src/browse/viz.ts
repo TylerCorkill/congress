@@ -3,8 +3,8 @@
 import { useMemo, useState } from 'react';
 import { congressApi as api } from '@congress/api/generated';
 import type * as G from '@congress/api/generated';
-import { calMeetings, houseVotePoints, marginsSummary, meetingCalendar, nominationVotes, nomSplits, nomStages, recordIssues, type CalMeeting } from '../charts/browse';
-import { allPages, pool, useAsync, useNow, useThrottled } from '../fetching';
+import { calMeetings, houseVotePoints, marginsSummary, meetingCalendar, nominationVotes, nomSplits, nomStages, nomStagesTable, recordIssues, type CalMeeting } from '../charts/browse';
+import { allPages, pool, toError, useAsync, useNow, useThrottled } from '../fetching';
 import { congressStart, dateTime, fmtDay, join, lc, ordinal, PAGE_SIZE, todayIso } from '../format';
 import { useAppDispatch, useDemoKey, useGetSenateVoteListQuery } from '../store';
 import { run, sub0 } from './details';
@@ -83,14 +83,15 @@ type NominationItem = NonNullable<G.GetNominationsByCongressApiResponse['nominat
 
 /** The stages chart's heading, which shows with the demo key too (the chart doesn't load). */
 export const NOMINATION_PIPELINE = {
-  title: 'Where nominations stand',
-  blurb: 'Every nomination in this Congress by its latest action; waits run from the day the Senate received it. Click a stage to list those nominations.',
+  title: 'Where they stand',
+  blurb: 'Every nomination in this Congress by its latest action; waits run from the day the Senate received it. Choose a stage to list those nominations.',
 };
 
 export function useNominationPipeline({ congress, total, showItems, clearSignal }: Pick<VizProps<NominationItem, unknown>, 'congress' | 'total' | 'showItems' | 'clearSignal'>) {
   const dispatch = useAppDispatch();
   const now = useNow();
   const [loaded, setLoaded] = useState(0);
+  const [attempt, setAttempt] = useState(0);
   const q = useAsync(
     (signal) =>
       allPages(
@@ -103,6 +104,8 @@ export function useNominationPipeline({ congress, total, showItems, clearSignal 
         { maxPages: 20, signal },
       ),
     [congress],
+    true,
+    attempt,
   );
   const [split, setSplit] = useState('all');
   const [picked, setPicked] = useState<string | null>(null);
@@ -129,6 +132,10 @@ export function useNominationPipeline({ congress, total, showItems, clearSignal 
     ...NOMINATION_PIPELINE,
     legend: q.loading ? `Loaded ${loaded.toLocaleString()} of ${total.toLocaleString()}` : `${subset.length.toLocaleString()} nominations`,
     loadingMsg: `Loading ${total.toLocaleString()} nominations…`,
+    /** Loaded, and there are none; '' otherwise. */
+    empty: !q.loading && !q.error && !all.length ? 'No nominations in this Congress yet.' : '',
+    /** "Try again" after a failed load. */
+    retry: () => setAttempt((a) => a + 1),
     splits: splits.map(([k, n]) => [k, n] as [string, string]),
     split: current[0],
     setSplit: (k: string) => {
@@ -136,6 +143,9 @@ export function useNominationPipeline({ congress, total, showItems, clearSignal 
       clear();
     },
     stages,
+    /** The stages as BarList items: one with nothing in it can't be chosen. */
+    bars: stages.map((r) => ({ id: r.key, label: r.label, value: r.n, note: r.note, disabled: !r.n })),
+    table: () => nomStagesTable(stages),
     picked,
     /** Pick a stage (the list shows its nominations) or unpick it; true when it picked. */
     pick: (k: string) => {
@@ -147,7 +157,7 @@ export function useNominationPipeline({ congress, total, showItems, clearSignal 
       const r = stages.find((x) => x.key === k)!;
       showItems(
         [...r.list].sort((a, b) => String(b.receivedDate).localeCompare(String(a.receivedDate))),
-        `${r.n.toLocaleString()} ${r.label.toLowerCase()} · ${current[1]}`,
+        `${r.n.toLocaleString()} ${r.label.toLowerCase()}, ${current[1]}`,
       );
       return true;
     },
@@ -158,16 +168,22 @@ export function useNominationMargins({ congress }: { congress: number }) {
   const now = useNow();
   const s1 = useGetSenateVoteListQuery({ congress, session: 1 });
   const s2 = useGetSenateVoteListQuery({ congress, session: 2 });
-  const loading = s1.isLoading || s2.isLoading;
+  // A retry after both failed loads again: without this the error would just sit there.
+  const loading = s1.isLoading || s2.isLoading || (!s1.data && !s2.data && (s1.isFetching || s2.isFetching));
   const votes = useMemo(() => nominationVotes([s1.data, s2.data], congress), [s1.data, s2.data, congress]);
   const { confirmations, median, close } = marginsSummary(votes);
   return {
     title: 'How close were the votes?',
-    blurb: 'Senate cloture and confirmation votes on nominations this Congress, by date and margin (yeas minus nays). Click a dot to open the nomination.',
+    blurb: 'Senate cloture and confirmation votes on nominations this Congress, by date and margin (yeas minus nays). Choose a dot to open the nomination.',
     loading,
     votes,
     /** Both sessions failed. */
     error: s1.error && s2.error ? s1.error : null,
+    /** "Try again" after that. */
+    retry: () => {
+      void s1.refetch();
+      void s2.refetch();
+    },
     empty: `No Senate votes on nominations found for the ${ordinal(congress)} Congress.`,
     confirmations,
     median,
@@ -196,6 +212,7 @@ export function useMeetingsViz({ congress, sub, details }: Pick<VizProps<unknown
   const now = useNow();
   const [extra, setExtra] = useState<Map<string, MeetingDetail>>(new Map());
   const [fill, setFill] = useState<'idle' | 'loading' | 'done'>('idle');
+  const [fillError, setFillError] = useState<Error | null>(null);
   const [picked, setPicked] = useState<{ t: number; list: CalMeeting[]; strip: string } | null>(null);
   const all = useThrottled(useMemo(() => [...details.values(), ...extra.values()], [details, extra]));
   const meetings = useMemo(() => calMeetings(all), [all]);
@@ -203,6 +220,7 @@ export function useMeetingsViz({ congress, sub, details }: Pick<VizProps<unknown
 
   const fillIn = async () => {
     setFill('loading');
+    setFillError(null);
     const list = await allPages(
       (offset, limit) =>
         run<G.GetCommitteeMeetingsByCongressApiResponse>(
@@ -213,7 +231,12 @@ export function useMeetingsViz({ congress, sub, details }: Pick<VizProps<unknown
         ),
       (r) => r.committeeMeetings,
       { maxPages: 2 },
-    );
+    ).catch((e) => {
+      setFillError(toError(e));
+      setFill('idle');
+      return null;
+    });
+    if (!list) return;
     await pool(
       list.filter((m) => !meetings.has(String(m.eventId))),
       6,
@@ -231,13 +254,15 @@ export function useMeetingsViz({ congress, sub, details }: Pick<VizProps<unknown
   return {
     demoKey,
     title: 'Committee calendar',
-    blurb: 'Meetings per day for each chamber (canceled and postponed ones left out), built from the meetings loaded so far, most recently updated first. Click a day to list its meetings.',
+    blurb: 'Meetings per day for each chamber (canceled and postponed ones left out), built from the meetings loaded so far, most recently updated first. Choose a day to list its meetings.',
     count: `${meetings.size.toLocaleString()} meetings loaded`,
     canFill: fill !== 'done',
     filling: fill === 'loading',
     fillLabel: fill === 'loading' ? 'Loading…' : 'Fill in the calendar',
     fillHint: 'Loads the 500 most recently updated meetings (one request each the first time)',
     fillIn,
+    /** The list of meetings to fill in from failed to load: `fillIn` tries again. */
+    fillError,
     ...cal,
     picked,
     setPicked,
@@ -256,7 +281,7 @@ export function useRecordViz({ details }: Pick<VizProps<unknown, IssueDetail>, '
   return {
     title: 'Pages per issue',
     blurb:
-      'How long each issue on this page ran, by section. A long Senate section usually means a floor fight; a long House section, a big vote series. Click a bar to open the issue.',
+      'How long each issue on this page ran, by section. A long Senate section usually means a floor fight; a long House section, a big vote series. Choose a bar to open the issue.',
     list,
     bars,
   };

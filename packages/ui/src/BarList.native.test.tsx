@@ -55,6 +55,23 @@ describe('BarList', () => {
     expect(onSelect.mock.calls).toEqual([['a'], [null]]);
   });
 
+  test('a note is read with its row; a disabled row is plain, lined up with the choices', async () => {
+    await renderWithStore(
+      <BarList
+        label="Stages"
+        onSelect={() => {}}
+        items={[
+          { id: 'a', label: 'Confirmed', value: 2, note: 'median 3 days to confirm' },
+          { id: 'b', label: 'Returned', value: 0, disabled: true },
+        ]}
+      />,
+    );
+    expect(screen.getByRole('togglebutton', { name: 'Confirmed, 2, median 3 days to confirm' })).toBeTruthy();
+    expect(screen.getByText('median 3 days to confirm')).toBeTruthy();
+    expect(screen.getAllByRole('togglebutton')).toHaveLength(1);
+    expect(flat(byRole('listitem')[1])).toMatchObject({ borderLeftWidth: 3, borderLeftColor: 'transparent' });
+  });
+
   test('pressed underlines the label', async () => {
     await renderWithStore(<BarList label="Areas" items={items} onSelect={() => {}} />);
     const row = screen.getByRole('togglebutton', { name: 'Water, 0' });

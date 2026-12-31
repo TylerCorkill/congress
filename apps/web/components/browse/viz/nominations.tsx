@@ -5,8 +5,10 @@ import type * as G from '@congress/api/generated';
 import { NOMINATION_PIPELINE, useNominationMargins, useNominationPipeline } from '@congress/core/browse/viz';
 import { useDemoKey } from '@congress/core/store';
 import { MarginsChart } from '../../charts/viz';
-import { cx, SegmentedControl } from '@congress/ui';
-import { ErrorBox, Loading } from '../../ui';
+import { toError } from '@congress/core/fetching';
+import { BarList, Button, ErrorBox as ErrorMessage, SegmentedControl } from '@congress/ui';
+import { DataTableToggle } from '../../charts/core';
+import { Loading } from '../../ui';
 import { KeyRequired } from '../../page';
 import { ChartSection, type VizProps } from './shared';
 
@@ -33,58 +35,26 @@ export function NominationsViz({ congress, total, showItems, clearSignal }: VizP
 
 function NominationPipeline({ congress, total, showItems, clearSignal }: Pick<VizProps<NominationItem, unknown>, 'congress' | 'total' | 'showItems' | 'clearSignal'>) {
   const v = useNominationPipeline({ congress, total, showItems, clearSignal });
-  const { q, stages, picked } = v;
+  const { q, picked } = v;
   const pick = (k: string) => {
     if (v.pick(k)) document.getElementById('items')?.scrollIntoView({ block: 'start' });
   };
 
   return (
-    <ChartSection title={v.title} blurb={v.blurb} status={!q.error && v.legend} hideable>
+    <ChartSection title={v.title} blurb={v.blurb} status={!q.error && !v.empty && v.legend} hideable={!v.empty}>
       {q.loading ? (
         <Loading msg={v.loadingMsg} />
       ) : q.error ? (
-        <ErrorBox error={q.error} />
+        <ErrorMessage action={<Button onPress={v.retry}>Try again</Button>}>{toError(q.error).message}</ErrorMessage>
+      ) : v.empty ? (
+        <p className="m-0 text-muted">{v.empty}</p>
       ) : (
         <>
           <SegmentedControl aria-label="Group nominations by" className="flex-wrap self-start" options={v.splits} value={v.split} onChange={v.setSplit} />
-          {/* One bar split by stage; each segment is a button that lists its nominations. */}
-          <div className="flex h-9 gap-0.5 overflow-hidden rounded-control" role="group" aria-label="Nominations by stage">
-            {stages
-              .filter((r) => r.n)
-              .map((r) => (
-                <button
-                  key={r.key}
-                  type="button"
-                  aria-pressed={picked === r.key}
-                  aria-label={`${r.label}: ${r.n.toLocaleString()}`}
-                  title={`${r.label}: ${r.n.toLocaleString()}`}
-                  onClick={() => pick(r.key)}
-                  className={cx('min-w-1 cursor-pointer border-0 p-0 transition-opacity', picked && picked !== r.key && 'opacity-35')}
-                  style={{ width: `${r.share * 100}%`, background: r.color }}
-                />
-              ))}
-          </div>
-          <div className="flex flex-wrap gap-x-5 gap-y-2">
-            {stages.map((r) => (
-              <button
-                key={r.key}
-                type="button"
-                aria-pressed={picked === r.key}
-                disabled={!r.n}
-                onClick={() => pick(r.key)}
-                className={cx(
-                  'flex min-h-11 cursor-pointer flex-col items-start justify-center gap-0.5 rounded-control border-0 bg-transparent px-1.5 py-1 text-left text-small text-ink hover:bg-surface-2 disabled:cursor-default disabled:hover:bg-transparent md:min-h-0',
-                  picked === r.key && 'bg-accent-soft',
-                )}
-              >
-                <span className="flex items-center gap-1.5">
-                  <span aria-hidden="true" className="inline-block size-2.5 rounded-[2px]" style={{ background: r.color }} />
-                  <span className={picked === r.key ? 'font-semibold' : undefined}>{r.label}</span>
-                  <span className="num text-muted">{r.n.toLocaleString()}</span>
-                </span>
-                {r.note && <span className="pl-4 text-muted">{r.note}</span>}
-              </button>
-            ))}
+          {/* Choosing a stage lists its nominations below; choosing it again puts the page back. */}
+          <BarList label="Nominations by stage" className="max-w-180" items={v.bars} selected={picked} onSelect={(id) => pick(id ?? picked!)} />
+          <div>
+            <DataTableToggle table={v.table} />
           </div>
         </>
       )}
@@ -102,7 +72,7 @@ function NominationMargins({ congress }: { congress: number }) {
         <Loading msg="Loading Senate votes…" />
       ) : !votes.length ? (
         v.error ? (
-          <ErrorBox error={v.error} />
+          <ErrorMessage action={<Button onPress={v.retry}>Try again</Button>}>{toError(v.error).message}</ErrorMessage>
         ) : (
           <p className="m-0 px-4 py-6 text-center text-control text-muted">{v.empty}</p>
         )
