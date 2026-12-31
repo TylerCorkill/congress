@@ -36,6 +36,8 @@ export { Loading, ProgressBar, Spinner } from './ProgressBar';
 export type { LoadingProps, ProgressBarProps, SpinnerProps } from './ProgressBar';
 export { StateTileMap } from './StateTileMap';
 export type { StateTile, StateTileMapProps } from './StateTileMap';
+export { StatTiles } from './StatTiles';
+export type { StatTile, StatTilesProps } from './StatTiles';
 
 // presentational
 export { Card, cardClass, ErrorBox, Fact, Facts, Notice, Section } from './Card';
