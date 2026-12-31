@@ -50,6 +50,19 @@ describe('useMembersView', () => {
     await waitFor(() => expect(result.current.refreshing).toBe(false));
   });
 
+  test('a dropped search is sent again when asked', () => {
+    stub = stubFetch({ [`/api/cg/member/congress/${C}`]: { body: membersEnvelope(all) } });
+    jest.useFakeTimers();
+    const { result, navigator } = renderHookWithStore(() => useMembersView(params()));
+    act(() => result.current.setSearch('wyden'));
+    act(() => void jest.advanceTimersByTime(SEARCH_PAUSE_MS));
+    // the address is unchanged: the replace was dropped
+    act(() => result.current.resendSearch());
+    act(() => void jest.advanceTimersByTime(SEARCH_PAUSE_MS));
+    expect(navigator.replace).toHaveBeenCalledTimes(2);
+    expect(navigator.replace).toHaveBeenLastCalledWith('/members?q=wyden', { scroll: false });
+  });
+
   test('an older Congress defaults to all, filters by chamber and party', async () => {
     stub = stubFetch({
       '/api/cg/member/congress/118': (c) => (c.query.get('offset') === '0' ? { body: membersEnvelope(all, { pagination: { count: 3, next: 'x' } }) } : { body: membersEnvelope([]) }),

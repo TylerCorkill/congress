@@ -1,5 +1,6 @@
-import { memo, useEffect, useMemo, useRef, useState, type ComponentRef, type ReactNode } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef, useState, type ComponentRef, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
+import { useFocusEffect } from 'expo-router';
 import type { MemberListItem } from '@congress/api/types';
 import type { StateTileData } from '@congress/core/charts/fingerprint';
 import { toError } from '@congress/core/fetching';
@@ -25,6 +26,9 @@ type View_ = ReturnType<typeof useMembersView>;
 export function MembersScreen({ params }: { params: MembersParams }) {
   const v = useMembersView(params);
   const { loading, error, list, page, chips } = v;
+  // A search typed just before another page opened is put in the address on the way back.
+  const { resendSearch } = v;
+  useFocusEffect(useCallback(() => resendSearch(), [resendSearch]));
   const [sheet, setSheet] = useState(false);
   const filtersButton = useRef<ComponentRef<typeof View>>(null);
   const ready = !loading && !error;

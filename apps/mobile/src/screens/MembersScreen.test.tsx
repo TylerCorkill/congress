@@ -8,6 +8,7 @@ import { STATE_GRID, stateName } from '@congress/core/fingerprint';
 import { currentCongress, ordinal, STATES } from '@congress/core/format';
 import { NO_MATCH } from '@congress/core/memberList';
 import { parseMembersParams } from '@congress/core/routeParams';
+import { useFocusEffect } from 'expo-router';
 import * as kit from './kit';
 import { MembersScreen } from './MembersScreen';
 
@@ -162,6 +163,21 @@ describe('MembersScreen', () => {
     expect(screen.getByText('By state')).toBeTruthy();
     expect(screen.queryByText('By party')).toBeNull();
     expect(screen.queryByText(/serving in/)).toBeNull();
+  });
+
+  test('a search dropped because another page had opened is sent again when the screen is shown again', async () => {
+    let shown = () => {};
+    jest.mocked(useFocusEffect).mockImplementation((effect) => void (shown = effect));
+    stub = stubFetch({ [PATH]: { body: membersEnvelope(all) } });
+    const { navigator } = await renderWithStore(<MembersScreen params={params()} />);
+    await screen.findAllByTestId('member-row');
+    await fireEvent.changeText(screen.getByLabelText('Name or state'), 'wyden');
+    await waitFor(() => expect(navigator.replace).toHaveBeenCalledTimes(1));
+    // the address is unchanged: the replace was dropped
+    await act(async () => shown());
+    await waitFor(() => expect(navigator.replace).toHaveBeenCalledTimes(2));
+    expect(navigator.replace).toHaveBeenLastCalledWith('/members?q=wyden', { scroll: false });
+    jest.mocked(useFocusEffect).mockReset();
   });
 
   test('a past Congress is counted on the Filters button', async () => {
