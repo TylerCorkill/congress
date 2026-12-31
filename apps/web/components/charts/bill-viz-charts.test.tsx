@@ -174,7 +174,7 @@ describe('Browse charts', () => {
   test('RecordChart', async () => {
     const onSelect = jest.fn();
     const user = userEvent.setup();
-    render(<RecordChart onSelect={onSelect} issues={[{ label: 'Vol 170 No 1', short: '1', pages: { senate: 10, house: 20, ext: 5, digest: 3 }, tip }, { label: 'Vol 170 No 2', short: '2', pages: { senate: 0, house: 0, ext: 0, digest: 0 }, tip }]} />);
+    render(<RecordChart onSelect={onSelect} issues={[{ label: 'Vol 170 No 1', short: '1', date: '2025-01-03', pages: { senate: 10, house: 20, ext: 5, digest: 3 }, tip }, { label: 'Vol 170 No 2', short: '2', date: '2025-01-04', pages: { senate: 0, house: 0, ext: 0, digest: 0 }, tip }]} />);
     fireEvent.click(screen.getByRole('img').querySelector('[style*="cursor"]')!);
     expect(onSelect).toHaveBeenCalled();
     expect(await table(user)).toBeInTheDocument();

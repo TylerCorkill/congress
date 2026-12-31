@@ -1,188 +1,240 @@
-import { useState } from 'react';
+import { memo, useEffect, useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { useNomination, useTreaty } from '@congress/core/browse/senate';
-import { Button, Pill } from '@congress/ui';
-import { Text, useTheme } from '@congress/ui/native';
+import { splitColumns } from '@congress/core/memberList';
+import { Button, DetailLayout, LoadingRows, Notice, ProgressSteps, RecordHero, RecordSection, type ProgressStep } from '@congress/ui';
+import { MIN_TOUCH, Text, useLargeText, useTheme } from '@congress/ui/native';
 import { SafeHtml } from '~/components/SafeHtml';
-import { AsideCard, Breadcrumbs, DetailHeader, DetailLayout, FactList, LinkedRecords, ListPanel, Main, OpenOn, Panel, PanelHead, PanelState, ProgressStrip, SourceCard, TagWrap, useGo } from './kit';
-import { ActionsPanel } from './parts';
+import { ScreenScroll, useOpen } from '../kit';
+import { VoteBody } from '../votes/RollCallScreens';
+import { PanelState } from './kit';
+import { GlanceFrame, HeroActions, History, linkGroups, LinksFrame, Main, PageEnd } from './pageParts';
 import { RollCallsPanel } from './RollCalls';
 
-// The Senate section's detail screens (web: components/browse/details/senate.tsx).
+// The Senate section's record pages (web: components/browse/details/senate.tsx), over `page` of
+// useNomination and useTreaty: the band with the sentence, the sections, then the frames.
 
 // /nomination/{congress}/{id}
 export function NominationScreen({ congress, id }: { congress: number; id: string }) {
-  const t = useTheme();
-  const v = useNomination({ congress, id });
-  const { actions, positions, refs } = v;
+  const { q, m, page, actions, positions, nominees, refs, refresh, refreshing } = useNomination({ congress, id });
   return (
-    <Main q={{ ...v.q, data: v.m }} msg={`Loading PN${id}…`} notFound="Nomination not found." title={`PN${id}`} refreshing={v.refreshing} onRefresh={v.refresh}>
-      {({ n, ...m }) => (
-        <>
-          <Breadcrumbs items={m.crumbs} />
-          <DetailHeader
-            eyebrow={m.eyebrow}
-            status={
-              <>
-                <Pill tone={m.status.tone}>{m.status.label}</Pill>
-                {m.privileged && <Pill>Privileged</Pill>}
-              </>
-            }
-            title={m.title}
-            actions={<OpenOn url={m.site} />}
-          />
-          <FactList facts={m.facts} />
-          {!actions.loading && <ProgressStrip label="Nomination progress" steps={m.steps} />}
-          <DetailLayout
-            aside={
-              <>
-                <LinkedRecords groups={m.linked} />
-                <SourceCard apiPath={m.apiPath} />
-              </>
-            }
-          >
-            {!!n.nominees?.length && (
-              <ListPanel title="Nominees">
-                <PanelState state={positions} onRetry={v.refresh}>
-                  {() =>
-                    v.nominees.map((p, i) => (
-                      <View key={i} style={{ borderTopWidth: i ? 1 : 0, borderColor: t.colors.border }}>
-                        <View style={{ backgroundColor: t.colors.surface2, paddingHorizontal: t.spacing.group, paddingVertical: 8 }}>
-                          <Text token="small" weight={700}>
-                            {p.title}
-                          </Text>
-                          {p.sub ? (
-                            <Text token="small" tone="muted">
-                              {p.sub}
-                            </Text>
-                          ) : null}
-                        </View>
-                        {p.people.length ? (
-                          p.people.map((x, j) => (
-                            <View key={j} accessible style={{ borderTopWidth: j ? 1 : 0, borderColor: t.colors.border, paddingVertical: 10, gap: 2 }}>
-                              <Text token="control" weight={700}>
-                                {x.name}
-                              </Text>
-                              {x.where ? (
-                                <Text token="control" tone="muted">
-                                  {x.where}
-                                </Text>
-                              ) : null}
-                              {x.vice ? (
-                                <Text token="control" tone="muted">
-                                  {x.vice}
-                                </Text>
-                              ) : null}
-                            </View>
-                          ))
-                        ) : (
-                          <Text token="small" tone="muted" style={{ paddingHorizontal: t.spacing.group, paddingVertical: 10 }}>
-                            Named in the description above.
-                          </Text>
-                        )}
-                      </View>
-                    ))
-                  }
-                </PanelState>
-              </ListPanel>
-            )}
-            <RollCallsPanel title={v.votesTitle} refs={refs} loading={actions.loading} note={v.votesNote} />
-            {!!n.actions?.count && <ActionsPanel state={actions} congress={congress} onRetry={v.refresh} />}
-          </DetailLayout>
-        </>
-      )}
+    <Main q={{ ...q, data: page && m && { page, m } }} header={`PN${id}`} title={`Nomination PN${id}`} msg="Loading the nomination…" notFound="Nomination not found." refreshing={refreshing} onRefresh={refresh}>
+      {({ page, m }) => {
+        const several = (m.n.nominees || []).reduce((n, p) => n + Number(p.nomineeCount ?? 1), 0) > 1;
+        const groups = m.linked.filter((g) => g.section !== 'Votes');
+        return (
+          <ScreenScroll title={`PN${id}`} band={<RecordHero number={page.number} title={page.title} status={page.status} actions={<HeroActions site={m.site} />} />} onRefresh={refresh} refreshing={refreshing}>
+            <VoteBody>
+              <DetailLayout
+                aside={
+                  <>
+                    <GlanceFrame facts={page.facts} />
+                    <LinksFrame title="Committees and hearings" groups={linkGroups(groups)} />
+                  </>
+                }
+              >
+                <Progress loading={actions.loading} steps={page.steps} label="Nomination progress" />
+                {page.position ? (
+                  <RecordSection title="The position">
+                    <Text token="reading" family="serif">
+                      {page.position}
+                    </Text>
+                  </RecordSection>
+                ) : null}
+                {(page.showNominees || several) && (
+                  <RecordSection title="Nominees">
+                    <PanelState state={positions} onRetry={refresh}>
+                      {() => <Nominees positions={nominees} onRetry={refresh} />}
+                    </PanelState>
+                  </RecordSection>
+                )}
+                <RollCallsPanel title="The vote" refs={refs} loading={actions.loading} />
+                <History title="What the Senate did" state={actions} history={page.history} congress={congress} onRetry={refresh} />
+              </DetailLayout>
+              <PageEnd more={page.more} apiPath={m.apiPath} />
+            </VoteBody>
+          </ScreenScroll>
+        );
+      }}
     </Main>
   );
 }
 
+function Progress({ loading, steps, label }: { loading: boolean; steps: ProgressStep[]; label: string }) {
+  return <RecordSection title="Progress">{loading ? <LoadingRows label="Loading progress" /> : <ProgressSteps steps={steps} aria-label={label} />}</RecordSection>;
+}
+
+type Position = ReturnType<typeof useNomination>['nominees'][number];
+
+// A military list can name a thousand people: drawing them in one go stalls the screen, so
+// the first are drawn with the page and the rest a batch at a time until all are there.
+export const FIRST_NOMINEES = 40;
+export const NOMINEE_BATCH = 80;
+
+function useDrawn(total: number) {
+  const [drawn, setDrawn] = useState(FIRST_NOMINEES);
+  useEffect(() => {
+    if (drawn >= total) return;
+    const next = setTimeout(() => setDrawn((n) => n + NOMINEE_BATCH), 16);
+    return () => clearTimeout(next);
+  }, [drawn, total]);
+  return drawn;
+}
+
+// The names under each position, read down one column on a phone and two from a tablet up.
+function Nominees({ positions, onRetry }: { positions: Position[]; onRetry: () => void }) {
+  const t = useTheme();
+  const large = useLargeText();
+  const count = t.step === 'phone' || large ? 1 : 2;
+  const drawn = useDrawn(positions.reduce((n, p) => n + 1 + p.people.length, 0));
+  // Each position's heading counts as one of the rows drawn, so many positions come in batches too.
+  const before = positions.map((_, i) => positions.slice(0, i).reduce((n, p) => n + 1 + p.people.length, 0));
+  return (
+    <View style={{ gap: 32 }}>
+      {positions.map((p, i) => {
+        const left = drawn - before[i]!;
+        if (left <= 0) return null;
+        const columns = splitColumns(p.people, count);
+        const shown = Math.ceil((left - 1) / count);
+        return (
+          <View key={i} style={{ gap: 8 }}>
+            <Text weight={700} accessibilityRole="header">
+              {p.title}
+            </Text>
+            {p.sub ? (
+              <Text token="small" tone="muted">
+                {p.sub}
+              </Text>
+            ) : null}
+            {p.failed ? (
+              <Notice urgent action={<Button onPress={onRetry}>Try again</Button>}>
+                The names could not be loaded.
+              </Notice>
+            ) : p.people.length ? (
+              // Keyed: Android keeps the old widths when the number of columns changes with a rotation.
+              <View key={count} style={{ flexDirection: 'row', alignItems: 'flex-start', gap: t.spacing.unit * 6 }}>
+                {columns.map((column, c) => (
+                  <View key={c} testID="nominee-column" style={{ flex: 1, minWidth: 0 }}>
+                    {column.slice(0, shown).map((x, j) => (
+                      <Nominee key={j} name={x.name} note={[x.where, x.vice].filter(Boolean).join(' · ')} />
+                    ))}
+                  </View>
+                ))}
+              </View>
+            ) : (
+              <Text tone="muted">No names are listed.</Text>
+            )}
+          </View>
+        );
+      })}
+    </View>
+  );
+}
+
+// Memoised, so each batch draws only its own rows.
+const Nominee = memo(function Nominee({ name, note }: { name: string; note: string }) {
+  const t = useTheme();
+  return (
+    <View accessible style={{ borderBottomWidth: 1, borderBottomColor: t.colors.border, paddingVertical: 8 }}>
+      <Text token="item" family="serif">
+        {name}
+      </Text>
+      {note ? (
+        <Text token="small" tone="muted">
+          {note}
+        </Text>
+      ) : null}
+    </View>
+  );
+});
+
 // /treaty/{congress}/{number}[/{suffix}]
 export function TreatyScreen({ congress, number, suffix }: { congress: number; number: number; suffix?: string }) {
-  const t = useTheme();
-  const go = useGo();
-  const v = useTreaty({ congress, number, suffix });
-  const { actions, refs } = v;
+  const { q, name, m, page, actions, refs, refresh, refreshing } = useTreaty({ congress, number, suffix });
   return (
-    <Main q={{ ...v.q, data: v.m }} msg={`Loading ${v.name}…`} notFound="Treaty not found." title={v.name} refreshing={v.refreshing} onRefresh={v.refresh}>
-      {({ t: treaty, ...m }) => (
-        <>
-          <Breadcrumbs items={m.crumbs} />
-          <DetailHeader eyebrow={m.eyebrow} status={<Pill tone={m.status.tone}>{m.status.label}</Pill>} title={m.title} sub={m.sub} actions={<OpenOn url={m.site} />} />
-          {m.parts.length > 0 && (
-            <View accessibilityLabel="Treaty parts" style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
-              <Text token="control" tone="muted">
-                This treaty was split into parts:
-              </Text>
-              {m.parts.map((p) => (
-                <Pressable
-                  key={p.key}
-                  accessibilityRole="link"
-                  accessibilityState={{ selected: p.current }}
-                  onPress={() => !p.current && go(p.href)}
-                  style={({ pressed }) => ({
-                    minHeight: 44,
-                    justifyContent: 'center',
-                    paddingHorizontal: 12,
-                    borderRadius: t.radii.control,
-                    borderWidth: 1,
-                    borderColor: p.current ? t.colors.accent : t.colors.borderStrong,
-                    backgroundColor: p.current ? t.colors.accentSoft : pressed ? t.colors.surface2 : t.colors.surface,
-                  })}
-                >
-                  <Text token="control" weight={p.current ? 600 : 400} tone={p.current ? 'accent' : 'text'}>
-                    {p.label}
-                  </Text>
-                </Pressable>
-              ))}
-            </View>
-          )}
-          <FactList facts={m.facts} />
-          {!actions.loading && <ProgressStrip label="Treaty progress" steps={m.steps} />}
-          <DetailLayout
-            aside={
-              <>
-                <LinkedRecords groups={m.linked} />
-                {m.indexTerms.length > 0 && (
-                  <AsideCard title="Index terms">
-                    <TagWrap list={m.indexTerms} />
-                  </AsideCard>
+    <Main q={{ ...q, data: page && m && { page, m } }} header={name} title={`Treaty Document ${congress}-${number}${suffix ?? ''}`} msg="Loading the treaty…" notFound="Treaty not found." refreshing={refreshing} onRefresh={refresh}>
+      {({ page, m }) => {
+        const terms = m.indexTerms.filter(Boolean);
+        return (
+          <ScreenScroll title={name} band={<RecordHero number={page.number} title={page.title} status={page.status} actions={<HeroActions site={m.site} />} />} onRefresh={refresh} refreshing={refreshing}>
+            <VoteBody>
+              <Parts parts={m.parts} />
+              <DetailLayout
+                aside={
+                  <>
+                    <GlanceFrame facts={page.facts} />
+                    <LinksFrame title="Committees and documents" groups={linkGroups(m.linked.filter((g) => g.section !== 'Votes'))} />
+                  </>
+                }
+              >
+                <Progress loading={actions.loading} steps={page.steps} label="Treaty progress" />
+                {m.formal ? (
+                  <RecordSection title="Formal title">
+                    <Text token="reading" family="serif">
+                      {m.formal}
+                    </Text>
+                  </RecordSection>
+                ) : null}
+                {m.resolution ? <Resolution html={m.resolution} long={m.resolutionLong} /> : null}
+                <RollCallsPanel title="The vote" refs={refs} loading={actions.loading} />
+                <History title="What the Senate did" state={actions} history={page.history} congress={m.actionsCongress} onRetry={refresh} />
+                {terms.length > 0 && (
+                  <RecordSection title="Index terms">
+                    <View>
+                      {terms.map((x, i) => (
+                        <Text key={i}>{x}</Text>
+                      ))}
+                    </View>
+                  </RecordSection>
                 )}
-                <SourceCard apiPath={m.apiPath} />
-              </>
-            }
-          >
-            {m.formal && (
-              <Panel>
-                <PanelHead title="Formal title" />
-                <Text token="bodyLg" family="serif" selectable>
-                  {m.formal}
-                </Text>
-              </Panel>
-            )}
-            {m.resolution && <ResolutionPanel html={m.resolution} long={m.resolutionLong} />}
-            <RollCallsPanel title={v.votesTitle} refs={refs} loading={actions.loading} />
-            {!!treaty.actions?.count && <ActionsPanel state={actions} congress={m.actionsCongress} onRetry={v.refresh} />}
-          </DetailLayout>
-        </>
-      )}
+              </DetailLayout>
+              <PageEnd more={page.more} apiPath={m.apiPath} />
+            </VoteBody>
+          </ScreenScroll>
+        );
+      }}
     </Main>
+  );
+}
+
+// The whole document and each part, the one shown marked.
+function Parts({ parts }: { parts: { key: string; label: string; href: string; current: boolean }[] }) {
+  const t = useTheme();
+  const open = useOpen();
+  if (!parts.length) return null;
+  return (
+    <View accessibilityLabel="Treaty parts" style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 24, rowGap: 4 }}>
+      <Text tone="muted">This treaty was split into parts:</Text>
+      {parts.map(({ key, label, href, current }) => (
+        <Pressable
+          key={key}
+          accessibilityRole="link"
+          accessibilityState={{ selected: current }}
+          onPress={() => !current && open(href)}
+          style={({ pressed }) => ({ minHeight: MIN_TOUCH, minWidth: MIN_TOUCH, justifyContent: 'center', borderBottomWidth: 3, borderBottomColor: current ? t.colors.accent : 'transparent', opacity: pressed ? 0.6 : 1 })}
+        >
+          <Text weight={current ? 700 : 400} tone={current ? 'text' : 'accent'} style={current ? undefined : { textDecorationLine: 'underline' }}>
+            {label}
+          </Text>
+        </Pressable>
+      ))}
+    </View>
   );
 }
 
 // The resolution of ratification, folded to a few lines when it's long.
-function ResolutionPanel({ html, long }: { html: string; long: boolean }) {
-  const t = useTheme();
+function Resolution({ html, long }: { html: string; long: boolean }) {
   const [open, setOpen] = useState(false);
   return (
-    <Panel>
-      <PanelHead title="Resolution of ratification" />
-      <View style={[{ borderLeftWidth: 3, borderColor: t.colors.surface2, paddingLeft: 16 }, long && !open && { maxHeight: 160, overflow: 'hidden' }]}>
+    <RecordSection title="Resolution of ratification">
+      <View testID="resolution" style={long && !open ? { maxHeight: 160, overflow: 'hidden' } : { maxHeight: undefined, overflow: 'visible' }}>
         <SafeHtml html={html} family="serif" />
       </View>
       {long && (
-        <Button variant="quiet" onPress={() => setOpen((o) => !o)} style={{ alignSelf: 'flex-start' }}>
+        <Button variant="quiet" onPress={() => setOpen((o) => !o)} aria-expanded={open} style={{ alignSelf: 'flex-start' }}>
           {open ? 'Show less' : 'Show all'}
         </Button>
       )}
-    </Panel>
+    </RecordSection>
   );
 }

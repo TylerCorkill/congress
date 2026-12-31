@@ -23,6 +23,7 @@ import { Failed } from './kit';
 export function Main<T>({
   q,
   title,
+  header,
   msg,
   notFound,
   refreshing,
@@ -32,6 +33,8 @@ export function Main<T>({
   q: { data?: T; error?: unknown; isLoading: boolean; refetch?: () => unknown };
   /** The h1 while there is no record; by default the kind of record `notFound` names. */
   title?: string;
+  /** The navigation header's title while there is no record; by default the h1. */
+  header?: string;
   msg: string;
   notFound: string;
   refreshing?: boolean;
@@ -42,7 +45,7 @@ export function Main<T>({
   const kind = /^(.+) not found\.$/.exec(notFound)?.[1];
   const heading = title ?? kind ?? 'Record';
   return (
-    <ScreenScroll title={heading} band={<RecordHero title={heading} />} refreshing={refreshing} onRefresh={onRefresh}>
+    <ScreenScroll title={header ?? heading} band={<RecordHero title={heading} />} refreshing={refreshing} onRefresh={onRefresh}>
       <VoteBody>
         {q.isLoading ? <Notice>{msg}</Notice> : q.error ? <Failed error={q.error} onRetry={q.refetch && (() => void q.refetch!())} /> : <Notice urgent>{notFound}</Notice>}
       </VoteBody>

@@ -5,6 +5,7 @@ import { fireEvent, render, renderWithStore, screen } from '@congress/test-utils
 import type { BarRow } from '@congress/core/charts/viz';
 import {
   AmendmentLegend,
+  Legend,
   BarRows,
   CalendarHeatmap,
   CongressBars,
@@ -102,6 +103,19 @@ describe('bill charts', () => {
     const sizes = screen.container.queryAll((n) => StyleSheet.flatten(n.props.style)?.width === 13.5);
     expect(sizes.length).toBeGreaterThan(0);
     spy.mockRestore();
+  });
+
+  test('a legend swatch can be a cross: two bars, not a dot', async () => {
+    await render(<Legend items={[{ color: 'var(--text)', text: 'Failed', shape: 'cross' }]} />);
+    const cross = screen.getByTestId('cross', { includeHiddenElements: true });
+    expect(cross.children).toHaveLength(2);
+  });
+
+  test('a legend swatch can be a square', async () => {
+    await render(<Legend items={[{ color: 'var(--mark)', text: 'House', shape: 'square' }]} />);
+    const style = StyleSheet.flatten(screen.getByTestId('square', { includeHiddenElements: true }).props.style);
+    expect(style.borderRadius).toBeUndefined();
+    expect(style.width).toBe(style.height);
   });
 
   test('AmendmentLegend lists the legend items', async () => {
