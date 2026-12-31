@@ -43,6 +43,8 @@ import {
 } from './kit';
 import { renderHookWithStore } from '@congress/test-utils/native';
 import { currentCongress, ordinal } from '@congress/core/format';
+import { RecordHero } from '@congress/ui';
+import { colors } from '@congress/ui/tokens';
 import { pressInAll } from '@congress/test-utils/fixtures/mobile-helpers';
 import { useTheme } from '~/theme';
 
@@ -516,6 +518,16 @@ describe('DemoBanner and Footer', () => {
     expect(screen.getByText('Get a free key')).toBeTruthy();
   });
 
+  test('a summary with its wording in demo mode; an alert when rate limited', async () => {
+    await renderWithStore(<DemoBanner />, { config: { demoKey: true } });
+    expect(screen.getByText('Demo key.').parent!.props.accessibilityRole).toBe('summary');
+    expect(screen.getByText('Limited to about 10 requests an hour, so counts and charts are off.')).toBeTruthy();
+    mockRateLimit = Date.now() + 10 * 60_000;
+    await renderWithStore(<DemoBanner />);
+    expect(screen.getByText('Rate limit reached.').parent!.props.accessibilityRole).toBe('alert');
+    expect(screen.getByText(/^congress\.gov is refusing requests until about .+; screens show what is cached\.$/)).toBeTruthy();
+  });
+
   test('a past rate-limit time is not limited', async () => {
     mockRateLimit = Date.now() - 1000;
     const { toJSON } = await renderWithStore(<DemoBanner />);
@@ -555,6 +567,50 @@ describe('ScreenScroll', () => {
       </ScreenScroll>,
     );
     expect(screen.getByTestId('plain').props.refreshControl).toBeUndefined();
+  });
+
+  const hero = <RecordHero number="House vote 355" title="On Passage" />;
+  type Node = { type: string; props: Record<string, unknown>; children: (Node | string)[] | null };
+  // testIDs and text, in drawing order
+  const order = (n: Node | string): string[] => (typeof n === 'string' ? [n] : [...(n.props.testID ? [n.props.testID as string] : []), ...(n.children ?? []).flatMap(order)]);
+
+  test.each([
+    ['phone', 390, 16],
+    ['tablet', 820, 24],
+  ])('with and without a band on a %s', async (_name, width, padding) => {
+    const { Dimensions } = require('react-native') as typeof import('react-native');
+    jest.spyOn(Dimensions, 'get').mockReturnValue({ width, height: 1180, scale: 2, fontScale: 1 });
+    const pad = { padding, gap: 18, paddingBottom: 32 };
+    await renderWithStore(
+      <ScreenScroll title="Plain" testID="scroll" onRefresh={() => {}}>
+        <RNText>content</RNText>
+      </ScreenScroll>,
+    );
+    let sv = screen.getByTestId('scroll');
+    expect(sv.props.contentContainerStyle).toEqual(pad);
+    expect(sv.props.style).toBeUndefined();
+    expect(sv.props.refreshControl.props).toMatchObject({ tintColor: colors.light.accent, colors: [colors.light.accent] });
+    expect(sv.props.refreshControl.props.progressBackgroundColor).toBeUndefined();
+    expect(screen.queryByTestId('overscroll-fill')).toBeNull();
+
+    const view = await renderWithStore(
+      <ScreenScroll title="Banded" testID="banded" band={hero} onRefresh={() => {}}>
+        <RNText>content</RNText>
+      </ScreenScroll>,
+      { config: { demoKey: true } },
+    );
+    sv = screen.getByTestId('banded');
+    // nothing insets the band: the padding moves to the content under it
+    expect(sv.props.contentContainerStyle).toEqual({ flexGrow: 1, backgroundColor: colors.light.bg });
+    expect(sv.props.style).toEqual({ backgroundColor: colors.light.masthead });
+    expect(sv.props.refreshControl.props).toMatchObject({ tintColor: colors.light.onMasthead, colors: [colors.light.onMasthead], progressBackgroundColor: colors.light.masthead });
+    expect(screen.getByTestId('overscroll-fill')).toHaveStyle({ top: '100%', backgroundColor: colors.light.bg });
+    expect(screen.getByText('content').parent).toHaveStyle(pad);
+    expect(screen.getByRole('header', { name: 'On Passage' })).toBeTruthy();
+    const drawn = order(view.toJSON() as unknown as Node);
+    const at = ['On Passage', 'demo-banner', 'content'].map((x) => drawn.indexOf(x));
+    expect(at[0]).toBeGreaterThanOrEqual(0);
+    expect(at).toEqual([...at].sort((a, b) => a - b));
   });
 
   test('useScrollTo scrolls the screen to a view', async () => {
