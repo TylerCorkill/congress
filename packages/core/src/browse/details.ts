@@ -78,7 +78,7 @@ export function useSubList<T, D>({
   const items = useMemo(() => q.data?.items || [], [q.data]);
   const details = useRowDetails(items, cfg);
   const total = q.data?.total ?? 0;
-  return { q, items, details, total, pageSize: PAGE_SIZE, paged: total > PAGE_SIZE, pagerLabels: oldestFirst ? (['Newer', 'Older'] as [string, string]) : undefined };
+  return { q, items, details, total, pageSize: PAGE_SIZE, pagerLabels: oldestFirst ? (['Newer', 'Older'] as [string, string]) : undefined };
 }
 
 // Linked-records items for cited roll calls.

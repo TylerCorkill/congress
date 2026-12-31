@@ -5,12 +5,12 @@ import * as G from '@congress/api/generated';
 import { congressApi as api } from '@congress/api/generated';
 import { RECORD_SECTIONS } from '../charts/viz';
 import { useAsync, useNow, useRefresh } from '../fetching';
-import { day, join, lc, legLabel, listDate, longDay, ordinal, safeUrl, uniqBy } from '../format';
+import { lc, legLabel, listDate, longDay, ordinal, safeUrl, uniqBy } from '../format';
 import { apiHref, collectionHref, legHref, withParams } from '../routes';
 import { useAppDispatch, useDemoKey, type AppDispatch } from '../store';
 import { houseCommRows } from './collections';
 import { factDate, pageFacts, stepDate } from './recordPage';
-import { opts, refetchAll, run, sectionCrumbs, useAll, type Fact, type RecordGroup } from './details';
+import { opts, refetchAll, run, useAll, type RecordGroup } from './details';
 import { pageNum } from './record';
 
 // The Record section's detail pages: /house-requirement/{n}, /crsreport/{id},
@@ -42,7 +42,6 @@ export function useRequirement({ number }: { number: number }) {
     if (!r) return undefined;
     const from = [r.submittingOfficial, r.submittingAgency].filter((x, i, all) => !!x && all.indexOf(x) === i);
     return {
-      r,
       /** The title band: the line above the title and the sentence under it. */
       band: { number: `House requirement ${number}`, status: matchedSentence(r.matchingCommunications?.count) },
       /** "At a glance". */
@@ -53,16 +52,7 @@ export function useRequirement({ number }: { number: number }) {
         ['Status', r.activeRecord == null ? '' : r.activeRecord ? 'Active' : 'Inactive'],
         ['Parent agency', r.parentAgency !== r.submittingAgency && r.parentAgency],
       ]),
-      crumbs: sectionCrumbs('requirements', [[`Requirement ${number}`, null]]),
-      eyebrow: `House reporting requirement ${number}`,
-      active: !!r.activeRecord,
       title: r.nature || `Requirement ${number}`,
-      facts: [
-        { k: 'From', v: join(r.submittingOfficial, r.submittingAgency) },
-        { k: 'Parent agency', v: r.parentAgency !== r.submittingAgency && r.parentAgency },
-        { k: 'Frequency', v: r.frequency },
-        { k: 'Legal authority', v: r.legalAuthority },
-      ] as Fact[],
       apiPath: `house-requirement/${number}`,
     };
   }, [r, number]);
@@ -163,7 +153,6 @@ export function useCrsReport({ id }: { id: string }) {
     const inactive = r.status && r.status !== 'Active' ? r.status : '';
     const version = (r as { currentVersion?: number }).currentVersion || r.version;
     return {
-      r,
       /** The title band: the line above the title and the sentence under it. */
       band: {
         number: `CRS ${type} ${id}`,
@@ -181,18 +170,8 @@ export function useCrsReport({ id }: { id: string }) {
         ['Status', r.status],
         ['Authors', authors.map((text) => ({ text: text || '' })).filter((a) => a.text)],
       ]),
-      crumbs: sectionCrumbs('crs', [[id, null]]),
-      eyebrow: `CRS ${r.contentType ? lc(r.contentType).replace(/s$/, '') : 'report'} ${id}`,
-      status: r.status && r.status !== 'Active' ? r.status : null,
       title: r.title || '',
-      facts: [
-        { k: 'Published', v: day(r.publishDate) },
-        { k: 'Updated', v: day(r.updateDate) },
-        { k: 'Version', v: version },
-        { k: 'Authors', v: authors.join(', ') },
-      ] as Fact[],
       linked,
-      formats,
       summary: r.summary || null,
       /** The summary has markup (else it's one plain paragraph). */
       summaryHtml: /<\w/.test(r.summary || ''),

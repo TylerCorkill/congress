@@ -7,7 +7,6 @@ import { houseVoteMembersEnvelope } from '@congress/test-utils/fixtures/houseVot
 import { rollCall } from '@congress/test-utils/fixtures/senate';
 import { AmendmentScreen } from './AmendmentScreen';
 import { CommitteeScreen, HearingScreen, MeetingScreen, PrintScreen, ReportScreen } from './CommitteeScreens';
-import { CommunicationScreen, CrsScreen, RequirementScreen } from './RecordScreens';
 import { NominationScreen, TreatyScreen } from './SenateScreens';
 
 jest.mock('~/charts', () => require('@congress/test-utils/fixtures/mobile-stubs').stubCharts(jest.requireActual('~/charts')));
@@ -277,83 +276,6 @@ describe('Report, Print, Meeting and Hearing screens', () => {
 });
 
 // ---------- records ----------
-
-describe('Communication and Requirement screens', () => {
-  const full = {
-    communicationType: { code: 'EC', name: 'Executive Communication' },
-    chamber: 'House',
-    reportNature: 'A report on things',
-    abstract: 'An abstract',
-    submittingOfficial: 'Sec. Jones',
-    submittingAgency: 'Dept. of Things',
-    congressionalRecordDate: '2025-02-01',
-    legalAuthority: '5 U.S.C. 1',
-    isRulemaking: 'True',
-    committees: [{ name: 'Ways and Means', url, referralDate: '2025-02-02', chamber: 'House' }],
-    matchingRequirements: [{ number: 8070 }],
-    houseDocument: [{ citation: 'H. Doc. 1', title: 'A doc' }],
-  };
-  test('communications, with and without an abstract', async () => {
-    stub = stubFetch({ '/api/cg/house-communication/119/ec/7': { body: { houseCommunication: full } }, '/api/cg/senate-communication/119/pm/2': { body: { senateCommunication: {} } } });
-    await renderWithStore(<CommunicationScreen prefix="house-communication" congress={119} type="ec" number={7} />);
-    expect(await screen.findByText('An abstract')).toBeTruthy();
-    expect(screen.getByText('Rulemaking')).toBeTruthy();
-    await sweep();
-    await renderWithStore(<CommunicationScreen prefix="senate-communication" congress={119} type="pm" number={2} />);
-    await screen.findAllByText('PM 2');
-  });
-
-  test('a requirement and its matching communications', async () => {
-    const Q = '/api/cg/house-requirement/8070';
-    stub = stubFetch({
-      [Q]: { body: { houseRequirement: { nature: 'Annual report', activeRecord: true, submittingOfficial: 'Sec.', submittingAgency: 'Dept', parentAgency: 'Dept', frequency: 'Annually', legalAuthority: '5 USC' } } },
-      [`${Q}/matching-communications`]: { body: { matchingCommunications: [{ number: 1, congress: 119, communicationType: { code: 'EC' } }], pagination: { count: 4 } } },
-      '/api/cg/house-requirement/1': { body: { houseRequirement: {} } },
-      '/api/cg/house-requirement/1/matching-communications': { body: {} },
-    });
-    await renderWithStore(<RequirementScreen number={8070} offset={0} />);
-    expect(await screen.findByText('Active')).toBeTruthy();
-    await waitFor(() => expect(screen.getAllByTestId('collection-row').length).toBeGreaterThan(0));
-    await sweep();
-    await renderWithStore(<RequirementScreen number={1} offset={0} />);
-    expect(await screen.findByText('Inactive')).toBeTruthy();
-  });
-});
-
-describe('CrsScreen', () => {
-  test('a full and a bare report', async () => {
-    stub = stubFetch({
-      '/api/cg/crsreport/R1': {
-        body: {
-          CRSReport: {
-            id: 'R1',
-            title: 'A report',
-            contentType: 'Reports',
-            status: 'Archived',
-            publishDate: '2025-01-01',
-            updateDate: '2025-02-01',
-            currentVersion: 3,
-            version: 1,
-            summary: '<p>Summary</p>',
-            authors: [{ author: 'A' }],
-            topics: [{ topic: 'Taxes' }],
-            formats: [{ url: 'https://crs.gov/x.pdf', format: 'PDF' }],
-            relatedMaterials: [{ congress: 119, type: 'HR', number: 1, title: 'A bill', URL: 'https://api.congress.gov/v3/bill/119/hr/1?format=json' }],
-          },
-        },
-      },
-      '/api/cg/crsreport/R2': { body: { CRSReport: { version: 2 } } },
-      '/api/cg/crsreport/R3': { body: { CRSReport: { summary: 'plain', contentType: 'Insight' } } },
-    });
-    await renderWithStore(<CrsScreen id="R1" />);
-    expect(await screen.findByText('A report')).toBeTruthy();
-    await sweep();
-    await renderWithStore(<CrsScreen id="R2" />);
-    await waitFor(() => expect(screen.queryByText('Loading R2…')).toBeNull());
-    await renderWithStore(<CrsScreen id="R3" />);
-    await screen.findByText('plain');
-  });
-});
 
 // ---------- senate ----------
 

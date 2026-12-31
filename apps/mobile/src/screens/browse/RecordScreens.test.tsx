@@ -4,7 +4,7 @@ import * as WebBrowser from 'expo-web-browser';
 import { act, fireEvent, renderWithStore, screen, waitFor } from '@congress/test-utils/native';
 import { stubFetch, type FetchStub, type StubRoutes } from '@congress/test-utils/fetchStub';
 import { pressInAll } from '@congress/test-utils/fixtures/mobile-helpers';
-import { BoundRecordScreen, DailyRecordScreen } from './RecordScreens';
+import { BoundRecordScreen, CommunicationScreen, CrsScreen, DailyRecordScreen, RequirementScreen } from './RecordScreens';
 
 const initial = Dimensions.get('window');
 let stub: FetchStub;
@@ -264,5 +264,238 @@ describe('BoundRecordScreen', () => {
     await day(boundRoutes({ boundCongressionalRecord: [] }), true);
     expect(await screen.findByText('No bound Record for that date.')).toBeTruthy();
     expect(screen.getByRole('header', { name: 'Bound Record' })).toBeTruthy();
+  });
+});
+
+// ---------- communications ----------
+
+/** Every link is at least 44 points tall, by its height or its hitSlop around a line of text. */
+const linksAreTall = () => {
+  const links = screen.getAllByRole('link');
+  expect(links.length).toBeGreaterThan(0);
+  for (const link of links) {
+    const tall = Number(flat(link).minHeight ?? 0) >= 44 || Number(link.props.hitSlop ?? 0) >= 10;
+    if (!tall) expect(link.props.style ?? link.props).toBe('at least 44 points tall');
+  }
+};
+
+const C = '/api/cg/house-communication/119/ec';
+const comm = {
+  communicationType: { code: 'EC' },
+  chamber: 'House',
+  reportNature: 'A report on things',
+  abstract: 'An abstract',
+  submittingOfficial: 'Sec. Jones',
+  submittingAgency: 'Dept. of Things',
+  congressionalRecordDate: '2025-02-01',
+  isRulemaking: 'True',
+  committees: [{ name: 'Ways and Means', url: 'https://api.congress.gov/v3/committee/house/hswm00?format=json', referralDate: '2025-02-02' }],
+  matchingRequirements: [{ number: 8070 }],
+  houseDocument: [{ citation: 'H. Doc. 1', title: 'A doc' }],
+};
+const volume = { body: { dailyCongressionalRecord: [{ issueDate: '2025-02-01T05:00:00Z', issueNumber: 22 }] } };
+
+describe('CommunicationScreen', () => {
+  test('the band, the official text, the records and the frames', async () => {
+    stub = stubFetch({
+      [`${C}/7`]: { body: { houseCommunication: comm } },
+      [`${C}/8`]: { body: { houseCommunication: { ...comm, reportNature: 'Another', matchingRequirements: [] } } },
+      [`${C}/6`]: { status: 404, body: {} },
+      [`${C}/9`]: { status: 404, body: {} },
+      '/api/cg/daily-congressional-record/171': volume,
+    });
+    const { navigator } = await renderWithStore(<CommunicationScreen prefix="house-communication" congress={119} type="ec" number={7} />);
+    expect(await screen.findByText('House communication EC-7')).toBeTruthy();
+    expect(screen.getByRole('header', { name: 'A report on things' })).toBeTruthy();
+    expect(screen.getByText('From Dept. of Things. Received February 1, 2025. Rulemaking.')).toBeTruthy();
+    expect(screen.getByText('An abstract')).toBeTruthy();
+    expect(screen.getByText('H. Doc. 1 · A doc')).toBeTruthy();
+    expect(await screen.findByRole('header', { name: 'Received the same day' })).toBeTruthy();
+    expect(await screen.findByRole('header', { name: 'In the Record' })).toBeTruthy();
+    for (const name of ['What it says', 'Reporting requirement', 'House documents', 'At a glance']) expect(screen.getByRole('header', { name })).toBeTruthy();
+    linksAreTall();
+    await fireEvent.press(screen.getByRole('link', { name: 'Requirement 8070' }));
+    expect(navigator.push).toHaveBeenLastCalledWith('/house-requirement/8070', undefined);
+    await fireEvent.press(screen.getByRole('link', { name: 'February 1 issue' }));
+    expect(navigator.push).toHaveBeenLastCalledWith('/daily-congressional-record/171/22', undefined);
+    await fireEvent.press(screen.getByRole('link', { name: 'All House communications' }));
+    expect(navigator.push).toHaveBeenLastCalledWith('/browse/house-communications', undefined);
+  });
+
+  test('a Senate one with no reportNature, abstract or anything else', async () => {
+    stub = stubFetch({ '/api/cg/senate-communication/119/pm/2': { body: { senateCommunication: {} } } });
+    await renderWithStore(<CommunicationScreen prefix="senate-communication" congress={119} type="pm" number={2} />, { config: { demoKey: true } });
+    expect(await screen.findByText('Senate communication PM-2')).toBeTruthy();
+    expect(screen.getByRole('header', { name: 'PM-2' })).toBeTruthy();
+    expect(screen.getByText('congress.gov has no abstract for this communication.')).toBeTruthy();
+    for (const name of ['Reporting requirement', 'House documents', 'Received the same day', 'In the Record']) expect(screen.queryByRole('header', { name })).toBeNull();
+  });
+
+  test('loading, then not found', async () => {
+    stub = stubFetch({ [`${C}/7`]: { status: 404, body: { error: 'none' } } });
+    const release = stub.hold();
+    await renderWithStore(<CommunicationScreen prefix="house-communication" congress={119} type="ec" number={7} />);
+    expect(screen.getByText('Loading communication…')).toBeTruthy();
+    expect(screen.getByRole('header', { name: 'Communication' })).toBeTruthy();
+    await act(async () => release());
+    await waitFor(() => expect(screen.queryByText('Loading communication…')).toBeNull());
+    expect(screen.getByRole('header', { name: 'Communication' })).toBeTruthy();
+  });
+});
+
+// ---------- reporting requirements ----------
+
+const Q = '/api/cg/house-requirement/8070';
+const requirement = { nature: 'Annual report', activeRecord: true, submittingOfficial: 'Sec.', submittingAgency: 'Dept', frequency: 'Annually', legalAuthority: '5 USC' };
+// The list is asked for once for its total, then for the page, oldest first.
+const matched = (total: number) => ({
+  matchingCommunications: Array.from({ length: Math.min(total, 50) }, (_, i) => ({ number: i + 1, congress: 119, communicationType: { code: 'EC' } })),
+  pagination: { count: total },
+});
+const req = async (total: number, offset = 0, extra: object = {}) => {
+  stub = stubFetch({ [Q]: { body: { houseRequirement: { ...requirement, matchingCommunications: { count: total }, ...extra } } }, [`${Q}/matching-communications`]: { body: matched(total) } });
+  return renderWithStore(<RequirementScreen number={8070} offset={offset} />, { config: { demoKey: true } });
+};
+
+describe('RequirementScreen', () => {
+  test('no matches', async () => {
+    await req(0);
+    expect(await screen.findByText('No communications have been matched to this requirement.')).toBeTruthy();
+    expect(screen.getByText('House requirement 8070')).toBeTruthy();
+    expect(screen.getByRole('header', { name: 'Annual report' })).toBeTruthy();
+    for (const name of ['Matched communications', 'At a glance']) expect(screen.getByRole('header', { name })).toBeTruthy();
+    expect(screen.queryByText(/^Page /)).toBeNull();
+    linksAreTall();
+  });
+
+  test('one match', async () => {
+    const { navigator } = await req(1);
+    await waitFor(() => expect(screen.getAllByTestId('collection-row')).toHaveLength(1));
+    expect(screen.getByText(/1 communication/)).toBeTruthy();
+    await fireEvent.press(screen.getByRole('link', { name: 'All House communications' }));
+    expect(navigator.push).toHaveBeenLastCalledWith('/browse/house-communications', undefined);
+  });
+
+  test('many matches are paged on the same screen', async () => {
+    const { navigator } = await req(120);
+    await waitFor(() => expect(screen.getAllByTestId('collection-row')).toHaveLength(50));
+    expect(screen.getByText('Page 1 of 3')).toBeTruthy();
+    linksAreTall();
+    await fireEvent.press(screen.getByRole('link', { name: 'Older' }));
+    expect(navigator.push).toHaveBeenLastCalledWith('/house-requirement/8070?offset=50', { scroll: false });
+  });
+
+  test('past the last page it says so and leads back', async () => {
+    const { navigator } = await req(1, 50);
+    expect(await screen.findByText('There are no communications on this page.')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('link', { name: 'Newer' }));
+    expect(navigator.push).toHaveBeenLastCalledWith('/house-requirement/8070', { scroll: false });
+  });
+
+  test('a list that fails can be tried again; loading', async () => {
+    stub = stubFetch({ [Q]: { body: { houseRequirement: {} } }, [`${Q}/matching-communications`]: { status: 500, body: { error: 'Upstream is down' } } });
+    const release = stub.hold(Q);
+    await renderWithStore(<RequirementScreen number={8070} offset={0} />);
+    expect(screen.getByText('Loading requirement…')).toBeTruthy();
+    expect(screen.getByRole('header', { name: 'Requirement 8070' })).toBeTruthy();
+    await act(async () => release());
+    expect(await screen.findByText('Upstream is down')).toBeTruthy();
+    const calls = stub.callsTo(`${Q}/matching-communications`).length;
+    await fireEvent.press(screen.getByRole('button', { name: 'Try again' }));
+    await waitFor(() => expect(stub.callsTo(`${Q}/matching-communications`).length).toBeGreaterThan(calls));
+  });
+});
+
+// ---------- research reports ----------
+
+const report = {
+  id: 'R1',
+  title: 'A report on reports',
+  contentType: 'Reports',
+  status: 'Archived',
+  publishDate: '2025-01-01',
+  summary: '<p>What it found</p>',
+  authors: [{ author: 'A. Writer' }],
+  topics: [{ topic: 'Taxes' }],
+  formats: [
+    { url: 'https://crs.gov/x.pdf', format: 'PDF' },
+    { url: 'https://crs.gov/x.html', format: 'HTML' },
+  ],
+  relatedMaterials: [
+    { congress: 119, type: 'HR', number: 1, title: 'A bill', URL: 'https://api.congress.gov/v3/bill/119/hr/1?format=json' },
+    { type: 'Public Law', number: '119-1' },
+  ],
+};
+
+describe('CrsScreen', () => {
+  test('the band, the buttons, the summary, what it is about and the other reports', async () => {
+    stub = stubFetch({
+      '/api/cg/crsreport/R1': { body: { CRSReport: report } },
+      '/api/cg/crsreport': { body: { CRSReports: [{ id: 'R1' }, { id: 'R2', title: 'Another report', contentType: 'Reports', status: 'Active', publishDate: '2025-01-02' }] } },
+    });
+    const { navigator } = await renderWithStore(<CrsScreen id="R1" />);
+    expect(await screen.findByRole('header', { name: 'A report on reports' })).toBeTruthy();
+    expect(screen.getByText('CRS Report R1')).toBeTruthy();
+    expect(screen.getByText('Published January 1, 2025 · Archived')).toBeTruthy();
+    expect(screen.getByText('What it found')).toBeTruthy();
+    expect(screen.getByText('Taxes')).toBeTruthy();
+    expect(await screen.findByRole('header', { name: 'Other reports' })).toBeTruthy();
+    for (const name of ['Read it', 'Summary', 'Topics', 'Related legislation', 'Laws', 'At a glance']) expect(screen.getByRole('header', { name })).toBeTruthy();
+    linksAreTall();
+    await fireEvent.press(screen.getByRole('button', { name: 'Read the report' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Open the PDF' }));
+    expect(opened()).toEqual(['https://crs.gov/x.html', 'https://crs.gov/x.pdf']);
+    expect(screen.getByRole('button', { name: 'Open the PDF' }).props.accessibilityHint).toBe('Opens outside the app');
+    await fireEvent.press(screen.getByRole('link', { name: 'H.R. 1' }));
+    expect(navigator.push).toHaveBeenLastCalledWith('/bill/119/hr/1', undefined);
+    await fireEvent.press(screen.getByRole('link', { name: 'Another report' }));
+    expect(navigator.push).toHaveBeenLastCalledWith('/crsreport/R2');
+    await fireEvent.press(screen.getByRole('link', { name: 'All CRS reports' }));
+    expect(navigator.push).toHaveBeenLastCalledWith('/browse/crs', undefined);
+  });
+
+  test('a plain summary; and with nothing published it says so', async () => {
+    stub = stubFetch({ '/api/cg/crsreport/R3': { body: { CRSReport: { summary: 'plain words' } } }, '/api/cg/crsreport/R4': { body: { CRSReport: {} } } });
+    const view = await renderWithStore(<CrsScreen id="R3" />, { config: { demoKey: true } });
+    expect(await screen.findByText('plain words')).toBeTruthy();
+    expect(screen.queryByRole('header', { name: 'Other reports' })).toBeNull();
+    await view.unmount();
+    await renderWithStore(<CrsScreen id="R4" />, { config: { demoKey: true } });
+    expect(await screen.findByText('No documents have been published for this record yet.')).toBeTruthy();
+    for (const name of ['Summary', 'Topics', 'Laws']) expect(screen.queryByRole('header', { name })).toBeNull();
+  });
+
+  test('loading and not found are headed by the report number', async () => {
+    stub = stubFetch({ '/api/cg/crsreport/R9': { status: 404, body: { error: 'none' } } });
+    const release = stub.hold();
+    await renderWithStore(<CrsScreen id="R9" />);
+    expect(screen.getByText('Loading R9…')).toBeTruthy();
+    await act(async () => release());
+    await waitFor(() => expect(screen.queryByText('Loading R9…')).toBeNull());
+    expect(screen.getByRole('header', { name: 'R9' })).toBeTruthy();
+  });
+});
+
+describe('the report, communication and requirement pages at every size', () => {
+  test.each([320, 390, 820, 1100])('%i wide, at text sizes 1, 1.3 and 2', async (width) => {
+    for (const scale of [1, 1.3, 2]) {
+      await size(width, scale);
+      stub = stubFetch({
+        '/api/cg/crsreport/R1': { body: { CRSReport: report } },
+        [`${C}/7`]: { body: { houseCommunication: comm } },
+        [Q]: { body: { houseRequirement: requirement } },
+        [`${Q}/matching-communications`]: { body: matched(120) },
+      });
+      for (const [page, last] of [
+        [<CrsScreen key="r" id="R1" />, 'All CRS reports'],
+        [<CommunicationScreen key="c" prefix="house-communication" congress={119} type="ec" number={7} />, 'All House communications'],
+        [<RequirementScreen key="q" number={8070} offset={0} />, 'Older'],
+      ] as const) {
+        const view = await renderWithStore(page, { config: { demoKey: true } });
+        expect(await screen.findByRole('link', { name: last })).toBeTruthy();
+        await view.unmount();
+      }
+      stub.restore();
+    }
   });
 });

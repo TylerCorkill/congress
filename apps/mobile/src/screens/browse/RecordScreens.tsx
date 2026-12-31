@@ -1,57 +1,96 @@
 import { memo, useEffect, useState } from 'react';
 import { Pressable, View, type ViewStyle } from 'react-native';
-import { useCommunication } from '@congress/core/browse/communication';
-import { BOUND_DAY_WORDS, DAILY_WORDS, useBoundRecord, useCrsReport, useDailyRecord, useRequirement, type BoundPart, type DailyArticle } from '@congress/core/browse/records';
-import { Button, DetailLayout as Layout, Frame, LinkButton, LoadingRows, Notice, Pill, RadioGroup, RecordHero, RecordSection, SearchField, StatTiles } from '@congress/ui';
+import { COMM_WORDS, useCommunication } from '@congress/core/browse/communication';
+import { BOUND_DAY_WORDS, CRS_WORDS, DAILY_WORDS, REQUIREMENT_WORDS, useBoundRecord, useCrsReport, useDailyRecord, useRequirement, type BoundPart, type DailyArticle } from '@congress/core/browse/records';
+import { Button, DetailLayout as Layout, Frame, LinkButton, LoadingRows, Notice, RadioGroup, RecordHero, RecordList, RecordSection, SearchField, StatTiles } from '@congress/ui';
 import { MIN_TOUCH, Text, useLargeText, useTheme } from '@congress/ui/native';
-import { ExtLinks, openExternal } from '~/components/common';
+import { openExternal } from '~/components/common';
 import { SafeHtml } from '~/components/SafeHtml';
 import { FrameLink } from '../bill/frames';
 import { CitedText, ScreenScroll, SourceCard, useOpen } from '../kit';
 import { VoteBody } from '../votes/RollCallScreens';
-import { Breadcrumbs, DetailHeader, DetailLayout, Failed, FactList, LinkedRecords, ListPanel, Main as PanelMain, NothingPublished, Panel, PanelHead, SourceCard as PanelSource, TagWrap } from './kit';
-import { GlanceFrame, Main } from './pageParts';
+import { Failed } from './kit';
+import { GlanceFrame, Main, PageEnd } from './pageParts';
 import { SubList } from './rows';
 
 // Communications and the Record section's detail screens (web:
 // components/browse/details/communications.tsx and record.tsx).
 
+// An underlined link on a line of its own, or the words when it goes nowhere.
+function LineLink({ text, href }: { text: string; href?: string | null }) {
+  const open = useOpen();
+  return href ? <FrameLink text={text} onPress={() => open(href)} row /> : <Text style={{ paddingVertical: 10 }}>{text}</Text>;
+}
+
+// Lines of a section's list, a rule over each.
+function Lines({ items }: { items: { label: string; href?: string | null; sub?: string | null }[] }) {
+  const t = useTheme();
+  return (
+    <View style={{ borderBottomWidth: 1, borderBottomColor: t.colors.border }}>
+      {items.map((x, i) => (
+        <View key={i} style={{ borderTopWidth: 1, borderTopColor: t.colors.border, paddingVertical: 4 }}>
+          <LineLink text={x.label} href={x.href} />
+          {x.sub ? <Text tone="muted">{x.sub}</Text> : null}
+        </View>
+      ))}
+    </View>
+  );
+}
+
 // /house-communication/... and /senate-communication/...
 export function CommunicationScreen({ prefix, congress, type, number }: { prefix: 'house-communication' | 'senate-communication'; congress: number; type: string; number: number }) {
   const v = useCommunication({ prefix, congress, type, number });
+  const open = useOpen();
+  const title = `${type.toUpperCase()}-${number}`;
   return (
-    <PanelMain q={{ ...v.q, data: v.m }} msg="Loading communication…" notFound="Communication not found." title={`${type.toUpperCase()} ${number}`} refreshing={v.refreshing} onRefresh={v.refresh}>
-      {(m) => (
-        <>
-          <Breadcrumbs items={m.crumbs} />
-          <DetailHeader eyebrow={m.eyebrow} status={m.rulemaking && <Pill>Rulemaking</Pill>} title={m.title} />
-          <FactList facts={m.facts} />
-          <DetailLayout
-            aside={
-              <>
-                <LinkedRecords groups={m.linked} />
-                <PanelSource apiPath={m.apiPath} />
-              </>
-            }
-          >
-            {m.abstract ? (
-              <Panel>
-                <PanelHead title="Abstract" />
-                <Text token="bodyLg" family="serif" selectable>
-                  {m.abstract}
-                </Text>
-              </Panel>
-            ) : (
-              <Panel>
-                <Text token="control" tone="muted">
-                  {m.noAbstract}
-                </Text>
-              </Panel>
-            )}
-          </DetailLayout>
-        </>
+    <Main q={{ ...v.q, data: v.page && v.m && { page: v.page, m: v.m } }} msg="Loading communication…" notFound="Communication not found." refreshing={v.refreshing} onRefresh={v.refresh}>
+      {({ page, m }) => (
+        <ScreenScroll title={title} refreshing={v.refreshing} onRefresh={v.refresh} band={<RecordHero number={page.number} title={page.title} status={page.status} />}>
+          <VoteBody>
+            <Layout
+              aside={
+                <>
+                  <GlanceFrame facts={page.facts} />
+                  {v.record ? (
+                    <Frame title={COMM_WORDS.record}>
+                      <View style={{ alignItems: 'center' }}>
+                        <FrameLink text={v.record.label} onPress={() => open(v.record!.href)} row />
+                      </View>
+                    </Frame>
+                  ) : null}
+                </>
+              }
+            >
+              <RecordSection title={COMM_WORDS.text}>
+                {page.text ? (
+                  <Text token="reading" family="serif" selectable>
+                    {page.text}
+                  </Text>
+                ) : (
+                  <Text tone="muted">{page.noText}</Text>
+                )}
+              </RecordSection>
+              {page.requirements.length > 0 && (
+                <RecordSection title={COMM_WORDS.requirement}>
+                  <Lines items={page.requirements} />
+                </RecordSection>
+              )}
+              {page.documents.length > 0 && (
+                <RecordSection title={COMM_WORDS.documents}>
+                  <Lines items={page.documents.map((label) => ({ label }))} />
+                </RecordSection>
+              )}
+              {v.sameDay.length > 0 && (
+                <RecordSection title={COMM_WORDS.sameDay}>
+                  <RecordList records={v.sameDay} />
+                </RecordSection>
+              )}
+            </Layout>
+            <PageEnd more={page.more} apiPath={m.apiPath} />
+          </VoteBody>
+        </ScreenScroll>
       )}
-    </PanelMain>
+    </Main>
   );
 }
 
@@ -59,21 +98,34 @@ export function CommunicationScreen({ prefix, congress, type, number }: { prefix
 export function RequirementScreen({ number, offset }: { number: number; offset: number }) {
   const v = useRequirement({ number });
   const c = v.comms;
+  const title = `Requirement ${number}`;
   return (
-    <PanelMain q={{ ...v.q, data: v.m }} msg="Loading requirement…" notFound="Requirement not found." title={`Requirement ${number}`} refreshing={v.refreshing} onRefresh={v.refresh}>
+    <Main q={{ ...v.q, data: v.m }} msg="Loading requirement…" notFound="Requirement not found." title={title} refreshing={v.refreshing} onRefresh={v.refresh}>
       {(m) => (
-        <>
-          <Breadcrumbs items={m.crumbs} />
-          <DetailHeader eyebrow={m.eyebrow} status={m.active ? <Pill tone="law">Active</Pill> : <Pill>Inactive</Pill>} title={m.title} />
-          <FactList facts={m.facts} />
-          <DetailLayout aside={<PanelSource apiPath={m.apiPath} />}>
-            <ListPanel title="Matching communications" blurb="Newest first">
-              <SubList oldestFirst={c.oldestFirst} cfg={c.cfg} offset={offset} hrefFor={c.hrefFor} deps={c.deps} refresh={c.refresh} empty={c.empty} fetchPage={c.fetchPage} />
-            </ListPanel>
-          </DetailLayout>
-        </>
+        <ScreenScroll title={title} refreshing={v.refreshing} onRefresh={v.refresh} band={<RecordHero number={m.band.number} title={m.title} status={m.band.status} />}>
+          <VoteBody>
+            <Layout aside={<GlanceFrame facts={m.glance} />}>
+              <RecordSection title={REQUIREMENT_WORDS.list}>
+                {/* the API lists them oldest first, so the list is paged back from the end: newest first */}
+                <SubList
+                  oldestFirst={c.oldestFirst}
+                  cfg={c.cfg}
+                  offset={offset}
+                  hrefFor={c.hrefFor}
+                  deps={c.deps}
+                  refresh={c.refresh}
+                  empty={c.empty}
+                  past={REQUIREMENT_WORDS.past}
+                  fetchPage={c.fetchPage}
+                />
+                <LineLink text={REQUIREMENT_WORDS.all} href={v.allHref} />
+              </RecordSection>
+            </Layout>
+            <SourceCard apiPath={m.apiPath} framed={false} />
+          </VoteBody>
+        </ScreenScroll>
       )}
-    </PanelMain>
+    </Main>
   );
 }
 
@@ -81,43 +133,54 @@ export function RequirementScreen({ number, offset }: { number: number; offset: 
 export function CrsScreen({ id }: { id: string }) {
   const v = useCrsReport({ id });
   return (
-    <PanelMain q={{ ...v.q, data: v.m }} msg={`Loading ${id}…`} notFound="Report not found." title={id} refreshing={v.refreshing} onRefresh={v.refresh}>
+    <Main q={{ ...v.q, data: v.m }} msg={`Loading ${id}…`} notFound="Report not found." title={id} refreshing={v.refreshing} onRefresh={v.refresh}>
       {(m) => (
-        <>
-          <Breadcrumbs items={m.crumbs} />
-          <DetailHeader eyebrow={m.eyebrow} status={m.status && <Pill>{m.status}</Pill>} title={m.title} />
-          <FactList facts={m.facts} />
-          <DetailLayout
-            aside={
-              <>
-                <LinkedRecords groups={m.linked} />
-                <PanelSource apiPath={m.apiPath} />
-              </>
-            }
-          >
-            {m.formats.length > 0 && (
-              <Panel>
-                <PanelHead title="Read" />
-                <ExtLinks list={m.formats} />
-              </Panel>
-            )}
-            {m.summary && (
-              <Panel>
-                <PanelHead title="Summary" />
-                {m.summaryHtml ? <SafeHtml html={m.summary} /> : <Text selectable>{m.summary}</Text>}
-              </Panel>
-            )}
-            {m.topics.length > 0 && (
-              <Panel>
-                <PanelHead title="Topics" />
-                <TagWrap list={m.topics} />
-              </Panel>
-            )}
-            {m.nothing && <NothingPublished />}
-          </DetailLayout>
-        </>
+        <ScreenScroll title={id} refreshing={v.refreshing} onRefresh={v.refresh} band={<RecordHero number={m.band.number} title={m.title} status={m.band.status} />}>
+          <VoteBody>
+            <Layout aside={<GlanceFrame facts={m.glance} />}>
+              <RecordSection title={CRS_WORDS.read}>
+                {m.read.length > 0 && (
+                  <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
+                    {m.read.map((f, i) => (
+                      <Button key={f.url} variant={i ? 'secondary' : 'primary'} onPress={() => openExternal(f.url)} accessibilityHint="Opens outside the app">
+                        {f.label}
+                      </Button>
+                    ))}
+                  </View>
+                )}
+              </RecordSection>
+              {m.nothing && <Text tone="muted">{CRS_WORDS.none}</Text>}
+              {m.summary && (
+                <RecordSection title={CRS_WORDS.summary}>{m.summaryHtml ? <SafeHtml html={m.summary} /> : <Text selectable>{m.summary}</Text>}</RecordSection>
+              )}
+              {m.topics.length > 0 && (
+                <RecordSection title={CRS_WORDS.topics}>
+                  <View style={{ gap: 8 }}>
+                    {m.topics.map((topic, i) => (
+                      <Text key={i}>{topic}</Text>
+                    ))}
+                  </View>
+                </RecordSection>
+              )}
+              {m.linked.map(
+                (g) =>
+                  g.items.length > 0 && (
+                    <RecordSection key={g.section} title={g.section}>
+                      <Lines items={g.items} />
+                    </RecordSection>
+                  ),
+              )}
+              {v.others.length > 0 && (
+                <RecordSection title={CRS_WORDS.others}>
+                  <RecordList records={v.others.map((r) => ({ key: r.href, number: r.number, title: r.title, href: r.href, meta: r.type, status: r.status, date: r.date }))} />
+                </RecordSection>
+              )}
+            </Layout>
+            <PageEnd more={{ label: CRS_WORDS.all, href: v.allHref }} apiPath={m.apiPath} />
+          </VoteBody>
+        </ScreenScroll>
       )}
-    </PanelMain>
+    </Main>
   );
 }
 

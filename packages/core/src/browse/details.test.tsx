@@ -59,7 +59,6 @@ describe('useSubList', () => {
     await waitFor(() => expect(result.current.items).toHaveLength(2));
     expect(calls).toEqual([[50, PAGE_SIZE]]);
     expect(result.current.total).toBe(120);
-    expect(result.current.paged).toBe(true);
     expect(result.current.pagerLabels).toBeUndefined();
     expect(result.current.pageSize).toBe(PAGE_SIZE);
     await waitFor(() => expect(result.current.details.size).toBe(2));
@@ -91,7 +90,6 @@ describe('useSubList', () => {
     await waitFor(() => expect(result.current.q.loading).toBe(false));
     expect(result.current.items).toEqual([]);
     expect(result.current.total).toBe(5);
-    expect(result.current.paged).toBe(false);
   });
 
   test('before the data arrives there are no items and a zero total', () => {

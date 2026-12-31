@@ -20,9 +20,9 @@ describe('useRequirement', () => {
     await waitFor(() => expect(result.current.m).toBeTruthy());
     const m = result.current.m!;
     expect(m.title).toBe('Annual report');
-    expect(m.active).toBe(true);
-    expect(m.eyebrow).toBe('House reporting requirement 8070');
-    expect(m.facts.find((f) => f.k === 'Parent agency')?.v).toBe(false);
+    expect(m.band.number).toBe('House requirement 8070');
+    expect(m.glance.find((f) => f.label === 'Status')?.values).toEqual([{ text: 'Active' }]);
+    expect(m.glance.some((f) => f.label === 'Parent agency')).toBe(false);
     expect(m.apiPath).toBe('house-requirement/8070');
     const { comms } = result.current;
     expect(comms.oldestFirst).toBe(true);
@@ -41,8 +41,7 @@ describe('useRequirement', () => {
     const { result } = renderHookWithStore(() => useRequirement({ number: 1 }));
     await waitFor(() => expect(result.current.m).toBeTruthy());
     expect(result.current.m?.title).toBe('Requirement 1');
-    expect(result.current.m?.active).toBe(false);
-    expect(result.current.m?.facts.find((f) => f.k === 'Parent agency')?.v).toBe('Parent');
+    expect(result.current.m?.glance.find((f) => f.label === 'Parent agency')?.values).toEqual([{ text: 'Parent' }]);
     const store = makeStore({ config: { demoKey: false } });
     expect(await result.current.comms.fetchPage(store.dispatch, 0, 5)).toEqual({ items: [], total: 0 });
   });
@@ -77,14 +76,13 @@ describe('useCrsReport', () => {
     const { result } = renderHookWithStore(() => useCrsReport({ id: 'R1' }));
     await waitFor(() => expect(result.current.m).toBeTruthy());
     const m = result.current.m!;
-    expect(m.eyebrow).toBe('CRS report R1');
-    expect(m.status).toBe('Archived');
+    expect(m.band.number).toBe('CRS Report R1');
     expect(m.summaryHtml).toBe(true);
     expect(m.topics).toEqual(['Taxes', '']);
-    expect(m.formats).toHaveLength(1);
+    expect(m.read).toHaveLength(1);
     expect(m.nothing).toBe(false);
-    expect(m.facts.find((f) => f.k === 'Authors')?.v).toBe('A, B');
-    expect(m.facts.find((f) => f.k === 'Version')?.v).toBe(3);
+    expect(m.glance.find((f) => f.label === 'Authors')?.values).toEqual([{ text: 'A' }, { text: 'B' }]);
+    expect(m.glance.find((f) => f.label === 'Version')?.values).toEqual([{ text: '3' }]);
     expect(m.linked[0]?.items.map((i) => i.label)).toEqual(['H.R. 1', 'S. 2']);
     expect(m.linked[0]?.items[0]?.href).toBe('/bill/119/hr/1');
     expect(m.linked[1]?.items.map((i) => i.label)).toEqual(['Public Law 119-1', 'Private Law 119-2']);
@@ -101,13 +99,12 @@ describe('useCrsReport', () => {
     expect(a.result.current.m?.title).toBe('');
     expect(a.result.current.m?.summary).toBeNull();
     expect(a.result.current.m?.summaryHtml).toBe(false);
-    expect(a.result.current.m?.status).toBeNull();
-    expect(a.result.current.m?.eyebrow).toBe('CRS report R2');
-    expect(a.result.current.m?.facts.find((f) => f.k === 'Version')?.v).toBe(2);
+    expect(a.result.current.m?.band).toEqual({ number: 'CRS Report R2', status: undefined });
+    expect(a.result.current.m?.glance.find((f) => f.label === 'Version')?.values).toEqual([{ text: '2' }]);
     const b = renderHookWithStore(() => useCrsReport({ id: 'R3' }));
     await waitFor(() => expect(b.result.current.m).toBeTruthy());
     expect(b.result.current.m?.summaryHtml).toBe(false);
-    expect(b.result.current.m?.eyebrow).toBe('CRS insight R3');
+    expect(b.result.current.m?.band.number).toBe('CRS Insight R3');
     expect(b.result.current.m?.nothing).toBe(false);
   });
 
@@ -115,7 +112,7 @@ describe('useCrsReport', () => {
     stub = stubFetch({ '/api/cg/crsreport/R4': { body: { CRSReport: { status: 'Active', topics: [{ topic: 't' }] } } } });
     const { result } = renderHookWithStore(() => useCrsReport({ id: 'R4' }));
     await waitFor(() => expect(result.current.m).toBeTruthy());
-    expect(result.current.m?.status).toBeNull();
+    expect(result.current.m?.band.status).toBeUndefined();
     expect(result.current.m?.nothing).toBe(false);
   });
 });
