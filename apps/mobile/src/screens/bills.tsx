@@ -17,13 +17,16 @@ export function SponsorLine({ s, link = true }: { s: SponsorLike; link?: boolean
   const name = sponsorName(s);
   const tag = sponsorTag(s);
   return (
-    <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6 }}>
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6, flexShrink: 1 }}>
       {link && s.bioguideId ? (
-        <TextLink href={memberHref(s.bioguideId)} testID="sponsor-link">
-          {name}
-        </TextLink>
+        // the View lets a long name wrap at large text sizes
+        <View style={{ flexShrink: 1 }}>
+          <TextLink href={memberHref(s.bioguideId)} testID="sponsor-link">
+            {name}
+          </TextLink>
+        </View>
       ) : (
-        <Text token="small" tone="muted">
+        <Text token="small" tone="muted" style={{ flexShrink: 1 }}>
           {name}
         </Text>
       )}

@@ -47,7 +47,7 @@ function BillPage({ bill, actions, arg, refreshKey, busy, onRefresh }: { bill: B
         sub={
           <>
             {sponsor && (
-              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+              <View testID="sponsor" style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6, flexShrink: 1 }}>
                 <Text tone="muted">Sponsor</Text>
                 <SponsorLine s={sponsor} />
               </View>

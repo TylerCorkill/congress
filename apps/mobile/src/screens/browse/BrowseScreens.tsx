@@ -13,6 +13,7 @@ import { ErrorBox, openExternal } from '~/components/common';
 import { Eyebrow, Panel, useGo } from './kit';
 import { RowView } from './rows';
 import { COLLECTION_VIZ } from './viz';
+import { useSideInsets } from '~/insets';
 
 // /browse (the "All collections" hub) and /browse/{key} (one collection's list), the
 // native counterparts of apps/web/components/browse/BrowseViews.tsx over the same
@@ -24,9 +25,10 @@ const hubKey = (href: string, title: string) => (href.startsWith('/browse/') ? h
 
 export function HubScreen() {
   const t = useTheme();
+  const sides = useSideInsets();
   const go = useGo();
   return (
-    <Screen>
+    <Screen style={sides}>
       <Stack.Screen options={{ title: 'All collections' }} />
       <ScrollView contentContainerStyle={{ padding: t.spacing.card, gap: t.spacing.card, paddingBottom: t.spacing.section * 2 }}>
         <View style={{ gap: 6 }}>
@@ -112,6 +114,7 @@ const ALL = '_all';
 
 export function CollectionScreen({ colKey, params }: { colKey: string; params: Record<string, string> }) {
   const t = useTheme();
+  const sides = useSideInsets();
   const demoKey = useDemoKey();
   const navigator = useNavigator();
   const v = useCollectionView(colKey, params);
@@ -249,7 +252,7 @@ export function CollectionScreen({ colKey, params }: { colKey: string; params: R
   );
 
   return (
-    <Screen>
+    <Screen style={sides}>
       <Stack.Screen options={{ title: col.title }} />
       {t.wide ? (
         <View style={{ flex: 1, flexDirection: 'row' }}>

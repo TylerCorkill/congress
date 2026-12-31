@@ -21,6 +21,15 @@ describe('RouteStub', () => {
     expect(screen.getByText('Nothing lives at /nope.')).toBeTruthy();
   });
 
+  test.each([
+    ['/(tabs)/(browse)/nope', '/nope'],
+    ['/(tabs)/(bills)', '/'],
+  ])('%s is shown without the groups, as %s', async (pathname, path) => {
+    jest.mocked(usePathname).mockReturnValue(pathname);
+    await render(<NotFound />);
+    expect(screen.getByText(`Nothing lives at ${path}.`)).toBeTruthy();
+  });
+
   test('NotFound is the +not-found route', async () => {
     expect(NotFoundRoute).toBe(NotFound);
     jest.mocked(usePathname).mockReturnValue('/x');

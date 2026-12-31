@@ -34,6 +34,7 @@ jest.mock('./config', () => ({ API_ORIGIN: 'https://api.example.com' }));
 
 import { AppProviders } from './providers';
 import { useAppSelector } from '@congress/core/store';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const mockFetch = jest.mocked(fetchServerConfig);
 const mockScheme = jest.mocked(useColorScheme);
@@ -125,6 +126,17 @@ describe('AppProviders', () => {
     expect(await screen.findByText('demo:false')).toBeTruthy();
   });
 
+  test('in landscape "Can’t reach the server" keeps clear of the side insets', async () => {
+    // the shared mock's hook is already a jest.fn: put its implementation back, mockRestore would drop it
+    const insets = jest.mocked(useSafeAreaInsets);
+    const portrait = insets.getMockImplementation()!;
+    insets.mockReturnValue({ top: 0, bottom: 0, left: 59, right: 48 });
+    mockFetch.mockRejectedValueOnce(new Error('connection refused'));
+    await render(<AppProviders>{null}</AppProviders>);
+    expect((await screen.findByRole('header')).parent).toHaveStyle({ paddingLeft: 83, paddingRight: 72 });
+    insets.mockReset().mockImplementation(portrait);
+  });
+
   test('a failed fetch says so, and Try again retries into the app', async () => {
     mockFetch.mockRejectedValueOnce(new Error('connection refused'));
     await render(
@@ -134,6 +146,9 @@ describe('AppProviders', () => {
     );
     expect(await screen.findByText(/connection refused/)).toBeTruthy();
     expect(screen.getByText('Can’t reach the server')).toBeTruthy();
+    // the error sits in the Notice's box (surface and border), in line with the page
+    expect(screen.getByRole('header').parent).toHaveStyle({ paddingLeft: 24, paddingRight: 24 });
+    expect(screen.getByText(/connection refused/).parent!.parent).toHaveStyle({ borderWidth: 1 });
     mockFetch.mockResolvedValueOnce({ demoKey: false });
     await fireEvent.press(screen.getByText('Try again'));
     expect(await screen.findByText('demo:false')).toBeTruthy();

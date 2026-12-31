@@ -14,6 +14,7 @@ import { MIN_TOUCH, Screen, Text, useTheme, type TextProps } from '@congress/ui/
 import type { ColorToken, TypeToken } from '@congress/ui/tokens';
 import { hideChartTip } from '~/charts';
 import { openExternal } from '~/components/common';
+import { useSideInsets } from '~/insets';
 import { ShareButton, useCurrentHref } from '~/share';
 
 // The native counterparts of the web's page primitives (apps/web/components/page.tsx) and
@@ -144,20 +145,20 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
       {items.map(([text, href], i) => {
         const last = i === items.length - 1;
         return (
-          <View key={i} style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
+          <View key={i} style={{ flexDirection: 'row', gap: 8, alignItems: 'center', flexShrink: 1 }}>
             {i > 0 && (
               <Text token="control" tone="muted" hidden>
                 /
               </Text>
             )}
             {href && !last ? (
-              <Pressable accessibilityRole="link" onPress={() => open(href)} hitSlop={10}>
+              <Pressable accessibilityRole="link" onPress={() => open(href)} hitSlop={10} style={{ flexShrink: 1 }}>
                 <Text token="control" tone="accent">
                   {text}
                 </Text>
               </Pressable>
             ) : (
-              <Text token="control" tone={last ? 'text' : 'muted'}>
+              <Text token="control" tone={last ? 'text' : 'muted'} style={{ flexShrink: 1 }}>
                 {text}
               </Text>
             )}
@@ -430,10 +431,11 @@ export function FiltersButton({ count, onPress }: { count: number; onPress: () =
 export function Sheet({ open, onClose, title, children }: { open: boolean; onClose: () => void; title: string; children: ReactNode }) {
   const t = useTheme();
   const insets = useSafeAreaInsets();
+  const sides = useSideInsets();
   return (
     <Modal visible={open} transparent animationType="slide" onRequestClose={onClose}>
       <Pressable accessibilityLabel="Close" style={{ flex: 1, backgroundColor: 'rgba(10, 20, 40, 0.4)' }} onPress={onClose} />
-      <View style={{ maxHeight: '88%', backgroundColor: t.colors.bg, borderTopLeftRadius: t.radii.card * 2, borderTopRightRadius: t.radii.card * 2, paddingBottom: insets.bottom }}>
+      <View style={{ maxHeight: '88%', backgroundColor: t.colors.bg, borderTopLeftRadius: t.radii.card * 2, borderTopRightRadius: t.radii.card * 2, paddingBottom: insets.bottom, ...sides }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingTop: 12, paddingBottom: 4 }}>
           <Text token="heading" accessibilityRole="header">
             {title}
@@ -669,6 +671,8 @@ export function ScreenScroll({
     target.current.measureLayout(inner, (_x, y) => sv.scrollTo({ y: Math.max(0, y - 8), animated: true }));
   }, []);
   const pad = { padding: t.wide ? 24 : 16, gap: 18, paddingBottom: 32 };
+  // A band stays edge to edge, so under one the insets go around its content, not the screen.
+  const sides = useSideInsets();
   const spinner = band ? t.colors.onMasthead : t.colors.accent;
   const content = (
     <>
@@ -678,7 +682,7 @@ export function ScreenScroll({
     </>
   );
   return (
-    <Screen>
+    <Screen style={band ? undefined : sides}>
       <Stack.Screen options={{ title, headerRight: share ? () => <ShareButton href={href} title={title} /> : undefined }} />
       <ScrollToContext value={scrollTo}>
       <ScrollView
@@ -695,8 +699,12 @@ export function ScreenScroll({
       >
         {band ? (
           <>
-            {band}
-            <View style={pad}>{content}</View>
+            <View testID="band-inset" style={[{ backgroundColor: t.colors.band }, sides]}>
+              {band}
+            </View>
+            <View testID="content-inset" style={sides}>
+              <View style={pad}>{content}</View>
+            </View>
             <View testID="overscroll-fill" pointerEvents="none" style={{ position: 'absolute', top: '100%', left: 0, right: 0, height: OVERSCROLL, backgroundColor: t.colors.bg }} />
           </>
         ) : (
