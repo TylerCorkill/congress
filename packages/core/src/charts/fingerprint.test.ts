@@ -1,4 +1,5 @@
-import { describe, expect, test } from '@jest/globals';
+import { describe, expect, jest, test } from '@jest/globals';
+import { currentCongress } from '../format';
 import { STATE_GRID, type Fingerprint, type FPBill, type FPItem, type FPMember } from '../fingerprint';
 import {
   areaTiles,
@@ -116,10 +117,19 @@ describe('stateTiles', () => {
     expect(get(solo, 'CA')).toMatchObject({ value: 14, text: '14' });
   });
 
+  test('a new Congress whose member list is still filling in says "listed yet", not "none"', () => {
+    const begun = currentCongress(Date.UTC(2027, 1, 1));
+    jest.useFakeTimers({ now: Date.UTC(2027, 1, 1) });
+    const early = { ...fp(bills), congress: begun };
+    expect(get(stateTiles(early, MEMBERS, bills, '', 'per', href), 'TX').label).toBe('Texas: no members listed yet');
+    expect(get(stateTiles(early, [], [], 'D', 'total', href), 'TX').label).toBe('Texas: no Democrats listed yet');
+    jest.useRealTimers();
+  });
+
   test('total measure and a party', () => {
     const rep = bills.filter((b) => b.member === 1);
     const tiles = stateTiles(fp(bills), [MEMBERS[1]], rep, 'R', 'total', href);
-    expect(get(tiles, 'CA')).toMatchObject({ value: 2, text: '2', label: 'California: 2 bills from 1 Republicans, 2.0 per member' });
+    expect(get(tiles, 'CA')).toMatchObject({ value: 2, text: '2', label: 'California: 2 bills from 1 Republican, 2.0 per member' });
     expect(get(tiles, 'NY')).toMatchObject({ value: null, text: undefined, label: 'New York: no Republicans in the delegation' });
     const big = Array.from({ length: 1500 }, () => bill(0, 0));
     expect(get(stateTiles(fp(big), [MEMBERS[0]], big, '', 'total', href), 'CA').text).toBe('1,500');
@@ -183,7 +193,7 @@ describe('delegationRows', () => {
     const bills = [...times(3, bill(0, 0)), bill(0, 1), bill(0, -1), ...times(2, bill(1, 1)), ...times(2, bill(2, 0)), bill(2, 2)];
     const rows = delegationRows(fp(bills), [MEMBERS[1], MEMBERS[0], MEMBERS[2], MEMBERS[3], MEMBERS[4]], bills);
     expect(rows.map((r) => [r.m.bioguideId, r.n, r.fill])).toEqual([['A', 5, 1], ['C', 3, 0.6], ['B', 2, 0.4], ['D', 0, 0], ['E', 0, 0]]);
-    expect(rows[0]).toMatchObject({ tag: 'D-CA-1', seat: 'House · District 1 · most in Health', topArea: 'Health' });
+    expect(rows[0]).toMatchObject({ tag: 'D-CA-1', seat: 'House · District 1 · most in Health', line: 'House, District 1, most in Health', topArea: 'Health' });
     expect(rows[1]).toMatchObject({ tag: 'D-NY', seat: 'Senate · most in Health' });
     expect(rows[2]).toMatchObject({ tag: 'R-CA', seat: 'House · At-large · most in Defense' });
     expect(rows[3]).toMatchObject({ tag: 'I-VT', seat: 'Senate', topArea: undefined });

@@ -2,6 +2,7 @@ import { afterEach, describe, expect, jest, test } from '@jest/globals';
 import { act, waitFor } from '@testing-library/react';
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import { renderHookWithStore } from '@congress/test-utils/render';
+import { holdDate } from '@congress/test-utils/clock';
 import { fingerprint, fingerprintEmpty, fingerprintPending, fpMember } from '@congress/test-utils/fixtures/fingerprint';
 import type { FPScope } from '../fingerprint';
 import { currentCongress } from '../format';
@@ -247,5 +248,70 @@ describe('useFingerprintView', () => {
     await settled({ result });
     act(() => result.current.pickArea('Taxation'));
     expect(navigator.push).toHaveBeenCalledWith('/fingerprint/118?area=Taxation', { scroll: false });
+  });
+
+  test('the redesigned page: title, filters, tiles, subjects and the chosen bills', async () => {
+    holdDate();
+    stub = stubFetch({ '/api/fingerprint/119': { body: fingerprint() } });
+    const { result, navigator } = renderHookWithStore(() => useFingerprintView(props(119, {}, 'Taxation')));
+    expect(result.current.title).toBe('What this Congress works on');
+    expect(result.current.sentence).toContain('in the 119th Congress');
+    expect(result.current.filters.congress[0]).toEqual({ id: '119', label: '119th, 2025 to 2026' });
+    expect(result.current.filters.state[0]).toEqual({ id: '', label: 'All states' });
+    expect(result.current.filters.state).toContainEqual({ id: 'GU', label: 'Guam' });
+    await waitFor(() => expect(result.current.view).toBeTruthy());
+    const v = result.current.view!;
+    expect(v.tiles.map((t) => t.value)).toEqual(v.kpis.map((k) => k[0]));
+    expect(v.summary).toBe('4 of the 4 members who served introduced one. 50% of the bills passed a chamber and 16.7% became law.');
+    expect(v.empty).toBeNull();
+    expect(v.subjects.items.map((r) => [r.label, r.value])).toEqual([['Taxation', 3], ['Health', 2]]);
+    expect(v.subjects.note.noArea).toEqual({ text: '1 bill has no area yet.', href: '/fingerprint/119?area=No+policy+area+yet' });
+    expect(v.list).toMatchObject({ title: 'Taxation', count: '3 bills', total: 3 });
+    expect(v.list!.rows[0]).toEqual({
+      key: 'hr202',
+      number: 'H.R. 202',
+      title: 'A tax bill',
+      href: '/bill/119/hr/202',
+      sponsor: { name: 'Ida Indie', href: '/member/I000001', letters: '(I-VT)' },
+      status: 'Became law',
+      date: 'Jan 15, 2025',
+    });
+    expect(v.partyCounts).toEqual({ D: 2, R: 3, I: 1 });
+    expect(v.partyLinks[0]).toEqual({ party: 'D', label: 'Democrats’ fingerprint', href: '/fingerprint/119?party=D' });
+    expect(v.independents).toEqual({ text: 'Independents sponsored 1 bill, not shown here.', link: { label: 'Independents’ fingerprint', href: '/fingerprint/119?party=I' } });
+    expect(v.delegation).toBeNull();
+    act(() => result.current.selectArea('Health'));
+    expect(navigator.push).toHaveBeenLastCalledWith('/fingerprint/119?area=Health', { scroll: false });
+    act(() => result.current.selectArea(null));
+    expect(navigator.push).toHaveBeenLastCalledWith('/fingerprint/119', { scroll: false });
+  });
+
+  test('a choice with no bills, and a state’s members', async () => {
+    holdDate();
+    stub = stubFetch({ '/api/fingerprint/92': { body: fingerprint() } });
+    const none2 = renderHookWithStore(() => useFingerprintView(props(92, { state: 'OR', party: 'R' })));
+    await waitFor(() => expect(none2.result.current.view).toBeTruthy());
+    expect(none2.result.current.view).toMatchObject({ summary: null, empty: 'No bills or resolutions for this choice.', list: null, independents: { link: null } });
+    expect(none2.result.current.view?.delegation).toEqual([]);
+    const tx = renderHookWithStore(() => useFingerprintView(props(92, { state: 'TX' })));
+    await settled(tx);
+    expect(tx.result.current.view?.delegation?.map((r) => r.line)).toEqual(['House, District 19, most in Health', 'Senate, most in Taxation']);
+  });
+
+  test('every choice: the tiles give today’s counts, and the bars and the note add up to the total', async () => {
+    holdDate();
+    stub = stubFetch({ '/api/fingerprint/94': { body: fingerprint() } });
+    for (const party of ['', 'D', 'R', 'I'] as const)
+      for (const state of ['', 'OR', 'TX', 'VT'])
+        for (const chamber of ['', 'house', 'senate'] as const) {
+          const r = renderHookWithStore(() => useFingerprintView(props(94, { party, state, chamber })));
+          await waitFor(() => expect(r.result.current.view).toBeTruthy());
+          const v = r.result.current.view!;
+          expect(v.tiles.map((t) => t.value)).toEqual(v.kpis.map((k) => k[0]));
+          const without = v.subjects.note.noArea ? Number(v.subjects.note.noArea.text.split(' ')[0]) : 0;
+          expect(v.subjects.items.reduce((n, s) => n + s.value, without)).toBe(v.total);
+          expect(v.partyCounts.D + v.partyCounts.R + v.partyCounts.I).toBe(v.total);
+          r.unmount();
+        }
   });
 });
