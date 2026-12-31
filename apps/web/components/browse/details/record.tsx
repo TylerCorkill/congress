@@ -10,6 +10,7 @@ import { SafeHtml } from '../../ui';
 import { CopyLink, SourceCard } from '../../page';
 import { DetailLayout as Layout, Button, Frame, LinkButton, LoadingRows, Notice, RecordHero, RecordSection, RadioGroup, SearchField, StatTiles, cx } from '@congress/ui';
 import { VoteBody } from '../../views/votes/parts';
+import { Held } from '../../keepFocus';
 import { Main, SubList } from './shared';
 import { GlanceFrame, HeroActions, PageEnd } from './pageParts';
 
@@ -224,10 +225,12 @@ export function RecordView({ volume, issue }: { volume: number; issue: number })
               </p>
             )}
             <RecordSection title={DAILY_WORDS.articles}>
-              {articles.loading ? (
+              <Held>
+                {(keep) =>
+                  articles.loading ? (
                 <LoadingRows label="Loading articles…" />
               ) : articles.error ? (
-                <Notice urgent action={<Button onPress={v.retry}>Try again</Button>}>
+                <Notice urgent action={<Button onPress={keep(v.retry)}>Try again</Button>}>
                   {toError(articles.error).message}
                 </Notice>
               ) : !v.hasArticles ? (
@@ -256,8 +259,9 @@ export function RecordView({ volume, issue }: { volume: number; issue: number })
                       </Button>
                     </p>
                   )}
-                </div>
-              )}
+                </div>)
+                }
+              </Held>
             </RecordSection>
             {m.files.length > 0 && (
               <RecordSection title={DAILY_WORDS.files}>

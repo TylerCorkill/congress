@@ -202,6 +202,16 @@ describe('committee pages', () => {
     expect(screen.getByText('Newest first.')).toBeInTheDocument();
   });
 
+  test.each(['bills', 'reports', 'nominations', 'communications'])('CommitteeView past the end of the %s', (tab) => {
+    const model = committeeModel({ tab });
+    set(committeeHooks.useCommittee, { ...model, m: { ...model.m, tabs: [{ key: tab, label: tab, count: 120 }] } });
+    set(committeeHooks.committeeSubList, sub);
+    set(detailHooks.useSubList, { ...subState, total: 120, paged: true });
+    renderWithStore(<CommitteeView chamber="house" code="hsju00" tab={tab} offset={100000} />);
+    expect(screen.getByText(`There are no ${tab} on this page.`)).toBeInTheDocument();
+    expect(screen.queryByText('Nothing here.')).toBeNull();
+  });
+
   test('CommitteeView with a list that failed', () => {
     set(committeeHooks.useCommittee, committeeModel());
     set(committeeHooks.committeeSubList, sub);

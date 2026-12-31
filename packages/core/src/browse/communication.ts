@@ -8,7 +8,7 @@ import { apiHref, collectionHref } from '../routes';
 import { useAppDispatch, useDemoKey, type AppDispatch } from '../store';
 import { sentenceDate } from '../voteSentences';
 import { houseCommRows, senateCommRows } from './collections';
-import { refetchAll, run, sub0 } from './details';
+import { hasNumber, refetchAll, run, sub0 } from './details';
 import { factDate, pageFacts, type PageLink } from './recordPage';
 
 // /house-communication/{c}/{type}/{n} and /senate-communication/{c}/{type}/{n} (one page,
@@ -157,7 +157,7 @@ export function useCommunication({ prefix, congress, type, number }: { prefix: '
         ['Congress', ordinal(congress)],
         ['Legal authority', c.legalAuthority],
       ]),
-      requirements: (c.matchingRequirements ?? []).map((r) => ({ label: `Requirement ${r.number}`, href: `/house-requirement/${r.number}` })),
+      requirements: (c.matchingRequirements ?? []).filter(hasNumber).map((r) => ({ label: `Requirement ${r.number}`, href: `/house-requirement/${r.number}` })),
       documents: (c.houseDocument ?? []).map((d) => join(d.citation, d.title)).filter(Boolean),
       more: { label: `All ${house} communications`, href: collectionHref(`${lc(house)}-communications`) },
     };

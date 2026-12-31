@@ -81,7 +81,10 @@ describe('SearchView', () => {
     const failed = row('H.R. 1 in the 117th Congress');
     expect(failed).toHaveTextContent('boom');
     await user.click(within(failed).getByRole('button', { name: 'Try again' }));
+    // the button goes while the row loads: the keyboard stays on the row
     expect(await screen.findByRole('link', { name: 'Second try' })).toBeInTheDocument();
+    expect(document.activeElement).not.toBe(document.body);
+    expect(document.activeElement).toContainElement(screen.getByRole('link', { name: 'Second try' }));
   });
 
   test('on the demo key a bill number is linked without lookups', () => {
@@ -123,8 +126,12 @@ describe('SearchView', () => {
     const release = stub.hold();
     renderWithStore(<SearchView q="wyden" congress={119} />);
     expect(screen.getByText('Searching members of the 119th Congress…')).toBeInTheDocument();
+    const region = screen.getAllByRole('status').find((x) => x.textContent === '')!;
+    // empty, it stays in the accessibility tree
+    expect(region).toHaveClass('empty:sr-only');
+    expect(region).not.toHaveClass('empty:hidden');
     release();
-    expect(await screen.findByText('1 member matches. Open the name to see the record.')).toHaveAttribute('role', 'status');
+    expect(await screen.findByText('1 member matches. Open the name to see the record.')).toBe(region);
     expect(screen.getByRole('heading', { name: 'Members of the 119th Congress' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Ron Wyden' })).toHaveAttribute('href', '/member/W000779');
     expect(row('Ron Wyden')).toHaveTextContent(/Senate.*Democrat.*Oregon/);
@@ -149,8 +156,14 @@ describe('SearchView', () => {
 
   test('no member matches', async () => {
     stub = stubFetch({ '/api/cg/member/congress/119': { body: membersEnvelope([memberListItem()]) } });
+    const release = stub.hold();
     renderWithStore(<SearchView q="zzzqqq" congress={119} />);
-    expect(await screen.findByText('No members match “zzzqqq”. Try a last name or a state.')).toBeInTheDocument();
+    // a live region is only announced if it is there before its words
+    const region = screen.getAllByRole('status').find((x) => x.textContent === '')!;
+    release();
+    const words = await screen.findByText('No members match “zzzqqq”. Try a last name or a state.');
+    expect(region).toBeInTheDocument();
+    expect(region).toContainElement(words);
     expect(screen.getByRole('link', { name: 'Search congress.gov for “zzzqqq”' })).toBeInTheDocument();
   });
 
@@ -162,6 +175,8 @@ describe('SearchView', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('members down');
     await user.click(screen.getByRole('button', { name: 'Try again' }));
     expect(await screen.findByRole('link', { name: 'Ron Wyden' })).toBeInTheDocument();
+    expect(document.activeElement).not.toBe(document.body);
+    expect(document.activeElement).toContainElement(screen.getByRole('link', { name: 'Ron Wyden' }));
   });
 
   test('a Congress with no member list yet leads to the one before', async () => {

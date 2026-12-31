@@ -8,6 +8,7 @@ import { Button, LoadingRows, Notice, RecordHero, RecordSection } from '@congres
 import { SeatChart } from '../../charts/seats';
 import { SourceCard } from '../../page';
 import { MemberVoteList, VoteActions, VoteBody, VoteOverview, VotePending } from '../../views/votes/parts';
+import { Held } from '../../keepFocus';
 
 // Votes section detail pages: House roll calls (Senate roll calls: components/views/SenateVoteView.tsx).
 // Routes mirror the congress.gov API path (app/nomination/[congress]/[id], ...), so apiHref() links straight here.
@@ -47,15 +48,18 @@ export function HouseVoteView(props: { congress: number; session: 1 | 2; roll: n
           {members.data && <SeatChart members={members.data.members} />}
         </VoteOverview>
         <RecordSection title="How each member voted">
-          {members.isLoading ? (
+          <Held>
+            {(keep) =>
+              members.isLoading ? (
             <LoadingRows label="Loading how members voted" />
           ) : members.data ? (
             <MemberVoteList key={h.apiPath} members={members.data.members} />
           ) : (
-            <Notice urgent title="Member votes can’t be shown" action={<Button onPress={members.refetch}>Try again</Button>}>
+            <Notice urgent title="Member votes can’t be shown" action={<Button onPress={keep(() => void members.refetch())}>Try again</Button>}>
               {toError(members.error || 'Member votes unavailable.').message}
-            </Notice>
-          )}
+            </Notice>)
+            }
+          </Held>
         </RecordSection>
         <SourceCard apiPath={h.apiPath} />
       </VoteBody>

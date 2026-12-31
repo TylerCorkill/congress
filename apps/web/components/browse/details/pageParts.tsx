@@ -9,6 +9,7 @@ import { safeUrl } from '@congress/core/format';
 import { ActionList, Button, FactList, Frame, LinkButton, LoadingRows, Notice, RecordSection } from '@congress/ui';
 import { linkCitations } from '@/lib/citations';
 import { CopyLink, SourceCard } from '../../page';
+import { Held, type Keep } from '../../keepFocus';
 
 // The pieces the nomination, treaty and amendment pages are built from, over the `page` data
 // of their @congress/core/browse hooks.
@@ -104,16 +105,16 @@ export const linkGroups = (groups: RecordGroup[]): LinkGroup[] => groups.map((g)
 
 /** What happened, newest first: rows while the actions load, and a way to try again. */
 export function History({ title, state, history, congress, onRetry }: { title: string; state: { loading: boolean; error?: unknown }; history: PageHistory[]; congress: number; onRetry: () => void }) {
-  let body: ReactNode = null;
-  if (state.loading) body = <LoadingRows label={`Loading ${title.toLowerCase()}`} />;
+  let body: (keep: Keep) => ReactNode = () => null;
+  if (state.loading) body = () => <LoadingRows label={`Loading ${title.toLowerCase()}`} />;
   else if (state.error)
-    body = (
-      <Notice urgent action={<Button onPress={onRetry}>Try again</Button>}>
+    body = (keep) => (
+      <Notice urgent action={<Button onPress={keep(onRetry)}>Try again</Button>}>
         {toError(state.error).message}
       </Notice>
     );
   else if (history.length)
-    body = (
+    body = () => (
       <ActionList
         actions={history.map((h) => ({
           date: h.date,
@@ -134,7 +135,8 @@ export function History({ title, state, history, congress, onRetry }: { title: s
         }))}
       />
     );
-  return <RecordSection title={title}>{body}</RecordSection>;
+  // round the section, which goes when a second try turns out to have no history
+  return <Held>{(keep) => <RecordSection title={title}>{body(keep)}</RecordSection>}</Held>;
 }
 
 /** The end of the page: the way to the rest of its kind, then where it came from. */

@@ -65,6 +65,15 @@ export const amdtLabel = (type: unknown, number: unknown) =>
   `${AMDT_LABEL[lc(type)] || String(type ?? '').toUpperCase()} ${number ?? ''}`;
 export const legLabel = (type: unknown, number: unknown) => (AMDT_LABEL[lc(type)] ? amdtLabel(type, number) : label(type, number));
 
+/** A part of an address read back; as it is when it can't be decoded (a lone "%", or Latin-1 escapes). */
+export const decoded = (s: string) => {
+  try {
+    return decodeURIComponent(s);
+  } catch {
+    return s;
+  }
+};
+
 export const ordinal = (n: number) => n + (['th', 'st', 'nd', 'rd'][((n % 100) >> 3) ^ 1 && n % 10] || 'th');
 export type PartyKey = 'D' | 'R' | 'I';
 export const partyKey = (p: unknown): PartyKey => {

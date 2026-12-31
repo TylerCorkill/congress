@@ -13,6 +13,7 @@ import {
   type CommitteeTab,
   type Witness,
 } from '@congress/core/browse/committees';
+import { committeePast } from '@congress/core/browse/details';
 import type { ReadLink } from '@congress/core/browse/committeeSentences';
 import type { Chamber, RecordLink } from '@congress/core/browse/details';
 import { toError } from '@congress/core/fetching';
@@ -157,7 +158,7 @@ function FormerNames({ list }: { list: { name: string; dates: string }[] }) {
 
 function CommitteeSubList({ tab, chamber, code, offset, n, hrefFor }: { tab: CommitteeTab; chamber: Chamber; code: string; offset: number; n: number; hrefFor: (t: string, o?: number) => string }) {
   const s = committeeSubList(tab, chamber, code, n);
-  return <SubList oldestFirst={s.oldestFirst} cfg={s.cfg} offset={offset} hrefFor={(o) => hrefFor(tab, o)} deps={s.deps} refresh={s.refresh} empty="Nothing here." fetchPage={s.fetchPage} />;
+  return <SubList oldestFirst={s.oldestFirst} cfg={s.cfg} offset={offset} hrefFor={(o) => hrefFor(tab, o)} deps={s.deps} refresh={s.refresh} empty="Nothing here." past={committeePast(tab)} fetchPage={s.fetchPage} />;
 }
 
 // "Read it": the text, the PDF, then the other formats. Nothing while the list is loading.

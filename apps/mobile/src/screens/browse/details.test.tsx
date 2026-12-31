@@ -114,6 +114,14 @@ describe('CommitteeScreen', () => {
     await sweep();
   });
 
+  test.each(['bills', 'reports', 'nominations', 'communications'])('past the end of the %s', async (tab) => {
+    const list = { bills: 'bills', reports: 'reports', nominations: 'nominations', communications: 'house-communication' }[tab];
+    stub = stubFetch({ ...committeeRoutes(), [`${C}/${list}`]: { body: { pagination: { count: 120 } } } });
+    await show({ tab, offset: 100000 });
+    expect(await screen.findByText(`There are no ${tab} on this page.`)).toBeTruthy();
+    expect(screen.queryByText('Nothing here.')).toBeNull();
+  });
+
   test.each(['reports', 'nominations', 'communications'])('the %s tab', async (tab) => {
     window(820);
     stub = stubFetch(committeeRoutes());
