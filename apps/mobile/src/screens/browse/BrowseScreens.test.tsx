@@ -210,9 +210,9 @@ describe('CollectionScreen states', () => {
     await renderWithStore(<CollectionScreen colKey="nominations" params={{}} />);
     await loaded();
     await screen.findByLabelText('Nominations by stage', {}, { timeout: 3000 });
-    const stage = screen.getAllByRole('button').find((x) => x.props.accessibilityState?.selected === false && !x.props.accessibilityState.disabled)!;
+    const stage = screen.getByRole('togglebutton', { name: /^Confirmed, 1/ });
     await fireEvent.press(stage);
-    expect(screen.getByText(/^1 confirmed · /)).toBeTruthy();
+    expect(screen.getByText(/^1 confirmed, All/)).toBeTruthy();
     await fireEvent.press(screen.getByRole('button', { name: 'Show this page instead' }));
     await waitFor(() => expect(screen.queryByRole('button', { name: 'Show this page instead' })).toBeNull());
     expect(screen.getByText('Showing 1 of 1 nomination')).toBeTruthy();

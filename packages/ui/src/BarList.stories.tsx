@@ -49,4 +49,16 @@ export const EdgeValues: Story = {
     ],
   },
 };
+// A note under each bar; a row with nothing in it can't be chosen.
+export const Notes: Story = {
+  render: (args) => <Choosing {...args} />,
+  args: {
+    label: 'Where they stand',
+    items: [
+      { id: 'a', label: 'Confirmed', value: 1840, note: 'median 90 days to confirm' },
+      { id: 'b', label: 'In committee', value: 126, note: 'median 120 days waiting' },
+      { id: 'c', label: 'Withdrawn', value: 0, disabled: true },
+    ],
+  },
+};
 export const OneRow: Story = { args: { items: items.slice(0, 1) } };

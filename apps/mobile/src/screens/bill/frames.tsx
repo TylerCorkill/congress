@@ -10,8 +10,8 @@ import { useOpen } from '../kit';
 // and "Related records" (useBillPage().records), as apps/web/components/views/bill/frames.tsx.
 // Each is left out when it has nothing.
 
-// An underlined link in a frame; hitSlop and the row's height give a thumb its 44pt.
-function FrameLink({ text, name, onPress, testID, row = false, external = false }: { text: string; name?: string; onPress: () => void; testID?: string; row?: boolean; external?: boolean }) {
+/** An underlined link in a frame; hitSlop and the row's height give a thumb its 44pt. */
+export function FrameLink({ text, name, onPress, testID, row = false, external = false }: { text: string; name?: string; onPress: () => void; testID?: string; row?: boolean; external?: boolean }) {
   return (
     <Pressable accessibilityRole="link" accessibilityLabel={name} accessibilityHint={external ? 'Opens outside the app' : undefined} onPress={onPress} hitSlop={10} testID={testID} style={({ pressed }) => [row && { minHeight: MIN_TOUCH, justifyContent: 'center' }, pressed && { opacity: 0.6 }]}>
       <Text tone="accent" style={{ textDecorationLine: 'underline' }}>

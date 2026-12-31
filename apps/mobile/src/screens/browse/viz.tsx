@@ -1,14 +1,14 @@
 import { useState, type ComponentType, type ReactNode } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 import type { CalMeeting } from '@congress/core/charts/browse';
 import { meetingLine, NOMINATION_PIPELINE, useHouseVotesViz, useMeetingsViz, useNominationMargins, useNominationPipeline, useRecordViz, type VizProps } from '@congress/core/browse/viz';
 import { meetingStatusTag } from '@congress/core/browse/rows';
 import { useNavigator } from '@congress/core/nav';
 import { useDemoKey } from '@congress/core/store';
-import { Button, Loading, RecordSection, SegmentedControl, Select } from '@congress/ui';
+import { toError } from '@congress/core/fetching';
+import { BarList, Button, ErrorBox as ErrorMessage, Loading, RecordSection, SegmentedControl, Select } from '@congress/ui';
 import { Text, useTheme } from '@congress/ui/native';
-import { CalendarHeatmap, MarginsChart, PartyMap, RecordChart } from '~/charts';
-import { ErrorBox } from '~/components/common';
+import { CalendarHeatmap, MarginsChart, PartyMap, RecordChart, TableToggle } from '~/charts';
 import { KeyRequired, LinkText, NeedsKey, Panel, PanelHead, Tags } from './kit';
 
 // The charts above a Browse collection's list (the web's components/browse/viz), keyed
@@ -16,6 +16,9 @@ import { KeyRequired, LinkText, NeedsKey, Panel, PanelHead, Tags } from './kit';
 
 type Viz = ComponentType<VizProps<unknown, unknown>>;
 const viz = <T, D>(c: ComponentType<VizProps<T, D>>) => c as unknown as Viz;
+
+// A quiet button's padding and border: pulled left by it, its words start where the heading does.
+const QUIET_INSET = 9;
 
 // A collection chart on the page background: heading and note, then one row with the status
 // text and "Hide chart", then the chart.
@@ -31,7 +34,7 @@ function ChartSection({ title, blurb, status, hideable = false, children }: { ti
             </Text>
           ) : null}
           {hideable && (
-            <Button variant="quiet" onPress={() => setHidden((h) => !h)}>
+            <Button variant="quiet" onPress={() => setHidden((h) => !h)} style={{ marginLeft: -QUIET_INSET }}>
               {hidden ? 'Show chart' : 'Hide chart'}
             </Button>
           )}
@@ -85,15 +88,16 @@ function NominationsViz({ congress, total, showItems, clearSignal }: VizProps<un
 }
 
 function NominationPipeline({ congress, total, showItems, clearSignal }: Pick<VizProps<unknown, unknown>, 'congress' | 'total' | 'showItems' | 'clearSignal'>) {
-  const t = useTheme();
   const v = useNominationPipeline({ congress, total, showItems, clearSignal });
-  const { q, stages, picked } = v;
+  const { q, picked } = v;
   return (
-    <ChartSection title={v.title} blurb={v.blurb} status={!q.error && v.legend} hideable>
+    <ChartSection title={v.title} blurb={v.blurb} status={!q.error && !v.empty && v.legend} hideable={!v.empty}>
       {q.loading ? (
         <Loading msg={v.loadingMsg} />
       ) : q.error ? (
-        <ErrorBox error={q.error} />
+        <ErrorMessage action={<Button onPress={v.retry}>Try again</Button>}>{toError(q.error).message}</ErrorMessage>
+      ) : v.empty ? (
+        <Text tone="muted">{v.empty}</Text>
       ) : (
         <>
           {v.splits.length > 3 ? (
@@ -101,54 +105,9 @@ function NominationPipeline({ congress, total, showItems, clearSignal }: Pick<Vi
           ) : (
             <SegmentedControl aria-label="Group nominations by" options={v.splits} value={v.split} onChange={v.setSplit} />
           )}
-          <View accessibilityLabel="Nominations by stage" style={{ flexDirection: 'row', height: 36, gap: 2, borderRadius: t.radii.control, overflow: 'hidden' }}>
-            {stages
-              .filter((r) => r.n)
-              .map((r) => (
-                <Pressable
-                  key={r.key}
-                  accessibilityRole="button"
-                  accessibilityLabel={`${r.label}: ${r.n.toLocaleString()}`}
-                  accessibilityState={{ selected: picked === r.key }}
-                  onPress={() => v.pick(r.key)}
-                  style={{ width: `${r.share * 100}%`, minWidth: 4, backgroundColor: t.color(r.color), opacity: picked && picked !== r.key ? 0.35 : 1 }}
-                />
-              ))}
-          </View>
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: 12, rowGap: 4 }}>
-            {stages.map((r) => (
-              <Pressable
-                key={r.key}
-                accessibilityRole="button"
-                accessibilityState={{ selected: picked === r.key, disabled: !r.n }}
-                disabled={!r.n}
-                onPress={() => v.pick(r.key)}
-                style={({ pressed }) => ({
-                  minHeight: 44,
-                  justifyContent: 'center',
-                  paddingHorizontal: 6,
-                  paddingVertical: 4,
-                  borderRadius: t.radii.control,
-                  backgroundColor: picked === r.key ? t.colors.accentSoft : pressed ? t.colors.surface2 : 'transparent',
-                })}
-              >
-                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-                  <View style={{ width: 10, height: 10, borderRadius: 2, backgroundColor: t.color(r.color) }} />
-                  <Text token="small" weight={picked === r.key ? 600 : 400}>
-                    {r.label}
-                  </Text>
-                  <Text token="small" tone="muted" num>
-                    {r.n.toLocaleString()}
-                  </Text>
-                </View>
-                {r.note ? (
-                  <Text token="small" tone="muted" style={{ paddingLeft: 16 }}>
-                    {r.note}
-                  </Text>
-                ) : null}
-              </Pressable>
-            ))}
-          </View>
+          {/* Choosing a stage lists its nominations below; choosing it again puts the page back. */}
+          <BarList label="Nominations by stage" style={{ maxWidth: 720 }} items={v.bars} selected={picked} onSelect={(id) => v.pick(id ?? picked!)} />
+          <TableToggle table={v.table} />
         </>
       )}
     </ChartSection>
@@ -165,7 +124,7 @@ function NominationMargins({ congress }: { congress: number }) {
         <Loading msg="Loading Senate votes…" />
       ) : !votes.length ? (
         v.error ? (
-          <ErrorBox error={v.error} />
+          <ErrorMessage action={<Button onPress={v.retry}>Try again</Button>}>{toError(v.error).message}</ErrorMessage>
         ) : (
           <Text token="control" tone="muted" style={{ textAlign: 'center', paddingVertical: 24 }}>
             {v.empty}
@@ -224,7 +183,10 @@ function MeetingsViz({ congress, sub, details }: VizProps<unknown, never>) {
         <KeyRequired />
       ) : (
         <>
-          {v.canFill && (
+          {v.fillError && (
+            <ErrorMessage action={<Button onPress={() => void v.fillIn()}>Try again</Button>}>{v.fillError.message}</ErrorMessage>
+          )}
+          {v.canFill && !v.fillError && (
             <Button variant="primary" isDisabled={v.filling} onPress={() => void v.fillIn()} accessibilityHint={v.fillHint} style={{ alignSelf: 'flex-start' }}>
               {v.fillLabel}
             </Button>
