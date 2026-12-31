@@ -222,6 +222,9 @@ export function billStatus(bill: StatusBill, actions: readonly SentenceAction[],
 
 export type RecordAction = { text?: string; actionDate?: string };
 
+/** The official text without the lead-in another source system put before it. */
+export const withoutLeadIn = (text: string) => text.trim().replace(COPY, '');
+
 /** How the record came out, when the status sentence says so. */
 export type RecordResult = 'Confirmed' | 'Returned' | 'Withdrawn' | 'Approved' | 'In force' | 'Agreed to' | 'Not agreed to' | 'Tabled' | 'Ruled out of order';
 
