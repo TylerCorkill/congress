@@ -1,9 +1,9 @@
-import { Text as RNText } from 'react-native';
+import { Dimensions, Text as RNText } from 'react-native';
 import { afterEach, describe, expect, jest, test } from '@jest/globals';
 import * as WebBrowser from 'expo-web-browser';
-import { fireEvent, renderWithStore, screen } from '@congress/test-utils/native';
+import { act, fireEvent, renderWithStore, screen } from '@congress/test-utils/native';
 import * as store from '@congress/core/store';
-import { Breadcrumbs, ChartCard, CitedText, DetailHeader, LinkedRecords, NeedsKey, Tags, PanelHead, ProgressStrip, SourceCard, StatTiles, useGo } from './kit';
+import { Breadcrumbs, ChartCard, CitedText, DetailHeader, DetailLayout, FactList, LinkedRecords, LinkText, NeedsKey, Tags, PanelHead, ProgressStrip, SourceCard, useGo, OpenOn } from './kit';
 
 jest.mock('@congress/core/store', () => ({ ...jest.requireActual<object>('@congress/core/store'), useFetchedAt: jest.fn(() => undefined) }));
 const useFetchedAt = store.useFetchedAt as jest.Mock;
@@ -105,27 +105,10 @@ describe('SourceCard', () => {
   });
 });
 
-describe('StatTiles', () => {
-  test('a tile is a link when it has an href or a handler, otherwise a plain figure; the handler wins over the href', async () => {
-    const onPress = jest.fn();
-    const { navigator } = await renderWithStore(
-      <StatTiles
-        tiles={[
-          { n: '12', label: 'bills', href: '/browse/bills' },
-          { n: '3', label: 'votes', onPress },
-          { n: '7', label: 'both', href: '/x', onPress },
-          { n: '9', label: 'plain' },
-        ]}
-      />,
-    );
-    expect(screen.getAllByRole('link')).toHaveLength(3);
-    await fireEvent.press(screen.getByLabelText('12 bills'));
-    expect(navigator.push).toHaveBeenCalledWith('/browse/bills');
-    await fireEvent.press(screen.getByLabelText('3 votes'));
-    await fireEvent.press(screen.getByLabelText('7 both'));
-    expect(onPress).toHaveBeenCalledTimes(2);
-    expect(navigator.push).toHaveBeenCalledTimes(1);
-    expect(screen.getByLabelText('9 plain').props.accessibilityRole).toBeUndefined();
+describe('OpenOn', () => {
+  test('nothing without an address', async () => {
+    const none = await renderWithStore(<OpenOn url={null} />);
+    expect(none.toJSON()).toBeNull();
   });
 });
 
@@ -216,3 +199,39 @@ describe('Tags', () => {
   });
 });
 
+// Pieces the screens not rebuilt still draw, in the states only the rebuilt ones used to reach.
+describe('old pieces', () => {
+  test('a fact with somewhere to go is a link; a halted and a final step are told apart; action text can lead with its date', async () => {
+    const { navigator } = await renderWithStore(
+      <>
+        <FactList facts={[{ k: 'Sponsor', v: 'Rep. A', href: '/member/A' }, { k: 'Chamber', v: 'House' }]} />
+        <ProgressStrip label="Progress" steps={[{ label: 'Stopped', done: true, halted: true }, { label: 'Law', done: true, final: true }]} />
+        <CitedText text="Passed." congress={119} date="2025-01-01" lead="Jan 1 · " />
+        <CitedText text="No lead, at body size." congress={119} token="body" />
+        <CitedText text="No lead or size." congress={119} />
+      </>,
+    );
+    await fireEvent.press(screen.getByRole('link', { name: 'Rep. A' }));
+    expect(navigator.push).toHaveBeenCalledWith('/member/A');
+    expect(screen.getByText('House')).toBeTruthy();
+    expect(screen.getByText('Jan 1 · ')).toBeTruthy();
+    expect(screen.getByLabelText(/Stopped \(done\), Law \(done\)/)).toBeTruthy();
+  });
+
+  test('on a wide window the rail sits beside the record and the facts’ cells are wider', async () => {
+    const initial = Dimensions.get('window');
+    await act(() => Dimensions.set({ window: { width: 1024, height: 768, scale: 2, fontScale: 1 } }));
+    await renderWithStore(
+      <DetailLayout aside={<LinkText href="/browse" inline>All collections</LinkText>}>
+        <DetailHeader title="A record" />
+        <FactList facts={[{ k: 'Chamber', v: 'House' }]} />
+      </DetailLayout>,
+    );
+    expect(screen.getByText('House')).toBeTruthy();
+    expect(screen.getByRole('header', { name: 'A record' })).toBeTruthy();
+    // beside the main column, not under it
+    expect(screen.getByRole('link', { name: 'All collections' })).toBeTruthy();
+    expect(screen.toJSON()).toMatchObject({ props: { style: { flexDirection: 'row' } } });
+    await act(() => Dimensions.set({ window: initial }));
+  });
+});

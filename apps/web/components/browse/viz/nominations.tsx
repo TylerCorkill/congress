@@ -65,30 +65,25 @@ function NominationPipeline({ congress, total, showItems, clearSignal }: Pick<Vi
 function NominationMargins({ congress }: { congress: number }) {
   const router = useRouter();
   const v = useNominationMargins({ congress });
-  const { votes, median: m } = v;
+  const { votes } = v;
+  const again = <Button onPress={v.retry} isDisabled={v.retrying}>Try again</Button>;
   return (
-    <ChartSection title={v.title} blurb={v.blurb} status={!v.loading && votes.length > 0 && `${votes.length.toLocaleString()} votes`} hideable={votes.length > 0}>
+    <ChartSection title={v.title} blurb={v.blurb} status={!v.loading && votes.length > 0 && v.count} hideable={votes.length > 0}>
       {v.loading ? (
         <Loading msg="Loading Senate votes…" />
-      ) : !votes.length ? (
-        v.error ? (
-          <ErrorMessage action={<Button onPress={v.retry}>Try again</Button>}>{toError(v.error).message}</ErrorMessage>
-        ) : (
-          <p className="m-0 px-4 py-6 text-center text-control text-muted">{v.empty}</p>
-        )
+      ) : v.error ? (
+        <ErrorMessage action={again}>{toError(v.error).message}</ErrorMessage>
       ) : (
         <>
-          {v.confirmations > 0 && m != null && (
-            <p className="m-0 text-control">
-              <span className="num">{v.confirmations.toLocaleString()}</span> confirmation votes · median margin{' '}
-              <b className="num">
-                {m > 0 ? '+' : ''}
-                {m}
-              </b>{' '}
-              · <b className="num">{v.close.toLocaleString()}</b> decided by 10 votes or fewer
-            </p>
+          {v.missing && <ErrorMessage action={again}>{v.missing}</ErrorMessage>}
+          {votes.length ? (
+            <>
+              {v.summary && <p className="m-0 text-control">{v.summary}</p>}
+              <MarginsChart votes={votes} start={v.start} end={v.end} onSelect={(i) => router.push(votes[i].href)} />
+            </>
+          ) : (
+            !v.missing && <p className="m-0 px-4 py-6 text-center text-control text-muted">{v.empty}</p>
           )}
-          <MarginsChart votes={votes} start={v.start} end={v.end} onSelect={(i) => router.push(votes[i].href)} />
         </>
       )}
     </ChartSection>

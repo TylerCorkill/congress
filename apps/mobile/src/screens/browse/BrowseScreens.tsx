@@ -136,7 +136,7 @@ export function CollectionScreen({ colKey, params }: { colKey: string; params: R
               {chartsOpen ? 'Hide charts' : 'Show charts'}
             </Button>
           )}
-          {(t.wide || chartsOpen) && <Viz key={`${congress}-${sub}`} congress={congress} sub={sub} total={v.total} items={v.items} details={v.pageDetails} showItems={v.showItems} clearSignal={v.clearSignal} />}
+          {(t.wide || chartsOpen) && <Viz key={`${congress}-${sub}`} congress={congress} sub={sub} offset={v.offset} total={v.total} items={v.items} details={v.pageDetails} showItems={v.showItems} clearSignal={v.clearSignal} />}
         </View>
       )}
       <View style={across ? { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end', gap: 24 } : { gap: 16 }}>

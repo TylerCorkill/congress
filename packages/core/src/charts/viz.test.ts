@@ -1,6 +1,6 @@
 import { describe, expect, test } from '@jest/globals';
 import { DAY_MS } from '../format';
-import type { Mark, Tip } from './scene';
+import type { Mark, Scene, Tip } from './scene';
 import {
   barRows,
   calendarScene,
@@ -11,6 +11,7 @@ import {
   fitName,
   marginBarsScene,
   marginBarsTable,
+  MARGINS_LEGEND,
   marginsScene,
   marginsTable,
   monthBarsScene,
@@ -136,25 +137,50 @@ describe('bar rows', () => {
 
 describe('senate margins', () => {
   const v = (d: string, margin: number, kind: 'confirm' | 'cloture', passed: boolean) => ({ t: T(d), margin, kind, passed, tip: tip(`${margin}`) });
-  test('scene: kinds, outcomes, 20-step grid on a wide range', () => {
+  const circles = (sc: Scene) => flat(sc.marks).filter((m) => m.kind === 'circle');
+  test('scene: a filled dot, a ring, and a cross over a gap drawn last; 20-step grid on a wide range', () => {
     const votes = [v('2025-01-10', 90, 'confirm', true), v('2025-02-10', -50, 'cloture', false), v('2025-03-10', 10, 'cloture', true)];
     const sc = marginsScene({ votes, start: T('2025-01-01'), end: T('2025-04-01') }, 600);
     expect(sc.targets.map((t) => t.pick)).toEqual([0, 1, 2]);
-    const dots = flat(sc.marks).filter((m) => m.kind === 'circle');
-    expect(dots[0].style).toEqual({ fill: 'var(--c-pass)' });
-    expect(dots[1].style).toEqual({ fill: 'var(--surface)', stroke: 'var(--c-fail)', strokeWidth: 2 });
-    expect(texts(sc.marks)).toEqual(expect.arrayContaining(['+80', '0', '-40', 'Feb']));
+    const [filled, ring, gap, hit] = circles(sc);
+    expect(filled.style).toEqual({ fill: 'var(--text)' });
+    expect(ring.style).toEqual({ fill: 'var(--bg)', stroke: 'var(--text)', strokeWidth: 2 });
+    expect(gap).toMatchObject({ r: 6.5, style: { fill: 'var(--bg)' } });
+    expect(gap.target).toBeUndefined();
+    expect(hit).toMatchObject({ r: 4.5, target: 1, style: { fill: 'transparent' } });
+    // the cross is the last group, so nothing covers it
+    const last = sc.marks.at(-1) as Extract<Mark, { kind: 'g' }>;
+    expect(last.marks.map((m) => m.kind)).toEqual(['circle', 'line', 'line', 'circle']);
+    expect(last.marks.filter((m) => m.kind === 'line').map((m) => m.style)).toEqual([{ stroke: 'var(--text)', strokeWidth: 2 }, { stroke: 'var(--text)', strokeWidth: 2 }]);
+    expect(texts(sc.marks)).toEqual(expect.arrayContaining(['+80', '0', '-40', 'Feb', 'More yes votes', 'More no votes']));
     expect(texts(sc.marks)).not.toContain('+70');
   });
-  test('scene: default range uses a 10 step; empty votes; zero-length range', () => {
+  test('scene: default range uses a 10 step and keeps room for the words under zero; empty votes; zero-length range', () => {
     const sc = marginsScene({ votes: [v('2025-01-10', 20, 'confirm', true)], start: T('2025-01-10'), end: T('2025-01-10') }, 400);
     expect(texts(sc.marks)).toEqual(expect.arrayContaining(['-10', '+10', '+60']));
+    const zero = flat(sc.marks).find((m) => m.kind === 'line' && m.cls === 'grid base') as Extract<Mark, { kind: 'line' }>;
+    const bottom = flat(sc.marks).filter((m) => m.kind === 'line').reduce((y, m) => Math.max(y, (m as Extract<Mark, { kind: 'line' }>).y1), 0);
+    expect(bottom - zero.y1).toBeGreaterThanOrEqual(26);
+    const tall = marginsScene({ votes: [v('2025-01-10', 100, 'confirm', true)], start: T('2025-01-01'), end: T('2025-02-01') }, 400);
+    expect(texts(tall.marks)).toEqual(expect.arrayContaining(['-20', '+100']));
     expect(marginsScene({ votes: [], start: T('2025-01-01'), end: T('2025-02-01') }, 400).targets).toEqual([]);
+  });
+  test('the words on the zero line move to the end that has fewer marks', () => {
+    const words = (votes: ReturnType<typeof v>[]) => flat(marginsScene({ votes, start: T('2025-01-01'), end: T('2025-12-31') }, 600).marks).find((m) => m.kind === 'text' && m.text === 'More no votes') as Extract<Mark, { kind: 'text' }>;
+    expect(words([v('2025-10-10', 0, 'confirm', true)])).toMatchObject({ x: 46 });
+    expect(words([v('2025-01-10', 0, 'confirm', true)])).toMatchObject({ x: 584, anchor: 'end' });
+  });
+  test('legend: the three marks, none told apart by colour', () => {
+    expect(MARGINS_LEGEND.map((i) => [i.text, i.shape ?? 'dot', i.color])).toEqual([
+      ['Confirmation vote', 'dot', 'var(--text)'],
+      ['Vote to end debate (cloture)', 'ring', 'var(--text)'],
+      ['Failed', 'cross', 'var(--text)'],
+    ]);
   });
   test('table', () => {
     expect(marginsTable({ votes: [v('2025-01-10', 90, 'confirm', true), v('2025-02-10', -5, 'cloture', false)] }).rows).toEqual([
       ['Jan 10, 2025', 'Confirmation', '+90', 'Passed'],
-      ['Feb 10, 2025', 'Cloture', '-5', 'Failed'],
+      ['Feb 10, 2025', 'End debate', '-5', 'Failed'],
     ]);
   });
 });
@@ -235,35 +261,66 @@ describe('record', () => {
   const issue = (label: string, pages: Partial<RecordIssueBar['pages']>): RecordIssueBar => ({
     label,
     short: 'Jan 1',
+    date: '2025-01-01',
     pages: { senate: 0, house: 0, ext: 0, digest: 0, ...pages },
     tip: tip(label),
   });
-  test('scene stacks sections and skips empty ones', () => {
-    const issues = [issue('A', { senate: 10, house: 20, ext: 5, digest: 5 }), issue('B', { senate: 3 }), issue('C', {}), { ...issue('D', {}), pages: {} as RecordIssueBar['pages'] }];
+  type Box = Extract<Mark, { kind: 'rect' }>;
+  const boxes = (sc: Scene) => flat(sc.marks).filter((m): m is Box => m.kind === 'rect' && m.cls !== 'hit');
+  const hits = (sc: Scene) => flat(sc.marks).filter((m): m is Box => m.kind === 'rect' && m.cls === 'hit');
+  const on = (date: string, short: string, pages: Partial<RecordIssueBar['pages']>) => ({ ...issue('A', pages), date, short });
+
+  test('the Senate on the baseline, the House 2 above it, each as tall as its own pages', () => {
+    const sc = recordScene({ issues: [issue('A', { senate: 10, house: 30, ext: 500, digest: 500 })] }, 600);
+    const [senate, house] = boxes(sc);
+    expect(boxes(sc)).toHaveLength(2);
+    expect(senate.style).toEqual({ fill: 'var(--text)' });
+    expect(house.style).toEqual({ fill: 'var(--mark)' });
+    expect(senate.rx).toBeUndefined();
+    expect(senate.y + senate.height).toBeCloseTo(190);
+    expect(house.y + house.height).toBeCloseTo(senate.y - 2);
+    // 40 pages is the top tick: the two heights share the 180 as 10 and 30
+    expect([senate.height, house.height]).toEqual([45, 135]);
+  });
+  test('only one chamber, or neither: no gap, and a full-height hit area for every issue', () => {
+    const issues = [issue('A', { house: 20 }), issue('B', { senate: 20 }), issue('C', { ext: 4 }), { ...issue('D', {}), pages: {} as RecordIssueBar['pages'] }];
     const sc = recordScene({ issues }, 600);
+    expect(boxes(sc).map((m) => m.y + m.height)).toEqual([190, 190]);
+    expect(hits(sc).map((m) => [m.y, m.height])).toEqual(Array(4).fill([10, 180]));
     expect(sc.targets.map((t) => t.pick)).toEqual([0, 1, 2, 3]);
-    const segs = flat(sc.marks).filter((m) => m.kind === 'rect' && m.cls === 'seg');
-    expect(segs).toHaveLength(4 + 1);
-    expect(texts(sc.marks)).toEqual(expect.arrayContaining(['A', 'B', 'Jan 1', '0', '40']));
     expect(recordScene({ issues: [] }, 300).targets).toEqual([]);
   });
-  test('labels thinned when crowded', () => {
-    const issues = Array.from({ length: 100 }, (_, i) => issue(`I${i}`, { house: i }));
-    const labels = texts(recordScene({ issues }, 400).marks).filter((t) => /^I\d+$/.test(t));
-    expect(labels.length).toBeLessThan(100);
-    expect(labels[0]).toBe('I0');
+  test('a strong baseline, gridlines with page counts, and the label', () => {
+    const sc = recordScene({ issues: [issue('A', { senate: 40 })] }, 600);
+    const lines = flat(sc.marks).filter((m) => m.kind === 'line');
+    expect(lines.at(-1)).toMatchObject({ y1: 190, style: { stroke: 'var(--border-strong)', strokeWidth: 2 } });
+    expect(lines.slice(0, -1).map((m) => m.cls)).toEqual(Array(lines.length - 1).fill('grid'));
+    expect(texts(sc.marks)).toEqual(expect.arrayContaining(['0', '40']));
+    expect(sc.label).toBe('Senate and House pages printed in each issue of the Daily Record');
   });
-  test('sections are text, mark and two scale steps, with a divider', () => {
-    expect(RECORD_LEGEND.map((l) => l.color)).toEqual(['var(--text)', 'var(--mark)', 'var(--scale-3)', 'var(--scale-2)']);
-    const sc = recordScene({ issues: [issue('A', { senate: 1, house: 1, ext: 1, digest: 1 })] }, 300);
-    const segs = flat(sc.marks).filter((m) => m.kind === 'rect' && m.cls === 'seg');
-    expect(segs.map((m) => m.style?.fill)).toEqual(RECORD_LEGEND.map((l) => l.color));
+  test('the first and last dates, with years only when they differ', () => {
+    const dates = (issues: RecordIssueBar[]) => texts(recordScene({ issues }, 400).marks).filter((t) => /[A-Z][a-z]{2} /.test(t));
+    expect(dates([on('2025-01-03', 'Jan 3', {}), on('2025-02-04', 'Feb 4', {}), on('2025-03-05', 'Mar 5', {})])).toEqual(['Jan 3', 'Mar 5']);
+    expect(dates([on('2025-12-30', 'Dec 30', {}), on('2026-01-02', 'Jan 2', {})])).toEqual(['Dec 30, 2025', 'Jan 2, 2026']);
+    expect(dates([on('2025-01-03', 'Jan 3', {})])).toEqual(['Jan 3']);
+  });
+  test('the column gap is 6, shrinking to 1 where 50 issues share a phone', () => {
+    const fifty = Array.from({ length: 50 }, (_, i) => issue(`I${i}`, { house: i + 1 }));
+    const narrow = recordScene({ issues: fifty }, 288);
+    const [a, b] = boxes(narrow);
+    expect(b.x - (a.x + a.width)).toBeCloseTo(1.2, 0);
+    expect(a.width).toBeGreaterThan(3);
+    const [c, d] = boxes(recordScene({ issues: fifty.slice(0, 10) }, 448));
+    expect(d.x - (c.x + c.width)).toBeCloseTo(6, 0);
   });
   test('table and legend', () => {
     const t = recordTable({ issues: [issue('A', { senate: 2, ext: 1 }), { ...issue('B', {}), pages: {} as RecordIssueBar['pages'] }] });
     expect(t.columns).toEqual(['Issue', 'Date', 'Senate', 'House', 'Extensions of Remarks', 'Daily Digest']);
     expect(t.rows).toEqual([['A', 'Jan 1', 2, 0, 1, 0], ['B', 'Jan 1', 0, 0, 0, 0]]);
-    expect(RECORD_LEGEND.map((l) => l.text)).toEqual(['Senate', 'House', 'Extensions of Remarks', 'Daily Digest']);
+    expect(RECORD_LEGEND).toEqual([
+      { color: 'var(--text)', text: 'Senate', shape: 'square' },
+      { color: 'var(--mark)', text: 'House', shape: 'square' },
+    ]);
   });
 });
 

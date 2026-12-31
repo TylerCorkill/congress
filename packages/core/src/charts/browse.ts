@@ -171,7 +171,7 @@ export function nominationVotes(lists: (SenateVoteList | undefined)[], congress:
         href: `/nomination/${congress}/${id}`,
         tip: [
           { head: [{ b: v.title || v.issue }] },
-          { text: `${fmtDay(toT(v.date))} · Senate roll call ${v.roll}` },
+          { text: `${fmtDay(toT(v.date))}, Senate roll call ${v.roll}` },
           { text: `${v.yeas}–${v.nays} · ${v.result}` },
           { hint: `Click to open ${v.issue}` },
         ],
@@ -334,7 +334,6 @@ export function recordIssues(details: Iterable<IssueDetail | null | undefined>) 
     const r = d?.issue;
     if (!r) continue;
     const pages = recordPages(r);
-    const total = Object.values(pages).reduce((a, b) => a + b, 0);
     const date = String(r.issueDate).slice(0, 10);
     issues.set(`${r.volumeNumber}-${r.issueNumber}`, {
       date,
@@ -342,11 +341,13 @@ export function recordIssues(details: Iterable<IssueDetail | null | undefined>) 
       bar: {
         label: `No. ${r.issueNumber}`,
         short: new Date(date + 'T12:00:00Z').toLocaleDateString(undefined, { month: 'short', day: 'numeric', timeZone: 'UTC' }),
+        date,
         pages,
         tip: [
           { head: [{ b: longDay(r.issueDate) }] },
-          { text: `Vol. ${r.volumeNumber}, No. ${r.issueNumber} · ${total} pages` },
-          { table: RECORD_SECTIONS.filter(([k]) => pages[k]).map(([k, n, c]) => [c, n, pages[k]]) },
+          { text: `Vol. ${r.volumeNumber}, No. ${r.issueNumber}` },
+          // a dot only for the two sections the columns draw
+          { table: RECORD_SECTIONS.map(([k, n, c], i) => [i < 2 ? c : null, n, pages[k] || 0]) },
           { hint: 'Click to open the issue' },
         ],
       },

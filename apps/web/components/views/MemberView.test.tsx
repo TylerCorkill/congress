@@ -353,7 +353,7 @@ describe('MemberView', () => {
     stub = stubFetch(routes());
     const { navigator } = renderWithStore(<MemberView {...props({ fp: 119 })} />);
     await heading();
-    await user.click(screen.getByRole('button', { name: /Congress/ }));
+    await user.click(await screen.findByRole('button', { name: /Congress/ }));
     await user.click(await screen.findByRole('option', { name: /All congresses/ }));
     expect(navigator.push).toHaveBeenCalled();
   }, 15_000);

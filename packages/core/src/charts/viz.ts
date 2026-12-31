@@ -157,11 +157,20 @@ export function shareBar(rows: BarRow[]) {
 // ---------- Senate vote margins ----------
 
 export type MarginVote = { t: number; margin: number; kind: 'confirm' | 'cloture'; passed: boolean; tip: Tip };
+// No colour tells the marks apart: filled is a confirmation, a ring a vote to end debate,
+// and a cross a vote of either kind that failed.
 export const MARGINS_LEGEND: LegendItem[] = [
-  { color: 'var(--c-pass)', text: 'Confirmation vote' },
-  { color: 'var(--c-pass)', text: 'Cloture vote', shape: 'ring' },
-  { color: 'var(--c-fail)', text: 'Failed or rejected' },
+  { color: 'var(--text)', text: 'Confirmation vote' },
+  { color: 'var(--text)', text: 'Vote to end debate (cloture)', shape: 'ring' },
+  { color: 'var(--text)', text: 'Failed', shape: 'cross' },
 ];
+
+/** A dot's radius, and the reach of a cross's arms and of the gap around it. */
+const DOT = 4.5;
+const ARM = 3.5;
+const GAP = 6.5;
+/** About the width of "More yes votes". */
+const WORDS = 100;
 
 export function marginsScene({ votes, start, end }: { votes: MarginVote[]; start: number; end: number }, w: number): Scene {
   const L = 42;
@@ -170,22 +179,49 @@ export function marginsScene({ votes, start, end }: { votes: MarginVote[]; start
   const PH = 220;
   const B = 24;
   const H = T + PH + B;
-  const lo = Math.min(-10, Math.floor(Math.min(...votes.map((v) => v.margin), 0) / 10) * 10);
   const hi = Math.max(60, Math.ceil(Math.max(...votes.map((v) => v.margin), 0) / 10) * 10);
+  let lo = Math.min(-10, Math.floor(Math.min(...votes.map((v) => v.margin), 0) / 10) * 10);
+  // room under the zero line for its words, at the phone's largest chart text
+  while ((-lo / (hi - lo)) * PH < 26) lo -= 10;
   const x = (t: number) => r1(L + ((t - start) / Math.max(DAY_MS, end - start)) * (w - L - R));
   const y = (m: number) => r1(T + (1 - (m - lo) / (hi - lo)) * PH);
   const step = hi - lo > 80 ? 20 : 10;
   const grid = [];
   for (let m = Math.ceil(lo / step) * step; m <= hi; m += step) grid.push(m);
   const targets: Target[] = [];
+  const dots: Mark[] = [];
+  const crosses: Mark[] = [];
+  votes.forEach((v, i) => {
+    const target = targets.push({ tip: v.tip, pick: i }) - 1;
+    const cx = x(v.t);
+    const cy = y(v.margin);
+    const at = { kind: 'circle', r: DOT, cx, cy, target } as const;
+    if (v.passed) {
+      dots.push({ ...at, style: v.kind === 'cloture' ? { fill: 'var(--bg)', stroke: 'var(--text)', strokeWidth: 2 } : { fill: 'var(--text)' } });
+    } else {
+      const arm = (dx: number) => line(r1(cx - dx), r1(cx + dx), r1(cy - ARM), r1(cy + ARM));
+      crosses.push(
+        g([
+          { kind: 'circle', r: GAP, cx, cy, style: { fill: 'var(--bg)' } },
+          ...[arm(ARM), arm(-ARM)].map((m): Mark => ({ ...m, style: { stroke: 'var(--text)', strokeWidth: 2 } })),
+          // the tap target: a dot's size, unseen
+          { ...at, style: { fill: 'transparent' } },
+        ]),
+      );
+    }
+  });
+  // the zero line's words go to the end with fewer marks in their way
+  const inTheWay = (from: number) => votes.filter((v) => x(v.t) > from - DOT && x(v.t) < from + WORDS + DOT && Math.abs(y(v.margin) - y(0)) < 26).length;
+  const atEnd = inTheWay(w - R - WORDS) < inTheWay(L);
+  const words = (dy: number, s: string) => text(atEnd ? w - R - 4 : L + 4, y(0) + dy, s, 'tick', atEnd ? 'end' : undefined);
   const marks: Mark[] = [
     ...grid.map((m) => g([line(L, w - R, y(m), y(m), `grid ${m === 0 ? 'base' : ''}`), text(L - 8, y(m) + 4, `${m > 0 ? '+' : ''}${m}`, 'tick', 'end')])),
     ...timeTicks(start, end, Math.max(2, Math.floor((w - L) / 80))).map((tk) => text(x(tk.t), T + PH + 16, tk.label, 'tick', 'middle')),
-    ...votes.map((v, i): Mark => {
-      const color = `var(${v.passed ? '--c-pass' : '--c-fail'})`;
-      const t = targets.push({ tip: v.tip, pick: i }) - 1;
-      return { kind: 'circle', r: 4.5, cx: x(v.t), cy: y(v.margin), target: t, style: v.kind === 'cloture' ? { fill: 'var(--surface)', stroke: color, strokeWidth: 2 } : { fill: color } };
-    }),
+    words(-6, 'More yes votes'),
+    words(18, 'More no votes'),
+    ...dots,
+    // drawn last, so a failed vote shows in a crowd
+    ...crosses,
   ];
   return { w, h: H, label: 'Senate nomination votes by date and margin', marks, targets };
 }
@@ -194,7 +230,7 @@ export function marginsTable({ votes }: { votes: MarginVote[] }): DataTable {
   return {
     caption: 'Senate nomination votes by date and margin',
     columns: ['Date', 'Vote', 'Margin', 'Outcome'],
-    rows: votes.map((v) => [fmtDay(v.t), v.kind === 'cloture' ? 'Cloture' : 'Confirmation', `${v.margin > 0 ? '+' : ''}${v.margin}`, v.passed ? 'Passed' : 'Failed']),
+    rows: votes.map((v) => [fmtDay(v.t), v.kind === 'cloture' ? 'End debate' : 'Confirmation', `${v.margin > 0 ? '+' : ''}${v.margin}`, v.passed ? 'Passed' : 'Failed']),
   };
 }
 
@@ -287,48 +323,55 @@ export const RECORD_SECTIONS = [
   ['ext', 'Extensions of Remarks', 'var(--scale-3)'],
   ['digest', 'Daily Digest', 'var(--scale-2)'],
 ] as const;
-export const RECORD_LEGEND: LegendItem[] = RECORD_SECTIONS.map(([, n, c]) => ({ color: c, text: n }));
+// The chart draws the two chambers; the other sections are in each issue's tip and in the table.
+export const RECORD_LEGEND: LegendItem[] = RECORD_SECTIONS.slice(0, 2).map(([, n, c]) => ({ color: c, text: n, shape: 'square' }));
 export type RecordPages = Record<(typeof RECORD_SECTIONS)[number][0], number>;
-export type RecordIssueBar = { label: string; short: string; pages: RecordPages; tip: Tip };
+export type RecordIssueBar = { label: string; short: string; date: string; pages: RecordPages; tip: Tip };
+
+const RECORD_LABEL = 'Senate and House pages printed in each issue of the Daily Record';
 
 export function recordScene({ issues }: { issues: RecordIssueBar[] }, w: number): Scene {
   const L = 40;
   const R = 8;
   const T = 10;
-  const PH = 200;
-  const B = 34;
+  const PH = 180;
+  const B = 22;
   const H = T + PH + B;
-  const totals = issues.map((d) => RECORD_SECTIONS.reduce((n, [k]) => n + (d.pages[k] || 0), 0));
-  const ticks = countTicks(Math.max(...totals, 10));
+  const ticks = countTicks(Math.max(10, ...issues.map((d) => (d.pages.senate || 0) + (d.pages.house || 0))));
   const top = ticks[ticks.length - 1];
   const y = (v: number) => r1(T + PH - (v / top) * PH);
   const band = (w - L - R) / Math.max(1, issues.length);
-  const bw = Math.max(2, Math.min(28, band * 0.72));
-  const every = Math.max(1, Math.ceil((issues.length * 52) / (w - L)));
+  // 6 between columns, down to 1 where they are narrow
+  const bw = Math.min(48, band - Math.max(1, Math.min(6, band / 4)));
   const targets: Target[] = [];
+  const columns = issues.map((d, i) => {
+    const x = r1(L + band * (i + 0.5) - bw / 2);
+    const senate = d.pages.senate || 0;
+    const house = d.pages.house || 0;
+    const inner: Mark[] = [];
+    if (senate) inner.push(rect(x, y(senate), r1(bw), r1(y(0) - y(senate)), { style: { fill: RECORD_SECTIONS[0][2] } }));
+    // lifted 2 above the Senate's, so its height is still its own pages
+    if (house) inner.push(rect(x, r1(y(senate + house) - (senate ? 2 : 0)), r1(bw), r1(y(senate) - y(senate + house)), { style: { fill: RECORD_SECTIONS[1][2] } }));
+    inner.push(rect(r1(L + band * i), T, r1(band), PH, { cls: 'hit', target: targets.push({ tip: d.tip, pick: i }) - 1 }));
+    return g(inner);
+  });
+  const first = issues[0];
+  const last = issues[issues.length - 1];
+  const years = !!first && first.date.slice(0, 4) !== last.date.slice(0, 4);
+  const day = (d: RecordIssueBar) => (years ? `${d.short}, ${d.date.slice(0, 4)}` : d.short);
   const marks: Mark[] = [
-    ...ticks.map((v) => g([line(L, w - R, y(v), y(v), `grid ${v ? '' : 'base'}`), text(L - 8, y(v) + 4, String(v), 'tick', 'end')])),
-    ...issues.map((d, i) => {
-      const cx = L + band * (i + 0.5);
-      let acc = 0;
-      const inner: Mark[] = [];
-      for (const [k, , color] of RECORD_SECTIONS) {
-        const n = d.pages[k] || 0;
-        if (!n) continue;
-        inner.push(rect(r1(cx - bw / 2), y(acc + n), r1(bw), r1(y(acc) - y(acc + n)), { cls: 'seg', style: { fill: color } }));
-        acc += n;
-      }
-      if (i % every === 0) inner.push(text(r1(cx), T + PH + 15, d.label, 'tick', 'middle'), text(r1(cx), T + PH + 29, d.short, 'tick faint', 'middle'));
-      inner.push(rect(r1(L + band * i), T, r1(band), PH, { cls: 'hit', target: targets.push({ tip: d.tip, pick: i }) - 1 }));
-      return g(inner);
-    }),
+    ...ticks.filter((v) => v).map((v) => g([line(L, w - R, y(v), y(v), 'grid'), text(L - 8, y(v) + 4, String(v), 'tick', 'end')])),
+    g([{ ...line(L, w - R, y(0), y(0)), style: { stroke: 'var(--border-strong)', strokeWidth: 2 } }, text(L - 8, y(0) + 4, '0', 'tick', 'end')]),
+    ...columns,
+    ...(first ? [text(L, H - 4, day(first), 'tick')] : []),
+    ...(issues.length > 1 ? [text(w - R, H - 4, day(last), 'tick', 'end')] : []),
   ];
-  return { w, h: H, label: 'Congressional Record pages per issue by section', marks, targets };
+  return { w, h: H, label: RECORD_LABEL, marks, targets };
 }
 
 export function recordTable({ issues }: { issues: RecordIssueBar[] }): DataTable {
   return {
-    caption: 'Congressional Record pages per issue by section',
+    caption: RECORD_LABEL,
     columns: ['Issue', 'Date', ...RECORD_SECTIONS.map(([, n]) => n)],
     rows: issues.map((d) => [d.label, d.short, ...RECORD_SECTIONS.map(([k]) => d.pages[k] || 0)]),
     numeric: [false, false, ...RECORD_SECTIONS.map(() => true)],

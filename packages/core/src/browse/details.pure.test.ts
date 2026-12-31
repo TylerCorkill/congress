@@ -1,7 +1,6 @@
 import { describe, expect, jest, test } from '@jest/globals';
 import {
   collectionCrumbs, committeeItems, congressCrumb, firstDate, legItems, opts, refetchAll, run, sectionCrumbs, sub0, textFormats, treatyItems, uniqActions,
-  voteItems,
 } from './details';
 import type { AppDispatch } from '../store';
 import { COLLECTIONS } from './collections';
@@ -55,20 +54,6 @@ describe('sectionCrumbs / congressCrumb', () => {
   });
   test('congressCrumb', () => {
     expect(congressCrumb('reports', 117)).toEqual(['117th Congress', '/browse/reports?congress=117']);
-  });
-});
-
-describe('voteItems', () => {
-  test('labels by chamber with date and extra text', () => {
-    const refs = [
-      { chamber: 'Senate' as const, congress: 119, session: 1, roll: 5, date: '2025-02-01' },
-      { chamber: 'House' as const, congress: 119, session: 1, roll: 6 },
-    ];
-    expect(voteItems(refs)).toEqual([
-      { label: 'Record vote 5 · Feb 1, 2025', href: '/vote/senate/119/1/5' },
-      { label: 'Roll call 6', href: '/house-vote/119/1/6' },
-    ]);
-    expect(voteItems(refs, (v) => `r${v.roll}`).map((i) => i.label)).toEqual(['Record vote 5 · Feb 1, 2025 · r5', 'Roll call 6 · r6']);
   });
 });
 

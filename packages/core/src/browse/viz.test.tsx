@@ -162,9 +162,9 @@ describe('useNominationMargins', () => {
     release();
     await waitFor(() => expect(result.current.loading).toBe(false));
     expect(result.current.votes).toHaveLength(2);
-    expect(result.current.confirmations).toBe(1);
-    expect(result.current.close).toBe(1);
-    expect(result.current.median).toBe(6);
+    expect(result.current.count).toBe('2 votes');
+    expect(result.current.summary).toBe('1 confirmation vote. The median margin was +6. 1 was decided by 10 votes or fewer.');
+    expect(result.current.missing).toBe('');
     expect(result.current.error).toBeNull();
     expect(result.current.empty).toContain('119th Congress');
     expect(result.current.start).toBeLessThan(result.current.end);
@@ -183,15 +183,52 @@ describe('useNominationMargins', () => {
     await waitFor(() => expect(result.current.votes).toHaveLength(1));
   });
 
-  test('an error only when both sessions fail', async () => {
-    stub = stubFetch({ '/api/votes/senate/119/1': { status: 500, body: { error: 'x' } }, '/api/votes/senate/119/2': { status: 500, body: { error: 'x' } } });
+  const down = { status: 500, body: { error: 'x' } };
+  const confirmation = (roll: number, yeas: number, nays: number) => senateVoteListItem({ roll, issue: `PN${roll}`, question: 'On the Nomination', yeas, nays });
+
+  test('an error only when every session so far fails', async () => {
+    stub = stubFetch({ '/api/votes/senate/119/1': down, '/api/votes/senate/119/2': down });
     const both = renderHookWithStore(() => useNominationMargins({ congress: 119 }));
     await waitFor(() => expect(both.result.current.error).toBeTruthy());
-    stub.restore();
-    stub = stubFetch({ '/api/votes/senate/118/1': { status: 500, body: { error: 'x' } }, '/api/votes/senate/118/2': { body: senateVoteList() } });
-    const one = renderHookWithStore(() => useNominationMargins({ congress: 118 }));
-    await waitFor(() => expect(one.result.current.loading).toBe(false));
-    expect(one.result.current.error).toBeNull();
+    expect(both.result.current.missing).toBe('');
+  });
+
+  test('one session failed: the line says which, and "Try again" loads only that one', async () => {
+    let fail = true;
+    stub = stubFetch({
+      '/api/votes/senate/119/1': () => (fail ? down : { body: senateVoteList({ votes: [confirmation(2, 30, 60)] }) }),
+      '/api/votes/senate/119/2': { body: senateVoteList({ votes: [confirmation(1, 80, 10)] }) },
+    });
+    const clock = jest.spyOn(Date, 'now').mockReturnValue(Date.UTC(2026, 5, 1));
+    const { result } = renderHookWithStore(() => useNominationMargins({ congress: 119 }));
+    await waitFor(() => expect(result.current.missing).toBe('Votes from the first session didn’t load.'));
+    expect(result.current.error).toBeNull();
+    expect(result.current.summary).toBe('1 confirmation vote. The median margin was +70. None were decided by 10 votes or fewer.');
+    fail = false;
+    act(() => result.current.retry());
+    await waitFor(() => expect(result.current.votes).toHaveLength(2));
+    expect(result.current.missing).toBe('');
+    expect(result.current.summary).toBe('2 confirmation votes. The median margin was +20. None were decided by 10 votes or fewer.');
+    expect(stub.calls.filter((c) => c.url.includes('/119/2'))).toHaveLength(1);
+    clock.mockRestore();
+  });
+
+  test('a second session that has not started is not missing', async () => {
+    stub = stubFetch({ '/api/votes/senate/119/1': { body: senateVoteList({ votes: [confirmation(1, 40, 50), confirmation(2, 45, 50)] }) }, '/api/votes/senate/119/2': down });
+    const clock = jest.spyOn(Date, 'now').mockReturnValue(Date.UTC(2025, 5, 1));
+    const { result } = renderHookWithStore(() => useNominationMargins({ congress: 119 }));
+    await waitFor(() => expect(result.current.votes).toHaveLength(2));
+    await waitFor(() => expect(result.current.retrying).toBe(false));
+    expect(result.current.missing).toBe('');
+    expect(result.current.summary).toMatch(/The median margin was -7\. 2 were decided/);
+    clock.mockRestore();
+  });
+
+  test('no votes: no summary', async () => {
+    stub = stubFetch({ '/api/votes/senate/119/1': { body: senateVoteList({ votes: [] }) }, '/api/votes/senate/119/2': { body: senateVoteList({ votes: [] }) } });
+    const { result } = renderHookWithStore(() => useNominationMargins({ congress: 119 }));
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    expect(result.current).toMatchObject({ summary: '', missing: '', error: null, count: '0 votes' });
   });
 });
 
@@ -273,7 +310,23 @@ describe('useRecordViz', () => {
     const { result } = renderHookWithStore(() => useRecordViz({ details }));
     await waitFor(() => expect(result.current.bars).toHaveLength(1));
     expect(result.current.bars[0]?.pages.senate).toBe(4);
-    expect(result.current.title).toBe('Pages per issue');
+    expect(result.current.title).toBe('Pages in the last issue');
     expect(result.current.list[0]?.href).toBe('/daily-congressional-record/170/1');
+  });
+
+  test('the title counts the issues drawn, and says earlier past the first page', async () => {
+    stub = stubFetch();
+    const issues = (n: number) => new Map(Array.from({ length: n }, (_, i) => [String(i), { issue: { issueDate: `2024-01-0${i + 1}`, volumeNumber: 170, issueNumber: i + 1 } }])) as unknown as Parameters<typeof useRecordViz>[0]['details'];
+    const title = async (n: number, offset?: number) => {
+      const details = issues(n);
+      const { result } = renderHookWithStore(() => useRecordViz({ details, offset }));
+      await waitFor(() => expect(result.current.bars).toHaveLength(n));
+      return result.current.title;
+    };
+    expect(await title(0)).toBe('Pages in recent issues');
+    expect(await title(3)).toBe('Pages in the last 3 issues');
+    expect(await title(0, 50)).toBe('Pages in earlier issues');
+    expect(await title(1, 50)).toBe('Pages in 1 earlier issue');
+    expect(await title(3, 100)).toBe('Pages in 3 earlier issues');
   });
 });

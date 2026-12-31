@@ -11,7 +11,7 @@ import { currentCongress } from '@congress/core/format';
 import { COLLECTIONS } from '@congress/core/browse/collections';
 import { CollectionScreen, HubScreen } from './BrowseScreens';
 import { ItemList, SubList } from './rows';
-import { ActionsPanel, MemberCards, TextPanel } from './parts';
+import { ActionsPanel, MemberCards } from './parts';
 
 const C = currentCongress();
 
@@ -366,7 +366,7 @@ describe('rows and parts', () => {
     await waitFor(() => expect(screen.queryByText('Item 3')).toBeNull());
   });
 
-  test('ActionsPanel, MemberCards and TextPanel', async () => {
+  test('ActionsPanel and MemberCards', async () => {
     await renderWithStore(
       <>
         <ActionsPanel congress={119} state={{ loading: false, data: [{ actionDate: '2025-01-02', actionTime: '10:30:00', text: 'Passed H.R. 1', type: 'Floor', committee: { name: 'Judiciary' }, sourceSystem: { name: 'Senate' } }, { actionDate: '2025-01-01' }] }} />
@@ -375,9 +375,6 @@ describe('rows and parts', () => {
         <ActionsPanel congress={119} title="Loading" state={{ loading: true }} />
         <MemberCards list={[{ bioguideId: 'A', fullName: 'Rep. A [D-CA-1]', party: 'D', state: 'CA', district: 1, sponsorshipDate: '2025-01-01' }, { bioguideId: 'B', firstName: 'B', lastName: 'C', party: 'R', sponsorshipWithdrawnDate: '2025-02-01' }]} />
         <MemberCards />
-        <TextPanel list={[{ label: 'PDF', url: 'https://www.congress.gov/x.pdf' }] as never} />
-        <TextPanel list={[]} />
-        <TextPanel list={[]} loading />
       </>,
     );
     await sweep();

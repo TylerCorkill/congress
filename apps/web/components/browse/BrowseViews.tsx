@@ -75,7 +75,7 @@ export function CollectionView({ colKey, params }: { colKey: string; params: Rec
             {chartsOpen ? 'Hide charts' : 'Show charts'}
           </Button>
           <div className={chartsOpen ? 'flex flex-col gap-6' : 'flex flex-col gap-6 max-md:hidden'}>
-            <Viz key={`${congress}-${sub}`} congress={congress} sub={sub} total={v.total} items={v.items} details={v.pageDetails} showItems={v.showItems} clearSignal={v.clearSignal} />
+            <Viz key={`${congress}-${sub}`} congress={congress} sub={sub} offset={v.offset} total={v.total} items={v.items} details={v.pageDetails} showItems={v.showItems} clearSignal={v.clearSignal} />
           </div>
         </div>
       )}
