@@ -269,17 +269,6 @@ export function CapsHead({ children }: { children: string }) {
   );
 }
 
-/** A rail card with a caps title. */
-export function AsideCard({ title, children }: { title: string; children: ReactNode }) {
-  const t = useTheme();
-  return (
-    <Panel padded={false}>
-      <CapsHead>{title}</CapsHead>
-      <View style={{ paddingHorizontal: t.spacing.group, paddingVertical: 14, gap: 6 }}>{children}</View>
-    </Panel>
-  );
-}
-
 /** A tappable line of text (a link). */
 /** `inline`: beside words of its own line, so underlined, since colour alone doesn't set it apart. */
 export function LinkText({ href, children, sub, token = 'control', inline }: { href?: string | null; children: string; sub?: string | null; token?: 'control' | 'body' | 'small'; inline?: boolean }) {
