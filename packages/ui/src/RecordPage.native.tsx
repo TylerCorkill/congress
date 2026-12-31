@@ -92,7 +92,11 @@ export function DetailLayout({ children, aside }: DetailLayoutProps) {
       </BesideFrames.Provider>
       {hasContent(aside) && (
         <FrameCell.Provider value={across}>
-          <View style={[{ gap: 32 }, across && { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-start' }, beside && { width: 350 }]}>{aside}</View>
+          {/* Android keeps the old layout when flexDirection changes (a rotation left the next section drawn over the
+              frames), so the frames are mounted afresh when they go between stacked and two across. */}
+          <View key={across ? 'across' : 'stacked'} style={[{ gap: 32 }, across && { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-start' }, beside && { width: 350 }]}>
+            {aside}
+          </View>
         </FrameCell.Provider>
       )}
     </View>
