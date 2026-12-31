@@ -9,7 +9,7 @@ import type { VoteListRow } from '@congress/core/votes';
 import { useVotesView, VOTES_TEXT, type VotesParams } from '@congress/core/views/votes';
 import { CHAMBER_COLOR, CHAMBER_MAP_LEGEND, partyLinePoints, voteMarginBars, votesMapLabel } from '@congress/core/charts/browse';
 import { MarginBars, PartyMap } from '../charts/viz';
-import { ChartCard, CongressPicker, KeyRequired, LegendItems, MoreFilters, PageHeader } from '../page';
+import { ChartCard, CongressPicker, KeyRequired, LegendItems, ListHeader, ListPage, MoreFilters } from '../page';
 
 // /votes: House and Senate roll calls of one session. The data, the words and the actions
 // come from useVotesView (@congress/core/views/votes), which the phone app draws too: the
@@ -31,8 +31,8 @@ export function VotesView(props: VotesParams) {
   const counts = known.flatMap(([label, value]) => (value === undefined ? [] : [{ label, value }]));
 
   return (
-    <>
-      <PageHeader title="Votes" blurb={v.intro} />
+    <ListPage>
+      <ListHeader title="Votes" blurb={v.intro} />
       {errors.map((e) => (
         <Notice key={e} tone="danger">
           {e}
@@ -76,7 +76,7 @@ export function VotesView(props: VotesParams) {
         {!loading && <Pager offset={v.offset} size={v.pageSize} total={v.sorted.length} hrefFor={v.pageHref} />}
       </RecordSection>
       <p className="m-0 text-small text-muted">{VOTES_TEXT.source}</p>
-    </>
+    </ListPage>
   );
 }
 

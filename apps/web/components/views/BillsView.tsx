@@ -5,7 +5,7 @@ import { useState, type ReactNode } from 'react';
 import { CountList, Empty, Frame, LoadingRows, Pager, RadioGroup, RecordList, SearchField, Select, type ListRecord } from '@congress/ui';
 import { BILL_LIMITS, billSortOptions, billTypeOptions, useBillsView, type BillsChamber, type BillsParams } from '@congress/core/views/bills';
 import { useCongressCounts } from '@congress/core/views/congressCounts';
-import { CongressPicker, FilterChips, MoreFilters, PageHeader } from '../page';
+import { CongressPicker, FilterChips, ListPage, MoreFilters, PageHeader } from '../page';
 import { ErrorBox } from '../ui';
 
 // The Bills list. Data, params and filters come from useBillsView (@congress/core/views/bills).
@@ -31,7 +31,7 @@ export function BillsView(props: BillsParams) {
   else body = <RecordList records={records} statusLayout="sentence" />;
 
   return (
-    <>
+    <ListPage>
       {/* From 1100px the frame is top right beside the title; below, between it and the list. */}
       <div className="grid grid-cols-1 items-start gap-6 desktop:grid-cols-[minmax(0,1fr)_350px] desktop:gap-16">
         <PageHeader title="Bills" />
@@ -66,7 +66,7 @@ export function BillsView(props: BillsParams) {
           </a>
         </div>
       </section>
-    </>
+    </ListPage>
   );
 }
 
