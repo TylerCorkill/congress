@@ -230,6 +230,16 @@ describe('treaties', () => {
   });
 });
 
+describe('bill summaries', () => {
+  test('the start of a summary leaves out the bold title CRS opens it with', () => {
+    const line = (text?: string) => C.summaries.row({ bill: {}, text }).line;
+    expect(line('<p><strong>A Bill Act</strong></p> <p>This bill does a thing.</p>')).toBe('This bill does a thing.');
+    expect(line('<p><b>A Bill Act</b></p><p>This bill does a thing.</p>')).toBe('This bill does a thing.');
+    expect(line('<p>This <strong>bill</strong> does a thing.</p>')).toBe('This bill does a thing.');
+    expect(line()).toBe('');
+  });
+});
+
 describe('committees', () => {
   const c = C.committees;
   test('key and row', () => {

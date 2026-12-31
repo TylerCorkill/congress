@@ -34,6 +34,8 @@ export type Collection<T = unknown, D = unknown> = RowConfig<T, D> & {
   pageSize?: number;
   /** The page shows all of the collection, however many requests that takes: no count, no pager. */
   whole?: boolean;
+  /** The label of the page's filter, when it isn't "Filter this page". */
+  filterLabel?: string;
   note?: string;
   sortPage?: (a: T, b: T) => number;
   list: (dispatch: AppDispatch, a: ListArgs) => Promise<ListResult<T>>;
@@ -121,6 +123,8 @@ const easternDay = (d?: string) => {
   const t = new Date(d || '');
   return isNaN(t.getTime()) ? undefined : t.toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
 };
+// How a bill summary starts. CRS opens each with the bill's title in bold, which the row already has.
+const summaryStart = (html?: string) => clip(stripTags(String(html || '').replace(/^\s*<p>\s*<(strong|b)>[^<]*<\/\1>\s*<\/p>/i, '')).trim(), 300);
 const COUNT_WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
 
 // ---------- row configs reused by detail pages ----------
@@ -303,10 +307,10 @@ export const COLLECTIONS: Record<string, Collection> = {
       href: billHref(s.bill?.congress, s.bill?.type, s.bill?.number),
       num: label(s.bill?.type, s.bill?.number),
       title: s.bill?.title,
-      line: clip(stripTags(s.text), 300),
+      line: summaryStart(s.text),
       status: s.actionDesc,
       date: shortDate(s.actionDate),
-      meta: [[{ bold: s.actionDesc || '' }, ` · ${day(s.actionDate)}`], [clip(stripTags(s.text), 300)]],
+      meta: [[{ bold: s.actionDesc || '' }, ` · ${day(s.actionDate)}`], [summaryStart(s.text)]],
       search: [s.actionDesc, stripTags(s.text)],
     }),
   }),
@@ -689,6 +693,7 @@ export const COLLECTIONS: Record<string, Collection> = {
     blurb: 'Every Congress since 1789. Each one lasts two years.',
     pageSize: 250,
     whole: true,
+    filterLabel: 'Number or year',
     list: async (d, { offset, limit, force }) => {
       const r = await run<G.GetCongressesApiResponse>(d, api.endpoints.getCongresses.initiate({ offset, limit }, o(force)));
       return page(r, r.congresses);
