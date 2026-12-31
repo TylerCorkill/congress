@@ -16,6 +16,9 @@ export function useHeaderOptions(): NativeStackNavigationOptions {
     headerShadowVisible: false,
     headerBackButtonDisplayMode: 'minimal',
     statusBarStyle: 'light',
+    // Dark in both schemes, like the masthead, so iOS draws its glass back and share
+    // buttons dark under the light icons (by default it follows the app's theme).
+    headerUserInterfaceStyle: 'dark',
     contentStyle: { backgroundColor: t.colors.bg },
   };
 }

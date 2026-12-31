@@ -19,6 +19,12 @@ describe('VoteTotals', () => {
     expect(json()).toContain('"height":20');
   });
 
+  test('the big digits have room above them: iOS clips them at a line height of 1', async () => {
+    await render(<VoteTotals yes={376} no={43} />);
+    const style = StyleSheet.flatten(screen.getByText('376').props.style);
+    expect(style.lineHeight).toBeGreaterThan(style.fontSize!);
+  });
+
   test('compact: one line each, grouped, thinner bar', async () => {
     await render(<VoteTotals yes={1204} no={43} compact />);
     expect(color('1,204 yes')).toBe(colors.light.yes);

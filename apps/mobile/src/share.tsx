@@ -1,9 +1,9 @@
 import { useCallback } from 'react';
 import { Platform, Pressable, Share } from 'react-native';
 import { useGlobalSearchParams, usePathname, useSegments } from 'expo-router';
-import { SymbolView } from 'expo-symbols';
 import { slopFor, MIN_TOUCH } from '@congress/ui/native';
 import { API_ORIGIN } from './config';
+import { Icon } from './symbol';
 import { useTheme } from './theme';
 
 // Sharing a page: the app's routes are the website's paths, so the web URL of the page
@@ -79,7 +79,7 @@ export function ShareButton({ href, title, testID = 'share-button' }: { href?: s
       hitSlop={slopFor(size)}
       style={({ pressed }) => ({ minWidth: MIN_TOUCH, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
     >
-      <SymbolView name={{ ios: 'square.and.arrow.up', android: 'share', web: 'share' }} tintColor={t.colors.onMasthead} size={size} />
+      <Icon name={{ ios: 'square.and.arrow.up', android: 'share', web: 'share' }} tintColor={t.colors.onMasthead} size={size} />
     </Pressable>
   );
 }

@@ -1,6 +1,7 @@
 import type { ComponentProps } from 'react';
 import { Tabs } from 'expo-router';
-import { SymbolView } from 'expo-symbols';
+import type { SymbolView } from 'expo-symbols';
+import { Icon } from '~/symbol';
 import { useTabBarOptions } from '~/tabBar';
 import type { TabKey } from '~/navigation';
 
@@ -36,7 +37,7 @@ export default function TabsLayout() {
           options={{
             title: TAB[key].title,
             tabBarAccessibilityLabel: TAB[key].title,
-            tabBarIcon: ({ color, size }) => <SymbolView name={TAB[key].icon} tintColor={color} size={size} />,
+            tabBarIcon: ({ color, size }) => <Icon name={TAB[key].icon} tintColor={color} size={size} />,
           }}
         />
       ))}

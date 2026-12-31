@@ -144,6 +144,11 @@ describe('tab bar', () => {
     expect(tab('Votes').props.accessibilityLargeContentTitle).toBe('Votes');
   });
 
+  test('a narrow phone keeps the labels at their own size, so "Members" fits', async () => {
+    await open('a narrow Android phone');
+    expect(label('Members').shown.props.maxFontSizeMultiplier).toBe(1);
+  });
+
   test('icons and labels do not move when the tab changes', async () => {
     await open('a tablet upright');
     const layout = () =>
