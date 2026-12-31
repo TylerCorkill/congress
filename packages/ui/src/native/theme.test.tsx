@@ -17,7 +17,14 @@ afterEach(() => {
 describe('constants and helpers', () => {
   test('face picks the registered face for a family and weight', () => {
     expect(face()).toEqual({ fontFamily: FACES.sans[400] });
-    expect(face('serif', 700)).toEqual({ fontFamily: 'SourceSerif4_700Bold' });
+    expect(face('sans', 500)).toEqual({ fontFamily: 'Karla_400Regular' });
+    expect(face('sans', 600)).toEqual({ fontFamily: 'Karla_700Bold' });
+    expect(face('serif', 700)).toEqual({ fontFamily: 'LibreCaslonText_400Regular' });
+  });
+
+  test('italic changes the serif only', () => {
+    expect(face('serif', 600, true)).toEqual({ fontFamily: 'LibreCaslonText_400Regular_Italic' });
+    expect(face('sans', 400, true)).toEqual({ fontFamily: FACES.sans[400] });
   });
 
   test('num is tabular lining figures', () => {
@@ -97,6 +104,7 @@ describe('makeTheme', () => {
     const t = makeTheme('light', false);
     expect(t.text('body').fontFamily).toBe(FACES.sans[400]);
     expect(t.text('body', { weight: 600, family: 'serif' }).fontFamily).toBe(FACES.serif[600]);
+    expect(t.text('body', { family: 'serif', italic: true }).fontFamily).toBe('LibreCaslonText_400Regular_Italic');
   });
 
   test('the card shadow exists in light and not in dark', () => {

@@ -10,6 +10,10 @@
   body {
     margin: 0;
   }
+  /* The serif is loaded at 400 only, the sans at 400 and 700: no faked bold. */
+  html {
+    font-synthesis-weight: none;
+  }
   body {
     background: var(--bg);
     color: var(--text);
@@ -37,6 +41,7 @@
   h1,
   h2 {
     font-family: var(--font-serif);
+    font-weight: 400;
   }
   h1 {
     font-size: var(--text-display);

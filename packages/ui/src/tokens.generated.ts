@@ -245,16 +245,14 @@ export const colorUtilities = {
 /** Font families: the first entry is the design-system face; the rest are web fallbacks. */
 export const fonts = {
   sans: [
-    "var(--font-public-sans",
-    "Public Sans",
+    "Karla",
     "-apple-system",
     "Segoe UI",
     "Roboto",
     "sans-serif"
   ],
   serif: [
-    "var(--font-source-serif",
-    "Source Serif 4",
+    "Libre Caslon Text",
     "Georgia",
     "Times New Roman",
     "serif"

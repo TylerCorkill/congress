@@ -9,7 +9,7 @@ import { num as numStyle, useTheme, type FontFamily, type FontWeight } from './t
 export type TextProps = {
   /** The type token (text-body by default). */
   token?: TypeToken;
-  /** sans (Public Sans) or serif (Source Serif 4: h1/h2, names and titles). */
+  /** sans (Karla) or serif (Libre Caslon Text: h1/h2, names and titles). */
   family?: FontFamily;
   /** Overrides the token's weight. */
   weight?: FontWeight;

@@ -91,6 +91,14 @@ describe('type values', () => {
 });
 
 describe('the other tokens', () => {
+  test('font lists hold only family names: a var() stands for its fallback, or nothing', () => {
+    const theme = `${THEME} --font-sans: var(--font-karla, 'Karla'), -apple-system, 'Segoe UI', sans-serif;
+      --font-serif: var(--font-none), var(--font-two, 'Libre Caslon Text', Georgia), serif;`;
+    const { fonts } = parseTokens(css({ theme }));
+    expect(fonts.sans).toEqual(['Karla', '-apple-system', 'Segoe UI', 'sans-serif']);
+    expect(fonts.serif).toEqual(['Libre Caslon Text', 'Georgia', 'serif']);
+  });
+
   test('colours, aliases, shadows, radii, weights, fonts and spacing', () => {
     const theme = `${THEME} --font-weight-bold: 700; --radius-card: 6px; --font-sans: var(--font-x, 'Public Sans'), Roboto,; --leading-none: 1;`;
     const t = parseTokens(css({ theme, ramps: '--color-white: #FFF; --color-black: #0A0A0A; --color-blue-500: oklch(0.664 0.175 260.1); --other: 1;' }));
@@ -102,7 +110,7 @@ describe('the other tokens', () => {
     expect(t.shadows.card.light).toMatchObject({ offsetY: 1, blur: 2, color: '#111a2b', opacity: 0.06 });
     expect(t.fontWeights).toEqual({ bold: 700 });
     expect(t.radii).toEqual({ card: 6 });
-    expect(t.fonts.sans).toEqual(expect.arrayContaining(['Public Sans', 'Roboto']));
+    expect(t.fonts.sans).toEqual(['Public Sans', 'Roboto']);
     expect(t.spacing).toEqual({ unit: 4, cardLg: 24 });
   });
 

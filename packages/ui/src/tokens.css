@@ -307,12 +307,12 @@
    48rem is the design system's phone/desktop split), containers, leading, blur, easing,
    animations, drop/inset/text shadows. */
 @theme static {
-  /* Public Sans runs the interface and the data; Source Serif 4 titles the things of
-     Congress. next/font (apps/web/app/layout.tsx) sets the --font-public-sans and
-     --font-source-serif variables. */
+  /* Karla runs the interface and the data; Libre Caslon Text sets the record: titles,
+     summaries, figures. next/font (apps/web/app/layout.tsx) sets the --font-karla and
+     --font-libre-caslon variables. */
   --font-*: initial;
-  --font-sans: var(--font-public-sans, 'Public Sans'), -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-serif: var(--font-source-serif, 'Source Serif 4'), Georgia, 'Times New Roman', serif;
+  --font-sans: var(--font-karla, 'Karla'), -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: var(--font-libre-caslon, 'Libre Caslon Text'), Georgia, 'Times New Roman', serif;
   --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
 
   --font-weight-*: initial;
