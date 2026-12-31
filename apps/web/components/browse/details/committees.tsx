@@ -20,16 +20,16 @@ import type { ReadLink } from '@congress/core/browse/committeeSentences';
 import type { Chamber, RecordLink } from '@congress/core/browse/details';
 import type { MeetingChamber } from '@congress/core/routeParams';
 import { toError } from '@congress/core/fetching';
-import { Pill } from '../../ui';
-import { AsideCard, Breadcrumbs, CopyLink, DetailHeader, DetailLayout, LinkedRecords, OpenOn, Panel, SourceCard, StatTiles } from '../../page';
+import { CopyLink, SourceCard } from '../../page';
 import {
   Button,
-  DetailLayout as RecordLayout,
+  DetailLayout,
   LinkButton,
   Notice,
   RecordHero,
   RecordList,
   RecordSection,
+  StatTiles,
   Tab,
   TabList,
   TabPanel,
@@ -37,110 +37,116 @@ import {
 } from '@congress/ui';
 import { VoteBody } from '../../views/votes/parts';
 import { Main, SubList } from './shared';
-import { linkedGroups, NothingPublished } from './recordParts';
 import { GlanceFrame, linkGroups, LinksFrame } from './pageParts';
 
 // Committees section detail pages: committees, reports, prints, meetings, hearings. Their
 // data is @congress/core/browse/committees.
 // Routes mirror the congress.gov API path (app/nomination/[congress]/[id], ...), so apiHref() links straight here.
 
+const underlined = 'underline underline-offset-4';
+
 export function CommitteeView({ chamber, code, tab: tabParam, offset }: { chamber: Chamber; code: string; tab: string; offset: number }) {
   const router = useRouter();
-  const { q, m, hrefFor, oldestNote, empty } = useCommittee({ chamber, code, tab: tabParam });
+  const { q, m, hrefFor, empty } = useCommittee({ chamber, code, tab: tabParam });
   return (
     <Main q={{ ...q, data: m }} msg="Loading committee…" notFound="Committee not found.">
-      {({ tabs, tab, about, ...m }) => (
+      {(m) => (
         <>
-          <Breadcrumbs items={m.crumbs} />
-          <DetailHeader
-            eyebrow={m.eyebrow}
-            status={m.former && <Pill tone="bad">Former committee</Pill>}
+          <RecordHero
+            number={m.bandLabel}
             title={m.title}
-            sub={
-              m.parent && (
-                <>
-                  Subcommittee of <Link href={m.parent.href}>{m.parent.label}</Link>
-                </>
-              )
-            }
+            status={m.sentence || undefined}
             actions={
               <>
-                <OpenOn url={m.website} label="Committee website" />
+                {m.parent && (
+                  <Link href={m.parent.href} className={`inline-flex min-h-11 items-center text-on-masthead wrap-anywhere ${underlined}`}>
+                    Parent committee: {m.parent.label}
+                  </Link>
+                )}
                 <CopyLink />
               </>
             }
           />
-          <DetailLayout
-            aside={
-              <>
-                {m.subcommittees.length > 0 && (
-                  <AsideCard title="Subcommittees">
-                    {m.subcommittees.map((s) =>
-                      s.href ? (
-                        <Link key={s.key} href={s.href} className="flex min-h-11 items-center md:min-h-0 md:py-1">
+          <VoteBody>
+            <StatTiles items={m.counts.map((c) => ({ label: c.label, value: c.count, href: `${hrefFor(c.key)}#activity` }))} />
+            <DetailLayout
+              aside={
+                <>
+                  <GlanceFrame
+                    facts={m.glance.map((f) => {
+                      // The committee's own site is another host: a new tab, not the app's router.
+                      const site = f.label === 'Website' ? f.links?.[0] : undefined;
+                      return site
+                        ? {
+                            label: f.label,
+                            value: (
+                              <a href={site.href!} target="_blank" rel="noopener" className={`wrap-anywhere ${underlined}`}>
+                                {site.label}
+                              </a>
+                            ),
+                          }
+                        : f;
+                    })}
+                  />
+                  <LinksFrame title="Related" groups={[{ items: m.linked.filter((g) => g.section !== 'Parent committee').flatMap((g) => g.items) }]} />
+                </>
+              }
+            >
+              {m.tab ? (
+                <div id="activity" className="scroll-mt-4">
+                  <RecordSection title="Before the committee">
+                    <Tabs selectedKey={m.tab} onSelectionChange={(k) => router.push(hrefFor(String(k)), { scroll: false })}>
+                      <TabList aria-label="Committee records" className="px-0!">
+                        {m.tabs.map((t) => (
+                          <Tab key={t.key} id={t.key} count={t.count.toLocaleString()}>
+                            {t.label}
+                          </Tab>
+                        ))}
+                      </TabList>
+                      {m.tabs.map((t) => (
+                        <TabPanel key={t.key} id={t.key}>
+                          {t.key !== 'nominations' && <p className="m-0 pt-3 text-small text-muted">{m.newestNote}</p>}
+                          {m.tab === t.key && <CommitteeSubList key={t.key} tab={t.key} chamber={chamber} code={code} offset={offset} hrefFor={hrefFor} />}
+                        </TabPanel>
+                      ))}
+                    </Tabs>
+                  </RecordSection>
+                </div>
+              ) : (
+                <p className="m-0 text-muted">{empty}</p>
+              )}
+            </DetailLayout>
+            {m.subcommittees.length > 0 && (
+              <RecordSection title="Subcommittees" note={m.subcommitteesNote}>
+                <ul className="m-0 list-none columns-1 gap-x-12 p-0 tablet:columns-2 desktop:columns-3">
+                  {m.subcommittees.map((s) => (
+                    <li key={s.key} className="break-inside-avoid border-b border-line py-2.5 wrap-anywhere">
+                      {s.href ? (
+                        <Link href={s.href} className="block">
                           {s.label}
                         </Link>
                       ) : (
-                        <span key={s.key}>{s.label}</span>
-                      ),
-                    )}
-                  </AsideCard>
-                )}
-                {(about.established || about.authority || about.formerNames.length > 0) && (
-                  <AsideCard title="About">
-                    {about.established && (
-                      <span>
-                        <span className="text-muted">Established</span> {about.established}
-                      </span>
-                    )}
-                    {about.authority && (
-                      <span>
-                        <span className="text-muted">Authority</span> {about.authority}
-                      </span>
-                    )}
-                    {about.formerNames.length > 0 && (
-                      <>
-                        <span className="text-muted">Former names</span>
-                        <ul className="m-0 flex list-none flex-col gap-1.5 p-0">
-                          {about.formerNames.map((h, i) => (
-                            <li key={i}>
-                              {h.name}
-                              <span className="block text-small text-muted">{h.dates}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </>
-                    )}
-                  </AsideCard>
-                )}
-                <LinkedRecords groups={linkedGroups(m.linked)} />
-                <SourceCard apiPath={m.apiPath} />
-              </>
-            }
-          >
-            {tabs.length > 0 && <StatTiles tiles={tabs.map((t) => ({ n: t.count.toLocaleString(), label: t.label, href: `${hrefFor(t.key)}#activity` }))} />}
-            {tab ? (
-              <Panel padded={false} id="activity" className="overflow-hidden">
-                <Tabs selectedKey={tab} onSelectionChange={(k) => router.push(hrefFor(String(k)), { scroll: false })}>
-                  <TabList aria-label="Committee records">
-                    {tabs.map((t) => (
-                      <Tab key={t.key} id={t.key} count={t.count.toLocaleString()}>
-                        {t.label}
-                      </Tab>
-                    ))}
-                  </TabList>
-                  {tabs.map((t) => (
-                    <TabPanel key={t.key} id={t.key} className="px-1 pb-3 md:px-2">
-                      {tab !== 'nominations' && <p className="m-0 px-4 pt-3 text-small text-muted">{oldestNote}</p>}
-                      {tab === t.key && <CommitteeSubList key={tab} tab={tab} chamber={chamber} code={code} offset={offset} hrefFor={hrefFor} />}
-                    </TabPanel>
+                        s.label
+                      )}
+                    </li>
                   ))}
-                </Tabs>
-              </Panel>
-            ) : (
-              <NothingPublished what={empty} />
+                </ul>
+              </RecordSection>
             )}
-          </DetailLayout>
+            {m.formerNames.length > 0 && (
+              <RecordSection title="Former names">
+                <ul className="m-0 list-none border-b border-line p-0">
+                  {m.formerNames.map((n, i) => (
+                    <li key={i} className="border-t border-line py-3 wrap-anywhere">
+                      <span className="block font-serif text-item">{n.name}</span>
+                      {n.dates && <span className="block text-muted">{n.dates}</span>}
+                    </li>
+                  ))}
+                </ul>
+              </RecordSection>
+            )}
+            <SourceCard apiPath={m.apiPath} />
+          </VoteBody>
         </>
       )}
     </Main>
@@ -154,8 +160,6 @@ function CommitteeSubList({ tab, chamber, code, offset, hrefFor }: { tab: Commit
 
 // ---------- the redrawn record pages ----------
 // The title band (a direct child of <main>), sections beside their frames, the source last.
-
-const underlined = 'underline underline-offset-4';
 
 // "Read it": nothing while loading; a failed request is not "none published".
 function ReadIt({ title = 'Read it', links, text }: { title?: string; links: ReadLink[]; text?: { isLoading: boolean; error?: unknown; refetch: () => unknown } }) {
@@ -205,7 +209,7 @@ export function ReportView({ congress, type, number }: { congress: number; type:
             }
           />
           <VoteBody>
-            <RecordLayout
+            <DetailLayout
               aside={
                 <>
                   <GlanceFrame facts={m.glance} />
@@ -235,7 +239,7 @@ export function ReportView({ congress, type, number }: { congress: number; type:
                   </ul>
                 </RecordSection>
               )}
-            </RecordLayout>
+            </DetailLayout>
             <SourceCard apiPath={m.apiPath} />
           </VoteBody>
         </>
@@ -263,7 +267,7 @@ export function PrintView({ congress, chamber, jacket }: { congress: number; cha
         <>
           <RecordHero number={m.bandLabel} title={m.heading} status={m.sentence || undefined} actions={<CopyLink />} />
           <VoteBody>
-            <RecordLayout
+            <DetailLayout
               aside={
                 <>
                   <GlanceFrame facts={m.glance} />
@@ -273,7 +277,7 @@ export function PrintView({ congress, chamber, jacket }: { congress: number; cha
             >
               <ReadIt links={readLinks} text={text} />
               <OtherPrints congress={congress} jacket={jacket} />
-            </RecordLayout>
+            </DetailLayout>
             <SourceCard apiPath={m.apiPath} />
           </VoteBody>
         </>
@@ -320,7 +324,7 @@ export function MeetingView({ congress, chamber, id }: { congress: number; chamb
             }
           />
           <VoteBody>
-            <RecordLayout
+            <DetailLayout
               aside={
                 <>
                   <GlanceFrame facts={m.glance} />
@@ -358,7 +362,7 @@ export function MeetingView({ congress, chamber, id }: { congress: number; chamb
                   <p className="m-0 text-muted">{NO_VIDEO}</p>
                 )}
               </RecordSection>
-            </RecordLayout>
+            </DetailLayout>
             <SourceCard apiPath={m.apiPath} />
           </VoteBody>
         </>
@@ -375,7 +379,7 @@ export function HearingView({ congress, chamber, jacket }: { congress: number; c
         <>
           <RecordHero number={m.bandLabel} title={m.heading} status={m.sentence || undefined} actions={<CopyLink />} />
           <VoteBody>
-            <RecordLayout
+            <DetailLayout
               aside={
                 <>
                   <GlanceFrame facts={m.glance} />
@@ -393,7 +397,7 @@ export function HearingView({ congress, chamber, jacket }: { congress: number; c
               ) : (
                 <Witnesses list={m.witnesses} />
               )}
-            </RecordLayout>
+            </DetailLayout>
             <SourceCard apiPath={m.apiPath} />
           </VoteBody>
         </>
