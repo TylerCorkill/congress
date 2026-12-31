@@ -87,6 +87,19 @@ describe('NominationView', () => {
     expect(await screen.findByText('Nomination not found.')).toBeInTheDocument();
   });
 
+  test('failed committees and hearings say so beside the rest, and try again', async () => {
+    const boom = { status: 500, body: { error: 'congress.gov is down' } };
+    stub = stubFetch({ ...nomRoutes(), [`${N}/committees`]: boom, [`${N}/hearings`]: boom });
+    renderWithStore(<NominationView congress={119} id="1272-16" />);
+    expect(await screen.findByRole('heading', { name: 'Committees' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Hearings' })).toBeInTheDocument();
+    expect(headings()).toContain('At a glance');
+    expect(screen.getAllByRole('button', { name: 'Try again' })).toHaveLength(2);
+    const before = stub.callsTo(`${N}/committees`).length;
+    await userEvent.click(screen.getAllByRole('button', { name: 'Try again' })[0]!);
+    expect(stub.callsTo(`${N}/committees`).length).toBeGreaterThan(before);
+  });
+
   test('a failed history says why and tries again', async () => {
     const user = userEvent.setup();
     nom({ ...nomRoutes(), [`${N}/actions`]: { status: 500, body: { error: 'no actions' } } });
@@ -162,6 +175,15 @@ const tRoutes = (over: object = {}): Parameters<typeof stubFetch>[0] => ({
 });
 
 describe('TreatyView', () => {
+  test('failed committees say so, with another try', async () => {
+    stub = stubFetch({ ...tRoutes(), [`${T}/committees`]: { status: 500, body: { error: 'congress.gov is down' } } });
+    renderWithStore(<TreatyView congress={119} number={2} />);
+    expect(await screen.findByRole('heading', { name: 'Committees' })).toBeInTheDocument();
+    const before = stub.callsTo(`${T}/committees`).length;
+    await userEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    expect(stub.callsTo(`${T}/committees`).length).toBeGreaterThan(before);
+  });
+
   test('treaty 119-2: the parts, the sections and frames in order', async () => {
     const user = userEvent.setup();
     stub = stubFetch(tRoutes());

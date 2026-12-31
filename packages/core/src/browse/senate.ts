@@ -3,7 +3,7 @@
 import { useMemo } from 'react';
 import * as G from '@congress/api/generated';
 import { congressApi as api } from '@congress/api/generated';
-import { allPages, useAsync, useNow, useRefresh } from '../fetching';
+import { allPages, pool, useAsync, useNow, useRefresh } from '../fetching';
 import { day, join, ordinal, STATES, stripTags } from '../format';
 import { apiHref, collectionHref } from '../routes';
 import { senateVoteRefs } from '../senateRefs';
@@ -46,6 +46,16 @@ function standing<A extends { text?: string }>(newestFirst: readonly A[], is: (a
 }
 const byNewest = <A extends { actionDate?: string }>(list: readonly A[]) => [...list].sort((a, b) => (b.actionDate ?? '').localeCompare(a.actionDate ?? ''));
 
+// A position's names come 250 to a page: a stop far past any list, not a limit on one.
+const NOMINEE_PAGES = 40;
+
+/** A linked list that did not load: what it lists, why, and another try at it alone. */
+export type ListFailure = { title: string; error: unknown; retry: () => void };
+
+// A list the API has none of (404) is no list: only a request that failed is one to tell of.
+const listFailure = (title: string, q: { isError: boolean; data?: unknown; error?: unknown; refetch: () => unknown }): ListFailure[] =>
+  q.isError && !q.data && (q.error as { status?: unknown }).status !== 404 ? [{ title, error: q.error, retry: () => void q.refetch() }] : [];
+
 export function useNomination({ congress, id }: { congress: number; id: string }) {
   const arg = { congress, nominationNumber: id };
   const [n, bump] = useRefresh();
@@ -62,23 +72,29 @@ export function useNomination({ congress, id }: { congress: number; id: string }
   const committees = G.useGetNominationCommitteesQuery(arg, { skip: !nom?.committees?.count });
   const hearings = G.useGetNominationHearingsQuery(arg, { skip: !nom });
   const dispatch = useAppDispatch();
+  // Every name, a position's pages one after another and six positions at a time.
   const positions = useAsync(
-    () =>
-      Promise.all(
-        // positions only loads when the nomination has nominees (the `enabled` flag below), so the fallback never applies.
-        /* v8 ignore next */
-        (nom?.nominees || []).map((p) =>
-          allPages(
+    async (signal) => {
+      // positions only loads when the nomination has nominees (the `enabled` flag below), so the fallback never applies.
+      /* v8 ignore next */
+      const list = nom?.nominees || [];
+      const load = async (p: (typeof list)[number]) => {
+        try {
+          const names = await allPages(
             (offset, limit) =>
               run<G.GetNomineesForNominationPositionApiResponse>(dispatch, api.endpoints.getNomineesForNominationPosition.initiate({ ...arg, ordinal: Number(p.ordinal), offset, limit }, opts(n))),
             (r) => r.nominees,
-            { maxPages: 4 },
-          ).then(
-            (list) => ({ ...p, list, failed: false }),
-            () => ({ ...p, list: [], failed: true }),
-          ),
-        ),
-      ),
+            { maxPages: NOMINEE_PAGES, signal },
+          );
+          return { ...p, list: names, failed: false };
+        } catch {
+          return { ...p, list: [], failed: true };
+        }
+      };
+      const loaded = new Array<Awaited<ReturnType<typeof load>>>(list.length);
+      await pool([...list.keys()], 6, async (i) => void (loaded[i] = await load(list[i]!)), signal);
+      return loaded;
+    },
     [congress, id, nom?.nominees?.length],
     !!nom?.nominees?.length,
     n,
@@ -186,6 +202,7 @@ export function useNomination({ congress, id }: { congress: number; id: string }
     positions,
     nominees,
     refs,
+    failures: [...listFailure('Committees', committees), ...listFailure('Hearings', hearings)],
     refreshing: q.isFetching && !q.isLoading,
     refresh: () => {
       bump();
@@ -310,6 +327,7 @@ export function useTreaty({ congress, number, suffix }: { congress: number; numb
     page,
     actions,
     refs,
+    failures: listFailure('Committees', committees),
     refreshing: q.isFetching && !q.isLoading,
     refresh: () => {
       bump();
