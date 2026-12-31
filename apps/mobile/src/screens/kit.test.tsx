@@ -28,7 +28,6 @@ import {
   PageHeader,
   Panel,
   PanelHead,
-  ProgressStrip,
   RowLink,
   ScreenScroll,
   Sheet,
@@ -38,6 +37,7 @@ import {
   measureTop,
   rowStyle,
   useClock,
+  useKeepPlace,
   useOpen,
   useScrollTo,
 } from './kit';
@@ -575,34 +575,6 @@ describe('charts and figures', () => {
     expect(screen.getByText(/Counts needs/)).toBeTruthy();
   });
 
-  test.each([
-    [1, 'row'],
-    [2, 'column'],
-  ])('ProgressStrip at text scale %d lays its steps in a %s', async (fontScale, flexDirection) => {
-    const window = Dimensions.get('window');
-    await act(() => Dimensions.set({ window: { ...window, fontScale } }));
-    await renderWithStore(<ProgressStrip steps={[{ label: 'Introduced', date: 'Jan 3, 2025', done: true }]} />);
-    expect(StyleSheet.flatten(screen.getByLabelText('Progress: Introduced done Jan 3, 2025').props.style).flexDirection).toBe(flexDirection);
-    await act(() => Dimensions.set({ window }));
-  });
-
-  test('ProgressStrip: every state, and labels', async () => {
-    await renderWithStore(
-      <ProgressStrip
-        steps={[
-          { label: 'Introduced', date: 'Jan 3', done: true },
-          { label: 'Passed House', done: true },
-          { label: 'Failed', halted: true, done: false },
-          { label: 'Law', done: true, final: true },
-          { label: 'Pending', done: false },
-        ]}
-        label="Bill"
-      />,
-    );
-    expect(screen.getByLabelText(/^Bill: Introduced done Jan 3, Passed House done, Failed halted, Law done, Pending not yet$/)).toBeTruthy();
-    await renderWithStore(<ProgressStrip steps={[{ label: 'One', done: false }]} />);
-    expect(screen.getByLabelText('Progress: One not yet')).toBeTruthy();
-  });
 });
 
 describe('DemoBanner and Footer', () => {
@@ -754,6 +726,53 @@ describe('ScreenScroll', () => {
     const at = ['On Passage', 'demo-banner', 'content'].map((x) => drawn.indexOf(x));
     expect(at[0]).toBeGreaterThanOrEqual(0);
     expect(at).toEqual([...at].sort((a, b) => a - b));
+  });
+
+  test('a change of width goes back to the block that was at the top', async () => {
+    const proto = ScrollView.prototype as unknown as Record<string, jest.Mock>;
+    proto.getInnerViewRef.mockReturnValue({});
+    proto.scrollTo.mockClear();
+    const window = Dimensions.get('window');
+    const sized = (width: number) => act(() => Dimensions.set({ window: { ...window, width } }));
+    const relayout = () => act(() => new Promise((done) => setTimeout(done, 200)));
+    // where the two blocks are, and their heights
+    const at = { first: [200, 0], second: [300, 400] };
+    const block = (name: keyof typeof at) => ({ current: { measureLayout: (_inner: unknown, done: (x: number, y: number, w: number, h: number) => void) => done(0, at[name][0]!, 0, at[name][1]!) } }) as never;
+    const blocks = [block('first'), block('second'), createRef<View>() as never];
+    function Probe() {
+      useKeepPlace(blocks);
+      return null;
+    }
+    await sized(390);
+    await renderWithStore(
+      <ScreenScroll title="Keep" testID="keep">
+        <Probe />
+      </ScreenScroll>,
+    );
+    const scrolled = (y: number, width = 390) => fireEvent.scroll(screen.getByTestId('keep'), { nativeEvent: { contentOffset: { x: 0, y }, layoutMeasurement: { width, height: 800 } } });
+    // above the first block: left where it is
+    await scrolled(50);
+    await sized(820);
+    await relayout();
+    expect(proto.scrollTo).not.toHaveBeenCalled();
+
+    // a quarter of the way into the second block
+    await scrolled(400, 820);
+    await scrolled(0, 390); // another width's offset says nothing
+    await sized(1180);
+    await scrolled(0, 1180); // nor does the relayout's own
+    at.second = [500, 200];
+    await relayout();
+    expect(proto.scrollTo).toHaveBeenLastCalledWith({ y: 550, animated: false });
+
+    // no inner view: nothing to measure against
+    proto.scrollTo.mockClear();
+    proto.getInnerViewRef.mockReturnValue(null);
+    await scrolled(400, 1180);
+    await sized(390);
+    await relayout();
+    expect(proto.scrollTo).not.toHaveBeenCalled();
+    await act(() => Dimensions.set({ window }));
   });
 
   test('useScrollTo scrolls the screen to a view', async () => {

@@ -1,22 +1,23 @@
-import { useEffect, useRef, useState, type ComponentRef, type ReactNode } from 'react';
-import { FlatList, Pressable, RefreshControl, ScrollView, View } from 'react-native';
+import { useEffect, useRef, useState, type ComponentRef, type ReactNode, type RefObject } from 'react';
+import { FlatList, Pressable, RefreshControl, useWindowDimensions, View, type LayoutChangeEvent, type NativeScrollEvent, type NativeSyntheticEvent, type FlatListProps } from 'react-native';
 import { Stack } from 'expo-router';
 import type { BillsParams } from '@congress/core/routeParams';
 import { BILL_LIMITS, billSortOptions, billTypeOptions, useBillsView, type BillsChamber, type BillsView } from '@congress/core/views/bills';
 import { useCongressCounts } from '@congress/core/views/congressCounts';
 import { Button, CountList, Empty, Frame, LoadingRows, Pager, RadioGroup, RecordRow, SearchField, Select, TextField } from '@congress/ui';
-import { MIN_TOUCH, Screen, Text, useTheme } from '@congress/ui/native';
+import { MIN_TOUCH, Screen, StackRows, Text, useLargeText, useTheme } from '@congress/ui/native';
 import { hideChartTip } from '~/charts';
 import { ErrorBox, openExternal } from '~/components/common';
-import { CongressPicker, DemoBanner, FilterChips, FilterGroup, FilterPanel, FiltersButton, Footer, PageHeader, Sheet, TextLink } from './kit';
+import { CongressPicker, DemoBanner, FilterChips, FilterGroup, FilterPanel, FiltersButton, Footer, PageHeader, RELAYOUT_MS, Sheet, STACK_FROM, TextLink } from './kit';
 import { useSideInsets } from '~/insets';
 
 // The Bills list (/): useBillsView (@congress/core/views/bills) drawn natively, saying what
 // the web page says (apps/web/components/views/BillsView.tsx): the title, the "This Congress
-// so far" frame on the first page, "Filter this page" and the chamber, the other filters (a
-// sheet on phones, a column on tablets), chips that drop them, the count line, the library's
-// record rows with status sentences, and the pager. The list stays virtualized: everything
-// above the rows is its header.
+// so far" frame on the first page (beside the title from 1100), "Filter this page" and the
+// chamber (side by side from 700), the other filters in a sheet, chips that drop them, the
+// count line, the library's record rows with status sentences, and the pager. The list stays
+// virtualized: everything above the rows is its header. A change of width keeps the row at
+// the top of the screen there.
 
 export function BillsScreen({ params }: { params: BillsParams }) {
   const t = useTheme();
@@ -31,6 +32,14 @@ export function BillsScreen({ params }: { params: BillsParams }) {
   // Paging changes this screen's params in place (src/navigation.tsx): start the new page at the top.
   const listRef = useRef<FlatList<BillsView['rows'][number]>>(null);
   useEffect(() => listRef.current?.scrollToOffset({ offset: 0, animated: false }), [offset]);
+  const keep = useKeepRow(listRef);
+
+  const { fontScale } = useWindowDimensions();
+  const large = useLargeText();
+  const stack = fontScale >= STACK_FROM;
+  const beside = t.step === 'desktop' && !large;
+  const across = t.step !== 'phone' && !stack;
+  const gutter = t.step === 'phone' ? 16 : t.step === 'tablet' ? 32 : 40;
 
   const filters = <BillFilters key={`${v.from}|${v.to}`} v={v} />;
 
@@ -41,33 +50,42 @@ export function BillsScreen({ params }: { params: BillsParams }) {
   else if (v.body === 'empty') empty = <Empty>{v.needle ? 'No bills on this page match.' : 'No bills match these filters.'}</Empty>;
 
   const header = (
-    <View style={{ gap: 16, paddingBottom: 12 }}>
+    <View style={{ gap: 16, paddingBottom: 12 }} onLayout={keep.onHeaderLayout}>
       <DemoBanner />
-      <PageHeader title="Bills" />
-      {soFar && (
-        <Frame title={soFar.title}>
-          <CountList counts={soFar.counts} />
-        </Frame>
-      )}
+      {/* The same two children at every width, so a rotation redraws nothing from scratch. */}
+      <View style={beside ? { flexDirection: 'row', alignItems: 'flex-start', gap: 64 } : { gap: 16 }}>
+        <View style={beside && { flex: 1 }}>
+          <PageHeader title="Bills" />
+        </View>
+        {soFar && (
+          <View style={beside && { width: 350 }}>
+            <Frame title={soFar.title}>
+              <CountList counts={soFar.counts} />
+            </Frame>
+          </View>
+        )}
+      </View>
       <Text token="section" family="serif" accessibilityRole="header">
         Latest on bills
       </Text>
-      <SearchField label="Filter this page" value={v.q} onChange={v.setQ} autoComplete="off" />
-      <RadioGroup
-        label="From"
-        options={[
-          ['both', 'Both'],
-          ['house', 'House'],
-          ['senate', 'Senate'],
-        ]}
-        value={v.chamber}
-        onChange={(c: BillsChamber) => v.setChamber(c)}
-      />
-      {!t.wide && (
-        <View style={{ flexDirection: 'row' }}>
-          <FiltersButton ref={filtersButton} count={v.moreCount} onPress={() => setSheet(true)} />
+      <View style={across ? { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end', gap: 24 } : { gap: 16 }}>
+        <View style={across && { width: 300 }}>
+          <SearchField label="Filter this page" value={v.q} onChange={v.setQ} autoComplete="off" />
         </View>
-      )}
+        <RadioGroup
+          label="From"
+          options={[
+            ['both', 'Both'],
+            ['house', 'House'],
+            ['senate', 'Senate'],
+          ]}
+          value={v.chamber}
+          onChange={(c: BillsChamber) => v.setChamber(c)}
+        />
+      </View>
+      <View style={{ flexDirection: 'row' }}>
+        <FiltersButton ref={filtersButton} count={v.moreCount} onPress={() => setSheet(true)} />
+      </View>
       <FilterChips chips={chips} />
       <View accessibilityLiveRegion="polite">
         {v.countLine ? (
@@ -82,12 +100,18 @@ export function BillsScreen({ params }: { params: BillsParams }) {
   const list = (
     <FlatList
       ref={listRef}
+      testID="bills-list"
       data={v.body === 'list' ? rows : []}
       keyExtractor={(r) => r.key}
-      renderItem={({ item }) => <BillRow row={item} dimmed={stale} />}
-      contentContainerStyle={{ padding: t.wide ? 0 : 16, paddingBottom: 32 }}
+      renderItem={({ item }) => <BillRow row={item} dimmed={stale} stack={stack} />}
+      contentContainerStyle={{ width: '100%', maxWidth: 1200, alignSelf: 'center', padding: gutter, paddingBottom: 32 }}
       style={{ flex: 1 }}
       onScrollBeginDrag={() => hideChartTip()}
+      onScroll={keep.onScroll}
+      scrollEventThrottle={100}
+      onViewableItemsChanged={keep.onViewableItemsChanged}
+      viewabilityConfig={VIEWABLE}
+      onScrollToIndexFailed={keep.onScrollToIndexFailed}
       keyboardShouldPersistTaps="handled"
       refreshControl={<RefreshControl refreshing={query.isFetching && !!query.data && !stale} onRefresh={() => void query.refetch()} tintColor={t.colors.accent} colors={[t.colors.accent]} />}
       ListHeaderComponent={header}
@@ -116,16 +140,7 @@ export function BillsScreen({ params }: { params: BillsParams }) {
   return (
     <Screen style={sides}>
       <Stack.Screen options={{ title: 'Bills' }} />
-      {t.wide ? (
-        <View style={{ flex: 1, flexDirection: 'row', gap: 24, padding: 24, paddingBottom: 0 }}>
-          <ScrollView style={{ width: 280, flexGrow: 0 }} contentContainerStyle={{ paddingBottom: 24 }} keyboardShouldPersistTaps="handled">
-            {filters}
-          </ScrollView>
-          <View style={{ flex: 1 }}>{list}</View>
-        </View>
-      ) : (
-        list
-      )}
+      <StackRows value={stack}>{list}</StackRows>
       <Sheet open={sheet} onClose={() => setSheet(false)} title="Filters" returnTo={filtersButton}>
         {filters}
       </Sheet>
@@ -133,8 +148,49 @@ export function BillsScreen({ params }: { params: BillsParams }) {
   );
 }
 
-// The library's row. Beside the tablet's filter column there is only room for the phone's layout.
-function BillRow({ row, dimmed }: { row: BillsView['rows'][number]; dimmed: boolean }) {
+const VIEWABLE = { itemVisiblePercentThreshold: 1 };
+
+// Which row is at the top, to go back to it when the width changes. With the header still in
+// view the offset is left alone, so the heading stays put.
+function useKeepRow(list: RefObject<FlatList<BillsView['rows'][number]> | null>) {
+  const { width } = useWindowDimensions();
+  const at = useRef({ offset: 0, header: 0, row: 0 });
+  const moving = useRef(false);
+  const [onViewableItemsChanged] = useState(() => ({ viewableItems }: Parameters<NonNullable<FlatListProps<unknown>['onViewableItemsChanged']>>[0]) => {
+    const first = viewableItems[0]?.index;
+    if (!moving.current && first != null) at.current.row = first;
+  });
+  const before = useRef(width);
+  useEffect(() => {
+    if (before.current === width) return;
+    before.current = width;
+    const { offset, header, row } = at.current;
+    if (offset <= header) return;
+    moving.current = true;
+    const timer = setTimeout(() => {
+      moving.current = false;
+      list.current?.scrollToIndex({ index: row, animated: false });
+    }, RELAYOUT_MS);
+    return () => clearTimeout(timer);
+  }, [width, list]);
+  return {
+    onViewableItemsChanged,
+    onScroll: (e: NativeSyntheticEvent<NativeScrollEvent>) => {
+      if (!moving.current) at.current.offset = e.nativeEvent.contentOffset.y;
+    },
+    onHeaderLayout: (e: LayoutChangeEvent) => {
+      if (!moving.current) at.current.header = e.nativeEvent.layout.height;
+    },
+    // A row not drawn yet: get near it by the rows' average height, then ask again.
+    onScrollToIndexFailed: ({ index, averageItemLength }: { index: number; averageItemLength: number }) => {
+      list.current?.scrollToOffset({ offset: at.current.header + index * averageItemLength, animated: false });
+      setTimeout(() => list.current?.scrollToIndex({ index, animated: false }), RELAYOUT_MS);
+    },
+  };
+}
+
+// The library's row: three columns from 700, stacked below that and with large text.
+function BillRow({ row, dimmed, stack }: { row: BillsView['rows'][number]; dimmed: boolean; stack: boolean }) {
   const t = useTheme();
   const { key: _key, status, ...rest } = row;
   return (
@@ -142,9 +198,9 @@ function BillRow({ row, dimmed }: { row: BillsView['rows'][number]; dimmed: bool
       {...rest}
       testID="bill-row"
       statusLayout="sentence"
-      stacked={t.wide}
-      // a sentence is never cut; official wording stops at 2 lines on phones, 3 wider
-      status={status && (status.plain ? status.text : <Text numberOfLines={t.step === 'phone' ? 2 : 3}>{status.text}</Text>)}
+      // a sentence is never cut; official wording stops at 2 lines on phones, 3 wider, and
+      // with large text is whole
+      status={status && (status.plain ? status.text : <Text numberOfLines={stack ? undefined : t.step === 'phone' ? 2 : 3}>{status.text}</Text>)}
       style={dimmed && { opacity: 0.6 }}
     />
   );

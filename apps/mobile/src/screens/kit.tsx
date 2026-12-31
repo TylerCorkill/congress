@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ComponentRef, type ReactNode, type RefObject } from 'react';
-import { AccessibilityInfo, KeyboardAvoidingView, Linking, Modal, Platform, Pressable, RefreshControl, ScrollView, StyleSheet, Text as RNText, TextInput, View, type StyleProp, type ViewStyle, useWindowDimensions } from 'react-native';
+import { AccessibilityInfo, KeyboardAvoidingView, Linking, Modal, Platform, Pressable, RefreshControl, ScrollView, StyleSheet, TextInput, View, type StyleProp, type ViewStyle, useWindowDimensions, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import type { ScrollViewInstance } from 'react-native';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -10,7 +10,7 @@ import { withParams } from '@congress/core/routes';
 import { useDemoKey, useFetchedAt, useLastFetched, useRateLimit } from '@congress/core/store';
 import type { Chip, Crumb, LinkedGroup } from '@congress/core/ui';
 import { Button, Notice, Select } from '@congress/ui';
-import { MIN_TOUCH, Screen, Text, useTheme, type TextProps, useLargeText, useFocusRing, maxScale } from '@congress/ui/native';
+import { MIN_TOUCH, Screen, Text, useTheme, type TextProps, useFocusRing, maxScale } from '@congress/ui/native';
 import type { ColorToken, TypeToken } from '@congress/ui/tokens';
 import { hideChartTip } from '~/charts';
 import { openExternal } from '~/components/common';
@@ -596,50 +596,6 @@ export function NeedsKey({ what, children }: { what?: string; children: ReactNod
   return useDemoKey() ? <KeyRequired what={what} /> : <>{children}</>;
 }
 
-// Progress strip of dots (bill): done stages in accent, the final one in success.
-export function ProgressStrip({ steps, label = 'Progress' }: { steps: { label: string; date?: string; done: boolean; final?: boolean; halted?: boolean }[]; label?: string }) {
-  const t = useTheme();
-  // With large text the columns are too narrow for a date, so each step takes a row.
-  const large = useLargeText();
-  const summary = `${label}: ${steps.map((s) => `${s.label}${s.done ? ' done' : s.halted ? ' halted' : ' not yet'}${s.date ? ` ${s.date}` : ''}`).join(', ')}`;
-  return (
-    <View
-      accessible
-      accessibilityLabel={summary}
-      style={{ flexDirection: large ? 'column' : 'row', gap: large ? 12 : 4, borderWidth: StyleSheet.hairlineWidth, borderColor: t.colors.border, backgroundColor: t.colors.surface, borderRadius: t.radii.card, paddingHorizontal: 8, paddingVertical: 16 }}
-    >
-      {steps.map((s, i) => {
-        const dot: ViewStyle = s.halted
-          ? { backgroundColor: t.colors.danger, borderColor: t.colors.danger }
-          : s.done
-            ? { backgroundColor: s.final ? t.colors.success : t.colors.accent, borderColor: s.final ? t.colors.success : t.colors.accent }
-            : { backgroundColor: t.colors.surface, borderColor: t.colors.borderStrong };
-        return (
-          <View key={i} style={large ? { flexDirection: 'row', alignItems: 'flex-start', gap: 12 } : { flex: 1, alignItems: 'center', gap: 6 }}>
-            <View style={[{ width: 16, height: 16, borderRadius: 8, borderWidth: 2 }, dot]} />
-            <View style={large ? { flex: 1, gap: 2 } : { alignSelf: 'stretch', alignItems: 'center', gap: 6 }}>
-              {/* RN Text: the one-word stage names shrink to fit their column instead of breaking mid-word. */}
-              <RNText
-                numberOfLines={large ? undefined : s.label.includes(' ') ? 2 : 1}
-                adjustsFontSizeToFit={!large}
-                minimumFontScale={0.7}
-                style={[t.text('chart', { weight: s.done ? 600 : 400 }), { color: s.done ? t.colors.text : t.colors.muted, textAlign: large ? 'left' : 'center', alignSelf: 'stretch' }]}
-              >
-                {s.label}
-              </RNText>
-              {s.date ? (
-                <Text token="chart" tone="muted" num style={{ textAlign: large ? 'left' : 'center' }}>
-                  {s.date}
-                </Text>
-              ) : null}
-            </View>
-          </View>
-        );
-      })}
-    </View>
-  );
-}
-
 // ---------- the shell: banner and footer ----------
 
 // On every screen in demo mode, and whenever congress.gov answers 429.
@@ -693,6 +649,71 @@ type ScrollTo = (target: RefObject<ComponentRef<typeof View> | null>, animated?:
 const ScrollToContext = createContext<ScrollTo>(() => {});
 export const useScrollTo = () => useContext(ScrollToContext);
 
+/** The font scale from which the bill list and bill screen stack their rows. */
+export const STACK_FROM = 1.3;
+
+// The blocks a screen wants kept on screen when its width changes (a rotation), in reading
+// order. ScreenScroll notes which one is at the top and how far into it, and goes back there
+// once the new width has laid out.
+type Blocks = RefObject<ComponentRef<typeof View> | null>[];
+const KeepPlaceContext = createContext<(blocks: Blocks) => void>(() => {});
+export function useKeepPlace(blocks: Blocks) {
+  const keep = useContext(KeepPlaceContext);
+  useEffect(() => keep(blocks));
+}
+
+/** How long a new width takes to lay out before its place is scrolled to. */
+export const RELAYOUT_MS = 150;
+
+function usePlace(scroll: RefObject<ScrollViewInstance | null>) {
+  const { width } = useWindowDimensions();
+  const blocks = useRef<Blocks>([]);
+  const place = useRef<{ block: Blocks[number]; into: number }>(undefined);
+  // The scroll view's width when the place was noted: a scroll at another width is the
+  // relayout's own, and says nothing about where the reader was.
+  const noted = useRef<number>(undefined);
+  const moving = useRef(false);
+  const measure = useCallback(
+    (block: Blocks[number], done: (y: number, height: number) => void) => {
+      const inner = scroll.current?.getInnerViewRef();
+      if (inner) block.current?.measureLayout(inner, (_x, y, _w, h) => done(y, h || 1));
+    },
+    [scroll],
+  );
+  const onScroll = useCallback(
+    (e: NativeSyntheticEvent<NativeScrollEvent>) => {
+      const { contentOffset, layoutMeasurement } = e.nativeEvent;
+      if (moving.current || (noted.current !== undefined && layoutMeasurement.width !== noted.current)) return;
+      noted.current = layoutMeasurement.width;
+      // Above the first block (the title) the offset itself holds its place.
+      place.current = undefined;
+      let top = -Infinity;
+      for (const block of blocks.current)
+        measure(block, (y, height) => {
+          if (y > contentOffset.y || y <= top) return;
+          top = y;
+          place.current = { block, into: (contentOffset.y - y) / height };
+        });
+    },
+    [measure],
+  );
+  const before = useRef(width);
+  useEffect(() => {
+    if (before.current === width) return;
+    before.current = width;
+    moving.current = true;
+    const timer = setTimeout(() => {
+      moving.current = false;
+      noted.current = undefined;
+      const p = place.current;
+      if (p) measure(p.block, (y, height) => scroll.current?.scrollTo({ y: y + p.into * height, animated: false }));
+    }, RELAYOUT_MS);
+    return () => clearTimeout(timer);
+  }, [width, measure, scroll]);
+  const keep = useCallback((next: Blocks) => void (blocks.current = next), []);
+  return { keep, onScroll };
+}
+
 // How far the fills above and below a banded screen reach: further than any overscroll.
 const OVERSCROLL = 1000;
 
@@ -735,6 +756,7 @@ export function ScreenScroll({
     if (!sv || !inner || !target.current) return;
     target.current.measureLayout(inner, (_x, y) => sv.scrollTo({ y: Math.max(0, y - 8), animated }));
   }, []);
+  const place = usePlace(ref);
   const pad = { padding: t.wide ? 24 : 16, gap: 18, paddingBottom: 32 };
   // A band stays edge to edge, so under one the insets go around its content, not the screen.
   const sides = useSideInsets();
@@ -750,6 +772,7 @@ export function ScreenScroll({
     <Screen style={band ? undefined : sides}>
       <Stack.Screen options={{ title, headerRight: share ? () => <ShareButton href={href} title={title} /> : undefined }} />
       <ScrollToContext value={scrollTo}>
+      <KeepPlaceContext value={place.keep}>
       {/* Keeps a focused field above the keyboard: the inset on iOS, padding on Android,
           whose edge-to-edge window the keyboard covers without resizing it. */}
       <View ref={box} testID="keyboard-box" style={{ flex: 1 }} onLayout={() => measureTop(box.current, setTop)}>
@@ -760,6 +783,8 @@ export function ScreenScroll({
             style={band ? { backgroundColor: t.colors.masthead } : undefined}
             contentContainerStyle={band ? { flexGrow: 1, backgroundColor: t.colors.bg } : pad}
             onScrollBeginDrag={() => hideChartTip()}
+            onScroll={place.onScroll}
+            scrollEventThrottle={100}
             keyboardShouldPersistTaps="handled"
             automaticallyAdjustKeyboardInsets
             refreshControl={
@@ -783,6 +808,7 @@ export function ScreenScroll({
           </ScrollView>
         </KeyboardAvoidingView>
       </View>
+      </KeepPlaceContext>
       </ScrollToContext>
     </Screen>
   );

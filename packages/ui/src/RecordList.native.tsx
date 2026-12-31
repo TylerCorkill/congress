@@ -4,6 +4,7 @@ import { useNavigator } from '@congress/core/nav';
 import { COLUMNS, LOADING_DETAILS, PHRASE_COLUMNS, VOTE_COLUMNS, type ListRecord, type RecordListProps, type RecordRowProps, type StatusLayout } from './RecordList.types';
 import { hasContent } from './RecordPage.types';
 import { BesideFrames } from './native/frameCell';
+import { StackRows } from './native/stackRows';
 import { inText, keepTags, Text, useFocusRing } from './native/Text';
 import { MIN_TOUCH, useLargeText, useTheme } from './native/theme';
 
@@ -18,8 +19,9 @@ const isText = (node: ReactNode) => Children.toArray(node).every((c) => !isValid
 export function useRowColumns(stacked: boolean | undefined, table: typeof COLUMNS | typeof VOTE_COLUMNS = COLUMNS) {
   const t = useTheme();
   const large = useLargeText();
+  const asked = useContext(StackRows);
   const beside = useContext(BesideFrames) && t.step === 'desktop';
-  const step = stacked || large ? 'phone' : t.step;
+  const step = stacked || large || asked ? 'phone' : t.step;
   const columns: readonly [number, number] | null = step === 'phone' ? null : table[beside ? 'beside' : step];
   // The room that makes a one-line title 44pt; the other columns start as far down.
   const pad = Math.max(0, Math.ceil((MIN_TOUCH - (t.text('item').lineHeight as number)) / 2));
