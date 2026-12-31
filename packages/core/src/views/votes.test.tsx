@@ -6,7 +6,7 @@ import { houseVoteEnvelope, houseVoteListItem, houseVoteListItemAmendment, house
 import { rollCall, voteMember, senateVoteList, senateVoteListEmpty } from '@congress/test-utils/fixtures/senate';
 import { currentCongress, congressFirstYear } from '../format';
 import { parseVotesParams } from '../routeParams';
-import { useVotesView, VOTES_PAGE } from './votes';
+import { HOUSE_VOTES_SINCE, useVotesView, VOTES_PAGE } from './votes';
 
 let stub: FetchStub;
 afterEach(() => {
@@ -411,6 +411,41 @@ test('a House list with no pagination counts its items', async () => {
   stub = stubFetch({ '/api/cg/house-vote/118/1': { body: { houseRollCallVotes: [{ congress: 118, sessionNumber: 1, rollCallNumber: 1, startDate: '' }] } }, '/api/cg/house-vote/118/1/1': { status: 500, body: {} } });
   const { result } = renderHookWithStore(() => useVotesView(parseVotesParams({ congress: '118', session: '1', chamber: 'house' })));
   await waitFor(() => expect(result.current.thisYear).toEqual({ title: '2023', house: 1 }));
+});
+
+describe('useVotesView before the 115th Congress', () => {
+  const old = (sp: Record<string, string> = {}) => parseVotesParams({ congress: '114', ...sp });
+  const routes = () => ({ '/api/votes/senate/114/2': { body: senateVoteList() } });
+
+  test('both chambers: the House list is never asked for; the Senate is listed, counted and dated', async () => {
+    stub = stubFetch(routes());
+    const { result } = renderHookWithStore(() => useVotesView(old()));
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    expect(stub.calls.filter((c) => c.path.includes('house-vote'))).toEqual([]);
+    expect(result.current.errors).toEqual([]);
+    expect(result.current.intro).toBe(`Every recorded vote in the Senate, newest first. ${HOUSE_VOTES_SINCE}`);
+    expect(result.current.rows.map((r) => r.chamber)).toEqual(['Senate', 'Senate']);
+    expect(result.current.countLine).toBe('Showing 2 of 2 votes in the 114th Congress, 2nd session');
+    expect(result.current.thisYear).toMatchObject({ title: '2016', senate: 2, latest: expect.any(String) });
+    expect(result.current.thisYear.house).toBeUndefined();
+    expect(result.current.mapTotal).toBe(2);
+    expect(result.current.noVotes).toBe(false);
+  });
+
+  test('House only: nothing is asked for and the words say why', async () => {
+    stub = stubFetch({});
+    const { result } = renderHookWithStore(() => useVotesView(old({ chamber: 'house', sort: 'margin' })));
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    expect(stub.calls).toEqual([]);
+    expect(result.current).toMatchObject({ noVotes: true, session: 2, intro: HOUSE_VOTES_SINCE, listHeading: 'Closest votes', emptyText: HOUSE_VOTES_SINCE, countLine: '', errors: [], rows: [] });
+    expect(result.current.thisYear).toEqual({ title: '2016' });
+  });
+
+  test('the Senate alone says nothing about the House', () => {
+    stub = stubFetch(routes());
+    const { result } = renderHookWithStore(() => useVotesView(old({ chamber: 'senate' })));
+    expect(result.current.intro).toBe('Every recorded vote in the House and Senate, newest first.');
+  });
 });
 
 describe('useVotesView: titles', () => {

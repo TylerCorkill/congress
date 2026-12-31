@@ -47,9 +47,9 @@ export function VotesView(props: VotesParams) {
           ) : undefined
         }
       >
-        <PartyLine v={v} />
-        <div className="flex min-w-0 flex-col gap-3">
-          <Margins v={v} />
+        {!v.noVotes && <PartyLine v={v} />}
+        <div className="flex min-w-0 flex-col gap-3 empty:hidden">
+          {!v.noVotes && <Margins v={v} />}
           {!loading && sort === 'margin' && (demoKey ? houseTotal > 0 : houseLoaded < houseTotal) && (
             <p className="m-0 text-small text-muted">
               {demoKey
@@ -71,7 +71,7 @@ export function VotesView(props: VotesParams) {
         ) : v.page.length ? (
           <VoteList votes={v.items.map(listVote)} />
         ) : (
-          <Empty>{errors.length ? 'No roll calls loaded.' : 'No roll calls match.'}</Empty>
+          <Empty>{v.emptyText}</Empty>
         )}
         {!loading && <Pager offset={v.offset} size={v.pageSize} total={v.sorted.length} hrefFor={v.pageHref} />}
       </RecordSection>

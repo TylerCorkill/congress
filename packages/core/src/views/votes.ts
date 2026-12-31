@@ -7,7 +7,7 @@ import { allPages, toError, useAsync, useKeyedPool, useNow, useRefresh, useThrot
 import { currentCongress, congressFirstYear, ordinal, partyKey } from '../format';
 import { useNavigator } from '../nav';
 import type { VotesParams } from '../routeParams';
-import { voteHref, withParams } from '../routes';
+import { hasHouseVotes, voteHref, withParams } from '../routes';
 import { senateApi, useAppDispatch, useDemoKey, useGetSenateVoteListQuery } from '../store';
 import { houseShares, houseVoteRow, rowBill, senateVoteRow, shortDay, voteKey, voteListRow, voteOutcome, type BillRef, type RollCall, type VoteRow } from '../votes';
 
@@ -49,14 +49,20 @@ export const VOTES_TEXT = {
   retry: 'Try again',
   totalsFailed: 'Could not be loaded',
   totalsNeedKey: 'Needs an API key',
-  source: 'House votes come from congress.gov, from the 118th Congress on. Senate votes come from senate.gov.',
+  source: 'House votes come from congress.gov, from the 115th Congress on. Senate votes come from senate.gov.',
 } as const;
 
-/** The intro and list heading, which follow the sort. */
-export const votesHeadings = (sort: string) =>
-  sort === 'margin'
-    ? { intro: 'Every recorded vote in the House and Senate, closest first.', listHeading: 'Closest votes' }
-    : { intro: 'Every recorded vote in the House and Senate, newest first.', listHeading: 'Latest votes' };
+/** congress.gov has no House roll calls for an earlier Congress. */
+export const HOUSE_VOTES_SINCE = 'House votes are available from the 115th Congress (2017) on.';
+
+/** The intro and list heading, which follow the sort, and the chambers there are votes for. */
+export function votesHeadings(sort: string, chamber = '', congress = currentCongress()) {
+  const order = sort === 'margin' ? 'closest first' : 'newest first';
+  const listHeading = sort === 'margin' ? 'Closest votes' : 'Latest votes';
+  const every = (who: string) => `Every recorded vote in the ${who}, ${order}.`;
+  if (chamber === 'senate' || hasHouseVotes(congress)) return { intro: every('House and Senate'), listHeading };
+  return { intro: chamber === 'house' ? HOUSE_VOTES_SINCE : `${every('Senate')} ${HOUSE_VOTES_SINCE}`, listHeading };
+}
 
 /** Whether any of the texts holds the page filter. */
 export const matchesFilter = (filter: string, texts: string[]) => texts.join(' ').toLowerCase().includes(filter.trim().toLowerCase());
@@ -172,12 +178,14 @@ export function useVotesView({ chamber, congress, session: sessionParam, result,
   const [pageFilter, setPageFilter] = useState('');
   // Bumped to try the failed lookups again.
   const [attempt, retry] = useRefresh();
-  const wantHouse = chamber !== 'senate';
+  const wantHouse = chamber !== 'senate' && hasHouseVotes(congress);
+  // Only the House was asked for, from before there are any: nothing to list or chart.
+  const noVotes = chamber === 'house' && !wantHouse;
   const wantSenate = chamber !== 'house';
 
   // Default session: the later one once its year has begun, unless it has no votes yet.
   const dflt = congress < currentCongress() || now >= Date.UTC(congressFirstYear(congress) + 1, 0, 3) ? 2 : 1;
-  const probe = sessionParam === 0 && dflt === 2;
+  const probe = sessionParam === 0 && dflt === 2 && !noVotes;
   const senate2 = useGetSenateVoteListQuery({ congress, session: 2 }, { skip: !probe || !wantSenate });
   const house2 = useGetHouseVotesByCongressAndSessionQuery({ congress, session: 2, limit: 1 }, { skip: !probe || !wantHouse });
   const settled = (q: { isUninitialized: boolean; isFetching: boolean; data?: unknown; error?: unknown }) => q.isUninitialized || (!q.isFetching && (q.data || q.error));
@@ -306,7 +314,8 @@ export function useVotesView({ chamber, congress, session: sessionParam, result,
   const frame = thisYear(
     congressFirstYear(congress) + session - 1,
     now,
-    chamber,
+    // Without House votes the frame is the Senate's, its latest date included.
+    wantHouse || noVotes ? chamber : 'senate',
     house.data && { count: house.data.total, dates: houseItems.map((h) => String(h.startDate || '').slice(0, 10)), whole: !house.data.truncated },
     senateList && !senate.error ? { count: senateRows.length, dates: senateRows.map((r) => r.date), whole: true } : undefined,
   );
@@ -339,7 +348,7 @@ export function useVotesView({ chamber, congress, session: sessionParam, result,
   const needle = pageFilter.trim();
   const items = needle ? listRows.filter((r) => matchesFilter(needle, [r.number, r.title, r.question, r.result])) : listRows;
   const resultFilter = result === 'passed' || result === 'failed' ? result : '';
-  const countLine = loading
+  const countLine = loading || noVotes
     ? ''
     : needle
       ? items.length
@@ -370,7 +379,10 @@ export function useVotesView({ chamber, congress, session: sessionParam, result,
     /** A result filter or a page filter is set (the chamber and the sort don't count). */
     isFiltered: !!resultFilter || !!needle,
     countLine,
-    ...votesHeadings(sort),
+    ...votesHeadings(sort, chamber, congress),
+    /** There can be no votes here (House only, before the 115th): no charts, `emptyText` says why. */
+    noVotes,
+    emptyText: noVotes ? HOUSE_VOTES_SINCE : errors.length ? 'No roll calls loaded.' : 'No roll calls match.',
     thisYear: frame,
     houseDetails,
     houseTotal,

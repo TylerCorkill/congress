@@ -51,6 +51,8 @@ const vm = (over: Partial<VM> = {}): VM => {
     thisYear: { title: 'This year', house: 355, senate: 306, latest: 'Dec 11' },
     loading: false,
     errors: [],
+    noVotes: false,
+    emptyText: 'No roll calls match.',
     page: rows,
     sorted: rows,
     items: [item()],
@@ -132,7 +134,7 @@ describe('VotesView', () => {
   });
 
   test('errors are shown and an empty page says what happened', () => {
-    show({ errors: ['Senate list failed'], page: [], items: [], sorted: [] });
+    show({ errors: ['Senate list failed'], emptyText: 'No roll calls loaded.', page: [], items: [], sorted: [] });
     expect(screen.getByText('Senate list failed')).toBeInTheDocument();
     expect(screen.getByText('No roll calls loaded.')).toBeInTheDocument();
   });
@@ -140,6 +142,13 @@ describe('VotesView', () => {
   test('an empty page without errors says none match', () => {
     show({ page: [], items: [], sorted: [] });
     expect(screen.getByText('No roll calls match.')).toBeInTheDocument();
+  });
+
+  test('with no votes to be had there are no charts, and the list says why', () => {
+    show({ noVotes: true, emptyText: votesHook.HOUSE_VOTES_SINCE, page: [], items: [], sorted: [] });
+    expect(screen.getByText(votesHook.HOUSE_VOTES_SINCE)).toBeInTheDocument();
+    expect(screen.queryByText('Where the parties split')).toBeNull();
+    expect(screen.queryByText('Margin of each vote')).toBeNull();
   });
 
   test('pages of 50 votes', () => {

@@ -199,6 +199,15 @@ describe('VotesScreen', () => {
     expect(screen.queryByText('This year')).toBeNull();
   });
 
+  test('House only, before the 115th Congress: says why, with no charts and nothing asked for', async () => {
+    stub = stubFetch({});
+    await renderWithStore(<VotesScreen {...params({ congress: '114', chamber: 'house' })} />);
+    expect((await screen.findAllByText('House votes are available from the 115th Congress (2017) on.')).length).toBe(2);
+    expect(screen.queryByText('Where the parties split')).toBeNull();
+    expect(screen.queryByText('Margin of each vote')).toBeNull();
+    expect(stub.calls).toEqual([]);
+  });
+
   test('empty lists, and no tallies yet', async () => {
     stub = stubFetch({ [`${H}/2`]: { body: houseVotesEnvelope([]) }, [`/api/votes/senate/${C}/2`]: { body: { votes: [] } } });
     await renderWithStore(<VotesScreen {...params()} />);

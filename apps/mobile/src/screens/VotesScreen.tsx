@@ -51,8 +51,8 @@ export function VotesScreen(props: VotesParams) {
           ) : undefined
         }
       >
-        {loading ? null : <PartyLine v={v} />}
-        {loading ? null : (
+        {loading || v.noVotes ? null : <PartyLine v={v} />}
+        {loading || v.noVotes ? null : (
           <View style={{ gap: t.spacing.unit * 3 }}>
             <Margins v={v} />
             {sort === 'margin' && (demoKey ? houseTotal > 0 : houseLoaded < houseTotal) ? (
@@ -88,7 +88,7 @@ export function VotesScreen(props: VotesParams) {
                 {v.countLine}
               </Text>
             </View>
-            {v.page.length ? <VoteList votes={v.items.map(listVote)} /> : <Empty>{errors.length ? 'No roll calls loaded.' : 'No roll calls match.'}</Empty>}
+            {v.page.length ? <VoteList votes={v.items.map(listVote)} /> : <Empty>{v.emptyText}</Empty>}
             <Pager offset={v.offset} size={v.pageSize} total={v.sorted.length} hrefFor={v.pageHref} />
           </>
         )}
