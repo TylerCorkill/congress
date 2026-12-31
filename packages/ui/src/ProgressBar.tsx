@@ -6,26 +6,21 @@ import { cx } from './styles';
 
 export type { LoadingProps, ProgressBarProps, SpinnerProps };
 
-// Indeterminate spinner (role="progressbar"). Give a label when no visible text says
-// what is loading.
+// Loading states are still: nothing spins. An indeterminate progressbar that is its words.
+// Give a label when no visible text says what is loading.
 export function Spinner({ label = 'Loading', className }: SpinnerProps) {
   return (
-    <RACProgressBar isIndeterminate aria-label={label} className={cx('inline-block', className)}>
-      <span className="block size-6 animate-spin rounded-full border-3 border-line border-t-accent" />
+    <RACProgressBar isIndeterminate aria-label={label} className={cx('inline-block text-muted', className)}>
+      {label}
     </RACProgressBar>
   );
 }
 
-// A loading message under a spinner; the message names the progress bar.
+// A loading message; it names the progress bar.
 export function Loading({ msg = 'Loading…' }: LoadingProps) {
   return (
-    <RACProgressBar isIndeterminate className="flex flex-col items-center gap-2.5 px-4 py-10 text-center text-muted">
-      {() => (
-        <>
-          <span aria-hidden="true" className="block size-6 animate-spin rounded-full border-3 border-line border-t-accent" />
-          <Label>{msg}</Label>
-        </>
-      )}
+    <RACProgressBar isIndeterminate className="px-4 py-10 text-center text-muted">
+      <Label>{msg}</Label>
     </RACProgressBar>
   );
 }

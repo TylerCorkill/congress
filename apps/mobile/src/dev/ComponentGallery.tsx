@@ -14,6 +14,7 @@ import {
   Facts,
   LinkButton,
   Loading,
+  LoadingRows,
   Notice,
   Party,
   Pill,
@@ -43,6 +44,7 @@ import * as ButtonStories from '@congress/ui/stories/Button';
 import * as CardStories from '@congress/ui/stories/Card';
 import * as CheckboxStories from '@congress/ui/stories/Checkbox';
 import * as DivergingBarsStories from '@congress/ui/stories/DivergingBars';
+import * as LoadingRowsStories from '@congress/ui/stories/LoadingRows';
 import * as PaginationStories from '@congress/ui/stories/Pagination';
 import * as PartyVoteTableStories from '@congress/ui/stories/PartyVoteTable';
 import * as PillStories from '@congress/ui/stories/Pill';
@@ -372,6 +374,7 @@ function Presentational() {
           <Avatar url="https://unitedstates.github.io/images/congress/225x275/M001176.jpg" size="lg" />
         </Row>
       </Group>
+      <Group fill title="LoadingRows" stories={LoadingRowsStories as StoryModule} />
       <Group fill title="DivergingBars" stories={DivergingBarsStories as StoryModule}>
         <DivergingBars rows={DIVERGING} leftLabel="Democrats" rightLabel="Republicans" middleLabel="Area" leftColor="var(--c-D)" rightColor="var(--c-R)" caption="Bills by party" />
       </Group>

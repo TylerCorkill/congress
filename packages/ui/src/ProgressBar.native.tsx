@@ -1,32 +1,33 @@
-import { ActivityIndicator, View, type StyleProp, type ViewStyle } from 'react-native';
+import { View, type StyleProp, type ViewStyle } from 'react-native';
 import type { LoadingProps, ProgressBarProps, SpinnerProps } from './ProgressBar.types';
 import { textOf } from './native/label';
 import { Text } from './native/Text';
 import { useTheme } from './native/theme';
 
-// Native Spinner, Loading and ProgressBar (ProgressBar.tsx): ActivityIndicator in the
-// accent colour, and a determinate bar with an accessible value.
+// Native Spinner, Loading and ProgressBar (ProgressBar.tsx): still loading states (their
+// words, nothing spins), and a determinate bar with an accessible value.
 export type { LoadingProps, ProgressBarProps, SpinnerProps };
 type Styled = { style?: StyleProp<ViewStyle> };
 
-/** Indeterminate spinner. Give a label when no visible text says what is loading. */
+/** An indeterminate progressbar shown as its label. Give one when no visible text says what is loading. */
 export function Spinner({ label = 'Loading', style }: SpinnerProps & Styled) {
-  const t = useTheme();
-  return <ActivityIndicator color={t.colors.accent} accessibilityRole="progressbar" accessibilityLabel={label} style={style} />;
+  return (
+    <View accessible accessibilityRole="progressbar" accessibilityLabel={label} style={style}>
+      <Text tone="muted">{label}</Text>
+    </View>
+  );
 }
 
-/** A loading message under a spinner; the message names the progress indicator. */
+/** A loading message; it names the progress indicator. */
 export function Loading({ msg = 'Loading…', style }: LoadingProps & Styled) {
-  const t = useTheme();
   return (
     <View
       accessible
       accessibilityRole="progressbar"
       accessibilityLabel={textOf(msg) || 'Loading'}
       accessibilityState={{ busy: true }}
-      style={[{ alignItems: 'center', gap: 10, paddingHorizontal: 16, paddingVertical: 40 }, style]}
+      style={[{ alignItems: 'center', paddingHorizontal: 16, paddingVertical: 40 }, style]}
     >
-      <ActivityIndicator color={t.colors.accent} />
       <Text tone="muted" style={{ textAlign: 'center' }}>
         {msg}
       </Text>

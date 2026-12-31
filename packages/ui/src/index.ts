@@ -49,6 +49,10 @@ export type { RecordHeroProps } from './RecordHero';
 export { DetailLayout, FactList, Frame, RecordSection, shownFacts } from './RecordPage';
 export type { DetailLayoutProps, Fact as RecordFact, FactListProps, FrameProps, RecordSectionProps } from './RecordPage';
 
+// loading placeholder rows: presentational
+export { LoadingRows } from './LoadingRows';
+export type { LoadingRowsProps } from './LoadingRows';
+
 // charts (no SVG): presentational
 export { DivergingBars } from './DivergingBars';
 export type { DivergingBarsProps, DivergingRow } from './DivergingBars';

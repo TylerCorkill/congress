@@ -8,7 +8,7 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component: 'React Aria `ProgressBar` (`role="progressbar"`). `Loading` and `Spinner` are indeterminate; `Loading` replaces the old `.spinner`, its message names it.',
+        component: 'React Aria `ProgressBar` (`role="progressbar"`). `Loading` and `Spinner` are indeterminate and still: each is its words in `muted` text (nothing spins); `Loading`’s message names it.',
       },
     },
   },

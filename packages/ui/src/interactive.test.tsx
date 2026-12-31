@@ -162,13 +162,15 @@ describe('Pagination', () => {
 describe('Progress', () => {
   test('Spinner and Loading', () => {
     const { rerender } = render(<Spinner className="s" />);
-    expect(screen.getByRole('progressbar', { name: 'Loading' })).toHaveClass('s');
+    expect(screen.getByRole('progressbar', { name: 'Loading' })).toHaveClass('s', 'text-muted');
+    expect(screen.getByRole('progressbar')).toHaveTextContent('Loading');
     rerender(<Spinner label="Fetching" />);
     expect(screen.getByRole('progressbar', { name: 'Fetching' })).toBeInTheDocument();
     rerender(<Loading />);
     expect(screen.getByRole('progressbar', { name: 'Loading…' })).toBeInTheDocument();
     rerender(<Loading msg="Counting" />);
-    expect(screen.getByRole('progressbar', { name: 'Counting' })).toBeInTheDocument();
+    expect(screen.getByRole('progressbar', { name: 'Counting' })).toHaveTextContent('Counting');
+    expect(screen.getByRole('progressbar').outerHTML).not.toContain('animate-');
   });
   test('ProgressBar shows value and width', () => {
     const { rerender, container } = render(<ProgressBar label="Counting" value={12} max={50} className="p" />);

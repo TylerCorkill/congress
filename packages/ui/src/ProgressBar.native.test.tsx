@@ -14,6 +14,8 @@ describe('Spinner', () => {
     );
     expect(screen.getByLabelText('Loading').props.accessibilityRole).toBe('progressbar');
     expect(screen.getByLabelText('Fetching bills')).toBeTruthy();
+    expect(screen.getByText('Fetching bills')).toBeTruthy();
+    expect(JSON.stringify(screen.toJSON())).not.toContain('ActivityIndicator');
   });
 });
 
@@ -23,6 +25,7 @@ describe('Loading', () => {
     const l = screen.getByRole('progressbar', { name: 'Counting…' });
     expect(l.props.accessibilityState.busy).toBe(true);
     expect(screen.getByText('Counting…')).toBeTruthy();
+    expect(JSON.stringify(screen.toJSON())).not.toContain('ActivityIndicator');
   });
 
   test('default message; an empty message is still named Loading', async () => {
