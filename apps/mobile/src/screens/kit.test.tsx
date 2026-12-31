@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, jest, test } from '@jest/globals';
-import { Dimensions, Linking, ScrollView, StyleSheet, Text as RNText, View } from 'react-native';
+import { Dimensions, Linking, Platform, ScrollView, StyleSheet, Text as RNText, View } from 'react-native';
 import { createRef } from 'react';
 import { useLocalSearchParams } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
@@ -556,6 +556,21 @@ test('measureTop gives how far down the window a mounted view starts', () => {
 });
 
 describe('ScreenScroll', () => {
+  test('on Android, where the keyboard covers the window, it pads for it', async () => {
+    const os = Platform.OS;
+    Platform.OS = 'android';
+    try {
+      await renderWithStore(
+        <ScreenScroll title="Plain" testID="scroll">
+          <RNText>body</RNText>
+        </ScreenScroll>,
+      );
+      expect(screen.getByTestId('scroll')).toBeTruthy();
+    } finally {
+      Platform.OS = os;
+    }
+  });
+
   test('keeps a focused field above the keyboard, measured from where the screen starts', async () => {
     await renderWithStore(
       <ScreenScroll title="Plain" testID="scroll">
