@@ -125,7 +125,7 @@ export function CommitteeScreen({ chamber, code, tab: tabParam, offset }: { cham
 
 function CommitteeSubList({ tab, chamber, code, offset, n, hrefFor }: { tab: CommitteeTab; chamber: Chamber; code: string; offset: number; n: number; hrefFor: (t: string, o?: number) => string }) {
   const s = committeeSubList(tab, chamber, code, n);
-  return <SubList oldestFirst={s.oldestFirst} cfg={s.cfg} offset={offset} hrefFor={(o) => hrefFor(tab, o)} deps={s.deps} empty="Nothing here." fetchPage={s.fetchPage} />;
+  return <SubList oldestFirst={s.oldestFirst} cfg={s.cfg} offset={offset} hrefFor={(o) => hrefFor(tab, o)} deps={s.deps} refresh={s.refresh} empty="Nothing here." fetchPage={s.fetchPage} />;
 }
 
 // /committee-report/{congress}/{type}/{number}

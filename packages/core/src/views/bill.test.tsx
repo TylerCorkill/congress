@@ -100,6 +100,23 @@ const pageRoutes = () => ({
 });
 
 describe('useBillPage', () => {
+  test('a refresh keeps the cosponsors and amendments on screen', async () => {
+    const P = '/api/cg/bill/119/hr/1';
+    stub = stubFetch({
+      [`${P}/cosponsors`]: { body: { cosponsors: [{ bioguideId: 'A1' }], pagination: { count: 1 } } },
+      [`${P}/amendments`]: { body: { amendments: [{ number: '1' }], pagination: { count: 1 } } },
+    });
+    const bill = billDetail({ cosponsors: { count: 1 }, amendments: { count: 1 } });
+    const { result, rerender } = renderHookWithStore((refreshKey: number) => useBillPage({ bill, actions: [], arg: { congress: 119, billType: 'hr', billNumber: 1 }, refreshKey }), { initialProps: 0 });
+    await waitFor(() => expect(result.current.cosponsorsQ.data).toHaveLength(1));
+    await waitFor(() => expect(result.current.amendmentsQ.data).toHaveLength(1));
+    const release = stub.hold();
+    rerender(1);
+    for (const q of [result.current.cosponsorsQ, result.current.amendmentsQ]) expect(q).toMatchObject({ loading: false, refreshing: true, data: [expect.anything()] });
+    release();
+    await waitFor(() => expect(result.current.cosponsorsQ.refreshing).toBe(false));
+  });
+
   test('?tab=votes opens the other votes; they stay open over a change of tab, until closed or another bill', () => {
     const { result, rerender } = renderHookWithStore((p: { tab?: BillTab; billNumber: number }) => useBillPage({ bill: billDetail(), actions: [], arg: { congress: 119, billType: 'hr', billNumber: p.billNumber }, refreshKey: 0, tab: p.tab, story: true }), {
       initialProps: { tab: 'votes', billNumber: 1 },

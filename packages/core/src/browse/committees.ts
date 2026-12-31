@@ -79,7 +79,7 @@ export function committeeSubList(tab: CommitteeTab, chamber: Chamber, code: stri
     nominations: nominationRows,
     communications: chamber === 'senate' ? senateCommRows : houseCommRows,
   }[tab] as RowConfig<never, unknown>;
-  return { cfg, fetchPage: fetchers[tab], oldestFirst: tab !== 'nominations', deps: [chamber, code, n] };
+  return { cfg, fetchPage: fetchers[tab], oldestFirst: tab !== 'nominations', deps: [chamber, code], refresh: n };
 }
 
 export function useCommittee({ chamber, code, tab: tabParam }: { chamber: Chamber; code: string; tab: string }) {

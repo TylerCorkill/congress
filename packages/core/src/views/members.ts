@@ -71,7 +71,7 @@ export function useMembersView({ state, chamber, party, status: statusParam, q, 
 
   // Pull to refresh (native): reload past the proxy's cache.
   const [refreshKey, bump] = useRefresh();
-  const { data, loading, error } = useAsync(
+  const { data, loading, error, refreshing } = useAsync(
     (signal) =>
       allPages(
         (o, l) =>
@@ -82,7 +82,9 @@ export function useMembersView({ state, chamber, party, status: statusParam, q, 
         (r) => r.members,
         { maxPages: 4, signal },
       ),
-    [congress, refreshKey],
+    [congress],
+    true,
+    refreshKey,
   );
   const loaded = useMemo(() => (data || []) as MemberListItem[], [data]);
 
@@ -209,7 +211,7 @@ export function useMembersView({ state, chamber, party, status: statusParam, q, 
     setBio,
     /** Reload the list past the proxy's cache. */
     refresh: bump,
-    refreshing: refreshKey > 0 && loading,
+    refreshing,
     /** Open the member with the typed Bioguide ID. */
     goToBioguide: () => {
       if (bio.trim()) nav.push(memberHref(bio.trim().toUpperCase()));

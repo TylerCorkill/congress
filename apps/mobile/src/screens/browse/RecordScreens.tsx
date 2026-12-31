@@ -63,7 +63,7 @@ export function RequirementScreen({ number, offset }: { number: number; offset: 
           <FactList facts={m.facts} />
           <DetailLayout aside={<SourceCard apiPath={m.apiPath} />}>
             <ListPanel title="Matching communications" blurb="Newest first">
-              <SubList oldestFirst={c.oldestFirst} cfg={c.cfg} offset={offset} hrefFor={c.hrefFor} deps={c.deps} empty={c.empty} fetchPage={c.fetchPage} />
+              <SubList oldestFirst={c.oldestFirst} cfg={c.cfg} offset={offset} hrefFor={c.hrefFor} deps={c.deps} refresh={c.refresh} empty={c.empty} fetchPage={c.fetchPage} />
             </ListPanel>
           </DetailLayout>
         </>

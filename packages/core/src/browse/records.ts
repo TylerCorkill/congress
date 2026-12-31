@@ -43,7 +43,8 @@ export function useRequirement({ number }: { number: number }) {
   const comms = {
     cfg: houseCommRows,
     oldestFirst: true,
-    deps: [number, n],
+    deps: [number],
+    refresh: n,
     empty: 'No communications have been matched to this requirement.',
     hrefFor: (o: number) => withParams(`/house-requirement/${number}`, { offset: o || '' }),
     fetchPage: async (d: Parameters<typeof run>[0], offset: number, limit: number) => {
@@ -182,9 +183,10 @@ export function useDailyRecord({ volume, issue }: { volume: number; issue: numbe
     (d, offset, limit) =>
       run<G.GetDailyCongressionalRecordIssueArticlesApiResponse>(d, api.endpoints.getDailyCongressionalRecordIssueArticles.initiate({ volumeNumber: volume, issueNumber: issue, offset, limit }, opts(n))),
     (r) => r.articles,
-    [volume, issue, n],
+    [volume, issue],
     true,
     4,
+    n,
   );
   const [filter, setFilter] = useState('');
   const [section, setSection] = useState<'all' | RecordSectionKey>('all');

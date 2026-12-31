@@ -37,6 +37,19 @@ describe('useMembersView', () => {
     expect(stub.callsTo(`/api/cg/member/congress/${C}`)[0]?.query.get('currentMember')).toBe('false');
   });
 
+  test('a refresh keeps the list on screen', async () => {
+    stub = stubFetch({ [`/api/cg/member/congress/${C}`]: { body: membersEnvelope(all) } });
+    const { result } = renderHookWithStore(() => useMembersView(params()));
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    const release = stub.hold();
+    act(() => result.current.refresh());
+    expect(result.current.refreshing).toBe(true);
+    expect(result.current.loading).toBe(false);
+    expect(result.current.list).toHaveLength(1);
+    release();
+    await waitFor(() => expect(result.current.refreshing).toBe(false));
+  });
+
   test('an older Congress defaults to all, filters by chamber and party', async () => {
     stub = stubFetch({
       '/api/cg/member/congress/118': (c) => (c.query.get('offset') === '0' ? { body: membersEnvelope(all, { pagination: { count: 3, next: 'x' } }) } : { body: membersEnvelope([]) }),

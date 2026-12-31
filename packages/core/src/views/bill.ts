@@ -393,7 +393,9 @@ export function useBill({ congress, type, number }: BillParams) {
         (offset, limit) => dispatch(congressApi.endpoints.getBillActions.initiate({ ...arg, offset, limit }, { subscribe: false, forceRefetch: refreshKey > 0 })).unwrap(),
         (r) => r.actions,
       ),
-    [congress, type, number, refreshKey],
+    [congress, type, number],
+    true,
+    refreshKey,
   );
   // Keep showing the last actions while a refresh reloads them.
   const [kept, setKept] = useState<BillAction[]>();
@@ -415,7 +417,7 @@ export function useBill({ congress, type, number }: BillParams) {
     actionsStatus: (actions ? 'ready' : actionsQ.error ? 'error' : 'loading') as 'loading' | 'error' | 'ready',
     actionsError: actionsQ.error,
     refreshKey,
-    busy: billQ.isFetching || actionsQ.loading,
+    busy: billQ.isFetching || actionsQ.loading || !!actionsQ.refreshing,
     onRefresh: () => {
       refresh();
       void billQ.refetch();
@@ -515,8 +517,9 @@ export function useBillPage({
         (offset, limit) => dispatch(congressApi.endpoints.getBillCosponsors.initiate({ ...arg, offset, limit }, { subscribe: false, forceRefetch: refreshKey > 0 })).unwrap(),
         (r) => r.cosponsors,
       ),
-    [congress, type, number, refreshKey],
+    [congress, type, number],
     cosponsorCount > 0 && (!demoKey || tab === 'cosponsors'),
+    refreshKey,
   );
   const amendmentsQ = useAsync(
     () =>
@@ -524,9 +527,10 @@ export function useBillPage({
         (offset, limit) => dispatch(congressApi.endpoints.getBillAmendments.initiate({ ...arg, offset, limit }, { subscribe: false, forceRefetch: refreshKey > 0 })).unwrap(),
         (r) => r.amendments,
       ),
-    [congress, type, number, refreshKey],
+    [congress, type, number],
     // On the DEMO_KEY the chart goes without its amendment marks: they load with the tab.
     amendmentCount > 0 && (!demoKey || tab === 'amendments'),
+    refreshKey,
   );
   // Only the header's committee link and the rail use these, so the DEMO_KEY skips them.
   const committeesQ = useGetBillCommitteesQuery(arg, { skip: demoKey });
