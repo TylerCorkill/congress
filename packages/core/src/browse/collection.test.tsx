@@ -5,7 +5,7 @@ import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import { renderHookWithStore } from '@congress/test-utils/render';
 import { currentCongress } from '../format';
 import { makeStore } from '../store';
-import { COLLECTIONS } from './collections';
+import { COLLECTIONS, wholeList } from './collections';
 import { collectionCountLine, HUB, useCollectionView, useHubCounts } from './collection';
 
 let stub: FetchStub;
@@ -188,6 +188,70 @@ describe('useCollectionView', () => {
     expect(result.current.size).toBe(250);
     await waitFor(() => expect(result.current.items).toHaveLength(2));
     expect(result.current.items.map((i) => (i as { systemCode: string }).systemCode)).toEqual(['a', 'b']);
+  });
+
+  test('committees come whole, however many pages, grouped, with no count or pager', async () => {
+    const all = Array.from({ length: 251 }, (_, i) => ({ systemCode: `h${i}`, chamber: 'House', name: `Committee ${i}`, committeeTypeCode: 'Standing' }));
+    // The last one, on the second page, is under the first.
+    all[250] = { ...all[250]!, committeeTypeCode: 'Subcommittee', parent: { systemCode: 'h0', name: 'Committee 0' } } as (typeof all)[number];
+    stub = stubFetch({
+      [`/api/cg/committee/${C}`]: ({ query }: { query: URLSearchParams }) => {
+        const offset = Number(query.get('offset'));
+        return { body: { committees: all.slice(offset, offset + 250), pagination: { count: all.length } } };
+      },
+    });
+    const { result } = renderHookWithStore(() => useCollectionView('committees', { offset: '250' }));
+    await waitFor(() => expect(result.current.items).toHaveLength(251));
+    expect(result.current.offset).toBe(0);
+    expect(result.current.paged).toBe(false);
+    expect(result.current.countLine).toBe('');
+    expect(result.current.days).toBeUndefined();
+    const [house] = result.current.columns!;
+    const keys = house!.entries.flatMap((e) => [e.row.k, ...e.subcommittees.map((x) => x.k)]);
+    expect(new Set(keys).size).toBe(251);
+    expect(keys).toHaveLength(251);
+    act(() => result.current.setFilter('committee 250'));
+    expect(result.current.countLine).toBe('1 match on this page');
+  });
+
+  test('a whole list without a count asks until a page is short, and one that shrank stops at an empty page', async () => {
+    const some = (n: number, from = 0) => Array.from({ length: n }, (_, i) => ({ name: `${from + i}th Congress` }));
+    const list = async (_: unknown, { offset }: { offset: number }) => ({ items: offset ? some(3, 250) : some(250), total: 250 });
+    const uncounted = { ...COLLECTIONS.congresses!, list: list as never };
+    // isCounted is true for this hand-made result, so it goes by the total.
+    expect((await wholeList(uncounted, undefined as never, { congress: 0, sub: '', limit: 250 })).items).toHaveLength(250);
+    const shrank = { ...uncounted, list: (async (_: unknown, { offset }: { offset: number }) => ({ items: offset ? [] : some(2), total: 9 })) as never };
+    expect(await wholeList(shrank, undefined as never, { congress: 0, sub: '', limit: 250 })).toEqual({ items: some(2), total: 9 });
+  });
+
+  test('a whole list congress.gov gives no count for is read to its end', async () => {
+    const some = (from: number, n: number) => Array.from({ length: n }, (_, i) => ({ name: `${from + i}`, url: `/congress/${from + i}` }));
+    stub = stubFetch({
+      '/api/cg/congress': ({ query }: { query: URLSearchParams }) => ({ body: { congresses: Number(query.get('offset')) ? some(251, 2) : some(1, 250) } }),
+    });
+    const { result } = renderHookWithStore(() => useCollectionView('congresses', {}));
+    await waitFor(() => expect(result.current.items).toHaveLength(252));
+    expect(result.current.listTotal).toBe(252);
+  });
+
+  test('meetings wait for their records, then group by day; the demo key has no groups', async () => {
+    stub = stubFetch({
+      [`/api/cg/committee-meeting/${C}`]: { body: { committeeMeetings: [{ congress: C, chamber: 'House', eventId: '1' }], pagination: { count: 1 } } },
+      [`/api/cg/committee-meeting/${C}/house/1`]: { body: { committeeMeeting: { date: '2026-12-23T15:00:00Z', title: 'Markup' } } },
+    });
+    const release = stub.hold(`/api/cg/committee-meeting/${C}/house/1`);
+    const { result } = renderHookWithStore(() => useCollectionView('meetings', {}));
+    await waitFor(() => expect(result.current.items).toHaveLength(1));
+    expect(result.current.awaitingDetails).toBe(true);
+    release();
+    await waitFor(() => expect(result.current.awaitingDetails).toBe(false));
+    expect(result.current.days!.map((d) => d.heading)).toEqual(['Wednesday, Dec 23']);
+    expect(result.current.columns).toBeUndefined();
+
+    const demo = renderHookWithStore(() => useCollectionView('meetings', {}), { config: { demoKey: true } });
+    await waitFor(() => expect(demo.result.current.items).toHaveLength(1));
+    expect(demo.result.current.days).toBeUndefined();
+    expect(demo.result.current.awaitingDetails).toBe(false);
   });
 
   test('collections without a Congress filter have a plain eyebrow', async () => {

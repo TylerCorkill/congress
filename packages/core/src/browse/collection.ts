@@ -2,14 +2,15 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { congressApi } from '@congress/api/generated';
-import { pool, useAsync, useRefresh } from '../fetching';
+import { pool, useAsync, useNow, useRefresh } from '../fetching';
 import { currentCongress, lc, ordinal, PAGE_SIZE } from '../format';
 import { useNavigator, type NavigateOptions } from '../nav';
 import { withParams } from '../routes';
 import { SECTIONS, sectionOfCollection, type SectionKey, type SectionTab } from '../sections';
 import { useAppDispatch, useDemoKey, type AppDispatch } from '../store';
-import { COLLECTIONS, isCounted, type Collection } from './collections';
-import { listRows, recordOf, useRowDetails } from './rows';
+import { COLLECTIONS, isCounted, wholeList, type Collection } from './collections';
+import { committeeColumns, meetingDays } from './groups';
+import { keyFor, listRows, recordOf, useRowDetails } from './rows';
 import { previousCongress } from '../newCongress';
 
 // The Browse pages: the "All collections" hub and one collection's list page
@@ -122,7 +123,7 @@ export function useCollectionView(colKey: string, params: Record<string, string>
   const wanted = Number.isInteger(asked) && asked >= 1 && asked <= currentCongress() ? asked : currentCongress();
   const congress = col.minCongress ? Math.max(wanted, col.minCongress) : 0;
   const sub = col.sub && col.sub.options.some(([v]) => v === params[col.sub!.param]) ? params[col.sub.param] : '';
-  const offset = Number(params.offset) || 0;
+  const offset = col.whole ? 0 : Number(params.offset) || 0;
   const size = col.pageSize || PAGE_SIZE;
   // "Filter this page", and a subset of items a chart picked, shown in place of the page.
   // Both belong to one page of one filtering: another starts with neither.
@@ -139,7 +140,12 @@ export function useCollectionView(colKey: string, params: Record<string, string>
     withParams(`/browse/${colKey}`, { congress: congress && congress !== currentCongress() ? congress : '', ...(col.sub ? { [col.sub.param]: sub } : {}), ...o });
 
   const [n, bump] = useRefresh();
-  const q = useAsync(() => col.list(dispatch, { congress, sub, offset, limit: size, force: n > 0 }), [colKey, congress, sub, offset, size], true, n);
+  const q = useAsync(
+    () => (col.whole ? wholeList(col, dispatch, { congress, sub, limit: size, force: n > 0 }) : col.list(dispatch, { congress, sub, offset, limit: size, force: n > 0 })),
+    [colKey, congress, sub, offset, size],
+    true,
+    n,
+  );
   const sorted = useCallback((list: unknown[] = []) => (col.sortPage ? [...list].sort(col.sortPage) : list), [col]);
   const items = useMemo(() => sorted(q.data?.items), [q.data, sorted]);
   const total = q.data?.total ?? 0;
@@ -163,7 +169,12 @@ export function useCollectionView(colKey: string, params: Record<string, string>
   const countLine =
     !old && (q.loading || q.error)
       ? ''
-      : collectionCountLine({ nouns: col.nouns, shown: listed.length, total: listData && isCounted(listData) ? listTotal : undefined, matches: needle ? rows.length : undefined, note: subset?.note });
+      : col.whole && !needle && !subset
+        ? ''
+        : collectionCountLine({ nouns: col.nouns, shown: listed.length, total: listData && isCounted(listData) ? listTotal : undefined, matches: needle ? rows.length : undefined, note: subset?.note });
+  // Meetings are grouped by the day in each one's record, so the page waits for them all.
+  const awaitingDetails = colKey === 'meetings' && !demoKey && listed.some((it, i) => !details.has(keyFor(col, it, i)));
+  const now = useNow();
   const section = sectionOfCollection(colKey);
   // Nothing of this kind in the current Congress: the one before, if the collection has it.
   const nothing = !q.loading && !q.error && !subset && !total && !items.length && !offset && congress === currentCongress() && congress > col.minCongress!;
@@ -182,6 +193,12 @@ export function useCollectionView(colKey: string, params: Record<string, string>
     /** The page's rows, filtered, as the record list draws them. */
     records: rows.map(recordOf),
     countLine,
+    /** Committees by chamber and parent (other collections: undefined). */
+    columns: colKey === 'committees' ? committeeColumns(rows) : undefined,
+    /** Meetings by day; undefined with the demo key, which has no records to group by. */
+    days: colKey === 'meetings' && !demoKey ? meetingDays(rows, now) : undefined,
+    /** The groups can't be drawn yet: show loading rows. */
+    awaitingDetails,
     /** The rows are the page before this one, while this one loads. */
     stale: !!old,
     /** The collection's size for the pager, which stays while the next page loads. */
@@ -212,7 +229,7 @@ export function useCollectionView(colKey: string, params: Record<string, string>
     pickSub: (v: string, opts?: NavigateOptions) => nav.push(hrefWith({ [col.sub!.param]: v, offset: '' }), opts),
     /** This collection's page with other params (the Congress picker: { congress, offset: '' }). */
     hrefWith,
-    paged: !subset && (listTotal > size || offset > 0),
+    paged: !col.whole && !subset && (listTotal > size || offset > 0),
     pageHref: (o: number) => hrefWith({ offset: o || '' }),
     /** Pull to refresh: reload the page past the caches (the rows' details stay). */
     refresh: () => {
