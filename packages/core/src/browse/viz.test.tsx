@@ -76,6 +76,21 @@ describe('useNominationPipeline', () => {
         : { body: { nominations: [nom({ number: 4, receivedDate: '2025-04-01' })], pagination: { count: 4 } } },
   });
 
+  test('the table has what the bars show: the same stages and counts, and no nomination lost', async () => {
+    stub = stubFetch(routes());
+    const { result } = renderHookWithStore(() => useNominationPipeline({ congress: 119, total: 4, showItems: jest.fn(), clearSignal: 0 }));
+    await waitFor(() => expect(result.current.q.data).toHaveLength(4));
+    for (const [split] of result.current.splits) {
+      act(() => result.current.setSplit(split));
+      const { bars, table } = result.current;
+      expect(table().rows.map(([stage, n]) => [stage, n])).toEqual(bars.map((b) => [b.label, b.value]));
+      // the colours of a bar list are its component's: its data names none
+      expect(JSON.stringify(bars)).not.toContain('var(--');
+    }
+    act(() => result.current.setSplit('all'));
+    expect(result.current.bars.reduce((n, b) => n + b.value, 0)).toBe(4);
+  });
+
   test('loads, splits, stages; picking a stage swaps the list; unpick and split changes clear it', async () => {
     stub = stubFetch(routes());
     const showItems = jest.fn();
