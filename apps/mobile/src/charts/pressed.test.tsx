@@ -89,9 +89,9 @@ describe('chart taps between two marks', () => {
   test('the tip action dims while pressed', async () => {
     await mount();
     await tap(10);
-    const action = screen.getByText('Open →').parent!;
+    const action = screen.getByText('Open').parent!;
     expect(flat(action).opacity).toBe(1);
     await holdPress(fireEvent, action);
-    expect(flat(screen.getByText('Open →').parent!).opacity).toBe(0.75);
+    expect(flat(screen.getByText('Open').parent!).opacity).toBe(0.75);
   });
 });

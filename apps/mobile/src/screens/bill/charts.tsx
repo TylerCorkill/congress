@@ -1,19 +1,33 @@
-import { useMemo } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { View } from 'react-native';
 import type { BillAction, BillAmendment, BillCosponsor, BillDetail } from '@congress/api/types';
 import { progressData, supportData } from '@congress/core/charts/bill';
-import type { AsyncState } from '@congress/core/fetching';
+import { toError, type AsyncState } from '@congress/core/fetching';
 import { fmtDay } from '@congress/core/format';
 import type { Progress, Stage } from '@congress/core/status';
 import { useDemoKey } from '@congress/core/store';
-import { Empty, Loading, Pill } from '@congress/ui';
-import { Text, useTheme } from '@congress/ui/native';
-import { AmendmentLegend, PartyBars, ProgressChart, SupportChart } from '~/charts';
-import { ErrorBox } from '~/components/common';
-import { ChartCard, NeedsKey, Panel, PanelHead } from '../kit';
+import { LoadingRows, Notice } from '@congress/ui';
+import { Text, useLargeText, useTheme } from '@congress/ui/native';
+import { AmendmentLegend, ChartToggle, PartyBars, ProgressChart, SupportChart } from '~/charts';
+import { NeedsKey } from '../kit';
 
-// The bill screen's chart cards: "Progress and amendments" and "Cosponsor support"
-// (apps/web/components/views/bill/charts.tsx; data from @congress/core/charts/bill).
+// The bill screen's two charts, on the page background (apps/web/components/views/bill/
+// charts.tsx; data from @congress/core/charts/bill): "Progress and amendments" (under "How it
+// got here") and "Cosponsor support" (at the top of the Cosponsors tab).
+
+const Note = ({ children }: { children: ReactNode }) => (
+  <Text token="small" tone="muted">
+    {children}
+  </Text>
+);
+
+const Heading = ({ children }: { children: string }) => (
+  <Text weight={700} accessibilityRole="header">
+    {children}
+  </Text>
+);
+
+// ---------- progress and amendments ----------
 
 export function ProgressCard({
   bill,
@@ -29,86 +43,90 @@ export function ProgressCard({
   amendments: AsyncState<BillAmendment[]>;
 }) {
   const demoKey = useDemoKey();
+  const [hidden, setHidden] = useState(false);
   const amendmentCount = bill.amendments?.count ?? 0;
   const amendments = useMemo(() => q.data || [], [q.data]);
   const p = useMemo(() => progressData({ bill, actions, stages, progress, amendments }), [bill, actions, stages, progress, amendments]);
   if (!p) return null;
   const { undated, firstT, lastT, spanDays } = p;
   return (
-    <ChartCard
-      title="Progress and amendments"
-      blurb={`${fmtDay(firstT)} – ${fmtDay(lastT)} · ${spanDays.toLocaleString()} day${spanDays === 1 ? '' : 's'}. Bars show how long the bill sat at each stage; tap any mark for details.`}
-      legend={p.amendments.length > 0 ? <AmendmentLegend /> : undefined}
-      hideable
-    >
-      {q.loading ? (
-        <Loading msg="Loading amendments…" />
+    <View style={{ gap: 8 }}>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', columnGap: 16 }}>
+        <Heading>Progress and amendments</Heading>
+        <ChartToggle text={hidden ? 'Show chart' : 'Hide chart'} open={!hidden} onPress={() => setHidden((h) => !h)} />
+      </View>
+      <Note>{`${fmtDay(firstT)} – ${fmtDay(lastT)} · ${spanDays.toLocaleString()} day${spanDays === 1 ? '' : 's'}. Bars show how long the bill sat at each stage; tap any mark for details.`}</Note>
+      {hidden ? null : q.loading ? (
+        <LoadingRows label="Loading amendments…" />
       ) : (
         <>
-          {q.error ? <ErrorBox error={q.error} /> : null}
+          {q.error ? <Notice urgent>{toError(q.error).message}</Notice> : null}
+          {p.amendments.length > 0 ? <AmendmentLegend /> : null}
           <ProgressChart rows={p.rows} actions={p.actions} amendments={p.amendments} />
-          {!amendments.length && amendmentCount > 0 && demoKey ? (
-            <Text token="small" tone="muted">
-              Amendment marks need an API key; the Amendments tab lists them.
-            </Text>
-          ) : null}
+          {!amendments.length && amendmentCount > 0 && demoKey ? <Note>Amendment marks need an API key; the Amendments tab lists them.</Note> : null}
           {amendments.length > 0 ? (
-            <Text token="small" tone="muted">
+            <Note>
               Amendments are placed at the date of their latest action.
               {undated ? ` ${undated.toLocaleString()} with no recorded action ${undated === 1 ? 'is' : 'are'} not shown.` : ''}
               {amendments.length < amendmentCount ? ` Showing the first ${amendments.length.toLocaleString()} of ${amendmentCount.toLocaleString()}.` : ''}
-            </Text>
+            </Note>
           ) : null}
         </>
       )}
-    </ChartCard>
+    </View>
   );
 }
 
-export function SupportCard({ bill, cosponsorCount, state: q }: { bill: BillDetail; cosponsorCount: number; state: AsyncState<BillCosponsor[]> }) {
+// ---------- cosponsor support ----------
+
+// Nothing while the cosponsors load or if they fail: the tab's list below says so.
+export function CosponsorSupport({ bill, cosponsorCount, state: q }: { bill: BillDetail; cosponsorCount: number; state: AsyncState<BillCosponsor[]> }) {
+  const demoKey = useDemoKey();
   const sponsor = bill.sponsors?.[0];
   if (!sponsor && !cosponsorCount) return null;
+  if (!demoKey && (q.loading || q.error)) return null;
   return (
-    <Panel>
-      <PanelHead title="Cosponsor support" blurb="Sponsor plus active cosponsors" />
-      <NeedsKey what="Cosponsor support">{q.loading ? <Loading msg="Loading cosponsors…" /> : q.error ? <ErrorBox error={q.error} /> : <Support bill={bill} cosponsors={q.data || []} />}</NeedsKey>
-    </Panel>
+    <View style={{ gap: 16 }}>
+      <View>
+        <Heading>Cosponsor support</Heading>
+        <Note>Sponsor plus active cosponsors</Note>
+      </View>
+      <NeedsKey what="Cosponsor support">
+        <Support bill={bill} cosponsors={q.data || []} />
+      </NeedsKey>
+    </View>
   );
 }
 
 function Support({ bill, cosponsors }: { bill: BillDetail; cosponsors: BillCosponsor[] }) {
   const t = useTheme();
+  const large = useLargeText();
   const { sponsor, active, supporters, counts, bipartisan, events, start, end } = useMemo(() => supportData(bill, cosponsors), [bill, cosponsors]);
+  const beside = t.wide && !large;
+  const column = { flex: beside ? 1 : undefined, gap: 10, minWidth: 0 };
   return (
-    <View style={{ flexDirection: t.wide ? 'row' : 'column', gap: 24 }}>
-      <View style={{ flex: t.wide ? 1 : undefined, gap: 10 }}>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 10 }}>
-          <Text token="control" weight={600} accessibilityRole="header">
-            Support by party
-          </Text>
-          {supporters.length > 1 && <Pill tone={bipartisan ? 'passed' : 'neutral'}>{bipartisan ? 'Bipartisan' : 'Single-party'}</Pill>}
-          <Text token="small" tone="muted" style={{ marginLeft: 'auto' }}>
-            {sponsor ? 'Sponsor + ' : ''}
-            {active.length} active cosponsor{active.length === 1 ? '' : 's'}
-          </Text>
-        </View>
-        <PartyBars counts={counts} total={supporters.length} />
-      </View>
-      <View style={{ flex: t.wide ? 1 : undefined, gap: 10, minWidth: 0 }}>
-        <Text token="control" weight={600} accessibilityRole="header">
-          Support over time
-        </Text>
-        {cosponsors.length > 0 ? (
-          <>
-            <Text token="small" tone="muted">
-              By the date each signed on, less withdrawals
+    <View style={{ flexDirection: beside ? 'row' : 'column', gap: 24 }}>
+      <View style={column}>
+        <Heading>Support by party</Heading>
+        <Note>
+          {supporters.length > 1 ? (
+            <Text token="small" weight={700}>
+              {bipartisan ? 'Bipartisan' : 'Single-party'}.{' '}
             </Text>
-            <SupportChart events={events} start={start} end={end} />
-          </>
-        ) : (
-          <Empty>No cosponsors yet.</Empty>
-        )}
+          ) : null}
+          {sponsor ? 'Sponsor + ' : ''}
+          {active.length.toLocaleString()} active cosponsor{active.length === 1 ? '' : 's'}
+        </Note>
+        {supporters.length > 0 ? <PartyBars counts={counts} total={supporters.length} /> : null}
       </View>
+      {/* With no cosponsors at all, the list below says so. */}
+      {cosponsors.length > 0 ? (
+        <View style={column}>
+          <Heading>Support over time</Heading>
+          <Note>By the date each signed on, less withdrawals</Note>
+          <SupportChart events={events} start={start} end={end} />
+        </View>
+      ) : null}
     </View>
   );
 }

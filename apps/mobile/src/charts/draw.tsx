@@ -41,15 +41,17 @@ const CLASS_STYLES: Record<string, ClassStyle> = {
 };
 // 'grid ' / 'lbl ' (an empty modifier) is the plain class.
 const classStyle = (cls?: string): ClassStyle => (cls ? (CLASS_STYLES[cls.trim().replace(/\s+/g, ' ')] ?? CLASS_STYLES[cls.trim().split(' ')[0]] ?? {}) : {});
+// The web's `.on-page .chart .dot`: on the page background a dot's ring takes its colour.
+const ON_PAGE: Record<string, ClassStyle> = { dot: { stroke: 'var(--bg)' }, seg: { stroke: 'var(--bg)' } };
 const FONT_PX = { chart: type.phone.chart.fontSize } as const;
 
-function drawMarks(marks: Mark[], palette: Palette, scale: number, keyPrefix = ''): ReactElement[] {
+function drawMarks(marks: Mark[], palette: Palette, scale: number, onPage: boolean, keyPrefix = ''): ReactElement[] {
   const out: ReactElement[] = [];
   marks.forEach((m, i) => {
     const key = keyPrefix + i;
     const c = classStyle(m.cls);
     if (c.none) return;
-    const s = { ...c, ...m.style };
+    const s = { ...c, ...(onPage && m.cls ? ON_PAGE[m.cls] : undefined), ...m.style };
     const col = (v?: string) => (v === 'none' ? 'none' : resolveColor(v, palette));
     const paint = {
       fill: col(s.fill),
@@ -95,7 +97,7 @@ function drawMarks(marks: Mark[], palette: Palette, scale: number, keyPrefix = '
         break;
       }
       case 'g':
-        out.push(<G key={key}>{drawMarks(m.marks, palette, scale, `${key}.`)}</G>);
+        out.push(<G key={key}>{drawMarks(m.marks, palette, scale, onPage, `${key}.`)}</G>);
         break;
     }
   });
@@ -148,12 +150,12 @@ function hitTest(regions: Region[], x: number, y: number): number | null {
   return best ? best.t : null;
 }
 
-const Marks = memo(function Marks({ marks, palette, scale }: { marks: Mark[]; palette: Palette; scale: number }) {
-  return <>{drawMarks(marks, palette, scale)}</>;
+const Marks = memo(function Marks({ marks, palette, scale, onPage }: { marks: Mark[]; palette: Palette; scale: number; onPage: boolean }) {
+  return <>{drawMarks(marks, palette, scale, onPage)}</>;
 });
 
 /** A Scene as react-native-svg, with tap-to-inspect. `onPick` gets a chosen mark's pick. */
-export function SceneView<P>({ scene, onPick }: { scene: Scene<P>; onPick?: (pick: P) => void }) {
+export function SceneView<P>({ scene, onPick, onPage = false }: { scene: Scene<P>; onPick?: (pick: P) => void; onPage?: boolean }) {
   const t = useTheme();
   const scale = useChartFontScale();
   const id = useChartId();
@@ -186,8 +188,8 @@ export function SceneView<P>({ scene, onPick }: { scene: Scene<P>; onPick?: (pic
       }}
     >
       <Svg width={scene.w} height={scene.h} viewBox={`0 0 ${scene.w} ${scene.h}`} accessible={false}>
-        <Marks marks={scene.marks} palette={t.colors} scale={scale} />
-        {best && <Marks marks={best.marks} palette={t.colors} scale={scale} />}
+        <Marks marks={scene.marks} palette={t.colors} scale={scale} onPage={onPage} />
+        {best && <Marks marks={best.marks} palette={t.colors} scale={scale} onPage={onPage} />}
       </Svg>
     </Pressable>
   );
