@@ -17,8 +17,9 @@ import { stageText } from '../bills';
 import { allPages, toError, useAsync, useKeyedPool, useNow, useRefresh } from '../fetching';
 import { currentCongress, day, label, legLabel, ordinal, type BillType } from '../format';
 import { htmlBlocks, sanitizedTree } from '../html';
-import type { BillParams } from '../routeParams';
+import type { BillParams, BillTab } from '../routeParams';
 import { apiHref, billHref, voteHref, withParams } from '../routes';
+import { useNavigator } from '../nav';
 import { billStatus } from '../sentences';
 import { milestonesFromActions, progressFromActions, stagesFor, type Stage } from '../status';
 import { senateApi, useAppDispatch, useDemoKey } from '../store';
@@ -35,9 +36,8 @@ import { houseParties, partyTotalsOf, voteQuestionText, type PartyTotals, type V
 // summary, else the official title) and useBillVoteSection (one vote in full, the rest as a
 // list). Neither makes a request with the DEMO_KEY. useBill and useBillPage don't call them.
 
-export type { BillParams } from '../routeParams';
+export type { BillParams, BillTab } from '../routeParams';
 export type BillArg = { congress: number; billType: BillType; billNumber: number };
-export type BillTab = 'actions' | 'cosponsors' | 'votes' | 'amendments' | 'summaries' | 'text' | 'related';
 
 // ---------- a bill's roll-call votes ----------
 
@@ -357,11 +357,29 @@ export function useBill({ congress, type, number }: BillParams) {
   };
 }
 
-export function useBillPage({ bill, actions, arg, refreshKey }: { bill: BillDetail; actions: BillAction[]; arg: BillArg; refreshKey: number }) {
+export function useBillPage({
+  bill,
+  actions,
+  arg,
+  refreshKey,
+  tab: asked,
+  defaultTab = 'actions',
+}: {
+  bill: BillDetail;
+  actions: BillAction[];
+  arg: BillArg;
+  refreshKey: number;
+  /** The address's ?tab= (parseBillRoute), when it names one. */
+  tab?: BillTab;
+  /** The tab an address without one opens; it adds nothing to the address. */
+  defaultTab?: BillTab;
+}) {
   const { congress, billType: type, billNumber: number } = arg;
   const dispatch = useAppDispatch();
   const demoKey = useDemoKey();
-  const [tab, setTab] = useState<BillTab>('actions');
+  const nav = useNavigator();
+  const tab = asked ?? defaultTab;
+  const tabHref = (t: BillTab) => withParams(billHref(congress, type, number), { tab: t === defaultTab ? '' : t });
   const name = label(type, number);
 
   // Actions are reported by several source systems; collapse duplicates.
@@ -494,7 +512,10 @@ export function useBillPage({ bill, actions, arg, refreshKey }: { bill: BillDeta
     relatedQ,
     tabs,
     tab,
-    setTab,
+    tabHref,
+    setTab: (t: BillTab) => {
+      if (t !== tab) nav.push(tabHref(t), { scroll: false });
+    },
     linked,
     /** congress.gov's page for the bill. */
     siteHref: bill.legislationUrl || `https://www.congress.gov/bill/${ordinal(congress)}-congress`,

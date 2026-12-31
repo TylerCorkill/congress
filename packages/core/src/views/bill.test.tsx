@@ -7,7 +7,7 @@ import { hr11270Actions, hr11270Summary, hr11270Title, hr11270Titles, hr1Actions
 import { houseVoteDetail, houseVoteEnvelope } from '@congress/test-utils/fixtures/houseVotes';
 import { rollCall, voteMember } from '@congress/test-utils/fixtures/senate';
 import type { BillAction } from '@congress/api/types';
-import { billVotes, useBill, useBillPage, useBillSummaries, useBillTexts, useBillVoteSection, useWhatItWouldDo, type BillArg, type BillVote } from './bill';
+import { billVotes, useBill, useBillPage, useBillSummaries, useBillTexts, useBillVoteSection, useWhatItWouldDo, type BillArg, type BillTab, type BillVote } from './bill';
 
 let stub: FetchStub;
 afterEach(() => stub?.restore());
@@ -133,8 +133,7 @@ describe('useBillPage', () => {
     expect(l['CBO cost estimates']?.map((i) => i.label)).toEqual(['Estimate for H.R. 1 · May 1, 2025', 'Cost estimate']);
     expect(l['Related bills']?.map((i) => i.label)).toEqual(['S. 3 · Identical bill', 'H.R. 4 (118th)']);
     expect(l['CBO cost estimates']?.[0]).toMatchObject({ external: true });
-    act(() => result.current.setTab('votes'));
-    expect(result.current.tab).toBe('votes');
+    expect(result.current.tab).toBe('actions');
     // The status sentence asks for nothing of its own.
     expect([...new Set(stub.calls.map((c) => c.path))].sort()).toEqual([`${P}/amendments`, `${P}/committees`, `${P}/cosponsors`, `${P}/relatedbills`]);
   });
@@ -160,16 +159,43 @@ describe('useBillPage', () => {
 
   test('demo key skips cosponsors, amendments, committees and related until their tab opens', async () => {
     stub = stubFetch(pageRoutes());
-    const { result } = renderHookWithStore(() => useBillPage({ bill, actions, arg, refreshKey: 0 }), { config: { demoKey: true } });
+    let tab: BillTab | undefined;
+    const { result, rerender } = renderHookWithStore(() => useBillPage({ bill, actions, arg, refreshKey: 0, tab }), { config: { demoKey: true } });
+    const open = (t: BillTab) => {
+      tab = t;
+      rerender();
+    };
     expect(stub.calls).toHaveLength(0);
-    act(() => result.current.setTab('cosponsors'));
+    open('cosponsors');
     await waitFor(() => expect(result.current.cosponsorsQ.data).toBeTruthy());
     expect(stub.callsTo(`${P}/amendments`)).toHaveLength(0);
-    act(() => result.current.setTab('amendments'));
+    open('amendments');
     await waitFor(() => expect(result.current.amendmentsQ.data).toBeTruthy());
-    act(() => result.current.setTab('related'));
+    open('related');
     await waitFor(() => expect(result.current.relatedQ.data).toBeTruthy());
     expect(stub.callsTo(`${P}/committees`)).toHaveLength(0);
+  });
+
+  test('the tab is the address: its own for each, nothing for the default, changed without scrolling', () => {
+    stub = stubFetch(pageRoutes());
+    const { result, navigator } = renderHookWithStore(() => useBillPage({ bill, actions, arg, refreshKey: 0, tab: 'text' }));
+    expect(result.current.tab).toBe('text');
+    expect(result.current.tabHref('actions')).toBe('/bill/119/hr/1');
+    expect(result.current.tabHref('related')).toBe('/bill/119/hr/1?tab=related');
+    act(() => result.current.setTab('text'));
+    expect(navigator.push).not.toHaveBeenCalled();
+    act(() => result.current.setTab('votes'));
+    expect(navigator.push).toHaveBeenLastCalledWith('/bill/119/hr/1?tab=votes', { scroll: false });
+    act(() => result.current.setTab('actions'));
+    expect(navigator.push).toHaveBeenLastCalledWith('/bill/119/hr/1', { scroll: false });
+  });
+
+  test("a view's default tab is the one left out of the address", () => {
+    stub = stubFetch(pageRoutes());
+    const { result } = renderHookWithStore(() => useBillPage({ bill, actions, arg, refreshKey: 0, defaultTab: 'cosponsors' }));
+    expect(result.current.tab).toBe('cosponsors');
+    expect(result.current.tabHref('cosponsors')).toBe('/bill/119/hr/1');
+    expect(result.current.tabHref('actions')).toBe('/bill/119/hr/1?tab=actions');
   });
 
   test('refreshKey forces no-cache for cosponsors', async () => {

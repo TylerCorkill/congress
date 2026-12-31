@@ -6,7 +6,32 @@ import { pressInAll, scrollAndRefresh, tapAll } from '@congress/test-utils/fixtu
 import { actionsEnvelope, billAction, billActionFull, billDetail, billDetailSparse, billEnvelope } from '@congress/test-utils/fixtures/bills';
 import { houseVoteMembersEnvelope } from '@congress/test-utils/fixtures/houseVotes';
 import { rollCall } from '@congress/test-utils/fixtures/senate';
-import { BillScreen } from './BillScreen';
+import { useMemo, useState, type ComponentProps } from 'react';
+import { NavigatorProvider, useNavigator } from '@congress/core/nav';
+import { parseBillRoute } from '@congress/core/routeParams';
+import { BillScreen as Screen_ } from './BillScreen';
+
+// The tab is in the address: this puts what the screen pushes back into its props.
+function BillScreen(props: ComponentProps<typeof Screen_>) {
+  const [tab, setTab] = useState(props.tab);
+  const outer = useNavigator();
+  const nav = useMemo(
+    () => ({
+      ...outer,
+      push: (href: string, opts?: { scroll?: boolean }) => {
+        outer.push(href, opts);
+        const [path, query] = href.split('?');
+        if (path.startsWith('/bill/')) setTab(parseBillRoute({ congress: '1', type: 'hr', number: '1' }, Object.fromEntries(new URLSearchParams(query)))?.tab);
+      },
+    }),
+    [outer],
+  );
+  return (
+    <NavigatorProvider navigator={nav}>
+      <Screen_ {...props} tab={tab} />
+    </NavigatorProvider>
+  );
+}
 
 jest.mock('~/charts', () => require('@congress/test-utils/fixtures/mobile-stubs').stubCharts(jest.requireActual('~/charts')));
 

@@ -3,8 +3,33 @@ import userEvent from '@testing-library/user-event';
 import { renderWithStore, screen, waitFor, within } from '@congress/test-utils/render';
 import { stubFetch, type FetchStub, type StubRoutes } from '@congress/test-utils/fetchStub';
 import { actionsEnvelope, billAction, billActionFull, billDetail, billEnvelope } from '@congress/test-utils/fixtures/bills';
+import { parseBillRoute } from '@congress/core/routeParams';
 import { houseVoteMembersEnvelope } from '@congress/test-utils/fixtures/houseVotes';
-import { BillView } from './BillView';
+import { useMemo, useState, type ComponentProps } from 'react';
+import { NavigatorProvider, useNavigator } from '@congress/core/nav';
+import { BillView as Page } from './BillView';
+
+// The tab is in the address: this puts what the view pushes back into its props.
+function BillView(props: ComponentProps<typeof Page>) {
+  const [tab, setTab] = useState(props.tab);
+  const outer = useNavigator();
+  const nav = useMemo(
+    () => ({
+      ...outer,
+      push: (href: string, opts?: { scroll?: boolean }) => {
+        outer.push(href, opts);
+        const [path, query] = href.split('?');
+        if (path.startsWith('/bill/')) setTab(parseBillRoute({ congress: '1', type: 'hr', number: '1' }, Object.fromEntries(new URLSearchParams(query)))?.tab);
+      },
+    }),
+    [outer],
+  );
+  return (
+    <NavigatorProvider navigator={nav}>
+      <Page {...props} tab={tab} />
+    </NavigatorProvider>
+  );
+}
 
 let stub: FetchStub;
 afterEach(() => stub?.restore());
@@ -87,6 +112,16 @@ describe('BillView', () => {
     // actions tab is first
     expect(screen.getByRole('tab', { name: /Actions/ })).toHaveAttribute('aria-selected', 'true');
     expect(screen.getAllByText(/Became Public Law/).length).toBeGreaterThan(0);
+  });
+
+  test('opens on the tab of its address, and a tab click puts the tab in the address', async () => {
+    stub = stubFetch(routes());
+    const { navigator } = await renderWithStore(<Page {...props} tab="text" />);
+    expect(await screen.findByRole('tab', { name: /Text/ })).toHaveAttribute('aria-selected', 'true');
+    await userEvent.click(screen.getByRole('tab', { name: /Votes/ }));
+    expect(navigator.push).toHaveBeenLastCalledWith('/bill/119/hr/1?tab=votes', { scroll: false });
+    await userEvent.click(screen.getByRole('tab', { name: /Actions/ }));
+    expect(navigator.push).toHaveBeenLastCalledWith('/bill/119/hr/1', { scroll: false });
   });
 
   test('every tab shows its content', async () => {
