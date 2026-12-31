@@ -528,3 +528,24 @@ describe('Nomination and Treaty screens', () => {
     await waitFor(() => expect(screen.queryByText(/^Loading/)).toBeNull());
   });
 });
+
+// ---------- the shared panels on their screens ----------
+
+describe('the shared panels on their screens', () => {
+  test('a nomination’s action text links by name, and a failed actions list is tried again', async () => {
+    const N = '/api/cg/nomination/119/1272-5';
+    const routes = (actions: object) => ({
+      ...votes,
+      [N]: { body: { nomination: { number: 1272, citation: 'PN1272-5', description: 'Jane Roe', actions: { count: 1 } } } },
+      [`${N}/actions`]: actions,
+    });
+    stub = stubFetch(routes({ status: 500, body: { error: 'actions are down' } }) as StubRoutes);
+    const { navigator } = await renderWithStore(<NominationScreen congress={119} id="1272-5" />);
+    expect((await screen.findAllByText('actions are down')).length).toBeGreaterThan(0);
+    stub.restore();
+    stub = stubFetch(routes({ body: { actions: [{ actionDate: '2025-02-15', text: 'Placed with H.R. 12 on the calendar.' }] } }) as StubRoutes);
+    await fireEvent.press(screen.getAllByRole('button', { name: 'Try again' })[0]!);
+    await fireEvent.press(await screen.findByRole('link', { name: 'H.R. 12' }));
+    expect(navigator.push).toHaveBeenCalledWith('/bill/119/hr/12', undefined);
+  });
+});
