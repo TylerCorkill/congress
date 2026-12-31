@@ -14,7 +14,7 @@ import {
 } from 'react-aria-components';
 import { Check, ChevronDown } from './icons';
 import type { Option, PickerProps } from './Select.types';
-import { cx, fieldBox, fieldBoxFor, fieldLabel, fieldLabelFor, focusRing, inputFocus, listItem, popover } from './styles';
+import { cx, fieldBox, fieldBoxFor, fieldLabel, fieldLabelFor, focusRing, focusRingFor, inputFocus, listItem, popover } from './styles';
 
 export type { Option, PickerProps };
 
@@ -58,7 +58,7 @@ export function Select<K extends string>({ label, options, value, onChange, plac
       className={cx('flex flex-col gap-1', className)}
     >
       {label && <Label className={fieldLabelFor(tone)}>{label}</Label>}
-      <Button className={`${fieldBoxFor(tone)} flex cursor-pointer items-center gap-2 text-left ${focusRing}`}>
+      <Button className={`${fieldBoxFor(tone)} flex cursor-pointer items-center gap-2 text-left ${focusRingFor(tone)}`}>
         <SelectValue className={cx('flex-1 truncate', tone === 'navy' ? 'data-placeholder:text-on-navy-muted' : 'data-placeholder:text-muted')} />
         <ChevronDown className={tone === 'navy' ? 'text-on-navy-muted' : 'text-muted'} />
       </Button>

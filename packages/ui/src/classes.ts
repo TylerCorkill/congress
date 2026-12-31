@@ -7,6 +7,9 @@
 // outline-solid is needed because outline-hidden sets the outline style variable to none.
 export const focusRing =
   'outline-hidden data-focus-visible:outline-2 data-focus-visible:outline-offset-1 data-focus-visible:outline-solid data-focus-visible:outline-accent';
+// The ring of a navy-toned field, which sits on the masthead (accent doesn't show there).
+export const focusRingNavy =
+  'outline-hidden data-focus-visible:outline-2 data-focus-visible:outline-offset-1 data-focus-visible:outline-solid data-focus-visible:outline-on-masthead';
 
 // Caps field label over an input or select.
 export const fieldLabel = 'text-label text-muted uppercase';
@@ -20,6 +23,9 @@ export type FieldTone = 'default' | 'navy';
 export const fieldBoxFor = (tone: FieldTone = 'default') => (tone === 'navy' ? fieldBoxNavy : fieldBox);
 export const fieldLabelFor = (tone: FieldTone = 'default') => (tone === 'navy' ? 'text-label text-on-navy-muted uppercase' : fieldLabel);
 export const inputFocus = 'data-focused:outline-2 data-focused:outline-offset-1 data-focused:outline-solid data-focused:outline-accent';
+export const inputFocusNavy = 'data-focused:outline-2 data-focused:outline-offset-1 data-focused:outline-solid data-focused:outline-on-masthead';
+export const focusRingFor = (tone: FieldTone = 'default') => (tone === 'navy' ? focusRingNavy : focusRing);
+export const inputFocusFor = (tone: FieldTone = 'default') => (tone === 'navy' ? inputFocusNavy : inputFocus);
 
 // Floating panels: select and combo box lists, tooltips.
 export const popover = 'max-h-80 min-w-(--trigger-width) overflow-auto rounded-card border border-line bg-surface p-1 text-ink shadow-pop outline-hidden';

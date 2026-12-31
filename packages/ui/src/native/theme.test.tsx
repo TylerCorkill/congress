@@ -37,6 +37,22 @@ describe('constants and helpers', () => {
 });
 
 describe('resolveColor', () => {
+  test('finds the new roles and the old names in both themes', () => {
+    for (const p of [colors.light, colors.dark]) {
+      expect(resolveColor('var(--mark)', p)).toBe(p.mark);
+      expect(resolveColor('var(--scale-3)', p)).toBe(p.scale3);
+      expect(resolveColor('var(--on-scale-low)', p)).toBe(p.onScaleLow);
+      expect(resolveColor('var(--color-on-masthead)', p)).toBe(p.onMasthead);
+      expect(resolveColor('var(--button-hover)', p)).toBe(p.buttonHover);
+      expect(resolveColor('var(--navy)', p)).toBe(p.masthead);
+      expect(resolveColor('var(--on-accent)', p)).toBe(p.onButton);
+      expect(resolveColor('var(--gold)', p)).toBe(p.accent);
+      expect(resolveColor('var(--danger-soft)', p)).toBe(p.bg);
+      expect(resolveColor('var(--yes)', p)).toBe(p.yes);
+      expect(p.yes).not.toBe(p.success);
+    }
+  });
+
   const p = colors.light;
   test('passes plain colours through', () => {
     expect(resolveColor('#fff', p)).toBe('#fff');

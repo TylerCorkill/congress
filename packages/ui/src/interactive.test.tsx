@@ -241,7 +241,8 @@ describe('Select and ComboBox', () => {
     const { rerender } = render(<Select aria-label="Pick" options={options} value={null} onChange={jest.fn()} placeholder="Choose" tone="navy" className="sel" />);
     const trigger = screen.getByRole('button', { name: /Pick/ });
     expect(trigger).toHaveTextContent('Choose');
-    expect(trigger).toHaveClass('bg-navy-field');
+    expect(trigger).toHaveClass('bg-navy-field', 'data-focus-visible:outline-on-masthead');
+    expect(trigger).not.toHaveClass('data-focus-visible:outline-accent');
     rerender(<Select label="Chamber" options={options} value="hr" onChange={jest.fn()} tone="navy" isDisabled />);
     expect(screen.getByRole('button', { name: /Chamber/ })).toBeDisabled();
   });
@@ -336,7 +337,10 @@ describe('TextField and SearchField', () => {
     await user.type(input, 'x{Escape}');
     expect(input).toHaveValue('');
     rerender(<SearchField aria-label="Masthead" tone="navy" label="Nav" />);
-    expect(screen.getByRole('searchbox', { name: /Nav/ })).toHaveClass('bg-navy-field');
+    expect(screen.getByRole('searchbox', { name: /Nav/ })).toHaveClass('bg-navy-field', 'data-focused:outline-on-masthead');
+    expect(screen.getByRole('searchbox', { name: /Nav/ })).not.toHaveClass('data-focused:outline-accent');
+    // The clear button is hidden while empty, but keeps the masthead's ring.
+    expect(screen.getByRole('button', { name: 'Clear', hidden: true })).toHaveClass('data-focus-visible:outline-on-masthead');
     expect(screen.getByText('Nav')).toHaveClass('text-on-navy-muted');
     rerender(<SearchField aria-label="Plain" />);
     expect(screen.getByRole('searchbox', { name: 'Plain' })).toBeInTheDocument();

@@ -33,7 +33,7 @@ export function Avatar({ url, name, size = 'md' }: AvatarProps) {
     );
   return (
     <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={[box, { alignItems: 'center', justifyContent: 'center' }]}>
-      <Text weight={700} tone="muted" maxFontSizeMultiplier={maxScale.tag}>
+      <Text weight={700} maxFontSizeMultiplier={maxScale.tag}>
         {initials(name)}
       </Text>
     </View>

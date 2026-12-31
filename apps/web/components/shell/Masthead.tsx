@@ -17,7 +17,9 @@ import { useDemoKey } from '@congress/core/store';
 // and a menu button that opens PhoneMenu.
 
 const congressLabel = (c: number) => `${ordinal(c)} (${congressFirstYear(c)}–${congressFirstYear(c) + 2})`;
-const focus = 'outline-hidden focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-solid focus-visible:outline-gold-rule';
+const ring = 'outline-hidden focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-solid';
+const focus = `${ring} focus-visible:outline-on-masthead`; // on the masthead
+const menuFocus = `${ring} focus-visible:outline-accent`; // on the phone menu's surface
 
 export function Seal({ className = 'size-7' }: { className?: string }) {
   return (
@@ -197,7 +199,7 @@ function PhoneMenu({ active }: { active?: Section }) {
                           aria-label={`${s.name} lists`}
                           aria-expanded={expanded}
                           onPress={() => setOpenSection(expanded ? null : s.key)}
-                          className={`mr-2 flex size-11 cursor-pointer items-center justify-center rounded-control border-0 bg-transparent text-muted ${focus}`}
+                          className={`mr-2 flex size-11 cursor-pointer items-center justify-center rounded-control border-0 bg-transparent text-muted ${menuFocus}`}
                         >
                           <svg viewBox="0 0 16 16" aria-hidden="true" className={`size-4 fill-none stroke-current stroke-2 transition-transform ${expanded ? 'rotate-180' : ''}`}>
                             <path d="M4 6l4 4 4-4" />

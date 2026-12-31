@@ -11,7 +11,7 @@ import {
   type TextFieldProps as RACTextFieldProps,
 } from 'react-aria-components';
 import { Close } from './icons';
-import { cx, fieldBox, fieldBoxFor, fieldLabel, fieldLabelFor, focusRing, inputFocus, type FieldTone } from './styles';
+import { cx, fieldBox, fieldBoxFor, fieldLabel, fieldLabelFor, focusRingFor, inputFocus, inputFocusFor, type FieldTone } from './styles';
 import type { FieldProps } from './TextField.types';
 
 export type TextFieldProps = Omit<RACTextFieldProps, 'className' | 'children'> & FieldProps;
@@ -50,14 +50,14 @@ export function SearchField({
         <Input
           placeholder={placeholder}
           size={size}
-          className={cx(fieldBoxFor(tone), inputFocus, 'w-full pr-9 [&::-webkit-search-cancel-button]:hidden', inputClassName)}
+          className={cx(fieldBoxFor(tone), inputFocusFor(tone), 'w-full pr-9 [&::-webkit-search-cancel-button]:hidden', inputClassName)}
         />
         <Button
           aria-label="Clear"
           className={cx(
             'absolute inset-y-0 right-0 flex w-9 cursor-pointer items-center justify-center border-0 bg-transparent group-data-empty:hidden',
             tone === 'navy' ? 'text-on-navy-muted data-hovered:text-on-navy' : 'text-muted data-hovered:text-ink',
-            focusRing,
+            focusRingFor(tone),
           )}
         >
           <Close />
