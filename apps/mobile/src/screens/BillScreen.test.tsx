@@ -360,7 +360,9 @@ describe('BillScreen at the edges', () => {
     await renderWithStore(<BillScreen congress={117} type="hr" number={1} />);
     expect(await screen.findByText('H.R. 1, 117th Congress')).toBeTruthy();
     expect(screen.getByText('H. Rept. 117-1')).toBeTruthy();
-    await fireEvent.press(screen.getByText(/^Estimate/));
+    // no arrow: the hint says where it goes
+    expect(screen.getByRole('link', { name: 'Estimate' })).toHaveProp('accessibilityHint', 'Opens outside the app');
+    await fireEvent.press(screen.getByText('Estimate'));
     expect(open).toHaveBeenCalledWith('https://www.cbo.gov/x');
   });
 
