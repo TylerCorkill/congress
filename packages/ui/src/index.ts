@@ -60,6 +60,8 @@ export { DivergingBars } from './DivergingBars';
 export type { DivergingBarsProps, DivergingRow } from './DivergingBars';
 export { ShareBars, sharePct } from './ShareBars';
 export type { ShareBarsProps, ShareRow } from './ShareBars';
+export { PartySplit } from './PartySplit';
+export type { PartySplitProps } from './PartySplit';
 
 // roll calls: presentational
 export { VoteTotals, voteShares } from './VoteTotals';

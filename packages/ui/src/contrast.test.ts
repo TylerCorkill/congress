@@ -17,7 +17,8 @@ const contrast = (a: string, b: string) => {
 
 type Pairs = [on: ColorToken[], fg: ColorToken[]];
 const pages: ColorToken[] = ['bg', 'surface'];
-// Body text and meaning carried by text color, including the old names still in use.
+// Body text and meaning carried by text color, including the old names still in use. The
+// party names of PartySplit are on a Frame's `surface`.
 const TEXT: Pairs[] = [
   [pages, ['text', 'muted', 'accent', 'dem', 'rep', 'ind', 'yes', 'no', 'gold', 'success', 'warning', 'danger']],
   [['button', 'buttonHover', 'accent'], ['onButton']],
