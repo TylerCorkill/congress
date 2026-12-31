@@ -46,3 +46,9 @@ export { DivergingBars } from './DivergingBars';
 export type { DivergingBarsProps, DivergingRow } from './DivergingBars';
 export { ShareBars, sharePct } from './ShareBars';
 export type { ShareBarsProps, ShareRow } from './ShareBars';
+
+// roll calls: presentational
+export { VoteTotals, voteShares } from './VoteTotals';
+export type { VoteTotalsProps } from './VoteTotals';
+export { PartyVoteTable } from './PartyVoteTable';
+export type { PartyVote, PartyVoteTableProps } from './PartyVoteTable';
