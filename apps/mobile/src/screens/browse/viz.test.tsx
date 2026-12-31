@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, jest, test } from '@jest/globals';
+import { AccessibilityInfo } from 'react-native';
 import { fireEvent, renderWithStore, screen } from '@congress/test-utils/native';
 import * as vizHooks from '@congress/core/browse/viz';
 import { COLLECTION_VIZ } from './viz';
@@ -159,7 +160,7 @@ describe('a chart section', () => {
   });
 
   test('the status text goes with the chart', async () => {
-    hook('useMeetingsViz').mockReturnValue({ demoKey: false, title: 'Calendar', blurb: '', count: '3 meetings', canFill: false, upcoming: [], strips: [{}], picked: null });
+    hook('useMeetingsViz').mockReturnValue({ demoKey: false, title: 'Calendar', blurb: '', count: '3 meetings', canFill: false, upcoming: [], strips: [{ name: 'House', days: new Map() }], start: 0, weeks: 1, today: 0, picked: null, pickedList: [] });
     await render('meetings');
     expect(screen.getByText('3 meetings')).toBeTruthy();
     await fireEvent.press(screen.getByRole('button', { name: 'Hide chart' }));
@@ -231,7 +232,7 @@ describe('chart loading failures', () => {
     expect(retry).toHaveBeenCalled();
 
     const fillIn = jest.fn();
-    hook('useMeetingsViz').mockReturnValue({ demoKey: false, title: 'Calendar', blurb: '', count: '', canFill: true, fillIn, fillError: new Error('List down'), upcoming: [], strips: [{}], picked: null });
+    hook('useMeetingsViz').mockReturnValue({ demoKey: false, title: 'Calendar', blurb: '', count: '', canFill: true, fillIn, fillError: new Error('List down'), upcoming: [], strips: [], none: 'None.', picked: null });
     await render('meetings');
     expect(screen.getByText('List down')).toBeTruthy();
     await fireEvent.press(screen.getByRole('button', { name: 'Try again' }));
@@ -240,60 +241,79 @@ describe('chart loading failures', () => {
 });
 
 describe('committee meetings calendar', () => {
-  const meeting = (over: object = {}) => ({ date: '2025-03-04T15:00:00Z', title: 'Markup', chamber: 'House', committees: 'Ways and Means', href: '/committee-meeting/119/house/1', ...over });
+  const record = (key: string, title: string) => ({ key, number: '10:00 a.m., Mar 4', title, href: `/committee-meeting/119/house/${key}`, meta: 'Ways and Means', status: 'Hearing', testID: '' });
+  const day = Date.UTC(2025, 2, 4);
   const state = (over: object = {}) => ({
     demoKey: false,
-    title: 'Meetings calendar',
+    title: 'Committee calendar',
     blurb: '',
-    count: '3 meetings',
+    count: '3 meetings loaded',
+    announce: '',
     canFill: false,
     filling: false,
     fillIn: jest.fn(),
+    fillError: null,
     fillHint: 'Loads the rest',
     fillLabel: 'Load all meetings',
+    waiting: false,
+    none: 'No meetings loaded for this Congress.',
+    noneUpcoming: 'No upcoming meetings among those loaded.',
     upcoming: [],
-    strips: [],
-    start: 0,
-    weeks: 10,
-    today: '2025-03-01',
+    strips: [{ name: 'House', days: new Map([[day, [{ title: 'Markup' }]]]) }],
+    start: Date.UTC(2025, 1, 3),
+    weeks: 8,
+    today: day,
     setPicked: jest.fn(),
     picked: null,
     pickedTitle: '',
     pickedList: [],
+    pickedAnnounce: '',
     ...over,
   });
+  const show = (over: object = {}) => {
+    const model = state(over);
+    hook('useMeetingsViz').mockReturnValue(model);
+    return render('meetings').then((r) => ({ model, ...r }));
+  };
 
   test('on the demo key the calendar is replaced by a key notice', async () => {
-    hook('useMeetingsViz').mockReturnValue(state({ demoKey: true }));
-    await render('meetings');
+    await show({ demoKey: true });
     expect(screen.getByText(/needs a congress.gov API key/)).toBeTruthy();
-    expect(screen.queryByText('3 meetings')).toBeNull();
+    expect(screen.queryByText('3 meetings loaded')).toBeNull();
   });
 
   test('before any details arrive it waits; "Load all meetings" runs the fill', async () => {
-    const fillIn = jest.fn();
-    hook('useMeetingsViz').mockReturnValue(state({ canFill: true, fillIn }));
-    await render('meetings');
+    const { model } = await show({ strips: [], waiting: true, canFill: true });
     expect(screen.getByText('Waiting for meeting details…')).toBeTruthy();
     await fireEvent.press(screen.getByText('Load all meetings'));
-    expect(fillIn).toHaveBeenCalledTimes(1);
+    expect(model.fillIn).toHaveBeenCalledTimes(1);
   });
 
-  test('upcoming meetings: a status other than scheduled is tagged, a scheduled one is not', async () => {
-    hook('useMeetingsViz').mockReturnValue(state({ strips: [{}], upcoming: [meeting({ status: 'Postponed' }), meeting({ title: 'Hearing', href: '/committee-meeting/119/house/2', status: 'Scheduled' })] }));
-    await render('meetings');
-    expect(screen.getByText('Coming up')).toBeTruthy();
-    expect(screen.getAllByText('Postponed')).toHaveLength(1);
-    expect(screen.getByText('Hearing')).toBeTruthy();
-    expect(screen.getByTestId('chart:CalendarHeatmap')).toBeTruthy();
+  test('coming up with its rows, a day of the calendar, and the table', async () => {
+    const { model, navigator } = await show({ upcoming: [record('1', 'Markup')] });
+    expect(screen.getByRole('header', { name: 'Coming up' })).toBeTruthy();
+    expect(screen.getByText('10:00 a.m., Mar 4')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('link', { name: 'Markup' }));
+    expect(navigator.push).toHaveBeenCalledWith('/committee-meeting/119/house/1');
+    await fireEvent.press(screen.getByRole('button', { name: /^House, Tuesday, March 4, 1 meeting/ }));
+    expect(model.setPicked).toHaveBeenCalledWith(expect.objectContaining({ strip: 'House', t: day }));
+    await fireEvent.press(screen.getByRole('button', { name: 'View as table' }));
+    expect(screen.getByText('Mar 4, 2025')).toBeTruthy();
   });
 
-  test('a picked day lists its meetings under its title', async () => {
-    hook('useMeetingsViz').mockReturnValue(state({ strips: [{}], picked: { t: 1 }, pickedTitle: 'Tuesday, Mar 4', pickedList: [meeting(), meeting({ title: 'Second', href: '/committee-meeting/119/house/9' })] }));
-    const { navigator } = await render('meetings');
-    expect(screen.getByText('Tuesday, Mar 4')).toBeTruthy();
-    await fireEvent.press(screen.getByText('Second'));
-    expect(navigator.push).toHaveBeenCalledWith('/committee-meeting/119/house/9');
+  test('a picked day lists its meetings under its title, and it and a finished fill are read out', async () => {
+    const said = jest.spyOn(AccessibilityInfo, 'announceForAccessibility');
+    await show({ picked: { strip: 'House', t: day }, pickedTitle: 'House, Mar 4, 2025', pickedList: [record('2', 'Briefing')], pickedAnnounce: 'House, Mar 4, 2025, 1 meeting', announce: '3 meetings loaded' });
+    expect(screen.getByRole('header', { name: 'House, Mar 4, 2025' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Briefing' })).toBeTruthy();
+    expect(said.mock.calls.map((c) => c[0])).toEqual(['3 meetings loaded', 'House, Mar 4, 2025, 1 meeting']);
+  });
+
+  test('nothing coming up, and nothing loaded at all', async () => {
+    await show();
+    expect(screen.getByText('No upcoming meetings among those loaded.')).toBeTruthy();
+    await show({ strips: [] });
+    expect(screen.getByText('No meetings loaded for this Congress.')).toBeTruthy();
   });
 });
 

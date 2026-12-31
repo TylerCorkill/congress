@@ -9,7 +9,7 @@ import { rollCall, senateVote301, senateVoteList, senateVoteListItem } from '@co
 import { ChartGallery } from './Gallery';
 
 jest.mock('.', () =>
-  require('@congress/test-utils/fixtures/mobile-stubs').stubCharts(jest.requireActual('.'), { CalendarHeatmap: { t: Date.now(), strip: 'House', list: [{ href: '/a', title: 'A meeting' }, { href: '/b', title: '' }] } }),
+  require('@congress/test-utils/fixtures/mobile-stubs').stubCharts(jest.requireActual('.')),
 );
 
 let stub: FetchStub;
@@ -39,8 +39,10 @@ const routes = (): StubRoutes => ({
   're:^/api/votes/senate/119/\\d$': { body: senateVoteList({ votes: [senateVoteListItem({ issue: 'PN12-3', question: 'On the Nomination', result: 'Confirmed' })] }) },
   '/api/cg/daily-congressional-record': { body: { dailyCongressionalRecord: [{ volumeNumber: 170, issueNumber: 1 }] } },
   '/api/cg/daily-congressional-record/170/1': { body: { issue: { issueDate: '2024-01-03', volumeNumber: 170, issueNumber: 1, fullIssue: { sections: [{ name: 'Senate', startPage: 'S1', endPage: 'S4' }] } } } },
-  '/api/cg/committee-meeting/119': { body: { committeeMeetings: [{ eventId: '1', congress: 119, chamber: 'House' }] } },
+  '/api/cg/committee-meeting/119': { body: { committeeMeetings: [{ eventId: '1', congress: 119, chamber: 'House' }, { eventId: '2', congress: 119, chamber: 'House' }] } },
   '/api/cg/committee-meeting/119/house/1': { body: { committeeMeeting: { eventId: '1', congress: 119, chamber: 'House', title: 'M', date: new Date().toISOString(), meetingStatus: 'Scheduled', committees: [{ name: 'Judiciary' }] } } },
+  // untitled, on the same day
+  '/api/cg/committee-meeting/119/house/2': { body: { committeeMeeting: { eventId: '2', congress: 119, chamber: 'House', date: new Date().toISOString() } } },
   '/api/cg/member/S000148/sponsored-legislation': { body: sponsoredEnvelope([...sponsored(118, 30), ...sponsored(117, 30)], { pagination: { count: 60 } }) },
 });
 
@@ -52,6 +54,11 @@ describe('ChartGallery', () => {
     await new Promise((r) => setTimeout(r, 400));
     for (const c of screen.getAllByTestId(/^chart:/)) await fireEvent.press(c);
     await tapAll(screen, fireEvent as never);
+    if (only === 'browse') {
+      const [day] = await screen.findAllByRole('button', { name: /, 2 meetings/ });
+      await fireEvent.press(day!);
+      expect(screen.getByText('Untitled meeting')).toBeTruthy();
+    }
   });
 
   test('the seat charts are live votes, or labelled fixtures when the server has neither', async () => {

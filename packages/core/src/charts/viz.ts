@@ -6,7 +6,6 @@ import { countTicks, fmtUTC, g, line, pct, r1, rect, text, timeTicks, type Color
 //   marginBarsScene:  roll calls in date order, bar height = Yes minus No
 //   barRows:          labelled horizontal bars (nomination pipeline, bill stages): plain layout data
 //   marginsScene:     Senate nomination votes by date and margin
-//   calendarScene:    committee meetings per day, one strip per chamber
 //   recordScene:      Congressional Record pages per issue, stacked by section
 //   treemapScene:     sponsored bills by policy area (optional party strip per tile)
 //   monthBarsScene:   a small count-per-month bar strip
@@ -234,86 +233,12 @@ export function marginsTable({ votes }: { votes: MarginVote[] }): DataTable {
   };
 }
 
-// ---------- committee calendar ----------
-
-const LEVELS = [0, 1, 3, 6, 10]; // meetings per day for each shade step
-const SHADE = [0, 0.25, 0.45, 0.7, 1];
-const levelOf = (n: number) => LEVELS.reduce((lv, min, i) => (n >= min ? i : lv), 0);
-const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-/** The calendar's "Fewer … More" key: one swatch per shade step. */
-export const CALENDAR_SHADES: LegendItem[] = LEVELS.map((_, lv) => (lv ? { color: 'var(--mark)', text: '', opacity: SHADE[lv] } : { color: 'var(--surface-2)', text: '' }));
+// ---------- committee calendar (drawn by MeetingCalendar in @congress/ui) ----------
 
 export type CalendarMeeting = { title?: string };
 export type CalendarStrip<M extends CalendarMeeting> = { name: string; days: Map<number, M[]> };
 export type CalendarPick<M> = { t: number; list: M[]; strip: string };
 export type CalendarProps<M extends CalendarMeeting> = { strips: CalendarStrip<M>[]; start: number; weeks: number; today: number };
-
-export function calendarScene<M extends CalendarMeeting>({ strips, start, weeks, today }: CalendarProps<M>, w: number): Scene<CalendarPick<M>> {
-  const L = 34;
-  const cell = Math.max(8, Math.min(22, Math.floor((w - L) / weeks) - 3));
-  const pitch = cell + 3;
-  const stripH = 7 * pitch + 30;
-  const H = strips.length * stripH + 16; // + a row of month labels
-  const monthStarts: number[] = [];
-  for (let wk = 0; wk < weeks; wk++) {
-    const t0 = start + wk * 7 * DAY_MS;
-    if (wk === 0 || new Date(t0).getUTCMonth() !== new Date(t0 - 7 * DAY_MS).getUTCMonth()) monthStarts.push(wk);
-  }
-  // The first column's month is partial: drop its name when the next one would collide with it.
-  if (monthStarts.length > 1 && monthStarts[1] < 3) monthStarts.shift();
-  const months: Mark[] = monthStarts.map((wk) => text(L + wk * pitch, H - 2, fmtUTC(start + wk * 7 * DAY_MS, { month: 'short' }), 'tick'));
-  const targets: Target<CalendarPick<M>>[] = [];
-  const marks: Mark[] = strips.map((strip, si) => {
-    const top = si * stripH;
-    const total = [...strip.days.values()].reduce((n, l) => n + l.length, 0);
-    const cells: Mark[] = [];
-    for (let wk = 0; wk < weeks; wk++) {
-      for (let d = 0; d < 7; d++) {
-        const t = start + (wk * 7 + d) * DAY_MS;
-        const list = strip.days.get(t) || [];
-        const lv = levelOf(list.length);
-        const tip: Tip = [{ head: [{ b: `${strip.name} · ${fmtDay(t)}` }] }, { text: list.length ? `${list.length} meeting${list.length === 1 ? '' : 's'}` : 'No meetings' }];
-        if (list.length) {
-          tip.push({ list: list.slice(0, 5).map((m) => m.title || 'Untitled') });
-          if (list.length > 5) tip.push({ text: `and ${list.length - 5} more`, muted: true });
-          tip.push({ hint: 'Click to list them' });
-        }
-        const ti = targets.push(list.length ? { tip, pick: { t, list, strip: strip.name } } : { tip }) - 1;
-        cells.push(
-          rect(L + wk * pitch, top + 22 + d * pitch, cell, cell, {
-            rx: 2.5,
-            target: ti,
-            style: {
-              ...(lv ? { fill: 'var(--mark)', fillOpacity: SHADE[lv] } : { fill: 'var(--surface-2)' }),
-              ...(t === today ? { stroke: 'var(--text)', strokeWidth: 1.5 } : {}),
-            },
-          }),
-        );
-      }
-    }
-    return g([
-      text(0, top + 13, strip.name, 'lbl'),
-      text(L + 70, top + 13, `${total.toLocaleString()} meeting${total === 1 ? '' : 's'}`, 'tick'),
-      ...[0, 2, 4].map((d) => text(0, top + 22 + d * pitch + cell - 2, DAYS[d], 'tick')),
-      ...cells,
-    ]);
-  });
-  return { w, h: H, label: 'Committee meetings per day', marks: [...marks, ...months], targets };
-}
-
-export function calendarTable<M extends CalendarMeeting>({ strips }: CalendarProps<M>): DataTable {
-  return {
-    caption: 'Committee meetings per day (days with meetings)',
-    columns: ['Chamber', 'Day', 'Meetings'],
-    rows: strips.flatMap((st) =>
-      [...st.days.entries()]
-        .filter(([, l]) => l.length)
-        .sort((a, b) => a[0] - b[0])
-        .map(([t, l]) => [st.name, fmtDay(t), l.length]),
-    ),
-    numeric: [false, false, true],
-  };
-}
 
 // ---------- Congressional Record pages ----------
 

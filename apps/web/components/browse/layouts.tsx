@@ -64,6 +64,24 @@ export function CommitteeColumns({ columns }: { columns: CommitteeColumn[] }) {
 
 // ---------- meetings ----------
 
+/** A committee meeting without its day: the time, then the title, committee, and type or that it's off. */
+export function MeetingRow({ record: r }: { record: ListRecord }) {
+  return (
+    <li
+      data-testid={r.testID}
+      className="grid grid-cols-1 gap-x-5.5 gap-y-1 border-t border-line py-4 tablet:grid-cols-[112px_minmax(0,1fr)_130px] desktop:grid-cols-[150px_minmax(0,1fr)_190px]"
+    >
+      {/* An undated meeting keeps the column. */}
+      <span className="num min-w-0 font-bold">{r.number}</span>
+      <div className="min-w-0 wrap-anywhere">
+        <Title record={r} className="-my-2.5 inline-block py-2.5 font-serif text-item" />
+        {r.meta && <div className="mt-0.75 text-muted">{r.meta}</div>}
+      </div>
+      <span className="min-w-0 wrap-anywhere">{r.status}</span>
+    </li>
+  );
+}
+
 export function MeetingDays({ days }: { days: MeetingDay[] }) {
   if (!days.length) return null;
   return (
@@ -72,24 +90,9 @@ export function MeetingDays({ days }: { days: MeetingDay[] }) {
         <section key={d.key} className="min-w-0">
           <h2 className="m-0 pb-3.5 text-panel">{d.heading}</h2>
           <ul className={list}>
-            {d.rows.map((row) => {
-              const r = recordOf(row);
-              return (
-                <li
-                  key={r.key}
-                  data-testid={r.testID}
-                  className="grid grid-cols-1 gap-x-5.5 gap-y-1 border-t border-line py-4 tablet:grid-cols-[112px_minmax(0,1fr)_130px] desktop:grid-cols-[150px_minmax(0,1fr)_190px]"
-                >
-                  {/* An undated meeting keeps the column. */}
-                  <span className="num min-w-0 font-bold">{r.number}</span>
-                  <div className="min-w-0 wrap-anywhere">
-                    <Title record={r} className="-my-2.5 inline-block py-2.5 font-serif text-item" />
-                    {r.meta && <div className="mt-0.75 text-muted">{r.meta}</div>}
-                  </div>
-                  <span className="min-w-0 wrap-anywhere">{r.status}</span>
-                </li>
-              );
-            })}
+            {d.rows.map((row) => (
+              <MeetingRow key={row.k} record={recordOf(row)} />
+            ))}
           </ul>
         </section>
       ))}

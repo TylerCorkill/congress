@@ -2,9 +2,6 @@
 
 import {
   barRows,
-  CALENDAR_SHADES,
-  calendarScene,
-  calendarTable,
   congressBarsScene,
   congressBarsTable,
   MARGINS_LEGEND,
@@ -24,9 +21,6 @@ import {
   treemapScene,
   treemapTable,
   type BarRow,
-  type CalendarMeeting,
-  type CalendarProps,
-  type CalendarPick,
   type MarginBar,
   type MarginVote,
   type PartyPoint,
@@ -43,7 +37,6 @@ import { SceneSvg } from './draw';
 //   BarRows:         labelled horizontal bars (nomination pipeline, bill stages)
 //   ShareBar:        one 100% bar split by row
 //   MarginsChart:    Senate nomination votes by date and margin
-//   CalendarHeatmap: committee meetings per day, one strip per chamber
 //   RecordChart:     Congressional Record pages per issue, stacked by section
 //   Treemap:         sponsored bills by policy area (optional party strip per tile)
 //   MonthBars:       a small count-per-month bar strip
@@ -54,8 +47,6 @@ export {
   QUADRANTS,
   RECORD_SECTIONS,
   type BarRow,
-  type CalendarMeeting,
-  type CalendarStrip,
   type MarginBar,
   type MarginVote,
   type PartyPoint,
@@ -134,25 +125,6 @@ export function MarginsChart({ votes, start, end, onSelect }: { votes: MarginVot
     <>
       <Legend items={legendOf(MARGINS_LEGEND)} />
       <ChartFrame draw={(w) => <SceneSvg scene={marginsScene({ votes, start, end }, w)} onPick={onSelect} />} table={() => marginsTable({ votes })} />
-    </>
-  );
-}
-
-// ---------- committee calendar ----------
-
-export function CalendarHeatmap<M extends CalendarMeeting>({ onPick, ...props }: CalendarProps<M> & { onPick: (p: CalendarPick<M>) => void }) {
-  return (
-    <>
-      <div className="legend chart-legend">
-        <span>Fewer</span>
-        {CALENDAR_SHADES.map((s, lv) => (
-          <span key={lv}>
-            <i style={{ background: s.color, ...(s.opacity != null ? { opacity: s.opacity } : {}), borderRadius: 3 }} />
-          </span>
-        ))}
-        <span>More</span>
-      </div>
-      <ChartFrame draw={(w) => <SceneSvg scene={calendarScene(props, w)} onPick={onPick} />} table={() => calendarTable(props)} />
     </>
   );
 }

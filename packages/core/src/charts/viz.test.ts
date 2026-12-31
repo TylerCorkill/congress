@@ -3,9 +3,6 @@ import { DAY_MS } from '../format';
 import type { Mark, Scene, Tip } from './scene';
 import {
   barRows,
-  calendarScene,
-  calendarTable,
-  CALENDAR_SHADES,
   congressBarsScene,
   congressBarsTable,
   fitName,
@@ -182,78 +179,6 @@ describe('senate margins', () => {
       ['Jan 10, 2025', 'Confirmation', '+90', 'Passed'],
       ['Feb 10, 2025', 'End debate', '-5', 'Failed'],
     ]);
-  });
-});
-
-describe('calendar', () => {
-  type M = { title?: string };
-  const start = T('2025-01-06'); // a Monday
-  const day = (n: number) => start + n * DAY_MS;
-  const strips = () => [
-    {
-      name: 'House',
-      days: new Map<number, M[]>([
-        [day(0), [{ title: 'One' }]],
-        [day(1), Array.from({ length: 7 }, (_, i) => ({ title: `m${i}` }))],
-        [day(2), [{}, { title: 'Two' }]],
-        [day(3), []],
-        [day(40), [{ title: 'Late' }]],
-      ]),
-    },
-    { name: 'Senate', days: new Map<number, M[]>() },
-  ];
-
-  test('scene: shading levels, today, picks, tips', () => {
-    const sc = calendarScene({ strips: strips(), start, weeks: 8, today: day(2) }, 400);
-    expect(sc.label).toBe('Committee meetings per day');
-    expect(sc.targets).toHaveLength(2 * 8 * 7);
-    const picked = sc.targets.filter((t) => t.pick);
-    expect(picked.map((t) => t.pick!.list.length)).toEqual([1, 7, 2, 1]);
-    expect(picked[0].pick).toMatchObject({ t: day(0), strip: 'House' });
-    expect(picked[1].tip).toEqual([
-      { head: [{ b: 'House · Jan 7, 2025' }] },
-      { text: '7 meetings' },
-      { list: ['m0', 'm1', 'm2', 'm3', 'm4'] },
-      { text: 'and 2 more', muted: true },
-      { hint: 'Click to list them' },
-    ]);
-    expect(picked[0].tip[1]).toEqual({ text: '1 meeting' });
-    expect(picked[2].tip[2]).toEqual({ list: ['Untitled', 'Two'] });
-    expect(sc.targets[3].tip[1]).toEqual({ text: 'No meetings' });
-    const cells = flat(sc.marks).filter((m) => m.kind === 'rect');
-    expect(cells.filter((c) => c.style?.stroke === 'var(--text)')).toHaveLength(2); // today in both strips
-    expect(cells.map((c) => c.style?.fillOpacity).filter(Boolean)).toEqual([0.25, 0.7, 0.25, 0.25]);
-    expect(texts(sc.marks)).toEqual(expect.arrayContaining(['House', 'Mon', 'Wed', 'Fri', 'Jan', 'Feb']));
-    expect(texts(sc.marks)).toContain('Senate');
-    expect(texts(sc.marks)).toContain('0 meetings');
-  });
-
-  test('1 meeting total is singular; wide and narrow cell sizes; first month label dropped when it would collide', () => {
-    const one = [{ name: 'House', days: new Map<number, M[]>([[start, [{ title: 'x' }]]]) }];
-    expect(texts(calendarScene({ strips: one, start, weeks: 4, today: 0 }, 1000).marks)).toContain('1 meeting');
-    const wide = calendarScene({ strips: one, start, weeks: 4, today: 0 }, 1000);
-    const narrow = calendarScene({ strips: one, start, weeks: 52, today: 0 }, 200);
-    expect(wide.h).toBeGreaterThan(narrow.h);
-    const m = start + 21 * DAY_MS; // Monday Jan 27: week 1 starts Feb 3
-    const labels = texts(calendarScene({ strips: one, start: m, weeks: 3, today: 0 }, 400).marks).filter((t) => /^(Jan|Feb)$/.test(t));
-    expect(labels).toEqual(['Feb']);
-  });
-
-  test('table lists days with meetings, sorted', () => {
-    const t = calendarTable({ strips: strips(), start, weeks: 8, today: 0 });
-    expect(t.rows).toEqual([
-      ['House', 'Jan 6, 2025', 1],
-      ['House', 'Jan 7, 2025', 7],
-      ['House', 'Jan 8, 2025', 2],
-      ['House', 'Feb 15, 2025', 1],
-    ]);
-    expect(t.numeric).toEqual([false, false, true]);
-  });
-
-  test('shade legend', () => {
-    expect(CALENDAR_SHADES).toHaveLength(5);
-    expect(CALENDAR_SHADES[0].color).toBe('var(--surface-2)');
-    expect(CALENDAR_SHADES[4]).toMatchObject({ color: 'var(--mark)', opacity: 1 });
   });
 });
 

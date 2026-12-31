@@ -14,17 +14,17 @@ import { useRollCall } from '@congress/core/views/rollCall';
 import type { RollCall, VoteMember, VoteRef } from '@congress/core/votes';
 import { congressBuckets, monthBuckets, reachRows, type FPItem } from '@congress/core/fingerprint';
 import { progressData, supportData, voteChartRow } from '@congress/core/charts/bill';
-import { calMeetings, houseVotePoints, CHAMBER_COLOR, CHAMBER_MAP_LEGEND, meetingCalendar, nominationVotes, partyLinePoints, recordIssues, voteMarginBars, votesMapLabel, type CalMeeting } from '@congress/core/charts/browse';
+import { calMeetings, houseVotePoints, CHAMBER_COLOR, CHAMBER_MAP_LEGEND, meetingCalendar, meetingCalendarTable, nominationVotes, partyLinePoints, recordIssues, voteMarginBars, votesMapLabel, type CalMeeting } from '@congress/core/charts/browse';
 import { areaTiles, HALF_LINE_NOTE, PARTY_COLOR, type StateTileData } from '@congress/core/charts/fingerprint';
 import { STATE_GRID, stateName } from '@congress/core/fingerprint';
 import type { CalendarPick } from '@congress/core/charts/viz';
 import { useTheme } from '~/theme';
-import { Button, Card, DivergingBars, ShareBars, StateTileMap } from '@congress/ui';
+import { Button, Card, DivergingBars, MeetingCalendar, ShareBars, StateTileMap } from '@congress/ui';
 import { Screen, Text as Txt } from '@congress/ui/native';
 import {
   AmendmentLegend,
   BarRows,
-  CalendarHeatmap,
+  TableToggle,
   CongressBars,
   MarginBars,
   MarginsChart,
@@ -309,7 +309,14 @@ function BrowseCharts() {
         {issueBars.length ? <RecordChart issues={issueBars} onSelect={(i) => nav.push(issues[i].href)} /> : <Waiting what="issues" />}
       </Section>
       <Section title="Committee calendar (meetings)">
-        {cal.strips.length ? <CalendarHeatmap strips={cal.strips} start={cal.start} weeks={cal.weeks} today={cal.today} onPick={setPickedDay} /> : <Waiting what="meetings" />}
+        {cal.strips.length ? (
+          <>
+            <MeetingCalendar strips={cal.strips} start={cal.start} weeks={cal.weeks} today={cal.today} selected={picked} onSelect={setPickedDay} />
+            <TableToggle table={() => meetingCalendarTable(cal)} />
+          </>
+        ) : (
+          <Waiting what="meetings" />
+        )}
         {picked && (
           <View style={{ gap: 4 }}>
             <Txt token="heading">

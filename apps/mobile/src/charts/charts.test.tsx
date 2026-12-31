@@ -7,7 +7,6 @@ import {
   AmendmentLegend,
   Legend,
   BarRows,
-  CalendarHeatmap,
   CongressBars,
   MarginBars,
   MarginsChart,
@@ -46,8 +45,8 @@ jest.mock('@congress/core/charts/viz', () => {
   const fns = (names: string[], make: unknown) => Object.fromEntries(names.map((n) => [n, jest.fn(make as never)]));
   return {
     ...actual,
-    ...fns(['partyMapScene', 'marginBarsScene', 'marginsScene', 'calendarScene', 'recordScene', 'treemapScene', 'monthBarsScene', 'congressBarsScene'], (_d: unknown, w: number) => scene(w)),
-    ...fns(['partyMapTable', 'marginBarsTable', 'marginsTable', 'calendarTable', 'recordTable', 'treemapTable', 'monthBarsTable', 'congressBarsTable'], table),
+    ...fns(['partyMapScene', 'marginBarsScene', 'marginsScene', 'recordScene', 'treemapScene', 'monthBarsScene', 'congressBarsScene'], (_d: unknown, w: number) => scene(w)),
+    ...fns(['partyMapTable', 'marginBarsTable', 'marginsTable', 'recordTable', 'treemapTable', 'monthBarsTable', 'congressBarsTable'], table),
   };
 });
 
@@ -159,11 +158,6 @@ describe('viz charts', () => {
 
   test('MarginsChart', async () => {
     await measured(<MarginsChart votes={[]} start={0} end={1} onSelect={jest.fn()} />, 'viz table row');
-  });
-
-  test('CalendarHeatmap draws its legend then the chart', async () => {
-    await measured(<CalendarHeatmap strips={[]} start={0} weeks={4} today={1} onPick={jest.fn()} />, 'viz table row');
-    expect(screen.getByText('Fewer', { includeHiddenElements: true })).toBeTruthy();
   });
 
   test('RecordChart', async () => {
