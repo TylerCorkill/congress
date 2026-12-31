@@ -4,11 +4,11 @@ import Link from 'next/link';
 import { useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 import {
-  Button, DetailLayout, FactList, Frame, LinkButton, LoadingRows, Notice, Party, PartyVoteTable, Pill, RadioGroup, RecordHero, RecordSection, SearchField, SegmentedControl, Select,
-  VoteTag, VoteTotals, cx, shownFacts, type PillTone,
+  Button, DetailLayout, FactList, Frame, LinkButton, LoadingRows, Notice, PartyVoteTable, Pill, RadioGroup, RecordHero, RecordSection, SearchField, Select,
+  VoteTotals, cx, shownFacts, type PillTone,
 } from '@congress/ui';
 import { toError } from '@congress/core/fetching';
-import { PARTY_NAME, partyKey, safeUrl, STATES, type PartyKey } from '@congress/core/format';
+import { PARTY_NAME, partyKey, safeUrl, type PartyKey } from '@congress/core/format';
 import {
   countLine,
   FIRST_ROWS,
@@ -23,8 +23,7 @@ import {
   type VoteChoice,
 } from '@congress/core/memberList';
 import { memberHref } from '@congress/core/routes';
-import { crossedSet, partyTotalsOf, voteOutcome, VOTE_LABEL, type PartyTotals, type RollCall, type VoteCast, type VoteFact, type VoteMember } from '@congress/core/votes';
-import { Panel, PanelHead } from '../../page';
+import { partyTotalsOf, voteOutcome, type PartyTotals, type VoteCast, type VoteFact, type VoteMember } from '@congress/core/votes';
 
 // Pieces shared by the roll-call pages (/vote/senate/..., /house-vote/...) and the Votes list.
 
@@ -38,55 +37,6 @@ export function ResultPill({ result, strong = false }: { result: string; strong?
   const o = voteOutcome(result);
   const tone: PillTone = o === 'failed' ? 'bad' : o === 'passed' ? (strong ? 'law' : 'passed') : 'neutral';
   return <Pill tone={tone}>{result}</Pill>;
-}
-
-// ---------- totals ----------
-
-export { measureHref, partyTotalsOf, totalsTiles, VOTE_LABEL, withBioguide, type PartyTotals } from '@congress/core/votes';
-export { useSenateBioguide } from '@congress/core/views/rollCall';
-
-// Party / Yea / Nay / (Present) / Not voting.
-export function PartyTable({ rows }: { rows: PartyTotals[] }) {
-  const present = rows.some((r) => r.present);
-  // Narrower columns on a phone, so the party pill ("Independents") keeps its width.
-  const cols = present
-    ? 'grid-cols-[minmax(0,1fr)_32px_32px_64px_56px] md:grid-cols-[minmax(0,1fr)_56px_56px_64px_80px]'
-    : 'grid-cols-[minmax(0,1fr)_40px_40px_72px] md:grid-cols-[minmax(0,1fr)_64px_64px_88px]';
-  const head = ['Party', 'Yea', 'Nay', ...(present ? ['Present'] : []), 'Not voting'];
-  return (
-    <Panel padded={false} className="flex-[1_1_380px] overflow-hidden">
-      <div role="table" aria-label="Votes by party">
-        <div role="row" className={cx('grid gap-2 bg-surface-2 px-3 py-3 md:gap-3 md:px-5 text-label tracking-caps text-muted uppercase', cols)}>
-          {head.map((h, i) => (
-            <span key={h} role="columnheader" className={i ? 'text-right' : undefined}>
-              {h}
-            </span>
-          ))}
-        </div>
-        {rows.map((r) => (
-          <div key={r.party} role="row" className={cx('num grid gap-2 border-t border-line px-3 py-3 text-body md:gap-3 md:px-5', cols)}>
-            <span role="cell">
-              <Party party={r.party}>{PARTY_NAME[r.party]}</Party>
-            </span>
-            <span role="cell" className="text-right font-semibold">
-              {r.yes}
-            </span>
-            <span role="cell" className="text-right font-semibold">
-              {r.no}
-            </span>
-            {present && (
-              <span role="cell" className="text-right text-muted">
-                {r.present}
-              </span>
-            )}
-            <span role="cell" className="text-right text-muted">
-              {r.nv}
-            </span>
-          </div>
-        ))}
-      </div>
-    </Panel>
-  );
 }
 
 // ---------- header actions ----------
@@ -114,19 +64,19 @@ export function RollNav({ roll, last, href }: { roll: number; last?: number; hre
 const PARTY_VAR: Record<PartyKey, string> = { D: 'var(--c-D)', R: 'var(--c-R)', I: 'var(--c-I)' };
 const VOTE_ORDER: Record<VoteCast, number> = { Yes: 0, No: 1, Present: 2, 'Not Voting': 3 };
 
-// One dot per senator, grouped by party (D, I, R) then vote: filled for Yea, a ring for
-// Nay, grey for present or not voting.
+// One dot per senator, grouped by party (D, I, R) then vote: filled for Yes, a ring for
+// No, grey for present or not voting.
 export function SeatGrid({ members }: { members: VoteMember[] }) {
   const seats = useMemo(
     () => [...members].sort((a, b) => 'DIR'.indexOf(partyKey(a.party)) - 'DIR'.indexOf(partyKey(b.party)) || VOTE_ORDER[a.vote] - VOTE_ORDER[b.vote]),
     [members],
   );
   const t = partyTotalsOf(members);
-  const desc = t.map((r) => `${PARTY_NAME[r.party]}: ${r.yes} yea, ${r.no} nay, ${r.present + r.nv} not voting`).join('; ');
+  const desc = t.map((r) => `${PARTY_NAME[r.party]}: ${r.yes} yes, ${r.no} no, ${r.present + r.nv} not voting`).join('; ');
   return (
     <div
       role="img"
-      aria-label={`${members.length} seats, filled for Yea, outlined for Nay, grey for not voting, colored by party. ${desc}.`}
+      aria-label={`${members.length} seats, filled for Yes, outlined for No, grey for not voting, colored by party. ${desc}.`}
       className="grid grid-cols-[repeat(20,minmax(0,1fr))] gap-1 md:gap-1.5"
     >
       {seats.map((m, i) => {
@@ -135,101 +85,10 @@ export function SeatGrid({ members }: { members: VoteMember[] }) {
           m.vote === 'Yes'
             ? { background: c, borderColor: c }
             : m.vote === 'No'
-              ? { background: 'var(--surface)', borderColor: c }
+              ? { background: 'transparent', borderColor: c }
               : { background: 'var(--border)', borderColor: 'var(--border)' };
         return <span key={i} className="aspect-square rounded-full border-2" style={style} />;
       })}
-    </div>
-  );
-}
-
-// ---------- how members voted ----------
-
-type Show = 'all' | 'Yes' | 'No' | 'crossed';
-type GroupBy = 'state' | 'party' | 'vote';
-
-// The member list with a Yea / Nay / Crossed party filter and grouping. Each name links
-// to its member page when the Bioguide ID is known.
-export function MemberVotes({ data, title, note }: { data: RollCall; title: string; note?: ReactNode }) {
-  const [show, setShow] = useState<Show>('all');
-  const [group, setGroup] = useState<GroupBy>('state');
-  const crossed = useMemo(() => crossedSet(data.members), [data.members]);
-  const labels = VOTE_LABEL;
-  const list = data.members.filter((m) => (show === 'all' ? true : show === 'crossed' ? crossed.has(m) : m.vote === show));
-  const groups = new Map<string, VoteMember[]>();
-  const keyOf = (m: VoteMember) => (group === 'state' ? STATES[m.state] || m.state : group === 'party' ? PARTY_NAME[partyKey(m.party)] : labels[m.vote]);
-  const sorted = [...list].sort((a, b) =>
-    group === 'vote'
-      ? VOTE_ORDER[a.vote] - VOTE_ORDER[b.vote] || a.state.localeCompare(b.state)
-      : keyOf(a).localeCompare(keyOf(b)) || a.state.localeCompare(b.state) || a.name.localeCompare(b.name),
-  );
-  for (const m of sorted) groups.set(keyOf(m), [...(groups.get(keyOf(m)) || []), m]);
-  const count = (s: Show) => (s === 'all' ? data.members.length : s === 'crossed' ? crossed.size : data.members.filter((m) => m.vote === s).length);
-
-  return (
-    <Panel padded={false}>
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-3 border-b border-line px-5 py-3.5">
-        <PanelHead title={title} />
-        <SegmentedControl
-          aria-label="Show"
-          options={(
-            [
-              ['all', 'All'],
-              ['Yes', 'Yea'],
-              ['No', 'Nay'],
-              ['crossed', 'Crossed party'],
-            ] as [Show, string][]
-          ).map(([k, l]) => [k, `${l} (${count(k)})`])}
-          value={show}
-          onChange={setShow}
-        />
-        <span className="ml-auto flex items-center gap-2 text-small text-muted">
-          <Select
-            aria-label="Group by"
-            options={[
-              { id: 'state', label: 'Group by state' },
-              { id: 'party', label: 'Group by party' },
-              { id: 'vote', label: 'Group by vote' },
-            ]}
-            value={group}
-            onChange={(g) => setGroup(g as GroupBy)}
-          />
-        </span>
-      </div>
-      {list.length ? (
-        <div className={cx('px-5 pt-2 pb-4', group === 'state' ? 'grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-x-6' : 'flex flex-col gap-4')}>
-          {group === 'state'
-            ? sorted.map((m, i) => <MemberLine key={m.bioguideId || m.lisId || `${m.name}-${i}`} m={m} label={labels[m.vote]} />)
-            : [...groups].map(([g, ms]) => (
-                <section key={g} aria-label={g}>
-                  <h3 className="mt-2 mb-1 font-sans text-label tracking-caps text-muted uppercase">
-                    {g} <span className="num">· {ms.length}</span>
-                  </h3>
-                  <div className="grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-x-6">
-                    {ms.map((m, i) => (
-                      <MemberLine key={m.bioguideId || m.lisId || `${m.name}-${i}`} m={m} label={labels[m.vote]} />
-                    ))}
-                  </div>
-                </section>
-              ))}
-        </div>
-      ) : (
-        <p className="m-0 px-5 py-6 text-control text-muted">No members match.</p>
-      )}
-      {note && <p className="m-0 px-5 pb-4 text-small text-muted">{note}</p>}
-    </Panel>
-  );
-}
-
-function MemberLine({ m, label }: { m: VoteMember; label: string }) {
-  return (
-    <div className="flex min-h-11 items-center gap-2.5 border-b border-surface-2 py-2 text-control">
-      <span className="w-9 shrink-0 text-small font-semibold text-muted">{m.state}</span>
-      {m.bioguideId ? <Link href={memberHref(m.bioguideId)}>{m.name}</Link> : <span>{m.name}</span>}
-      <Party party={m.party}>{partyKey(m.party)}</Party>
-      <VoteTag vote={m.vote} className="ml-auto">
-        {label}
-      </VoteTag>
     </div>
   );
 }

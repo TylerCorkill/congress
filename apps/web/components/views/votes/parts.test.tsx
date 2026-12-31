@@ -1,10 +1,10 @@
-import { afterEach, describe, expect, test } from '@jest/globals';
+import { afterEach, describe, expect, jest, test } from '@jest/globals';
 import userEvent from '@testing-library/user-event';
-import { act, render, renderWithStore, screen, within } from '@congress/test-utils/render';
+import { act, render, screen } from '@congress/test-utils/render';
 import { renderToString } from 'react-dom/server';
-import { houseVote355Members, rollCall, voteMember } from '@congress/test-utils/fixtures/senate';
-import { crossedSet, partyTotalsOf, type VoteMember } from '@congress/core/votes';
-import { MemberVoteList, MemberVotes, PartyTable, ResultPill, RollNav, SeatGrid } from './parts';
+import { houseVote355Members, voteMember } from '@congress/test-utils/fixtures/senate';
+import { crossedSet, type VoteMember } from '@congress/core/votes';
+import { MemberVoteList, ResultPill, RollNav, SeatGrid, VoteActions, VoteOverview, VotePending } from './parts';
 
 const members = [
   voteMember(),
@@ -27,17 +27,6 @@ describe('ResultPill', () => {
   });
 });
 
-describe('PartyTable', () => {
-  test('has a Present column only when someone is present', () => {
-    const { rerender } = render(<PartyTable rows={partyTotalsOf(members)} />);
-    const table = screen.getByRole('table', { name: 'Votes by party' });
-    expect(within(table).getByText('Present')).toBeInTheDocument();
-    expect(within(table).getAllByRole('row')).toHaveLength(1 + 3);
-    rerender(<PartyTable rows={partyTotalsOf([members[0], members[1]])} />);
-    expect(screen.queryByText('Present')).toBeNull();
-  });
-});
-
 describe('RollNav', () => {
   test('previous only after the first roll, next only before the last', () => {
     const href = (r: number) => `/vote/${r}`;
@@ -55,63 +44,34 @@ describe('SeatGrid', () => {
   test('one dot per member, described for assistive tech', () => {
     const { container } = render(<SeatGrid members={members} />);
     expect(container.querySelectorAll('[role=img] > span')).toHaveLength(members.length);
-    expect(screen.getByRole('img')).toHaveAccessibleName(/6 seats.*Democrats: 0 yea|6 seats/);
+    expect(screen.getByRole('img')).toHaveAccessibleName(
+      '6 seats, filled for Yes, outlined for No, grey for not voting, colored by party. Democrats: 1 yes, 1 no, 1 not voting; Independents: 0 yes, 0 no, 1 not voting; Republicans: 1 yes, 1 no, 0 not voting.',
+    );
   });
 });
 
-describe('MemberVotes', () => {
-  const data = rollCall({ members });
-
-  test('lists everyone by state with links where the Bioguide ID is known', () => {
-    renderWithStore(<MemberVotes data={data} title="How senators voted" note="a note" />);
-    expect(screen.getByRole('heading', { name: 'How senators voted' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Wyden' })).toHaveAttribute('href', '/member/W000779');
-    expect(screen.getByText('Murkowski').closest('a')).toBeNull();
-    expect(screen.getByText('a note')).toBeInTheDocument();
-    expect(screen.getByRole('radio', { name: 'All (6)' })).toBeChecked();
+describe('the roll-call page pieces', () => {
+  test('actions: no previous on the first vote, and no record link without an address', () => {
+    const { rerender } = render(<VoteActions roll={1} last={2} href={(r) => `/v/${r}`} sourceLabel="Open on senate.gov" />);
+    expect(screen.getAllByRole('link').map((a) => a.textContent)).toEqual(['Vote 2']);
+    rerender(<VoteActions roll={1} last={1} href={(r) => `/v/${r}`} source="https://www.senate.gov/x.xml" sourceLabel="Open on senate.gov" />);
+    expect(screen.getByRole('link', { name: 'Open on senate.gov' })).toHaveAttribute('href', 'https://www.senate.gov/x.xml');
   });
 
-  test('filters to Yea, Nay and members who crossed their party', async () => {
-    const user = userEvent.setup();
-    renderWithStore(<MemberVotes data={data} title="T" />);
-    await user.click(screen.getByRole('radio', { name: /^Nay/ }));
-    expect(screen.getByText('Murkowski')).toBeInTheDocument();
-    expect(screen.queryByText('Wyden')).toBeNull();
-    await user.click(screen.getByRole('radio', { name: /^Yea/ }));
-    expect(screen.getByText('Wyden')).toBeInTheDocument();
+  test('facts link only when they have somewhere to go; without yes or no votes there is no totals section', () => {
+    render(<VoteOverview chamber="Senate" split="" parties={[]} facts={[{ label: 'Nomination', text: 'PN100', href: '/nomination/119/100' }, { label: 'Question', text: 'On the Nomination' }]} />);
+    expect(screen.getByRole('link', { name: 'PN100' })).toHaveAttribute('href', '/nomination/119/100');
+    expect(screen.queryByRole('link', { name: 'On the Nomination' })).toBeNull();
+    expect(screen.queryByRole('heading', { name: 'How the Senate voted' })).toBeNull();
   });
 
-  test('"Crossed party" shows members who voted against their party majority', async () => {
-    const user = userEvent.setup();
-    const rs = [
-      voteMember({ name: 'Cornyn', party: 'R', state: 'TX', vote: 'Yes' }),
-      voteMember({ name: 'Cruz', party: 'R', state: 'TX', vote: 'Yes', lisId: 'S2' }),
-      voteMember({ name: 'Paul', party: 'R', state: 'KY', vote: 'No', lisId: 'S3' }),
-    ];
-    renderWithStore(<MemberVotes data={rollCall({ members: rs })} title="T" />);
-    await user.click(screen.getByRole('radio', { name: /^Crossed party \(1\)/ }));
-    expect(screen.getByText('Paul')).toBeInTheDocument();
-    expect(screen.queryByText('Cornyn')).toBeNull();
-  });
-
-  test('an empty filter says no members match', async () => {
-    const user = userEvent.setup();
-    renderWithStore(<MemberVotes data={rollCall({ members: [voteMember()] })} title="T" />);
-    await user.click(screen.getByRole('radio', { name: /^Nay/ }));
-    expect(screen.getByText('No members match.')).toBeInTheDocument();
-  });
-
-  test('groups by party and by vote', async () => {
-    const user = userEvent.setup();
-    renderWithStore(<MemberVotes data={data} title="T" />);
-    await user.click(screen.getByRole('button', { name: /Group by/ }));
-    await user.click(await screen.findByRole('option', { name: 'Group by party' }));
-    expect(screen.getByRole('region', { name: 'Democrats' })).toBeInTheDocument();
-    expect(screen.getByRole('region', { name: 'Republicans' })).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: /Group by/ }));
-    await user.click(await screen.findByRole('option', { name: 'Group by vote' }));
-    expect(screen.getByRole('region', { name: 'Yea' })).toBeInTheDocument();
-    expect(screen.getByRole('region', { name: 'Not voting' })).toBeInTheDocument();
+  test('a failed load names the vote and can be retried', async () => {
+    const retry = jest.fn();
+    render(<VotePending number="Senate vote 5" loading={false} error="down" onRetry={retry} />);
+    expect(screen.getByRole('heading', { level: 1, name: 'Senate vote 5' })).toBeInTheDocument();
+    expect(screen.getByRole('alert')).toHaveTextContent('down');
+    await userEvent.setup().click(screen.getByRole('button', { name: 'Try again' }));
+    expect(retry).toHaveBeenCalled();
   });
 });
 
