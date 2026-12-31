@@ -23,7 +23,7 @@ const total = (t: PartyTotals) => t.yes + t.no + t.present + t.nv;
 /** The parties with any member, in ORDER. */
 const present = (rows: PartyTotals[]) => ORDER.flatMap((p) => rows.filter((t) => t.party === p && total(t) > 0));
 
-/** Every member in seating order. The minority side of the aisle runs gray, no, yes and the
+/** Every member in seating order. Democrats and Independents run gray, no, yes and
  *  Republicans yes, no, gray, so the gray dots sit at the outer ends. */
 const seatsOf = (rows: PartyTotals[]): Seat[] =>
   present(rows).flatMap((t) => {
