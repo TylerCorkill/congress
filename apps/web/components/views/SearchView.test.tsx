@@ -4,6 +4,7 @@ import { renderWithStore, screen, waitFor } from '@congress/test-utils/render';
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import { billDetail, billDetailSparse, billEnvelope } from '@congress/test-utils/fixtures/bills';
 import { memberListItem, memberListItemHouse, membersEnvelope } from '@congress/test-utils/fixtures/members';
+import { currentCongress } from '@congress/core/format';
 import { SearchView } from './SearchView';
 
 let stub: FetchStub;
@@ -140,5 +141,29 @@ describe('SearchView', () => {
     stub = stubFetch();
     renderWithStore(<SearchView q="%%%" congress={119} />);
     expect(screen.getByText(/Nothing here matches/)).toBeInTheDocument();
+  });
+});
+
+// The Congress picker's options are named "119th (2025–2027)".
+const congressOption = (c: number) => screen.getByRole('option', { name: new RegExp(`^${c}(st|nd|rd|th) `) });
+
+describe('SearchView: the Congress picker', () => {
+  test('sits under the search field, and typed text survives a change', async () => {
+    const user = userEvent.setup();
+    const now = currentCongress();
+    stub = stubFetch();
+    const { navigator, rerender } = renderWithStore(<SearchView q="" congress={now} />);
+    const picker = screen.getByRole('button', { name: /Congress$/ });
+    const box = screen.getByRole('searchbox');
+    expect(screen.getByRole('search')).toContainElement(picker);
+    expect(box.compareDocumentPosition(picker) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    await user.type(box, 'hr 1');
+    await user.click(picker);
+    await user.click(congressOption(now - 1));
+    expect(navigator.push).toHaveBeenCalledWith(`/?congress=${now - 1}`, { scroll: false });
+    expect(navigator.push).toHaveBeenCalledTimes(1);
+    // The page is keyed on q alone, so the new Congress arrives as a prop.
+    rerender(<SearchView q="" congress={now - 1} />);
+    expect(screen.getByRole('searchbox')).toHaveValue('hr 1');
   });
 });

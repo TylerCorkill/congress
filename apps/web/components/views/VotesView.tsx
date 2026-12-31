@@ -9,7 +9,7 @@ import { measureHref, voteKey, type VoteRow } from '@congress/core/votes';
 import { useVotesView, type PartyLinePoint, type VotesParams } from '@congress/core/views/votes';
 import { CHAMBER_COLOR, partyLinePoints, voteMarginBars } from '@congress/core/charts/browse';
 import { MarginBars, PartyMap } from '../charts/viz';
-import { ChartCard, KeyRequired, LegendItems, LoadingRow, Panel, PanelHead, PageHeader, ResultRow, ResultsTable } from '../page';
+import { ChartCard, CongressPicker, KeyRequired, LegendItems, LoadingRow, Panel, PanelHead, PageHeader, ResultRow, ResultsTable } from '../page';
 import { Empty, Loading } from '../ui';
 import { ResultPill } from './votes/parts';
 
@@ -29,6 +29,7 @@ export function VotesView(props: VotesParams) {
         title="Roll-call votes"
         actions={
           <>
+            <CongressPicker congress={v.congress} className="min-w-[180px]" />
             <SegmentedControl
               aria-label="Session"
               options={[

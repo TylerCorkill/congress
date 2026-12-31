@@ -6,17 +6,17 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useState } from 'react';
 import { Button, Dialog, Modal, ModalOverlay } from 'react-aria-components';
 import { SearchField, Select } from '@congress/ui';
-import { congressesSince, congressFirstYear, currentCongress, ordinal } from '@congress/core/format';
+import { congressesSince, currentCongress } from '@congress/core/format';
 import { SECTIONS, activeTab, sectionOf, type Section } from '@congress/core/sections';
 import { parseCongressParam } from '@congress/core/routeParams';
 import { withParams } from '@congress/core/routes';
 import { useDemoKey } from '@congress/core/store';
+import { congressLabel } from '../page';
 
 // The navy masthead (#4 "On every page"): seal and wordmark, the six sections, search and
 // the Congress picker. Under 48rem it folds into the wordmark, a Demo pill, a search link
 // and a menu button that opens PhoneMenu.
 
-const congressLabel = (c: number) => `${ordinal(c)} (${congressFirstYear(c)}–${congressFirstYear(c) + 2})`;
 const ring = 'outline-hidden focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-solid';
 const focus = `${ring} focus-visible:outline-on-masthead`; // on the masthead
 const menuFocus = `${ring} focus-visible:outline-accent`; // on the phone menu's surface

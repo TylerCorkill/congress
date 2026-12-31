@@ -1,6 +1,8 @@
-import { beforeEach, describe, expect, test } from '@jest/globals';
+import { afterEach, beforeEach, describe, expect, test } from '@jest/globals';
 import userEvent from '@testing-library/user-event';
 import { renderWithStore, screen } from '@congress/test-utils/render';
+import { currentCongress } from '@congress/core/format';
+import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import * as collectionHooks from '@congress/core/browse/collection';
 import type { RowConfig } from '@congress/core/browse/rows';
 import { CollectionView, HubView } from './BrowseViews';
@@ -190,5 +192,41 @@ describe('CollectionView', () => {
     useView.mockReturnValue(view({ q: { loading: false, error: 'list failed' } }) as never);
     rerender(<CollectionView colKey="house-votes" params={{}} />);
     expect(screen.getByText(/list failed/)).toBeInTheDocument();
+  });
+});
+
+// The Congress picker's options are named "119th (2025–2027)".
+const congressOption = (c: number) => screen.getByRole('option', { name: new RegExp(`^${c}(st|nd|rd|th) `) });
+
+describe('CollectionView: the Congress picker', () => {
+  const real = jest.requireActual<typeof collectionHooks>('@congress/core/browse/collection').useCollectionView;
+  let stub: FetchStub;
+  beforeEach(() => {
+    useView.mockImplementation(real);
+    stub = stubFetch();
+  });
+  afterEach(() => stub.restore());
+
+  test('comes first in the header controls and starts at the collection\u2019s first Congress', async () => {
+    const user = userEvent.setup();
+    const now = currentCongress();
+    const { navigator } = renderWithStore(<CollectionView colKey="treaties" params={{}} />);
+    const picker = screen.getByRole('button', { name: /Congress$/ });
+    expect(picker.compareDocumentPosition(screen.getByRole('searchbox')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    await user.click(picker);
+    expect(screen.getAllByRole('option')).toHaveLength(now - 90 + 1);
+    await user.click(congressOption(90));
+    expect(navigator.push).toHaveBeenCalledWith('/?congress=90', { scroll: false });
+  });
+
+  test('asked for an earlier Congress, shows the one listed with the notice', () => {
+    renderWithStore(<CollectionView colKey="nominations" params={{ congress: '95' }} />);
+    expect(screen.getByRole('button', { name: /Congress$/ })).toHaveTextContent('100th');
+    expect(screen.getByText(/from the 100th Congress on, so this shows the 100th/)).toBeInTheDocument();
+  });
+
+  test.each(['daily-record', 'bound-record', 'crs', 'requirements', 'congresses'])('%s has no picker', (key) => {
+    renderWithStore(<CollectionView colKey={key} params={{}} />);
+    expect(screen.queryByRole('button', { name: /Congress$/ })).toBeNull();
   });
 });
