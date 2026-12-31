@@ -8,7 +8,7 @@ import {
   VoteTotals, cx, shownFacts, type PillTone,
 } from '@congress/ui';
 import { toError } from '@congress/core/fetching';
-import { PARTY_NAME, partyKey, safeUrl, type PartyKey } from '@congress/core/format';
+import { partyKey, safeUrl, type PartyKey } from '@congress/core/format';
 import {
   countLine,
   FIRST_ROWS,
@@ -23,7 +23,7 @@ import {
   type VoteChoice,
 } from '@congress/core/memberList';
 import { memberHref } from '@congress/core/routes';
-import { partyTotalsOf, voteOutcome, type PartyTotals, type VoteCast, type VoteFact, type VoteMember } from '@congress/core/votes';
+import { voteOutcome, type PartyTotals, type VoteCast, type VoteFact, type VoteMember } from '@congress/core/votes';
 
 // Pieces shared by the roll-call pages (/vote/senate/..., /house-vote/...) and the Votes list.
 
@@ -56,40 +56,6 @@ export function RollNav({ roll, last, href }: { roll: number; last?: number; hre
         </LinkButton>
       )}
     </>
-  );
-}
-
-// ---------- the Senate chamber ----------
-
-const PARTY_VAR: Record<PartyKey, string> = { D: 'var(--c-D)', R: 'var(--c-R)', I: 'var(--c-I)' };
-const VOTE_ORDER: Record<VoteCast, number> = { Yes: 0, No: 1, Present: 2, 'Not Voting': 3 };
-
-// One dot per senator, grouped by party (D, I, R) then vote: filled for Yes, a ring for
-// No, grey for present or not voting.
-export function SeatGrid({ members }: { members: VoteMember[] }) {
-  const seats = useMemo(
-    () => [...members].sort((a, b) => 'DIR'.indexOf(partyKey(a.party)) - 'DIR'.indexOf(partyKey(b.party)) || VOTE_ORDER[a.vote] - VOTE_ORDER[b.vote]),
-    [members],
-  );
-  const t = partyTotalsOf(members);
-  const desc = t.map((r) => `${PARTY_NAME[r.party]}: ${r.yes} yes, ${r.no} no, ${r.present + r.nv} not voting`).join('; ');
-  return (
-    <div
-      role="img"
-      aria-label={`${members.length} seats, filled for Yes, outlined for No, grey for not voting, colored by party. ${desc}.`}
-      className="grid grid-cols-[repeat(20,minmax(0,1fr))] gap-1 md:gap-1.5"
-    >
-      {seats.map((m, i) => {
-        const c = PARTY_VAR[partyKey(m.party)];
-        const style =
-          m.vote === 'Yes'
-            ? { background: c, borderColor: c }
-            : m.vote === 'No'
-              ? { background: 'transparent', borderColor: c }
-              : { background: 'var(--border)', borderColor: 'var(--border)' };
-        return <span key={i} className="aspect-square rounded-full border-2" style={style} />;
-      })}
-    </div>
   );
 }
 

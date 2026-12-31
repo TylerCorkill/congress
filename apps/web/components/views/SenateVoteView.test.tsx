@@ -1,12 +1,29 @@
-import { afterEach, describe, expect, jest, test } from '@jest/globals';
+import { afterAll, afterEach, beforeAll, describe, expect, jest, test } from '@jest/globals';
 import userEvent from '@testing-library/user-event';
 import { renderWithStore, screen, waitFor, within } from '@congress/test-utils/render';
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import { rollCall, senateVote301, senateVoteList, senateVoteListItem, voteMember } from '@congress/test-utils/fixtures/senate';
 import { billDetail, billEnvelope } from '@congress/test-utils/fixtures/bills';
 import { memberListItem, membersEnvelope } from '@congress/test-utils/fixtures/members';
-import type { RollCall, SenateVoteListItem } from '@congress/core/votes';
+import { seatScene } from '@congress/core/charts/seats';
+import { partyTotalsOf, type RollCall, type SenateVoteListItem } from '@congress/core/votes';
 import { SenateVoteView } from './SenateVoteView';
+
+// jsdom lays nothing out, and the seat chart draws nothing without a width.
+const clientWidth = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'clientWidth')!;
+beforeAll(() => {
+  Object.defineProperty(HTMLElement.prototype, 'clientWidth', { configurable: true, get: () => 640 });
+});
+afterAll(() => {
+  Object.defineProperty(HTMLElement.prototype, 'clientWidth', clientWidth);
+});
+
+const seats = () => screen.queryByRole('img', { name: /one circle each/ });
+const noSeatChart = () => {
+  expect(seats()).toBeNull();
+  expect(document.querySelector('.seat-chart')).toBeNull();
+  expect(screen.queryByRole('button', { name: /data table/ })).toBeNull();
+};
 
 let stub: FetchStub;
 afterEach(() => {
@@ -45,8 +62,16 @@ describe('SenateVoteView', () => {
     expect(band()).toContain('Senate vote 301');
     expect(band()).toContain('The Senate confirmed the nominee 51 to 46 on December 10.');
     expect(screen.getAllByRole('heading').map((h) => `${h.tagName} ${h.textContent}`).slice(1)).toEqual(['H2 How the Senate voted', 'H2 By party', 'H2 At a glance', 'H2 How each member voted']);
-    expect(screen.getByRole('img', { name: /100 seats, filled for Yes, outlined for No/ })).toBeInTheDocument();
-    expect(screen.getByText(/Dot color is the senator’s party/)).toBeInTheDocument();
+    const members = senateVote301().members;
+    expect(screen.getByRole('img')).toHaveAccessibleName(seatScene(partyTotalsOf(members), 640).label);
+    expect(seats()!.querySelectorAll('circle')).toHaveLength(members.length);
+    expect(screen.getByText('Republican, yes')).toBeInTheDocument();
+    const button = screen.getByRole('button', { name: 'Show data table' });
+    button.focus();
+    await userEvent.setup().keyboard('{Enter}');
+    expect(screen.getByRole('button', { name: 'Hide data table' })).toBeInTheDocument();
+    expect(screen.getAllByRole('table', { name: 'Votes by party' })).toHaveLength(2);
+    await userEvent.setup().keyboard('{Enter}');
     expect(screen.queryByText(/Yea|Nay/)).toBeNull();
     expect(within(screen.getByRole('table', { name: 'Votes by party' })).getByRole('row', { name: /Total/ })).toHaveTextContent('Total51463');
     expect(fact('Needed')).toHaveTextContent('A simple majority');
@@ -59,6 +84,15 @@ describe('SenateVoteView', () => {
     expect(screen.getByText('senate.gov roll-call XML · /api/vote/senate/119/2/301')).toBeInTheDocument();
     expect(screen.queryByRole('navigation', { name: 'Breadcrumb' })).toBeNull();
   }, 15_000);
+
+  test.each([
+    ['an empty member list', []],
+    ['nobody voting yes or no', [voteMember({ vote: 'Present' }), voteMember({ vote: 'Not Voting' })]],
+  ])('%s: no seat chart', async (_, members) => {
+    show({ members });
+    expect(await screen.findByRole('heading', { name: 'How each member voted' })).toBeInTheDocument();
+    noSeatChart();
+  });
 
   test('with a key, senators link to their pages and there is no note', async () => {
     show({ members: [voteMember({ bioguideId: undefined })] }, [item()], { demoKey: false });
@@ -130,9 +164,11 @@ describe('SenateVoteView', () => {
     const release = stub.hold(VOTE);
     renderWithStore(<SenateVoteView {...props} />, { config: { demoKey: true } });
     expect(screen.getByRole('status')).toHaveTextContent('Loading Senate vote 301');
+    noSeatChart();
     expect(screen.getByRole('heading', { level: 1, name: 'Senate vote 301' })).toBeInTheDocument();
     release();
     expect(await screen.findByRole('alert')).toHaveTextContent('Roll call not found');
+    noSeatChart();
     expect(screen.getByRole('link', { name: 'Previous roll call, vote 300' })).toBeInTheDocument();
     stub.restore();
     stub = stubFetch({ [VOTE]: { body: senateVote301() }, [MENU]: { body: senateVoteList() } });

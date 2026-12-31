@@ -4,7 +4,7 @@ import { act, render, screen } from '@congress/test-utils/render';
 import { renderToString } from 'react-dom/server';
 import { houseVote355Members, voteMember } from '@congress/test-utils/fixtures/senate';
 import { crossedSet, type VoteMember } from '@congress/core/votes';
-import { MemberVoteList, ResultPill, RollNav, SeatGrid, VoteActions, VoteOverview, VotePending } from './parts';
+import { MemberVoteList, ResultPill, RollNav, VoteActions, VoteOverview, VotePending } from './parts';
 
 const members = [
   voteMember(),
@@ -37,16 +37,6 @@ describe('RollNav', () => {
     expect(screen.queryByRole('link')).toBeNull();
     rerender(<RollNav roll={1} href={href} />);
     expect(screen.getAllByRole('link')).toHaveLength(1);
-  });
-});
-
-describe('SeatGrid', () => {
-  test('one dot per member, described for assistive tech', () => {
-    const { container } = render(<SeatGrid members={members} />);
-    expect(container.querySelectorAll('[role=img] > span')).toHaveLength(members.length);
-    expect(screen.getByRole('img')).toHaveAccessibleName(
-      '6 seats, filled for Yes, outlined for No, grey for not voting, colored by party. Democrats: 1 yes, 1 no, 1 not voting; Independents: 0 yes, 0 no, 1 not voting; Republicans: 1 yes, 1 no, 0 not voting.',
-    );
   });
 });
 
