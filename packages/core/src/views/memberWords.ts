@@ -9,6 +9,13 @@ import type { MemberStatus } from '../routeParams';
 // Seats that are not a representative's: the delegates' and Puerto Rico's.
 const DELEGATES = new Set(['DC', 'AS', 'GU', 'MP', 'VI']);
 
+/** A member's role, from their state's code and chamber. */
+export function memberRole(code: string, chamber: 'House' | 'Senate'): 'Senator' | 'Representative' | 'Delegate' | 'Resident Commissioner' {
+  if (chamber === 'Senate') return 'Senator';
+  if (code === 'PR') return 'Resident Commissioner';
+  return DELEGATES.has(code) ? 'Delegate' : 'Representative';
+}
+
 /** "(D-NC)": the party and state after a name. */
 export function memberTag(m: MemberListItem): string {
   return `(${[partyKey(m.partyName), stateCode(m.state)].filter(Boolean).join('-')})`;
@@ -16,12 +23,8 @@ export function memberTag(m: MemberListItem): string {
 
 /** The seat in words, "Representative, district 12"; a former member's says so. */
 export function memberSeat(m: MemberListItem, chamber: 'House' | 'Senate', former: boolean): string {
-  const code = stateCode(m.state);
-  let seat = 'Representative';
-  if (chamber === 'Senate') seat = 'Senator';
-  else if (code === 'PR') seat = 'Resident Commissioner';
-  else if (DELEGATES.has(code)) seat = 'Delegate';
-  else if (m.district) seat = `Representative, district ${m.district}`;
+  let seat: string = memberRole(stateCode(m.state), chamber);
+  if (seat === 'Representative' && m.district) seat = `Representative, district ${m.district}`;
   return former ? `${seat}. Former member` : seat;
 }
 
