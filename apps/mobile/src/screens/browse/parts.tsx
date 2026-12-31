@@ -1,13 +1,11 @@
 import { useMemo } from 'react';
 import { View } from 'react-native';
 import { uniqActions } from '@congress/core/browse/details';
-import { shownText, type TextLink } from '@congress/core/browse/committees';
 import { day, join, PARTY_ONE, partyKey, STATES } from '@congress/core/format';
 import { splitColumns } from '@congress/core/memberList';
 import { memberHref } from '@congress/core/routes';
 import { ActionList, Empty } from '@congress/ui';
 import { Text, useLargeText, useTheme } from '@congress/ui/native';
-import { ExtLinks } from '~/components/common';
 import { CitedText, RowLink } from '../kit';
 import { ListPanel, PanelState } from './kit';
 
@@ -110,17 +108,5 @@ export function MemberCards({ list = [] }: { list?: PersonRef[] }) {
         </View>
       ))}
     </View>
-  );
-}
-
-/** A record's text links (govinfo, congress.gov), or the line saying none has been published. */
-export function TextPanel({ title = 'Text', list, loading = false, error, onRetry }: { title?: string; list: TextLink[]; loading?: boolean; error?: unknown; onRetry?: () => void }) {
-  const shown = shownText(list);
-  return (
-    <ListPanel title={title} blurb={!loading && !error && shown.length ? 'Opens on govinfo or congress.gov' : undefined}>
-      <PanelState state={{ loading, error }} onRetry={onRetry}>
-        {() => (shown.length ? <ExtLinks list={shown} /> : <Text tone="muted">No text has been published for this record yet.</Text>)}
-      </PanelState>
-    </ListPanel>
   );
 }

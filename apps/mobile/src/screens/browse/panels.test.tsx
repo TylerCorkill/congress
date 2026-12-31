@@ -1,8 +1,7 @@
 import { afterEach, describe, expect, jest, test } from '@jest/globals';
 import { Dimensions } from 'react-native';
-import * as WebBrowser from 'expo-web-browser';
-import { act, fireEvent, renderWithStore, screen, waitFor } from '@congress/test-utils/native';
-import { ActionsPanel, MemberCards, TextPanel } from './parts';
+import { act, fireEvent, renderWithStore, screen } from '@congress/test-utils/native';
+import { ActionsPanel, MemberCards } from './parts';
 import { ItemList, SubList } from './rows';
 import { ListPanel, ListRow, PanelState } from './kit';
 
@@ -144,26 +143,5 @@ describe('MemberCards', () => {
   test('nobody draws no names', async () => {
     await renderWithStore(<MemberCards />);
     expect(screen.queryByRole('link')).toBeNull();
-  });
-});
-
-describe('TextPanel', () => {
-  test('links, the "nothing published" line, loading and a failure', async () => {
-    const retry = jest.fn();
-    await renderWithStore(
-      <>
-        <TextPanel title="Transcript" list={[{ label: 'PDF', url: 'https://www.congress.gov/x.pdf' }]} />
-        <TextPanel list={[{ url: 'javascript:alert(1)' }]} />
-        <TextPanel title="Loading" list={[]} loading />
-        <TextPanel title="Failed" list={[]} error={new Error('down')} onRetry={retry} />
-      </>,
-    );
-    expect(screen.getByText('Opens on govinfo or congress.gov')).toBeTruthy();
-    expect(screen.getByText('No text has been published for this record yet.')).toBeTruthy();
-    expect(screen.getByText('Loading…')).toBeTruthy();
-    await fireEvent.press(screen.getByRole('button', { name: /PDF/ }));
-    expect(WebBrowser.openBrowserAsync).toHaveBeenCalledWith('https://www.congress.gov/x.pdf');
-    await fireEvent.press(screen.getByRole('button', { name: 'Try again' }));
-    await waitFor(() => expect(retry).toHaveBeenCalled());
   });
 });

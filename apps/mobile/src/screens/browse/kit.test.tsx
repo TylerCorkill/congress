@@ -3,7 +3,7 @@ import { afterEach, describe, expect, jest, test } from '@jest/globals';
 import * as WebBrowser from 'expo-web-browser';
 import { act, fireEvent, renderWithStore, screen } from '@congress/test-utils/native';
 import * as store from '@congress/core/store';
-import { Breadcrumbs, ChartCard, CitedText, DetailHeader, DetailLayout, FactList, LinkedRecords, LinkText, NeedsKey, Tags, PanelHead, ProgressStrip, SourceCard, useGo } from './kit';
+import { Breadcrumbs, ChartCard, CitedText, DetailHeader, DetailLayout, FactList, LinkedRecords, LinkText, NeedsKey, Tags, PanelHead, ProgressStrip, SourceCard, useGo, OpenOn } from './kit';
 
 jest.mock('@congress/core/store', () => ({ ...jest.requireActual<object>('@congress/core/store'), useFetchedAt: jest.fn(() => undefined) }));
 const useFetchedAt = store.useFetchedAt as jest.Mock;
@@ -102,6 +102,13 @@ describe('SourceCard', () => {
     useFetchedAt.mockReturnValue(undefined);
     await renderWithStore(<SourceCard apiPath="member/X" />);
     expect(screen.queryByText(/Fetched/)).toBeNull();
+  });
+});
+
+describe('OpenOn', () => {
+  test('nothing without an address', async () => {
+    const none = await renderWithStore(<OpenOn url={null} />);
+    expect(none.toJSON()).toBeNull();
   });
 });
 
