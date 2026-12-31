@@ -48,6 +48,8 @@ export { Avatar, initials } from './Avatar';
 export type { AvatarProps } from './Avatar';
 
 // record pages: presentational
+export { PageTitle } from './PageTitle';
+export type { PageTitleProps } from './PageTitle';
 export { RecordHero } from './RecordHero';
 export type { RecordHeroProps } from './RecordHero';
 export { CountList } from './CountList';

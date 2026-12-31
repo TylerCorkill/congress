@@ -65,6 +65,7 @@ import * as RecordListStories from '@congress/ui/stories/RecordList';
 import * as ShareBarsStories from '@congress/ui/stories/ShareBars';
 import * as StateTileMapStories from '@congress/ui/stories/StateTileMap';
 import * as StatTilesStories from '@congress/ui/stories/StatTiles';
+import * as PageTitleStories from '@congress/ui/stories/PageTitle';
 import * as TextFieldStories from '@congress/ui/stories/TextField';
 import * as TooltipStories from '@congress/ui/stories/Tooltip';
 import * as VoteTotalsStories from '@congress/ui/stories/VoteTotals';
@@ -417,6 +418,7 @@ function Presentational() {
       <Group fill title="PartySplit" stories={PartySplitStories as StoryModule} />
       <Group fill title="StateTileMap" stories={StateTileMapStories as StoryModule} />
       <Group fill title="StatTiles" stories={StatTilesStories as StoryModule} />
+      <Group fill title="PageTitle" stories={PageTitleStories as StoryModule} />
       <Group fill title="ActionList" stories={ActionListStories as StoryModule} />
       <Group fill title="ProgressSteps" stories={ProgressStepsStories as StoryModule} />
       <Group fill title="RecordHero" stories={RecordHeroStories as StoryModule} />
