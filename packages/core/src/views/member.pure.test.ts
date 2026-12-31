@@ -2,7 +2,7 @@ import { describe, expect, test } from '@jest/globals';
 import type { MemberDetail } from '@congress/api/types';
 import { memberDetail, memberDetailRedistricted, memberDetailSparse, memberTerm } from '@congress/test-utils/fixtures/members';
 import { NO_AREA } from '../fingerprint';
-import { latestParty, memberFacts, seatLine, serviceLine, serviceStretch, subjectListNote, subjectsNote, termRows, termSpans } from './member';
+import { latestParty, memberFacts, seatLine, serviceLine, serviceStretch, subjectListNote, subjectsNote, termFacts, termRows, termSpans } from './member';
 
 type Term = NonNullable<MemberDetail['terms']>[number];
 const t = (o: Partial<Term> & Record<string, unknown>) => o as Term;
@@ -207,5 +207,19 @@ describe('subject notes', () => {
     expect(subjectListNote('Health', 12, [118])).toBe('12 bills and resolutions on Health in the 118th Congress.');
     expect(subjectListNote('Health', 1, [119, 115])).toBe('1 bill or resolution on Health from the 115th to the 119th Congress.');
     expect(subjectListNote(NO_AREA, 12, [118])).toBe('12 bills and resolutions with no policy area yet, in the 118th Congress.');
+  });
+});
+
+describe('termFacts', () => {
+  test('the years, then what else the row says', () => {
+    expect(
+      termFacts([
+        { years: '2017 to present', congresses: '115th Congress', chamber: 'House', district: 'District 19' },
+        { years: '2015', congresses: '' },
+      ]),
+    ).toEqual([
+      { label: '2017 to present', value: 'House, District 19, 115th Congress' },
+      { label: '2015', value: '2015' },
+    ]);
   });
 });

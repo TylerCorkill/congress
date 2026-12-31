@@ -49,37 +49,3 @@ export function SupportersChip({ n }: { n: number | null | undefined }) {
     </span>
   );
 }
-
-// A bill in a plain list (member pages): what happened in words, after the date. Official
-// wording (a text we can't put in words) stops at three lines; a sentence is never cut.
-export function BillRow({ b, supporters, showSupporters = false }: { b: WithStatus<BillLike>; supporters?: number | null; showSupporters?: boolean }) {
-  const type = lc(b.type);
-  const href = billHref(b.congress, type, b.number);
-  return (
-    <li className="bill-item">
-      <Link className="bill-num" href={href}>
-        {label(type, b.number)}
-      </Link>
-      <div className="min-w-0 wrap-anywhere">
-        <Link className="bill-title" href={href}>
-          {b.title}
-        </Link>
-        {b.status && (
-          <div className={`mt-[3px] text-small text-muted${b.status.plain ? '' : ' line-clamp-3'}`}>
-            {b.latestAction && (
-              <>
-                <b>{fmtDate(b.latestAction.actionDate)}</b> ·{' '}
-              </>
-            )}
-            {b.status.text}
-          </div>
-        )}
-      </div>
-      {showSupporters && (
-        <div className="flex items-center gap-1.5">
-          <SupportersChip n={supporters} />
-        </div>
-      )}
-    </li>
-  );
-}

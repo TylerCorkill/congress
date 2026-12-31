@@ -26,6 +26,8 @@ describe('useMember', () => {
     expect(m.bills.every((b) => 'status' in b)).toBe(true);
     act(() => result.current.pick('Health', [sponsoredItem()], 'note'));
     expect(result.current.filtered?.bills[0]).toHaveProperty('status');
+    expect(result.current.filtered?.rows[0]).toMatchObject({ number: 'S. 100', href: '/bill/119/s/100', key: '119-s-100' });
+    expect(result.current.member!.rows.map((r) => r.number)).toEqual(['S. 100', 'S.Res. 5']);
     act(() => result.current.clearPick());
     expect(m.name).toBe('Ron Wyden');
     expect(m.eyebrow).toBe('Senator · Oregon · Current member');

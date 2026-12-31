@@ -1,7 +1,6 @@
 import { describe, expect, test } from '@jest/globals';
 import { render, screen } from '@congress/test-utils/render';
-import { withStatus } from '@congress/core/bills';
-import { BillRow, BillStage, SponsorLine, SupportersChip } from './bills';
+import { BillStage, SponsorLine, SupportersChip } from './bills';
 
 describe('BillStage', () => {
   test('shows the stage text', () => {
@@ -47,34 +46,5 @@ describe('SupportersChip', () => {
     expect(screen.getByLabelText('Supporter count unavailable')).toHaveTextContent('–');
     rerender(<SupportersChip n={1234} />);
     expect(screen.getByLabelText(/1234 supporters/)).toHaveTextContent('1,234');
-  });
-});
-
-describe('BillRow', () => {
-  const bill = { congress: 119, type: 'HR', number: '1', title: 'A big bill', latestAction: { actionDate: '2025-01-03', text: 'Became Public Law No: 119-1.' } };
-
-  test('links the number and title; after the date, what happened in words', () => {
-    const { container } = render(<BillRow b={withStatus(bill)} />);
-    const links = screen.getAllByRole('link');
-    expect(links).toHaveLength(2);
-    for (const l of links) expect(l).toHaveAttribute('href', '/bill/119/hr/1');
-    expect(container.querySelector('.text-small')).toHaveTextContent('Jan 3, 2025 · It became law.');
-    expect(container.querySelector('.text-small')!.className).not.toContain('line-clamp');
-    expect(container).not.toHaveTextContent('Public Law');
-    expect(container).not.toHaveTextContent('Became law');
-    expect(screen.queryByTitle('Counting supporters…')).toBeNull();
-  });
-
-  test('official wording stops at three lines', () => {
-    const { container } = render(<BillRow b={withStatus({ ...bill, latestAction: { actionDate: '2025-01-03', text: 'Something nobody has worded before.' } })} />);
-    expect(container.querySelector('.line-clamp-3')).toHaveTextContent('Something nobody has worded before.');
-  });
-
-  test('supporters on request; no status, no line; a sentence without a date', () => {
-    const { container, rerender } = render(<BillRow b={withStatus({ ...bill, latestAction: undefined })} showSupporters supporters={3} />);
-    expect(screen.getByLabelText(/3 supporters/)).toBeInTheDocument();
-    expect(container.querySelector('.mt-\\[3px\\]')).toBeNull();
-    rerender(<BillRow b={withStatus({ ...bill, latestAction: undefined, introducedDate: '2025-01-01' })} />);
-    expect(container.querySelector('.mt-\\[3px\\]')).toHaveTextContent(/^It was introduced\.$/);
   });
 });

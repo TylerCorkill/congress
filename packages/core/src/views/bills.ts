@@ -3,12 +3,12 @@
 import { useMemo, useState } from 'react';
 import { congressApi, useGetBillsByCongressAndBillTypeQuery, useGetBillsByCongressQuery, useGetLawsByCongressQuery } from '@congress/api/generated';
 import type { BillDetail, BillListItem } from '@congress/api/types';
-import { billCountLine, billRowMeta, countingSupportersText, withStatus, type BillLike, type SponsorLike } from '../bills';
+import { billCountLine, billListRow, billRowMeta, countingSupportersText, withStatus, type BillLike, type SponsorLike } from '../bills';
 import { useNow, usePooledDetails } from '../fetching';
-import { type BillChamber, currentCongress, fmtDate, isBillChamber, isBillType, label, listDate, ordinal, PAGE_SIZE, TYPE_LABEL, TYPE_NAME, typeInChamber } from '../format';
+import { type BillChamber, currentCongress, fmtDate, isBillChamber, isBillType, label, ordinal, PAGE_SIZE, TYPE_LABEL, TYPE_NAME, typeInChamber } from '../format';
 import type { BillsParams } from '../routeParams';
 import { useNavigator } from '../nav';
-import { billHref, withParams } from '../routes';
+import { withParams } from '../routes';
 import { useAppDispatch, useDemoKey } from '../store';
 import type { Chip } from '../ui';
 
@@ -149,19 +149,12 @@ export function useBillsView({ congress, chamber, type, sort: sortParam, offset,
   const now = useNow();
   // What each row of the list says, in order.
   const rows = shown.map((b) => {
-    const key = billKey(b);
-    const d = details.get(key);
-    const number = label(b.type, b.number);
+    const d = details.get(billKey(b));
     return {
-      key,
-      number,
-      title: b.title || number,
-      href: billHref(b.congress, String(b.type).toLowerCase(), b.number),
+      ...billListRow(b, now),
       /** The sponsor and supporters are still coming. */
       loading: enrich && d === undefined,
       meta: (d && billRowMeta(d)) || undefined,
-      status: b.status,
-      date: listDate(b.latestAction?.actionDate, now) || undefined,
     };
   });
   const counted = bills.filter((b) => details.has(billKey(b))).length;

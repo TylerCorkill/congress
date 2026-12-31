@@ -1,4 +1,5 @@
-import { currentCongress } from './format';
+import { currentCongress, label, listDate } from './format';
+import { billHref } from './routes';
 import { rowStatus, type BillStatus } from './sentences';
 import { stageFromLatest } from './status';
 
@@ -68,5 +69,22 @@ export const withStatus = <B extends BillLike>(b: B): WithStatus<B> => ({
     b.latestAction,
   ),
 });
+
+/**
+ * A list row's words for a bill, the same on every list and in both apps: citation, title,
+ * where it goes, the status sentence and the date (with the year outside the current one).
+ */
+export function billListRow(b: WithStatus<BillLike>, now: number) {
+  const type = String(b.type).toLowerCase();
+  const number = label(b.type, b.number);
+  return {
+    key: `${b.congress}-${type}-${b.number}`,
+    number,
+    title: b.title || number,
+    href: billHref(b.congress, type, b.number),
+    status: b.status,
+    date: listDate(b.latestAction?.actionDate, now) || undefined,
+  };
+}
 
 export const billStage = (b: BillLike) => (b.laws?.length ? 'Law' : stageFromLatest(b.latestAction, String(b.type ?? '')));
