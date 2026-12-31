@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, jest, test } from '@jest/globals';
-import { Dimensions, StyleSheet, Text as RNText, View, useColorScheme } from 'react-native';
+import { Dimensions, Platform, StyleSheet, Text as RNText, View, useColorScheme } from 'react-native';
 import { act, render, renderHook, screen } from '@congress/test-utils/native';
 import { colors } from '../tokens.generated';
 import { boxChildren, inText, Screen, Text, useFocusRing } from './Text';
@@ -15,6 +15,35 @@ describe('Text', () => {
     const style = StyleSheet.flatten(screen.getByText('Hello').props.style);
     expect(style.color).toBe(colors.light.text);
     expect(style.fontFamily).toBe(FACES.sans[400]);
+  });
+
+  test.each([
+    ['android', 2, 'serif', false],
+    ['android', 1, 'serif', true],
+    ['android', 2, 'sans', true],
+    ['ios', 2, 'serif', true],
+  ] as const)('%s at font scale %s, %s: keeps the line height %s', async (os, fontScale, family, keeps) => {
+    const window = Dimensions.get('window');
+    jest.replaceProperty(Platform, 'OS', os);
+    Dimensions.set({ window: { ...window, fontScale } });
+    await render(<Text family={family}>gy</Text>);
+    expect(StyleSheet.flatten(screen.getByText('gy').props.style).lineHeight !== undefined).toBe(keeps);
+    jest.restoreAllMocks();
+    Dimensions.set({ window });
+  });
+
+  test('text nested in a serif line follows it, since its line height would set the whole line', async () => {
+    const window = Dimensions.get('window');
+    jest.replaceProperty(Platform, 'OS', 'android');
+    Dimensions.set({ window: { ...window, fontScale: 2 } });
+    await render(
+      <Text family="serif">
+        Aguilar <Text token="small">(R-CA)</Text>
+      </Text>,
+    );
+    expect(StyleSheet.flatten(screen.getByText('(R-CA)').props.style).lineHeight).toBeUndefined();
+    jest.restoreAllMocks();
+    Dimensions.set({ window });
   });
 
   test('token, tone, family, weight, num and caps', async () => {
