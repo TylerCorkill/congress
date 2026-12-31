@@ -15,8 +15,8 @@ import { TooltipLayer } from '@/components/charts/tooltip';
 const sans = Karla({ subsets: ['latin'], weight: ['400', '700'], variable: '--font-karla' });
 const serif = Libre_Caslon_Text({ subsets: ['latin'], weight: '400', style: ['normal', 'italic'], variable: '--font-libre-caslon' });
 
-// The API routes (lib/server) read the same variable.
-const isDemoKey = () => !process.env.CONGRESS_API_KEY;
+// The API routes (lib/server) read the same variable: unset and DEMO_KEY are both the demo.
+const isDemoKey = () => (process.env.CONGRESS_API_KEY || 'DEMO_KEY') === 'DEMO_KEY';
 
 export const metadata: Metadata = {
   title: 'Congress',

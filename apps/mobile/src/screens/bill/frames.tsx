@@ -11,9 +11,9 @@ import { useOpen } from '../kit';
 // Each is left out when it has nothing.
 
 // An underlined link in a frame; hitSlop and the row's height give a thumb its 44pt.
-function FrameLink({ text, onPress, testID, row = false }: { text: string; onPress: () => void; testID?: string; row?: boolean }) {
+function FrameLink({ text, onPress, testID, row = false, external = false }: { text: string; onPress: () => void; testID?: string; row?: boolean; external?: boolean }) {
   return (
-    <Pressable accessibilityRole="link" onPress={onPress} hitSlop={10} testID={testID} style={({ pressed }) => [row && { minHeight: MIN_TOUCH, justifyContent: 'center' }, pressed && { opacity: 0.6 }]}>
+    <Pressable accessibilityRole="link" accessibilityHint={external ? 'Opens outside the app' : undefined} onPress={onPress} hitSlop={10} testID={testID} style={({ pressed }) => [row && { minHeight: MIN_TOUCH, justifyContent: 'center' }, pressed && { opacity: 0.6 }]}>
       <Text tone="accent" style={{ textDecorationLine: 'underline' }}>
         {text}
       </Text>
@@ -36,7 +36,7 @@ function FactValue({ fact, openTab }: { fact: BillFact; openTab: (t: BillTab) =>
 function Item({ item }: { item: LinkedItem }) {
   const open = useOpen();
   return item.href ? (
-    <FrameLink text={`${item.label}${item.external ? ' \u2197\uFE0E' : ''}`} onPress={() => open(item.href!)} row />
+    <FrameLink text={item.label} onPress={() => open(item.href!)} external={item.external} row />
   ) : (
     <Text style={{ paddingVertical: 10 }}>{item.label}</Text>
   );

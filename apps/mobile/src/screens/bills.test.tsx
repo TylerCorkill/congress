@@ -43,6 +43,8 @@ describe('bill pieces', () => {
     await fireEvent.press(screen.getByTestId('bill-row'));
     expect(navigator.push).toHaveBeenCalledWith(expect.stringContaining('/bill/119/hr/1'), undefined);
     expect(screen.getByText('5')).toBeTruthy();
+    // at large text the supporter count moves under the number, not off the row
+    expect(screen.getByText('H.R. 1').parent).toHaveStyle({ flexWrap: 'wrap' });
     expect(screen.getByText(new RegExp(b.status!.text))).toBeTruthy();
     expect(screen.getByTestId('bill-row').props.accessibilityLabel).toBe(
       rowLabel([`H.R. 1: ${b.title}`, b.status!.text, supportersText(5), fmtDate(b.latestAction!.actionDate)]),

@@ -4,7 +4,8 @@ import { act, fireEvent, renderWithStore, screen, waitFor } from '@congress/test
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import { pressInAll, scrollAndRefresh, tapAll } from '@congress/test-utils/fixtures/mobile-helpers';
 import { memberListItem, memberListItemHouse, memberListItemSparse, membersEnvelope } from '@congress/test-utils/fixtures/members';
-import { currentCongress, ordinal } from '@congress/core/format';
+import { STATE_GRID, stateName } from '@congress/core/fingerprint';
+import { currentCongress, ordinal, STATES } from '@congress/core/format';
 import { NO_MATCH } from '@congress/core/memberList';
 import { parseMembersParams } from '@congress/core/routeParams';
 import * as kit from './kit';
@@ -73,6 +74,21 @@ describe('MembersScreen', () => {
     expect(names()).toContain('No Nobody, Independents, Atlantis, Senator');
     expect(names()).toContain('Sam Stateless, Independents, Senator');
     expect(screen.getByText(/who have served in .* including those who left early/)).toBeTruthy();
+  });
+
+  test('all 56 tiles are links named with their state and count', async () => {
+    const places = Object.keys(STATE_GRID);
+    expect(places).toHaveLength(56);
+    // two in Texas, none in Guam, one everywhere else
+    const everywhere = [...places.filter((c) => c !== 'GU'), 'TX'].map((c, i) => memberListItem({ bioguideId: `S${i}`, state: c === 'VI' ? 'Virgin Islands' : STATES[c] }));
+    stub = stubFetch({ [PATH]: { body: membersEnvelope(everywhere) } });
+    await renderWithStore(<MembersScreen params={params()} />);
+    await screen.findAllByTestId('member-row');
+    await layout();
+    for (const c of places) {
+      const [n, words] = c === 'GU' ? [0, 'no members'] : c === 'TX' ? [2, '2 members'] : [1, '1 member'];
+      expect(screen.getByRole('link', { name: `${c} ${n}. ${stateName(c)}: ${words}` })).toBeTruthy();
+    }
   });
 
   test('the map opens a state with the filters and search of the moment', async () => {

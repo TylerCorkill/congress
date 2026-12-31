@@ -1,5 +1,5 @@
-import { describe, expect, test } from '@jest/globals';
-import { StyleSheet } from 'react-native';
+import { afterEach, describe, expect, test } from '@jest/globals';
+import { Dimensions, StyleSheet } from 'react-native';
 import { fireEvent, renderWithStore, screen } from '@congress/test-utils/native';
 import { StateTileMap, type StateTile } from './StateTileMap.native';
 import { colors } from './tokens.generated';
@@ -99,5 +99,25 @@ describe('StateTileMap', () => {
     expect(box(/^ID/).borderWidth).toBe(2);
     await hold(/^OR/);
     expect(box(/^OR/).borderWidth).toBe(3);
+  });
+});
+
+describe('at a large text size', () => {
+  const window = Dimensions.get('window');
+  afterEach(() => Dimensions.set({ window }));
+
+  test.each([
+    [1, 14],
+    [2, 14 * 1.3],
+  ])('font scale %s: a legend swatch is %s wide, and a tile keeps room round its number', async (fontScale, size) => {
+    Dimensions.set({ window: { ...window, fontScale } });
+    await renderWithStore(<StateTileMap tiles={tiles} aria-label="Bills per member" />);
+    const swatch = screen.getByLabelText('12').children[0] as unknown as { props: { style: object } };
+    expect(StyleSheet.flatten(swatch.props.style)).toMatchObject({ width: size, height: size });
+    await layout(390);
+    // on a phone the map scrolls at its smallest tile, which grows with the text
+    expect(StyleSheet.flatten(screen.getByLabelText(/^WA 3\.0/).props.style)).toMatchObject({ height: Math.round((size / 14) * 44) });
+    expect(StyleSheet.flatten(screen.getAllByText('3.0')[0].parent!.props.style)).toMatchObject({ paddingHorizontal: 4 });
+    expect(screen.getAllByText('3.0')[0].props).toMatchObject({ numberOfLines: 1, adjustsFontSizeToFit: true });
   });
 });

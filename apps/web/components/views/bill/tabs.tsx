@@ -1,96 +1,65 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import type { GetBillRelatedBillsApiResponse, GetBillSummariesApiArg, GetBillTextsApiArg } from '@congress/api/generated';
-import type { BillAmendment, BillCosponsor, BillDetail } from '@congress/api/types';
-import { Avatar, Party, Pill, SegmentedControl } from '@congress/ui';
-import type { AsyncState } from '@congress/core/fetching';
-import { useBillSummaries, useBillTexts } from '@congress/core/views/bill';
+import type { BillAmendment, BillCosponsor } from '@congress/api/types';
+import { LoadingRows, Notice, RadioGroup } from '@congress/ui';
+import { toError, type AsyncState } from '@congress/core/fetching';
+import {
+  billAmendmentRows,
+  billCosponsorView,
+  billRelatedRows,
+  billTextRows,
+  shownOfLine,
+  summaryHeading,
+  useBillSummaries,
+  useBillTexts,
+  type CosponsorFilter,
+} from '@congress/core/views/bill';
 import { linkCitations } from '@/lib/citations';
-import { amdtLabel, clip, day, label, ordinal, partyKey, safeUrl } from '@congress/core/format';
-import { amendmentHref, billHref, memberHref } from '@congress/core/routes';
-import { sponsorName, sponsorTag } from '../../bills';
-import { Empty, ErrorBox, Loading, photoUrl, SafeHtml } from '../../ui';
-import { amendmentOutcome } from './charts';
+import { SafeHtml } from '../../ui';
 
-// The bill page's tab panels.
+// The bill page's tab panels: hairlines between rows, words rather than tags. The rows'
+// words are @congress/core/views/bill's.
 
-// Rows in a tab: dividers between, the standard inset.
-const row = 'border-t border-line px-5 py-3 first:border-t-0 md:px-6';
+const link = 'underline underline-offset-4';
+const row = 'flex flex-col gap-1 border-t border-line py-4 first:border-t-0 first:pt-0';
+const list = 'm-0 list-none p-0';
+
+const Empty = ({ children }: { children: ReactNode }) => <Notice>{children}</Notice>;
+const Failed = ({ what, error }: { what: string; error: unknown }) => (
+  <Notice urgent title={`${what} didn’t load`}>
+    {toError(error).message}
+  </Notice>
+);
 
 // ---------- cosponsors ----------
 
-function PersonCard({ c }: { c: BillCosponsor }) {
-  const sub = [
-    c.state && `${c.state}${c.district ? '-' + c.district : ''}`,
-    c.sponsorshipWithdrawnDate ? `withdrew ${day(c.sponsorshipWithdrawnDate)}` : c.isOriginalCosponsor ? 'original cosponsor' : c.sponsorshipDate && `joined ${day(c.sponsorshipDate)}`,
-  ]
-    .filter(Boolean)
-    .join(' · ');
-  return (
-    <Link className={`person ${c.sponsorshipWithdrawnDate ? 'opacity-55' : ''}`} href={memberHref(c.bioguideId)}>
-      <Party party={c.party} />
-      <span>
-        <span className="font-medium">{sponsorName(c)}</span>
-        <br />
-        <span className="text-small text-muted">{sub}</span>
-      </span>
-    </Link>
-  );
-}
-
-type Sponsor = NonNullable<BillDetail['sponsors']>[number];
-
-export function CosponsorsTab({ sponsor, count, state: q }: { sponsor?: Sponsor; count: number; state: AsyncState<BillCosponsor[]> }) {
-  const [filter, setFilter] = useState<string>('all');
-  const cosponsors = q.data || [];
-  const active = cosponsors.filter((c) => !c.sponsorshipWithdrawnDate);
-  const withdrawn = cosponsors.filter((c) => c.sponsorshipWithdrawnDate);
-  const parties = new Set(active.map((c) => partyKey(c.party)));
-  const list = (filter === 'withdrawn' ? withdrawn : active).filter((c) => filter === 'all' || filter === 'withdrawn' || partyKey(c.party) === filter);
-  const filters: [string, string][] = [['all', 'All'], ['D', 'Dem'], ['R', 'Rep']];
-  if (parties.has('I')) filters.push(['I', 'Ind']);
-  if (withdrawn.length) filters.push(['withdrawn', `Withdrawn (${withdrawn.length})`]);
-
+export function CosponsorsTab({ count, state: q }: { count: number; state: AsyncState<BillCosponsor[]> }) {
+  const [filter, setFilter] = useState<CosponsorFilter>('all');
+  if (count === 0) return <Empty>No cosponsors.</Empty>;
+  if (q.loading) return <LoadingRows label="Loading cosponsors…" />;
+  if (q.error) return <Failed what="Cosponsors" error={q.error} />;
+  const view = billCosponsorView(q.data ?? [], filter);
   return (
     <div className="flex flex-col gap-4">
-      {sponsor && (
-        <Link className="flex items-center gap-3.5 rounded-card bg-surface-2 p-3.5 text-ink hover:no-underline" href={memberHref(sponsor.bioguideId)}>
-          <Avatar url={photoUrl(sponsor.bioguideId)} name={sponsor.fullName} />
-          <span className="flex flex-col">
-            <span className="text-small text-muted">Sponsor</span>
-            <span className="font-semibold">{sponsorName(sponsor)}</span>
-          </span>
-          <Party party={sponsor.party} className="ml-auto">
-            {sponsorTag(sponsor)}
-          </Party>
-        </Link>
-      )}
-      {count === 0 ? (
-        <Empty>No cosponsors.</Empty>
-      ) : q.loading ? (
-        <Loading msg="Loading cosponsors…" />
-      ) : q.error ? (
-        <ErrorBox error={q.error} />
+      <RadioGroup label="Show cosponsors" options={view.filters} value={filter} onChange={setFilter} />
+      <h3 className="m-0 font-sans text-body-strong">{view.countLine}</h3>
+      {view.rows.length ? (
+        <ul className={`${list} grid grid-cols-1 gap-x-10 tablet:grid-cols-2 desktop:grid-cols-3`}>
+          {view.rows.map((c) => (
+            <li key={c.key} className="flex min-w-0 flex-col gap-0.5 border-t border-line py-3">
+              <Link href={c.href} className={`self-start ${link}`}>
+                {c.name}
+              </Link>
+              <span className="text-small text-muted">{c.who}</span>
+              <span className="text-small text-muted">{c.when}</span>
+            </li>
+          ))}
+        </ul>
       ) : (
-        <>
-          <div className="flex flex-wrap items-center gap-3">
-            <h3 className="font-sans text-control font-semibold">
-              {active.length.toLocaleString()} active cosponsor{active.length === 1 ? '' : 's'}
-            </h3>
-            <SegmentedControl aria-label="Show cosponsors" className="ml-auto" options={filters} value={filter} onChange={setFilter} />
-          </div>
-          {list.length ? (
-            <div className="people">
-              {list.map((c) => (
-                <PersonCard key={`${c.bioguideId}-${c.sponsorshipDate}`} c={c} />
-              ))}
-            </div>
-          ) : (
-            <Empty>No cosponsors{filter === 'all' ? '' : ' in this group'}.</Empty>
-          )}
-        </>
+        <Empty>{view.empty}</Empty>
       )}
     </div>
   );
@@ -98,34 +67,30 @@ export function CosponsorsTab({ sponsor, count, state: q }: { sponsor?: Sponsor;
 
 // ---------- amendments ----------
 
-const OUTCOME_TONE = { Adopted: 'law', Rejected: 'bad', Other: 'neutral' } as const;
-
 export function AmendmentsTab({ count, state: q, congress }: { count: number; state: AsyncState<BillAmendment[]>; congress: number }) {
   if (!count) return <Empty>No amendments.</Empty>;
-  if (q.loading) return <Loading msg="Loading amendments…" />;
-  if (q.error) return <ErrorBox error={q.error} />;
-  const list = [...(q.data || [])].sort((a, b) => String(b.latestAction?.actionDate ?? '').localeCompare(String(a.latestAction?.actionDate ?? '')));
+  if (q.loading) return <LoadingRows label="Loading amendments…" />;
+  if (q.error) return <Failed what="Amendments" error={q.error} />;
+  const rows = billAmendmentRows(q.data ?? [], congress);
+  const short = shownOfLine(rows.length, count);
   return (
     <>
-      <ul className="m-0 list-none p-0 py-1">
-        {list.map((a) => {
-          const outcome = amendmentOutcome(a.latestAction?.text);
-          return (
-            <li key={`${a.type}-${a.number}`} className={`flex flex-col gap-1 ${row}`}>
-              <span className="flex flex-wrap items-center gap-2.5">
-                <Link href={amendmentHref(a.congress ?? congress, a.type, a.number)} className="num font-bold">
-                  {amdtLabel(a.type, a.number)}
-                </Link>
-                {outcome !== 'Other' && <Pill tone={OUTCOME_TONE[outcome]}>{outcome}</Pill>}
-                {a.latestAction?.actionDate && <span className="num ml-auto text-small text-muted">{day(a.latestAction.actionDate)}</span>}
-              </span>
-              {(a.purpose || a.description) && <span className="text-control">{clip(a.purpose || a.description, 300)}</span>}
-              {a.latestAction?.text && <span className="text-small text-muted">{linkCitations(a.latestAction.text, congress, a.latestAction.actionDate)}</span>}
-            </li>
-          );
-        })}
+      <ul className={list}>
+        {rows.map((a) => (
+          <li key={a.key} className={row}>
+            <span className="flex flex-wrap items-baseline gap-x-3">
+              <Link href={a.href} className={`num font-bold ${link}`}>
+                {a.number}
+              </Link>
+              {a.outcome && <span className="font-bold">{a.outcome}</span>}
+              {a.date && <span className="num ml-auto text-small text-muted">{a.date}</span>}
+            </span>
+            {a.purpose && <span>{a.purpose}</span>}
+            {a.action && <span className="text-small text-muted">{linkCitations(a.action, congress, a.isoDate)}</span>}
+          </li>
+        ))}
       </ul>
-      {list.length < count && <p className="m-0 border-t border-line px-5 py-3 text-small text-muted md:px-6">Showing the first {list.length.toLocaleString()} of {count.toLocaleString()}.</p>}
+      {short && <p className="m-0 border-t border-line pt-3 text-small text-muted">{short}</p>}
     </>
   );
 }
@@ -133,19 +98,20 @@ export function AmendmentsTab({ count, state: q, congress }: { count: number; st
 // ---------- summaries ----------
 
 export function SummariesTab({ arg }: { arg: GetBillSummariesApiArg }) {
-  const { q, list } = useBillSummaries(arg);
-  if (q.isLoading) return <Loading msg="Loading summaries…" />;
-  if (q.error) return <ErrorBox error={q.error} />;
-  if (!list.length) return <Empty>No CRS summary yet. Summaries are written by the Congressional Research Service and often lag introduction by weeks.</Empty>;
-  const [latest, ...older] = list;
-  const head = (s: (typeof list)[number]) => `${s.actionDesc || 'Summary'} · ${day(s.actionDate)}`;
+  const { q, list: summaries } = useBillSummaries(arg);
+  if (q.isLoading) return <LoadingRows label="Loading summaries…" />;
+  if (q.error) return <Failed what="Summaries" error={q.error} />;
+  if (!summaries.length) return <Empty>No CRS summary yet. Summaries are written by the Congressional Research Service and often lag introduction by weeks.</Empty>;
+  const [latest, ...older] = summaries;
   return (
-    <div className="flex flex-col gap-3">
-      <div className="text-small text-muted">{head(latest)} · Congressional Research Service</div>
+    <div className="flex max-w-[38rem] flex-col gap-4">
+      <p className="m-0 text-small text-muted">{summaryHeading(latest)}. From the Congressional Research Service.</p>
       <SafeHtml html={latest.text || ''} />
       {older.map((s, i) => (
         <details key={i} className="border-t border-line pt-3">
-          <summary className="cursor-pointer text-control font-medium">{head(s)}</summary>
+          <summary
+            className={`min-h-11 cursor-pointer py-2 text-accent focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-accent focus-visible:outline-solid ${link}`}
+          >{summaryHeading(s)}</summary>
           <SafeHtml html={s.text || ''} />
         </details>
       ))}
@@ -156,24 +122,22 @@ export function SummariesTab({ arg }: { arg: GetBillSummariesApiArg }) {
 // ---------- text ----------
 
 export function TextTab({ arg, refreshKey }: { arg: GetBillTextsApiArg; refreshKey?: number }) {
-  const { q, list } = useBillTexts(arg, refreshKey);
-  if (q.isLoading) return <Loading msg="Loading text versions…" />;
-  if (q.error) return <ErrorBox error={q.error} />;
-  if (!list.length) return <Empty>No text published yet.</Empty>;
+  const { q, list: versions } = useBillTexts(arg, refreshKey);
+  if (q.isLoading) return <LoadingRows label="Loading text versions…" />;
+  if (q.error) return <Failed what="Text versions" error={q.error} />;
+  if (!versions.length) return <Empty>No text published yet.</Empty>;
   return (
-    <ul className="m-0 list-none p-0 py-1">
-      {list.map((t, i) => (
-        <li key={i} className={`flex flex-wrap items-baseline gap-x-4 gap-y-1 ${row}`}>
-          <span className="text-control font-medium">{t.type || 'Text'}</span>
-          {t.date && <span className="num text-small text-muted">{day(t.date)}</span>}
-          <span className="flex flex-wrap gap-3 text-control md:ml-auto">
-            {(t.formats || [])
-              .filter((f) => safeUrl(f.url))
-              .map((f) => (
-                <a key={f.url} href={safeUrl(f.url)!} target="_blank" rel="noopener">
-                  {f.type || 'Link'} ↗
-                </a>
-              ))}
+    <ul className={list}>
+      {billTextRows(versions).map((t, i) => (
+        <li key={i} className="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-t border-line py-4 first:border-t-0 first:pt-0">
+          <span>{t.type}</span>
+          {t.date && <span className="num text-small text-muted">{t.date}</span>}
+          <span className="flex flex-wrap gap-4 max-tablet:w-full tablet:ml-auto">
+            {t.formats.map((f) => (
+              <a key={f.url} href={f.url} target="_blank" rel="noopener" className={link}>
+                {f.label}
+              </a>
+            ))}
           </span>
         </li>
       ))}
@@ -193,37 +157,33 @@ export function RelatedTab({
   congress: number;
 }) {
   if (!count) return <Empty>No related bills.</Empty>;
-  if (q.isLoading || (q.isFetching && !q.data)) return <Loading msg="Loading related bills…" />;
-  if (q.error) return <ErrorBox error={q.error} />;
-  const list = q.data?.relatedBills || [];
+  if (q.isLoading || (q.isFetching && !q.data)) return <LoadingRows label="Loading related bills…" />;
+  if (q.error) return <Failed what="Related bills" error={q.error} />;
   return (
-    <ul className="m-0 list-none p-0 py-1">
-      {list.map((r) => {
-        const latest = r.latestAction ?? r.lastestAction;
-        return (
-          <li key={`${r.congress}-${r.type}-${r.number}`} className={`flex flex-col gap-1 ${row}`}>
-            <span className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-              <Link href={billHref(r.congress, r.type, r.number)} className="num font-bold">
-                {label(r.type, r.number)}
-              </Link>
-              {r.congress !== congress && <span className="text-small text-muted">{ordinal(Number(r.congress))} Congress</span>}
-              {r.relationshipDetails?.map((d, i) => (
-                <Pill key={i}>{d.type}</Pill>
-              ))}
+    <ul className={list}>
+      {billRelatedRows(q.data?.relatedBills ?? [], congress).map((r) => (
+        <li key={r.key} className={row}>
+          <span className="flex flex-wrap items-baseline gap-x-3">
+            <Link href={r.href} className={`num font-bold ${link}`}>
+              {r.number}
+            </Link>
+            {r.congress && <span className="text-small text-muted">{r.congress}</span>}
+          </span>
+          {r.title && <span>{r.title}</span>}
+          {(r.relationship || r.identifiedBy) && (
+            <span className="flex flex-wrap gap-x-3 text-small text-muted">
+              {r.relationship && <span>{r.relationship}</span>}
+              {r.identifiedBy && <span>{r.identifiedBy}</span>}
             </span>
-            {r.title && <span className="text-control">{r.title}</span>}
-            {latest?.text && (
-              <span className="text-small text-muted">
-                <span className="num text-ink">{day(latest.actionDate)}</span> · {latest.text}
-              </span>
-            )}
-            {!!r.relationshipDetails?.length && (
-              <span className="text-small text-muted">Identified by {[...new Set(r.relationshipDetails.map((d) => d.identifiedBy).filter(Boolean))].join(', ')}</span>
-            )}
-          </li>
-        );
-      })}
+          )}
+          {r.action && (
+            <span className="text-small text-muted">
+              {r.date && <span className="num text-ink">{r.date}. </span>}
+              {r.action}
+            </span>
+          )}
+        </li>
+      ))}
     </ul>
   );
 }
-
