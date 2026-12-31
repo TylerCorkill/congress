@@ -29,12 +29,18 @@ export function VotesView(props: VotesParams) {
     ['Latest', latest],
   ];
   const counts = known.flatMap(([label, value]) => (value === undefined ? [] : [{ label, value }]));
+  // The notice's button goes away when pressed, so focus moves to the list's count line.
+  const line = useRef<HTMLParagraphElement>(null);
+  const retryLists = () => {
+    line.current!.focus();
+    v.refresh();
+  };
 
   return (
     <ListPage>
       <ListHeader title="Votes" blurb={v.intro} />
       {errors.map((e) => (
-        <Notice key={e} tone="danger">
+        <Notice key={e} tone="danger" action={<Button onPress={retryLists}>{VOTES_TEXT.retry}</Button>}>
           {e}
         </Notice>
       ))}
@@ -63,7 +69,7 @@ export function VotesView(props: VotesParams) {
       <RecordSection title={v.listHeading}>
         <VoteFilters v={v} session={props.session} />
         {/* Always here, so that a screen reader hears it change. */}
-        <p role="status" className="num m-0 text-muted empty:hidden">
+        <p ref={line} tabIndex={-1} role="status" className="num m-0 text-muted empty:sr-only">
           {v.countLine}
         </p>
         {loading ? (

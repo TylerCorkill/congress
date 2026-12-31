@@ -115,7 +115,7 @@ export function BillsScreen({ params }: { params: BillsParams }) {
       viewabilityConfig={VIEWABLE}
       onScrollToIndexFailed={keep.onScrollToIndexFailed}
       keyboardShouldPersistTaps="handled"
-      refreshControl={<RefreshControl refreshing={query.isFetching && !!query.data && !stale} onRefresh={() => void query.refetch()} tintColor={t.colors.accent} colors={[t.colors.accent]} />}
+      refreshControl={<RefreshControl refreshing={query.isFetching && !!query.currentData} onRefresh={() => void query.refetch()} tintColor={t.colors.accent} colors={[t.colors.accent]} />}
       ListHeaderComponent={header}
       ListEmptyComponent={empty ? <View>{empty}</View> : undefined}
       ListFooterComponent={

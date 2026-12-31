@@ -130,7 +130,7 @@ function BillPage({
         <DetailLayout
           aside={v.facts.length || v.records.length ? <BillFrames facts={v.facts} records={v.records} tab={v.tab} setTab={v.setTab} /> : undefined}
         >
-          <WouldSection would={would} summariesHref={v.tabHref('summaries')} onRetry={onRefresh} />
+          <WouldSection would={would} summariesHref={v.tabHref('summaries')} tab={v.tab} setTab={v.setTab} onRetry={onRefresh} />
           <div id="bill-votes" className="scroll-mt-4 empty:hidden">
             <VoteSection section={voteSection} unrecorded={unrecorded} status={actionsStatus} error={actionsError} onRetry={onRefresh} open={open} setOpen={setOpen} />
           </div>

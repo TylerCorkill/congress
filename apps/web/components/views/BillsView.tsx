@@ -80,11 +80,12 @@ function BillFilters({ v }: { v: ReturnType<typeof useBillsView> }) {
   const { congress, chamber, type, from, to, sort, limit, q, setQ, chips, url } = v;
   // Dates apply on blur or Enter: a date input reports every keystroke of the year as a date.
   // The boxes follow the address when it changes (a chip, Clear, Back) without remounting.
+  // A box typed in since keeps its words: the change may be an earlier date arriving late.
   const [range, setRange] = useState({ from, to });
-  const [applied, setApplied] = useState(`${from}|${to}`);
-  if (applied !== `${from}|${to}`) {
-    setApplied(`${from}|${to}`);
-    setRange({ from, to });
+  const [applied, setApplied] = useState({ from, to });
+  if (applied.from !== from || applied.to !== to) {
+    setApplied({ from, to });
+    setRange((r) => ({ from: r.from === applied.from ? from : r.from, to: r.to === applied.to ? to : r.to }));
   }
   const noDates = type === 'law';
   return (
