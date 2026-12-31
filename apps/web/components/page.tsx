@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Button, LinkButton, cx } from '@congress/ui';
+import { useTrack } from '@congress/core/analytics';
 import { safeUrl } from '@congress/core/format';
 import { useDemoKey, useFetchedAt } from '@congress/core/store';
 import { ago, useClock } from './shell/Chrome';
@@ -111,6 +112,7 @@ export function OpenOn({ url, label = 'Open on congress.gov' }: { url?: string |
 }
 
 export function CopyLink() {
+  const track = useTrack();
   const [copied, setCopied] = useState(false);
   useEffect(() => {
     if (!copied) return;
@@ -120,7 +122,13 @@ export function CopyLink() {
   return (
     <Button
       onPress={() => {
-        navigator.clipboard?.writeText(location.href).then(() => setCopied(true), () => {});
+        navigator.clipboard?.writeText(location.href).then(
+          () => {
+            track('copy-link');
+            setCopied(true);
+          },
+          () => {},
+        );
       }}
     >
       <span aria-live="polite">{copied ? 'Copied' : 'Copy link'}</span>

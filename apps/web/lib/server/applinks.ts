@@ -19,7 +19,7 @@ export const DEFAULT_APP_ID = 'io.github.tylercorkill.congress';
 
 const appId = () => (process.env.APP_BUNDLE_ID ?? '').trim() || DEFAULT_APP_ID;
 
-/** The apple-app-site-association document: every page opens in the app except the API, Next's assets and these files. */
+/** The apple-app-site-association document: every page opens in the app except the API, Next's assets, these files and /privacy (the app has no such screen). */
 export function appSiteAssociation() {
   const team = (process.env.APPLE_TEAM_ID ?? '').trim();
   if (!/^[A-Z0-9]{10}$/.test(team)) throw new HttpError(404, 'Not found');
@@ -28,7 +28,7 @@ export function appSiteAssociation() {
       details: [
         {
           appIDs: [`${team}.${appId()}`],
-          components: [{ '/': '/api/*', exclude: true }, { '/': '/_next/*', exclude: true }, { '/': '/.well-known/*', exclude: true }, { '/': '*' }],
+          components: [{ '/': '/api/*', exclude: true }, { '/': '/_next/*', exclude: true }, { '/': '/.well-known/*', exclude: true }, { '/': '/privacy', exclude: true }, { '/': '*' }],
         },
       ],
     },

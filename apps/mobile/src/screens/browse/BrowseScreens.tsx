@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { FlatList, Pressable, RefreshControl, ScrollView, View } from 'react-native';
 import { Stack } from 'expo-router';
 import { HUB, useCollectionView } from '@congress/core/browse/collection';
+import type { CollectionKey } from '@congress/core/browse/keys';
 import { listRows } from '@congress/core/browse/rows';
 import { congressesSince, congressFirstYear, currentCongress, lc, ordinal } from '@congress/core/format';
 import { useNavigator } from '@congress/core/nav';
@@ -73,7 +74,7 @@ export function HubScreen() {
 }
 
 /** The section's list tabs (the web's SectionTabs), the current one marked. */
-function SectionTabs({ colKey }: { colKey: string }) {
+function SectionTabs({ colKey }: { colKey: CollectionKey }) {
   const t = useTheme();
   const go = useGo();
   const section = sectionOfCollection(colKey);
@@ -110,7 +111,7 @@ function SectionTabs({ colKey }: { colKey: string }) {
 
 const ALL = '_all';
 
-export function CollectionScreen({ colKey, params }: { colKey: string; params: Record<string, string> }) {
+export function CollectionScreen({ colKey, params }: { colKey: CollectionKey; params: Record<string, string> }) {
   const t = useTheme();
   const demoKey = useDemoKey();
   const navigator = useNavigator();

@@ -110,6 +110,53 @@ describe('Masthead', () => {
     expect(useTestRouter().push).toHaveBeenCalledWith(expect.stringContaining('congress=116'));
   });
 
+  describe('filter events from the Congress picker', () => {
+    const current = currentCongress();
+    const earlier = new RegExp(`^${current - 2}(st|nd|rd|th)`);
+    const sent = (list: string) => [['filter', { list, name: 'congress' }]];
+
+    test.each([
+      ['/', '', 'bills'],
+      ['/members', '', 'members'],
+      ['/votes', '', 'votes'],
+      ['/votes', 'chamber=house', 'votes'],
+      ['/votes', 'chamber=senate', 'votes'],
+      ['/browse/nominations', '', 'nominations'],
+      ['/search', 'q=hr+1', 'search'],
+      [`/bill/${current - 2}/hr/1`, '', 'bills'],
+      ['/committee/house/hsju00', '', 'committees'],
+      [`/fingerprint/${current}`, '', 'members'],
+      ['/browse', '', 'bills'],
+    ])('on %s?%s the list is %s', async (path, query, list) => {
+      at(path, query);
+      const user = userEvent.setup();
+      const { track } = renderWithStore(<Masthead />);
+      await pickCongress(user, earlier);
+      expect(track.mock.calls).toEqual(sent(list));
+      expect(track.mock.invocationCallOrder[0]!).toBeLessThan(useTestRouter().push.mock.invocationCallOrder[0]!);
+    });
+
+    test('the phone menu picker sends it too', async () => {
+      at('/members');
+      const user = userEvent.setup();
+      const { track } = renderWithStore(<Masthead />);
+      await user.click(screen.getByRole('button', { name: 'Open menu' }));
+      const dialog = await screen.findByRole('dialog', { name: 'Menu' });
+      await user.click(within(dialog).getByRole('button', { name: /Congress/ }));
+      await user.click(await screen.findByRole('option', { name: earlier }));
+      expect(track.mock.calls).toEqual(sent('members'));
+    });
+
+    test('picking the Congress already shown sends nothing', async () => {
+      at('/bill/117/hr/1');
+      const user = userEvent.setup();
+      const { track } = renderWithStore(<Masthead />);
+      await pickCongress(user, new RegExp(`^${current}(st|nd|rd|th)`));
+      expect(track).not.toHaveBeenCalled();
+      expect(useTestRouter().push).not.toHaveBeenCalled();
+    });
+  });
+
   describe('phone menu', () => {
     test('opens with the current section expanded, links close it, Escape closes it', async () => {
       at('/votes');

@@ -1,4 +1,4 @@
-import { COLLECTION_KEYS } from './browse/keys';
+import { isCollectionKey, type CollectionKey } from './browse/keys';
 import { FIRST_CONGRESS, type FPChamber, type FPParty, type FPScope } from './fingerprint';
 import { type BillChamber, type BillType, currentCongress, isBillChamber, isBillType, PAGE_SIZE, STATES, typeInChamber } from './format';
 import { num, str, validId, type SearchParams } from './params';
@@ -108,9 +108,9 @@ export function parseFingerprintRoute(p: PathParams, sp: SearchParams): (Fingerp
 
 // /browse/{key}?congress=&{sub}=&offset=: one collection. Every query param is passed on
 // flat; the key covers them all so per-page state (filter text, picked subset) resets.
-export function parseCollectionRoute(p: PathParams, sp: SearchParams): { colKey: string; params: Record<string, string>; key: string } | null {
+export function parseCollectionRoute(p: PathParams, sp: SearchParams): { colKey: CollectionKey; params: Record<string, string>; key: string } | null {
   const colKey = p1(p, 'key');
-  if (!COLLECTION_KEYS.includes(colKey)) return null;
+  if (!isCollectionKey(colKey)) return null;
   const params = Object.fromEntries(Object.keys(sp).map((k) => [k, str(sp, k)]));
   return { colKey, params, key: `${colKey}?${new URLSearchParams(params)}` };
 }

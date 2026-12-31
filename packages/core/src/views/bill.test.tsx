@@ -193,3 +193,13 @@ describe('useBillSummaries / useBillTexts', () => {
     expect(renderHookWithStore(() => useBillTexts(arg)).result.current.list).toEqual([]);
   });
 });
+
+test('choosing a bill tab sends one tab event; the open tab sends none', () => {
+  stub = stubFetch(pageRoutes());
+  const { result, track } = renderHookWithStore(() => useBillPage({ bill, actions, arg, refreshKey: 0 }), { config: { demoKey: true } });
+  act(() => result.current.setTab('actions'));
+  expect(track).not.toHaveBeenCalled();
+  act(() => result.current.setTab('text'));
+  act(() => result.current.setTab('text'));
+  expect(track.mock.calls).toEqual([['tab', { page: 'bill', tab: 'text' }]]);
+});

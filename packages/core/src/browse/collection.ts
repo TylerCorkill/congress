@@ -1,12 +1,14 @@
 'use client';
 
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
+import { useTrack } from '../analytics';
 import { useAsync, useRefresh } from '../fetching';
 import { currentCongress, lc, ordinal, PAGE_SIZE } from '../format';
 import { useNavigator, type NavigateOptions } from '../nav';
 import { withParams } from '../routes';
 import { SECTIONS, sectionOfCollection, type SectionTab } from '../sections';
 import { useAppDispatch } from '../store';
+import type { CollectionKey } from './keys';
 import { COLLECTIONS, type Collection } from './collections';
 import { useRowDetails } from './rows';
 
@@ -45,7 +47,7 @@ export const HUB = SECTIONS.map((s) => ({
 // One list page per collection (#4 CollectionList / PhoneCollection): the sub-filter,
 // "Filter this page", the page of items with their details, and a subset a chart can swap
 // in. The Congress comes from ?congress= (the masthead picker writes it).
-export function useCollectionView(colKey: string, params: Record<string, string>) {
+export function useCollectionView(colKey: CollectionKey, params: Record<string, string>) {
   const col = COLLECTIONS[colKey] as Collection;
   const nav = useNavigator();
   const dispatch = useAppDispatch();
@@ -55,7 +57,17 @@ export function useCollectionView(colKey: string, params: Record<string, string>
   const sub = col.sub && col.sub.options.some(([v]) => v === params[col.sub!.param]) ? params[col.sub.param] : '';
   const offset = Number(params.offset) || 0;
   const size = col.pageSize || PAGE_SIZE;
-  const [filter, setFilter] = useState('');
+  const [filter, setText] = useState('');
+  const track = useTrack();
+  // `text` once while the list is open (a new page or filter remounts the view).
+  const typed = useRef(false);
+  const setFilter = (s: string) => {
+    if (s && !typed.current) {
+      typed.current = true;
+      track('filter', { list: colKey, name: 'text' });
+    }
+    setText(s);
+  };
   // A subset of items a chart picked, shown in place of the page.
   const [subset, setSubset] = useState<{ items: unknown[]; note: string } | null>(null);
   // Bumped when the list drops a chart's subset, so the chart unpicks too.
@@ -109,7 +121,10 @@ export function useCollectionView(colKey: string, params: Record<string, string>
     clamped: !!col.minCongress && wanted < col.minCongress,
     /** Short choices (chamber, session) suit a segmented control; long ones (type, year) a select. */
     segmented: !!col.sub && col.sub.options.length <= 4 && ['chamber', 'session'].includes(col.sub.param),
-    pickSub: (v: string, opts?: NavigateOptions) => nav.push(hrefWith({ [col.sub!.param]: v, offset: '' }), opts),
+    pickSub: (v: string, opts?: NavigateOptions) => {
+      if (v !== sub) track('filter', { list: colKey, name: col.sub!.param });
+      nav.push(hrefWith({ [col.sub!.param]: v, offset: '' }), opts);
+    },
     /** This collection's page with other params (the Congress picker: { congress, offset: '' }). */
     hrefWith,
     paged: !subset && (total > size || offset > 0),

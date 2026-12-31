@@ -32,6 +32,21 @@ Get a free API key at <https://api.congress.gov/sign-up/>. It allows 5,000 reque
 an hour. Without a key the app falls back to the shared `DEMO_KEY`, which allows
 only about 10 requests an hour.
 
+## Analytics
+
+The web app can count page views and a few usage events with [Umami](https://umami.is).
+It is off unless you set a website ID, so your copy sends nothing by default.
+
+| Variable | What it does |
+| -- | -- |
+| `UMAMI_WEBSITE_ID` | Names your website in Umami. Unset or blank: no script, nothing sent |
+| `UMAMI_SCRIPT_URL` | Your Umami script (default `https://stats.corkill.io/c.js`) |
+
+Nothing after the `?` or `#` in an address is sent, and browsers that ask not to be tracked
+(Do Not Track) send nothing. To turn tracking off, remove `UMAMI_WEBSITE_ID` and redeploy.
+To leave your own browser out, run `localStorage.setItem('umami.disabled', '1')` in its
+console on the site.
+
 ## Features
 
 - **Bills**: browse the most recently updated bills by Congress and type,

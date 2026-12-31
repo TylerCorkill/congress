@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { lc, ordinal } from '@congress/core/format';
 import { HUB, useCollectionView } from '@congress/core/browse/collection';
+import type { CollectionKey } from '@congress/core/browse/keys';
 import { Button, Notice, SearchField, SegmentedControl, Select } from '@congress/ui';
 import { ErrorBox, Loading, Pagination } from '../ui';
 import { PageHeader, Panel } from '../page';
@@ -55,7 +56,7 @@ const ALL = '_all';
 
 // One list page per collection (#4 CollectionList / PhoneCollection): header with the
 // sub-filter and "Filter this page", the collection's charts, the results table, pages.
-export function CollectionView({ colKey, params }: { colKey: string; params: Record<string, string> }) {
+export function CollectionView({ colKey, params }: { colKey: CollectionKey; params: Record<string, string> }) {
   const v = useCollectionView(colKey, params);
   const { col, congress, sub, q, subset } = v;
   const [chartsOpen, setChartsOpen] = useState(false);

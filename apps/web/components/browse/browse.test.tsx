@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, test } from '@jest/globals';
 import userEvent from '@testing-library/user-event';
 import { renderWithStore, screen } from '@congress/test-utils/render';
+import type { CollectionKey } from '@congress/core/browse/keys';
 import * as collectionHooks from '@congress/core/browse/collection';
 import type { RowConfig } from '@congress/core/browse/rows';
 import { CollectionView, HubView } from './BrowseViews';
@@ -140,7 +141,7 @@ describe('CollectionView', () => {
     pageHref: (o: number) => `/browse/house-votes?offset=${o}`,
     ...over,
   });
-  const show = (v: object, key = 'house-votes') => {
+  const show = (v: object, key: CollectionKey = 'house-votes') => {
     useView.mockReturnValue(v as never);
     return renderWithStore(<CollectionView colKey={key} params={{}} />);
   };
@@ -168,7 +169,7 @@ describe('CollectionView', () => {
   test('a select sub-filter, the clamped notice, no chart for this key, no site or note', async () => {
     const user = userEvent.setup();
     const v = view({ segmented: false, clamped: true, paged: false, col: col({ site: undefined, note: undefined }) });
-    show(v, 'bills');
+    show(v, 'amendments');
     expect(screen.getByText(/congress.gov has house votes from the 118th Congress on/)).toBeInTheDocument();
     expect(screen.queryByText('the chart')).toBeNull();
     expect(screen.getByRole('link', { name: 'congress.gov ↗' })).toHaveAttribute('href', 'https://www.congress.gov/');

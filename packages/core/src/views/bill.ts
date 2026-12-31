@@ -12,6 +12,7 @@ import {
   type GetBillTextsApiArg,
 } from '@congress/api/generated';
 import type { BillAction, BillDetail } from '@congress/api/types';
+import { useTrack } from '../analytics';
 import { stageText } from '../bills';
 import { allPages, useAsync, useRefresh } from '../fetching';
 import { day, label, ordinal, type BillType } from '../format';
@@ -74,7 +75,12 @@ export function useBillPage({ bill, actions, arg, refreshKey }: { bill: BillDeta
   const { congress, billType: type, billNumber: number } = arg;
   const dispatch = useAppDispatch();
   const demoKey = useDemoKey();
-  const [tab, setTab] = useState<BillTab>('actions');
+  const [tab, setOpenTab] = useState<BillTab>('actions');
+  const track = useTrack();
+  const setTab = (t: BillTab) => {
+    if (t !== tab) track('tab', { page: 'bill', tab: t });
+    setOpenTab(t);
+  };
   const name = label(type, number);
 
   // Actions are reported by several source systems; collapse duplicates.

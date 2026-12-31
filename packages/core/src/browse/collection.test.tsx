@@ -150,3 +150,28 @@ describe('useCollectionView', () => {
     expect(result.current.total).toBe(0);
   });
 });
+
+describe('useCollectionView filter events', () => {
+  test('the sub-filter sends its own name, unless it already shows the value', () => {
+    stub = stubFetch(amendmentRoutes());
+    const { result, navigator, track } = renderHookWithStore(() => useCollectionView('amendments', {}));
+    expect(track).not.toHaveBeenCalled();
+    act(() => result.current.pickSub(''));
+    expect(track).not.toHaveBeenCalled();
+    expect(navigator.push).toHaveBeenCalledTimes(1);
+    act(() => result.current.pickSub('samdt'));
+    expect(track).toHaveBeenCalledTimes(1);
+    expect(track).toHaveBeenCalledWith('filter', { list: 'amendments', name: 'type' });
+    expect(track.mock.invocationCallOrder[0]!).toBeLessThan(navigator.push.mock.invocationCallOrder[1]!);
+  });
+
+  test('"Filter this page" sends one text event, without the text', () => {
+    stub = stubFetch(amendmentRoutes());
+    const { result, track } = renderHookWithStore(() => useCollectionView('amendments', {}));
+    act(() => result.current.setFilter(''));
+    expect(track).not.toHaveBeenCalled();
+    for (const s of ['t', 'ta', '', 'x']) act(() => result.current.setFilter(s));
+    expect(track.mock.calls).toEqual([['filter', { list: 'amendments', name: 'text' }]]);
+    expect(result.current.filter).toBe('x');
+  });
+});

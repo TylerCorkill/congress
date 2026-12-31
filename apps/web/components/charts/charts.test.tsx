@@ -102,7 +102,7 @@ describe('core', () => {
   test('ChartFrame draws at the measured width and toggles its data table', async () => {
     const user = userEvent.setup();
     const draw = jest.fn((w: number) => <p>width {w}</p>);
-    render(<ChartFrame draw={draw} table={() => ({ caption: 'Cap', columns: ['A', 'B'], rows: [['x', 1234], ['y', 2]], numeric: [false, true] })} className="extra" />);
+    render(<ChartFrame name="party-map" draw={draw} table={() => ({ caption: 'Cap', columns: ['A', 'B'], rows: [['x', 1234], ['y', 2]], numeric: [false, true] })} className="extra" />);
     expect(screen.getByText('width 600')).toBeInTheDocument();
     const toggle = screen.getByRole('button', { name: 'Show data table' });
     expect(toggle).toHaveAttribute('aria-expanded', 'false');
@@ -117,9 +117,9 @@ describe('core', () => {
 
   test('ChartFrame without a table has no toggle; an empty table says so', async () => {
     const user = userEvent.setup();
-    const { rerender } = render(<ChartFrame draw={() => <p>x</p>} />);
+    const { rerender } = render(<ChartFrame name="party-map" draw={() => <p>x</p>} />);
     expect(screen.queryByRole('button')).toBeNull();
-    rerender(<DataTableToggle table={() => ({ caption: 'Empty', columns: ['A'], rows: [] })} />);
+    rerender(<DataTableToggle name="party-map" table={() => ({ caption: 'Empty', columns: ['A'], rows: [] })} />);
     await user.click(screen.getByRole('button'));
     expect(screen.getByText('No data.')).toBeInTheDocument();
   });
@@ -180,7 +180,7 @@ describe('SceneSvg', () => {
   };
 
   test('draws each mark kind', () => {
-    const { container } = render(<SceneSvg scene={scene} />);
+    const { container } = render(<SceneSvg name="party-map" scene={scene} />);
     const svg = screen.getByRole('img', { name: 'Scene' });
     expect(svg.querySelector('line.grid')).not.toBeNull();
     expect(svg.querySelector('rect')).toHaveAttribute('rx', '1');
@@ -195,7 +195,7 @@ describe('SceneSvg', () => {
     render(
       <>
         <TooltipLayer />
-        <SceneSvg scene={scene} onPick={onPick} />
+        <SceneSvg name="party-map" scene={scene} onPick={onPick} />
       </>,
     );
     const svg = screen.getByRole('img');
@@ -217,7 +217,7 @@ describe('SceneSvg', () => {
   });
 
   test('without onPick a picked target is tip-only', () => {
-    render(<SceneSvg scene={scene} />);
+    render(<SceneSvg name="party-map" scene={scene} />);
     const r = screen.getByRole('img').querySelector('rect')!;
     fireEvent.click(r);
     expect(r).not.toHaveStyle({ cursor: 'pointer' });
@@ -244,7 +244,7 @@ describe('SceneSvg', () => {
     render(
       <>
         <TooltipLayer />
-        <SceneSvg scene={withScrub} />
+        <SceneSvg name="party-map" scene={withScrub} />
       </>,
     );
     const svg = screen.getByRole('img');

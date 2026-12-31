@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { congressApi, useGetMemberByBioguideIdQuery, useGetMemberCosponsoredLegislationQuery, useGetMemberSponsoredLegislationQuery } from '@congress/api/generated';
 import type { MemberDetail, SponsoredItem } from '@congress/api/types';
+import { useTrack } from '../analytics';
 import { allPages, useAsync, useNow } from '../fetching';
 import { areaOf, FIRST_CONGRESS, itemOf } from '../fingerprint';
 import { ordinal, PAGE_SIZE, PARTY_NAME, partyKey, stateCode, STATES, type PartyKey } from '../format';
@@ -46,6 +47,7 @@ export type PickedList = { bills: SponsoredItem[]; note: string; shown: number }
 export function useMember({ id, tab, offset, fp }: MemberParams) {
   const demoKey = useDemoKey();
   const nav = useNavigator();
+  const track = useTrack();
   const memberQ = useGetMemberByBioguideIdQuery({ bioguideId: id });
   const page = { bioguideId: id, limit: PAGE_SIZE, offset };
   const sponsoredQ = useGetMemberSponsoredLegislationQuery(page, { skip: tab !== 'sponsored' });
@@ -94,6 +96,8 @@ export function useMember({ id, tab, offset, fp }: MemberParams) {
       nav.push(tabHref(tab, offset, c), { scroll: false });
     },
     setTab: (t: MemberTab) => {
+      // A picked policy area shows as the Sponsored tab, whatever the address says.
+      if (t !== (filtered ? 'sponsored' : tab)) track('tab', { page: 'member', tab: t });
       clearPick();
       nav.push(tabHref(t), { scroll: false });
     },

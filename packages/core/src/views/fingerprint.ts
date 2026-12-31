@@ -2,13 +2,14 @@
 
 import { useMemo, useState } from 'react';
 import { getApiOrigin } from '@congress/api/base';
-import { useAsync, useNow } from '../fetching';
+import { useTrack } from '../analytics';
+import { toError, useAsync, useNow } from '../fetching';
 import { areaName, cut, FIRST_CONGRESS, PASSED, reachOf, stateName, type Fingerprint, type FPItem, type FPPending, type FPScope } from '../fingerprint';
 import { congressesSince, congressFirstYear, currentCongress, ordinal, PARTY_NAME, type PartyKey } from '../format';
 import { useNavigator } from '../nav';
 import type { FingerprintParams } from '../routeParams';
 import { withParams } from '../routes';
-import { useDemoKey } from '../store';
+import { loadFailed, useAppDispatch, useDemoKey } from '../store';
 import type { Crumb } from '../ui';
 
 // /fingerprint/{congress}?party=&state=&chamber=&area=&offset= (params from
@@ -29,6 +30,18 @@ const sleep = (ms: number, signal?: AbortSignal) =>
     signal?.addEventListener('abort', () => (clearTimeout(t), reject(Object.assign(new Error('Aborted'), { name: 'AbortError' }))), { once: true });
   });
 
+// A reply's JSON. A failure to read it keeps the reply's HTTP status, as a refusal does.
+const readJson = <T,>(res: Response) =>
+  res.json().then(
+    (body) => body as T,
+    (e: unknown) => {
+      throw Object.assign(toError(e), { status: res.status });
+    },
+  );
+
+// The status for the `load-error` event: what a failed load above put on its error.
+const statusOf = (e: unknown) => (typeof e === 'object' && e !== null && 'status' in e && typeof e.status === 'number' ? e.status : 'network');
+
 // Load a Congress's aggregate from the web app's /api/fingerprint/{c}, polling while the
 // server builds it (onProgress gets each 202). fresh asks the server to rebuild it from
 // fresh upstream data.
@@ -43,15 +56,15 @@ export async function loadFingerprint(
     // answers no-store anyway, and rebuilds only on ?fresh=1.
     const res = await fetch(`${getApiOrigin()}/api/fingerprint/${congress}${fresh && first ? '?fresh=1' : ''}`, { signal });
     if (res.status === 202) {
-      onProgress?.((await res.json()) as FPPending);
+      onProgress?.(await readJson<FPPending>(res));
       await sleep(2000, signal);
       continue;
     }
     if (!res.ok) {
       const body = (await res.json().catch(() => ({}))) as { error?: string };
-      throw new Error(body.error || `Request failed (${res.status})`);
+      throw Object.assign(new Error(body.error || `Request failed (${res.status})`), { status: res.status });
     }
-    const out = { data: (await res.json()) as Fingerprint, at: Number(res.headers.get('X-Fetched-At')) || Date.now() };
+    const out = { data: await readJson<Fingerprint>(res), at: Number(res.headers.get('X-Fetched-At')) || Date.now() };
     loaded.set(congress, out);
     return out;
   }
@@ -65,17 +78,34 @@ type ScopeHref = Partial<FPScope & { congress: number; area: string; offset: num
 export function useFingerprintView({ congress, scope, area, offset }: FingerprintParams) {
   const demo = useDemoKey();
   const nav = useNavigator();
+  const track = useTrack();
+  const dispatch = useAppDispatch();
   const now = useNow();
   const { party, state, chamber } = scope;
   const [run, setRun] = useState({ n: 0, fresh: false });
   const [progress, setProgress] = useState<FPPending | null>(null);
-  const q = useAsync((signal) => loadFingerprint(congress, { fresh: run.fresh, signal, onProgress: setProgress }), [congress, run.n], !demo);
+  const q = useAsync(
+    (signal) =>
+      loadFingerprint(congress, { fresh: run.fresh, signal, onProgress: setProgress }).catch((e: unknown) => {
+        // This load bypasses the store: report it there. Leaving it midway isn't a failure.
+        if (!signal.aborted) dispatch(loadFailed({ endpoint: 'fingerprint', status: statusOf(e) }));
+        throw e;
+      }),
+    [congress, run.n],
+    !demo,
+  );
 
   const href = (o: ScopeHref = {}) => {
     const c = o.congress ?? congress;
     return withParams(`/fingerprint/${c}`, { party, state, chamber, ...o, congress: '', offset: o.offset || '' });
   };
-  const go = (o: Partial<FPScope & { congress: number }>) => nav.push(href({ ...o, area: '', offset: 0 }), { scroll: false });
+  // The scope controls' change: the event names the control, never the value picked.
+  const go = (o: Partial<FPScope & { congress: number }>) => {
+    const shown = { congress, ...scope };
+    const name = (['congress', 'state', 'party', 'chamber'] as const).find((k) => o[k] !== undefined && o[k] !== shown[k]);
+    if (name) track('filter', { list: 'fingerprint', name });
+    nav.push(href({ ...o, area: '', offset: 0 }), { scroll: false });
+  };
 
   const fp = q.data?.data;
   const view = useMemo(() => {

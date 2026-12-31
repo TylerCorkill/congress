@@ -118,9 +118,10 @@ describe('DemoBanner', () => {
 });
 
 describe('Footer', () => {
-  test('links to the collections and the API docs', () => {
+  test('links to the collections, the privacy page and the API docs', () => {
     renderWithStore(<Footer />);
     expect(screen.getByRole('link', { name: 'All collections' })).toHaveAttribute('href', '/browse');
+    expect(screen.getByRole('link', { name: 'Privacy' })).toHaveAttribute('href', '/privacy');
     expect(screen.getByRole('link', { name: 'API documentation' })).toHaveAttribute('href', 'https://api.congress.gov/');
     expect(screen.queryByText(/Fetched/)).toBeNull();
   });
