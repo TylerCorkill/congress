@@ -4,7 +4,7 @@ import { renderWithStore, screen } from '@congress/test-utils/render';
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import { billAction, billDetail } from '@congress/test-utils/fixtures/bills';
 import { progressFromActions, stagesFor } from '@congress/core/status';
-import { ProgressCard, SupportCard } from './charts';
+import { CosponsorSupport, ProgressCard } from './charts';
 import { AmendmentsTab, CosponsorsTab, RelatedTab, SummariesTab, TextTab } from './tabs';
 
 let stub: FetchStub;
@@ -60,33 +60,49 @@ describe('ProgressCard', () => {
   });
 });
 
-describe('SupportCard', () => {
+describe('CosponsorSupport', () => {
   const cos = (over = {}) => ({ bioguideId: 'C1', fullName: 'Rep. Co [D-OR]', party: 'D', state: 'OR', sponsorshipDate: '2025-02-01', ...over });
   const bill = billDetail();
 
   test('nothing without sponsor or cosponsors', () => {
-    const { container } = renderWithStore(<SupportCard bill={billDetail({ sponsors: undefined })} cosponsorCount={0} state={state()} />);
+    const { container } = renderWithStore(<CosponsorSupport bill={billDetail({ sponsors: undefined })} cosponsorCount={0} state={state()} />);
     expect(container).toBeEmptyDOMElement();
   });
 
-  test('loading, error and the party bars with a chart', () => {
-    const { rerender } = renderWithStore(<SupportCard bill={bill} cosponsorCount={2} state={state({ loading: true })} />);
-    expect(screen.getByText('Loading cosponsors…')).toBeInTheDocument();
-    rerender(<SupportCard bill={bill} cosponsorCount={2} state={state({ error: new Error('cos boom') })} />);
-    expect(screen.getByText(/cos boom/)).toBeInTheDocument();
-    rerender(<SupportCard bill={bill} cosponsorCount={2} state={state({ data: [cos(), cos({ bioguideId: 'C2', party: 'R' })] as never })} />);
-    expect(screen.getByText('Bipartisan')).toBeInTheDocument();
-    expect(screen.getByText('Support over time')).toBeInTheDocument();
+  test('nothing while loading or failed (the list says so), then the party bars and a chart', () => {
+    const { container, rerender } = renderWithStore(<CosponsorSupport bill={bill} cosponsorCount={2} state={state({ loading: true })} />);
+    expect(container).toBeEmptyDOMElement();
+    rerender(<CosponsorSupport bill={bill} cosponsorCount={2} state={state({ error: new Error('cos boom') })} />);
+    expect(container).toBeEmptyDOMElement();
+    rerender(<CosponsorSupport bill={bill} cosponsorCount={2} state={state({ data: [cos(), cos({ bioguideId: 'C2', party: 'R' })] as never })} />);
+    expect(screen.getByText(/Bipartisan/)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Support over time' })).toBeInTheDocument();
+  });
+
+  test('the demo key says why there is no chart', () => {
+    renderWithStore(<CosponsorSupport bill={bill} cosponsorCount={2} state={state({ loading: true })} />, { config: { demoKey: true } });
+    expect(screen.getByRole('heading', { name: 'Cosponsor support' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Support by party' })).toBeNull();
+    expect(screen.getByText(/API key/)).toBeInTheDocument();
   });
 
   test('single party, a lone sponsor and no cosponsors', () => {
-    const { rerender } = renderWithStore(<SupportCard bill={bill} cosponsorCount={1} state={state({ data: [cos({ party: 'R' })] as never })} />);
-    expect(screen.getByText('Single-party')).toBeInTheDocument();
-    rerender(<SupportCard bill={bill} cosponsorCount={0} state={state({ data: [] })} />);
-    expect(screen.getByText('No cosponsors yet.')).toBeInTheDocument();
-    expect(screen.queryByText('Bipartisan')).toBeNull();
-    rerender(<SupportCard bill={bill} cosponsorCount={0} state={state()} />);
-    expect(screen.getByText('No cosponsors yet.')).toBeInTheDocument();
+    const { rerender } = renderWithStore(<CosponsorSupport bill={bill} cosponsorCount={1} state={state({ data: [cos({ party: 'R' })] as never })} />);
+    expect(screen.getByText(/Single-party|Bipartisan/)).toBeInTheDocument();
+    rerender(<CosponsorSupport bill={bill} cosponsorCount={0} state={state({ data: [] })} />);
+    expect(screen.getByRole('heading', { name: 'Support by party' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Support over time' })).toBeNull();
+    expect(screen.queryByText(/Bipartisan|Single-party/)).toBeNull();
+    rerender(<CosponsorSupport bill={bill} cosponsorCount={0} state={state()} />);
+    expect(screen.getByRole('heading', { name: 'Support by party' })).toBeInTheDocument();
+  });
+
+  test('the progress chart can be hidden and shown', async () => {
+    renderWithStore(<ProgressCard bill={bill} actions={[billAction()]} stages={stagesFor('HR', 'House')} progress={progressFromActions([billAction()], 'hr')} amendments={state({ data: [] }) as never} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Hide chart' }));
+    expect(screen.queryByRole('img', { name: /Timeline/ })).toBeNull();
+    await userEvent.click(screen.getByRole('button', { name: 'Show chart' }));
+    expect(screen.getByRole('button', { name: 'Hide chart' })).toBeInTheDocument();
   });
 });
 

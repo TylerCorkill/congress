@@ -15,7 +15,7 @@ import {
   type GetBillTextsApiResponse,
 } from '@congress/api/generated';
 import type { BillAction, BillAmendment, BillCosponsor, BillDetail } from '@congress/api/types';
-import { rowName, sponsorName, sponsorTag, stageText, type SponsorLike } from '../bills';
+import { billAmendmentOutcome, rowName, sponsorName, sponsorTag, stageText, type AmendmentOutcome, type SponsorLike } from '../bills';
 import { chartRow, type VoteChartRow } from '../charts/bill';
 import { allPages, toError, useAsync, useKeyedPool, useNow, useRefresh } from '../fetching';
 import { amdtLabel, clip, currentCongress, day, label, legLabel, ordinal, partyKey, safeUrl, STATES, type BillType } from '../format';
@@ -655,10 +655,7 @@ export function actionChamber(a: BillAction): string {
 export const actionsNewestFirst = (actions: BillAction[]) =>
   [...actions].sort((a, b) => String(b.actionDate).localeCompare(String(a.actionDate)) || String(b.actionTime ?? '').localeCompare(String(a.actionTime ?? '')));
 
-// An amendment's outcome, read from its latest action.
-export type AmendmentOutcome = 'Adopted' | 'Rejected' | 'Other';
-export const billAmendmentOutcome = (text = ''): AmendmentOutcome =>
-  /not agreed|failed|rejected|tabled|fell|ruled out of order/i.test(text) ? 'Rejected' : /agreed to|adopted/i.test(text) ? 'Adopted' : 'Other';
+export { billAmendmentOutcome, type AmendmentOutcome };
 
 // ---------- the vote's words ----------
 

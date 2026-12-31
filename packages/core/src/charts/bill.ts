@@ -2,7 +2,7 @@ import type { BillAction, BillAmendment, BillCosponsor, BillDetail } from '@cong
 import { AMDT_LABEL, DAY_MS, fmtDay, partyKey, PARTY_NAME, plural, toT, type PartyKey } from '../format';
 import { milestonesFromActions, SHORT_STAGE, type Progress, type Stage } from '../status';
 import type { RollCall } from '../votes';
-import { billAmendmentOutcome } from '../views/bill';
+import { billAmendmentOutcome } from '../bills';
 import { countTicks, g, line, r1, rect, text, timeTicks, type DataTable, type LegendItem, type Mark, type Scene, type Target, type Tip } from './scene';
 
 // The bill page's charts:
@@ -17,13 +17,17 @@ export const partyColor = (p: PartyKey) => `var(--c-${p})`;
 
 // ---------- progress & amendments ----------
 
+// An outcome is told by its fill as well as its name: adopted is solid text, rejected is an
+// outline, anything else is solid mark. Vote colors are for votes only.
 export const OUTCOMES = [
   ['Adopted', 'var(--text)'],
-  ['Rejected', 'var(--mark)'],
-  ['Other', 'var(--scale-3)'],
+  ['Rejected', 'var(--text)'],
+  ['Other', 'var(--mark)'],
 ] as const;
 export type Outcome = (typeof OUTCOMES)[number][0];
-export const AMENDMENT_LEGEND: LegendItem[] = OUTCOMES.map(([n, c]) => ({ color: c, text: n === 'Other' ? 'Other / pending' : n }));
+export const AMENDMENT_LEGEND: LegendItem[] = OUTCOMES.map(([n, c]) => ({ color: c, text: n === 'Other' ? 'Other / pending' : n, ...(n === 'Rejected' ? { shape: 'ring' as const } : {}) }));
+/** The space between two segments of one bar. */
+const SEG_GAP = 2;
 
 export type ProgressRow = {
   label: string;
@@ -131,8 +135,10 @@ export function progressScene(props: ProgressProps, w: number): Scene {
   const { rows, actions, amendments } = props;
   const [t0, t1] = progressSpan(props);
   const narrow = w < 560;
-  const L = narrow ? 64 : 118;
-  const R = 14;
+  // Left of the plot: the row names, and beside them the amendment counts. Right of it: half a
+  // date label.
+  const L = narrow ? 76 : 118;
+  const R = 24;
   const ROW = 28;
   const AH = amendments.length ? 88 : 0;
   const top = 4;
@@ -174,9 +180,9 @@ export function progressScene(props: ProgressProps, w: number): Scene {
   }
 
   if (AH) {
-    // Bucket so bars are at least ~4px wide.
+    // Bucket so bars are wide enough for an outline to show as hollow.
     const pxPerDay = plotW / ((t1 - t0) / DAY_MS);
-    const bDays = Math.max(1, Math.ceil(5 / pxPerDay));
+    const bDays = Math.max(1, Math.ceil(8 / pxPerDay));
     const buckets = new Map<number, AmendmentMark[]>();
     for (const a of amendments) {
       const b = Math.floor((a.t - t0) / (bDays * DAY_MS));
@@ -192,7 +198,7 @@ export function progressScene(props: ProgressProps, w: number): Scene {
       out.push(line(L, w - R, yv(v), yv(v), `grid ${v ? '' : 'base'}`));
       if (v) out.push(text(L - 6, yv(v) + 4, String(v), 'tick', 'end'));
     }
-    const barW = Math.min(14, Math.max(2, bDays * pxPerDay - 2));
+    const barW = Math.min(14, Math.max(6, bDays * pxPerDay - 2));
     for (const [b, list] of buckets) {
       const bt = t0 + b * bDays * DAY_MS;
       const cx = x(bt) + ((bDays - 1) * pxPerDay) / 2;
@@ -202,7 +208,15 @@ export function progressScene(props: ProgressProps, w: number): Scene {
         const n = list.filter((a) => a.outcome === name).length;
         counts[name] = n;
         if (!n) continue;
-        out.push(rect(r1(cx - barW / 2), yv(acc + n), r1(barW), r1(yv(acc) - yv(acc + n)), { cls: 'seg', style: { fill: color } }));
+        const h = Math.max(1, yv(acc) - yv(acc + n) - (acc ? SEG_GAP : 0));
+        // The outline is drawn inside the segment's box, so both kinds are the same size.
+        const inset = name === 'Rejected' ? 0.75 : 0;
+        out.push(
+          rect(r1(cx - barW / 2) + inset, yv(acc + n) + inset, r1(barW - 2 * inset), r1(Math.max(1, h - 2 * inset)), {
+            cls: 'seg',
+            style: inset ? { fill: 'none', stroke: color, strokeWidth: 1.5 } : { fill: color, stroke: 'none' },
+          }),
+        );
         acc += n;
       }
       const when = bDays === 1 ? fmtDay(bt) : `${fmtDay(bt)} – ${fmtDay(bt + (bDays - 1) * DAY_MS)}`;
@@ -239,7 +253,7 @@ export function progressTable({ rows, actions, amendments }: ProgressProps): Dat
 
 // ---------- support over time ----------
 
-export type SupportEvent = { t: number; party: PartyKey; delta: 1 | -1; name: string };
+export type SupportEvent = { t: number; party: PartyKey; delta: 1 | -1; name: string; sponsor?: true };
 export type SupportProps = { events: SupportEvent[]; start: number; end: number };
 
 /** The sponsor and cosponsors as party counts, and the support chart's events. */
@@ -250,7 +264,7 @@ export function supportData(bill: BillDetail, cosponsors: BillCosponsor[]) {
   const counts: Partial<Record<PartyKey, number>> = {};
   for (const sp of supporters) counts[partyKey(sp.party)] = (counts[partyKey(sp.party)] || 0) + 1;
   const events: SupportEvent[] = [];
-  if (sponsor && bill.introducedDate) events.push({ t: toT(bill.introducedDate), party: partyKey(sponsor.party), delta: 1, name: `${sponsor.fullName} (sponsor)` });
+  if (sponsor && bill.introducedDate) events.push({ t: toT(bill.introducedDate), party: partyKey(sponsor.party), delta: 1, name: `${sponsor.fullName} (sponsor)`, sponsor: true });
   for (const c of cosponsors) {
     const ev = { party: partyKey(c.party), name: c.fullName || `${c.firstName} ${c.lastName}` };
     if (c.sponsorshipDate) events.push({ ...ev, t: toT(c.sponsorshipDate), delta: 1 });
@@ -293,6 +307,21 @@ function supportStates({ events }: SupportProps) {
     return { ...d, counts: { ...counts } };
   });
   return { parties, states };
+}
+
+const PARTY_NOUN: Record<PartyKey, string> = { D: 'Democrat', R: 'Republican', I: 'Independent' };
+
+/** The support chart in a sentence, for screen readers: who, how many of each party, and when. */
+function supportSentence(events: SupportEvent[], states: ReturnType<typeof supportStates>['states'], end: number) {
+  const { t, counts } = states[states.length - 1];
+  const sponsor = events.some((e) => e.sponsor);
+  const byParty = PARTIES.filter((p) => counts[p]);
+  const cosponsors = byParty.reduce((n, p) => n + counts[p], 0) - (sponsor ? 1 : 0);
+  const from = fmtDay(states[0].t);
+  const to = fmtDay(Math.max(end, t));
+  const who = `${sponsor ? 'the sponsor and ' : ''}${plural(cosponsors, 'active cosponsor')}`;
+  const split = byParty.length ? `: ${byParty.map((p) => plural(counts[p], PARTY_NOUN[p])).join(', ')}` : '';
+  return `Support over time, ${from === to ? `on ${from}` : `from ${from} to ${to}`}, ${who}${split}`;
 }
 
 export const supportLegend = ({ events }: SupportProps): LegendItem[] =>
@@ -345,7 +374,7 @@ export function supportScene(props: SupportProps, w: number): Scene | null {
   return {
     w,
     h: H,
-    label: `Supporters by party over time: ${parties.map((p) => `${PARTY_NAME[p]} ${final[p]}`).join(', ')}`,
+    label: supportSentence(props.events, states, end),
     marks,
     targets: [],
     scrub: {
@@ -425,14 +454,15 @@ export const voteLegend = ({ votes }: VoteChartProps): LegendItem[] => voteParti
 export function voteScene({ votes }: VoteChartProps, w: number): Scene {
   const parties = voteParties(votes);
   const L = 42;
-  const R = 10;
+  // Half of the longest roll-call label ("Senate #372"), for one under the last point.
+  const R = 32;
   const top = 10;
   const PH = 170;
   const base = top + PH;
   const H = base + 36;
   const plotW = w - L - R;
   const band = plotW / votes.length;
-  const every = Math.max(1, Math.ceil((votes.length * 60) / plotW));
+  const every = Math.max(1, Math.ceil((votes.length * 80) / plotW));
   const dodge: Record<PartyKey, number> = band > 30 ? { D: -7, I: 0, R: 7 } : { D: 0, I: 0, R: 0 };
   const y = (f: number) => r1(base - f * PH);
   const targets: Target[] = [];
@@ -461,7 +491,9 @@ export function voteScene({ votes }: VoteChartProps, w: number): Scene {
     inner.push(rect(r1(L + band * i), top - 6, r1(band), PH + 12, { cls: 'hit', target: t }));
     marks.push(g(inner));
   });
-  return { w, h: H, label: 'Share of each party voting Yes on each roll call', marks, targets };
+  const [first, last] = [votes[0].date, votes[votes.length - 1].date];
+  const label = `Share of each party voting Yes on ${plural(votes.length, 'roll call')}, ${first === last ? `on ${first}` : `from ${first} to ${last}`}`;
+  return { w, h: H, label, marks, targets };
 }
 
 export function voteTable({ votes }: VoteChartProps): DataTable {

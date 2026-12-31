@@ -50,7 +50,8 @@ describe('bill charts', () => {
     ];
     const { container, rerender } = render(<SupportChart events={events} start={T0} end={T0 + 30 * DAY} />);
     expect(screen.getByRole('img')).toBeInTheDocument();
-    expect(container.querySelector('.chart-legend')).not.toBeNull();
+    // Lines are named at their ends, so there is no legend.
+    expect(container.querySelector('.chart-legend')).toBeNull();
     expect(await table(user)).toBeInTheDocument();
     rerender(<SupportChart events={[]} start={T0} end={T0} />);
     expect(container).toBeEmptyDOMElement();
