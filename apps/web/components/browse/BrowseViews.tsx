@@ -129,7 +129,7 @@ export function CollectionView({ colKey, params }: { colKey: string; params: Rec
         ) : loading ? (
           <LoadingRows rows={6} label={`Loading ${lc(col.title)}`} />
         ) : (
-          <div aria-busy={stale || undefined} className={stale ? 'opacity-60' : undefined}>
+          <div aria-busy={stale || undefined} className={[v.columns || v.days || colKey === 'summaries' || colKey === 'congresses' ? 'pt-6' : '', stale ? 'opacity-60' : ''].join(' ').trim() || undefined}>
             {v.columns ? (
               <CommitteeColumns columns={v.columns} />
             ) : v.days ? (

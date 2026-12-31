@@ -1,7 +1,8 @@
 'use client';
 
-import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { createContext, useContext, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import type { DataTable, LegendItem } from '@congress/core/charts/scene';
+import { Button } from '@congress/ui';
 import { hideTip, showTip } from './tooltip';
 
 // Shared plumbing for the hand-written SVG charts (no chart library). The geometry is in
@@ -32,9 +33,13 @@ export function useWidth<T extends HTMLElement>() {
   return [ref, width] as const;
 }
 
+// Whether the "Show data table" buttons below show without keyboard focus: the collection
+// charts turn this on (components/browse/viz/shared.tsx).
+export const ShownTables = createContext(false);
+
 // A chart frame: a full-width div that renders `draw(width)` once it has a width. With
 // `table`, a "Show data table" button follows the chart: visually hidden until it has
-// keyboard focus (so the chart looks as before), and screen readers reach it after the image.
+// keyboard focus (unless ShownTables is on), and screen readers reach it after the image.
 export function ChartFrame({ draw, table, className = '' }: { draw: (w: number) => ReactNode; table?: () => DataTable; className?: string }) {
   const [ref, w] = useWidth<HTMLDivElement>();
   return (
@@ -45,19 +50,28 @@ export function ChartFrame({ draw, table, className = '' }: { draw: (w: number) 
   );
 }
 
+// The button and table on their own, for a drawing that has no ChartFrame.
 export function DataTableToggle({ table }: { table: () => DataTable }) {
+  const shown = useContext(ShownTables);
   const [open, setOpen] = useState(false);
   const t = open ? table() : null;
+  const text = open ? 'Hide data table' : 'Show data table';
   return (
     <>
-      <button
-        type="button"
-        aria-expanded={open}
-        onClick={() => setOpen(!open)}
-        className={open ? 'mt-2' : 'sr-only focus-visible:not-sr-only focus-visible:mt-2'}
-      >
-        {open ? 'Hide data table' : 'Show data table'}
-      </button>
+      {shown ? (
+        <Button variant="quiet" className="mt-1" aria-expanded={open} onPress={() => setOpen(!open)}>
+          {text}
+        </Button>
+      ) : (
+        <button
+          type="button"
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
+          className={open ? 'mt-2' : 'sr-only focus-visible:not-sr-only focus-visible:mt-2'}
+        >
+          {text}
+        </button>
+      )}
       {t && (
         <div className="mt-2 max-h-80 overflow-auto rounded-control border border-line" tabIndex={0} role="region" aria-label={t.caption}>
           <table className="w-full border-collapse text-small">

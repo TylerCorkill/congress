@@ -4,7 +4,8 @@ import { renderWithStore, screen } from '@congress/test-utils/render';
 import * as vizHooks from '@congress/core/browse/viz';
 import type { VizProps } from '@congress/core/browse/viz';
 import { HouseVotesViz, MeetingsViz, NominationsViz, RecordViz } from './index';
-import { NeedKey, VizCard } from './shared';
+import { DataTableToggle } from '../../charts/core';
+import { ChartSection, NeedKey, VizCard } from './shared';
 import * as recordExports from './record';
 
 const { router } = jest.requireMock<{ router: { push: jest.Mock } }>('next/navigation');
@@ -47,6 +48,49 @@ describe('shared', () => {
     expect(screen.getByRole('button', { name: 'Go' })).toBeInTheDocument();
     rerender(<NeedKey />);
     expect(screen.getByText(/needs a congress.gov API key/)).toBeInTheDocument();
+  });
+
+  test('ChartSection: heading, note and status; "Hide chart" keeps the heading and note', async () => {
+    const user = userEvent.setup();
+    renderWithStore(
+      <ChartSection title="Pages" blurb="How long." status="Loaded 500 of 2,456" hideable>
+        kid
+      </ChartSection>,
+    );
+    expect(screen.getByRole('heading', { level: 2, name: 'Pages' })).toBeInTheDocument();
+    expect(screen.getByText('Loaded 500 of 2,456')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Hide chart', expanded: true }));
+    expect(screen.queryByText('kid')).toBeNull();
+    expect(screen.queryByText('Loaded 500 of 2,456')).toBeNull();
+    expect(screen.getByRole('heading', { name: 'Pages' })).toBeInTheDocument();
+    expect(screen.getByText('How long.')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Show chart', expanded: false }));
+    expect(screen.getByText('kid')).toBeInTheDocument();
+  });
+
+  test('ChartSection: without a status or a hide button there is no row', () => {
+    renderWithStore(
+      <ChartSection title="Pages" blurb="How long.">
+        kid
+      </ChartSection>,
+    );
+    expect(screen.queryByRole('button')).toBeNull();
+  });
+
+  test('ChartSection shows the table button, which opens and closes by mouse and keyboard', async () => {
+    const user = userEvent.setup();
+    const table = () => ({ caption: 'Pages per issue', columns: ['Issue'], rows: [['No. 5']] });
+    renderWithStore(
+      <ChartSection title="Pages" blurb="How long.">
+        <DataTableToggle table={table} />
+      </ChartSection>,
+    );
+    const button = screen.getByRole('button', { name: 'Show data table', expanded: false });
+    expect(button.className).not.toContain('sr-only');
+    await user.click(button);
+    expect(screen.getByRole('table', { name: 'Pages per issue' })).toBeInTheDocument();
+    await user.keyboard('{Enter}');
+    expect(screen.queryByRole('table')).toBeNull();
   });
 
   test('record re-exports the page helpers', () => {
@@ -99,6 +143,18 @@ describe('MeetingsViz', () => {
     pickedTitle: 'Jan 3',
     pickedList: [{ ...meeting, href: '/meeting/2' }],
     ...over,
+  });
+
+  test('the meeting count waits for the first meeting, and is left out on the demo key', () => {
+    set(vizHooks.useMeetingsViz, v({ strips: [] }));
+    const { rerender } = renderWithStore(<MeetingsViz {...base} />);
+    expect(screen.queryByText('5 meetings')).toBeNull();
+    set(vizHooks.useMeetingsViz, v());
+    rerender(<MeetingsViz {...base} />);
+    expect(screen.getByText('5 meetings')).toBeInTheDocument();
+    set(vizHooks.useMeetingsViz, v({ demoKey: true }));
+    rerender(<MeetingsViz {...base} />);
+    expect(screen.queryByText('5 meetings')).toBeNull();
   });
 
   test('upcoming meetings, the calendar, a picked day and filling in', async () => {
@@ -202,16 +258,20 @@ describe('NominationsViz', () => {
     set(vizHooks.useNominationMargins, margins({ votes: [], error: 'margins broke' }));
     rerender(<NominationsViz {...base} />);
     expect(screen.getByText(/pipeline broke/)).toBeInTheDocument();
+    expect(screen.queryByText('10 nominations')).toBeNull();
     expect(screen.getByText(/margins broke/)).toBeInTheDocument();
     set(vizHooks.useNominationMargins, margins({ votes: [], error: undefined }));
     rerender(<NominationsViz {...base} />);
     expect(screen.getByText('No votes.')).toBeInTheDocument();
   });
 
-  test('the pipeline needs a key on the demo key', () => {
-    set(vizHooks.useNominationPipeline, pipeline());
+  test('the pipeline needs a key on the demo key: its heading shows and nothing loads', () => {
+    (vizHooks.useNominationPipeline as jest.Mock).mockClear();
     set(vizHooks.useNominationMargins, margins());
     renderWithStore(<NominationsViz {...base} />, { config: { demoKey: true } });
+    expect(screen.getByRole('heading', { name: vizHooks.NOMINATION_PIPELINE.title })).toBeInTheDocument();
+    expect(screen.getByText(vizHooks.NOMINATION_PIPELINE.blurb)).toBeInTheDocument();
     expect(screen.getByText(/needs a congress.gov API key/)).toBeInTheDocument();
+    expect(vizHooks.useNominationPipeline).not.toHaveBeenCalled();
   });
 });
