@@ -59,19 +59,19 @@ describe('senateVote', () => {
     stubFetch(
       () =>
         new Response(
-          '<question>On the Amendment</question><amendment><amendment_number>S.Amdt. 6883</amendment_number>' +
+          '<roll_call_vote><question>On the Amendment</question><amendment><amendment_number>S.Amdt. 6883</amendment_number>' +
             '<amendment_to_document_number>H.R.  2347</amendment_to_document_number></amendment>',
         ),
     );
     expect(await senateVote(119, 2, 267)).toMatchObject({ questionShort: 'On the Amendment', amendment: 'S.Amdt. 6883', amendmentTo: 'H.R. 2347' });
-    stubFetch(() => new Response('<question/><vote_result></vote_result><amendment><amendment_number/><amendment_to_document_number/></amendment>'));
+    stubFetch(() => new Response('<roll_call_vote><question/><vote_result></vote_result><amendment><amendment_number/><amendment_to_document_number/></amendment>'));
     const none = await senateVote(119, 2, 1);
     for (const k of ['questionShort', 'resultShort', 'amendment', 'amendmentTo']) expect(none).not.toHaveProperty(k);
   });
 
   test('impeachment votes count, and other words are kept as cast', async () => {
     const member = (cast: string) => `<member><last_name>X</last_name><vote_cast>${cast}</vote_cast></member>`;
-    stubFetch(() => new Response(['Guilty', 'Not Guilty', 'Harris', 'Not Voting', ''].map(member).join('') + '<member/><member></member>'));
+    stubFetch(() => new Response('<roll_call_vote>' + ['Guilty', 'Not Guilty', 'Harris', 'Not Voting', ''].map(member).join('') + '<member/><member></member>'));
     const { members } = await senateVote(116, 2, 33);
     expect(members.map((m) => [m.vote, m.cast])).toEqual([
       ['Yes', undefined],
@@ -82,6 +82,15 @@ describe('senateVote', () => {
       ['Not Voting', undefined],
     ]);
     expect(members.at(-1)).not.toHaveProperty('lastName');
+  });
+
+  test.each([
+    ['the page a missing roll call redirects to', '<!DOCTYPE html><html><body>Roll call vote not available</body></html>'],
+    ['another Congress\u2019s roll call', '<roll_call_vote><congress>119</congress><session>2</session></roll_call_vote>'],
+    ['another session\u2019s roll call', '<roll_call_vote><congress>120</congress><session>2</session></roll_call_vote>'],
+  ])('%s is a 404', async (_, body) => {
+    stubFetch(() => new Response(body));
+    await expect(senateVote(120, 1, 1)).rejects.toMatchObject({ status: 404, message: 'No Senate roll call 1 in session 1 of Congress 120 on www.senate.gov' });
   });
 
   test('leaves out what the XML lacks', async () => {
@@ -124,6 +133,28 @@ describe('senateVoteList', () => {
         { ...blank, roll: 3 },
       ],
     });
+  });
+
+  // As senate.gov answered for vote_menu_120_1.xml on December 31, 2026.
+  const menu = (congress: string, session: string) =>
+    `<vote_summary><congress>${congress}</congress><session>${session}</session><congress_year>2026</congress_year><votes><vote><vote_number>00340</vote_number><vote_date>20-Dec</vote_date></vote></votes></vote_summary>`;
+
+  test.each([
+    ['another Congress', '119', '1'],
+    ['another session', '120', '2'],
+  ])('a menu that names %s lists nothing', async (_, congress, session) => {
+    stubFetch(() => new Response(menu(congress, session)));
+    expect((await senateVoteList(120, 1)).votes).toEqual([]);
+  });
+
+  test('compares the numbers, not the words', async () => {
+    stubFetch(() => new Response(menu('0120', '01')));
+    expect((await senateVoteList(120, 1)).votes).toHaveLength(1);
+  });
+
+  test('a session with no menu, redirected to an HTML page, lists nothing', async () => {
+    stubFetch(() => new Response('<!DOCTYPE html><html><body>File not found</body></html>'));
+    expect((await senateVoteList(119, 3)).votes).toEqual([]);
   });
 
   test('dates, numbers and questions', async () => {
