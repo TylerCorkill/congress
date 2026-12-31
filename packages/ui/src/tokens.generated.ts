@@ -217,7 +217,6 @@ export const colorUtilities = {
 /** Font families: the first entry is the design-system face; the rest are web fallbacks. */
 export const fonts = {
   sans: [
-    "var(--font-karla",
     "Karla",
     "-apple-system",
     "Segoe UI",
@@ -225,7 +224,6 @@ export const fonts = {
     "sans-serif"
   ],
   serif: [
-    "var(--font-libre-caslon",
     "Libre Caslon Text",
     "Georgia",
     "Times New Roman",

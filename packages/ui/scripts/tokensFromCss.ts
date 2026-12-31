@@ -267,9 +267,12 @@ export function parseTokens(source: string) {
     else if ((m = /^--tracking-([\w-]+)$/.exec(name))) tracking[camel(m[1])] = em(value);
     else if ((m = /^--radius-([\w-]+)$/.exec(name))) radii[camel(m[1])] = remPx(value);
     else if ((m = /^--font-(sans|serif|mono)$/.exec(name)))
+      // var(--font-karla, 'Karla') stands for its fallback (next/font sets the variable on the
+      // web only). Unwrap before splitting: the var() has a comma of its own.
       fonts[m[1]] = value
+        .replace(/var\(\s*--[\w-]+\s*(?:,\s*([^()]*))?\)/g, '$1')
         .split(',')
-        .map((f) => f.trim().replace(/^var\([\w-]+,\s*/, '').replace(/\)$/, '').replace(/^'(.*)'$/, '$1'))
+        .map((f) => f.trim().replace(/^'(.*)'$/, '$1'))
         .filter(Boolean);
     else if ((m = /^--text-([\w-]+?)(?:--[\w-]+)?$/.exec(name))) names.add(m[1]);
   }
