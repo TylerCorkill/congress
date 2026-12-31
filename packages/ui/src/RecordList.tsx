@@ -1,13 +1,12 @@
 'use client';
 
 import { Link } from 'react-aria-components';
-import { LOADING_DETAILS, rowBox, rowColumns, type ListRecord, type RecordListProps, type RecordRowProps, type StatusLayout } from './RecordList.types';
+import { LOADING_DETAILS, rowBox, rowColumns, titleLink, type ListRecord, type RecordListProps, type RecordRowProps, type StatusLayout } from './RecordList.types';
 import { hasContent } from './RecordPage.types';
 import { cx, focusRing } from './styles';
 
 export type { ListRecord, RecordListProps, RecordRowProps, StatusLayout };
 
-const titleLink = `cursor-pointer text-ink no-underline underline-offset-4 data-hovered:underline data-pressed:underline ${focusRing}`;
 // Links a caller puts in meta or status are told apart by more than colour.
 const words = 'mt-0.75 [&_a]:underline [&_a]:underline-offset-4';
 
@@ -24,7 +23,7 @@ export function RecordRow({ number, title, href, meta, status, date, testID, loa
       <div className="min-w-0 wrap-anywhere">
         <div className="font-serif text-item">
           {href ? (
-            <Link href={href} className={titleLink}>
+            <Link href={href} className={cx(titleLink, focusRing)}>
               {title}
             </Link>
           ) : (

@@ -1,7 +1,7 @@
 import { Children, isValidElement, useContext, type ReactNode } from 'react';
 import { Linking, Pressable, Text as RNText, View, type StyleProp, type ViewStyle } from 'react-native';
 import { useNavigator } from '@congress/core/nav';
-import { COLUMNS, LOADING_DETAILS, PHRASE_COLUMNS, type ListRecord, type RecordListProps, type RecordRowProps, type StatusLayout } from './RecordList.types';
+import { COLUMNS, LOADING_DETAILS, PHRASE_COLUMNS, VOTE_COLUMNS, type ListRecord, type RecordListProps, type RecordRowProps, type StatusLayout } from './RecordList.types';
 import { hasContent } from './RecordPage.types';
 import { BesideFrames } from './native/frameCell';
 import { inText, Text, useFocusRing } from './native/Text';
@@ -13,6 +13,51 @@ export type { ListRecord, RecordListProps, RecordRowProps, StatusLayout };
 
 /** Whether it can flow inside one paragraph (so a comma can join it to the date). */
 const isText = (node: ReactNode) => Children.toArray(node).every((c) => !isValidElement(c) || c.type === Text || c.type === RNText);
+
+/** The columns of a row (RecordList's, or VoteList's `table`); null stacked, on a phone and with large text. */
+export function useRowColumns(stacked: boolean | undefined, table: typeof COLUMNS | typeof VOTE_COLUMNS = COLUMNS) {
+  const t = useTheme();
+  const large = useLargeText();
+  const beside = useContext(BesideFrames) && t.step === 'desktop';
+  const step = stacked || large ? 'phone' : t.step;
+  const columns: readonly [number, number] | null = step === 'phone' ? null : table[beside ? 'beside' : step];
+  // The room that makes a one-line title 44pt; the other columns start as far down.
+  const pad = Math.max(0, Math.ceil((MIN_TOUCH - (t.text('item').lineHeight as number)) / 2));
+  return { columns, pad, step, beside };
+}
+
+/** A row's title: a link at least 44pt tall when it has an href, else text. */
+export function RowTitle({ title, href, testID, label }: { title: string; href?: string; testID?: string; label?: string }) {
+  const nav = useNavigator();
+  const focus = useFocusRing();
+  const { pad } = useRowColumns(false);
+  const heading = (pressed: boolean) => (
+    <Text token="item" family="serif" style={pressed && { textDecorationLine: 'underline' }}>
+      {title}
+    </Text>
+  );
+  if (!href)
+    return (
+      <View testID={testID} style={{ paddingVertical: pad }}>
+        {heading(false)}
+      </View>
+    );
+  return (
+    <Pressable
+      testID={testID}
+      accessibilityRole="link"
+      accessibilityLabel={label}
+      onPress={() => openHref(href, nav.push)}
+      {...focus.handlers}
+      style={[{ alignSelf: 'flex-start', minHeight: MIN_TOUCH, paddingVertical: pad }, focus.ring]}
+    >
+      {({ pressed }) => heading(pressed)}
+    </Pressable>
+  );
+}
+
+/** A scheme (https:) is outside the app. */
+export const openHref = (href: string, push: (href: string) => void) => (/^[a-z][a-z0-9+.-]*:/i.test(href) ? void Linking.openURL(href) : push(href));
 
 export function RecordRow({
   number,
@@ -28,23 +73,11 @@ export function RecordRow({
   style,
 }: RecordRowProps & { style?: StyleProp<ViewStyle> }) {
   const t = useTheme();
-  const nav = useNavigator();
-  const focus = useFocusRing();
-  const large = useLargeText();
-  const beside = useContext(BesideFrames);
-  const step = stacked || large ? 'phone' : t.step;
-  const columns = step === 'phone' ? null : COLUMNS[step === 'desktop' && beside ? 'beside' : step];
+  const { columns, pad, step, beside } = useRowColumns(stacked);
   const sentence = statusLayout === 'sentence';
   const hasStatus = hasContent(status);
   const phrase = !sentence && hasStatus;
   const split = phrase && step === 'desktop' && !beside;
-  // The room that makes a one-line title 44pt; the other columns start as far down.
-  const pad = Math.max(0, Math.ceil((MIN_TOUCH - (t.text('item').lineHeight as number)) / 2));
-  const heading = (pressed: boolean) => (
-    <Text token="item" family="serif" style={pressed && { textDecorationLine: 'underline' }}>
-      {title}
-    </Text>
-  );
   const dateText = date ? (
     <Text tone="muted" style={columns && (sentence || split) && { textAlign: 'right' }}>
       {date}
@@ -79,22 +112,7 @@ export function RecordRow({
         <Text tone="muted">{number}</Text>
       </View>
       <View style={columns && { flex: 1, minWidth: 0 }}>
-        {href ? (
-          <Pressable
-            testID={testID}
-            accessibilityRole="link"
-            // a scheme (https:) is outside the app
-            onPress={() => (/^[a-z][a-z0-9+.-]*:/i.test(href) ? void Linking.openURL(href) : nav.push(href))}
-            {...focus.handlers}
-            style={[{ alignSelf: 'flex-start', minHeight: MIN_TOUCH, paddingVertical: pad }, focus.ring]}
-          >
-            {({ pressed }) => heading(pressed)}
-          </Pressable>
-        ) : (
-          <View testID={testID} style={{ paddingVertical: pad }}>
-            {heading(false)}
-          </View>
-        )}
+        <RowTitle title={title} href={href} testID={testID} />
         {loading ? <Text tone="muted">{LOADING_DETAILS}</Text> : hasContent(meta) && <View>{inText(meta, { tone: 'muted' })}</View>}
         {sentence && hasStatus && <View style={{ marginTop: 3 }}>{inText(status)}</View>}
       </View>

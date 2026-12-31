@@ -51,5 +51,13 @@ export const rowColumns =
 /** The same outer columns for native, in points: [number, third], with `gap` between columns. */
 export const COLUMNS = { tablet: [128, 130], desktop: [150, 290], beside: [130, 150], gap: 20 } as const;
 
+// VoteList's: the same, but a wider third column from 700px, which holds the counts and bar.
+export const voteColumns =
+  'tablet:grid-cols-[128px_minmax(0,1fr)_220px] desktop:grid-cols-[150px_minmax(0,1fr)_290px] desktop:in-data-beside:grid-cols-[130px_minmax(0,1fr)_150px]';
+export const VOTE_COLUMNS = { ...COLUMNS, tablet: [128, 220] } as const;
+
+/** A title link on the web, here and in VoteList (the focus ring is added by the caller). */
+export const titleLink = 'cursor-pointer text-ink no-underline underline-offset-4 data-hovered:underline data-pressed:underline';
+
 /** The status and date columns the third one splits into for a phrase on a desktop. */
 export const PHRASE_COLUMNS = [170, 100] as const;

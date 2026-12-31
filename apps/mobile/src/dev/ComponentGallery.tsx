@@ -40,6 +40,7 @@ import {
   ToggleButton,
   Tooltip,
   VoteTag,
+  VoteList,
   type Option,
 } from '@congress/ui';
 import { Screen, Text, useTheme } from '@congress/ui/native';
@@ -59,6 +60,7 @@ import * as StateTileMapStories from '@congress/ui/stories/StateTileMap';
 import * as TextFieldStories from '@congress/ui/stories/TextField';
 import * as TooltipStories from '@congress/ui/stories/Tooltip';
 import * as VoteTotalsStories from '@congress/ui/stories/VoteTotals';
+import * as VoteListStories from '@congress/ui/stories/VoteList';
 
 // The component gallery (development builds only: /dev/components, e.g.
 // `xcrun simctl openurl booted congress://dev/components`): every @congress/ui component's
@@ -405,6 +407,12 @@ function Presentational() {
       </Group>
       <Group fill title="StateTileMap" stories={StateTileMapStories as StoryModule} />
       <Group fill title="VoteTotals" stories={VoteTotalsStories as StoryModule} />
+      <Group fill title="VoteList" stories={VoteListStories as StoryModule}>
+        <Text token="small" tone="muted">
+          Beside a filter column (stacked):
+        </Text>
+        <VoteList stacked votes={VoteListStories.default.args.votes.slice(0, 2)} />
+      </Group>
       <Group fill title="PartyVoteTable" stories={PartyVoteTableStories as StoryModule}>
         <Text token="small" tone="muted">
           With large system text:

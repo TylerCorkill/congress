@@ -55,6 +55,9 @@ export type { DetailLayoutProps, Fact as RecordFact, FactListProps, FrameProps, 
 export { RecordList, RecordRow } from './RecordList';
 export type { ListRecord, RecordListProps, RecordRowProps, StatusLayout } from './RecordList';
 
+export { VoteList, VoteListRow } from './VoteList';
+export type { ListVote, VoteListProps, VoteListRowProps } from './VoteList';
+
 // loading placeholder rows: presentational
 export { LoadingRows } from './LoadingRows';
 export type { LoadingRowsProps } from './LoadingRows';
