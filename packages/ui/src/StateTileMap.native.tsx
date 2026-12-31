@@ -32,10 +32,11 @@ export function StateTileMap({ tiles, unit, routerOptions, 'aria-label': ariaLab
   const t = useTheme();
   const nav = useNavigator();
   const [width, setWidth] = useState(0);
-  // the legend's swatches grow with its text, up to the chart text's cap
-  const swatch = 14 * Math.min(maxScale.chart, Math.max(1, useWindowDimensions().fontScale));
+  // tiles and the legend's swatches grow with their text, up to the chart text's cap
+  const scale = Math.min(maxScale.chart, Math.max(1, useWindowDimensions().fontScale));
+  const swatch = 14 * scale;
   const { stepOf, legend } = stateScale(tiles);
-  const size = Math.min(MAX_TILE, Math.max(MIN_TILE, Math.floor((width - GAP * (COLS - 1)) / COLS)));
+  const size = Math.min(MAX_TILE, Math.max(Math.round(MIN_TILE * scale), Math.floor((width - GAP * (COLS - 1)) / COLS)));
   const gridW = size * COLS + GAP * (COLS - 1);
   const gridH = size * ROWS + GAP * (ROWS - 1);
   return (

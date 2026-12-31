@@ -115,6 +115,8 @@ describe('at a large text size', () => {
     const swatch = screen.getByLabelText('12').children[0] as unknown as { props: { style: object } };
     expect(StyleSheet.flatten(swatch.props.style)).toMatchObject({ width: size, height: size });
     await layout(390);
+    // on a phone the map scrolls at its smallest tile, which grows with the text
+    expect(StyleSheet.flatten(screen.getByLabelText(/^WA 3\.0/).props.style)).toMatchObject({ height: Math.round((size / 14) * 44) });
     expect(StyleSheet.flatten(screen.getAllByText('3.0')[0].parent!.props.style)).toMatchObject({ paddingHorizontal: 4 });
     expect(screen.getAllByText('3.0')[0].props).toMatchObject({ numberOfLines: 1, adjustsFontSizeToFit: true });
   });
