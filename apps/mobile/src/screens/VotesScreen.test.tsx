@@ -44,6 +44,13 @@ const labels = () => rows().map((r) => String(r.props.accessibilityLabel));
 const openSheet = () => fireEvent.press(screen.getByTestId('filters-button'));
 const loaded = () => screen.findAllByTestId('vote-row');
 
+// The live region a text sits in, so that a screen reader hears it change.
+const liveRegion = (text: string | RegExp) => {
+  let at: ReturnType<typeof screen.getByText> | null = screen.getByText(text);
+  while (at && !at.props.accessibilityLiveRegion) at = at.parent;
+  return at?.props.accessibilityLiveRegion;
+};
+
 describe('VotesScreen', () => {
   test('lists House and Senate roll calls, the year so far and the links', async () => {
     stub = stubFetch(routes());
@@ -56,7 +63,7 @@ describe('VotesScreen', () => {
     expect(screen.getByText('Latest votes')).toBeTruthy();
     expect(screen.getByText('House votes')).toBeTruthy();
     expect(screen.getByText('Senate votes')).toBeTruthy();
-    expect(screen.getByText(/^Showing \d+ of \d+ votes in the /)).toBeTruthy();
+    expect(liveRegion(/^Showing \d+ of \d+ votes in the /)).toBe('polite');
     expect(screen.getByText(VOTES_TEXT.source)).toBeTruthy();
     await waitFor(() => expect(labels().some((l) => l.startsWith('House vote 190, '))).toBe(true));
     await fireEvent.press(rows()[0]);
@@ -116,7 +123,7 @@ describe('VotesScreen', () => {
     expect(screen.queryByTestId('chart:PartyMap')).toBeNull();
     expect(stub.calls.some((c) => c.url.includes('/api/vote/senate/'))).toBe(false);
     await fireEvent.press(screen.getByTestId('map-every-vote'));
-    expect(screen.getByText(VOTES_TEXT.mapProgress(0, 2))).toBeTruthy();
+    expect(liveRegion(VOTES_TEXT.mapProgress(0, 2))).toBe('polite');
     release();
     expect(await screen.findByTestId('chart:PartyMap')).toBeTruthy();
   });

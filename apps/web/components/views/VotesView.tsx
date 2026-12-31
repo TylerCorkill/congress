@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useMemo } from 'react';
+import { useMemo, useRef } from 'react';
 import { Button, CountList, DetailLayout, Empty, Frame, LoadingRows, Notice, Pager, RadioGroup, RecordSection, SearchField, Select, VoteList } from '@congress/ui';
 import { currentCongress } from '@congress/core/format';
 import { withParams } from '@congress/core/routes';
@@ -9,7 +9,7 @@ import type { VoteListRow } from '@congress/core/votes';
 import { useVotesView, VOTES_TEXT, type VotesParams } from '@congress/core/views/votes';
 import { CHAMBER_COLOR, CHAMBER_MAP_LEGEND, partyLinePoints, voteMarginBars, votesMapLabel } from '@congress/core/charts/browse';
 import { MarginBars, PartyMap } from '../charts/viz';
-import { ChartCard, CongressPicker, KeyRequired, LegendItems, MoreFilters, PageHeader } from '../page';
+import { ChartCard, CongressPicker, KeyRequired, LegendItems, ListHeader, ListPage, MoreFilters } from '../page';
 
 // /votes: House and Senate roll calls of one session. The data, the words and the actions
 // come from useVotesView (@congress/core/views/votes), which the phone app draws too: the
@@ -31,8 +31,8 @@ export function VotesView(props: VotesParams) {
   const counts = known.flatMap(([label, value]) => (value === undefined ? [] : [{ label, value }]));
 
   return (
-    <>
-      <PageHeader title="Votes" blurb={v.intro} />
+    <ListPage>
+      <ListHeader title="Votes" blurb={v.intro} />
       {errors.map((e) => (
         <Notice key={e} tone="danger">
           {e}
@@ -76,7 +76,7 @@ export function VotesView(props: VotesParams) {
         {!loading && <Pager offset={v.offset} size={v.pageSize} total={v.sorted.length} hrefFor={v.pageHref} />}
       </RecordSection>
       <p className="m-0 text-small text-muted">{VOTES_TEXT.source}</p>
-    </>
+    </ListPage>
   );
 }
 
@@ -160,6 +160,13 @@ function VoteFilters({ v, session }: { v: View; session: number }) {
 // while the lists load, so the filters under it don't jump.
 function PartyLine({ v }: { v: View }) {
   const points = useMemo(() => partyLinePoints(v.points), [v.points]);
+  // Both buttons here go away when pressed, so focus moves to the line that says where the
+  // map is. It is always there, so that a screen reader hears it change.
+  const state = useRef<HTMLParagraphElement>(null);
+  const keepFocus = (act: () => void) => () => {
+    state.current!.focus();
+    act();
+  };
   return (
     <RecordSection title="Where the parties split">
       {v.demoKey ? (
@@ -167,19 +174,15 @@ function PartyLine({ v }: { v: View }) {
       ) : (
         <div className="flex min-w-0 flex-col items-start gap-3">
           <p className="m-0 text-muted">{VOTES_TEXT.mapText}</p>
-          {v.mapAll ? (
-            <p aria-live="polite" className="num m-0 text-small text-muted">
-              {VOTES_TEXT.mapProgress(points.length, v.mapTotal)}
-            </p>
-          ) : (
-            <>
-              <p className="m-0 text-small text-muted">{VOTES_TEXT.mapNote}</p>
-              <Button variant="primary" onPress={v.mapEveryVote} isDisabled={v.loading}>
-                {VOTES_TEXT.mapButton}
-              </Button>
-            </>
+          <p ref={state} tabIndex={-1} aria-live="polite" className="num m-0 text-small text-muted focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-solid focus-visible:outline-accent">
+            {v.mapAll ? VOTES_TEXT.mapProgress(points.length, v.mapTotal) : VOTES_TEXT.mapNote}
+          </p>
+          {!v.mapAll && (
+            <Button variant="primary" onPress={keepFocus(v.mapEveryVote)} isDisabled={v.loading}>
+              {VOTES_TEXT.mapButton}
+            </Button>
           )}
-          {v.failedCount > 0 && <Notice action={<Button onPress={v.retry}>{VOTES_TEXT.retry}</Button>}>{VOTES_TEXT.failed(v.failedCount)}</Notice>}
+          {v.failedCount > 0 && <Notice action={<Button onPress={keepFocus(v.retry)}>{VOTES_TEXT.retry}</Button>}>{VOTES_TEXT.failed(v.failedCount)}</Notice>}
           {v.mapAll && points.length > 0 && (
             <div className="w-full min-w-0">
               <PartyMap points={points} legend={CHAMBER_MAP_LEGEND} label={votesMapLabel(points.length)} onSelect={(i) => v.openHref(points[i].href)} />

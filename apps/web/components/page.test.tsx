@@ -22,6 +22,8 @@ import {
   LoadingRow,
   NeedsKey,
   OpenOn,
+  ListHeader,
+  ListPage,
   PageHeader,
   Panel,
   PanelHead,
@@ -45,6 +47,21 @@ describe('headers', () => {
     expect(screen.getByRole('button', { name: 'Act' })).toBeInTheDocument();
     rerender(<Eyebrow className="extra">x</Eyebrow>);
     expect(screen.getByText('x')).toHaveClass('extra');
+  });
+
+  test('ListPage holds a list page, and ListHeader its title in the display size', () => {
+    const { rerender } = render(<ListHeader title="Votes" />);
+    expect(screen.getByRole('heading', { level: 1, name: 'Votes' })).toHaveClass('text-display');
+    expect(document.querySelector('p')).toBeNull();
+    rerender(
+      <ListPage>
+        <ListHeader title="Members" blurb="Everyone">
+          <button>Act</button>
+        </ListHeader>
+      </ListPage>,
+    );
+    expect(screen.getByText('Everyone')).toHaveClass('font-serif', 'text-lede');
+    expect(screen.getByRole('button', { name: 'Act' })).toBeInTheDocument();
   });
 
   test('Breadcrumbs link everything but the last item', () => {

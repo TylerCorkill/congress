@@ -10,7 +10,7 @@ import { NO_MATCH } from '@congress/core/memberList';
 import { memberHref } from '@congress/core/routes';
 import { memberSeat, memberTag } from '@congress/core/views/memberWords';
 import { isCurrentMember, useMembersView, type MembersParams } from '@congress/core/views/members';
-import { CongressPicker, FilterChips, MoreFilters, PageHeader } from '../page';
+import { CongressPicker, FilterChips, ListHeader, ListPage, MoreFilters } from '../page';
 
 // /members: the state map beside the party counts, then every member by name in columns.
 // The data, filters and words come from useMembersView (@congress/core/views/members) and
@@ -28,17 +28,15 @@ export function MembersView(props: MembersParams) {
   const ready = !loading && !error;
 
   return (
-    <>
-      <div className="flex flex-col items-start gap-3">
-        <PageHeader title="Members" />
-        {ready && v.intro && <p className="m-0 max-w-[38em] font-serif text-lede text-pretty">{v.intro}</p>}
+    <ListPage>
+      <ListHeader title="Members" blurb={ready && v.intro}>
         {v.fingerprint && (
           // The legislative fingerprint of the same scope: what these members sponsored.
           <Link href={v.fingerprint.href} className="inline-flex min-h-11 items-center underline underline-offset-4">
             {v.fingerprint.label}
           </Link>
         )}
-      </div>
+      </ListHeader>
 
       {/* One error covers the map and the list. */}
       {error ? (
@@ -93,7 +91,7 @@ export function MembersView(props: MembersParams) {
           )}
         </div>
       </section>
-    </>
+    </ListPage>
   );
 }
 
