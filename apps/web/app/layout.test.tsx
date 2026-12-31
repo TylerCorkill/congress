@@ -41,6 +41,7 @@ describe('RootLayout', () => {
     expect(screen.getByRole('banner')).toBeInTheDocument();
     expect(screen.getByRole('status')).toHaveTextContent('Demo key.');
     expect(screen.getByText('All collections')).toBeInTheDocument();
+    expect(screen.getByRole('contentinfo')).toHaveTextContent('This is not a government website.');
   });
 
   // jsdom has no layout: these check the structure and the classes that draw it.
@@ -82,7 +83,8 @@ describe('RootLayout', () => {
     const notice = screen.getByRole('status');
     const masthead = screen.getByRole('banner');
     expect(notice.compareDocumentPosition(masthead) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    for (const inner of [notice.firstElementChild, masthead.firstElementChild, screen.getByRole('contentinfo').firstElementChild]) {
+    // The notice sits in the box; its strip spans the window.
+    for (const inner of [notice.parentElement, masthead.firstElementChild, screen.getByRole('contentinfo').firstElementChild]) {
       expect(inner).toHaveClass(...pageBox.split(' '));
     }
   });

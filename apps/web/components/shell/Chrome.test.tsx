@@ -172,6 +172,16 @@ describe('DemoBanner', () => {
     expect(screen.queryByRole('link', { name: 'Get a free key' })).toBeNull();
   });
 
+  test('a rate limit replaces the demo notice, as an alert with the retry time', () => {
+    renderWithStore(<DemoBanner />, { config: { demoKey: true, rateLimitedUntil: NOW + 10 * MIN } });
+    tick(1);
+    const retry = new Date(NOW + 10 * MIN).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+    expect(screen.getByRole('alert')).toHaveTextContent(`until about ${retry}; pages show what is cached.`);
+    expect(screen.queryByRole('status')).toBeNull();
+    expect(screen.queryByText('Demo key.')).toBeNull();
+    expect(screen.getByRole('link', { name: 'Get a free key' })).toBeInTheDocument();
+  });
+
   test('a limit that has passed shows the demo notice again', () => {
     renderWithStore(<DemoBanner />, { config: { demoKey: true, rateLimitedUntil: NOW - MIN } });
     tick(1);
@@ -181,6 +191,11 @@ describe('DemoBanner', () => {
 });
 
 describe('Footer', () => {
+  test('says where records come from and that it is not a government website', () => {
+    renderWithStore(<Footer />);
+    expect(screen.getByRole('contentinfo')).toHaveTextContent('Records come from congress.gov, senate.gov and the Clerk of the House. This is not a government website.');
+  });
+
   test('links to the collections and the API docs', () => {
     renderWithStore(<Footer />);
     expect(screen.getByRole('link', { name: 'All collections' })).toHaveAttribute('href', '/browse');

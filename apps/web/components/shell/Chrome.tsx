@@ -6,6 +6,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { currentTab, sectionOf } from '@congress/core/sections';
 import { withParams } from '@congress/core/routes';
 import { useDemoKey, useLastFetched, useRateLimit } from '@congress/core/store';
+import { Notice } from '@congress/ui';
 import { pageBox } from './frame';
 
 // The parts of the page frame around the masthead: the demo-key / rate-limit banner above
@@ -82,51 +83,59 @@ export function SectionTabs() {
   );
 }
 
-// Above the masthead on every page in demo mode, and whenever congress.gov answers 429.
+// Above the masthead on every page in demo mode, and whenever congress.gov answers 429: a
+// Notice across the page, with only the line under it.
 export function DemoBanner() {
   const demoKey = useDemoKey();
   const until = useRateLimit();
   const now = useClock(15_000);
   const limited = until != null && now != null && until > now;
   if (!demoKey && !limited) return null;
-  const tone = limited ? 'border-danger/30 bg-danger-soft text-danger' : 'border-warning/30 bg-warning-soft text-warning';
   const retry = limited ? new Date(until).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) : '';
   return (
-    <div role={limited ? 'alert' : 'status'} className={`border-b ${tone}`}>
-      <div className={`${pageBox} flex flex-wrap items-baseline gap-x-3 gap-y-1 py-2.5 text-control`}>
-        {limited ? (
-          <span>
-            <strong>Rate limit reached.</strong> congress.gov is refusing requests until about {retry}; pages show what is cached.
-          </span>
-        ) : (
-          <span>
-            <strong>Demo key.</strong> Limited to about 10 requests an hour, so counts and charts are off.
-          </span>
-        )}
-        {demoKey && (
-          <a href="https://api.congress.gov/sign-up/" target="_blank" rel="noopener" className="font-semibold text-current underline">
-            Get a free key
-          </a>
-        )}
+    <div className="border-b border-line-strong bg-surface">
+      <div className={pageBox}>
+        <Notice
+          className="border-0! px-0!"
+          urgent={limited}
+          title={limited ? 'Rate limit reached.' : 'Demo key.'}
+          action={
+            demoKey && (
+              <a href="https://api.congress.gov/sign-up/" target="_blank" rel="noopener" className="underline underline-offset-4">
+                Get a free key
+              </a>
+            )
+          }
+        >
+          {limited
+            ? `congress.gov is refusing requests until about ${retry}; pages show what is cached.`
+            : 'Limited to about 10 requests an hour, so counts and charts are off.'}
+        </Notice>
       </div>
     </div>
   );
 }
 
+// The footer's links: the inset ring in the masthead's text colour.
+const footerLink =
+  'text-on-masthead underline underline-offset-4 outline-hidden focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-solid focus-visible:outline-on-masthead';
+
 export function Footer() {
   const last = useLastFetched();
   const now = useClock();
   return (
-    <footer className="mt-6 border-t border-line">
-      <div className={`${pageBox} flex flex-wrap gap-x-6 gap-y-2 py-5 text-small text-muted`}>
-        <span>Data from the congress.gov API and senate.gov roll-call XML.</span>
-        {last != null && now != null && <span>Fetched {ago(last, now)}</span>}
-        <span className="flex gap-6 md:ml-auto">
-          <Link href="/browse">All collections</Link>
-          <a href="https://api.congress.gov/" target="_blank" rel="noopener">
+    <footer className="bg-masthead text-on-masthead">
+      <div className={`${pageBox} flex flex-wrap justify-between gap-x-10 gap-y-3 py-8 text-small`}>
+        <p className="m-0 max-w-[38em]">Records come from congress.gov, senate.gov and the Clerk of the House. This is not a government website.</p>
+        <div className="flex flex-wrap items-start gap-x-6 gap-y-3">
+          {last != null && now != null && <span>Fetched {ago(last, now)}</span>}
+          <Link href="/browse" className={footerLink}>
+            All collections
+          </Link>
+          <a href="https://api.congress.gov/" target="_blank" rel="noopener" className={footerLink}>
             API documentation
           </a>
-        </span>
+        </div>
       </div>
     </footer>
   );
