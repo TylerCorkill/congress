@@ -302,6 +302,15 @@ describe('BillView: the three sections', () => {
     expect(screen.queryByTestId('bill-vote-Senate-119-1-5')).toBeNull();
   });
 
+  test('?tab=votes: the other votes stay open whatever tab is chosen', async () => {
+    stub = stubFetch(voteRoutes());
+    Element.prototype.scrollIntoView = jest.fn();
+    await renderWithStore(<BillView {...props} tab="votes" />);
+    expect(await screen.findByTestId('bill-vote-Senate-119-1-5')).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('tab', { name: /Text/ }));
+    expect(screen.getByTestId('bill-vote-Senate-119-1-5')).toBeInTheDocument();
+  });
+
   test('while the other votes load, the chart says so', async () => {
     stub = stubFetch(voteRoutes());
     await renderWithStore(<BillView {...props} />);

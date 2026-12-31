@@ -100,6 +100,21 @@ const pageRoutes = () => ({
 });
 
 describe('useBillPage', () => {
+  test('?tab=votes opens the other votes; they stay open over a change of tab, until closed or another bill', () => {
+    const { result, rerender } = renderHookWithStore((p: { tab?: BillTab; billNumber: number }) => useBillPage({ bill: billDetail(), actions: [], arg: { congress: 119, billType: 'hr', billNumber: p.billNumber }, refreshKey: 0, tab: p.tab, story: true }), {
+      initialProps: { tab: 'votes', billNumber: 1 },
+      config: { demoKey: true },
+    });
+    expect(result.current.votesOpen).toBe(true);
+    rerender({ tab: 'amendments', billNumber: 1 });
+    expect(result.current.votesOpen).toBe(true);
+    act(() => result.current.setVotesOpen(false));
+    rerender({ tab: 'text', billNumber: 1 });
+    expect(result.current.votesOpen).toBe(false);
+    act(() => result.current.setVotesOpen(true));
+    rerender({ billNumber: 2 });
+    expect(result.current.votesOpen).toBe(false);
+  });
   test('derives votes, steps, tabs and linked records', async () => {
     stub = stubFetch(pageRoutes());
     const { result } = renderHookWithStore(() => useBillPage({ bill, actions, arg, refreshKey: 0 }));

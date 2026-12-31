@@ -466,6 +466,15 @@ export function useBillPage({
   const tabHref = (t: BillTab) => withParams(billHref(congress, type, number), { tab: t === defaultTab ? '' : t });
   const name = label(type, number);
 
+  // The other votes: ?tab=votes opens them, and they stay open until the reader closes
+  // them, whatever tab is chosen. Another bill starts afresh.
+  const id = `${congress}-${type}-${number}`;
+  const [opened, setOpened] = useState<{ id: string; open: boolean }>();
+  const chosenOpen = opened?.id === id ? opened.open : undefined;
+  if (chosenOpen === undefined && section === 'votes') setOpened({ id, open: true });
+  const votesOpen = chosenOpen ?? section === 'votes';
+  const setVotesOpen = (open: boolean) => setOpened({ id, open });
+
   // Actions are reported by several source systems; collapse duplicates.
   const uniqActions = useMemo(() => {
     const seen = new Set<string>();
@@ -637,6 +646,8 @@ export function useBillPage({
     linked,
     facts,
     records,
+    votesOpen,
+    setVotesOpen,
     /** congress.gov's page for the bill. */
     siteHref: bill.legislationUrl || `https://www.congress.gov/bill/${ordinal(congress)}-congress`,
     apiPath: `bill/${congress}/${type}/${number}`,
