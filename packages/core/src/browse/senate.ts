@@ -84,8 +84,8 @@ export function useNomination({ congress, id }: { congress: number; id: string }
             (r) => r.nominees,
             { maxPages: 4 },
           ).then(
-            (list) => ({ ...p, list }),
-            () => ({ ...p, list: [] }),
+            (list) => ({ ...p, list, failed: false }),
+            () => ({ ...p, list: [], failed: true }),
           ),
         ),
       ),
@@ -208,6 +208,8 @@ export function useNomination({ congress, id }: { congress: number; id: string }
   /** The nominees under each position ("Named in the description above" when none are listed). */
   const nominees = (positions.data || []).map((p) => ({
     title: p.positionTitle || 'Position',
+    /** Its names didn't load (refresh tries again). */
+    failed: p.failed,
     sub: join(p.organization, Number(p.nomineeCount) > 1 && `${p.nomineeCount} nominees`),
     people: p.list.map((x) => ({
       name: [x.prefix, x.firstName, x.middleName, x.lastName, x.suffix].filter(Boolean).join(' '),

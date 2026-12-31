@@ -83,13 +83,14 @@ describe('useNomination', () => {
     expect(result.current.votesNote).toContain('Record Vote Number');
     expect(result.current.nominees[0]).toEqual({
       title: 'Judge',
+      failed: false,
       sub: 'Court · 2 nominees',
       people: [
         { name: 'Hon. Jane Q Roe Jr.', where: 'OH · effective Mar 2, 2025', vice: 'Vice John Doe' },
         { name: 'Solo', where: '', vice: '' },
       ],
     });
-    expect(result.current.nominees[1]).toEqual({ title: 'Position', sub: '', people: [] });
+    expect(result.current.nominees[1]).toEqual({ title: 'Position', sub: '', people: [], failed: true });
   });
 
   test('a withdrawn military nomination halts the strip at the next stage', async () => {

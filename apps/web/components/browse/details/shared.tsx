@@ -131,7 +131,7 @@ function RollCallSummary({ vref }: { vref: VoteRef }) {
           {/* A quorum call or a Speaker election has no yes or no. */}
           {!!(tally!.all.Yes || tally!.all.No) && <VoteTotals yes={tally!.all.Yes} no={tally!.all.No} />}
           {parties.some((p) => p.yes || p.no || p.present) && <PartyVoteTable parties={parties.map(({ nv, ...p }) => ({ ...p, notVoting: nv }))} />}
-          <Button variant="quiet" className="self-start" onPress={() => setOpen((o) => !o)} aria-expanded={open}>
+          <Button variant="quiet" className="-mx-2 self-start" onPress={() => setOpen((o) => !o)} aria-expanded={open}>
             {open ? 'Hide how each member voted' : 'How each member voted'}
           </Button>
           {open && <VoteBreakdown data={data} />}
@@ -147,15 +147,12 @@ function RollCallSummary({ vref }: { vref: VoteRef }) {
 }
 
 // The roll calls a record's actions cite; nothing while there are none.
-export function RollCallsPanel({ title, refs, loading, note }: { title: string; refs: VoteRef[]; loading: boolean; note?: ReactNode }) {
+export function RollCallsPanel({ title, refs, loading, note }: { title: string; refs: VoteRef[]; loading: boolean; note?: string }) {
   if (!loading && !refs.length) return null;
   return (
-    <ListPanel title={title}>
-      <div className="flex min-w-0 flex-col gap-5">
-        {note && <p className="m-0 max-w-[38em] text-small text-muted">{note}</p>}
-        {loading ? <LoadingRows label="Loading the roll calls…" /> : refs.map((v) => <RollCallSummary key={`${v.chamber}-${v.session}-${v.roll}`} vref={v} />)}
-      </div>
-    </ListPanel>
+    <RecordSection title={title} note={note}>
+      {loading ? <LoadingRows label="Loading the roll calls…" /> : <div className="flex min-w-0 flex-col gap-5">{refs.map((v) => <RollCallSummary key={`${v.chamber}-${v.session}-${v.roll}`} vref={v} />)}</div>}
+    </RecordSection>
   );
 }
 

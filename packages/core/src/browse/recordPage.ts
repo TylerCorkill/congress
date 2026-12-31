@@ -14,7 +14,15 @@ export type PageFact = { label: string; values: { text: string; href?: string }[
 /** A step of the progress line, as ProgressSteps takes it. */
 export type PageStep = { label: string; date?: string; done: boolean; halted?: boolean };
 /** A history row, as ActionList takes it: `official` is left out when `text` is the official text. */
-export type PageHistory = { key: string; date: string; text: string; official?: string; vote?: PageLink };
+export type PageHistory = {
+  key: string;
+  date: string;
+  /** The action's ISO date, which citations in the text are read by. */
+  isoDate?: string;
+  text: string;
+  official?: string;
+  vote?: PageLink;
+};
 
 type Value = string | number | null | undefined | false | { text: string; href?: string | null }[];
 
@@ -58,6 +66,7 @@ export function pageHistory(actions: readonly Action[] | undefined, read: (actio
     return [{
       key: String(i),
       date: day(a.actionDate),
+      ...(a.actionDate ? { isoDate: a.actionDate } : {}),
       text: r.text,
       ...(r.plain ? { official: a.text!.trim() } : {}),
       ...(vote ? { vote: voteLink(vote) } : {}),

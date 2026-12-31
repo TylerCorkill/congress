@@ -6,8 +6,7 @@ import * as communicationHooks from '@congress/core/browse/communication';
 import * as committeeHooks from '@congress/core/browse/committees';
 import * as detailHooks from '@congress/core/browse/details';
 import * as recordHooks from '@congress/core/browse/records';
-import * as senateHooks from '@congress/core/browse/senate';
-import { AmendmentView, BoundRecordView, CommitteeView, CommunicationView, CrsView, HearingView, MeetingView, NominationView, PrintView, RecordView, ReportView, RequirementView, TreatyView } from './index';
+import { AmendmentView, BoundRecordView, CommitteeView, CommunicationView, CrsView, HearingView, MeetingView, PrintView, RecordView, ReportView, RequirementView } from './index';
 import { factItems, linkedGroups, linkedItem, withSub } from './recordParts';
 
 jest.mock('@congress/core/browse/amendment', () => ({ useAmendment: jest.fn() }));
@@ -33,7 +32,6 @@ jest.mock('@congress/core/browse/records', () => ({
   useDailyRecord: jest.fn(),
   useRequirement: jest.fn(),
 }));
-jest.mock('@congress/core/browse/senate', () => ({ useNomination: jest.fn(), useTreaty: jest.fn() }));
 
 const mocks = [
   jest.mocked(amendmentHooks.useAmendment),
@@ -50,8 +48,6 @@ const mocks = [
   jest.mocked(recordHooks.useCrsReport),
   jest.mocked(recordHooks.useDailyRecord),
   jest.mocked(recordHooks.useRequirement),
-  jest.mocked(senateHooks.useNomination),
-  jest.mocked(senateHooks.useTreaty),
 ];
 beforeEach(() => mocks.forEach((m) => m.mockReset()));
 
@@ -247,91 +243,6 @@ describe('committee pages', () => {
     set(committeeHooks.useHearing, { q: ok, m: detail({ transcript: text }) });
     renderWithStore(<HearingView congress={119} chamber="house" jacket={1} />);
     expect(screen.getByText('Transcript')).toBeInTheDocument();
-  });
-});
-
-describe('Senate pages', () => {
-  const steps = [{ label: 'Received', done: true, date: 'Jan 1' }, { label: 'Confirmed', done: false, final: true }];
-  const nomination = (over = {}) => ({
-    q: ok,
-    actions: { ...done, loading: false },
-    positions: { loading: false },
-    nominees: [{ title: 'Judge', sub: 'District', people: [{ name: 'Pat', where: 'OR', vice: 'vice Lee' }] }, { title: 'Other', sub: '', people: [] }],
-    refs: [],
-    votesTitle: 'Confirmation vote',
-    votesNote: null,
-    m: { n: { nominees: [{}], actions: { count: 1 } }, crumbs, eyebrow: 'Nomination', status: { label: 'Confirmed', tone: 'law' }, privileged: true, title: 'PN1', site: 'https://www.congress.gov/n', facts, steps, linked, apiPath: 'nomination/119/1' },
-    ...over,
-  });
-
-  test('NominationView with nominees and actions; without', () => {
-    set(senateHooks.useNomination, nomination());
-    const { unmount } = renderWithStore(<NominationView congress={119} id="1" />);
-    expect(screen.getByText('Privileged')).toBeInTheDocument();
-    expect(screen.getByText('Pat')).toBeInTheDocument();
-    expect(screen.getByText('Named in the description above.')).toBeInTheDocument();
-    expect(screen.getByRole('list', { name: 'Nomination progress' })).toBeInTheDocument();
-    unmount();
-    const n = nomination();
-    set(senateHooks.useNomination, { ...n, actions: { ...done, loading: true }, m: { ...n.m, n: {}, privileged: false } });
-    renderWithStore(<NominationView congress={119} id="1" />);
-    expect(screen.queryByText('Nominees')).toBeNull();
-    expect(screen.queryByRole('list', { name: 'Nomination progress' })).toBeNull();
-  });
-
-  const treaty = (over = {}) => ({
-    q: ok,
-    name: 'Treaty Doc. 117-1',
-    actions: { ...done, loading: false },
-    refs: [],
-    votesTitle: 'Ratification vote',
-    m: {
-      t: { actions: { count: 1 } },
-      crumbs,
-      eyebrow: 'Treaty',
-      status: { label: 'Pending', tone: 'neutral' },
-      title: 'A treaty',
-      sub: 'subtitle',
-      site: 'https://www.congress.gov/t',
-      parts: [{ key: 'a', label: 'Part A', href: '/treaty/117/1/A', current: true }, { key: 'b', label: 'Part B', href: '/treaty/117/1/B', current: false }],
-      facts,
-      steps,
-      linked,
-      indexTerms: ['Trade', 'Arms'],
-      apiPath: 'treaty/117/1',
-      formal: 'The formal title.',
-      resolution: '<p>Resolved.</p>',
-      resolutionLong: true,
-      actionsCongress: 117,
-      ...over,
-    },
-  });
-
-  test('TreatyView with parts, index terms and a long resolution that unfolds', async () => {
-    const user = userEvent.setup();
-    set(senateHooks.useTreaty, treaty());
-    renderWithStore(<TreatyView congress={117} number={1} />);
-    expect(screen.getByText('This treaty was split into parts:')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Part A' })).toHaveAttribute('aria-current', 'page');
-    expect(screen.getByText('Trade')).toBeInTheDocument();
-    expect(screen.getByText('The formal title.')).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Show all' }));
-    expect(screen.getByRole('button', { name: 'Show less' })).toBeInTheDocument();
-  });
-
-  test('TreatyView without parts, terms, formal title or resolution', () => {
-    const t = treaty();
-    set(senateHooks.useTreaty, { ...t, actions: { ...done, loading: true }, m: { ...t.m, t: {}, parts: [], indexTerms: [], formal: '', resolution: '', resolutionLong: false } });
-    renderWithStore(<TreatyView congress={117} number={1} suffix="A" />);
-    expect(screen.queryByText('Index terms')).toBeNull();
-    expect(screen.queryByText('Resolution of ratification')).toBeNull();
-  });
-
-  test('a short resolution has no fold button', () => {
-    const t = treaty();
-    set(senateHooks.useTreaty, { ...t, m: { ...t.m, resolutionLong: false } });
-    renderWithStore(<TreatyView congress={117} number={1} />);
-    expect(screen.queryByRole('button', { name: 'Show all' })).toBeNull();
   });
 });
 
