@@ -326,7 +326,7 @@ describe('Tabs', () => {
       );
     };
     render(<Wrapper />);
-    expect(screen.getByRole('tab', { name: /Actions/ })).toHaveTextContent('82');
+    expect(screen.getByRole('tab', { name: 'Actions, 82' })).toHaveTextContent('Actions, 82');
     expect(screen.getByRole('tabpanel')).toHaveTextContent('Panel A');
     expect(screen.queryByText('Panel B')).toBeNull();
     await user.tab();
@@ -334,6 +334,103 @@ describe('Tabs', () => {
     expect(onSelectionChange).toHaveBeenCalledWith('b');
     expect(screen.getByRole('tabpanel')).toHaveTextContent('Panel B');
     expect(screen.getByRole('tab', { name: 'Text' })).toHaveAttribute('aria-selected', 'true');
+  });
+});
+
+describe('Tabs look and scrolling', () => {
+  const demo = (selected: string, disabled: string[] = []) => (
+    <Tabs selectedKey={selected} disabledKeys={disabled}>
+      <TabList aria-label="Bill">
+        <Tab id="a" count={1234}>
+          Actions
+        </Tab>
+        <Tab id="b" count={57}>
+          Cosponsors
+        </Tab>
+        <Tab id="c" count={0}>
+          <b>Votes</b>
+        </Tab>
+        <Tab id="d" count="9876">
+          Text
+        </Tab>
+      </TabList>
+      <TabPanel id={selected}>Panel</TabPanel>
+    </Tabs>
+  );
+
+  test('counts follow the label after a comma; numbers get separators, strings do not', () => {
+    render(demo('a'));
+    expect(screen.getByRole('tab', { name: 'Cosponsors, 57' })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: 'Actions, 1,234' })).toBeInTheDocument();
+    // An element label: the text reads the same, and only its strings are copied for width.
+    const votes = screen.getByRole('tab', { name: /Votes/ });
+    expect(votes).toHaveTextContent('Votes, 0');
+    expect(votes.querySelector('[data-label]')).toHaveAttribute('data-label', ', 0');
+    expect(screen.getByRole('tab', { name: 'Text, 9876' })).toBeInTheDocument();
+    // The bold copy that holds the width is drawn from this.
+    expect(screen.getByRole('tab', { name: 'Actions, 1,234' }).querySelector('[data-label]')).toHaveAttribute('data-label', 'Actions, 1,234');
+  });
+
+  test('arrow keys, Home and End move the selection', async () => {
+    const user = userEvent.setup();
+    render(
+      <Tabs>
+        <TabList aria-label="Bill">
+          <Tab id="a">A</Tab>
+          <Tab id="b">B</Tab>
+          <Tab id="c">C</Tab>
+        </TabList>
+      </Tabs>,
+    );
+    const selected = () => screen.getByRole('tab', { selected: true }).textContent;
+    await user.tab();
+    await user.keyboard('{End}');
+    expect(selected()).toBe('C');
+    await user.keyboard('{ArrowLeft}');
+    expect(selected()).toBe('B');
+    await user.keyboard('{Home}');
+    expect(selected()).toBe('A');
+    await user.keyboard('{ArrowRight}');
+    expect(selected()).toBe('B');
+  });
+
+  test('the look: gap, strong line, hidden scrollbar, bold with a bar, muted when disabled, inset ring', () => {
+    render(demo('a', ['b']));
+    expect(screen.getByRole('tablist')).toHaveClass('gap-6', 'overflow-x-auto', '[scrollbar-width:none]', 'shadow-[inset_0_-1px_0_var(--border-strong)]');
+    const tab = screen.getByRole('tab', { name: 'Cosponsors, 57' });
+    expect(tab).toHaveClass('text-ink', 'data-hovered:underline', 'data-selected:font-bold', 'data-selected:shadow-[inset_0_-3px_0_var(--accent)]', 'data-disabled:text-muted', 'data-focus-visible:-outline-offset-3');
+    expect(tab.className).not.toMatch(/opacity|(^| )px-/);
+    expect(screen.getByRole('tabpanel')).toHaveClass('data-focus-visible:-outline-offset-3');
+  });
+
+  // jsdom lays nothing out: give the strip and its tabs their boxes.
+  const layout = (tabs: Record<string, [number, number]>) =>
+    jest.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
+      const [left, right] = tabs[this.getAttribute('data-key') ?? ''] ?? [0, 100];
+      return { left, right } as DOMRect;
+    });
+
+  test('the strip scrolls sideways to the selected tab, either way, and not when it shows', () => {
+    const rect = layout({ a: [-50, 10], b: [20, 60], d: [150, 190] });
+    const { rerender } = render(demo('d'));
+    const strip = screen.getByRole('tablist');
+    expect(strip.scrollLeft).toBe(90);
+    rerender(demo('b'));
+    expect(strip.scrollLeft).toBe(90);
+    rerender(demo('a'));
+    expect(strip.scrollLeft).toBe(40);
+    rect.mockRestore();
+  });
+
+  test('a TabList class is kept', () => {
+    render(
+      <Tabs>
+        <TabList aria-label="x" className="mine">
+          <Tab id="a">A</Tab>
+        </TabList>
+      </Tabs>,
+    );
+    expect(screen.getByRole('tablist')).toHaveClass('mine', 'gap-6');
   });
 });
 

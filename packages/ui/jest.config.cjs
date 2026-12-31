@@ -39,7 +39,6 @@ module.exports = {
     '!src/ProgressBar.types.ts',
     '!src/SegmentedControl.types.ts',
     '!src/Select.types.ts',
-    '!src/Tabs.types.ts',
     '!src/TextField.types.ts',
     '!src/Tooltip.types.ts',
   ],

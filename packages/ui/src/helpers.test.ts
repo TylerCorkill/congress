@@ -1,3 +1,4 @@
+import { countOf } from './Tabs.types';
 import { describe, expect, test } from '@jest/globals';
 import { buttonClass, cardClass, fieldBoxFor, fieldLabelFor, fieldBox, fieldLabel } from './classes';
 import { cx } from './cx';
@@ -73,5 +74,13 @@ describe('types helpers', () => {
     expect(stepOf(4, [1, 2, 3, 4])).toBe(STEP_COUNT - 1);
     expect(stepOf(99, [1, 2, 3, 4])).toBe(STEP_COUNT - 1);
     expect(stepOf(2.5, [1, 2, 3, 4])).toBe(Math.floor((2 / 3) * STEP_COUNT));
+  });
+});
+
+describe('countOf', () => {
+  test('separates thousands in numbers and leaves strings alone', () => {
+    expect(countOf(1234)).toBe('1,234');
+    expect(countOf(0)).toBe('0');
+    expect(countOf('1234')).toBe('1234');
   });
 });

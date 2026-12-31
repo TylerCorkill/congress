@@ -86,29 +86,63 @@ describe('Tabs', () => {
     expect(screen.getByText('just text')).toBeTruthy();
   });
 
-  test('disabledKeys dims a tab and ignores presses', async () => {
+  test('disabledKeys mutes a tab, without fading it, and ignores presses', async () => {
     const onSelectionChange = jest.fn();
     await render(demo({ disabledKeys: ['text'], onSelectionChange }));
     const tab = screen.getByRole('tab', { name: 'Text' });
     expect(tab.props.accessibilityState.disabled).toBe(true);
-    expect(flat(tab).opacity).toBe(0.5);
+    expect(flat(tab).opacity).toBeUndefined();
+    expect(flat(screen.getByText('Text')).color).toBe(colors.light.muted);
     await fireEvent.press(tab);
     expect(onSelectionChange).not.toHaveBeenCalled();
   });
 
-  test('the selected tab is underlined in the accent, others are transparent', async () => {
+  test('the selected tab is bold with a 3px accent bar, others are not', async () => {
     await render(demo());
+    expect(flat(screen.getByTestId('tab-actions')).borderBottomWidth).toBe(3);
+    expect(flat(screen.getByText('Actions, 82')).fontFamily).toBe('Karla_700Bold');
+    expect(flat(screen.getByText('Text')).fontFamily).toBe('Karla_400Regular');
+    expect(flat(screen.getByText('Text')).color).toBe(colors.light.text);
     expect(flat(screen.getByTestId('tab-actions')).borderBottomColor).toBe(colors.light.accent);
     expect(flat(screen.getByTestId('tab-text')).borderBottomColor).toBe('transparent');
     expect(flat(screen.getByTestId('tab-text')).minHeight).toBeGreaterThanOrEqual(44);
   });
 
-  test('pressed unselected tabs dim; focus shows the ring', async () => {
+  test('the label carries the count after a comma, with thousands separators; 0 shows', async () => {
+    await render(
+      <Tabs>
+        <TabList aria-label="x">
+          <Tab id="a" count={1234}>
+            Actions
+          </Tab>
+          <Tab id="b" count={0}>
+            Bills
+          </Tab>
+          <Tab id="c" count="9876">
+            Cosponsors
+          </Tab>
+        </TabList>
+      </Tabs>,
+    );
+    for (const name of ['Actions, 1,234', 'Bills, 0', 'Cosponsors, 9876']) {
+      expect(screen.getByRole('tab', { name })).toBeTruthy();
+      expect(screen.getByText(name)).toBeTruthy();
+    }
+  });
+
+  test('a hidden bold copy of the label reserves the width', async () => {
+    await render(demo());
+    const copy = screen.getAllByText('Text', { includeHiddenElements: true })[1];
+    expect(copy.props.importantForAccessibility).toBe('no-hide-descendants');
+    expect(flat(copy)).toMatchObject({ height: 0, opacity: 0, fontFamily: 'Karla_700Bold' });
+  });
+
+  test('a pressed unselected tab is underlined; focus shows an inset ring', async () => {
     await render(demo());
     await hold(screen.getByTestId('tab-text'));
-    expect(flat(screen.getByTestId('tab-text')).opacity).toBe(0.7);
+    expect(flat(screen.getByText('Text')).textDecorationLine).toBe('underline');
     await fireEvent(screen.getByTestId('tab-text'), 'focus');
-    expect(flat(screen.getByTestId('tab-text')).outlineWidth).toBe(3);
+    expect(flat(screen.getByTestId('tab-text'))).toMatchObject({ outlineWidth: 3, outlineOffset: -3 });
     await fireEvent(screen.getByTestId('tab-text'), 'blur');
     expect(flat(screen.getByTestId('tab-text')).outlineWidth).toBeUndefined();
   });
@@ -177,7 +211,7 @@ describe('Tabs', () => {
       await fireEvent(screen.getByLabelText('Bill'), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 200, height: 46 } } });
       await fireEvent(screen.getByTestId('tab-votes'), 'layout', { nativeEvent: { layout: { x: 400, y: 0, width: 100, height: 46 } } });
       await fireEvent.press(screen.getByTestId('tab-votes'));
-      expect(scrollTo).toHaveBeenCalledWith({ x: 350, animated: true });
+      expect(scrollTo).toHaveBeenCalledWith({ x: 350, animated: false });
     } finally {
       proto.scrollTo = original;
     }
