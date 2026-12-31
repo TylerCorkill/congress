@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useRef, type ReactNode } from 'react';
-import { router, useGlobalSearchParams, usePathname, useSegments } from 'expo-router';
-import { NavigatorProvider, type Navigator } from '@congress/core/nav';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { router, useGlobalSearchParams, useLocalSearchParams, usePathname, useSegments } from 'expo-router';
+import { NavigatorProvider, useNavigator, type Navigator } from '@congress/core/nav';
 import { sectionOf, sectionOfCollection } from '@congress/core/sections';
 import { redirectedHref, splitHref } from '@congress/core/legacy';
 
@@ -65,7 +65,38 @@ export function tabHref(tab: TabKey, href: string): string {
 /** The Expo Router href a web href opens at as a deep link: in the tab of its section. */
 export function deepLinkHref(href: string): string {
   const target = normalizeHref(href);
-  return tabHref(tabOf(splitHref(target).path), target);
+  const { path, query } = splitHref(target);
+  // A search link says so, so that the search screen stays under a record it opens
+  // (SearchLinkNavigator).
+  return tabHref(tabOf(path), path === '/search' && query ? `${target}&${FROM_LINK}=${++searchLinks}` : target);
+}
+
+/**
+ * The param deepLinkHref() marks a search link with: a number of its own, so that the same
+ * link opened again is a new query. The website doesn't know it.
+ */
+export const FROM_LINK = 'from';
+let searchLinks = 0;
+
+/**
+ * Around the search screen. A query that names one record opens it by replacing the search
+ * (@congress/core/views/search). After a typed search that leaves the Search screen it was
+ * typed on, but a link's search screen is all there is, so the record is pushed on top of
+ * it instead. The tab is named: when a link arrives, the Navigator still holds the page
+ * that was on screen before it.
+ */
+export function SearchLinkNavigator({ children }: { children: ReactNode }) {
+  const params = useLocalSearchParams();
+  // Latched: a new query on a link's screen (the Congress picker) keeps it underneath too.
+  const [linked, setLinked] = useState(false);
+  if (params[FROM_LINK] && !linked) setLinked(true);
+  return linked ? <KeptUnder>{children}</KeptUnder> : children;
+}
+
+function KeptUnder({ children }: { children: ReactNode }) {
+  const navigator = useNavigator();
+  const own = useMemo<Navigator>(() => ({ push: navigator.push, replace: (href) => router.push(tabHref('search', normalizeHref(href))) }), [navigator]);
+  return <NavigatorProvider navigator={own}>{children}</NavigatorProvider>;
 }
 
 /**
