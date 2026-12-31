@@ -17,7 +17,7 @@ describe('HUB', () => {
     expect(link('members', '/members').title).toBe('Members of Congress');
     expect(link('votes', '/votes?chamber=house').title).toBe('House roll calls');
     expect(link('bills', '/browse/amendments').title).toBe('Amendments');
-    expect(link('record', '/browse/daily-record').title).toBe('Congressional Record');
+    expect(link('record', '/browse/daily-record').title).toBe('Daily Record');
     // a tab with neither: the extra "Laws" link
     expect(link('bills', '/?type=law')).toEqual({ href: '/?type=law', title: 'Laws', blurb: 'Bills that became public or private law.' });
   });

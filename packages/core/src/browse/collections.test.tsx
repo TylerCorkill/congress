@@ -104,12 +104,6 @@ describe.each(CASES)('$key', (c) => {
 });
 
 describe('enrich variants', () => {
-  test('amendments with a description or purpose need no detail', () => {
-    const col = COLLECTIONS['amendments']!;
-    expect(col.enrich?.({ congress: C, type: 'SAMDT', number: '1', description: 'd' })).toBeNull();
-    expect(col.enrich?.({ congress: C, type: 'SAMDT', number: '1', purpose: 'p' })).toBeNull();
-  });
-
   test('treaties with a suffix load the partition', async () => {
     stub = stubFetch({ [url(`/treaty/${C}/5/A`)]: { body: { treaty: [{}] } } });
     const store = makeStore({ config: { demoKey: false } });

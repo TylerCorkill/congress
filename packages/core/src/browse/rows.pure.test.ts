@@ -13,9 +13,10 @@ describe('keyFor', () => {
 
 describe('rowText', () => {
   test('joins number, title or fallback, a plain meta line and the search extras, lowercased', () => {
-    expect(rowText({ num: 'H.R. 1', title: 'The Title', meta: 'Some Meta', search: ['Extra', null, undefined] })).toBe('h.r. 1 the title some meta extra  ');
-    expect(rowText({ fallback: 'Fallback', meta: [['x']] })).toBe(' fallback ');
-    expect(rowText({})).toBe('  ');
+    expect(rowText({ num: 'H.R. 1', title: 'The Title', meta: 'Some Meta', search: ['Extra', null, undefined] })).toBe('h.r. 1 the title    some meta extra  ');
+    expect(rowText({ title: 'T', line: 'Amends H.R. 1', status: 'Agreed to', date: 'Dec 11' })).toContain('t amends h.r. 1 agreed to dec 11');
+    expect(rowText({ fallback: 'Fallback', meta: [['x']] })).toBe(' fallback    ');
+    expect(rowText({})).toBe('     ');
   });
 });
 

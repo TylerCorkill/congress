@@ -32,7 +32,7 @@ describe('HUB', () => {
 });
 
 describe('useCollectionView', () => {
-  test('loads a page, details for rows without a description, eyebrow and paging', async () => {
+  test('loads a page, its details, eyebrow and paging', async () => {
     stub = stubFetch(amendmentRoutes());
     const { result } = renderHookWithStore(() => useCollectionView('amendments', { offset: '50' }));
     expect(result.current.q.loading).toBe(true);
@@ -51,9 +51,9 @@ describe('useCollectionView', () => {
     expect(v.hrefWith({})).toBe('/browse/amendments');
     expect(v.pageHref(0)).toBe('/browse/amendments');
     expect(v.pageHref(100)).toBe('/browse/amendments?offset=100');
-    await waitFor(() => expect(result.current.pageDetails.size).toBe(1));
+    await waitFor(() => expect(result.current.pageDetails.size).toBe(2));
     expect(result.current.details).toBe(result.current.pageDetails);
-    expect(stub.callsTo(`/api/cg/amendment/${C}/hamdt/2`)).toHaveLength(0);
+    expect(stub.callsTo(`/api/cg/amendment/${C}/hamdt/2`)).toHaveLength(1);
   });
 
   test('a valid sub-filter, other congress and size', async () => {
@@ -112,7 +112,7 @@ describe('useCollectionView', () => {
     expect(result.current.subset).toEqual({ items: picked, note: 'Three' });
     expect(result.current.empty).toBe('Nothing here.');
     expect(result.current.paged).toBe(false);
-    await waitFor(() => expect(result.current.details.size).toBe(1));
+    await waitFor(() => expect(result.current.details.has(`${C}-hamdt-3`)).toBe(true));
     expect(result.current.details).not.toBe(result.current.pageDetails);
     act(() => result.current.showItems(null));
     expect(result.current.subset).toBeNull();
