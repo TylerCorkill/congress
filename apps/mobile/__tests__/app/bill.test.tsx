@@ -59,12 +59,12 @@ describe('bill tabs on the router', () => {
     const calls = () => stub.callsTo(P).length + stub.callsTo(`${P}/actions`).length + stub.callsTo(`${P}/cosponsors`).length;
     const before = calls();
 
-    await press(/^Votes/);
-    expect(routed.getSearchParams()).toMatchObject({ tab: 'votes' });
-    expect(selected()).toMatch(/^Votes/);
-    await press(/^Actions/);
+    await press(/^Related/);
+    expect(routed.getSearchParams()).toMatchObject({ tab: 'related' });
+    expect(selected()).toMatch(/^Related/);
+    await press(/^Cosponsors/);
     expect(routed.getSearchParams().tab).toBeUndefined();
-    expect(selected()).toMatch(/^Actions/);
+    expect(selected()).toMatch(/^Cosponsors/);
     // the same screen, scrolled where it was, with nothing asked again
     expect(screen.getByTestId('bill-screen')).toBe(scroll);
     expect(calls()).toBe(before);
@@ -76,16 +76,16 @@ describe('bill tabs on the router', () => {
 
   test('an address in the other case changes tab in place too', async () => {
     const routed = await open('/bill/119/HR/1');
-    await press(/^Votes/);
-    expect(routed.getSearchParams()).toMatchObject({ tab: 'votes' });
+    await press(/^Related/);
+    expect(routed.getSearchParams()).toMatchObject({ tab: 'related' });
     await act(async () => router.back());
     await wait();
     expect(routed.getPathname()).toBe('/');
   });
 
-  test('an unknown tab opens Actions', async () => {
+  test('an unknown tab opens Cosponsors', async () => {
     await open('/bill/119/hr/1?tab=nonsense');
-    expect(selected()).toMatch(/^Actions/);
+    expect(selected()).toMatch(/^Cosponsors/);
   });
 
   test("Share sends the tab's address", async () => {

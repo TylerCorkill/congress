@@ -6,72 +6,17 @@ import { sponsorName, sponsorTag } from '@congress/core/bills';
 import type { AsyncState } from '@congress/core/fetching';
 import { amdtLabel, clip, day, label, ordinal, partyKey, safeUrl } from '@congress/core/format';
 import { amendmentHref, apiHref, billHref, memberHref } from '@congress/core/routes';
-import { actionChamber, actionsNewestFirst, billAmendmentOutcome, useBillSummaries, useBillTexts } from '@congress/core/views/bill';
+import { billAmendmentOutcome, useBillSummaries, useBillTexts } from '@congress/core/views/bill';
 import { Avatar, Button, Empty, Loading, Party, Pill, SegmentedControl } from '@congress/ui';
 import { MIN_TOUCH, Text, useTheme } from '@congress/ui/native';
 import { ErrorBox, openExternal, photoUrl } from '~/components/common';
 import { SafeHtml } from '~/components/SafeHtml';
 import { CitedText, RowLink, rowStyle, TextLink, useOpen } from '../kit';
 
-// The bill screen's tab panels (apps/web/components/views/bill/tabs.tsx; Votes is ./votes).
+// The bill screen's tab panels (apps/web/components/views/bill/tabs.tsx). Actions and votes
+// are sections of the page (./story).
 
 const pad = { paddingHorizontal: 20, paddingVertical: 20, gap: 16 } as const;
-
-// ---------- actions ----------
-
-const FIRST_ACTIONS = 25;
-
-export function ActionsTab({ actions, congress }: { actions: BillAction[]; congress: number }) {
-  const t = useTheme();
-  const open = useOpen();
-  const [all, setAll] = useState(false);
-  const sorted = useMemo(() => actionsNewestFirst(actions), [actions]);
-  if (!sorted.length) return <Empty>No actions recorded yet.</Empty>;
-  const shown = all ? sorted : sorted.slice(0, FIRST_ACTIONS);
-  return (
-    <View>
-      {shown.map((a, i) => {
-        const ch = actionChamber(a);
-        return (
-          <View key={i} style={[rowStyle(t, i === 0), t.wide && { flexDirection: 'row', gap: 16 }]}>
-            <Text token={t.wide ? 'control' : 'small'} tone="muted" num style={t.wide ? { width: 110 } : undefined}>
-              {day(a.actionDate)}
-              {!t.wide && ch ? ` · ${ch}` : ''}
-            </Text>
-            {t.wide && (
-              <Text token="label" tone="muted" caps style={{ width: 84 }}>
-                {ch}
-              </Text>
-            )}
-            <View style={{ flex: t.wide ? 1 : undefined, gap: 2 }}>
-              <CitedText text={a.text} congress={congress} date={a.actionDate} />
-              {a.committees?.length ? (
-                <Text token="small" tone="muted">
-                  {a.committees.map((c, j) => {
-                    const href = apiHref(c.url);
-                    return (
-                      <Text key={j} token="small" tone={href ? 'accent' : 'muted'} accessibilityRole={href ? 'link' : undefined} onPress={href ? () => open(href) : undefined}>
-                        {j > 0 ? ', ' : ''}
-                        {c.name}
-                      </Text>
-                    );
-                  })}
-                </Text>
-              ) : null}
-            </View>
-          </View>
-        );
-      })}
-      {sorted.length > FIRST_ACTIONS && (
-        <View style={{ borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: t.colors.border, paddingHorizontal: 12, paddingVertical: 8 }}>
-          <Button variant="quiet" onPress={() => setAll((x) => !x)} testID="all-actions">
-            {all ? 'Fewer actions' : `All actions (${sorted.length.toLocaleString()})`}
-          </Button>
-        </View>
-      )}
-    </View>
-  );
-}
 
 // ---------- cosponsors ----------
 
@@ -251,9 +196,9 @@ export function SummariesTab({ arg }: { arg: GetBillSummariesApiArg }) {
 
 // ---------- text ----------
 
-export function TextTab({ arg }: { arg: GetBillTextsApiArg }) {
+export function TextTab({ arg, refreshKey }: { arg: GetBillTextsApiArg; refreshKey?: number }) {
   const t = useTheme();
-  const { q, list } = useBillTexts(arg);
+  const { q, list } = useBillTexts(arg, refreshKey);
   if (q.isLoading) return <Loading msg="Loading text versions…" />;
   if (q.error) return <ErrorBox error={q.error} />;
   if (!list.length) return <Empty>No text published yet.</Empty>;

@@ -1,89 +1,177 @@
+import { useCallback, useEffect, useMemo, useRef, useState, type ComponentRef, type RefObject } from 'react';
 import { View } from 'react-native';
 import type { BillAction, BillDetail } from '@congress/api/types';
-import { day } from '@congress/core/format';
-import { useBill, useBillPage, type BillArg, type BillParams, type BillTab } from '@congress/core/views/bill';
-import { Button, Loading, Tab, TabList, TabPanel, Tabs } from '@congress/ui';
-import { Text } from '@congress/ui/native';
-import { ErrorBox } from '~/components/common';
+import { toError, useNow } from '@congress/core/fetching';
+import { currentCongress, ordinal } from '@congress/core/format';
+import {
+  billActionRows,
+  unrecordedPassage,
+  useBill,
+  useBillPage,
+  useBillVoteSection,
+  useWhatItWouldDo,
+  type BillArg,
+  type BillParams,
+  type BillTab,
+} from '@congress/core/views/bill';
+import { Button, DetailLayout, LoadingRows, Notice, RecordHero, Tab, TabList, TabPanel, Tabs } from '@congress/ui';
 import { ProgressCard, SupportCard } from './bill/charts';
-import { ActionsTab, AmendmentsTab, CosponsorsTab, RelatedTab, SummariesTab, TextTab } from './bill/tabs';
-import { VotesTab } from './bill/votes';
-import { SponsorLine } from './bills';
-import { Breadcrumbs, DetailHeader, DetailLayout, LinkedRecords, OpenOn, Panel, ProgressStrip, ScreenScroll, SourceCard, TextLink } from './kit';
+import { billFrames } from './bill/frames';
+import { StorySection, VoteSection, WouldSection } from './bill/story';
+import { AmendmentsTab, CosponsorsTab, RelatedTab, SummariesTab, TextTab } from './bill/tabs';
+import { OpenOn, Panel, ProgressStrip, ScreenScroll, SourceCard, useScrollTo } from './kit';
+import { VoteBody } from './votes/RollCallScreens';
 
 // A bill (/bill/{congress}/{type}/{number}): useBill / useBillPage
-// (@congress/core/views/bill) drawn natively, at parity with
-// apps/web/components/views/BillView.tsx: breadcrumbs, header with the status sentence, progress strip, the
-// progress chart, the seven tabs with counts, linked records, source, cosponsor support.
-// Pull to refresh refetches past the proxy's cache, like the web's Refresh button.
+// (@congress/core/views/bill) drawn natively, a record page like the web's BillView: the
+// title band, "What it would do", "The vote" and "How it got here" (./bill/story) beside
+// (under, on a phone) the "At a glance" and "Related records" frames (./bill/frames), then
+// the other tabs, the support chart, Refresh, congress.gov and the source. Pull to refresh
+// refetches past the proxy's cache, like the web's Refresh button.
+
+const NONE: BillAction[] = [];
 
 export function BillScreen(props: BillParams) {
   const b = useBill(props);
+  if (!b.bill)
+    return (
+      <ScreenScroll title={b.name} band={<RecordHero title={b.name} />} onRefresh={b.onRefresh} testID="bill-screen">
+        <VoteBody>
+          {b.status === 'loading' ? (
+            <LoadingRows label={`Loading ${b.name}`} />
+          ) : (
+            <Notice urgent action={<Button onPress={b.onRefresh}>Try again</Button>}>
+              {toError(b.error).message}
+            </Notice>
+          )}
+        </VoteBody>
+      </ScreenScroll>
+    );
   return (
-    <ScreenScroll title={b.name} onRefresh={b.onRefresh} refreshing={b.busy && b.status === 'ready'} testID="bill-screen">
-      {b.status === 'loading' ? (
-        <Loading msg={`Loading ${b.name}…`} />
-      ) : b.status === 'error' || !b.bill || !b.actions ? (
-        <ErrorBox error={b.error} />
-      ) : (
-        <BillPage tab={props.tab} bill={b.bill} actions={b.actions} arg={b.arg} refreshKey={b.refreshKey} busy={b.busy} onRefresh={b.onRefresh} />
-      )}
+    <BillPage
+      tab={props.tab}
+      bill={b.bill}
+      actions={b.actions}
+      actionsStatus={b.actionsStatus}
+      actionsError={b.actionsError}
+      arg={b.arg}
+      refreshKey={b.refreshKey}
+      busy={b.busy}
+      onRefresh={b.onRefresh}
+    />
+  );
+}
+
+type PageProps = {
+  tab?: BillTab;
+  bill: BillDetail;
+  actions: BillAction[] | undefined;
+  actionsStatus: 'loading' | 'error' | 'ready';
+  actionsError: unknown;
+  arg: BillArg;
+  refreshKey: number;
+  busy: boolean;
+  onRefresh: () => void;
+};
+
+function BillPage(props: PageProps) {
+  const { bill, arg, refreshKey, busy, onRefresh, tab, actionsStatus } = props;
+  const actions = props.actions ?? NONE;
+  const v = useBillPage({ bill, actions, arg, refreshKey, tab, story: true });
+  const now = useNow();
+  return (
+    <ScreenScroll
+      title={v.name}
+      band={
+        <RecordHero
+          number={v.congress === currentCongress(now) ? v.name : `${v.name}, ${ordinal(v.congress)} Congress`}
+          title={bill.title || v.name}
+          status={actionsStatus === 'ready' ? v.status?.text : undefined}
+        />
+      }
+      onRefresh={onRefresh}
+      refreshing={busy}
+      testID="bill-screen"
+    >
+      <BillBody {...props} actions={actions} v={v} />
     </ScreenScroll>
   );
 }
 
-function BillPage({ tab, bill, actions, arg, refreshKey, busy, onRefresh }: { tab?: BillTab; bill: BillDetail; actions: BillAction[]; arg: BillArg; refreshKey: number; busy: boolean; onRefresh: () => void }) {
-  const v = useBillPage({ bill, actions, arg, refreshKey, tab });
-  const { congress, name, sponsor, committee, cosponsorCount, amendmentCount, relatedCount, cosponsorsQ, amendmentsQ, relatedQ, uniqActions, votes } = v;
+type Ref_ = RefObject<ComponentRef<typeof View> | null>;
+
+// Inside ScreenScroll, which is what can scroll to a section.
+function BillBody({ bill, actions, actionsStatus, actionsError, arg, refreshKey, busy, onRefresh, v }: PageProps & { actions: BillAction[]; v: ReturnType<typeof useBillPage> }) {
+  const { congress, type, name, sponsor, cosponsorCount, amendmentCount, relatedCount, cosponsorsQ, amendmentsQ, relatedQ, uniqActions, votes, section } = v;
+  const would = useWhatItWouldDo(bill, arg, refreshKey);
+  // ?tab=votes opens the other votes; after that the button decides.
+  const [opened, setOpen] = useState<boolean>();
+  const open = opened ?? section === 'votes';
+  const voteSection = useBillVoteSection(votes, open, refreshKey);
+  const now = useNow();
+  const rows = useMemo(() => billActionRows(uniqActions, { type, congress }, now), [uniqActions, type, congress, now]);
+  const unrecorded = useMemo(() => unrecordedPassage(actions, type), [actions, type]);
+
+  // Scrolls after what was just chosen has drawn.
+  const scrollTo = useScrollTo();
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const goTo = useCallback(
+    (ref: Ref_) => {
+      clearTimeout(timer.current);
+      timer.current = setTimeout(() => scrollTo(ref, false), 50);
+    },
+    [scrollTo],
+  );
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  const votesRef = useRef<ComponentRef<typeof View>>(null);
+  const actionsRef = useRef<ComponentRef<typeof View>>(null);
+  const tabsRef = useRef<ComponentRef<typeof View>>(null);
+  // A link to a tab, from above it: go there once the tab is chosen. Counted, so that a second
+  // press on the same link scrolls again.
+  const [jumps, setJumps] = useState(0);
+  const openTab = (t: BillTab) => {
+    v.setTab(t);
+    setJumps((n) => n + 1);
+  };
+  useEffect(() => {
+    if (jumps) goTo(tabsRef);
+  }, [jumps, goTo]);
+
+  // ?tab=actions and ?tab=votes: go to the section, once what is above it has arrived.
+  const settled = actionsStatus === 'ready' && would.status !== 'loading' && voteSection.chosen?.status !== 'loading';
+  const went = useRef<string>(undefined);
+  useEffect(() => {
+    if (!section) went.current = undefined;
+    else if (settled && went.current !== section) {
+      went.current = section;
+      goTo(section === 'votes' ? votesRef : actionsRef);
+    }
+  }, [section, settled, goTo]);
 
   return (
-    <>
-      <Breadcrumbs items={v.crumbs} />
-      <DetailHeader
-        eyebrow={v.eyebrow}
-        title={bill.title || name}
-        size={(bill.title?.length ?? 0) > 90 ? 'md' : 'lg'}
-        sub={
-          <>
-            {v.status ? <Text style={{ width: '100%' }}>{v.status.text}</Text> : null}
-            {sponsor && (
-              <View testID="sponsor" style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6, flexShrink: 1 }}>
-                <Text tone="muted">Sponsor</Text>
-                <SponsorLine s={sponsor} />
-              </View>
-            )}
-            {bill.introducedDate ? <Text tone="muted">Introduced {day(bill.introducedDate)}</Text> : null}
-            {committee && (
-              <Text tone="muted">
-                Committee{' '}
-                {v.committeeHref ? <TextLink href={v.committeeHref}>{committee.name}</TextLink> : committee.name}
-              </Text>
-            )}
-            {bill.policyArea?.name ? <Text tone="muted">{bill.policyArea.name}</Text> : null}
-          </>
-        }
-        actions={
-          <>
-            <OpenOn url={v.siteHref} />
-            <Button onPress={onRefresh} isDisabled={busy} testID="refresh">
-              {busy ? 'Refreshing…' : 'Refresh'}
-            </Button>
-          </>
-        }
-      />
+    <VoteBody>
+      <DetailLayout aside={billFrames({ facts: v.facts, records: v.records, openTab })}>
+        {would.status !== 'none' && <WouldSection would={would} onSummaries={() => openTab('summaries')} onRetry={onRefresh} />}
+        {(actionsStatus !== 'ready' || voteSection.chosen || unrecorded) && (
+          <View ref={votesRef} collapsable={false}>
+            <VoteSection section={voteSection} unrecorded={unrecorded} status={actionsStatus} error={actionsError} onRetry={onRefresh} open={open} setOpen={setOpen} scrollTo={goTo} />
+          </View>
+        )}
+        <View ref={actionsRef} collapsable={false}>
+          <StorySection
+            status={actionsStatus}
+            error={actionsError}
+            onRetry={onRefresh}
+            rows={rows}
+            congress={congress}
+            before={<ProgressStrip steps={v.steps} label={`Progress of ${name}`} />}
+            after={<ProgressCard bill={bill} actions={uniqActions} stages={v.stages} progress={v.progress} amendments={amendmentsQ} />}
+          />
+        </View>
+      </DetailLayout>
 
-      <ProgressStrip steps={v.steps} label={`Progress of ${name}`} />
-
-      <ProgressCard bill={bill} actions={uniqActions} stages={v.stages} progress={v.progress} amendments={amendmentsQ} />
-
-      <DetailLayout
-        aside={
-          <>
-            <LinkedRecords groups={v.linked} />
-            <SourceCard apiPath={v.apiPath} />
-          </>
-        }
-      >
+      <View ref={tabsRef} collapsable={false}>
         <Panel padded={false}>
           <Tabs selectedKey={v.tab} onSelectionChange={(k) => v.setTab(k as BillTab)}>
             <TabList aria-label={`${name} sections`}>
@@ -93,14 +181,8 @@ function BillPage({ tab, bill, actions, arg, refreshKey, busy, onRefresh }: { ta
                 </Tab>
               ))}
             </TabList>
-            <TabPanel id="actions">
-              <ActionsTab actions={uniqActions} congress={congress} />
-            </TabPanel>
             <TabPanel id="cosponsors">
               <CosponsorsTab sponsor={sponsor} count={cosponsorCount} state={cosponsorsQ} />
-            </TabPanel>
-            <TabPanel id="votes">
-              <VotesTab votes={votes} />
             </TabPanel>
             <TabPanel id="amendments">
               <AmendmentsTab count={amendmentCount} state={amendmentsQ} congress={congress} />
@@ -109,16 +191,24 @@ function BillPage({ tab, bill, actions, arg, refreshKey, busy, onRefresh }: { ta
               <SummariesTab arg={arg} />
             </TabPanel>
             <TabPanel id="text">
-              <TextTab arg={arg} />
+              <TextTab arg={arg} refreshKey={refreshKey} />
             </TabPanel>
             <TabPanel id="related">
               <RelatedTab count={relatedCount} query={relatedQ} congress={congress} />
             </TabPanel>
           </Tabs>
         </Panel>
+      </View>
 
-        <SupportCard bill={bill} cosponsorCount={cosponsorCount} state={cosponsorsQ} />
-      </DetailLayout>
-    </>
+      <SupportCard bill={bill} cosponsorCount={cosponsorCount} state={cosponsorsQ} />
+
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 12 }}>
+        <OpenOn url={v.siteHref} />
+        <Button onPress={onRefresh} isDisabled={busy} testID="refresh">
+          {busy ? 'Refreshing…' : 'Refresh'}
+        </Button>
+      </View>
+      <SourceCard apiPath={v.apiPath} framed={false} />
+    </VoteBody>
   );
 }

@@ -4,12 +4,15 @@ import { act, fireEvent, renderWithStore, screen, waitFor } from '@congress/test
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import { pressInAll, scrollAndRefresh, tapAll } from '@congress/test-utils/fixtures/mobile-helpers';
 import { actionsEnvelope, billAction, billActionFull, billDetail, billDetailSparse, billEnvelope } from '@congress/test-utils/fixtures/bills';
-import { houseVoteMembersEnvelope } from '@congress/test-utils/fixtures/houseVotes';
+import { houseVoteEnvelope } from '@congress/test-utils/fixtures/houseVotes';
+import { hr1Actions } from '@congress/test-utils/fixtures/billRecords';
 import { rollCall } from '@congress/test-utils/fixtures/senate';
 import { useMemo, useState, type ComponentProps } from 'react';
 import { NavigatorProvider, useNavigator } from '@congress/core/nav';
 import { parseBillRoute } from '@congress/core/routeParams';
 import { BillScreen as Screen_ } from './BillScreen';
+import * as kit from './kit';
+import * as WebBrowser from 'expo-web-browser';
 
 // The tab is in the address: this puts what the screen pushes back into its props.
 function BillScreen(props: ComponentProps<typeof Screen_>) {
@@ -42,14 +45,16 @@ afterEach(() => {
 });
 
 const P = '/api/cg/bill/119/hr/1';
-const wide = () => jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 1024, height: 768, scale: 2, fontScale: 1 } as ScaledSize);
+const at = (width: number) => jest.spyOn(Dimensions, 'get').mockReturnValue({ width, height: 900, scale: 2, fontScale: 1 } as ScaledSize);
 const props = { congress: 119, type: 'hr' as const, number: 1 };
+// Lets the screen's scroll timer and the store's replies run.
+const wait = (ms: number) => act(() => new Promise<void>((done) => setTimeout(done, ms)));
 
 const many = Array.from({ length: 30 }, (_, i) => billAction({ actionDate: `2025-02-${String(i + 1).padStart(2, '0')}`, text: `Action ${i} H.R. 5`, committees: i === 0 ? [{ name: 'Judiciary', url: 'https://api.congress.gov/v3/committee/house/hsju00?format=json' }, { name: 'Plain' } as never] : undefined }));
 const actions = [
   billActionFull(),
   billActionFull({ actionDate: '2025-07-05', text: 'Senate vote', recordedVotes: [{ chamber: 'Senate', congress: 119, rollNumber: 5, sessionNumber: 1, url: 'https://senate.gov/x' }] }),
-  billActionFull({ actionDate: '2025-07-06', text: 'Old House vote', recordedVotes: [{ chamber: 'House', congress: 119, rollNumber: 9, sessionNumber: 1 }] }),
+  billActionFull({ actionDate: '2025-07-06', text: 'Old House vote', recordedVotes: [{ chamber: 'House', congress: 119, rollNumber: 9, sessionNumber: 1, url: 'https://clerk.house.gov/evs/2025/roll009.xml' }] }),
   billAction({ actionDate: '2025-07-10', text: 'Became Public Law No: 119-21.', type: 'BecameLaw', actionCode: '36000' }),
   ...many,
 ];
@@ -84,51 +89,46 @@ const routes = () => ({
   },
   [`${P}/summaries`]: { body: { summaries: [{ updateDate: '2025-03-01', actionDate: '2025-03-01', actionDesc: 'Passed', text: '<p>Latest</p>' }, { updateDate: '2025-01-01', actionDate: '2025-01-01', text: '<p>Older</p>' }] } },
   [`${P}/text`]: { body: { textVersions: [{ type: 'Enrolled', date: '2025-07-01', formats: [{ type: 'PDF', url: 'https://www.congress.gov/x.pdf' }, { type: 'Bad', url: 'javascript:alert(1)' }] }, {}] } },
-  '/api/cg/house-vote/119/1/190/members': { body: houseVoteMembersEnvelope() },
-  '/api/cg/house-vote/119/1/9/members': { status: 500, body: { error: 'x' } },
+  '/api/cg/house-vote/119/1/190': { body: houseVoteEnvelope() },
+  '/api/cg/house-vote/119/1/9': { status: 500, body: { error: 'x' } },
   '/api/vote/senate/119/1/5': { body: rollCall({ roll: 5, session: 1 }) },
 });
 
 describe('BillScreen', () => {
-  test('the header gives the status sentence, dated, on its own line; no pill', async () => {
+  test('the band gives the number, title and status sentence; the sections and frames are headings', async () => {
+    at(390);
     stub = stubFetch(routes());
     await renderWithStore(<BillScreen {...props} />);
-    const line = await screen.findByText(/^It became law on .*\.$/);
-    expect(line).toHaveStyle({ width: '100%' });
-    expect(line.props.numberOfLines).toBeUndefined();
-    // the progress strip's last step, and no pill beside the eyebrow
-    expect(screen.getAllByText('Became law')).toHaveLength(1);
+    expect(await screen.findByText(/^It became law on .*\.$/)).toBeTruthy();
+    for (const name of ['One Big Beautiful Bill Act', 'What it would do', 'The vote', 'How it got here', 'At a glance', 'Related records']) expect(await screen.findByRole('header', { name })).toBeTruthy();
+    // the web's breadcrumbs, pill and header block are gone
+    expect(screen.queryByTestId('sponsor')).toBeNull();
+    expect(screen.queryByRole('link', { name: 'Bills' })).toBeNull();
   });
 
-  test('a bill with no action and no introduced date has no status line', async () => {
-    stub = stubFetch({
-      ...routes(),
-      [P]: { body: billEnvelope(billDetail({ introducedDate: undefined, latestAction: undefined, laws: undefined } as never)) },
-      [`${P}/actions`]: { body: actionsEnvelope([]) },
-    });
-    await renderWithStore(<BillScreen {...props} />);
-    expect(await screen.findByText('One Big Beautiful Bill Act')).toBeTruthy();
-    expect(screen.queryByText(/^It /)).toBeNull();
-  });
-
-  test('loads the bill; every tab and control', async () => {
+  test.each([390, 820, 1180])('at %i points every section, fact and control is there and works', async (width) => {
+    at(width);
     stub = stubFetch(routes());
     const release = stub.hold();
     const { navigator } = await renderWithStore(<BillScreen {...props} />);
-    expect(screen.getByText('Loading H.R. 1…')).toBeTruthy();
+    expect(screen.getByText('Loading H.R. 1')).toBeTruthy();
     release();
-    expect(await screen.findByText('One Big Beautiful Bill Act')).toBeTruthy();
+    expect(await screen.findByRole('header', { name: 'How it got here' })).toBeTruthy();
     await waitFor(() => expect(screen.queryByText('Loading amendments…')).toBeNull());
-    // at large text sizes the Sponsor line wraps, and a long name wraps inside it
-    expect(screen.getByTestId('sponsor')).toHaveStyle({ flexWrap: 'wrap', flexShrink: 1 });
-    expect(screen.getAllByTestId('sponsor-link')[0].parent).toHaveStyle({ flexShrink: 1 });
+    await waitFor(() => expect(screen.getByTestId('sponsor-link')).toBeTruthy());
+    expect(await screen.findByText('From the Congressional Research Service summary.')).toBeTruthy();
+
+    // the chosen vote is the latest final one, in full
+    await fireEvent.press(await screen.findByText('See how each member voted'));
+    expect(navigator.push).toHaveBeenLastCalledWith(expect.stringMatching(/^\/(vote|house-vote)\//), undefined);
+
+    await fireEvent.press(screen.getByTestId('sponsor-link'));
+    expect(navigator.push).toHaveBeenLastCalledWith('/member/A000375', undefined);
     await fireEvent.press(screen.getByTestId('chart:ProgressChart'));
     await pressInAll(screen, fireEvent as never);
     await scrollAndRefresh(screen, act);
-    for (const tab of ['Actions', 'Cosponsors', 'Votes', 'Amendments', 'Summaries', 'Text', 'Related']) {
-      const t = screen.getAllByRole('tab').find((x) => new RegExp(tab).test(String(x.props.accessibilityLabel ?? '')) || screen.queryAllByText(new RegExp(`^${tab}`)).includes(x));
-      const el = t ?? screen.getAllByText(new RegExp(`^${tab}`))[0];
-      await fireEvent.press(el);
+    for (const tab of ['Cosponsors', 'Amendments', 'Summaries', 'Text', 'Related']) {
+      await fireEvent.press(screen.getByRole('tab', { name: new RegExp(`^${tab}`) }));
       await waitFor(() => expect(screen.queryByText(/^Loading/)).toBeNull(), { timeout: 3000 });
       if (tab === 'Summaries') await fireEvent.press(await screen.findByText(/▸/));
       if (tab === 'Text') await fireEvent.press(await screen.findByText(/PDF/));
@@ -137,85 +137,109 @@ describe('BillScreen', () => {
     expect(navigator.push).toHaveBeenCalled();
   });
 
-  test('tablet layout with actions, cosponsor filters and votes', async () => {
-    wide();
+  test('every action: the first 25, then all of them, with their committees', async () => {
     stub = stubFetch(routes());
-    await renderWithStore(<BillScreen {...props} />);
-    await screen.findByText('One Big Beautiful Bill Act');
+    const { navigator } = await renderWithStore(<BillScreen {...props} />);
+    const all = await screen.findByRole('button', { name: /^All \d+ actions|All actions/ });
+    expect(screen.queryByText(/Action 0 /)).toBeNull();
+    await fireEvent.press(all);
+    expect(screen.getByText(/Action 0 /)).toBeTruthy();
+    await fireEvent.press(screen.getByText('Judiciary'));
+    expect(navigator.push).toHaveBeenLastCalledWith('/committee/house/hsju00', undefined);
+    await fireEvent.press(screen.getByText(/, Plain/));
     await fireEvent.press(screen.getByTestId('all-actions'));
-    await fireEvent.press(screen.getByText(/Judiciary/));
-    await fireEvent.press(screen.getByTestId('all-actions'));
-    await fireEvent.press(screen.getAllByText(/^Cosponsors/)[0]);
-    await screen.findAllByText(/active cosponsors/);
-    for (const f of ['Dem', 'Rep', 'Ind', 'Withdrawn (1)', 'All']) await fireEvent.press(screen.getByRole('radio', { name: f }));
-    await fireEvent.press(screen.getAllByText(/^Votes/)[0]);
-    await waitFor(() => expect(screen.getAllByText(/Roll no. 190/).length).toBeGreaterThan(0));
-    await waitFor(() => expect(screen.queryByText('Loading how members voted…')).toBeNull(), { timeout: 3000 });
-    await fireEvent.press(screen.getByTestId('chart:VoteChart'));
-    await fireEvent.press(screen.getAllByText(/^Related/)[0]);
-    await screen.findByText(/Identified by CRS/);
+    expect(screen.queryByText(/Action 0 /)).toBeNull();
   });
 
-  test('cosponsors of one party: an empty group; one amendment of two; a roll call that failed to load', async () => {
+  test('the other votes load their totals only when opened; the chart jumps to one', async () => {
+    stub = stubFetch(routes());
+    await renderWithStore(<BillScreen {...props} />);
+    const more = await screen.findByTestId('other-votes');
+    await wait(2000);
+    const calls = () => ['/api/cg/house-vote/119/1/190', '/api/cg/house-vote/119/1/9', '/api/vote/senate/119/1/5'].reduce((n, p) => n + stub.callsTo(p).length, 0);
+    expect(calls()).toBe(1);
+    await fireEvent.press(more);
+    await waitFor(() => expect(calls()).toBe(3));
+    await fireEvent.press(await screen.findByTestId('chart:VoteChart'));
+    await wait(100);
+    // one link for the chosen vote, one a row
+    expect(screen.getAllByTestId('vote-link')).toHaveLength(3);
+    await fireEvent.press(screen.getByTestId('other-votes'));
+    expect(screen.getAllByTestId('vote-link')).toHaveLength(1);
+  });
+
+  test('?tab=votes opens the other votes and scrolls there once loaded; ?tab=actions scrolls to the actions', async () => {
+    const to = jest.fn();
+    jest.spyOn(kit, 'useScrollTo').mockReturnValue(to);
+    stub = stubFetch(routes());
+    const release = stub.hold();
+    await renderWithStore(<BillScreen {...props} tab="votes" />);
+    await wait(100);
+    expect(to).not.toHaveBeenCalled();
+    release();
+    expect(await screen.findByText('Hide the other votes')).toBeTruthy();
+    await wait(1000);
+    expect(to).toHaveBeenCalledTimes(1);
+    expect(to).toHaveBeenLastCalledWith(expect.anything(), false);
+    await screen.unmount();
+    to.mockClear();
+    await renderWithStore(<BillScreen {...props} tab="actions" />);
+    await screen.findByRole('header', { name: 'How it got here' });
+    await wait(1000);
+    expect(to).toHaveBeenCalledTimes(1);
+  });
+
+  test('a count in "At a glance" and "Read more" open their tab', async () => {
+    stub = stubFetch({ ...routes(), [`${P}/summaries`]: { body: { summaries: [{ updateDate: '2025-03-01', actionDate: '2025-03-01', text: `<p>${'A long summary sentence. '.repeat(60)}</p>` }] } } });
+    await renderWithStore(<BillScreen {...props} />);
+    await fireEvent.press(await screen.findByText('Read more under Summaries'));
+    await wait(100);
+    expect(screen.getByRole('tab', { name: /^Summaries/ }).props.accessibilityState.selected).toBe(true);
+    await fireEvent.press(screen.getByText('2 bills'));
+    await wait(100);
+    expect(screen.getByRole('tab', { name: /^Related/ }).props.accessibilityState.selected).toBe(true);
+  });
+
+  test('cosponsors of one party: an empty group; one amendment of two', async () => {
     stub = stubFetch({
       ...routes(),
       [`${P}/cosponsors`]: { body: { cosponsors: [{ bioguideId: 'A1', fullName: 'Rep. A [D-CA-1]', party: 'D', state: 'CA', sponsorshipDate: '2025-01-10' }], pagination: { count: 1 } } },
       [`${P}/amendments`]: { body: { amendments: [{ congress: 119, type: 'HAMDT', number: '1' }], pagination: { count: 1 } } },
-      '/api/vote/senate/119/1/5': { status: 500, body: { error: 'x' } },
     });
     await renderWithStore(<BillScreen {...props} />);
-    await screen.findByText('One Big Beautiful Bill Act');
-    await fireEvent.press(screen.getAllByText(/^Cosponsors/)[0]);
     await screen.findAllByText(/active cosponsor/);
-    await fireEvent.press(screen.getByRole('radio', { name: 'Rep' }));
+    for (const f of ['Dem', 'All', 'Rep']) await fireEvent.press(screen.getByRole('radio', { name: f }));
     expect(await screen.findByText('No cosponsors in this group.')).toBeTruthy();
     await fireEvent.press(screen.getByRole('tab', { name: /Amendments/ }));
     expect(await screen.findByText(/Amdt\. 1/)).toBeTruthy();
     expect(screen.getByText('Showing the first 1 of 2.')).toBeTruthy();
-    await fireEvent.press(screen.getByRole('tab', { name: /Votes/ }));
-    expect(await screen.findByText(/Roll call not available|Open the official roll call/)).toBeTruthy();
   });
 
-  test('a bill with no title or date shows its name; a committee with no page is plain text; a long title shrinks the heading', async () => {
+  test('a chosen vote that failed to load says so and keeps its link', async () => {
+    stub = stubFetch({ ...routes(), [`${P}/actions`]: { body: actionsEnvelope([actions[1]]) }, '/api/vote/senate/119/1/5': { status: 500, body: { error: 'x' } } });
+    await renderWithStore(<BillScreen {...props} />);
+    expect(await screen.findByText('The roll call could not be loaded.')).toBeTruthy();
+    expect(screen.getByTestId('vote-link')).toBeTruthy();
+    await fireEvent.press(screen.getByText('Open the official roll call'));
+    expect(screen.queryByTestId('other-votes')).toBeNull();
+  });
+
+  test('passed without a recorded vote, it says so; with no summary there is no "What it would do" and a single action draws one row', async () => {
     stub = stubFetch({
       ...routes(),
-      [P]: { body: billEnvelope(billDetailSparse({ congress: 119, type: 'HR', number: '1', title: undefined, introducedDate: undefined } as never)) },
-      [`${P}/committees`]: { body: { committees: [{ chamber: 'House', name: 'Ways and Means' }] } },
+      [P]: { body: billEnvelope(billDetailSparse({ congress: 119, type: 'HR', number: '1', title: undefined } as never)) },
+      [`${P}/actions`]: { body: actionsEnvelope([billAction({ actionDate: '2025-02-01', text: 'On passage Passed without objection.', type: 'Floor', actionCode: '8000' })]) },
+      [`${P}/committees`]: { body: { committees: [] } },
+      [`${P}/summaries`]: { body: { summaries: [] } },
     });
     await renderWithStore(<BillScreen {...props} />);
-    expect((await screen.findAllByText('H.R. 1')).length).toBeGreaterThan(0);
-    expect(screen.queryByText(/^Introduced /)).toBeNull();
-    expect((await screen.findAllByText(/Ways and Means/)).length).toBeGreaterThan(0);
-    expect(screen.queryByRole('link', { name: 'Ways and Means' })).toBeNull();
-    // the page title is the largest text carrying the name
-    const heading = (t: string) => Math.max(...screen.getAllByText(t).map((e) => StyleSheet.flatten(e.props.style).fontSize as number));
-    const short = heading('H.R. 1');
-    await screen.unmount();
-    const long = 'A very long title '.repeat(6).trim();
-    stub.restore();
-    stub = stubFetch({ ...routes(), [P]: { body: billEnvelope(billDetail({ title: long })) } });
-    await renderWithStore(<BillScreen {...props} />);
-    expect(await screen.findByText(long)).toBeTruthy();
-    expect(heading(long)).toBeLessThan(short);
+    expect(await screen.findByText('The House passed it without a recorded vote, so there is no list of how members voted.')).toBeTruthy();
+    expect(screen.queryByRole('header', { name: 'What it would do' })).toBeNull();
+    expect(screen.queryByTestId('sponsor-link')).toBeNull();
+    expect(screen.queryByTestId('all-actions')).toBeNull();
   });
 
-  test('a bill with a sponsor but no cosponsors yet', async () => {
-    stub = stubFetch({ ...routes(), [`${P}/cosponsors`]: { body: { cosponsors: [], pagination: { count: 0 } } } });
-    await renderWithStore(<BillScreen {...props} />);
-    expect(await screen.findByText('No cosponsors yet.')).toBeTruthy();
-  });
-
-  test('the demo key lists votes as links and skips lookups', async () => {
-    stub = stubFetch(routes());
-    await renderWithStore(<BillScreen {...props} />, { config: { demoKey: true } });
-    await screen.findByText('One Big Beautiful Bill Act');
-    await fireEvent.press(screen.getAllByText(/^Votes/)[0]);
-    expect(screen.getAllByTestId('vote-link').length).toBeGreaterThan(1);
-    await fireEvent.press(screen.getAllByText(/^Cosponsors/)[0]);
-    await tapAll(screen, fireEvent as never);
-  });
-
-  test('a sparse bill: no actions, cosponsors, amendments, summaries, text or related', async () => {
+  test('no vote and nothing recorded: no "The vote" section and no empty frame', async () => {
     stub = stubFetch({
       '/api/cg/bill/119/s/2': { body: billEnvelope(billDetailSparse()) },
       '/api/cg/bill/119/s/2/actions': { body: actionsEnvelope([]) },
@@ -224,29 +248,131 @@ describe('BillScreen', () => {
       '/api/cg/bill/119/s/2/text': { body: { textVersions: [] } },
     });
     await renderWithStore(<BillScreen congress={119} type="s" number={2} />);
-    await screen.findByText('A bill with little data');
-    for (const [tab, empty] of [['Actions', 'No actions recorded yet.'], ['Cosponsors', 'No cosponsors.'], ['Votes', /No recorded roll-call/], ['Amendments', 'No amendments.'], ['Summaries', /No CRS summary/], ['Text', 'No text published yet.'], ['Related', 'No related bills.']] as const) {
-      await fireEvent.press(screen.getAllByText(new RegExp(`^${tab}`))[0]);
+    expect(await screen.findByText('No actions recorded yet.')).toBeTruthy();
+    expect(screen.queryByRole('header', { name: 'The vote' })).toBeNull();
+    expect(screen.queryByRole('header', { name: 'Related records' })).toBeNull();
+    for (const [tab, empty] of [['Cosponsors', 'No cosponsors.'], ['Amendments', 'No amendments.'], ['Summaries', /No CRS summary/], ['Text', 'No text published yet.'], ['Related', 'No related bills.']] as const) {
+      await fireEvent.press(screen.getByRole('tab', { name: new RegExp(`^${tab}`) }));
       expect(await screen.findByText(empty)).toBeTruthy();
     }
+  });
+
+  test('a long title takes a smaller size', async () => {
+    const size = (t: string) => Math.max(...screen.getAllByText(t).map((e) => StyleSheet.flatten(e.props.style).fontSize as number));
+    stub = stubFetch(routes());
+    await renderWithStore(<BillScreen {...props} />);
+    await screen.findByRole('header', { name: 'One Big Beautiful Bill Act' });
+    const short = size('One Big Beautiful Bill Act');
+    await screen.unmount();
+    const long = 'A very long title '.repeat(6).trim();
+    stub.restore();
+    stub = stubFetch({ ...routes(), [P]: { body: billEnvelope(billDetail({ title: long })) } });
+    await renderWithStore(<BillScreen {...props} />);
+    await screen.findByRole('header', { name: long });
+    expect(size(long)).toBeLessThan(short);
+  });
+
+  test('the demo key lists the votes without looking any up, and says the chart needs a key', async () => {
+    stub = stubFetch(routes());
+    await renderWithStore(<BillScreen {...props} />, { config: { demoKey: true } });
+    await fireEvent.press(await screen.findByTestId('other-votes'));
+    expect(screen.getAllByTestId('vote-link').length).toBeGreaterThan(1);
+    expect(screen.getByText(/The Yes share by party chart needs/)).toBeTruthy();
+    expect(screen.queryByTestId('chart:VoteChart')).toBeNull();
+  });
+
+  test('actions that fail say so in both sections, with a way to try again', async () => {
+    stub = stubFetch({ ...routes(), [`${P}/actions`]: { status: 500, body: { error: 'down' } }, [`${P}/summaries`]: { status: 500, body: { error: 'down' } } });
+    await renderWithStore(<BillScreen {...props} />);
+    for (const title of ['The votes could not be loaded', 'The actions could not be loaded', 'The summary could not be loaded']) expect(await screen.findByText(title)).toBeTruthy();
+    const before = stub.callsTo(`${P}/actions`).length;
+    await fireEvent.press(screen.getAllByRole('button', { name: 'Try again' })[0]);
+    await waitFor(() => expect(stub.callsTo(`${P}/actions`).length).toBeGreaterThan(before));
   });
 
   test('failing tab data shows errors', async () => {
     const bad = { status: 500, body: { error: 'down' } };
     stub = stubFetch({ ...routes(), [`${P}/cosponsors`]: bad, [`${P}/amendments`]: bad, [`${P}/summaries`]: bad, [`${P}/text`]: bad, [`${P}/relatedbills`]: bad });
     await renderWithStore(<BillScreen {...props} />);
-    await screen.findByText('One Big Beautiful Bill Act');
     for (const tab of ['Cosponsors', 'Amendments', 'Summaries', 'Text', 'Related']) {
-      await fireEvent.press(screen.getAllByText(new RegExp(`^${tab}`))[0]);
+      await fireEvent.press(await screen.findByRole('tab', { name: new RegExp(`^${tab}`) }));
       await waitFor(() => expect(screen.queryByText(/^Loading/)).toBeNull(), { timeout: 3000 });
     }
   });
 
-  test('the bill failing to load', async () => {
+  test('the support chart says why it has no cosponsors: none yet, or they failed to load', async () => {
+    stub = stubFetch({ ...routes(), [`${P}/cosponsors`]: { body: { cosponsors: [], pagination: { count: 0 } } } });
+    await renderWithStore(<BillScreen {...props} />);
+    expect(await screen.findByText('No cosponsors yet.')).toBeTruthy();
+    await screen.unmount();
+    stub.restore();
+    stub = stubFetch({ ...routes(), [`${P}/cosponsors`]: { status: 500, body: { error: 'cosponsors down' } } });
+    await renderWithStore(<BillScreen {...props} />);
+    await waitFor(() => expect(screen.getAllByText('cosponsors down')).toHaveLength(2));
+  });
+
+  test('the bill failing to load says why and tries again', async () => {
     stub = stubFetch({ [P]: { status: 404, body: { error: 'nope' } }, [`${P}/actions`]: { body: actionsEnvelope() } });
     await renderWithStore(<BillScreen {...props} />);
-    await waitFor(() => expect(screen.queryByText('Loading H.R. 1…')).toBeNull());
-    expect(screen.queryByText('One Big Beautiful Bill Act')).toBeNull();
+    expect(await screen.findByText('nope')).toBeTruthy();
+    const before = stub.callsTo(P).length;
+    await fireEvent.press(screen.getByRole('button', { name: 'Try again' }));
+    await waitFor(() => expect(stub.callsTo(P).length).toBeGreaterThan(before));
+  });
+});
+
+describe('BillScreen at the edges', () => {
+  test('H.R. 1 asks for one roll call until "Show the other 22 votes" is pressed', async () => {
+    at(390);
+    stub = stubFetch({ ...routes(), [`${P}/actions`]: { body: actionsEnvelope(hr1Actions as never) } });
+    await renderWithStore(<BillScreen {...props} />);
+    const more = await screen.findByRole('button', { name: 'Show the other 22 votes' });
+    await wait(500);
+    const calls = () => stub.calls.filter((c) => /\/(house-vote|vote\/senate)\//.test(String(c.url))).length;
+    expect(calls()).toBe(1);
+    await fireEvent.press(more);
+    await waitFor(() => expect(calls()).toBeGreaterThan(1));
+  });
+
+  test('a bill that says it has no cosponsors asks for none', async () => {
+    stub = stubFetch({ ...routes(), [P]: { body: billEnvelope(billDetail({ cosponsors: undefined })) } });
+    await renderWithStore(<BillScreen {...props} />);
+    expect(await screen.findByText('No cosponsors yet.')).toBeTruthy();
+    expect(stub.callsTo(`${P}/cosponsors`)).toHaveLength(0);
+  });
+
+  test('amendments and cosponsors still loading say so', async () => {
+    stub = stubFetch(routes());
+    stub.hold(`${P}/amendments`);
+    stub.hold(`${P}/cosponsors`);
+    await renderWithStore(<BillScreen {...props} tab="amendments" />);
+    expect(await screen.findAllByText('Loading amendments…')).not.toHaveLength(0);
+    expect(screen.getByText('Loading cosponsors…')).toBeTruthy();
+  });
+
+  test('another Congress is named in the band; a related record can open outside the app or be plain text', async () => {
+    const Q = '/api/cg/bill/117/hr/1';
+    const open = jest.spyOn(WebBrowser, 'openBrowserAsync').mockResolvedValue({ type: 'opened' } as never);
+    stub = stubFetch({
+      [Q]: { body: billEnvelope(billDetail({ congress: 117, cboCostEstimates: [{ title: 'Estimate', url: 'https://www.cbo.gov/x' }], committeeReports: [{ citation: 'H. Rept. 117-1' }] } as never)) },
+      [`${Q}/actions`]: { body: actionsEnvelope([]) },
+    });
+    await renderWithStore(<BillScreen congress={117} type="hr" number={1} />);
+    expect(await screen.findByText('H.R. 1, 117th Congress')).toBeTruthy();
+    expect(screen.getByText('H. Rept. 117-1')).toBeTruthy();
+    await fireEvent.press(screen.getByText(/^Estimate/));
+    expect(open).toHaveBeenCalledWith('https://www.cbo.gov/x');
+  });
+
+  test('a bill with no facts and no records has no frames', async () => {
+    stub = stubFetch({
+      '/api/cg/bill/119/s/2': { body: billEnvelope(billDetailSparse({ introducedDate: undefined, policyArea: undefined, sponsors: undefined, cosponsors: undefined, relatedBills: undefined, textVersions: undefined, laws: undefined, committeeReports: undefined, cboCostEstimates: undefined } as never)) },
+      '/api/cg/bill/119/s/2/actions': { body: actionsEnvelope([]) },
+      '/api/cg/bill/119/s/2/committees': { body: { committees: [] } },
+    });
+    await renderWithStore(<BillScreen congress={119} type="s" number={2} />);
+    await screen.findByRole('header', { name: 'How it got here' });
+    for (const name of ['At a glance', 'Related records']) expect(screen.queryByRole('header', { name })).toBeNull();
   });
 });
 
@@ -261,7 +387,7 @@ describe('BillScreen summaries', () => {
   ])('support by party, %s', async (_name, over, cos, summary, pill) => {
     stub = stubFetch({ ...routes(), [P]: { body: billEnvelope(billDetail(over as never)) }, ...cosponsorsOf(cos) });
     await renderWithStore(<BillScreen {...props} />);
-    expect(await screen.findByText(summary)).toBeTruthy();
+    expect((await screen.findAllByText(summary)).length).toBeGreaterThan(0);
     for (const label of ['Single-party', 'Bipartisan']) {
       if (label === pill) expect(screen.getByText(label)).toBeTruthy();
       else expect(screen.queryByText(label)).toBeNull();
