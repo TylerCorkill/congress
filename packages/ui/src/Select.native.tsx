@@ -168,7 +168,8 @@ function Sheet<K extends string>({
               data={shown}
               keyExtractor={(o) => `k${o.id}`}
               keyboardShouldPersistTaps="handled"
-              initialScrollIndex={filter ? undefined : Math.max(0, shown.findIndex((o) => o.id === value))}
+              // A short list opens at the top: rows above an initial index stay blank until scrolled to.
+              initialScrollIndex={filter || shown.length <= 8 ? undefined : Math.max(0, shown.findIndex((o) => o.id === value))}
               getItemLayout={(_, i) => ({ length: 48, offset: 48 * i, index: i })}
               renderItem={({ item }) => <OptionRow option={item} selected={item.id === value} onPick={() => onPick(item.id)} />}
               ListEmptyComponent={
