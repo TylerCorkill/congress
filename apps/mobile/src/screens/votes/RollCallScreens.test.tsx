@@ -6,7 +6,7 @@ import { colors } from '@congress/ui/tokens';
 import { act, fireEvent, renderWithStore, screen, waitFor } from '@congress/test-utils/native';
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import { pressInAll, scrollAndRefresh, tapAll } from '@congress/test-utils/fixtures/mobile-helpers';
-import { houseVote355, houseVoteDetail, houseVoteDetailSparse, houseVoteEnvelope, houseVoteListItemAmendment, houseVoteMembersSpeaker, houseVoteMembers, houseVoteMembersEnvelope, houseVotesEnvelope } from '@congress/test-utils/fixtures/houseVotes';
+import { houseVote355, houseVoteDetailSparse, houseVoteEnvelope, houseVoteListItemAmendment, houseVoteMembersSpeaker, houseVoteMembers, houseVoteMembersEnvelope, houseVotesEnvelope } from '@congress/test-utils/fixtures/houseVotes';
 import { memberListItem, membersEnvelope } from '@congress/test-utils/fixtures/members';
 import { rollCall, senateVote301, senateVoteList, senateVoteListEmpty, senateVoteListItem, voteMember } from '@congress/test-utils/fixtures/senate';
 import { splitSentence, statusSentence } from '@congress/core/voteSentences';
@@ -23,8 +23,6 @@ const size = (width: number) => jest.spyOn(Dimensions, 'get').mockReturnValue({ 
 const wide = () => size(1024);
 // jest's own window is 750 wide, a tablet by the type scale.
 const phone = () => size(390);
-const S = '/api/vote/senate/119/1/372';
-const H = '/api/cg/house-vote/119/1/190';
 const sweep = async () => {
   await pressInAll(screen, fireEvent as never);
   await scrollAndRefresh(screen, act);
