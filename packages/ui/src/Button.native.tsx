@@ -40,7 +40,8 @@ export function buttonLook(t: Theme, variant: ButtonVariant): Look {
     borderWidth: 1,
     minHeight: MIN_TOUCH,
   };
-  const sized: ViewStyle = { paddingHorizontal: t.spacing.unit * 6, paddingVertical: t.spacing.unit * 3 };
+  // 'solid' is said outright: Android keeps the disabled dashes when the style is only taken away.
+  const sized: ViewStyle = { paddingHorizontal: t.spacing.unit * 6, paddingVertical: t.spacing.unit * 3, borderStyle: 'solid' };
   switch (variant) {
     case 'primary':
       return {
