@@ -2,7 +2,7 @@ import { afterEach, describe, expect, test } from '@jest/globals';
 import userEvent from '@testing-library/user-event';
 import { renderWithStore, screen } from '@congress/test-utils/render';
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
-import { billAction, billActionFull, billDetail } from '@congress/test-utils/fixtures/bills';
+import { billAction, billDetail } from '@congress/test-utils/fixtures/bills';
 import { progressFromActions, stagesFor } from '@congress/core/status';
 import { ProgressCard, SupportCard } from './charts';
 import { AmendmentsTab, CosponsorsTab, RelatedTab, SummariesTab, TextTab } from './tabs';

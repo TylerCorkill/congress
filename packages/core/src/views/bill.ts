@@ -13,13 +13,13 @@ import {
   type GetBillTextsApiArg,
 } from '@congress/api/generated';
 import type { BillAction, BillDetail } from '@congress/api/types';
-import { stageText } from '../bills';
+import { rowName, sponsorTag, stageText, type SponsorLike } from '../bills';
 import { chartRow, type VoteChartRow } from '../charts/bill';
 import { allPages, toError, useAsync, useKeyedPool, useNow, useRefresh } from '../fetching';
 import { clip, currentCongress, day, label, legLabel, ordinal, type BillType } from '../format';
 import { htmlBlocks, sanitizedTree } from '../html';
 import type { BillParams, BillTab } from '../routeParams';
-import { apiHref, billHref, voteHref, withParams } from '../routes';
+import { apiHref, billHref, memberHref, voteHref, withParams } from '../routes';
 import { useNavigator } from '../nav';
 import { actionSentence, billStatus } from '../sentences';
 import { milestonesFromActions, progressFromActions, stagesFor, type Stage } from '../status';
@@ -407,6 +407,19 @@ export function useBill({ congress, type, number }: BillParams) {
   };
 }
 
+/** A row of the bill page's "At a glance". `href` is an in-app path; `tab` marks a count that
+ *  opens that tab of the page; `note` follows the value, "(R-PA)". */
+export type BillFact = { label: string; value: string; href?: string; tab?: BillTab; note?: string };
+
+// "(R-PA)": party and state, no district.
+function partyState(s: SponsorLike): string | undefined {
+  const tag = sponsorTag(s).split('-').slice(0, 2).join('-');
+  return tag ? `(${tag})` : undefined;
+}
+
+// "December 9, 2026"
+const fullDay = (d: string) => new Date(`${d.slice(0, 10)}T12:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' });
+
 export function useBillPage({
   bill,
   actions,
@@ -521,6 +534,28 @@ export function useBillPage({
   ];
   const tabs = story ? allTabs.filter(([k]) => k !== 'actions' && k !== 'votes') : allTabs;
 
+  // "At a glance": what the bill has, in the frame's order; a count of zero is left out.
+  const textCount = bill.textVersions?.count ?? 0;
+  const counted = (t: BillTab, rowLabel: string, n: number, noun?: string): BillFact[] =>
+    n ? [{ label: rowLabel, value: `${n.toLocaleString('en-US')}${noun ? ` ${noun}${n === 1 ? '' : 's'}` : ''}`, href: tabHref(t), tab: t }] : [];
+  const lawsOfType = (t: string): BillFact[] => {
+    const numbers = (bill.laws ?? []).filter((l) => l.type === t).map((l) => l.number);
+    return numbers.length ? [{ label: t === 'Private Law' ? 'Private law' : 'Public law', value: numbers.join(', '), href: withParams('/', { congress, type: 'law' }) }] : [];
+  };
+  const facts: BillFact[] = [
+    ...(sponsor
+      ? [{ label: 'Sponsor', value: rowName(sponsor), ...(sponsor.bioguideId ? { href: memberHref(sponsor.bioguideId) } : {}), note: partyState(sponsor) }]
+      : []),
+    ...(bill.introducedDate ? [{ label: 'Introduced', value: fullDay(bill.introducedDate) }] : []),
+    ...(committee?.name ? [{ label: 'Committee', value: committee.name, href: apiHref(committee.url) ?? undefined }] : []),
+    ...(bill.policyArea?.name ? [{ label: 'Subject', value: bill.policyArea.name }] : []),
+    ...counted('cosponsors', 'Cosponsors', cosponsorCount),
+    ...counted('related', 'Related bills', relatedCount, 'bill'),
+    ...counted('text', 'Text', textCount, 'version'),
+    ...lawsOfType('Public Law'),
+    ...lawsOfType('Private Law'),
+  ];
+
   const linked: LinkedGroup[] = [
     { section: 'Law', items: (bill.laws ?? []).map((l) => ({ label: `${l.type} ${l.number}`, href: withParams('/', { congress, type: 'law' }) })) },
     {
@@ -538,6 +573,12 @@ export function useBillPage({
     },
     { section: 'CBO cost estimates', items: (bill.cboCostEstimates ?? []).map((c) => ({ label: `${c.title || 'Cost estimate'}${c.pubDate ? ` · ${day(c.pubDate)}` : ''}`, href: c.url, external: true })) },
   ];
+
+  // "Related records": the linked records the facts and the page's votes don't already show.
+  const records = linked
+    .filter((g) => g.section !== 'Law' && g.section !== 'Votes')
+    .map((g) => ({ ...g, items: g.items.filter((i) => i.label) }))
+    .filter((g) => g.items.length);
 
   const crumbs: Crumb[] = [
     ['Bills', '/'],
@@ -576,6 +617,8 @@ export function useBillPage({
       if (t !== tab) nav.push(tabHref(t), { scroll: false });
     },
     linked,
+    facts,
+    records,
     /** congress.gov's page for the bill. */
     siteHref: bill.legislationUrl || `https://www.congress.gov/bill/${ordinal(congress)}-congress`,
     apiPath: `bill/${congress}/${type}/${number}`,
@@ -665,12 +708,44 @@ export type BillActionRow = {
   committees: { name: string; href: string | null }[];
 };
 
-/** A bill's actions as the list shows them, newest first. */
+// A second source repeats an action with a heading of its own in front of the same words.
+const SOURCE_PREFIX = /^(?:Passed\/agreed to in (?:House|Senate)|Resolving differences -- (?:House|Senate) actions|Conference committee actions|Conference report agreed to in (?:House|Senate)|(?:Passed|Failed of passage in) (?:House|Senate)(?: over veto)?):\s*/;
+const bare = (text: string) => text.replace(SOURCE_PREFIX, '').trim();
+// The second report also drops the space before "(" and often the Congressional Record pages.
+const words = (text: string) => bare(text).replace(/\s*\(/g, ' (');
+const RECORD_PAGES = / \((?:consideration|(?:\d\d\/\d\d\/\d{4} )?text)\b[^()]*\)$/;
+const officialOf = (r: BillActionRow) => r.official ?? r.text;
+
+// One event reported twice: the same day and the same words, or the same words with the Record
+// pages left off one of them. The sentences have to agree too, unless one report has none.
+function sameEvent(a: BillActionRow, b: BillActionRow): boolean {
+  if (a.isoDate !== b.isoDate || (a.official && b.official && a.text !== b.text)) return false;
+  const [x, y] = [words(officialOf(a)), words(officialOf(b))];
+  return x === y || x.replace(RECORD_PAGES, '') === y || y.replace(RECORD_PAGES, '') === x;
+}
+
+// The report with the sentence, the fuller official text, and what either knows of who.
+function mergeRows(a: BillActionRow, b: BillActionRow): BillActionRow {
+  const main = !a.official && b.official ? b : a;
+  const other = main === a ? b : a;
+  const more = words(officialOf(b)).length - words(officialOf(a)).length;
+  const full = bare(officialOf(more > 0 || (!more && SOURCE_PREFIX.test(officialOf(a))) ? b : a));
+  const names = new Set(main.committees.map((c) => c.name));
+  return {
+    ...main,
+    ...(main.official ? { official: full } : { text: full }),
+    chamber: main.chamber || other.chamber,
+    committees: [...main.committees, ...other.committees.filter((c) => !names.has(c.name))],
+  };
+}
+
+/** A bill's actions as the list shows them, newest first, an event two sources report once. */
 export function billActionRows(actions: BillAction[], bill: { type: string; congress: number }, now: number): BillActionRow[] {
   const about = { ...bill, currentCongress: currentCongress(now) };
-  return actionsNewestFirst(actions).map((a) => {
+  const rows: BillActionRow[] = [];
+  for (const a of actionsNewestFirst(actions)) {
     const said = actionSentence(a, about);
-    return {
+    const row: BillActionRow = {
       date: a.actionDate ? day(a.actionDate) : '',
       isoDate: a.actionDate ?? '',
       text: said?.text ?? '',
@@ -678,5 +753,9 @@ export function billActionRows(actions: BillAction[], bill: { type: string; cong
       chamber: actionChamber(a),
       committees: (a.committees ?? []).map((c) => ({ name: c.name ?? '', href: apiHref(c.url) })),
     };
-  });
+    const at = rows.findIndex((r) => sameEvent(r, row));
+    if (at < 0) rows.push(row);
+    else rows[at] = mergeRows(rows[at], row);
+  }
+  return rows;
 }

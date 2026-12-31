@@ -3,6 +3,8 @@ import userEvent from '@testing-library/user-event';
 import { fireEvent, renderWithStore, screen, waitFor, within } from '@congress/test-utils/render';
 import { stubFetch, type FetchStub, type StubRoutes } from '@congress/test-utils/fetchStub';
 import { actionsEnvelope, billAction, billActionFull, billDetail, billEnvelope } from '@congress/test-utils/fixtures/bills';
+import { hr11270Committees, hr11270Detail } from '@congress/test-utils/fixtures/billRecords';
+import type { BillDetail } from '@congress/api/types';
 import { parseBillRoute } from '@congress/core/routeParams';
 import { rollCall } from '@congress/test-utils/fixtures/senate';
 import { houseVoteEnvelope, houseVoteMembersEnvelope } from '@congress/test-utils/fixtures/houseVotes';
@@ -117,7 +119,8 @@ describe('BillView', () => {
     expect(await screen.findByRole('list', { name: 'Progress of H.R. 1' })).toBeInTheDocument();
     expect(screen.getAllByRole('heading', { level: 2 }).slice(0, 3).map((h) => h.textContent)).toEqual(['What it would do', 'The vote', 'How it got here']);
     expect(screen.getAllByRole('link', { name: /Arrington/ })[0]).toHaveAttribute('href', '/member/A000375');
-    expect(screen.getByText(/Introduced Jan 3, 2025/)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'At a glance' })).toBeInTheDocument();
+    expect(screen.getByText('January 3, 2025')).toBeInTheDocument();
     expect(screen.getByText('Economics and Public Finance')).toBeInTheDocument();
     expect((await screen.findAllByRole('link', { name: 'Ways and Means Committee' })).length).toBeGreaterThan(0);
     expect(screen.getByText('api.congress.gov/v3/bill/119/hr/1')).toBeInTheDocument();
@@ -211,7 +214,7 @@ describe('BillView', () => {
     );
     renderWithStore(<BillView {...props} />);
     await screen.findByRole('tablist');
-    expect(screen.getByText(/Introduced Jan 3, 2025/)).toBeInTheDocument();
+    expect(screen.getByText('January 3, 2025')).toBeInTheDocument();
     expect((await screen.findAllByText(/Unlinked Committee/)).length).toBeGreaterThan(0);
     expect(screen.queryByRole('link', { name: 'Unlinked Committee' })).toBeNull();
   });
@@ -409,5 +412,97 @@ describe('BillView: the three sections', () => {
     stub = stubFetch({ '/api/cg/bill/117/hr/1': { body: billEnvelope(billDetail({ congress: 117 })) }, '/api/cg/bill/117/hr/1/actions': { body: actionsEnvelope([]) } });
     await renderWithStore(<BillView {...props} congress={117} />);
     expect(await screen.findByText('H.R. 1, 117th Congress')).toBeInTheDocument();
+  });
+});
+
+describe('BillView: the frames', () => {
+  const at = '/api/cg/bill/119/hr/11270';
+  const hr11270 = { congress: 119, type: 'hr' as const, number: 11270 };
+  const recorded = (): StubRoutes => ({
+    [at]: {
+      body: billEnvelope({
+        ...hr11270Detail,
+        committeeReports: [{ citation: 'H. Rept. 119-1', url: 'https://api.congress.gov/v3/committee-report/119/HRPT/1' }, { citation: '' }],
+        cboCostEstimates: [{ title: 'An estimate', url: 'https://www.cbo.gov/x' }],
+      } as unknown as BillDetail),
+    },
+    [`${at}/actions`]: { body: actionsEnvelope([billAction()]) },
+    [`${at}/committees`]: { body: { committees: [...hr11270Committees, { name: 'Unlinked Committee' }] } },
+    [`${at}/relatedbills`]: { body: { relatedBills: [{ congress: 119, type: 'HRES', number: 1693 }] } },
+    [`${at}/cosponsors`]: { body: { cosponsors: [cosponsor()], pagination: { count: 1 } } },
+    [`${at}/amendments`]: { body: { amendments: [] } },
+    [`${at}/summaries`]: { body: { summaries: [] } },
+    [`${at}/text`]: { body: { textVersions: [] } },
+  });
+  const frame = (name: string) => within(screen.getByRole('heading', { level: 2, name }).closest('section')!);
+
+  test('the facts, then the related records, each link to its place', async () => {
+    stub = stubFetch(recorded());
+    renderWithStore(<BillView {...hr11270} />);
+    await screen.findByRole('tablist');
+    await frame('At a glance').findByText('Agriculture Committee');
+    const facts = frame('At a glance');
+    expect(facts.getByTestId('sponsor-link')).toHaveAttribute('href', '/member/T000467');
+    expect(facts.getByTestId('sponsor-link')).toHaveTextContent('Glenn Thompson');
+    expect(facts.getByText('(R-PA)')).toHaveClass('whitespace-nowrap');
+    expect(facts.getByText('December 9, 2026')).toBeInTheDocument();
+    expect(facts.getByRole('link', { name: 'Agriculture Committee' })).toHaveAttribute('href', '/committee/house/hsag00');
+    expect(facts.getByText('Agriculture and Food')).toBeInTheDocument();
+    expect(facts.getByRole('link', { name: '1' })).toHaveAttribute('href', '/bill/119/hr/11270');
+    expect(facts.getByRole('link', { name: '7 bills' })).toHaveAttribute('href', '/bill/119/hr/11270?tab=related');
+    expect(facts.getByRole('link', { name: '2 versions' })).toHaveAttribute('href', '/bill/119/hr/11270?tab=text');
+    const records = frame('Related records');
+    await records.findByRole('link', { name: 'H.Res. 1693' });
+    expect(records.getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual(['Committees', 'Committee reports', 'Related bills', 'CBO cost estimates']);
+    expect(records.getByRole('link', { name: 'H. Rept. 119-1' })).toHaveAttribute('href', '/committee-report/119/HRPT/1');
+    expect(records.getByText('Unlinked Committee').closest('a')).toBeNull();
+    expect(records.getByRole('link', { name: 'An estimate' })).toHaveAttribute('target', '_blank');
+  });
+
+  test('a count opens its tab and moves focus to it, by mouse and by keyboard', async () => {
+    const user = userEvent.setup();
+    stub = stubFetch(recorded());
+    const { navigator } = await renderWithStore(<BillView {...hr11270} />);
+    await screen.findByRole('tablist');
+    const facts = frame('At a glance');
+
+    await user.click(facts.getByRole('link', { name: '7 bills' }));
+    const related = screen.getByRole('tab', { name: /Related/ });
+    expect(navigator.push).toHaveBeenLastCalledWith('/bill/119/hr/11270?tab=related', { scroll: false });
+    expect(related).toHaveAttribute('aria-selected', 'true');
+    expect(related).toHaveFocus();
+
+    facts.getByRole('link', { name: '2 versions' }).focus();
+    await user.keyboard('{Enter}');
+    expect(screen.getByRole('tab', { name: /Text/ })).toHaveFocus();
+
+    // the tab already open: focus only, no new step in the history
+    const pushed = (navigator.push as jest.Mock).mock.calls.length;
+    await user.click(facts.getByRole('link', { name: '2 versions' }));
+    expect(screen.getByRole('tab', { name: /Text/ })).toHaveFocus();
+    expect(navigator.push).toHaveBeenCalledTimes(pushed);
+
+    // a tab chosen later from the strip keeps its own focus
+    await user.click(screen.getByRole('tab', { name: /Related/ }));
+    expect(screen.getByRole('tab', { name: /Related/ })).toHaveFocus();
+
+    // a modified click is the browser's: a new tab or window
+    fireEvent.click(facts.getByRole('link', { name: '2 versions' }), { metaKey: true });
+    fireEvent.click(facts.getByRole('link', { name: '2 versions' }), { ctrlKey: true });
+    fireEvent.click(facts.getByRole('link', { name: '2 versions' }), { shiftKey: true });
+    fireEvent.click(facts.getByRole('link', { name: '2 versions' }), { altKey: true });
+    expect(screen.getByRole('tab', { name: /Related/ })).toHaveAttribute('aria-selected', 'true');
+  });
+
+  test('nothing to say: no frames', async () => {
+    stub = stubFetch({
+      [at]: { body: billEnvelope({ congress: 119, type: 'HR', number: '11270', title: 'A bare bill' } as unknown as BillDetail) },
+      [`${at}/actions`]: { body: actionsEnvelope([]) },
+      [`${at}/committees`]: { body: { committees: [] } },
+    });
+    renderWithStore(<BillView {...hr11270} />);
+    await screen.findByRole('tablist');
+    expect(screen.queryByRole('heading', { name: 'At a glance' })).toBeNull();
+    expect(screen.queryByRole('heading', { name: 'Related records' })).toBeNull();
   });
 });

@@ -1,10 +1,9 @@
 'use client';
 
-import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { BillAction, BillDetail } from '@congress/api/types';
 import { LinkButton, LoadingRows, RecordHero, DetailLayout, Tab, TabList, TabPanel, Tabs } from '@congress/ui';
-import { currentCongress, day, ordinal, safeUrl } from '@congress/core/format';
+import { currentCongress, ordinal, safeUrl } from '@congress/core/format';
 import { useNow } from '@congress/core/fetching';
 import {
   billActionRows,
@@ -17,17 +16,18 @@ import {
   type BillParams,
   type BillTab,
 } from '@congress/core/views/bill';
-import { SponsorLine } from '../bills';
-import { CopyLink, LinkedRecords, Panel, RefreshButton, SourceCard } from '../page';
+import { CopyLink, Panel, RefreshButton, SourceCard } from '../page';
 import { ErrorBox } from '../ui';
 import { ProgressCard, SupportCard } from './bill/charts';
+import { BillFrames } from './bill/frames';
 import { StorySection, VoteSection, WouldSection } from './bill/story';
 import { AmendmentsTab, CosponsorsTab, RelatedTab, SummariesTab, TextTab } from './bill/tabs';
 import { VoteBody } from './votes/parts';
 
 // A bill's page. Loading and everything derived from the bill and its actions come from
 // @congress/core/views/bill; this draws them: the title band, then "What it would do",
-// "The vote" and "How it got here" (./bill/story), the other tabs and the source.
+// "The vote" and "How it got here" (./bill/story) beside the "At a glance" and "Related
+// records" frames (./bill/frames), then the other tabs and the source.
 
 export type { BillArg } from '@congress/core/views/bill';
 
@@ -80,7 +80,7 @@ function BillPage({
 }) {
   const actions = loaded ?? NONE;
   const v = useBillPage({ bill, actions, arg, refreshKey, tab, story: true });
-  const { congress, type, name, sponsor, committee, cosponsorCount, amendmentCount, relatedCount, cosponsorsQ, amendmentsQ, relatedQ, uniqActions, votes, section } = v;
+  const { congress, type, name, sponsor, cosponsorCount, amendmentCount, relatedCount, cosponsorsQ, amendmentsQ, relatedQ, uniqActions, votes, section } = v;
   const would = useWhatItWouldDo(bill, arg, refreshKey);
   // ?tab=votes opens the other votes; after that the button decides.
   const [opened, setOpen] = useState<boolean>();
@@ -128,22 +128,7 @@ function BillPage({
 
       <VoteBody>
         <DetailLayout
-          aside={
-            <>
-              {/* Until the "At a glance" frame (CR-112) takes these over. */}
-              <div className="flex flex-col gap-1 text-small text-muted">
-                {sponsor && (
-                  <span className="flex flex-wrap items-center gap-x-1.5">
-                    Sponsor <SponsorLine s={sponsor} />
-                  </span>
-                )}
-                {bill.introducedDate && <span>Introduced {day(bill.introducedDate)}</span>}
-                {committee && <span>Committee {v.committeeHref ? <Link href={v.committeeHref}>{committee.name}</Link> : committee.name}</span>}
-                {bill.policyArea?.name && <span>{bill.policyArea.name}</span>}
-              </div>
-              <LinkedRecords groups={v.linked} />
-            </>
-          }
+          aside={v.facts.length || v.records.length ? <BillFrames facts={v.facts} records={v.records} tab={v.tab} setTab={v.setTab} /> : undefined}
         >
           <WouldSection would={would} summariesHref={v.tabHref('summaries')} onRetry={onRefresh} />
           <div id="bill-votes" className="scroll-mt-4 empty:hidden">
