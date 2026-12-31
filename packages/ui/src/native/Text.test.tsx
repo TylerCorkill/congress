@@ -84,7 +84,7 @@ describe('useFocusRing', () => {
     expect(result.current.ring).toBeNull();
     await act(async () => result.current.handlers.onFocus());
     expect(result.current.focused).toBe(true);
-    expect(result.current.ring).toMatchObject({ outlineWidth: 2, outlineColor: colors.light.accent });
+    expect(result.current.ring).toMatchObject({ outlineWidth: 3, outlineColor: colors.light.accent });
     await act(async () => result.current.handlers.onBlur());
     expect(result.current.ring).toBeNull();
   });

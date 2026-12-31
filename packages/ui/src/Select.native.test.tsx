@@ -71,7 +71,7 @@ describe('Select trigger', () => {
     await hold(screen.getByRole('combobox'));
     expect(flat(screen.getByRole('combobox')).opacity).toBe(0.75);
     await fireEvent(screen.getByRole('combobox'), 'focus');
-    expect(flat(screen.getByRole('combobox')).outlineWidth).toBe(2);
+    expect(flat(screen.getByRole('combobox')).outlineWidth).toBe(3);
     await fireEvent(screen.getByRole('combobox'), 'blur');
   });
 });
@@ -199,7 +199,7 @@ describe('ComboBox', () => {
     await fireEvent.press(screen.getByRole('combobox'));
     expect(screen.getByLabelText('Filter State').props.placeholder).toBe('Filter');
     await fireEvent(screen.getByLabelText('Filter State'), 'focus');
-    expect(flat(screen.getByLabelText('Filter State')).outlineWidth).toBe(2);
+    expect(flat(screen.getByLabelText('Filter State')).outlineWidth).toBe(3);
     await fireEvent(screen.getByLabelText('Filter State'), 'blur');
     expect(flat(screen.getByLabelText('Filter State')).outlineWidth).toBeUndefined();
   });

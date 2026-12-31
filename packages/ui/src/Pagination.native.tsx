@@ -55,14 +55,14 @@ export function Pagination({
                   accessible
                   accessibilityLabel={`Page ${p}, current page`}
                   accessibilityState={{ selected: true }}
-                  style={[current.box, { minWidth: 44, paddingHorizontal: 12, borderColor: t.colors.accent, backgroundColor: t.colors.accentSoft }]}
+                  style={[current.box, { minWidth: 44, paddingHorizontal: 12, borderColor: t.colors.accent }]}
                 >
-                  <Text token="control" weight={600} tone="accent" num maxFontSizeMultiplier={maxScale.control}>
+                  <Text token="bodyStrong" tone="accent" num maxFontSizeMultiplier={maxScale.control}>
                     {p}
                   </Text>
                 </View>
               ) : (
-                <LinkButton key={p} href={hrefFor((p - 1) * size)} routerOptions={keep} aria-label={`Page ${p}`} style={{ minWidth: 44, paddingHorizontal: 12, borderColor: t.colors.border }}>
+                <LinkButton key={p} href={hrefFor((p - 1) * size)} routerOptions={keep} aria-label={`Page ${p}`} style={{ minWidth: 44, paddingHorizontal: 12 }}>
                   {p}
                 </LinkButton>
               ),
@@ -82,7 +82,7 @@ export function Pagination({
           <Text token="control" tone="muted">
             Per page
           </Text>
-          <Select aria-label="Results per page" options={sizes.map((n) => ({ id: String(n), label: String(n) }))} value={String(size)} onChange={(v) => onSizeChange(Number(v))} />
+          <Select aria-label="Results per page" options={sizes.map((n) => ({ id: String(n), label: String(n) }))} value={String(size)} onChange={(v) => onSizeChange(Number(v))} triggerStyle={{ paddingHorizontal: 12 }} />
         </View>
       )}
     </View>

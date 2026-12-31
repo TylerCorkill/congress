@@ -53,12 +53,12 @@ export function Pagination({
                 <span
                   key={p}
                   aria-current="page"
-                  className={cx(buttonClass(), 'num min-w-10 border-accent bg-accent-soft px-3 font-semibold text-accent')}
+                  className={cx(buttonClass(), 'num min-w-11 border-accent! px-3! text-accent!')}
                 >
                   {p}
                 </span>
               ) : (
-                <LinkButton key={p} href={hrefFor((p - 1) * size)} routerOptions={{ scroll: false }} className="num min-w-10 border-line px-3" aria-label={`Page ${p}`}>
+                <LinkButton key={p} href={hrefFor((p - 1) * size)} routerOptions={{ scroll: false }} className="num min-w-11 px-3!" aria-label={`Page ${p}`}>
                   {p}
                 </LinkButton>
               ),
@@ -71,7 +71,7 @@ export function Pagination({
         </LinkButton>
       </span>
       {sizes && onSizeChange && (
-        <span className="flex items-center gap-2 text-control text-muted max-md:hidden">
+        <span className="flex items-center gap-2 text-control text-muted max-md:hidden [&_button]:min-h-11 [&_button]:px-3">
           Per page
           <Select
             aria-label="Results per page"

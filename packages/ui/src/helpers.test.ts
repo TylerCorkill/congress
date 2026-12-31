@@ -15,8 +15,8 @@ describe('classes and cx', () => {
   });
   test('buttonClass has a default and per-variant classes', () => {
     expect(buttonClass()).toBe(buttonClass('secondary'));
-    expect(buttonClass('primary')).toContain('bg-accent');
-    expect(buttonClass('quiet')).toContain('bg-transparent');
+    expect(buttonClass('primary')).toContain('bg-button');
+    expect(buttonClass('quiet')).toContain('text-accent');
     expect(cardClass).toContain('rounded-card');
   });
   test('field helpers pick the navy variants', () => {

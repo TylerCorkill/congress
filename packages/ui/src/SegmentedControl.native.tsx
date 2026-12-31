@@ -28,7 +28,7 @@ function Segment({ text, selected, first, onPress }: { text: SegmentedControlPro
           borderColor: t.colors.borderStrong,
           backgroundColor: selected ? t.colors.accentSoft : pressed ? t.colors.surface2 : t.colors.surface,
         },
-        focus.ring && { ...focus.ring, outlineOffset: -2 },
+        focus.ring && { ...focus.ring, outlineOffset: -3 },
       ]}
     >
       {label(text, [t.text('control', { weight: selected ? 600 : 400 }), { color: selected ? t.colors.accent : t.colors.text }], maxScale.control)}

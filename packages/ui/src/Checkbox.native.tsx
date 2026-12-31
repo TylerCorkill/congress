@@ -58,7 +58,7 @@ function Row({
       {...focus.handlers}
       style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: MIN_TOUCH, alignSelf: 'flex-start' }, pressed && { opacity: 0.7 }, isDisabled && { opacity: 0.5 }, style]}
     >
-      <View style={focus.ring && { ...focus.ring, outlineOffset: 2, borderRadius: 4 }}>{control}</View>
+      <View style={focus.ring && { ...focus.ring, borderRadius: 4 }}>{control}</View>
       {label(children, [t.text('body'), { color: t.colors.text, flexShrink: 1 }])}
     </Pressable>
   );

@@ -11,7 +11,7 @@ import {
   type TabProps,
   type TabsProps,
 } from 'react-aria-components';
-import { focusRing, withBase } from './styles';
+import { focusRingInset, withBase } from './styles';
 
 // Tabs on React Aria: Tab focuses the selected tab, the arrow keys move between tabs
 // and select them, Home/End jump to the ends. Control them with selectedKey and
@@ -40,7 +40,7 @@ export function Tab({ className, count, children, ...props }: Omit<TabProps, 'ch
       {...props}
       className={withBase(
         className,
-        `flex cursor-pointer items-center gap-1.5 border-b-2 border-transparent px-3.5 py-3 text-control whitespace-nowrap text-muted no-underline data-hovered:text-ink data-hovered:no-underline data-selected:border-accent data-selected:font-semibold data-selected:text-ink ${focusRing} data-focus-visible:-outline-offset-2`,
+        `flex cursor-pointer items-center gap-1.5 border-b-2 border-transparent px-3.5 py-3 text-control whitespace-nowrap text-muted no-underline data-hovered:text-ink data-hovered:no-underline data-selected:border-accent data-selected:font-semibold data-selected:text-ink ${focusRingInset}`,
       )}
     >
       {children}
@@ -50,5 +50,5 @@ export function Tab({ className, count, children, ...props }: Omit<TabProps, 'ch
 }
 
 export function TabPanel({ className, ...props }: TabPanelProps) {
-  return <RACTabPanel {...props} className={withBase(className, `${focusRing} data-focus-visible:-outline-offset-2`)} />;
+  return <RACTabPanel {...props} className={withBase(className, focusRingInset)} />;
 }
