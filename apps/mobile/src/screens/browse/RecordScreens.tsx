@@ -43,7 +43,7 @@ export function CommunicationScreen({ prefix, congress, type, number }: { prefix
   const open = useOpen();
   const title = `${type.toUpperCase()}-${number}`;
   return (
-    <Main q={{ ...v.q, data: v.page && v.m && { page: v.page, m: v.m } }} msg="Loading communication…" notFound="Communication not found." refreshing={v.refreshing} onRefresh={v.refresh}>
+    <Main q={{ ...v.q, data: v.page && v.m && { page: v.page, m: v.m } }} msg="Loading communication…" notFound="Communication not found." header={title} refreshing={v.refreshing} onRefresh={v.refresh}>
       {({ page, m }) => (
         <ScreenScroll title={title} refreshing={v.refreshing} onRefresh={v.refresh} band={<RecordHero number={page.number} title={page.title} status={page.status} />}>
           <VoteBody>
