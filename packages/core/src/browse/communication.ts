@@ -3,12 +3,12 @@
 import { useMemo } from 'react';
 import * as G from '@congress/api/generated';
 import { useAsync, useNow } from '../fetching';
-import { clip, day, join, lc, ordinal, uniqBy } from '../format';
+import { clip, join, lc, ordinal, uniqBy } from '../format';
 import { apiHref, collectionHref } from '../routes';
 import { useAppDispatch, useDemoKey, type AppDispatch } from '../store';
 import { sentenceDate } from '../voteSentences';
 import { houseCommRows, senateCommRows } from './collections';
-import { collectionCrumbs, refetchAll, run, sub0, type Fact, type RecordGroup } from './details';
+import { refetchAll, run, sub0 } from './details';
 import { factDate, pageFacts, type PageLink } from './recordPage';
 
 // /house-communication/{c}/{type}/{n} and /senate-communication/{c}/{type}/{n} (one page,
@@ -52,6 +52,15 @@ async function detail(dispatch: AppDispatch, { prefix, congress, type }: Where, 
     throw e;
   }
 }
+
+/** The words of the page. */
+export const COMM_WORDS = {
+  text: 'What it says',
+  record: 'In the Record',
+  requirement: 'Reporting requirement',
+  documents: 'House documents',
+  sameDay: 'Received the same day',
+};
 
 const SAME_DAY_SHOWN = 5;
 
@@ -117,36 +126,7 @@ export function useCommunication({ prefix, congress, type, number }: { prefix: '
   const demoKey = useDemoKey();
   const now = useNow();
   const c = (isHouse ? hq.data?.houseCommunication : sq.data?.senateCommunication) as CommDetailShape | undefined;
-  const m = useMemo(() => {
-    if (!c) return undefined;
-    const code = c.communicationType?.code || type.toUpperCase();
-    const facts: Fact[] = [
-      { k: 'From', v: join(c.submittingOfficial, c.submittingAgency) },
-      { k: 'Received', v: day(c.congressionalRecordDate) },
-      { k: 'Referred', v: day(c.committees?.find((x) => x.referralDate)?.referralDate) },
-      { k: 'Legal authority', v: c.legalAuthority },
-    ];
-    const linked: RecordGroup[] = [
-      {
-        section: 'Referred to',
-        items: (c.committees || []).map((x) => ({ label: join(x.name || String(x.systemCode || '').toUpperCase(), x.chamber, x.referralDate && day(x.referralDate)), href: apiHref(x.url) })),
-      },
-      { section: 'Reporting requirement', items: (c.matchingRequirements || []).map((r) => ({ label: `Requirement ${r.number}`, href: `/house-requirement/${r.number}` })) },
-      { section: 'House documents', items: (c.houseDocument || []).map((d) => ({ label: join(d.citation, d.title) })) },
-    ];
-    return {
-      c,
-      crumbs: collectionCrumbs(isHouse ? 'house-communications' : 'senate-communications', congress, `${code} ${number}`),
-      eyebrow: join(`${code} ${number}`, c.communicationType?.name, c.chamber),
-      rulemaking: isRulemaking(c),
-      title: c.reportNature || clip(c.abstract, 180) || `${code} ${number}`,
-      facts,
-      linked,
-      abstract: c.abstract || null,
-      noAbstract: 'congress.gov has no abstract for this communication.',
-      apiPath: `${prefix}/${congress}/${type}/${number}`,
-    };
-  }, [c, isHouse, prefix, congress, type, number]);
+  const m = useMemo(() => (c ? { apiPath: `${prefix}/${congress}/${type}/${number}` } : undefined), [c, prefix, congress, type, number]);
   // ---------- the redesigned page ----------
   const page = useMemo(() => {
     if (!c) return undefined;

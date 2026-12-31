@@ -66,7 +66,8 @@ export function SearchView(props: { q: string; congress: number }) {
         >
           <div className="flex w-full flex-wrap items-end gap-3">
             <SearchField label={SEARCH_LABEL} className="min-w-0 flex-[1_1_14rem]" value={value} onChange={setValue} autoComplete="off" autoFocus={!q} />
-            <Button type="submit" variant="primary">
+            {/* the field's 48px: the button's own padding would make it 52 */}
+            <Button type="submit" variant="primary" className="min-h-12! py-2!">
               Search
             </Button>
           </div>
