@@ -170,7 +170,6 @@ export function useBillsView({ congress, chamber, type, sort: sortParam, offset,
   if (to && type !== 'law') chips.push({ label: `Updated until ${fmtDate(to)}`, href: hrefWith({ to: '' }) });
   // This list's own URL.
   const url = withParams('/', { ...params, offset: offset || '' });
-  const clearHref = chips.length || sort !== 'updated' ? withParams('/', { congress: params.congress }) : undefined;
 
   // How many of the settings under the web's "More filters" aren't their default. A chamber's
   // own first type is its default, and the laws list takes no dates.
@@ -228,7 +227,6 @@ export function useBillsView({ congress, chamber, type, sort: sortParam, offset,
     counted,
     chips,
     url,
-    clearHref,
     moreCount,
     resetHref,
     body,

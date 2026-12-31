@@ -63,6 +63,7 @@ function OptionRow<K extends string>({ option, selected, onPick }: { option: Opt
   const focus = useFocusRing();
   return (
     <Pressable
+      testID={option.testID}
       accessibilityRole="button"
       accessibilityLabel={option.label}
       accessibilityState={{ selected, disabled: !!option.disabled }}
