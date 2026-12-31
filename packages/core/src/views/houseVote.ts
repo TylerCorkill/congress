@@ -2,12 +2,12 @@
 
 import { useGetBillQuery, useGetHouseVoteByCongressSessionAndVoteNumberQuery, useGetHouseVotesByCongressAndSessionQuery } from '@congress/api/generated';
 import { useNow } from '../fetching';
-import { dateTime, day, legLabel, ordinal, partyKey } from '../format';
+import { dateTime, day, legLabel, ordinal } from '../format';
 import { houseVoteHref, legHref, votesHref } from '../routes';
 import { useDemoKey } from '../store';
 import type { Crumb } from '../ui';
 import { splitSentence, statusSentence } from '../voteSentences';
-import { billRef, houseVoteTime, voteFacts, voteQuestionText, voteTitle, type PartyTotals } from '../votes';
+import { billRef, houseParties, houseVoteTime, voteFacts, voteQuestionText, voteTitle } from '../votes';
 import { useRollCall } from './rollCall';
 
 // A House roll call (/house-vote/{congress}/{session}/{roll}, params from
@@ -36,15 +36,7 @@ export function useHouseVote({ congress, session, roll }: { congress: number; se
     [`${ordinal(congress)}, ${ordinal(session)} session`, votesHref({ chamber: 'house', congress, session })],
     [`Roll ${roll}`, null],
   ];
-  const parties: PartyTotals[] = (v?.votePartyTotal || [])
-    .map((p) => ({
-      party: partyKey(p.party?.type || p.voteParty),
-      yes: p.yeaTotal || 0,
-      no: p.nayTotal || 0,
-      present: p.presentTotal || 0,
-      nv: p.notVotingTotal || 0,
-    }))
-    .sort((a, b) => 'DIR'.indexOf(a.party) - 'DIR'.indexOf(b.party));
+  const parties = houseParties(v?.votePartyTotal);
 
   const number = `House vote ${roll}`;
   const measureLabel = v?.legislationType ? legLabel(v.legislationType, v.legislationNumber) : '';

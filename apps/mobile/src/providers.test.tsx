@@ -17,6 +17,7 @@ jest.mock('expo-router', () => {
     router: { push: jest.fn(), replace: jest.fn(), navigate: jest.fn() },
     usePathname: jest.fn(() => '/'),
     useSegments: jest.fn(() => []),
+    useGlobalSearchParams: jest.fn(() => ({})),
   };
 });
 jest.mock('expo-status-bar', () => ({ StatusBar: jest.fn(() => null) }));

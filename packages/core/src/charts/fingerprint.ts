@@ -92,26 +92,38 @@ export function stateTiles(fp: Fingerprint, members: FPMember[], bills: FPBill[]
   });
 }
 
-/** The tile map's eight steps of the sequential blue ramp (100 → 800), and the text on each. */
-export const STATE_STEPS: [fill: string, text: string][] = [
-  ['var(--color-blue-100)', 'var(--color-blue-950)'],
-  ['var(--color-blue-200)', 'var(--color-blue-950)'],
-  ['var(--color-blue-300)', 'var(--color-blue-950)'],
-  ['var(--color-blue-400)', 'var(--color-blue-950)'],
-  ['var(--color-blue-500)', 'var(--color-blue-950)'],
-  ['var(--color-blue-600)', 'var(--color-white)'],
-  ['var(--color-blue-700)', 'var(--color-white)'],
-  ['var(--color-blue-800)', 'var(--color-white)'],
-];
+/** The tile map's five neutral steps (--scale-1 to 5), and the text on each. */
+export const STATE_STEPS: [fill: string, text: string][] = [1, 2, 3, 4, 5].map((n) => [`var(--scale-${n})`, `var(--on-scale-${n < 4 ? 'low' : 'high'})`]);
 
-// The ramp step of v by rank among all values (quantiles: about an eighth of the states
-// per step), so one outlier, such as a lone delegate, doesn't wash out the rest. The same
-// rule as stepOf in @congress/ui's StateTileMap.
-export function quantileStep(v: number, sorted: number[], steps = STATE_STEPS.length) {
-  if (sorted.length < 2) return steps - 1;
-  const below = sorted.findIndex((x) => x >= v);
-  const rank = below < 0 ? sorted.length - 1 : below;
-  return Math.min(steps - 1, Math.floor((rank / (sorted.length - 1)) * steps));
+/** Where the five groups cut, by rank among the values above 0. */
+const STATE_CUTS = [0.2, 0.45, 0.7, 0.9];
+
+/** What a tile shows: a dash for no data, 0 for none, else its text. */
+export const tileText = ({ value, text }: Pick<StateTileData, 'value' | 'text'>) => (value == null ? '—' : value === 0 ? '0' : (text ?? value.toLocaleString('en-US')));
+
+export type StateScale = {
+  /** The group (0 to 4) of a value above 0; -1 for 0, which is outside them. */
+  stepOf: (value: number) => number;
+  /** 0 (step -1) if any tile has it, then each group with states: its lowest and highest as the tiles show them. */
+  legend: { step: number; label: string }[];
+};
+
+/**
+ * Both state maps' shading and legend. Groups go by rank, so one outlier, such as a lone
+ * delegate, doesn't wash out the rest; equal values always share a group.
+ */
+export function stateScale(tiles: Pick<StateTileData, 'value' | 'text'>[]): StateScale {
+  const counted = tiles.filter((t) => (t.value ?? 0) > 0).sort((a, b) => a.value! - b.value!);
+  const cuts = STATE_CUTS.map((f) => counted[Math.floor(counted.length * f)]?.value ?? 0);
+  const stepOf = (value: number) => (value > 0 ? cuts.filter((c) => value >= c).length : -1);
+  const legend = STATE_STEPS.flatMap((_, step) => {
+    const group = counted.filter((t) => stepOf(t.value!) === step);
+    if (!group.length) return [];
+    const [low, high] = [tileText(group[0]), tileText(group[group.length - 1])];
+    return [{ step, label: low === high ? low : `${low} to ${high}` }];
+  });
+  if (tiles.some((t) => t.value === 0)) legend.unshift({ step: -1, label: '0' });
+  return { stepOf, legend };
 }
 
 /** A state's delegation: each member's bill count and top area, most first. */

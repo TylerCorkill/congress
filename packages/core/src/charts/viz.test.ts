@@ -43,16 +43,36 @@ describe('party map', () => {
     { d: 0.1, r: 0.1, passed: false, tip: tip('d') },
     { d: 0.2, r: 0.2, passed: false, tip: tip('e') },
   ];
-  test('scene: failed drawn last, colors, targets, quadrant counts', () => {
-    const sc = partyMapScene({ points }, 600);
+  const dots = (sc: { marks: Mark[] }) => flat(sc.marks).flatMap((m) => (m.kind === 'circle' ? [m] : []));
+  test('scene: failed drawn last, the caller’s colour and shape, text by default', () => {
+    const sc = partyMapScene({ points: [points[0]!, points[1]!, { ...points[2]!, shape: 'ring' }, { ...points[3]!, color: 'blue', shape: 'solid' }] }, 600);
     expect(sc.label).toBe('Each roll call by the share of Democrats and Republicans voting Yea');
-    expect(sc.w).toBe(600);
-    expect(sc.h).toBe(10 + 440 + 42);
-    expect(sc.targets.map((t) => t.pick)).toEqual([0, 2, 1, 3, 4]);
-    const dots = flat(sc.marks).filter((m) => m.kind === 'circle');
-    expect(dots.map((d) => d.style?.fill)).toEqual(['var(--c-pass)', 'red', 'var(--c-fail)', 'var(--c-fail)', 'var(--c-fail)']);
-    expect(texts(sc.marks)).toEqual(expect.arrayContaining(['Consensus', '1 vote', '2 votes', 'Democrats voting Yea →', 'Republicans voting Yea →', '50%']));
-    expect(partyMapScene({ points: [], label: 'custom' }, 100)).toMatchObject({ label: 'custom', h: 10 + 200 + 42 });
+    expect([sc.w, sc.h]).toEqual([600, 26 + 430]);
+    expect(sc.targets.map((t) => t.pick)).toEqual([0, 2, 1, 3]);
+    expect(dots(sc).map((d) => d.style)).toEqual([
+      { fill: 'var(--text)', fillOpacity: 0.32, stroke: 'var(--text)', strokeOpacity: 0.7, strokeWidth: 1 },
+      { fill: 'red', fillOpacity: 0, stroke: 'red', strokeWidth: 1.5 },
+      { fill: 'var(--text)', fillOpacity: 0.32, stroke: 'var(--text)', strokeOpacity: 0.7, strokeWidth: 1 },
+      { fill: 'blue', fillOpacity: 0.7 },
+    ]);
+    expect(dots(sc)[0]!.r).toBe(4.5);
+  });
+  test('Republicans run across and Democrats up, with grid lines every 25%', () => {
+    const sc = partyMapScene({ points: [{ d: 1, r: 0, passed: true, tip: tip('d only') }] }, 600);
+    expect(dots(sc)[0]).toMatchObject({ cx: 50, cy: 36 });
+    const lines = flat(sc.marks).flatMap((m) => (m.kind === 'line' ? [m] : []));
+    expect(lines.filter((l) => l.x1 === l.x2).map((l) => l.x1)).toEqual([50, 185, 320, 455, 590]);
+    expect(lines.filter((l) => l.y1 === l.y2)).toHaveLength(5);
+    expect(texts(sc.marks).filter((t) => t.endsWith('%'))).toHaveLength(10);
+    const titles = flat(sc.marks).flatMap((m) => (m.kind === 'text' && m.cls === 'lbl' ? [[m.text, m.style?.fill]] : []));
+    expect(titles).toEqual([['Democrats voting yes', 'var(--c-D)'], ['Republicans voting yes', 'var(--c-R)']]);
+    expect(texts(sc.marks)).not.toContain('Consensus');
+  });
+  test('a shorter plot and smaller dots under 500px wide', () => {
+    const sc = partyMapScene({ points, label: 'custom' }, 390);
+    expect(sc).toMatchObject({ label: 'custom', h: 26 + 330 });
+    expect(dots(sc)[0]!.r).toBe(3.6);
+    expect(partyMapScene({ points: [] }, 0).targets).toEqual([]);
   });
   test('table counts per quadrant', () => {
     expect(partyMapTable({ points }).rows).toEqual([['Consensus', 1], ['Republican party line', 1], ['Democratic party line', 1], ['Both against', 2]]);
@@ -61,7 +81,7 @@ describe('party map', () => {
 });
 
 describe('margin bars', () => {
-  const bar = (d: string, margin: number) => ({ t: T(d), margin, color: 'blue', tip: tip(String(margin)) });
+  const bar = (d: string, margin: number) => ({ t: T(d), margin, chamber: 'House' as const, color: 'blue', tip: tip(String(margin)) });
   test('scene with positive, negative and tied bars', () => {
     const bars = [bar('2025-01-10', 50), bar('2025-01-11', -30), bar('2025-02-01', 0), bar('2025-03-05', 4)];
     const sc = marginBarsScene({ bars }, 600);
@@ -79,13 +99,14 @@ describe('margin bars', () => {
     const crowded = Array.from({ length: 120 }, (_, i) => bar(new Date(T('2025-01-01') + i * 3 * DAY_MS).toISOString().slice(0, 10), 5));
     const months = texts(marginBarsScene({ bars: crowded }, 400).marks).filter((t) => /^[A-Z][a-z]{2}$/.test(t));
     expect(months.length).toBeLessThan(13);
-    expect(months.length).toBeGreaterThanOrEqual(1);
+    // Months closer than a label apart are skipped, not every month after the first.
+    expect(months.length).toBeGreaterThanOrEqual(4);
   });
   test('table', () => {
     expect(marginBarsTable({ bars: [bar('2025-01-10', 5), bar('2025-01-11', -2), bar('2025-01-12', 0)] }).rows).toEqual([
-      ['Jan 10, 2025', '+5'],
-      ['Jan 11, 2025', '-2'],
-      ['Jan 12, 2025', '0'],
+      ['Jan 10, 2025', 'House', '+5'],
+      ['Jan 11, 2025', 'House', '-2'],
+      ['Jan 12, 2025', 'House', '0'],
     ]);
   });
 });

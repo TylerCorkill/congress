@@ -7,7 +7,7 @@ import { day, legLabel } from '@congress/core/format';
 import { voteHref } from '@congress/core/routes';
 import { measureHref, voteKey, type VoteRow } from '@congress/core/votes';
 import { useVotesView, type PartyLinePoint, type VotesParams } from '@congress/core/views/votes';
-import { CHAMBER_COLOR, partyLinePoints, voteMarginBars } from '@congress/core/charts/browse';
+import { CHAMBER_COLOR, CHAMBER_MAP_LEGEND, partyLinePoints, voteMarginBars, votesMapLabel } from '@congress/core/charts/browse';
 import { MarginBars, PartyMap } from '../charts/viz';
 import { ChartCard, CongressPicker, KeyRequired, LegendItems, LoadingRow, Panel, PanelHead, PageHeader, ResultRow, ResultsTable } from '../page';
 import { Empty, Loading } from '../ui';
@@ -70,6 +70,7 @@ export function VotesView(props: VotesParams) {
         <Loading msg="Loading roll calls…" />
       ) : (
         <>
+          <PartyLineCard points={v.points} total={v.mapTotal} mapAll={v.mapAll} mapping={v.mapping} demoKey={demoKey} onMapAll={v.mapEveryVote} onSelect={v.openHref} />
           <MarginCard
             known={v.marginRows}
             chambers={v.chambers}
@@ -79,7 +80,6 @@ export function VotesView(props: VotesParams) {
             onLoadAll={v.loadAllHouse}
             onSelect={v.open}
           />
-          <PartyLineCard points={v.points} total={v.rows.length} mapAll={v.mapAll} mapping={v.mapping} demoKey={demoKey} onMapAll={v.mapEveryVote} onSelect={v.openHref} />
           {sort === 'margin' && (demoKey ? houseTotal > 0 : houseLoaded < houseTotal) && (
             <p className="m-0 text-small text-muted">
               {demoKey
@@ -258,12 +258,6 @@ function PartyLineCard({
             )}
           </>
         )}
-        <LegendItems
-          items={[
-            { label: 'Senate', color: CHAMBER_COLOR.Senate },
-            { label: 'House', color: CHAMBER_COLOR.House },
-          ]}
-        />
       </div>
       <div className="min-w-0 flex-[999_1_480px]">
         {demoKey ? (
@@ -271,8 +265,8 @@ function PartyLineCard({
         ) : points.length ? (
           <PartyMap
             points={points}
-            legend={null}
-            label={`${points.length} roll calls by the share of Democrats and Republicans voting Yea, colored by chamber`}
+            legend={CHAMBER_MAP_LEGEND}
+            label={votesMapLabel(points.length)}
             onSelect={(i) => onSelect(points[i].href)}
           />
         ) : (

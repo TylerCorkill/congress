@@ -94,10 +94,19 @@ describe('Browse charts', () => {
     expect(container.querySelector('.chart-legend')).toBeNull();
   });
 
+  test('PartyMap: a click in a crowded corner opens a vote', () => {
+    const onSelect = jest.fn();
+    render(<PartyMap points={Array.from({ length: 40 }, (_, i) => ({ d: 1, r: 1 - (i % 4) / 100, passed: true, tip }))} onSelect={onSelect} />);
+    const dots = screen.getByRole('img').querySelectorAll('circle');
+    expect(dots).toHaveLength(40);
+    fireEvent.click(dots[dots.length - 1]!);
+    expect(onSelect).toHaveBeenCalledWith(39);
+  });
+
   test('MarginBars', async () => {
     const onSelect = jest.fn();
     const user = userEvent.setup();
-    render(<MarginBars bars={[{ t: T0, margin: 30, color: 'var(--yes)', tip }, { t: T0 + 5 * DAY, margin: -12, color: 'var(--no)', tip }]} onSelect={onSelect} />);
+    render(<MarginBars bars={[{ t: T0, margin: 30, chamber: 'House', color: 'var(--mark)', tip }, { t: T0 + 5 * DAY, margin: -12, chamber: 'Senate', color: 'var(--text)', tip }]} onSelect={onSelect} />);
     fireEvent.click(screen.getByRole('img').querySelector('[style*="cursor"]')!);
     expect(onSelect).toHaveBeenCalled();
     expect(await table(user)).toBeInTheDocument();

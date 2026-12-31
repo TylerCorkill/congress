@@ -3,7 +3,7 @@ import type { HouseVoteMembers } from '@congress/api/generated';
 import { houseVoteMembersSpeaker } from '@congress/test-utils/fixtures/houseVotes';
 import {
   billRef, byLastName, citedBill, crossedSet, houseRollCall, houseVoteTime, senateVoteTime, voteFacts, voteQuestionText, voteTitle, houseShares, houseVoteRow, measureHref, normName, normalizeVote, partyTotalsOf, senateVoteRow,
-  tallyByParty, totalsTiles, voteKey, voteOutcome, withBioguide, type RollCall, type VoteMember,
+  tallyByParty, totalsTiles, voteKey, voteListRow, voteOutcome, withBioguide, type RollCall, type VoteMember, type VoteRow,
 } from './votes';
 
 const m = (name: string, party: string, vote: VoteMember['vote'], state = 'CA', bioguideId?: string): VoteMember => ({ name, party, state, vote, bioguideId });
@@ -189,9 +189,11 @@ describe('a roll call in words', () => {
   test('voteQuestionText', () => {
     expect(voteQuestionText('On Passage of the Bill')).toBe('On passage of the bill');
     expect(voteQuestionText('On Motion to Recommit')).toBe('On motion to recommit');
-    expect(voteQuestionText('On the Cloture Motion', 'S.Amdt. 1')).toBe('On the cloture motion S.Amdt. 1');
+    expect(voteQuestionText('On the Cloture Motion', 'S.Amdt. 1')).toBe('On the cloture motion, S.Amdt. 1');
+    expect(voteQuestionText('On the Motion to Table', 'S.Amdt. 1')).toBe('On the motion to table S.Amdt. 1');
     expect(voteQuestionText('On the Amendment S.Amdt. 1', 'S.Amdt. 1')).toBe('On the Amendment S.Amdt. 1');
-    expect(voteQuestionText('On Overriding the Veto')).toBe('On Overriding the Veto');
+    expect(voteQuestionText('On Overriding the Veto')).toBe('On overriding the veto');
+    expect(voteQuestionText('On the Decision of the Chair')).toBe('On the Decision of the Chair');
     expect(voteQuestionText('', 'S.Amdt. 1')).toBe('');
   });
 
@@ -247,4 +249,70 @@ describe('a roll call in words', () => {
     ].sort(byLastName);
     expect(sorted.map((x) => x.name)).toEqual(['Bo Adams', 'Amy Adams', 'Zed Adams', 'Catherine Cortez Masto', 'Durbin', 'Ernst', 'Chris Van Hollen']);
   });
+});
+
+describe('voteListRow', () => {
+  const house = (over: Partial<VoteRow> = {}): VoteRow => ({ chamber: 'House', congress: 119, session: 2, roll: 355, date: '2026-12-11', question: 'On Passage', issue: 'HR 11270', leg: ['HR', '11270'], title: '', result: 'Passed', yes: 376, no: 43, kind: 'Yea-and-Nay', ...over });
+  const senate = (over: Partial<VoteRow> = {}): VoteRow => ({ chamber: 'Senate', congress: 119, session: 2, roll: 305, date: '2026-12-11', question: 'On the Motion', issue: 'H.R. 1520', title: 'An old title about transplants', result: 'Motion Agreed to', yes: 82, no: 14, ...over });
+
+  test('a House bill vote, with and without the bill title', () => {
+    expect(voteListRow(house(), { billTitle: 'Farm Act' })).toEqual({
+      key: 'H2-355', chamber: 'House', roll: 355, href: '/house-vote/119/2/355', number: 'House vote 355', date: 'Dec 11', title: 'Farm Act', question: 'On passage',
+      measureLabel: 'H.R. 11270', measureHref: '/bill/119/hr/11270', totals: 'ready', yes: 376, no: 43, result: 'Passed', pending: false,
+    });
+    expect(voteListRow(house())).toMatchObject({ title: 'H.R. 11270', question: 'On passage' });
+  });
+
+  test('a House vote with no bill: the question is the title, alone', () => {
+    expect(voteListRow(house({ question: 'On Motion to Adjourn', leg: undefined, issue: '' }))).toMatchObject({ title: 'On Motion to Adjourn', question: '', measureLabel: '', measureHref: null });
+  });
+
+  test('a Senate bill vote takes the bill title, never senate.gov’s text', () => {
+    expect(voteListRow(senate(), { billTitle: 'Appropriations Act' })).toMatchObject({ title: 'Appropriations Act', question: 'On the motion', result: 'Motion Agreed to', measureHref: '/bill/119/hr/1520' });
+    expect(voteListRow(senate()).title).toBe('H.R. 1520');
+  });
+
+  test('a nomination has the menu title without its prefix, and its PN is the linked measure', () => {
+    const row = voteListRow(senate({ question: 'On the Nomination', issue: 'PN1272-16', title: 'Confirmation: Zachary Paul West, to be a judge' }));
+    expect(row).toMatchObject({ title: 'Zachary Paul West, to be a judge', question: 'On the nomination', measureLabel: 'PN1272-16', measureHref: '/nomination/119/1272-16' });
+    expect(voteListRow(senate({ issue: 'PN5', title: 'Motion to Invoke Cloture: Jane Roe' })).title).toBe('Jane Roe');
+  });
+
+  test('a treaty takes senate.gov’s text, else the question', () => {
+    expect(voteListRow(senate({ issue: 'Treaty Doc. 117-3', title: 'Protocol with Finland' })).title).toBe('Protocol with Finland');
+    expect(voteListRow(senate({ issue: 'Treaty Doc. 117-3', title: '' }))).toMatchObject({ title: 'On the motion', question: '' });
+  });
+
+  test('amendment votes: the bill title, the amendment and its author in the question', () => {
+    const h = voteListRow(house({ question: 'On Agreeing to the Amendment', amendment: 'H.Amdt. 12', amendmentAuthor: 'Rep. Smith' }), { billTitle: 'Farm Act' });
+    expect(h).toMatchObject({ title: 'Farm Act', question: 'On agreeing to the amendment H.Amdt. 12: Rep. Smith' });
+    expect(voteListRow(house({ amendmentAuthor: 'Rep. Smith' })).question).toBe('On passage');
+    expect(voteListRow(senate({ question: 'On the Amendment S.Amdt. 6883' }), { billTitle: 'B' })).toMatchObject({ title: 'B', question: 'On the amendment S.Amdt. 6883' });
+  });
+
+  test('quorum calls and Speaker elections give no totals and no reason', () => {
+    for (const question of ['On the Quorum Call', 'Election of the Speaker']) {
+      const r = voteListRow(house({ question, leg: undefined, issue: '' }), { note: 'x' });
+      expect(r).toMatchObject({ title: question, question: '', totals: 'none' });
+      expect(r.yes).toBeUndefined();
+      expect(r.totalsNote).toBeUndefined();
+    }
+    expect(voteListRow(house({ yes: 0, no: 0 })).totals).toBe('none');
+  });
+
+  test('before the detail: the vote type; totals to come, or not to be had', () => {
+    const waiting = house({ question: '', leg: undefined, issue: '', yes: undefined, no: undefined });
+    expect(voteListRow(waiting, { pending: true })).toMatchObject({ title: 'Yea-and-Nay vote', question: '', totals: 'loading', pending: true });
+    expect(voteListRow({ ...waiting, leg: ['HR', '1'], issue: 'HR 1' })).toMatchObject({ title: 'H.R. 1', question: 'Yea-and-Nay vote', totals: 'none' });
+    expect(voteListRow({ ...waiting, kind: undefined }, { note: 'Needs a key' })).toMatchObject({ title: 'Roll-call vote', totalsNote: 'Needs a key', date: 'Dec 11' });
+    expect(voteListRow({ ...waiting, date: '' }).date).toBe('');
+  });
+});
+
+test('houseVoteRow keeps the amendment and its author', () => {
+  expect(houseVoteRow({ amendmentType: 'HAMDT', amendmentNumber: '12', amendmentAuthor: 'Rep. Smith' })).toMatchObject({ amendment: 'H.Amdt. 12', amendmentAuthor: 'Rep. Smith' });
+});
+
+test('a nomination takes the menu title over the document’s, so the list and the page agree', () => {
+  expect(voteTitle({ measure: 'PN5', question: 'Q', menuTitle: 'Confirmation: Jane Roe, to be a U.S. Judge', documentTitle: 'Jane Roe, to be a United States Judge' })).toBe('Jane Roe, to be a U.S. Judge');
 });

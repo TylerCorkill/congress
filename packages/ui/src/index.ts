@@ -34,7 +34,7 @@ export { Pager } from './Pager';
 export type { PagerProps } from './Pager';
 export { Loading, ProgressBar, Spinner } from './ProgressBar';
 export type { LoadingProps, ProgressBarProps, SpinnerProps } from './ProgressBar';
-export { StateTileMap, stepOf } from './StateTileMap';
+export { StateTileMap } from './StateTileMap';
 export type { StateTile, StateTileMapProps } from './StateTileMap';
 
 // presentational
@@ -51,6 +51,23 @@ export type { RecordHeroProps } from './RecordHero';
 export { DetailLayout, FactList, Frame, RecordSection, shownFacts } from './RecordPage';
 export type { DetailLayoutProps, Fact as RecordFact, FactListProps, FrameProps, RecordSectionProps } from './RecordPage';
 
+// record lists (React Aria on the web)
+export { RecordList, RecordRow } from './RecordList';
+export type { ListRecord, RecordListProps, RecordRowProps, StatusLayout } from './RecordList';
+
+export { VoteList, VoteListRow } from './VoteList';
+export type { ListVote, VoteListProps, VoteListRowProps } from './VoteList';
+
+// what happened and how far it got: presentational
+export { ActionList } from './ActionList';
+export type { ActionListProps, ListAction } from './ActionList';
+export { ProgressSteps } from './ProgressSteps';
+export type { ProgressStep, ProgressStepsProps } from './ProgressSteps';
+
+// counts as bars
+export { BarList } from './BarList';
+export type { BarItem, BarListProps } from './BarList';
+
 // loading placeholder rows: presentational
 export { LoadingRows } from './LoadingRows';
 export type { LoadingRowsProps } from './LoadingRows';
@@ -60,6 +77,8 @@ export { DivergingBars } from './DivergingBars';
 export type { DivergingBarsProps, DivergingRow } from './DivergingBars';
 export { ShareBars, sharePct } from './ShareBars';
 export type { ShareBarsProps, ShareRow } from './ShareBars';
+export { PartySplit } from './PartySplit';
+export type { PartySplitProps } from './PartySplit';
 
 // roll calls: presentational
 export { VoteTotals, voteShares } from './VoteTotals';

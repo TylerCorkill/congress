@@ -1,5 +1,5 @@
 import { describe, expect, jest, test, beforeEach } from '@jest/globals';
-import { router, usePathname, useSegments } from 'expo-router';
+import { router, useGlobalSearchParams, usePathname, useSegments } from 'expo-router';
 import { render, screen } from '@testing-library/react-native';
 import { Text } from 'react-native';
 import { useNavigator, type Navigator } from '@congress/core/nav';
@@ -85,11 +85,21 @@ describe('ExpoNavigatorProvider', () => {
     expect(router.push).not.toHaveBeenCalled();
   });
 
-  test('push {scroll:false} to the page already shown replaces it in place', async () => {
+  test('push {scroll:false} to the page already shown sets its params in place', async () => {
+    jest.mocked(useGlobalSearchParams).mockReturnValue({ party: 'D', q: 'wy' });
     await mountAt('/members', ['(tabs)', '(members)', 'members']);
-    nav.push('/members?state=OR', { scroll: false });
-    expect(router.replace).toHaveBeenCalledWith('/(tabs)/(members)/members?state=OR');
+    nav.push('/members?state=OR&q=wy', { scroll: false });
+    expect(router.setParams).toHaveBeenCalledWith({ party: undefined, state: 'OR', q: 'wy' });
     expect(router.push).not.toHaveBeenCalled();
+    expect(router.replace).not.toHaveBeenCalled();
+  });
+
+  test('replace to the page already shown sets its params; path params stay', async () => {
+    jest.mocked(useGlobalSearchParams).mockReturnValue({ id: 'X', tab: 'cosponsored' });
+    await mountAt('/member/X', ['(tabs)', '(members)', 'member', '[id]']);
+    nav.replace('/member/X');
+    expect(router.setParams).toHaveBeenCalledWith({ tab: undefined });
+    expect(router.replace).not.toHaveBeenCalled();
   });
 
   test('push {scroll:false} to a different path still pushes', async () => {
@@ -108,6 +118,9 @@ describe('ExpoNavigatorProvider', () => {
     await mountAt('/', []);
     nav.push('/member/X');
     expect(router.push).toHaveBeenCalledWith('/(tabs)/(members)/member/X');
+    // a typed search that comes due after leaving its page
+    nav.replace('/members?q=ron', { scroll: false });
+    expect(router.replace).not.toHaveBeenCalled();
     nav.replace('/bill/119/hr/1');
     expect(router.replace).toHaveBeenCalledWith('/(tabs)/(bills)/bill/119/hr/1');
   });

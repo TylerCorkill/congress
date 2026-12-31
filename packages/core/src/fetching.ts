@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Pagination } from '@congress/api/types';
 
 // Walk congress.gov pagination (250 per page, up to maxPages) through a generated
@@ -142,35 +142,47 @@ export function useRefresh() {
 // Load a record per key, 6 at a time, into a Map that only grows (null = failed). Unlike
 // usePooledDetails, a key already loaded or in flight isn't fetched again when the key
 // list changes, so the list can widen (this page's rows → every roll call) cheaply.
-export function useKeyedPool<D>(keys: string[], load: (key: string) => Promise<D>, enabled: boolean): Map<string, D | null> {
-  const [map, setMap] = useState<Map<string, D | null>>(() => new Map());
+// Bumping `attempt` (useRefresh) tries the failed keys again; until a retry answers, such a
+// key is missing from the Map, like one not loaded yet.
+export function useKeyedPool<D>(keys: string[], load: (key: string) => Promise<D>, enabled: boolean, attempt = 0): Map<string, D | null> {
+  const [state, setState] = useState(() => ({ map: new Map<string, D | null>(), failedAt: new Map<string, number>() }));
   const started = useRef(new Set<string>());
+  /** The attempt each failed key last failed in. */
+  const failed = useRef(new Map<string, number>());
+  const attemptRef = useRef(attempt);
   const loadRef = useRef(load);
   useEffect(() => {
     loadRef.current = load;
+    attemptRef.current = attempt;
   });
   const sig = keys.join('|');
   useEffect(() => {
     if (!enabled) return;
     const ctrl = new AbortController();
-    const todo = sig ? sig.split('|').filter((k) => !started.current.has(k)) : [];
+    const todo = sig ? sig.split('|').filter((k) => !started.current.has(k) || (failed.current.get(k) ?? attempt) < attempt) : [];
     void pool(
       todo,
       6,
       async (k) => {
         started.current.add(k);
+        failed.current.delete(k);
         let d: D | null = null;
         try {
           d = await loadRef.current(k);
         } catch {
           d = null;
+          failed.current.set(k, attemptRef.current);
         }
         // Kept even after a newer run took over: that run skips keys already started.
-        setMap((m) => new Map(m).set(k, d));
+        const at = attemptRef.current;
+        setState((s) => ({ map: new Map(s.map).set(k, d), failedAt: d === null ? new Map(s.failedAt).set(k, at) : s.failedAt }));
       },
       ctrl.signal,
     );
     return () => ctrl.abort();
-  }, [sig, enabled]);
-  return map;
+  }, [sig, enabled, attempt]);
+  return useMemo(() => {
+    if (!attempt) return state.map;
+    return new Map([...state.map].filter(([k, d]) => d !== null || (state.failedAt.get(k) as number) >= attempt));
+  }, [state, attempt]);
 }

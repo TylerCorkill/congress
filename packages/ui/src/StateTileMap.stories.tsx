@@ -23,12 +23,12 @@ const tiles = (gaps = false): StateTile[] =>
 const meta = {
   title: 'Charts/StateTileMap',
   component: StateTileMap,
-  args: { tiles: tiles(), 'aria-label': 'Bills per member by state', legend: ['Fewer', 'More bills per member'] },
+  args: { tiles: tiles(), 'aria-label': 'Bills per member by state', unit: 'bills per member' },
   parameters: {
     docs: {
       description: {
         component:
-          'One equal tile per state (and DC and the territories) on a 12 × 8 grid, shaded on the blue ramp 100 → 800. Tiles with `href` are links through the app router: **Tab** moves from state to state in list order, **Enter** follows one. Each tile has its own `aria-label`; the grid is a list. `value: null` draws a dash. Below 34rem it scrolls in its box. Sample data.',
+          'One equal tile per state (and DC and the territories) on a 12 × 8 grid, in five neutral steps by rank, with a legend of the ranges (`unit` says what they count). 0 is a plain tile with its own entry; `value: null` draws a dash. Tiles with `href` are links through the app router (`routerOptions={{ scroll: false }}` keeps the scroll position): **Tab** moves from state to state in list order, **Enter** follows one. Each tile has its own `aria-label`; the grid is a list. `current` rings the chosen state. It fits the width; below 700px the numbers are only read. Sample data.',
       },
     },
   },
@@ -43,3 +43,7 @@ export const WithGaps: Story = { args: { tiles: tiles(true) } };
 export const Current: Story = { args: { tiles: tiles().map((t) => ({ ...t, current: t.code === 'OR' })) } };
 
 export const NotLinked: Story = { args: { tiles: tiles().map((t) => ({ ...t, href: undefined })) } };
+
+export const Zeros: Story = { args: { tiles: tiles().map((t) => (NONE.has(t.code) ? { ...t, value: 0, label: `${t.code}: no members` } : t)), unit: undefined } };
+
+export const EqualValues: Story = { args: { tiles: tiles().map((t) => ({ ...t, value: 2 })) } };

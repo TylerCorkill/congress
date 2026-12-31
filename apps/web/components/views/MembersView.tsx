@@ -139,11 +139,6 @@ export function MembersView(props: MembersParams) {
                   })}
                 </ResultsTable>
                 <Pagination offset={offset} size={PAGE_SIZE} total={list.length} hrefFor={v.pageHref} className="px-0 py-0" />
-                {v.truncated && (
-                  <p className="m-0 text-small text-muted">
-                    From the first {v.truncated.shown.toLocaleString()} of {v.truncated.total.toLocaleString()} {STATES[state]} members congress.gov lists.
-                  </p>
-                )}
               </>
             ) : (
               <div className="rounded-card border border-line bg-surface">

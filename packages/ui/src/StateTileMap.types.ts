@@ -1,7 +1,7 @@
-import type { ReactNode } from 'react';
+import type { NavigateOptions } from './router';
 
-// StateTileMap props on every platform (StateTileMap.tsx / StateTileMap.native.tsx) and
-// the shading both use.
+// StateTileMap props on every platform (StateTileMap.tsx / StateTileMap.native.tsx). The
+// shading and the legend's ranges are stateScale() in @congress/core/charts/fingerprint.
 export type StateTile = {
   /** Two-letter code, shown in the tile. */
   code: string;
@@ -19,31 +19,11 @@ export type StateTile = {
 
 export type StateTileMapProps = {
   tiles: StateTile[];
-  /** The legend's two ends. */
-  legend?: [ReactNode, ReactNode];
+  /** What the legend's ranges count, after them: "bills per member". */
+  unit?: string;
+  /** For a tile's link: {scroll: false} keeps the scroll position (on native it also replaces the page in place). */
+  routerOptions?: NavigateOptions;
   /** Web only (Tailwind classes). */
   className?: string;
   'aria-label': string;
 };
-
-/** The blue ramp steps of the eight shades, with their text (blue-950 through 500, white from 600). */
-export const STEP_RAMP = [
-  [100, 950],
-  [200, 950],
-  [300, 950],
-  [400, 950],
-  [500, 950],
-  [600, 'white'],
-  [700, 'white'],
-  [800, 'white'],
-] as const;
-export const STEP_COUNT = STEP_RAMP.length;
-
-// The ramp step of v by rank among all values (quantiles: about an eighth of the states
-// per step), so one outlier, such as a lone delegate, doesn't wash out the rest.
-export function stepOf(v: number, sorted: number[]) {
-  if (sorted.length < 2) return STEP_COUNT - 1;
-  const below = sorted.findIndex((x) => x >= v);
-  const rank = below < 0 ? sorted.length - 1 : below;
-  return Math.min(STEP_COUNT - 1, Math.floor((rank / (sorted.length - 1)) * STEP_COUNT));
-}
