@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ComponentRef, type ReactNode, type RefObject } from 'react';
-import { KeyboardAvoidingView, Linking, Modal, Platform, Pressable, RefreshControl, ScrollView, StyleSheet, Text as RNText, View, type StyleProp, type ViewStyle } from 'react-native';
+import { AccessibilityInfo, KeyboardAvoidingView, Linking, Modal, Platform, Pressable, RefreshControl, ScrollView, StyleSheet, Text as RNText, TextInput, View, type StyleProp, type ViewStyle } from 'react-native';
 import type { ScrollViewInstance } from 'react-native';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -10,7 +10,7 @@ import { withParams } from '@congress/core/routes';
 import { useDemoKey, useFetchedAt, useLastFetched, useRateLimit } from '@congress/core/store';
 import type { Chip, Crumb, LinkedGroup } from '@congress/core/ui';
 import { Button, Notice, Select } from '@congress/ui';
-import { MIN_TOUCH, Screen, Text, useTheme, type TextProps, useLargeText } from '@congress/ui/native';
+import { MIN_TOUCH, Screen, Text, useTheme, type TextProps, useLargeText, useFocusRing } from '@congress/ui/native';
 import type { ColorToken, TypeToken } from '@congress/ui/tokens';
 import { hideChartTip } from '~/charts';
 import { openExternal } from '~/components/common';
@@ -340,53 +340,64 @@ export function SourceCard({ apiPath, senate = false, framed = true }: { apiPath
 
 // ---------- filters ----------
 
-// "Filtered by [119th Congress ×] [House bills ×]": each chip drops its filter.
+// "Filtered by [119th Congress Remove] [House bills Remove]": each chip drops its filter.
 export function FilterChips({ chips, aside }: { chips: Chip[]; aside?: ReactNode }) {
-  const t = useTheme();
-  const nav = useNavigator();
   if (!chips.length && !aside) return null;
   return (
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
       {chips.length > 0 && (
-        <Text token="control" tone="muted">
+        <Text token="small" tone="muted">
           Filtered by
         </Text>
       )}
       {chips.map((c) => (
-        <Pressable
-          key={c.label}
-          accessibilityRole="button"
-          accessibilityLabel={`Remove filter ${c.label}`}
-          onPress={() => nav.push(c.href, { scroll: false })}
-          hitSlop={6}
-          style={({ pressed }) => ({
-            flexDirection: 'row',
-            alignItems: 'center',
-            gap: 6,
-            borderWidth: 1,
-            borderColor: t.colors.borderStrong,
-            backgroundColor: pressed ? t.colors.surface2 : t.colors.surface,
-            borderRadius: 999,
-            paddingLeft: 10,
-            paddingRight: 8,
-            paddingVertical: 5,
-          })}
-        >
-          <Text token="small">{c.label}</Text>
-          <Text token="small" tone="muted" hidden>
-            ✕
-          </Text>
-        </Pressable>
+        <FilterChip key={c.label} chip={c} />
       ))}
       {aside ? <View style={{ marginLeft: 'auto' }}>{aside}</View> : null}
     </View>
   );
 }
 
+function FilterChip({ chip }: { chip: Chip }) {
+  const t = useTheme();
+  const nav = useNavigator();
+  const focus = useFocusRing();
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`Remove filter ${chip.label}`}
+      onPress={() => nav.push(chip.href, { scroll: false })}
+      {...focus.handlers}
+      style={({ pressed }) => [
+        {
+          flexDirection: 'row',
+          alignItems: 'center',
+          gap: 8,
+          minHeight: MIN_TOUCH,
+          maxWidth: '100%',
+          paddingHorizontal: 12,
+          paddingVertical: 6,
+          borderWidth: 1,
+          borderColor: t.colors.borderStrong,
+          backgroundColor: pressed ? t.colors.surface2 : t.colors.surface,
+        },
+        focus.ring,
+      ]}
+    >
+      <Text token="small" style={{ flexShrink: 1 }}>
+        {chip.label}
+      </Text>
+      <Text token="small" tone="accent" style={{ textDecorationLine: 'underline' }}>
+        Remove
+      </Text>
+    </Pressable>
+  );
+}
+
 export function FilterGroup({ legend, children }: { legend: string; children: ReactNode }) {
   return (
     <View style={{ gap: 8 }} accessibilityLabel={legend}>
-      <Text token="label" tone="muted" caps accessibilityRole="header">
+      <Text token="bodyStrong" accessibilityRole="header">
         {legend}
       </Text>
       {children}
@@ -394,11 +405,13 @@ export function FilterGroup({ legend, children }: { legend: string; children: Re
   );
 }
 
-// The filter rail card (tablets) or the sheet's body (phones), with "Clear filters".
+// The filter column (tablets) or the sheet's body (phones), with "Clear filters".
 export function FilterPanel({ children, clearHref, onClear }: { children: ReactNode; clearHref?: string; onClear?: () => void }) {
+  const t = useTheme();
   const nav = useNavigator();
+  const focus = useFocusRing();
   return (
-    <Panel style={{ gap: 22 }}>
+    <View style={{ backgroundColor: t.colors.surface, borderWidth: 1, borderColor: t.colors.borderStrong, padding: t.wide ? 24 : 16, gap: 20 }}>
       {children}
       {clearHref ? (
         <Pressable
@@ -407,49 +420,85 @@ export function FilterPanel({ children, clearHref, onClear }: { children: ReactN
             onClear?.();
             nav.push(clearHref, { scroll: false });
           }}
-          style={{ minHeight: MIN_TOUCH, justifyContent: 'center', alignSelf: 'flex-start' }}
+          {...focus.handlers}
+          style={[{ minHeight: MIN_TOUCH, justifyContent: 'center', alignSelf: 'flex-start' }, focus.ring]}
         >
-          <Text token="control" tone="accent">
+          <Text token="bodyStrong" tone="accent" style={{ textDecorationLine: 'underline' }}>
             Clear filters
           </Text>
         </Pressable>
       ) : null}
-    </Panel>
+    </View>
   );
 }
 
-/** "Filters (2)": opens the phone filter sheet. */
-export function FiltersButton({ count, onPress }: { count: number; onPress: () => void }) {
+/** "Filters (2)": opens the phone filter sheet. Give the sheet the same ref as `returnTo`. */
+export function FiltersButton({ count, onPress, ref }: { count: number; onPress: () => void; ref?: RefObject<ComponentRef<typeof View> | null> }) {
   return (
-    <Button onPress={onPress} testID="filters-button" aria-label={count ? `Filters, ${count} active` : 'Filters'}>
-      {count ? `Filters · ${count}` : 'Filters'}
+    <Button ref={ref} onPress={onPress} testID="filters-button" aria-label={count ? `Filters, ${count} active` : 'Filters'}>
+      {count ? `Filters (${count})` : 'Filters'}
     </Button>
   );
 }
 
-// The phone's filter sheet: a bottom sheet over the screen with a Done button.
-export function Sheet({ open, onClose, title, children }: { open: boolean; onClose: () => void; title: string; children: ReactNode }) {
+function focusOn(target?: RefObject<ComponentRef<typeof View> | null>) {
+  if (target?.current) AccessibilityInfo.sendAccessibilityEvent(target.current, 'focus');
+}
+
+// The phone's filter sheet, drawn like the library's Select sheet: square, against the
+// bottom, no motion, with a Done button. Screen reader focus goes to its title when it
+// opens and to `returnTo` (the Filters button) when it closes.
+export function Sheet({ open, onClose, title, returnTo, children }: { open: boolean; onClose: () => void; title: string; returnTo?: RefObject<ComponentRef<typeof View> | null>; children: ReactNode }) {
   const t = useTheme();
   const insets = useSafeAreaInsets();
   const sides = useSideInsets();
+  const heading = useRef<ComponentRef<typeof View>>(null);
+  // Android's Modal has no onDismiss, so the effect's cleanup runs as the sheet closes;
+  // the delay lets the screen's window take focus first.
+  useEffect(() => {
+    if (!open || Platform.OS === 'ios') return;
+    return () => void setTimeout(() => focusOn(returnTo), 100);
+  }, [open, returnTo]);
+  const scroll = useRef<ScrollViewInstance>(null);
+  // The keyboard shrinks the sheet, which can leave the focused field below its new end:
+  // bring the field and its label into view once the scroll view has its new size.
+  const showField = () => {
+    const field = TextInput.State.currentlyFocusedInput();
+    const inner = scroll.current?.getInnerViewRef();
+    if (field && inner) field.measureLayout(inner, (_x, y) => scroll.current?.scrollTo({ y: Math.max(0, y - 48), animated: false }));
+  };
   return (
-    <Modal visible={open} transparent animationType="slide" onRequestClose={onClose}>
-      <Pressable accessibilityLabel="Close" style={{ flex: 1, backgroundColor: 'rgba(10, 20, 40, 0.4)' }} onPress={onClose} />
-      <View style={{ maxHeight: '88%', backgroundColor: t.colors.bg, borderTopLeftRadius: t.radii.card * 2, borderTopRightRadius: t.radii.card * 2, paddingBottom: insets.bottom, ...sides }}>
-        <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingTop: 12, paddingBottom: 4 }}>
-          <Text token="heading" accessibilityRole="header">
-            {title}
-          </Text>
-          <View style={{ marginLeft: 'auto' }}>
+    <Modal
+      visible={open}
+      transparent
+      animationType="none"
+      onRequestClose={onClose}
+      onShow={() => focusOn(heading)}
+      onDismiss={() => focusOn(returnTo)}
+      statusBarTranslucent
+      navigationBarTranslucent
+      testID="filter-sheet"
+    >
+      {/* Android's edge-to-edge window is not resized by the keyboard, so both platforms pad. */}
+      <KeyboardAvoidingView behavior="padding" style={{ flex: 1, justifyContent: 'flex-end' }}>
+        <Pressable accessibilityLabel="Close" accessibilityRole="button" onPress={onClose} style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, backgroundColor: 'rgba(11, 17, 28, 0.45)' }} />
+        <View
+          accessibilityViewIsModal
+          style={{ alignSelf: 'center', width: '100%', maxWidth: 560, maxHeight: '88%', backgroundColor: t.colors.surface, borderTopWidth: 1, borderTopColor: t.colors.borderStrong, paddingBottom: Math.max(insets.bottom, 12), ...sides }}
+        >
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, paddingTop: 8, minHeight: 52 }}>
+            <View ref={heading} accessible accessibilityRole="header" accessibilityLabel={title} style={{ flex: 1 }}>
+              <Text token="heading">{title}</Text>
+            </View>
             <Button variant="quiet" onPress={onClose} testID="sheet-done">
               Done
             </Button>
           </View>
+          <ScrollView ref={scroll} testID="sheet-scroll" onLayout={showField} style={{ flexShrink: 1 }} contentContainerStyle={{ padding: 16, paddingTop: 8, gap: 12 }} keyboardShouldPersistTaps="handled">
+            {children}
+          </ScrollView>
         </View>
-        <ScrollView contentContainerStyle={{ padding: 16, paddingTop: 8, gap: 12 }} keyboardShouldPersistTaps="handled">
-          {children}
-        </ScrollView>
-      </View>
+      </KeyboardAvoidingView>
     </Modal>
   );
 }
