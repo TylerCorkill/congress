@@ -11,17 +11,6 @@ import { Empty, Pill } from '../ui';
 // The web rendering of a Browse list's rows. The rows themselves (RowModel, RowConfig,
 // useRowDetails and the status helpers) are plain data in @congress/core/browse/rows.
 
-export {
-  amendmentOutcome,
-  cmteNames,
-  keyFor,
-  nominationId,
-  nominationStatus,
-  useRowDetails,
-  type RowConfig,
-  type RowModel,
-} from '@congress/core/browse/rows';
-
 // Records as a plain list: what the record pages' sub-lists draw (a collection's own page
 // takes its rows, filtered, from useCollectionView).
 export function ItemList<T, D>({ items, cfg, details, empty = 'Nothing found.' }: { items: T[]; cfg: RowConfig<T, D>; details: Map<string, D | null>; empty?: string }) {

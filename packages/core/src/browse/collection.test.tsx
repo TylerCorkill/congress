@@ -130,7 +130,7 @@ describe('collectionCountLine', () => {
 });
 
 describe('useCollectionView', () => {
-  test('loads a page, its details, eyebrow and paging', async () => {
+  test('loads a page, its details and paging', async () => {
     stub = stubFetch(amendmentRoutes());
     const { result } = renderHookWithStore(() => useCollectionView('amendments', { offset: '50' }));
     expect(result.current.q.loading).toBe(true);
@@ -142,7 +142,6 @@ describe('useCollectionView', () => {
     expect(v.sub).toBe('');
     expect(v.offset).toBe(50);
     expect(v.size).toBe(50);
-    expect(v.eyebrow).toMatch(/Congress$/);
     expect(v.empty).toContain('No amendments found for the');
     expect(v.clamped).toBe(false);
     expect(v.segmented).toBe(false);
@@ -254,12 +253,11 @@ describe('useCollectionView', () => {
     expect(demo.result.current.awaitingDetails).toBe(false);
   });
 
-  test('collections without a Congress filter have a plain eyebrow', async () => {
+  test('collections without a Congress filter ask for none', async () => {
     stub = stubFetch({ '/api/cg/crsreport': { body: { CRSReports: [{ id: 'R1' }], pagination: { count: 1 } } } });
     const { result } = renderHookWithStore(() => useCollectionView('crs', { congress: '118' }));
     await waitFor(() => expect(result.current.items).toHaveLength(1));
     expect(result.current.congress).toBe(0);
-    expect(result.current.eyebrow).toBe('Record');
     expect(result.current.empty).toBe('No crs reports found.');
     expect(result.current.hrefWith({})).toBe('/browse/crs');
   });

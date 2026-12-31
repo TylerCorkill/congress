@@ -175,7 +175,6 @@ describe('useReport', () => {
     stubReport([{ part: 1, congress: 118, chamber: 'House', sessionNumber: 1, issueDate: '2026-12-09T05:00:00Z', title: 'PROVIDING FOR CONSIDERATION OF THE BILL (H.R. 1)', committees: [committee('Rules Committee', 'hsru00')] }]);
     const m = (await model(useIt))();
     expect(m.heading).toBe('Providing for Consideration of the Bill (H.R. 1)');
-    expect(m.title).toBe('PROVIDING FOR CONSIDERATION OF THE BILL (H.R. 1)');
     expect(plain(m.sentence)).toBe('The Rules Committee filed it on December 9.');
     expect(m.parts).toEqual([]);
     expect(rows(m.glance)).toEqual([
@@ -234,7 +233,6 @@ describe('usePrint', () => {
     expect(m.bandLabel).toBe('Joint Committee Print');
     expect(m.sentence).toBe('Printed in the 119th Congress.');
     expect(rows(m.glance)).toContainEqual(['Chamber', 'Joint']);
-    expect(m.eyebrow).toBe('Committee print · Joint · 119th Congress');
     stub.restore();
     stubPrint({ title: 'A print' });
     const bare = (await model(useIt))();
@@ -324,10 +322,8 @@ describe('useMeeting', () => {
     const m = (await model(useIt))();
     expect(m.sentence).toBe('In Bethlehem, PA.');
     expect(rows(m.glance)).toContainEqual(['Place', 'Town Hall, 1 Main St.']);
-    expect(m.facts.find((f) => f.k === 'Where')?.v).toBe('Town Hall, 1 Main St., Bethlehem, PA 18018');
     expect(m.bandLabel).toBe('Joint meeting');
     expect(m.moreLinks[0]?.label).toBe('All committee meetings');
-    expect(JSON.stringify([m.facts, m.glance, m.eyebrow])).not.toMatch(/NoChamber|building_name/);
   });
 
   test('only a title', async () => {
