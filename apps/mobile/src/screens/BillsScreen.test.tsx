@@ -65,6 +65,8 @@ describe('BillsScreen', () => {
     expect(screen.getByText(/Older action/).props.numberOfLines).toBe(2);
     expect(label('A bill with little data')).toBe('S. 3: A bill with little data. Supporter count unavailable');
     expect(screen.queryByText('Introduced')).toBeNull();
+    // at large text the supporter count moves under the number, not off the row
+    expect(screen.getByText('H.R. 1').parent).toHaveStyle({ flexWrap: 'wrap' });
   });
 
   test('a law row says so in a sentence', async () => {

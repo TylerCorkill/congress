@@ -222,7 +222,7 @@ function BillResult({ b, first, detail, enrich }: { b: WithStatus<BillListItem>;
     : { borderWidth: StyleSheet.hairlineWidth, borderColor: t.colors.border, backgroundColor: t.colors.surface, borderRadius: t.radii.card, paddingHorizontal: 14, paddingVertical: 12 };
   return (
     <RowLink href={billHref(b.congress, String(b.type).toLowerCase(), b.number)} label={a11y} testID="bill-row" style={[box, { gap: 4 }]}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
         <Text weight={700} tone="accent" num>
           {name}
         </Text>
