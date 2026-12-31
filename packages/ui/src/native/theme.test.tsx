@@ -116,7 +116,7 @@ describe('makeTheme', () => {
 
   test('focus ring uses the scheme accent; color() resolves against the palette', () => {
     const d = makeTheme('dark', false);
-    expect(d.focusRing.outlineColor).toBe(colors.dark.accent);
+    expect(d.focusRing).toEqual({ outlineWidth: 3, outlineStyle: 'solid', outlineColor: colors.dark.accent, outlineOffset: 3 });
     expect(d.color('var(--c-D)')).toBe(colors.dark.cD);
     expect(d.scheme).toBe('dark');
   });

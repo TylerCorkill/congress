@@ -13,7 +13,7 @@ import { maxScale, MIN_TOUCH, useTheme } from './native/theme';
 // at the top of the sheet. Same props as the web (Select.tsx); '' is a valid id.
 export type { Option, PickerProps };
 
-type NativePickerProps<K extends string> = PickerProps<K> & { style?: StyleProp<ViewStyle> };
+type NativePickerProps<K extends string> = PickerProps<K> & { style?: StyleProp<ViewStyle>; triggerStyle?: StyleProp<ViewStyle> };
 
 function Trigger<K extends string>({
   props,
@@ -26,7 +26,7 @@ function Trigger<K extends string>({
 }) {
   const t = useTheme();
   const focus = useFocusRing();
-  const { label, options, value, placeholder, isDisabled, tone = 'default', 'aria-label': ariaLabel, style } = props;
+  const { label, options, value, placeholder, isDisabled, tone = 'default', 'aria-label': ariaLabel, style, triggerStyle } = props;
   const selected = options.find((o) => o.id === value);
   const name = ariaLabel ?? (textOf(label) || undefined);
   return (
@@ -45,7 +45,7 @@ function Trigger<K extends string>({
         disabled={isDisabled}
         onPress={onOpen}
         {...focus.handlers}
-        style={({ pressed }) => [fieldBox(t, tone), pressed && { opacity: 0.75 }, isDisabled && { opacity: 0.5 }, focus.focused && fieldRing(t, tone)]}
+        style={({ pressed }) => [fieldBox(t, tone), pressed && { opacity: 0.75 }, isDisabled && { opacity: 0.5 }, focus.focused && fieldRing(t, tone), triggerStyle]}
       >
         <RNText numberOfLines={1} maxFontSizeMultiplier={maxScale.control} style={[fieldText(t, tone), { flex: 1 }, !selected && { color: fieldPlaceholder(t, tone) }]}>
           {selected?.label ?? placeholder ?? ''}

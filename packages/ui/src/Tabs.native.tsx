@@ -113,7 +113,7 @@ export function Tab({ id, count, children }: TabProps) {
           borderBottomColor: on ? t.colors.accent : 'transparent',
           opacity: off ? 0.5 : pressed && !on ? 0.7 : 1,
         },
-        focus.ring && { ...focus.ring, outlineOffset: -2 },
+        focus.ring && { ...focus.ring, outlineOffset: -3 },
       ]}
     >
       {label(children, [t.text('control', { weight: on ? 600 : 400 }), { color: on ? t.colors.text : t.colors.muted }], maxScale.control)}

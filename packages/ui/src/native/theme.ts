@@ -63,7 +63,7 @@ export type Theme = {
   cardShadow: (typeof shadows.card)[ColorScheme];
   /** shadow-card / shadow-pop as React Native styles. */
   shadow: { card: ViewStyle; pop: ViewStyle };
-  /** The keyboard focus ring (focusRing on the web): 2px accent outline, 1px out. */
+  /** The keyboard focus ring (focusRing on the web): 3px accent outline, 3px out (set outlineOffset: -3 where a container clips it). */
   focusRing: ViewStyle;
   /** A CSS colour as the web components take it ('var(--c-D)', '#fff') in this scheme. */
   color: (css: string) => string;
@@ -110,7 +110,7 @@ export function makeTheme(scheme: ColorScheme, wide: boolean, step: Theme['step'
       card: card ? { boxShadow: card.boxShadow } : {},
       pop: { boxShadow: pop.boxShadow },
     },
-    focusRing: { outlineWidth: 2, outlineStyle: 'solid', outlineColor: palette.accent, outlineOffset: 1 },
+    focusRing: { outlineWidth: 3, outlineStyle: 'solid', outlineColor: palette.accent, outlineOffset: 3 },
     color: (css) => resolveColor(css, palette),
   };
 }

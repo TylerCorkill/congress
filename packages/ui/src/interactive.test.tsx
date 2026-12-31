@@ -29,7 +29,7 @@ describe('Button family', () => {
     );
     const b = screen.getByRole('button', { name: 'Go' });
     expect(b).toBeDisabled();
-    expect(b).toHaveClass('mine', 'bg-accent');
+    expect(b).toHaveClass('mine', 'bg-button');
     await user.click(b);
     expect(onPress).toHaveBeenCalledTimes(1);
   });
@@ -66,7 +66,7 @@ describe('Button family', () => {
         *
       </ToggleButton>,
     );
-    expect(screen.getByRole('button', { name: 'Star' })).toHaveClass('c', 'min-h-8');
+    expect(screen.getByRole('button', { name: 'Star' })).toHaveClass('c', 'min-h-11');
   });
 });
 
@@ -242,7 +242,7 @@ describe('Select and ComboBox', () => {
     const trigger = screen.getByRole('button', { name: /Pick/ });
     expect(trigger).toHaveTextContent('Choose');
     expect(trigger).toHaveClass('bg-navy-field', 'data-focus-visible:outline-on-masthead');
-    expect(trigger).not.toHaveClass('data-focus-visible:outline-accent');
+    expect(trigger).not.toHaveClass('data-focus-visible:outline-(color:--focus-ring,var(--accent))');
     rerender(<Select label="Chamber" options={options} value="hr" onChange={jest.fn()} tone="navy" isDisabled />);
     expect(screen.getByRole('button', { name: /Chamber/ })).toBeDisabled();
   });
@@ -338,7 +338,7 @@ describe('TextField and SearchField', () => {
     expect(input).toHaveValue('');
     rerender(<SearchField aria-label="Masthead" tone="navy" label="Nav" />);
     expect(screen.getByRole('searchbox', { name: /Nav/ })).toHaveClass('bg-navy-field', 'data-focused:outline-on-masthead');
-    expect(screen.getByRole('searchbox', { name: /Nav/ })).not.toHaveClass('data-focused:outline-accent');
+    expect(screen.getByRole('searchbox', { name: /Nav/ })).not.toHaveClass('data-focused:outline-(color:--focus-ring,var(--accent))');
     // The clear button is hidden while empty, but keeps the masthead's ring.
     expect(screen.getByRole('button', { name: 'Clear', hidden: true })).toHaveClass('data-focus-visible:outline-on-masthead');
     expect(screen.getByText('Nav')).toHaveClass('text-on-navy-muted');

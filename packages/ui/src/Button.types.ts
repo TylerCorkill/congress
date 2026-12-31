@@ -8,7 +8,7 @@ import type { NavigateOptions } from './router';
 
 export type { ButtonVariant };
 
-/** button: secondary when off, accent-soft when on (a filter) · icon: borderless, accent when on. */
+/** button: secondary shape, accent outline and bar when on (a filter) · icon: the quiet look, a bar when on. */
 export type ToggleButtonVariant = 'button' | 'icon';
 
 type Common = {

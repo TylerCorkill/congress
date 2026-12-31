@@ -7,7 +7,8 @@ import { withBase } from './styles';
 
 const row = 'group flex cursor-pointer items-center gap-2 text-body text-ink data-disabled:cursor-default data-disabled:opacity-50';
 // The ring goes on the box, not the whole row.
-const ring = 'group-data-focus-visible:outline-2 group-data-focus-visible:outline-offset-2 group-data-focus-visible:outline-solid group-data-focus-visible:outline-accent';
+const ring =
+  'group-data-focus-visible:outline-3 group-data-focus-visible:outline-offset-3 group-data-focus-visible:outline-solid group-data-focus-visible:outline-(color:--focus-ring,var(--accent))';
 
 export type CheckboxProps = Omit<RACCheckboxProps, 'children'> & { children?: ReactNode };
 export type SwitchProps = Omit<RACSwitchProps, 'children'> & { children?: ReactNode };

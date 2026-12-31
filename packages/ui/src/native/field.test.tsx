@@ -42,6 +42,6 @@ describe('field styles', () => {
   });
 
   test('focusedField adds the ring and an accent border', () => {
-    expect(focusedField(t)).toMatchObject({ outlineWidth: 2, borderColor: colors.light.accent });
+    expect(focusedField(t)).toMatchObject({ outlineWidth: 3, borderColor: colors.light.accent });
   });
 });

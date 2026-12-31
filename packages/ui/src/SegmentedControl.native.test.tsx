@@ -47,7 +47,7 @@ describe('SegmentedControl', () => {
     await hold(house());
     expect(flat(house()).backgroundColor).toBe(colors.light.surface2);
     await fireEvent(house(), 'focus');
-    expect(flat(house()).outlineWidth).toBe(2);
+    expect(flat(house()).outlineWidth).toBe(3);
     await fireEvent(house(), 'blur');
     expect(flat(house()).outlineWidth).toBeUndefined();
   });

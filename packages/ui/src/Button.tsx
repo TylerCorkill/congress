@@ -8,7 +8,7 @@ import {
   type LinkProps as RACLinkProps,
   type ToggleButtonProps as RACToggleButtonProps,
 } from 'react-aria-components';
-import { buttonBase as base, buttonClass, buttonSize as size } from './classes';
+import { buttonBase as base, buttonClass, buttonOutlined, buttonText } from './classes';
 import type { ButtonVariant, ToggleButtonVariant } from './Button.types';
 import { withBase } from './styles';
 
@@ -33,12 +33,13 @@ export function LinkButton({ variant = 'secondary', className, ...props }: LinkB
   return <RACLink {...props} className={withBase(className, buttonClass(variant))} />;
 }
 
-// An on/off button (aria-pressed).
-//   button: secondary when off, accent-soft when on (a filter such as "Crossed party")
-//   icon:   a borderless icon, accent when on
+// An on/off button (aria-pressed). Selected is bold with a 3px accent bar along the bottom.
+//   button: secondary shape, with an accent outline when on (a filter such as "Crossed party")
+//   icon:   the quiet look, no outline
+const bar = 'font-normal data-selected:font-bold data-selected:shadow-[inset_0_-3px_0_var(--accent)] data-disabled:shadow-none';
 const toggleVariants: Record<ToggleButtonVariant, string> = {
-  button: `${size} border-line-strong bg-surface text-ink data-hovered:bg-surface-2 data-selected:border-accent data-selected:bg-accent-soft data-selected:font-semibold data-selected:text-accent`,
-  icon: 'min-h-8 min-w-8 border-transparent bg-transparent px-2 py-1 text-muted data-hovered:bg-surface-2 data-hovered:text-accent data-selected:text-accent',
+  button: `${buttonOutlined} ${bar} data-selected:border-accent data-disabled:data-selected:border-line-strong data-disabled:data-selected:shadow-none`,
+  icon: `${buttonText} ${bar} data-disabled:data-selected:shadow-none`,
 };
 
 export type ToggleButtonProps = RACToggleButtonProps & { variant?: ToggleButtonVariant };

@@ -108,7 +108,7 @@ describe('Tabs', () => {
     await hold(screen.getByTestId('tab-text'));
     expect(flat(screen.getByTestId('tab-text')).opacity).toBe(0.7);
     await fireEvent(screen.getByTestId('tab-text'), 'focus');
-    expect(flat(screen.getByTestId('tab-text')).outlineWidth).toBe(2);
+    expect(flat(screen.getByTestId('tab-text')).outlineWidth).toBe(3);
     await fireEvent(screen.getByTestId('tab-text'), 'blur');
     expect(flat(screen.getByTestId('tab-text')).outlineWidth).toBeUndefined();
   });
