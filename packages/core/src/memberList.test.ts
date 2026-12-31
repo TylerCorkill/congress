@@ -1,6 +1,6 @@
 import { describe, expect, test } from '@jest/globals';
 import { houseVote355Members, voteMember } from '@congress/test-utils/fixtures/senate';
-import { countLine, firstRows, isCandidateVote, matchesQuery, memberList, NO_MATCH, partyState, voteChoices, voteWord, type MemberListQuery } from './memberList';
+import { countLine, firstRows, isCandidateVote, matchesQuery, memberList, NO_MATCH, partyState, splitColumns, voteChoices, voteWord, type MemberListQuery } from './memberList';
 import { crossedSet, type VoteMember } from './votes';
 
 const member = (name: string, party: string, state: string, vote: VoteMember['vote'] = 'Yes', over: Partial<VoteMember> = {}) =>
@@ -119,5 +119,21 @@ describe('memberList', () => {
     ]);
     expect(firstRows(groups, 3)).toHaveLength(1);
     expect(firstRows(groups, 60).flatMap((g) => g.members)).toHaveLength(7);
+  });
+});
+
+describe('splitColumns', () => {
+  const to = (n: number) => Array.from({ length: n }, (_, i) => i + 1);
+
+  test('reads down the columns, earlier ones longer', () => {
+    expect(splitColumns(to(20), 3).map((c) => c.length)).toEqual([7, 7, 6]);
+    expect(splitColumns(to(7), 3)).toEqual([[1, 2, 3], [4, 5], [6, 7]]);
+    expect(splitColumns(to(6), 3)).toEqual([[1, 2], [3, 4], [5, 6]]);
+    expect(splitColumns(to(3), 1)).toEqual([[1, 2, 3]]);
+  });
+
+  test('keeps empty columns, so their widths stay', () => {
+    expect(splitColumns(to(1), 3)).toEqual([[1], [], []]);
+    expect(splitColumns([], 2)).toEqual([[], []]);
   });
 });

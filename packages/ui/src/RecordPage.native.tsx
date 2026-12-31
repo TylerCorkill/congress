@@ -3,7 +3,7 @@ import { View } from 'react-native';
 import { hasContent, shownFacts, type DetailLayoutProps, type Fact, type FactListProps, type FrameProps, type RecordSectionProps } from './RecordPage.types';
 import { FrameCell } from './native/frameCell';
 import { boxChildren, inText, Text } from './native/Text';
-import { useTheme } from './native/theme';
+import { useLargeText, useTheme } from './native/theme';
 
 // Native RecordSection, Frame, FactList and DetailLayout (RecordPage.tsx), with the same
 // sizes and spacing from the tokens. DetailLayout steps at 700 and 1100 (theme.step).
@@ -61,27 +61,30 @@ export function Frame({ title, children }: FrameProps) {
 /** Labelled facts; a fact without a value is left out. */
 export function FactList({ facts }: FactListProps) {
   const t = useTheme();
+  // With large text the label goes over its value.
+  const large = useLargeText();
   const shown = shownFacts(facts);
   if (!shown.length) return null;
   return (
     <View>
       {shown.map(({ label, value }) => (
-        <View key={label} style={{ flexDirection: 'row', gap: 12, paddingVertical: 12, borderTopWidth: 1, borderTopColor: t.colors.border }}>
-          <Text tone="muted" style={{ width: 112 }}>
+        <View key={label} style={{ flexDirection: large ? 'column' : 'row', gap: large ? 4 : 12, paddingVertical: 12, borderTopWidth: 1, borderTopColor: t.colors.border }}>
+          <Text tone="muted" style={!large && { width: 112 }}>
             {label}
           </Text>
-          <View style={{ flex: 1, alignItems: 'flex-start' }}>{inText(value)}</View>
+          <View style={[{ alignItems: 'flex-start' }, !large && { flex: 1 }]}>{inText(value)}</View>
         </View>
       ))}
     </View>
   );
 }
 
-/** Sections, with the frames beside them from 1100, two across from 700, stacked below. */
+/** Sections, with the frames beside them from 1100, two across from 700, stacked below that and with large text. */
 export function DetailLayout({ children, aside }: DetailLayoutProps) {
   const { step } = useTheme();
-  const beside = step === 'desktop';
-  const across = step === 'tablet';
+  const large = useLargeText();
+  const beside = step === 'desktop' && !large;
+  const across = step === 'tablet' && !large;
   return (
     <View style={beside ? { flexDirection: 'row', alignItems: 'flex-start', gap: 64 } : { gap: 40 }}>
       <View style={[{ gap: beside ? 48 : 40 }, beside && { flex: 1, minWidth: 0 }]}>{children}</View>

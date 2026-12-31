@@ -17,6 +17,19 @@ export const GROUPINGS: { id: MemberGrouping; label: string }[] = [
 /** How many rows show before "Show all", by layout. */
 export const FIRST_ROWS = { desktop: 60, tablet: 40, phone: 20 } as const;
 
+/** The columns the names read down, by layout. */
+export const COLUMNS = { desktop: 3, tablet: 2, phone: 1 } as const;
+
+/** The items cut into `count` columns that read down, earlier ones longer (20 in three: 7, 7, 6). */
+export function splitColumns<T>(items: T[], count: number): T[][] {
+  const size = Math.floor(items.length / count);
+  const longer = items.length % count;
+  return Array.from({ length: count }, (_, i) => {
+    const start = i * size + Math.min(i, longer);
+    return items.slice(start, start + size + (i < longer ? 1 : 0));
+  });
+}
+
 const CASTS: VoteCast[] = ['Yes', 'No', 'Present', 'Not Voting'];
 const WORD: Record<VoteCast, string> = { Yes: 'Yes', No: 'No', Present: 'Present', 'Not Voting': 'Not voting' };
 
