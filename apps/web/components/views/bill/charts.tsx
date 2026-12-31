@@ -4,7 +4,6 @@ import type { BillAction, BillAmendment, BillCosponsor, BillDetail } from '@cong
 import { Pill } from '@congress/ui';
 import { useDemoKey } from '@congress/core/store';
 import type { AsyncState } from '@congress/core/fetching';
-import { billAmendmentOutcome as amendmentOutcome } from '@congress/core/views/bill';
 import { fmtDay, type PartyKey } from '@congress/core/format';
 import type { Progress, Stage } from '@congress/core/status';
 import { partyBars, progressData, supportData } from '@congress/core/charts/bill';
@@ -14,8 +13,6 @@ import { Empty, ErrorBox, Loading } from '../../ui';
 
 // The bill page's chart cards: "Progress and amendments" and "Cosponsor support" (the
 // data is @congress/core/charts/bill's progressData and supportData).
-
-export { amendmentOutcome };
 
 // ---------- progress and amendments ----------
 

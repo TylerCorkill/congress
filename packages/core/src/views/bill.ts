@@ -9,17 +9,19 @@ import {
   useGetBillSummariesQuery,
   useGetBillTextsQuery,
   useGetBillTitlesQuery,
+  type GetBillRelatedBillsApiResponse,
   type GetBillSummariesApiArg,
   type GetBillTextsApiArg,
+  type GetBillTextsApiResponse,
 } from '@congress/api/generated';
-import type { BillAction, BillDetail } from '@congress/api/types';
-import { rowName, sponsorTag, stageText, type SponsorLike } from '../bills';
+import type { BillAction, BillAmendment, BillCosponsor, BillDetail } from '@congress/api/types';
+import { rowName, sponsorName, sponsorTag, stageText, type SponsorLike } from '../bills';
 import { chartRow, type VoteChartRow } from '../charts/bill';
 import { allPages, toError, useAsync, useKeyedPool, useNow, useRefresh } from '../fetching';
-import { clip, currentCongress, day, label, legLabel, ordinal, type BillType } from '../format';
+import { amdtLabel, clip, currentCongress, day, label, legLabel, ordinal, partyKey, safeUrl, STATES, type BillType } from '../format';
 import { htmlBlocks, sanitizedTree } from '../html';
 import type { BillParams, BillTab } from '../routeParams';
-import { apiHref, billHref, memberHref, voteHref, withParams } from '../routes';
+import { amendmentHref, apiHref, billHref, memberHref, voteHref, withParams } from '../routes';
 import { useNavigator } from '../nav';
 import { actionSentence, billStatus } from '../sentences';
 import { milestonesFromActions, progressFromActions, stagesFor, type Stage } from '../status';
@@ -758,4 +760,140 @@ export function billActionRows(actions: BillAction[], bill: { type: string; cong
     else rows[at] = mergeRows(rows[at], row);
   }
   return rows;
+}
+
+// ---------- the other tabs' words ----------
+
+// The bill page's Cosponsors, Amendments, Text and Related bills tabs as plain data, for both apps.
+
+export type CosponsorFilter = 'all' | 'D' | 'R' | 'I' | 'withdrawn';
+export type CosponsorRow = {
+  key: string;
+  name: string;
+  href: string;
+  /** "Republican, Pennsylvania, district 15" */
+  who: string;
+  /** "original cosponsor, joined Feb 3, 2025", "joined Mar 1, 2025" or "withdrew Apr 2, 2025" */
+  when: string;
+};
+
+const PARTY_WORD: Record<string, string> = { D: 'Democrat', R: 'Republican', I: 'Independent', ID: 'Independent' };
+
+function cosponsorRow(c: BillCosponsor): CosponsorRow {
+  const district = c.district == null ? '' : Number(c.district) ? `district ${c.district}` : 'at large';
+  const joined = c.sponsorshipDate ? `joined ${day(c.sponsorshipDate)}` : '';
+  return {
+    key: `${c.bioguideId}-${c.sponsorshipDate}`,
+    name: sponsorName(c),
+    href: memberHref(c.bioguideId),
+    who: [c.party && (PARTY_WORD[c.party] ?? c.party), c.state && (STATES[c.state] ?? c.state), district].filter(Boolean).join(', '),
+    when: c.sponsorshipWithdrawnDate
+      ? `withdrew ${day(c.sponsorshipWithdrawnDate)}`
+      : [c.isOriginalCosponsor ? 'original cosponsor' : '', joined].filter(Boolean).join(', '),
+  };
+}
+
+/** The Cosponsors tab with `filter` chosen: the count line, the choices and the names. A party
+ *  choice is of the active cosponsors; Independents and Withdrawn are offered only when there are any. */
+export function billCosponsorView(cosponsors: BillCosponsor[], filter: CosponsorFilter) {
+  const active = cosponsors.filter((c) => !c.sponsorshipWithdrawnDate);
+  const withdrawn = cosponsors.filter((c) => c.sponsorshipWithdrawnDate);
+  const filters: [CosponsorFilter, string][] = [['all', 'All'], ['D', 'Democrats'], ['R', 'Republicans']];
+  if (active.some((c) => partyKey(c.party) === 'I')) filters.push(['I', 'Independents']);
+  if (withdrawn.length) filters.push(['withdrawn', `Withdrawn ${withdrawn.length.toLocaleString('en-US')}`]);
+  const list = filter === 'withdrawn' ? withdrawn : filter === 'all' ? active : active.filter((c) => partyKey(c.party) === filter);
+  return {
+    countLine: `${active.length.toLocaleString('en-US')} active cosponsor${active.length === 1 ? '' : 's'}`,
+    filters,
+    rows: list.map(cosponsorRow),
+    empty: filter === 'all' ? 'No active cosponsors.' : 'No cosponsors in this group.',
+  };
+}
+
+export type AmendmentRow = {
+  key: string;
+  number: string;
+  href: string;
+  /** "Adopted" or "Rejected", as its latest action says; '' for anything else. */
+  outcome: '' | 'Adopted' | 'Rejected';
+  purpose: string;
+  action: string;
+  /** The latest action's day as the API gives it, and as words. */
+  isoDate: string;
+  date: string;
+};
+
+/** The amendments, the latest acted on first. */
+export function billAmendmentRows(amendments: BillAmendment[], congress: number): AmendmentRow[] {
+  return [...amendments]
+    .sort((a, b) => String(b.latestAction?.actionDate ?? '').localeCompare(String(a.latestAction?.actionDate ?? '')))
+    .map((a) => {
+      const outcome = billAmendmentOutcome(a.latestAction?.text);
+      return {
+        key: `${a.type}-${a.number}`,
+        number: amdtLabel(a.type, a.number),
+        href: amendmentHref(a.congress ?? congress, a.type, a.number),
+        outcome: outcome === 'Other' ? '' : outcome,
+        purpose: clip(a.purpose || a.description, 300),
+        action: a.latestAction?.text ?? '',
+        isoDate: a.latestAction?.actionDate ?? '',
+        date: day(a.latestAction?.actionDate),
+      };
+    });
+}
+
+/** "Showing the first 250 of 1,024.", or '' when all are there. */
+export const shownOfLine = (shown: number, total: number) => (shown < total ? `Showing the first ${shown.toLocaleString('en-US')} of ${total.toLocaleString('en-US')}.` : '');
+
+/** "Passed House, Jul 1, 2025" */
+export const summaryHeading = (s: { actionDesc?: string; actionDate?: string }) => [s.actionDesc || 'Summary', day(s.actionDate)].filter(Boolean).join(', ');
+
+export type TextRow = { type: string; date: string; formats: { label: string; url: string }[] };
+
+/** The text versions' names, days and links; only web addresses are linked. */
+export function billTextRows(versions: NonNullable<GetBillTextsApiResponse['textVersions']>): TextRow[] {
+  return versions.map((t) => ({
+    type: t.type || 'Text',
+    date: day(t.date),
+    formats: (t.formats ?? []).flatMap((f) => {
+      const url = safeUrl(f.url);
+      return url ? [{ label: f.type || 'Link', url }] : [];
+    }),
+  }));
+}
+
+export type RelatedRow = {
+  key: string;
+  number: string;
+  href: string;
+  /** "118th Congress" when it isn't this bill's. */
+  congress: string;
+  title: string;
+  /** "Identical bill, Related bill" */
+  relationship: string;
+  /** "Identified by CRS, House" */
+  identifiedBy: string;
+  date: string;
+  action: string;
+};
+
+export function billRelatedRows(related: NonNullable<GetBillRelatedBillsApiResponse['relatedBills']>, congress: number): RelatedRow[] {
+  return related.map((r) => {
+    // The API misspells the key on some records.
+    const latest = r.latestAction ?? r.lastestAction;
+    const details = r.relationshipDetails ?? [];
+    const uniq = (words: (string | undefined)[]) => [...new Set(words.filter(Boolean))].join(', ');
+    const by = uniq(details.map((d) => d.identifiedBy));
+    return {
+      key: `${r.congress}-${r.type}-${r.number}`,
+      number: label(r.type, r.number),
+      href: billHref(r.congress, r.type, r.number),
+      congress: r.congress !== congress ? `${ordinal(Number(r.congress))} Congress` : '',
+      title: r.title ?? '',
+      relationship: uniq(details.map((d) => d.type)),
+      identifiedBy: by ? `Identified by ${by}` : '',
+      date: day(latest?.actionDate),
+      action: latest?.text ?? '',
+    };
+  });
 }

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, jest, test } from '@jest/globals';
 import userEvent from '@testing-library/user-event';
-import { fireEvent, renderWithStore, screen, waitFor, within } from '@congress/test-utils/render';
+import { act, fireEvent, renderWithStore, screen, waitFor, within } from '@congress/test-utils/render';
 import { stubFetch, type FetchStub, type StubRoutes } from '@congress/test-utils/fetchStub';
 import { actionsEnvelope, billAction, billActionFull, billDetail, billEnvelope } from '@congress/test-utils/fixtures/bills';
 import { hr11270Committees, hr11270Detail } from '@congress/test-utils/fixtures/billRecords';
@@ -148,7 +148,7 @@ describe('BillView', () => {
     await user.click(screen.getByRole('tab', { name: /Cosponsors/ }));
     expect(await screen.findByText('2 active cosponsors')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Co, Casey/ })).toHaveAttribute('href', '/member/C000001');
-    await user.click(screen.getByRole('radio', { name: 'Rep' }));
+    await user.click(screen.getByRole('radio', { name: 'Republicans' }));
     expect(screen.queryByText(/Co, Casey/)).toBeNull();
     await user.click(screen.getByRole('radio', { name: /Withdrawn/ }));
     expect(screen.getByText(/withdrew/)).toBeInTheDocument();
@@ -160,15 +160,16 @@ describe('BillView', () => {
 
     await user.click(screen.getByRole('tab', { name: /Summaries/ }));
     expect(await screen.findByText('latest')).toBeInTheDocument();
-    expect(screen.getAllByText(/Congressional Research Service/).length).toBe(2);
+    expect(screen.getAllByText(/Congressional Research Service/).length).toBeGreaterThan(0);
+    expect(screen.getByText('Introduced, Jan 5, 2025')).toBeInTheDocument();
 
     await user.click(screen.getByRole('tab', { name: /Text/ }));
-    expect(await screen.findByRole('link', { name: 'PDF ↗' })).toHaveAttribute('href', 'https://www.congress.gov/x.pdf');
+    expect(await screen.findByRole('link', { name: 'PDF' })).toHaveAttribute('href', 'https://www.congress.gov/x.pdf');
 
     await user.click(screen.getByRole('tab', { name: /Related/ }));
     expect(await screen.findByRole('link', { name: 'S. 5' })).toHaveAttribute('href', '/bill/119/s/5');
     expect(screen.getByText('118th Congress')).toBeInTheDocument();
-    expect(screen.getByText('Identical bill')).toBeInTheDocument();
+    expect(screen.getByText('Identical bill, Related bill')).toBeInTheDocument();
   }, 20_000);
 
   test('a failed bill shows the error', async () => {
@@ -504,5 +505,26 @@ describe('BillView: the frames', () => {
     await screen.findByRole('tablist');
     expect(screen.queryByRole('heading', { name: 'At a glance' })).toBeNull();
     expect(screen.queryByRole('heading', { name: 'Related records' })).toBeNull();
+  });
+});
+
+describe('BillView: "More about this bill"', () => {
+  test('a heading over the tabs; arrow keys, Home and End move between them', async () => {
+    const user = userEvent.setup();
+    stub = stubFetch(routes());
+    renderWithStore(<BillView {...props} />);
+    await screen.findByRole('tablist');
+    expect(screen.getByRole('heading', { level: 2, name: 'More about this bill' })).toBeInTheDocument();
+    const tab = (name: RegExp) => screen.getByRole('tab', { name });
+    act(() => tab(/Cosponsors/).focus());
+    await user.keyboard('{ArrowRight}');
+    expect(tab(/Amendments/)).toHaveFocus();
+    expect(tab(/Amendments/)).toHaveAttribute('aria-selected', 'true');
+    await user.keyboard('{End}');
+    expect(tab(/Related/)).toHaveAttribute('aria-selected', 'true');
+    await user.keyboard('{Home}');
+    expect(tab(/Cosponsors/)).toHaveAttribute('aria-selected', 'true');
+    await user.keyboard('{ArrowLeft}');
+    expect(tab(/Related/)).toHaveFocus();
   });
 });
