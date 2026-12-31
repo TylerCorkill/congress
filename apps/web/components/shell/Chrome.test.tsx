@@ -103,6 +103,14 @@ describe('SectionTabs', () => {
   });
 
   test.each([
+    ['/house-communication/119/ec/1', 'Record'], ['/senate-communication/119/ec/1', 'Senate'],
+  ])('the communication page %s shows the %s section', (path, section) => {
+    at(path);
+    renderWithStore(<SectionTabs />);
+    expect(screen.getByRole('navigation', { name: section })).toBeInTheDocument();
+  });
+
+  test.each([
     ['/', '', 'Bills'], ['/votes', '', 'All roll calls'], ['/votes', 'chamber=house', 'House'], ['/votes', 'chamber=senate', 'Senate'],
     ['/browse/amendments', '', 'Amendments'], ['/browse/congresses', '', 'Congresses'],
   ])('the list %s?%s marks %s', (path, query, label) => {

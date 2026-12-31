@@ -183,7 +183,10 @@ export function SubList<T, D>({
   if (q.error) return <ErrorBox error={q.error} />;
   return (
     <>
-      <ItemList items={items} cfg={cfg} details={details} empty={empty} />
+      {/* a panel is narrow beside the page's aside, so the list takes its narrow columns (data-beside) */}
+      <div data-beside className="px-4">
+        <ItemList items={items} cfg={cfg} details={details} empty={empty} />
+      </div>
       {paged && <Pagination offset={offset} size={pageSize} total={total} hrefFor={hrefFor} numbered={!oldestFirst} labels={pagerLabels} />}
     </>
   );

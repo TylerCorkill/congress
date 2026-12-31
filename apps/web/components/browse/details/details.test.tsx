@@ -66,17 +66,58 @@ describe('recordParts', () => {
 });
 
 describe('CommunicationView', () => {
-  const model = (over = {}) => ({ q: ok, m: { crumbs, eyebrow: 'House communication', title: 'EC-1', rulemaking: true, facts, linked, apiPath: 'house-communication/119/ec/1', abstract: 'The abstract.', noAbstract: 'No abstract.', ...over } });
-  test('with and without an abstract or rulemaking flag', () => {
-    set(communicationHooks.useCommunication, model());
-    const { unmount } = renderWithStore(<CommunicationView prefix="house-communication" congress={119} type="ec" number={1} />);
-    expect(screen.getByText('The abstract.')).toBeInTheDocument();
-    expect(screen.getByText('Rulemaking')).toBeInTheDocument();
-    unmount();
-    set(communicationHooks.useCommunication, model({ abstract: '', rulemaking: false }));
-    renderWithStore(<CommunicationView prefix="senate-communication" congress={119} type="ec" number={1} />);
+  const page = (over = {}) => ({
+    number: 'House communication EC-1',
+    title: 'A report',
+    status: 'From Dept. Received December 10.',
+    text: 'The official text.',
+    noText: 'No abstract.',
+    facts: [{ label: 'Chamber', values: [{ text: 'House' }] }],
+    requirements: [{ label: 'Requirement 8', href: '/house-requirement/8' }],
+    documents: ['H. Doc. 1'],
+    more: { label: 'All House communications', href: '/browse/house-communications' },
+    ...over,
+  });
+  const model = (over = {}) => ({ q: ok, m: { apiPath: 'house-communication/119/ec/1' }, page: page(), sameDay: [], record: null, ...over });
+  const view = () => renderWithStore(<CommunicationView prefix="house-communication" congress={119} type="ec" number={1} />);
+
+  test('the band, the official text, the records and the frames', () => {
+    set(
+      communicationHooks.useCommunication,
+      model({ sameDay: [{ key: '2', number: 'EC-2', title: 'Another', href: '/house-communication/119/ec/2' }], record: { label: 'December 10 issue', href: '/daily-congressional-record/172/190' } }),
+    );
+    view();
+    expect(screen.getByRole('heading', { level: 1, name: 'A report' })).toBeInTheDocument();
+    expect(screen.getByText('House communication EC-1')).toBeInTheDocument();
+    expect(screen.getByText('From Dept. Received December 10.')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /copy link/i })).toBeInTheDocument();
+    expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual(
+      expect.arrayContaining(['What it says', 'Reporting requirement', 'House documents', 'Received the same day', 'At a glance', 'In the Record']),
+    );
+    expect(screen.getByText('The official text.')).toBeInTheDocument();
+    expect(screen.getByText('H. Doc. 1')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Requirement 8' })).toHaveAttribute('href', '/house-requirement/8');
+    expect(screen.getByRole('link', { name: 'Another' })).toHaveAttribute('href', '/house-communication/119/ec/2');
+    expect(screen.getByRole('link', { name: 'December 10 issue' })).toHaveAttribute('href', '/daily-congressional-record/172/190');
+    expect(screen.getByRole('link', { name: 'All House communications' })).toHaveAttribute('href', '/browse/house-communications');
+    expect(screen.queryByRole('navigation')).toBeNull();
+  });
+
+  test('with no text and nothing else to show, the other sections are left out', () => {
+    set(communicationHooks.useCommunication, model({ page: page({ text: null, status: undefined, requirements: [], documents: [] }) }));
+    view();
     expect(screen.getByText('No abstract.')).toBeInTheDocument();
-    expect(screen.queryByText('Rulemaking')).toBeNull();
+    for (const name of ['Reporting requirement', 'House documents', 'Received the same day', 'In the Record']) expect(screen.queryByRole('heading', { name })).toBeNull();
+  });
+
+  test('loading, then not found', () => {
+    set(communicationHooks.useCommunication, model({ q: { isLoading: true }, m: undefined, page: undefined }));
+    const { unmount } = view();
+    expect(screen.getByText('Loading communication…')).toBeInTheDocument();
+    unmount();
+    set(communicationHooks.useCommunication, model({ m: undefined, page: undefined }));
+    view();
+    expect(screen.getByText('Communication not found.')).toBeInTheDocument();
   });
 });
 
@@ -137,9 +178,6 @@ describe('committee pages', () => {
     expect(screen.queryByText('Established')).toBeNull();
     expect(screen.getByText('Former names')).toBeInTheDocument();
   });
-
-  const text = [{ url: 'https://www.govinfo.gov/a.pdf', type: 'PDF', label: 'PDF' }, { url: 'javascript:x', label: 'bad' }];
-  const detail = (over = {}) => ({ crumbs, eyebrow: 'Report', title: 'H. Rept. 1', facts, linked, apiPath: 'x', site: 'https://www.congress.gov/r', conference: true, ...over });
 
   const reads = [
     { label: 'Read the text', url: 'https://www.govinfo.gov/a.htm' },
@@ -259,23 +297,87 @@ describe('committee pages', () => {
     expect(screen.queryByText('Related')).toBeNull();
   });
 
-  test('MeetingView with everything and with nothing', () => {
-    const full = detail({ status: { label: 'Rescheduled', tone: 'president' }, videos: [{ url: 'https://www.youtube.com/x', label: 'Video' }], witnesses: [{ name: 'Jane', role: 'Expert' }], docs: [{ url: 'https://x.gov/d', label: '', sub: 'a doc' }, { url: 'https://x.gov/e', label: 'Statement', sub: '' }], hasMain: true });
-    set(committeeHooks.useMeeting, { q: ok, m: full });
-    const { unmount } = renderWithStore(<MeetingView congress={119} chamber="house" id="1" />);
-    expect(screen.getByText('Rescheduled')).toBeInTheDocument();
-    expect(screen.getByText('Jane')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Document ↗' })).toBeInTheDocument();
-    unmount();
-    set(committeeHooks.useMeeting, { q: ok, m: detail({ status: null, videos: [], witnesses: [], docs: [], hasMain: false }) });
-    renderWithStore(<MeetingView congress={119} chamber="house" id="1" />);
-    expect(screen.getByText('No documents have been published for this record yet.')).toBeInTheDocument();
+  const meeting = (over = {}) =>
+    page({
+      bandLabel: 'House hearing',
+      heading: 'American Strength',
+      sentence: 'December 16 at 10:00 a.m., in the Capitol.',
+      linked: [{ section: 'Committees', items: [{ label: 'China Committee', href: '/committee/house/hlzs00' }] }],
+      moreLinks: [{ label: 'House committee meetings, 119th Congress', href: '/browse/meetings?congress=119' }],
+      witnesses: [{ name: 'Jane Roe', role: 'Expert' }, { name: 'John Doe', role: '' }],
+      docs: [{ url: 'https://x.gov/d', label: '', sub: 'a doc' }, { url: 'https://x.gov/e', label: 'Statement', sub: '' }],
+      videos: [{ url: 'https://www.youtube.com/x', label: 'YouTube' }],
+      ...over,
+    });
+
+  test('MeetingView: witnesses, documents, video, then what it relates to', () => {
+    set(committeeHooks.useMeeting, { q: ok, m: meeting() });
+    const { container } = renderWithStore(<MeetingView congress={119} chamber="house" id="1" />);
+    expect(container.firstElementChild).toHaveAttribute('data-band');
+    expect(headings()).toEqual(['American Strength', 'Witnesses', 'Documents', 'Video', 'At a glance', 'Related', 'Committees']);
+    expect(screen.queryByRole('navigation')).toBeNull();
+    expect(screen.getByRole('link', { name: 'Open on congress.gov' })).toBeInTheDocument();
+    expect(screen.getByText('Jane Roe')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Document' })).toHaveAttribute('href', 'https://x.gov/d');
+    expect(screen.getByRole('link', { name: 'Statement' })).toHaveAttribute('target', '_blank');
+    expect(screen.getByRole('link', { name: 'YouTube' })).toHaveAttribute('href', 'https://www.youtube.com/x');
+    expect(screen.getByRole('link', { name: 'House committee meetings, 119th Congress' })).toBeInTheDocument();
   });
 
-  test('HearingView shows the transcript', () => {
-    set(committeeHooks.useHearing, { q: ok, m: detail({ transcript: text }) });
+  test('MeetingView with no witnesses, documents or video', () => {
+    set(committeeHooks.useMeeting, { q: ok, m: meeting({ sentence: '', witnesses: [], docs: [], videos: [] }) });
+    renderWithStore(<MeetingView congress={119} chamber="nochamber" id="1" />);
+    expect(screen.queryByText('Witnesses')).toBeNull();
+    expect(screen.getByText('No documents have been posted for this meeting.')).toBeInTheDocument();
+    expect(screen.getByText('No video has been posted for this meeting.')).toBeInTheDocument();
+  });
+
+  const hearing = (over = {}) =>
+    page({
+      bandLabel: 'H. Hrg. 119-1',
+      heading: 'Lowering Healthcare Costs',
+      linked: [
+        { section: 'Committees', items: [{ label: 'Energy', href: '/committee/house/hsif00' }] },
+        { section: 'Meeting', items: [{ label: 'Event 9', sub: 'Committee meeting page', href: '/committee-meeting/119/house/9' }] },
+      ],
+      moreLinks: [{ label: 'More published hearings', href: '/browse/hearings?congress=119' }],
+      readLinks: reads,
+      witnesses: [{ name: 'Jane Roe', role: 'Expert' }],
+      ...over,
+    });
+
+  test('HearingView: the transcript, then the witnesses', () => {
+    set(committeeHooks.useHearing, { q: ok, m: hearing() });
+    renderWithStore(<HearingView congress={119} chamber="house" jacket={63596} />);
+    expect(headings()).toEqual(['Lowering Healthcare Costs', 'Read the transcript', 'Witnesses', 'At a glance', 'Related', 'Meeting']);
+    expect(screen.getByRole('link', { name: 'Read the text' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Event 9' })).toHaveAttribute('href', '/committee-meeting/119/house/9');
+    expect(screen.queryByRole('link', { name: 'Open on congress.gov' })).toBeNull();
+  });
+
+  test('HearingView with no text and no witnesses', () => {
+    set(committeeHooks.useHearing, { q: ok, m: hearing({ readLinks: [], witnesses: [], sentence: '' }) });
     renderWithStore(<HearingView congress={119} chamber="house" jacket={1} />);
-    expect(screen.getByText('Transcript')).toBeInTheDocument();
+    expect(screen.getByText('No text has been published for this record yet.')).toBeInTheDocument();
+    expect(screen.queryByText('Witnesses')).toBeNull();
+  });
+
+  test('HearingView: witnesses that failed to load can be asked for again', async () => {
+    const retry = jest.fn();
+    set(committeeHooks.useHearing, { q: ok, m: hearing({ witnesses: [] }), witnessesFailed: { error: new Error('boom'), retry } });
+    renderWithStore(<HearingView congress={119} chamber="house" jacket={1} />);
+    expect(screen.getByRole('alert')).toHaveTextContent('boom');
+    await userEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    expect(retry).toHaveBeenCalled();
+  });
+
+  test('a record that failed to load offers it again', async () => {
+    const refetch = jest.fn();
+    set(committeeHooks.useReport, { q: { error: new Error('boom'), isLoading: false, refetch }, covers: [], text: loadedText, readLinks: [] });
+    renderWithStore(<ReportView congress={119} type="hrpt" number={1} />);
+    expect(screen.getByRole('alert')).toHaveTextContent('boom');
+    await userEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    expect(refetch).toHaveBeenCalled();
   });
 });
 
@@ -357,14 +459,37 @@ describe('Record pages', () => {
     expect(screen.getByText('No articles.')).toBeInTheDocument();
   });
 
-  test('BoundRecordView with and without sections', () => {
-    const m = { crumbs, eyebrow: 'Bound', title: 'Bound Record', sub: 's', sections: [card()], empty: 'None bound.', apiPath: 'bound-congressional-record/2020/1/1' };
-    set(recordHooks.useBoundRecord, { q: ok, m });
-    const { unmount } = renderWithStore(<BoundRecordView year={2020} month={1} day={1} />);
-    expect(screen.getByText('Senate')).toBeInTheDocument();
+  test('BoundRecordView: the band, the parts and the frames', () => {
+    const part = (name: string, over = {}) => ({ name, range: '1 to 2', count: '2 pages', href: null, files: [], ...over });
+    const m = {
+      title: 'Monday, March 17, 1947',
+      band: { number: 'Congressional Record, Volume 93', status: '80th Congress, first session' },
+      parts: [
+        part('Senate'),
+        part('Daily Digest', { href: 'https://x.gov/d.pdf', files: [{ label: 'PDF' }] }),
+        part('Extensions of Remarks', { href: 'https://x.gov/1.pdf', files: [{ label: 'PDF 1', url: 'https://x.gov/1.pdf' }] }),
+      ],
+      glance: [{ label: 'Volume', value: '93' }, { label: 'Pages', value: '' }],
+      empty: 'None bound.',
+      apiPath: 'bound-congressional-record/1947/3/17',
+    };
+    const nearby = [{ label: 'Tuesday, March 18, 1947', href: '/bound-congressional-record/1947/3/18' }];
+    set(recordHooks.useBoundRecord, { q: ok, m, nearby, allHref: '/browse/bound-record' });
+    const { unmount } = renderWithStore(<BoundRecordView year={1947} month={3} day={17} />);
+    expect(screen.getByRole('heading', { level: 1, name: m.title })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Copy link' })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Senate' })).toBeNull();
+    expect(screen.getByRole('link', { name: 'Daily Digest' })).toHaveAttribute('href', 'https://x.gov/d.pdf');
+    expect(screen.getAllByText('PDF')).toHaveLength(1);
+    expect(screen.queryByRole('link', { name: 'PDF' })).toBeNull();
+    expect(screen.getByRole('link', { name: 'PDF 1' })).toHaveAttribute('href', 'https://x.gov/1.pdf');
+    expect(screen.queryByText('Pages')).toBeNull();
+    expect(screen.getByRole('link', { name: nearby[0].label })).toHaveAttribute('href', nearby[0].href);
+    expect(screen.getByRole('link', { name: 'All bound volumes' })).toHaveAttribute('href', '/browse/bound-record');
     unmount();
-    set(recordHooks.useBoundRecord, { q: ok, m: { ...m, sections: [] } });
-    renderWithStore(<BoundRecordView year={2020} month={1} day={1} />);
+    set(recordHooks.useBoundRecord, { q: ok, m: { ...m, parts: [] }, nearby: [], allHref: '/browse/bound-record' });
+    renderWithStore(<BoundRecordView year={1947} month={3} day={17} />);
     expect(screen.getByText('None bound.')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'All bound volumes' })).toBeInTheDocument();
   });
 });

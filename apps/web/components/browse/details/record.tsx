@@ -1,10 +1,12 @@
 'use client';
 
-import { useBoundRecord, useCrsReport, useDailyRecord, useRequirement, type RecordSectionCard, type RecordSectionKey } from '@congress/core/browse/records';
+import Link from 'next/link';
+import { BOUND_DAY_WORDS, useBoundRecord, useCrsReport, useDailyRecord, useRequirement, type BoundPart, type RecordSectionCard, type RecordSectionKey } from '@congress/core/browse/records';
 import { linkCitations } from '@/lib/citations';
 import { Empty, ErrorBox, ExtLinks, Loading, Pill, SafeHtml } from '../../ui';
 import { Breadcrumbs, CopyLink, DetailHeader, DetailLayout, FactList, LinkedRecords, OpenOn, Panel, PanelHead, SourceCard } from '../../page';
-import { LinkButton, SearchField, SegmentedControl } from '@congress/ui';
+import { DetailLayout as Layout, FactList as Facts, Frame, LinkButton, RecordHero, RecordSection, SearchField, SegmentedControl, cx } from '@congress/ui';
+import { VoteBody } from '../../views/votes/parts';
 import { Main, SubList } from './shared';
 import { factItems, linkedGroups, NothingPublished } from './recordParts';
 
@@ -217,18 +219,83 @@ export function RecordView({ volume, issue }: { volume: number; issue: number })
   );
 }
 
+// A part of the day: its pages, name and page count, then its files. The name opens the PDF
+// when there is one, and is plain text otherwise.
+function BoundRow({ part }: { part: BoundPart }) {
+  // At least 44px to tap, without spreading the row.
+  const link = 'inline-flex min-h-11 items-center';
+  return (
+    <li className="grid grid-cols-1 items-start gap-x-5 gap-y-1 border-t border-line py-4 tablet:grid-cols-[8.125rem_minmax(0,1fr)_9.375rem]">
+      <span className="num text-muted">{part.range}</span>
+      <span className="min-w-0 wrap-anywhere">
+        <span className="block font-serif text-item">
+          {part.href ? (
+            <a href={part.href} target="_blank" rel="noopener" className={cx(link, '-my-2.5 underline underline-offset-4')}>
+              {part.name}
+            </a>
+          ) : (
+            part.name
+          )}
+        </span>
+        <span className="num block text-muted">{part.count}</span>
+      </span>
+      <span className="flex flex-wrap items-baseline gap-x-4">
+        {part.files.map((f) =>
+          f.url ? (
+            <a key={f.url} href={f.url} target="_blank" rel="noopener" className={cx(link, 'min-w-11 underline underline-offset-4 tablet:-my-2.5')}>
+              {f.label}
+            </a>
+          ) : (
+            <span key={f.label}>{f.label}</span>
+          ),
+        )}
+      </span>
+    </li>
+  );
+}
+
 export function BoundRecordView({ year, month, day: dd }: { year: number; month: number; day: number }) {
-  const { q, m } = useBoundRecord({ year, month, day: dd });
+  const { q, m, nearby, allHref } = useBoundRecord({ year, month, day: dd });
   return (
     <Main q={{ ...q, data: m }} msg="Loading bound Record…" notFound="No bound Record for that date.">
       {(m) => (
         <>
-          <Breadcrumbs items={m.crumbs} />
-          <DetailHeader eyebrow={m.eyebrow} title={m.title} sub={m.sub} actions={<CopyLink />} />
-          {m.sections.length ? <SectionCards cards={m.sections} /> : <NothingPublished what={m.empty} />}
-          <div className="max-w-[380px]">
+          <RecordHero number={m.band.number} title={m.title} status={m.band.status} actions={<CopyLink />} />
+          <VoteBody>
+            <Layout
+              aside={
+                <>
+                  <Frame title={BOUND_DAY_WORDS.glance}>
+                    <Facts facts={m.glance} />
+                  </Frame>
+                  <Frame title={BOUND_DAY_WORDS.nearby}>
+                    <ul className="m-0 list-none p-0">
+                      {[...nearby, { label: BOUND_DAY_WORDS.all, href: allHref }].map((x) => (
+                        <li key={x.href} className="border-t border-line py-0.5">
+                          <Link href={x.href} className="inline-flex min-h-11 items-center text-accent underline underline-offset-4">
+                            {x.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </Frame>
+                </>
+              }
+            >
+              <RecordSection title={BOUND_DAY_WORDS.holds}>
+                {m.parts.length ? (
+                  <ul className="m-0 list-none border-b border-line p-0">
+                    {m.parts.map((p) => (
+                      <BoundRow key={p.name} part={p} />
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="m-0 text-muted">{m.empty}</p>
+                )}
+              </RecordSection>
+            </Layout>
             <SourceCard apiPath={m.apiPath} />
-          </div>
+          </VoteBody>
         </>
       )}
     </Main>

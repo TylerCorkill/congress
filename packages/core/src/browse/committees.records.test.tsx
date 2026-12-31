@@ -63,7 +63,7 @@ describe('useCommittee', () => {
     });
     const m = (await of('ssju00'))();
     expect(m.bandLabel).toBe('Senate committee');
-    expect(plain(m.sentence)).toBe('A standing committee since December 10, 1816');
+    expect(plain(m.sentence)).toBe('A standing committee since December 10, 1816.');
     expect(m.counts.map((c) => [c.key, c.label, c.count])).toEqual([
       ['bills', 'Bills referred', 41207],
       ['nominations', 'Nominations', 5602],
@@ -101,7 +101,7 @@ describe('useCommittee', () => {
       },
     });
     const m = (await of('a'))();
-    expect(plain(m.sentence)).toBe('A former select committee, from January 3, 1960 to January 3, 1995');
+    expect(plain(m.sentence)).toBe('A former select committee, from January 3, 1960 to January 3, 1995.');
     expect(rows(m.glance)).toContainEqual(['Established', '1960']);
     expect(m.formerNames).toEqual(
       expect.arrayContaining([
@@ -122,9 +122,9 @@ describe('useCommittee', () => {
     });
     const sub = (await of('sub'))();
     expect(sub.bandLabel).toBe('Senate subcommittee');
-    expect(plain(sub.sentence)).toBe('A subcommittee of the Committee on the Judiciary since January 3, 2025');
+    expect(plain(sub.sentence)).toBe('A subcommittee of the Committee on the Judiciary since January 3, 2025.');
     const sparse = (await of('sparse'))();
-    expect(plain(sparse.sentence)).toBe('A former committee, until January 1, 2000');
+    expect(plain(sparse.sentence)).toBe('A former committee, until January 1, 2000.');
     const bare = (await of('bare'))();
     expect(bare.sentence).toBe('');
     expect(bare.counts).toEqual([]);
@@ -224,7 +224,7 @@ describe('usePrint', () => {
     const m = view.result.current.m!;
     expect(m.bandLabel).toBe('House Committee Print 119-3');
     expect(m.heading).toBe('National Defense Authorization Act');
-    expect(m.sentence).toBe('Printed for the House in the 119th Congress');
+    expect(m.sentence).toBe('Printed for the House in the 119th Congress.');
     expect(rows(m.glance)).toEqual([['Chamber', 'House'], ['Print number', '119-3'], ['Jacket', '62660'], ['Congress', '119th']]);
   });
 
@@ -232,7 +232,7 @@ describe('usePrint', () => {
     stubPrint({ title: 'A print', chamber: 'NoChamber', congress: 119 });
     const m = (await model(useIt))();
     expect(m.bandLabel).toBe('Joint Committee Print');
-    expect(m.sentence).toBe('Printed in the 119th Congress');
+    expect(m.sentence).toBe('Printed in the 119th Congress.');
     expect(rows(m.glance)).toContainEqual(['Chamber', 'Joint']);
     expect(m.eyebrow).toBe('Committee print · Joint · 119th Congress');
     stub.restore();
@@ -292,7 +292,7 @@ describe('useMeeting', () => {
     const m = (await model(useIt))();
     expect(m.bandLabel).toBe('House hearing');
     expect(m.heading).toBe('American Strength');
-    expect(plain(m.sentence)).toBe('December 22 at 10:00 a.m., in the Capitol');
+    expect(plain(m.sentence)).toBe('December 22 at 10:00 a.m., in the Capitol.');
     expect(rows(m.glance).map(([k, v]) => [k, plain(v)])).toEqual([
       ['Date', 'December 22, 2026'],
       ['Time', '10:00 a.m. Eastern'],
@@ -322,7 +322,7 @@ describe('useMeeting', () => {
     const address = JSON.stringify({ building_name: 'Town Hall', 'street-address': '1 Main St.', city: 'Bethlehem', state: 'PA', postal_code: '18018' });
     stub = stubFetch({ [M]: body({ chamber: 'NoChamber', location: { address } }) });
     const m = (await model(useIt))();
-    expect(m.sentence).toBe('In Bethlehem, PA');
+    expect(m.sentence).toBe('In Bethlehem, PA.');
     expect(rows(m.glance)).toContainEqual(['Place', 'Town Hall, 1 Main St.']);
     expect(m.facts.find((f) => f.k === 'Where')?.v).toBe('Town Hall, 1 Main St., Bethlehem, PA 18018');
     expect(m.bandLabel).toBe('Joint meeting');

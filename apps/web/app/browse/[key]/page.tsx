@@ -6,6 +6,7 @@ import { parseCollectionRoute } from '@congress/core/routeParams';
 export default async function CollectionPage({ params, searchParams }: { params: Promise<{ key: string }>; searchParams: Promise<SearchParams> }) {
   const r = parseCollectionRoute(await params, await searchParams);
   if (!r) notFound();
-  // Remount on filter changes so per-page state (filter text, picked subset) resets.
-  return <CollectionView key={r.key} colKey={r.colKey} params={r.params} />;
+  // Keyed by the collection alone: a filter or a page change keeps the view, so the rows stay
+  // (dimmed) and focus stays on the control that was used.
+  return <CollectionView key={r.colKey} colKey={r.colKey} params={r.params} />;
 }
