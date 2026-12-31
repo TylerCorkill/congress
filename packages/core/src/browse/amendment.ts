@@ -91,6 +91,8 @@ export function useAmendment({ congress, type, number }: { congress: number; typ
       for (const v of x.recordedVotes || [])
         if (v.rollNumber && v.sessionNumber)
           out.push({ chamber: v.chamber === 'Senate' ? 'Senate' : 'House', congress: v.congress ?? congress, session: v.sessionNumber, roll: v.rollNumber, label: x.text, date: x.actionDate });
+    // Newest first, as the history lists them.
+    out.sort((x, y) => String(y.date).localeCompare(String(x.date)) || y.roll - x.roll);
     return uniqBy(out, (r) => `${r.chamber}-${r.session}-${r.roll}`);
   }, [actions.data, congress]);
 

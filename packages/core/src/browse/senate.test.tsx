@@ -49,7 +49,7 @@ const nomRoutes = () => ({
       ],
     },
   },
-  [`${N}/1`]: { body: { nominees: [{ prefix: 'Hon.', firstName: 'Jane', middleName: 'Q', lastName: 'Roe', suffix: 'Jr.', state: 'OH', effectiveDate: '2025-03-02', predecessorName: 'John Doe' }, { firstName: 'Solo' }] } },
+  [`${N}/1`]: { body: { nominees: [{ prefix: 'Hon.', firstName: 'Jane', middleName: 'Q', lastName: 'Roe', suffix: 'Jr.', state: 'OH', effectiveDate: '2025-03-02', predecessorName: 'John Doe' }, { firstName: 'Solo' }, { firstName: 'Far', state: 'ZZ' }] } },
   [`${N}/2`]: { status: 500, body: { error: 'x' } },
 });
 
@@ -73,9 +73,10 @@ describe('useNomination', () => {
     expect(m.steps[0]?.date).toBeTruthy();
     expect(m.steps.at(-1)?.final).toBe(true);
     expect(m.facts.find((f) => f.k === 'Referred to')?.v).toBe('Judiciary');
-    expect(m.linked[0]?.items.map((i) => i.label)).toEqual([expect.stringContaining('Record vote 270'), expect.stringContaining('Record vote 274'), 'Record vote 275 · Mar 3, 2025']);
-    expect(m.linked[0]?.items[0]?.label).toContain('cloture');
+    expect(m.linked[0]?.items.map((i) => i.label)).toEqual(['Record vote 275 · Mar 3, 2025', expect.stringContaining('Record vote 274'), expect.stringContaining('Record vote 270')]);
+    expect(m.linked[0]?.items[2]?.label).toContain('cloture');
     expect(m.linked[0]?.items[1]?.label).toContain('confirmation');
+    expect(result.current.refs.map((r) => r.roll)).toEqual([275, 274, 270]);
     expect(m.linked[2]?.items.map((i) => i.href)).toEqual(['/hearing/119/senate/50', '/hearing/119/senate/60', '/hearing/119/senate/70', null]);
     expect(m.linked[2]?.items[0]?.label).toContain('part 2');
     expect(m.apiPath).toBe('nomination/119/1272-5');
@@ -86,8 +87,9 @@ describe('useNomination', () => {
       failed: false,
       sub: 'Court · 2 nominees',
       people: [
-        { name: 'Hon. Jane Q Roe Jr.', where: 'OH · effective Mar 2, 2025', vice: 'Vice John Doe' },
+        { name: 'Hon. Jane Q Roe Jr.', where: 'Ohio · effective Mar 2, 2025', vice: 'Vice John Doe' },
         { name: 'Solo', where: '', vice: '' },
+        { name: 'Far', where: 'ZZ', vice: '' },
       ],
     });
     expect(result.current.nominees[1]).toEqual({ title: 'Position', sub: '', people: [], failed: true });
@@ -199,7 +201,7 @@ describe('useTreaty', () => {
     expect(m.resolutionLong).toBe(true);
     expect(m.actionsCongress).toBe(118);
     expect(m.facts.find((f) => f.k === 'Former number')?.v).toBe('Ex. A');
-    expect(m.linked[0]?.items[0]?.label).toContain('Record vote 12');
+    expect(m.linked[0]?.items[0]?.label).toContain('Record vote 13');
     expect(m.linked[2]?.items).toHaveLength(1);
     expect(m.linked[3]?.items.map((i) => i.label)).toEqual(['Doc', 'Document']);
     expect(m.apiPath).toBe('treaty/118/5');
