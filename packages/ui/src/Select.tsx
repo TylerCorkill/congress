@@ -28,7 +28,7 @@ function OptionList<K extends string>({ options, empty }: { options: Option<K>[]
     <Popover className={popover}>
       <ListBox items={options.map((o) => ({ ...o, id: enc(o.id)! }))} className="outline-hidden" renderEmptyState={empty}>
         {(o) => (
-          <ListBoxItem id={o.id} textValue={o.label} className={listItem}>
+          <ListBoxItem id={o.id} textValue={o.label} data-testid={o.testID} className={listItem}>
             {o.label}
           </ListBoxItem>
         )}

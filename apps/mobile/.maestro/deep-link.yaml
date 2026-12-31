@@ -22,7 +22,10 @@ tags: [smoke]
       LINK: congress:///#/bill/118/s/5
 - runFlow: subflows/at-detail.yaml
 - runFlow: subflows/back.yaml
-- extendedWaitUntil:
-    visible:
+# The first row is below the title, the counts and the filters.
+- scrollUntilVisible:
+    element:
       id: bill-row
+    direction: DOWN
     timeout: 60000
+    centerElement: true

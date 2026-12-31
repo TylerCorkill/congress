@@ -5,7 +5,13 @@ import type { FieldTone } from './classes';
 // Select.native.tsx: a bottom-sheet picker).
 
 /** An option; '' is a valid id (an "All" value in URLs). */
-export type Option<K extends string> = { id: K; label: string; disabled?: boolean };
+export type Option<K extends string> = {
+  id: K;
+  label: string;
+  disabled?: boolean;
+  /** The open list's row: data-testid on the web, testID on native. */
+  testID?: string;
+};
 
 export type { FieldTone };
 

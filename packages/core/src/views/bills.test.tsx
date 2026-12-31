@@ -40,7 +40,7 @@ describe('useBillsView', () => {
     expect(result.current.stale).toBe(false);
     expect(result.current.chamber).toBe('both');
     expect(result.current.sort).toBe('updated');
-    expect(result.current.clearHref).toBeUndefined();
+    expect(result.current.resetHref).toBeUndefined();
     expect(result.current.url).toBe('/');
     expect(result.current.siteHref).toContain('congress.gov/search');
     await waitFor(() => expect(result.current.details.size).toBe(3));
@@ -180,7 +180,7 @@ describe('useBillsView', () => {
     stub = stubFetch({ '/api/cg/bill/118': { body: billsEnvelope([]) } });
     const { result } = renderHookWithStore(() => useBillsView(params({ congress: '118', sort: 'updated-asc', limit: '20', offset: '20' })));
     expect(result.current.chips[0]?.label).toContain('118th');
-    expect(result.current.clearHref).toBe('/?congress=118');
+    expect(result.current.resetHref).toBe('/?congress=118');
     expect(result.current.pageHref(0)).toBe('/?congress=118&sort=updated-asc&limit=20');
     expect(result.current.pageHref(40)).toContain('offset=40');
     expect(result.current.url).toContain('offset=20');
