@@ -91,8 +91,7 @@ export function houseVotePoints(details: Iterable<HouseVoteDetail | null | undef
 
 type NominationItem = NonNullable<G.GetNominationsByCongressApiResponse['nominations']>[number];
 
-// Stages in pipeline order: key, label, color, how the wait is described. Hearing sits
-// between committee grey and the accent as a light blue step (no token fits).
+// Stages in pipeline order: key, label, color (only Confirmed stands out), how the wait is described.
 export const NOM_STATUS: [key: string, label: string, color: string, wait: string][] = [
   ['committee', 'In committee', 'var(--mark)', 'waiting'],
   ['hearing', 'Hearing held', 'var(--mark)', 'waiting'],
