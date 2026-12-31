@@ -14,7 +14,7 @@ import { useRollCall } from '@congress/core/views/rollCall';
 import type { RollCall, VoteMember, VoteRef } from '@congress/core/votes';
 import { congressBuckets, monthBuckets, reachRows, type FPItem } from '@congress/core/fingerprint';
 import { progressData, supportData, voteChartRow } from '@congress/core/charts/bill';
-import { calMeetings, houseVotePoints, meetingCalendar, nominationVotes, partyLinePoints, recordIssues, voteMarginBars, type CalMeeting } from '@congress/core/charts/browse';
+import { calMeetings, houseVotePoints, CHAMBER_COLOR, CHAMBER_MAP_LEGEND, meetingCalendar, nominationVotes, partyLinePoints, recordIssues, voteMarginBars, votesMapLabel, type CalMeeting } from '@congress/core/charts/browse';
 import { areaTiles, PARTY_COLOR, type StateTileData } from '@congress/core/charts/fingerprint';
 import { STATE_GRID, stateName } from '@congress/core/fingerprint';
 import type { CalendarPick } from '@congress/core/charts/viz';
@@ -42,6 +42,7 @@ import {
   Treemap,
   VoteChart,
 } from '.';
+import { Legend } from './frame';
 import { hideChartTip } from './tip';
 
 // Development-only gallery of every native chart, on live data through the store (a bill,
@@ -197,15 +198,16 @@ function VotesCharts() {
     <>
       <Seats title="Seats · House vote 355" vref={{ chamber: 'House', congress: 119, session: 2, roll: 355 }} fixture={HOUSE_355} />
       <Seats title="Seats · Senate vote 301" vref={{ chamber: 'Senate', congress: 119, session: 2, roll: 301 }} fixture={SENATE_301} />
-      <Section title="Margin of each vote">
-        {bars.length ? <MarginBars bars={bars} onSelect={(i) => v.open(v.marginRows[i])} label={`${bars.length} roll calls by date; bar height is Yes minus No, colored by chamber`} /> : <Waiting what="tallies" />}
-      </Section>
       <Section title="Party-line map">
         <Txt token="small" tone="muted">
-          {points.length} of {v.rows.length} mapped
+          {points.length} of {v.mapTotal} mapped
         </Txt>
         {!v.mapAll && <Button variant="primary" onPress={v.mapEveryVote}>Map every vote</Button>}
-        {points.length > 0 && <PartyMap points={points} legend={null} onSelect={(i) => v.openHref(points[i].href)} label={`${points.length} roll calls by the share of Democrats and Republicans voting Yea, colored by chamber`} />}
+        {points.length > 0 && <PartyMap points={points} legend={CHAMBER_MAP_LEGEND} onSelect={(i) => v.openHref(points[i].href)} label={votesMapLabel(points.length)} />}
+      </Section>
+      <Section title="Margin of each vote">
+        <Legend items={(['House', 'Senate'] as const).map((c) => ({ text: c, color: CHAMBER_COLOR[c] }))} />
+        {bars.length ? <MarginBars bars={bars} onSelect={(i) => v.open(v.marginRows[i])} label={`${bars.length} roll calls by date; bar height is Yes minus No, colored by chamber`} /> : <Waiting what="tallies" />}
       </Section>
     </>
   );

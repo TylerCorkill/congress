@@ -5,6 +5,8 @@ import type { SenateVoteList, VoteRow } from '../votes';
 import {
   calMeetings,
   CHAMBER_COLOR,
+  CHAMBER_MAP_LEGEND,
+  votesMapLabel,
   houseVotePoints,
   marginsSummary,
   meetingCalendar,
@@ -44,7 +46,7 @@ describe('rollCallTip / voteMarginBars / partyLinePoints', () => {
   test('party-line points', () => {
     const p: PartyLinePoint = { row: row({ chamber: 'Senate' }), d: 0.96, r: 0.04, passed: true, href: '/x', D: [48, 2], R: [2, 48] };
     const [pt] = partyLinePoints([p]);
-    expect(pt).toMatchObject({ d: 0.96, r: 0.04, passed: true, color: CHAMBER_COLOR.Senate, href: '/x' });
+    expect(pt).toMatchObject({ d: 0.96, r: 0.04, passed: true, shape: 'ring', href: '/x' });
     expect(pt.tip[3]).toEqual({ hint: 'Click to open' });
     expect(pt.tip[4]).toEqual({
       table: [
@@ -271,4 +273,14 @@ describe('recordIssues', () => {
     const full = recordIssues([issue(3, '2025-01-04T00:00:00', [{ name: 'Senate', startPage: 'S10', endPage: 'S19' }, { name: 'House', startPage: 'H5', endPage: 'H5' }])]);
     expect(full[0].bar.pages).toEqual({ senate: 10, house: 1, ext: 0, digest: 0 });
   });
+});
+
+test('no dot or bar on /votes takes a party or yes/no colour; chambers differ by shape and by the key', () => {
+  const vote = (chamber: 'House' | 'Senate') => ({ chamber, congress: 119, session: 1, roll: 1, date: '2025-01-06', question: 'q', issue: '', title: '', result: 'Passed', yes: 2, no: 1 });
+  const pts = partyLinePoints([vote('House'), vote('Senate')].map((row) => ({ row, d: 1, r: 1, passed: true, href: '/x', D: [1, 0] as [number, number], R: [1, 0] as [number, number] })));
+  expect(pts.map((p) => [p.color, p.shape])).toEqual([[undefined, 'dot'], [undefined, 'ring']]);
+  const bars = voteMarginBars([vote('House'), vote('Senate')]);
+  expect(bars.map((b) => [b.chamber, b.color])).toEqual([['House', 'var(--c-house)'], ['Senate', 'var(--c-pass)']]);
+  expect(CHAMBER_MAP_LEGEND.map((l) => [l.text, l.color, l.shape])).toEqual([['House', 'var(--text)', undefined], ['Senate', 'var(--text)', 'ring']]);
+  expect(votesMapLabel(1200)).toContain('1,200 roll calls');
 });

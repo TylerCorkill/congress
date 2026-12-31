@@ -19,6 +19,7 @@ export type MarkStyle = {
   fill?: Color;
   fillOpacity?: number;
   stroke?: Color;
+  strokeOpacity?: number;
   strokeWidth?: number;
   opacity?: number;
 };

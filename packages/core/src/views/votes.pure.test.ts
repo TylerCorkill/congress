@@ -1,6 +1,6 @@
 import { describe, expect, test } from '@jest/globals';
 import type { VoteRow } from '../votes';
-import { VOTES_PAGE, arrangeVotes, marginRows, partyLinePoints, type HouseVoteDetail, type HouseVoteItem, type PartySplit } from './votes';
+import { VOTES_PAGE, VOTES_TEXT, arrangeVotes, marginRows, partyLinePoints, type HouseVoteDetail, type HouseVoteItem, type PartySplit } from './votes';
 
 const row = (o: Partial<VoteRow>): VoteRow => ({ chamber: 'House', congress: 119, session: 1, roll: 1, date: '2025-01-01', question: '', issue: '', title: '', result: 'Passed', ...o });
 
@@ -86,4 +86,10 @@ describe('partyLinePoints', () => {
     const d3 = { result: 'Passed', votePartyTotal: [{ party: { type: 'D' }, nayTotal: 3 }, { party: { type: 'R' }, yeaTotal: 4 }] } as unknown as HouseVoteDetail;
     expect(partyLinePoints(new Map([['a', d3]]), byKey, [], new Map())[0]).toMatchObject({ D: [0, 3], R: [4, 0] });
   });
+});
+
+test('shared wording', () => {
+  expect(VOTES_TEXT.failed(1)).toBe('1 vote could not be loaded.');
+  expect(VOTES_TEXT.failed(2)).toBe('2 votes could not be loaded.');
+  expect(VOTES_TEXT.mapProgress(3, 1200)).toBe('3 of 1,200 votes loaded');
 });

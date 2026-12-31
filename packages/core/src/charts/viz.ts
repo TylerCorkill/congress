@@ -1,5 +1,5 @@
 import { DAY_MS, fmtDay, ordinal } from '../format';
-import { countTicks, fmtUTC, g, line, pct, r1, rect, text, timeTicks, type Color, type DataTable, type LegendItem, type Mark, type Scene, type Target, type Tip } from './scene';
+import { countTicks, fmtUTC, g, line, pct, r1, rect, text, timeTicks, type Color, type DataTable, type LegendItem, type Mark, type MarkStyle, type Scene, type Target, type Tip } from './scene';
 
 // The Browse, Votes and member/fingerprint charts as scenes (see ./scene.ts):
 //   partyMapScene:    roll calls by share of each party voting Yea
@@ -15,8 +15,9 @@ import { countTicks, fmtUTC, g, line, pct, r1, rect, text, timeTicks, type Color
 
 // ---------- party-line map ----------
 
-// color: a CSS color for this dot (e.g. by chamber); default is by passed/failed.
-export type PartyPoint = { d: number; r: number; passed: boolean; tip: Tip; color?: Color };
+// The caller gives a point's colour (default: the text colour) and shape: a see-through
+// 'dot' (default), an open 'ring', or a 'solid' dot with the surface around it.
+export type PartyPoint = { d: number; r: number; passed: boolean; tip: Tip; color?: Color; shape?: 'dot' | 'ring' | 'solid' };
 export const QUADRANTS: [string, string, (p: { d: number; r: number }) => boolean][] = [
   ['consensus', 'Consensus', (p) => p.d >= 0.5 && p.r >= 0.5],
   ['rep', 'Republican party line', (p) => p.d < 0.5 && p.r >= 0.5],
@@ -29,41 +30,44 @@ export const PARTY_MAP_LEGEND: LegendItem[] = [
   { color: 'var(--c-fail)', text: 'Failed' },
 ];
 
+const DOT_STYLE = {
+  dot: (c: Color): MarkStyle => ({ fill: c, fillOpacity: 0.32, stroke: c, strokeOpacity: 0.7, strokeWidth: 1 }),
+  // The unpainted fill still takes the pointer.
+  ring: (c: Color): MarkStyle => ({ fill: c, fillOpacity: 0, stroke: c, strokeWidth: 1.5 }),
+  solid: (c: Color): MarkStyle => ({ fill: c, fillOpacity: 0.7 }),
+};
+
 export function partyMapScene({ points, label = PARTY_MAP_LABEL }: { points: PartyPoint[]; label?: string }, w: number): Scene {
   // Failed votes last so the rarer color stays visible.
   const order = points.map((_, i) => i).sort((a, b) => Number(points[a].passed === false) - Number(points[b].passed === false));
-  const L = 46;
-  const T = 10;
-  const B = 42;
-  const size = Math.max(200, Math.min(w - L - 22, 440)); // room for the centred "100%" tick
-  const H = T + size + B;
-  const x = (f: number) => r1(L + f * size);
-  const y = (f: number) => r1(T + (1 - f) * size);
-  const count = (pred: (p: PartyPoint) => boolean) => points.filter(pred).length;
-  // Label each quadrant at its middle: the dots pile up in the corners.
-  const middle: [number, number, (typeof QUADRANTS)[number]][] = [
-    [0.75, 0.75, QUADRANTS[0]],
-    [0.25, 0.75, QUADRANTS[1]],
-    [0.75, 0.25, QUADRANTS[2]],
-    [0.25, 0.25, QUADRANTS[3]],
-  ];
+  const narrow = w < 500;
+  const CAPTION = 26; // the Democrats' axis title, above the plot
+  const L = 50;
+  const R = 10;
+  const T = CAPTION + 10;
+  const B = 46;
+  const H = CAPTION + (narrow ? 330 : 430);
+  const bottom = H - B;
+  // Republicans across, Democrats up.
+  const x = (f: number) => r1(L + f * Math.max(0, w - L - R));
+  const y = (f: number) => r1(T + (1 - f) * (bottom - T));
   const marks: Mark[] = [
-    ...[0, 0.5, 1].map((f) => {
-      const cls = f === 0.5 ? 'grid mid' : f ? 'grid' : 'grid base';
-      return g([line(x(0), x(1), y(f), y(f), cls), line(x(f), x(f), y(0), y(1), cls), text(L - 8, y(f) + 4, pct(f), 'tick', 'end'), text(x(f), y(0) + 16, pct(f), 'tick', 'middle')]);
-    }),
-    text(x(0.5), H - 6, 'Democrats voting Yea →', 'tick', 'middle'),
-    { kind: 'text', text: 'Republicans voting Yea →', cls: 'tick', transform: `translate(12 ${y(0.5)}) rotate(-90)`, anchor: 'middle' },
-    ...middle.map(([fx, fy, [, name, pred]]) => {
-      const n = count(pred);
-      return g([text(x(fx), y(fy) - 2, name, 'lbl off', 'middle'), text(x(fx), y(fy) + 14, `${n.toLocaleString()} vote${n === 1 ? '' : 's'}`, 'tick', 'middle')]);
-    }),
+    text(0, 16, 'Democrats voting yes', 'lbl', undefined, { fill: 'var(--c-D)' }),
+    ...[0, 0.25, 0.5, 0.75, 1].map((f) =>
+      g([
+        line(x(0), x(1), y(f), y(f), 'grid'),
+        line(x(f), x(f), y(0), y(1), 'grid'),
+        text(L - 8, y(f) + 4, pct(f), 'tick', 'end'),
+        text(x(f), bottom + 21, pct(f), 'tick', f === 1 ? 'end' : 'middle'),
+      ]),
+    ),
+    text(x(0.5), H - 6, 'Republicans voting yes', 'lbl', 'middle', { fill: 'var(--c-R)' }),
   ];
   const targets: Target[] = [];
   for (const i of order) {
     const p = points[i];
     const t = targets.push({ tip: p.tip, pick: i }) - 1;
-    marks.push({ kind: 'circle', cls: 'dot', r: 5, cx: x(p.d), cy: y(p.r), target: t, style: { fill: p.color || `var(${p.passed === false ? '--c-fail' : '--c-pass'})`, fillOpacity: 0.7 } });
+    marks.push({ kind: 'circle', cls: 'dot', r: narrow ? 3.6 : 4.5, cx: x(p.r), cy: y(p.d), target: t, style: DOT_STYLE[p.shape ?? 'dot'](p.color || 'var(--text)') });
   }
   return { w, h: H, label, marks, targets };
 }
@@ -82,7 +86,7 @@ export function partyMapTable({ points }: { points: PartyPoint[] }): DataTable {
 // One bar per roll call in date order; height is Yes minus No (failed votes can dip below
 // zero). Bars sit side by side by index, so same-day votes don't overlap; month names
 // mark where each month starts.
-export type MarginBar = { t: number; margin: number; color: Color; tip: Tip };
+export type MarginBar = { t: number; margin: number; chamber: 'House' | 'Senate'; color: Color; tip: Tip };
 export const MARGIN_BARS_LABEL = 'Each roll call by date; bar height is Yes minus No';
 
 export function marginBarsScene({ bars, label = MARGIN_BARS_LABEL }: { bars: MarginBar[]; label?: string }, w: number): Scene {
@@ -108,7 +112,8 @@ export function marginBarsScene({ bars, label = MARGIN_BARS_LABEL }: { bars: Mar
     if (!prev || new Date(b.t).getUTCMonth() !== new Date(prev.t).getUTCMonth()) months.push({ i, t: b.t });
   });
   const minGap = 56 / band;
-  const shown = months.filter((m, k) => k === 0 || m.i - months[k - 1].i >= minGap);
+  // Each kept label is far enough from the one kept before it.
+  const shown = months.reduce<typeof months>((kept, m) => (!kept.length || m.i - kept[kept.length - 1]!.i >= minGap ? [...kept, m] : kept), []);
   const targets: Target[] = [];
   const marks: Mark[] = [
     ...grid.map((m) => g([line(L, w - R, y(m), y(m), `grid ${m === 0 ? 'base' : ''}`), text(L - 8, y(m) + 4, `${m > 0 ? '+' : ''}${m}`, 'tick', 'end')])),
@@ -119,7 +124,7 @@ export function marginBarsScene({ bars, label = MARGIN_BARS_LABEL }: { bars: Mar
       const h = Math.max(1, Math.abs(y(b.margin) - y(0)));
       const top = b.margin >= 0 ? y(0) - h : y(0);
       const t = targets.push({ tip: b.tip, pick: i }) - 1;
-      return g([rect(r1(cx - bw / 2), r1(top), r1(bw), r1(h), { rx: 1, style: { fill: b.color } }), rect(r1(L + band * i), T, r1(Math.max(band, 1)), PH, { cls: 'hit', target: t })]);
+      return g([rect(r1(cx - bw / 2), r1(top), r1(bw), r1(h), { style: { fill: b.color } }), rect(r1(L + band * i), T, r1(Math.max(band, 1)), PH, { cls: 'hit', target: t })]);
     }),
   ];
   return { w, h: H, label, marks, targets };
@@ -128,9 +133,9 @@ export function marginBarsScene({ bars, label = MARGIN_BARS_LABEL }: { bars: Mar
 export function marginBarsTable({ bars }: { bars: MarginBar[] }): DataTable {
   return {
     caption: 'Roll calls by date with the margin (Yes minus No)',
-    columns: ['Date', 'Margin'],
-    rows: bars.map((b) => [fmtDay(b.t), `${b.margin > 0 ? '+' : ''}${b.margin}`]),
-    numeric: [false, true],
+    columns: ['Date', 'Chamber', 'Margin'],
+    rows: bars.map((b) => [fmtDay(b.t), b.chamber, `${b.margin > 0 ? '+' : ''}${b.margin}`]),
+    numeric: [false, false, true],
   };
 }
 
