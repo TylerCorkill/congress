@@ -351,7 +351,8 @@ describe('BillsScreen', () => {
     for (const label of ['Type', 'Updated from', 'Updated to', 'Sort', 'Per page', /Congress/]) expect(screen.getAllByLabelText(label).length).toBeGreaterThan(0);
   });
 
-  test.each([1.3, 1.5])('at font scale %d the rows stack on a wide screen, their text whole', async (fontScale) => {
+  // Android's 1.3 setting arrives as a float a hair under it.
+  test.each([Math.fround(1.3), 1.3, 1.5])('at font scale %d the rows stack on a wide screen, their text whole', async (fontScale) => {
     await sized(820, fontScale);
     stub = stubFetch(routes());
     await renderWithStore(<BillsScreen params={params()} />);
@@ -370,8 +371,14 @@ describe('BillsScreen', () => {
   });
 
   const scrolled = (y: number) => fireEvent.scroll(list(), { nativeEvent: { contentOffset: { x: 0, y }, contentSize: { width: 390, height: 4000 }, layoutMeasurement: { width: 390, height: 900 } } });
-  const atTop = (index: number | null) => fireEvent(list(), 'viewableItemsChanged', { viewableItems: index === null ? [] : [{ index, key: String(index), isViewable: true, item: {} }], changed: [] });
-  const relayout = () => act(() => new Promise((done) => setTimeout(done, 200)));
+  const seen = (index: number | null) => fireEvent(list(), 'viewableItemsChanged', { viewableItems: index === null ? [] : [{ index, key: String(index), isViewable: true, item: {} }], changed: [] });
+  const wait = (ms: number) => act(() => new Promise((done) => setTimeout(done, ms)));
+  const relayout = () => wait(200);
+  // A row the reader has stopped on.
+  const atTop = async (index: number | null) => {
+    await seen(index);
+    await wait(300);
+  };
 
   test('a change of width keeps the filters, the search text and the row on screen', async () => {
     const toIndex = jest.spyOn(FlatList.prototype, 'scrollToIndex').mockImplementation(() => {});
@@ -412,6 +419,44 @@ describe('BillsScreen', () => {
     toOffset.mockClear();
     await fireEvent(list(), 'scrollToIndexFailed', { index: 2, averageItemLength: 100, highestMeasuredFrameIndex: 0 });
     expect(toOffset).not.toHaveBeenCalled();
+  });
+
+  test('rotation after rotation goes back to the same row, however the scrolls land', async () => {
+    const toIndex = jest.spyOn(FlatList.prototype, 'scrollToIndex').mockImplementation(() => {});
+    await sized(390);
+    stub = stubFetch(routes());
+    await renderWithStore(<BillsScreen params={params()} />);
+    await screen.findAllByTestId('bill-row');
+    await scrolled(900);
+    await atTop(2);
+    // the rows are laid out again before the new width is heard: not the reader's rows
+    await seen(0);
+    await sized(820);
+    await seen(0);
+    await wait(300);
+    expect(toIndex).toHaveBeenLastCalledWith({ index: 2, animated: false });
+    // followed as more rows are measured, and once more when that stops
+    toIndex.mockClear();
+    await fireEvent(list(), 'contentSizeChange', 820, 5000);
+    expect(toIndex).toHaveBeenCalledWith({ index: 2, animated: false });
+    toIndex.mockClear();
+    await wait(1100);
+    expect(toIndex).toHaveBeenCalledWith({ index: 2, animated: false });
+    toIndex.mockClear();
+    await fireEvent(list(), 'contentSizeChange', 820, 5200);
+    expect(toIndex).not.toHaveBeenCalled();
+    // landing short shows the row above, which is still not the reader's
+    await atTop(1);
+    await sized(390);
+    await relayout();
+    expect(toIndex).toHaveBeenLastCalledWith({ index: 2, animated: false });
+    // a drag is the reader's own: what they stop on counts again
+    await fireEvent(list(), 'scrollBeginDrag');
+    await scrolled(700);
+    await atTop(1);
+    await sized(820);
+    await relayout();
+    expect(toIndex).toHaveBeenLastCalledWith({ index: 1, animated: false });
   });
 
   test('a list that got shorter is not scrolled to a row it no longer has', async () => {

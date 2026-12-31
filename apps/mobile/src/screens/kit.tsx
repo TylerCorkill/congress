@@ -670,8 +670,9 @@ type ScrollTo = (target: RefObject<ComponentRef<typeof View> | null>, animated?:
 const ScrollToContext = createContext<ScrollTo>(() => {});
 export const useScrollTo = () => useContext(ScrollToContext);
 
-/** The font scale from which the bill list and bill screen stack their rows. */
-export const STACK_FROM = 1.3;
+/** The font scale from which the bill list and bill screen stack their rows: 1.3, less a
+ * hair, since Android reports its 1.3 setting as 1.2999999523. */
+export const STACK_FROM = 1.29;
 
 // The blocks a screen wants kept on screen when its width changes (a rotation), in reading
 // order. ScreenScroll notes which one is at the top and how far into it, and goes back there
