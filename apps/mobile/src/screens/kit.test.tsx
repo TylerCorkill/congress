@@ -756,6 +756,35 @@ describe('ScreenScroll', () => {
     await act(() => Dimensions.set({ window }));
   });
 
+  test('between two blocks, a change of width keeps how far along the way to the next one the screen was', async () => {
+    const proto = ScrollView.prototype as unknown as Record<string, jest.Mock>;
+    proto.getInnerViewRef.mockReturnValue({});
+    proto.scrollTo.mockClear();
+    const window = Dimensions.get('window');
+    const sized = (width: number) => act(() => Dimensions.set({ window: { ...window, width } }));
+    const at = { first: [200, 100], second: [1300, 400], third: [1800, 100] };
+    const block = (name: keyof typeof at) => ({ current: { measureLayout: (_inner: unknown, done: (x: number, y: number, w: number, h: number) => void) => done(0, at[name][0]!, 0, at[name][1]!) } }) as never;
+    // Out of reading order, to show the order doesn't matter.
+    const blocks = [block('third'), block('second'), block('first')];
+    function Probe() {
+      useKeepPlace(blocks);
+      return null;
+    }
+    await sized(390);
+    await renderWithStore(
+      <ScreenScroll title="Keep" testID="keep">
+        <Probe />
+      </ScreenScroll>,
+    );
+    // halfway from the first block's end (300) to the second (1300)
+    await fireEvent.scroll(screen.getByTestId('keep'), { nativeEvent: { contentOffset: { x: 0, y: 800 }, layoutMeasurement: { width: 390, height: 800 } } });
+    await sized(820);
+    at.second = [700, 200];
+    await act(() => new Promise((done) => setTimeout(done, 200)));
+    expect(proto.scrollTo).toHaveBeenLastCalledWith({ y: 500, animated: false });
+    await act(() => Dimensions.set({ window }));
+  });
+
   test('useScrollTo scrolls the screen to a view', async () => {
     const proto = ScrollView.prototype as unknown as Record<string, jest.Mock>;
     proto.getInnerViewRef.mockReturnValue({});
