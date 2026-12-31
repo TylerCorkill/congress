@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, jest, test } from '@jest/globals';
-import { Dimensions, type ScaledSize } from 'react-native';
+import { Dimensions, FlatList, type ScaledSize } from 'react-native';
 import * as WebBrowser from 'expo-web-browser';
 import { act, fireEvent, renderWithStore, screen, waitFor } from '@congress/test-utils/native';
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
@@ -139,5 +139,15 @@ describe('BillsScreen', () => {
     await fireEvent.changeText(screen.getByLabelText('Filter this page'), 'zzzz-no-match');
     expect(await screen.findByText('No bills on this page match.')).toBeTruthy();
     await scrollAndRefresh(screen, act);
+  });
+
+  test('a new page, set in place, starts at the top', async () => {
+    const scroll = jest.spyOn(FlatList.prototype, 'scrollToOffset').mockImplementation(() => {});
+    stub = stubFetch(routes());
+    const view = await renderWithStore(<BillsScreen params={params()} />);
+    await screen.findAllByTestId('bill-row');
+    scroll.mockClear();
+    await view.rerender(<BillsScreen params={params({ offset: '20' })} />);
+    expect(scroll).toHaveBeenCalledWith({ offset: 0, animated: false });
   });
 });

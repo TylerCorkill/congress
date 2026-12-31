@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, type ReactNode } from 'react';
-import { router, usePathname, useSegments } from 'expo-router';
+import { router, useGlobalSearchParams, usePathname, useSegments } from 'expo-router';
 import { NavigatorProvider, type Navigator } from '@congress/core/nav';
 import { sectionOf, sectionOfCollection } from '@congress/core/sections';
 import { redirectedHref, splitHref } from '@congress/core/legacy';
@@ -16,8 +16,9 @@ import { redirectedHref, splitHref } from '@congress/core/legacy';
 // - any other path opens on top of the current tab's stack (a bill opened from a member
 //   stays in the Members tab, like following a link on the web);
 // - a deep link (no current tab) opens in the tab of its section (sectionOf()).
-// - a push with {scroll: false} to the page already shown (the web's filter and paging
-//   links) replaces the screen in place instead of stacking a copy.
+// - a push with {scroll: false}, or a replace, to the page already shown (the web's filter,
+//   paging and typed-search links) changes that screen's params in place: nothing is stacked
+//   and nothing remounts, so a field keeps its focus and Back still leaves the page.
 
 export const TABS = ['bills', 'members', 'votes', 'browse', 'search'] as const;
 export type TabKey = (typeof TABS)[number];
@@ -83,14 +84,24 @@ function tabOfSegments(segments: string[]): TabKey | undefined {
   return isTab(g) ? g : undefined;
 }
 
+// Gives the focused screen the query of `href`. setParams merges, so the old keys are
+// cleared first (undefined reads as absent everywhere params are parsed).
+function setQuery(href: string, old: string[]) {
+  const cleared = Object.fromEntries(old.map((k) => [k, undefined]));
+  router.setParams({ ...cleared, ...Object.fromEntries(new URLSearchParams(splitHref(href).query)) });
+}
+
 /** @congress/core's Navigator over Expo Router, for the view-models (useNavigator()). */
 export function ExpoNavigatorProvider({ children }: { children: ReactNode }) {
   const segments = useSegments() as string[];
   const pathname = usePathname();
-  const current = useRef<{ tab?: TabKey; pathname: string }>({ pathname });
+  const params = useGlobalSearchParams();
+  const current = useRef<{ tab?: TabKey; pathname: string; query: string[] }>({ pathname, query: [] });
   useEffect(() => {
-    current.current = { tab: tabOfSegments(segments), pathname };
-  }, [segments, pathname]);
+    // The screen's params less the path's own ([id]): what a new query replaces.
+    const query = Object.keys(params).filter((k) => !segments.includes(`[${k}]`));
+    current.current = { tab: tabOfSegments(segments), pathname, query };
+  }, [segments, pathname, params]);
 
   const navigator = useMemo<Navigator>(
     () => ({
@@ -99,13 +110,16 @@ export function ExpoNavigatorProvider({ children }: { children: ReactNode }) {
         const { path } = splitHref(target);
         const { tab, pathname: here } = current.current;
         const own = rootTab(path);
-        if (tab && opts?.scroll === false && path === here) router.replace(tabHref(tab, target));
+        if (opts?.scroll === false && path === here) setQuery(target, current.current.query);
         else if (own && own !== tab) router.navigate(tabHref(own, target));
         else router.push(tabHref(tab ?? tabOf(path), target));
       },
       replace(href) {
         const target = normalizeHref(href);
-        router.replace(tabHref(current.current.tab ?? tabOf(splitHref(target).path), target));
+        const { path } = splitHref(target);
+        const { tab, pathname: here, query } = current.current;
+        if (path === here) setQuery(target, query);
+        else router.replace(tabHref(tab ?? tabOf(path), target));
       },
     }),
     [],
