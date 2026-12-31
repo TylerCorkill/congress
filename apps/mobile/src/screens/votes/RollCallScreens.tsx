@@ -97,12 +97,12 @@ export function HouseVoteScreen(props: { congress: number; session: 1 | 2; roll:
   );
 }
 
-// The web's VoteBody, in points: how far the first thing under the band starts, and the gap
+// The web's VoteBody (the member screen uses it too), in points: how far the first thing under the band starts, and the gap
 // between the sections, on a phone, a tablet and a wide one.
 const UNDER_BAND = { phone: 36, tablet: 48, desktop: 58 };
 const BETWEEN = { phone: 46, tablet: 52, desktop: 60 };
 
-function VoteBody({ children }: { children: React.ReactNode }) {
+export function VoteBody({ children }: { children: React.ReactNode }) {
   const t = useTheme();
   // ScreenScroll has padded by 16 (24 when wide) already.
   return (
