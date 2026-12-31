@@ -3,11 +3,11 @@ import { join } from '@congress/core/format';
 import { useHouseVote } from '@congress/core/views/houseVote';
 import { useSenateVote } from '@congress/core/views/senateVote';
 import { totalsTiles } from '@congress/core/votes';
-import { Loading } from '@congress/ui';
+import { Loading, RecordSection } from '@congress/ui';
 import { Text, useTheme } from '@congress/ui/native';
 import { ErrorBox } from '~/components/common';
 import { Breadcrumbs, DetailHeader, LegendItems, OpenOn, Panel, PanelHead, ScreenScroll, SourceCard, StatTiles, TextLink } from '../kit';
-import { MemberVotes, PartyTable, ResultPill, RollNav, SeatGrid, VoteBreakdown } from './parts';
+import { MemberVoteList, PartyTable, ResultPill, RollNav, SeatGrid } from './parts';
 
 // The roll-call screens: a Senate vote (/vote/senate/{c}/{s}/{roll}, useSenateVote; the
 // web's SenateVoteView) and a House vote (/house-vote/{c}/{s}/{roll}, useHouseVote; the
@@ -78,7 +78,9 @@ export function SenateVoteScreen(props: { congress: number; session: number; rol
               <PartyTable rows={v.parties} />
             </View>
           </View>
-          <MemberVotes data={data} title="How senators voted" note={demoKey ? 'Senators link to their member pages with an API key (matching them needs the member list).' : undefined} />
+          <RecordSection title="How each member voted">
+            <MemberVoteList members={data.members} note={demoKey ? 'Senators link to their member pages with an API key (matching them needs the member list).' : undefined} />
+          </RecordSection>
           <SourceCard apiPath={v.apiPath} senate />
         </>
       )}
@@ -143,10 +145,9 @@ export function HouseVoteScreen(props: { congress: number; session: 1 | 2; roll:
               <PartyTable rows={parties} />
             </>
           )}
-          <Panel>
-            <PanelHead title="How representatives voted" />
-            {members.isLoading ? <Loading msg="Loading how members voted…" /> : members.data ? <VoteBreakdown data={members.data} summary={false} /> : <ErrorBox error={members.error || 'Member votes unavailable.'} />}
-          </Panel>
+          <RecordSection title="How each member voted">
+            {members.isLoading ? <Loading msg="Loading how members voted…" /> : members.data ? <MemberVoteList members={members.data.members} /> : <ErrorBox error={members.error || 'Member votes unavailable.'} />}
+          </RecordSection>
           <SourceCard apiPath={h.apiPath} />
         </>
       )}

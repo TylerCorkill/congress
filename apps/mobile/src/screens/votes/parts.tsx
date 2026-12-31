@@ -1,15 +1,15 @@
-import { useMemo, useState, type ReactNode } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { PARTY_NAME, partyKey, STATES, type PartyKey } from '@congress/core/format';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { AccessibilityInfo, Platform, StyleSheet, View } from 'react-native';
+import { PARTY_NAME, partyKey, type PartyKey } from '@congress/core/format';
+import { countLine, FIRST_ROWS, firstRows, GROUPINGS, isCandidateVote, memberList, partyState, voteChoices, voteWord, type MemberGrouping, type VoteChoice } from '@congress/core/memberList';
 import { memberHref } from '@congress/core/routes';
-import { crossedSet, partyTotalsOf, tallyByParty, voteOutcome, VOTE_LABEL, type PartyTotals, type RollCall, type VoteCast, type VoteMember } from '@congress/core/votes';
-import { Empty, LinkButton, Party, Pill, SearchField, SegmentedControl, Select, VoteTag, type PillTone } from '@congress/ui';
-import { Text, useTheme } from '@congress/ui/native';
-import { CapsHead, Panel, PanelHead, RowLink, TextLink } from '../kit';
+import { partyTotalsOf, voteOutcome, type PartyTotals, type VoteCast, type VoteMember } from '@congress/core/votes';
+import { Button, LinkButton, Party, Pill, RadioGroup, SearchField, Select, type PillTone } from '@congress/ui';
+import { MIN_TOUCH, Text, useTheme } from '@congress/ui/native';
+import { Panel, RowLink } from '../kit';
 
 // Pieces shared by the roll-call screens (/vote/senate/..., /house-vote/...), the bill's
-// Votes tab and the Votes list (apps/web/components/views/votes/parts.tsx and the
-// VoteBreakdown of apps/web/components/votes.tsx).
+// Votes tab and the Votes list (apps/web/components/views/votes/parts.tsx).
 
 // Result pill: tone "passed" (accent) in lists, "law" (success) on a roll call's own screen.
 export function ResultPill({ result, strong = false }: { result: string; strong?: boolean }) {
@@ -119,216 +119,109 @@ export function SeatGrid({ members }: { members: VoteMember[] }) {
   );
 }
 
-// ---------- how members voted ----------
+// ---------- how each member voted (both chambers) ----------
 
-type Show = 'all' | 'Yes' | 'No' | 'crossed';
-type GroupBy = 'state' | 'party' | 'vote';
+const PARTY_TONE = { D: 'dem', R: 'rep', I: 'ind' } as const;
+const VOTE_TONE = { Yes: 'yes', No: 'no', Present: 'muted', 'Not Voting': 'muted' } as const;
 
-// The member list with a Yea / Nay / Crossed party filter and grouping (Senate roll calls).
-export function MemberVotes({ data, title, note }: { data: RollCall; title: string; note?: ReactNode }) {
-  const t = useTheme();
-  const [show, setShow] = useState<Show>('all');
-  const [group, setGroup] = useState<GroupBy>('state');
-  const crossed = useMemo(() => crossedSet(data.members), [data.members]);
-  const list = data.members.filter((m) => (show === 'all' ? true : show === 'crossed' ? crossed.has(m) : m.vote === show));
-  const keyOf = (m: VoteMember) => (group === 'state' ? STATES[m.state] || m.state : group === 'party' ? PARTY_NAME[partyKey(m.party)] : VOTE_LABEL[m.vote]);
-  const sorted = [...list].sort((a, b) =>
-    group === 'vote' ? VOTE_ORDER[a.vote] - VOTE_ORDER[b.vote] || a.state.localeCompare(b.state) : keyOf(a).localeCompare(keyOf(b)) || a.state.localeCompare(b.state) || a.name.localeCompare(b.name),
-  );
-  const groups = new Map<string, VoteMember[]>();
-  for (const m of sorted) groups.set(keyOf(m), [...(groups.get(keyOf(m)) || []), m]);
-  const count = (s: Show) => (s === 'all' ? data.members.length : s === 'crossed' ? crossed.size : data.members.filter((m) => m.vote === s).length);
-  const lines = (ms: VoteMember[]) => (
-    <View style={t.wide ? { flexDirection: 'row', flexWrap: 'wrap', columnGap: 24 } : undefined}>
-      {ms.map((m, i) => (
-        <View key={m.bioguideId || m.lisId || `${m.name}-${i}`} style={t.wide ? { width: '47%' } : undefined}>
-          <MemberLine m={m} />
-        </View>
-      ))}
-    </View>
-  );
+/**
+ * Every member's vote: a "Name or state" search, the vote choice, grouping, and the first 20 rows
+ * until "Show all". It draws no title: put it in a RecordSection. Its logic and wording are
+ * @congress/core/memberList (the web's MemberVoteList).
+ */
+export function MemberVoteList({ members, note }: { members: VoteMember[]; note?: ReactNode }) {
+  const [query, setQuery] = useState('');
+  const [vote, setVote] = useState<VoteChoice>('all');
+  const [group, setGroup] = useState<MemberGrouping>('none');
+  const [all, setAll] = useState(false);
+  const candidates = useMemo(() => isCandidateVote(members), [members]);
+  const choices = useMemo(() => voteChoices(members), [members]);
+  const list = useMemo(() => memberList(members, { query, vote, group }), [members, query, vote, group]);
+  const limit = FIRST_ROWS.phone;
+  const groups = all ? list.groups : firstRows(list.groups, limit);
+  const shown = all ? list.matched : Math.min(limit, list.matched);
+
+  // A new search, choice or grouping goes back to the first rows.
+  const change =
+    <T,>(set: (v: T) => void) =>
+    (v: T) => {
+      set(v);
+      setAll(false);
+    };
 
   return (
-    <Panel padded={false}>
-      <View style={{ gap: 12, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: t.colors.border, paddingHorizontal: 20, paddingVertical: 14 }}>
-        <PanelHead title={title} />
-        <ShowControl
-          aria-label="Show"
-          options={(
-            [
-              ['all', 'All'],
-              ['Yes', 'Yea'],
-              ['No', 'Nay'],
-              ['crossed', 'Crossed party'],
-            ] as [Show, string][]
-          ).map(([k, l]) => [k, `${l} (${count(k)})`])}
-          value={show}
-          onChange={setShow}
-        />
-        <Select
-          aria-label="Group by"
-          options={[
-            { id: 'state', label: 'Group by state' },
-            { id: 'party', label: 'Group by party' },
-            { id: 'vote', label: 'Group by vote' },
-          ]}
-          value={group}
-          onChange={(g) => setGroup(g as GroupBy)}
-        />
-      </View>
-      {list.length ? (
-        <View style={{ paddingHorizontal: 20, paddingTop: 4, paddingBottom: 16, gap: 12 }}>
-          {group === 'state'
-            ? lines(sorted)
-            : [...groups].map(([g, ms]) => (
-                <View key={g} accessibilityLabel={g}>
-                  <Text token="label" tone="muted" caps accessibilityRole="header" style={{ marginTop: 8, marginBottom: 2 }}>
-                    {g} <Text token="label" tone="muted" num>{`· ${ms.length}`}</Text>
-                  </Text>
-                  {lines(ms)}
-                </View>
-              ))}
+    <View style={{ gap: 20 }}>
+      <SearchField label="Name or state" value={query} onChange={change(setQuery)} autoComplete="off" />
+      {!candidates && <RadioGroup label="Vote" options={choices} value={vote} onChange={change(setVote)} />}
+      <Select label="Group by" options={GROUPINGS} value={group} onChange={change(setGroup)} />
+      <ResultLine text={countLine(shown, list)} />
+      {groups.map((g) => (
+        <View key={g.key}>
+          {g.heading ? (
+            <Text token="bodyStrong" accessibilityRole="header">
+              {g.heading}, {g.total}
+            </Text>
+          ) : null}
+          {g.members.map((m, i) => (
+            <MemberRow key={m.bioguideId || m.lisId || `${m.name}-${i}`} m={m} />
+          ))}
         </View>
-      ) : (
-        <Text token="control" tone="muted" style={{ paddingHorizontal: 20, paddingVertical: 24 }}>
-          No members match.
-        </Text>
-      )}
+      ))}
+      {shown < list.matched && <Button variant="primary" style={{ alignSelf: 'flex-start' }} onPress={() => setAll(true)}>{`Show all ${list.matched}`}</Button>}
       {note ? (
-        <Text token="small" tone="muted" style={{ paddingHorizontal: 20, paddingBottom: 16 }}>
+        <Text token="small" tone="muted">
           {note}
         </Text>
       ) : null}
-    </Panel>
+    </View>
   );
 }
 
-function MemberLine({ m }: { m: VoteMember }) {
+// The count line, announced when it changes (not when it first appears).
+function ResultLine({ text }: { text: string }) {
+  const said = useRef(text);
+  useEffect(() => {
+    if (said.current === text) return;
+    said.current = text;
+    // accessibilityLiveRegion is Android only; VoiceOver is told directly.
+    if (Platform.OS === 'ios') AccessibilityInfo.announceForAccessibility(text);
+  }, [text]);
+  return (
+    <View accessibilityLiveRegion="polite">
+      <Text token="small" tone="muted" num>
+        {text}
+      </Text>
+    </View>
+  );
+}
+
+// One element to a screen reader: "Ted Cruz (R-TX), Yes". A link with a Bioguide ID.
+function MemberRow({ m }: { m: VoteMember }) {
   const t = useTheme();
-  const label = VOTE_LABEL[m.vote];
+  const label = `${m.name} ${partyState(m)}, ${voteWord(m)}`;
+  const style = { flexDirection: 'row' as const, alignItems: 'center' as const, gap: 12, minHeight: MIN_TOUCH, paddingVertical: 8, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: t.colors.border };
   const body = (
     <>
-      <Text token="small" weight={600} tone="muted" style={{ width: 34 }}>
-        {m.state}
-      </Text>
-      <Text token="control" tone={m.bioguideId ? 'accent' : 'text'} style={{ flexShrink: 1 }}>
-        {m.name}
-      </Text>
-      <Party style={{ alignSelf: 'center' }} party={m.party}>{partyKey(m.party)}</Party>
-      <View style={{ marginLeft: 'auto' }}>
-        <VoteTag vote={m.vote}>{label}</VoteTag>
+      <View style={{ flex: 1, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', columnGap: 8 }}>
+        <Text token="item" family="serif">
+          {m.name}
+        </Text>
+        <Text token="small" weight={700} tone={PARTY_TONE[partyKey(m.party)]}>
+          {partyState(m)}
+        </Text>
       </View>
+      <Text token="small" weight={700} tone={m.cast ? 'text' : VOTE_TONE[m.vote]} style={{ flexShrink: 1, textAlign: 'right' }}>
+        {voteWord(m)}
+      </Text>
     </>
   );
-  const style = { flexDirection: 'row' as const, alignItems: 'center' as const, gap: 10, minHeight: 44, paddingVertical: 6, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: t.colors.surface2 };
-  const a11y = `${m.name}, ${partyKey(m.party)}-${m.state}: ${label}`;
   return m.bioguideId ? (
-    <RowLink href={memberHref(m.bioguideId)} label={a11y} testID="member-row" style={style}>
+    <RowLink href={memberHref(m.bioguideId)} label={label} testID="member-row" style={style}>
       {body}
     </RowLink>
   ) : (
-    <View accessible accessibilityLabel={a11y} style={style}>
+    <View accessible accessibilityLabel={label} style={style}>
       {body}
     </View>
   );
-}
-
-// ---------- House roll calls: party tally, a Yes/No/Present/Not Voting filter and the members ----------
-
-const CATS: VoteCast[] = ['Yes', 'No', 'Present', 'Not Voting'];
-const PARTY_ROWS: [PartyKey, string][] = [
-  ['D', 'Democrats'],
-  ['R', 'Republicans'],
-  ['I', 'Independents'],
-];
-
-// summary={false} drops the result line and party table (the roll-call screens show their own).
-export function VoteBreakdown({ data, summary = true }: { data: RollCall; summary?: boolean }) {
-  const t = useTheme();
-  const [filter, setFilter] = useState<VoteCast>('Yes');
-  const [q, setQ] = useState('');
-  const tally = useMemo(() => tallyByParty(data), [data]);
-  const rows = PARTY_ROWS.filter(([p]) => CATS.some((c) => tally[p][c]));
-  const needle = q.toLowerCase();
-  const list = data.members
-    .filter((m) => m.vote === filter && (!needle || `${m.name} ${m.state} ${STATES[m.state] || ''}`.toLowerCase().includes(needle)))
-    .sort((a, b) => a.state.localeCompare(b.state) || a.name.localeCompare(b.name));
-  return (
-    <View style={{ gap: 12 }}>
-      {summary && (
-        <>
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 10 }}>
-            <ResultPill result={data.result} strong />
-            <Text token="small" tone="muted" style={{ flexShrink: 1 }}>
-              {data.question}
-            </Text>
-            {data.source ? (
-              <TextLink href={data.source} token="small" external>
-                Source
-              </TextLink>
-            ) : null}
-          </View>
-          <View style={{ borderWidth: StyleSheet.hairlineWidth, borderColor: t.colors.border, borderRadius: t.radii.control, overflow: 'hidden' }}>
-            <CapsHead>Party · Yes · No · Present · Not voting</CapsHead>
-            {[...rows, ['all', 'Total'] as const].map(([p, name]) => (
-              <View key={p} accessible accessibilityLabel={`${name}: ${tally[p].Yes} yes, ${tally[p].No} no, ${tally[p].Present} present, ${tally[p]['Not Voting']} not voting`} style={{ flexDirection: 'row', paddingHorizontal: 20, paddingVertical: 8, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: t.colors.border }}>
-                <Text token="control" style={{ flex: 1 }}>
-                  {name}
-                </Text>
-                {CATS.map((c) => (
-                  <Text key={c} token="control" num tone={c === 'Yes' ? 'yes' : c === 'No' ? 'no' : 'text'} style={{ width: 48, textAlign: 'right' }}>
-                    {tally[p][c]}
-                  </Text>
-                ))}
-              </View>
-            ))}
-          </View>
-        </>
-      )}
-      <ShowControl aria-label="Show members who voted" options={CATS.map((c) => [c, `${c} (${tally.all[c]})`] as [typeof c, string])} value={filter} onChange={setFilter} />
-      <SearchField aria-label="Find a member or state" placeholder="Find a member or state…" value={q} onChange={setQ} />
-      {list.length ? (
-        <View style={t.wide ? { flexDirection: 'row', flexWrap: 'wrap', columnGap: 24 } : undefined}>
-          {list.map((m, i) => {
-            const a11y = `${m.name}, ${partyKey(m.party)}, ${STATES[m.state] || m.state}: ${m.vote}`;
-            const style = { flexDirection: 'row' as const, alignItems: 'center' as const, gap: 10, paddingVertical: 8, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: t.colors.surface2 };
-            const body = (
-              <>
-                <Party style={{ alignSelf: 'center' }} party={m.party} />
-                <View style={{ flex: 1 }}>
-                  <Text weight={500}>{m.name}</Text>
-                  <Text token="small" tone="muted">
-                    {STATES[m.state] || m.state}
-                  </Text>
-                </View>
-                <VoteTag vote={m.vote} />
-              </>
-            );
-            return (
-              <View key={m.bioguideId || `${m.lisId || m.name}-${i}`} style={t.wide ? { width: '47%' } : undefined}>
-                {m.bioguideId ? (
-                  <RowLink href={memberHref(m.bioguideId)} label={a11y} testID="member-row" style={style}>
-                    {body}
-                  </RowLink>
-                ) : (
-                  <View accessible accessibilityLabel={a11y} style={style}>
-                    {body}
-                  </View>
-                )}
-              </View>
-            );
-          })}
-        </View>
-      ) : (
-        <Empty>No members.</Empty>
-      )}
-    </View>
-  );
-}
-
-// A filter with counts: segments on tablets, where the labels fit; a menu on phones.
-function ShowControl<K extends string>({ options, value, onChange, 'aria-label': label }: { options: [K, string][]; value: K; onChange: (k: K) => void; 'aria-label': string }) {
-  const t = useTheme();
-  if (t.wide) return <SegmentedControl aria-label={label} options={options} value={value} onChange={onChange} />;
-  return <Select aria-label={label} options={options.map(([id, l]) => ({ id, label: l }))} value={value} onChange={(k) => onChange(k as K)} />;
 }
