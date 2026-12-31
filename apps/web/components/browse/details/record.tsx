@@ -3,48 +3,22 @@
 import Link from 'next/link';
 import { useRef } from 'react';
 import { flushSync } from 'react-dom';
-import { useSubList } from '@congress/core/browse/details';
-import { BOUND_DAY_WORDS, CRS_WORDS, DAILY_WORDS, REQUIREMENT_WORDS, requirementRecords, useBoundRecord, useCrsReport, useDailyRecord, useRequirement, type BoundPart, type CrsOther, type DailyArticle } from '@congress/core/browse/records';
+import { BOUND_DAY_WORDS, CRS_WORDS, DAILY_WORDS, REQUIREMENT_WORDS, useBoundRecord, useCrsReport, useDailyRecord, useRequirement, type BoundPart, type CrsOther, type DailyArticle } from '@congress/core/browse/records';
 import { toError } from '@congress/core/fetching';
-import { useDemoKey } from '@congress/core/store';
 import { linkCitations } from '@/lib/citations';
 import { SafeHtml } from '../../ui';
 import { CopyLink, SourceCard } from '../../page';
-import { DetailLayout as Layout, Button, Frame, LinkButton, LoadingRows, Notice, Pager, RecordHero, RecordList, RecordSection, RadioGroup, SearchField, StatTiles, cx } from '@congress/ui';
+import { DetailLayout as Layout, Button, Frame, LinkButton, LoadingRows, Notice, RecordHero, RecordSection, RadioGroup, SearchField, StatTiles, cx } from '@congress/ui';
 import { VoteBody } from '../../views/votes/parts';
-import { Main } from './shared';
+import { Main, SubList } from './shared';
 import { GlanceFrame, HeroActions, PageEnd } from './pageParts';
 
 // Record section detail pages: House requirements, CRS reports, daily and bound Congressional
 // Record. Their data is @congress/core/browse/records.
 // Routes mirror the congress.gov API path (app/nomination/[congress]/[id], ...), so apiHref() links straight here.
 
-// One page of the matched communications, newest first: the API lists them oldest first, so
-// the list is paged back from the end.
-function Matched({ comms, offset, onRetry }: { comms: ReturnType<typeof useRequirement>['comms']; offset: number; onRetry: () => void }) {
-  const demoKey = useDemoKey();
-  const { q, items, details, total, pageSize } = useSubList({ ...comms, offset });
-  if (q.loading) return <LoadingRows label="Loading communications" />;
-  if (q.error)
-    return (
-      <Notice urgent action={<Button onPress={onRetry}>Try again</Button>}>
-        {toError(q.error).message}
-      </Notice>
-    );
-  return (
-    <>
-      {items.length ? (
-        <RecordList records={requirementRecords(items, comms.cfg, details, demoKey)} />
-      ) : (
-        <p className="m-0 text-muted">{total ? REQUIREMENT_WORDS.past : comms.empty}</p>
-      )}
-      <Pager offset={offset} size={pageSize} total={total} hrefFor={comms.hrefFor} labels={REQUIREMENT_WORDS.pager} />
-    </>
-  );
-}
-
 export function RequirementView({ number, offset }: { number: number; offset: number }) {
-  const { q, m, comms, allHref, refresh } = useRequirement({ number });
+  const { q, m, comms, allHref } = useRequirement({ number });
   return (
     <Main q={{ ...q, data: m }} title={`Requirement ${number}`} msg="Loading requirement…" notFound="Requirement not found.">
       {(m) => (
@@ -53,7 +27,8 @@ export function RequirementView({ number, offset }: { number: number; offset: nu
           <VoteBody>
             <Layout aside={<GlanceFrame facts={m.glance} />}>
               <RecordSection title={REQUIREMENT_WORDS.list}>
-                <Matched comms={comms} offset={offset} onRetry={refresh} />
+                {/* the API lists them oldest first, so the list is paged back from the end: newest first */}
+                <SubList {...comms} offset={offset} past={REQUIREMENT_WORDS.past} />
                 <p className="m-0">
                   <Link href={allHref} className="inline-flex min-h-11 items-center underline underline-offset-4">
                     {REQUIREMENT_WORDS.all}

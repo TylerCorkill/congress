@@ -425,9 +425,8 @@ describe('Record pages', () => {
   test('RequirementView: the matched communications, newest first', async () => {
     const m = { band: { number: 'House requirement 8070', status: '1 communication has been matched to it.' }, title: 'Review of rules', glance: [{ label: 'Status', values: [{ text: 'Inactive' }] }], apiPath: 'house-requirement/8070' };
     const cfg = { keyOf: () => 'k', row: () => ({ href: '/house-communication/119/ec/1', num: 'EC-1', title: 'A rule' }) };
-    const refresh = jest.fn();
-    set(recordHooks.useRequirement, { q: ok, m, comms: { ...comms, cfg }, allHref: '/browse/house-communications', refresh });
-    const list = (over = {}) => set(detailHooks.useSubList, { q: { loading: false }, items: [{}], details: new Map(), total: 120, pageSize: 50, ...over });
+    set(recordHooks.useRequirement, { q: ok, m, comms: { ...comms, cfg }, allHref: '/browse/house-communications' });
+    const list = (over = {}) => set(detailHooks.useSubList, { q: { loading: false }, items: [{}], details: new Map(), total: 120, pageSize: 50, pagerLabels: ['Newer', 'Older'], ...over });
     list();
     const view = <RequirementView number={8070} offset={0} />;
     const { rerender } = renderWithStore(view);
@@ -440,13 +439,13 @@ describe('Record pages', () => {
 
     list({ q: { loading: true } });
     rerender(<RequirementView number={8070} offset={0} />);
-    expect(screen.getByText('Loading communications')).toBeInTheDocument();
+    expect(screen.getByText('Loading…')).toBeInTheDocument();
 
     list({ q: { loading: false, error: new Error('boom') } });
     rerender(<RequirementView number={8070} offset={0} />);
     expect(screen.getByRole('alert')).toHaveTextContent('boom');
     await userEvent.click(screen.getByRole('button', { name: 'Try again' }));
-    expect(refresh).toHaveBeenCalled();
+    expect(detailHooks.useSubList).toHaveBeenLastCalledWith(expect.objectContaining({ refresh: 1 }));
 
     list({ items: [], total: 0 });
     rerender(<RequirementView number={8070} offset={0} />);

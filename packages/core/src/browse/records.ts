@@ -9,7 +9,6 @@ import { day, join, lc, legLabel, listDate, longDay, ordinal, safeUrl, uniqBy } 
 import { apiHref, collectionHref, legHref, withParams } from '../routes';
 import { useAppDispatch, useDemoKey, type AppDispatch } from '../store';
 import { houseCommRows } from './collections';
-import { listRows, type RowConfig } from './rows';
 import { factDate, pageFacts, stepDate } from './recordPage';
 import { opts, refetchAll, run, sectionCrumbs, useAll, type Fact, type RecordGroup } from './details';
 import { pageNum } from './record';
@@ -26,7 +25,6 @@ export const REQUIREMENT_WORDS = {
   none: 'No communications have been matched to this requirement.',
   /** An `?offset=` past the last row. */
   past: 'There are no communications on this page.',
-  pager: ['Newer', 'Older'] as [string, string],
 };
 
 // How many communications are matched, as a sentence; nothing when the API gives no count.
@@ -34,20 +32,6 @@ function matchedSentence(count: number | undefined) {
   if (count == null) return undefined;
   if (!count) return 'No communications have been matched to it.';
   return count === 1 ? '1 communication has been matched to it.' : `${count.toLocaleString('en-US')} communications have been matched to it.`;
-}
-
-/** The matched communications as rows of the record list. */
-export function requirementRecords<T, D>(items: T[], cfg: RowConfig<T, D>, details: Map<string, D | null>, demoKey: boolean) {
-  return listRows(items, cfg, details, demoKey).map(({ k, r, pending }) => ({
-    key: k,
-    href: r.href || undefined,
-    number: r.num || '',
-    title: r.title || r.fallback || 'Untitled',
-    meta: r.line || undefined,
-    status: r.status || undefined,
-    date: r.date || undefined,
-    loading: pending && !r.title,
-  }));
 }
 
 export function useRequirement({ number }: { number: number }) {

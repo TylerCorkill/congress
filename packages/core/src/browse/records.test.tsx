@@ -3,7 +3,7 @@ import { act, waitFor } from '@testing-library/react';
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import { renderHookWithStore } from '@congress/test-utils/render';
 import { makeStore } from '../store';
-import { requirementRecords, useBoundRecord, useCrsReport, useDailyRecord, useRequirement } from './records';
+import { useBoundRecord, useCrsReport, useDailyRecord, useRequirement } from './records';
 
 let stub: FetchStub;
 afterEach(() => stub?.restore());
@@ -535,18 +535,6 @@ describe('useRequirement, the rebuilt page', () => {
     expect(await rows(1)).toEqual([['From', 'Agencies'], ['Frequency', 'Annual'], ['Legal authority', '5 U.S.C. 801'], ['Status', 'Inactive']]);
     expect(await rows(2)).toEqual([['From', 'Secretary | FAA'], ['Status', 'Active'], ['Parent agency', 'Transportation']]);
     expect(await rows(3)).toEqual([]);
-  });
-
-  test('rows of the matched list', () => {
-    const cfg = {
-      keyOf: (x: { id: number }) => String(x.id),
-      enrich: () => async () => null,
-      row: (x: { id: number }) => (x.id === 1 ? { href: '/x', num: 'EC-1', title: 'T', line: 'L', status: 'S', date: 'Dec 1' } : x.id === 2 ? { num: 'EC-2', fallback: 'Executive Communication' } : {}),
-    };
-    const rows = requirementRecords([{ id: 1 }, { id: 2 }, { id: 3 }], cfg, new Map([['3', null]]), false);
-    expect(rows[0]).toEqual({ key: '1', href: '/x', number: 'EC-1', title: 'T', meta: 'L', status: 'S', date: 'Dec 1', loading: false });
-    expect(rows[1]).toMatchObject({ title: 'Executive Communication', loading: true, meta: undefined });
-    expect(rows[2]).toMatchObject({ number: '', title: 'Untitled', loading: false, href: undefined });
   });
 });
 
