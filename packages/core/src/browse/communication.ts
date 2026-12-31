@@ -8,7 +8,7 @@ import { apiHref, collectionHref } from '../routes';
 import { useAppDispatch, useDemoKey, type AppDispatch } from '../store';
 import { sentenceDate } from '../voteSentences';
 import { houseCommRows, senateCommRows } from './collections';
-import { collectionCrumbs, refetchAll, run, sub0, type Fact, type RecordGroup } from './details';
+import { collectionCrumbs, hasNumber, refetchAll, run, sub0, type Fact, type RecordGroup } from './details';
 import { factDate, pageFacts, type PageLink } from './recordPage';
 
 // /house-communication/{c}/{type}/{n} and /senate-communication/{c}/{type}/{n} (one page,
@@ -131,7 +131,7 @@ export function useCommunication({ prefix, congress, type, number }: { prefix: '
         section: 'Referred to',
         items: (c.committees || []).map((x) => ({ label: join(x.name || String(x.systemCode || '').toUpperCase(), x.chamber, x.referralDate && day(x.referralDate)), href: apiHref(x.url) })),
       },
-      { section: 'Reporting requirement', items: (c.matchingRequirements || []).map((r) => ({ label: `Requirement ${r.number}`, href: `/house-requirement/${r.number}` })) },
+      { section: 'Reporting requirement', items: (c.matchingRequirements || []).filter(hasNumber).map((r) => ({ label: `Requirement ${r.number}`, href: `/house-requirement/${r.number}` })) },
       { section: 'House documents', items: (c.houseDocument || []).map((d) => ({ label: join(d.citation, d.title) })) },
     ];
     return {
@@ -177,7 +177,7 @@ export function useCommunication({ prefix, congress, type, number }: { prefix: '
         ['Congress', ordinal(congress)],
         ['Legal authority', c.legalAuthority],
       ]),
-      requirements: (c.matchingRequirements ?? []).map((r) => ({ label: `Requirement ${r.number}`, href: `/house-requirement/${r.number}` })),
+      requirements: (c.matchingRequirements ?? []).filter(hasNumber).map((r) => ({ label: `Requirement ${r.number}`, href: `/house-requirement/${r.number}` })),
       documents: (c.houseDocument ?? []).map((d) => join(d.citation, d.title)).filter(Boolean),
       more: { label: `All ${house} communications`, href: collectionHref(`${lc(house)}-communications`) },
     };

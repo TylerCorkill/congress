@@ -8,7 +8,7 @@ import { amdtLabel, day, join, lc, legLabel, ordinal, uniqBy } from '../format';
 import { amendmentHref, apiHref, billHref, collectionHref, legHref, memberHref, treatyHref } from '../routes';
 import { amendmentAction, amendmentStatusSentence, withoutLeadIn } from '../sentences';
 import type { VoteRef } from '../votes';
-import { opts, refetchAll, run, useAll } from './details';
+import { hasNumber, opts, refetchAll, run, useAll } from './details';
 import { citedVote, factDate, pageFacts, voteLink, type PageHistory } from './recordPage';
 
 // /amendment/{congress}/{type}/{number}: the amendment, its actions (and the roll calls
@@ -119,10 +119,11 @@ export function useAmendment({ congress, type, number }: { congress: number; typ
     const amendment = a.amendedAmendment as Amended | undefined;
     const treaty = a.amendedTreaty as Amended | undefined;
     const link = (x: Amended, text: string, href: string | null) => ({ text, href: apiHref(x.url) || href });
-    const billLink = bill && link(bill, legLabel(bill.type, bill.number), legHref(bill.congress, bill.type, bill.number));
+    const billLink = bill && hasNumber(bill) ? link(bill, legLabel(bill.type, bill.number), legHref(bill.congress, bill.type, bill.number)) : undefined;
+    const treatyNumber = treaty?.treatyNumber || treaty?.number;
     const treatyLink =
-      treaty && link(treaty, `Treaty Doc. ${treaty.congress}-${treaty.treatyNumber || treaty.number}`, treatyHref(treaty.congress, treaty.treatyNumber || treaty.number));
-    const amendmentLink = amendment && link(amendment, amdtLabel(amendment.type, amendment.number), amendmentHref(amendment.congress, amendment.type, amendment.number));
+      treaty && treaty.congress && treatyNumber ? link(treaty, `Treaty Doc. ${treaty.congress}-${treatyNumber}`, treatyHref(treaty.congress, treatyNumber)) : undefined;
+    const amendmentLink = amendment && hasNumber(amendment) ? link(amendment, amdtLabel(amendment.type, amendment.number), amendmentHref(amendment.congress, amendment.type, amendment.number)) : undefined;
     // What it changes directly, then the bill, both as its own record names them.
     const direct = amendmentLink || treatyLink;
     const amends = [direct, billLink].filter((x) => !!x);
@@ -165,7 +166,7 @@ export function useAmendment({ congress, type, number }: { congress: number; typ
         ['Proposed', factDate(a.proposedDate)],
         ['Cosponsors', a.cosponsors?.count?.toLocaleString()],
       ]),
-      more: bill
+      more: bill && hasNumber(bill)
         ? { label: 'The bill’s amendments', href: billHref(bill.congress, bill.type, bill.number) }
         : { label: 'All amendments', href: collectionHref('amendments') },
     };
@@ -182,7 +183,7 @@ export function useAmendment({ congress, type, number }: { congress: number; typ
   }, [a, congress, type, number]);
 
   /** Amendments to this one, as list items. */
-  const amendmentItems = (amendments.data || []).map((x) => ({
+  const amendmentItems = (amendments.data || []).filter(hasNumber).map((x) => ({
     key: `${x.type}-${x.number}`,
     href: amendmentHref(x.congress, x.type, x.number),
     label: amdtLabel(x.type, x.number),

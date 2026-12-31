@@ -156,16 +156,19 @@ export const committeeItems = (list: CommitteeRef[] = []): RecordLink[] =>
     sub: join(c.chamber, c.referralDate && `referred ${day(c.referralDate)}`, ...(c.activities || []).map((a) => `${a.name} · ${day(a.date)}`)),
   }));
 
+/** A reference is only listed with its number: without one there is nothing to call it or link to. */
+export const hasNumber = (x: { number?: unknown }) => x.number != null && x.number !== '';
+
 type LegRef = { url?: string; congress?: number; type?: string; number?: string | number; title?: string };
 export const legItems = (list: LegRef[] = []): RecordLink[] =>
-  list.map((b) => ({
+  list.filter(hasNumber).map((b) => ({
     href: apiHref(b.url) || legHref(b.congress, b.type, b.number),
     label: legLabel(b.type, b.number),
     sub: join(b.title && clip(b.title, 90), b.congress && `${ordinal(b.congress)} Congress`),
   }));
 
 export const treatyItems = (list: { url?: string; congress?: number; number?: number | string; part?: string }[] = []): RecordLink[] =>
-  list.map((x) => ({ href: apiHref(x.url), label: `Treaty Doc. ${x.congress}-${x.number}${x.part || ''}` }));
+  list.filter((x) => x.congress && hasNumber(x)).map((x) => ({ href: apiHref(x.url), label: `Treaty Doc. ${x.congress}-${x.number}${x.part || ''}` }));
 
 // Text versions come as [{formats: [...]}] or flat [{type, url}].
 export type TextFormat = { url?: string; type?: string; isErrata?: string };
