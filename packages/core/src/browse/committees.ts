@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo } from 'react';
+import { skipToken } from '@reduxjs/toolkit/query';
 import * as G from '@congress/api/generated';
 import { congressApi as api } from '@congress/api/generated';
 import { useRefresh } from '../fetching';
@@ -229,6 +230,17 @@ export function usePrint({ congress, chamber, jacket }: { congress: number; cham
 
 const videoSite = (url: unknown) => (/youtube/i.test(String(url)) ? 'YouTube' : /senate\.gov/i.test(String(url)) ? 'Senate.gov' : /house\.gov/i.test(String(url)) ? 'House.gov' : 'congress.gov');
 
+/** A witness as a meeting lists them: the name, then position and organization. */
+export type Witness = { name: string; role: string };
+const witnessRows = (list: { name?: string; position?: string; organization?: string }[] = []): Witness[] =>
+  list.map((w) => ({ name: w.name || '', role: join(w.position, w.organization) }));
+
+/** The meeting a hearing links to, read from the link's own url (not from the hearing); null: none. */
+export function meetingArg(url?: string): { congress: number; chamber: Chamber; eventId: string } | null {
+  const m = /\/committee-meeting\/(\d+)\/(house|senate|joint)\/(\d+)\/?(?:[?#]|$)/i.exec(url || '');
+  return m ? { congress: Number(m[1]), chamber: m[2]!.toLowerCase() as Chamber, eventId: m[3]! } : null;
+}
+
 export function useMeeting({ congress, chamber, id }: { congress: number; chamber: Chamber; id: string }) {
   const q = G.useGetCommitteeMeetingByCongressChamberAndEventIdQuery({ congress, chamber, eventId: id });
   const mt = q.data?.committeeMeeting;
@@ -241,7 +253,7 @@ export function useMeeting({ congress, chamber, id }: { congress: number; chambe
       ...(mt.witnessDocuments || []).map((d) => ({ url: d.url, label: d.documentType, sub: join('Witness document', d.format, decodeURIComponent(String(d.url).split('/').pop() || '')) })),
     ].filter((d) => safeUrl(d.url));
     const videos = (mt.videos || []).map((v) => ({ url: v.url, label: videoSite(v.url) }));
-    const witnesses = (mt.witnesses || []).map((w) => ({ name: w.name || '', role: join(w.position, w.organization) }));
+    const witnesses = witnessRows(mt.witnesses);
     const linked: RecordGroup[] = [
       { section: 'Committees', items: committeeItems(mt.committees) },
       { section: 'Related bills', items: legItems(related.bills) },
@@ -286,6 +298,9 @@ export function useMeeting({ congress, chamber, id }: { congress: number; chambe
 export function useHearing({ congress, chamber, jacket }: { congress: number; chamber: Chamber; jacket: number }) {
   const q = G.useGetHearingByCongressChamberAndJacketNumberQuery({ congress, chamber, jacketNumber: jacket });
   const h = q.data?.hearing;
+  // A hearing has no witnesses of its own; its linked meeting may. The page never waits for it.
+  const meeting = G.useGetCommitteeMeetingByCongressChamberAndEventIdQuery(meetingArg(h?.associatedMeeting?.url) ?? skipToken);
+  const witnessList = meeting.currentData?.committeeMeeting?.witnesses;
   const m = useMemo(() => {
     if (!h) return undefined;
     return {
@@ -307,8 +322,9 @@ export function useHearing({ congress, chamber, jacket }: { congress: number; ch
         },
       ] as RecordGroup[],
       transcript: (h.formats || []) as TextLink[],
+      witnesses: witnessRows(witnessList),
       apiPath: `hearing/${congress}/${chamber}/${jacket}`,
     };
-  }, [h, congress, chamber, jacket]);
-  return { q, m, refreshing: q.isFetching && !q.isLoading, refresh: () => refetchAll(q) };
+  }, [h, witnessList, congress, chamber, jacket]);
+  return { q, m, refreshing: q.isFetching && !q.isLoading, refresh: () => refetchAll(q, meeting) };
 }

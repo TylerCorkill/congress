@@ -369,3 +369,61 @@ describe('useHearing', () => {
     expect(s.result.current.m?.crumbs.at(-1)).toEqual(['Jacket 51', null]);
   });
 });
+
+describe("useHearing's witnesses", () => {
+  const H = '/api/cg/hearing/119/senate/7';
+  // The meeting's Congress, chamber and event differ from the hearing's: they come from the url.
+  const M = '/api/cg/committee-meeting/118/house/456';
+  const link = { eventId: '999', url: 'https://api.congress.gov/v3/committee-meeting/118/house/456?format=json' };
+  const hearing = (associatedMeeting?: object) => ({ body: { hearing: { title: 'A hearing', associatedMeeting } } });
+  const render = () => renderHookWithStore(() => useHearing({ congress: 119, chamber: 'senate', jacket: 7 }));
+  const meetingCalls = () => stub.calls.filter((c) => c.path.includes('committee-meeting'));
+
+  test("the linked meeting's, in its order; refresh reloads it", async () => {
+    stub = stubFetch({
+      [H]: hearing(link),
+      [M]: { body: { committeeMeeting: { witnesses: [{ name: 'Mr. B', position: 'CEO', organization: 'Org' }, { name: 'Dr. A' }] } } },
+    });
+    const { result } = render();
+    await waitFor(() => expect(result.current.m?.witnesses).toEqual([{ name: 'Mr. B', role: 'CEO · Org' }, { name: 'Dr. A', role: '' }]));
+    act(() => result.current.refresh());
+    await waitFor(() => expect(stub.callsTo(M)).toHaveLength(2));
+    expect(result.current.m?.witnesses).toHaveLength(2);
+  });
+
+  test('the hearing shows before the meeting answers', async () => {
+    stub = stubFetch({ [H]: hearing(link), [M]: { body: { committeeMeeting: { witnesses: [{ name: 'A' }] } } } });
+    const release = stub.hold(M);
+    const { result } = render();
+    await waitFor(() => expect(result.current.m?.title).toBe('A hearing'));
+    expect(result.current.m?.witnesses).toEqual([]);
+    release();
+    await waitFor(() => expect(result.current.m?.witnesses).toHaveLength(1));
+  });
+
+  test.each([
+    ['no link', undefined],
+    ['a link with no url', { eventId: '456' }],
+    ['a link that does not parse', { eventId: '456', url: 'https://api.congress.gov/v3/committee-meeting/118/nochamber/456' }],
+  ])('%s: no request, no witnesses', async (_, associatedMeeting) => {
+    stub = stubFetch({ [H]: hearing(associatedMeeting) });
+    const { result } = render();
+    await waitFor(() => expect(result.current.m?.title).toBe('A hearing'));
+    expect(result.current.m?.witnesses).toEqual([]);
+    act(() => result.current.refresh());
+    await waitFor(() => expect(stub.callsTo(H)).toHaveLength(2));
+    expect(meetingCalls()).toEqual([]);
+  });
+
+  test.each([
+    ['a meeting without witnesses', { body: { committeeMeeting: {} } }],
+    ['a failed meeting request', { status: 500, body: { error: 'x' } }],
+  ])('%s: no witnesses and no error', async (_, reply) => {
+    stub = stubFetch({ [H]: hearing(link), [M]: reply });
+    const { result } = render();
+    await waitFor(() => expect(meetingCalls()).toHaveLength(1));
+    await waitFor(() => expect(result.current.m?.title).toBe('A hearing'));
+    expect(result.current.m?.witnesses).toEqual([]);
+    expect(result.current.q.error).toBeUndefined();
+  });
+});
