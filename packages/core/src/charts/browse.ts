@@ -171,7 +171,7 @@ export function nominationVotes(lists: (SenateVoteList | undefined)[], congress:
         href: `/nomination/${congress}/${id}`,
         tip: [
           { head: [{ b: v.title || v.issue }] },
-          { text: `${fmtDay(toT(v.date))} · Senate roll call ${v.roll}` },
+          { text: `${fmtDay(toT(v.date))}, Senate roll call ${v.roll}` },
           { text: `${v.yeas}–${v.nays} · ${v.result}` },
           { hint: `Click to open ${v.issue}` },
         ],

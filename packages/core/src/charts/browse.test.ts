@@ -209,7 +209,7 @@ describe('nominations', () => {
     expect(out[0]).toMatchObject({ kind: 'confirm', margin: 2, passed: true, href: '/nomination/119/12-3', t: Date.UTC(2025, 1, 3) });
     expect(out[0].tip).toEqual([
       { head: [{ b: 'A title' }] },
-      { text: 'Feb 3, 2025 · Senate roll call 1' },
+      { text: 'Feb 3, 2025, Senate roll call 1' },
       { text: '51–49 · Nomination Confirmed' },
       { hint: 'Click to open PN12-3' },
     ]);

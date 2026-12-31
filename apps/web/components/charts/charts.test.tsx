@@ -139,6 +139,7 @@ describe('core', () => {
       ['red', 'a'],
       ['transparent', 'b', { boxShadow: 'inset 0 0 0 2px blue' }],
     ]);
+    expect(legendOf([{ color: 'red', text: 'c', shape: 'cross' }])).toEqual([['red', 'c', { borderRadius: 0, clipPath: expect.stringMatching(/^polygon\(/) }]]);
     render(<Legend items={[['red', 'Red'], ['blue', 'Blue', { opacity: 0.5 }]]} />);
     expect(screen.getByText('Blue').querySelector('i')).toHaveStyle({ opacity: '0.5' });
 

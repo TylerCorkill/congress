@@ -141,7 +141,15 @@ export function Legend({ items }: { items: LegendItem[] }) {
         const c = resolveColor(it.color, t.colors);
         return (
           <View key={it.text} style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-            <View style={[{ width: size, height: size, borderRadius: size / 2 }, it.shape === 'ring' ? { borderWidth: 2, borderColor: c } : { backgroundColor: c }]} />
+            {it.shape === 'cross' ? (
+              <View testID="cross" style={{ width: size, height: size, justifyContent: 'center' }}>
+                {['45deg', '-45deg'].map((turn) => (
+                  <View key={turn} style={{ position: 'absolute', width: size * 1.3, left: -size * 0.15, height: 2, backgroundColor: c, transform: [{ rotate: turn }] }} />
+                ))}
+              </View>
+            ) : (
+              <View style={[{ width: size, height: size, borderRadius: size / 2 }, it.shape === 'ring' ? { borderWidth: 2, borderColor: c } : { backgroundColor: c }]} />
+            )}
             <Text style={[t.text('small'), { color: t.colors.muted }]}>{it.text}</Text>
           </View>
         );
