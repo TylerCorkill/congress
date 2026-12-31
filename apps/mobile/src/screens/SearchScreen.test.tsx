@@ -104,6 +104,16 @@ describe('SearchScreen', () => {
     expect(screen.queryByText('Became law')).toBeNull();
   });
 
+  test('a tablet puts the Congress beside the result, and above it at large text', async () => {
+    stub = stubFetch(routes());
+    for (const [fontScale, flexDirection] of [[1, 'row'], [2, 'column']] as const) {
+      jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 1024, height: 768, scale: 2, fontScale } as ScaledSize);
+      const r = await renderWithStore(<SearchScreen q="hr3684" congress={C} />);
+      expect(await screen.findByLabelText(/It became law/)).toHaveStyle({ flexDirection });
+      await r.unmount();
+    }
+  });
+
   test('member names: matches, none, error', async () => {
     stub = stubFetch(routes());
     await renderWithStore(<SearchScreen q="Wyden" congress={C} />);

@@ -4,7 +4,7 @@ import { useNavigator } from '@congress/core/nav';
 import { COLUMNS, LOADING_DETAILS, PHRASE_COLUMNS, VOTE_COLUMNS, type ListRecord, type RecordListProps, type RecordRowProps, type StatusLayout } from './RecordList.types';
 import { hasContent } from './RecordPage.types';
 import { BesideFrames } from './native/frameCell';
-import { inText, Text, useFocusRing } from './native/Text';
+import { inText, keepTags, Text, useFocusRing } from './native/Text';
 import { MIN_TOUCH, useLargeText, useTheme } from './native/theme';
 
 // Native RecordList and RecordRow (RecordList.tsx): the same columns at 700 and 1100,
@@ -113,7 +113,7 @@ export function RecordRow({
       </View>
       <View style={columns && { flex: 1, minWidth: 0 }}>
         <RowTitle title={title} href={href} testID={testID} />
-        {loading ? <Text tone="muted">{LOADING_DETAILS}</Text> : hasContent(meta) && <View>{inText(meta, { tone: 'muted' })}</View>}
+        {loading ? <Text tone="muted">{LOADING_DETAILS}</Text> : hasContent(meta) && <View>{inText(keepTags(meta), { tone: 'muted' })}</View>}
         {sentence && hasStatus && <View style={{ marginTop: 3 }}>{inText(status)}</View>}
       </View>
       {(phrase || date) && <View style={columns ? { width: columns[1], paddingTop: pad } : { marginTop: 4 }}>{third()}</View>}

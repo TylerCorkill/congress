@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Pressable, ScrollView, View, type StyleProp, type ViewStyle } from 'react-native';
+import { Pressable, ScrollView, View, type StyleProp, type ViewStyle, useWindowDimensions } from 'react-native';
 import { STATE_STEPS, stateScale, tileText } from '@congress/core/charts/fingerprint';
 import { useNavigator } from '@congress/core/nav';
 import { Text, useFocusRing } from './native/Text';
@@ -18,6 +18,8 @@ const GAP = 4;
 const MIN_TILE = 44;
 const MAX_TILE = 70;
 const CHOSEN = 3;
+// a code or number too wide for its tile shrinks instead of reaching the edges
+const FIT = { numberOfLines: 1, adjustsFontSizeToFit: true } as const;
 
 // 0 and no data (step -1): the page's own colour, outside the scale.
 const tone = (t: Theme, step: number) => {
@@ -30,8 +32,11 @@ export function StateTileMap({ tiles, unit, routerOptions, 'aria-label': ariaLab
   const t = useTheme();
   const nav = useNavigator();
   const [width, setWidth] = useState(0);
+  // tiles and the legend's swatches grow with their text, up to the chart text's cap
+  const scale = Math.min(maxScale.chart, Math.max(1, useWindowDimensions().fontScale));
+  const swatch = 14 * scale;
   const { stepOf, legend } = stateScale(tiles);
-  const size = Math.min(MAX_TILE, Math.max(MIN_TILE, Math.floor((width - GAP * (COLS - 1)) / COLS)));
+  const size = Math.min(MAX_TILE, Math.max(Math.round(MIN_TILE * scale), Math.floor((width - GAP * (COLS - 1)) / COLS)));
   const gridW = size * COLS + GAP * (COLS - 1);
   const gridH = size * ROWS + GAP * (ROWS - 1);
   return (
@@ -56,7 +61,7 @@ export function StateTileMap({ tiles, unit, routerOptions, 'aria-label': ariaLab
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 20, rowGap: 8 }}>
         {legend.map(({ step, label }) => (
           <View key={step} accessible accessibilityLabel={label} style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-            <View style={{ width: 14, height: 14, borderWidth: 1, borderColor: t.colors.mark, backgroundColor: tone(t, step).bg }} />
+            <View style={{ width: swatch, height: swatch, borderWidth: 1, borderColor: t.colors.mark, backgroundColor: tone(t, step).bg }} />
             <Text token="caption" num>
               {label}
             </Text>
@@ -85,6 +90,8 @@ function Tile({ tile, size, bg, fg, onPress }: { tile: StateTile; size: number; 
     backgroundColor: bg,
     alignItems: 'center',
     justifyContent: 'center',
+    // room between a tile's number and its edges, at any text size
+    paddingHorizontal: 4,
     // The chosen state: a ring inside the tile, in its text colour.
     borderWidth: tile.current ? CHOSEN : 1,
     borderColor: tile.current ? fg : t.colors.mark,
@@ -92,10 +99,10 @@ function Tile({ tile, size, bg, fg, onPress }: { tile: StateTile; size: number; 
   const name = `${tile.code} ${tile.value == null ? '' : shown}. ${tile.label}`;
   const body = (
     <>
-      <Text token="chart" weight={700} style={{ color: fg, lineHeight: 16 }} maxFontSizeMultiplier={maxScale.chart}>
+      <Text token="chart" weight={700} style={{ color: fg, lineHeight: 16 }} maxFontSizeMultiplier={maxScale.chart} {...FIT}>
         {tile.code}
       </Text>
-      <Text token="chart" weight={400} num style={{ color: fg }} maxFontSizeMultiplier={maxScale.chart}>
+      <Text token="chart" weight={400} num style={{ color: fg }} maxFontSizeMultiplier={maxScale.chart} {...FIT}>
         {shown}
       </Text>
     </>
