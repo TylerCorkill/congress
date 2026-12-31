@@ -1,6 +1,6 @@
 import { congressApi as api } from '@congress/api/generated';
 import type * as G from '@congress/api/generated';
-import { amdtLabel, clip, congressFirstYear, currentCongress, dateTime, day, join, label, lc, legLabel, listDate, longDay, ordinal, plural, stripTags, TYPE_LABEL, uniqBy } from '../format';
+import { amdtLabel, clip, congressFirstYear, currentCongress, dateTime, day, join, label, lc, legLabel, listDate, longDay, ordinal, plural, stripTags, TYPE_LABEL, uniqBy, titleCase } from '../format';
 import { billHref, houseVoteHref, withParams } from '../routes';
 import type { AppDispatch } from '../store';
 import { amendmentPhrase, nominationPhrase } from './outcomes';
@@ -113,7 +113,7 @@ export const reportRows: RowConfig<ReportItem, ReportDetail> = {
     return {
       href: `/committee-report/${r.congress}/${lc(r.type)}/${r.number}`,
       num: r.citation,
-      title: rd?.title,
+      title: rd?.title && titleCase(rd.title),
       line: capital(line(bills.length > 0 && `accompanies ${bills.join(' and ')}`, rd?.isConferenceReport && 'conference report', part)),
       date: shortDate(rd?.issueDate),
       meta: join(rd && day(rd.issueDate), cmteNames(rd?.committees), part),
@@ -412,7 +412,7 @@ export const COLLECTIONS: Record<string, Collection> = {
       return {
         href: `/committee-print/${p.congress}/${lc(p.chamber)}/${p.jacketNumber}`,
         num: pd?.citation || `${p.chamber} print`,
-        title: pd?.title,
+        title: pd?.title && titleCase(pd.title),
         fallback: `Jacket ${p.jacketNumber}`,
         line: p.chamber,
         date: p.congress ? `${ordinal(Number(p.congress))} Congress` : undefined,

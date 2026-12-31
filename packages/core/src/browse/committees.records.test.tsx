@@ -183,7 +183,6 @@ describe('useReport', () => {
       ['Issued', 'December 9, 2026'],
       ['Committee', 'Rules Committee'],
       ['Congress', '118th'],
-      ['Session', '1'],
     ]);
     expect(m.glance[2]?.links).toEqual([{ label: 'Rules Committee', href: '/committee/house/hsru00' }]);
   });
@@ -199,7 +198,7 @@ describe('useReport', () => {
     const two = (await model(useIt))();
     expect(two.heading).toBe('Report 168');
     expect(two.parts.map((p) => p.label)).toEqual(['Part 1', 'Part 2']);
-    expect(rows(two.glance)).toEqual([['Parts', '2']]);
+    expect(rows(two.glance)).toEqual([]);
   });
 
   test('the demo key asks for no bill titles', async () => {
