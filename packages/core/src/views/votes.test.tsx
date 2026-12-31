@@ -437,7 +437,7 @@ describe('useVotesView before the 115th Congress', () => {
     const { result } = renderHookWithStore(() => useVotesView(old({ chamber: 'house', sort: 'margin' })));
     await waitFor(() => expect(result.current.loading).toBe(false));
     expect(stub.calls).toEqual([]);
-    expect(result.current).toMatchObject({ noVotes: true, session: 2, intro: HOUSE_VOTES_SINCE, listHeading: 'Closest votes', emptyText: HOUSE_VOTES_SINCE, countLine: '', errors: [], rows: [] });
+    expect(result.current).toMatchObject({ noVotes: true, session: 2, intro: '', listHeading: 'Closest votes', emptyText: HOUSE_VOTES_SINCE, countLine: '', errors: [], rows: [] });
     expect(result.current.thisYear).toEqual({ title: '2016' });
   });
 

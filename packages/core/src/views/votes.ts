@@ -55,13 +55,14 @@ export const VOTES_TEXT = {
 /** congress.gov has no House roll calls for an earlier Congress. */
 export const HOUSE_VOTES_SINCE = 'House votes are available from the 115th Congress (2017) on.';
 
-/** The intro and list heading, which follow the sort, and the chambers there are votes for. */
+/** The intro and list heading, which follow the sort, and the chambers there are votes for. No intro
+ *  for the House alone before there are any: the empty list says why. */
 export function votesHeadings(sort: string, chamber = '', congress = currentCongress()) {
   const order = sort === 'margin' ? 'closest first' : 'newest first';
   const listHeading = sort === 'margin' ? 'Closest votes' : 'Latest votes';
   const every = (who: string) => `Every recorded vote in the ${who}, ${order}.`;
   if (chamber === 'senate' || hasHouseVotes(congress)) return { intro: every('House and Senate'), listHeading };
-  return { intro: chamber === 'house' ? HOUSE_VOTES_SINCE : `${every('Senate')} ${HOUSE_VOTES_SINCE}`, listHeading };
+  return { intro: chamber === 'house' ? '' : `${every('Senate')} ${HOUSE_VOTES_SINCE}`, listHeading };
 }
 
 /** Whether any of the texts holds the page filter. */

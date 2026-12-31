@@ -202,7 +202,7 @@ describe('VotesScreen', () => {
   test('House only, before the 115th Congress: says why, with no charts and nothing asked for', async () => {
     stub = stubFetch({});
     await renderWithStore(<VotesScreen {...params({ congress: '114', chamber: 'house' })} />);
-    expect((await screen.findAllByText('House votes are available from the 115th Congress (2017) on.')).length).toBe(2);
+    expect((await screen.findAllByText('House votes are available from the 115th Congress (2017) on.')).length).toBe(1);
     expect(screen.queryByText('Where the parties split')).toBeNull();
     expect(screen.queryByText('Margin of each vote')).toBeNull();
     expect(stub.calls).toEqual([]);
