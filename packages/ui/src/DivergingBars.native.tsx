@@ -1,61 +1,71 @@
-import { View, type StyleProp, type ViewStyle } from 'react-native';
-import { barWidth, type DivergingBarsProps, type DivergingRow } from './DivergingBars.types';
+import { useWindowDimensions, View, type StyleProp, type ViewStyle } from 'react-native';
+import { barMax, barWidth, type DivergingBarsProps, type DivergingRow } from './DivergingBars.types';
 import { textOf } from './native/label';
 import { Text } from './native/Text';
-import { maxScale, useTheme } from './native/theme';
+import { maxScale, useLargeText, useTheme } from './native/theme';
 
 // Native DivergingBars (DivergingBars.tsx): the left count grows leftward from the middle
-// column, the right one rightward, on one shared scale (on a phone the label sits over
-// the two bars, which meet in the middle). Each row is one accessibility
+// column, the right one rightward, on one shared scale (on a phone, or with large text, the
+// label sits over the two bars, which meet in the middle). Each row is one accessibility
 // element read as "Health: Democrats 12, Republicans 8".
 export type { DivergingBarsProps, DivergingRow };
 
+const BAR = 14;
+// a tabular digit at the small type's 16 points
+const DIGIT = 9.5;
+
 export function DivergingBars({ rows, leftLabel, rightLabel, middleLabel = '', leftColor, rightColor, caption, style }: DivergingBarsProps & { style?: StyleProp<ViewStyle> }) {
   const t = useTheme();
-  const max = Math.max(1, ...rows.map((r) => Math.max(r.left, r.right)));
-  const left = t.color(leftColor);
-  const right = t.color(rightColor);
-  const head = { token: 'label', tone: 'muted', caps: true, maxFontSizeMultiplier: maxScale.chart } as const;
-  const side = { flex: 38 } as const;
+  const large = useLargeText();
+  const beside = t.wide && !large;
+  const cap = maxScale.chart;
+  const max = barMax(rows);
+  // every count gets the room of the longest one, so all the bars share a scale
+  const room = Math.ceil(max.toLocaleString('en-US').length * DIGIT * Math.min(cap, Math.max(1, useWindowDimensions().fontScale)));
+  const head = { token: 'small', weight: 700, maxFontSizeMultiplier: cap } as const;
+  const side = { flex: beside ? 38 : 1, flexDirection: 'row', alignItems: 'center', gap: 6 } as const;
   const mid = { flex: 24, paddingHorizontal: 8 } as const;
+  const bar = (n: number, color: string, end: 'flex-start' | 'flex-end') => (
+    <View style={{ flex: 1, height: BAR, flexDirection: 'row', justifyContent: end }}>
+      {n > 0 && <View style={{ width: `${barWidth(n, max)}%`, minWidth: 2, height: '100%', backgroundColor: t.color(color) }} />}
+    </View>
+  );
+  const count = (n: number, align: 'left' | 'right') => (
+    <Text token="small" tone="muted" num maxFontSizeMultiplier={cap} style={{ minWidth: room, textAlign: align }}>
+      {n.toLocaleString('en-US')}
+    </Text>
+  );
   return (
     <View accessibilityLabel={caption} style={style}>
-      <View style={{ flexDirection: 'row', gap: t.wide ? 0 : 12, paddingBottom: 8 }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-        <Text {...head} style={[side, { textAlign: 'right' }]}>
+      <View style={{ flexDirection: 'row', gap: beside ? 0 : 4, paddingBottom: 8 }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+        {/* over their counts: at the middle column beside it, at the outer edges when stacked */}
+        <Text {...head} style={{ flex: beside ? 38 : 1, textAlign: beside ? 'right' : 'left' }}>
           {leftLabel}
         </Text>
-        {t.wide && (
+        {beside && (
           <Text {...head} style={[mid, { textAlign: 'center' }]}>
             {middleLabel}
           </Text>
         )}
-        <Text {...head} style={side}>
+        <Text {...head} style={{ flex: beside ? 38 : 1, textAlign: beside ? 'left' : 'right' }}>
           {rightLabel}
         </Text>
       </View>
       {rows.map((r) => {
         const leftSide = (
-          <View style={[t.wide ? side : { flex: 1 }, { flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end', gap: 6 }]}>
-            <Text token="control" tone="muted" num maxFontSizeMultiplier={maxScale.chart}>
-              {r.left.toLocaleString('en-US')}
-            </Text>
-            <View style={{ flex: 1, height: 14, flexDirection: 'row', justifyContent: 'flex-end' }}>
-              <View style={{ width: `${barWidth(r.left, max)}%`, height: '100%', backgroundColor: left, borderTopLeftRadius: 2, borderBottomLeftRadius: 2 }} />
-            </View>
+          <View style={side}>
+            {count(r.left, 'right')}
+            {bar(r.left, leftColor, 'flex-end')}
           </View>
         );
         const rightSide = (
-          <View style={[t.wide ? side : { flex: 1 }, { flexDirection: 'row', alignItems: 'center', gap: 6 }]}>
-            <View style={{ flex: 1, height: 14, flexDirection: 'row' }}>
-              <View style={{ width: `${barWidth(r.right, max)}%`, height: '100%', backgroundColor: right, borderTopRightRadius: 2, borderBottomRightRadius: 2 }} />
-            </View>
-            <Text token="control" tone="muted" num maxFontSizeMultiplier={maxScale.chart}>
-              {r.right.toLocaleString('en-US')}
-            </Text>
+          <View style={side}>
+            {bar(r.right, rightColor, 'flex-start')}
+            {count(r.right, 'left')}
           </View>
         );
         const name = (
-          <Text token="control" style={[t.wide ? mid : null, { textAlign: 'center' }]} maxFontSizeMultiplier={maxScale.chart}>
+          <Text token="small" style={[{ textAlign: 'center' }, beside && mid]} maxFontSizeMultiplier={cap}>
             {r.label}
           </Text>
         );
@@ -64,9 +74,9 @@ export function DivergingBars({ rows, leftLabel, rightLabel, middleLabel = '', l
             key={r.key}
             accessible
             accessibilityLabel={`${textOf(r.label)}: ${textOf(leftLabel)} ${r.left.toLocaleString('en-US')}, ${textOf(rightLabel)} ${r.right.toLocaleString('en-US')}`}
-            style={{ paddingVertical: 4 }}
+            style={{ paddingVertical: 8, borderTopWidth: 1, borderTopColor: t.colors.border }}
           >
-            {t.wide ? (
+            {beside ? (
               <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                 {leftSide}
                 {name}
@@ -74,13 +84,13 @@ export function DivergingBars({ rows, leftLabel, rightLabel, middleLabel = '', l
               </View>
             ) : (
               // Phone: the label over the two bars, which meet in the middle.
-              <>
+              <View style={{ gap: 4 }}>
                 {name}
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
                   {leftSide}
                   {rightSide}
                 </View>
-              </>
+              </View>
             )}
           </View>
         );

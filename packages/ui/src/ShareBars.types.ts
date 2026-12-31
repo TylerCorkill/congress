@@ -18,11 +18,15 @@ export const shareAt = (f: number, scale: number) => Math.min(100, (Math.max(0, 
 
 export type ShareBarsProps = {
   rows: ShareRow[];
-  /** CSS color for the bars ('var(--c-D)'; native resolves the token). */
+  /** CSS color for the bars ('var(--c-D)'; native resolves the token). A party's color only for a party's share. */
   color: string;
+  /** What the line across a bar stands for ("The line marks half."): under it, with a tick, when a row has a mark. */
+  lineNote: string;
+  /** What the bars stand for, beside a square of their color ("Oregon"), when the line compares them with others. */
+  barLabel?: string;
   /** The share a full-width bar stands for (1 = 100%). */
   scale?: number;
-  /** Web only: the grid columns at desktop width (label, bar, number). */
+  /** Web only: the grid columns once the list is wide enough (label, bar, number). */
   labelWidth?: string;
   /** Web only (Tailwind classes). */
   className?: string;

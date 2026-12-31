@@ -1,13 +1,13 @@
 import { useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { byPartyRows, compareBlurb, compareRows, delegationRows, PARTY_COLOR, shareOfAreasRows, stateTiles } from '@congress/core/charts/fingerprint';
+import { byPartyRows, compareBlurb, compareLineNote, compareRows, delegationRows, HALF_LINE_NOTE, PARTY_COLOR, shareOfAreasRows, stateTiles } from '@congress/core/charts/fingerprint';
 import type { Fingerprint, FPBill, FPMember } from '@congress/core/fingerprint';
 import { displayName, PARTY_NAME, type PartyKey } from '@congress/core/format';
 import { memberHref } from '@congress/core/routes';
 import { Avatar, DivergingBars, Party, SegmentedControl, ShareBars, sharePct, StateTileMap } from '@congress/ui';
 import { Text, useTheme } from '@congress/ui/native';
 import { photoUrl } from '~/components/common';
-import { LegendItems, Panel, PanelHead, RowLink, TextLink } from '../kit';
+import { Panel, PanelHead, RowLink, TextLink } from '../kit';
 
 // The scope-specific panels of /fingerprint/{congress} (apps/web/components/fingerprint/
 // panels.tsx): By party and By state (whole Congress), Share of each area (a party),
@@ -61,8 +61,8 @@ export function ShareOfAreas({ fp, party, bills, all }: { fp: Fingerprint; party
   const rows = useMemo(() => shareOfAreasRows(fp, bills, all), [fp, bills, all]);
   return (
     <Panel label="Share of each area">
-      <PanelHead title="Share of each area" blurb={`Of all bills in a policy area this Congress, the share ${PARTY_NAME[party]} sponsored. The line marks half. Areas with at least 20 bills.`} />
-      <ShareBars rows={rows} color={PARTY_COLOR[party]} />
+      <PanelHead title="Share of each area" blurb={`Of all bills in a policy area this Congress, the share ${PARTY_NAME[party]} sponsored. Areas with at least 20 bills.`} />
+      <ShareBars rows={rows} color={PARTY_COLOR[party]} lineNote={HALF_LINE_NOTE} />
     </Panel>
   );
 }
@@ -153,7 +153,7 @@ export function Compare({ fp, title, who, against, bills, base }: { fp: Fingerpr
     ...r,
     text: (
       <Text token="small" tone="muted" num>
-        <Text token="small" weight={600} num>
+        <Text token="small" weight={700} num>
           {sharePct(r.value)}
         </Text>{' '}
         vs {sharePct(r.mark)}
@@ -163,13 +163,7 @@ export function Compare({ fp, title, who, against, bills, base }: { fp: Fingerpr
   return (
     <Panel label={title}>
       <PanelHead title={title} blurb={compareBlurb(who, against)} />
-      <LegendItems
-        items={[
-          { label: who, color: 'var(--mark)', shape: 'square' },
-          { label: against.replace(/^the /, 'The '), color: 'var(--text)', shape: 'diamond' },
-        ]}
-      />
-      <ShareBars rows={rows} color="var(--mark)" scale={c.scale} />
+      <ShareBars rows={rows} color="var(--mark)" barLabel={who} lineNote={compareLineNote(against)} scale={c.scale} />
     </Panel>
   );
 }

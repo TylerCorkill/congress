@@ -29,7 +29,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Two counts per row, back to back from a middle label column, on one shared scale (the largest count on either side). A `<table>`: screen readers read each row as label plus both numbers, and the bars are decoration. Below 540px it scrolls inside its box. Not interactive. Sample data.',
+          'Two counts per row, back to back from a middle label column, on one shared scale (the largest count on either side). A `<table>`: screen readers read each row as label plus both numbers, and the bars are decoration. A count above 0 shows at least 2px of bar; 0 draws none. In a box under 36rem the label sits over the two bars, with no sideways scroll. Not interactive. Sample data.',
       },
     },
   },
@@ -39,14 +39,24 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 
-export const Narrow: Story = {
+export const TinyValue: Story = {
+  args: { rows: [...rows.slice(0, 3), { key: 'tiny', label: 'Animals', left: 1, right: 2 }] },
+};
+
+export const Zero: Story = {
+  args: { rows: [...rows.slice(0, 3), { key: 'none', label: 'Native Americans', left: 0, right: 12 }] },
+};
+
+export const LongName: Story = {
+  args: {
+    rows: [{ key: 'long', label: 'Science, Technology, Communications and Intergovernmental Relations of the Territories', left: 1240, right: 980 }, ...rows.slice(0, 3)],
+  },
+};
+
+export const InAColumn: Story = {
   render: (args) => (
-    <div className="max-w-[360px] rounded-card border border-line p-3">
+    <div className="max-w-[520px]">
       <DivergingBars {...args} />
     </div>
   ),
-};
-
-export const WithZeros: Story = {
-  args: { rows: [...rows.slice(0, 3), { key: 'none', label: 'Native Americans', left: 0, right: 12 }] },
 };

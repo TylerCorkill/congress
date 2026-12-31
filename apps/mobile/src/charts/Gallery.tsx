@@ -15,18 +15,17 @@ import type { RollCall, VoteMember, VoteRef } from '@congress/core/votes';
 import { congressBuckets, monthBuckets, reachRows, type FPItem } from '@congress/core/fingerprint';
 import { progressData, supportData, voteChartRow } from '@congress/core/charts/bill';
 import { calMeetings, houseVotePoints, CHAMBER_COLOR, CHAMBER_MAP_LEGEND, meetingCalendar, nominationVotes, partyLinePoints, recordIssues, voteMarginBars, votesMapLabel, type CalMeeting } from '@congress/core/charts/browse';
-import { areaTiles, PARTY_COLOR, type StateTileData } from '@congress/core/charts/fingerprint';
+import { areaTiles, HALF_LINE_NOTE, PARTY_COLOR, type StateTileData } from '@congress/core/charts/fingerprint';
 import { STATE_GRID, stateName } from '@congress/core/fingerprint';
 import type { CalendarPick } from '@congress/core/charts/viz';
 import { useTheme } from '~/theme';
-import { Button, Card } from '@congress/ui';
+import { Button, Card, DivergingBars, ShareBars, StateTileMap } from '@congress/ui';
 import { Screen, Text as Txt } from '@congress/ui/native';
 import {
   AmendmentLegend,
   BarRows,
   CalendarHeatmap,
   CongressBars,
-  DivergingBars,
   MarginBars,
   MarginsChart,
   MonthBars,
@@ -36,8 +35,6 @@ import {
   RecordChart,
   SeatChart,
   ShareBar,
-  ShareBars,
-  StateTileMap,
   SupportChart,
   Treemap,
   VoteChart,
@@ -399,11 +396,11 @@ function GroupFixtures() {
       <Txt token="control" weight={600}>
         Share of each area
       </Txt>
-      <ShareBars rows={share} color={PARTY_COLOR.D} />
+      <ShareBars rows={share} color={PARTY_COLOR.D} lineNote={HALF_LINE_NOTE} />
       <Txt token="control" weight={600}>
         By state
       </Txt>
-      <StateTileMap tiles={stateTiles} aria-label="States" legend={['Fewer', 'More bills per member']} />
+      <StateTileMap tiles={stateTiles} aria-label="States" unit="bills per member" />
     </Section>
   );
 }
