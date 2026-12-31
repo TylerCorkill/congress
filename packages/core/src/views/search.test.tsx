@@ -98,10 +98,39 @@ describe('useBillLookup', () => {
     expect(result.current.meta).toBe('');
   });
 
+  test('the row: number, title, Congress and sponsor, status, law and date', async () => {
+    stub = stubFetch({ '/api/cg/bill/119/hr/1': { body: billEnvelope() } });
+    const release = stub.hold();
+    const { result } = renderHookWithStore(() => useBillLookup(reading, 119));
+    expect(result.current.row).toMatchObject({ number: 'H.R. 1', title: 'H.R. 1 in the 119th Congress', loading: true, failed: false, href: undefined, meta: undefined, date: undefined });
+    release();
+    await waitFor(() => expect(result.current.row.loading).toBe(false));
+    expect(result.current.row).toMatchObject({
+      title: 'One Big Beautiful Bill Act',
+      href: '/bill/119/hr/1',
+      meta: '119th Congress, Jodey C. Arrington (R-TX)',
+      status: 'It became law.',
+      plain: true,
+      law: 'Public Law 119-21',
+      date: 'Jul 4, 2025',
+    });
+  });
+
+  test('a failed lookup says why and can be tried again', async () => {
+    stub = stubFetch({ '/api/cg/bill/119/hr/1': { status: 500, body: { error: 'boom' } } });
+    const { result } = renderHookWithStore(() => useBillLookup(reading, 119));
+    await waitFor(() => expect(result.current.row.failed).toBe(true));
+    expect(result.current.row).toMatchObject({ meta: 'boom', href: '/bill/119/hr/1' });
+    const calls = stub.calls.length;
+    await act(async () => void result.current.retry());
+    await waitFor(() => expect(stub.calls.length).toBeGreaterThan(calls));
+  });
+
   test('404 is missing', async () => {
     stub = stubFetch({ '/api/cg/bill/119/hr/1': { status: 404, body: { error: 'no' } } });
     const { result } = renderHookWithStore(() => useBillLookup(reading, 119));
     await waitFor(() => expect(result.current.missing).toBe(true));
+    expect(result.current.row).toMatchObject({ title: 'No H.R. 1 in the 119th Congress', href: undefined, meta: undefined, failed: false });
   });
 });
 
@@ -127,6 +156,30 @@ describe('useMemberMatches', () => {
     expect(result.current.total).toBe(2);
     expect(result.current.rows[0]).toMatchObject({ key: 'W000779', href: '/member/W000779', chamber: 'Senate', sub: 'Democratic · Massachusetts', tag: 'D-MA' });
     expect(result.current.rows[1]).toMatchObject({ chamber: 'House', tag: expect.stringContaining('R-TX-19') });
+  });
+
+  test('a row’s party in words and its seat; no ID still has a key', async () => {
+    stub = stubFetch({
+      '/api/cg/member/congress/119': {
+        body: membersEnvelope([
+          memberListItem({ name: 'Doe, A', partyName: 'Democratic', state: 'Ohio', district: 3, terms: { item: [{ chamber: 'House of Representatives', startYear: 2021 }] } }),
+          memberListItem({ name: 'Doe, B', bioguideId: undefined, partyName: undefined, state: 'Ohio', district: undefined }),
+        ]),
+      },
+    });
+    const { result } = renderHookWithStore(() => useMemberMatches('doe', 119));
+    await waitFor(() => expect(result.current.total).toBe(2));
+    expect(result.current.rows[0]).toMatchObject({ partyWord: 'Democrat', place: 'Ohio, district 3' });
+    expect(result.current.rows[1]).toMatchObject({ key: 'member-1', partyWord: undefined, place: 'Ohio' });
+  });
+
+  test('retry loads the list again', async () => {
+    let asked = 0;
+    stub = stubFetch({ '/api/cg/member/congress/119': () => (asked++ ? { body: membersEnvelope([memberListItem()]) } : { status: 500, body: { error: 'boom' } }) });
+    const { result } = renderHookWithStore(() => useMemberMatches('wyden', 119));
+    await waitFor(() => expect(result.current.error).toBeTruthy());
+    act(() => result.current.retry());
+    await waitFor(() => expect(result.current.total).toBe(1));
   });
 
   test('rows without terms, party or a known state', async () => {
