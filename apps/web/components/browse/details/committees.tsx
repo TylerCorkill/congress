@@ -2,7 +2,6 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Fragment } from 'react';
 import {
   committeeSubList,
   NO_DOCUMENTS,
@@ -15,11 +14,10 @@ import {
   usePrint,
   useReport,
   type CommitteeTab,
-  type GlanceFact,
   type Witness,
 } from '@congress/core/browse/committees';
 import type { ReadLink } from '@congress/core/browse/committeeSentences';
-import type { Chamber, RecordGroup, RecordLink } from '@congress/core/browse/details';
+import type { Chamber, RecordLink } from '@congress/core/browse/details';
 import type { MeetingChamber } from '@congress/core/routeParams';
 import { toError } from '@congress/core/fetching';
 import { Pill } from '../../ui';
@@ -27,8 +25,6 @@ import { AsideCard, Breadcrumbs, CopyLink, DetailHeader, DetailLayout, LinkedRec
 import {
   Button,
   DetailLayout as RecordLayout,
-  FactList as RecordFacts,
-  Frame,
   LinkButton,
   Notice,
   RecordHero,
@@ -42,6 +38,7 @@ import {
 import { VoteBody } from '../../views/votes/parts';
 import { Main, SubList } from './shared';
 import { linkedGroups, NothingPublished } from './recordParts';
+import { GlanceFrame, linkGroups, LinksFrame } from './pageParts';
 
 // Committees section detail pages: committees, reports, prints, meetings, hearings. Their
 // data is @congress/core/browse/committees.
@@ -159,66 +156,6 @@ function CommitteeSubList({ tab, chamber, code, offset, hrefFor }: { tab: Commit
 // The title band (a direct child of <main>), sections beside their frames, the source last.
 
 const underlined = 'underline underline-offset-4';
-
-/** "At a glance", from a page hook's `glance`. */
-function GlanceFrame({ facts }: { facts: GlanceFact[] }) {
-  if (!facts.length) return null;
-  return (
-    <Frame title="At a glance">
-      <RecordFacts
-        facts={facts.map((f) => ({
-          label: f.label,
-          value: f.links
-            ? f.links.map((l, i) => (
-                <Fragment key={i}>
-                  {i > 0 && ', '}
-                  {l.href ? (
-                    <Link href={l.href} className={underlined}>
-                      {l.label}
-                    </Link>
-                  ) : (
-                    l.label
-                  )}
-                </Fragment>
-              ))
-            : f.value,
-        }))}
-      />
-    </Frame>
-  );
-}
-
-/** A frame of links: each with its own words under it, or a heading over each group. */
-function LinksFrame({ title, groups }: { title: string; groups: { heading?: string; items: { key: string; label: string; href?: string | null; sub?: string | null }[] }[] }) {
-  const shown = groups.filter((g) => g.items.length);
-  if (!shown.length) return null;
-  return (
-    <Frame title={title}>
-      {shown.map((g, i) => (
-        <div key={g.heading ?? i} className="border-t border-line py-3">
-          {g.heading && <h3 className="m-0 pb-1 font-sans text-small font-normal text-muted">{g.heading}</h3>}
-          <ul className="m-0 flex list-none flex-col gap-2.5 p-0 text-body wrap-anywhere">
-            {g.items.map((it) => (
-              <li key={it.key}>
-                {it.href ? (
-                  <Link href={it.href} className={underlined}>
-                    {it.label}
-                  </Link>
-                ) : (
-                  it.label
-                )}
-                {it.sub && <span className="block text-muted">{it.sub}</span>}
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
-    </Frame>
-  );
-}
-
-const linkGroups = (groups: RecordGroup[]) =>
-  groups.map((g) => ({ heading: g.section, items: g.items.map((x, i) => ({ key: `${i}-${x.label}`, label: x.label, href: x.href, sub: x.sub })) }));
 
 // "Read it": nothing while loading; a failed request is not "none published".
 function ReadIt({ title = 'Read it', links, text }: { title?: string; links: ReadLink[]; text?: { isLoading: boolean; error?: unknown; refetch: () => unknown } }) {
