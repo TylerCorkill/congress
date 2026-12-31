@@ -9,7 +9,7 @@ import { congressesSince, congressFirstYear, currentCongress, ordinal } from '@c
 import { withParams } from '@congress/core/routes';
 import { useDemoKey, useFetchedAt, useLastFetched, useRateLimit } from '@congress/core/store';
 import type { Chip, Crumb, LinkedGroup } from '@congress/core/ui';
-import { Button, Select } from '@congress/ui';
+import { Button, Notice, Select } from '@congress/ui';
 import { MIN_TOUCH, Screen, Text, useTheme, type TextProps } from '@congress/ui/native';
 import type { ColorToken, TypeToken } from '@congress/ui/tokens';
 import { hideChartTip } from '~/charts';
@@ -616,45 +616,31 @@ export function ProgressStrip({ steps, label = 'Progress' }: { steps: { label: s
 
 // On every screen in demo mode, and whenever congress.gov answers 429.
 export function DemoBanner() {
-  const t = useTheme();
   const demoKey = useDemoKey();
   const until = useRateLimit();
   const now = useClock(15_000);
   const limited = until != null && until > now;
   if (!demoKey && !limited) return null;
   const retry = limited ? new Date(until).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) : '';
-  const tone = limited ? 'danger' : 'warning';
   return (
-    <View
-      testID="demo-banner"
-      accessibilityRole={limited ? 'alert' : 'summary'}
-      style={{ backgroundColor: t.colors[limited ? 'dangerSoft' : 'warningSoft'], borderRadius: t.radii.card, paddingHorizontal: 14, paddingVertical: 10, gap: 4 }}
-    >
-      <Text token="control" tone={tone}>
-        {limited ? (
-          <>
-            <Text token="control" weight={700} tone={tone}>
-              Rate limit reached.
-            </Text>{' '}
-            congress.gov is refusing requests until about {retry}; screens show what is cached.
-          </>
-        ) : (
-          <>
-            <Text token="control" weight={700} tone={tone}>
-              Demo key.
-            </Text>{' '}
-            Limited to about 10 requests an hour, so counts and charts are off.
-          </>
-        )}
-        {demoKey ? (
-          <>
-            {' '}
-            <Text token="control" weight={600} tone={tone} accessibilityRole="link" onPress={() => openExternal('https://api.congress.gov/sign-up/')} style={{ textDecorationLine: 'underline' }}>
-              Get a free key
-            </Text>
-          </>
-        ) : null}
-      </Text>
+    <View testID="demo-banner">
+      <Notice
+        urgent={limited}
+        title={limited ? 'Rate limit reached.' : 'Demo key.'}
+        action={
+          demoKey && (
+            <Pressable accessibilityRole="link" onPress={() => openExternal('https://api.congress.gov/sign-up/')} style={{ minHeight: MIN_TOUCH, justifyContent: 'center' }}>
+              <Text token="control" style={{ textDecorationLine: 'underline' }}>
+                Get a free key
+              </Text>
+            </Pressable>
+          )
+        }
+      >
+        {limited
+          ? `congress.gov is refusing requests until about ${retry}; screens show what is cached.`
+          : 'Limited to about 10 requests an hour, so counts and charts are off.'}
+      </Notice>
     </View>
   );
 }
@@ -679,8 +665,14 @@ type ScrollTo = (target: RefObject<ComponentRef<typeof View> | null>) => void;
 const ScrollToContext = createContext<ScrollTo>(() => {});
 export const useScrollTo = () => useContext(ScrollToContext);
 
+// How far the fills above and below a banded screen reach: further than any overscroll.
+const OVERSCROLL = 1000;
+
 // A screen: its header title (with a Share button for the page's web URL), the banner,
 // content in a scroll view with pull to refresh (a forced refetch), and the footer.
+// `band` (a record page's RecordHero) runs edge to edge above the padded content. Then
+// the scroll view itself is masthead, so pulling down continues the header, and the
+// content (with a fill under it, for a bounce past the end) is the page background.
 export function ScreenScroll({
   title,
   children,
@@ -688,8 +680,10 @@ export function ScreenScroll({
   refreshing = false,
   share = true,
   testID,
+  band,
 }: {
   title: string;
+  band?: ReactNode;
   children: ReactNode;
   share?: boolean;
   onRefresh?: () => void;
@@ -705,6 +699,15 @@ export function ScreenScroll({
     if (!sv || !inner || !target.current) return;
     target.current.measureLayout(inner, (_x, y) => sv.scrollTo({ y: Math.max(0, y - 8), animated: true }));
   }, []);
+  const pad = { padding: t.wide ? 24 : 16, gap: 18, paddingBottom: 32 };
+  const spinner = band ? t.colors.onMasthead : t.colors.accent;
+  const content = (
+    <>
+      <DemoBanner />
+      {children}
+      <Footer />
+    </>
+  );
   return (
     <Screen>
       <Stack.Screen options={{ title, headerRight: share ? () => <ShareButton href={href} title={title} /> : undefined }} />
@@ -712,14 +715,24 @@ export function ScreenScroll({
       <ScrollView
         ref={ref}
         testID={testID}
-        contentContainerStyle={{ padding: t.wide ? 24 : 16, gap: 18, paddingBottom: 32 }}
+        style={band ? { backgroundColor: t.colors.masthead } : undefined}
+        contentContainerStyle={band ? { flexGrow: 1, backgroundColor: t.colors.bg } : pad}
         onScrollBeginDrag={() => hideChartTip()}
         keyboardShouldPersistTaps="handled"
-        refreshControl={onRefresh ? <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={t.colors.accent} colors={[t.colors.accent]} /> : undefined}
+        refreshControl={
+          // Android draws the arrow on its own disc: masthead under a banded screen's.
+          onRefresh ? <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={spinner} colors={[spinner]} progressBackgroundColor={band ? t.colors.masthead : undefined} /> : undefined
+        }
       >
-        <DemoBanner />
-        {children}
-        <Footer />
+        {band ? (
+          <>
+            {band}
+            <View style={pad}>{content}</View>
+            <View testID="overscroll-fill" pointerEvents="none" style={{ position: 'absolute', top: '100%', left: 0, right: 0, height: OVERSCROLL, backgroundColor: t.colors.bg }} />
+          </>
+        ) : (
+          content
+        )}
       </ScrollView>
       </ScrollToContext>
     </Screen>
