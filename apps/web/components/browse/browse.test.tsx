@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, test } from '@jest/globals';
 import userEvent from '@testing-library/user-event';
-import { renderWithStore, screen } from '@congress/test-utils/render';
+import { renderWithStore, screen, within } from '@congress/test-utils/render';
 import { currentCongress } from '@congress/core/format';
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import * as collectionHooks from '@congress/core/browse/collection';
@@ -230,6 +230,21 @@ describe('CollectionView', () => {
     expect(screen.getByText('None yet.')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'See the 119th Congress' })).toHaveAttribute('href', '/browse/nominations?congress=119');
   });
+
+  test('goes to the count line when the link pressed is gone', () => {
+    const { rerender } = show(view({ offset: 0 }));
+    useView.mockReturnValue(view({ offset: 20 }) as never);
+    rerender(<CollectionView colKey="house-votes" params={{}} />);
+    expect(countLine()).toHaveFocus();
+  });
+
+  test('stays where it is otherwise', () => {
+    const { rerender } = show(view({ offset: 0 }));
+    screen.getByRole('searchbox').focus();
+    useView.mockReturnValue(view({ offset: 20 }) as never);
+    rerender(<CollectionView colKey="house-votes" params={{}} />);
+    expect(screen.getByRole('searchbox')).toHaveFocus();
+  });
 });
 
 // The Congress picker's options are named "119th (2025–2027)".
@@ -265,5 +280,112 @@ describe('CollectionView: the Congress picker', () => {
   test.each(['daily-record', 'bound-record', 'crs', 'requirements', 'congresses'])('%s has no picker', (key) => {
     renderWithStore(<CollectionView colKey={key} params={{}} />);
     expect(screen.queryByRole('button', { name: /Congress$/ })).toBeNull();
+  });
+});
+
+describe('CollectionView: the pages with their own layouts', () => {
+  const real = jest.requireActual<typeof collectionHooks>('@congress/core/browse/collection').useCollectionView;
+  const C = currentCongress();
+  let stub: FetchStub;
+  beforeEach(() => {
+    useView.mockImplementation(real);
+  });
+  afterEach(() => stub.restore());
+
+  const headings = () => screen.queryAllByRole('heading').map((h) => [h.tagName, h.textContent]);
+  const committee = (systemCode: string, name: string, chamber: string, committeeTypeCode = 'Standing', parent?: string) => ({
+    systemCode,
+    name,
+    chamber,
+    committeeTypeCode,
+    ...(parent ? { parent: { systemCode: parent, name: 'Agriculture Committee' } } : {}),
+  });
+
+  test('committees: a column for each chamber, subcommittees under their parent, no count', async () => {
+    const user = userEvent.setup();
+    const committees = [
+      committee('hsag', 'Agriculture Committee', 'House'),
+      committee('hsag15', 'Forestry Subcommittee', 'House', 'Subcommittee', 'hsag'),
+      committee('ssju', 'Judiciary Committee', 'Senate'),
+    ];
+    stub = stubFetch({ [`/api/cg/committee/${C}`]: { body: { committees, pagination: { count: 3 } } } });
+    renderWithStore(<CollectionView colKey="committees" params={{}} />);
+    const parent = await screen.findByRole('link', { name: 'Agriculture' });
+    expect(parent).toHaveAttribute('href', '/committee/house/hsag');
+    expect(within(parent.closest('li')!).getByRole('link', { name: 'Forestry Subcommittee' })).toBeInTheDocument();
+    expect(headings()).toEqual([['H1', 'Committees'], ['H2', 'House'], ['H2', 'Senate']]);
+    expect(screen.queryByText(/Showing/)).toBeNull();
+    expect(screen.queryByText(/Subcommittee of/)).toBeNull();
+    expect(screen.queryByRole('navigation', { name: 'Pages' })).toBeNull();
+    // Filtering leaves no empty column, and a subcommittee on its own says whose it is.
+    await user.type(screen.getByRole('searchbox', { name: 'Filter this page' }), 'forestry');
+    expect(headings()).toEqual([['H1', 'Committees'], ['H2', 'House']]);
+    expect(screen.getByText('Subcommittee of Agriculture')).toBeInTheDocument();
+    await user.clear(screen.getByRole('searchbox'));
+    await user.type(screen.getByRole('searchbox'), 'zzz');
+    expect(headings()).toEqual([['H1', 'Committees']]);
+  });
+
+  test('meetings: loading rows until the records are in, then a heading for each day', async () => {
+    const user = userEvent.setup();
+    const list = ['1', '2', '3'].map((eventId) => ({ congress: C, chamber: 'House', eventId }));
+    const record = (title: string, date?: string) => ({ body: { committeeMeeting: { title, date, type: 'Hearing', committees: [{ name: 'House Ethics Committee' }] } } });
+    stub = stubFetch({
+      [`/api/cg/committee-meeting/${C}`]: { body: { committeeMeetings: list, pagination: { count: 40 } } },
+      [`/api/cg/committee-meeting/${C}/house/1`]: record('Late', '2026-12-24T01:00:00Z'),
+      [`/api/cg/committee-meeting/${C}/house/2`]: record('Undated'),
+      [`/api/cg/committee-meeting/${C}/house/3`]: record('Early', '2026-12-23T14:00:00Z'),
+    });
+    const release = stub.hold(`/api/cg/committee-meeting/${C}/house/1`);
+    renderWithStore(<CollectionView colKey="meetings" params={{}} />);
+    await screen.findByText('Showing 3 of 40 meetings');
+    expect(screen.getByText('Loading committee meetings')).toBeInTheDocument();
+    release();
+    expect(await screen.findByRole('link', { name: 'Late' })).toHaveAttribute('href', `/committee-meeting/${C}/house/1`);
+    expect(headings()).toEqual([['H1', 'Committee meetings'], ['H2', 'Wednesday, Dec 23'], ['H2', 'Date not set']]);
+    const rows = screen.getAllByTestId('collection-row').map((r) => r.textContent);
+    expect(rows).toEqual(['9:00\u00a0a.m.EarlyHouse EthicsHearing', '8:00\u00a0p.m.LateHouse EthicsHearing', 'UndatedHouse EthicsHearing']);
+    await user.type(screen.getByRole('searchbox'), 'undated');
+    expect(headings()).toEqual([['H1', 'Committee meetings'], ['H2', 'Date not set']]);
+    await user.type(screen.getByRole('searchbox'), 'zzz');
+    expect(headings()).toEqual([['H1', 'Committee meetings']]);
+  });
+
+  test('bill summaries: title, summary, then number, date and stage', async () => {
+    const summaries = [{ bill: { congress: C, type: 'HR', number: '1', title: 'A bill' }, text: '<p>Does a thing.</p>', actionDesc: 'Introduced in House', actionDate: '2025-01-03', versionCode: '00' }];
+    stub = stubFetch({ [`/api/cg/summaries/${C}`]: { body: { summaries, pagination: { count: 1 } } } });
+    renderWithStore(<CollectionView colKey="summaries" params={{}} />);
+    const link = await screen.findByRole('link', { name: 'A bill' });
+    expect(link).toHaveAttribute('href', `/bill/${C}/hr/1`);
+    expect(link.closest('li')).toHaveTextContent('A billDoes a thing.H.R. 1, Jan 3, 2025Introduced in House');
+    expect(headings()).toEqual([['H1', 'Bill summaries']]);
+    expect(screen.getByText('Showing 1 of 1 summary')).toBeInTheDocument();
+    await userEvent.type(screen.getByRole('searchbox'), 'zzz');
+    expect(screen.queryByTestId('collection-row')).toBeNull();
+  });
+
+  test('Congresses: found by number or year, the current one marked, no count', async () => {
+    const user = userEvent.setup();
+    const congresses = [C, C - 1].map((n) => ({
+      name: `${n}th Congress`,
+      startYear: String(1789 + (n - 1) * 2),
+      endYear: String(1790 + (n - 1) * 2),
+      url: `https://api.congress.gov/v3/congress/${n}`,
+      sessions: [{ number: 1, type: 'R', startDate: '1999-01-01' }],
+    }));
+    stub = stubFetch({ '/api/cg/congress': { body: { congresses: [...congresses, { name: 'Unnumbered' }], pagination: { count: 3 } } } });
+    renderWithStore(<CollectionView colKey="congresses" params={{}} />);
+    const current = await screen.findByRole('link', { name: `${C}th Congress` });
+    expect(current).toHaveAttribute('href', `/?congress=${C}`);
+    expect(current.closest('li')).toHaveTextContent('One regular sessionCurrent');
+    expect(screen.queryByRole('link', { name: 'Unnumbered' })).toBeNull();
+    expect(screen.queryByText(/Showing/)).toBeNull();
+    const box = screen.getByRole('searchbox', { name: 'Number or year' });
+    // A session's date is not one of the Congress's years.
+    await user.type(box, '1999');
+    expect(screen.queryAllByTestId('collection-row')).toHaveLength(0);
+    await user.clear(box);
+    await user.type(box, congresses[1]!.endYear);
+    expect(screen.getAllByTestId('collection-row')).toHaveLength(1);
   });
 });

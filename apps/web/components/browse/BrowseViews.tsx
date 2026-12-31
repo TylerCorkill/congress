@@ -1,13 +1,14 @@
 'use client';
 
 import Link from 'next/link';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { lc, ordinal } from '@congress/core/format';
 import { HUB, useCollectionView } from '@congress/core/browse/collection';
 import { Button, LoadingRows, Notice, Pager, PageTitle, RadioGroup, RecordList, SearchField, Select } from '@congress/ui';
 import { Empty, NothingYet } from '../ui';
 import { CongressPicker, ListPage, PageHeader, Panel } from '../page';
 import { COLLECTION_VIZ } from './collections';
+import { CommitteeColumns, CongressGrid, MeetingDays, SummaryGrid } from './layouts';
 
 // The Browse pages. The hub's cards and each collection's list, filters and subset come
 // from @congress/core/browse/collection; this draws them, with the web's charts.
@@ -65,7 +66,15 @@ export function CollectionView({ colKey, params }: { colKey: string; params: Rec
     line.current!.focus();
     act();
   };
-  const loading = q.loading && !(stale && v.records.length);
+  const loading = (q.loading && !(stale && v.records.length)) || v.awaitingDetails;
+  // "Next page" on the last page (or "Previous page" on the first) goes away with the focus
+  // on it: the count line takes it then too.
+  const offset = useRef(v.offset);
+  useEffect(() => {
+    if (offset.current === v.offset) return;
+    offset.current = v.offset;
+    if (document.activeElement === document.body) line.current!.focus({ preventScroll: true });
+  }, [v.offset]);
 
   return (
     <ListPage>
@@ -88,7 +97,7 @@ export function CollectionView({ colKey, params }: { colKey: string; params: Rec
       )}
       <div id="items" className="flex min-w-0 scroll-mt-4 flex-col gap-5">
         <div className="flex flex-wrap items-end gap-x-12 gap-y-4">
-          <SearchField label="Filter this page" className="w-full tablet:w-[300px]" value={v.filter} onChange={v.setFilter} autoComplete="off" />
+          <SearchField label={col.filterLabel || 'Filter this page'} className="w-full tablet:w-[300px]" value={v.filter} onChange={v.setFilter} autoComplete="off" />
           {col.sub &&
             (col.sub.options.length <= 4 ? (
               <RadioGroup label={col.sub.name} options={col.sub.options} value={sub} onChange={(k) => v.pickSub(k, { scroll: false })} />
@@ -103,7 +112,7 @@ export function CollectionView({ colKey, params }: { colKey: string; params: Rec
             ))}
           {col.minCongress && <CongressPicker congress={congress} first={col.minCongress} className="min-w-[180px] max-tablet:w-full" />}
         </div>
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
+        <div className={v.countLine || subset ? 'flex flex-wrap items-center gap-x-6 gap-y-1' : 'sr-only'}>
           <p ref={line} tabIndex={-1} role="status" className="num m-0 text-muted empty:sr-only">
             {v.countLine}
           </p>
@@ -121,7 +130,17 @@ export function CollectionView({ colKey, params }: { colKey: string; params: Rec
           <LoadingRows rows={6} label={`Loading ${lc(col.title)}`} />
         ) : (
           <div aria-busy={stale || undefined} className={stale ? 'opacity-60' : undefined}>
-            <RecordList records={v.records} />
+            {v.columns ? (
+              <CommitteeColumns columns={v.columns} />
+            ) : v.days ? (
+              <MeetingDays days={v.days} />
+            ) : colKey === 'summaries' ? (
+              <SummaryGrid records={v.records} />
+            ) : colKey === 'congresses' ? (
+              <CongressGrid records={v.records} />
+            ) : (
+              <RecordList records={v.records} />
+            )}
             {!stale && !v.records.length && !v.filter.trim() && (v.previous ? <NothingYet words={v.empty} previous={v.previous} /> : <Empty>{v.empty}</Empty>)}
           </div>
         )}
