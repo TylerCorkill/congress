@@ -166,8 +166,14 @@ export function subjectBars(items: FPItem[], areaHref: (area: string) => string,
   };
 }
 
-/** "Where they stand" as BarList items: reachRows' labels, order and zeros, with no colours. */
-export const stageBars = (items: FPItem[]) => reachRows(items).map((r) => ({ id: r.key, label: r.label, value: r.n }));
+// The order a bill moves in; vetoed and failed, which end that, come last.
+const STAGE_ORDER = ['Introduced', 'Committee', 'Passed', 'To President', 'Law', 'Stopped'];
+
+/** "Where they stand" as BarList items: reachRows' labels and zeros, in the order a bill moves, with no colours. */
+export const stageBars = (items: FPItem[]) =>
+  reachRows(items)
+    .sort((a, b) => STAGE_ORDER.indexOf(a.key) - STAGE_ORDER.indexOf(b.key))
+    .map((r) => ({ id: r.key, label: r.label, value: r.n }));
 
 // ---------- the filters and the fixed words ----------
 

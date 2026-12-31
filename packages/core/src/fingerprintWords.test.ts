@@ -153,12 +153,14 @@ describe('subjectBars', () => {
   });
 });
 
-test('stage rows keep the labels, order and zeros, with no colour', () => {
+test('stage rows keep the labels and zeros, in the order a bill moves, with no colour', () => {
   expect(stageBars([item('Failed'), item('Law')])).toEqual([
-    { id: 'Law', label: 'Became law', value: 1 },
     { id: 'Passed', label: 'Passed a chamber', value: 0 },
+    { id: 'Law', label: 'Became law', value: 1 },
     { id: 'Stopped', label: 'Vetoed or failed', value: 1 },
   ]);
+  const all = (['Vetoed', 'Law', 'To President', 'Passed Senate', 'Committee', 'Introduced'] as const).map((s) => item(s));
+  expect(stageBars(all).map((r) => r.label)).toEqual(['Introduced only', 'In committee', 'Passed a chamber', 'Sent to the President', 'Became law', 'Vetoed or failed']);
 });
 
 describe('the sections below', () => {
