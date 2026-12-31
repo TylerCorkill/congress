@@ -17,6 +17,7 @@ import {
   useBillTexts,
   type CosponsorFilter,
 } from '@congress/core/views/bill';
+import { BILL_TAB_WORDS as WORDS, FROM_CRS, SHOW_COSPONSORS } from '@congress/core/views/billWords';
 import { linkCitations } from '@/lib/citations';
 import { SafeHtml } from '../../ui';
 
@@ -28,8 +29,8 @@ const row = 'flex flex-col gap-1 border-t border-line py-4 first:border-t-0 firs
 const list = 'm-0 list-none p-0';
 
 const Empty = ({ children }: { children: ReactNode }) => <Notice>{children}</Notice>;
-const Failed = ({ what, error }: { what: string; error: unknown }) => (
-  <Notice urgent title={`${what} didn’t load`}>
+const Failed = ({ title, error }: { title: string; error: unknown }) => (
+  <Notice urgent title={title}>
     {toError(error).message}
   </Notice>
 );
@@ -38,13 +39,13 @@ const Failed = ({ what, error }: { what: string; error: unknown }) => (
 
 export function CosponsorsTab({ count, state: q }: { count: number; state: AsyncState<BillCosponsor[]> }) {
   const [filter, setFilter] = useState<CosponsorFilter>('all');
-  if (count === 0) return <Empty>No cosponsors.</Empty>;
-  if (q.loading) return <LoadingRows label="Loading cosponsors…" />;
-  if (q.error) return <Failed what="Cosponsors" error={q.error} />;
+  if (count === 0) return <Empty>{WORDS.cosponsors.empty}</Empty>;
+  if (q.loading) return <LoadingRows label={WORDS.cosponsors.loading} />;
+  if (q.error) return <Failed title={WORDS.cosponsors.failed} error={q.error} />;
   const view = billCosponsorView(q.data ?? [], filter);
   return (
     <div className="flex flex-col gap-4">
-      <RadioGroup label="Show cosponsors" options={view.filters} value={filter} onChange={setFilter} />
+      <RadioGroup label={SHOW_COSPONSORS} options={view.filters} value={filter} onChange={setFilter} />
       <h3 className="m-0 font-sans text-body-strong">{view.countLine}</h3>
       {view.rows.length ? (
         <ul className={`${list} grid grid-cols-1 gap-x-10 tablet:grid-cols-2 desktop:grid-cols-3`}>
@@ -68,9 +69,9 @@ export function CosponsorsTab({ count, state: q }: { count: number; state: Async
 // ---------- amendments ----------
 
 export function AmendmentsTab({ count, state: q, congress }: { count: number; state: AsyncState<BillAmendment[]>; congress: number }) {
-  if (!count) return <Empty>No amendments.</Empty>;
-  if (q.loading) return <LoadingRows label="Loading amendments…" />;
-  if (q.error) return <Failed what="Amendments" error={q.error} />;
+  if (!count) return <Empty>{WORDS.amendments.empty}</Empty>;
+  if (q.loading) return <LoadingRows label={WORDS.amendments.loading} />;
+  if (q.error) return <Failed title={WORDS.amendments.failed} error={q.error} />;
   const rows = billAmendmentRows(q.data ?? [], congress);
   const short = shownOfLine(rows.length, count);
   return (
@@ -99,13 +100,13 @@ export function AmendmentsTab({ count, state: q, congress }: { count: number; st
 
 export function SummariesTab({ arg }: { arg: GetBillSummariesApiArg }) {
   const { q, list: summaries } = useBillSummaries(arg);
-  if (q.isLoading) return <LoadingRows label="Loading summaries…" />;
-  if (q.error) return <Failed what="Summaries" error={q.error} />;
-  if (!summaries.length) return <Empty>No CRS summary yet. Summaries are written by the Congressional Research Service and often lag introduction by weeks.</Empty>;
+  if (q.isLoading) return <LoadingRows label={WORDS.summaries.loading} />;
+  if (q.error) return <Failed title={WORDS.summaries.failed} error={q.error} />;
+  if (!summaries.length) return <Empty>{WORDS.summaries.empty}</Empty>;
   const [latest, ...older] = summaries;
   return (
     <div className="flex max-w-[38rem] flex-col gap-4">
-      <p className="m-0 text-small text-muted">{summaryHeading(latest)}. From the Congressional Research Service.</p>
+      <p className="m-0 text-small text-muted">{summaryHeading(latest)}. {FROM_CRS}</p>
       <SafeHtml html={latest.text || ''} />
       {older.map((s, i) => (
         <details key={i} className="border-t border-line pt-3">
@@ -123,9 +124,9 @@ export function SummariesTab({ arg }: { arg: GetBillSummariesApiArg }) {
 
 export function TextTab({ arg, refreshKey }: { arg: GetBillTextsApiArg; refreshKey?: number }) {
   const { q, list: versions } = useBillTexts(arg, refreshKey);
-  if (q.isLoading) return <LoadingRows label="Loading text versions…" />;
-  if (q.error) return <Failed what="Text versions" error={q.error} />;
-  if (!versions.length) return <Empty>No text published yet.</Empty>;
+  if (q.isLoading) return <LoadingRows label={WORDS.text.loading} />;
+  if (q.error) return <Failed title={WORDS.text.failed} error={q.error} />;
+  if (!versions.length) return <Empty>{WORDS.text.empty}</Empty>;
   return (
     <ul className={list}>
       {billTextRows(versions).map((t, i) => (
@@ -156,9 +157,9 @@ export function RelatedTab({
   query: { data?: GetBillRelatedBillsApiResponse; isLoading: boolean; isFetching: boolean; error?: unknown };
   congress: number;
 }) {
-  if (!count) return <Empty>No related bills.</Empty>;
-  if (q.isLoading || (q.isFetching && !q.data)) return <LoadingRows label="Loading related bills…" />;
-  if (q.error) return <Failed what="Related bills" error={q.error} />;
+  if (!count) return <Empty>{WORDS.related.empty}</Empty>;
+  if (q.isLoading || (q.isFetching && !q.data)) return <LoadingRows label={WORDS.related.loading} />;
+  if (q.error) return <Failed title={WORDS.related.failed} error={q.error} />;
   return (
     <ul className={list}>
       {billRelatedRows(q.data?.relatedBills ?? [], congress).map((r) => (
