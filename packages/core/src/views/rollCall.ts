@@ -24,7 +24,7 @@ export function useRollCall(ref: VoteRef, skip = false) {
     return senate.data;
   }, [isHouse, house.data, senate.data]);
   const q = isHouse ? house : senate;
-  return { data, error: q.error, isLoading: q.isLoading || q.isFetching };
+  return { data, error: q.error, isLoading: q.isLoading || q.isFetching, refetch: q.refetch };
 }
 
 // senate.gov's roll-call XML names senators by LIS ID only. Match them to Bioguide IDs by

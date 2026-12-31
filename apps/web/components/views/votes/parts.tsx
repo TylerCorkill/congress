@@ -3,8 +3,12 @@
 import Link from 'next/link';
 import { useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
-import { Button, LinkButton, Party, Pill, RadioGroup, SearchField, SegmentedControl, Select, VoteTag, cx, type PillTone } from '@congress/ui';
-import { PARTY_NAME, partyKey, STATES, type PartyKey } from '@congress/core/format';
+import {
+  Button, DetailLayout, FactList, Frame, LinkButton, LoadingRows, Notice, Party, PartyVoteTable, Pill, RadioGroup, RecordHero, RecordSection, SearchField, SegmentedControl, Select,
+  VoteTag, VoteTotals, cx, shownFacts, type PillTone,
+} from '@congress/ui';
+import { toError } from '@congress/core/fetching';
+import { PARTY_NAME, partyKey, safeUrl, STATES, type PartyKey } from '@congress/core/format';
 import {
   countLine,
   FIRST_ROWS,
@@ -19,10 +23,13 @@ import {
   type VoteChoice,
 } from '@congress/core/memberList';
 import { memberHref } from '@congress/core/routes';
-import { crossedSet, partyTotalsOf, voteOutcome, VOTE_LABEL, type PartyTotals, type RollCall, type VoteCast, type VoteMember } from '@congress/core/votes';
+import { crossedSet, partyTotalsOf, voteOutcome, VOTE_LABEL, type PartyTotals, type RollCall, type VoteCast, type VoteFact, type VoteMember } from '@congress/core/votes';
 import { Panel, PanelHead } from '../../page';
 
 // Pieces shared by the roll-call pages (/vote/senate/..., /house-vote/...) and the Votes list.
+
+// The keyboard ring of a plain link, as the library's controls draw it.
+const linkRing = 'focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-solid focus-visible:outline-accent';
 
 // ---------- results and measures ----------
 
@@ -311,7 +318,7 @@ export function MemberVoteList({ members, note }: { members: VoteMember[]; note?
 
 // Names read down the columns: three on a desktop, two on a tablet, one on a phone.
 function MemberRows({ members }: { members: VoteMember[] }) {
-  const name = 'inline-flex min-h-11 items-center font-serif text-item focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-solid focus-visible:outline-accent';
+  const name = cx('inline-flex min-h-11 items-center font-serif text-item', linkRing);
   return (
     <ul className="m-0 list-none columns-1 gap-x-12 p-0 tablet:columns-2 desktop:columns-3">
       {members.map((m, i) => (
@@ -332,5 +339,105 @@ function MemberRows({ members }: { members: VoteMember[] }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+// ---------- a roll call's page (both chambers) ----------
+
+// The vote is still loading, or failed to load. The band names the page from the address at
+// once, so it doesn't pop in with the data. actions (previous and next) show only on a
+// failure, so it isn't a dead end. No onRetry: trying again wouldn't help.
+export function VotePending({ number, loading, error, onRetry, actions }: { number: string; loading: boolean; error: unknown; onRetry?: () => void; actions?: ReactNode }) {
+  return (
+    <>
+      <RecordHero title={number} actions={!loading && actions} />
+      <VoteBody>
+        {loading ? (
+          <LoadingRows label={`Loading ${number}`} />
+        ) : (
+          <Notice urgent title="This vote can’t be shown" action={onRetry && <Button onPress={onRetry}>Try again</Button>}>
+            {toError(error).message}
+          </Notice>
+        )}
+      </VoteBody>
+    </>
+  );
+}
+
+// The band's controls: previous and next vote, and the official record.
+export function VoteActions({ roll, last, href, source, sourceLabel }: { roll: number; last?: number; href: (roll: number) => string; source?: string; sourceLabel?: string }) {
+  const url = safeUrl(source);
+  return (
+    <>
+      <RollNav roll={roll} last={last} href={href} />
+      {url && sourceLabel && (
+        <LinkButton href={url} target="_blank" rel="noopener">
+          {sourceLabel}
+        </LinkButton>
+      )}
+    </>
+  );
+}
+
+// Everything under the band, spaced as on every record page (on top of <main>'s own gap).
+export function VoteBody({ children }: { children: ReactNode }) {
+  return <div className="flex flex-col gap-11.5 pt-3 pb-3 tablet:gap-13 tablet:pt-6 tablet:pb-6 desktop:gap-15 desktop:pt-8.5 desktop:pb-9">{children}</div>;
+}
+
+// "How the House voted" (split sentence, totals, then children: the seat chart's place)
+// beside "By party" and "At a glance". With no yes or no votes (a quorum call, a Speaker
+// election) there is no such section, and the frames stand side by side. The party table
+// is left out when no one voted yes, no or present; pass no parties to leave it out.
+export function VoteOverview({
+  chamber,
+  split,
+  parties,
+  facts,
+  children,
+}: {
+  chamber: 'House' | 'Senate';
+  split: string;
+  parties: PartyTotals[];
+  facts: VoteFact[];
+  children?: ReactNode;
+}) {
+  const yes = parties.reduce((n, p) => n + p.yes, 0);
+  const no = parties.reduce((n, p) => n + p.no, 0);
+  const shown = shownFacts(
+    facts.map(({ label, text, href }) => ({
+      label,
+      value: href ? (
+        // At least 44px to tap, without spreading the row.
+        <Link href={href} className={cx('-my-2.5 inline-flex min-h-11 items-center underline underline-offset-4', linkRing)}>
+          {text}
+        </Link>
+      ) : (
+        text
+      ),
+    })),
+  );
+  const frames = (
+    <>
+      {parties.some((p) => p.yes || p.no || p.present) && (
+        <Frame title="By party">
+          <PartyVoteTable parties={parties.map(({ nv, ...p }) => ({ ...p, notVoting: nv }))} />
+        </Frame>
+      )}
+      {shown.length > 0 && (
+        <Frame title="At a glance">
+          <FactList facts={shown} />
+        </Frame>
+      )}
+    </>
+  );
+  if (!yes && !no) return <div className="grid grid-cols-1 items-start gap-8 tablet:grid-cols-2">{frames}</div>;
+  return (
+    <DetailLayout aside={frames}>
+      <RecordSection title={`How the ${chamber} voted`}>
+        {split && <p className="m-0 max-w-[38em] font-serif text-standfirst text-pretty">{split}</p>}
+        <VoteTotals yes={yes} no={no} />
+        {children}
+      </RecordSection>
+    </DetailLayout>
   );
 }

@@ -1,17 +1,8 @@
-import { beforeEach, describe, expect, test } from '@jest/globals';
+import { describe, expect, test } from '@jest/globals';
 import userEvent from '@testing-library/user-event';
 import { renderWithStore, screen, within } from '@congress/test-utils/render';
 import { rollCall, voteMember } from '@congress/test-utils/fixtures/senate';
-import type { RollCall, VoteRef } from '@congress/core/votes';
-import * as rollCallHooks from '@congress/core/views/rollCall';
-import { VoteBreakdown, VoteCard, VoteList } from './votes';
-
-jest.mock('@congress/core/views/rollCall', () => ({ ...jest.requireActual<object>('@congress/core/views/rollCall'), useRollCall: jest.fn() }));
-const useRollCall = jest.mocked(rollCallHooks.useRollCall);
-const answer = (a: { data?: RollCall; error?: unknown; isLoading?: boolean }) => useRollCall.mockReturnValue({ data: undefined, error: undefined, isLoading: false, ...a } as ReturnType<typeof rollCallHooks.useRollCall>);
-beforeEach(() => {
-  useRollCall.mockReset();
-});
+import { VoteBreakdown } from './votes';
 
 describe('VoteBreakdown', () => {
   test('shows the result, tally by party, and the members who voted Yes', () => {
@@ -44,20 +35,18 @@ describe('VoteBreakdown', () => {
 
   test('searching still matches a member whose state code is unknown', async () => {
     const user = userEvent.setup();
-    renderWithStore(<VoteBreakdown summary={false} data={rollCall({ members: [voteMember({ name: 'Nobody', state: 'ZZ', bioguideId: undefined, lisId: undefined })] })} />);
+    renderWithStore(<VoteBreakdown data={rollCall({ members: [voteMember({ name: 'Nobody', state: 'ZZ', bioguideId: undefined, lisId: undefined })] })} />);
     await user.type(screen.getByRole('searchbox'), 'zz');
     expect(screen.getByText('Nobody')).toBeInTheDocument();
   });
 
-  test('summary={false} leaves out the result and table; members without ids are not links', () => {
+  test('members without ids are not links, sorted by state then name', () => {
     renderWithStore(
       <VoteBreakdown
-        summary={false}
         data={rollCall({ members: [voteMember({ bioguideId: undefined, lisId: undefined, name: 'Nobody', state: 'ZZ' }), voteMember({ bioguideId: undefined, lisId: 'S1', name: 'Alpha', state: 'ZZ' })] })}
       />,
     );
-    expect(screen.queryByRole('table')).toBeNull();
-    expect(screen.queryByRole('link')).toBeNull();
+    expect(screen.queryByRole('link', { name: /Nobody|Alpha/ })).toBeNull();
     expect(screen.getByText('Nobody')).toBeInTheDocument();
     // sorted by state, then name
     expect(screen.getAllByText(/Alpha|Nobody/).map((e) => e.textContent)).toEqual(['Alpha', 'Nobody']);
@@ -72,73 +61,5 @@ describe('VoteBreakdown', () => {
     renderWithStore(<VoteBreakdown data={rollCall({ result, source: '' })} />);
     expect(screen.getByText(result)).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Source ↗' })).toBeNull();
-  });
-});
-
-describe('VoteCard', () => {
-  const vref: VoteRef = { chamber: 'Senate', congress: 119, session: 1, roll: 372, label: 'Confirmation', date: '2025-07-15', url: 'https://www.senate.gov/x' };
-
-  test('shows a loading note', () => {
-    answer({ isLoading: true });
-    renderWithStore(<VoteCard vref={vref} id="v1" />);
-    expect(screen.getByText('Loading how members voted…')).toBeInTheDocument();
-    expect(screen.getByText('Confirmation')).toBeInTheDocument();
-  });
-
-  test('shows the breakdown, reports the data once and links the roll call page', () => {
-    const data = rollCall();
-    answer({ data });
-    const onLoaded = jest.fn();
-    renderWithStore(<VoteCard vref={vref} showPageLink onLoaded={onLoaded} />);
-    expect(onLoaded).toHaveBeenCalledWith(data);
-    expect(screen.getByRole('link', { name: 'Roll call page →' })).toHaveAttribute('href', '/vote/senate/119/1/372');
-    expect(screen.getByRole('table')).toBeInTheDocument();
-  });
-
-  test('works without onLoaded and without a page link', () => {
-    answer({ data: rollCall() });
-    renderWithStore(<VoteCard vref={vref} />);
-    expect(screen.queryByRole('link', { name: 'Roll call page →' })).toBeNull();
-  });
-
-  test('an error shows its message and the official link', () => {
-    answer({ error: new Error('upstream failed') });
-    renderWithStore(<VoteCard vref={vref} />);
-    expect(screen.getByText('upstream failed')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Open the official roll call ↗' })).toHaveAttribute('href', vref.url);
-  });
-
-  test('no data and no error says the roll call is unavailable; no url, no link', () => {
-    answer({});
-    renderWithStore(<VoteCard vref={{ ...vref, url: undefined }} />);
-    expect(screen.getByText('Roll call not available.')).toBeInTheDocument();
-    expect(screen.queryByRole('link', { name: /official/ })).toBeNull();
-  });
-
-  test('old House roll calls explain the 115th Congress cutoff', () => {
-    answer({ error: new Error('404') });
-    renderWithStore(<VoteCard vref={{ chamber: 'House', congress: 110, session: 1, roll: 5 }} />);
-    expect(screen.getByText(/115th Congress \(2017\)/)).toBeInTheDocument();
-  });
-});
-
-describe('VoteList', () => {
-  test('a card per roll call, with page links by default', () => {
-    answer({ isLoading: true });
-    renderWithStore(
-      <VoteList
-        refs={[
-          { chamber: 'Senate', congress: 119, session: 1, roll: 1 },
-          { chamber: 'House', congress: 119, session: 1, roll: 2 },
-        ]}
-      />,
-    );
-    expect(screen.getAllByRole('link', { name: 'Roll call page →' })).toHaveLength(2);
-  });
-
-  test('showPageLink={false} drops the links', () => {
-    answer({ isLoading: true });
-    renderWithStore(<VoteList refs={[{ chamber: 'Senate', congress: 119, session: 1, roll: 1 }]} showPageLink={false} />);
-    expect(screen.queryByRole('link')).toBeNull();
   });
 });

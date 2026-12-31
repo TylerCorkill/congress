@@ -1,15 +1,13 @@
 import { beforeEach, describe, expect, test } from '@jest/globals';
 import userEvent from '@testing-library/user-event';
 import { renderWithStore, screen, within } from '@congress/test-utils/render';
-import { rollCall } from '@congress/test-utils/fixtures/senate';
 import * as amendmentHooks from '@congress/core/browse/amendment';
 import * as communicationHooks from '@congress/core/browse/communication';
 import * as committeeHooks from '@congress/core/browse/committees';
 import * as detailHooks from '@congress/core/browse/details';
 import * as recordHooks from '@congress/core/browse/records';
 import * as senateHooks from '@congress/core/browse/senate';
-import * as houseVoteHooks from '@congress/core/views/houseVote';
-import { AmendmentView, BoundRecordView, CommitteeView, CommunicationView, CrsView, HearingView, HouseVoteView, MeetingView, NominationView, PrintView, RecordView, ReportView, RequirementView, TreatyView } from './index';
+import { AmendmentView, BoundRecordView, CommitteeView, CommunicationView, CrsView, HearingView, MeetingView, NominationView, PrintView, RecordView, ReportView, RequirementView, TreatyView } from './index';
 import { factItems, linkedGroups, linkedItem, withSub } from './recordParts';
 
 jest.mock('@congress/core/browse/amendment', () => ({ useAmendment: jest.fn() }));
@@ -36,7 +34,6 @@ jest.mock('@congress/core/browse/records', () => ({
   useRequirement: jest.fn(),
 }));
 jest.mock('@congress/core/browse/senate', () => ({ useNomination: jest.fn(), useTreaty: jest.fn() }));
-jest.mock('@congress/core/views/houseVote', () => ({ ...jest.requireActual<object>('@congress/core/views/houseVote'), useHouseVote: jest.fn() }));
 
 const mocks = [
   jest.mocked(amendmentHooks.useAmendment),
@@ -55,7 +52,6 @@ const mocks = [
   jest.mocked(recordHooks.useRequirement),
   jest.mocked(senateHooks.useNomination),
   jest.mocked(senateHooks.useTreaty),
-  jest.mocked(houseVoteHooks.useHouseVote),
 ];
 beforeEach(() => mocks.forEach((m) => m.mockReset()));
 
@@ -151,61 +147,6 @@ describe('CommunicationView', () => {
     renderWithStore(<CommunicationView prefix="senate-communication" congress={119} type="ec" number={1} />);
     expect(screen.getByText('No abstract.')).toBeInTheDocument();
     expect(screen.queryByText('Rulemaking')).toBeNull();
-  });
-});
-
-describe('HouseVoteView', () => {
-  const parties = [{ party: 'D', Yes: 200, No: 10, Present: 0, 'Not Voting': 2, total: 212 }];
-  const model = (over = {}) => ({
-    roll: 190,
-    status: 'ready',
-    error: 'e',
-    vote: { result: 'Passed', voteQuestion: 'On Passage', legislationType: 'HR', voteType: 'Yea-and-Nay', startDate: '2025-06-01T10:00:00', sourceDataURL: 'https://clerk.house.gov/x.xml' },
-    members: { isLoading: false, data: rollCall() },
-    measure: { label: 'H.R. 1', href: '/bill/119/hr/1' },
-    amendment: { label: 'H.Amdt. 2', href: '/amendment/119/hamdt/2', author: 'Rep. A' },
-    parties,
-    last: 300,
-    crumbs,
-    eyebrow: 'House roll call 190',
-    when: 'Jun 1, 2025',
-    rollHref: (r: number) => `/house-vote/119/1/${r}`,
-    apiPath: 'house-vote/119/1/190',
-    ...over,
-  });
-  const props = { congress: 119, session: 1 as const, roll: 190 };
-
-  test('the full page', () => {
-    set(houseVoteHooks.useHouseVote, model());
-    renderWithStore(<HouseVoteView {...props} />);
-    expect(screen.getByRole('heading', { name: 'On Passage' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'H.R. 1' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'H.Amdt. 2' })).toBeInTheDocument();
-    expect(screen.getByText('(Rep. A)')).toBeInTheDocument();
-    expect(screen.getByText('Jun 1, 2025')).toBeInTheDocument();
-    expect(screen.getByText('How representatives voted')).toBeInTheDocument();
-  });
-
-  test('sparse: unlinked measure, no amendment author, no parties, members loading or failed', () => {
-    set(houseVoteHooks.useHouseVote, model({ vote: { voteType: 'Voice' }, measure: { label: 'Motion' }, amendment: { label: 'A', href: '/a' }, parties: [], members: { isLoading: true } }));
-    const { rerender } = renderWithStore(<HouseVoteView {...props} />);
-    expect(screen.getByText('Roll-call vote')).toBeInTheDocument();
-    expect(screen.getByText('Loading how members voted…')).toBeInTheDocument();
-    set(houseVoteHooks.useHouseVote, model({ vote: { voteType: 'Voice', legislationType: 'HR' }, measure: null, amendment: null, members: { isLoading: false, error: 'down' } }));
-    rerender(<HouseVoteView {...props} />);
-    expect(screen.getByText(/down/)).toBeInTheDocument();
-    set(houseVoteHooks.useHouseVote, model({ members: { isLoading: false } }));
-    rerender(<HouseVoteView {...props} />);
-    expect(screen.getByText(/Member votes unavailable/)).toBeInTheDocument();
-  });
-
-  test('loading and error', () => {
-    set(houseVoteHooks.useHouseVote, model({ status: 'loading', vote: null }));
-    const { rerender } = renderWithStore(<HouseVoteView {...props} />);
-    expect(screen.getByText('Loading roll call 190…')).toBeInTheDocument();
-    set(houseVoteHooks.useHouseVote, model({ status: 'error', vote: null, error: 'gone' }));
-    rerender(<HouseVoteView {...props} />);
-    expect(screen.getByText(/gone/)).toBeInTheDocument();
   });
 });
 

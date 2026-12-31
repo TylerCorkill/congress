@@ -43,6 +43,13 @@ describe('RecordHero', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveClass(cls);
   });
 
+  test('without a number the h1 comes first, with no empty paragraph', () => {
+    const { container } = render(<RecordHero title="House vote 355" />);
+    const h1 = screen.getByRole('heading', { level: 1 });
+    expect(h1.previousElementSibling).toBeNull();
+    expect(container.querySelector('p')).toBeNull();
+  });
+
   test('without status or actions there is no empty element', () => {
     const { container } = render(<RecordHero number="H.R. 1" title="A bill" status="" actions={false} />);
     const box = container.firstElementChild!.firstElementChild!;
