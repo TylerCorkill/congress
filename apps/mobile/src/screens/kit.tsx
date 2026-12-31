@@ -313,12 +313,14 @@ export function LinkedRecords({ groups, title = 'Linked records' }: { groups: Li
 
 const ttlText = (s: number) => (s >= 86400 ? `${Math.round(s / 86400)} day${s >= 172800 ? 's' : ''}` : s >= 3600 ? `${Math.round(s / 3600)} h` : `${Math.round(s / 60)} min`);
 
-// "Source": the API path a page shows and when it was fetched upstream.
-export function SourceCard({ apiPath, senate = false }: { apiPath: string; senate?: boolean }) {
+// "Source": the API path a page shows and when it was fetched upstream. framed={false} drops
+// the card (the record pages, which have none).
+export function SourceCard({ apiPath, senate = false, framed = true }: { apiPath: string; senate?: boolean; framed?: boolean }) {
   const f = useFetchedAt(apiPath);
   const now = useClock();
+  const Box = framed ? Panel : View;
   return (
-    <Panel style={{ gap: 6 }}>
+    <Box style={{ gap: 6 }}>
       <Text token="label" tone="muted" caps>
         Source
       </Text>
@@ -331,7 +333,7 @@ export function SourceCard({ apiPath, senate = false }: { apiPath: string; senat
           {f.ttl ? ` · cached ${ttlText(f.ttl)}` : ''}
         </Text>
       ) : null}
-    </Panel>
+    </Box>
   );
 }
 

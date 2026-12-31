@@ -2,7 +2,7 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { PARTY_NAME, partyKey, STATES, type PartyKey } from '@congress/core/format';
 import { memberHref } from '@congress/core/routes';
-import { crossedSet, partyTotalsOf, tallyByParty, voteOutcome, VOTE_LABEL, type PartyTotals, type RollCall, type VoteCast, type VoteMember } from '@congress/core/votes';
+import { crossedSet, partyTotalsOf, tallyByParty, voteOutcome, VOTE_LABEL, type RollCall, type VoteCast, type VoteMember } from '@congress/core/votes';
 import { Empty, LinkButton, Party, Pill, SearchField, SegmentedControl, Select, VoteTag, type PillTone } from '@congress/ui';
 import { Text, useTheme } from '@congress/ui/native';
 import { CapsHead, Panel, PanelHead, RowLink, TextLink } from '../kit';
@@ -16,53 +16,6 @@ export function ResultPill({ result, strong = false }: { result: string; strong?
   const o = voteOutcome(result);
   const tone: PillTone = o === 'failed' ? 'bad' : o === 'passed' ? (strong ? 'law' : 'passed') : 'neutral';
   return <Pill tone={tone}>{result}</Pill>;
-}
-
-// Party / Yea / Nay / (Present) / Not voting.
-export function PartyTable({ rows }: { rows: PartyTotals[] }) {
-  const t = useTheme();
-  const present = rows.some((r) => r.present);
-  const head = ['Party', 'Yea', 'Nay', ...(present ? ['Present'] : []), 'Not voting'];
-  const cell = (i: number) => (i ? { width: t.wide ? 72 : 52, textAlign: 'right' as const } : { flex: 1 });
-  return (
-    <Panel padded={false}>
-      <View accessibilityLabel="Votes by party">
-        <View style={{ flexDirection: 'row', gap: 8, backgroundColor: t.colors.surface2, paddingHorizontal: 20, paddingVertical: 12 }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-          {head.map((h, i) => (
-            <Text key={h} token="label" tone="muted" caps style={cell(i)}>
-              {h}
-            </Text>
-          ))}
-        </View>
-        {rows.map((r) => (
-          <View
-            key={r.party}
-            accessible
-            accessibilityLabel={`${PARTY_NAME[r.party]}: ${r.yes} yea, ${r.no} nay${present ? `, ${r.present} present` : ''}, ${r.nv} not voting`}
-            style={{ flexDirection: 'row', alignItems: 'center', gap: 8, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: t.colors.border, paddingHorizontal: 20, paddingVertical: 12 }}
-          >
-            <View style={cell(0)}>
-              <Party party={r.party}>{PARTY_NAME[r.party]}</Party>
-            </View>
-            <Text weight={600} num style={cell(1)}>
-              {r.yes}
-            </Text>
-            <Text weight={600} num style={cell(2)}>
-              {r.no}
-            </Text>
-            {present && (
-              <Text tone="muted" num style={cell(3)}>
-                {r.present}
-              </Text>
-            )}
-            <Text tone="muted" num style={cell(4)}>
-              {r.nv}
-            </Text>
-          </View>
-        ))}
-      </View>
-    </Panel>
-  );
 }
 
 // "Vote 313" / "Vote 315" around this roll call. last: the session's highest roll, when known.
@@ -85,11 +38,11 @@ export function RollNav({ roll, last, href }: { roll: number; last?: number; hre
 
 // ---------- the Senate chamber ----------
 
-const PARTY_VAR: Record<PartyKey, 'cD' | 'cR' | 'cI'> = { D: 'cD', R: 'cR', I: 'cI' };
+const PARTY_TOKEN: Record<PartyKey, 'dem' | 'rep' | 'ind'> = { D: 'dem', R: 'rep', I: 'ind' };
 const VOTE_ORDER: Record<VoteCast, number> = { Yes: 0, No: 1, Present: 2, 'Not Voting': 3 };
 
-// One dot per senator, grouped by party (D, I, R) then vote: filled for Yea, a ring for
-// Nay, grey for present or not voting. 20 to a row, like the web.
+// One dot per senator, grouped by party (D, I, R) then vote: filled for Yes, a ring for
+// No, grey for present or not voting. 20 to a row, like the web.
 export function SeatGrid({ members }: { members: VoteMember[] }) {
   const t = useTheme();
   const [w, setW] = useState(0);
@@ -98,21 +51,21 @@ export function SeatGrid({ members }: { members: VoteMember[] }) {
     [members],
   );
   const totals = partyTotalsOf(members);
-  const desc = totals.map((r) => `${PARTY_NAME[r.party]}: ${r.yes} yea, ${r.no} nay, ${r.present + r.nv} not voting`).join('; ');
+  const desc = totals.map((r) => `${PARTY_NAME[r.party]}: ${r.yes} yes, ${r.no} no, ${r.present + r.nv} not voting`).join('; ');
   const gap = t.wide ? 6 : 4;
   const size = w ? Math.floor((w - gap * 19) / 20) : 0;
   return (
     <View
       accessible
       accessibilityRole="image"
-      accessibilityLabel={`${members.length} seats, filled for Yea, outlined for Nay, grey for not voting, colored by party. ${desc}.`}
+      accessibilityLabel={`${members.length} seats, filled for Yes, outlined for No, grey for not voting, colored by party. ${desc}.`}
       onLayout={(e) => setW(Math.floor(e.nativeEvent.layout.width))}
       style={{ flexDirection: 'row', flexWrap: 'wrap', gap }}
     >
       {size > 0 &&
         seats.map((m, i) => {
-          const c = t.colors[PARTY_VAR[partyKey(m.party)]];
-          const style = m.vote === 'Yes' ? { backgroundColor: c, borderColor: c } : m.vote === 'No' ? { backgroundColor: t.colors.surface, borderColor: c } : { backgroundColor: t.colors.border, borderColor: t.colors.border };
+          const c = t.colors[PARTY_TOKEN[partyKey(m.party)]];
+          const style = m.vote === 'Yes' ? { backgroundColor: c, borderColor: c } : m.vote === 'No' ? { backgroundColor: t.colors.surface, borderColor: c } : { backgroundColor: t.colors.muted, borderColor: t.colors.muted };
           return <View key={i} style={[{ width: size, height: size, borderRadius: size / 2, borderWidth: 2 }, style]} />;
         })}
     </View>

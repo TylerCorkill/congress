@@ -1,13 +1,17 @@
 import { afterEach, describe, expect, jest, test } from '@jest/globals';
-import { Dimensions, type ScaledSize } from 'react-native';
+import { Dimensions, StyleSheet, type ScaledSize } from 'react-native';
+import { Stack } from 'expo-router';
+import * as WebBrowser from 'expo-web-browser';
+import { colors } from '@congress/ui/tokens';
 import { act, fireEvent, renderWithStore, screen, waitFor } from '@congress/test-utils/native';
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import { pressInAll, scrollAndRefresh, tapAll } from '@congress/test-utils/fixtures/mobile-helpers';
-import { houseVoteDetail, houseVoteDetailSparse, houseVoteEnvelope, houseVoteListItemAmendment, houseVoteMembers, houseVoteMembersEnvelope, houseVotesEnvelope } from '@congress/test-utils/fixtures/houseVotes';
+import { houseVote355, houseVoteDetail, houseVoteDetailSparse, houseVoteEnvelope, houseVoteListItemAmendment, houseVoteMembersSpeaker, houseVoteMembers, houseVoteMembersEnvelope, houseVotesEnvelope } from '@congress/test-utils/fixtures/houseVotes';
 import { memberListItem, membersEnvelope } from '@congress/test-utils/fixtures/members';
-import { rollCall, senateVoteList, senateVoteListEmpty, senateVoteListItem, voteMember } from '@congress/test-utils/fixtures/senate';
+import { rollCall, senateVote301, senateVoteList, senateVoteListEmpty, senateVoteListItem, voteMember } from '@congress/test-utils/fixtures/senate';
+import { splitSentence, statusSentence } from '@congress/core/voteSentences';
 import { HouseVoteScreen, SenateVoteScreen } from './RollCallScreens';
-import { MemberVotes, PartyTable, RollNav, SeatGrid, VoteBreakdown } from './parts';
+import { MemberVotes, RollNav, SeatGrid, VoteBreakdown } from './parts';
 
 let stub: FetchStub;
 afterEach(() => {
@@ -34,133 +38,248 @@ const members = [
   voteMember({ name: 'Nostate', party: 'D', state: 'ZZ', vote: 'No', lisId: '', bioguideId: '' }),
 ];
 
+// A heading (the band's title, a section's) by name.
+const header = (name: string | RegExp) => screen.queryByRole('header', { name });
+// The header options the screen last set (title, share button).
+const headerOptions = () => {
+  const seen: { title?: string; headerRight?: () => React.ReactNode }[] = [];
+  jest.spyOn(Stack, 'Screen').mockImplementation(((p: { options: (typeof seen)[number] }) => {
+    seen.push(p.options);
+    return null;
+  }) as never);
+  return () => seen.at(-1)!;
+};
+
 describe('SenateVoteScreen', () => {
-  test('a vote with a measure: tiles, chamber, parties and the member list; phone', async () => {
-    stub = stubFetch({
-      [S]: { delay: 20, body: rollCall({ members }) },
-      '/api/votes/senate/119/1': { body: senateVoteList({ votes: [senateVoteListItem({ issue: 'H.R. 1', title: 'H.R. 1, As Amended' })] }) },
-      '/api/cg/member/congress/119': { body: membersEnvelope([memberListItem()]) },
-    });
-    const release = stub.hold();
-    await renderWithStore(<SenateVoteScreen congress={119} session={1} roll={372} />);
-    expect(screen.getByText('Loading Senate roll call 372…')).toBeTruthy();
-    release();
-    expect(await screen.findByText('The chamber')).toBeTruthy();
-    expect(await screen.findByTestId('measure-link')).toBeTruthy();
+  const S301 = '/api/vote/senate/119/2/301';
+  const routes = (vote = senateVote301()) => ({
+    [S301]: { body: vote },
+    '/api/votes/senate/119/2': { body: senateVoteList({ session: 2, votes: [senateVoteListItem({ roll: 301, date: '2026-12-10', issue: 'PN1272-16', result: 'Confirmed', title: 'Zachary Paul West' })] }) },
+    '/api/cg/member/congress/119': { body: membersEnvelope([memberListItem()]) },
+  });
+  const show = () => renderWithStore(<SenateVoteScreen congress={119} session={2} roll={301} />);
+
+  test('the header and the band read "Senate vote 301", with a share button', async () => {
+    const options = headerOptions();
+    stub = stubFetch(routes());
+    await show();
+    expect(await screen.findByText('How the Senate voted')).toBeTruthy();
+    expect(screen.getByText('Senate vote 301')).toBeTruthy();
+    expect(options().title).toBe('Senate vote 301');
+    await renderWithStore(<>{options().headerRight!()}</>);
+    expect(screen.getAllByTestId('share-button').length).toBe(1);
+  });
+
+  test('a nomination: totals, seats, parties, facts, members and the end of the page', async () => {
+    stub = stubFetch(routes());
+    const { navigator } = await show();
+    await screen.findByText('How the Senate voted');
+    expect(header(/Zachary Paul West/)).toBeTruthy();
+    expect(screen.getByLabelText('51 yes, 46 no')).toBeTruthy();
+    expect(screen.getByLabelText('Republican: 51 yes, 0 no, 2 not voting')).toBeTruthy();
+    expect(screen.getByLabelText('Democratic: 0 yes, 44 no, 1 not voting')).toBeTruthy();
+    expect(screen.getByLabelText('Total: 51 yes, 46 no, 3 not voting')).toBeTruthy();
+    expect(screen.getByRole('image')).toBeTruthy();
+    expect(screen.getByText('By party')).toBeTruthy();
+    expect(screen.getByText('At a glance')).toBeTruthy();
+    expect(screen.getByText('A simple majority')).toBeTruthy();
+    expect(screen.getByText('How senators voted')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('measure-link'));
+    expect(navigator.push).toHaveBeenLastCalledWith('/nomination/119/1272-16', undefined);
+    await fireEvent.press(screen.getByTestId('roll-prev'));
+    expect(navigator.push).toHaveBeenLastCalledWith('/vote/senate/119/2/300', undefined);
+    expect(screen.queryByTestId('roll-next')).toBeNull();
+    await fireEvent.press(screen.getByText('Open on senate.gov'));
+    expect(WebBrowser.openBrowserAsync).toHaveBeenLastCalledWith(senateVote301().source);
+    expect(screen.getByText(/roll-call XML · /)).toBeTruthy();
     await sweep();
   });
 
-  test('tablet with the demo key: no measure link, the document text', async () => {
+  test('loading, then a tablet with the demo key: it says why senators are not links', async () => {
     wide();
-    stub = stubFetch({ [S]: { body: rollCall({ members, majority: '' }) }, '/api/votes/senate/119/1': { body: senateVoteListEmpty() } });
-    await renderWithStore(<SenateVoteScreen congress={119} session={1} roll={372} />, { config: { demoKey: true } });
+    stub = stubFetch(routes());
+    const release = stub.hold();
+    await renderWithStore(<SenateVoteScreen congress={119} session={2} roll={301} />, { config: { demoKey: true } });
+    expect(screen.getByText('Loading Senate roll call 301…')).toBeTruthy();
+    release();
     expect(await screen.findByText(/Senators link to their member pages/)).toBeTruthy();
     await sweep();
   });
 
-  test('no document: the description, no result; first roll has no previous', async () => {
-    stub = stubFetch({ [S.replace('372', '1')]: { body: rollCall({ roll: 1, document: undefined, documentTitle: undefined, result: '', question: '', members: [] }) }, '/api/votes/senate/119/1': { body: senateVoteList() } });
-    await renderWithStore(<SenateVoteScreen congress={119} session={1} roll={1} />);
-    expect(await screen.findByText('Roll call 1')).toBeTruthy();
-    expect(screen.queryByTestId('roll-prev')).toBeNull();
-  });
-
-  test('a measure with no page of its own is plain text, not a link', async () => {
-    stub = stubFetch({
-      [S]: { body: rollCall({ members: [] }) },
-      '/api/votes/senate/119/1': { body: senateVoteList({ votes: [senateVoteListItem({ roll: 372, issue: 'Motion', title: 'To adjourn' })] }) },
-    });
-    await renderWithStore(<SenateVoteScreen congress={119} session={1} roll={372} />);
-    expect(await screen.findByText(/^Motion · To adjourn/)).toBeTruthy();
-    expect(screen.queryByTestId('measure-link')).toBeNull();
+  test('a record with no members or source: no totals, seats, party table or official link', async () => {
+    stub = stubFetch(routes(senateVote301({ members: [], source: '', majority: undefined, document: undefined, documentTitle: undefined, description: '' })));
+    await show();
+    await screen.findByText('At a glance');
+    expect(screen.queryByText('How the Senate voted')).toBeNull();
+    expect(screen.queryByText('By party')).toBeNull();
+    expect(screen.queryByRole('image')).toBeNull();
+    expect(screen.queryByText('Open on senate.gov')).toBeNull();
+    expect(screen.queryByText('Needed')).toBeNull();
   });
 
   test('a failing vote', async () => {
-    stub = stubFetch({ [S]: { status: 500, body: { error: 'x' } }, '/api/votes/senate/119/1': { body: senateVoteListEmpty() } });
-    await renderWithStore(<SenateVoteScreen congress={119} session={1} roll={372} />);
+    stub = stubFetch({ [S301]: { status: 500, body: { error: 'x' } }, '/api/votes/senate/119/2': { body: senateVoteListEmpty() } });
+    await show();
     await waitFor(() => expect(screen.queryByText(/Loading Senate/)).toBeNull());
+    expect(screen.queryByText('At a glance')).toBeNull();
+  });
+
+  test('a missing vote', async () => {
+    stub = stubFetch({ [S301]: { status: 404, body: { error: 'Roll call not found.' } }, '/api/votes/senate/119/2': { body: senateVoteListEmpty() } });
+    await show();
+    expect(await screen.findByText('Roll call not found.')).toBeTruthy();
   });
 });
 
 describe('HouseVoteScreen', () => {
-  test('a bill vote with the member breakdown', async () => {
-    stub = stubFetch({
-      [H]: { delay: 20, body: houseVoteEnvelope() },
-      [`${H}/members`]: { body: houseVoteMembersEnvelope() },
-      '/api/cg/house-vote/119/1': { body: houseVotesEnvelope(undefined, { pagination: { count: 190 } }) },
-    });
+  const H355 = '/api/cg/house-vote/119/2/355';
+  const routes = (vote = houseVote355(), members = houseVoteMembersEnvelope()) => ({
+    [H355]: { body: houseVoteEnvelope(vote) },
+    [`${H355}/members`]: { body: members },
+    '/api/cg/house-vote/119/2': { body: houseVotesEnvelope(undefined, { pagination: { count: 360 } }) },
+    '/api/cg/bill/119/hr/11270': { body: { bill: { title: 'Farm, Food, and National Security Act of 2026' } } },
+  });
+  const show = (config?: { demoKey: boolean }) => renderWithStore(<HouseVoteScreen congress={119} session={2} roll={355} />, config && { config });
+
+  test('vote 355: 376 to 43, the shared sentences, the party table, facts and the end of the page', async () => {
+    const options = headerOptions();
+    stub = stubFetch(routes());
     const release = stub.hold();
-    await renderWithStore(<HouseVoteScreen congress={119} session={1} roll={190} />);
-    expect(screen.getByText('Loading roll call 190…')).toBeTruthy();
+    const { navigator } = await show();
+    expect(screen.getByText('Loading roll call 355…')).toBeTruthy();
     release();
-    expect(await screen.findByText('How representatives voted')).toBeTruthy();
-    await screen.findByText('Yes (216)', {}, { timeout: 3000 }).catch(() => undefined);
+    expect(await screen.findByRole('header', { name: /Farm, Food, and National Security Act/ })).toBeTruthy();
+    expect(options().title).toBe('House vote 355');
+    expect(screen.getByText('House vote 355')).toBeTruthy();
+    const totals = [
+      { party: 'D' as const, yes: 207, no: 0, present: 0, nv: 6 },
+      { party: 'R' as const, yes: 168, no: 43, present: 0, nv: 6 },
+      { party: 'I' as const, yes: 1, no: 0, present: 0, nv: 0 },
+    ];
+    expect(screen.getByText(statusSentence({ chamber: 'House', question: 'On Passage', result: 'Passed', totals, date: '2026-12-11' }, new Date()))).toBeTruthy();
+    expect(screen.getByText(splitSentence(totals))).toBeTruthy();
+    expect(screen.getByLabelText('376 yes, 43 no')).toBeTruthy();
+    expect(screen.getByLabelText('Republican: 168 yes, 43 no, 6 not voting')).toBeTruthy();
+    expect(screen.getByLabelText('Democratic: 207 yes, 0 no, 6 not voting')).toBeTruthy();
+    expect(screen.getByLabelText('Independent: 1 yes, 0 no, 0 not voting')).toBeTruthy();
+    expect(screen.getByLabelText('Total: 376 yes, 43 no, 12 not voting')).toBeTruthy();
+    expect(screen.getByText('Yea-and-Nay')).toBeTruthy();
+    expect(screen.queryByText('Needed')).toBeNull();
+    expect(screen.getByText('How each member voted')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('measure-link'));
+    expect(navigator.push).toHaveBeenLastCalledWith('/bill/119/hr/11270', undefined);
+    await fireEvent.press(screen.getByText('119th Congress, 2nd session'));
+    expect(navigator.push).toHaveBeenLastCalledWith('/votes?chamber=house&congress=119&session=2', undefined);
+    await fireEvent.press(screen.getByTestId('roll-next'));
+    expect(navigator.push).toHaveBeenLastCalledWith('/house-vote/119/2/356', undefined);
+    await fireEvent.press(screen.getAllByTestId('member-row')[0]);
+    expect(navigator.push).toHaveBeenLastCalledWith('/member/A000375', undefined);
+    await fireEvent.press(screen.getByText('Clerk XML'));
+    expect(WebBrowser.openBrowserAsync).toHaveBeenLastCalledWith(houseVote355().sourceDataURL!);
+    expect(screen.getByText('api.congress.gov/v3/house-vote/119/2/355')).toBeTruthy();
+    await renderWithStore(<>{options().headerRight!()}</>);
+    expect(screen.getByTestId('share-button')).toBeTruthy();
+  });
+
+  test('pull to refresh asks again', async () => {
+    stub = stubFetch(routes());
+    await show();
+    await screen.findByText('How the House voted');
+    const before = stub.calls.length;
+    await scrollAndRefresh(screen, act);
+    await waitFor(() => expect(stub.calls.length).toBeGreaterThan(before));
     await sweep();
   });
 
-  test('an amendment vote on a tablet; members loading, then unavailable', async () => {
+  test.each([
+    ['with', 'Rep. Smith'],
+    ['without', undefined],
+  ])('an amendment vote %s an author', async (_name, amendmentAuthor) => {
     wide();
-    const amd = houseVoteDetail({ ...houseVoteListItemAmendment(), voteType: 'Yea-and-Nay', votePartyTotal: [] });
-    stub = stubFetch({ [H]: { body: houseVoteEnvelope(amd) }, [`${H}/members`]: { status: 500, body: { error: 'x' } }, '/api/cg/house-vote/119/1': { body: {} } });
-    await renderWithStore(<HouseVoteScreen congress={119} session={1} roll={190} />);
-    await screen.findByText('How representatives voted');
-    await waitFor(() => expect(screen.queryByText('Loading how members voted…')).toBeNull());
-    await sweep();
-  });
-
-  test('an amendment shows its author when it has one and not when it does not; a measure of an unknown kind is plain text', async () => {
-    const withAuthor = houseVoteDetail({ ...houseVoteListItemAmendment(), legislationType: 'ZZ', legislationNumber: '4' });
-    stub = stubFetch({ [H]: { body: houseVoteEnvelope(withAuthor) }, [`${H}/members`]: { body: houseVoteMembersEnvelope() }, '/api/cg/house-vote/119/1': { body: {} } });
-    await renderWithStore(<HouseVoteScreen congress={119} session={1} roll={190} />);
-    expect(await screen.findByText('(Rep. Smith)')).toBeTruthy();
+    stub = stubFetch(routes(houseVote355({ ...houseVoteListItemAmendment(), sessionNumber: 2, rollCallNumber: 355, voteQuestion: 'On Agreeing to the Amendment', votePartyTotal: houseVote355().votePartyTotal, amendmentAuthor })));
+    const { navigator } = await show();
+    expect(await screen.findByRole('header', { name: /H\.Amdt\. 12/ })).toBeTruthy();
     expect(screen.queryByTestId('measure-link')).toBeNull();
-    stub.restore();
-    stub = stubFetch({ [H]: { body: houseVoteEnvelope(houseVoteDetail({ ...houseVoteListItemAmendment(), amendmentAuthor: undefined })) }, [`${H}/members`]: { body: houseVoteMembersEnvelope() }, '/api/cg/house-vote/119/1': { body: {} } });
-    await renderWithStore(<HouseVoteScreen congress={119} session={1} roll={190} />);
-    expect(await screen.findByText('H.Amdt. 12')).toBeTruthy();
-    expect(screen.queryByText(/^\(/)).toBeNull();
+    expect(screen.getByLabelText('376 yes, 43 no')).toBeTruthy();
+    expect(screen.getByText('Recorded Vote')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('link', { name: 'H.Amdt. 12' }));
+    expect(navigator.push).toHaveBeenLastCalledWith('/amendment/119/hamdt/12', undefined);
   });
 
-  test('while the member votes load the panel says so, then lists them', async () => {
-    stub = stubFetch({ [H]: { body: houseVoteEnvelope() }, [`${H}/members`]: { body: houseVoteMembersEnvelope() }, '/api/cg/house-vote/119/1': { body: {} } });
-    const release = stub.hold(`${H}/members`);
-    await renderWithStore(<HouseVoteScreen congress={119} session={1} roll={190} />);
-    expect(await screen.findByText('Loading how members voted…')).toBeTruthy();
+  test('a quorum call: no totals, but the parties that answered present', async () => {
+    const present = (type: string, n: number) => ({ party: { type }, voteParty: type, yeaTotal: 0, nayTotal: 0, presentTotal: n, notVotingTotal: 1 });
+    stub = stubFetch(routes(houseVote355({ voteQuestion: 'Call of the House', legislationType: undefined, legislationNumber: undefined, votePartyTotal: [present('R', 200), present('D', 190)] })));
+    await show();
+    expect(await screen.findByText('By party')).toBeTruthy();
+    expect(screen.queryByText('How the House voted')).toBeNull();
+    expect(screen.getByText('At a glance')).toBeTruthy();
+    expect(screen.getByLabelText('Total: 0 yes, 0 no, 390 present, 2 not voting')).toBeTruthy();
+    expect(screen.queryByTestId('measure-link')).toBeNull();
+  });
+
+  test('a Speaker election: no totals and no party table, on a tablet', async () => {
+    wide();
+    stub = stubFetch(routes(houseVote355({ voteQuestion: 'Election of the Speaker', result: 'Johnson (LA)', legislationType: undefined, legislationNumber: undefined }), houseVoteMembersEnvelope(houseVoteMembersSpeaker())));
+    await show();
+    expect(await screen.findByText('At a glance')).toBeTruthy();
+    expect(screen.queryByText('How the House voted')).toBeNull();
+    expect(screen.queryByText('By party')).toBeNull();
+    expect(screen.getByText('How each member voted')).toBeTruthy();
+  });
+
+  test('party totals stay while the member votes load and then fail', async () => {
+    stub = stubFetch({ ...routes(), [`${H355}/members`]: { status: 500, body: { error: 'Upstream is down' } } });
+    const release = stub.hold(`${H355}/members`);
+    await show();
+    expect(await screen.findByLabelText('376 yes, 43 no')).toBeTruthy();
+    expect(screen.getByText('Loading how members voted')).toBeTruthy();
     release();
-    await waitFor(() => expect(screen.queryByText('Loading how members voted…')).toBeNull());
-    expect(screen.getByLabelText('Find a member or state')).toBeTruthy();
+    expect(await screen.findByText('Member votes can’t be shown')).toBeTruthy();
+    expect(screen.getByText('Upstream is down')).toBeTruthy();
+    expect(screen.getByLabelText('376 yes, 43 no')).toBeTruthy();
+    expect(screen.getByText('By party')).toBeTruthy();
   });
 
-  test('a sparse vote and a failing one', async () => {
-    stub = stubFetch({ [H]: { body: houseVoteEnvelope(houseVoteDetailSparse()) }, [`${H}/members`]: { body: {} }, '/api/cg/house-vote/119/1': { body: {} } });
-    await renderWithStore(<HouseVoteScreen congress={119} session={1} roll={190} />);
-    await screen.findByText('Roll-call vote');
-    // the member list came back with no votes in it: it says so
+  test('a sparse vote in demo mode, then a member list with no votes in it', async () => {
+    stub = stubFetch(routes(houseVoteDetailSparse(), { } as never));
+    await show({ demoKey: true });
     expect(await screen.findByText(/Member votes unavailable/)).toBeTruthy();
+    expect(screen.queryByText('How the House voted')).toBeNull();
+    expect(screen.queryByText('By party')).toBeNull();
+    expect(screen.queryByText('Clerk XML')).toBeNull();
+    expect(stub.calls.some((c) => String(JSON.stringify(c)).includes('/bill/'))).toBe(false);
+  });
+
+  test('a failing vote and a missing one', async () => {
+    stub = stubFetch({ [H355]: { status: 404, body: { error: 'Roll call not found.' } } });
+    await show();
+    expect(await screen.findByText('Roll call not found.')).toBeTruthy();
     stub.restore();
-    stub = stubFetch({ [H]: { status: 404, body: { error: 'x' } } });
-    await renderWithStore(<HouseVoteScreen congress={119} session={1} roll={190} />);
-    await waitFor(() => expect(screen.queryByText('Loading roll call 190…')).toBeNull());
+    stub = stubFetch({ [H355]: { body: {} } });
+    await show();
+    expect(await screen.findByText('Roll call not found.')).toBeTruthy();
   });
 });
 
 describe('parts', () => {
-  test('PartyTable with a present column; RollNav at the end', async () => {
-    await renderWithStore(
-      <>
-        <PartyTable rows={[{ party: 'D', yes: 1, no: 2, present: 3, nv: 4 }]} />
-        <RollNav roll={5} last={5} href={(r) => `/x/${r}`} />
-      </>,
-    );
-    expect(screen.getByText(/present/i, { includeHiddenElements: true })).toBeTruthy();
+  test('RollNav at the end of a session has no next', async () => {
+    const { navigator } = await renderWithStore(<RollNav roll={5} last={5} href={(r) => `/x/${r}`} />);
     expect(screen.queryByTestId('roll-next')).toBeNull();
-    await sweep();
+    await fireEvent.press(screen.getByTestId('roll-prev'));
+    expect(navigator.push).toHaveBeenCalledWith('/x/4', undefined);
   });
 
-  test('SeatGrid lays out dots once measured', async () => {
+  test('SeatGrid draws a dot a senator once measured: party color, filled, ringed or grey', async () => {
     await renderWithStore(<SeatGrid members={members} />);
     const grid = screen.getByRole('image');
+    expect(grid.props.accessibilityLabel).toMatch(/^7 seats, filled for Yes, outlined for No, grey for not voting/);
     await fireEvent(grid, 'layout', { nativeEvent: { layout: { width: 400, height: 100, x: 0, y: 0 } } });
+    const dots = screen.getByRole('image').children.map((d) => StyleSheet.flatten((d as unknown as { props: { style: unknown } }).props.style as never) as { backgroundColor: string; borderColor: string });
+    const c = colors.light;
+    expect(dots).toHaveLength(7);
+    expect(dots).toContainEqual(expect.objectContaining({ backgroundColor: c.dem, borderColor: c.dem }));
+    expect(dots).toContainEqual(expect.objectContaining({ backgroundColor: c.surface, borderColor: c.rep }));
+    expect(dots).toContainEqual(expect.objectContaining({ backgroundColor: c.muted, borderColor: c.muted }));
   });
 
   test('MemberVotes filters and groups (phone and tablet)', async () => {
