@@ -1,0 +1,39 @@
+# Browse hub → the Daily Record's issues → the newest issue → back.
+appId: io.github.tylercorkill.congress
+name: Browse to a Daily Record issue
+tags: [smoke]
+---
+- runFlow: subflows/launch.yaml
+- tapOn: Browse
+- scrollUntilVisible:
+    element:
+      id: collection-daily-record
+    direction: DOWN
+    timeout: 30000
+- tapOn:
+    id: collection-daily-record
+- extendedWaitUntil:
+    visible:
+      id: collection-row
+    timeout: 60000
+# The title and the chart can push the first row off a phone's screen.
+- scrollUntilVisible:
+    element:
+      id: collection-row
+      index: 0
+    direction: DOWN
+    centerElement: true
+- tapOn:
+    id: collection-row
+    index: 0
+# The issue: a back button, its articles and no list rows.
+- runFlow: subflows/at-detail.yaml
+- extendedWaitUntil:
+    visible: "Congressional Record, Volume .*"
+    timeout: 60000
+- assertNotVisible:
+    id: collection-row
+- runFlow: subflows/back.yaml
+- assertVisible:
+    id: collection-row
+    index: 0

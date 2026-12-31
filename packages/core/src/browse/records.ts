@@ -209,7 +209,6 @@ export const RECORD_SHORT: Record<RecordSectionKey, string> = { senate: 'Senate'
 export type RecordTextLink = { type?: string; url?: string; part?: string };
 type SectionRow = { name?: string; startPage?: string | number; endPage?: string | number; text?: RecordTextLink[] | null };
 export const isPdf = (t: RecordTextLink) => /pdf/i.test(String(t.type));
-export const pageRange = (a?: string | number, b?: string | number) => (a ? `${a}${b && b !== a ? '–' + b : ''}` : '');
 
 // The rows of a day, parts of the same section merged: its pages added up, and its links.
 function mergeSections(rows: SectionRow[]) {
