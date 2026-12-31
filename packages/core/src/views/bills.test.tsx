@@ -46,14 +46,12 @@ describe('useBillsView', () => {
     await waitFor(() => expect(result.current.details.size).toBe(3));
     expect(result.current.details.get(`${C}-hr-1`)).toMatchObject({ supporters: 4 });
     expect(result.current.details.get(`${C}-hr-2`)).toEqual({ supporters: 0, sponsor: undefined });
-    expect(result.current.counted).toBe(3);
   });
 
   test('demo key skips detail lookups and disables the supporters sort', async () => {
     stub = stubFetch(routes());
     const { result } = renderHookWithStore(() => useBillsView(params({ sort: 'supporters' })), { config: { demoKey: true } });
     await waitFor(() => expect(result.current.body).toBe('list'));
-    expect(result.current.enrich).toBe(false);
     expect(stub.callsTo(`/api/cg/bill/${C}/hr/1`)).toHaveLength(0);
   });
 
@@ -230,7 +228,6 @@ describe('useBillsView', () => {
     expect(navigator.push).not.toHaveBeenCalled();
     act(() => result.current.setRange({ from: '', to: '' }));
     expect(navigator.push).toHaveBeenCalledTimes(1);
-    expect(result.current.hrefWith({ type: '' })).toContain('chamber=house');
   });
 
   test('details load skips non-bill types (throws, stored null)', async () => {

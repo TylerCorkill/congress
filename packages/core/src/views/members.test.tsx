@@ -138,8 +138,7 @@ describe('useMembersView', () => {
     await waitFor(() => expect(result.current.loading).toBe(false));
     for (const combo of combos) {
       rerender(combo);
-      const { tiles, parties, partyCounts, partyTotal, list } = result.current;
-      expect(partyTotal).toBe(list.length);
+      const { tiles, parties, partyCounts, list } = result.current;
       expect(parties.reduce((n, p) => n + p.count, 0)).toBe(list.length);
       expect(parties.map((p) => p.count)).toEqual([...parties.map((p) => p.count)].sort((a, b) => b - a));
       expect(partyCounts.D + partyCounts.I + partyCounts.R).toBe(list.length);

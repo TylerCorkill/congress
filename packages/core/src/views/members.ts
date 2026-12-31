@@ -198,7 +198,6 @@ export function useMembersView({ state, chamber, party, status: statusParam, q, 
     /** The list's members by party, largest first (all three, 0 included). */
     parties,
     partyCounts,
-    partyTotal: list.length,
     chips,
     fingerprint,
     href,

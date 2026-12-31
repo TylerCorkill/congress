@@ -18,10 +18,6 @@ export function sponsorTag(s: SponsorLike): string {
   return s.fullName?.match(/\[(.*)\]$/)?.[1] ?? s.party ?? '';
 }
 
-// Supporters = sponsor + active cosponsors, as a sentence (undefined while counting is not handled here).
-export const supportersText = (n: number | null) =>
-  n == null ? 'Supporter count unavailable' : `${n} supporter${n === 1 ? '' : 's'}: sponsor + ${Math.max(0, n - 1)} cosponsor${n === 2 ? '' : 's'}`;
-
 const count = (n: number) => n.toLocaleString('en-US');
 
 // "Rep. Johnson, Eddie Bernice [D-TX-30]" -> "Eddie Bernice Johnson"; a suffix stays last.

@@ -137,7 +137,6 @@ describe('useBillPage', () => {
     const { result } = renderHookWithStore(() => useBillPage({ bill, actions, arg, refreshKey: 0 }));
     const p = result.current;
     expect(p.name).toBe('H.R. 1');
-    expect(p.eyebrow).toBe('H.R. 1 · 119th Congress · Public Law 119-21');
     expect(p.current).toBe('Law');
     expect(p.status).toMatchObject({ plain: true, text: expect.stringContaining('It became law') });
     expect(p.uniqActions).toHaveLength(5);
@@ -151,17 +150,13 @@ describe('useBillPage', () => {
     expect(p.steps.at(-1)).toMatchObject({ final: true, done: true });
     expect(p.siteHref).toContain('congress.gov/bill/119th-congress/house-bill/1');
     expect(p.apiPath).toBe('bill/119/hr/1');
-    expect(p.crumbs[2]).toEqual(['H.R. 1', null]);
     await waitFor(() => expect(result.current.cosponsorsQ.data).toHaveLength(1));
     await waitFor(() => expect(result.current.amendmentsQ.data).toHaveLength(1));
-    await waitFor(() => expect(result.current.committee?.name).toBe('Ways and Means'));
+    await waitFor(() => expect(result.current.facts.find((f) => f.label === 'Committee')).toMatchObject({ value: 'Ways and Means', href: '/committee/house/hswm00' }));
     await waitFor(() => expect(result.current.relatedQ.data).toBeTruthy());
-    const l = Object.fromEntries(result.current.linked.map((g) => [g.section, g.items]));
-    expect(l['Law']?.[0]).toEqual({ label: 'Public Law 119-21', href: '/?congress=119&type=law' });
-    expect(l['Votes']).toHaveLength(3);
+    const l = Object.fromEntries(result.current.records.map((g) => [g.section, g.items]));
     expect(l['Committees']?.[0]?.label).toBe('House · Ways and Means');
-    expect(result.current.committeeHref).toBe('/committee/house/hswm00');
-    expect(l['Committee reports']?.map((i) => i.label)).toEqual(['H. Rept. 119-106', '']);
+    expect(l['Committee reports']?.map((i) => i.label)).toEqual(['H. Rept. 119-106']);
     expect(l['CBO cost estimates']?.map((i) => i.label)).toEqual(['Estimate for H.R. 1 · May 1, 2025', 'Cost estimate']);
     expect(l['Related bills']?.map((i) => i.label)).toEqual(['S. 3 · Identical bill', 'H.R. 4 (118th)']);
     expect(l['CBO cost estimates']?.[0]).toMatchObject({ external: true });
@@ -177,16 +172,13 @@ describe('useBillPage', () => {
       useBillPage({ bill: sparse, actions: [billAction({ text: 'Failed passage', type: 'Floor' }), billAction({ actionDate: '2025-02-01', text: 'Vetoed by President.', type: 'President' })], arg: { congress: 119, billType: 's', billNumber: 2 }, refreshKey: 0 }),
     );
     const p = result.current;
-    expect(p.eyebrow).toBe('S. 2 · 119th Congress');
-    expect(p.committeeHref).toBeNull();
-    expect(p.committee).toBeUndefined();
     expect(p.sponsor).toBeUndefined();
     expect(p.tabs.map((t) => t[2])).toEqual([1 + 1, 0, 0, 0, 0, 0, 0]);
     expect(p.siteHref).toBe('https://www.congress.gov/bill/119th-congress');
     expect(p.steps[0]?.date).toBeTruthy();
     expect(p.steps.some((s) => s.halted)).toBe(true);
     expect(result.current.cosponsorsQ.loading).toBe(false);
-    expect(result.current.linked.find((g) => g.section === 'Related bills')?.items).toEqual([]);
+    expect(result.current.records.find((g) => g.section === 'Related bills')).toBeUndefined();
   });
 
   test('demo key skips cosponsors, amendments, committees and related until their tab opens', async () => {
