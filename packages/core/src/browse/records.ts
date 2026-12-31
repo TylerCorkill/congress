@@ -375,6 +375,45 @@ async function nearestDay(dispatch: AppDispatch, date: { year: number; month: nu
   return null;
 }
 
+/** The words of the Daily Record issue page. */
+export const DAILY_WORDS = {
+  open: 'Open the full issue, PDF',
+  prev: 'Previous issue',
+  next: 'Next issue',
+  articles: 'Articles',
+  search: 'Search titles',
+  section: 'Section',
+  none: 'No articles have been published for this issue.',
+  noMatch: 'Nothing matches. Try a shorter word.',
+  files: 'Files',
+  entire: 'Entire issue',
+};
+
+// How many articles the list opens with, and how many pages of 250 are read at most.
+const FIRST_ARTICLES = 24;
+const ARTICLE_PAGES = 8;
+
+/** One article in the flat list, in the order congress.gov returns it. */
+export type DailyArticle = {
+  /** "Page S6107", or "" when the record has no page. */
+  page: string;
+  title: string;
+  /** The part of the issue it is in. */
+  part: string;
+  links: { url: string; label: string }[];
+};
+
+const articleTitle = (t: unknown) => String(t || '').replace(/;\s*Congressional Record Vol\..*$/i, '');
+const sessionWords = (n: number) => (SESSIONS[n - 1] ? `${SESSIONS[n - 1]!.toLowerCase()} session` : `session ${n}`);
+
+type ArticleGroup = NonNullable<G.GetDailyCongressionalRecordIssueArticlesApiResponse['articles']>[number] & { more?: boolean };
+const articleLinks = (text: RecordTextLink[] | null | undefined) =>
+  uniqBy(
+    (text || []).filter((x) => safeUrl(x.url)),
+    (x) => x.url,
+  ).map((x) => ({ url: x.url!, label: isPdf(x) ? 'PDF' : 'Text' }));
+const pdfFirst = <T extends { label: string }>(links: T[]) => [...links].sort((a, b) => Number(a.label !== 'PDF') - Number(b.label !== 'PDF'));
+
 export function useDailyRecord({ volume, issue }: { volume: number; issue: number }) {
   const demoKey = useDemoKey();
   const [n, bump] = useRefresh();
@@ -384,14 +423,16 @@ export function useDailyRecord({ volume, issue }: { volume: number; issue: numbe
   const articles = useAll(
     (d, offset, limit) =>
       run<G.GetDailyCongressionalRecordIssueArticlesApiResponse>(d, api.endpoints.getDailyCongressionalRecordIssueArticles.initiate({ volumeNumber: volume, issueNumber: issue, offset, limit }, opts(n))),
-    (r) => r.articles,
+    // A page that says there are more ends with a mark: the last one left says the cap was reached.
+    (r) => [...((r.articles || []) as ArticleGroup[]), ...(r.pagination?.next ? [{ more: true } as ArticleGroup] : [])],
     [volume, issue],
     true,
-    4,
+    ARTICLE_PAGES,
     n,
   );
   const [filter, setFilter] = useState('');
   const [section, setSection] = useState<'all' | RecordSectionKey>('all');
+  const [all, setAll] = useState(false);
   const r = q.data?.issue;
   const m = useMemo(() => {
     if (!r) return undefined;
@@ -399,6 +440,10 @@ export function useDailyRecord({ volume, issue }: { volume: number; issue: numbe
     const entire = (full.entireIssue || []).filter((x) => safeUrl(x.url));
     const fullPdf = entire.find(isPdf);
     const congress = Number(r.congress);
+    const parts = mergeSections(full.sections || []);
+    const count = Number(full.articles?.count) || 0;
+    const others = entire.filter((x) => x !== fullPdf);
+    const whole = pdfAndText(others);
     return {
       r,
       crumbs: sectionCrumbs('daily-record', [[`Volume ${volume}, Issue ${issue}`, null]]),
@@ -412,11 +457,34 @@ export function useDailyRecord({ volume, issue }: { volume: number; issue: numbe
       entire: entire.filter((x) => x !== fullPdf).map((x) => ({ url: x.url!, label: `Entire issue (${join(x.type, x.part && `part ${x.part}`)})` })),
       sections: recordSectionCards(full.sections || []),
       congress,
+      /** The line over the date. */
+      volumeLine: `Congressional Record, Volume ${volume}, No. ${issue}`,
+      /** The sentence under the date: "244 articles, 119th Congress, second session". */
+      sentence: [
+        count > 0 && `${count.toLocaleString('en-US')} ${count === 1 ? 'article' : 'articles'}`,
+        congress && `${ordinal(congress)} Congress`,
+        congress && r.sessionNumber && sessionWords(Number(r.sessionNumber)),
+      ]
+        .filter(Boolean)
+        .join(', '),
+      /** Pages in each part of the day that has any. */
+      tiles: RECORD_SECTIONS.flatMap(([key, name]) => {
+        const pages = parts.find((g) => g.key === key)?.pages;
+        return pages ? [{ label: `${name} ${pages === 1 ? 'page' : 'pages'}`, value: pages }] : [];
+      }),
+      /** Each part's files, then the other files of the whole issue. */
+      files: [
+        ...parts.map((g) => {
+          const { pdf, text } = pdfAndText(g.links);
+          return { name: g.name, links: [...pdf, ...text] };
+        }),
+        { name: DAILY_WORDS.entire, links: [...whole.pdf, ...whole.text] },
+      ].filter((f) => f.links.length),
       apiPath: `daily-congressional-record/${volume}/${issue}`,
     };
   }, [r, next.data, demoKey, volume, issue]);
 
-  const list = useMemo(() => articles.data || [], [articles.data]);
+  const list = useMemo(() => (articles.data || []).filter((s) => !s.more), [articles.data]);
   const total = list.reduce((k, s) => k + (s.sectionArticles?.length || 0), 0);
   const present = RECORD_SECTIONS.map(([k]) => k).filter((k) => list.some((s) => recordSectionKey(s.name) === k && s.sectionArticles?.length));
   const needle = lc(filter).trim();
@@ -427,25 +495,58 @@ export function useDailyRecord({ volume, issue }: { volume: number; issue: numbe
       rows: (s.sectionArticles || [])
         .filter((a) => !needle || lc(a.title).includes(needle))
         .map((a) => ({
-          title: String(a.title || '').replace(/;\s*Congressional Record Vol\..*$/i, ''),
+          title: articleTitle(a.title),
           pages: pageRange(a.startPage, a.endPage),
-          links: uniqBy(
-            (a.text || []).filter((x) => safeUrl(x.url)),
-            (x) => x.url,
-          ).map((x) => ({ url: x.url!, label: isPdf(x) ? 'PDF' : 'Text' })),
+          links: articleLinks(a.text),
         })),
     }))
     .filter((g) => g.rows.length);
   const shown = groups.reduce((k, g) => k + g.rows.length, 0);
+
+  const rows: DailyArticle[] = list
+    .filter((s) => section === 'all' || recordSectionKey(s.name) === section)
+    .flatMap((s) => {
+      const key = recordSectionKey(s.name);
+      const part = key ? SECTION_META[key].name : String(s.name || '');
+      return (s.sectionArticles || []).map((a) => ({ page: a.startPage ? `Page ${a.startPage}` : '', title: articleTitle(a.title), part, links: pdfFirst(articleLinks(a.text)) }));
+    })
+    .filter((a) => !needle || lc(a.title).includes(needle));
+  const visible = all ? rows : rows.slice(0, FIRST_ARTICLES);
+  const num = (k: number) => k.toLocaleString('en-US');
+  const line =
+    needle || section !== 'all'
+      ? rows.length
+        ? `${num(rows.length)} ${rows.length === 1 ? 'match' : 'matches'}`
+        : DAILY_WORDS.noMatch
+      : `Showing ${num(visible.length)} of ${num(total)} ${total === 1 ? 'article' : 'articles'}`;
 
   return {
     q,
     m,
     articles,
     filter,
-    setFilter,
+    setFilter: (value: string) => {
+      setFilter(value);
+      setAll(false);
+    },
     section,
-    setSection,
+    setSection: (value: 'all' | RecordSectionKey) => {
+      setSection(value);
+      setAll(false);
+    },
+    /** The flat list: the first 24 matches until showAll. */
+    rows: visible,
+    /** The line above the list. */
+    line,
+    /** "Show all 244" while some are left out, else null. */
+    moreLabel: rows.length > visible.length ? `Show all ${num(rows.length)}` : null,
+    showAll: () => setAll(true),
+    /** Says so when the issue has more articles than were read. */
+    cutNote: articles.data?.at(-1)?.more ? `Showing the first ${num(total)}` : null,
+    /** The Section choice, shown when more than one part has articles. */
+    choices: [['all', 'Everything'], ...present.map((k) => [k, RECORD_SHORT[k]] as [RecordSectionKey, string])] as ['all' | RecordSectionKey, string][],
+    /** Loads the articles again after they failed. */
+    retry: bump,
     /** Sections with articles: the segmented filter (with "All") when more than one. */
     present,
     sectionOptions: [['all', 'All'], ...present.map((k) => [k, RECORD_SHORT[k]] as [RecordSectionKey, string])] as ['all' | RecordSectionKey, string][],

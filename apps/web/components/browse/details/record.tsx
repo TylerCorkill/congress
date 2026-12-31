@@ -1,14 +1,16 @@
 'use client';
 
 import Link from 'next/link';
+import { useRef } from 'react';
+import { flushSync } from 'react-dom';
 import { useSubList } from '@congress/core/browse/details';
-import { BOUND_DAY_WORDS, CRS_WORDS, REQUIREMENT_WORDS, requirementRecords, useBoundRecord, useCrsReport, useDailyRecord, useRequirement, type BoundPart, type CrsOther, type RecordSectionCard, type RecordSectionKey } from '@congress/core/browse/records';
+import { BOUND_DAY_WORDS, CRS_WORDS, DAILY_WORDS, REQUIREMENT_WORDS, requirementRecords, useBoundRecord, useCrsReport, useDailyRecord, useRequirement, type BoundPart, type CrsOther, type DailyArticle } from '@congress/core/browse/records';
 import { toError } from '@congress/core/fetching';
 import { useDemoKey } from '@congress/core/store';
 import { linkCitations } from '@/lib/citations';
-import { Empty, ErrorBox, Loading, SafeHtml } from '../../ui';
-import { Breadcrumbs, CopyLink, DetailHeader, OpenOn, Panel, PanelHead, SourceCard } from '../../page';
-import { DetailLayout as Layout, Button, Frame, LinkButton, LoadingRows, Notice, Pager, RecordHero, RecordList, RecordSection, SearchField, SegmentedControl, cx } from '@congress/ui';
+import { SafeHtml } from '../../ui';
+import { CopyLink, SourceCard } from '../../page';
+import { DetailLayout as Layout, Button, Frame, LinkButton, LoadingRows, Notice, Pager, RecordHero, RecordList, RecordSection, RadioGroup, SearchField, StatTiles, cx } from '@congress/ui';
 import { VoteBody } from '../../views/votes/parts';
 import { Main } from './shared';
 import { GlanceFrame, HeroActions, PageEnd } from './pageParts';
@@ -44,7 +46,7 @@ function Matched({ comms, offset, onRetry }: { comms: ReturnType<typeof useRequi
 export function RequirementView({ number, offset }: { number: number; offset: number }) {
   const { q, m, comms, allHref, refresh } = useRequirement({ number });
   return (
-    <Main q={{ ...q, data: m }} msg="Loading requirement…" notFound="Requirement not found.">
+    <Main q={{ ...q, data: m }} title={`Requirement ${number}`} msg="Loading requirement…" notFound="Requirement not found.">
       {(m) => (
         <>
           <RecordHero number={m.band.number} title={m.title} status={m.band.status} actions={<HeroActions />} />
@@ -99,7 +101,7 @@ function ReportRow({ report }: { report: CrsOther }) {
 export function CrsView({ id }: { id: string }) {
   const { q, m, others, allHref } = useCrsReport({ id });
   return (
-    <Main q={{ ...q, data: m }} msg={`Loading ${id}…`} notFound="Report not found.">
+    <Main q={{ ...q, data: m }} title={id} msg={`Loading ${id}…`} notFound="Report not found.">
       {(m) => (
         <>
           <RecordHero number={m.band.number} title={m.title} status={m.band.status} actions={<HeroActions />} />
@@ -180,123 +182,124 @@ export function CrsView({ id }: { id: string }) {
 
 // ---------- Congressional Record ----------
 
-// One card per section, with its page range and a bar sized against the longest section.
-function SectionCards({ cards, onArticles }: { cards: RecordSectionCard[]; onArticles?: Partial<Record<RecordSectionKey, () => void>> }) {
-  if (!cards.length) return null;
+const ARTICLE_COLS = 'tablet:grid-cols-[8.125rem_minmax(0,1fr)_9.375rem] desktop:grid-cols-[150px_minmax(0,1fr)_190px_120px]';
+const underlined = 'underline underline-offset-4';
+
+// A record's files: "PDF" and "Text", each said with what it opens.
+function Files({ links, of, className }: { links: { url: string; label: string }[]; of: string; className?: string }) {
   return (
-    <section aria-label="Sections" className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-3">
-      {cards.map((g) => {
-        const go = g.key && onArticles?.[g.key];
-        const linkCls = 'inline-flex min-h-11 items-center md:min-h-0';
-        return (
-          <div key={g.name} className="flex flex-col gap-2.5 rounded-card border border-line bg-surface px-4.5 py-4 shadow-card">
-            <div className="flex flex-wrap items-baseline gap-2">
-              <h2 className="font-sans text-heading">{g.name}</h2>
-              <span className="num ml-auto text-small text-muted">
-                {g.range}
-                {g.pages > 0 && ` · ${g.pages.toLocaleString()} page${g.pages === 1 ? '' : 's'}`}
-              </span>
-            </div>
-            <span aria-hidden="true" className="flex h-2 rounded-tag bg-surface-2">
-              <span className="rounded-tag" style={{ width: `${g.share * 100}%`, background: g.color }} />
-            </span>
-            <span className="flex flex-wrap gap-x-3 text-small">
-              {go && (
-                <a href="#articles" onClick={go} className={linkCls}>
-                  Articles
-                </a>
-              )}
-              {g.pdf.map((t) => (
-                <a key={t.url} href={t.url} target="_blank" rel="noopener" className={linkCls}>
-                  {t.label} ↗
-                </a>
-              ))}
-              {g.text.map((t) => (
-                <a key={t.url} href={t.url} target="_blank" rel="noopener" className={linkCls}>
-                  {t.label} ↗
-                </a>
-              ))}
-            </span>
-          </div>
-        );
-      })}
-    </section>
+    <span className={cx('flex flex-wrap gap-x-4', className)}>
+      {links.map((x) => (
+        <a key={x.url} href={x.url} target="_blank" rel="noopener" aria-label={`${x.label}, ${of}`} className={cx('-my-2.5 inline-flex min-h-11 min-w-11 items-center', underlined)}>
+          {x.label}
+        </a>
+      ))}
+    </span>
   );
 }
 
-const ARTICLE_COLS = 'grid-cols-[minmax(0,1fr)_110px_90px]';
+// One article: its page, title (with its bill numbers linked), part and files.
+function ArticleRow({ article: a, congress, date }: { article: DailyArticle; congress: number; date?: string }) {
+  return (
+    // focusable from code only: "Show all" hands the focus to the first row it adds
+    <li tabIndex={-1} className={cx('grid grid-cols-1 items-start gap-x-5 gap-y-1 border-t border-line py-4', ARTICLE_COLS)}>
+      <span className="num min-w-0 text-muted wrap-anywhere">{a.page}</span>
+      <span className="min-w-0 font-serif text-item wrap-anywhere [&_a]:underline [&_a]:underline-offset-4">{linkCitations(a.title, congress, date)}</span>
+      <div className="flex min-w-0 flex-col gap-y-3 desktop:contents">
+        <span className="min-w-0 wrap-anywhere">{a.part}</span>
+        <Files links={a.links} of={a.title} className="desktop:justify-end" />
+      </div>
+    </li>
+  );
+}
 
 export function RecordView({ volume, issue }: { volume: number; issue: number }) {
   const v = useDailyRecord({ volume, issue });
   const { q, m, articles } = v;
+  const list = useRef<HTMLUListElement>(null);
+  // The button goes away when pressed, so the focus moves on to the first article it adds.
+  const showAll = () => {
+    const shown = v.rows.length;
+    flushSync(v.showAll);
+    (list.current?.children[shown] as HTMLElement | undefined)?.focus();
+  };
   return (
-    <Main q={{ ...q, data: m }} msg="Loading Congressional Record…" notFound="Issue not found.">
+    <Main q={{ ...q, data: m }} title={`Volume ${volume}, No. ${issue}`} msg="Loading Congressional Record…" notFound="Issue not found.">
       {(m) => (
         <>
-          <Breadcrumbs items={m.crumbs} />
-          <DetailHeader
-            eyebrow={m.eyebrow}
+          <RecordHero
+            number={m.volumeLine}
             title={m.title}
-            sub={m.sub}
+            status={m.sentence || undefined}
             actions={
-              <nav aria-label="Issues" className="flex flex-wrap gap-2">
-                {m.prevHref && <LinkButton href={m.prevHref}>Previous issue</LinkButton>}
-                {m.nextHref && <LinkButton href={m.nextHref}>Next issue</LinkButton>}
-                <OpenOn url={m.fullPdf} label="Full issue PDF" />
-                {m.entire.map((x) => (
-                  <LinkButton key={x.url} href={x.url} target="_blank" rel="noopener">
-                    {x.label} ↗
-                  </LinkButton>
-                ))}
+              <>
+                {m.prevHref && <LinkButton href={m.prevHref}>{DAILY_WORDS.prev}</LinkButton>}
+                {m.nextHref && <LinkButton href={m.nextHref}>{DAILY_WORDS.next}</LinkButton>}
                 <CopyLink />
-              </nav>
+              </>
             }
           />
-          <SectionCards cards={m.sections} onArticles={Object.fromEntries(v.present.map((k) => [k, () => v.setSection(k)]))} />
-          <Panel padded={false} id="articles" className="scroll-mt-4 overflow-hidden">
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-3 border-b border-line px-5 py-3.5">
-              <PanelHead title="Articles" blurb={v.count} />
-              {v.present.length > 1 && <SegmentedControl aria-label="Section" value={v.section} onChange={v.setSection} options={v.sectionOptions} />}
-              {v.hasArticles && <SearchField className="ml-auto w-full max-w-xs" label="Filter" value={v.filter} onChange={v.setFilter} placeholder="Words in a title" />}
-            </div>
-            {articles.loading ? (
-              <div className="p-5">
-                <Loading />
-              </div>
-            ) : articles.error ? (
-              <div className="p-5">
-                <ErrorBox error={articles.error} />
-              </div>
-            ) : v.groups.length ? (
-              v.groups.map((g, gi) => (
-                <div key={gi} className="pt-1.5 pb-2.5">
-                  <h3 className="px-5 pt-3 pb-1.5 font-sans text-label tracking-caps text-gold uppercase">{g.name}</h3>
-                  <ul className="m-0 list-none p-0">
-                    {g.rows.map((a, i) => (
-                      <li key={i} className={`grid items-baseline gap-x-4 gap-y-0.5 border-t border-line px-5 py-2.5 text-control max-md:grid-cols-1 ${ARTICLE_COLS}`}>
-                        <span>{linkCitations(a.title, m.congress, m.r.issueDate)}</span>
-                        <span className="num text-muted">{a.pages}</span>
-                        <span className="flex gap-2.5 text-small md:justify-end">
-                          {a.links.map((x) => (
-                            <a key={x.url} href={x.url} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center md:min-h-0">
-                              {x.label} ↗
-                            </a>
-                          ))}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))
-            ) : (
-              <div className="p-5">
-                <Empty>{v.empty}</Empty>
-              </div>
+          <VoteBody>
+            <StatTiles items={m.tiles} />
+            {m.fullPdf && (
+              <p className="m-0">
+                <LinkButton variant="primary" href={m.fullPdf} target="_blank" rel="noopener">
+                  {DAILY_WORDS.open}
+                </LinkButton>
+              </p>
             )}
-          </Panel>
-          <div className="max-w-[380px]">
-            <SourceCard apiPath={m.apiPath} />
-          </div>
+            <RecordSection title={DAILY_WORDS.articles}>
+              {articles.loading ? (
+                <LoadingRows label="Loading articles…" />
+              ) : articles.error ? (
+                <Notice urgent action={<Button onPress={v.retry}>Try again</Button>}>
+                  {toError(articles.error).message}
+                </Notice>
+              ) : !v.hasArticles ? (
+                <Notice>{DAILY_WORDS.none}</Notice>
+              ) : (
+                <div className="flex min-w-0 flex-col gap-5">
+                  <div className="flex flex-col gap-x-12 gap-y-4 desktop:flex-row desktop:items-end">
+                    <SearchField className="w-full max-w-75" label={DAILY_WORDS.search} value={v.filter} onChange={v.setFilter} />
+                    {v.present.length > 1 && <RadioGroup label={DAILY_WORDS.section} value={v.section} onChange={v.setSection} options={v.choices} />}
+                  </div>
+                  <p role="status" className="m-0 text-muted">
+                    {v.line}
+                  </p>
+                  {v.cutNote && <p className="m-0 text-muted">{v.cutNote}</p>}
+                  {v.rows.length > 0 && (
+                    <ul ref={list} aria-label={DAILY_WORDS.articles} className="m-0 list-none border-b border-line p-0">
+                      {v.rows.map((a, i) => (
+                        <ArticleRow key={i} article={a} congress={m.congress} date={m.r.issueDate} />
+                      ))}
+                    </ul>
+                  )}
+                  {v.moreLabel && (
+                    <p className="m-0">
+                      <Button variant="primary" onPress={showAll}>
+                        {v.moreLabel}
+                      </Button>
+                    </p>
+                  )}
+                </div>
+              )}
+            </RecordSection>
+            {m.files.length > 0 && (
+              <RecordSection title={DAILY_WORDS.files}>
+                <ul className="m-0 list-none border-b border-line p-0">
+                  {m.files.map((f) => (
+                    <li key={f.name} className="grid grid-cols-1 gap-x-5 gap-y-3 border-t border-line py-4 tablet:grid-cols-[18rem_minmax(0,1fr)]">
+                      <span className="min-w-0 font-serif text-item wrap-anywhere">{f.name}</span>
+                      <Files links={f.links} of={f.name} className="items-center" />
+                    </li>
+                  ))}
+                </ul>
+              </RecordSection>
+            )}
+            <div className="max-w-[380px]">
+              <SourceCard apiPath={m.apiPath} />
+            </div>
+          </VoteBody>
         </>
       )}
     </Main>
@@ -341,7 +344,7 @@ function BoundRow({ part }: { part: BoundPart }) {
 export function BoundRecordView({ year, month, day: dd }: { year: number; month: number; day: number }) {
   const { q, m, nearby, allHref } = useBoundRecord({ year, month, day: dd });
   return (
-    <Main q={{ ...q, data: m }} msg="Loading bound Record…" notFound="No bound Record for that date.">
+    <Main q={{ ...q, data: m }} title="Bound Record" msg="Loading bound Record…" notFound="No bound Record for that date.">
       {(m) => (
         <>
           <RecordHero number={m.band.number} title={m.title} status={m.band.status} actions={<HeroActions />} />
