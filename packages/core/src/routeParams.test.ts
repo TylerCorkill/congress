@@ -190,6 +190,8 @@ describe('record routes', () => {
   test('committee meeting', () => {
     expect(parseCommitteeMeetingRoute({ congress: '117', chamber: 'joint', id: '99' })).toEqual({ congress: 117, chamber: 'joint', id: '99', key: '117-joint-99' });
     expect(parseCommitteeMeetingRoute({ congress: '117', chamber: 'x', id: '99' })).toBeNull();
+    // A meeting of no one chamber, as the lists link it.
+    expect(parseCommitteeMeetingRoute({ congress: '119', chamber: 'NoChamber', id: '338960' })).toEqual({ congress: 119, chamber: 'nochamber', id: '338960', key: '119-nochamber-338960' });
     expect(parseCommitteeMeetingRoute({ congress: '117', chamber: 'house', id: '9 9' })).toBeNull();
   });
   test('communication', () => {

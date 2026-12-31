@@ -276,7 +276,7 @@ describe('useMeeting', () => {
         { url: 'https://x.gov/b.pdf', documentType: 'Bill', description: undefined },
       ],
       witnessDocuments: [{ url: 'https://x.gov/w%20one.pdf', documentType: 'Statement', format: 'PDF' }, { url: 'https://x.gov/', documentType: 'Bio' }],
-      videos: [{ url: 'https://youtube.com/watch' }, { url: 'https://senate.gov/v' }, { url: 'https://house.gov/v' }, { url: 'https://other.org/v' }],
+      videos: [{ url: 'https://youtube.com/watch' }, { url: 'https://senate.gov/v' }, { url: 'https://house.gov/v' }, { url: 'https://other.org/v' }, { url: 'javascript:x' }],
       witnesses: [{ name: 'Jane', position: 'CEO', organization: 'Org' }, {}],
       relatedItems: {
         bills: [{ congress: 119, type: 'HR', number: '1' }],
@@ -401,10 +401,17 @@ describe("useHearing's witnesses", () => {
     await waitFor(() => expect(result.current.m?.witnesses).toHaveLength(1));
   });
 
+  test('a linked meeting of no chamber is asked for as it is', async () => {
+    const path = '/api/cg/committee-meeting/118/nochamber/456';
+    stub = stubFetch({ [H]: hearing({ url: 'https://api.congress.gov/v3/committee-meeting/118/nochamber/456' }), [path]: { body: { committeeMeeting: { witnesses: [{ name: 'A' }] } } } });
+    const { result } = render();
+    await waitFor(() => expect(result.current.m?.witnesses).toHaveLength(1));
+  });
+
   test.each([
     ['no link', undefined],
     ['a link with no url', { eventId: '456' }],
-    ['a link that does not parse', { eventId: '456', url: 'https://api.congress.gov/v3/committee-meeting/118/nochamber/456' }],
+    ['a link that does not parse', { eventId: '456', url: 'https://api.congress.gov/v3/committee-meeting/118/other/456' }],
   ])('%s: no request, no witnesses', async (_, associatedMeeting) => {
     stub = stubFetch({ [H]: hearing(associatedMeeting) });
     const { result } = render();
@@ -425,5 +432,20 @@ describe("useHearing's witnesses", () => {
     await waitFor(() => expect(result.current.m?.title).toBe('A hearing'));
     expect(result.current.m?.witnesses).toEqual([]);
     expect(result.current.q.error).toBeUndefined();
+    // Only a failed request says so; the page offers it again.
+    await waitFor(() => expect(Boolean(result.current.witnessesFailed)).toBe('status' in reply));
+    act(() => result.current.witnessesFailed?.retry());
+    await waitFor(() => expect(meetingCalls()).toHaveLength('status' in reply ? 2 : 1));
   });
+});
+
+test('useMeeting asks for a meeting of no chamber at its own path and calls it joint', async () => {
+  const path = '/api/cg/committee-meeting/119/nochamber/338960';
+  stub = stubFetch({ [path]: { body: { committeeMeeting: { title: 'T', hearingTranscript: [{ jacketNumber: 7 }] } } } });
+  const { result } = renderHookWithStore(() => useMeeting({ congress: 119, chamber: 'nochamber', id: '338960' }));
+  await waitFor(() => expect(result.current.m?.bandLabel).toBe('Joint meeting'));
+  expect(result.current.m?.apiPath).toBe('committee-meeting/119/nochamber/338960');
+  expect(result.current.m?.site).toContain('joint-event/338960');
+  expect(result.current.m?.moreLinks[0]?.label).toBe('All committee meetings');
+  expect(result.current.m?.linked.find((g) => g.section === 'Hearing transcript')?.items[0]?.href).toBe('/hearing/119/joint/7');
 });

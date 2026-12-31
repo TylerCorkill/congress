@@ -5,8 +5,9 @@ import { useRouter } from 'next/navigation';
 import { Fragment } from 'react';
 import {
   committeeSubList,
+  NO_DOCUMENTS,
   NO_RECORD_TEXT,
-  shownText,
+  NO_VIDEO,
   useCommittee,
   useHearing,
   useMeeting,
@@ -15,13 +16,14 @@ import {
   useReport,
   type CommitteeTab,
   type GlanceFact,
-  type TextLink,
+  type Witness,
 } from '@congress/core/browse/committees';
 import type { ReadLink } from '@congress/core/browse/committeeSentences';
-import type { Chamber, RecordGroup } from '@congress/core/browse/details';
+import type { Chamber, RecordGroup, RecordLink } from '@congress/core/browse/details';
+import type { MeetingChamber } from '@congress/core/routeParams';
 import { toError } from '@congress/core/fetching';
-import { ExtLinks, Pill } from '../../ui';
-import { AsideCard, Breadcrumbs, CopyLink, DetailHeader, DetailLayout, FactList, LinkedRecords, OpenOn, Panel, PanelHead, SourceCard, StatTiles } from '../../page';
+import { Pill } from '../../ui';
+import { AsideCard, Breadcrumbs, CopyLink, DetailHeader, DetailLayout, LinkedRecords, OpenOn, Panel, SourceCard, StatTiles } from '../../page';
 import {
   Button,
   DetailLayout as RecordLayout,
@@ -39,7 +41,7 @@ import {
 } from '@congress/ui';
 import { VoteBody } from '../../views/votes/parts';
 import { Main, SubList } from './shared';
-import { factItems, linkedGroups, NothingPublished } from './recordParts';
+import { linkedGroups, NothingPublished } from './recordParts';
 
 // Committees section detail pages: committees, reports, prints, meetings, hearings. Their
 // data is @congress/core/browse/committees.
@@ -153,19 +155,6 @@ function CommitteeSubList({ tab, chamber, code, offset, hrefFor }: { tab: Commit
   return <SubList oldestFirst={s.oldestFirst} cfg={s.cfg} offset={offset} hrefFor={(o) => hrefFor(tab, o)} deps={s.deps} refresh={s.refresh} empty="Nothing here." fetchPage={s.fetchPage} />;
 }
 
-// ---------- committee report & print ----------
-
-function TextPanel({ title = 'Text', list }: { title?: string; list: TextLink[] }) {
-  const shown = shownText(list);
-  if (!shown.length) return <NothingPublished what="No text has been published for this record yet." />;
-  return (
-    <Panel className="flex flex-col gap-3.5">
-      <PanelHead title={title} blurb="Opens on govinfo or congress.gov" />
-      <ExtLinks list={shown} />
-    </Panel>
-  );
-}
-
 // ---------- the redrawn record pages ----------
 // The title band (a direct child of <main>), sections beside their frames, the source last.
 
@@ -232,11 +221,11 @@ const linkGroups = (groups: RecordGroup[]) =>
   groups.map((g) => ({ heading: g.section, items: g.items.map((x, i) => ({ key: `${i}-${x.label}`, label: x.label, href: x.href, sub: x.sub })) }));
 
 // "Read it": nothing while loading; a failed request is not "none published".
-function ReadIt({ links, text }: { links: ReadLink[]; text: { isLoading: boolean; error?: unknown; refetch: () => unknown } }) {
-  if (text.isLoading) return null;
+function ReadIt({ title = 'Read it', links, text }: { title?: string; links: ReadLink[]; text?: { isLoading: boolean; error?: unknown; refetch: () => unknown } }) {
+  if (text?.isLoading) return null;
   return (
-    <RecordSection title="Read it">
-      {text.error ? (
+    <RecordSection title={title}>
+      {text?.error ? (
         <Notice urgent title="The text can’t be shown" action={<Button onPress={() => void text.refetch()}>Try again</Button>}>
           {toError(text.error).message}
         </Notice>
@@ -358,74 +347,83 @@ export function PrintView({ congress, chamber, jacket }: { congress: number; cha
 
 // ---------- committee meeting & hearing ----------
 
-export function MeetingView({ congress, chamber, id }: { congress: number; chamber: Chamber; id: string }) {
+function Witnesses({ list }: { list: Witness[] }) {
+  if (!list.length) return null;
+  return (
+    <RecordSection title="Witnesses">
+      <ul className="m-0 list-none border-b border-line p-0">
+        {list.map((w, i) => (
+          <li key={i} className="border-t border-line py-4 wrap-anywhere">
+            <span className="block font-serif text-item">{w.name}</span>
+            {w.role && <span className="block text-muted">{w.role}</span>}
+          </li>
+        ))}
+      </ul>
+    </RecordSection>
+  );
+}
+
+const plainLinks = (links: RecordLink[]) => links.map((l) => ({ key: l.label, label: l.label, href: l.href }));
+
+export function MeetingView({ congress, chamber, id }: { congress: number; chamber: MeetingChamber; id: string }) {
   const { q, m } = useMeeting({ congress, chamber, id });
   return (
     <Main q={{ ...q, data: m }} msg="Loading meeting…" notFound="Meeting not found.">
       {(m) => (
         <>
-          <Breadcrumbs items={m.crumbs} />
-          <DetailHeader
-            eyebrow={m.eyebrow}
-            status={m.status && <Pill tone={m.status.tone}>{m.status.label}</Pill>}
-            title={m.title}
-            size="md"
+          <RecordHero
+            number={m.bandLabel}
+            title={m.heading}
+            status={m.sentence || undefined}
             actions={
               <>
-                <OpenOn url={m.site} />
                 <CopyLink />
+                <SiteLink url={m.site} />
               </>
             }
           />
-          <FactList facts={factItems(m.facts)} />
-          <DetailLayout
-            aside={
-              <>
-                <LinkedRecords groups={linkedGroups(m.linked)} />
-                <SourceCard apiPath={m.apiPath} />
-              </>
-            }
-          >
-            {m.videos.length > 0 && (
-              <Panel className="flex flex-col gap-3.5">
-                <PanelHead title="Video" />
-                <ExtLinks list={m.videos} />
-              </Panel>
-            )}
-            {m.witnesses.length > 0 && (
-              <Panel padded={false} className="overflow-hidden">
-                <div className="border-b border-line px-5 py-3.5">
-                  <PanelHead title="Witnesses" blurb={m.witnesses.length.toLocaleString()} />
-                </div>
-                <ul className="m-0 list-none p-0">
-                  {m.witnesses.map((w, i) => (
-                    <li key={i} className="grid gap-x-4 gap-y-0.5 border-t border-line px-5 py-3 text-control first:border-t-0 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-                      <span className="font-semibold">{w.name}</span>
-                      <span className="text-muted">{w.role}</span>
-                    </li>
-                  ))}
-                </ul>
-              </Panel>
-            )}
-            {m.docs.length > 0 && (
-              <Panel padded={false} className="overflow-hidden">
-                <div className="border-b border-line px-5 py-3.5">
-                  <PanelHead title="Documents" blurb={m.docs.length.toLocaleString()} />
-                </div>
-                <ul className="m-0 list-none p-0">
-                  {m.docs.map((d, i) => (
-                    <li key={i} className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 border-t border-line px-5 py-3 text-control first:border-t-0">
-                      <a href={d.url} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center md:min-h-0">
-                        {d.label || 'Document'} ↗
-                      </a>
-                      <span className="text-small text-muted">{d.sub}</span>
-                    </li>
-                  ))}
-                </ul>
-              </Panel>
-            )}
-            {!m.hasMain && <NothingPublished />}
-          </DetailLayout>
+          <VoteBody>
+            <RecordLayout
+              aside={
+                <>
+                  <GlanceFrame facts={m.glance} />
+                  <LinksFrame title="Related" groups={[...linkGroups(m.linked), { items: plainLinks(m.moreLinks) }]} />
+                </>
+              }
+            >
+              <Witnesses list={m.witnesses} />
+              <RecordSection title="Documents">
+                {m.docs.length ? (
+                  <ul className="m-0 list-none border-b border-line p-0">
+                    {m.docs.map((d, i) => (
+                      <li key={i} className="border-t border-line py-3 wrap-anywhere">
+                        <a href={d.url} target="_blank" rel="noopener" className={`${underlined} inline-flex min-h-11 items-center font-serif text-item`}>
+                          {d.label || 'Document'}
+                        </a>
+                        {d.sub && <span className="block text-muted">{d.sub}</span>}
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="m-0 text-muted">{NO_DOCUMENTS}</p>
+                )}
+              </RecordSection>
+              <RecordSection title="Video">
+                {m.videos.length ? (
+                  <div className="flex flex-wrap gap-3">
+                    {m.videos.map((v, i) => (
+                      <LinkButton key={i} href={v.url} target="_blank" rel="noopener">
+                        {v.label}
+                      </LinkButton>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="m-0 text-muted">{NO_VIDEO}</p>
+                )}
+              </RecordSection>
+            </RecordLayout>
+            <SourceCard apiPath={m.apiPath} />
+          </VoteBody>
         </>
       )}
     </Main>
@@ -433,24 +431,34 @@ export function MeetingView({ congress, chamber, id }: { congress: number; chamb
 }
 
 export function HearingView({ congress, chamber, jacket }: { congress: number; chamber: Chamber; jacket: number }) {
-  const { q, m } = useHearing({ congress, chamber, jacket });
+  const { q, m, witnessesFailed } = useHearing({ congress, chamber, jacket });
   return (
     <Main q={{ ...q, data: m }} msg="Loading hearing…" notFound="Hearing not found.">
       {(m) => (
         <>
-          <Breadcrumbs items={m.crumbs} />
-          <DetailHeader eyebrow={m.eyebrow} title={m.title} size="md" actions={<CopyLink />} />
-          <FactList facts={factItems(m.facts)} />
-          <DetailLayout
-            aside={
-              <>
-                <LinkedRecords groups={linkedGroups(m.linked)} />
-                <SourceCard apiPath={m.apiPath} />
-              </>
-            }
-          >
-            <TextPanel title="Transcript" list={m.transcript} />
-          </DetailLayout>
+          <RecordHero number={m.bandLabel} title={m.heading} status={m.sentence || undefined} actions={<CopyLink />} />
+          <VoteBody>
+            <RecordLayout
+              aside={
+                <>
+                  <GlanceFrame facts={m.glance} />
+                  <LinksFrame title="Related" groups={[...linkGroups(m.linked.filter((g) => g.section === 'Meeting')), { items: plainLinks(m.moreLinks) }]} />
+                </>
+              }
+            >
+              <ReadIt title="Read the transcript" links={m.readLinks} />
+              {witnessesFailed ? (
+                <RecordSection title="Witnesses">
+                  <Notice urgent title="The witnesses can’t be shown" action={<Button onPress={witnessesFailed.retry}>Try again</Button>}>
+                    {toError(witnessesFailed.error).message}
+                  </Notice>
+                </RecordSection>
+              ) : (
+                <Witnesses list={m.witnesses} />
+              )}
+            </RecordLayout>
+            <SourceCard apiPath={m.apiPath} />
+          </VoteBody>
         </>
       )}
     </Main>

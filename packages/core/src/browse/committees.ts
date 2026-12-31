@@ -6,6 +6,7 @@ import * as G from '@congress/api/generated';
 import { congressApi as api } from '@congress/api/generated';
 import { useNow, usePooledDetails, useRefresh } from '../fetching';
 import { currentCongress, dateTime, day, join, lc, legLabel, ordinal, safeUrl, titleCase, uniqBy } from '../format';
+import type { MeetingChamber } from '../routeParams';
 import { apiHref, collectionHref, legHref, withParams } from '../routes';
 import { useAppDispatch, useDemoKey, type AppDispatch } from '../store';
 import type { Tag } from '../ui';
@@ -49,7 +50,7 @@ import { meetingStatusTag, type RowConfig } from './rows';
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 // The collection lists have no "joint" filter.
-const chamberFilter = (chamber: Chamber) => (chamber === 'joint' ? {} : { chamber });
+const chamberFilter = (chamber: MeetingChamber) => (chamber === 'joint' || chamber === 'nochamber' ? {} : { chamber });
 
 type CommitteeBillItem = NonNullable<NonNullable<G.GetCommitteeBillsApiResponse['committee-bills']>['bills']>[number];
 export const committeeBillRows: RowConfig<CommitteeBillItem, G.GetBillApiResponse> = {
@@ -434,12 +435,15 @@ const witnessRows = (list: { name?: string; position?: string; organization?: st
 
 /** The meeting a hearing links to, read from the link's own url (not from the hearing); null: none. */
 export function meetingArg(url?: string): { congress: number; chamber: Chamber; eventId: string } | null {
-  const m = /\/committee-meeting\/(\d+)\/(house|senate|joint)\/(\d+)\/?(?:[?#]|$)/i.exec(url || '');
+  const m = /\/committee-meeting\/(\d+)\/(house|senate|joint|nochamber)\/(\d+)\/?(?:[?#]|$)/i.exec(url || '');
   return m ? { congress: Number(m[1]), chamber: m[2]!.toLowerCase() as Chamber, eventId: m[3]! } : null;
 }
 
-export function useMeeting({ congress, chamber, id }: { congress: number; chamber: Chamber; id: string }) {
-  const q = G.useGetCommitteeMeetingByCongressChamberAndEventIdQuery({ congress, chamber, eventId: id });
+export function useMeeting({ congress, chamber, id }: { congress: number; chamber: MeetingChamber; id: string }) {
+  // The generated type lacks "nochamber", which the API takes.
+  const q = G.useGetCommitteeMeetingByCongressChamberAndEventIdQuery({ congress, chamber: chamber as Chamber, eventId: id });
+  // congress.gov's pages, and the app's hearing pages, call a meeting of no chamber joint.
+  const known: Chamber = chamber === 'nochamber' ? 'joint' : chamber;
   const mt = q.data?.committeeMeeting;
   const now = useNow();
   const committees = useCommitteeNames(mt?.committees);
@@ -451,7 +455,10 @@ export function useMeeting({ congress, chamber, id }: { congress: number; chambe
       ...(mt.meetingDocuments || []).map((d) => ({ url: d.url, label: d.name || d.documentType, sub: join(d.documentType, d.format, d.description !== d.name && d.description) })),
       ...(mt.witnessDocuments || []).map((d) => ({ url: d.url, label: d.documentType, sub: join('Witness document', d.format, decodeURIComponent(String(d.url).split('/').pop() || '')) })),
     ].filter((d) => safeUrl(d.url));
-    const videos = (mt.videos || []).map((v) => ({ url: v.url, label: videoSite(v.url) }));
+    const videos = (mt.videos || []).flatMap((v) => {
+      const url = safeUrl(v.url);
+      return url ? [{ url, label: videoSite(url) }] : [];
+    });
     const witnesses = witnessRows(mt.witnesses);
     const linked: RecordGroup[] = [
       { section: 'Committees', items: committeeItems(committees) },
@@ -467,7 +474,7 @@ export function useMeeting({ congress, chamber, id }: { congress: number; chambe
       { section: 'Related treaties', items: treatyItems(related.treaties as never) },
       {
         section: 'Hearing transcript',
-        items: (mt.hearingTranscript || []).map((h) => ({ href: apiHref(h.url) || `/hearing/${congress}/${chamber}/${h.jacketNumber}`, label: `Jacket ${h.jacketNumber}` })),
+        items: (mt.hearingTranscript || []).map((h) => ({ href: apiHref(h.url) || `/hearing/${congress}/${known}/${h.jacketNumber}`, label: `Jacket ${h.jacketNumber}` })),
       },
     ];
     const bandLabel = `${chamberName(mt.chamber) || chamberName(chamber)} ${lc(mt.type || 'meeting')}`;
@@ -500,7 +507,7 @@ export function useMeeting({ congress, chamber, id }: { congress: number; chambe
       eyebrow: join(bandLabel, `${ordinal(congress)} Congress`),
       status: mt.meetingStatus ? (meetingStatusTag(mt.meetingStatus) as Tag) : null,
       title: mt.title || `Event ${id}`,
-      site: `https://www.congress.gov/event/${ordinal(congress)}-congress/${chamber}-event/${id}`,
+      site: `https://www.congress.gov/event/${ordinal(congress)}-congress/${known}-event/${id}`,
       facts: [
         { k: 'When', v: dateTime(mt.date) },
         { k: 'Where', v: loc },
@@ -514,7 +521,7 @@ export function useMeeting({ congress, chamber, id }: { congress: number; chambe
       hasMain: videos.length > 0 || witnesses.length > 0 || docs.length > 0,
       apiPath: `committee-meeting/${congress}/${chamber}/${id}`,
     };
-  }, [mt, committees, congress, chamber, id, now]);
+  }, [mt, committees, congress, chamber, known, id, now]);
   return { q, m, refreshing: q.isFetching && !q.isLoading, refresh: () => refetchAll(q) };
 }
 
@@ -569,5 +576,7 @@ export function useHearing({ congress, chamber, jacket }: { congress: number; ch
       apiPath: `hearing/${congress}/${chamber}/${jacket}`,
     };
   }, [h, witnessList, congress, chamber, jacket, now]);
-  return { q, m, refreshing: q.isFetching && !q.isLoading, refresh: () => refetchAll(q, meeting) };
+  // A linked meeting that failed to load is not one with no witnesses.
+  const witnessesFailed = meeting.isError && !meeting.currentData ? { error: meeting.error, retry: () => void meeting.refetch() } : undefined;
+  return { q, m, witnessesFailed, refreshing: q.isFetching && !q.isLoading, refresh: () => refetchAll(q, meeting) };
 }

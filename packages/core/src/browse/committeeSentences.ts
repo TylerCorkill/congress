@@ -32,6 +32,9 @@ function theNames(names: string[]) {
   return all.length > 1 ? `${all.slice(0, -1).join(', ')} and ${all[all.length - 1]}` : all[0]!;
 }
 
+// "a.m." and "St." already end their sentence.
+const stop = (s: string) => (!s || s.endsWith('.') ? s : `${s}.`);
+
 // ---------- committee ----------
 
 export type CommitteeFacts = {
@@ -48,7 +51,9 @@ export type CommitteeFacts = {
 
 const KINDS = ['standing', 'select', 'special', 'joint'];
 
-export function committeeSentence({ type, subcommittee, parent, former, start, end }: CommitteeFacts, now: Date): string {
+export const committeeSentence = (facts: CommitteeFacts, now: Date): string => stop(committeeWords(facts, now));
+
+function committeeWords({ type, subcommittee, parent, former, start, end }: CommitteeFacts, now: Date): string {
   const date = (d?: string) => sentenceDate(dayOf(d), now);
   const from = date(start);
   const to = date(end);
@@ -85,7 +90,7 @@ export function printSentence({ chamber, congress }: { chamber?: string; congres
   const name = chamberName(chamber);
   const where = name === 'House' || name === 'Senate' ? ` for the ${name}` : '';
   const when = congress ? ` in the ${congress} Congress` : '';
-  return where || when ? `Printed${where}${when}` : '';
+  return where || when ? `Printed${where}${when}.` : '';
 }
 
 // ---------- meeting ----------
@@ -147,13 +152,11 @@ export function meetingWhen(date?: string): { day: string; time: string; at: num
 export function meetingSentence({ date, status, location }: { date?: string; status?: string; location?: Location }, now: Date): string {
   const { day, time } = meetingWhen(date);
   const when = day ? `${sentenceDate(day, now)}${time ? ` at ${time}` : ''}` : '';
-  // "a.m." already ends its sentence.
-  const stop = (s: string) => (s.endsWith('.') ? s : `${s}.`);
   const off = /cancel/i.test(status || '') ? 'Canceled.' : /postpone/i.test(status || '') ? 'Postponed.' : '';
   if (off) return when ? `${off} ${stop(`It was set for ${when}`)}` : off;
   const { where } = meetingPlace(location);
   const main = when && where ? `${when}, ${where}` : when || (where && where.charAt(0).toUpperCase() + where.slice(1));
-  if (!/resched/i.test(status || '')) return main;
+  if (!/resched/i.test(status || '')) return stop(main);
   return main ? `${stop(main)} Rescheduled.` : 'Rescheduled.';
 }
 

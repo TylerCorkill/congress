@@ -8,6 +8,7 @@ import { ExtLinks } from '~/components/common';
 import { AsideCard, Breadcrumbs, DetailHeader, DetailLayout, FactList, LinkedRecords, LinkText, ListPanel, ListRow, Main, NothingPublished, OpenOn, Panel, PanelHead, SourceCard, StatTiles, Tags } from './kit';
 import { TextPanel } from './parts';
 import { SubList } from './rows';
+import type { MeetingChamber } from '@congress/core/routeParams';
 
 // The Committees section's detail screens (web: components/browse/details/committees.tsx).
 
@@ -181,7 +182,7 @@ export function PrintScreen({ congress, chamber, jacket }: { congress: number; c
 }
 
 // /committee-meeting/{congress}/{chamber}/{id}
-export function MeetingScreen({ congress, chamber, id }: { congress: number; chamber: Chamber; id: string }) {
+export function MeetingScreen({ congress, chamber, id }: { congress: number; chamber: MeetingChamber; id: string }) {
   const v = useMeeting({ congress, chamber, id });
   return (
     <Main q={{ ...v.q, data: v.m }} msg="Loading meeting…" notFound="Meeting not found." title="Meeting" refreshing={v.refreshing} onRefresh={v.refresh}>
