@@ -26,7 +26,7 @@ const TEXT: Pairs[] = [
   [['border'], ['text']], // avatar initials
 ];
 // Control outlines and chart marks.
-const SHAPES: Pairs[] = [[pages, ['borderStrong', 'mark']]];
+const SHAPES: Pairs[] = [[pages, ['borderStrong', 'mark', 'text', 'cD', 'cR', 'cI', 'cPass', 'cFail', 'cOther', 'cHouse']]];
 
 const cases = (pairs: Pairs[]) => pairs.flatMap(([on, fg]) => fg.flatMap((f) => on.map((b) => [f, b] as const)));
 

@@ -94,13 +94,13 @@ type NominationItem = NonNullable<G.GetNominationsByCongressApiResponse['nominat
 // Stages in pipeline order: key, label, color, how the wait is described. Hearing sits
 // between committee grey and the accent as a light blue step (no token fits).
 export const NOM_STATUS: [key: string, label: string, color: string, wait: string][] = [
-  ['committee', 'In committee', 'var(--c-other)', 'waiting'],
-  ['hearing', 'Hearing held', 'var(--color-blue-300)', 'waiting'],
-  ['calendar', 'Reported, awaiting floor', 'var(--accent)', 'waiting'],
-  ['confirmed', 'Confirmed', 'var(--success)', 'to confirm'],
-  ['withdrawn', 'Withdrawn', 'var(--c-fail)', 'until withdrawn'],
-  ['returned', 'Returned to the President', 'var(--danger)', 'until returned'],
-  ['rejected', 'Rejected', 'var(--danger)', 'until rejected'],
+  ['committee', 'In committee', 'var(--mark)', 'waiting'],
+  ['hearing', 'Hearing held', 'var(--mark)', 'waiting'],
+  ['calendar', 'Reported, awaiting floor', 'var(--mark)', 'waiting'],
+  ['confirmed', 'Confirmed', 'var(--text)', 'to confirm'],
+  ['withdrawn', 'Withdrawn', 'var(--mark)', 'until withdrawn'],
+  ['returned', 'Returned to the President', 'var(--mark)', 'until returned'],
+  ['rejected', 'Rejected', 'var(--mark)', 'until rejected'],
 ];
 export function nomStatusKey(n: NominationItem) {
   const t = n.latestAction?.text || '';

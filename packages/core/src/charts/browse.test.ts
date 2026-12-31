@@ -10,6 +10,7 @@ import {
   meetingCalendar,
   nominationVotes,
   nomSplits,
+  NOM_STATUS,
   nomStages,
   nomStatusKey,
   partyLinePoints,
@@ -159,6 +160,10 @@ describe('nominations', () => {
     expect(none.map((s) => [s.key, s.n, s.note, s.share])).toEqual([['committee', 0, '', 0], ['confirmed', 0, '', 0]]);
   });
 
+  test('stage colors: mark, with Confirmed in text', () => {
+    expect(NOM_STATUS.map(([key, , color]) => [key, color])).toEqual(NOM_STATUS.map(([key]) => [key, key === 'confirmed' ? 'var(--text)' : 'var(--mark)']));
+  });
+
   test('votes on nominations from session lists', () => {
     const item = (o: Record<string, unknown>) => ({ roll: 1, date: '2025-02-03', issue: 'PN12-3', question: 'On the Nomination', result: 'Nomination Confirmed', title: 'A title', yeas: 51, nays: 49, ...o });
     const lists = [
@@ -260,7 +265,7 @@ describe('recordIssues', () => {
     expect(out[1].bar.tip).toEqual([
       { head: [{ b: 'Friday, January 3, 2025' }] },
       { text: 'Vol. 171, No. 2 · 2 pages' },
-      { table: [['var(--accent)', 'Senate', 2]] },
+      { table: [['var(--text)', 'Senate', 2]] },
       { hint: 'Click to open the issue' },
     ]);
     const full = recordIssues([issue(3, '2025-01-04T00:00:00', [{ name: 'Senate', startPage: 'S10', endPage: 'S19' }, { name: 'House', startPage: 'H5', endPage: 'H5' }])]);

@@ -64,8 +64,8 @@ export function SenateVoteScreen(props: { congress: number; session: number; rol
                 <SeatGrid members={data.members} />
                 <LegendItems
                   items={[
-                    { label: 'Yea', color: 'var(--c-D)' },
-                    { label: 'Nay', color: 'var(--c-R)', shape: 'ring' },
+                    { label: 'Yea', color: 'var(--mark)' },
+                    { label: 'Nay', color: 'var(--mark)', shape: 'ring' },
                     { label: 'Not voting', color: 'var(--border)' },
                   ]}
                 />

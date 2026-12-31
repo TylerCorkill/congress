@@ -163,15 +163,16 @@
   --ind-soft: var(--bg);
   --yes-soft: var(--bg);
   --no-soft: var(--bg);
-  /* chart marks (3:1 on --surface) */
-  --c-D: var(--color-blue-600);
-  --c-R: var(--color-red-600);
-  --c-I: var(--color-purple-600);
-  --c-other: var(--color-neutral-500);
-  --c-pass: var(--color-blue-900);
-  --c-fail: var(--color-orange-600);
-  --c-house: var(--c-fail);
-  --c-ext: var(--c-I);
+  /* chart marks: blue, red and purple only for parties; passed is text, failed is mark, the
+     Senate is text and the House mark. Aliases, so they follow the dark blocks by themselves. */
+  --c-D: var(--dem);
+  --c-R: var(--rep);
+  --c-I: var(--ind);
+  --c-pass: var(--text);
+  --c-other: var(--mark);
+  --c-fail: var(--mark);
+  --c-house: var(--mark);
+  --c-ext: var(--scale-3);
   /* elevation: gone in dark mode, where --border separates surfaces */
   --shadow: 0 1px 2px rgb(17 26 43 / 0.06);
   color-scheme: light;
@@ -208,12 +209,6 @@
     --ind: #b598fd;
     --yes: #6bc28e;
     --no: #e078a8;
-    --c-D: var(--color-blue-500);
-    --c-R: var(--color-red-500);
-    --c-I: var(--color-purple-500);
-    --c-other: var(--color-neutral-600);
-    --c-pass: var(--color-blue-400);
-    --c-fail: var(--color-orange-500);
     --shadow: none;
     color-scheme: dark;
   }
@@ -246,12 +241,6 @@
   --ind: #b598fd;
   --yes: #6bc28e;
   --no: #e078a8;
-  --c-D: var(--color-blue-500);
-  --c-R: var(--color-red-500);
-  --c-I: var(--color-purple-500);
-  --c-other: var(--color-neutral-600);
-  --c-pass: var(--color-blue-400);
-  --c-fail: var(--color-orange-500);
   --shadow: none;
   color-scheme: dark;
 }

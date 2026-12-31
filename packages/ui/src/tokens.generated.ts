@@ -162,14 +162,14 @@ export const colors = {
     indSoft: "#e9e9ec",
     yesSoft: "#e9e9ec",
     noSoft: "#e9e9ec",
-    cD: "#2867d0",
+    cD: "#1b55b3",
     cR: "#c03033",
-    cI: "#7853c0",
-    cOther: "#87909f",
-    cPass: "#142d55",
-    cFail: "#a15708",
-    cHouse: "#a15708",
-    cExt: "#7853c0"
+    cI: "#6442a5",
+    cPass: "#1d1e23",
+    cOther: "#6f7482",
+    cFail: "#6f7482",
+    cHouse: "#6f7482",
+    cExt: "#a9adb9"
   },
   dark: {
     bg: "#1c1d21",
@@ -220,14 +220,14 @@ export const colors = {
     indSoft: "#1c1d21",
     yesSoft: "#1c1d21",
     noSoft: "#1c1d21",
-    cD: "#4f90fd",
-    cR: "#ee5d59",
-    cI: "#9e7bec",
-    cOther: "#616c80",
-    cPass: "#7cadfd",
-    cFail: "#d6781d",
-    cHouse: "#d6781d",
-    cExt: "#9e7bec"
+    cD: "#a1c4fd",
+    cR: "#fea9a1",
+    cI: "#b598fd",
+    cPass: "#ececef",
+    cOther: "#9296a3",
+    cFail: "#9296a3",
+    cHouse: "#9296a3",
+    cExt: "#5e626f"
   }
 } as const;
 

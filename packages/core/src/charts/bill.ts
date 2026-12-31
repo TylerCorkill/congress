@@ -18,9 +18,9 @@ export const partyColor = (p: PartyKey) => `var(--c-${p})`;
 // ---------- progress & amendments ----------
 
 export const OUTCOMES = [
-  ['Adopted', 'var(--yes)'],
-  ['Rejected', 'var(--no)'],
-  ['Other', 'var(--c-other)'],
+  ['Adopted', 'var(--text)'],
+  ['Rejected', 'var(--mark)'],
+  ['Other', 'var(--scale-3)'],
 ] as const;
 export type Outcome = (typeof OUTCOMES)[number][0];
 export const AMENDMENT_LEGEND: LegendItem[] = OUTCOMES.map(([n, c]) => ({ color: c, text: n === 'Other' ? 'Other / pending' : n }));
@@ -156,7 +156,7 @@ export function progressScene(props: ProgressProps, w: number): Scene {
     out.push(text(0, y + 4, narrow ? r.short : r.label, `lbl ${r.reached ? '' : 'off'}`));
     out.push(line(L, w - R, y, y, 'track'));
     if (r.t == null) return;
-    const color = r.kind === 'law' ? 'var(--success)' : r.kind === 'bad' ? 'var(--danger)' : 'var(--accent)';
+    const color = r.kind === 'law' || r.kind === 'bad' ? 'var(--text)' : 'var(--mark)';
     if (r.until != null && r.until > r.t) out.push(rect(x(r.t), y - 3, r1(x(r.until) - x(r.t)), 6, { rx: 3, cls: 'bar', style: { fill: color } }));
     out.push({ kind: 'circle', cx: x(r.t), cy: y, r: 5.5, cls: 'dot', style: { fill: color } });
     const hw = Math.max(18, (r.until != null ? x(r.until) - x(r.t) : 0) + 18);

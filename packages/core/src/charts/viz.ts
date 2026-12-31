@@ -200,7 +200,7 @@ const SHADE = [0, 0.25, 0.45, 0.7, 1];
 const levelOf = (n: number) => LEVELS.reduce((lv, min, i) => (n >= min ? i : lv), 0);
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 /** The calendar's "Fewer … More" key: one swatch per shade step. */
-export const CALENDAR_SHADES: LegendItem[] = LEVELS.map((_, lv) => (lv ? { color: 'var(--accent)', text: '', opacity: SHADE[lv] } : { color: 'var(--surface-2)', text: '' }));
+export const CALENDAR_SHADES: LegendItem[] = LEVELS.map((_, lv) => (lv ? { color: 'var(--mark)', text: '', opacity: SHADE[lv] } : { color: 'var(--surface-2)', text: '' }));
 
 export type CalendarMeeting = { title?: string };
 export type CalendarStrip<M extends CalendarMeeting> = { name: string; days: Map<number, M[]> };
@@ -243,7 +243,7 @@ export function calendarScene<M extends CalendarMeeting>({ strips, start, weeks,
             rx: 2.5,
             target: ti,
             style: {
-              ...(lv ? { fill: 'var(--accent)', fillOpacity: SHADE[lv] } : { fill: 'var(--surface-2)' }),
+              ...(lv ? { fill: 'var(--mark)', fillOpacity: SHADE[lv] } : { fill: 'var(--surface-2)' }),
               ...(t === today ? { stroke: 'var(--text)', strokeWidth: 1.5 } : {}),
             },
           }),
@@ -277,10 +277,10 @@ export function calendarTable<M extends CalendarMeeting>({ strips }: CalendarPro
 // ---------- Congressional Record pages ----------
 
 export const RECORD_SECTIONS = [
-  ['senate', 'Senate', 'var(--accent)'],
-  ['house', 'House', 'var(--c-house)'],
-  ['ext', 'Extensions of Remarks', 'var(--c-ext)'],
-  ['digest', 'Daily Digest', 'var(--c-other)'],
+  ['senate', 'Senate', 'var(--text)'],
+  ['house', 'House', 'var(--mark)'],
+  ['ext', 'Extensions of Remarks', 'var(--scale-3)'],
+  ['digest', 'Daily Digest', 'var(--scale-2)'],
 ] as const;
 export const RECORD_LEGEND: LegendItem[] = RECORD_SECTIONS.map(([, n, c]) => ({ color: c, text: n }));
 export type RecordPages = Record<(typeof RECORD_SECTIONS)[number][0], number>;
@@ -409,12 +409,12 @@ export function treemapScene({ tiles, selected, height = 240, label = TREEMAP_LA
     const inner: Mark[] = [
       rect(r1(r.x + 1), r1(r.y + 1), r1(Math.max(0, r.w - 2)), r1(Math.max(0, r.h - 2)), {
         rx: 4,
-        style: { fill: 'var(--accent)', fillOpacity: r1(op * 100) / 100, ...(sel ? { stroke: 'var(--text)', strokeWidth: 2 } : {}) },
+        style: { fill: 'var(--mark)', fillOpacity: r1(op * 100) / 100, ...(sel ? { stroke: 'var(--text)', strokeWidth: 2 } : {}) },
       }),
     ];
     const strip = r.split && r.w > 40 && r.h > 52 ? partyStrip(r.x + 9, r.y + r.h - 12, r.w - 18, r.split) : null;
     if (strip) inner.push(strip);
-    if (r.w > 64 && r.h > 34) inner.push(text(r1(r.x + 9), r1(r.y + 19), fitName(r.name, r.w, charW), 'lbl'), text(r1(r.x + 9), r1(r.y + 34), String(r.n), 'tick', undefined, { fill: 'var(--text)', opacity: 0.85 }));
+    if (r.w > 64 && r.h > 34) inner.push(text(r1(r.x + 9), r1(r.y + 19), fitName(r.name, r.w, charW), 'lbl'), text(r1(r.x + 9), r1(r.y + 34), String(r.n), 'tick', undefined, { fill: 'var(--text)' }));
     return g(inner, { target: targets.push({ tip: r.tip, pick: r.key }) - 1 });
   });
   return { w, h: height, label, marks, targets };
@@ -447,7 +447,7 @@ export function monthBarsScene({ months }: { months: MonthCount[] }, w: number):
     const h = (m.n / max) * PH;
     const tip: Tip = [{ head: [{ b: fmtUTC(m.t, { month: 'long', year: 'numeric' }) }] }, { text: `${m.n} bill${m.n === 1 ? '' : 's'} introduced` }];
     return g([
-      rect(r1(band * i + 1), r1(T + PH - h), r1(Math.max(1, band - 2)), r1(h), { rx: 1.5, style: { fill: 'var(--accent)' } }),
+      rect(r1(band * i + 1), r1(T + PH - h), r1(Math.max(1, band - 2)), r1(h), { rx: 1.5, style: { fill: 'var(--mark)' } }),
       rect(r1(band * i), T, r1(band), PH, { cls: 'hit', target: targets.push({ tip }) - 1 }),
     ]);
   });
@@ -483,7 +483,7 @@ export function congressBarsScene({ rows, pickable = false }: { rows: CongressCo
     const tip: Tip = [{ head: [{ b: `${ordinal(r.congress)} Congress` }] }, { text: `${r.n} bill${r.n === 1 ? '' : 's'} introduced` }];
     if (pickable && r.n > 0) tip.push({ hint: 'Click to show this Congress' });
     const inner = [
-      rect(r1(band * i + 1), r1(T + PH - h), r1(Math.max(1, band - 2)), r1(h), { rx: 1.5, style: { fill: 'var(--accent)' } }),
+      rect(r1(band * i + 1), r1(T + PH - h), r1(Math.max(1, band - 2)), r1(h), { rx: 1.5, style: { fill: 'var(--mark)' } }),
       rect(r1(band * i), T, r1(band), PH, { cls: 'hit', target: targets.push(pickable && r.n > 0 ? { tip, pick: r.congress } : { tip }) - 1 }),
     ];
     if (every) inner.push(text(r1(band * i + band / 2), H - 3, ordinal(r.congress), 'tick', 'middle'));

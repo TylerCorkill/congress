@@ -35,6 +35,8 @@ test('constants', () => {
   expect(OUTCOMES.map(([n]) => n)).toEqual(['Adopted', 'Rejected', 'Other']);
   expect(AMENDMENT_LEGEND.map((l) => l.text)).toEqual(['Adopted', 'Rejected', 'Other / pending']);
   expect(partyColor('D')).toBe('var(--c-D)');
+  // Results take passed/failed colors; yes and no stay for votes.
+  expect(OUTCOMES.map(([, c]) => c)).toEqual(['var(--text)', 'var(--mark)', 'var(--scale-3)']);
 });
 
 describe('progressData', () => {
@@ -141,6 +143,11 @@ describe('progressScene / progressTable', () => {
     expect(sc.targets).toHaveLength(5);
     expect(sc.targets[1].tip).toEqual([{ head: [{ b: 'Committee' }] }]);
     expect(sc.marks.filter((m) => m.kind === 'circle')).toHaveLength(4);
+  });
+
+  test('law, failed and vetoed are text, other steps mark', () => {
+    const fills = progressScene(mk(), 800).marks.flatMap((m) => (m.kind === 'circle' ? [m.style?.fill] : []));
+    expect(fills).toEqual(['var(--mark)', 'var(--mark)', 'var(--text)', 'var(--text)']);
   });
 
   test('narrow uses short labels', () => {
