@@ -8,7 +8,7 @@ import { Button, DetailLayout, FactList, Frame, LoadingRows, Notice, PartyVoteTa
 import { Text, useTheme } from '@congress/ui/native';
 import { openExternal } from '~/components/common';
 import { LegendItems, ScreenScroll, SourceCard, useOpen } from '../kit';
-import { MemberVotes, RollNav, SeatGrid, VoteBreakdown } from './parts';
+import { MemberVoteList, RollNav, SeatGrid } from './parts';
 
 // The roll-call screens: a Senate vote (/vote/senate/{c}/{s}/{roll}, useSenateVote; the
 // web's SenateVoteView) and a House vote (/house-vote/{c}/{s}/{roll}, useHouseVote; the
@@ -40,7 +40,10 @@ export function SenateVoteScreen(props: { congress: number; session: number; rol
             <SeatGrid members={data.members} />
             <SeatLegend />
           </VoteOverview>
-          <MemberVotes data={data} title="How senators voted" note={demoKey ? 'Senators link to their member pages with an API key (matching them needs the member list).' : undefined} />
+          <RecordSection title="How each member voted">
+            {/* Keyed: another roll call starts with a fresh search, choice and grouping. */}
+            <MemberVoteList key={`${props.congress}/${props.session}/${roll}`} members={data.members} note={demoKey ? 'Senators link to their member pages with an API key (matching them needs the member list).' : undefined} />
+          </RecordSection>
           <VoteEnd roll={roll} last={v.last} href={v.rollHref} source={data.source} sourceLabel="Open on senate.gov" />
           <SourceCard apiPath={v.apiPath} senate framed={false} />
         </>
@@ -71,7 +74,8 @@ export function HouseVoteScreen(props: { congress: number; session: 1 | 2; roll:
             {members.isLoading ? (
               <LoadingRows label="Loading how members voted" />
             ) : members.data ? (
-              <VoteBreakdown data={members.data} summary={false} />
+              // Keyed: another roll call starts with a fresh search, choice and grouping.
+              <MemberVoteList key={`${props.congress}/${props.session}/${roll}`} members={members.data.members} />
             ) : (
               <Notice urgent title="Member votes can’t be shown" action={<Button onPress={() => void members.refetch()}>Try again</Button>}>
                 {toError(members.error || 'Member votes unavailable.').message}
@@ -153,7 +157,9 @@ function FactLink({ label, text, href }: { label: string; text: string; href: st
   const open = useOpen();
   return (
     <Pressable accessibilityRole="link" onPress={() => open(href)} hitSlop={10} testID={['Bill', 'Nomination', 'Treaty'].includes(label) ? 'measure-link' : undefined}>
-      <Text style={{ textDecorationLine: 'underline' }}>{text}</Text>
+      <Text tone="accent" style={{ textDecorationLine: 'underline' }}>
+        {text}
+      </Text>
     </Pressable>
   );
 }
