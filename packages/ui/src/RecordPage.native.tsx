@@ -1,7 +1,7 @@
 import { useContext } from 'react';
 import { View } from 'react-native';
 import { hasContent, shownFacts, type DetailLayoutProps, type Fact, type FactListProps, type FrameProps, type RecordSectionProps } from './RecordPage.types';
-import { FrameCell } from './native/frameCell';
+import { BesideFrames, FrameCell } from './native/frameCell';
 import { boxChildren, inText, Text } from './native/Text';
 import { useLargeText, useTheme } from './native/theme';
 
@@ -87,7 +87,9 @@ export function DetailLayout({ children, aside }: DetailLayoutProps) {
   const across = step === 'tablet' && !large;
   return (
     <View style={beside ? { flexDirection: 'row', alignItems: 'flex-start', gap: 64 } : { gap: 40 }}>
-      <View style={[{ gap: beside ? 48 : 40 }, beside && { flex: 1, minWidth: 0 }]}>{children}</View>
+      <BesideFrames.Provider value={hasContent(aside)}>
+        <View style={[{ gap: beside ? 48 : 40 }, beside && { flex: 1, minWidth: 0 }]}>{children}</View>
+      </BesideFrames.Provider>
       {hasContent(aside) && (
         <FrameCell.Provider value={across}>
           <View style={[{ gap: 32 }, across && { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-start' }, beside && { width: 350 }]}>{aside}</View>
