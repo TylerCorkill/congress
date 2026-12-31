@@ -94,6 +94,37 @@ const routes = () => ({
   '/api/vote/senate/119/1/5': { body: rollCall({ roll: 5, session: 1 }) },
 });
 
+type Spoken = { accessibilityRole?: string; role?: string; accessibilityLabel?: string; accessibilityElementsHidden?: boolean; accessibilityState?: Record<string, unknown>; accessibilityValue?: { text?: string }; editable?: boolean; testID?: string };
+// What a screen reader meets, in reading order: each element with a role, as
+// "role name (states)". `within` is the testID to read under.
+function spoken(within?: string) {
+  const out: string[] = [];
+  const words = (n: unknown): string => {
+    if (typeof n === 'string') return n;
+    const node = n as { children?: unknown[] } | null;
+    return (node?.children ?? []).map(words).join(' ');
+  };
+  const walk = (n: unknown, on: boolean) => {
+    if (!n || typeof n === 'string') return;
+    if (Array.isArray(n)) return n.forEach((c) => walk(c, on));
+    const { type, props, children } = n as { type: string; props: Spoken; children?: unknown[] };
+    const inside = on || props.testID === within;
+    const role = props.accessibilityRole ?? props.role ?? (type === 'TextInput' ? 'textbox' : undefined);
+    if (inside && role && !props.accessibilityElementsHidden) {
+      // a group is named by its label alone, not by everything in it
+      const name = (props.accessibilityLabel ?? (['list', 'radiogroup', 'tablist'].includes(role) ? '' : words(n))).replace(/\s+/g, ' ').trim();
+      const state = props.accessibilityState ?? {};
+      const states = ['checked', 'selected', 'expanded', 'disabled'].filter((k) => state[k] !== undefined && !(k === 'disabled' && !state[k])).map((k) => `${k}=${state[k]}`);
+      if (props.editable === false && !state.disabled) states.push('disabled=true');
+      if (props.accessibilityValue?.text) states.push(`value=${props.accessibilityValue.text}`);
+      out.push([role, name, states.length ? `(${states.join(', ')})` : ''].filter(Boolean).join(' '));
+    }
+    walk(children ?? [], inside);
+  };
+  walk(screen.toJSON(), !within);
+  return out;
+}
+
 describe('BillScreen', () => {
   test('the band gives the number, title and status sentence; the sections and frames are headings', async () => {
     at(390);
@@ -167,6 +198,76 @@ describe('BillScreen', () => {
       expect(screen.getByRole('tab', { name: /^Summaries/ }).props.accessibilityState.selected).toBe(true);
     }
     await act(() => Dimensions.set({ window }));
+  });
+
+  test('the screen reads in order: headings and controls, each with its role, name and state', async () => {
+    at(390);
+    const two = [billAction({ actionDate: '2025-05-20', text: 'Introduced in House', actionCode: 'Intro-H' }), billAction({ actionDate: '2025-07-03', text: 'On passage Passed by the Yeas and Nays: 218 - 214 (Roll no. 190).', type: 'Floor', recordedVotes: [{ chamber: 'House', congress: 119, sessionNumber: 1, rollNumber: 190, date: '2025-07-03T00:00:00Z', url: 'https://clerk.house.gov/evs/2025/roll190.xml' }] })];
+    stub = stubFetch({ ...routes(), [`${P}/actions`]: { body: actionsEnvelope(two) } });
+    await renderWithStore(<BillScreen {...props} />);
+    await screen.findByRole('header', { name: 'How it got here' });
+    await screen.findByText('From the Congressional Research Service summary.');
+    await waitFor(() => expect(screen.queryByText(/^Loading/)).toBeNull(), { timeout: 3000 });
+    expect(spoken('bill-screen')).toEqual([
+      'header One Big Beautiful Bill Act',
+      'header What it would do',
+      'link Read more under Summaries',
+      'header The vote',
+      'link See how each member voted',
+      'header How it got here',
+      'list Progress of H.R. 1',
+      'listitem Introduced, done, May 20, 2025',
+      'listitem Committee, done, Date not recorded',
+      'listitem Passed House, done, Jul 3, 2025',
+      // The law number alone doesn't count: these two actions don't bear it out.
+      'listitem Passed Senate, Not yet',
+      'listitem To President, Not yet',
+      'listitem Became law, Not yet',
+      'list',
+      'listitem Jul 3, 2025 The House passed it. It now goes to the Senate. On passage Passed by the Yeas and Nays: 218 - 214 ( Roll no. 190 ). House',
+      'link Roll no. 190',
+      'listitem May 20, 2025 It was introduced. Introduced in House House',
+      'header Progress and amendments',
+      'button Hide chart (expanded=true)',
+      'header At a glance',
+      'link Jodey C. Arrington',
+      'link Ways and Means',
+      'link 4',
+      'link 2 bills',
+      'link 2 versions',
+      'header Related records',
+      'header Committees',
+      'link House · Ways and Means',
+      'header Committee reports',
+      'link H. Rept. 119-106',
+      'header Related bills',
+      'link S. 3 · Identical bill',
+      'link H.R. 4 (118th)',
+      'header CBO cost estimates',
+      'link Estimate for H.R. 1 · May 1, 2025',
+      'header More about this bill',
+      'tablist H.R. 1 sections',
+      'tab Cosponsors, 4 (selected=true)',
+      'tab Amendments, 2 (selected=false)',
+      'tab Summaries, 1 (selected=false)',
+      'tab Text, 2 (selected=false)',
+      'tab Related bills, 2 (selected=false)',
+      'header Cosponsor support',
+      'header Support by party',
+      'header Support over time',
+      'radiogroup Show cosponsors',
+      'radio All (checked=true)',
+      'radio Democrats (checked=false)',
+      'radio Republicans (checked=false)',
+      'radio Independents (checked=false)',
+      'radio Withdrawn 1 (checked=false)',
+      'header 3 active cosponsors',
+      'link Rep. A, Democrat, California, district 1, original cosponsor, joined Jan 10, 2025',
+      'link Rep. B, Republican, Texas, joined Jan 11, 2025',
+      'link Sen. C, Independent, Vermont, joined Feb 11, 2025',
+      'button Open on congress.gov',
+      'button Refresh',
+    ]);
   });
 
   test('every action: the first 25, then all of them, with their committees', async () => {
