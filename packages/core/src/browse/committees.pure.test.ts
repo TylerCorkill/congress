@@ -1,6 +1,6 @@
 import { describe, expect, test } from '@jest/globals';
 import { COLLECTIONS, houseCommRows, nominationRows, reportRows, senateCommRows } from './collections';
-import { committeeBillRows, committeeSubList, meetingArg, shownText } from './committees';
+import { committeeBillRows, committeeSubList, meetingArg } from './committees';
 
 describe('committeeBillRows', () => {
   test('key and enrich', () => {
@@ -14,16 +14,11 @@ describe('committeeBillRows', () => {
   test('row', () => {
     const b = { congress: 119, type: 'HR', number: '12', relationshipType: 'Referred to', actionDate: '2025-02-03T00:00:00Z' };
     expect(committeeBillRows.row(b, { bill: { title: 'T' } })).toEqual({
-      href: '/bill/119/hr/12', num: 'H.R. 12', title: 'T', meta: 'Referred to · Feb 3, 2025 · 119th Congress',
+      href: '/bill/119/hr/12', num: 'H.R. 12', title: 'T',
       line: '119th Congress', status: 'Referred to', date: expect.stringMatching(/^Feb 3/),
     });
-    expect(committeeBillRows.row({ congress: 119, type: 'S', number: '1' })).toEqual({ href: '/bill/119/s/1', num: 'S. 1', title: undefined, meta: '119th Congress', line: '119th Congress', date: '' });
+    expect(committeeBillRows.row({ congress: 119, type: 'S', number: '1' })).toEqual({ href: '/bill/119/s/1', num: 'S. 1', title: undefined, line: '119th Congress', date: '' });
   });
-});
-
-test('shownText keeps only http(s) links', () => {
-  expect(shownText([{ url: 'https://a' }, { url: 'ftp://b' }, {}, { url: 'http://c', type: 'PDF' }])).toEqual([{ url: 'https://a' }, { url: 'http://c', type: 'PDF' }]);
-  expect(shownText([])).toEqual([]);
 });
 
 describe('committeeSubList', () => {

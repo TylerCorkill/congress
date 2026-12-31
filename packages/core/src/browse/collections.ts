@@ -1,11 +1,11 @@
 import { congressApi as api } from '@congress/api/generated';
 import type * as G from '@congress/api/generated';
-import { amdtLabel, clip, congressFirstYear, currentCongress, dateTime, day, join, label, lc, legLabel, listDate, longDay, ordinal, plural, stripTags, TYPE_LABEL, uniqBy, titleCase } from '../format';
+import { amdtLabel, clip, congressFirstYear, currentCongress, dateTime, day, label, lc, legLabel, listDate, longDay, ordinal, plural, stripTags, TYPE_LABEL, uniqBy, titleCase } from '../format';
 import { billHref, houseVoteHref, withParams } from '../routes';
 import type { AppDispatch } from '../store';
 import { amendmentPhrase, nominationPhrase } from './outcomes';
 import { recordPages } from './record';
-import { amendmentOutcome, cmteNames, latestLine, lines, meetingStatusTag, nominationId, nominationStatus, treatyHref, voteResultTone, type RowConfig } from './rows';
+import { cmteNames, nominationId, treatyHref, type RowConfig } from './rows';
 
 // Every congress.gov collection outside bills and members (the COLLECTIONS registry). One
 // generic list page per entry (/browse/{key}), all calls through the generated endpoints.
@@ -22,8 +22,6 @@ export type ListResult<T> = { items: T[]; total: number };
 
 export type Collection<T = unknown, D = unknown> = RowConfig<T, D> & {
   title: string;
-  /** Column heads of the results table: number, title, status. */
-  head: [string, string, string];
   blurb: string;
   /** What one of its rows is called, singular and plural, for the list's count line. */
   nouns: [string, string];
@@ -98,9 +96,7 @@ export function meetingRow(m: MeetingItem, detail?: G.GetCommitteeMeetingByCongr
     day: when,
     at: when ? new Date(md!.date!).getTime() : undefined,
     unloaded: detail === null || undefined,
-    search: [m.chamber],
-    meta: join(dateTime(md?.date), md?.type, cmteNames(md?.committees)),
-    side: [meetingStatusTag(md?.meetingStatus)],
+    search: [m.chamber, dateTime(md?.date), md?.type, cmteNames(md?.committees)],
   };
 }
 
@@ -133,7 +129,6 @@ type NominationItem = Item<G.GetNominationsByCongressApiResponse, 'nominations'>
 export const nominationRows: RowConfig<NominationItem> = {
   keyOf: (n) => `${n.congress}-${nominationId(n)}`,
   row: (n) => {
-    const [status, cls] = nominationStatus(n);
     const military = n.nominationType?.isMilitary;
     const title = n.description || (military && n.organization ? `${n.organization} nominations, list of officers` : n.organization || 'Nomination');
     const under = line(n.organization, military && 'military');
@@ -145,9 +140,7 @@ export const nominationRows: RowConfig<NominationItem> = {
       line: under === title ? undefined : under,
       status: nominationPhrase(n.latestAction?.text),
       date: shortDate(n.latestAction?.actionDate),
-      meta: lines(join(n.organization, n.receivedDate && `received ${day(n.receivedDate)}`), latestLine(n.latestAction)),
       search: [n.organization, n.latestAction?.text],
-      side: [...(n.nominationType?.isMilitary ? [{ label: 'Military' }] : []), { label: status, tone: cls }],
     };
   },
 };
@@ -170,8 +163,7 @@ export const reportRows: RowConfig<ReportItem, ReportDetail> = {
       fallback: `Report ${r.number}`,
       line: capital(line(bills.length > 0 && `accompanies ${bills.join(' and ')}`, rd?.isConferenceReport && 'conference report', part)),
       date: shortDate(rd?.issueDate),
-      meta: join(rd && day(rd.issueDate), cmteNames(rd?.committees), part),
-      side: rd?.isConferenceReport ? [{ label: 'Conference' }] : [],
+      search: [rd && day(rd.issueDate), cmteNames(rd?.committees), part],
     };
   },
 };
@@ -209,8 +201,7 @@ function communicationRows(prefix: 'house-communication' | 'senate-communication
         line: capital(line(cd?.submittingOfficial, cd?.submittingAgency, rulemaking && 'rulemaking')),
         status: committeeList(cd?.committees),
         date: shortDate(cd?.congressionalRecordDate || c.referralDate),
-        meta: join(cd?.submittingAgency, cd?.congressionalRecordDate && `received ${day(cd.congressionalRecordDate)}`, c.referralDate && `referred ${day(c.referralDate)}`, cmteNames(cd?.committees)),
-        side: rulemaking ? [{ label: 'Rulemaking' }] : [],
+        search: [cd?.submittingAgency, cd?.congressionalRecordDate && `received ${day(cd.congressionalRecordDate)}`, c.referralDate && `referred ${day(c.referralDate)}`, cmteNames(cd?.committees)],
       };
     },
   };
@@ -239,7 +230,6 @@ export const COLLECTIONS: Record<string, Collection> = {
   amendments: collection<AmendmentItem, G.GetAmendmentApiResponse>({
     title: 'Amendments',
     nouns: ['amendment', 'amendments'],
-    head: ['Amendment', 'Purpose · latest action', 'Outcome'],
     blurb: 'House and Senate amendments to bills, resolutions, treaties and other amendments.',
     minCongress: 97,
     sub: { param: 'type', name: 'Offered in', options: [['', 'All amendments'], ['hamdt', 'House amendments'], ['samdt', 'Senate amendments'], ['suamdt', 'Senate unprinted']] },
@@ -268,7 +258,6 @@ export const COLLECTIONS: Record<string, Collection> = {
       const amends = amended ? legLabel(amended.type, amended.number) : target;
       const title =
         a.description || a.purpose || ad?.purpose || ad?.description || (target ? `Amendment to ${target}${targetTitle ? ': ' + targetTitle : ''}` : null);
-      const outcome = amendmentOutcome(a.latestAction?.text);
       return {
         href: `/amendment/${a.congress}/${lc(a.type)}/${a.number}`,
         num: amdtLabel(a.type, a.number),
@@ -277,9 +266,7 @@ export const COLLECTIONS: Record<string, Collection> = {
         line: amends && !title?.startsWith(`Amendment to ${amends}`) ? `Amends ${amends}` : undefined,
         status: amendmentPhrase(a.latestAction?.text),
         date: shortDate(a.latestAction?.actionDate),
-        meta: lines(ad?.sponsors?.[0]?.fullName, latestLine(a.latestAction)),
         search: [ad?.sponsors?.[0]?.fullName, a.latestAction?.text],
-        side: outcome ? [{ label: outcome[0], tone: outcome[1] }] : [],
       };
     },
   }),
@@ -287,7 +274,6 @@ export const COLLECTIONS: Record<string, Collection> = {
   summaries: collection<SummaryItem>({
     title: 'Bill summaries',
     nouns: ['summary', 'summaries'],
-    head: ['Bill', 'Summary', ''],
     blurb: 'Plain accounts of what each bill does, written by the Congressional Research Service.',
     minCongress: 93,
     sub: { param: 'type', name: 'Type', options: [['', 'All types'], ...Object.entries(TYPE_LABEL)] },
@@ -310,7 +296,6 @@ export const COLLECTIONS: Record<string, Collection> = {
       line: summaryStart(s.text),
       status: s.actionDesc,
       date: shortDate(s.actionDate),
-      meta: [[{ bold: s.actionDesc || '' }, ` · ${day(s.actionDate)}`], [summaryStart(s.text)]],
       search: [s.actionDesc, stripTags(s.text)],
     }),
   }),
@@ -318,7 +303,6 @@ export const COLLECTIONS: Record<string, Collection> = {
   'house-votes': collection<HouseVoteItem, G.GetHouseVoteByCongressSessionAndVoteNumberApiResponse>({
     title: 'House roll-call votes',
     nouns: ['roll call', 'roll calls'],
-    head: ['Roll call', 'Question', 'Result'],
     blurb: 'Every recorded vote in the House, with how each member voted. Available from the 115th Congress (2017).',
     minCongress: 115,
     sub: { param: 'session', name: 'Session', options: [['', 'Both sessions'], ['1', '1st session'], ['2', '2nd session']] },
@@ -343,10 +327,7 @@ export const COLLECTIONS: Record<string, Collection> = {
         num: `Roll ${v.rollCallNumber}`,
         title: q,
         fallback: v.voteType,
-        // Plain text: the whole row is already a link.
-        meta: join(v.legislationType && legLabel(v.legislationType, v.legislationNumber), dateTime(v.startDate), v.voteType),
-        search: [v.legislationType && legLabel(v.legislationType, v.legislationNumber), v.voteType],
-        side: [{ label: v.result || '', tone: voteResultTone(v.result) }],
+        search: [v.legislationType && legLabel(v.legislationType, v.legislationNumber), dateTime(v.startDate), v.voteType],
       };
     },
   }),
@@ -355,7 +336,6 @@ export const COLLECTIONS: Record<string, Collection> = {
     title: 'Nominations',
     nouns: ['nomination', 'nominations'],
     site: 'https://www.congress.gov/nominations',
-    head: ['Citation', 'Nomination · latest action', 'Status'],
     blurb: 'Judges, ambassadors, officials and officers the President has named, and what the Senate did.',
     minCongress: 100,
     list: async (d, { congress, offset, limit, force }) => {
@@ -368,7 +348,6 @@ export const COLLECTIONS: Record<string, Collection> = {
   treaties: collection<TreatyItem, G.GetTreatyByCongressAndNumberApiResponse>({
     title: 'Treaties',
     nouns: ['treaty', 'treaties'],
-    head: ['Treaty doc.', 'Title', 'Status'],
     blurb: 'Agreements the President has sent to the Senate, which must approve them by a two-thirds vote.',
     minCongress: 90,
     list: async (d, { congress, offset, limit, force }) => {
@@ -394,8 +373,7 @@ export const COLLECTIONS: Record<string, Collection> = {
         line: (short || fallback) === t.topic ? undefined : t.topic,
         status: td?.inForceDate ? 'In force' : transmitted ? 'Transmitted' : 'Received',
         date: shortDate(td?.inForceDate || transmitted),
-        meta: join(t.topic, t.transmittedDate && `transmitted ${day(t.transmittedDate)}`, (td?.countriesParties || []).map((c) => c.name).join(', ')),
-        side: td?.inForceDate ? [{ label: 'In force', tone: 'law' }] : [],
+        search: [t.topic, t.transmittedDate && `transmitted ${day(t.transmittedDate)}`, (td?.countriesParties || []).map((c) => c.name).join(', ')],
       };
     },
   }),
@@ -404,7 +382,6 @@ export const COLLECTIONS: Record<string, Collection> = {
     title: 'Committees',
     nouns: ['committee', 'committees'],
     site: 'https://www.congress.gov/committees',
-    head: ['Chamber', 'Committee', ''],
     blurb: 'Where bills are studied, changed and voted on before they reach the floor.',
     minCongress: 113,
     pageSize: 250,
@@ -430,14 +407,13 @@ export const COLLECTIONS: Record<string, Collection> = {
       chamber: c.chamber,
       parent: c.parent?.systemCode,
       standing: c.committeeTypeCode === 'Standing',
-      meta: join(c.committeeTypeCode, c.parent && `Subcommittee of ${c.parent.name}`),
+      search: [c.committeeTypeCode, c.parent && `Subcommittee of ${c.parent.name}`],
     }),
   }),
 
   reports: collection<ReportItem, ReportDetail>({
     title: 'Committee reports',
     nouns: ['committee report', 'committee reports'],
-    head: ['Citation', 'Report', ''],
     blurb: 'Reports that accompany legislation out of committee, plus Senate executive reports.',
     minCongress: 104,
     sub: { param: 'type', name: 'Type', options: [['', 'All reports'], ['hrpt', 'House reports'], ['srpt', 'Senate reports'], ['erpt', 'Executive reports']] },
@@ -456,7 +432,6 @@ export const COLLECTIONS: Record<string, Collection> = {
   prints: collection<PrintItem, G.GetCommitteePrintByCongressChamberAndJacketNumberApiResponse>({
     title: 'Committee prints',
     nouns: ['committee print', 'committee prints'],
-    head: ['Print', 'Title', ''],
     blurb: 'Draft text, staff studies and other papers a committee has printed for its own use.',
     minCongress: 97,
     sub: chamberSub(),
@@ -481,7 +456,7 @@ export const COLLECTIONS: Record<string, Collection> = {
         fallback: `Jacket ${p.jacketNumber}`,
         line: p.chamber,
         date: p.congress ? `${ordinal(Number(p.congress))} Congress` : undefined,
-        meta: join(cmteNames(pd?.committees), (pd?.associatedBills || []).map((b) => label(b.type, b.number)).join(', ')),
+        search: [cmteNames(pd?.committees), (pd?.associatedBills || []).map((b) => label(b.type, b.number)).join(', ')],
       };
     },
   }),
@@ -489,7 +464,6 @@ export const COLLECTIONS: Record<string, Collection> = {
   meetings: collection<MeetingItem, G.GetCommitteeMeetingByCongressChamberAndEventIdApiResponse>({
     title: 'Committee meetings',
     nouns: ['meeting', 'meetings'],
-    head: ['Chamber', 'Meeting', 'Status'],
     blurb: 'Hearings, markups and business meetings, with witnesses and documents. Times are Eastern. The list shows the most recently updated meetings.',
     minCongress: 113,
     sub: chamberSub(),
@@ -511,7 +485,6 @@ export const COLLECTIONS: Record<string, Collection> = {
   hearings: collection<HearingItem, G.GetHearingByCongressChamberAndJacketNumberApiResponse>({
     title: 'Published hearings',
     nouns: ['hearing', 'hearings'],
-    head: ['Citation', 'Hearing', ''],
     blurb: 'Printed transcripts of what witnesses and members said.',
     minCongress: 99,
     sub: chamberSub(),
@@ -536,7 +509,7 @@ export const COLLECTIONS: Record<string, Collection> = {
         fallback: `Jacket ${h.jacketNumber}`,
         line: line(h.chamber, h.jacketNumber && `jacket ${h.jacketNumber}`),
         date: shortDate((hd?.dates || []).map((x) => String(x.date || '')).sort().at(-1)),
-        meta: join((hd?.dates || []).map((x) => day(x.date)).join(', '), cmteNames(hd?.committees)),
+        search: [(hd?.dates || []).map((x) => day(x.date)).join(', '), cmteNames(hd?.committees)],
       };
     },
   }),
@@ -544,7 +517,6 @@ export const COLLECTIONS: Record<string, Collection> = {
   'house-communications': collection<CommItem, CommDetail>({
     title: 'House communications',
     nouns: ['communication', 'communications'],
-    head: ['Number', 'Communication', ''],
     blurb: 'Letters, reports and notices that agencies have sent to the House.',
     minCongress: 112,
     sub: { param: 'type', name: 'Type', options: [['', 'All types'], ['ec', 'Executive communications'], ['pm', 'Presidential messages'], ['ml', 'Memorials'], ['pt', 'Petitions']] },
@@ -563,7 +535,6 @@ export const COLLECTIONS: Record<string, Collection> = {
   'senate-communications': collection<CommItem, CommDetail>({
     title: 'Senate communications',
     nouns: ['communication', 'communications'],
-    head: ['Number', 'Communication', ''],
     blurb: 'Letters, reports and notices that agencies have sent to the Senate.',
     minCongress: 114,
     sub: { param: 'type', name: 'Type', options: [['', 'All types'], ['ec', 'Executive communications'], ['pm', 'Presidential messages'], ['pom', 'Petitions & memorials']] },
@@ -582,7 +553,6 @@ export const COLLECTIONS: Record<string, Collection> = {
   requirements: collection<RequirementItem, G.GetHouseRequirementByNumberApiResponse>({
     title: 'Reporting requirements',
     nouns: ['requirement', 'requirements'],
-    head: ['Number', 'Requirement', 'Status'],
     blurb: 'Reports that agencies are required by law to send the House, and how often.',
     list: async (d, { offset, limit, force }) => {
       const r = await run<G.GetHouseRequirementsApiResponse>(d, api.endpoints.getHouseRequirements.initiate({ offset, limit }, o(force)));
@@ -599,8 +569,7 @@ export const COLLECTIONS: Record<string, Collection> = {
         fallback: `Requirement ${r.number}`,
         line: rd?.submittingAgency,
         status: rd?.activeRecord === undefined ? undefined : rd.activeRecord ? 'Active' : 'Inactive',
-        meta: join(rd?.submittingAgency, rd?.frequency),
-        side: rd && !rd.activeRecord ? [{ label: 'Inactive' }] : [],
+        search: [rd?.submittingAgency, rd?.frequency],
       };
     },
   }),
@@ -609,7 +578,6 @@ export const COLLECTIONS: Record<string, Collection> = {
     title: 'Daily Record',
     nouns: ['issue', 'issues'],
     site: 'https://www.congress.gov/congressional-record',
-    head: ['Issue', 'Date', ''],
     blurb: 'What was said and done on the floor, printed the next morning.',
     list: async (d, { offset, limit, force }) => {
       const r = await run<G.GetDailyCongressionalRecordsApiResponse>(d, api.endpoints.getDailyCongressionalRecords.initiate({ offset, limit }, o(force)));
@@ -625,7 +593,7 @@ export const COLLECTIONS: Record<string, Collection> = {
         num: `Vol. ${r.volumeNumber}, No. ${r.issueNumber}`,
         title: longDay(r.issueDate),
         line: line(parts?.house && `House ${plural(parts.house, 'page')}`, parts?.senate && `Senate ${plural(parts.senate, 'page')}`),
-        meta: join(`${ordinal(Number(r.congress))} Congress, session ${r.sessionNumber}`, pages && `${pages} pages`),
+        search: [`${ordinal(Number(r.congress))} Congress, session ${r.sessionNumber}`, pages && `${pages} pages`],
       };
     },
   }),
@@ -634,7 +602,6 @@ export const COLLECTIONS: Record<string, Collection> = {
     title: 'Bound Record',
     nouns: ['entry', 'entries'],
     site: 'https://www.congress.gov/congressional-record',
-    head: ['Volume', 'Date', ''],
     blurb: 'The permanent, re-paginated edition of the Record, back to 1873.',
     sub: {
       param: 'year',
@@ -658,7 +625,6 @@ export const COLLECTIONS: Record<string, Collection> = {
         num: `Vol. ${r.volumeNumber}`,
         title: longDay(r.date),
         line: `${ordinal(Number(r.congress))} Congress, session ${r.sessionNumber}`,
-        meta: `${ordinal(Number(r.congress))} Congress, session ${r.sessionNumber}`,
       };
     },
   }),
@@ -667,7 +633,6 @@ export const COLLECTIONS: Record<string, Collection> = {
     title: 'CRS reports',
     nouns: ['report', 'reports'],
     site: 'https://crsreports.congress.gov/',
-    head: ['Report', 'Title', 'Status'],
     blurb: 'Nonpartisan research from the Congressional Research Service.',
     list: async (d, { offset, limit, force }) => {
       const r = await run<G.GetCrsReportsApiResponse>(d, api.endpoints.getCrsReports.initiate({ offset, limit }, o(force)));
@@ -681,15 +646,13 @@ export const COLLECTIONS: Record<string, Collection> = {
       line: r.contentType?.replace(/s$/, ''),
       status: r.status,
       date: shortDate(r.publishDate),
-      meta: join(r.contentType, r.publishDate && `published ${day(r.publishDate)}`, r.version && `version ${r.version}`),
-      side: r.status && r.status !== 'Active' ? [{ label: r.status }] : [],
+      search: [r.contentType, r.publishDate && `published ${day(r.publishDate)}`, r.version && `version ${r.version}`],
     }),
   }),
 
   congresses: collection<CongressItem>({
     title: 'Congresses',
     nouns: ['Congress', 'Congresses'],
-    head: ['Years', 'Congress', ''],
     blurb: 'Every Congress since 1789. Each one lasts two years.',
     pageSize: 250,
     whole: true,
@@ -701,9 +664,6 @@ export const COLLECTIONS: Record<string, Collection> = {
     keyOf: (c) => String(c.name),
     row: (c) => {
       const n = Number(String(c.url).match(/congress\/(\d+)/)?.[1]) || null;
-      const sessions = uniqBy(c.sessions || [], (s) => s.number).map(
-        (s) => `Session ${s.number}${s.type === 'S' ? ' (special)' : ''}: ${day(s.startDate)}${s.endDate ? ' – ' + day(s.endDate) : ' – present'}`,
-      );
       // Each chamber lists its own sessions, so count each once.
       const distinct = uniqBy(c.sessions || [], (s) => `${s.type}-${s.number ?? s.startDate}`);
       const special = distinct.filter((s) => s.type === 'S').length;
@@ -717,7 +677,6 @@ export const COLLECTIONS: Record<string, Collection> = {
         status: n === currentCongress() ? 'Current' : undefined,
         // "Number or year": the sessions' dates would match other years.
         match: `${c.name} ${c.startYear} to ${c.endYear}`,
-        meta: sessions.join(' · '),
       };
     },
   }),
