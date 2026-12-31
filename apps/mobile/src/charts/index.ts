@@ -3,6 +3,7 @@
 export { AmendmentLegend, PartyBars, ProgressChart, SupportChart, VoteChart } from './bill';
 export { BarRows, CalendarHeatmap, CongressBars, MarginBars, MarginsChart, MonthBars, PartyMap, RecordChart, ShareBar, Treemap } from './viz';
 export { DivergingBars, ShareBars, StateTileMap, type DivergingRow, type ShareRow, type StateTile } from './plain';
+export { SeatChart } from './seats';
 export { ChartBox, DataTableView, Legend, useChartWidth } from './frame';
 export { SceneView, useChartFontScale } from './draw';
 export { ChartTipLayer, hideChartTip } from './tip';

@@ -6,9 +6,10 @@ import { useSenateVote } from '@congress/core/views/senateVote';
 import type { PartyTotals, VoteFact } from '@congress/core/votes';
 import { Button, DetailLayout, FactList, Frame, LoadingRows, Notice, PartyVoteTable, RecordHero, RecordSection, shownFacts, VoteTotals } from '@congress/ui';
 import { Text, useLargeText, useTheme } from '@congress/ui/native';
+import { SeatChart } from '~/charts';
 import { openExternal } from '~/components/common';
-import { LegendItems, ScreenScroll, SourceCard, useOpen } from '../kit';
-import { MemberVoteList, RollNav, SeatGrid } from './parts';
+import { ScreenScroll, SourceCard, useOpen } from '../kit';
+import { MemberVoteList, RollNav } from './parts';
 
 // The roll-call screens: a Senate vote (/vote/senate/{c}/{s}/{roll}, useSenateVote; the
 // web's SenateVoteView) and a House vote (/house-vote/{c}/{s}/{roll}, useHouseVote; the
@@ -37,8 +38,7 @@ export function SenateVoteScreen(props: { congress: number; session: number; rol
       ) : (
         <>
           <VoteOverview chamber="Senate" split={v.splitSentence} parties={v.parties} facts={v.facts}>
-            <SeatGrid members={data.members} />
-            <SeatLegend />
+            <SeatChart members={data.members} />
           </VoteOverview>
           <RecordSection title="How each member voted">
             {/* Keyed: another roll call starts with a fresh search, choice and grouping. */}
@@ -69,7 +69,10 @@ export function HouseVoteScreen(props: { congress: number; session: 1 | 2; roll:
       ) : (
         <>
           {/* A Speaker election is a vote for a name, so there is no party table. */}
-          <VoteOverview chamber="House" split={h.splitSentence} parties={v.voteQuestion === 'Election of the Speaker' ? [] : h.parties} facts={h.facts} />
+          <VoteOverview chamber="House" split={h.splitSentence} parties={v.voteQuestion === 'Election of the Speaker' ? [] : h.parties} facts={h.facts}>
+            {/* The member list below reports loading and errors. */}
+            {members.data ? <SeatChart members={members.data.members} /> : null}
+          </VoteOverview>
           <RecordSection title="How each member voted">
             {members.isLoading ? (
               <LoadingRows label="Loading how members voted" />
@@ -104,7 +107,7 @@ function VotePending({ number, loading, error, onRetry, roll, last, href }: { nu
   );
 }
 
-// "How the House voted" (split sentence, totals, then children: the Senate's seats) and the
+// "How the House voted" (split sentence, totals, then children: the seat chart) and the
 // two frames, as the web's VoteOverview. With no yes or no votes (a quorum call, a Speaker
 // election) there is no such section. The party table is left out when no one voted yes, no
 // or present; pass no parties to leave it out.
@@ -161,24 +164,6 @@ function FactLink({ label, text, href }: { label: string; text: string; href: st
         {text}
       </Text>
     </Pressable>
-  );
-}
-
-// The seats' marks; their colors are the parties, named in the line under it.
-function SeatLegend() {
-  return (
-    <View style={{ gap: 6 }}>
-      <LegendItems
-        items={[
-          { label: 'Yes', color: 'var(--mark)' },
-          { label: 'No', color: 'var(--mark)', shape: 'ring' },
-          { label: 'Not voting', color: 'var(--muted)' },
-        ]}
-      />
-      <Text token="small" tone="muted">
-        Dot color is the senator’s party: Democrat, Republican or Independent.
-      </Text>
-    </View>
   );
 }
 

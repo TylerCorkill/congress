@@ -5,7 +5,7 @@ import { tapAll } from '@congress/test-utils/fixtures/mobile-helpers';
 import { actionsEnvelope, billAction, billActionFull, billDetail, billEnvelope } from '@congress/test-utils/fixtures/bills';
 import { houseVoteDetail, houseVoteEnvelope, houseVoteListItem, houseVoteMembersEnvelope, houseVotesEnvelope } from '@congress/test-utils/fixtures/houseVotes';
 import { sponsoredEnvelope, sponsoredItem } from '@congress/test-utils/fixtures/members';
-import { rollCall, senateVoteList, senateVoteListItem } from '@congress/test-utils/fixtures/senate';
+import { rollCall, senateVote301, senateVoteList, senateVoteListItem } from '@congress/test-utils/fixtures/senate';
 import { ChartGallery } from './Gallery';
 
 jest.mock('.', () =>
@@ -32,6 +32,8 @@ const routes = (): StubRoutes => ({
   're:^/api/vote/senate/118/1/\\d+$': { body: rollCall() },
   '/api/cg/house-vote/119/1': { body: houseVotesEnvelope([houseVoteListItem({ rollCallNumber: 1 }), houseVoteListItem({ rollCallNumber: 2 })]) },
   '/api/cg/house-vote/119/2': { body: houseVotesEnvelope([]) },
+  '/api/cg/house-vote/119/2/355/members': { body: houseVoteMembersEnvelope() },
+  '/api/vote/senate/119/2/301': { body: senateVote301() },
   '/api/cg/house-vote/119': { body: houseVotesEnvelope([houseVoteListItem({ rollCallNumber: 1 })]) },
   're:^/api/cg/house-vote/119/\\d/\\d+$': { body: houseVoteEnvelope(houseVoteDetail()) },
   're:^/api/votes/senate/119/\\d$': { body: senateVoteList({ votes: [senateVoteListItem({ issue: 'PN12-3', question: 'On the Nomination', result: 'Confirmed' })] }) },
@@ -50,6 +52,18 @@ describe('ChartGallery', () => {
     await new Promise((r) => setTimeout(r, 400));
     for (const c of screen.getAllByTestId(/^chart:/)) await fireEvent.press(c);
     await tapAll(screen, fireEvent as never);
+  });
+
+  test('the seat charts are live votes, or labelled fixtures when the server has neither', async () => {
+    stub = stubFetch(routes());
+    await renderWithStore(<ChartGallery only="votes" />);
+    await waitFor(() => expect(screen.getAllByTestId('seat-legend', { includeHiddenElements: true })).toHaveLength(2));
+    expect(screen.getByRole('header', { name: 'Seats · House vote 355' })).toBeTruthy();
+    stub.restore();
+    stub = stubFetch({});
+    await renderWithStore(<ChartGallery only="votes" />);
+    expect(await screen.findByRole('header', { name: 'Seats · Senate vote 301 (fixture)' })).toBeTruthy();
+    expect(screen.getByRole('header', { name: 'Seats · House vote 355 (fixture)' })).toBeTruthy();
   });
 
   test('everything fails: each section says it is waiting or failed', async () => {
