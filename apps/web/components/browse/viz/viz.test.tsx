@@ -12,7 +12,6 @@ const { router } = jest.requireMock<{ router: { push: jest.Mock } }>('next/navig
 
 jest.mock('@congress/core/browse/viz', () => ({
   ...jest.requireActual<object>('@congress/core/browse/viz'),
-  meetingLine: jest.fn((m: { title: string }) => ({ when: 'Jan 3', href: '/meeting/1', title: m.title, sub: 'Sub', status: 'Cancelled' })),
   useMeetingsViz: jest.fn(),
   useNominationPipeline: jest.fn(),
   useNominationMargins: jest.fn(),
@@ -22,7 +21,6 @@ jest.mock('@congress/core/browse/viz', () => ({
 jest.mock('../../charts/viz', () => ({
   PartyMap: ({ points, onSelect }: { points: unknown[]; onSelect: (i: number) => void }) => <button onClick={() => onSelect(0)}>party map {points.length}</button>,
   MarginsChart: ({ votes, onSelect }: { votes: unknown[]; onSelect: (i: number) => void }) => <button onClick={() => onSelect(0)}>margins {votes.length}</button>,
-  CalendarHeatmap: ({ onPick }: { onPick: (p: unknown) => void }) => <button onClick={() => onPick({ date: 'd' })}>calendar</button>,
   RecordChart: ({ issues, onSelect }: { issues: unknown[]; onSelect: (i: number) => void }) => <button onClick={() => onSelect(0)}>record chart {issues.length}</button>,
 }));
 jest.mock('next/navigation', () => {
@@ -122,76 +120,94 @@ describe('HouseVotesViz', () => {
 });
 
 describe('MeetingsViz', () => {
-  const meeting = { href: '/meeting/1', title: 'Hearing' };
+  const record = (key: string, title: string) => ({ key, number: '10:00 a.m., Mar 4', title, href: `/committee-meeting/119/house/${key}`, meta: 'Ways and Means', status: 'Hearing', testID: '' });
+  const day = Date.UTC(2025, 2, 4);
   const v = (over = {}) => ({
-    title: 'Calendar',
+    title: 'Committee calendar',
     blurb: 'b',
     demoKey: false,
-    count: '5 meetings',
+    count: '5 meetings loaded',
+    announce: '',
     canFill: true,
-    fillHint: 'Fetch details',
+    fillHint: 'Loads the 500 most recently updated meetings.',
     filling: false,
     fillIn: jest.fn(),
     fillError: null,
     fillLabel: 'Fill in',
-    upcoming: [meeting],
-    strips: [{}],
-    start: 0,
-    weeks: 4,
-    today: 'd',
+    waiting: false,
+    none: 'No meetings loaded for this Congress.',
+    noneUpcoming: 'No upcoming meetings among those loaded.',
+    upcoming: [record('1', 'Markup')],
+    strips: [{ name: 'House', days: new Map([[day, [{ title: 'Markup' }]]]) }],
+    start: Date.UTC(2025, 1, 3),
+    weeks: 8,
+    today: day,
     setPicked: jest.fn(),
-    picked: { date: 'd' },
-    pickedTitle: 'Jan 3',
-    pickedList: [{ ...meeting, href: '/meeting/2' }],
+    picked: null,
+    pickedTitle: '',
+    pickedList: [],
+    pickedAnnounce: '',
     ...over,
   });
+  const show = (over = {}) => {
+    const model = v(over);
+    set(vizHooks.useMeetingsViz, model);
+    return { model, ...renderWithStore(<MeetingsViz {...base} />) };
+  };
+  const statuses = () => screen.getAllByRole('status').map((x) => x.textContent).filter(Boolean);
 
   test('the meeting count waits for the first meeting, and is left out on the demo key', () => {
-    set(vizHooks.useMeetingsViz, v({ strips: [] }));
-    const { rerender } = renderWithStore(<MeetingsViz {...base} />);
-    expect(screen.queryByText('5 meetings')).toBeNull();
+    const { rerender } = show({ strips: [], waiting: true });
+    expect(screen.queryByText('5 meetings loaded')).toBeNull();
+    expect(screen.getByText('Waiting for meeting details…')).toBeInTheDocument();
     set(vizHooks.useMeetingsViz, v());
     rerender(<MeetingsViz {...base} />);
-    expect(screen.getByText('5 meetings')).toBeInTheDocument();
+    expect(screen.getByText('5 meetings loaded')).toBeInTheDocument();
     set(vizHooks.useMeetingsViz, v({ demoKey: true }));
     rerender(<MeetingsViz {...base} />);
-    expect(screen.queryByText('5 meetings')).toBeNull();
+    expect(screen.queryByText('5 meetings loaded')).toBeNull();
+    expect(screen.getByText(/needs a congress.gov API key/)).toBeInTheDocument();
   });
 
   test('a fill that failed says why and offers "Try again"', async () => {
     const user = userEvent.setup();
-    const model = v({ fillError: new Error('Upstream is down') });
-    set(vizHooks.useMeetingsViz, model);
-    renderWithStore(<MeetingsViz {...base} />);
+    const { model } = show({ fillError: new Error('Upstream is down') });
     expect(screen.getByText('Upstream is down')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Fill in' })).toBeNull();
     await user.click(screen.getByRole('button', { name: 'Try again' }));
     expect(model.fillIn).toHaveBeenCalled();
   });
 
-  test('upcoming meetings, the calendar, a picked day and filling in', async () => {
+  test('coming up and the calendar, a chosen day, filling in and the table', async () => {
     const user = userEvent.setup();
-    const model = v();
-    set(vizHooks.useMeetingsViz, model);
-    renderWithStore(<MeetingsViz {...base} />);
-    expect(screen.getByText('Coming up')).toBeInTheDocument();
-    expect(screen.getAllByText('Cancelled').length).toBeGreaterThan(0);
-    expect(screen.getByRole('heading', { name: 'Jan 3' })).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'calendar' }));
-    expect(model.setPicked).toHaveBeenCalled();
+    const { model } = show();
+    expect(screen.getByRole('heading', { level: 3, name: 'Coming up' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Markup' })).toHaveAttribute('href', '/committee-meeting/119/house/1');
+    expect(screen.queryByTestId('collection-row')).toBeNull();
+    expect(statuses()).toEqual([]);
+    await user.click(screen.getByRole('button', { name: /^House, Tuesday, March 4, 1 meeting/ }));
+    expect(model.setPicked).toHaveBeenCalledWith(expect.objectContaining({ strip: 'House', t: day }));
     await user.click(screen.getByRole('button', { name: 'Fill in' }));
     expect(model.fillIn).toHaveBeenCalled();
+    await user.click(screen.getByRole('button', { name: 'Show data table' }));
+    expect(screen.getByRole('table', { name: 'Committee meetings per day (days with meetings)' })).toBeInTheDocument();
   });
 
-  test('waiting for details, nothing upcoming or picked, no fill, no status; demo key', () => {
-    const { rerender } = renderWithStore(<MeetingsViz {...base} />);
-    set(vizHooks.useMeetingsViz, v({ strips: [], upcoming: [], picked: null, canFill: false }));
+  test('the chosen day is listed under its own heading and read out, as is the count after a fill', () => {
+    show({ picked: { strip: 'House', t: day }, pickedTitle: 'House, Mar 4, 2025', pickedList: [record('2', 'Briefing')], pickedAnnounce: 'House, Mar 4, 2025, 1 meeting', announce: '5 meetings loaded', canFill: false });
+    expect(screen.getByRole('heading', { level: 3, name: 'House, Mar 4, 2025' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Briefing' })).toBeInTheDocument();
+    expect(statuses()).toEqual(['5 meetings loaded', 'House, Mar 4, 2025, 1 meeting']);
+    expect(screen.queryByRole('button', { name: 'Fill in' })).toBeNull();
+  });
+
+  test('nothing coming up, and nothing loaded at all', () => {
+    const { rerender } = show({ upcoming: [] });
+    expect(screen.getByText('No upcoming meetings among those loaded.')).toBeInTheDocument();
+    set(vizHooks.useMeetingsViz, v({ strips: [], upcoming: [] }));
     rerender(<MeetingsViz {...base} />);
-    expect(screen.getByText('Waiting for meeting details…')).toBeInTheDocument();
-    expect(screen.queryByText('Coming up')).toBeNull();
-    set(vizHooks.useMeetingsViz, v({ demoKey: true }));
-    rerender(<MeetingsViz {...base} />);
-    expect(screen.getByText(/needs a congress.gov API key/)).toBeInTheDocument();
+    expect(screen.getByText('No meetings loaded for this Congress.')).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Coming up' })).toBeNull();
   });
 });
 

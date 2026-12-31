@@ -5,9 +5,11 @@ import { congressApi as api } from '@congress/api/generated';
 import type * as G from '@congress/api/generated';
 import { calMeetings, houseVotePoints, marginsSummary, meetingCalendar, nominationVotes, nomSplits, nomStages, nomStagesTable, recordIssues, type CalMeeting } from '../charts/browse';
 import { allPages, pool, toError, useAsync, useNow, useThrottled } from '../fetching';
-import { congressStart, dateTime, fmtDay, join, lc, ordinal, PAGE_SIZE, todayIso } from '../format';
+import { congressStart, fmtDay, join, lc, ordinal, PAGE_SIZE, todayIso } from '../format';
 import { useAppDispatch, useDemoKey, useGetSenateVoteListQuery } from '../store';
+import { meetingRow } from './collections';
 import { run, sub0 } from './details';
+import { recordOf } from './rows';
 
 // The data side of the charts above a Browse collection's list (the web draws them in
 // apps/web/components/browse/viz, native in apps/mobile/src/screens/browse/viz.tsx). Each
@@ -219,30 +221,42 @@ export function useNominationMargins({ congress }: { congress: number }) {
 
 type MeetingDetail = G.GetCommitteeMeetingByCongressChamberAndEventIdApiResponse;
 
-/** A meeting as a list line: when, title, chamber and committees, a status unless it's "Scheduled". */
-export const meetingLine = (m: CalMeeting) => ({
-  when: dateTime(m.date),
-  title: m.title || 'Untitled meeting',
-  sub: join(m.chamber, m.committees),
-  status: m.status && m.status !== 'Scheduled' ? m.status : null,
-  href: m.href,
-});
+type MeetingItem = NonNullable<G.GetCommitteeMeetingsByCongressApiResponse['committeeMeetings']>[number];
 
-export function useMeetingsViz({ congress, sub, details }: Pick<VizProps<unknown, MeetingDetail>, 'congress' | 'sub' | 'details'>) {
+// A loaded meeting as the Meetings list's row (meetingRow), its date beside its time.
+function meetingRecords(details: Iterable<MeetingDetail | null | undefined>) {
+  const records = new Map<string, ReturnType<typeof recordOf>>();
+  for (const d of details) {
+    const m = d?.committeeMeeting;
+    if (!m?.eventId) continue;
+    const r = meetingRow(m as MeetingItem, d);
+    records.set(r.href, { ...recordOf({ k: r.href, r, pending: false }), number: [r.num, r.date].filter(Boolean).join(', '), testID: '' });
+  }
+  return records;
+}
+
+const meetingCount = (n: number) => `${n.toLocaleString()} meeting${n === 1 ? '' : 's'}`;
+
+export function useMeetingsViz({ congress, sub, details, items = [] }: Pick<VizProps<MeetingItem, MeetingDetail>, 'congress' | 'sub' | 'details'> & { items?: MeetingItem[] }) {
   const dispatch = useAppDispatch();
   const demoKey = useDemoKey();
   const now = useNow();
   const [extra, setExtra] = useState<Map<string, MeetingDetail>>(new Map());
   const [fill, setFill] = useState<'idle' | 'loading' | 'done'>('idle');
   const [fillError, setFillError] = useState<Error | null>(null);
-  const [picked, setPicked] = useState<{ t: number; list: CalMeeting[]; strip: string } | null>(null);
-  const all = useThrottled(useMemo(() => [...details.values(), ...extra.values()], [details, extra]));
+  const [picked, setPickedDay] = useState<{ t: number; strip: string } | null>(null);
+  const latest = useMemo(() => [...details.values(), ...extra.values()], [details, extra]);
+  const all = useThrottled(latest);
   const meetings = useMemo(() => calMeetings(all), [all]);
+  const records = useMemo(() => meetingRecords(all), [all]);
   const cal = meetingCalendar(meetings.values(), todayIso(), now);
+  const rows = (list: CalMeeting[]) => list.map((m) => records.get(m.href)!);
 
   const fillIn = async () => {
     setFill('loading');
     setFillError(null);
+    let failed = 0;
+    let error: Error | null = null;
     const list = await allPages(
       (offset, limit) =>
         run<G.GetCommitteeMeetingsByCongressApiResponse>(
@@ -254,42 +268,62 @@ export function useMeetingsViz({ congress, sub, details }: Pick<VizProps<unknown
       (r) => r.committeeMeetings,
       { maxPages: 2 },
     ).catch((e) => {
-      setFillError(toError(e));
-      setFill('idle');
-      return null;
+      error = toError(e);
+      return [];
     });
-    if (!list) return;
     await pool(
       list.filter((m) => !meetings.has(String(m.eventId))),
       6,
       async (m) => {
-        const d = await run<MeetingDetail>(
-          dispatch,
-          api.endpoints.getCommitteeMeetingByCongressChamberAndEventId.initiate({ congress: Number(m.congress), chamber: lc(m.chamber) as 'house', eventId: String(m.eventId) }, sub0),
-        );
-        setExtra((x) => new Map(x).set(String(m.eventId), d));
+        try {
+          const d = await run<MeetingDetail>(
+            dispatch,
+            api.endpoints.getCommitteeMeetingByCongressChamberAndEventId.initiate({ congress: Number(m.congress), chamber: lc(m.chamber) as 'house', eventId: String(m.eventId) }, sub0),
+          );
+          setExtra((x) => new Map(x).set(String(m.eventId), d));
+        } catch {
+          failed++;
+        }
       },
     );
-    setFill('done');
+    if (failed) error = new Error(`${meetingCount(failed)} didn’t load.`);
+    setFillError(error);
+    setFill(error ? 'idle' : 'done');
   };
+
+  const day = picked && cal.strips.find((s) => s.name === picked.strip)?.days.get(picked.t);
+  const pickedList = rows([...(day ?? [])].sort((a, b) => Date.parse(a.date) - Date.parse(b.date)));
+  const pickedTitle = picked ? `${picked.strip}, ${fmtDay(picked.t)}` : '';
+  const count = `${meetingCount(meetings.size)} loaded`;
+  // Meetings still on their way: a row's record, or one not yet counted in.
+  const waiting = !cal.strips.length && (all !== latest || items.some((m) => !details.has(String(m.eventId))));
 
   return {
     demoKey,
     title: 'Committee calendar',
-    blurb: 'Meetings per day for each chamber (canceled and postponed ones left out), built from the meetings loaded so far, most recently updated first. Choose a day to list its meetings.',
-    count: `${meetings.size.toLocaleString()} meetings loaded`,
+    blurb: 'Meetings per day in each chamber, without canceled or postponed ones. It covers only the meetings loaded so far.',
+    count,
+    /** The count once a fill has finished, to be read out. */
+    announce: fill === 'done' ? count : '',
     canFill: fill !== 'done',
     filling: fill === 'loading',
     fillLabel: fill === 'loading' ? 'Loading…' : 'Fill in the calendar',
-    fillHint: 'Loads the 500 most recently updated meetings (one request each the first time)',
+    fillHint: 'Loads the 500 most recently updated meetings.',
     fillIn,
-    /** The list of meetings to fill in from failed to load: `fillIn` tries again. */
-    fillError,
+    /** Something didn't load: the list to fill in from, or some meetings; `fillIn` tries again. */
+    fillError: fillError as Error | null,
     ...cal,
+    waiting,
+    /** Said in place of the calendar, and of "Coming up", when there is nothing to show. */
+    none: 'No meetings loaded for this Congress.',
+    noneUpcoming: 'No upcoming meetings among those loaded.',
+    upcoming: rows(cal.upcoming),
     picked,
-    setPicked,
-    pickedTitle: picked ? `${picked.strip} · ${fmtDay(picked.t)}` : '',
-    pickedList: picked ? [...picked.list].sort((a, b) => Date.parse(a.date) - Date.parse(b.date)) : [],
+    setPicked: (p: { t: number; strip: string }) => setPickedDay({ t: p.t, strip: p.strip }),
+    pickedTitle,
+    pickedList,
+    /** The chosen day and how many it has, to be read out. */
+    pickedAnnounce: picked ? `${pickedTitle}, ${meetingCount(pickedList.length)}` : '',
   };
 }
 

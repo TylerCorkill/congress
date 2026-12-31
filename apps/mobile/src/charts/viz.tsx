@@ -2,9 +2,6 @@ import { useMemo } from 'react';
 import { Pressable, Text, useWindowDimensions, View } from 'react-native';
 import {
   barRows,
-  CALENDAR_SHADES,
-  calendarScene,
-  calendarTable,
   congressBarsScene,
   congressBarsTable,
   MARGINS_LEGEND,
@@ -24,9 +21,6 @@ import {
   treemapScene,
   treemapTable,
   type BarRow,
-  type CalendarMeeting,
-  type CalendarPick,
-  type CalendarProps,
   type MarginBar,
   type MarginVote,
   type PartyPoint,
@@ -150,27 +144,6 @@ export function MarginsChart({ votes, start, end, onSelect }: { votes: MarginVot
     <>
       <Legend items={MARGINS_LEGEND} />
       <ChartBox scene={scene} onLayout={onLayout} onPage onPick={onSelect} table={() => marginsTable({ votes })} />
-    </>
-  );
-}
-
-// ---------- committee calendar ----------
-
-export function CalendarHeatmap<M extends CalendarMeeting>({ strips, start, weeks, today, onPick }: CalendarProps<M> & { onPick: (p: CalendarPick<M>) => void }) {
-  const t = useTheme();
-  const shade = 10 * useChartFontScale();
-  const [w, onLayout] = useChartWidth();
-  const scene = useMemo(() => (w ? calendarScene({ strips, start, weeks, today }, w) : null), [strips, start, weeks, today, w]);
-  return (
-    <>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 8 }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-        <Text style={[t.text('small'), { color: t.colors.muted }]}>Fewer</Text>
-        {CALENDAR_SHADES.map((s, i) => (
-          <View key={i} style={{ width: shade, height: shade, borderRadius: 3, backgroundColor: resolveColor(s.color, t.colors), opacity: s.opacity ?? 1 }} />
-        ))}
-        <Text style={[t.text('small'), { color: t.colors.muted }]}>More</Text>
-      </View>
-      <ChartBox scene={scene} onLayout={onLayout} onPage onPick={onPick} table={() => calendarTable({ strips, start, weeks, today })} />
     </>
   );
 }

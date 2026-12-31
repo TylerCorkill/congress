@@ -333,8 +333,8 @@ describe('collection charts', () => {
     });
     await renderWithStore(<CollectionScreen colKey="meetings" params={{}} />);
     await screen.findAllByTestId('collection-row');
-    await waitFor(() => expect(screen.getByTestId('chart:CalendarHeatmap')).toBeTruthy());
-    await fireEvent.press(screen.getByTestId('chart:CalendarHeatmap'));
+    const [full] = await screen.findAllByRole('button', { name: /, 1 meeting/ });
+    await fireEvent.press(full);
     await sweep();
     await renderWithStore(<CollectionScreen colKey="meetings" params={{}} />, { config: { demoKey: true } });
     await screen.findAllByTestId('collection-row');
@@ -347,6 +347,13 @@ describe('collection charts', () => {
     await renderWithStore(<CollectionScreen colKey="daily-record" params={{}} />);
     await waitFor(() => expect(screen.getByTestId('chart:RecordChart')).toBeTruthy());
     await fireEvent.press(screen.getByTestId('chart:RecordChart'));
+  });
+
+  test('daily record: the chart on page two counts earlier issues', async () => {
+    wide();
+    stub = stubFetch(routesFor(CASES.find((x) => x.key === 'daily-record')!));
+    await renderWithStore(<CollectionScreen colKey="daily-record" params={{ offset: '50' }} />);
+    expect(await screen.findByRole('header', { name: /^Pages in \d+ earlier issues?$/ })).toBeTruthy();
   });
 });
 

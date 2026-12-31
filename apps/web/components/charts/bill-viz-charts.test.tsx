@@ -5,7 +5,7 @@ import userEvent from '@testing-library/user-event';
 import { fireEvent, render, screen } from '@congress/test-utils/render';
 import type { Tip } from '@congress/core/charts/scene';
 import { AmendmentLegend, ProgressChart, SupportChart, VoteChart } from './billCharts';
-import { BarRows, CalendarHeatmap, CongressBars, MarginBars, MarginsChart, MonthBars, PartyMap, RecordChart, ShareBar, Treemap } from './viz';
+import { BarRows, CongressBars, MarginBars, MarginsChart, MonthBars, PartyMap, RecordChart, ShareBar, Treemap } from './viz';
 
 const DAY = 86_400_000;
 const T0 = Date.UTC(2024, 0, 1);
@@ -154,20 +154,6 @@ describe('Browse charts', () => {
     );
     fireEvent.click(screen.getByRole('img').querySelector('[style*="cursor"]')!);
     expect(onSelect).toHaveBeenCalled();
-    expect(await table(user)).toBeInTheDocument();
-  });
-
-  test('CalendarHeatmap', async () => {
-    const onPick = jest.fn();
-    const user = userEvent.setup();
-    const days = new Map([[T0 + 2 * DAY, [{ title: 'Hearing' }]], [T0 + 3 * DAY, [{ title: 'A' }, { title: 'B' }, { title: 'C' }, { title: 'D' }, { title: 'E' }]]]);
-    const { container } = render(<CalendarHeatmap strips={[{ name: 'House', days }, { name: 'Senate', days: new Map() }]} start={T0} weeks={8} today={T0 + 4 * DAY} onPick={onPick} />);
-    expect(container).toHaveTextContent('Fewer');
-    expect(container).toHaveTextContent('More');
-    const clickable = screen.getByRole('img').querySelector('[style*="cursor"]');
-    expect(clickable).not.toBeNull();
-    fireEvent.click(clickable!);
-    expect(onPick).toHaveBeenCalledWith(expect.objectContaining({ strip: 'House' }));
     expect(await table(user)).toBeInTheDocument();
   });
 

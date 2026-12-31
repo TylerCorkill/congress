@@ -1,15 +1,15 @@
-import { useState, type ComponentType, type ReactNode } from 'react';
-import { View } from 'react-native';
-import type { CalMeeting } from '@congress/core/charts/browse';
-import { meetingLine, NOMINATION_PIPELINE, useHouseVotesViz, useMeetingsViz, useNominationMargins, useNominationPipeline, useRecordViz, type VizProps } from '@congress/core/browse/viz';
-import { meetingStatusTag } from '@congress/core/browse/rows';
+import { useEffect, useState, type ComponentType, type ReactNode } from 'react';
+import { AccessibilityInfo, View } from 'react-native';
+import { meetingCalendarTable } from '@congress/core/charts/browse';
+import { NOMINATION_PIPELINE, useHouseVotesViz, useMeetingsViz, useNominationMargins, useNominationPipeline, useRecordViz, type VizProps } from '@congress/core/browse/viz';
 import { useNavigator } from '@congress/core/nav';
 import { useDemoKey } from '@congress/core/store';
 import { toError } from '@congress/core/fetching';
-import { BarList, Button, ErrorBox as ErrorMessage, Loading, RecordSection, SegmentedControl, Select } from '@congress/ui';
+import { BarList, Button, ErrorBox as ErrorMessage, Loading, MeetingCalendar, RecordSection, SegmentedControl, Select, type ListRecord } from '@congress/ui';
 import { Text, useTheme } from '@congress/ui/native';
-import { CalendarHeatmap, MarginsChart, PartyMap, RecordChart, TableToggle } from '~/charts';
-import { KeyRequired, LinkText, NeedsKey, Panel, PanelHead, Tags } from './kit';
+import { MarginsChart, PartyMap, RecordChart, TableToggle } from '~/charts';
+import { KeyRequired, NeedsKey, Panel, PanelHead } from './kit';
+import { MeetingRow } from './layouts';
 
 // The charts above a Browse collection's list (the web's components/browse/viz), keyed
 // by collection in COLLECTION_VIZ. Data: @congress/core/browse/viz; drawing: ~/charts.
@@ -150,28 +150,37 @@ function NominationMargins({ congress }: { congress: number }) {
 
 // ---------- committee meetings ----------
 
-function MeetingLine({ m, first }: { m: CalMeeting; first: boolean }) {
-  const t = useTheme();
-  const l = meetingLine(m);
+// Read out when it changes (nothing for '').
+function useAnnounce(text: string) {
+  useEffect(() => {
+    if (text) AccessibilityInfo.announceForAccessibility(text);
+  }, [text]);
+}
+
+function Meetings({ heading, records, empty }: { heading: string; records: ListRecord[]; empty?: string }) {
   return (
-    <View style={{ borderTopWidth: first ? 0 : 1, borderColor: t.colors.border, paddingVertical: 8, gap: 2 }}>
-      <Text token="small" tone="muted" num>
-        {l.when}
+    <View style={{ gap: 8 }}>
+      <Text token="panel" family="serif" accessibilityRole="header">
+        {heading}
       </Text>
-      <LinkText href={l.href} sub={l.sub}>
-        {l.title}
-      </LinkText>
-      {l.status ? (
-        <View style={{ flexDirection: 'row' }}>
-          <Tags tags={[meetingStatusTag(l.status)]} />
+      {records.length ? (
+        <View role="list">
+          {records.map((r) => (
+            <MeetingRow key={r.key} record={r} />
+          ))}
         </View>
-      ) : null}
+      ) : (
+        <Text tone="muted">{empty}</Text>
+      )}
     </View>
   );
 }
 
-function MeetingsViz({ congress, sub, details }: VizProps<unknown, never>) {
-  const v = useMeetingsViz({ congress, sub, details });
+function MeetingsViz({ congress, sub, items, details }: VizProps<never, never>) {
+  const v = useMeetingsViz({ congress, sub, items, details });
+  const cal = { strips: v.strips, start: v.start, weeks: v.weeks, today: v.today };
+  useAnnounce(v.announce);
+  useAnnounce(v.pickedAnnounce);
   // No count before the first meeting arrives: "0 meetings loaded" would read as a result.
   return (
     <ChartSection hideable title={v.title} blurb={v.blurb} status={!v.demoKey && v.strips.length > 0 && v.count}>
@@ -179,34 +188,25 @@ function MeetingsViz({ congress, sub, details }: VizProps<unknown, never>) {
         <KeyRequired />
       ) : (
         <>
-          {v.fillError && (
-            <ErrorMessage action={<Button onPress={() => void v.fillIn()}>Try again</Button>}>{v.fillError.message}</ErrorMessage>
-          )}
+          {v.fillError && <ErrorMessage action={<Button onPress={() => void v.fillIn()}>Try again</Button>}>{v.fillError.message}</ErrorMessage>}
           {v.canFill && !v.fillError && (
             <Button variant="primary" isDisabled={v.filling} onPress={() => void v.fillIn()} accessibilityHint={v.fillHint} style={{ alignSelf: 'flex-start' }}>
               {v.fillLabel}
             </Button>
           )}
-          {v.upcoming.length > 0 && (
-            <View>
-              <Text token="label" tone="muted" caps accessibilityRole="header">
-                Coming up
-              </Text>
-              {v.upcoming.map((m, i) => (
-                <MeetingLine key={m.href} m={m} first={i === 0} />
-              ))}
-            </View>
-          )}
-          {v.strips.length ? <CalendarHeatmap strips={v.strips} start={v.start} weeks={v.weeks} today={v.today} onPick={v.setPicked} /> : <Loading msg="Waiting for meeting details…" />}
-          {v.picked && (
-            <View>
-              <Text token="heading" accessibilityRole="header">
-                {v.pickedTitle}
-              </Text>
-              {v.pickedList.map((m, i) => (
-                <MeetingLine key={m.href} m={m} first={i === 0} />
-              ))}
-            </View>
+          {v.waiting ? (
+            <Loading msg="Waiting for meeting details…" />
+          ) : !v.strips.length ? (
+            <Text tone="muted">{v.none}</Text>
+          ) : (
+            <>
+              <Meetings heading="Coming up" records={v.upcoming} empty={v.noneUpcoming} />
+              <View>
+                <MeetingCalendar {...cal} selected={v.picked} onSelect={v.setPicked} />
+                <TableToggle table={() => meetingCalendarTable(cal)} />
+              </View>
+              {v.picked && <Meetings heading={v.pickedTitle} records={v.pickedList} />}
+            </>
           )}
         </>
       )}

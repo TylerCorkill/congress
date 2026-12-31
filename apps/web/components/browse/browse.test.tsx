@@ -386,6 +386,18 @@ describe('CollectionView: the pages with their own layouts', () => {
     expect(headings()).toEqual([['H1', 'Committee meetings']]);
   });
 
+  test('daily record: the chart on page two counts earlier issues', async () => {
+    stub = stubFetch({
+      '/api/cg/daily-congressional-record': { body: { dailyCongressionalRecord: [{ volumeNumber: 170, issueNumber: 1 }], pagination: { count: 60 } } },
+      '/api/cg/daily-congressional-record/170/1': { body: { issue: { issueDate: '2024-01-03', volumeNumber: 170, issueNumber: 1 } } },
+    });
+    // the page's own chart, which the file otherwise swaps out
+    COLLECTION_VIZ['daily-record'] = jest.requireActual<typeof import('./collections')>('./collections').COLLECTION_VIZ['daily-record']!;
+    renderWithStore(<CollectionView colKey="daily-record" params={{ offset: '50' }} />);
+    expect(await screen.findByRole('heading', { name: 'Pages in 1 earlier issue' })).toBeInTheDocument();
+    delete COLLECTION_VIZ['daily-record'];
+  });
+
   test('bill summaries: title, summary, then number, date and stage', async () => {
     const summaries = [{ bill: { congress: C, type: 'HR', number: '1', title: 'A bill' }, text: '<p>Does a thing.</p>', actionDesc: 'Introduced in House', actionDate: '2025-01-03', versionCode: '00' }];
     stub = stubFetch({ [`/api/cg/summaries/${C}`]: { body: { summaries, pagination: { count: 1 } } } });

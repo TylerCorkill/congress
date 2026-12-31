@@ -5,6 +5,7 @@ import { renderHookWithStore } from '@congress/test-utils/render';
 import { houseVoteDetail, houseVoteEnvelope, houseVoteListItem, houseVotesEnvelope } from '@congress/test-utils/fixtures/houseVotes';
 import { senateVoteList, senateVoteListItem } from '@congress/test-utils/fixtures/senate';
 import { PAGE_SIZE } from '../format';
+import { calendarGrid } from '../charts/browse';
 import { useHouseVotesViz, useMeetingsViz, useNominationMargins, useNominationPipeline, useRecordViz } from './viz';
 
 let stub: FetchStub;
@@ -73,6 +74,21 @@ describe('useNominationPipeline', () => {
       c.query.get('offset') === '0'
         ? { body: { nominations: [nom({ number: 1 }), nom({ number: 2, latestAction: { actionDate: '2025-03-01', text: 'Received in the Senate and referred.' }, organization: 'State' }), nom({ number: 3, nominationType: { isMilitary: true }, organization: undefined })], pagination: { count: 4, next: 'x' } } }
         : { body: { nominations: [nom({ number: 4, receivedDate: '2025-04-01' })], pagination: { count: 4 } } },
+  });
+
+  test('the table has what the bars show: the same stages and counts, and no nomination lost', async () => {
+    stub = stubFetch(routes());
+    const { result } = renderHookWithStore(() => useNominationPipeline({ congress: 119, total: 4, showItems: jest.fn(), clearSignal: 0 }));
+    await waitFor(() => expect(result.current.q.data).toHaveLength(4));
+    for (const [split] of result.current.splits) {
+      act(() => result.current.setSplit(split));
+      const { bars, table } = result.current;
+      expect(table().rows.map(([stage, n]) => [stage, n])).toEqual(bars.map((b) => [b.label, b.value]));
+      // the colours of a bar list are its component's: its data names none
+      expect(JSON.stringify(bars)).not.toContain('var(--');
+    }
+    act(() => result.current.setSplit('all'));
+    expect(result.current.bars.reduce((n, b) => n + b.value, 0)).toBe(4);
   });
 
   test('loads, splits, stages; picking a stage swaps the list; unpick and split changes clear it', async () => {
@@ -237,64 +253,124 @@ const meetingDetail = (id: string, over: object = {}): MeetingDetail =>
   ({ committeeMeeting: { eventId: id, congress: 119, chamber: 'House', title: `Meeting ${id}`, date: new Date().toISOString(), meetingStatus: 'Scheduled', committees: [{ name: 'Ways and Means' }], ...over } }) as unknown as MeetingDetail;
 
 describe('useMeetingsViz', () => {
-  test('builds the calendar from details; picking a day lists its meetings in time order', async () => {
-    const details = new Map([['1', meetingDetail('1')], ['2', meetingDetail('2', { chamber: 'Senate', date: new Date(Date.now() + 86400e3).toISOString() })], ['3', null]]) as Map<string, MeetingDetail | null>;
+  const list = '/api/cg/committee-meeting/119';
+  const one = (id: string, chamber = 'House') => ({ eventId: id, congress: 119, chamber });
+  const shown = (r: ReturnType<typeof useMeetingsViz>) =>
+    calendarGrid({ strips: r.strips, start: r.start, weeks: r.weeks, today: r.today }).blocks.map((b) => [b.name, b.total]);
+
+  test('builds the calendar and its rows from the details; a chosen day lists its meetings in time order', async () => {
+    const later = new Date(Date.now() + 86400e3).toISOString();
+    const details = new Map([
+      ['1', meetingDetail('1', { date: later, type: 'Hearing', meetingStatus: 'Rescheduled' })],
+      ['2', meetingDetail('2', { date: new Date(Date.parse(later) - 1000).toISOString(), type: 'Markup' })],
+      ['3', null],
+    ]) as Map<string, MeetingDetail | null>;
     stub = stubFetch();
     const { result } = renderHookWithStore(() => useMeetingsViz({ congress: 119, sub: '', details }));
     await waitFor(() => expect(result.current.count).toBe('2 meetings loaded'));
-    expect(result.current.strips.map((s) => s.name)).toEqual(['House', 'Senate']);
-    expect(result.current.canFill).toBe(true);
-    expect(result.current.filling).toBe(false);
-    expect(result.current.fillLabel).toBe('Fill in the calendar');
-    expect(result.current.pickedTitle).toBe('');
+    expect(result.current.strips.map((s) => s.name)).toEqual(['House']);
+    expect(result.current).toMatchObject({ canFill: true, filling: false, announce: '', pickedTitle: '', pickedList: [], pickedAnnounce: '', waiting: false });
+    expect(result.current.blurb).toBe('Meetings per day in each chamber, without canceled or postponed ones. It covers only the meetings loaded so far.');
+    expect(result.current.fillHint).toBe('Loads the 500 most recently updated meetings.');
+    expect(result.current.upcoming.map((r) => [r.title, r.status])).toEqual([['Meeting 2', 'Markup'], ['Meeting 1', 'Rescheduled']]);
+    const row = result.current.upcoming[0]!;
+    expect(row).toMatchObject({ href: '/committee-meeting/119/house/2', meta: 'Ways and Means', testID: '' });
+    expect(row.number).toMatch(/[ap]\.m\., [A-Z][a-z]{2} \d/);
+    const [t, meetings] = [...result.current.strips[0]!.days][0]!;
+    act(() => result.current.setPicked({ t, strip: 'House' }));
+    expect(result.current.picked).toEqual({ t, strip: 'House' });
+    expect(result.current.pickedTitle).toMatch(/^House, [A-Z][a-z]{2} \d+, \d{4}$/);
+    expect(result.current.pickedList.map((r) => r.title)).toEqual(['Meeting 2', 'Meeting 1'].filter((n) => meetings.some((m) => m.title === n)));
+    expect(result.current.pickedAnnounce).toBe(`${result.current.pickedTitle}, ${meetings.length} meeting${meetings.length === 1 ? '' : 's'}`);
+    act(() => result.current.setPicked({ t: 0, strip: 'Senate' }));
     expect(result.current.pickedList).toEqual([]);
-    const m = result.current.upcoming[0]!;
-    act(() => result.current.setPicked({ t: Date.now(), list: [result.current.upcoming[1] ?? m, m], strip: 'House' }));
-    expect(result.current.pickedTitle).toContain('House ·');
-    expect(result.current.pickedList).toHaveLength(2);
-    expect(Date.parse(result.current.pickedList[0]!.date)).toBeLessThanOrEqual(Date.parse(result.current.pickedList[1]!.date));
+  });
+
+  test('waits for the rows\u2019 records, then says when there are none', async () => {
+    stub = stubFetch();
+    const items = [one('1')] as unknown as Parameters<typeof useMeetingsViz>[0]['items'];
+    const { result, rerender } = renderHookWithStore(({ details }) => useMeetingsViz({ congress: 119, sub: '', items, details }), { initialProps: { details: new Map() as Map<string, MeetingDetail | null> } });
+    expect(result.current.waiting).toBe(true);
+    rerender({ details: new Map([['1', null]]) });
+    await waitFor(() => expect(result.current.waiting).toBe(false));
+    expect(result.current.strips).toEqual([]);
+    expect(result.current.none).toBe('No meetings loaded for this Congress.');
+    expect(result.current.noneUpcoming).toBe('No upcoming meetings among those loaded.');
   });
 
   test('a fill whose list fails says so and can be tried again', async () => {
-    stub = stubFetch({ '/api/cg/committee-meeting/119': { status: 500, body: { error: 'down' } } });
+    stub = stubFetch({ [list]: { status: 500, body: { error: 'down' } } });
     const { result } = renderHookWithStore(() => useMeetingsViz({ congress: 119, sub: '', details: new Map() }));
     await act(() => result.current.fillIn());
     expect(result.current.fillError).toBeTruthy();
-    expect(result.current.filling).toBe(false);
-    expect(result.current.canFill).toBe(true);
+    expect(result.current).toMatchObject({ filling: false, canFill: true, announce: '' });
     stub.restore();
-    stub = stubFetch({ '/api/cg/committee-meeting/119': { body: { committeeMeetings: [] } } });
+    stub = stubFetch({ [list]: { body: { committeeMeetings: [] } } });
     await act(() => result.current.fillIn());
     expect(result.current.fillError).toBeNull();
     expect(result.current.canFill).toBe(false);
+    expect(result.current.announce).toBe('0 meetings loaded');
   });
 
-  test.each([
-    ['all chambers', '', '/api/cg/committee-meeting/119'],
-    ['one chamber', 'house', '/api/cg/committee-meeting/119/house'],
-  ])('fill in the calendar (%s) loads the meetings not already loaded', async (_n, sub, listPath) => {
+  test('a meeting that fails is counted, the others stay, and "Try again" asks only for it', async () => {
+    let fail = true;
     stub = stubFetch({
-      [listPath]: { body: { committeeMeetings: [{ eventId: '1', congress: 119, chamber: 'House' }, { eventId: '9', congress: 119, chamber: 'House' }, { eventId: '10', congress: 119, chamber: 'House' }] } },
-      '/api/cg/committee-meeting/119/house/9': { body: meetingDetail('9') },
-      '/api/cg/committee-meeting/119/house/10': { body: meetingDetail('10') },
+      [list]: { body: { committeeMeetings: [one('9'), one('10')] } },
+      [`${list}/house/9`]: { body: meetingDetail('9') },
+      [`${list}/house/10`]: () => (fail ? { status: 500, body: { error: 'x' } } : { body: meetingDetail('10') }),
     });
-    const details = new Map([['1', meetingDetail('1')]]) as Map<string, MeetingDetail | null>;
-    const { result } = renderHookWithStore(() => useMeetingsViz({ congress: 119, sub, details }));
-    await waitFor(() => expect(result.current.count).toBe('1 meetings loaded'));
+    const { result } = renderHookWithStore(() => useMeetingsViz({ congress: 119, sub: '', details: new Map() }));
+    await act(() => result.current.fillIn());
+    expect(result.current.fillError?.message).toBe('1 meeting didn’t load.');
+    expect(result.current).toMatchObject({ filling: false, canFill: true });
+    await waitFor(() => expect(result.current.count).toBe('1 meeting loaded'));
+    fail = false;
+    await act(() => result.current.fillIn());
+    await waitFor(() => expect(result.current.announce).toBe('2 meetings loaded'));
+    expect(stub.callsTo(`${list}/house/9`)).toHaveLength(1);
+  });
+
+  // The calendar's squares against what was loaded, for each filter: canceled and postponed left out,
+  // Joint in its own block, meetings outside the sixteen weeks not drawn.
+  const at = (days: number) => new Date(Date.now() + days * 86400e3).toISOString();
+  const ALL = [
+    meetingDetail('1', { chamber: 'House', date: at(0) }),
+    meetingDetail('2', { chamber: 'House', date: at(-20), meetingStatus: 'Canceled' }),
+    meetingDetail('3', { chamber: 'House', date: at(-20), meetingStatus: 'Rescheduled' }),
+    meetingDetail('4', { chamber: 'House', date: at(-400) }),
+    meetingDetail('5', { chamber: 'Senate', date: at(-7) }),
+    meetingDetail('6', { chamber: 'Senate', date: at(-7), meetingStatus: 'Postponed' }),
+    meetingDetail('7', { chamber: 'NoChamber', date: at(-1) }),
+  ];
+  const of = (d: MeetingDetail) => (d as { committeeMeeting: { eventId: string; chamber: string } }).committeeMeeting;
+
+  test.each([
+    ['', [['House', 2], ['Senate', 1], ['Joint', 1]]],
+    ['house', [['House', 2]]],
+    ['senate', [['Senate', 1]]],
+  ])('counts match the loaded meetings, before and after a fill (filter "%s")', async (sub, totals) => {
+    const mine = ALL.filter((d) => !sub || of(d).chamber.toLowerCase() === sub);
+    const listPath = sub ? `${list}/${sub}` : list;
+    stub = stubFetch({
+      [listPath]: { body: { committeeMeetings: mine.map((d) => one(of(d).eventId, of(d).chamber)) } },
+      ...Object.fromEntries(mine.map((d) => [`${list}/${of(d).chamber.toLowerCase()}/${of(d).eventId}`, { body: d }])),
+    });
+    const first = new Map([[of(mine[0]!).eventId, mine[0]!]]) as Map<string, MeetingDetail | null>;
+    const { result } = renderHookWithStore(() => useMeetingsViz({ congress: 119, sub, details: first }));
+    await waitFor(() => expect(result.current.count).toBe('1 meeting loaded'));
+    expect(shown(result.current)).toEqual([[of(mine[0]!).chamber, 1]]);
     let p!: Promise<void>;
     act(() => {
       p = result.current.fillIn();
     });
-    expect(result.current.filling).toBe(true);
-    expect(result.current.fillLabel).toBe('Loading…');
+    expect(result.current).toMatchObject({ filling: true, fillLabel: 'Loading…' });
     await act(async () => {
       await p;
     });
-    expect(result.current.canFill).toBe(false);
-    expect(result.current.filling).toBe(false);
-    expect(stub.callsTo('/api/cg/committee-meeting/119/house/1')).toHaveLength(0);
-    await waitFor(() => expect(result.current.count).toBe('3 meetings loaded'));
-    expect(result.current.fillHint).toContain('500');
+    expect(result.current).toMatchObject({ canFill: false, filling: false });
+    await waitFor(() => expect(result.current.count).toBe(`${mine.length} meetings loaded`));
+    expect(shown(result.current)).toEqual(totals);
+    expect(result.current.announce).toBe(`${mine.length} meetings loaded`);
   });
 });
 
