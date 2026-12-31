@@ -137,7 +137,7 @@ const sameText = (a: string, b: string) => {
 
 const SUMMARY_LENGTH = 600;
 // A period after one of these (or a single letter, as in "U.S.") doesn't end a sentence.
-const ABBREVIATION = /(^|[\s.(])([a-z]|mr|mrs|ms|dr|st|no|sec|jr|sr|rev|gen|inc|co|corp|pub|vs)\.$/i;
+const ABBREVIATION = /(^|[\s.(])([a-z]|mr|mrs|ms|dr|st|no|sec|jr|sr|rev|gen|inc|co|corp|pub|vs|res|con|rept|amdt)\.$/i;
 
 function sentences(text: string): string[] {
   const out: string[] = [];

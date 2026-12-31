@@ -53,7 +53,9 @@ export function BillFrames({ facts, records, tab, setTab }: { facts: BillFact[];
                   ) : (
                     f.value
                   )}
-                  {f.note && <span className="whitespace-nowrap"> {f.note}</span>}
+                  {/* The space stays outside, so a long name breaks before the note, not inside itself. */}
+                  {f.note && ' '}
+                  {f.note && <span className="whitespace-nowrap">{f.note}</span>}
                 </>
               ),
             }))}

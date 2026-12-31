@@ -197,6 +197,11 @@ describe('summaryExcerpt', () => {
     expect(more).toBe(true);
     expect(summaryExcerpt(`<p>${'word '.repeat(110)}in the U.S. Department of State. Next.</p>`).text).toContain('U.S. Department of State.');
   });
+  // H.Res. 1174: one sentence of over 600 characters was cut off at "(H. Res."
+  test('a bill cited as "H. Con. Res. 14" does not end a sentence', () => {
+    const long = `${'word '.repeat(115)}the resolution (H. Con. Res. 14) and (H. Rept. 119-2) and more.`;
+    expect(summaryExcerpt(`<p>${long} Next.</p>`)).toEqual({ text: long, more: true });
+  });
   test('a plain first paragraph that repeats the title is skipped; one that is alone stays', () => {
     expect(summaryExcerpt('<p>An  Act Title</p><p>It does<br>things.</p>', 'an act title.')).toEqual({ text: 'It does things.', more: false });
     expect(summaryExcerpt('<p><strong>Only this.</strong></p>')).toEqual({ text: 'Only this.', more: false });

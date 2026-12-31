@@ -446,6 +446,7 @@ describe('BillView: the frames', () => {
     expect(facts.getByTestId('sponsor-link')).toHaveAttribute('href', '/member/T000467');
     expect(facts.getByTestId('sponsor-link')).toHaveTextContent('Glenn Thompson');
     expect(facts.getByText('(R-PA)')).toHaveClass('whitespace-nowrap');
+    expect(facts.getByText('(R-PA)').previousSibling?.textContent).toBe(' ');
     expect(facts.getByText('December 9, 2026')).toBeInTheDocument();
     expect(facts.getByRole('link', { name: 'Agriculture Committee' })).toHaveAttribute('href', '/committee/house/hsag00');
     expect(facts.getByText('Agriculture and Food')).toBeInTheDocument();
