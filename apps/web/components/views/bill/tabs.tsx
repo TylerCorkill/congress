@@ -1,15 +1,15 @@
 'use client';
 
 import Link from 'next/link';
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import type { GetBillRelatedBillsApiResponse, GetBillSummariesApiArg, GetBillTextsApiArg } from '@congress/api/generated';
 import type { BillAmendment, BillCosponsor, BillDetail } from '@congress/api/types';
-import { Avatar, Button, Party, Pill, SegmentedControl } from '@congress/ui';
+import { Avatar, Party, Pill, SegmentedControl } from '@congress/ui';
 import type { AsyncState } from '@congress/core/fetching';
 import { useBillSummaries, useBillTexts } from '@congress/core/views/bill';
 import { linkCitations } from '@/lib/citations';
 import { amdtLabel, clip, day, label, ordinal, partyKey, safeUrl } from '@congress/core/format';
-import { amendmentHref, apiHref, billHref, memberHref } from '@congress/core/routes';
+import { amendmentHref, billHref, memberHref } from '@congress/core/routes';
 import { sponsorName, sponsorTag } from '../../bills';
 import { Empty, ErrorBox, Loading, photoUrl, SafeHtml } from '../../ui';
 import { amendmentOutcome } from './charts';

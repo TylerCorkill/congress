@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useState, type ReactNode } from 'react';
-import { ActionList, Button, LoadingRows, Notice, PartyVoteTable, ProgressSteps, RecordSection, VoteList, cx, type ProgressStep } from '@congress/ui';
+import { ActionList, Button, LoadingRows, Notice, PartyVoteTable, ProgressSteps, RecordSection, VoteList, type ProgressStep } from '@congress/ui';
 import { toError } from '@congress/core/fetching';
 import { safeUrl } from '@congress/core/format';
 import { useNavigator } from '@congress/core/nav';
