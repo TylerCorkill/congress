@@ -1,7 +1,8 @@
 import { View } from 'react-native';
-import { billStage, sponsorName, sponsorTag, stageText, supportersText, type BillLike, type SponsorLike } from '@congress/core/bills';
+import { sponsorName, sponsorTag, stageText, supportersText, type BillLike, type SponsorLike, type WithStatus } from '@congress/core/bills';
 import { fmtDate, label, lc } from '@congress/core/format';
 import { billHref, memberHref } from '@congress/core/routes';
+import type { BillStatus } from '@congress/core/sentences';
 import { stageClass } from '@congress/core/status';
 import { Party, Pill, type PillTone } from '@congress/ui';
 import { Text, useTheme } from '@congress/ui/native';
@@ -65,38 +66,57 @@ function PersonIcon() {
   );
 }
 
-// A bill in a plain list (member screens): number, title, latest action, stage.
-export function BillItem({ b, first, supporters, showSupporters = false }: { b: BillLike; first: boolean; supporters?: number | null; showSupporters?: boolean }) {
+// What a row reads out, in order, without doubled full stops.
+export const rowLabel = (parts: (string | false | null | undefined)[]) =>
+  parts
+    .filter(Boolean)
+    .map((p) => (p as string).replace(/\.$/, ''))
+    .join('. ');
+
+// A row's status sentence after its date. Our sentences are never cut; official text stops at
+// `lines`. No status, no line.
+export function StatusLine({ status, date, lines, dateWeight }: { status: BillStatus | null; date?: string; lines?: number; dateWeight?: 700 }) {
+  if (!status) return null;
+  return (
+    <Text token="small" tone="muted" numberOfLines={status.plain ? undefined : lines}>
+      {date ? (
+        <>
+          <Text token="small" tone="muted" weight={dateWeight} num>
+            {fmtDate(date)}
+          </Text>
+          {' · '}
+        </>
+      ) : null}
+      {status.text}
+    </Text>
+  );
+}
+
+// A bill in a plain list (member screens): number, title, status sentence.
+export function BillItem({ b, first, supporters, showSupporters = false }: { b: WithStatus<BillLike>; first: boolean; supporters?: number | null; showSupporters?: boolean }) {
   const t = useTheme();
   const type = lc(b.type);
   const name = label(type, b.number);
-  const stage = billStage(b);
-  const action = b.latestAction;
+  const date = b.latestAction?.actionDate;
   return (
     <RowLink
       href={billHref(b.congress, type, b.number)}
       testID="bill-row"
-      label={`${name}: ${b.title}. ${stageText(stage)}.${action ? ` ${fmtDate(action.actionDate)}: ${action.text}` : ''}`}
+      label={rowLabel([`${name}: ${b.title}`, b.status?.text, showSupporters && supporters !== undefined && supportersText(supporters), b.status && date && fmtDate(date)])}
       style={rowStyle(t, first)}
     >
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
         <Text weight={700} tone="accent" num>
           {name}
         </Text>
-        <View style={{ marginLeft: 'auto', flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-          {showSupporters && <SupportersChip n={supporters} />}
-          <BillStage stage={stage} />
-        </View>
+        {showSupporters && (
+          <View style={{ marginLeft: 'auto' }}>
+            <SupportersChip n={supporters} />
+          </View>
+        )}
       </View>
       <Text weight={500}>{b.title}</Text>
-      {action ? (
-        <Text token="small" tone="muted" numberOfLines={3}>
-          <Text token="small" weight={700} tone="muted">
-            {fmtDate(action.actionDate)}
-          </Text>{' '}
-          · {action.text}
-        </Text>
-      ) : null}
+      <StatusLine status={b.status} date={date} lines={3} dateWeight={700} />
     </RowLink>
   );
 }

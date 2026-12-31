@@ -65,6 +65,27 @@ const routes = () => ({
 });
 
 describe('BillScreen', () => {
+  test('the header gives the status sentence, dated, on its own line; no pill', async () => {
+    stub = stubFetch(routes());
+    await renderWithStore(<BillScreen {...props} />);
+    const line = await screen.findByText(/^It became law on .*\.$/);
+    expect(line).toHaveStyle({ width: '100%' });
+    expect(line.props.numberOfLines).toBeUndefined();
+    // the progress strip's last step, and no pill beside the eyebrow
+    expect(screen.getAllByText('Became law')).toHaveLength(1);
+  });
+
+  test('a bill with no action and no introduced date has no status line', async () => {
+    stub = stubFetch({
+      ...routes(),
+      [P]: { body: billEnvelope(billDetail({ introducedDate: undefined, latestAction: undefined, laws: undefined } as never)) },
+      [`${P}/actions`]: { body: actionsEnvelope([]) },
+    });
+    await renderWithStore(<BillScreen {...props} />);
+    expect(await screen.findByText('One Big Beautiful Bill Act')).toBeTruthy();
+    expect(screen.queryByText(/^It /)).toBeNull();
+  });
+
   test('loads the bill; every tab and control', async () => {
     stub = stubFetch(routes());
     const release = stub.hold();
