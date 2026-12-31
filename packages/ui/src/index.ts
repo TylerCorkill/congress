@@ -58,6 +58,12 @@ export type { ListRecord, RecordListProps, RecordRowProps, StatusLayout } from '
 export { VoteList, VoteListRow } from './VoteList';
 export type { ListVote, VoteListProps, VoteListRowProps } from './VoteList';
 
+// what happened and how far it got: presentational
+export { ActionList } from './ActionList';
+export type { ActionListProps, ListAction } from './ActionList';
+export { ProgressSteps } from './ProgressSteps';
+export type { ProgressStep, ProgressStepsProps } from './ProgressSteps';
+
 // loading placeholder rows: presentational
 export { LoadingRows } from './LoadingRows';
 export type { LoadingRowsProps } from './LoadingRows';

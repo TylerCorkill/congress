@@ -21,6 +21,7 @@ import {
   PartyVoteTable,
   Pill,
   ProgressBar,
+  ProgressSteps,
   RadioGroup,
   RecordList,
   RecordRow,
@@ -44,6 +45,8 @@ import {
   type Option,
 } from '@congress/ui';
 import { Screen, Text, useTheme } from '@congress/ui/native';
+import * as ActionListStories from '@congress/ui/stories/ActionList';
+import * as ProgressStepsStories from '@congress/ui/stories/ProgressSteps';
 import * as AvatarStories from '@congress/ui/stories/Avatar';
 import * as ButtonStories from '@congress/ui/stories/Button';
 import * as CardStories from '@congress/ui/stories/Card';
@@ -406,6 +409,8 @@ function Presentational() {
         />
       </Group>
       <Group fill title="StateTileMap" stories={StateTileMapStories as StoryModule} />
+      <Group fill title="ActionList" stories={ActionListStories as StoryModule} />
+      <Group fill title="ProgressSteps" stories={ProgressStepsStories as StoryModule} />
       <Group fill title="VoteTotals" stories={VoteTotalsStories as StoryModule} />
       <Group fill title="VoteList" stories={VoteListStories as StoryModule}>
         <Text token="small" tone="muted">
