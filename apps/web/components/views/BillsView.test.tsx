@@ -304,7 +304,7 @@ describe('BillsView: the count line, loading and paging', () => {
     ['the first page', {}, some(2, 20654), 'Showing 2 of 20,654 bills'],
     ['a later page', { offset: 50 }, some(2, 20654), 'Showing 51 to 52 of 20,654 bills'],
     ['one bill', {}, some(1, 1), 'Showing 1 of 1 bill'],
-    ['none', {}, some(0, 0), 'Showing 0 of 0 bills'],
+    ['none', {}, some(0, 0), ''],
     ['laws', { type: 'law' }, some(2, 160, 'law'), 'Showing 2 of 160 laws'],
     ['one law', { type: 'law' }, some(1, 1, 'law'), 'Showing 1 of 1 law'],
   ] as const)('%s is announced', async (_, over, routes, line) => {
@@ -316,8 +316,9 @@ describe('BillsView: the count line, loading and paging', () => {
     expect(region).toBeEmptyDOMElement();
     expect(status()).toContain('Loading bills…');
     release();
+    await waitFor(() => expect(status()).not.toContain('Loading bills…'));
     await waitFor(() => expect(region).toHaveTextContent(line));
-    expect(status()).not.toContain('Loading bills…');
+    if (!line) expect(region).toBeEmptyDOMElement();
   });
 
   test('the page filter counts matches, by sentence, official text, number and sponsor', async () => {

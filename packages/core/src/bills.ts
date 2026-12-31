@@ -55,11 +55,13 @@ export function billRowMeta({ sponsor, supporters }: { sponsor?: SponsorLike; su
 
 /**
  * The line over the bill list: "Showing 50 of 20,654 bills", "Showing 51 to 100 of …" on a
- * later page, or with the page filter typed "3 matches on this page".
+ * later page, or with the page filter typed "3 matches on this page". Nothing for no bills.
  */
 export function billCountLine({ loaded, total, offset, law, matches }: { loaded: number; total: number; offset: number; law: boolean; matches?: number }): string {
   if (matches !== undefined) return `${count(matches)} ${matches === 1 ? 'match' : 'matches'} on this page`;
-  const range = offset && loaded ? `${count(offset + 1)} to ${count(offset + loaded)}` : count(loaded);
+  // nothing to count: the list's empty message says so
+  if (!loaded) return '';
+  const range = offset ? `${count(offset + 1)} to ${count(offset + loaded)}` : count(loaded);
   const noun = law ? 'law' : 'bill';
   return `Showing ${range} of ${count(total)} ${total === 1 ? noun : `${noun}s`}`;
 }
