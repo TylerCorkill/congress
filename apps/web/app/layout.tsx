@@ -6,6 +6,7 @@ import './globals.css';
 import { Providers } from './providers';
 import { Masthead } from '@/components/shell/Masthead';
 import { DemoBanner, Footer, SectionTabs } from '@/components/shell/Chrome';
+import { pageFrame } from '@/components/shell/frame';
 import { LegacyHashRedirect } from '@/components/LegacyHashRedirect';
 import { TooltipLayer } from '@/components/charts/tooltip';
 
@@ -34,13 +35,14 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body>
         <Providers config={{ demoKey }}>
           <LegacyHashRedirect />
+          {/* Above the masthead, so the tabs touch both it and a page's title band. */}
+          <DemoBanner />
           {/* The masthead and tabs read the URL's search params. */}
           <Suspense fallback={<div className="h-16 border-b-3 border-gold-rule bg-navy" />}>
             <Masthead />
             <SectionTabs />
           </Suspense>
-          <DemoBanner />
-          <main className="mx-auto flex w-full max-w-[1280px] flex-1 flex-col gap-6 px-4 pt-6 pb-12 md:px-8 md:pt-8" aria-live="polite">
+          <main className={`flex-1 ${pageFrame}`} aria-live="polite">
             {children}
           </main>
           <Footer />

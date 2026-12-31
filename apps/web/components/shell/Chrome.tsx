@@ -6,9 +6,10 @@ import { useEffect, useState } from 'react';
 import { activeTab, sectionOf } from '@congress/core/sections';
 import { withParams } from '@congress/core/routes';
 import { useDemoKey, useLastFetched, useRateLimit } from '@congress/core/store';
+import { pageBox } from './frame';
 
-// The parts of the page frame under and after the masthead: the section's tab row, the
-// demo-key / rate-limit banner and the footer.
+// The parts of the page frame around the masthead: the demo-key / rate-limit banner above
+// it, the section's tab row under it and the footer.
 
 // Re-renders every `ms` so relative times ("4 minutes ago") stay current; null until mounted
 // so server and client render the same.
@@ -46,7 +47,7 @@ export function SectionTabs() {
   const congress = sp.get('congress');
   return (
     <div className="border-b border-line bg-surface">
-      <nav aria-label={section.name} className="mx-auto flex max-w-[1280px] gap-1 overflow-x-auto px-2 md:px-8">
+      <nav aria-label={section.name} className={`${pageBox} flex gap-6 overflow-x-auto`}>
         {section.tabs.map((t) => {
           const on = t === current;
           const [path, query] = t.href.split('?');
@@ -56,7 +57,7 @@ export function SectionTabs() {
               key={t.href}
               href={href}
               aria-current={on ? 'page' : undefined}
-              className={`border-b-2 px-3 py-3 text-control whitespace-nowrap hover:no-underline ${
+              className={`border-b-2 py-3 text-control whitespace-nowrap hover:no-underline ${
                 on ? 'border-accent font-semibold text-ink' : 'border-transparent text-muted hover:text-ink'
               }`}
             >
@@ -69,7 +70,7 @@ export function SectionTabs() {
   );
 }
 
-// Under the masthead on every page in demo mode, and whenever congress.gov answers 429.
+// Above the masthead on every page in demo mode, and whenever congress.gov answers 429.
 export function DemoBanner() {
   const demoKey = useDemoKey();
   const until = useRateLimit();
@@ -80,7 +81,7 @@ export function DemoBanner() {
   const retry = limited ? new Date(until).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) : '';
   return (
     <div role={limited ? 'alert' : 'status'} className={`border-b ${tone}`}>
-      <div className="mx-auto flex max-w-[1280px] flex-wrap items-baseline gap-x-3 gap-y-1 px-4 py-2.5 text-control md:px-8">
+      <div className={`${pageBox} flex flex-wrap items-baseline gap-x-3 gap-y-1 py-2.5 text-control`}>
         {limited ? (
           <span>
             <strong>Rate limit reached.</strong> congress.gov is refusing requests until about {retry}; pages show what is cached.
@@ -105,7 +106,7 @@ export function Footer() {
   const now = useClock();
   return (
     <footer className="mt-6 border-t border-line">
-      <div className="mx-auto flex max-w-[1280px] flex-wrap gap-x-6 gap-y-2 px-4 py-5 text-small text-muted md:px-8">
+      <div className={`${pageBox} flex flex-wrap gap-x-6 gap-y-2 py-5 text-small text-muted`}>
         <span>Data from the congress.gov API and senate.gov roll-call XML.</span>
         {last != null && now != null && <span>Fetched {ago(last, now)}</span>}
         <span className="flex gap-6 md:ml-auto">

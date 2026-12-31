@@ -12,6 +12,7 @@ import { parseCongressParam } from '@congress/core/routeParams';
 import { withParams } from '@congress/core/routes';
 import { useDemoKey } from '@congress/core/store';
 import { congressLabel } from '../page';
+import { pageBox } from './frame';
 
 // The navy masthead (#4 "On every page"): seal and wordmark, the six sections, search and
 // the Congress picker. Under 48rem it folds into the wordmark, a Demo pill, a search link
@@ -94,7 +95,7 @@ export function Masthead() {
   const demoKey = useDemoKey();
   return (
     <header className="border-b-3 border-gold-rule bg-navy text-on-navy">
-      <div className="mx-auto flex max-w-[1280px] flex-wrap items-center gap-x-7 gap-y-3 py-2 pr-2 pl-4 md:px-8 md:py-3">
+      <div className={`${pageBox} flex flex-wrap items-center gap-x-7 gap-y-3 py-2 md:py-3`}>
         <Link href="/" className={`flex items-center gap-2.5 text-on-navy hover:no-underline ${focus}`}>
           <Seal />
           <span className="font-serif text-heading font-semibold">Congress</span>
