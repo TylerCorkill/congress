@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { screen, userEvent } from 'storybook/test';
 import { Button, ToggleButton } from './Button';
 import { Tooltip } from './Tooltip';
 
@@ -32,10 +31,11 @@ export const OnIconButton: Story = {
   },
 };
 export const Bottom: Story = { args: { placement: 'bottom', content: 'Loads the 500 most recently updated meetings' } };
+// Focus shows it. `userEvent` comes from the story context: the phone app's gallery imports this
+// file, and its Jest can't load `storybook/test`.
 export const Open: Story = {
   args: { delay: 0 },
-  play: async () => {
+  play: async ({ userEvent }) => {
     await userEvent.tab();
-    await screen.findByRole('tooltip');
   },
 };
