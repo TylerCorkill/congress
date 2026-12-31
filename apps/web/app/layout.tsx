@@ -4,7 +4,7 @@ import { connection } from 'next/server';
 import { Suspense } from 'react';
 import './globals.css';
 import { Providers } from './providers';
-import { Masthead } from '@/components/shell/Masthead';
+import { Masthead, MastheadFallback } from '@/components/shell/Masthead';
 import { DemoBanner, Footer, SectionTabs } from '@/components/shell/Chrome';
 import { pageFrame } from '@/components/shell/frame';
 import { LegacyHashRedirect } from '@/components/LegacyHashRedirect';
@@ -38,7 +38,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           {/* Above the masthead, so the tabs touch both it and a page's title band. */}
           <DemoBanner />
           {/* The masthead and tabs read the URL's search params. */}
-          <Suspense fallback={<div className="h-16 border-b-3 border-gold-rule bg-navy" />}>
+          <Suspense fallback={<MastheadFallback />}>
             <Masthead />
             <SectionTabs />
           </Suspense>

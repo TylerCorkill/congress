@@ -1,235 +1,141 @@
 'use client';
 
-import Form from 'next/form';
 import Link from 'next/link';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { useState } from 'react';
-import { Button, Dialog, Modal, ModalOverlay } from 'react-aria-components';
-import { SearchField, Select } from '@congress/ui';
-import { congressesSince, currentCongress } from '@congress/core/format';
-import { SECTIONS, activeTab, sectionOf, type Section } from '@congress/core/sections';
-import { parseCongressParam } from '@congress/core/routeParams';
+import { usePathname, useSearchParams } from 'next/navigation';
+import { useEffect, useId, useRef, useState } from 'react';
+import { Button } from 'react-aria-components';
+import { SECTIONS, sectionOf } from '@congress/core/sections';
 import { withParams } from '@congress/core/routes';
-import { useDemoKey } from '@congress/core/store';
-import { congressLabel } from '../page';
 import { pageBox } from './frame';
 
-// The navy masthead (#4 "On every page"): seal and wordmark, the six sections, search and
-// the Congress picker. Under 48rem it folds into the wordmark, a Demo pill, a search link
-// and a menu button that opens PhoneMenu.
+// The masthead: the wordmark over a gold double rule, and under it the six sections and
+// Search as words. Under 700px (tablet:) the row is Menu, wordmark, Search, and Menu opens a
+// plain list of links under the rule, pushing the page down. Search is one link that the grid moves, so nothing is ever marked current twice.
 
-const ring = 'outline-hidden focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-solid';
-const focus = `${ring} focus-visible:outline-on-masthead`; // on the masthead
-const menuFocus = `${ring} focus-visible:outline-accent`; // on the phone menu's surface
+// Keyboard focus ring: inset, in on-masthead (accent doesn't show on the masthead).
+const focus = 'outline-hidden focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-solid focus-visible:outline-on-masthead';
 
-export function Seal({ className = 'size-7' }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 28 28" aria-hidden="true" className={`${className} shrink-0 fill-none stroke-gold-rule stroke-[1.5] [stroke-linejoin:round]`}>
-      <circle cx="14" cy="14" r="12.5" />
-      <path d="M7 20h14M8.5 18V12M12 18V12M16 18V12M19.5 18V12M6.5 11h15L14 6.5z" />
-    </svg>
-  );
-}
+const grid = `${pageBox} grid grid-cols-[1fr_auto_1fr] items-center pt-3 tablet:grid-cols-[1fr_auto_auto_1fr] tablet:pt-6`;
+const wordmark = 'col-start-2 row-start-1 flex min-h-11 items-center justify-self-center font-serif text-wordmark text-on-masthead tablet:col-span-full tablet:col-start-1';
+const rule = 'col-span-full row-start-2 mt-2 border-t-3 border-double border-gold-rule tablet:mt-4';
+// A menu item. The hidden bold copy of its word (::before) keeps the width the same when
+// it becomes current, so its neighbors don't move. The side padding, taken back by the margin,
+// keeps the inset ring off the letters.
+const item =
+  '-mx-1 inline-flex flex-col items-center px-1 py-3 text-small text-on-masthead underline-offset-4 before:invisible before:h-0 before:overflow-hidden before:font-bold before:content-[attr(data-label)] aria-[current]:font-bold aria-[current]:shadow-[inset_0_-3px_0_var(--on-masthead)]';
+const searchPlace = 'col-start-3 row-start-1 justify-self-end tablet:row-start-3 tablet:ml-5 tablet:justify-self-start';
 
-// The Congress the page shows (?congress=), else the current one.
-export function useCongressParam() {
-  return parseCongressParam(useSearchParams().get('congress'));
-}
+// The tablet: breakpoint, from which the menu's button is gone.
+const WIDE = '(min-width: 43.75rem)';
 
-// Picking a Congress: a list that takes ?congress= keeps its tab and drops its paging;
-// anywhere else goes to the first list of the section (or Bills) for that Congress.
-function useCongressPicker() {
-  const router = useRouter();
-  const pathname = usePathname();
-  const sp = useSearchParams();
-  const congress = useCongressParam();
-  const pick = (c: string) => {
-    const section = sectionOf(pathname);
-    const tab = section && activeTab(section, pathname, sp);
-    // /search reads its query in the picked Congress, so it stays put too.
-    if (tab?.byCongress || pathname === '/search') {
-      const params = Object.fromEntries(sp);
-      delete params.offset;
-      delete params.page;
-      router.push(withParams(pathname, { ...params, congress: Number(c) === currentCongress() ? '' : c }));
-      return;
-    }
-    const first = section?.tabs.find((t) => t.byCongress) ?? SECTIONS[0].tabs[0];
-    const [path, query] = first.href.split('?');
-    router.push(withParams(path, { ...Object.fromEntries(new URLSearchParams(query)), congress: c }));
-  };
-  return { congress, pick };
-}
-
-function CongressSelect({ tone }: { tone: 'navy' | 'default' }) {
-  const { congress, pick } = useCongressPicker();
-  return (
-    <Select
-      label={tone === 'default' ? 'Congress' : undefined}
-      aria-label={tone === 'navy' ? 'Congress' : undefined}
-      tone={tone}
-      className={tone === 'navy' ? 'w-44' : ''}
-      options={congressesSince(93).map((c) => ({ id: String(c), label: congressLabel(c) }))}
-      value={String(congress)}
-      onChange={pick}
-    />
-  );
-}
-
-// Sends the picked Congress along, so "hr 1" or "roll 369" reads in that Congress.
-function SearchBox({ className = '' }: { className?: string }) {
-  const sp = useSearchParams();
-  const pathname = usePathname();
-  const congress = sp.get('congress');
-  return (
-    <Form action="/search" role="search" className={className}>
-      <SearchField key={pathname} name="q" aria-label="Search records" tone="navy" placeholder="H.R. 3684, a member, or a congress.gov link" autoComplete="off" />
-      {congress && <input type="hidden" name="congress" value={congress} />}
-    </Form>
-  );
+// Whether the phone menu is open. It closes on Escape from anywhere (focus goes back to the
+// button), on any change of page or address, and when the window grows past the phone layout.
+function usePhoneMenu(address: string) {
+  const [state, setState] = useState({ address, open: false });
+  const button = useRef<HTMLButtonElement>(null);
+  // Closed during render, not in an effect, so a new page never shows the old menu.
+  if (state.address !== address) setState({ address, open: false });
+  const { open } = state;
+  const setOpen = (next: boolean) => setState({ address, open: next });
+  useEffect(() => {
+    if (!open) return;
+    const close = () => setState((s) => ({ ...s, open: false }));
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      close();
+      button.current?.focus();
+    };
+    const wide = window.matchMedia(WIDE);
+    const onWide = () => {
+      if (wide.matches) close();
+    };
+    document.addEventListener('keydown', onKey);
+    wide.addEventListener('change', onWide);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      wide.removeEventListener('change', onWide);
+    };
+  }, [open]);
+  return { open, setOpen, button };
 }
 
 export function Masthead() {
   const pathname = usePathname();
   const active = sectionOf(pathname);
-  const demoKey = useDemoKey();
+  const params = useSearchParams();
+  // Search reads its query in the Congress the page shows.
+  const congress = params.get('congress');
+  const menuId = useId();
+  const { open, setOpen, button } = usePhoneMenu(`${pathname}?${params}`);
+  const links = [
+    ...SECTIONS.map((s) => ({ name: s.name, href: s.tabs[0].href, current: active?.key === s.key })),
+    { name: 'All collections', href: '/browse', current: pathname === '/browse' },
+  ];
   return (
-    <header className="border-b-3 border-gold-rule bg-navy text-on-navy">
-      <div className={`${pageBox} flex flex-wrap items-center gap-x-7 gap-y-3 py-2 md:py-3`}>
-        <Link href="/" className={`flex items-center gap-2.5 text-on-navy hover:no-underline ${focus}`}>
-          <Seal />
-          <span className="font-serif text-heading font-semibold">Congress</span>
+    // Any link closes the menu, one to the page already shown included.
+    <header
+      className="bg-masthead text-on-masthead"
+      onClick={(e) => {
+        if ((e.target as Element).closest('a')) setOpen(false);
+      }}
+    >
+      <div className={grid}>
+        <Button
+          ref={button}
+          aria-expanded={open}
+          aria-controls={menuId}
+          onPress={() => setOpen(!open)}
+          className={`col-start-1 row-start-1 -mx-1 cursor-pointer justify-self-start border-0 bg-transparent px-1 py-3 text-small text-on-masthead tablet:hidden ${focus}`}
+        >
+          {open ? 'Close' : 'Menu'}
+        </Button>
+        <Link href="/" className={`${wordmark} ${focus}`}>
+          Congress
         </Link>
-        {demoKey && (
-          <span className="rounded-full bg-warning-soft px-2 py-0.5 text-chart font-bold tracking-caps text-warning uppercase md:hidden">Demo</span>
-        )}
-        <nav aria-label="Sections" className="flex flex-wrap gap-1 max-md:hidden">
+        <div className={rule} />
+        <nav aria-label="Sections" className="col-start-2 row-start-3 flex gap-6 max-tablet:hidden">
           {SECTIONS.map((s) => (
-            <Link
-              key={s.key}
-              href={s.tabs[0].href}
-              aria-current={active?.key === s.key ? 'page' : undefined}
-              className={`rounded-control px-3 py-2 text-body hover:no-underline ${focus} ${
-                active?.key === s.key ? 'bg-on-navy/10 font-semibold text-on-navy' : 'text-on-navy-muted hover:text-on-navy'
-              }`}
-            >
+            <Link key={s.key} href={s.tabs[0].href} data-label={s.name} aria-current={active?.key === s.key ? 'page' : undefined} className={`${item} ${focus}`}>
               {s.name}
             </Link>
           ))}
         </nav>
-        {/* /search has its own big search field. */}
-        {pathname === '/search' ? <span className="ml-auto max-md:hidden" /> : <SearchBox className="ml-auto max-w-[380px] min-w-0 flex-[1_1_280px] max-md:hidden" />}
-        <div className="flex items-center gap-2 text-small text-on-navy-muted max-md:hidden">
-          Congress
-          <CongressSelect tone="navy" />
-        </div>
-        <div className="ml-auto flex items-center md:hidden">
-          <Link href="/search" aria-label="Search" className={`flex size-11 items-center justify-center rounded-control text-on-navy ${focus}`}>
-            <svg viewBox="0 0 20 20" aria-hidden="true" className="size-5 fill-none stroke-current stroke-2 [stroke-linecap:round]">
-              <circle cx="8.5" cy="8.5" r="5.5" />
-              <path d="M13 13l4.5 4.5" />
-            </svg>
-          </Link>
-          <PhoneMenu active={active} />
-        </div>
+        <Link
+          href={withParams('/search', { congress })}
+          data-label="Search"
+          aria-current={pathname === '/search' ? 'page' : undefined}
+          className={`${item} ${searchPlace} ${focus}`}
+        >
+          Search
+        </Link>
+        <nav id={menuId} aria-label="Menu" hidden={!open} className="col-span-full row-start-3 pb-3 tablet:hidden">
+          {open &&
+            links.map((l) => (
+              <div key={l.href} className="border-t border-band">
+                <Link
+                  href={l.href}
+                  aria-current={l.current ? 'page' : undefined}
+                  className={`-mx-1 block px-1 py-3 text-body text-on-masthead underline-offset-4 aria-[current]:font-bold ${focus}`}
+                >
+                  {l.name}
+                </Link>
+              </div>
+            ))}
+        </nav>
       </div>
     </header>
   );
 }
 
-// The phone menu: every section with its tabs (the current one open), the Congress picker
-// and All collections. A modal dialog: focus is trapped inside, Escape closes it.
-function PhoneMenu({ active }: { active?: Section }) {
-  const [isOpen, setOpen] = useState(false);
-  const [open, setOpenSection] = useState<string | null>(active?.key ?? null);
-  const close = () => setOpen(false);
+// Holds the masthead's place while it waits for the URL: the same boxes, so the same height.
+export function MastheadFallback() {
   return (
-    <>
-      <Button
-        aria-label="Open menu"
-        onPress={() => {
-          setOpenSection(active?.key ?? null);
-          setOpen(true);
-        }}
-        className={`flex size-11 cursor-pointer items-center justify-center rounded-control border-0 bg-transparent text-on-navy ${focus}`}
-      >
-        <svg viewBox="0 0 20 20" aria-hidden="true" className="size-5 fill-none stroke-current stroke-2 [stroke-linecap:round]">
-          <path d="M3 5h14M3 10h14M3 15h14" />
-        </svg>
-      </Button>
-      <ModalOverlay isOpen={isOpen} onOpenChange={setOpen} isDismissable className="fixed inset-0 z-40 bg-navy/40">
-        <Modal className="fixed inset-0 flex flex-col bg-surface text-ink outline-hidden">
-          <Dialog aria-label="Menu" className="flex h-full flex-col outline-hidden">
-            <div className="flex items-center gap-1 border-b-3 border-gold-rule bg-navy py-2 pr-2 pl-4 text-on-navy">
-              <Seal />
-              <span className="ml-2 font-serif text-heading font-semibold">Congress</span>
-              <Link href="/search" onClick={close} aria-label="Search" className={`ml-auto flex size-11 items-center justify-center text-on-navy ${focus}`}>
-                <svg viewBox="0 0 20 20" aria-hidden="true" className="size-5 fill-none stroke-current stroke-2 [stroke-linecap:round]">
-                  <circle cx="8.5" cy="8.5" r="5.5" />
-                  <path d="M13 13l4.5 4.5" />
-                </svg>
-              </Link>
-              <Button
-                slot="close"
-                aria-label="Close menu"
-                onPress={close}
-                className={`flex size-11 cursor-pointer items-center justify-center rounded-control border-0 bg-on-navy/10 text-on-navy ${focus}`}
-              >
-                <svg viewBox="0 0 20 20" aria-hidden="true" className="size-5 fill-none stroke-current stroke-2 [stroke-linecap:round]">
-                  <path d="M5 5l10 10M15 5L5 15" />
-                </svg>
-              </Button>
-            </div>
-            <nav aria-label="Sections" className="flex-1 overflow-y-auto">
-              {SECTIONS.map((s) => {
-                const expanded = open === s.key;
-                return (
-                  <div key={s.key} className="border-b border-line">
-                    <div className={`flex min-h-13 items-center ${active?.key === s.key ? 'bg-surface-2' : ''}`}>
-                      <Link
-                        href={s.tabs[0].href}
-                        onClick={close}
-                        aria-current={active?.key === s.key ? 'page' : undefined}
-                        className="flex flex-1 items-center gap-3 self-stretch px-5 text-heading font-semibold text-ink hover:no-underline"
-                      >
-                        <span className="num text-label text-gold">{s.n}</span>
-                        {s.name}
-                      </Link>
-                      {s.tabs.length > 1 && (
-                        <Button
-                          aria-label={`${s.name} lists`}
-                          aria-expanded={expanded}
-                          onPress={() => setOpenSection(expanded ? null : s.key)}
-                          className={`mr-2 flex size-11 cursor-pointer items-center justify-center rounded-control border-0 bg-transparent text-muted ${menuFocus}`}
-                        >
-                          <svg viewBox="0 0 16 16" aria-hidden="true" className={`size-4 fill-none stroke-current stroke-2 transition-transform ${expanded ? 'rotate-180' : ''}`}>
-                            <path d="M4 6l4 4 4-4" />
-                          </svg>
-                        </Button>
-                      )}
-                    </div>
-                    {expanded && s.tabs.length > 1 && (
-                      <div className="flex flex-col bg-bg pb-2 pl-12">
-                        {s.tabs.map((t) => (
-                          <Link key={t.href} href={t.href} onClick={close} className="flex min-h-11 items-center text-body text-ink hover:no-underline">
-                            {t.label}
-                          </Link>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </nav>
-            <div className="flex flex-col gap-3 border-t border-line bg-bg px-5 pt-4 pb-6">
-              <CongressSelect tone="default" />
-              <Link href="/browse" onClick={close} className="text-control">
-                All collections
-              </Link>
-            </div>
-          </Dialog>
-        </Modal>
-      </ModalOverlay>
-    </>
+    <div aria-hidden="true" className="bg-masthead">
+      <div className={grid}>
+        <span className={`${wordmark} invisible`}>Congress</span>
+        <div className={rule} />
+        <span className={`${item} ${searchPlace} invisible`}>Search</span>
+      </div>
+    </div>
   );
 }

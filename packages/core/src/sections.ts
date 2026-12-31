@@ -10,7 +10,7 @@ export type SectionTab = {
   blurb: string;
   /** The Browse collection key behind this tab, if any. */
   collection?: string;
-  /** Whether the tab's list takes ?congress= (the masthead Congress picker writes it). */
+  /** Whether the tab's list takes ?congress= (the list's Congress picker writes it). */
   byCongress?: boolean;
   /** First path segments of the record pages that belong to this list. */
   records?: string[];
