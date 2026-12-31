@@ -164,7 +164,7 @@ export function VoteSection({
               {demoKey ? (
                 <KeyRequired what={YES_SHARE_CHART} />
               ) : chart.rows.length >= 2 ? (
-                <div className="flex flex-col gap-2">
+                <div className="on-page flex flex-col gap-2">
                   <h3 className="m-0 font-sans text-body-strong">{YES_SHARE_TITLE}</h3>
                   <p className="m-0 text-small text-muted">{YES_SHARE_NOTE}</p>
                   <VoteChart votes={chart.rows} onSelect={jump} />

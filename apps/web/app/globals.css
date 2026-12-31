@@ -344,6 +344,10 @@
     stroke: var(--surface);
     stroke-width: 2;
   }
+  /* a chart on the page background, not on a card */
+  .on-page .chart .dot {
+    stroke: var(--bg);
+  }
   .chart .tickmark {
     stroke: var(--muted);
     stroke-width: 2;
