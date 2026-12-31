@@ -104,9 +104,11 @@ function ChosenVote({ row }: { row: BillVoteRow }) {
       {row.status === 'error' && <Notice urgent>{row.failedText}</Notice>}
       {row.splitSentence && <p className="m-0 max-w-[38em] font-serif text-lede text-pretty">{row.splitSentence}</p>}
       {row.parties && hasPartyVotes(row.parties) && <PartyVoteTable parties={row.parties.map(({ nv, ...p }) => ({ ...p, notVoting: nv }))} />}
-      <Link href={row.href} className={link}>
-        {VOTE_MEMBERS_LINK}
-      </Link>
+      {!row.noPage && (
+        <Link href={row.href} className={link}>
+          {VOTE_MEMBERS_LINK}
+        </Link>
+      )}
       {official && (
         <a href={official} target="_blank" rel="noopener" className={link}>
           {OFFICIAL_ROLL_CALL}

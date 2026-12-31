@@ -2,6 +2,8 @@
 
 import { useHouseVote } from '@congress/core/views/houseVote';
 import { toError } from '@congress/core/fetching';
+import { clerkVoteHref, hasHouseVotes } from '@congress/core/routes';
+import { OFFICIAL_ROLL_CALL } from '@congress/core/views/billWords';
 import { Button, LoadingRows, Notice, RecordHero, RecordSection } from '@congress/ui';
 import { SeatChart } from '../../charts/seats';
 import { SourceCard } from '../../page';
@@ -18,14 +20,14 @@ export function HouseVoteView(props: { congress: number; session: 1 | 2; roll: n
 
   if (h.status === 'loading' || !v) {
     // The source has no House votes before the 115th Congress.
-    const none = props.congress < 115;
+    const none = !hasHouseVotes(props.congress);
     return (
       <VotePending
         number={number}
         loading={h.status === 'loading'}
         error={none ? NO_HOUSE_VOTES : h.error}
         onRetry={none ? undefined : h.q.refetch}
-        actions={<VoteActions roll={h.roll} last={h.last} href={h.rollHref} />}
+        actions={<VoteActions roll={h.roll} last={h.last} href={h.rollHref} source={none ? clerkVoteHref(props.congress, props.session, h.roll) : undefined} sourceLabel={OFFICIAL_ROLL_CALL} />}
       />
     );
   }

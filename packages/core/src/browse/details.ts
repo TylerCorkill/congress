@@ -3,7 +3,7 @@
 import { useMemo } from 'react';
 import { allPages, useAsync } from '../fetching';
 import { clip, day, join, legLabel, ordinal, PAGE_SIZE, uniqBy } from '../format';
-import { apiHref, collectionHref, legHref, voteHref } from '../routes';
+import { apiHref, collectionHref, hasHouseVotes, legHref, voteHref } from '../routes';
 import { sectionOfCollection } from '../sections';
 import { useAppDispatch, useDemoKey, type AppDispatch } from '../store';
 import type { Crumb } from '../ui';
@@ -116,7 +116,7 @@ export function useCitedRollCall(vref: VoteRef) {
     href: voteHref(vref.chamber, vref.congress, vref.session, vref.roll),
     title: `${vref.chamber === 'Senate' ? 'Senate record vote' : 'House roll call'} ${vref.roll}${vref.date ? ` · ${day(vref.date)}` : ''}`,
     /** Why the tally is missing, when it couldn't load. */
-    failure: vref.chamber === 'House' && vref.congress < 115 ? 'The congress.gov API has House roll calls from the 115th Congress (2017) on.' : 'The roll call could not be loaded.',
+    failure: vref.chamber === 'House' && !hasHouseVotes(vref.congress) ? 'The congress.gov API has House roll calls from the 115th Congress (2017) on.' : 'The roll call could not be loaded.',
   };
 }
 

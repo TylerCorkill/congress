@@ -182,6 +182,27 @@ describe('officialTitle', () => {
 });
 
 describe('summaryExcerpt', () => {
+  test('S. 2040 of the 114th: the CRS "not been amended" note and the heading after it are skipped', () => {
+    // The newest summary's first four paragraphs, as govinfo has them.
+    const real = `<p>(This measure has not been amended since it was passed by the Senate on May 17, 2016. The summary of that version is repeated here.)</p> <p><b>Justice Against Sponsors of Terrorism Act</b></p> <p>(Sec. 3) This bill amends the federal judicial code to narrow the scope of foreign sovereign immunity (i.e., a foreign state's immunity from the jurisdiction of U.S. courts).</p> <p>Specifically, it authorizes federal court jurisdiction over a civil claim against a foreign state for physical injury to a person or property or death that occurs inside the United States as a result of: (1) an act of international terrorism, and (2) a tort committed anywhere by an official, agent, or employee of a foreign state acting within the scope of employment.</p>`;
+    const { text } = summaryExcerpt(real, 'Justice Against Sponsors of Terrorism Act');
+    expect(text.startsWith('(Sec. 3) This bill amends the federal judicial code')).toBe(true);
+    expect(text).not.toContain('has not been amended');
+  });
+  test.each([
+    'since it was introduced. The summary of that version is repeated here.',
+    'since it was introduced. The summary has been expanded because action occurred on the measure.',
+    'since it was reported to the House on May 1, 2024. The summary of that version is repeated here.',
+    'since it was introduced. The expanded summary of the House reported version is repeated here.',
+  ])('the note "%s" is skipped, alone or in the same paragraph', (rest) => {
+    const note = `(This measure has not been amended ${rest})`;
+    for (const html of [`<p>${note}</p><p>This bill does a thing.</p>`, `<p>${note} This bill does a thing.</p>`, `<p>${note}</p><p>${note}</p><p>This bill does a thing.</p>`])
+      expect(summaryExcerpt(html).text).toBe('This bill does a thing.');
+  });
+  test('a note with nothing after it is all there is to show', () => {
+    const note = '(This measure has not been amended since it was introduced. The summary of that version is repeated here.)';
+    expect(summaryExcerpt(`<p>${note}</p>`).text).toBe(note);
+  });
   test('H.R. 11270: the title heading is skipped and the lists read on', () => {
     const { text, more } = summaryExcerpt(hr11270Summary.text, hr11270Title);
     expect(text.startsWith('This bill (commonly known as the farm bill) reauthorizes through FY2031')).toBe(true);

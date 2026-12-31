@@ -21,7 +21,7 @@ import { allPages, toError, useAsync, useKeyedPool, useNow, useRefresh } from '.
 import { amdtLabel, clip, currentCongress, day, label, legLabel, ordinal, partyKey, safeUrl, STATES, type BillType } from '../format';
 import { htmlBlocks, sanitizedTree } from '../html';
 import type { BillParams, BillTab } from '../routeParams';
-import { amendmentHref, apiHref, billHref, memberHref, voteHref, withParams } from '../routes';
+import { amendmentHref, apiHref, billHref, memberHref, hasHouseVotes, voteHref, withParams } from '../routes';
 import { useNavigator } from '../nav';
 import { actionSentence, billStatus } from '../sentences';
 import { milestonesFromActions, progressFromActions, stagesFor, type Stage } from '../status';
@@ -139,6 +139,9 @@ const SUMMARY_LENGTH = 600;
 // A period after one of these (or a single letter, as in "U.S.") doesn't end a sentence.
 const ABBREVIATION = /(^|[\s.(])([a-z]|mr|mrs|ms|dr|st|no|sec|jr|sr|rev|gen|inc|co|corp|pub|vs|res|con|rept|amdt)\.$/i;
 
+// CRS opens a later version's summary with this note when it only repeats an earlier one.
+const REPEATED_NOTE = /^(?:\(\s*This measure has not been amended\b[^()]*\)\s*)+/i;
+
 function sentences(text: string): string[] {
   const out: string[] = [];
   let start = 0;
@@ -161,6 +164,10 @@ export function summaryExcerpt(html: string, title = ''): { text: string; more: 
     text: b.runs.map((r) => ('br' in r ? ' ' : r.text)).join('').trim(),
     bold: b.runs.every((r) => 'br' in r || r.bold),
   }));
+  // The note says nothing about the bill: leave it to the Summaries tab, if real text follows.
+  while (blocks.length > 1 && !blocks[0].text.replace(REPEATED_NOTE, '')) blocks.shift();
+  const rest = blocks[0]?.text.replace(REPEATED_NOTE, '');
+  if (rest) blocks[0] = { ...blocks[0], text: rest };
   if (blocks.length > 1 && (blocks[0].bold || sameText(blocks[0].text, title))) blocks.shift();
   const all = sentences(blocks.map((b) => b.text).join(' '));
   let n = 0;
@@ -274,7 +281,11 @@ export type BillVoteRow = {
   splitSentence?: string;
   failedText?: string;
   officialHref?: string;
+  /** A House vote before the 115th Congress: no page here, `href` is the Clerk's. */
+  noPage?: boolean;
 };
+
+const noHouseVote = (v: VoteRef) => v.chamber === 'House' && !hasHouseVotes(v.congress);
 
 const voteId = (v: VoteRef) => `${v.chamber}-${v.congress}-${v.session}-${v.roll}`;
 
@@ -289,12 +300,14 @@ function billVoteRow(v: BillVote, demoKey: boolean, data: RollSummary | null | u
     date: v.date ? day(v.date) : '',
     isoDate: v.date ?? '',
     label: v.label ?? '',
-    ...(demoKey
+    ...(noHouseVote(v)
+      ? { status: 'error', failedText: HOUSE_VOTES_FROM, officialHref: voteHref(v.chamber, v.congress, v.session, v.roll), noPage: true }
+      : demoKey
       ? { status: 'link' }
       : data
         ? { status: 'ready', ...data, yes: sum('yes'), no: sum('no') }
         : data === null
-          ? { status: 'error', failedText: v.chamber === 'House' && v.congress < 115 ? HOUSE_VOTES_FROM : ROLL_CALL_FAILED, ...(v.url ? { officialHref: v.url } : {}) }
+          ? { status: 'error', failedText: ROLL_CALL_FAILED, ...(v.url ? { officialHref: v.url } : {}) }
           : { status: 'loading' }),
   };
 }
@@ -347,8 +360,8 @@ export function useBillVoteSection(
 } {
   const demoKey = useDemoKey();
   const { chosen, others } = useMemo(() => chooseVote(votes), [votes]);
-  const first = useRollSummaries(chosen ? [chosen] : [], !demoKey, refreshKey);
-  const rest = useRollSummaries(others, open && !demoKey, refreshKey);
+  const first = useRollSummaries(chosen && !noHouseVote(chosen) ? [chosen] : [], !demoKey, refreshKey);
+  const rest = useRollSummaries(others.filter((v) => !noHouseVote(v)), open && !demoKey, refreshKey);
   const chosenRow = chosen && billVoteRow(chosen, demoKey, first.get(voteId(chosen)));
   const otherRows = others.map((v) => billVoteRow(v, demoKey, rest.get(voteId(v))));
   // chooseVote's order is newest first apart from the chosen one, so sort them all again.

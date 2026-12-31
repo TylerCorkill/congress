@@ -12,7 +12,7 @@
 //   Warren                                           members by name
 
 import { AMDT_LABEL, STATES, TYPE_LABEL, congressFirstYear, ordinal, type BillType } from './format';
-import { amendmentHref, apiHref, billHref, memberHref, voteHref, withParams } from './routes';
+import { amendmentHref, apiHref, billHref, memberHref, hasHouseVotes, voteHref, withParams } from './routes';
 
 export type AmendmentType = 'hamdt' | 'samdt' | 'suamdt';
 
@@ -244,7 +244,8 @@ export function directHref(readings: Reading[]): string | null {
   if (readings.length !== 1) return null;
   const r = readings[0];
   if ((r.kind === 'bill' || r.kind === 'amendment') && r.congress) return hrefOf(r);
-  if ((r.kind === 'nomination' || r.kind === 'vote') && r.given) return hrefOf(r);
+  // A House vote before the 115th is the Clerk's page: it's listed, not opened for the reader.
+  if ((r.kind === 'nomination' || r.kind === 'vote') && r.given) return r.kind === 'vote' && r.chamber === 'House' && !hasHouseVotes(r.congress) ? null : hrefOf(r);
   if (r.kind === 'treaty' || r.kind === 'link') return hrefOf(r);
   return null;
 }
