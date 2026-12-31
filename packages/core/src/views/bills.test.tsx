@@ -130,7 +130,7 @@ describe('useBillsView', () => {
 
   test('rows carry their status, the filter matches it and the official text, and no more is requested', async () => {
     const passed = billListItem({ number: '1', latestAction: { actionDate: '2025-01-01', text: 'On passage Passed by voice vote.' } });
-    stub = stubFetch({ ...routes(), [`/api/cg/bill/${C}`]: { body: billsEnvelope([passed]) } });
+    stub = stubFetch({ ...routes(), [`/api/cg/bill/${C}`]: { body: billsEnvelope([passed]) }, [`/api/cg/bill/${C}/hr/1`]: { body: billEnvelope(billDetail({ laws: undefined })) } });
     const { result } = renderHookWithStore(() => useBillsView(params()));
     await waitFor(() => expect(result.current.details.size).toBe(1));
     expect(result.current.shown[0]?.status).toMatchObject({ plain: true, text: expect.stringContaining('The House passed it.') });
@@ -139,6 +139,27 @@ describe('useBillsView', () => {
     act(() => result.current.setQ('the house passed it'));
     expect(result.current.shown).toHaveLength(1);
     expect(stub.calls.map((c) => c.path)).toEqual([`/api/cg/bill/${C}`, `/api/cg/bill/${C}/hr/1`]);
+  });
+
+  // Latest actions as congress.gov writes them, on bills whose detail carries a law number.
+  test.each([
+    ['H.R. 748, 116th', 'Committee on Small Business and Entrepreneurship. Hearings held.', 'It became law.'],
+    ['H.R. 1043, 119th', 'By Senator Lee from Committee on Energy and Natural Resources filed written report. Report No. 119-109.', 'It became law.'],
+    ['H.R. 2400, 119th', 'Star Print ordered on report 119-147.', 'It became law.'],
+    // The number is S. 766's.
+    ['H.R. 766, 119th', 'Referred to the House Committee on Energy and Commerce.', 'The House sent it to the Committee on Energy and Commerce.'],
+  ])('a row takes the law number its latest action allows: %s', async (_, text, status) => {
+    const item = billListItem({ number: '1', latestAction: { actionDate: '2025-01-28', text } });
+    const detail = billDetail({ laws: [{ number: '119-1', type: 'Public Law' }] });
+    for (const sp of [{}, { type: 'law' }] as Record<string, string>[]) {
+      // The laws list carries the number itself.
+      const listed = sp.type ? { ...item, laws: detail.laws } : item;
+      stub = stubFetch({ ...routes(), [`/api/cg/bill/${C}`]: { body: billsEnvelope([item]) }, [`/api/cg/law/${C}`]: { body: billsEnvelope([listed]) }, [`/api/cg/bill/${C}/hr/1`]: { body: billEnvelope(detail) } });
+      const { result } = renderHookWithStore(() => useBillsView(params(sp)));
+      await waitFor(() => expect(result.current.details.size).toBe(1));
+      expect(result.current.rows[0].status?.text.replaceAll('\u00a0', ' ')).toBe(status);
+      stub.restore();
+    }
   });
 
   test('action sorts reorder the page', async () => {

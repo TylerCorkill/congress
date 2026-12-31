@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { congressApi, useGetBillQuery } from '@congress/api/generated';
 import { billStage, sponsorName, sponsorTag, withStatus, type BillLike } from '../bills';
+import { rowLaws } from '../sentences';
 import { allPages, useAsync, useNow } from '../fetching';
 import { currentCongress, day, displayName, partyKey, stateCode } from '../format';
 import { useNavigator } from '../nav';
@@ -67,11 +68,12 @@ export function useBillLookup(r: Extract<Reading, { kind: 'bill' }>, congress: n
   const bill = q.data?.bill;
   const missing = (q.error as { status?: number } | undefined)?.status === 404;
   const sponsor = bill?.sponsors?.[0];
-  const law = bill?.laws?.map((l) => `${l.type} ${l.number}`).join(', ');
+  // Its law numbers, if the latest action bears them: both apps show these, not `bill.laws`.
+  const law = rowLaws(bill?.laws, bill?.latestAction, r.type)?.map((l) => `${l.type} ${l.number}`).join(', ');
   const meta = bill
     ? [sponsor && `${sponsorName(sponsor)} (${sponsorTag(sponsor)})`, law ? `Became ${law}` : bill.latestAction?.text, day(bill.latestAction?.actionDate)].filter(Boolean).join(' · ')
     : '';
-  return { q, bill, missing, meta, stage: bill ? billStage(bill) : null, status: bill ? withStatus(bill as BillLike).status : null };
+  return { q, bill, missing, law, meta, stage: bill ? billStage(bill) : null, status: bill ? withStatus(bill as BillLike).status : null };
 }
 
 const fold = (s: string) =>
