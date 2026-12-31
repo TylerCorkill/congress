@@ -2,8 +2,8 @@
 
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
-import { useEffect, useState } from 'react';
-import { activeTab, sectionOf } from '@congress/core/sections';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { currentTab, sectionOf } from '@congress/core/sections';
 import { withParams } from '@congress/core/routes';
 import { useDemoKey, useLastFetched, useRateLimit } from '@congress/core/store';
 import { pageBox } from './frame';
@@ -36,18 +36,30 @@ export function ago(t: number, now: number) {
   return `${Math.round(h / 24)} days ago`;
 }
 
-// The current section's tabs, on its list pages only (detail pages have breadcrumbs). The
-// tabs keep ?congress= so switching lists stays in the same Congress.
+// The current section's tabs, on its list and record pages, with the list (or the record's
+// list) marked. The tabs keep ?congress= so switching lists stays in the same Congress.
 export function SectionTabs() {
   const pathname = usePathname();
   const sp = useSearchParams();
   const section = sectionOf(pathname);
-  const current = section && activeTab(section, pathname, sp);
+  const current = section && currentTab(section, pathname, sp);
+  const row = useRef<HTMLElement>(null);
+  // On a phone the row scrolls sideways: bring a clipped current tab to its middle. Only the
+  // row scrolls (scrollIntoView could move the page too).
+  useLayoutEffect(() => {
+    const nav = row.current;
+    const tab = nav?.querySelector('[aria-current="page"]');
+    if (!nav || !tab) return;
+    const box = nav.getBoundingClientRect();
+    const t = tab.getBoundingClientRect();
+    if (t.left < box.left || t.right > box.right) nav.scrollLeft += t.left + t.width / 2 - (box.left + box.width / 2);
+  }, [pathname, current]);
   if (!section || !current || section.tabs.length < 2) return null;
   const congress = sp.get('congress');
   return (
-    <div className="border-b border-line bg-surface">
-      <nav aria-label={section.name} className={`${pageBox} flex gap-6 overflow-x-auto`}>
+    <div className="bg-band">
+      {/* Keyed by section, so another section's row starts at its first tab. */}
+      <nav key={section.key} ref={row} aria-label={section.name} className={`${pageBox} flex gap-6 overflow-x-auto [scrollbar-width:none] tablet:justify-center-safe`}>
         {section.tabs.map((t) => {
           const on = t === current;
           const [path, query] = t.href.split('?');
@@ -57,8 +69,8 @@ export function SectionTabs() {
               key={t.href}
               href={href}
               aria-current={on ? 'page' : undefined}
-              className={`border-b-2 py-3 text-control whitespace-nowrap hover:no-underline ${
-                on ? 'border-accent font-semibold text-ink' : 'border-transparent text-muted hover:text-ink'
+              className={`flex min-h-11 items-center border-b-3 py-3 text-small whitespace-nowrap text-on-masthead underline-offset-4 outline-hidden hover:underline focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-solid focus-visible:outline-on-masthead ${
+                on ? 'border-gold-rule font-bold' : 'border-transparent'
               }`}
             >
               {t.label}

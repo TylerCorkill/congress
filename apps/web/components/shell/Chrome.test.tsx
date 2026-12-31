@@ -75,15 +75,78 @@ describe('SectionTabs', () => {
     expect(screen.getAllByRole('link').every((l) => !l.getAttribute('href')?.includes('congress='))).toBe(true);
   });
 
-  test('renders nothing outside a section, on a detail page or for a one-tab section', () => {
+  test('renders nothing outside a section or for a one-tab section', () => {
     at('/nowhere');
     const { container, rerender } = renderWithStore(<SectionTabs />);
     expect(container).toBeEmptyDOMElement();
-    at('/bill/119/hr/1');
+    for (const path of ['/members', '/member/W000817', '/fingerprint/119']) {
+      at(path);
+      rerender(<SectionTabs />);
+      expect(container).toBeEmptyDOMElement();
+    }
+  });
+
+  const marked = () => screen.getAllByRole('link').filter((l) => l.getAttribute('aria-current') === 'page').map((l) => l.textContent);
+
+  test.each([
+    ['/bill/119/hr/1', 'Bills'], ['/amendment/119/samdt/1', 'Amendments'],
+    ['/house-vote/119/1/1', 'All roll calls'], ['/vote/senate/119/1/1', 'All roll calls'],
+    ['/committee/senate/ssju00', 'Committees'], ['/committee-report/119/hrpt/1', 'Reports'], ['/committee-print/119/house/1', 'Prints'],
+    ['/committee-meeting/119/house/1', 'Meetings'], ['/hearing/119/house/1', 'Hearings'],
+    ['/nomination/119/1', 'Nominations'], ['/treaty/119/1', 'Treaties'], ['/senate-communication/119/ec/1', 'Communications'],
+    ['/daily-congressional-record/171/1', 'Daily Record'], ['/bound-congressional-record/1990/1/23', 'Bound Record'],
+    ['/crsreport/R1', 'CRS reports'], ['/house-communication/119/ec/1', 'House comms'], ['/house-requirement/1', 'Requirements'],
+  ])('the record page %s marks %s', (path, label) => {
+    at(path);
+    renderWithStore(<SectionTabs />);
+    expect(marked()).toEqual([label]);
+  });
+
+  test.each([
+    ['/', '', 'Bills'], ['/votes', '', 'All roll calls'], ['/votes', 'chamber=house', 'House'], ['/votes', 'chamber=senate', 'Senate'],
+    ['/browse/amendments', '', 'Amendments'], ['/browse/congresses', '', 'Congresses'],
+  ])('the list %s?%s marks %s', (path, query, label) => {
+    at(path, query);
+    renderWithStore(<SectionTabs />);
+    expect(marked()).toEqual([label]);
+  });
+
+  // jsdom has no layout: give the row (0 to 100) and the tabs their boxes.
+  function boxes(current: { left: number; width: number }) {
+    return jest.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
+      const { left, width } = this.tagName === 'NAV' ? { left: 0, width: 100 } : current;
+      return { left, width, right: left + width } as DOMRect;
+    });
+  }
+
+  test.each([
+    ['past the right edge', 150, 40, 120],
+    ['past the left edge', -60, 40, -90],
+    ['in view', 20, 40, 0],
+  ])('a current tab %s is scrolled into view', (_name, left, width, scroll) => {
+    const spy = boxes({ left, width });
+    at('/browse/congresses');
+    renderWithStore(<SectionTabs />);
+    expect(screen.getByRole('navigation').scrollLeft).toBe(scroll);
+    spy.mockRestore();
+  });
+
+  test('scrolls again when the page changes, without scrolling the page', () => {
+    const spy = boxes({ left: 150, width: 40 });
+    at('/browse/congresses');
+    const { rerender } = renderWithStore(<SectionTabs />);
+    const nav = screen.getByRole('navigation');
+    nav.scrollLeft = 0;
+    at('/browse/requirements');
     rerender(<SectionTabs />);
-    expect(container).toBeEmptyDOMElement();
-    at('/members');
-    rerender(<SectionTabs />);
+    expect(nav.scrollLeft).toBe(120);
+    expect(window.scrollY).toBe(0);
+    spy.mockRestore();
+  });
+
+  test('nothing breaks when there is no current tab', () => {
+    at('/nowhere');
+    const { container } = renderWithStore(<SectionTabs />);
     expect(container).toBeEmptyDOMElement();
   });
 });
