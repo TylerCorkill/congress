@@ -80,7 +80,7 @@ export function CommitteeScreen({ chamber, code, tab: tabParam, offset }: { cham
                                 {m.newestNote}
                               </Text>
                             )}
-                            <CommitteeSubList key={`${x.key}-${v.n}`} tab={x.key} chamber={chamber} code={code} offset={offset} n={v.n} hrefFor={v.hrefFor} />
+                            <CommitteeSubList key={x.key} tab={x.key} chamber={chamber} code={code} offset={offset} n={v.n} hrefFor={v.hrefFor} />
                           </View>
                         )}
                       </TabPanel>
