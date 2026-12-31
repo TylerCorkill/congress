@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { Stack } from 'expo-router';
 import type { BillListItem } from '@congress/api/types';
@@ -26,6 +26,10 @@ export function BillsScreen({ params }: { params: BillsParams }) {
   const v = useBillsView(params);
   const { query, bills, chips, offset, limit, total } = v;
   const [sheet, setSheet] = useState(false);
+
+  // Paging changes this screen's params in place (src/navigation.tsx): start the new page at the top.
+  const listRef = useRef<FlatList<BillsView['shown'][number]>>(null);
+  useEffect(() => listRef.current?.scrollToOffset({ offset: 0, animated: false }), [offset]);
 
   const filters = <BillFilters key={`${v.from}|${v.to}`} v={v} />;
 
@@ -58,6 +62,7 @@ export function BillsScreen({ params }: { params: BillsParams }) {
 
   const list = (
     <FlatList
+      ref={listRef}
       data={v.body === 'list' ? v.shown : []}
       keyExtractor={billKey}
       renderItem={({ item, index }) => <BillResult b={item} first={index === 0} detail={v.details.get(billKey(item))} enrich={v.enrich} />}

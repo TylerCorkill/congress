@@ -13,6 +13,7 @@ import type { MemberStatus, MembersParams } from '../routeParams';
 import { memberHref, withParams } from '../routes';
 import { useAppDispatch } from '../store';
 import type { Chip } from '../ui';
+import { membersCount, membersIntro } from './memberWords';
 
 // /members?state=&chamber=&party=&current=&q=&congress= (params from parseMembersParams): one
 // list of members (#4 "Members"), the state map's counts and the party counts. It loads every
@@ -85,14 +86,15 @@ export function useMembersView({ state, chamber, party, status: statusParam, q, 
   );
   const loaded = useMemo(() => (data || []) as MemberListItem[], [data]);
 
+  // Current, former or everyone: who the intro counts (with the state).
+  const served = useMemo(() => loaded.filter((m) => (status === 'current' ? isCurrentMember(m) : status === 'former' ? !isCurrentMember(m) : true)), [loaded, status]);
   // Everyone the map counts: the filters except the state and the name.
   const scoped = useMemo(
     () =>
-      loaded
-        .filter((m) => (status === 'current' ? isCurrentMember(m) : status === 'former' ? !isCurrentMember(m) : true))
+      served
         .filter((m) => !chamber || memberChamber(m, congress).toLowerCase() === chamber)
         .filter((m) => !party || partyKey(m.partyName) === party),
-    [loaded, status, chamber, party, congress],
+    [served, chamber, party, congress],
   );
   const list = useMemo(() => {
     const ch = (m: MemberListItem) => memberChamber(m, congress);
@@ -175,6 +177,10 @@ export function useMembersView({ state, chamber, party, status: statusParam, q, 
     congress,
     offset,
     pageSize: PAGE_SIZE,
+    /** Who is counted, in words ('' while loading, on an error or for nobody). */
+    intro: membersIntro({ count: served.filter((m) => !state || stateCode(m.state) === state).length, status, state, congress }),
+    /** "Showing 1 to 50 of 537 members". */
+    countText: membersCount(offset, PAGE_SIZE, list.length),
     eyebrow: state ? `${STATES[state]} delegation` : `${ordinal(congress)} Congress`,
     blurb: state ? 'Senators and representatives from this state.' : 'Everyone who served in this Congress. Pick a state for its delegation.',
     loading,
