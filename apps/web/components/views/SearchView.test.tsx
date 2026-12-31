@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from '@jest/globals';
 import userEvent from '@testing-library/user-event';
-import { renderWithStore, screen, waitFor } from '@congress/test-utils/render';
+import { renderWithStore, screen, waitFor, within } from '@congress/test-utils/render';
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import { billDetail, billDetailSparse, billEnvelope } from '@congress/test-utils/fixtures/bills';
 import { memberListItem, memberListItemHouse, membersEnvelope } from '@congress/test-utils/fixtures/members';
@@ -45,6 +45,23 @@ describe('SearchView', () => {
     expect(await screen.findByText('No H.R. 1 in the 118th Congress')).toBeInTheDocument();
     expect(await screen.findByText(/boom|500/)).toBeInTheDocument();
     expect(screen.getAllByText(/Looking up H.R. 1…|H.R. 1 in the/).length).toBeGreaterThan(0);
+  });
+
+  test('a found bill says what happened in words; a law keeps its number', async () => {
+    const official = 'Something nobody has worded before.';
+    stub = stubFetch({
+      '/api/cg/bill/119/hr/1': { body: billEnvelope(billDetail()) },
+      '/api/cg/bill/118/hr/1': { body: billEnvelope(billDetail({ congress: 118, title: 'Unworded', laws: undefined, sponsors: undefined, latestAction: { actionDate: '2024-05-01', text: official } })) },
+      '/api/cg/bill/117/hr/1': { body: billEnvelope(billDetail({ congress: 117, title: 'Quiet', laws: undefined, sponsors: undefined, introducedDate: undefined, latestAction: undefined })) },
+    });
+    renderWithStore(<SearchView q="hr 1" congress={119} />);
+    const law = await screen.findByRole('link', { name: /One Big Beautiful Bill Act/ });
+    expect(law).toHaveTextContent('It became law. · Public Law 119-21 · Jul 4, 2025');
+    expect(law).not.toHaveTextContent('Became');
+    const other = await screen.findByRole('link', { name: /Unworded/ });
+    expect(within(other).getByText(official)).toHaveClass('line-clamp-2', 'md:line-clamp-3');
+    expect(other).toHaveTextContent(`${official}May 1, 2024`);
+    expect(await screen.findByRole('link', { name: /Quiet/ })).toHaveTextContent(/^117thQuiet$/);
   });
 
   test('a bill found without a title is named by its number', async () => {

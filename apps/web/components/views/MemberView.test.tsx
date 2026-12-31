@@ -83,6 +83,16 @@ describe('MemberView', () => {
     expect(screen.getByRole('tab', { name: /Cosponsored/ })).toHaveAttribute('aria-selected', 'true');
   });
 
+  test('sponsored and cosponsored rows say what happened in words', async () => {
+    stub = stubFetch(routes());
+    const { rerender } = renderWithStore(<MemberView {...props()} />);
+    const row = async (title: string) => (await screen.findByText(title)).closest('li')!;
+    expect(await row('A health bill')).toHaveTextContent('Mar 1, 2025 · It became law.');
+    expect(await row('A health bill')).not.toHaveTextContent('Public Law');
+    rerender(<MemberView {...props({ tab: 'cosponsored' })} />);
+    expect(await row('Cosponsored bill')).toHaveTextContent('Feb 1, 2025 · The Senate sent it to the Committee on Finance.');
+  });
+
   test('switching tabs navigates', async () => {
     const user = userEvent.setup();
     stub = stubFetch(routes());

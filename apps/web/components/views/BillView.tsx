@@ -5,7 +5,7 @@ import type { BillAction, BillDetail } from '@congress/api/types';
 import { Tab, TabList, TabPanel, Tabs } from '@congress/ui';
 import { day } from '@congress/core/format';
 import { useBill, useBillPage, type BillArg, type BillParams, type BillTab } from '@congress/core/views/bill';
-import { BillStage, SponsorLine } from '../bills';
+import { SponsorLine } from '../bills';
 import { Breadcrumbs, CopyLink, DetailHeader, DetailLayout, LinkedRecords, OpenOn, Panel, ProgressStrip, RefreshButton, SourceCard } from '../page';
 import { ErrorBox, Loading } from '../ui';
 import { ProgressCard, SupportCard } from './bill/charts';
@@ -47,24 +47,26 @@ function BillPage({
       <Breadcrumbs items={v.crumbs} />
       <DetailHeader
         eyebrow={v.eyebrow}
-        status={<BillStage stage={v.current} />}
         title={bill.title}
         size={(bill.title?.length ?? 0) > 90 ? 'md' : 'lg'}
         sub={
-          <span className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
-            {sponsor && (
-              <>
-                Sponsor <SponsorLine s={sponsor} />
-              </>
-            )}
-            {bill.introducedDate && <span>{sponsor ? '· ' : ''}Introduced {day(bill.introducedDate)}</span>}
-            {committee && (
-              <span>
-                · Committee{' '}
-                {v.committeeHref ? <Link href={v.committeeHref}>{committee.name}</Link> : committee.name}
-              </span>
-            )}
-            {bill.policyArea?.name && <span>· {bill.policyArea.name}</span>}
+          <span className="flex flex-col gap-1.5 wrap-anywhere">
+            {v.status && <span className={`text-ink${v.status.plain ? '' : ' line-clamp-2 md:line-clamp-3'}`}>{v.status.text}</span>}
+            <span className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
+              {sponsor && (
+                <>
+                  Sponsor <SponsorLine s={sponsor} />
+                </>
+              )}
+              {bill.introducedDate && <span>{sponsor ? '· ' : ''}Introduced {day(bill.introducedDate)}</span>}
+              {committee && (
+                <span>
+                  · Committee{' '}
+                  {v.committeeHref ? <Link href={v.committeeHref}>{committee.name}</Link> : committee.name}
+                </span>
+              )}
+              {bill.policyArea?.name && <span>· {bill.policyArea.name}</span>}
+            </span>
           </span>
         }
         actions={

@@ -19,7 +19,7 @@ const listRoutes = () => ({
 });
 
 describe('BillsView', () => {
-  test('lists bills with their stage, then fills in sponsors and supporter counts', async () => {
+  test('lists bills with what happened in words, then fills in sponsors and supporter counts', async () => {
     stub = stubFetch(listRoutes());
     const release = stub.hold();
     renderWithStore(<BillsView {...params()} />);
@@ -33,7 +33,13 @@ describe('BillsView', () => {
     expect(await screen.findByText('Arrington, Jodey C.', { exact: false })).toBeInTheDocument();
     await waitFor(() => expect(screen.getAllByLabelText(/5 supporters/).length).toBeGreaterThan(0));
     const rows = screen.getAllByRole('link').filter((l) => l.getAttribute('href') === '/bill/119/hr/1');
-    expect(rows.length).toBeGreaterThan(0);
+    expect(rows).toHaveLength(1);
+    // the shared hook's words after the date, in place of the pill and the official text
+    expect(rows[0]).toHaveTextContent('Jul 4, 2025 · It became law.');
+    expect(rows[0]).not.toHaveTextContent('Public Law');
+    expect(rows[0]).not.toHaveTextContent('Became law');
+    expect(rows[0].querySelector('[class*="line-clamp"]')).toBeNull();
+    expect(screen.getByText('Supporters')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Next' })).toHaveAttribute('href', '/?offset=50');
   });
 
@@ -43,6 +49,22 @@ describe('BillsView', () => {
     await screen.findAllByText('One Big Beautiful Bill Act');
     expect(stub.callsTo('/api/cg/bill/119/hr/1')).toHaveLength(0);
     expect(screen.queryByLabelText(/supporters/)).toBeNull();
+  });
+
+  test('official wording is cut at two lines on phones and three wider; no status, no line', async () => {
+    stub = stubFetch({
+      '/api/cg/bill/119': {
+        body: billsEnvelope([
+          billListItem({ latestAction: { actionDate: '2025-07-04', text: 'Something nobody has worded before.' } }),
+          billListItem({ number: '2', title: 'Nothing yet', latestAction: undefined, introducedDate: undefined }),
+        ]),
+      },
+    });
+    renderWithStore(<BillsView {...params()} />, { config: { demoKey: true } });
+    expect(await screen.findByText('Something nobody has worded before.', { exact: false })).toHaveClass('line-clamp-2', 'md:line-clamp-3');
+    const empty = screen.getByRole('link', { name: /Nothing yet/ });
+    expect(empty).toHaveTextContent(/^H\.R\. 2Nothing yet$/);
+    expect(screen.queryByText('Supporters')).toBeNull();
   });
 
   test('a failed detail lookup leaves the row without a supporter count', async () => {

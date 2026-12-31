@@ -89,6 +89,29 @@ describe('BillView', () => {
     expect(screen.getAllByText(/Became Public Law/).length).toBeGreaterThan(0);
   });
 
+  test('the header says what happened in words, above the sponsor, with no pill', async () => {
+    stub = stubFetch(routes());
+    renderWithStore(<BillView {...props} />);
+    const sentence = await screen.findByText('It became law on July 4, 2025.');
+    expect(sentence.className).toBe('text-ink');
+    expect(sentence.nextElementSibling).toHaveTextContent(/^Sponsor/);
+    expect(screen.queryByText('Became law', { exact: true, selector: 'span.rounded-tag' })).toBeNull();
+  });
+
+  test('official wording in the header is cut; with nothing to say there is no line', async () => {
+    stub = stubFetch(routes({ [B]: { body: billEnvelope(billDetail({ laws: undefined })) }, [`${B}/actions`]: { body: actionsEnvelope([billAction({ text: 'Something nobody has worded before.' })]) } }));
+    const { unmount } = renderWithStore(<BillView {...props} />);
+    const header = () => screen.getByRole('heading', { level: 1 }).parentElement!;
+    await screen.findByRole('heading', { level: 1 });
+    expect(header().querySelector('.line-clamp-2')).toHaveClass('md:line-clamp-3', 'text-ink');
+    unmount();
+    stub.restore();
+    stub = stubFetch(routes({ [B]: { body: billEnvelope(billDetail({ laws: undefined, introducedDate: undefined })) }, [`${B}/actions`]: { body: actionsEnvelope([]) } }));
+    renderWithStore(<BillView {...props} />);
+    await screen.findByRole('heading', { level: 1 });
+    expect(header().querySelector('.text-ink')).toBeNull();
+  });
+
   test('every tab shows its content', async () => {
     const user = userEvent.setup();
     stub = stubFetch(routes());

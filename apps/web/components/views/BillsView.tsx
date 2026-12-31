@@ -3,11 +3,12 @@
 import { useId, useState, type ReactNode } from 'react';
 import { Dialog, Modal, ModalOverlay } from 'react-aria-components';
 import type { BillListItem } from '@congress/api/types';
+import type { WithStatus } from '@congress/core/bills';
 import { Button, Empty, Pagination, SearchField, SegmentedControl, Select } from '@congress/ui';
 import { fmtDate, label, ordinal } from '@congress/core/format';
 import { billHref } from '@congress/core/routes';
 import { BILL_LIMITS, billKey, billSortOptions, billTypeOptions, useBillsView, type BillRowDetail, type BillsChamber, type BillsParams } from '@congress/core/views/bills';
-import { BillStage, billStage, SponsorLine, SupportersChip } from '../bills';
+import { SponsorLine, SupportersChip } from '../bills';
 import { CongressPicker, FilterChips, FilterGroup, FilterPanel, PageHeader, ResultRow, ResultsTable, RowNum } from '../page';
 import { ErrorBox, Loading } from '../ui';
 
@@ -32,7 +33,7 @@ export function BillsView(props: BillsParams) {
   else
     body = (
       <ResultsTable
-        head={['Number', 'Title · sponsor · latest action', 'Stage']}
+        head={['Number', 'Title · sponsor · what happened', enrich ? 'Supporters' : '']}
         cols={COLS}
         className="max-md:overflow-visible max-md:border-0 max-md:bg-transparent max-md:shadow-none"
       >
@@ -194,8 +195,7 @@ function BillFilters({ v }: { v: ReturnType<typeof useBillsView> }) {
 
 // ---------- rows ----------
 
-function BillResult({ b, detail, enrich }: { b: BillListItem; detail: BillRowDetail | null | undefined; enrich: boolean }) {
-  const stage = billStage(b);
+function BillResult({ b, detail, enrich }: { b: WithStatus<BillListItem & { laws?: unknown[] }>; detail: BillRowDetail | null | undefined; enrich: boolean }) {
   const sponsor = detail?.sponsor;
   const supporters = enrich && <SupportersChip n={detail === undefined ? undefined : (detail?.supporters ?? null)} />;
   return (
@@ -206,28 +206,28 @@ function BillResult({ b, detail, enrich }: { b: BillListItem; detail: BillRowDet
     >
       <span className="flex items-center gap-2">
         <RowNum>{label(b.type, b.number)}</RowNum>
-        <span className="ml-auto flex items-center gap-2 md:hidden">
-          {supporters}
-          <BillStage stage={stage} />
-        </span>
+        <span className="ml-auto md:hidden">{supporters}</span>
       </span>
-      <span className="flex min-w-0 flex-col gap-1">
+      <span className="flex min-w-0 flex-col gap-1 wrap-anywhere">
         <span className="text-body font-medium">{b.title}</span>
         {sponsor && (
           <span className="text-small text-muted">
             <SponsorLine s={sponsor} link={false} />
           </span>
         )}
-        {b.latestAction && (
-          <span className="text-small text-muted max-md:line-clamp-2">
-            <span className="num text-ink">{fmtDate(b.latestAction.actionDate)}</span> · {b.latestAction.text}
+        {b.status && (
+          // a sentence is never cut; official wording stops at 2 lines on phones, 3 wider
+          <span className={`text-small text-muted${b.status.plain ? '' : ' line-clamp-2 md:line-clamp-3'}`}>
+            {b.latestAction && (
+              <>
+                <span className="num text-ink">{fmtDate(b.latestAction.actionDate)}</span> ·{' '}
+              </>
+            )}
+            {b.status.text}
           </span>
         )}
       </span>
-      <span className="flex items-center justify-end gap-2 max-md:hidden">
-        {supporters}
-        <BillStage stage={stage} />
-      </span>
+      <span className="flex justify-end max-md:hidden">{supporters}</span>
     </ResultRow>
   );
 }
