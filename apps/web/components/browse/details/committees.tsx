@@ -2,11 +2,42 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { committeeSubList, shownText, useCommittee, useHearing, useMeeting, usePrint, useReport, type CommitteeTab, type TextLink } from '@congress/core/browse/committees';
-import type { Chamber } from '@congress/core/browse/details';
+import { Fragment } from 'react';
+import {
+  committeeSubList,
+  NO_RECORD_TEXT,
+  shownText,
+  useCommittee,
+  useHearing,
+  useMeeting,
+  useOtherPrints,
+  usePrint,
+  useReport,
+  type CommitteeTab,
+  type GlanceFact,
+  type TextLink,
+} from '@congress/core/browse/committees';
+import type { ReadLink } from '@congress/core/browse/committeeSentences';
+import type { Chamber, RecordGroup } from '@congress/core/browse/details';
+import { toError } from '@congress/core/fetching';
 import { ExtLinks, Pill } from '../../ui';
 import { AsideCard, Breadcrumbs, CopyLink, DetailHeader, DetailLayout, FactList, LinkedRecords, OpenOn, Panel, PanelHead, SourceCard, StatTiles } from '../../page';
-import { Tab, TabList, TabPanel, Tabs } from '@congress/ui';
+import {
+  Button,
+  DetailLayout as RecordLayout,
+  FactList as RecordFacts,
+  Frame,
+  LinkButton,
+  Notice,
+  RecordHero,
+  RecordList,
+  RecordSection,
+  Tab,
+  TabList,
+  TabPanel,
+  Tabs,
+} from '@congress/ui';
+import { VoteBody } from '../../views/votes/parts';
 import { Main, SubList } from './shared';
 import { factItems, linkedGroups, NothingPublished } from './recordParts';
 
@@ -124,9 +155,8 @@ function CommitteeSubList({ tab, chamber, code, offset, hrefFor }: { tab: Commit
 
 // ---------- committee report & print ----------
 
-function TextPanel({ title = 'Text', list, loading }: { title?: string; list: TextLink[]; loading?: boolean }) {
+function TextPanel({ title = 'Text', list }: { title?: string; list: TextLink[] }) {
   const shown = shownText(list);
-  if (loading) return null;
   if (!shown.length) return <NothingPublished what="No text has been published for this record yet." />;
   return (
     <Panel className="flex flex-col gap-3.5">
@@ -136,61 +166,190 @@ function TextPanel({ title = 'Text', list, loading }: { title?: string; list: Te
   );
 }
 
+// ---------- the redrawn record pages ----------
+// The title band (a direct child of <main>), sections beside their frames, the source last.
+
+const underlined = 'underline underline-offset-4';
+
+/** "At a glance", from a page hook's `glance`. */
+function GlanceFrame({ facts }: { facts: GlanceFact[] }) {
+  if (!facts.length) return null;
+  return (
+    <Frame title="At a glance">
+      <RecordFacts
+        facts={facts.map((f) => ({
+          label: f.label,
+          value: f.links
+            ? f.links.map((l, i) => (
+                <Fragment key={i}>
+                  {i > 0 && ', '}
+                  {l.href ? (
+                    <Link href={l.href} className={underlined}>
+                      {l.label}
+                    </Link>
+                  ) : (
+                    l.label
+                  )}
+                </Fragment>
+              ))
+            : f.value,
+        }))}
+      />
+    </Frame>
+  );
+}
+
+/** A frame of links: each with its own words under it, or a heading over each group. */
+function LinksFrame({ title, groups }: { title: string; groups: { heading?: string; items: { key: string; label: string; href?: string | null; sub?: string | null }[] }[] }) {
+  const shown = groups.filter((g) => g.items.length);
+  if (!shown.length) return null;
+  return (
+    <Frame title={title}>
+      {shown.map((g, i) => (
+        <div key={g.heading ?? i} className="border-t border-line py-3">
+          {g.heading && <h3 className="m-0 pb-1 font-sans text-small font-normal text-muted">{g.heading}</h3>}
+          <ul className="m-0 flex list-none flex-col gap-2.5 p-0 text-body wrap-anywhere">
+            {g.items.map((it) => (
+              <li key={it.key}>
+                {it.href ? (
+                  <Link href={it.href} className={underlined}>
+                    {it.label}
+                  </Link>
+                ) : (
+                  it.label
+                )}
+                {it.sub && <span className="block text-muted">{it.sub}</span>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </Frame>
+  );
+}
+
+const linkGroups = (groups: RecordGroup[]) =>
+  groups.map((g) => ({ heading: g.section, items: g.items.map((x, i) => ({ key: `${i}-${x.label}`, label: x.label, href: x.href, sub: x.sub })) }));
+
+// "Read it": nothing while loading; a failed request is not "none published".
+function ReadIt({ links, text }: { links: ReadLink[]; text: { isLoading: boolean; error?: unknown; refetch: () => unknown } }) {
+  if (text.isLoading) return null;
+  return (
+    <RecordSection title="Read it">
+      {text.error ? (
+        <Notice urgent title="The text can’t be shown" action={<Button onPress={() => void text.refetch()}>Try again</Button>}>
+          {toError(text.error).message}
+        </Notice>
+      ) : links.length ? (
+        <div className="flex flex-wrap gap-3">
+          {links.map((l, i) => (
+            <LinkButton key={`${l.label}-${l.url}`} variant={i ? 'secondary' : 'primary'} href={l.url} target="_blank" rel="noopener">
+              {l.label}
+            </LinkButton>
+          ))}
+        </div>
+      ) : (
+        <p className="m-0 text-muted">{NO_RECORD_TEXT}</p>
+      )}
+    </RecordSection>
+  );
+}
+
+const SiteLink = ({ url }: { url: string }) => (
+  <LinkButton href={url} target="_blank" rel="noopener">
+    Open on congress.gov
+  </LinkButton>
+);
+
 export function ReportView({ congress, type, number }: { congress: number; type: 'hrpt' | 'srpt' | 'erpt'; number: number }) {
-  const { q, m, text, textList } = useReport({ congress, type, number });
+  const { q, m, covers, text, readLinks } = useReport({ congress, type, number });
   return (
     <Main q={{ ...q, data: m }} msg="Loading report…" notFound="Report not found.">
       {(m) => (
         <>
-          <Breadcrumbs items={m.crumbs} />
-          <DetailHeader
-            eyebrow={m.eyebrow}
-            status={m.conference && <Pill tone="passed">Conference report</Pill>}
-            title={m.title}
-            size="md"
+          <RecordHero
+            number={m.bandLabel}
+            title={m.heading}
+            status={m.sentence || undefined}
             actions={
               <>
-                <OpenOn url={m.site} />
                 <CopyLink />
+                <SiteLink url={m.site} />
               </>
             }
           />
-          <FactList facts={factItems(m.facts)} />
-          <DetailLayout
-            aside={
-              <>
-                <LinkedRecords groups={linkedGroups(m.linked)} />
-                <SourceCard apiPath={m.apiPath} />
-              </>
-            }
-          >
-            <TextPanel loading={text.isLoading} list={textList} />
-          </DetailLayout>
+          <VoteBody>
+            <RecordLayout
+              aside={
+                <>
+                  <GlanceFrame facts={m.glance} />
+                  <LinksFrame title="What it covers" groups={[{ items: covers.map((c) => ({ key: c.key, label: c.label, href: c.href, sub: c.title })) }]} />
+                </>
+              }
+            >
+              <ReadIt links={readLinks} text={text} />
+              {m.parts.length > 0 && (
+                <RecordSection title="Parts">
+                  <ul className="m-0 list-none border-b border-line p-0">
+                    {m.parts.map((p) => (
+                      <li key={p.key} className="flex flex-col gap-0.5 border-t border-line py-4 wrap-anywhere">
+                        <span className="font-serif text-item">{p.label}</span>
+                        {p.committees.map((c) =>
+                          c.href ? (
+                            <Link key={c.label} href={c.href} className={`${underlined} self-start`}>
+                              {c.label}
+                            </Link>
+                          ) : (
+                            <span key={c.label}>{c.label}</span>
+                          ),
+                        )}
+                        {p.date && <span className="text-muted">{p.date}</span>}
+                      </li>
+                    ))}
+                  </ul>
+                </RecordSection>
+              )}
+            </RecordLayout>
+            <SourceCard apiPath={m.apiPath} />
+          </VoteBody>
         </>
       )}
     </Main>
   );
 }
 
+// Up to six other prints of this Congress; left out until all are in.
+function OtherPrints({ congress, jacket }: { congress: number; jacket: number }) {
+  const prints = useOtherPrints({ congress, jacket });
+  if (!prints.length) return null;
+  return (
+    <RecordSection title="Other prints">
+      <RecordList records={prints.map((p) => ({ key: p.key, href: p.href, number: p.number, title: p.title || 'Committee print', meta: p.meta }))} />
+    </RecordSection>
+  );
+}
+
 export function PrintView({ congress, chamber, jacket }: { congress: number; chamber: Chamber; jacket: number }) {
-  const { q, m, text, textList } = usePrint({ congress, chamber, jacket });
+  const { q, m, text, readLinks } = usePrint({ congress, chamber, jacket });
   return (
     <Main q={{ ...q, data: m }} msg="Loading committee print…" notFound="Committee print not found.">
       {(m) => (
         <>
-          <Breadcrumbs items={m.crumbs} />
-          <DetailHeader eyebrow={m.eyebrow} title={m.title} size="md" actions={<CopyLink />} />
-          <FactList facts={factItems(m.facts)} />
-          <DetailLayout
-            aside={
-              <>
-                <LinkedRecords groups={linkedGroups(m.linked)} />
-                <SourceCard apiPath={m.apiPath} />
-              </>
-            }
-          >
-            <TextPanel loading={text.isLoading} list={textList} />
-          </DetailLayout>
+          <RecordHero number={m.bandLabel} title={m.heading} status={m.sentence || undefined} actions={<CopyLink />} />
+          <VoteBody>
+            <RecordLayout
+              aside={
+                <>
+                  <GlanceFrame facts={m.glance} />
+                  <LinksFrame title="Related" groups={linkGroups(m.linked)} />
+                </>
+              }
+            >
+              <ReadIt links={readLinks} text={text} />
+              <OtherPrints congress={congress} jacket={jacket} />
+            </RecordLayout>
+            <SourceCard apiPath={m.apiPath} />
+          </VoteBody>
         </>
       )}
     </Main>
