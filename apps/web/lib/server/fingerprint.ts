@@ -121,9 +121,6 @@ const PAGE = 250;
 
 type RawBill = { bill: Omit<FPBill, 'member' | 'area'>; area: string };
 
-/** congress.gov's state name as a code ('' if unknown); it writes the Virgin Islands both ways. */
-const stateOf = (name = '') => stateCode(name === 'Virgin Islands' ? 'U.S. Virgin Islands' : name);
-
 export async function buildFingerprint(c: number, fresh: boolean, b: Build): Promise<Fingerprint> {
   const first = congressFirstYear(c);
   const members: FPMember[] = [];
@@ -146,7 +143,7 @@ export async function buildFingerprint(c: number, fresh: boolean, b: Build): Pro
         bioguideId: m.bioguideId,
         name: m.name ?? '',
         party: partyKey(m.partyName),
-        state: stateOf(m.state),
+        state: stateCode(m.state),
         chamber: chamber.toLowerCase().includes('senate') ? 'Senate' : 'House',
         district: m.district ?? null,
       });

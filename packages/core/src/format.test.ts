@@ -55,6 +55,8 @@ describe('bill types', () => {
 
 test('stateCode', () => {
   expect(stateCode('Oregon')).toBe('OR');
+  expect(stateCode('Virgin Islands')).toBe('VI');
+  expect(stateCode('U.S. Virgin Islands')).toBe('VI');
   expect(stateCode('Nowhere')).toBe('');
   expect(stateCode()).toBe('');
   expect(Object.keys(STATES)).toHaveLength(56);

@@ -41,7 +41,8 @@ export const STATES: Record<string, string> = {
   SD: 'South Dakota', TN: 'Tennessee', TX: 'Texas', UT: 'Utah', VT: 'Vermont', VI: 'U.S. Virgin Islands',
   VA: 'Virginia', WA: 'Washington', WV: 'West Virginia', WI: 'Wisconsin', WY: 'Wyoming',
 };
-export const stateCode = (name?: string) => Object.keys(STATES).find((k) => STATES[k] === name) || '';
+/** A state's or territory's code from congress.gov's name ('' if unknown). It writes the Virgin Islands both ways. */
+export const stateCode = (name?: string) => (name === 'Virgin Islands' ? 'VI' : Object.keys(STATES).find((k) => STATES[k] === name) || '');
 
 export const PAGE_SIZE = 50;
 export const congressFirstYear = (c: number) => 1789 + 2 * (c - 1);

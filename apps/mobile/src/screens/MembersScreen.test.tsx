@@ -75,7 +75,7 @@ describe('MembersScreen', () => {
   });
 
   test('phone filter sheet: every control and the Bioguide ID box', async () => {
-    stub = stubFetch({ '/api/cg/member/OR': { body: membersEnvelope(all) }, [`/api/cg/member/congress/${C}`]: { body: membersEnvelope(all) } });
+    stub = stubFetch({ [`/api/cg/member/congress/${C}`]: { body: membersEnvelope(all) } });
     const { navigator } = await renderWithStore(<MembersScreen params={params({ state: 'or', chamber: 'senate', party: 'd', current: 'all' })} />);
     await screen.findAllByTestId('member-row');
     expect(screen.getByText('Filters · 4')).toBeTruthy();
@@ -92,9 +92,9 @@ describe('MembersScreen', () => {
     await tapAll(screen, fireEvent as never, { text: 'a000375' });
   });
 
-  test('tablet: rail of filters, chips and a truncation note', async () => {
+  test('tablet: rail of filters and chips', async () => {
     wide();
-    stub = stubFetch({ '/api/cg/member/OH': { body: membersEnvelope(all, { pagination: { count: 900 } }) }, [`/api/cg/member/congress/${C}`]: { body: membersEnvelope(all) } });
+    stub = stubFetch({ [`/api/cg/member/congress/${C}`]: { body: membersEnvelope(all) } });
     await renderWithStore(<MembersScreen params={params({ state: 'OH', current: 'all' })} />);
     await screen.findAllByTestId('member-row');
     expect(screen.queryByTestId('filters-button')).toBeNull();

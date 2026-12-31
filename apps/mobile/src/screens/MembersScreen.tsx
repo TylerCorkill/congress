@@ -76,11 +76,6 @@ export function MembersScreen({ params }: { params: MembersParams }) {
       ListFooterComponent={
         <View style={{ gap: 16, marginTop: 16 }}>
           {!loading && !error && page.length > 0 && <Pagination offset={offset} size={PAGE_SIZE} total={list.length} hrefFor={v.pageHref} />}
-          {v.truncated ? (
-            <Text token="small" tone="muted">
-              From the first {v.truncated.shown.toLocaleString()} of {v.truncated.total.toLocaleString()} {STATES[v.state]} members congress.gov lists.
-            </Text>
-          ) : null}
           <Footer />
         </View>
       }
