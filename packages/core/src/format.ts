@@ -84,6 +84,13 @@ export function fmtDate(d?: string | null): string {
   if (isNaN(date.getTime())) return d;
   return date.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
 }
+// A list row's date, "Dec 11": the year shows only when it isn't the current one (in Washington).
+export function listDate(d: string | null | undefined, now: number): string {
+  const date = String(d ?? '').slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return '';
+  const year = new Date(now).toLocaleDateString('en-US', { timeZone: 'America/New_York', year: 'numeric' });
+  return new Date(`${date}T12:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', ...(date.startsWith(year) ? {} : { year: 'numeric' }) });
+}
 // Date-only fields come as midnight-Eastern timestamps; format the calendar day so
 // western time zones don't show the day before.
 export const day = (d?: string | null) => (d ? fmtDate(String(d).slice(0, 10)) : '');

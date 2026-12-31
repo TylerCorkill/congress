@@ -1,70 +1,54 @@
 'use client';
 
+import Link from 'next/link';
 import { useId, useState, type ReactNode } from 'react';
 import { Dialog, Modal, ModalOverlay } from 'react-aria-components';
-import type { BillListItem } from '@congress/api/types';
-import { Button, Empty, Pagination, SearchField, SegmentedControl, Select } from '@congress/ui';
-import { fmtDate, label, ordinal } from '@congress/core/format';
-import { billHref } from '@congress/core/routes';
-import { BILL_LIMITS, billKey, billSortOptions, billTypeOptions, useBillsView, type BillRowDetail, type BillsChamber, type BillsParams } from '@congress/core/views/bills';
-import { BillStage, billStage, SponsorLine, SupportersChip } from '../bills';
-import { CongressPicker, FilterChips, FilterGroup, FilterPanel, PageHeader, ResultRow, ResultsTable, RowNum } from '../page';
-import { ErrorBox, Loading } from '../ui';
+import { Button, Empty, LoadingRows, Pager, RecordList, SearchField, SegmentedControl, Select, type ListRecord } from '@congress/ui';
+import { BILL_LIMITS, billSortOptions, billTypeOptions, useBillsView, type BillsChamber, type BillsParams } from '@congress/core/views/bills';
+import { CongressPicker, FilterChips, FilterGroup, FilterPanel, PageHeader } from '../page';
+import { ErrorBox } from '../ui';
 
 // The Bills list. Data, params and filters come from useBillsView (@congress/core/views/bills).
 
-const COLS = 'grid-cols-[104px_minmax(0,1fr)_140px]';
-
 export function BillsView(props: BillsParams) {
   const v = useBillsView(props);
-  const { congress, from, to, offset, limit, query, bills, total, stale, enrich, details, shown, chips, url } = v;
+  const { congress, from, to, offset, limit, query, total, stale, rows, chips, url } = v;
   const [filtersOpen, setFiltersOpen] = useState(false);
 
   const filters = (
     <BillFilters key={`${from}|${to}`} v={v} />
   );
 
+  const records: ListRecord[] = rows.map(({ status, ...row }) => ({
+    ...row,
+    testID: 'bill-row',
+    // a sentence is never cut; official wording stops at 2 lines on phones, 3 wider
+    status: status && (status.plain ? status.text : <span className="line-clamp-2 tablet:line-clamp-3">{status.text}</span>),
+  }));
   let body: ReactNode;
-  if (v.body === 'loading') body = <Loading msg="Loading bills…" />;
+  if (v.body === 'loading') body = <LoadingRows rows={6} label="Loading bills…" />;
   else if (v.body === 'error') body = <ErrorBox error={query.error} />;
-  else if (v.body === 'counting') body = <Loading msg={`Counting supporters… ${v.counted} of ${bills.length}`} />;
+  else if (v.body === 'counting') body = <LoadingRows rows={6} label={v.countingText} />;
   else if (v.body === 'empty') body = <Empty>{v.needle ? 'No bills on this page match.' : 'No bills match these filters.'}</Empty>;
-  else
-    body = (
-      <ResultsTable
-        head={['Number', 'Title · sponsor · latest action', 'Stage']}
-        cols={COLS}
-        className="max-md:overflow-visible max-md:border-0 max-md:bg-transparent max-md:shadow-none"
-      >
-        {shown.map((b) => (
-          <BillResult key={billKey(b)} b={b} detail={details.get(billKey(b))} enrich={enrich} />
-        ))}
-      </ResultsTable>
-    );
+  else body = <RecordList records={records} statusLayout="sentence" />;
 
   return (
     <>
       <PageHeader
-        eyebrow={`${ordinal(congress)} Congress`}
         title="Bills"
         actions={
-          <>
-            <a href={v.siteHref} target="_blank" rel="noopener" className="text-control font-medium max-md:hidden">
-              Open this list on congress.gov
-            </a>
-            <Button className="md:hidden" onPress={() => setFiltersOpen(true)}>
-              <svg viewBox="0 0 16 16" aria-hidden="true" className="size-4 fill-none stroke-current stroke-[1.6] [stroke-linecap:round]">
-                <path d="M2 4h12M4.5 8h7M7 12h2" />
-              </svg>
-              Filters
-              {chips.length > 0 && (
-                <span className="num rounded-full bg-accent-soft px-1.5 text-small font-bold text-accent">
-                  {chips.length}
-                  <span className="sr-only"> active</span>
-                </span>
-              )}
-            </Button>
-          </>
+          <Button className="md:hidden" onPress={() => setFiltersOpen(true)}>
+            <svg viewBox="0 0 16 16" aria-hidden="true" className="size-4 fill-none stroke-current stroke-[1.6] [stroke-linecap:round]">
+              <path d="M2 4h12M4.5 8h7M7 12h2" />
+            </svg>
+            Filters
+            {chips.length > 0 && (
+              <span className="num rounded-full bg-accent-soft px-1.5 text-small font-bold text-accent">
+                {chips.length}
+                <span className="sr-only"> active</span>
+              </span>
+            )}
+          </Button>
         }
       />
 
@@ -81,22 +65,29 @@ export function BillsView(props: BillsParams) {
         <div className="flex flex-wrap items-start gap-6">
           <div className="max-w-[280px] flex-[1_1_240px] max-md:hidden">{filters}</div>
 
-          <section aria-label="Results" className="flex min-w-0 flex-[999_1_560px] flex-col gap-3.5">
+          {/* data-beside: the filter panel takes width, so the rows' third column stays narrow */}
+          <section aria-label="Results" data-beside className="flex min-w-0 flex-[999_1_560px] flex-col gap-3.5">
+            <h2 className="text-section">Latest on bills</h2>
+            <p role="status" className="num m-0 text-small text-muted empty:hidden">
+              {v.countLine}
+            </p>
             {/* While the next page or filter loads, the previous rows stay, dimmed. */}
             <div aria-busy={stale || undefined} className={stale ? 'opacity-60' : undefined}>
               {body}
             </div>
-            {!query.error && bills.length > 0 && (
-              <Pagination
-                className="px-0"
-                offset={offset}
-                size={limit}
-                total={total}
-                hrefFor={v.pageHref}
-                sizes={BILL_LIMITS}
-                onSizeChange={v.setLimit}
-              />
-            )}
+            {!query.error && <Pager offset={offset} size={limit} total={total} hrefFor={v.pageHref} />}
+            <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 pt-3">
+              <p className="m-0 text-small">
+                See{' '}
+                <Link href={`/fingerprint/${congress}`} className="underline underline-offset-4">
+                  what this Congress works on
+                </Link>
+                , by subject, state and party.
+              </p>
+              <a href={v.siteHref} target="_blank" rel="noopener" className="text-small">
+                Open this list on congress.gov
+              </a>
+            </div>
           </section>
         </div>
       </div>
@@ -187,47 +178,13 @@ function BillFilters({ v }: { v: ReturnType<typeof useBillsView> }) {
         value={sort}
         onChange={v.setSort}
       />
+      <Select
+        label="Per page"
+        options={BILL_LIMITS.map((n) => ({ id: String(n), label: String(n) }))}
+        value={String(v.limit)}
+        onChange={(n) => v.setLimit(Number(n))}
+      />
       <SearchField label="Filter this page" value={q} onChange={setQ} placeholder="Titles, sponsors, actions…" autoComplete="off" />
     </FilterPanel>
-  );
-}
-
-// ---------- rows ----------
-
-function BillResult({ b, detail, enrich }: { b: BillListItem; detail: BillRowDetail | null | undefined; enrich: boolean }) {
-  const stage = billStage(b);
-  const sponsor = detail?.sponsor;
-  const supporters = enrich && <SupportersChip n={detail === undefined ? undefined : (detail?.supporters ?? null)} />;
-  return (
-    <ResultRow
-      href={billHref(b.congress, String(b.type).toLowerCase(), b.number)}
-      cols={COLS}
-      className="max-md:mb-2 max-md:gap-y-1 max-md:rounded-card max-md:border max-md:border-line max-md:bg-surface max-md:px-3.5 max-md:py-3 max-md:first:border-t"
-    >
-      <span className="flex items-center gap-2">
-        <RowNum>{label(b.type, b.number)}</RowNum>
-        <span className="ml-auto flex items-center gap-2 md:hidden">
-          {supporters}
-          <BillStage stage={stage} />
-        </span>
-      </span>
-      <span className="flex min-w-0 flex-col gap-1">
-        <span className="text-body font-medium">{b.title}</span>
-        {sponsor && (
-          <span className="text-small text-muted">
-            <SponsorLine s={sponsor} link={false} />
-          </span>
-        )}
-        {b.latestAction && (
-          <span className="text-small text-muted max-md:line-clamp-2">
-            <span className="num text-ink">{fmtDate(b.latestAction.actionDate)}</span> · {b.latestAction.text}
-          </span>
-        )}
-      </span>
-      <span className="flex items-center justify-end gap-2 max-md:hidden">
-        {supporters}
-        <BillStage stage={stage} />
-      </span>
-    </ResultRow>
   );
 }

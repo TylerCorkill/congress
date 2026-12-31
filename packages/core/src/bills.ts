@@ -9,7 +9,7 @@ const STAGE_TEXT: Record<string, string> = { Committee: 'In committee', Law: 'Be
 export const stageText = (stage: string) => STAGE_TEXT[stage] ?? stage;
 
 // A sponsor as the API gives it: fullName "Rep. DeFazio, Peter A. [D-OR-4]".
-export type SponsorLike = { bioguideId?: string; fullName?: string; firstName?: string; lastName?: string; party?: string; state?: string; district?: number | string | null };
+export type SponsorLike = { bioguideId?: string; fullName?: string; firstName?: string; middleName?: string; lastName?: string; party?: string; state?: string; district?: number | string | null };
 export const sponsorName = (s: SponsorLike) => (s.fullName ? s.fullName.replace(/\s*\[.*\]$/, '') : [s.firstName, s.lastName].filter(Boolean).join(' '));
 // "D-OR-4", "R-TX", or what the bracket in fullName says.
 export function sponsorTag(s: SponsorLike): string {
@@ -20,6 +20,33 @@ export function sponsorTag(s: SponsorLike): string {
 // Supporters = sponsor + active cosponsors, as a sentence (undefined while counting is not handled here).
 export const supportersText = (n: number | null) =>
   n == null ? 'Supporter count unavailable' : `${n} supporter${n === 1 ? '' : 's'}: sponsor + ${Math.max(0, n - 1)} cosponsor${n === 2 ? '' : 's'}`;
+
+const count = (n: number) => n.toLocaleString('en-US');
+
+/** The line under a list row's title: "Glenn Thompson (R-PA), 12 supporters". */
+export function billRowMeta({ sponsor, supporters }: { sponsor?: SponsorLike; supporters: number }): string {
+  let who = '';
+  if (sponsor) {
+    const name = sponsor.firstName && sponsor.lastName ? [sponsor.firstName, sponsor.middleName, sponsor.lastName].filter(Boolean).join(' ') : sponsorName(sponsor);
+    // party and state, no district
+    const tag = sponsorTag(sponsor).split('-').slice(0, 2).join('-');
+    who = tag ? `${name} (${tag})` : name;
+  }
+  return [who, supporters ? `${count(supporters)} supporter${supporters === 1 ? '' : 's'}` : ''].filter(Boolean).join(', ');
+}
+
+/**
+ * The line over the bill list: "Showing 50 of 20,654 bills", "Showing 51 to 100 of …" on a
+ * later page, or with the page filter typed "3 matches on this page".
+ */
+export function billCountLine({ loaded, total, offset, law, matches }: { loaded: number; total: number; offset: number; law: boolean; matches?: number }): string {
+  if (matches !== undefined) return `${count(matches)} ${matches === 1 ? 'match' : 'matches'} on this page`;
+  const range = offset && loaded ? `${count(offset + 1)} to ${count(offset + loaded)}` : count(loaded);
+  const noun = law ? 'law' : 'bill';
+  return `Showing ${range} of ${count(total)} ${total === 1 ? noun : `${noun}s`}`;
+}
+
+export const countingSupportersText = (done: number, of: number) => `Counting supporters… ${done} of ${of}`;
 
 export type BillLike = {
   congress?: number;
