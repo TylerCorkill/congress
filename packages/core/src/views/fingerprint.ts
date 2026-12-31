@@ -10,6 +10,7 @@ import type { FingerprintParams } from '../routeParams';
 import { withParams } from '../routes';
 import { useDemoKey } from '../store';
 import type { Crumb } from '../ui';
+import { notYet } from '../newCongress';
 
 // /fingerprint/{congress}?party=&state=&chamber=&area=&offset= (params from
 // parseFingerprintRoute): the legislative fingerprint of a whole Congress, a party, a
@@ -174,7 +175,11 @@ export function useFingerprintView({ congress, scope, area, offset }: Fingerprin
         })()
       : null;
 
+  // Nothing introduced yet: no totals to give, so no zeroes and no empty charts.
+  const nothingYet = fp && !fp.bills.length ? notYet('bills or resolutions', congress, (c) => href({ congress: c, area: '', offset: 0 })) : null;
+
   return {
+    notYet: nothingYet,
     congress,
     scope,
     offset,

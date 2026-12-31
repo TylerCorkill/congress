@@ -9,7 +9,7 @@ import { Button, Loading, Party, SearchField } from '@congress/ui';
 import { MIN_TOUCH, Text, useLargeText, useTheme, keepTags } from '@congress/ui/native';
 import { ErrorBox } from '~/components/common';
 import { rowLabel } from './bills';
-import { CapsHead, CongressPicker, Eyebrow, Panel, RowLink, ScreenScroll, TextLink, useOpen } from './kit';
+import { CapsHead, CongressPicker, Eyebrow, NothingYet, Panel, RowLink, ScreenScroll, TextLink, useOpen } from './kit';
 
 // /search?q=&congress=: the API has no full-text search, so the query is read as the
 // records it could name (@congress/core/search). useSearch / useBillLookup /
@@ -296,6 +296,12 @@ function MemberMatches({ name, congress, q }: { name: string; congress: number; 
   const members = useMemberMatches(name, congress);
   if (members.loading) return <Loading msg={`Searching members of the ${ordinal(congress)} Congress…`} />;
   if (members.error) return <ErrorBox error={members.error} />;
+  if (members.notYet)
+    return (
+      <Panel>
+        <NothingYet {...members.notYet} />
+      </Panel>
+    );
   if (!members.total) return <NoMatch q={q} what={`No members of the ${ordinal(congress)} Congress match`} />;
   return (
     <ResultCard title={`Members · ${ordinal(congress)} Congress`}>

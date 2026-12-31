@@ -80,7 +80,7 @@ describe('MembersView', () => {
   });
 
   test('no results: the words, and no party frame, intro or pager', async () => {
-    serve([]);
+    serve([current()]);
     renderWithStore(<MembersView {...params({ party: 'I' })} />);
     await loaded();
     expect(count()).toHaveTextContent('No members match. Try a last name or a state.');

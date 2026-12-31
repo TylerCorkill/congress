@@ -1,14 +1,20 @@
-import { afterEach, describe, expect, test } from '@jest/globals';
+import { afterEach, beforeEach, describe, expect, jest, test } from '@jest/globals';
 import userEvent from '@testing-library/user-event';
 import { act, fireEvent, renderWithStore, screen, waitFor, within } from '@congress/test-utils/render';
 import { stubFetch, type FetchStub, type StubRoutes } from '@congress/test-utils/fetchStub';
+import { holdDate } from '@congress/test-utils/clock';
 import { billDetail, billDetailSparse, billEnvelope, billListItem, billListItemSparse, billsEnvelope } from '@congress/test-utils/fixtures/bills';
 import { currentCongress } from '@congress/core/format';
 import type { BillsParams } from '@congress/core/routeParams';
 import { BillsView } from './BillsView';
 
 let stub: FetchStub;
-afterEach(() => stub?.restore());
+// The fixtures are the 119th Congress's: today is held there.
+beforeEach(() => holdDate());
+afterEach(() => {
+  stub?.restore();
+  jest.useRealTimers();
+});
 
 const params = (over: Partial<BillsParams> = {}): BillsParams => ({ congress: 119, chamber: '', type: '', sort: '', offset: 0, from: '', to: '', limit: 50, ...over });
 
@@ -103,7 +109,7 @@ describe('BillsView', () => {
 
   test('an empty list says nothing matches; the page filter narrows rows', async () => {
     stub = stubFetch({ '/api/cg/bill/119': { body: billsEnvelope([]) } });
-    renderWithStore(<BillsView {...params()} />);
+    renderWithStore(<BillsView {...params({ from: '2025-02-01' })} />);
     expect(await screen.findByText('No bills match these filters.')).toBeInTheDocument();
   });
 
@@ -458,7 +464,7 @@ describe('BillsView: "This Congress so far"', () => {
   test('no bills yet: no frame', async () => {
     stub = stubFetch({ '/api/cg/bill/119': { body: billsEnvelope([], { pagination: { count: 0 } }) }, '/api/cg/law/119': { body: billsEnvelope([], { pagination: { count: 0 } }) } });
     renderWithStore(<BillsView {...params()} />, demo);
-    await screen.findByText('No bills match these filters.');
+    await screen.findByText(/^congress\.gov lists no bills for the \d+th Congress yet\.$/);
     expect(screen.queryByRole('term')).toBeNull();
   });
 });

@@ -9,7 +9,7 @@ import { day, label, ordinal } from '@congress/core/format';
 import { citation, congressGovSearch, describe, hrefOf, type Reading } from '@congress/core/search';
 import { recentCongresses, SEARCH_EXAMPLES, SEARCH_RECENT, useBillLookup, useMemberMatches, useSearch } from '@congress/core/views/search';
 import { CapsHead, CongressPicker, Eyebrow, Panel, ResultRow } from '../page';
-import { ErrorBox, Loading } from '../ui';
+import { ErrorBox, Loading, NothingYet } from '../ui';
 
 // /search?q=: the API has no full-text search, so the query is read as the records it could
 // name (@congress/core/search). The readings, the direct jump and the lookups come from
@@ -252,6 +252,12 @@ function MemberMatches({ name, congress, q }: { name: string; congress: number; 
   const members = useMemberMatches(name, congress);
   if (members.loading) return <Loading msg={`Searching members of the ${ordinal(congress)} Congress…`} />;
   if (members.error) return <ErrorBox error={members.error} />;
+  if (members.notYet)
+    return (
+      <Panel>
+        <NothingYet {...members.notYet} />
+      </Panel>
+    );
   if (!members.total) return <NoMatch q={q} what={`No members of the ${ordinal(congress)} Congress match`} />;
   return (
     <ResultCard title={`Members · ${ordinal(congress)} Congress`}>

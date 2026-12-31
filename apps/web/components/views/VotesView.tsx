@@ -10,6 +10,7 @@ import { useVotesView, VOTES_TEXT, type VotesParams } from '@congress/core/views
 import { CHAMBER_COLOR, CHAMBER_MAP_LEGEND, partyLinePoints, voteMarginBars, votesMapLabel } from '@congress/core/charts/browse';
 import { MarginBars, PartyMap } from '../charts/viz';
 import { ChartFigure, CongressPicker, KeyRequired, LegendItems, ListHeader, ListPage, MoreFilters } from '../page';
+import { NothingYet } from '../ui';
 
 // /votes: House and Senate roll calls of one session. The data, the words and the actions
 // come from useVotesView (@congress/core/views/votes), which the phone app draws too: the
@@ -44,6 +45,8 @@ export function VotesView(props: VotesParams) {
           {e}
         </Notice>
       ))}
+      {/* Nothing voted on yet: no counts and no charts to draw from nothing. */}
+      {!v.notYet && (
       <DetailLayout
         aside={
           counts.length ? (
@@ -65,6 +68,7 @@ export function VotesView(props: VotesParams) {
           )}
         </div>
       </DetailLayout>
+      )}
 
       <RecordSection title={v.listHeading}>
         <VoteFilters v={v} session={props.session} />
@@ -76,6 +80,8 @@ export function VotesView(props: VotesParams) {
           <LoadingRows rows={6} label="Loading roll calls…" />
         ) : v.page.length ? (
           <VoteList votes={v.items.map(listVote)} />
+        ) : v.notYet ? (
+          <NothingYet {...v.notYet} />
         ) : (
           <Empty>{errors.length ? 'No roll calls loaded.' : 'No roll calls match.'}</Empty>
         )}

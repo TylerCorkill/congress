@@ -157,8 +157,8 @@ describe('MembersScreen', () => {
   });
 
   test('no results keeps the map and drops the party frame and the intro', async () => {
-    stub = stubFetch({ [PATH]: { body: membersEnvelope([]) } });
-    await renderWithStore(<MembersScreen params={params()} />);
+    stub = stubFetch({ [PATH]: { body: membersEnvelope(all) } });
+    await renderWithStore(<MembersScreen params={params({ state: 'WY' })} />);
     expect(await screen.findByText(NO_MATCH)).toBeTruthy();
     expect(screen.getByText('By state')).toBeTruthy();
     expect(screen.queryByText('By party')).toBeNull();

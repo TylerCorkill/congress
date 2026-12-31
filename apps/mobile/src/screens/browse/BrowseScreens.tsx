@@ -10,6 +10,7 @@ import { useDemoKey } from '@congress/core/store';
 import { Button, Empty, Loading, Notice, Pagination, SearchField, SegmentedControl, Select } from '@congress/ui';
 import { Screen, Text, useTheme } from '@congress/ui/native';
 import { ErrorBox, openExternal } from '~/components/common';
+import { PreviousLink } from '../kit';
 import { Eyebrow, Panel, useGo } from './kit';
 import { RowView } from './rows';
 import { COLLECTION_VIZ } from './viz';
@@ -186,7 +187,7 @@ export function CollectionScreen({ colKey, params }: { colKey: string; params: R
           congress.gov has {lc(col.title)} from the {ordinal(col.minCongress!)} Congress on, so this shows the {ordinal(congress)}.
         </Notice>
       )}
-      {Viz && q.data && (
+      {Viz && v.items.length > 0 && (
         <>
           {!t.wide && (
             <Button onPress={() => setChartsOpen((o) => !o)} aria-expanded={chartsOpen}>
@@ -236,6 +237,7 @@ export function CollectionScreen({ colKey, params }: { colKey: string; params: R
       ListEmptyComponent={
         <Panel>
           {q.loading ? <Loading msg={`Loading ${lc(col.title)}…`} /> : q.error ? <ErrorBox error={q.error} /> : <Empty>{v.shownItems.length ? 'Nothing on this page matches.' : v.empty}</Empty>}
+          {v.previous ? <PreviousLink to={v.previous} /> : null}
         </Panel>
       }
       ListFooterComponent={

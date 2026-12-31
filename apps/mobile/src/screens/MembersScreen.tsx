@@ -13,7 +13,7 @@ import { isCurrentMember, useMembersView, type MembersParams } from '@congress/c
 import { Button, ComboBox, Empty, ErrorBox, Frame, Loading, Pager, PartySplit, RecordSection, SearchField, SegmentedControl, StateTileMap, TextField } from '@congress/ui';
 import { useAnnounce } from '~/announce';
 import { Text, useLargeText, useTheme, keepTags } from '@congress/ui/native';
-import { CongressPicker, FilterChips, FilterGroup, FilterPanel, FiltersButton, PageHeader, RowLink, ScreenScroll, Sheet, TextLink, useKeepPlace, useScrollTo } from './kit';
+import { CongressPicker, FilterChips, FilterGroup, FilterPanel, FiltersButton, PageHeader, PreviousLink, RowLink, ScreenScroll, Sheet, TextLink, useKeepPlace, useScrollTo } from './kit';
 
 // /members: useMembersView (@congress/core/views/members) as the web page says it (the words
 // are views/memberWords): the intro and fingerprint link, the state map, the party counts,
@@ -33,7 +33,7 @@ export function MembersScreen({ params }: { params: MembersParams }) {
   const filtersButton = useRef<ComponentRef<typeof View>>(null);
   const ready = !loading && !error;
   // The result line, or that nothing matched: read out when a filter changes it.
-  const result = !ready ? '' : list.length ? v.countText : NO_MATCH;
+  const result = !ready ? '' : list.length ? v.countText : (v.notYet?.words ?? NO_MATCH);
   useAnnounce(result);
 
   // The map is drawn again only when a count or the chosen state changes, so its tiles carry
@@ -80,7 +80,8 @@ export function MembersScreen({ params }: { params: MembersParams }) {
         <FilterChips chips={chips} />
         {/* Android reads this region when it changes. */}
         <View accessibilityLiveRegion="polite" testID="member-result">
-          {ready && !list.length ? <Empty>{NO_MATCH}</Empty> : null}
+          {ready && !list.length ? <Empty>{result}</Empty> : null}
+          {ready && v.notYet ? <PreviousLink to={v.notYet.previous} /> : null}
           {ready && list.length && v.countText ? (
             <Text token="small" tone="muted" num>
               {v.countText}

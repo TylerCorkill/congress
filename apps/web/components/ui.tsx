@@ -5,12 +5,30 @@ import { useMemo, type ReactNode } from 'react';
 import { sanitize } from '@/lib/sanitize';
 import { safeUrl, uniqBy } from '@congress/core/format';
 import { toError } from '@congress/core/fetching';
-import { ErrorBox as ErrorMessage, LinkButton } from '@congress/ui';
+import { Empty, ErrorBox as ErrorMessage, LinkButton } from '@congress/ui';
 
 // Small app-aware building blocks. The app-independent ones come from @congress/ui
 // (components, Storybook) and are re-exported here; page layout pieces (headers, rails,
 // tables, chart cards) are in ./page.tsx.
 export { Avatar, Empty, Fact, Facts, Loading, Pagination, Party, Pill, Section, Spacer, Stack } from '@congress/ui';
+
+// An empty list of the current Congress, which may only just have begun (core newCongress):
+// the words, then the way to the one before.
+export function PreviousLink({ to }: { to: { label: string; href: string } }) {
+  return (
+    <LinkButton variant="quiet" href={to.href} routerOptions={{ scroll: false }}>
+      {to.label}
+    </LinkButton>
+  );
+}
+export function NothingYet({ words, previous }: { words: string; previous: { label: string; href: string } }) {
+  return (
+    <div className="flex flex-col items-start gap-2">
+      <Empty>{words}</Empty>
+      <PreviousLink to={previous} />
+    </div>
+  );
+}
 
 // A failed request (RTK Query error, thrown Error, ...), in place of the content.
 export const ErrorBox = ({ error }: { error: unknown }) => <ErrorMessage>{toError(error).message}</ErrorMessage>;

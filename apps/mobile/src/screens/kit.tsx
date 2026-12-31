@@ -9,7 +9,7 @@ import { congressesSince, congressFirstYear, currentCongress, ordinal } from '@c
 import { withParams } from '@congress/core/routes';
 import { useDemoKey, useFetchedAt, useLastFetched, useRateLimit } from '@congress/core/store';
 import type { Chip, Crumb, LinkedGroup } from '@congress/core/ui';
-import { Button, Notice, Select } from '@congress/ui';
+import { Button, Empty, LinkButton, Notice, Select } from '@congress/ui';
 import { MIN_TOUCH, Screen, Text, useTheme, type TextProps, useFocusRing, maxScale } from '@congress/ui/native';
 import type { ColorToken, TypeToken } from '@congress/ui/tokens';
 import { ChartToggle, hideChartTip } from '~/charts';
@@ -21,6 +21,28 @@ import { ShareButton, useCurrentHref } from '~/share';
 // shell pieces (components/shell/Chrome.tsx: the demo / rate-limit banner, the footer's
 // "Fetched N ago"), for the Bills, Members, Votes, Search and fingerprint screens. Styled
 // from the tokens through useTheme(); every piece takes plain data from @congress/core.
+
+// ---------- a Congress that has only just begun ----------
+
+// An empty list of the current Congress (core newCongress): the words, then the way to the
+// one before.
+export function PreviousLink({ to }: { to: { label: string; href: string } }) {
+  return (
+    <View style={{ flexDirection: 'row' }}>
+      <LinkButton variant="quiet" href={to.href} routerOptions={{ scroll: false }}>
+        {to.label}
+      </LinkButton>
+    </View>
+  );
+}
+export function NothingYet({ words, previous }: { words: string; previous: { label: string; href: string } }) {
+  return (
+    <View style={{ gap: 8 }}>
+      <Empty>{words}</Empty>
+      <PreviousLink to={previous} />
+    </View>
+  );
+}
 
 // ---------- time ----------
 

@@ -9,6 +9,7 @@ import { SECTIONS, sectionOfCollection, type SectionTab } from '../sections';
 import { useAppDispatch } from '../store';
 import { COLLECTIONS, type Collection } from './collections';
 import { useRowDetails } from './rows';
+import { previousCongress } from '../newCongress';
 
 // The Browse pages: the "All collections" hub and one collection's list page
 // (/browse/{key}, params from parseCollectionRoute). The web views are
@@ -77,6 +78,9 @@ export function useCollectionView(colKey: string, params: Record<string, string>
   const pageDetails = useRowDetails(items, col);
   const showItems = useCallback((list: unknown[] | null, note = '') => setSubset(list ? { items: list, note } : null), []);
   const section = sectionOfCollection(colKey);
+  // Nothing of this kind in the current Congress: the one before, if the collection has it.
+  const nothing = !q.loading && !q.error && !subset && !total && !items.length && !offset && congress === currentCongress() && congress > col.minCongress!;
+  const previous = nothing ? previousCongress(congress, (c) => hrefWith({ congress: c, offset: '' })) : null;
 
   return {
     col,
@@ -104,7 +108,9 @@ export function useCollectionView(colKey: string, params: Record<string, string>
     filter,
     setFilter,
     eyebrow: [section?.name, congress && `${ordinal(congress)} Congress`].filter(Boolean).join(' · '),
-    empty: subset ? 'Nothing here.' : `No ${lc(col.title)} found${congress ? ` for the ${ordinal(congress)} Congress` : ''}.`,
+    empty: subset ? 'Nothing here.' : `No ${lc(col.title)} found${congress ? ` for the ${ordinal(congress)} Congress` : ''}${previous ? ' yet' : ''}.`,
+    /** "See the 119th Congress", under an empty list of the current one. */
+    previous,
     /** The collection starts later than the Congress asked for, so it shows its first. */
     clamped: !!col.minCongress && wanted < col.minCongress,
     /** Short choices (chamber, session) suit a segmented control; long ones (type, year) a select. */
