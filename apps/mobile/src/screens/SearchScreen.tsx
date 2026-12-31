@@ -6,7 +6,7 @@ import { citation, congressGovSearch, describe, hrefOf, type Reading } from '@co
 import { useDemoKey } from '@congress/core/store';
 import { recentCongresses, SEARCH_EXAMPLES, SEARCH_RECENT, useBillLookup, useMemberMatches, useSearch } from '@congress/core/views/search';
 import { Button, Loading, Party, SearchField } from '@congress/ui';
-import { MIN_TOUCH, Text, useTheme } from '@congress/ui/native';
+import { MIN_TOUCH, Text, useLargeText, useTheme } from '@congress/ui/native';
 import { ErrorBox } from '~/components/common';
 import { rowLabel } from './bills';
 import { CapsHead, CongressPicker, Eyebrow, Panel, RowLink, ScreenScroll, TextLink, useOpen } from './kit';
@@ -206,6 +206,9 @@ function Result({ r, congress, q }: { r: Reading; congress: number; q: string })
 
 function LinkRow({ href, lead, text, sub, aside, first, a11y }: { href: string | null; lead: string; text: ReactNode; sub?: ReactNode; aside?: ReactNode; first: boolean; a11y?: string }) {
   const t = useTheme();
+  // The lead takes a column of its own only where its words fit it.
+  const large = useLargeText();
+  const wide = t.wide && !large;
   const textLabel = typeof text === 'string' ? text : '';
   const subLabel = typeof sub === 'string' ? sub : '';
   return (
@@ -213,9 +216,9 @@ function LinkRow({ href, lead, text, sub, aside, first, a11y }: { href: string |
       href={href}
       label={a11y ?? [lead, textLabel, subLabel].filter(Boolean).join('. ')}
       testID="search-row"
-      style={{ flexDirection: t.wide ? 'row' : 'column', alignItems: t.wide ? 'center' : 'stretch', gap: t.wide ? 14 : 4, borderTopWidth: first ? 0 : StyleSheet.hairlineWidth, borderTopColor: t.colors.border, paddingHorizontal: 20, paddingVertical: 14, minHeight: MIN_TOUCH }}
+      style={{ flexDirection: wide ? 'row' : 'column', alignItems: wide ? 'center' : 'stretch', gap: wide ? 14 : 4, borderTopWidth: first ? 0 : StyleSheet.hairlineWidth, borderTopColor: t.colors.border, paddingHorizontal: 20, paddingVertical: 14, minHeight: MIN_TOUCH }}
     >
-      {t.wide ? (
+      {wide ? (
         <Text token="control" tone="muted" num style={{ width: 120 }}>
           {lead}
         </Text>
@@ -227,7 +230,7 @@ function LinkRow({ href, lead, text, sub, aside, first, a11y }: { href: string |
           {aside}
         </View>
       )}
-      <View style={{ flex: t.wide ? 1 : undefined, gap: 2 }}>
+      <View style={{ flex: wide ? 1 : undefined, gap: 2 }}>
         {typeof text === 'string' ? <Text weight={500}>{text}</Text> : text}
         {sub ? (
           typeof sub === 'string' ? (
@@ -239,7 +242,7 @@ function LinkRow({ href, lead, text, sub, aside, first, a11y }: { href: string |
           )
         ) : null}
       </View>
-      {t.wide ? aside : null}
+      {wide ? aside : null}
     </RowLink>
   );
 }
