@@ -1,96 +1,142 @@
-import { afterEach, describe, expect, test } from '@jest/globals';
-import { renderWithStore, screen, waitFor } from '@congress/test-utils/render';
+import { afterEach, describe, expect, jest, test } from '@jest/globals';
+import userEvent from '@testing-library/user-event';
+import { renderWithStore, screen, waitFor, within } from '@congress/test-utils/render';
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
-import { rollCall, senateVoteList, senateVoteListItem } from '@congress/test-utils/fixtures/senate';
+import { rollCall, senateVote301, senateVoteList, senateVoteListItem, voteMember } from '@congress/test-utils/fixtures/senate';
+import { billDetail, billEnvelope } from '@congress/test-utils/fixtures/bills';
 import { memberListItem, membersEnvelope } from '@congress/test-utils/fixtures/members';
+import type { RollCall, SenateVoteListItem } from '@congress/core/votes';
 import { SenateVoteView } from './SenateVoteView';
 
 let stub: FetchStub;
-afterEach(() => stub?.restore());
+afterEach(() => {
+  stub?.restore();
+  jest.restoreAllMocks();
+});
 
-const props = { congress: 119, session: 1, roll: 372 };
+const props = { congress: 119, session: 2, roll: 301 };
+const VOTE = '/api/vote/senate/119/2/301';
+const MENU = '/api/votes/senate/119/2';
+const item = (over: Partial<SenateVoteListItem> = {}) => senateVoteListItem({ roll: 301, date: '2026-12-10', issue: 'PN1272-16', result: 'Confirmed', title: 'Confirmation: Zachary Paul West', ...over });
+
+// One vote and its menu; demo unless said otherwise (no bill or member requests).
+function show(over: Partial<RollCall> = {}, menu = [item()], { demoKey = true } = {}) {
+  jest.spyOn(Date, 'now').mockReturnValue(Date.parse('2026-12-20T12:00:00Z'));
+  stub = stubFetch({
+    [VOTE]: { body: senateVote301(over) },
+    [MENU]: { body: senateVoteList({ session: 2, votes: menu }) },
+    '/api/cg/member/congress/119': { body: membersEnvelope([memberListItem()]) },
+    '/api/cg/bill/119/hr/2347': { body: billEnvelope(billDetail({ number: '2347', title: 'The bill as it is now' })) },
+  });
+  return renderWithStore(<SenateVoteView {...props} />, demoKey ? { config: { demoKey: true } } : undefined);
+}
+const ready = () => screen.findByRole('heading', { name: 'How the Senate voted' });
+const fact = (label: string) => screen.getByText(label, { selector: 'dt' }).nextElementSibling;
+const band = () => screen.getByRole('heading', { level: 1 }).closest('[data-band]')!.textContent!.replaceAll('\u00a0', ' ');
+// `yes` Republicans and `no` Democrats.
+const split = (yes: number, no: number) =>
+  Array.from({ length: yes + no }, (_, i) => voteMember({ name: `S${i}`, lastName: `S${i}`, lisId: `S${i}`, bioguideId: undefined, party: i < yes ? 'R' : 'D', vote: i < yes ? 'Yes' : 'No' }));
 
 describe('SenateVoteView', () => {
-  test('shows the vote: header, totals, seats, parties, members and source', async () => {
-    stub = stubFetch({
-      '/api/vote/senate/119/1/372': { body: rollCall() },
-      '/api/votes/senate/119/1': { body: senateVoteList() },
-      '/api/cg/member/congress/119': { body: membersEnvelope([memberListItem()]) },
-    });
-    const release = stub.hold();
-    renderWithStore(<SenateVoteView {...props} />);
-    expect(screen.getByText('Loading Senate roll call 372…')).toBeInTheDocument();
-    release();
-    expect(await screen.findByRole('heading', { level: 1, name: 'On the Nomination' })).toBeInTheDocument();
-    expect(screen.getByText(/Senate record vote 372 · /)).toBeInTheDocument();
-    expect(screen.getByText('Nomination Confirmed')).toBeInTheDocument();
+  test('a confirmation: band, actions, totals, seats, parties, facts, members and source', async () => {
+    show();
+    await ready();
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Zachary Paul West');
+    expect(band()).toContain('Senate vote 301');
+    expect(band()).toContain('The Senate confirmed the nominee 51 to 46 on December 10.');
+    expect(screen.getAllByRole('heading').map((h) => `${h.tagName} ${h.textContent}`).slice(1)).toEqual(['H2 How the Senate voted', 'H2 By party', 'H2 At a glance', 'H2 How each member voted']);
+    expect(screen.getByRole('img', { name: /100 seats, filled for Yes, outlined for No/ })).toBeInTheDocument();
+    expect(screen.getByText(/Dot color is the senator’s party/)).toBeInTheDocument();
+    expect(screen.queryByText(/Yea|Nay/)).toBeNull();
+    expect(within(screen.getByRole('table', { name: 'Votes by party' })).getByRole('row', { name: /Total/ })).toHaveTextContent('Total51463');
+    expect(fact('Needed')).toHaveTextContent('A simple majority');
+    expect(screen.getByRole('link', { name: 'PN1272-16' })).toHaveAttribute('href', '/nomination/119/1272-16');
+    expect(screen.getByRole('link', { name: 'Previous roll call, vote 300' })).toHaveAttribute('href', '/vote/senate/119/2/300');
+    // the menu's highest roll is this one
+    await waitFor(() => expect(screen.queryByRole('link', { name: /Next roll call/ })).toBeNull());
     expect(screen.getByRole('link', { name: 'Open on senate.gov' })).toBeInTheDocument();
-    expect(screen.getByText(/Majority required: 1\/2/)).toBeInTheDocument();
-    expect(screen.getByRole('table', { name: 'Votes by party' })).toBeInTheDocument();
-    expect(screen.getByRole('img', { name: /5 seats/ })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Previous roll call, vote 371' })).toHaveAttribute('href', '/vote/senate/119/1/371');
-    expect(screen.queryByRole('link', { name: 'Next roll call, vote 373' })).toBeNull();
-    expect(screen.getByText('senate.gov roll-call XML · /api/vote/senate/119/1/372')).toBeInTheDocument();
-    expect(screen.getByRole('navigation', { name: 'Breadcrumb' })).toBeInTheDocument();
-    // senators link to their pages once matched to the member list
-    await waitFor(() => expect(screen.getByRole('link', { name: 'Wyden' })).toHaveAttribute('href', '/member/W000779'));
-  }, 10_000);
-
-  test('a measure that is not a bill, amendment or nomination is plain text', async () => {
-    stub = stubFetch({
-      '/api/vote/senate/119/1/371': { body: rollCall({ roll: 371, question: 'On Passage' }) },
-      '/api/votes/senate/119/1': { body: senateVoteList({ votes: [senateVoteListItem({ roll: 371, issue: 'Quorum call', title: 'Live quorum' })] }) },
-    });
-    renderWithStore(<SenateVoteView {...props} roll={371} />, { config: { demoKey: true } });
-    expect(await screen.findByText(/Quorum call · Live quorum/)).toBeInTheDocument();
-    expect(screen.queryByRole('link', { name: 'Quorum call · Live quorum' })).toBeNull();
-  });
-
-  test('the measure from the vote menu links when it is a bill', async () => {
-    stub = stubFetch({
-      '/api/vote/senate/119/1/371': { body: rollCall({ roll: 371, question: 'On Passage', document: '', documentTitle: '', majority: '' }) },
-      '/api/votes/senate/119/1': { body: senateVoteList({ votes: [senateVoteListItem({ roll: 371, issue: 'H.R. 1', title: 'One Big Beautiful Bill Act' }), senateVoteListItem({ roll: 372 })] }) },
-    });
-    renderWithStore(<SenateVoteView {...props} roll={371} />, { config: { demoKey: true } });
-    expect(await screen.findByRole('link', { name: 'H.R. 1 · One Big Beautiful Bill Act' })).toHaveAttribute('href', '/bill/119/hr/1');
     expect(screen.getByText(/link to their member pages with an API key/)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Next roll call, vote 372' })).toBeInTheDocument();
-    expect(screen.queryByText(/Majority required/)).toBeNull();
+    expect(screen.getByText('senate.gov roll-call XML · /api/vote/senate/119/2/301')).toBeInTheDocument();
+    expect(screen.queryByRole('navigation', { name: 'Breadcrumb' })).toBeNull();
+  }, 15_000);
+
+  test('with a key, senators link to their pages and there is no note', async () => {
+    show({ members: [voteMember({ bioguideId: undefined })] }, [item()], { demoKey: false });
+    expect(await screen.findByRole('link', { name: 'Wyden' })).toHaveAttribute('href', '/member/W000779');
+    expect(screen.queryByText(/with an API key/)).toBeNull();
   });
 
-  test('without a menu entry it falls back to the document or the description', async () => {
-    stub = stubFetch({
-      '/api/vote/senate/119/1/372': { body: rollCall({ question: '', majority: '' }) },
-      '/api/votes/senate/119/1': { status: 500, body: { error: 'no menu' } },
-    });
-    const { unmount } = renderWithStore(<SenateVoteView {...props} />, { config: { demoKey: true } });
-    expect(await screen.findByRole('heading', { level: 1, name: 'Roll call 372' })).toBeInTheDocument();
-    expect(screen.getByText(/PN 100/)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Next roll call, vote 373' })).toBeInTheDocument();
-    unmount();
+  test('an amendment to a bill is titled with the bill, and lists both', async () => {
+    show(
+      { document: undefined, documentTitle: undefined, amendment: 'S.Amdt. 6883', amendmentTo: 'H.R. 2347', questionShort: 'On the Amendment', resultShort: 'Amendment Agreed to' },
+      [item({ issue: 'H.R. 2347', title: 'Something else' })],
+      { demoKey: false },
+    );
+    expect(await screen.findByRole('heading', { level: 1, name: 'The bill as it is now' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'S.Amdt. 6883' })).toHaveAttribute('href', '/amendment/119/samdt/6883');
+    expect(screen.getByRole('link', { name: 'H.R. 2347' })).toHaveAttribute('href', '/bill/119/hr/2347');
+  });
 
-    stub.restore();
-    stub = stubFetch({
-      '/api/vote/senate/119/1/372': { body: rollCall({ document: '', documentTitle: '', description: 'A description', date: 'August 10, 2021,  12:00 PM', result: '' }) },
-      '/api/votes/senate/119/1': { status: 500, body: { error: 'no menu' } },
-    });
-    renderWithStore(<SenateVoteView {...props} />, { config: { demoKey: true } });
-    expect(await screen.findByText(/A description/)).toBeInTheDocument();
-    expect(screen.getByText(/Senate record vote 372 · August 10, 2021/)).toBeInTheDocument();
+  test('an impeachment: yes and no, with what a yes means said once', async () => {
+    show({ document: undefined, documentTitle: undefined, questionShort: 'Guilty or Not Guilty', resultShort: 'Not Guilty', members: split(48, 52) }, [item({ issue: '' })]);
+    await ready();
+    expect(screen.getByRole('heading', { level: 1, name: 'Guilty or Not Guilty' })).toBeInTheDocument();
+    expect(screen.getAllByText(/A yes is a vote of guilty\./)).toHaveLength(1);
+    expect(within(screen.getByRole('table')).getByRole('row', { name: /Total/ })).toHaveTextContent('Total48520');
+  }, 15_000);
+
+  test('a treaty', async () => {
+    show(
+      { document: 'Treaty Doc. 117-3', documentTitle: 'Protocols', questionShort: 'On the Resolution of Ratification', resultShort: 'Resolution of Ratification Agreed to', majority: '2/3' },
+      [item({ issue: 'Treaty Doc. 117-3', title: 'Resolution of Ratification for Treaty Document No. 117-3' })],
+    );
+    await ready();
+    expect(screen.getByRole('link', { name: 'Treaty Doc. 117-3' })).toHaveAttribute('href', '/treaty/117/3');
+    expect(fact('Needed')).toHaveTextContent('Two thirds');
+  });
+
+  test('cloture never says passed or confirmed', async () => {
+    show({ questionShort: 'On the Cloture Motion', resultShort: 'Cloture Motion Agreed to', majority: '3/5' }, [item({ result: 'Agreed to', title: 'Motion to Invoke Cloture: Zachary Paul West' })]);
+    await ready();
+    expect(band()).toContain('Cloture Motion Agreed to, 51 to 46, on December 10.');
+    expect(band()).not.toMatch(/passed|confirmed/i);
+    expect(fact('Needed')).toHaveTextContent('Three fifths');
+  });
+
+  test('a measure with nothing to link to has no fact of its own', async () => {
+    show({ document: 'Quorum call', questionShort: 'On Something' }, [item({ issue: 'Quorum call', title: 'Live quorum' })]);
+    await ready();
+    expect(screen.queryByText(/^(Bill|Nomination|Treaty)$/, { selector: 'dt' })).toBeNull();
+  });
+
+  test('without a menu entry the vote still shows, with a next link', async () => {
+    show({}, []);
+    await ready();
+    expect(fact('Result')).toHaveTextContent('Nomination Confirmed');
+    expect(screen.getByRole('link', { name: 'Next roll call, vote 302' })).toBeInTheDocument();
   });
 
   test('a first roll call has no previous link', async () => {
-    stub = stubFetch({ '/api/vote/senate/119/1/1': { body: rollCall({ roll: 1 }) }, '/api/votes/senate/119/1': { body: senateVoteList() } });
+    stub = stubFetch({ '/api/vote/senate/119/2/1': { body: rollCall({ roll: 1 }) }, [MENU]: { body: senateVoteList() } });
     renderWithStore(<SenateVoteView {...props} roll={1} />, { config: { demoKey: true } });
-    await screen.findByRole('heading', { level: 1 });
+    await ready();
     expect(screen.queryByRole('link', { name: /Previous roll call/ })).toBeNull();
     expect(screen.getByRole('link', { name: 'Next roll call, vote 2' })).toBeInTheDocument();
   });
 
-  test('a failed load shows the error under the breadcrumbs', async () => {
-    stub = stubFetch({ '/api/vote/senate/119/1/372': { status: 404, body: { error: 'Roll call not found' } }, '/api/votes/senate/119/1': { body: senateVoteList() } });
+  test('loading, then a failure with a retry under the named band', async () => {
+    const user = userEvent.setup();
+    stub = stubFetch({ [VOTE]: { status: 404, body: { error: 'Roll call not found' } }, [MENU]: { body: senateVoteList() } });
+    const release = stub.hold(VOTE);
     renderWithStore(<SenateVoteView {...props} />, { config: { demoKey: true } });
-    expect(await screen.findByText(/not found|404/i)).toBeInTheDocument();
-    expect(screen.getByRole('navigation', { name: 'Breadcrumb' })).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('Loading Senate vote 301');
+    expect(screen.getByRole('heading', { level: 1, name: 'Senate vote 301' })).toBeInTheDocument();
+    release();
+    expect(await screen.findByRole('alert')).toHaveTextContent('Roll call not found');
+    expect(screen.getByRole('link', { name: 'Previous roll call, vote 300' })).toBeInTheDocument();
+    stub.restore();
+    stub = stubFetch({ [VOTE]: { body: senateVote301() }, [MENU]: { body: senateVoteList() } });
+    await user.click(screen.getByRole('button', { name: 'Try again' }));
+    expect(await ready()).toBeInTheDocument();
   });
 });
