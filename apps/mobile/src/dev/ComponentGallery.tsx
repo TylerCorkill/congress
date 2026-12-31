@@ -43,11 +43,13 @@ import * as CardStories from '@congress/ui/stories/Card';
 import * as CheckboxStories from '@congress/ui/stories/Checkbox';
 import * as DivergingBarsStories from '@congress/ui/stories/DivergingBars';
 import * as PaginationStories from '@congress/ui/stories/Pagination';
+import * as PartyVoteTableStories from '@congress/ui/stories/PartyVoteTable';
 import * as PillStories from '@congress/ui/stories/Pill';
 import * as ShareBarsStories from '@congress/ui/stories/ShareBars';
 import * as StateTileMapStories from '@congress/ui/stories/StateTileMap';
 import * as TextFieldStories from '@congress/ui/stories/TextField';
 import * as TooltipStories from '@congress/ui/stories/Tooltip';
+import * as VoteTotalsStories from '@congress/ui/stories/VoteTotals';
 
 // The component gallery (development builds only: /dev/components, e.g.
 // `xcrun simctl openurl booted congress://dev/components`): every @congress/ui component's
@@ -361,6 +363,8 @@ function Presentational() {
         />
       </Group>
       <Group fill title="StateTileMap" stories={StateTileMapStories as StoryModule} />
+      <Group fill title="VoteTotals" stories={VoteTotalsStories as StoryModule} />
+      <Group fill title="PartyVoteTable" stories={PartyVoteTableStories as StoryModule} />
     </>
   );
 }
