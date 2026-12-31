@@ -17,7 +17,8 @@ export function VoteTotals({ yes, no, compact, style }: VoteTotalsProps & { styl
       </Text>
     ) : (
       <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 4 }}>
-        <Text token="voteTotal" family="serif" tone={tone} num maxFontSizeMultiplier={maxScale.chart}>
+        {/* iOS clips the top of the digits at the web's line height of 1, so the line is taller here. */}
+        <Text token="voteTotal" family="serif" tone={tone} num maxFontSizeMultiplier={maxScale.chart} style={{ lineHeight: Math.round(t.text('voteTotal').fontSize! * 1.2) }}>
           {voteCount(count)}
         </Text>
         <Text token="item" weight={700} tone={tone} maxFontSizeMultiplier={maxScale.chart}>

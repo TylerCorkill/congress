@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import { ActivityIndicator, View } from 'react-native';
+import { View } from 'react-native';
 import { Provider } from 'react-redux';
 import { DarkTheme, DefaultTheme, SplashScreen, ThemeProvider, type Theme as NavTheme } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
@@ -99,18 +99,22 @@ export function AppProviders({ children }: { children: ReactNode }) {
     if (ready) void SplashScreen.hideAsync();
   }, [ready]);
 
-  // Under the splash screen at launch; on a retry, a spinner.
+  // Under the splash screen at launch; on a retry, still text (the design has no motion).
   if (!fontsReady) return null;
+  // Screens without a header draw on the page colour: dark status-bar content in Marble.
+  const onPage = t.scheme === 'dark' ? 'light' : 'dark';
   if (!boot)
     return (
-      <View style={{ flex: 1, justifyContent: 'center', backgroundColor: t.colors.bg }}>
-        <ActivityIndicator color={t.colors.accent} accessibilityLabel="Connecting" />
+      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: t.colors.bg }}>
+        <StatusBar style={onPage} />
+        <Text tone="muted">Connecting</Text>
       </View>
     );
   return (
     <ThemeProvider value={theme}>
-      {/* Headers are the web's dark masthead in both schemes: light status-bar content. */}
-      <StatusBar style="light" />
+      {/* Headers are the web's dark masthead in both schemes: light status-bar content.
+          "Can't reach the server" has no header. */}
+      <StatusBar style={'store' in boot ? 'light' : onPage} />
       <NavigationBar style={t.scheme === 'dark' ? 'light' : 'dark'} />
       {'store' in boot ? (
         <Provider store={boot.store}>

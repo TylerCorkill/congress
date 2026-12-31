@@ -17,8 +17,10 @@ type LabelProps = Parameters<Extract<BottomTabNavigationOptions['tabBarLabel'], 
 // the label that shows is drawn over it.
 function TabLabel({ focused, color, position, children }: LabelProps) {
   const t = useTheme();
-  // iOS shows the large content viewer on a long press in place of font scaling.
-  const scaling = { numberOfLines: 1, allowFontScaling: Platform.OS !== 'ios', maxFontSizeMultiplier: 1.2 };
+  const { width } = useWindowDimensions();
+  // iOS shows the large content viewer on a long press in place of font scaling. A fifth of
+  // a narrow phone has no room for "Members" any larger than its own size.
+  const scaling = { numberOfLines: 1, allowFontScaling: Platform.OS !== 'ios', maxFontSizeMultiplier: width < 380 ? 1 : 1.2 };
   return (
     // Beside the icon, the margins the built-in label has.
     <View style={position === 'beside-icon' ? { marginStart: 5, marginEnd: 12 } : undefined}>

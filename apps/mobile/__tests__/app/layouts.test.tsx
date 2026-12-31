@@ -34,6 +34,7 @@ const header = (scheme: 'light' | 'dark') => ({
   headerShadowVisible: false,
   headerBackButtonDisplayMode: 'minimal',
   statusBarStyle: 'light',
+  headerUserInterfaceStyle: 'dark',
   contentStyle: { backgroundColor: colors[scheme].bg },
 });
 
