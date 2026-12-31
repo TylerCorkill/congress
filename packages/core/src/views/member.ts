@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import { congressApi, useGetMemberByBioguideIdQuery, useGetMemberCosponsoredLegislationQuery, useGetMemberSponsoredLegislationQuery } from '@congress/api/generated';
 import type { MemberDetail, SponsoredItem } from '@congress/api/types';
-import { withStatus, type BillLike } from '../bills';
+import { billListRow, withStatus, type BillLike } from '../bills';
 import { allPages, useAsync, useNow } from '../fetching';
 import { areaCounts, areaOf, FIRST_CONGRESS, itemOf, NO_AREA } from '../fingerprint';
 import { ordinal, PAGE_SIZE, PARTY_NAME, partyKey, stateCode, STATES, type PartyKey } from '../format';
@@ -149,6 +149,10 @@ export function termRows(m: MemberDetail): TermRow[] {
   });
 }
 
+/** The Terms rows as labelled facts: the years, then the chamber, district and Congresses. */
+export const termFacts = (rows: TermRow[]) =>
+  rows.map((r) => ({ label: r.years, value: [r.chamber, r.district, r.congresses].filter(Boolean).join(', ') || r.years }));
+
 // ---------- the subjects' words ----------
 
 /** How many subjects a page shows before "Show all subjects". */
@@ -211,6 +215,9 @@ export function useMember({ id, tab, offset, fp }: MemberParams) {
   // A fingerprint tile swaps the list for that policy area's bills.
   const [filtered, setFiltered] = useState<PickedList | null>(null);
   const [fpPick, setFpPick] = useState<string | null>(null);
+  const now = useNow();
+  const withWords = (list: SponsoredItem[]) => list.map((b) => withStatus(b as SponsoredItem & BillLike));
+  const rowsOf = (list: ReturnType<typeof withWords>) => list.map((b) => billListRow(b, now));
 
   const m = memberQ.data?.member;
   const code = stateCode(m?.state);
@@ -236,7 +243,10 @@ export function useMember({ id, tab, offset, fp }: MemberParams) {
     pageSize: PAGE_SIZE,
     /** The fingerprint tile picked, and the list it swapped in. */
     fpPick,
-    filtered: filtered && { ...filtered, bills: filtered.bills.map((b) => withStatus(b as SponsoredItem & BillLike)) },
+    filtered: filtered && (() => {
+      const bills = withWords(filtered.bills);
+      return { ...filtered, bills, rows: rowsOf(bills) };
+    })(),
     /** "Show N more" of a picked list. */
     showMore: () => setFiltered((f) => (f ? { ...f, shown: f.shown + FILTER_PAGE } : f)),
     clearPick,
@@ -273,7 +283,7 @@ export function useMember({ id, tab, offset, fp }: MemberParams) {
   const party = latestParty(m.partyHistory);
   const listData = tab === 'sponsored' ? sponsoredQ.data?.sponsoredLegislation : cosponsoredQ.data?.cosponsoredLegislation;
   // Amendments come back with no bill type; leave them out of the bill list.
-  const bills = (listData || []).filter((b) => b.type && b.number).map((b) => withStatus(b as SponsoredItem & BillLike));
+  const bills = withWords((listData || []).filter((b) => b.type && b.number));
   const linked: LinkedGroup[] = [
     { section: 'Delegation', items: code ? [{ label: `Members from ${m.state}`, href: withParams('/members', { state: code }) }] : [] },
     {
@@ -312,6 +322,8 @@ export function useMember({ id, tab, offset, fp }: MemberParams) {
       sponsoredCount: m.sponsoredLegislation?.count ?? 0,
       tabCounts: { sponsored: m.sponsoredLegislation?.count ?? 0, cosponsored: m.cosponsoredLegislation?.count ?? 0 } as Record<MemberTab, number>,
       bills,
+      /** The tab's list as rows (billListRow). */
+      rows: rowsOf(bills),
       total: listQ.data?.pagination?.count ?? 0,
     },
   };
