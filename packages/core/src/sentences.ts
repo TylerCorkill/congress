@@ -215,3 +215,142 @@ export function billStatus(bill: StatusBill, actions: readonly SentenceAction[],
   }
   return plain(`${withDate(opening(bill), read[passage].date, now)} ${since.text}`);
 }
+
+// ---------- nominations (CR-118) ----------
+// The same rules as above, for a record with no bill type: a status line (the newest action that
+// moves the record) and one sentence per action for the history, which leaves the date to the row.
+
+export type RecordAction = { text?: string; actionDate?: string };
+
+/** How the record came out, when the status sentence says so. */
+export type RecordResult = 'Confirmed' | 'Returned' | 'Withdrawn';
+
+export type RecordStatus = BillStatus & {
+  /** The action the sentence was read from; unset when it came from the record's own dates. */
+  action?: RecordAction;
+  result?: RecordResult;
+};
+
+export type ActionReading<K extends string> = {
+  /** 'skip': a step that moves nothing. 'other': no rule fits. */
+  kind: K | 'skip' | 'other';
+  /** The history sentence, or the official text. */
+  text: string;
+  plain: boolean;
+  /** The Senate record vote the text cites. */
+  vote?: number;
+};
+
+// Trailing references to the Congressional Record.
+const REFERENCE = /\s*\((?:consideration|text|CR)\b[^()]*\)\s*$/;
+const RECORD_VOTE = /\.?\s*Record Vote (?:Number|No)\.?:?\s*(\d+)/i;
+
+// The official text as the rules match it: no reference, vote number or closing period.
+function bare(text: string): { t: string; vote?: number } {
+  let t = text.trim();
+  while (REFERENCE.test(t)) t = t.replace(REFERENCE, '');
+  const vote = RECORD_VOTE.exec(t);
+  return { t: t.replace(RECORD_VOTE, '').replace(/\.$/, ''), vote: vote ? Number(vote[1]) : undefined };
+}
+
+const to = (yes: string | number, no: string | number) => `${yes}\u00a0to\u00a0${no}`;
+const on = (date: string | undefined, now: Date) => (date ? ` on ${sentenceDate(date.slice(0, 10), now)}` : '');
+const TALLY = '(\\d+) ?- ?(\\d+)';
+// Newest first; actions of one day keep the order given.
+const newestFirst = <A extends RecordAction>(actions: readonly A[]) => [...actions].sort((a, b) => (b.actionDate ?? '').localeCompare(a.actionDate ?? ''));
+
+// The Senate's committees. A name not listed (or more after it) is left as the official text.
+const SENATE_COMMITTEE = `((?:Select )?Committee on (?:${[
+  'Aging', 'Agriculture, Nutrition, and Forestry', 'Appropriations', 'Armed Services', 'Banking, Housing, and Urban Affairs',
+  'the Budget', 'Commerce, Science, and Transportation', 'Energy and Natural Resources', 'Environment and Public Works',
+  'Finance', 'Foreign Relations', 'Health, Education, Labor, and Pensions', 'Homeland Security and Governmental Affairs',
+  'Indian Affairs', 'Intelligence', 'the Judiciary', 'Rules and Administration', 'Small Business and Entrepreneurship',
+  "Veterans' Affairs",
+].join('|')}))`;
+
+export type NominationKind = 'referred' | 'requested' | 'hearing' | 'ordered' | 'reported' | 'calendar' | 'cloture' | 'confirmed' | 'voice' | 'withdrawn' | 'returned';
+
+type Match = { kind: NominationKind | 'skip'; history?: string; status?: (date: string) => string };
+
+type Rule = { re: RegExp; read: (m: RegExpExecArray) => Match };
+const rule = (pattern: string, read: Rule['read']): Rule => ({ re: new RegExp(`^(?:${pattern})$`), read });
+const skip = (pattern: string): Rule => rule(pattern, () => ({ kind: 'skip' }));
+
+const NOMINATION_RULES: Rule[] = [
+  rule(`Confirmed by the Senate by Yea-Nay Vote\\. ${TALLY}`, (m) => ({
+    kind: 'confirmed', history: `Confirmed by a yea-nay vote, ${to(m[1], m[2])}.`, status: (d) => `Confirmed ${to(m[1], m[2])}${d}.`,
+  })),
+  rule('Confirmed by the Senate by Voice Vote', () => ({ kind: 'voice', history: 'Confirmed by voice vote.', status: (d) => `Confirmed by voice vote${d}.` })),
+  rule(
+    "Placed on (?:the )?Senate Executive Calendar(?:\\. Calendar No\\. (?:\\d+|DESK))?(?:\\. Subject to (?:the )?nominee['\u2019]s commitment to respond to requests to appear and testify before any duly constituted committee of the Senate)?",
+    () => ({ kind: 'calendar', history: 'Placed on the Senate calendar.', status: (d) => `On the Senate calendar${d.replace(' on ', ' since ')}.` }),
+  ),
+  rule('Received message of withdrawal of nomination from the President', () => ({
+    kind: 'withdrawn',
+    history: "The Senate received the President's message withdrawing it.",
+    status: (d) => (d ? `Withdrawn. The Senate received the President's message${d}.` : 'Withdrawn.'),
+  })),
+  rule('Returned to the President (?:under|pursuant to) the provisions of (?:Senate )?Rule XXXI\\b[^.]*', () => ({
+    kind: 'returned', history: 'Returned to the President.', status: (d) => `Returned to the President${d}.`,
+  })),
+  rule(`Received in the Senate and referred to the ${SENATE_COMMITTEE}`, (m) => ({
+    kind: 'referred', history: `Received in the Senate and sent to the ${m[1]}.`, status: (d) => `Sent to the ${m[1]}${d}.`,
+  })),
+  rule(`Referred to the ${SENATE_COMMITTEE},? as requested by Senator [A-Z][A-Za-z.' -]+`, (m) => ({ kind: 'requested', status: (d) => `Sent to the ${m[1]}${d}.` })),
+  rule(`${SENATE_COMMITTEE}\\. Hearings held`, (m) => ({
+    kind: 'hearing', history: `The ${m[1]} held a hearing.`, status: (d) => `The ${m[1]} held a hearing${d}.`,
+  })),
+  rule(`${SENATE_COMMITTEE}\\. Ordered to be reported favorably`, (m) => ({
+    kind: 'ordered', history: `The ${m[1]} voted to report it favorably.`, status: (d) => `The ${m[1]} voted to report it favorably${d}.`,
+  })),
+  rule(`Reported by Senator [A-Z][A-Za-z' -]+, ${SENATE_COMMITTEE}(?:, without printed report|, with printed Ex\\. Rept\\. [\\d-]+)?`, (m) => ({
+    kind: 'reported', history: `The ${m[1]} reported it.`, status: (d) => `The ${m[1]} reported it${d}.`,
+  })),
+  rule(`Cloture (?:on the nomination )?invoked (?:in Senate )?by Yea-Nay Vote\\. ${TALLY}`, (m) => ({ kind: 'cloture', history: `Agreed to limit debate, ${to(m[1], m[2])}.` })),
+  // Steps that move nothing. A motion that could move it (to reconsider, recommit or discharge,
+  // agreed to) matches none of these.
+  skip('(?:Upon reconsideration, )?[Cc]loture (?:on [^.]*?)?(?:not )?invoked\\b.*'),
+  skip('(?:Second )?[Cc]loture motion\\b.*'),
+  skip('By unanimous consent agreement,? (?:debate|vote|cloture|the mandatory quorum|mandatory quorum)\\b(?!.*\\b(?:confirmed|withdrawn|returned|recommit)).*'),
+  skip('Motion to proceed\\b.*'),
+  skip('Motion (?:by Senator .+? )?to reconsider (?:tabled|laid on the table|made|entered)\\b.*'),
+  skip('Motion (?:by Senator .+? )?to table the motion to reconsider\\b.*'),
+  skip('(?:On )?[Mm]otion (?:by Senator .+? )?to (?:discharge|recommit|table)\\b.*\\b(?:rejected|not agreed to)\\b.*'),
+  skip(`(?:${SENATE_COMMITTEE}\\. )?Committee requested information (?:was )?received`),
+  skip('Considered by Senate'),
+];
+
+// The first rule that fits, with the official text's vote.
+function readNomination(official: string): Partial<Match> & { vote?: number } {
+  const { t, vote } = bare(official);
+  for (const { re, read } of NOMINATION_RULES) {
+    const m = re.exec(t);
+    if (m) return { ...read(m), vote };
+  }
+  return { vote };
+}
+
+/** One action for the history: our sentence, or the official text. Null with no text. */
+export function nominationAction(action: RecordAction): ActionReading<NominationKind> | null {
+  const official = action.text?.trim();
+  if (!official) return null;
+  const { kind = 'other', history, vote } = readNomination(official);
+  return { kind, text: history ?? official, plain: !!history, vote };
+}
+
+const RESULTS: Partial<Record<NominationKind, RecordResult>> = { confirmed: 'Confirmed', voice: 'Confirmed', withdrawn: 'Withdrawn', returned: 'Returned' };
+
+/**
+ * A nomination's status, from its whole action list, or its latest action alone until that
+ * loads. Steps along the way are passed over; an action no rule fits is shown word for word.
+ */
+export function nominationStatusSentence(actions: readonly RecordAction[] | undefined, latest: RecordAction | undefined, now: Date): RecordStatus | null {
+  const list = newestFirst((actions?.length ? actions : latest ? [latest] : []).filter((a) => a.text?.trim()));
+  for (const action of list) {
+    const { kind, status } = readNomination(action.text!);
+    if (kind === 'skip') continue;
+    if (!status) return { text: action.text!.trim(), plain: false, action };
+    return { text: status(on(action.actionDate, now)), plain: true, action, result: RESULTS[kind!] };
+  }
+  return list.length ? { text: list[0].text!.trim(), plain: false, action: list[0] } : null;
+}
