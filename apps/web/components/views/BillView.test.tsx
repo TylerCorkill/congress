@@ -269,6 +269,23 @@ describe('BillView: the three sections', () => {
     expect(screen.getByRole('tab', { name: /Summaries/ })).toHaveAttribute('aria-selected', 'true');
   });
 
+  test('"Read more" moves focus to the Summaries tab; a new-tab click is the browser\u2019s', async () => {
+    const user = userEvent.setup();
+    stub = stubFetch(voteRoutes());
+    Element.prototype.scrollIntoView = jest.fn();
+    const { navigator } = await renderWithStore(<BillView {...props} />);
+    const link = await screen.findByRole('link', { name: 'Read more under Summaries' });
+    for (const how of [{ metaKey: true }, { ctrlKey: true }, { shiftKey: true }, { button: 1 }]) fireEvent.click(link, how);
+    // the page stayed as it was: the new tab or window is the browser's
+    expect(screen.getByRole('tab', { name: /Summaries/ })).toHaveAttribute('aria-selected', 'false');
+    expect(navigator.push).not.toHaveBeenCalled();
+    link.focus();
+    await user.keyboard('{Enter}');
+    const tab = screen.getByRole('tab', { name: /Summaries/ });
+    expect(tab).toHaveAttribute('aria-selected', 'true');
+    expect(tab).toHaveFocus();
+  });
+
   test('a summary that fails is that section\u2019s alone, and can be tried again', async () => {
     stub = stubFetch(voteRoutes({ [`${B}/summaries`]: { status: 500, body: { error: 'No summaries today' } } }));
     await renderWithStore(<BillView {...props} />);

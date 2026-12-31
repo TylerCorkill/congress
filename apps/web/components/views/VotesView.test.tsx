@@ -284,3 +284,14 @@ describe('VotesView with its own hook', () => {
     await waitFor(() => expect(senateDetails().length).toBeGreaterThan(0));
   });
 });
+
+describe('VotesView: a list that failed', () => {
+  test('each notice can try again, and focus moves to the count line', async () => {
+    const user = userEvent.setup();
+    const refresh = jest.fn();
+    show({ errors: ['Senate roll calls: down'], page: [], items: [], sorted: [], countLine: '', refresh });
+    await user.click(screen.getByRole('button', { name: 'Try again' }));
+    expect(refresh).toHaveBeenCalled();
+    expect(screen.getByRole('status')).toHaveFocus();
+  });
+});

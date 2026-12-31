@@ -181,7 +181,9 @@ export function useVotesView({ chamber, congress, session: sessionParam, result,
   const senate2 = useGetSenateVoteListQuery({ congress, session: 2 }, { skip: !probe || !wantSenate });
   const house2 = useGetHouseVotesByCongressAndSessionQuery({ congress, session: 2, limit: 1 }, { skip: !probe || !wantHouse });
   const settled = (q: { isUninitialized: boolean; isFetching: boolean; data?: unknown; error?: unknown }) => q.isUninitialized || (!q.isFetching && (q.data || q.error));
-  const s2Empty = probe && settled(senate2) && settled(house2) && !senate2.data?.votes.length && !house2.data?.houseRollCallVotes?.length;
+  // A failed request isn't an empty session: the page stays on session 2 and says so.
+  const s2Empty =
+    probe && settled(senate2) && settled(house2) && !senate2.error && !house2.error && !senate2.data?.votes.length && !house2.data?.houseRollCallVotes?.length;
   const session = sessionParam || (s2Empty ? 1 : dflt);
 
   // "Map every vote" and "Load every House tally" hold for one Congress, session and chamber.
@@ -339,7 +341,8 @@ export function useVotesView({ chamber, congress, session: sessionParam, result,
   const needle = pageFilter.trim();
   const items = needle ? listRows.filter((r) => matchesFilter(needle, [r.number, r.title, r.question, r.result])) : listRows;
   const resultFilter = result === 'passed' || result === 'failed' ? result : '';
-  const countLine = loading
+  // Nothing to count over an empty or failed list: the list's own message says so.
+  const countLine = loading || !page.length
     ? ''
     : needle
       ? items.length
@@ -405,6 +408,8 @@ export function useVotesView({ chamber, congress, session: sessionParam, result,
       bump();
       retry();
       if (wantSenate) void senate.refetch();
+      // a failed probe would keep holding the default session
+      if (house2.isError) void house2.refetch();
     },
     /** A refresh is under way (the lists are loaded and reloading). */
     refreshing: refreshKey > 0 && ((wantHouse && house.loading) || (wantSenate && senate.isFetching)),

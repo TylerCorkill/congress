@@ -242,3 +242,22 @@ describe('VotesScreen', () => {
     expect(screen.getAllByTestId('key-required')).toHaveLength(2);
   });
 });
+
+describe('VotesScreen: a change of session', () => {
+  test('the map, the margin chart and the count\u2019s live region stay while it loads', async () => {
+    stub = stubFetch(routes());
+    const view = await renderWithStore(<VotesScreen {...params()} />);
+    await loaded();
+    const region = () => screen.root!.queryAll((n) => n.props.accessibilityLiveRegion === 'polite')[0];
+    await fireEvent.press(screen.getByRole('button', { name: 'Hide chart' }));
+    const release = stub.hold();
+    await view.rerender(<VotesScreen {...params({ congress: '118', session: '2' })} />);
+    expect(screen.getByText('Loading roll calls…')).toBeTruthy();
+    expect(screen.getByText('Where the parties split')).toBeTruthy();
+    expect(screen.getByText('Margin of each vote')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Show chart' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Map every vote' }).props.accessibilityState).toMatchObject({ disabled: true });
+    expect(region()).toBeTruthy();
+    release();
+  });
+});

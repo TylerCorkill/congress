@@ -114,10 +114,16 @@ export function useBillsView({ congress, chamber, type, sort: sortParam, offset,
   const byType = useGetBillsByCongressAndBillTypeQuery({ ...page, ...dates, billType: isBillType(type) ? type : 'hr' }, { skip: !isBillType(type) });
   const all = useGetBillsByCongressQuery({ ...page, ...dates }, { skip: type === 'law' || isBillType(type) });
   const query = type === 'law' ? laws : isBillType(type) ? byType : all;
-  const bills = useMemo(() => ((query.data?.bills || []) as (BillListItem & BillLike)[]).map(withStatus), [query.data]);
-  const total = query.data?.pagination?.count ?? bills.length;
-  // While the next page or filter loads, the previous rows stay (dimmed).
-  const stale = query.isFetching && !query.currentData;
+  // Which list this is: paging and sorting stay within one. A query's own `data` can be
+  // another list's (each hook keeps its last answer), so keep the answer with its list.
+  const list = [congress, type, type === 'law' ? '' : from, type === 'law' ? '' : to].join('|');
+  const [held, setHeld] = useState({ list, data: query.currentData });
+  if (query.currentData && (held.data !== query.currentData || held.list !== list)) setHeld({ list, data: query.currentData });
+  const data = query.currentData ?? (held.list === list ? held.data : undefined);
+  const bills = useMemo(() => ((data?.bills || []) as (BillListItem & BillLike)[]).map(withStatus), [data]);
+  const total = data?.pagination?.count ?? bills.length;
+  // While the next page or sort of this list loads, the previous rows stay (dimmed).
+  const stale = query.isFetching && !query.currentData && !!data;
 
   // List items carry neither sponsor nor counts: look each bill up (6 at a time, cached
   // by the proxy) for its sponsor and supporters (sponsor + cosponsors). Skipped on the DEMO_KEY.
@@ -186,7 +192,7 @@ export function useBillsView({ congress, chamber, type, sort: sortParam, offset,
   const resetHref = changed ? withParams('/', { congress: params.congress }) : undefined;
 
   const body: BillsBody =
-    query.isFetching && !query.data
+    query.isFetching && !data
       ? 'loading'
       : query.error
         ? 'error'

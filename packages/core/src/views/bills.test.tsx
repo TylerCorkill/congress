@@ -4,7 +4,7 @@ import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import { renderHookWithStore } from '@congress/test-utils/render';
 import { billDetail, billDetailSparse, billEnvelope, billListItem, billListItemSparse, billsEnvelope } from '@congress/test-utils/fixtures/bills';
 import { currentCongress } from '../format';
-import { parseBillsParams } from '../routeParams';
+import { parseBillsParams, type BillsParams } from '../routeParams';
 import { useBillsView } from './bills';
 
 let stub: FetchStub;
@@ -264,5 +264,46 @@ describe('useBillsView', () => {
     stub = stubFetch({});
     const { result } = renderHookWithStore(() => useBillsView({ ...params(), type: 'weird' }));
     expect(result.current.chips[0]?.label).toBe('weird (weird)');
+  });
+});
+
+describe('useBillsView: one list\u2019s rows and count never show under another', () => {
+  const lists = () => ({
+    '/api/cg/bill/119': { body: billsEnvelope([billListItem({ title: 'All list' })], { pagination: { count: 16000 } }) },
+    '/api/cg/bill/119/hr': { body: billsEnvelope([billListItem({ title: 'House list' }), billListItem({ number: '2' })], { pagination: { count: 9000 } }) },
+  });
+  const start = () => renderHookWithStore((p: BillsParams) => useBillsView(p), { initialProps: listParams(), config: { demoKey: true } });
+  const listParams = (over: Partial<BillsParams> = {}): BillsParams => ({ congress: 119, chamber: '', type: '', sort: '', offset: 0, from: '', to: '', limit: 50, ...over });
+
+  test('a new type, Congress or date range loads from empty, back and forth', async () => {
+    stub = stubFetch(lists());
+    const { result, rerender } = start();
+    await waitFor(() => expect(result.current.countLine).toBe('Showing 1 of 16,000 bills'));
+    const nothing = () => expect(result.current).toMatchObject({ body: 'loading', countLine: '', rows: [], total: 0, stale: false });
+    let release = stub.hold();
+    rerender(listParams({ chamber: 'house', type: 'hr' }));
+    nothing();
+    release();
+    await waitFor(() => expect(result.current.countLine).toBe('Showing 2 of 9,000 bills'));
+    // the all-types hook still holds its first answer, which is another date range's
+    release = stub.hold();
+    rerender(listParams({ from: '2025-01-01' }));
+    nothing();
+    rerender(listParams({ congress: 118 }));
+    nothing();
+    release();
+  });
+
+  test('paging, sorting and the page size keep the rows and the count while the next ones load', async () => {
+    stub = stubFetch(lists());
+    const { result, rerender } = start();
+    await waitFor(() => expect(result.current.countLine).toBe('Showing 1 of 16,000 bills'));
+    const release = stub.hold();
+    for (const over of [{ offset: 50 }, { sort: 'updated-asc' }, { limit: 20 }]) {
+      rerender(listParams(over));
+      expect(result.current).toMatchObject({ body: 'list', stale: true, countLine: 'Showing 1 of 16,000 bills', total: 16000 });
+    }
+    release();
+    await waitFor(() => expect(result.current.stale).toBe(false));
   });
 });
