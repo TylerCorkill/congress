@@ -3,6 +3,7 @@
 import { useHouseVote } from '@congress/core/views/houseVote';
 import { toError } from '@congress/core/fetching';
 import { Button, LoadingRows, Notice, RecordHero, RecordSection } from '@congress/ui';
+import { SeatChart } from '../../charts/seats';
 import { SourceCard } from '../../page';
 import { MemberVoteList, VoteActions, VoteBody, VoteOverview, VotePending } from '../../views/votes/parts';
 
@@ -39,7 +40,10 @@ export function HouseVoteView(props: { congress: number; session: 1 | 2; roll: n
       />
       <VoteBody>
         {/* A Speaker election is a vote for a name, so there is no party table. */}
-        <VoteOverview chamber="House" split={h.splitSentence} parties={v.voteQuestion === 'Election of the Speaker' ? [] : h.parties} facts={h.facts} />
+        <VoteOverview chamber="House" split={h.splitSentence} parties={v.voteQuestion === 'Election of the Speaker' ? [] : h.parties} facts={h.facts}>
+          {/* The member panel below reports loading and errors. */}
+          {members.data && <SeatChart members={members.data.members} />}
+        </VoteOverview>
         <RecordSection title="How each member voted">
           {members.isLoading ? (
             <LoadingRows label="Loading how members voted" />

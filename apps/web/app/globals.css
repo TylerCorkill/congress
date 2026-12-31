@@ -174,6 +174,33 @@
     border-radius: 50%;
   }
 
+  /* roll-call seat chart: the legend is centred under the half circle, its swatches sized
+     like the seats */
+  .seat-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .seat-chart .chart {
+    margin-top: 0;
+  }
+  .seat-chart .chart-legend {
+    justify-content: center;
+    gap: 8px 20px;
+    margin-top: 0;
+    color: var(--text);
+  }
+  .seat-chart .chart-legend span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .seat-chart .chart-legend i {
+    width: 14px;
+    height: 14px;
+    margin: 0;
+  }
+
   /* roll-call tally */
   .tally {
     width: 100%;

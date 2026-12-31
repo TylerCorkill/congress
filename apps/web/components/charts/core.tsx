@@ -118,9 +118,9 @@ export function Legend({ items }: { items: [color: string, text: string, style?:
   );
 }
 
-/** A core LegendItem list as <Legend> items (a ring is an outlined swatch). */
-export const legendOf = (items: LegendItem[]): [string, string, React.CSSProperties?][] =>
-  items.map((it) => (it.shape === 'ring' ? ['var(--surface)', it.text, { boxShadow: `inset 0 0 0 2px ${it.color}` }] : [it.color, it.text]));
+/** A core LegendItem list as <Legend> items (a ring is an outlined swatch, `ring` px thick). */
+export const legendOf = (items: LegendItem[], ring = 2): [string, string, React.CSSProperties?][] =>
+  items.map((it) => (it.shape === 'ring' ? ['var(--surface)', it.text, { boxShadow: `inset 0 0 0 ${ring}px ${it.color}` }] : [it.color, it.text]));
 
 // A small key/value table for tooltips, with a colored dot per row.
 export function TipTable({ rows }: { rows: [color: string | null, ...cells: ReactNode[]][] }) {

@@ -2,8 +2,9 @@
 
 import { useSenateVote } from '@congress/core/views/senateVote';
 import { RecordHero, RecordSection } from '@congress/ui';
-import { LegendItems, SourceCard } from '../page';
-import { MemberVoteList, SeatGrid, VoteActions, VoteBody, VoteOverview, VotePending } from './votes/parts';
+import { SeatChart } from '../charts/seats';
+import { SourceCard } from '../page';
+import { MemberVoteList, VoteActions, VoteBody, VoteOverview, VotePending } from './votes/parts';
 
 // A Senate roll call (/vote/senate/{congress}/{session}/{roll}). The vote, the measure and
 // the senators' Bioguide IDs come from useSenateVote (@congress/core/views/senateVote). The
@@ -33,18 +34,7 @@ export function SenateVoteView(props: { congress: number; session: number; roll:
       />
       <VoteBody>
         <VoteOverview chamber="Senate" split={v.splitSentence} parties={v.parties} facts={v.facts}>
-          {/* The seat chart takes this place (CR-8). */}
-          <div className="flex flex-col gap-3.5">
-            <SeatGrid members={data.members} />
-            <LegendItems
-              items={[
-                { label: 'Yes', color: 'var(--mark)' },
-                { label: 'No', color: 'var(--mark)', shape: 'ring' },
-                { label: 'Not voting', color: 'var(--border)' },
-              ]}
-            />
-            <p className="m-0 text-small text-muted">Dot color is the senator’s party: Democrat, Republican or Independent.</p>
-          </div>
+          <SeatChart members={data.members} />
         </VoteOverview>
         <RecordSection title="How each member voted">
           <MemberVoteList

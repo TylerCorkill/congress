@@ -1,10 +1,26 @@
-import { afterEach, describe, expect, test } from '@jest/globals';
+import { afterAll, afterEach, beforeAll, describe, expect, test } from '@jest/globals';
 import userEvent from '@testing-library/user-event';
 import { renderWithStore, screen, within } from '@congress/test-utils/render';
 import { stubFetch, type FetchStub, type StubRoutes } from '@congress/test-utils/fetchStub';
 import { billDetail, billEnvelope } from '@congress/test-utils/fixtures/bills';
 import { houseVote355, houseVoteDetailSparse, houseVoteEnvelope, houseVoteMembers, houseVoteMembersEnvelope, houseVotesEnvelope } from '@congress/test-utils/fixtures/houseVotes';
 import { HouseVoteView } from './votes';
+
+// jsdom lays nothing out, and the seat chart draws nothing without a width.
+const clientWidth = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'clientWidth')!;
+beforeAll(() => {
+  Object.defineProperty(HTMLElement.prototype, 'clientWidth', { configurable: true, get: () => 640 });
+});
+afterAll(() => {
+  Object.defineProperty(HTMLElement.prototype, 'clientWidth', clientWidth);
+});
+
+const seats = () => screen.queryByRole('img', { name: /one circle each/ });
+const noSeatChart = () => {
+  expect(seats()).toBeNull();
+  expect(document.querySelector('.seat-chart')).toBeNull();
+  expect(screen.queryByRole('button', { name: /data table/ })).toBeNull();
+};
 
 let stub: FetchStub;
 afterEach(() => stub?.restore());
@@ -49,6 +65,15 @@ describe('HouseVoteView', () => {
     expect(screen.getByRole('link', { name: 'Clerk XML' })).toHaveAttribute('href', 'https://clerk.house.gov/evs/2025/roll190.xml');
     expect(await screen.findByRole('link', { name: /Arrington/ })).toBeInTheDocument();
     expect(screen.getByText('api.congress.gov/v3/house-vote/119/2/355')).toBeInTheDocument();
+    // The seat chart draws the member list: one of each vote, an Independent voting present.
+    expect(screen.getByRole('img')).toHaveAccessibleName(
+      '4 members, one circle each, grouped by party. Filled circles voted yes, outlined circles voted no, small gray dots did not vote or voted present. Democrats: 0 yes, 1 no, 1 not voting. Independents: 0 yes, 0 no, 0 not voting, 1 present. Republicans: 1 yes, 0 no, 0 not voting.',
+    );
+    expect(seats()!.querySelectorAll('circle')).toHaveLength(4);
+    expect(screen.getByText('Democrat, no')).toBeInTheDocument();
+    screen.getByRole('button', { name: 'Show data table' }).focus();
+    await userEvent.setup().keyboard('{Enter}');
+    expect(screen.getByRole('button', { name: 'Hide data table' })).toBeInTheDocument();
     expect(screen.queryByRole('navigation', { name: 'Breadcrumb' })).toBeNull();
   }, 10_000);
 
@@ -68,10 +93,12 @@ describe('HouseVoteView', () => {
     const release = stub.hold(VOTE);
     renderWithStore(<HouseVoteView {...props} />);
     expect(screen.getByRole('status')).toHaveTextContent('Loading House vote 355');
+    noSeatChart();
     expect(screen.getByRole('heading', { level: 1, name: 'House vote 355' })).toBeInTheDocument();
     expect(screen.queryByRole('link')).toBeNull();
     release();
     expect(await screen.findByRole('alert')).toHaveTextContent('This vote can’t be shownupstream broke');
+    noSeatChart();
     expect(screen.getByRole('heading', { level: 1, name: 'House vote 355' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Previous roll call, vote 354' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Next roll call, vote 356' })).toBeInTheDocument();
@@ -93,12 +120,14 @@ describe('HouseVoteView', () => {
     stub = stubFetch(routes({ [MEMBERS]: { status: 500, body: { error: 'members broke' } } }));
     renderWithStore(<HouseVoteView {...props} />);
     expect(await screen.findByRole('alert')).toHaveTextContent('members broke');
+    noSeatChart();
     expect(screen.getByRole('heading', { name: 'How the House voted' })).toBeInTheDocument();
     stub.restore();
     stub = stubFetch(routes());
     const release = stub.hold(MEMBERS);
     await user.click(screen.getByRole('button', { name: 'Try again' }));
     expect(await screen.findByText('Loading how members voted')).toBeInTheDocument();
+    noSeatChart();
     release();
     expect(await screen.findByRole('link', { name: /Arrington/ })).toBeInTheDocument();
   });
@@ -107,6 +136,17 @@ describe('HouseVoteView', () => {
     stub = stubFetch(routes({ [MEMBERS]: { body: {} } }));
     renderWithStore(<HouseVoteView {...props} />);
     expect(await screen.findByRole('alert')).toHaveTextContent('Member votes unavailable.');
+  });
+
+  test.each([
+    ['an empty member list', []],
+    ['nobody voting yes or no', houseVoteMembers().results!.slice(2)],
+  ])('%s: no seat chart', async (_, results) => {
+    stub = stubFetch(routes({ [MEMBERS]: { body: houseVoteMembersEnvelope(houseVoteMembers({ results })) } }));
+    renderWithStore(<HouseVoteView {...props} />);
+    expect(await screen.findByRole('heading', { name: 'How the House voted' })).toBeInTheDocument();
+    expect(await screen.findByRole('searchbox', { name: 'Name or state' })).toBeInTheDocument();
+    noSeatChart();
   });
 
   test('the first vote has no previous, the last no next', async () => {
