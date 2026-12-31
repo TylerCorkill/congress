@@ -146,7 +146,9 @@ const RULES = [
     (m, type) => passed(type, 'House', Boolean(m[1])),
   ),
   rule(
-    `(?:Passed Senate|Resolution agreed to in Senate) ${AMENDMENT} ${HOW}`,
+    // An agreement to vote ("under the order of ...") may set how many votes it takes.
+    '(?:Passed Senate|Resolution agreed to in Senate)(?:, under the order of [\\d/]+)?' +
+      `(?:, having achieved \\d+ votes in the affirmative)?,? ${AMENDMENT} ${HOW}`,
     (m, type) => passed(type, 'Senate', m[1] !== 'without amendment'),
   ),
   rule(
@@ -214,6 +216,20 @@ export function readWording(text: string, type: string): Wording | null {
   }
   return null;
 }
+
+// One chamber agreeing to the other's amendment, or to a conference report. Not a wording with a
+// sentence of its own, but it moves a bill past the passage a page would otherwise still show. A
+// vote on a single amendment ("Amendment SA 12 agreed to") is not one.
+const BETWEEN = [
+  '(?:On motion (?:that the House |to )(?:suspend the rules and )?(?:agree|concur|recede)\\b.*Senate amendments?\\b.* Agreed to ' + HOW + ')',
+  '(?:Senate|House) (?:agreed to|concurred in) (?:the )?(?:House|Senate) [Aa]mendments?\\b.*',
+  'Pursuant to (?:the provisions of )?H\\. ?Res\\. \\d+,? .*\\bagreed to the Senate amendments?\\b.*',
+  `On (?:agreeing to|motion to suspend the rules and agree to) the conference report Agreed to ${HOW}`,
+  '(?:Senate|House) agreed to (?:the )?conference report\\b.*',
+];
+const AGREED_BETWEEN = new RegExp(`^(?:Resolving differences -- (?:House|Senate) actions: |Conference report agreed to in (?:House|Senate): )?(?:${BETWEEN.join('|')})$`);
+
+export const agreedBetweenChambers = (text: string) => AGREED_BETWEEN.test(cleanText(text));
 
 // How a stage is read from a single action: an action code, or words anywhere in the text. Looser
 // than the wordings above.
