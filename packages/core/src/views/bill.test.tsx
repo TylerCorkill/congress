@@ -598,9 +598,9 @@ describe('useBillPage: the facts and the related records', () => {
       { label: 'Introduced', value: 'December 9, 2026' },
       { label: 'Committee', value: 'Agriculture Committee', href: '/committee/house/hsag00' },
       { label: 'Subject', value: 'Agriculture and Food' },
-      { label: 'Cosponsors', value: '1', href: '/bill/119/hr/11270', tab: 'cosponsors' },
-      { label: 'Related bills', value: '7 bills', href: '/bill/119/hr/11270?tab=related', tab: 'related' },
-      { label: 'Text', value: '2 versions', href: '/bill/119/hr/11270?tab=text', tab: 'text' },
+      { label: 'Cosponsors', value: '1', name: '1 cosponsor', href: '/bill/119/hr/11270', tab: 'cosponsors' },
+      { label: 'Related bills', value: '7 bills', name: '7 bills related to this one', href: '/bill/119/hr/11270?tab=related', tab: 'related' },
+      { label: 'Text', value: '2 versions', name: '2 versions of the text', href: '/bill/119/hr/11270?tab=text', tab: 'text' },
     ]);
     expect(result.current.records.map((g) => [g.section, g.items.map((i) => i.label)])).toEqual([
       ['Committees', ['House · Agriculture Committee']],
@@ -631,6 +631,7 @@ describe('useBillPage: the facts and the related records', () => {
       ['Public law', '119-1, 119-2', undefined],
       ['Private law', '119-3', undefined],
     ]);
+    expect(result.current.facts.slice(2).map((f) => f.name)).toEqual(['1,200 cosponsors', '1 bill related to this one', '1 version of the text', '119-1, 119-2, public law', '119-3, private law']);
     expect(result.current.facts[0]).not.toHaveProperty('href');
     expect(result.current.facts.at(-1)?.href).toBe('/?congress=119&type=law');
     // the demo key: no committee and no related-bill links until that tab loads them

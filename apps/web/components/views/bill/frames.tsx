@@ -41,13 +41,13 @@ export function BillFrames({ facts, records, tab, setTab }: { facts: BillFact[];
             facts={facts.map((f) => ({
               label: f.label,
               value: f.tab ? (
-                <a href={f.href} className={link} onClick={(e) => open(e, f.tab!)}>
+                <a href={f.href} className={link} aria-label={f.name} onClick={(e) => open(e, f.tab!)}>
                   {f.value}
                 </a>
               ) : (
                 <>
                   {f.href ? (
-                    <Link href={f.href} className={link} data-testid={f.label === 'Sponsor' ? 'sponsor-link' : undefined}>
+                    <Link href={f.href} className={link} aria-label={f.name} data-testid={f.label === 'Sponsor' ? 'sponsor-link' : undefined}>
                       {f.value}
                     </Link>
                   ) : (
