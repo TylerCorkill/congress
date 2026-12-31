@@ -211,6 +211,7 @@ describe('HouseVoteScreen', () => {
     expect(screen.queryByTestId('measure-link')).toBeNull();
     expect(screen.getByLabelText('376 yes, 43 no')).toBeTruthy();
     expect(screen.getByText('Recorded Vote')).toBeTruthy();
+    expect(!!screen.queryByText('Offered by')).toBe(!!amendmentAuthor);
     await fireEvent.press(screen.getByRole('link', { name: 'H.Amdt. 12' }));
     expect(navigator.push).toHaveBeenLastCalledWith('/amendment/119/hamdt/12', undefined);
   });

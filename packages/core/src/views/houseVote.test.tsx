@@ -51,6 +51,7 @@ describe('useHouseVote', () => {
     const { result } = renderHookWithStore(() => useHouseVote(arg), { config: { demoKey: true } });
     await waitFor(() => expect(result.current.status).toBe('ready'));
     expect(result.current.amendment).toEqual({ label: expect.stringContaining('12'), href: expect.stringContaining('amendment'), author: 'Rep. Smith' });
+    expect(result.current.facts).toContainEqual({ label: 'Offered by', text: 'Rep. Smith' });
     expect(result.current.measure).toBeNull();
     expect(result.current.parties.map((p) => p.party)).toEqual(['D', 'I', 'R']);
     expect(result.current.parties[1]).toEqual({ party: 'I', yes: 0, no: 0, present: 0, nv: 0 });

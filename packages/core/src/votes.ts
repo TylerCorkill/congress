@@ -357,7 +357,7 @@ export type VoteFactsSource = {
   session: number;
   measure: string;
   bill: BillRef | null;
-  amendment?: { label: string; href: string | null } | null;
+  amendment?: { label: string; href: string | null; author?: string } | null;
   question: string;
   result: string;
   /** Senate: the majority required ("1/2"). */
@@ -376,6 +376,7 @@ export function voteFacts(v: VoteFactsSource): VoteFact[] {
   return [
     v.bill ? fact('Bill', label(v.bill.type, v.bill.number), billHref(v.congress, v.bill.type, v.bill.number)) : measureFact(v.congress, v.measure),
     fact('Amendment', v.amendment?.label, v.amendment?.href),
+    fact('Offered by', v.amendment?.author),
     fact('Question', v.question),
     fact('Result', v.result),
     fact('Needed', v.majority && (NEEDED[v.majority] ?? v.majority)),
