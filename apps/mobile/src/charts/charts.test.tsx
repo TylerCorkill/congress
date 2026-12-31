@@ -75,6 +75,18 @@ describe('bill charts', () => {
     expect(screen.queryByText('Democrats', { includeHiddenElements: true })).toBeNull();
   });
 
+  test('the progress and support scenes are told how large the chart text is', async () => {
+    const window = Dimensions.get('window');
+    const spy = jest.spyOn(Dimensions, 'get').mockReturnValue({ ...window, fontScale: 2 });
+    const core = jest.requireMock<typeof import('@congress/core/charts/bill')>('@congress/core/charts/bill');
+    const e = { t: 1, party: 'D', joined: true } as never;
+    await measured(<SupportChart events={[e]} start={0} end={1} />, 'bill table row');
+    await measured(<ProgressChart rows={[]} actions={[]} amendments={[]} />, 'bill table row');
+    expect(core.supportScene).toHaveBeenLastCalledWith(expect.anything(), 320, 1.35);
+    expect(core.progressScene).toHaveBeenLastCalledWith(expect.anything(), 320, 1.35);
+    spy.mockRestore();
+  });
+
   test('SupportChart renders nothing with no events', async () => {
     const { toJSON } = await render(<SupportChart events={[]} start={0} end={1} />);
     expect(toJSON()).toBeNull();

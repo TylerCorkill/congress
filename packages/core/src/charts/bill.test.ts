@@ -5,6 +5,7 @@ import type { RollCall } from '../votes';
 import {
   AMENDMENT_LEGEND,
   chartRow,
+  dateAnchors,
   OUTCOMES,
   partyBars,
   partyColor,
@@ -419,4 +420,68 @@ test('the Yes share chart says how many roll calls and over what dates', () => {
   const v = (date: string) => chartRow({ chamber: 'House', roll: 1, date }, 'On passage', 'Passed', {});
   expect(voteScene({ votes: [v('2025-01-03'), v('2025-02-01')] }, 600).label).toBe('Share of each party voting Yes on 2 roll calls, from Jan 3, 2025 to Feb 1, 2025');
   expect(voteScene({ votes: [v('2025-01-03')] }, 600).label).toBe('Share of each party voting Yes on 1 roll call, on Jan 3, 2025');
+});
+
+describe('labels at the edges', () => {
+  const at = (x: number, label: string) => ({ x, label });
+
+  test('a date is centred unless it would pass an edge', () => {
+    expect(dateAnchors([at(100, 'Jan 3'), at(200, 'Feb 2025')], 300)).toEqual(['middle', 'middle']);
+    // 8 characters of 6.5px: half is 26.
+    expect(dateAnchors([at(100, 'Jan 3'), at(274, 'Feb 2025')], 300)).toEqual(['middle', 'middle']);
+    expect(dateAnchors([at(100, 'Jan 3'), at(275, 'Feb 2025')], 300)).toEqual(['middle', 'end']);
+    expect(dateAnchors([at(20, 'Jan 2025'), at(200, 'Mar')], 300)).toEqual([undefined, 'middle']);
+    // Larger text reaches the edge sooner.
+    expect(dateAnchors([at(274, 'Feb 2025')], 300, 1.35)).toEqual(['end']);
+  });
+
+  test('a date an anchored one would run into is left out', () => {
+    expect(dateAnchors([at(150, 'Jan 1'), at(225, 'Jan 15'), at(290, 'Feb 2025')], 300)).toEqual(['middle', null, 'end']);
+    expect(dateAnchors([at(10, 'Jan 2025'), at(70, 'Jan 15'), at(150, 'Feb')], 300)).toEqual([undefined, null, 'middle']);
+  });
+
+  const month: ProgressProps = {
+    rows: [{ label: 'Introduced', short: 'Intro', t: T('2025-01-03'), until: T('2025-02-01'), reached: true, kind: 'stage' }],
+    actions: [],
+    amendments: [],
+  };
+  const dates = (sc: { marks: Mark[] }) => flat(sc.marks).flatMap((m) => (m.kind === 'text' && m.cls === 'tick' && /^[A-Z][a-z]{2} /.test(m.text) ? [m] : []));
+
+  test('the progress chart keeps its last date inside', () => {
+    const last = dates(progressScene(month, 288)).at(-1)!;
+    expect(last).toMatchObject({ text: 'Feb 2025', anchor: 'end' });
+    expect(dates(progressScene(month, 820)).every((m) => m.kind === 'text' && m.anchor === 'middle')).toBe(true);
+  });
+
+  const many: SupportEvent[] = [
+    ...Array.from({ length: 218 }, () => ({ t: T('2025-01-03'), party: 'R' as const, delta: 1 as const, name: 'n' })),
+    { t: T('2025-03-01'), party: 'D', delta: 1, name: 'n' },
+  ];
+  const support = { events: many, start: T('2025-01-03'), end: T('2025-04-01') };
+
+  test('larger text widens both margins of the support chart, and only larger text', () => {
+    const plain = supportScene(support, 288)!;
+    expect([plain.scrub!.x, plain.scrub!.width]).toEqual([34, 288 - 34 - 76]);
+    const large = supportScene(support, 288, 1.35)!;
+    // "Rep 218" is 7 characters of 8px, "250" is 3 digits of 8px.
+    const left = 10 + Math.ceil(3 * 8 * 1.35);
+    expect([large.scrub!.x, large.scrub!.width]).toEqual([left, 288 - left - (22 + Math.ceil(7 * 8 * 1.35))]);
+    // The dates move down with the text, and the chart grows to hold them.
+    expect(dates(plain)[0]).toMatchObject({ y: 10 + 170 + 17 });
+    expect(dates(large)[0].kind === 'text' && dates(large)[0].y).toBeCloseTo(10 + 170 + 4 + 13 * 1.35);
+    expect(large.h).toBeCloseTo(10 + 170 + 4 + 20 * 1.35);
+    const ends = (sc: typeof large) => flat(sc.marks).flatMap((m) => (m.kind === 'text' && m.cls === 'lbl' ? [m.y as number] : []));
+    const [a, b] = ends(large).sort((x, y) => x - y);
+    expect(b - a).toBeGreaterThanOrEqual(15 * 1.35 - 0.1);
+  });
+
+  test('a support date at an edge is moved inwards', () => {
+    const first = dates(supportScene({ events: [many[0]], start: T('2025-01-01'), end: T('2025-04-01') }, 260, 1.35)!)[0];
+    expect(first).toMatchObject({ text: 'Jan 2025' });
+    expect(first.kind === 'text' && first.anchor).toBeUndefined();
+    // Narrower still, the next date would be run into: it goes, its tick stays.
+    const narrow = supportScene({ events: [many[0]], start: T('2025-01-01'), end: T('2025-04-01') }, 200, 1.35)!;
+    expect(dates(narrow).map((m) => m.kind === 'text' && m.text)).toEqual(['Jan 2025']);
+    expect(flat(narrow.marks).filter((m) => m.kind === 'line' && m.cls === 'tickmark')).toHaveLength(2);
+  });
 });

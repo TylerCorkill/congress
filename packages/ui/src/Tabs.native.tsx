@@ -59,20 +59,37 @@ export function TabList({ 'aria-label': ariaLabel, children, style }: TabListPro
   const scroller = useRef<ScrollViewInstance>(null);
   const layouts = useRef(new Map<TabKey, LayoutRectangle>());
   const width = useRef(0);
-  // Keep the selected tab in view (it may be past the edge on a phone).
-  useEffect(() => {
+  // Keep the selected tab in view (it may be past the edge on a phone). On mount the tabs
+  // and the strip haven't laid out yet, and counts can widen labels later, so this runs again
+  // as layouts arrive, until the reader scrolls the strip; a new selection starts it again.
+  const byHand = useRef(false);
+  const reveal = () => {
     const r = selected == null ? undefined : layouts.current.get(selected);
-    if (r && scroller.current) scroller.current.scrollTo({ x: Math.max(0, r.x + r.width / 2 - width.current / 2), animated: false });
+    if (r && width.current && !byHand.current) scroller.current?.scrollTo({ x: Math.max(0, r.x + r.width / 2 - width.current / 2), animated: false });
+  };
+  useEffect(() => {
+    byHand.current = false;
+    reveal();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only a new selection starts it again
   }, [selected]);
+  const onTabLayout = (id: TabKey, r: LayoutRectangle) => {
+    layouts.current.set(id, r);
+    if (id === selected) reveal();
+  };
   return (
-    <StripContext value={{ onTabLayout: (id, r) => layouts.current.set(id, r) }}>
+    <StripContext value={{ onTabLayout }}>
       <ScrollView
         ref={scroller}
         horizontal
         showsHorizontalScrollIndicator={false}
         accessibilityRole="tablist"
         accessibilityLabel={ariaLabel}
-        onLayout={(e) => (width.current = e.nativeEvent.layout.width)}
+        onLayout={(e) => {
+          width.current = e.nativeEvent.layout.width;
+          reveal();
+        }}
+        onContentSizeChange={reveal}
+        onScrollBeginDrag={() => (byHand.current = true)}
         style={[{ flexGrow: 0, borderBottomWidth: 1, borderBottomColor: t.colors.borderStrong }, style]}
         contentContainerStyle={{ paddingHorizontal: 8, gap: 24 }}
       >

@@ -676,7 +676,8 @@ export const STACK_FROM = 1.29;
 
 // The blocks a screen wants kept on screen when its width changes (a rotation), in reading
 // order. ScreenScroll notes which one is at the top and how far into it, and goes back there
-// once the new width has laid out.
+// once the new width has laid out. Past a block's end (content between two blocks, such as a
+// record page's frames) it notes how far along the way to the next block instead.
 type Blocks = RefObject<ComponentRef<typeof View> | null>[];
 const KeepPlaceContext = createContext<(blocks: Blocks) => void>(() => {});
 export function useKeepPlace(blocks: Blocks) {
@@ -690,7 +691,7 @@ export const RELAYOUT_MS = 150;
 function usePlace(scroll: RefObject<ScrollViewInstance | null>) {
   const { width } = useWindowDimensions();
   const blocks = useRef<Blocks>([]);
-  const place = useRef<{ block: Blocks[number]; into: number }>(undefined);
+  const place = useRef<{ block: Blocks[number]; next?: Blocks[number]; into: number }>(undefined);
   // The scroll view's width when the place was noted: a scroll at another width is the
   // relayout's own, and says nothing about where the reader was.
   const noted = useRef<number>(undefined);
@@ -709,12 +710,23 @@ function usePlace(scroll: RefObject<ScrollViewInstance | null>) {
       noted.current = layoutMeasurement.width;
       // Above the first block (the title) the offset itself holds its place.
       place.current = undefined;
-      let top = -Infinity;
+      const at = contentOffset.y;
+      let above: { block: Blocks[number]; y: number; height: number } | undefined;
+      let below: { block: Blocks[number]; y: number } | undefined;
+      const note = () => {
+        if (!above) return;
+        const end = above.y + above.height;
+        place.current =
+          below && at > end && below.y > end
+            ? { block: above.block, next: below.block, into: (at - end) / (below.y - end) }
+            : { block: above.block, into: (at - above.y) / above.height };
+      };
       for (const block of blocks.current)
         measure(block, (y, height) => {
-          if (y > contentOffset.y || y <= top) return;
-          top = y;
-          place.current = { block, into: (contentOffset.y - y) / height };
+          if (y <= at) {
+            if (!above || y > above.y) above = { block, y, height };
+          } else if (!below || y < below.y) below = { block, y };
+          note();
         });
     },
     [measure],
@@ -728,7 +740,12 @@ function usePlace(scroll: RefObject<ScrollViewInstance | null>) {
       moving.current = false;
       noted.current = undefined;
       const p = place.current;
-      if (p) measure(p.block, (y, height) => scroll.current?.scrollTo({ y: y + p.into * height, animated: false }));
+      if (!p) return;
+      const go = (to: number) => scroll.current?.scrollTo({ y: to, animated: false });
+      measure(p.block, (y, height) => {
+        if (!p.next) go(y + p.into * height);
+        else measure(p.next, (next) => go(y + height + p.into * (next - y - height)));
+      });
     }, RELAYOUT_MS);
     return () => clearTimeout(timer);
   }, [width, measure, scroll]);

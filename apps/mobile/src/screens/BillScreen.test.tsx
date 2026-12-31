@@ -181,6 +181,17 @@ describe('BillScreen', () => {
     expect(navigator.push).toHaveBeenCalled();
   });
 
+  test('while the actions first load there is no pull spinner over the title', async () => {
+    stub = stubFetch(routes());
+    const release = stub.hold(`${P}/actions`);
+    await renderWithStore(<BillScreen {...props} />);
+    const spinning = () => screen.container.queryAll((i) => !!(i.props.refreshControl as { props?: { refreshing?: boolean } } | undefined)?.props?.refreshing).length;
+    expect(await screen.findByTestId('sponsor-link')).toBeTruthy();
+    expect(spinning()).toBe(0);
+    release();
+    expect(await screen.findByRole('header', { name: 'How it got here' })).toBeTruthy();
+  });
+
   test('a change of width keeps the chosen tab and goes back to the block on screen', async () => {
     const native = require('@react-native/jest-preset/jest/MockNativeMethods').default as { measureLayout: jest.Mock<(inner: unknown, cb: (x: number, y: number, w: number, h: number) => void) => void> };
     native.measureLayout.mockImplementation((_inner, cb) => cb(0, 120, 0, 100));

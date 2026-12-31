@@ -74,6 +74,12 @@ describe('Button', () => {
     expect(screen.getByRole('button').props.accessibilityHint).toBe('Does a thing');
   });
 
+  test('enabled again, the outline is said to be solid (Android would keep the dashes)', async () => {
+    const { rerender } = await renderWithStore(<Button isDisabled>Go</Button>);
+    await rerender(<Button>Go</Button>);
+    expect(flat(screen.getByRole('button')).borderStyle).toBe('solid');
+  });
+
   test('disabled: state, dashed outline, muted label, no press', async () => {
     const onPress = jest.fn();
     await renderWithStore(

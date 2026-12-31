@@ -91,7 +91,8 @@ function BillPage(props: PageProps) {
         />
       }
       onRefresh={onRefresh}
-      refreshing={busy}
+      // The first load has its own loading rows: the spinner is only for a refresh.
+      refreshing={busy && actionsStatus !== 'loading'}
       testID="bill-screen"
     >
       <BillBody {...props} actions={actions} v={v} />

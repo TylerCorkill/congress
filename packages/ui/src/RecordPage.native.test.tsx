@@ -1,4 +1,5 @@
 import { describe, expect, jest, test } from '@jest/globals';
+import { useEffect } from 'react';
 import { StyleSheet, Text as RNText, useWindowDimensions } from 'react-native';
 import { render, screen } from '@congress/test-utils/native';
 import { DetailLayout, FactList, Frame, RecordSection } from './RecordPage.native';
@@ -86,6 +87,17 @@ describe('FactList', () => {
   });
 });
 
+test('the label column of the facts grows with the text', async () => {
+  const facts = [{ label: 'Cosponsors', value: '41' }];
+  width(390, 1.3);
+  await render(<FactList facts={facts} />);
+  expect(flat(screen.getByText('Cosponsors')).width).toBeCloseTo(145.6);
+  width(390, 0.85);
+  await render(<FactList facts={facts} />);
+  expect(flat(screen.getAllByText('Cosponsors').at(-1)!).width).toBe(112);
+  width(390);
+});
+
 describe('DetailLayout', () => {
   const page = () =>
     render(
@@ -134,6 +146,40 @@ describe('DetailLayout', () => {
     expect(flat(frame).flexGrow).toBeUndefined();
     width(390);
   });
+  test('the frames are mounted again only when they go between stacked and two across', async () => {
+    let mounts = 0;
+    function Probe() {
+      useEffect(() => {
+        mounts += 1;
+      }, []);
+      return <RNText>Table</RNText>;
+    }
+    const tree = () => (
+      <DetailLayout
+        aside={
+          <Frame title="By party">
+            <Probe />
+          </Frame>
+        }
+      >
+        <RNText>Sections</RNText>
+      </DetailLayout>
+    );
+    width(390);
+    const { rerender } = await render(tree());
+    const at = async (w: number) => {
+      width(w);
+      await rerender(tree());
+      return mounts;
+    };
+    expect(await at(600)).toBe(1);
+    expect(await at(820)).toBe(2);
+    expect(await at(900)).toBe(2);
+    expect(await at(1100)).toBe(3);
+    expect(await at(1200)).toBe(3);
+    expect(await at(390)).toBe(3);
+  });
+
   test('no aside: only the sections', async () => {
     width(1100);
     await render(
