@@ -1,0 +1,32 @@
+# Search "HR 1" → the 119th Congress's bill → back to the list.
+appId: io.github.tylercorkill.congress
+name: Search for a bill number and open it
+tags: [smoke]
+---
+- runFlow: subflows/launch.yaml
+- tapOn: Search
+- tapOn: Record number, member or state
+- inputText: HR 1
+- tapOn:
+    id: search-go
+# The same number is listed for several Congresses: each row's line under its title says which.
+- extendedWaitUntil:
+    visible: 119th Congress, .*
+    timeout: 60000
+- scrollUntilVisible:
+    element: 119th Congress, .*
+    direction: DOWN
+    centerElement: true
+- tapOn:
+    id: search-row
+    above: 119th Congress, .*
+# The bill's screen: a back button, its sponsor and no search rows.
+- runFlow: subflows/at-detail.yaml
+- extendedWaitUntil:
+    visible:
+      id: sponsor-link
+    timeout: 60000
+- assertNotVisible:
+    id: search-row
+- runFlow: subflows/back.yaml
+- assertVisible: 119th Congress, .*
