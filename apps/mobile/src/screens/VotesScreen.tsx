@@ -8,7 +8,7 @@ import type { VoteListRow, VoteRow } from '@congress/core/votes';
 import { Button, DetailLayout, Empty, FactList, Frame, Loading, Notice, Pager, RecordSection, SearchField, SegmentedControl, Select, shownFacts, VoteList } from '@congress/ui';
 import { Text, useTheme } from '@congress/ui/native';
 import { MarginBars, PartyMap } from '~/charts';
-import { ChartFigure, CongressPicker, FilterGroup, FilterPanel, FiltersButton, KeyRequired, LegendItems, NothingYet, PageHeader, ScreenScroll, Sheet, useScrollTo } from './kit';
+import { ChartFigure, CongressPicker, FilterGroup, FilterPanel, FiltersButton, KeyRequired, LegendItems, NothingYet, PageHeader, ScreenScroll, Sheet, useKeepPlace, useScrollTo } from './kit';
 
 // /votes: House and Senate roll calls of one session. useVotesView (@congress/core/views/votes)
 // drawn natively, saying what the web page says: the intro, the party-line map on request and
@@ -131,13 +131,15 @@ function ListSection({ title, offset, children }: { title: string; offset: numbe
   const scrollTo = useScrollTo();
   const ref = useRef<ComponentRef<typeof View>>(null);
   const shown = useRef(offset);
+  // A rotation goes back to the same part of the list, whose rows are shorter when wide.
+  useKeepPlace([ref]);
   useEffect(() => {
     if (shown.current === offset) return;
     shown.current = offset;
     scrollTo(ref);
   }, [offset, scrollTo]);
   return (
-    <View ref={ref}>
+    <View ref={ref} collapsable={false}>
       <RecordSection title={title}>
         <View style={{ gap: t.spacing.unit * 3 }}>{children}</View>
       </RecordSection>

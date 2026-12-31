@@ -297,8 +297,15 @@ describe('BillScreen', () => {
     await fireEvent.press(screen.getByText('Judiciary'));
     expect(navigator.push).toHaveBeenLastCalledWith('/committee/house/hsju00', undefined);
     await fireEvent.press(screen.getByText(/, Plain/));
+    // Closing it goes back to where the list starts; opening it did not move the screen.
+    const native = require('@react-native/jest-preset/jest/MockNativeMethods').default as { measureLayout: jest.Mock<(inner: unknown, cb: (x: number, y: number) => void) => void> };
+    native.measureLayout.mockImplementation((_inner, cb) => cb(0, 640));
+    const proto = ScrollView.prototype as unknown as Record<string, jest.Mock>;
+    proto.getInnerViewRef.mockReturnValue({});
+    proto.scrollTo.mockClear();
     await fireEvent.press(screen.getByTestId('all-actions'));
     expect(screen.queryByText(/Action 0 /)).toBeNull();
+    expect(proto.scrollTo).toHaveBeenCalledWith({ y: 632, animated: false });
   });
 
   test('the other votes load their totals only when opened; the chart jumps to one', async () => {

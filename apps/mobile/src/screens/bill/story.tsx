@@ -1,4 +1,4 @@
-import { createRef, useState, type ComponentRef, type RefObject } from 'react';
+import { createRef, useRef, useState, type ComponentRef, type RefObject } from 'react';
 import { View } from 'react-native';
 import { toError } from '@congress/core/fetching';
 import { safeUrl } from '@congress/core/format';
@@ -37,7 +37,7 @@ import { ActionList, Button, Loading, LoadingRows, Notice, PartyVoteTable, Recor
 import { MIN_TOUCH, Text, useTheme } from '@congress/ui/native';
 import { VoteChart } from '~/charts';
 import { openExternal } from '~/components/common';
-import { CitedText, KeyRequired, useOpen } from '../kit';
+import { CitedText, KeyRequired, useOpen, useScrollTo } from '../kit';
 
 // The bill screen's three sections: "What it would do", "The vote" and "How it got here"
 // (apps/web/components/views/bill/story.tsx). What they say and when comes from
@@ -236,6 +236,14 @@ export function StorySection({
   after: React.ReactNode;
 }) {
   const [all, setAll] = useState(false);
+  const scrollTo = useScrollTo();
+  const list = useRef<ComponentRef<typeof View>>(null);
+  // Closing the list takes its height from above the reader, who would be left that much
+  // further down the page: go back to where the list starts.
+  const toggle = () => {
+    if (all) scrollTo(list, false);
+    setAll(!all);
+  };
   return (
     <RecordSection title={BILL_SECTIONS.story}>
       {status === 'loading' ? (
@@ -246,21 +254,23 @@ export function StorySection({
         <View style={{ gap: 24 }}>
           {before}
           {rows.length ? (
-            <ActionList
-              actions={(all ? rows : rows.slice(0, FIRST_ACTIONS)).map((a) => ({
-                date: a.date,
-                text: <CitedText key="text" text={a.text} congress={congress} date={a.isoDate} token="reading" family="serif" />,
-                official: a.official && <CitedText text={a.official} congress={congress} date={a.isoDate} token="small" tone="muted" />,
-                chamber: a.chamber,
-                meta: a.committees.length ? <CommitteeLinks key="meta" committees={a.committees} /> : null,
-              }))}
-            />
+            <View ref={list} collapsable={false}>
+              <ActionList
+                actions={(all ? rows : rows.slice(0, FIRST_ACTIONS)).map((a) => ({
+                  date: a.date,
+                  text: <CitedText key="text" text={a.text} congress={congress} date={a.isoDate} token="reading" family="serif" />,
+                  official: a.official && <CitedText text={a.official} congress={congress} date={a.isoDate} token="small" tone="muted" />,
+                  chamber: a.chamber,
+                  meta: a.committees.length ? <CommitteeLinks key="meta" committees={a.committees} /> : null,
+                }))}
+              />
+            </View>
           ) : (
             <Text tone="muted">{NO_ACTIONS}</Text>
           )}
           {rows.length > FIRST_ACTIONS && (
             <View style={{ alignSelf: 'flex-start' }}>
-              <Button variant="quiet" onPress={() => setAll((x) => !x)} testID="all-actions" aria-expanded={all}>
+              <Button variant="quiet" onPress={toggle} testID="all-actions" aria-expanded={all}>
                 {all ? FEWER_ACTIONS : allActionsLabel(rows.length)}
               </Button>
             </View>

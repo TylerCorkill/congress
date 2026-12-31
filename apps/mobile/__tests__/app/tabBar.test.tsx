@@ -22,6 +22,7 @@ const NAMES = ['Bills', 'Members', 'Votes', 'Browse', 'Search'];
 const INSET = 34;
 const SIZES = {
   'a phone upright': { width: 390, height: 844, position: 'below-icon', bar: 58 },
+  'the narrowest phone': { width: 320, height: 568, position: 'below-icon', bar: 58 },
   'a narrow Android phone': { width: 360, height: 640, position: 'below-icon', bar: 58 },
   'a small tablet upright': { width: 744, height: 1133, position: 'below-icon', bar: 58 },
   // The rest keep the built-in heights: 49, and 32 for a phone on its side.
@@ -126,6 +127,16 @@ describe('tab bar', () => {
     });
     // Every tab keeps a 44pt touch area under the top line, except in the compact bar.
     if (bar !== 32) expect(bar - 1).toBeGreaterThanOrEqual(44);
+  });
+
+  // A fifth of 320pt is 64; the item's own padding would leave "Members" too little of it.
+  test.each([
+    ['the narrowest phone', 0],
+    ['a narrow Android phone', undefined],
+    ['a phone upright', undefined],
+  ] as const)('%s: the room beside a label', async (size, padding) => {
+    await open(size);
+    expect(style(tab('Members')).paddingHorizontal).toBe(padding);
   });
 
   test.each([
