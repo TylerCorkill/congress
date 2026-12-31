@@ -10,8 +10,8 @@
     "./*": "./src/*.ts"
   },
   "scripts": {
-    "lint": "eslint .",
-    "typecheck": "tsc --noEmit",
+    "lint": "eslint . && cd ../.. && eslint -c packages/core/eslint.config.mjs scripts/status-report.ts",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.scripts.json",
     "test": "jest",
     "test:coverage": "jest --coverage"
   },
