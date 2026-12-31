@@ -175,11 +175,11 @@ export function Compare({
       <PanelHead title={title} blurb={compareBlurb(who, against)} />
       <LegendItems
         items={[
-          { label: who, color: 'var(--accent)', shape: 'square' },
+          { label: who, color: 'var(--mark)', shape: 'square' },
           { label: against.replace(/^the /, 'The '), color: 'var(--text)', shape: 'diamond' },
         ]}
       />
-      <ShareBars rows={rows} color="var(--accent)" scale={scale} labelWidth="md:grid-cols-[minmax(0,12rem)_minmax(0,1fr)_5.5rem]" />
+      <ShareBars rows={rows} color="var(--mark)" scale={scale} labelWidth="md:grid-cols-[minmax(0,12rem)_minmax(0,1fr)_5.5rem]" />
     </Panel>
   );
 }

@@ -3,7 +3,7 @@ import { FlatList, KeyboardAvoidingView, Modal, Platform, Pressable, Text as RNT
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Check, ChevronDown, Close } from './icons';
 import type { Option, PickerProps } from './Select.types';
-import { fieldBox, fieldLabel, fieldPlaceholder, fieldText, focusedField } from './native/field';
+import { fieldBox, fieldLabel, fieldPlaceholder, fieldRing, fieldText, focusedField } from './native/field';
 import { textOf } from './native/label';
 import { Text, useFocusRing } from './native/Text';
 import { maxScale, MIN_TOUCH, useTheme } from './native/theme';
@@ -45,7 +45,7 @@ function Trigger<K extends string>({
         disabled={isDisabled}
         onPress={onOpen}
         {...focus.handlers}
-        style={({ pressed }) => [fieldBox(t, tone), pressed && { opacity: 0.75 }, isDisabled && { opacity: 0.5 }, focus.ring]}
+        style={({ pressed }) => [fieldBox(t, tone), pressed && { opacity: 0.75 }, isDisabled && { opacity: 0.5 }, focus.focused && fieldRing(t, tone)]}
       >
         <RNText numberOfLines={1} maxFontSizeMultiplier={maxScale.control} style={[fieldText(t, tone), { flex: 1 }, !selected && { color: fieldPlaceholder(t, tone) }]}>
           {selected?.label ?? placeholder ?? ''}

@@ -1,7 +1,8 @@
 /* ---------- Congress design system tokens; imported by apps/web/app/globals.css ----------
    Source: the "Congress App Design System" canvas (issue #2). Layers:
    1. Ramps: seven 11-step OKLCH ramps that replace Tailwind's default palette (bg-blue-700, ...).
-   2. Semantic tokens: CSS variables pointing at ramp steps, light then dark (--accent, --surface, ...).
+   2. Semantic tokens: the Marble (light) and Charcoal (dark) color roles as hex (--accent,
+      --surface, ...), the old names as aliases of them, and the chart marks.
    3. The Tailwind theme: semantic colors as utilities (bg-surface, text-muted, border-line, ...),
       fonts, the type scale (text-display, text-body, ...), weights, tracking, radii and shadows.
    Components use the semantic tokens; reach for a ramp step only when no token fits. */
@@ -104,55 +105,74 @@
   --color-purple-950: oklch(24.6% 0.058 295.2);
 }
 
-/* ---------- 2. semantic tokens (light, then dark) ---------- */
+/* ---------- 2. semantic tokens: Marble (light), then Charcoal (dark) ----------
+   Hex in lowercase (the native generator rejects uppercase). */
 :root {
-  /* neutrals */
-  --bg: var(--color-neutral-50);
-  --surface: var(--color-white);
-  --surface-2: var(--color-neutral-100);
-  --border: var(--color-neutral-200); /* decorative: card edges, dividers, gridlines */
-  --border-strong: var(--color-neutral-500); /* 3:1: input, select, button and segment outlines */
-  --text: var(--color-neutral-900);
-  --muted: var(--color-neutral-700);
-  /* brand and interaction: navy frames, accent acts, gold ornaments */
-  --navy: var(--color-blue-900);
-  --on-navy: var(--color-white);
-  --on-navy-muted: var(--color-blue-200); /* masthead links and labels, 4.5:1 on navy */
-  --navy-field: var(--color-blue-950); /* inputs inside the masthead */
-  --navy-line: var(--color-blue-800); /* their outlines */
-  --gold-rule: var(--color-gold-400); /* the masthead's bottom rule: ornament only */
-  --accent: var(--color-blue-700);
-  --accent-soft: var(--color-blue-100);
-  --on-accent: var(--color-white);
-  --gold: var(--color-gold-700);
-  --gold-soft: var(--color-gold-100);
-  /* semantic: status of the app or the data */
-  --success: var(--color-green-700);
-  --success-soft: var(--color-green-100);
-  --warning: var(--color-orange-700);
-  --warning-soft: var(--color-orange-50);
-  --danger: var(--color-red-700);
-  --danger-soft: var(--color-red-100);
+  /* surfaces and text */
+  --bg: #e9e9ec;
+  --surface: #ffffff;
+  --text: #1d1e23;
+  --muted: #54565f;
+  /* lines: border is decorative (card edges, dividers, gridlines), border-strong outlines controls (3:1) */
+  --border: #bfc0c7;
+  --border-strong: #1d1e23;
+  /* brand and interaction: accent acts, button fills, masthead and band frame, gold-rule is ornament only */
+  --accent: #6b4e05;
+  --button: #292b32;
+  --button-hover: #454853;
+  --on-button: #ffffff;
+  --masthead: #292b32;
+  --band: #383b45;
+  --on-masthead: #ffffff;
+  --gold-rule: #a08a52;
+  /* neutral data: chart marks and the five-step sequential scale */
+  --mark: #6f7482;
+  --scale-1: #ffffff;
+  --scale-2: #d3d5dc;
+  --scale-3: #a9adb9;
+  --scale-4: #6f7482;
+  --scale-5: #383b45;
+  --on-scale-low: #1d1e23;
+  --on-scale-high: #ffffff;
   /* party and vote: only ever mark party or vote */
-  --dem: var(--color-blue-600);
-  --dem-soft: var(--color-blue-50);
-  --rep: var(--color-red-600);
-  --rep-soft: var(--color-red-50);
-  --ind: var(--color-purple-700);
-  --ind-soft: var(--color-purple-100);
-  --yes: var(--success);
-  --yes-soft: var(--success-soft);
-  --no: var(--danger);
-  --no-soft: var(--danger-soft);
-  /* chart marks (3:1 on --surface) */
-  --c-D: var(--color-blue-600);
-  --c-R: var(--color-red-600);
-  --c-I: var(--color-purple-600);
-  --c-other: var(--color-neutral-500);
-  --c-pass: var(--color-blue-900);
-  --c-fail: var(--color-orange-600);
-  --c-house: var(--c-fail);
-  --c-ext: var(--c-I);
+  --dem: #1b55b3;
+  --rep: #c03033;
+  --ind: #6442a5;
+  --yes: #046d3f;
+  --no: #7a1f4b;
+  /* Old names, kept until the redesign's cleanup (CR 4.4): each points at a role above, so
+     they follow the dark blocks by themselves. Don't use them in new code. */
+  --navy: var(--masthead);
+  --on-navy: var(--on-masthead);
+  --on-navy-muted: var(--on-masthead);
+  --navy-line: var(--on-masthead);
+  --navy-field: var(--band);
+  --on-accent: var(--on-button);
+  --gold: var(--accent);
+  --success: var(--text);
+  --warning: var(--text);
+  --danger: var(--text);
+  --accent-soft: var(--scale-2);
+  --surface-2: var(--bg);
+  --gold-soft: var(--bg);
+  --success-soft: var(--bg);
+  --warning-soft: var(--bg);
+  --danger-soft: var(--bg);
+  --dem-soft: var(--bg);
+  --rep-soft: var(--bg);
+  --ind-soft: var(--bg);
+  --yes-soft: var(--bg);
+  --no-soft: var(--bg);
+  /* chart marks: blue, red and purple only for parties; passed is text, failed is mark, the
+     Senate is text and the House mark. Aliases, so they follow the dark blocks by themselves. */
+  --c-D: var(--dem);
+  --c-R: var(--rep);
+  --c-I: var(--ind);
+  --c-pass: var(--text);
+  --c-other: var(--mark);
+  --c-fail: var(--mark);
+  --c-house: var(--mark);
+  --c-ext: var(--scale-3);
   /* elevation: gone in dark mode, where --border separates surfaces */
   --shadow: 0 1px 2px rgb(17 26 43 / 0.06);
   color-scheme: light;
@@ -162,83 +182,65 @@
    <html> (Storybook's theme toggle sets it). The two dark blocks must stay identical. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --bg: var(--color-neutral-950);
-    --surface: var(--color-neutral-900);
-    --surface-2: var(--color-neutral-850);
-    --border: var(--color-neutral-800);
-    --border-strong: var(--color-neutral-600);
-    --text: var(--color-neutral-100);
-    --muted: var(--color-neutral-400);
-    --navy: var(--color-blue-950);
-    --on-navy: var(--color-neutral-100);
-    --on-navy-muted: var(--color-blue-300);
-    --navy-field: var(--color-neutral-950);
-    --navy-line: var(--color-blue-900);
-    --gold-rule: var(--color-gold-500);
-    --accent: var(--color-blue-400);
-    --accent-soft: var(--color-blue-900);
-    --on-accent: var(--color-neutral-950);
-    --gold: var(--color-gold-400);
-    --gold-soft: var(--color-gold-950);
-    --success: var(--color-green-400);
-    --success-soft: var(--color-green-950);
-    --warning: var(--color-orange-300);
-    --warning-soft: var(--color-orange-950);
-    --danger: var(--color-red-400);
-    --danger-soft: var(--color-red-950);
-    --dem: var(--color-blue-300);
-    --dem-soft: var(--color-blue-900);
-    --rep: var(--color-red-300);
-    --rep-soft: var(--color-red-950);
-    --ind: var(--color-purple-400);
-    --ind-soft: var(--color-purple-950);
-    --c-D: var(--color-blue-500);
-    --c-R: var(--color-red-500);
-    --c-I: var(--color-purple-500);
-    --c-other: var(--color-neutral-600);
-    --c-pass: var(--color-blue-400);
-    --c-fail: var(--color-orange-500);
+    --bg: #1c1d21;
+    --surface: #282a30;
+    --text: #ececef;
+    --muted: #b0b2bb;
+    --border: #41444d;
+    --border-strong: #8a8d98;
+    --accent: #ddbb6b;
+    --button: #ddbb6b;
+    --button-hover: #ebcf8d;
+    --on-button: #1c1d21;
+    --masthead: #121316;
+    --band: #2b2d34;
+    --on-masthead: #f4f4f6;
+    --gold-rule: #a08a52;
+    --mark: #9296a3;
+    --scale-1: #282a30;
+    --scale-2: #3e414b;
+    --scale-3: #5e626f;
+    --scale-4: #9296a3;
+    --scale-5: #d5d7de;
+    --on-scale-low: #ececef;
+    --on-scale-high: #1c1d21;
+    --dem: #a1c4fd;
+    --rep: #fea9a1;
+    --ind: #b598fd;
+    --yes: #6bc28e;
+    --no: #e078a8;
     --shadow: none;
     color-scheme: dark;
   }
 }
 :root[data-theme='dark'] {
-  --bg: var(--color-neutral-950);
-  --surface: var(--color-neutral-900);
-  --surface-2: var(--color-neutral-850);
-  --border: var(--color-neutral-800);
-  --border-strong: var(--color-neutral-600);
-  --text: var(--color-neutral-100);
-  --muted: var(--color-neutral-400);
-  --navy: var(--color-blue-950);
-  --on-navy: var(--color-neutral-100);
-  --on-navy-muted: var(--color-blue-300);
-  --navy-field: var(--color-neutral-950);
-  --navy-line: var(--color-blue-900);
-  --gold-rule: var(--color-gold-500);
-  --accent: var(--color-blue-400);
-  --accent-soft: var(--color-blue-900);
-  --on-accent: var(--color-neutral-950);
-  --gold: var(--color-gold-400);
-  --gold-soft: var(--color-gold-950);
-  --success: var(--color-green-400);
-  --success-soft: var(--color-green-950);
-  --warning: var(--color-orange-300);
-  --warning-soft: var(--color-orange-950);
-  --danger: var(--color-red-400);
-  --danger-soft: var(--color-red-950);
-  --dem: var(--color-blue-300);
-  --dem-soft: var(--color-blue-900);
-  --rep: var(--color-red-300);
-  --rep-soft: var(--color-red-950);
-  --ind: var(--color-purple-400);
-  --ind-soft: var(--color-purple-950);
-  --c-D: var(--color-blue-500);
-  --c-R: var(--color-red-500);
-  --c-I: var(--color-purple-500);
-  --c-other: var(--color-neutral-600);
-  --c-pass: var(--color-blue-400);
-  --c-fail: var(--color-orange-500);
+  --bg: #1c1d21;
+  --surface: #282a30;
+  --text: #ececef;
+  --muted: #b0b2bb;
+  --border: #41444d;
+  --border-strong: #8a8d98;
+  --accent: #ddbb6b;
+  --button: #ddbb6b;
+  --button-hover: #ebcf8d;
+  --on-button: #1c1d21;
+  --masthead: #121316;
+  --band: #2b2d34;
+  --on-masthead: #f4f4f6;
+  --gold-rule: #a08a52;
+  --mark: #9296a3;
+  --scale-1: #282a30;
+  --scale-2: #3e414b;
+  --scale-3: #5e626f;
+  --scale-4: #9296a3;
+  --scale-5: #d5d7de;
+  --on-scale-low: #ececef;
+  --on-scale-high: #1c1d21;
+  --dem: #a1c4fd;
+  --rep: #fea9a1;
+  --ind: #b598fd;
+  --yes: #6bc28e;
+  --no: #e078a8;
   --shadow: none;
   color-scheme: dark;
 }
@@ -259,6 +261,20 @@
   --color-navy-field: var(--navy-field);
   --color-navy-line: var(--navy-line);
   --color-gold-rule: var(--gold-rule);
+  --color-button: var(--button);
+  --color-button-hover: var(--button-hover);
+  --color-on-button: var(--on-button);
+  --color-masthead: var(--masthead);
+  --color-band: var(--band);
+  --color-on-masthead: var(--on-masthead);
+  --color-mark: var(--mark);
+  --color-scale-1: var(--scale-1);
+  --color-scale-2: var(--scale-2);
+  --color-scale-3: var(--scale-3);
+  --color-scale-4: var(--scale-4);
+  --color-scale-5: var(--scale-5);
+  --color-on-scale-low: var(--on-scale-low);
+  --color-on-scale-high: var(--on-scale-high);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
   --color-on-accent: var(--on-accent);

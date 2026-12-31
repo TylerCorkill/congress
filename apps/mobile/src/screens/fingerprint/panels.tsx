@@ -165,11 +165,11 @@ export function Compare({ fp, title, who, against, bills, base }: { fp: Fingerpr
       <PanelHead title={title} blurb={compareBlurb(who, against)} />
       <LegendItems
         items={[
-          { label: who, color: 'var(--accent)', shape: 'square' },
+          { label: who, color: 'var(--mark)', shape: 'square' },
           { label: against.replace(/^the /, 'The '), color: 'var(--text)', shape: 'diamond' },
         ]}
       />
-      <ShareBars rows={rows} color="var(--accent)" scale={c.scale} />
+      <ShareBars rows={rows} color="var(--mark)" scale={c.scale} />
     </Panel>
   );
 }

@@ -63,7 +63,7 @@ function Field({ search, ...props }: SearchFieldProps & { search?: boolean }) {
           {label}
         </RNText>
       )}
-      <View style={[fieldBox(t, tone), { paddingHorizontal: 0 }, focused && focusedField(t), isDisabled && { opacity: 0.5 }]}>
+      <View style={[fieldBox(t, tone), { paddingHorizontal: 0 }, focused && focusedField(t, tone), isDisabled && { opacity: 0.5 }]}>
         <TextInput
           value={text}
           onChangeText={set}

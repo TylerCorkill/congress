@@ -47,6 +47,23 @@ describe('Masthead', () => {
     expect(within(nav).getByRole('link', { name: 'Bills' })).not.toHaveAttribute('aria-current');
   });
 
+  test('masthead controls ring in on-masthead; the menu lists button in accent', async () => {
+    at('/votes');
+    const user = userEvent.setup();
+    renderWithStore(<Masthead />);
+    const onMasthead = 'focus-visible:outline-on-masthead';
+    for (const link of within(screen.getByRole('navigation', { name: 'Sections' })).getAllByRole('link')) expect(link).toHaveClass(onMasthead);
+    expect(screen.getByRole('link', { name: 'Search' })).toHaveClass(onMasthead);
+    expect(screen.getByRole('button', { name: 'Open menu' })).toHaveClass(onMasthead);
+    await user.click(screen.getByRole('button', { name: 'Open menu' }));
+    const dialog = await screen.findByRole('dialog', { name: 'Menu' });
+    expect(within(dialog).getByRole('button', { name: 'Close menu' })).toHaveClass(onMasthead);
+    expect(within(dialog).getByRole('link', { name: 'Search' })).toHaveClass(onMasthead);
+    const lists = within(dialog).getByRole('button', { name: 'Votes lists' });
+    expect(lists).toHaveClass('focus-visible:outline-accent');
+    expect(lists).not.toHaveClass(onMasthead);
+  });
+
   test('the search form carries the Congress along', () => {
     at('/members', 'congress=118');
     renderWithStore(<Masthead />);

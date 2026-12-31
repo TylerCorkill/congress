@@ -201,7 +201,7 @@ describe('calendar', () => {
   test('shade legend', () => {
     expect(CALENDAR_SHADES).toHaveLength(5);
     expect(CALENDAR_SHADES[0].color).toBe('var(--surface-2)');
-    expect(CALENDAR_SHADES[4]).toMatchObject({ color: 'var(--accent)', opacity: 1 });
+    expect(CALENDAR_SHADES[4]).toMatchObject({ color: 'var(--mark)', opacity: 1 });
   });
 });
 
@@ -226,6 +226,12 @@ describe('record', () => {
     const labels = texts(recordScene({ issues }, 400).marks).filter((t) => /^I\d+$/.test(t));
     expect(labels.length).toBeLessThan(100);
     expect(labels[0]).toBe('I0');
+  });
+  test('sections are text, mark and two scale steps, with a divider', () => {
+    expect(RECORD_LEGEND.map((l) => l.color)).toEqual(['var(--text)', 'var(--mark)', 'var(--scale-3)', 'var(--scale-2)']);
+    const sc = recordScene({ issues: [issue('A', { senate: 1, house: 1, ext: 1, digest: 1 })] }, 300);
+    const segs = flat(sc.marks).filter((m) => m.kind === 'rect' && m.cls === 'seg');
+    expect(segs.map((m) => m.style?.fill)).toEqual(RECORD_LEGEND.map((l) => l.color));
   });
   test('table and legend', () => {
     const t = recordTable({ issues: [issue('A', { senate: 2, ext: 1 }), { ...issue('B', {}), pages: {} as RecordIssueBar['pages'] }] });
@@ -278,6 +284,10 @@ describe('treemap', () => {
     expect(strips[0].kind === 'g' && strips[0].marks).toHaveLength(2);
     expect(texts(sc.marks)).toEqual(expect.arrayContaining(['60']));
     expect(texts(sc.marks).filter((t) => t === '1')).toHaveLength(0);
+    // Every tile is mark at its opacity step, and the count is fully opaque.
+    const tileFills = flat(sc.marks).flatMap((m) => (m.kind === 'rect' && m.rx === 4 ? [m.style] : []));
+    expect(tileFills.map((s) => s?.fill)).toEqual(Array(4).fill('var(--mark)'));
+    expect(flat(sc.marks).flatMap((m) => (m.kind === 'text' && m.cls === 'tick' ? [m.style] : []))[0]).toEqual({ fill: 'var(--text)' });
   });
   test('scene: a single tile, custom height and label', () => {
     const sc = treemapScene({ tiles: [tile('one', 5)], selected: null, height: 100, label: 'L' }, 300, 9);
@@ -303,6 +313,7 @@ describe('month bars', () => {
     expect(texts(sc.marks)).toEqual(['Jan 2025', 'Mar 2025']);
     expect(monthBarsScene({ months: [] }, 300)).toMatchObject({ marks: [], targets: [], h: 72 });
     expect(monthBarsTable({ months }).rows).toEqual([['Jan 2025', 1], ['Feb 2025', 4], ['Mar 2025', 0]]);
+    expect(new Set(flat(sc.marks).flatMap((m) => (m.kind === 'rect' && m.rx === 1.5 ? [m.style?.fill] : [])))).toEqual(new Set(['var(--mark)']));
   });
 });
 
@@ -314,6 +325,7 @@ describe('congress bars', () => {
     expect(sc.targets.map((t) => t.pick)).toEqual([117, undefined, 119]);
     expect(sc.targets[0].tip).toEqual([{ head: [{ b: '117th Congress' }] }, { text: '3 bills introduced' }, { hint: 'Click to show this Congress' }]);
     expect(sc.targets[2].tip[1]).toEqual({ text: '1 bill introduced' });
+    expect(new Set(flat(sc.marks).flatMap((m) => (m.kind === 'rect' && m.rx === 1.5 ? [m.style?.fill] : [])))).toEqual(new Set(['var(--mark)']));
   });
   test('narrow bars label only the ends; not pickable by default', () => {
     const many = Array.from({ length: 20 }, (_, i) => ({ congress: 100 + i, n: i }));

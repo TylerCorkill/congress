@@ -1,6 +1,6 @@
 import { describe, expect, test } from '@jest/globals';
 import { colors } from '../tokens.generated';
-import { fieldBox, fieldLabel, fieldPlaceholder, fieldText, focusedField } from './field';
+import { fieldBox, fieldLabel, fieldPlaceholder, fieldRing, fieldText, focusedField } from './field';
 import { makeTheme, MIN_TOUCH } from './theme';
 
 const t = makeTheme('light', false);
@@ -33,6 +33,12 @@ describe('field styles', () => {
   test('fieldLabel is upper case and muted by tone', () => {
     expect(fieldLabel(t)).toMatchObject({ textTransform: 'uppercase', color: colors.light.muted });
     expect(fieldLabel(t, 'navy').color).toBe(colors.light.onNavyMuted);
+  });
+
+  test('the navy tone rings in on-masthead; the default in accent', () => {
+    expect(fieldRing(t).outlineColor).toBe(colors.light.accent);
+    expect(fieldRing(t, 'navy').outlineColor).toBe(colors.light.onMasthead);
+    expect(focusedField(t, 'navy')).toMatchObject({ outlineColor: colors.light.onMasthead, borderColor: colors.light.onMasthead });
   });
 
   test('focusedField adds the ring and an accent border', () => {

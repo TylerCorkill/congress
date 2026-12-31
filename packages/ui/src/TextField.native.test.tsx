@@ -101,6 +101,8 @@ describe('TextField', () => {
     await render(<SearchField aria-label="N" tone="navy" label="Nav" />);
     expect(JSON.stringify(screen.toJSON())).toContain(colors.light.navyField);
     expect(screen.getByLabelText('N').props.placeholderTextColor).toBe(colors.light.onNavyMuted);
+    await fireEvent(screen.getByLabelText('N'), 'focus');
+    expect(JSON.stringify(screen.toJSON())).toContain(`"outlineColor":"${colors.light.onMasthead}"`);
   });
 });
 

@@ -61,6 +61,7 @@ describe('stages', () => {
   test('constants', () => {
     expect(REACH.map((r) => r[0])).toEqual(['Law', 'To President', 'Passed', 'Committee', 'Introduced', 'Stopped']);
     expect(PASSED.has('Passed')).toBe(true);
+    expect(REACH.map((r) => r[2])).toEqual(['var(--text)', 'var(--mark)', 'var(--mark)', 'var(--mark)', 'var(--mark)', 'var(--mark)']);
   });
 });
 

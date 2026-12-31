@@ -40,7 +40,7 @@ describe('recordSectionCards', () => {
     ]);
     expect(cards[0].share).toBe(1);
     expect(cards[1].share).toBe(0.25);
-    expect(cards[0].color).toBe('var(--accent)');
+    expect(cards.map((c) => c.color)).toEqual(['var(--text)', 'var(--mark)', 'var(--scale-2)']);
     expect(cards[0].pdf).toEqual([{ url: 'https://x/a.pdf', label: 'PDF 1' }, { url: 'https://x/b.pdf', label: 'PDF 2' }]);
     expect(cards[0].text).toEqual([{ url: 'https://x/a.htm', label: 'Text 1' }, { url: 'https://x/b.htm', label: 'Text 2' }]);
     expect(cards[1].pdf).toEqual([{ url: 'https://x/h.pdf', label: 'PDF' }]);

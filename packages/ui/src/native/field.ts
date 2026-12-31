@@ -31,5 +31,12 @@ export function fieldLabel(t: Theme, tone: FieldTone = 'default'): TextStyle {
   return { ...t.text('label'), textTransform: 'uppercase', color: tone === 'navy' ? t.colors.onNavyMuted : t.colors.muted };
 }
 
+/** The keyboard focus ring of a field: the theme's (accent), on-masthead on the masthead. */
+export const fieldRing = (t: Theme, tone: FieldTone = 'default'): ViewStyle =>
+  tone === 'navy' ? { ...t.focusRing, outlineColor: t.colors.onMasthead } : t.focusRing;
+
 /** The ring an input shows while focused (inputFocus on the web). */
-export const focusedField = (t: Theme): ViewStyle => ({ ...t.focusRing, borderColor: t.colors.accent });
+export const focusedField = (t: Theme, tone: FieldTone = 'default'): ViewStyle => ({
+  ...fieldRing(t, tone),
+  borderColor: tone === 'navy' ? t.colors.onMasthead : t.colors.accent,
+});

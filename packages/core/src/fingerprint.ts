@@ -67,12 +67,12 @@ export type FPItem = { area: string; stage: Stage; introduced: string; party?: P
 
 // Where a bill stands, grouped for "Where they stand".
 export const REACH: [key: string, label: string, color: string][] = [
-  ['Law', 'Became law', 'var(--success)'],
-  ['To President', 'Sent to the President', 'var(--c-I)'],
-  ['Passed', 'Passed a chamber', 'var(--accent)'],
-  ['Committee', 'In committee', 'var(--c-other)'],
-  ['Introduced', 'Introduced only', 'var(--c-other)'],
-  ['Stopped', 'Vetoed or failed', 'var(--c-fail)'],
+  ['Law', 'Became law', 'var(--text)'],
+  ['To President', 'Sent to the President', 'var(--mark)'],
+  ['Passed', 'Passed a chamber', 'var(--mark)'],
+  ['Committee', 'In committee', 'var(--mark)'],
+  ['Introduced', 'Introduced only', 'var(--mark)'],
+  ['Stopped', 'Vetoed or failed', 'var(--mark)'],
 ];
 export const reachOf = (stage: Stage) =>
   stage === 'Passed House' || stage === 'Passed Senate' ? 'Passed' : stage === 'Vetoed' || stage === 'Failed' ? 'Stopped' : stage;
