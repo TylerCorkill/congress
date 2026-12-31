@@ -230,6 +230,7 @@ function meetingRecords(details: Iterable<MeetingDetail | null | undefined>) {
     const m = d?.committeeMeeting;
     if (!m?.eventId) continue;
     const r = meetingRow(m as MeetingItem, d);
+    if (!r.href) continue;
     records.set(r.href, { ...recordOf({ k: r.href, r, pending: false }), number: [r.num, r.date].filter(Boolean).join(', '), testID: '' });
   }
   return records;
