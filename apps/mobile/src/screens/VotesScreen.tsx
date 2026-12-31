@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { FlatList, RefreshControl, StyleSheet, View } from 'react-native';
 import { Stack } from 'expo-router';
-import { CHAMBER_COLOR, partyLinePoints, voteMarginBars } from '@congress/core/charts/browse';
+import { CHAMBER_COLOR, CHAMBER_MAP_LEGEND, partyLinePoints, voteMarginBars, votesMapLabel } from '@congress/core/charts/browse';
 import { currentCongress, day, legLabel } from '@congress/core/format';
 import { useNavigator } from '@congress/core/nav';
 import { voteHref, votesHref } from '@congress/core/routes';
@@ -94,8 +94,8 @@ export function VotesScreen(props: VotesParams) {
       ))}
       {!loading && (
         <>
-          <MarginCard known={v.marginRows} chambers={v.chambers} houseMissing={houseTotal - houseLoaded} demoKey={demoKey} wantAll={v.wantAll} onLoadAll={v.loadAllHouse} onSelect={v.open} />
           <PartyLineCard points={v.points} total={v.mapTotal} mapAll={v.mapAll} mapping={v.mapping} demoKey={demoKey} onMapAll={v.mapEveryVote} onSelect={v.openHref} />
+          <MarginCard known={v.marginRows} chambers={v.chambers} houseMissing={houseTotal - houseLoaded} demoKey={demoKey} wantAll={v.wantAll} onLoadAll={v.loadAllHouse} onSelect={v.open} />
           {sort === 'margin' && (demoKey ? houseTotal > 0 : houseLoaded < houseTotal) ? (
             <Text token="small" tone="muted">
               {demoKey
@@ -336,16 +336,10 @@ function PartyLineCard({
           ) : null}
         </>
       )}
-      <LegendItems
-        items={[
-          { label: 'Senate', color: CHAMBER_COLOR.Senate },
-          { label: 'House', color: CHAMBER_COLOR.House },
-        ]}
-      />
       {demoKey ? (
         <KeyRequired what="The party-line map" />
       ) : points.length ? (
-        <PartyMap points={points} legend={null} label={`${points.length} roll calls by the share of Democrats and Republicans voting Yea, colored by chamber`} onSelect={(i) => onSelect(points[i].href)} />
+        <PartyMap points={points} legend={CHAMBER_MAP_LEGEND} label={votesMapLabel(points.length)} onSelect={(i) => onSelect(points[i].href)} />
       ) : (
         <Empty>{mapAll ? 'Mapping…' : 'Map every vote to place each roll call by party.'}</Empty>
       )}

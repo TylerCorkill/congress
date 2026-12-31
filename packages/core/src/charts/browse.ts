@@ -7,7 +7,7 @@ import { houseShares, voteOutcome, type VoteRow } from '../votes';
 import type { PartyLinePoint } from '../views/votes';
 import type { CalendarStrip, MarginBar, MarginVote, PartyPoint, RecordIssueBar } from './viz';
 import { RECORD_SECTIONS } from './viz';
-import type { Tip } from './scene';
+import type { LegendItem, Tip } from './scene';
 
 // The data behind the Browse collections' charts and the /votes charts, as plain values
 // both apps draw: points, bars and strips with their tooltips (Tip data) and the web path
@@ -16,6 +16,14 @@ import type { Tip } from './scene';
 // ---------- /votes: margins and the party-line map, coloured by chamber ----------
 
 export const CHAMBER_COLOR = { Senate: 'var(--c-pass)', House: 'var(--c-house)' } as const;
+
+/** The /votes party-line map's key: every dot is the text colour, so chambers differ by shape. */
+export const CHAMBER_MAP_LEGEND: LegendItem[] = [
+  { color: 'var(--text)', text: 'House' },
+  { color: 'var(--text)', text: 'Senate', shape: 'ring' },
+];
+export const votesMapLabel = (n: number) =>
+  `${n.toLocaleString()} roll calls by the share of Republicans (across) and Democrats (up) voting Yea; House votes are dots, Senate votes rings`;
 
 /** A roll call's tooltip lines (the /votes charts). */
 export const rollCallTip = (r: VoteRow): Tip => [
@@ -26,7 +34,7 @@ export const rollCallTip = (r: VoteRow): Tip => [
 
 /** /votes' margin bars: one per roll call with a known tally. */
 export const voteMarginBars = (known: VoteRow[]): MarginBar[] =>
-  known.map((r) => ({ t: toT(r.date), margin: (r.yes || 0) - (r.no || 0), color: CHAMBER_COLOR[r.chamber], tip: [...rollCallTip(r), { hint: 'Click to open' }] }));
+  known.map((r) => ({ t: toT(r.date), margin: (r.yes || 0) - (r.no || 0), chamber: r.chamber, color: CHAMBER_COLOR[r.chamber], tip: [...rollCallTip(r), { hint: 'Click to open' }] }));
 
 /** /votes' party-line map points (useVotesView's points), with the web path each opens. */
 export const partyLinePoints = (data: PartyLinePoint[]): (PartyPoint & { href: string })[] =>
@@ -34,7 +42,7 @@ export const partyLinePoints = (data: PartyLinePoint[]): (PartyPoint & { href: s
     d: p.d,
     r: p.r,
     passed: p.passed,
-    color: CHAMBER_COLOR[p.row.chamber],
+    shape: p.row.chamber === 'Senate' ? ('ring' as const) : ('dot' as const),
     href: p.href,
     tip: [
       ...rollCallTip(p.row),
@@ -69,6 +77,8 @@ export function houseVotePoints(details: Iterable<HouseVoteDetail | null | undef
       d: sd,
       r: sr,
       passed: voteOutcome(v.result) !== 'failed',
+      color: voteOutcome(v.result) !== 'failed' ? 'var(--c-pass)' : 'var(--c-fail)',
+      shape: 'solid',
       href: houseVoteHref(v.congress, v.sessionNumber, v.rollCallNumber),
       tip: [
         { head: [{ b: `Roll ${v.rollCallNumber} · ${dateTime(v.startDate)}` }] },

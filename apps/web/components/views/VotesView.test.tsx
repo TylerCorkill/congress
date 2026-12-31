@@ -145,7 +145,7 @@ describe('VotesView', () => {
   test('the margin chart opens a roll call; missing House tallies can be loaded', async () => {
     const user = userEvent.setup();
     const { model } = show({ houseTotal: 10, houseLoaded: 4 });
-    fireEvent.click(screen.getAllByRole('img')[0].querySelector('[style*="cursor"]')!);
+    fireEvent.click(screen.getAllByRole('img')[1].querySelector('[style*="cursor"]')!);
     expect(model.open).toHaveBeenCalledWith(expect.objectContaining({ roll: expect.any(Number) }));
     expect(screen.getByText(/6 House roll calls not charted yet/)).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Load every House tally' }));
@@ -166,7 +166,7 @@ describe('VotesView', () => {
     const user = userEvent.setup();
     const { model } = show();
     expect(screen.getByText('1 of 2 mapped')).toBeInTheDocument();
-    fireEvent.click(screen.getAllByRole('img')[1].querySelector('[style*="cursor"]')!);
+    fireEvent.click(screen.getAllByRole('img')[0].querySelector('[style*="cursor"]')!);
     expect(model.openHref).toHaveBeenCalledWith('/vote/senate/119/1/5');
     await user.click(screen.getByRole('button', { name: 'Map every vote' }));
     expect(model.mapEveryVote).toHaveBeenCalled();
