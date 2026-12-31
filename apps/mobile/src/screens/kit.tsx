@@ -541,39 +541,6 @@ export function NeedsKey({ what, children }: { what?: string; children: ReactNod
   return useDemoKey() ? <KeyRequired what={what} /> : <>{children}</>;
 }
 
-// Big numbers in tiles (roll-call totals). A tile with href is a link.
-export function StatTiles({ tiles }: { tiles: { n: ReactNode; label: string; tone?: 'yes' | 'no' | 'muted' | 'ink'; href?: string }[] }) {
-  const t = useTheme();
-  const open = useOpen();
-  return (
-    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
-      {tiles.map((x, i) => {
-        const tone: ColorToken = x.tone === 'yes' ? 'yes' : x.tone === 'no' ? 'no' : x.tone === 'muted' ? 'muted' : 'text';
-        const box: ViewStyle = { flexGrow: 1, flexBasis: t.wide ? 160 : '40%', gap: 2, borderWidth: StyleSheet.hairlineWidth, borderColor: t.colors.border, backgroundColor: t.colors.surface, borderRadius: t.radii.card, paddingHorizontal: 20, paddingVertical: 16 };
-        const inner = (
-          <>
-            <Text token="figure" tone={tone} num>
-              {x.n}
-            </Text>
-            <Text token="control" tone="muted">
-              {x.label}
-            </Text>
-          </>
-        );
-        return x.href ? (
-          <Pressable key={i} accessibilityRole="link" onPress={() => open(x.href!)} style={box}>
-            {inner}
-          </Pressable>
-        ) : (
-          <View key={i} accessible style={box}>
-            {inner}
-          </View>
-        );
-      })}
-    </View>
-  );
-}
-
 // Progress strip of dots (bill): done stages in accent, the final one in success.
 export function ProgressStrip({ steps, label = 'Progress' }: { steps: { label: string; date?: string; done: boolean; final?: boolean; halted?: boolean }[]; label?: string }) {
   const t = useTheme();

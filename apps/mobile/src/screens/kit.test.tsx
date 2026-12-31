@@ -33,7 +33,6 @@ import {
   ScreenScroll,
   Sheet,
   SourceCard,
-  StatTiles,
   TextLink,
   ago,
   rowStyle,
@@ -466,23 +465,6 @@ describe('charts and figures', () => {
     expect(screen.getByText(/Counts needs/)).toBeTruthy();
   });
 
-  test('StatTiles: tones and links', async () => {
-    const { navigator } = await renderWithStore(
-      <StatTiles
-        tiles={[
-          { n: 10, label: 'Yea', tone: 'yes' },
-          { n: 2, label: 'Nay', tone: 'no' },
-          { n: 1, label: 'Absent', tone: 'muted' },
-          { n: 5, label: 'Present', tone: 'ink', href: '/votes' },
-          { n: 6, label: 'Plain' },
-        ]}
-      />,
-    );
-    await fireEvent.press(screen.getByText('Present'));
-    expect(navigator.push).toHaveBeenCalledWith('/votes', undefined);
-    expect(screen.getByText('Plain')).toBeTruthy();
-  });
-
   test('ProgressStrip: every state, and labels', async () => {
     await renderWithStore(
       <ProgressStrip
@@ -661,7 +643,6 @@ describe('pressed states and the wide layout', () => {
       <FilterChips chips={[{ label: 'chip', href: '/' }]} />
       <Breadcrumbs items={[['A', '/a'], ['B', undefined]] as never} />
       <LinkedRecords groups={[{ section: 'S', items: [{ label: 'one', href: '/one' }] }]} />
-      <StatTiles tiles={[{ n: 1, label: 'tile', href: '/t' }, { n: 2, label: 'plain' }]} />
       <FilterPanel clearHref="/">
         <RNText>f</RNText>
       </FilterPanel>
