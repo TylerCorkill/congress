@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, jest, test } from '@jest/globals';
 import { useState } from 'react';
-import { Dimensions, Pressable, type ScaledSize } from 'react-native';
+import { Dimensions, Linking, Pressable, StyleSheet, type ScaledSize } from 'react-native';
 import { act, fireEvent, renderWithStore, screen, waitFor } from '@congress/test-utils/native';
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import { pressInAll, scrollAndRefresh, tapAll } from '@congress/test-utils/fixtures/mobile-helpers';
@@ -16,7 +16,8 @@ afterEach(() => {
 });
 
 const M = '/api/cg/member/W000779';
-const wide = () => jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 1024, height: 768, scale: 2, fontScale: 1 } as ScaledSize);
+const width = (w: number, fontScale = 1) => jest.spyOn(Dimensions, 'get').mockReturnValue({ width: w, height: 800, scale: 2, fontScale } as ScaledSize);
+const text = async (t: string | RegExp) => expect(await screen.findByText(t)).toBeTruthy();
 const props = (o: Partial<Parameters<typeof MemberScreen>[0]> = {}) => ({ id: 'W000779', tab: 'sponsored' as const, offset: 0, fp: 0, ...o });
 const items = (congress: number, n: number) =>
   Array.from({ length: n }, (_, i) =>
@@ -29,28 +30,95 @@ const routes = () => ({
 });
 
 describe('MemberScreen', () => {
-  test('loading, then the member, fingerprint and sponsored bills; every control', async () => {
+  test('loading, then the title band, frames, sponsored rows and fingerprint', async () => {
+    const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
     stub = stubFetch(routes());
     const release = stub.hold();
     const { navigator } = await renderWithStore(<MemberScreen {...props()} />);
     expect(screen.getByText('Loading member…')).toBeTruthy();
-    release();
-    expect(await screen.findByText('Ron Wyden')).toBeTruthy();
-    await waitFor(() => expect(screen.getByText('Legislative fingerprint')).toBeTruthy());
+    expect(screen.queryByText('At a glance')).toBeNull();
+    await act(async () => release());
+    await text('Senator, Oregon');
+    await text('Democratic, in the Senate since 2025');
+    expect(screen.getByLabelText('Portrait of Ron Wyden')).toBeTruthy();
+    expect(screen.getByRole('header', { name: 'Legislation' })).toBeTruthy();
+    expect(screen.getByTestId('tab-sponsored').props.accessibilityState.selected).toBe(true);
+    expect(screen.getByTestId('tab-cosponsored')).toBeTruthy();
+    await text('At a glance');
+    await text('Terms');
+    await text('221 Dirksen Senate Office Building');
     await waitFor(() => expect(screen.getAllByTestId('bill-row').length).toBeGreaterThan(0));
-    await pressInAll(screen, fireEvent as never);
+    await waitFor(() => expect(screen.getByText('Legislative fingerprint')).toBeTruthy());
+
+    await fireEvent.press(screen.getByText('Open on congress.gov'));
+    expect(open).toHaveBeenLastCalledWith('https://www.congress.gov/member/W000779');
+    await fireEvent.press(screen.getByText('(202) 224-5244'));
+    expect(open).toHaveBeenLastCalledWith('tel:2022245244');
+    await fireEvent.press(screen.getByText('Members from Oregon'));
+    expect(navigator.push).toHaveBeenLastCalledWith('/members?state=OR', undefined);
+
+    const before = stub.calls.length;
     await scrollAndRefresh(screen, act);
+    await waitFor(() => expect(stub.calls.length).toBeGreaterThan(before));
+    await pressInAll(screen, fireEvent as never);
     await tapAll(screen, fireEvent as never);
-    expect(navigator.push).toHaveBeenCalled();
   });
 
-  test('bill rows give the status sentence, not the stage or the official text', async () => {
+  test.each([
+    [390, 'stacked'],
+    [820, 'side by side'],
+    [1180, 'beside'],
+  ])('at %i points the frames are %s', async (w, where) => {
+    width(w);
+    stub = stubFetch(routes());
+    await renderWithStore(<MemberScreen {...props()} />);
+    // the styles of the frames' containers, from the heading up
+    const up: Record<string, unknown>[] = [];
+    for (let n = (await screen.findByText('At a glance')).parent; n; n = n.parent) up.push(StyleSheet.flatten(n.props.style) ?? {});
+    const across = up.some((st) => st.flexDirection === 'row' && st.flexWrap === 'wrap');
+    const column = up.some((st) => st.width === 350);
+    expect({ across, column }).toEqual({ across: where === 'side by side', column: where === 'beside' });
+  });
+
+  test('a portrait that fails leaves the plain band', async () => {
+    stub = stubFetch(routes());
+    await renderWithStore(<MemberScreen {...props()} />);
+    await fireEvent(await screen.findByLabelText('Portrait of Ron Wyden'), 'error');
+    expect(screen.queryByLabelText('Portrait of Ron Wyden')).toBeNull();
+    expect(screen.getByText('Senator, Oregon')).toBeTruthy();
+  });
+
+  test('official wording stops at three lines', async () => {
+    const odd = sponsoredItem({ latestAction: { actionDate: '2025-02-01', text: 'Something nobody has worded before.' } });
+    stub = stubFetch({ ...routes(), [`${M}/sponsored-legislation`]: { body: sponsoredEnvelope([odd], { pagination: { count: 1 } }) } });
+    await renderWithStore(<MemberScreen {...props()} />);
+    expect((await screen.findByText('Something nobody has worded before.')).props.numberOfLines).toBe(3);
+  });
+
+  test('our sentences are never cut, and the official text is not shown', async () => {
     const law = sponsoredItem({ congress: 119, number: '1', latestAction: { actionDate: '2025-01-01', text: 'Became Public Law No: 119-1.' } });
     stub = stubFetch({ ...routes(), [`${M}/sponsored-legislation`]: { body: sponsoredEnvelope([law], { pagination: { count: 1 } }) } });
     await renderWithStore(<MemberScreen {...props()} />);
-    const rows = await screen.findAllByTestId('bill-row');
-    expect(rows[0].props.accessibilityLabel).toMatch(/^.+: .+\. It became law\. /);
+    expect((await screen.findByText('It became law.')).props.numberOfLines).toBeUndefined();
     expect(screen.queryByText(/Became Public Law/)).toBeNull();
+  });
+
+  test('a new page changes the params in place', async () => {
+    stub = stubFetch({ ...routes(), [`${M}/sponsored-legislation`]: { body: sponsoredEnvelope(items(119, 50), { pagination: { count: 120 } }) } });
+    function Host() {
+      const [offset, setOffset] = useState(0);
+      return (
+        <>
+          <MemberScreen {...props({ offset })} />
+          <Pressable testID="next-page" onPress={() => setOffset(50)} />
+        </>
+      );
+    }
+    const { navigator } = await renderWithStore(<Host />);
+    await fireEvent.press(await screen.findByText('Older'));
+    expect(navigator.push).toHaveBeenLastCalledWith('/member/W000779?offset=50', { scroll: false });
+    await fireEvent.press(screen.getByTestId('next-page'));
+    await text('Newer');
   });
 
   // 210 bills, half in the tile's policy area: just over the 100 a filtered list starts with.
@@ -65,7 +133,15 @@ describe('MemberScreen', () => {
       await act(async () => {
         jest.advanceTimersByTime(100);
       });
-      await fireEvent.press(await screen.findByText('Show 5 more'));
+      // the same words as the web's list note
+      expect(await screen.findByText(/^105 bills and resolutions on .+ Congress\.$/)).toBeTruthy();
+      expect(screen.getAllByTestId('bill-row')).toHaveLength(100);
+      await fireEvent.press(screen.getByText('Show 5 more'));
+      expect(screen.getAllByTestId('bill-row')).toHaveLength(105);
+      await fireEvent.press(screen.getByTestId('show-all'));
+      expect(screen.queryByTestId('show-all')).toBeNull();
+      // and the tile that was chosen clears it
+      await fireEvent.press(screen.getByTestId('chart:Treemap'));
       await fireEvent.press(screen.getByTestId('chart:Treemap'));
       await tapAll(screen, fireEvent as never);
     } finally {
@@ -73,114 +149,111 @@ describe('MemberScreen', () => {
     }
   });
 
-  test('cosponsored tab, tablet', async () => {
-    wide();
+  test('the Cosponsored tab', async () => {
     stub = stubFetch(routes());
-    await renderWithStore(<MemberScreen {...props({ tab: 'cosponsored', offset: 50 })} />);
-    await screen.findByText('Ron Wyden');
-    await waitFor(() => expect(screen.queryByText('Loading…')).toBeNull());
-    await tapAll(screen, fireEvent as never);
+    const { navigator } = await renderWithStore(<MemberScreen {...props({ tab: 'cosponsored' })} />);
+    await waitFor(() => expect(screen.getAllByTestId('bill-row')).toHaveLength(1));
+    expect(screen.getByTestId('tab-cosponsored').props.accessibilityState.selected).toBe(true);
+    await fireEvent.press(screen.getByTestId('tab-sponsored'));
+    expect(navigator.push).toHaveBeenLastCalledWith('/member/W000779', { scroll: false });
   });
 
-  test('a sparse former House member without a portrait or sponsored bills', async () => {
-    stub = stubFetch({ '/api/cg/member/X000001': { body: memberEnvelope(memberDetailSparse()) }, '/api/cg/member/X000001/sponsored-legislation': { body: sponsoredEnvelope([]) } });
-    await renderWithStore(<MemberScreen {...props({ id: 'X000001' })} />);
-    expect(await screen.findByText('Jane Doe')).toBeTruthy();
-    expect(await screen.findByText('No legislation.')).toBeTruthy();
-  });
-
-  test('a House member with a district, address, phone and website; sponsored list failing', async () => {
+  test('a sparse former member without a portrait, frames or bills', async () => {
     stub = stubFetch({
-      [M]: {
+      '/api/cg/member/X000001': { body: memberEnvelope(memberDetailSparse({ state: undefined })) },
+      '/api/cg/member/X000001/sponsored-legislation': { body: sponsoredEnvelope([]) },
+      '/api/cg/member/X000001/cosponsored-legislation': { body: { cosponsoredLegislation: [], pagination: { count: 0 } } },
+    });
+    const view = await renderWithStore(<MemberScreen {...props({ id: 'X000001' })} />);
+    await text('Jane Doe');
+    await text('No sponsored bills.');
+    expect(screen.queryByLabelText(/Portrait of/)).toBeNull();
+    expect(screen.queryByText('At a glance')).toBeNull();
+    expect(screen.queryByText('Terms')).toBeNull();
+    await view.unmount();
+    await renderWithStore(<MemberScreen {...props({ id: 'X000001', tab: 'cosponsored' })} />);
+    await text('No cosponsored bills.');
+  });
+
+  test('a former House member: the seat, the years served and each term', async () => {
+    stub = stubFetch({
+      '/api/cg/member/A000375': {
         body: memberEnvelope(
           memberDetail({
-            officialWebsiteUrl: 'https://wyden.senate.gov',
-            addressInformation: { officeAddress: '221 Dirksen', phoneNumber: '(202) 224-5244' },
-            terms: [{ chamber: 'House of Representatives', startYear: 2001, endYear: 2003, district: 0, congress: 107 }, { chamber: 'House of Representatives', startYear: 2003, district: 3, congress: 108 }],
+            bioguideId: 'A000375',
+            directOrderName: 'Jodey Arrington',
+            currentMember: false,
+            state: 'Texas',
             sponsoredLegislation: { count: 0 },
-          } as never),
+            terms: [
+              { chamber: 'House of Representatives', congress: 115, startYear: 2017, endYear: 2019, district: 19, stateCode: 'TX' },
+              { chamber: 'House of Representatives', congress: 116, startYear: 2019, endYear: 2025, district: 13, stateCode: 'TX' },
+            ],
+          }),
         ),
       },
-      [`${M}/sponsored-legislation`]: { status: 500, body: { error: 'x' } },
+      '/api/cg/member/A000375/sponsored-legislation': { body: sponsoredEnvelope([]) },
     });
+    await renderWithStore(<MemberScreen {...props({ id: 'A000375' })} />);
+    await text('Former representative, Texas district 13');
+    await text(/served in the House from 2017 to 2025/);
+    await text('District 19, 115th Congress');
+    await text('2019 to 2025');
+  });
+
+  test('a failed list says so in the tab and can be tried again', async () => {
+    stub = stubFetch({ ...routes(), [`${M}/sponsored-legislation`]: { status: 500, body: { error: 'list down' } } });
     await renderWithStore(<MemberScreen {...props()} />);
-    expect(await screen.findByText(/Official website/)).toBeTruthy();
-    expect(screen.getByText(/224-5244/)).toBeTruthy();
-    await tapAll(screen, fireEvent as never);
+    await text('These bills can’t be shown');
+    const before = stub.calls.length;
+    await fireEvent.press(screen.getByRole('button', { name: 'Try again' }));
+    await waitFor(() => expect(stub.calls.length).toBeGreaterThan(before));
   });
 
   test('the fingerprint reports a failed sponsored list', async () => {
     stub = stubFetch({ ...routes(), [`${M}/sponsored-legislation`]: { status: 500, body: { error: 'x' } } });
     await renderWithStore(<MemberScreen {...props()} />);
-    await screen.findByText('Ron Wyden');
+    await screen.findByText('Senator, Oregon');
     await waitFor(() => expect(screen.queryByText(/Loading sponsored/)).toBeNull());
   });
 
   test('the demo key replaces the fingerprint', async () => {
     stub = stubFetch(routes());
     await renderWithStore(<MemberScreen {...props()} />, { config: { demoKey: true } });
-    await screen.findByText('Ron Wyden');
+    await screen.findByText('Senator, Oregon');
     expect(screen.getAllByTestId('key-required').length).toBeGreaterThan(0);
   });
 
-  test('a member that cannot be loaded', async () => {
+  test('a member the API does not have, with nothing to retry', async () => {
     stub = stubFetch({ [M]: { status: 404, body: { error: 'nope' } } });
     await renderWithStore(<MemberScreen {...props()} />);
-    await waitFor(() => expect(screen.queryByText('Loading member…')).toBeNull());
-    expect(screen.queryByText('Ron Wyden')).toBeNull();
+    await text('Member not found');
+    expect(screen.queryByRole('button', { name: 'Try again' })).toBeNull();
+  });
+
+  test('an empty answer is a member not found too', async () => {
+    stub = stubFetch({ [M]: { body: {} } });
+    await renderWithStore(<MemberScreen {...props()} />);
+    await text('Member not found');
+  });
+
+  test('a failed member can be tried again', async () => {
+    stub = stubFetch({ [M]: { status: 500, body: { error: 'member down' } } });
+    await renderWithStore(<MemberScreen {...props()} />);
+    await text('This member can’t be shown');
+    const before = stub.calls.length;
+    await fireEvent.press(screen.getByRole('button', { name: 'Try again' }));
+    await waitFor(() => expect(stub.calls.length).toBeGreaterThan(before));
   });
 });
 
 describe('MemberScreen details', () => {
-  test('a former at-large House member: seats merge into a Congress range, a seat with no Congress has none', async () => {
-    stub = stubFetch({
-      '/api/cg/member/F000001': {
-        body: memberEnvelope(
-          memberDetail({
-            bioguideId: 'F000001',
-            directOrderName: 'Fay Former',
-            currentMember: false,
-            terms: [
-              { chamber: 'Senate', startYear: 1999, endYear: 2001, memberType: 'Senator' },
-              { chamber: 'House of Representatives', congress: 107, startYear: 2001, endYear: 2003, district: 0 },
-              { chamber: 'House of Representatives', congress: 108, startYear: 2003, endYear: 2005, district: 0 },
-            ],
-          } as never),
-        ),
-      },
-      '/api/cg/member/F000001/sponsored-legislation': { body: sponsoredEnvelope([]) },
-    });
-    await renderWithStore(<MemberScreen {...props({ id: 'F000001' })} />);
-    expect(await screen.findByText('Fay Former')).toBeTruthy();
-    expect(screen.getByText('At-large')).toBeTruthy();
-    expect(screen.getByText(/Served in the House since/)).toBeTruthy();
-    expect(screen.getByText('107th–108th Congress')).toBeTruthy();
-    // the Senate seat has no Congress number to show
-    expect(screen.getAllByText(/ Congress$/).length).toBe(1);
-  });
-
-  test('a current member of a single Congress says "In the House since" and shows one Congress', async () => {
-    stub = stubFetch({
-      '/api/cg/member/N000001': {
-        body: memberEnvelope(
-          memberDetail({ bioguideId: 'N000001', directOrderName: 'Newt New', currentMember: true, terms: [{ chamber: 'House of Representatives', congress: 119, startYear: 2025, district: 4 }] } as never),
-        ),
-      },
-      '/api/cg/member/N000001/sponsored-legislation': { body: sponsoredEnvelope([]) },
-    });
-    await renderWithStore(<MemberScreen {...props({ id: 'N000001' })} />);
-    expect(await screen.findByText('Newt New')).toBeTruthy();
-    expect(screen.getByText('District 4')).toBeTruthy();
-    expect(screen.getByText(/^In the House since/)).toBeTruthy();
-    expect(screen.getByText('119th Congress')).toBeTruthy();
-  });
-
   test('the sponsored list says it is loading, with a size-specific message for the fingerprint', async () => {
     stub = stubFetch({ ...routes(), [M]: { body: memberEnvelope(memberDetail({ sponsoredLegislation: { count: 40, url: '' } })) }, [`${M}/sponsored-legislation`]: { body: sponsoredEnvelope(items(119, 5), { pagination: { count: 5 } }) } });
     const release = stub.hold(`${M}/sponsored-legislation`);
     await renderWithStore(<MemberScreen {...props()} />);
     expect(await screen.findByText('Loading sponsored bills…')).toBeTruthy();
-    expect(screen.getAllByText('Loading…').length).toBeGreaterThan(0);
+    expect(screen.getByText('Loading bills…')).toBeTruthy();
     release();
     await waitFor(() => expect(screen.getAllByTestId('bill-row').length).toBe(5));
   });
@@ -188,8 +261,8 @@ describe('MemberScreen details', () => {
   test('a sponsored list with nothing usable draws no fingerprint', async () => {
     stub = stubFetch({ ...routes(), [`${M}/sponsored-legislation`]: { body: sponsoredEnvelope([], { pagination: { count: 0 } }) } });
     await renderWithStore(<MemberScreen {...props()} />);
-    await screen.findByText('Ron Wyden');
-    expect(await screen.findByText('No legislation.')).toBeTruthy();
+    await screen.findByText('Senator, Oregon');
+    expect(await screen.findByText('No sponsored bills.')).toBeTruthy();
     expect(screen.queryByText('Legislative fingerprint')).toBeNull();
   });
 

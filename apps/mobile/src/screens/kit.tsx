@@ -686,7 +686,7 @@ export function Footer() {
 
 // Scroll the screen to a view inside it (the web's scrollIntoView): a chart bar to its
 // roll call, a fingerprint tile to its bill list.
-type ScrollTo = (target: RefObject<ComponentRef<typeof View> | null>) => void;
+type ScrollTo = (target: RefObject<ComponentRef<typeof View> | null>, animated?: boolean) => void;
 const ScrollToContext = createContext<ScrollTo>(() => {});
 export const useScrollTo = () => useContext(ScrollToContext);
 
@@ -726,11 +726,11 @@ export function ScreenScroll({
   // How far down the window the screen starts (under the header), for KeyboardAvoidingView.
   const box = useRef<ComponentRef<typeof View>>(null);
   const [top, setTop] = useState(0);
-  const scrollTo = useCallback<ScrollTo>((target) => {
+  const scrollTo = useCallback<ScrollTo>((target, animated = true) => {
     const sv = ref.current;
     const inner = sv?.getInnerViewRef();
     if (!sv || !inner || !target.current) return;
-    target.current.measureLayout(inner, (_x, y) => sv.scrollTo({ y: Math.max(0, y - 8), animated: true }));
+    target.current.measureLayout(inner, (_x, y) => sv.scrollTo({ y: Math.max(0, y - 8), animated }));
   }, []);
   const pad = { padding: t.wide ? 24 : 16, gap: 18, paddingBottom: 32 };
   // A band stays edge to edge, so under one the insets go around its content, not the screen.

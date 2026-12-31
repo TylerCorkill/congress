@@ -19,7 +19,7 @@ tags: [smoke]
     timeout: 60000
 - tapOn:
     id: sponsor-link
-# The member page: its Sponsored tab, below the profile and fingerprint.
+# The member page: its Sponsored tab, below the title band.
 - runFlow: subflows/at-detail.yaml
 - scrollUntilVisible:
     element:
