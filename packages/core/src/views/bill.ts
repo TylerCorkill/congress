@@ -139,6 +139,9 @@ const SUMMARY_LENGTH = 600;
 // A period after one of these (or a single letter, as in "U.S.") doesn't end a sentence.
 const ABBREVIATION = /(^|[\s.(])([a-z]|mr|mrs|ms|dr|st|no|sec|jr|sr|rev|gen|inc|co|corp|pub|vs|res|con|rept|amdt)\.$/i;
 
+// CRS opens a later version's summary with this note when it only repeats an earlier one.
+const REPEATED_NOTE = /^(?:\(\s*This measure has not been amended\b[^()]*\)\s*)+/i;
+
 function sentences(text: string): string[] {
   const out: string[] = [];
   let start = 0;
@@ -161,6 +164,10 @@ export function summaryExcerpt(html: string, title = ''): { text: string; more: 
     text: b.runs.map((r) => ('br' in r ? ' ' : r.text)).join('').trim(),
     bold: b.runs.every((r) => 'br' in r || r.bold),
   }));
+  // The note says nothing about the bill: leave it to the Summaries tab, if real text follows.
+  while (blocks.length > 1 && !blocks[0].text.replace(REPEATED_NOTE, '')) blocks.shift();
+  const rest = blocks[0]?.text.replace(REPEATED_NOTE, '');
+  if (rest) blocks[0] = { ...blocks[0], text: rest };
   if (blocks.length > 1 && (blocks[0].bold || sameText(blocks[0].text, title))) blocks.shift();
   const all = sentences(blocks.map((b) => b.text).join(' '));
   let n = 0;
