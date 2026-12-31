@@ -1,5 +1,5 @@
 import { useContext } from 'react';
-import { View } from 'react-native';
+import { useWindowDimensions, View } from 'react-native';
 import { hasContent, shownFacts, type DetailLayoutProps, type Fact, type FactListProps, type FrameProps, type RecordSectionProps } from './RecordPage.types';
 import { BesideFrames, FrameCell } from './native/frameCell';
 import { boxChildren, inText, Text } from './native/Text';
@@ -63,13 +63,15 @@ export function FactList({ facts }: FactListProps) {
   const t = useTheme();
   // With large text the label goes over its value.
   const large = useLargeText();
+  // The label column grows with the text, or a long label breaks inside a word.
+  const labelWidth = 112 * Math.max(1, useWindowDimensions().fontScale);
   const shown = shownFacts(facts);
   if (!shown.length) return null;
   return (
     <View>
       {shown.map(({ label, value }) => (
         <View key={label} style={{ flexDirection: large ? 'column' : 'row', gap: large ? 4 : 12, paddingVertical: 12, borderTopWidth: 1, borderTopColor: t.colors.border }}>
-          <Text tone="muted" style={!large && { width: 112 }}>
+          <Text tone="muted" style={!large && { width: labelWidth }}>
             {label}
           </Text>
           <View style={[{ alignItems: 'flex-start' }, !large && { flex: 1 }]}>{inText(value)}</View>

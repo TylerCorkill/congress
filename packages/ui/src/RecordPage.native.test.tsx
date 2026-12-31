@@ -87,6 +87,17 @@ describe('FactList', () => {
   });
 });
 
+test('the label column of the facts grows with the text', async () => {
+  const facts = [{ label: 'Cosponsors', value: '41' }];
+  width(390, 1.3);
+  await render(<FactList facts={facts} />);
+  expect(flat(screen.getByText('Cosponsors')).width).toBeCloseTo(145.6);
+  width(390, 0.85);
+  await render(<FactList facts={facts} />);
+  expect(flat(screen.getAllByText('Cosponsors').at(-1)!).width).toBe(112);
+  width(390);
+});
+
 describe('DetailLayout', () => {
   const page = () =>
     render(
