@@ -1,15 +1,13 @@
 'use client';
 
-import { useState, type ReactNode } from 'react';
 import type { BillAction, BillAmendment, BillCosponsor, BillDetail } from '@congress/api/types';
-import { Button } from '@congress/ui';
 import { useDemoKey } from '@congress/core/store';
 import type { AsyncState } from '@congress/core/fetching';
 import { fmtDay, type PartyKey } from '@congress/core/format';
 import type { Progress, Stage } from '@congress/core/status';
 import { partyBars, progressData, supportData } from '@congress/core/charts/bill';
 import { AmendmentLegend, ProgressChart, SupportChart } from '../../charts/billCharts';
-import { NeedsKey } from '../../page';
+import { ChartFigure, NeedsKey } from '../../page';
 import { ErrorBox, Loading } from '../../ui';
 
 // The bill page's two charts, on the page background: "Progress and amendments" (under "How it
@@ -40,7 +38,9 @@ export function ProgressCard({
   const datedAmdts = p.amendments;
 
   return (
-    <ProgressFigure
+    <ChartFigure
+      as="h3"
+      title="Progress and amendments"
       blurb={`${fmtDay(firstT)} – ${fmtDay(lastActionT)} · ${spanDays.toLocaleString()} day${spanDays === 1 ? '' : 's'}. Bars show how long the bill sat at each stage; hover or tap any mark for details.`}
     >
       {q.loading ? (
@@ -62,24 +62,7 @@ export function ProgressCard({
           )}
         </>
       )}
-    </ProgressFigure>
-  );
-}
-
-// The chart's heading, sentence and hide button.
-function ProgressFigure({ blurb, children }: { blurb: string; children: ReactNode }) {
-  const [hidden, setHidden] = useState(false);
-  return (
-    <div className="on-page flex min-w-0 flex-col gap-3">
-      <div className="flex flex-wrap items-center justify-between gap-x-4">
-        <h3 className="m-0 font-sans text-body-strong">Progress and amendments</h3>
-        <Button variant="quiet" onPress={() => setHidden((h) => !h)} aria-expanded={!hidden}>
-          {hidden ? 'Show chart' : 'Hide chart'}
-        </Button>
-      </div>
-      <p className="m-0 text-small text-muted">{blurb}</p>
-      {!hidden && children}
-    </div>
+    </ChartFigure>
   );
 }
 

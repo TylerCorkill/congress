@@ -8,7 +8,7 @@ import type { VoteListRow, VoteRow } from '@congress/core/votes';
 import { Button, DetailLayout, Empty, FactList, Frame, Loading, Notice, Pager, RecordSection, SearchField, SegmentedControl, Select, shownFacts, VoteList } from '@congress/ui';
 import { Text, useTheme } from '@congress/ui/native';
 import { MarginBars, PartyMap } from '~/charts';
-import { ChartCard, CongressPicker, FilterGroup, FilterPanel, FiltersButton, KeyRequired, LegendItems, PageHeader, ScreenScroll, Sheet, useScrollTo } from './kit';
+import { ChartFigure, CongressPicker, FilterGroup, FilterPanel, FiltersButton, KeyRequired, LegendItems, PageHeader, ScreenScroll, Sheet, useScrollTo } from './kit';
 
 // /votes: House and Senate roll calls of one session. useVotesView (@congress/core/views/votes)
 // drawn natively, saying what the web page says: the intro, the party-line map on request and
@@ -225,11 +225,10 @@ function Margins({ v }: { v: View_ }) {
   const bars = useMemo(() => voteMarginBars(known), [known]);
   const houseMissing = v.houseTotal - v.houseLoaded;
   return (
-    <ChartCard
+    <ChartFigure
       title="Margin of each vote"
       blurb="Yes minus No, by date. Tap a bar for the question, then open it."
       legend={<LegendItems items={(['Senate', 'House'] as const).filter((c) => v.chambers.has(c)).map((c) => ({ label: c, color: CHAMBER_COLOR[c], shape: 'square' as const }))} />}
-      hideable
     >
       {bars.length ? (
         <>
@@ -254,6 +253,6 @@ function Margins({ v }: { v: View_ }) {
       ) : (
         <Empty>No tallies loaded yet.</Empty>
       )}
-    </ChartCard>
+    </ChartFigure>
   );
 }

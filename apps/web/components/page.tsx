@@ -448,6 +448,41 @@ export function ChartCard({
   );
 }
 
+// A chart on the page background: heading with "Hide chart", the sentence under it, then the
+// legend and the chart, which the button hides.
+export function ChartFigure({
+  title,
+  blurb,
+  legend,
+  as: Tag = 'h2',
+  children,
+}: {
+  title: string;
+  blurb: string;
+  legend?: ReactNode;
+  as?: 'h2' | 'h3';
+  children: ReactNode;
+}) {
+  const [hidden, setHidden] = useState(false);
+  return (
+    <div className="on-page flex min-w-0 flex-col gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-x-4">
+        <Tag className="m-0 font-sans text-body-strong">{title}</Tag>
+        <Button variant="quiet" onPress={() => setHidden((h) => !h)} aria-expanded={!hidden}>
+          {hidden ? 'Show chart' : 'Hide chart'}
+        </Button>
+      </div>
+      <p className="m-0 text-small text-muted">{blurb}</p>
+      {!hidden && (
+        <>
+          {legend}
+          {children}
+        </>
+      )}
+    </div>
+  );
+}
+
 // Legend swatches: dot, square or diamond, colored by a CSS variable (var(--c-D)).
 export function LegendItems({ items }: { items: { label: ReactNode; color: string; shape?: 'dot' | 'square' | 'diamond' | 'ring' }[] }) {
   return (

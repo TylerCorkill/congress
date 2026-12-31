@@ -88,7 +88,7 @@ beforeEach(() => {
   useVotesView.mockReset();
 });
 
-// the Margin card draws one image, the map another
+// the margin chart draws one image, the map another
 const margins = () => screen.getByRole('img', { name: /roll calls by date/ });
 const more = () => screen.getByRole('button', { name: /^More filters/ });
 

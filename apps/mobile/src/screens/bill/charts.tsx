@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { View } from 'react-native';
 import type { BillAction, BillAmendment, BillCosponsor, BillDetail } from '@congress/api/types';
 import { progressData, supportData } from '@congress/core/charts/bill';
@@ -8,8 +8,8 @@ import type { Progress, Stage } from '@congress/core/status';
 import { useDemoKey } from '@congress/core/store';
 import { LoadingRows, Notice } from '@congress/ui';
 import { Text, useLargeText, useTheme } from '@congress/ui/native';
-import { AmendmentLegend, ChartToggle, PartyBars, ProgressChart, SupportChart } from '~/charts';
-import { NeedsKey } from '../kit';
+import { AmendmentLegend, PartyBars, ProgressChart, SupportChart } from '~/charts';
+import { ChartFigure, NeedsKey } from '../kit';
 
 // The bill screen's two charts, on the page background (apps/web/components/views/bill/
 // charts.tsx; data from @congress/core/charts/bill): "Progress and amendments" (under "How it
@@ -43,20 +43,17 @@ export function ProgressCard({
   amendments: AsyncState<BillAmendment[]>;
 }) {
   const demoKey = useDemoKey();
-  const [hidden, setHidden] = useState(false);
   const amendmentCount = bill.amendments?.count ?? 0;
   const amendments = useMemo(() => q.data || [], [q.data]);
   const p = useMemo(() => progressData({ bill, actions, stages, progress, amendments }), [bill, actions, stages, progress, amendments]);
   if (!p) return null;
   const { undated, firstT, lastT, spanDays } = p;
   return (
-    <View style={{ gap: 8 }}>
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', columnGap: 16 }}>
-        <Heading>Progress and amendments</Heading>
-        <ChartToggle text={hidden ? 'Show chart' : 'Hide chart'} open={!hidden} onPress={() => setHidden((h) => !h)} />
-      </View>
-      <Note>{`${fmtDay(firstT)} – ${fmtDay(lastT)} · ${spanDays.toLocaleString()} day${spanDays === 1 ? '' : 's'}. Bars show how long the bill sat at each stage; tap any mark for details.`}</Note>
-      {hidden ? null : q.loading ? (
+    <ChartFigure
+      title="Progress and amendments"
+      blurb={`${fmtDay(firstT)} – ${fmtDay(lastT)} · ${spanDays.toLocaleString()} day${spanDays === 1 ? '' : 's'}. Bars show how long the bill sat at each stage; tap any mark for details.`}
+    >
+      {q.loading ? (
         <LoadingRows label="Loading amendments…" />
       ) : (
         <>
@@ -73,7 +70,7 @@ export function ProgressCard({
           ) : null}
         </>
       )}
-    </View>
+    </ChartFigure>
   );
 }
 
