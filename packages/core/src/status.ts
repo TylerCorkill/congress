@@ -2,29 +2,20 @@
 // is inferred from action codes (Library of Congress codes) and action text.
 // Pure: used by list rows and the bill page.
 
+import { STAGE_RULES } from './wordings';
+
 export const STAGES = ['Introduced', 'Committee', 'Passed House', 'Passed Senate', 'To President', 'Law'] as const;
 export type Stage = (typeof STAGES)[number] | 'Vetoed' | 'Failed';
 
 type ActionLike = { actionCode?: string | number; text?: string; actionDate?: string };
 
-const RULES: { stage: Stage; codes: string[]; re: RegExp }[] = [
-  { stage: 'Law', codes: ['36000', 'E40000'], re: /became (public|private) law|became law|signed by (the )?president/i },
-  { stage: 'Vetoed', codes: ['31000', 'E50000'], re: /vetoed by president|veto message/i },
-  { stage: 'To President', codes: ['28000', 'E20000'], re: /presented to president/i },
-  { stage: 'Passed Senate', codes: ['17000'], re: /passed senate|passed\/agreed to in senate|resolution agreed to in senate/i },
-  { stage: 'Passed House', codes: ['8000'], re: /passed house|passed\/agreed to in house|on passage passed|resolution agreed to in house|motion to reconsider laid on the table agreed to/i },
-  { stage: 'Failed', codes: ['9000', '18000'], re: /failed of passage|failed to pass/i },
-  { stage: 'Committee', codes: ['5000', '14000', 'H11100', 'H12100'], re: /referred to|committee|reported by|subcommittee/i },
-  { stage: 'Introduced', codes: ['1000', '10000'], re: /introduced/i },
-];
-
-const matches = (rule: (typeof RULES)[number], action: ActionLike) =>
+const matches = (rule: (typeof STAGE_RULES)[number], action: ActionLike) =>
   rule.codes.includes(String(action.actionCode || '')) || rule.re.test(action.text || '');
 
 // Best-guess stage from a single latestAction (lists, where there's no full history).
 export function stageFromLatest(latestAction?: ActionLike | null): Stage {
   if (!latestAction) return 'Introduced';
-  for (const rule of RULES) if (matches(rule, latestAction)) return rule.stage;
+  for (const rule of STAGE_RULES) if (matches(rule, latestAction)) return rule.stage;
   return 'Introduced';
 }
 
@@ -35,7 +26,7 @@ export function progressFromActions(actions: ActionLike[]): Progress {
   const reached = new Set<Stage>(['Introduced']);
   let terminal: Progress['terminal'] = null;
   for (const a of actions) {
-    for (const rule of RULES) {
+    for (const rule of STAGE_RULES) {
       if (!matches(rule, a)) continue;
       if (rule.stage === 'Vetoed' || rule.stage === 'Failed') terminal ??= rule.stage;
       else reached.add(rule.stage);
@@ -59,7 +50,7 @@ export function milestonesFromActions<A extends ActionLike>(actions: A[]): Map<S
   const first = new Map<Stage, A>();
   const sorted = [...actions].sort((a, b) => String(a.actionDate).localeCompare(String(b.actionDate)));
   for (const a of sorted) {
-    const rule = RULES.find((r) => matches(r, a));
+    const rule = STAGE_RULES.find((r) => matches(r, a));
     if (rule && !first.has(rule.stage)) first.set(rule.stage, a);
   }
   return first;
