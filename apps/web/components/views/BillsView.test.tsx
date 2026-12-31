@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test } from '@jest/globals';
 import userEvent from '@testing-library/user-event';
 import { act, renderWithStore, screen, waitFor, within } from '@congress/test-utils/render';
-import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
+import { stubFetch, type FetchStub, type StubRoutes } from '@congress/test-utils/fetchStub';
 import { billDetail, billDetailSparse, billEnvelope, billListItem, billListItemSparse, billsEnvelope } from '@congress/test-utils/fixtures/bills';
 import { currentCongress } from '@congress/core/format';
 import type { BillsParams } from '@congress/core/routeParams';
@@ -408,5 +408,56 @@ describe('BillsView: the count line, loading and paging', () => {
     expect(screen.getByRole('link', { name: 'Next page' })).toHaveAttribute('href', '/?congress=118&type=hr&sort=action&limit=20&offset=40');
     expect(screen.getByRole('link', { name: 'what this Congress works on' })).toHaveAttribute('href', '/fingerprint/118');
     expect(screen.getAllByRole('link', { name: 'Open this list on congress.gov' })).toHaveLength(1);
+  });
+});
+
+describe('BillsView: "This Congress so far"', () => {
+  // the list asks for a page of bills; the frame for one row
+  const routes = (c = 119): StubRoutes => ({
+    [`/api/cg/bill/${c}`]: ({ query }) => ({ body: billsEnvelope([billListItem()], { pagination: { count: query.get('limit') === '1' ? 20654 : 120 } }) }),
+    [`/api/cg/law/${c}`]: { body: billsEnvelope([billListItem()], { pagination: { count: 162 } }) },
+  });
+  const demo = { config: { demoKey: true } };
+
+  test('shows both totals between the title and the list, on the demo key and with filters', async () => {
+    stub = stubFetch(routes());
+    renderWithStore(<BillsView {...params({ sort: 'action' })} />, demo);
+    const title = await screen.findByRole('heading', { level: 2, name: 'This Congress so far' });
+    expect(screen.getAllByRole('term').map((e) => e.textContent)).toEqual(['Introduced', 'Became law']);
+    expect(screen.getAllByRole('definition').map((e) => e.textContent)).toEqual(['20,654', '162']);
+    const order = (a: Element, b: Element) => a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING;
+    expect(order(screen.getByRole('heading', { level: 1 }), title)).toBeTruthy();
+    expect(order(title, screen.getByRole('heading', { name: 'Latest on bills' }))).toBeTruthy();
+  });
+
+  test('the list does not wait for it', async () => {
+    stub = stubFetch(routes());
+    const release = stub.hold('/api/cg/law/119');
+    renderWithStore(<BillsView {...params()} />, demo);
+    await screen.findByRole('link', { name: 'One Big Beautiful Bill Act' });
+    expect(screen.queryByRole('heading', { name: 'This Congress so far' })).toBeNull();
+    release();
+    await screen.findByRole('heading', { name: 'This Congress so far' });
+  });
+
+  test('a later page shows no frame and asks for no totals', async () => {
+    stub = stubFetch(routes());
+    renderWithStore(<BillsView {...params({ offset: 50 })} />, demo);
+    await screen.findByRole('link', { name: 'One Big Beautiful Bill Act' });
+    expect(screen.queryByRole('heading', { name: 'This Congress so far' })).toBeNull();
+    expect(stub.callsTo('/api/cg/law/119')).toHaveLength(0);
+  });
+
+  test('a past Congress is named', async () => {
+    stub = stubFetch(routes(118));
+    renderWithStore(<BillsView {...params({ congress: 118 })} />, demo);
+    expect(await screen.findByRole('heading', { name: 'The 118th Congress' })).toBeInTheDocument();
+  });
+
+  test('no bills yet: no frame', async () => {
+    stub = stubFetch({ '/api/cg/bill/119': { body: billsEnvelope([], { pagination: { count: 0 } }) }, '/api/cg/law/119': { body: billsEnvelope([], { pagination: { count: 0 } }) } });
+    renderWithStore(<BillsView {...params()} />, demo);
+    await screen.findByText('No bills match these filters.');
+    expect(screen.queryByRole('term')).toBeNull();
   });
 });

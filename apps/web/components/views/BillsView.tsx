@@ -2,8 +2,9 @@
 
 import Link from 'next/link';
 import { useState, type ReactNode } from 'react';
-import { Empty, LoadingRows, Pager, RadioGroup, RecordList, SearchField, Select, type ListRecord } from '@congress/ui';
+import { CountList, Empty, Frame, LoadingRows, Pager, RadioGroup, RecordList, SearchField, Select, type ListRecord } from '@congress/ui';
 import { BILL_LIMITS, billSortOptions, billTypeOptions, useBillsView, type BillsChamber, type BillsParams } from '@congress/core/views/bills';
+import { useCongressCounts } from '@congress/core/views/congressCounts';
 import { CongressPicker, FilterChips, MoreFilters, PageHeader } from '../page';
 import { ErrorBox } from '../ui';
 
@@ -12,6 +13,8 @@ import { ErrorBox } from '../ui';
 export function BillsView(props: BillsParams) {
   const v = useBillsView(props);
   const { congress, offset, limit, query, total, stale, rows } = v;
+  // the whole Congress's totals, over the first page only
+  const soFar = useCongressCounts(congress, { skip: offset > 0 });
   const records: ListRecord[] = rows.map(({ status, ...row }) => ({
     ...row,
     testID: 'bill-row',
@@ -27,7 +30,15 @@ export function BillsView(props: BillsParams) {
 
   return (
     <>
-      <PageHeader title="Bills" />
+      {/* From 1100px the frame is top right beside the title; below, between it and the list. */}
+      <div className="grid grid-cols-1 items-start gap-6 desktop:grid-cols-[minmax(0,1fr)_350px] desktop:gap-16">
+        <PageHeader title="Bills" />
+        {soFar && (
+          <Frame title={soFar.title}>
+            <CountList counts={soFar.counts} />
+          </Frame>
+        )}
+      </div>
 
       <section aria-label="Results" className="flex min-w-0 flex-col gap-5">
         <h2 className="text-section">Latest on bills</h2>
