@@ -41,6 +41,12 @@ export type { PartyKey, PillTone, VotePosition } from './Pill';
 export { Avatar, initials } from './Avatar';
 export type { AvatarProps } from './Avatar';
 
+// record pages: presentational
+export { RecordHero } from './RecordHero';
+export type { RecordHeroProps } from './RecordHero';
+export { DetailLayout, FactList, Frame, RecordSection, shownFacts } from './RecordPage';
+export type { DetailLayoutProps, Fact as RecordFact, FactListProps, FrameProps, RecordSectionProps } from './RecordPage';
+
 // charts (no SVG): presentational
 export { DivergingBars } from './DivergingBars';
 export type { DivergingBarsProps, DivergingRow } from './DivergingBars';

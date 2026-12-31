@@ -1,6 +1,7 @@
-import { Children, isValidElement, useState, type ReactNode } from 'react';
+import { Children, isValidElement, useContext, useState, type ReactNode } from 'react';
 import { Text as RNText, View, type AccessibilityRole, type StyleProp, type TextProps as RNTextProps, type TextStyle, type ViewStyle } from 'react-native';
 import type { ColorToken, TypeToken } from '../tokens.generated';
+import { FocusRingColor } from './ringColor';
 import { num as numStyle, useTheme, type FontFamily, type FontWeight } from './theme';
 
 // Native-only drawing primitives for screens: the counterparts of the web's
@@ -55,8 +56,10 @@ export function Screen({ children, style }: { children?: ReactNode; style?: Styl
 /** Keyboard focus for a Pressable (hardware keyboards, iPad): spread `handlers`, draw `ring`. */
 export function useFocusRing(): { focused: boolean; handlers: { onFocus: () => void; onBlur: () => void }; ring: ViewStyle | null } {
   const t = useTheme();
+  const color = useContext(FocusRingColor);
   const [focused, setFocused] = useState(false);
-  return { focused, handlers: { onFocus: () => setFocused(true), onBlur: () => setFocused(false) }, ring: focused ? t.focusRing : null };
+  const ring = color ? { ...t.focusRing, outlineColor: color } : t.focusRing;
+  return { focused, handlers: { onFocus: () => setFocused(true), onBlur: () => setFocused(false) }, ring: focused ? ring : null };
 }
 
 /**

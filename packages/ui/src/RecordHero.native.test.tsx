@@ -1,0 +1,55 @@
+import { describe, expect, jest, test } from '@jest/globals';
+import { StyleSheet, useColorScheme, useWindowDimensions } from 'react-native';
+import { fireEvent, render, screen } from '@congress/test-utils/native';
+import { Button } from './Button.native';
+import { RecordHero } from './RecordHero.native';
+import { colors, type } from './tokens.generated';
+
+jest.mock('react-native/Libraries/Utilities/useColorScheme', () => ({ __esModule: true, default: jest.fn(() => 'light') }));
+jest.mock('react-native/Libraries/Utilities/useWindowDimensions', () => ({ __esModule: true, default: jest.fn() }));
+const width = (w: number) => jest.mocked(useWindowDimensions).mockReturnValue({ width: w, height: 800, scale: 1, fontScale: 1 });
+width(390);
+
+type Node = { props: { style?: unknown }; parent: Node | null };
+const flat = (n: Node) => StyleSheet.flatten(n.props.style as never) as Record<string, unknown>;
+
+describe('RecordHero', () => {
+  test('the number, a header title and an italic status on the band', async () => {
+    await render(<RecordHero number="House vote 355" title="Farm Act" status="The House passed it." />);
+    const header = screen.getByRole('header', { name: 'Farm Act' });
+    expect(flat(header)).toMatchObject({ color: colors.light.onMasthead, textAlign: 'center', fontSize: type.phone.display.fontSize });
+    expect(flat(screen.getByText('House vote 355')).color).toBe(colors.light.onMasthead);
+    expect(flat(screen.getByText('The House passed it.')).fontFamily).toBe('LibreCaslonText_400Regular_Italic');
+  });
+
+  test.each([
+    [390, 'phone', 16, 40],
+    [820, 'tablet', 32, 40],
+    [1360, 'desktop', 40, 48],
+  ] as const)('at %i: %s type, gutters and padding', async (w, step, gutter, pad) => {
+    width(w);
+    jest.mocked(useColorScheme).mockReturnValue('dark');
+    await render(<RecordHero number="H.R. 1" title={'x'.repeat(96)} />);
+    const header = screen.getByRole('header');
+    expect(flat(header).fontSize).toBe(type[step].displaySm.fontSize);
+    const box = header.parent!.parent!;
+    expect(flat(box)).toMatchObject({ paddingHorizontal: gutter, paddingVertical: pad, maxWidth: 1200 });
+    expect(flat(box.parent!).backgroundColor).toBe(colors.dark.band);
+    jest.mocked(useColorScheme).mockReturnValue('light');
+    width(390);
+  });
+
+  test('without status or actions there is no empty element', async () => {
+    await render(<RecordHero number="H.R. 1" title="A bill" actions={[false]} />);
+    const group = screen.getByRole('header').parent!;
+    expect(group.children).toHaveLength(2);
+    expect(group.parent!.children).toHaveLength(1);
+  });
+
+  test('a button in the band has an on-masthead focus ring', async () => {
+    await render(<RecordHero number="H.R. 1" title="A bill" actions={<Button>Share</Button>} />);
+    const button = screen.getByRole('button', { name: 'Share' });
+    await fireEvent(button, 'focus');
+    expect(flat(screen.getByRole('button', { name: 'Share' }))).toMatchObject({ outlineColor: colors.light.onMasthead, outlineWidth: 2 });
+  });
+});
