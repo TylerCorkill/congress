@@ -184,11 +184,11 @@ describe('MemberVoteList', () => {
     expect(screen.getByRole('radiogroup', { name: 'Vote' })).toBeInTheDocument();
     expect(screen.getAllByRole('radio').map((r) => r.closest('label')!.textContent)).toEqual([
       'All 6',
-      'Yes, 3',
-      'No, 1',
-      'Not voting, 1',
-      'Present, 1',
-      'Crossed party, 1',
+      'Yes 3',
+      'No 1',
+      'Not voting 1',
+      'Present 1',
+      'Crossed party 1',
     ]);
     expect(search()).toHaveClass('min-h-12');
     expect(radio('All 6').closest('label')).toHaveClass('min-h-12');
@@ -199,7 +199,7 @@ describe('MemberVoteList', () => {
     await user.tab();
     expect(radio('All 6')).toHaveFocus();
     await user.keyboard('{ArrowRight}');
-    expect(radio('Yes, 3')).toBeChecked();
+    expect(radio('Yes 3')).toBeChecked();
     await user.tab();
     expect(screen.getByRole('button', { name: /Group by/ })).toHaveFocus();
     await user.keyboard('{Enter}');
@@ -211,10 +211,10 @@ describe('MemberVoteList', () => {
     const user = userEvent.setup();
     show(small);
     for (const [choice, expected] of [
-      ['Yes, 3', ['Nanette Barragán', 'John Cornyn', 'Ted Cruz']],
-      ['No, 1', ['Rand Paul']],
-      ['Not voting, 1', ['No Ids']],
-      ['Present, 1', ['Bernie Sanders']],
+      ['Yes 3', ['Nanette Barragán', 'John Cornyn', 'Ted Cruz']],
+      ['No 1', ['Rand Paul']],
+      ['Not voting 1', ['No Ids']],
+      ['Present 1', ['Bernie Sanders']],
     ] as const) {
       await user.click(radio(choice));
       expect(names()).toEqual(expected);
@@ -228,7 +228,7 @@ describe('MemberVoteList', () => {
     const user = userEvent.setup();
     const members = [...small, voteMember({ name: 'Lisa Murkowski', lastName: 'Murkowski', party: 'R', state: 'AK', vote: 'Yes' })];
     show(members);
-    await user.click(radio('Crossed party, 1'));
+    await user.click(radio('Crossed party 1'));
     expect(names()).toEqual([...crossedSet(members)].map((m) => m.name));
   });
 
@@ -277,7 +277,7 @@ describe('MemberVoteList', () => {
     expect(status()).toHaveTextContent(`Showing ${first} of 431 members`);
     expect(screen.getByRole('button', { name: 'Show all 431' })).toHaveClass('min-h-11');
     expect(radio('All 431')).toBeChecked();
-    for (const label of ['Yes, 376', 'No, 43', 'Not voting, 12']) expect(radio(label)).toBeInTheDocument();
+    for (const label of ['Yes 376', 'No 43', 'Not voting 12']) expect(radio(label)).toBeInTheDocument();
   });
 
   test('follows the window as it is resized, and stops listening', () => {
@@ -315,7 +315,7 @@ describe('MemberVoteList', () => {
     show(houseVote355Members());
     const showAll = () => user.click(screen.getByRole('button', { name: /Show all/ }));
     await showAll();
-    await user.click(radio('Yes, 376'));
+    await user.click(radio('Yes 376'));
     expect(rows()).toHaveLength(20);
     expect(status()).toHaveTextContent('Showing 20 of 376 members who match');
     await showAll();

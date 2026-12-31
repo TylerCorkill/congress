@@ -52,7 +52,7 @@ describe('words', () => {
   });
 
   test('the choices count everyone, with Present only when there are any', () => {
-    expect(voteChoices(houseVote355Members()).map(([, l]) => l)).toEqual(['All 431', 'Yes, 376', 'No, 43', 'Not voting, 12', 'Crossed party, 43']);
+    expect(voteChoices(houseVote355Members()).map(([, l]) => l)).toEqual(['All 431', 'Yes 376', 'No 43', 'Not voting 12', 'Crossed party 43']);
     expect(voteChoices(members).map(([id]) => id)).toEqual(['all', 'Yes', 'No', 'Not Voting', 'Present', 'crossed']);
   });
 

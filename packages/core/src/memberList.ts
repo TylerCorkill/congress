@@ -29,17 +29,17 @@ export const partyState = (m: VoteMember) => `(${[partyKey(m.party), m.state].fi
 /** A vote for candidates (Speaker): names instead of yes and no, so there is no vote choice. */
 export const isCandidateVote = (members: VoteMember[]) => members.some((m) => m.cast) && !members.some((m) => m.vote === 'Yes' || m.vote === 'No');
 
-/** The vote choices with their totals over everyone: "All 431", "Yes, 376", ... */
+/** The vote choices with their totals over everyone: "All 431", "Yes 376", ... */
 export function voteChoices(members: VoteMember[]): [VoteChoice, string][] {
   const count = (v: VoteCast) => members.filter((m) => m.vote === v).length;
   const present = count('Present');
   return [
     ['all', `All ${members.length}`],
-    ['Yes', `Yes, ${count('Yes')}`],
-    ['No', `No, ${count('No')}`],
-    ['Not Voting', `Not voting, ${count('Not Voting')}`],
-    ...(present ? [['Present', `Present, ${present}`] as [VoteChoice, string]] : []),
-    ['crossed', `Crossed party, ${crossedSet(members).size}`],
+    ['Yes', `Yes ${count('Yes')}`],
+    ['No', `No ${count('No')}`],
+    ['Not Voting', `Not voting ${count('Not Voting')}`],
+    ...(present ? [['Present', `Present ${present}`] as [VoteChoice, string]] : []),
+    ['crossed', `Crossed party ${crossedSet(members).size}`],
   ];
 }
 
