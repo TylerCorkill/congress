@@ -3,6 +3,7 @@ import { cached, DAY } from './cache';
 import { HttpError } from './errors';
 import { buildFingerprint, fingerprintFor, fingerprintKey, hasFingerprint, memberBills, PACE_MS, throttled, timing } from './fingerprint';
 import { jsonResponse, serverTest, stubFetch } from './testkit';
+import { holdDate } from '@congress/test-utils/clock';
 
 serverTest();
 
@@ -226,6 +227,7 @@ describe('fingerprintFor', () => {
   });
 
   test('builds in the background, reports progress, then serves the cache', async () => {
+    holdDate(); // while the 119th is the current Congress
     let release!: () => void;
     const gate = new Promise<void>((r) => (release = r));
     let counted!: () => void;

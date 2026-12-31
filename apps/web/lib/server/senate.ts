@@ -45,11 +45,21 @@ async function fetchXML(url: string): Promise<string> {
   return res.text();
 }
 
+// senate.gov can answer for a session that hasn't begun with another one's file, so read
+// which one the XML says it is. A file that doesn't say is taken at its word.
+const another = (xml: string, congress: number, session: number) =>
+  ([['congress', congress], ['session', session]] as const).some(([tag, asked]) => {
+    const said = xmlText(xml, tag);
+    return !!said && Number(said) !== asked;
+  });
+
 const squash = (s: string) => s.trim().replace(/\s+/g, ' ');
 
 export async function senateVote(congress: number, session: number, roll: number): Promise<RollCall> {
   const url = `${SENATE_BASE}/legislative/LIS/roll_call_votes/vote${congress}${session}/vote_${congress}_${session}_${String(roll).padStart(5, '0')}.xml`;
   const xml = await fetchXML(url);
+  // A roll call that doesn't exist redirects to an HTML page with status 200.
+  if (!xml.includes('<roll_call_vote') || another(xml, congress, session)) throw new HttpError(404, `No Senate roll call ${roll} in session ${session} of Congress ${congress} on www.senate.gov`);
   const members = [...xml.matchAll(/<member>([\s\S]*?)<\/member>/g)].map(([, b]) => {
     const lastName = xmlText(b, 'last_name');
     return {
@@ -96,12 +106,16 @@ const numberOr0 = (s: string) => {
   return Number.isFinite(n) ? n : 0;
 };
 
-/** The Senate's per-session vote menu: one entry per roll call with its tally. vote_date is "20-Nov"; the year comes from congress_year. */
+/**
+ * The Senate's per-session vote menu: one entry per roll call with its tally. vote_date is
+ * "20-Nov"; the year comes from congress_year. Empty when there is no menu for the session.
+ */
 export async function senateVoteList(congress: number, session: number): Promise<SenateVoteList> {
   const url = `${SENATE_BASE}/legislative/LIS/roll_call_lists/vote_menu_${congress}_${session}.xml`;
   const xml = await fetchXML(url);
   const year = xmlText(xml, 'congress_year');
-  const votes = [...xml.matchAll(/<vote>([\s\S]*?)<\/vote>/g)].map(([, b]) => {
+  const entries = another(xml, congress, session) ? [] : [...xml.matchAll(/<vote>([\s\S]*?)<\/vote>/g)];
+  const votes = entries.map(([, b]) => {
     const [day, mon] = xmlText(b, 'vote_date').split('-');
     const month = mon && Object.hasOwn(MONTHS, mon) ? MONTHS[mon] : 0;
     return {

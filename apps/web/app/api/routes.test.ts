@@ -51,7 +51,7 @@ describe('route handlers', () => {
   });
 
   test('Senate vote and list', async () => {
-    const calls = stubFetch(() => new Response('<x/>'));
+    const calls = stubFetch(() => new Response('<roll_call_vote/>'));
     expect((await vote.GET(req('/'), params({ congress: '119', session: '1', roll: '5' }))).status).toBe(200);
     expect((await votes.GET(req('/'), params({ congress: '119', session: '2' }))).status).toBe(200);
     expect(calls.map((c) => c.url)).toEqual([

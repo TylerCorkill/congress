@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, jest, test } from '@jest/globals';
 import { Dimensions, type ScaledSize } from 'react-native';
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
+import { holdDate } from '@congress/test-utils/clock';
 import { houseVoteEnvelope, houseVoteListItem, houseVotesEnvelope } from '@congress/test-utils/fixtures/houseVotes';
 import { senateVoteList, senateVoteListItem } from '@congress/test-utils/fixtures/senate';
-import { currentCongress } from '@congress/core/format';
 
 // The Votes screen over the real Expo Router: deep links, filters that change the screen's
 // params in place, and rows that stay put while other votes' details arrive.
@@ -23,15 +23,18 @@ import { RowTitle } from '../../../../packages/ui/src/RecordList.native';
 import { ExpoNavigatorProvider } from '~/navigation';
 import VotesRoute from '../../app/(tabs)/(bills,members,votes,browse,search)/votes';
 
-const C = currentCongress();
+// The fixtures' Congress; the date is held there.
+const C = 119;
 const H = `/api/cg/house-vote/${C}`;
 
 let stub: FetchStub;
 beforeEach(() => {
+  holdDate();
   jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 390, height: 844, scale: 2, fontScale: 1 } as ScaledSize);
 });
 afterEach(() => {
   stub.restore();
+  jest.useRealTimers();
   jest.restoreAllMocks();
 });
 

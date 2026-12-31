@@ -84,7 +84,7 @@ describe('senateVoteGET', () => {
     expect(r.header('X-Cache-TTL')).toBe(String(30 * 86400));
     await senateVoteGET(req('/'), p);
     expect(calls).toHaveLength(1);
-    expect((await readCached('vote/senate/v3/119/1/12', 30 * DAY))?.body).toMatchObject({ resultShort: 'Nomination Confirmed' });
+    expect((await readCached('vote/senate/v4/119/1/12', 30 * DAY))?.body).toMatchObject({ resultShort: 'Nomination Confirmed' });
     expect(await readCached('vote/senate/v2/119/1/12', 30 * DAY)).toBeNull();
   });
 

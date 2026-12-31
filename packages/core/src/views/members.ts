@@ -14,6 +14,7 @@ import { memberHref, withParams } from '../routes';
 import { useAppDispatch } from '../store';
 import type { Chip } from '../ui';
 import { membersCount, membersIntro } from './memberWords';
+import { notYet } from '../newCongress';
 
 // /members?state=&chamber=&party=&current=&q=&congress= (params from parseMembersParams): one
 // list of members (#4 "Members"), the state map's counts and the party counts. It loads every
@@ -143,8 +144,8 @@ export function useMembersView({ state, chamber, party, status: statusParam, q, 
   const counts = new Map<string, number>();
   for (const m of scoped) counts.set(stateCode(m.state), (counts.get(stateCode(m.state)) || 0) + 1);
   const tiles: StateTileData[] = Object.entries(STATE_GRID).map(([code, [col, row]]) => {
-    // No counts until the list is in: a dash, not a 0.
-    const n = data ? counts.get(code) || 0 : null;
+    // No counts until the list is in, or while it is empty: a dash, not a 0.
+    const n = data && loaded.length ? counts.get(code) || 0 : null;
     return {
       code,
       col,
@@ -174,7 +175,11 @@ export function useMembersView({ state, chamber, party, status: statusParam, q, 
         }
       : null;
 
+  // An empty list: congress.gov has no one for this Congress yet.
+  const nothingYet = data && !loaded.length ? notYet('members', congress, (c) => withParams('/members', { state, chamber, party, congress: c })) : null;
+
   return {
+    notYet: nothingYet,
     state,
     chamber,
     party,

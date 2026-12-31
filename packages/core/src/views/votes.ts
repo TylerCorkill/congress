@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { congressApi, useGetHouseVotesByCongressAndSessionQuery } from '@congress/api/generated';
 import type * as G from '@congress/api/generated';
+import { previousCongress, type NotYet } from '../newCongress';
 import { allPages, toError, useAsync, useKeyedPool, useNow, useRefresh, useThrottled } from '../fetching';
 import { currentCongress, congressFirstYear, ordinal, partyKey } from '../format';
 import { useNavigator } from '../nav';
@@ -361,10 +362,24 @@ export function useVotesView({ chamber, congress, session: sessionParam, result,
         : VOTES_TEXT.noMatches
       : `Showing ${page.length.toLocaleString()} of ${count(sorted.length, resultFilter ? 'matching vote' : 'vote')} in the ${ordinal(congress)} Congress, ${ordinal(session)} session`;
 
+  // No roll call at all in this session of the current Congress: it, or the Congress, may
+  // only just have begun.
+  const nothingYet: NotYet | null =
+    !loading && !errors.length && !rows.length && congress === currentCongress()
+      ? {
+          words: `No roll calls in the ${ordinal(session)} session of the ${ordinal(congress)} Congress yet.`,
+          previous:
+            session === 2
+              ? { label: 'See the 1st session', href: withParams('/votes', { ...base, session: 1 }) }
+              : previousCongress(congress, (c) => withParams('/votes', { ...base, congress: c, session: '' })),
+        }
+      : null;
+
   return {
     chamber,
     congress,
     session,
+    notYet: nothingYet,
     result: resultFilter,
     sort: sort === 'margin' ? 'margin' : '',
     offset,

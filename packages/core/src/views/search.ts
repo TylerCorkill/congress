@@ -10,6 +10,7 @@ import { useNavigator } from '../nav';
 import { memberHref, searchHref } from '../routes';
 import { directHref, parseQuery, type Reading } from '../search';
 import { useAppDispatch } from '../store';
+import { notYet } from '../newCongress';
 
 // /search?q=&congress= (params from parseSearchParams): the API has no full-text search, so
 // the query is read as the records it could name (../search). One record with its Congress
@@ -112,5 +113,7 @@ export function useMemberMatches(name: string, congress: number) {
       tag: [partyKey(m.partyName), stateCode(m.state) || m.state, m.district || null].filter(Boolean).join('-'),
     };
   });
-  return { loading: members.loading, error: members.error, total: matches.length, rows };
+  // No member list at all is not the same as no match in it.
+  const nothingYet = members.data && !members.data.length ? notYet('members', congress, (c) => searchHref(name, c)) : null;
+  return { loading: members.loading, error: members.error, total: matches.length, rows, notYet: nothingYet };
 }

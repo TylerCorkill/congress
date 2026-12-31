@@ -11,6 +11,7 @@ import { memberHref } from '@congress/core/routes';
 import { memberSeat, memberTag } from '@congress/core/views/memberWords';
 import { isCurrentMember, useMembersView, type MembersParams } from '@congress/core/views/members';
 import { CongressPicker, FilterChips, ListHeader, ListPage, MoreFilters } from '../page';
+import { PreviousLink } from '../ui';
 
 // /members: the state map beside the party counts, then every member by name in columns.
 // The data, filters and words come from useMembersView (@congress/core/views/members) and
@@ -78,8 +79,13 @@ export function MembersView(props: MembersParams) {
         </h2>
         <MemberFilters v={v} status={props.status} />
         <p role="status" className="num m-0 text-small text-muted empty:hidden">
-          {ready ? (list.length ? v.countText : NO_MATCH) : ''}
+          {ready ? (list.length ? v.countText : (v.notYet?.words ?? NO_MATCH)) : ''}
         </p>
+        {ready && v.notYet && (
+          <div>
+            <PreviousLink to={v.notYet.previous} />
+          </div>
+        )}
         <div aria-live="off" className="flex flex-col gap-5 empty:hidden">
           {loading ? (
             <LoadingRows rows={6} label="Loading members…" />

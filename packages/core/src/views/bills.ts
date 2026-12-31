@@ -8,6 +8,7 @@ import { useNow, usePooledDetails } from '../fetching';
 import { type BillChamber, currentCongress, fmtDate, isBillChamber, isBillType, label, ordinal, PAGE_SIZE, TYPE_LABEL, TYPE_NAME, typeInChamber } from '../format';
 import type { BillsParams } from '../routeParams';
 import { useNavigator } from '../nav';
+import { notYet, type NotYet } from '../newCongress';
 import { withParams } from '../routes';
 import { useAppDispatch, useDemoKey } from '../store';
 import type { Chip } from '../ui';
@@ -201,6 +202,9 @@ export function useBillsView({ congress, chamber, type, sort: sortParam, offset,
           : !shown.length
             ? 'empty'
             : 'list';
+  // Nothing in this Congress, whatever the page filter says: perhaps it has only just begun.
+  const before = body === 'empty' && !needle && !total ? notYet(type === 'law' ? 'laws' : 'bills', congress, (c) => hrefWith({ congress: c, from: '', to: '' })) : null;
+  const nothingYet: NotYet | null = before && (from || to || (type && type !== 'law')) ? { ...before, words: 'No bills match these filters.' } : before;
   // The count line holds its last words while the previous rows are still showing.
   const line =
     body === 'list' || body === 'empty'
@@ -238,6 +242,8 @@ export function useBillsView({ congress, chamber, type, sort: sortParam, offset,
     moreCount,
     resetHref,
     body,
+    /** An empty list of the current Congress: what to say and the way to the one before. */
+    notYet: nothingYet,
     pageHref,
     go,
     setChamber,
