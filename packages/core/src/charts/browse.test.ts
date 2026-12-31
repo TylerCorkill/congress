@@ -1,5 +1,5 @@
 import { describe, expect, test } from '@jest/globals';
-import { DAY_MS, toT } from '../format';
+import { DAY_MS, fmtDay, toT } from '../format';
 import type { PartyLinePoint } from '../views/votes';
 import type { SenateVoteList, VoteRow } from '../votes';
 import {
@@ -9,7 +9,12 @@ import {
   votesMapLabel,
   houseVotePoints,
   marginsSummary,
+  CALENDAR_RANGES,
+  calendarGrid,
+  calendarMove,
+  calendarStop,
   meetingCalendar,
+  meetingCalendarTable,
   nominationVotes,
   nomSplits,
   NOM_STATUS,
@@ -224,7 +229,7 @@ describe('committee meetings', () => {
     expect(cal.weeks).toBe(16);
     // Monday of that week is Jan 13; the window starts 13 weeks earlier.
     expect(cal.start).toBe(toT('2025-01-13') - 13 * 7 * DAY_MS);
-    expect(cal.strips.map((s) => s.name)).toEqual(['House', 'Alpha', 'Joint', 'Senate']);
+    expect(cal.strips.map((s) => s.name)).toEqual(['House', 'Senate', 'Alpha', 'Joint']);
     const house = cal.strips[0].days;
     expect(house.get(toT('2025-01-14'))!.map((x) => x.title)).toEqual(['b', 'c']);
     expect(house.get(toT('2025-01-15'))!.map((x) => x.title)).toEqual(['h']);
@@ -241,9 +246,11 @@ describe('committee meetings', () => {
   });
   test('chambers sort House first whichever side it is compared from', () => {
     const cal = meetingCalendar([m({ chamber: 'Senate' }), m({ chamber: 'House' }), m({ chamber: 'Joint' })], '2025-01-15', 0);
-    expect(cal.strips.map((s) => s.name)).toEqual(['House', 'Joint', 'Senate']);
+    expect(cal.strips.map((s) => s.name)).toEqual(['House', 'Senate', 'Joint']);
     const cal2 = meetingCalendar([m({ chamber: 'Joint' }), m({ chamber: 'House' }), m({ chamber: 'Senate' })], '2025-01-15', 0);
-    expect(cal2.strips.map((s) => s.name)).toEqual(['House', 'Joint', 'Senate']);
+    expect(cal2.strips.map((s) => s.name)).toEqual(['House', 'Senate', 'Joint']);
+    // the API's "NoChamber" is Joint
+    expect(meetingCalendar([m({ chamber: 'NoChamber' })], '2025-01-15', 0).strips.map((s) => [s.name, s.days.size])).toEqual([['Joint', 1]]);
   });
 });
 
@@ -283,4 +290,104 @@ test('no dot or bar on /votes takes a party or yes/no colour; chambers differ by
   expect(bars.map((b) => [b.chamber, b.color])).toEqual([['House', 'var(--c-house)'], ['Senate', 'var(--c-pass)']]);
   expect(CHAMBER_MAP_LEGEND.map((l) => [l.text, l.color, l.shape])).toEqual([['House', 'var(--text)', undefined], ['Senate', 'var(--text)', 'ring']]);
   expect(votesMapLabel(1200)).toContain('1,200 roll calls');
+});
+
+describe('the calendar grid', () => {
+  // Thursday, December 31, 2026: the window starts Monday, September 28.
+  const today = toT('2026-12-31');
+  const start = toT('2026-12-28') - 13 * 7 * DAY_MS;
+  const strip = (name: string, counts: [string, number][]) => ({ name, days: new Map(counts.map(([d, n]) => [toT(d), Array.from({ length: n }, (_, i) => ({ title: `${i}` }))])) });
+  const cal = {
+    start,
+    weeks: 16,
+    today,
+    strips: [
+      strip('House', [['2026-12-01', 1], ['2026-12-02', 2], ['2026-12-03', 3], ['2026-12-04', 5], ['2026-12-07', 6], ['2026-12-08', 9], ['2026-12-09', 10], ['2026-09-01', 4]]),
+      strip('Senate', [['2027-01-05', 1]]),
+      strip('Joint', [['2026-01-05', 2]]),
+    ],
+  };
+  const day = (block: ReturnType<typeof calendarGrid>['blocks'][number], iso: string) => block.days.find((d) => d.t === toT(iso))!;
+
+  test('every day of the window in each block, with its count, shade and name', () => {
+    const { blocks } = calendarGrid(cal);
+    const house = blocks[0];
+    expect(house.days).toHaveLength(112);
+    expect(house.days[0]).toMatchObject({ t: start, week: 0, row: 0, list: [], step: 0 });
+    expect(house.days[8]).toMatchObject({ week: 1, row: 1 });
+    expect(['2026-12-10', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-07', '2026-12-08', '2026-12-09'].map((d) => [day(house, d).list.length, day(house, d).step])).toEqual([
+      [0, 0],
+      [1, 1],
+      [2, 1],
+      [3, 2],
+      [5, 2],
+      [6, 3],
+      [9, 3],
+      [10, 4],
+    ]);
+    expect(day(house, '2026-12-08').label).toBe('House, Tuesday, December 8, 9 meetings');
+    expect(day(house, '2026-12-01').label).toBe('House, Tuesday, December 1, 1 meeting');
+    expect(day(house, '2026-12-31')).toMatchObject({ today: true, label: 'House, Thursday, December 31, no meetings, today' });
+    // the September 1 meetings are before the window, so they aren't counted
+    expect([house.total, house.totalText]).toEqual([36, '36 meetings']);
+    expect(blocks[1].totalText).toBe('1 meeting');
+  });
+
+  test('a Joint block only with meetings in the window', () => {
+    expect(calendarGrid(cal).blocks.map((b) => b.name)).toEqual(['House', 'Senate']);
+    const joint = calendarGrid({ ...cal, strips: [strip('Joint', [['2026-12-01', 1]])] });
+    expect(joint.blocks.map((b) => b.name)).toEqual(['Joint']);
+  });
+
+  test('months over the columns, a crowded first one dropped', () => {
+    expect(calendarGrid(cal).months).toEqual([
+      { week: 1, span: 4, label: 'Oct' },
+      { week: 5, span: 5, label: 'Nov' },
+      { week: 10, span: 4, label: 'Dec' },
+      { week: 14, span: 2, label: 'Jan' },
+    ]);
+    // a window starting early in a month keeps its name
+    expect(calendarGrid({ ...cal, start: toT('2026-12-07') }).months[0]).toEqual({ week: 0, span: 4, label: 'Dec' });
+    expect(calendarGrid({ ...cal, weeks: 2 }).months).toEqual([{ week: 1, span: 1, label: 'Oct' }]);
+    expect(calendarGrid({ ...cal, weeks: 1 }).months).toEqual([{ week: 0, span: 1, label: 'Sep' }]);
+  });
+
+  test('the key names the ranges', () => {
+    expect(CALENDAR_RANGES).toEqual(['0', '1 to 2', '3 to 5', '6 to 9', '10 or more']);
+  });
+
+  test('the table has the grid’s days and counts', () => {
+    const table = meetingCalendarTable(cal);
+    expect(table.columns).toEqual(['Chamber', 'Day', 'Meetings']);
+    const shown = calendarGrid(cal).blocks.flatMap((b) => b.days.filter((d) => d.list.length).map((d) => [b.name, fmtDay(d.t), d.list.length]));
+    expect(table.rows).toEqual(shown);
+    expect(table.rows).toHaveLength(8);
+    expect(table.rows.at(-1)).toEqual(['Senate', fmtDay(toT('2027-01-05')), 1]);
+  });
+
+  test('arrows move a week or a day, skip empty days and stop at edges', () => {
+    const at = (week: number, row: number) => ({ week, row });
+    const days = [at(1, 1), at(1, 3), at(3, 0), at(3, 4), at(4, 3)];
+    const [a, b, c, d, e] = days;
+    expect(calendarMove(days, a, 'ArrowDown')).toBe(b);
+    expect(calendarMove(days, b, 'ArrowUp')).toBe(a);
+    expect(calendarMove(days, b, 'ArrowDown')).toBe(b);
+    expect(calendarMove(days, a, 'ArrowUp')).toBe(a);
+    // the nearest week with meetings, the same weekday else the nearest
+    expect(calendarMove(days, a, 'ArrowRight')).toBe(c);
+    expect(calendarMove(days, b, 'ArrowRight')).toBe(d);
+    expect(calendarMove(days, d, 'ArrowRight')).toBe(e);
+    expect(calendarMove(days, e, 'ArrowRight')).toBe(e);
+    expect(calendarMove(days, c, 'ArrowLeft')).toBe(a);
+    expect(calendarMove(days, a, 'ArrowLeft')).toBe(a);
+  });
+
+  test('the tab stop: the chosen day, the latest up to today, else the next', () => {
+    const [house, senate] = calendarGrid(cal).blocks;
+    expect(calendarStop(house.days, today)).toBe(toT('2026-12-09'));
+    expect(calendarStop(house.days, today, toT('2026-12-02'))).toBe(toT('2026-12-02'));
+    expect(calendarStop(house.days, today, toT('2026-12-05'))).toBe(toT('2026-12-09'));
+    expect(calendarStop(senate.days, today)).toBe(toT('2027-01-05'));
+    expect(calendarStop([], today)).toBeUndefined();
+  });
 });

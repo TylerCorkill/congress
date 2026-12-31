@@ -56,6 +56,7 @@ import * as CardStories from '@congress/ui/stories/Card';
 import * as CheckboxStories from '@congress/ui/stories/Checkbox';
 import * as DivergingBarsStories from '@congress/ui/stories/DivergingBars';
 import * as LoadingRowsStories from '@congress/ui/stories/LoadingRows';
+import * as MeetingCalendarStories from '@congress/ui/stories/MeetingCalendar';
 import * as PagerStories from '@congress/ui/stories/Pager';
 import * as PaginationStories from '@congress/ui/stories/Pagination';
 import * as PartySplitStories from '@congress/ui/stories/PartySplit';
@@ -419,6 +420,7 @@ function Presentational() {
       <Group fill title="PartySplit" stories={PartySplitStories as StoryModule} />
       <Group fill title="StateTileMap" stories={StateTileMapStories as StoryModule} />
       <Group fill title="StatTiles" stories={StatTilesStories as StoryModule} />
+      <Group fill title="MeetingCalendar" stories={MeetingCalendarStories as StoryModule} />
       <Group fill title="ActionList" stories={ActionListStories as StoryModule} />
       <Group fill title="ProgressSteps" stories={ProgressStepsStories as StoryModule} />
       <Group fill title="RecordHero" stories={RecordHeroStories as StoryModule} />

@@ -5,9 +5,9 @@ import { houseVoteHref } from '../routes';
 import type { SenateVoteList } from '../votes';
 import { houseShares, voteOutcome, type VoteRow } from '../votes';
 import type { PartyLinePoint } from '../views/votes';
-import type { CalendarStrip, MarginBar, MarginVote, PartyPoint, RecordIssueBar } from './viz';
+import type { CalendarMeeting, CalendarProps, CalendarStrip, MarginBar, MarginVote, PartyPoint, RecordIssueBar } from './viz';
 import { RECORD_SECTIONS } from './viz';
-import type { LegendItem, Tip } from './scene';
+import type { DataTable, LegendItem, Tip } from './scene';
 
 // The data behind the Browse collections' charts and the /votes charts, as plain values
 // both apps draw: points, bars and strips with their tooltips (Tip data) and the web path
@@ -203,18 +203,23 @@ export function calMeetings(details: Iterable<MeetingDetail | null | undefined>)
   return map;
 }
 
-/** The calendar's window (16 weeks to the end of this one, Mondays first), its strips (one
- *  per chamber, House first; canceled and postponed meetings left out) and what's coming up. */
+// Joint meetings (the Helsinki Commission) come with the chamber "NoChamber".
+const chamberName = (chamber: string) => (chamber === 'NoChamber' ? 'Joint' : chamber);
+const chamberRank = (name: string) => (name === 'House' ? 0 : name === 'Senate' ? 1 : 2);
+
+/** The calendar's window (16 weeks: 13 past ones, this one and 2 ahead, Mondays first), its
+ *  strips (one per chamber: House, Senate, then Joint; canceled and postponed meetings left
+ *  out) and what's coming up. */
 export function meetingCalendar(meetings: Iterable<CalMeeting>, todayIso: string, now: number) {
   const today = toT(todayIso);
   const monday = today - ((new Date(today).getUTCDay() + 6) % 7) * DAY_MS;
   const weeks = 16;
   const start = monday - 13 * 7 * DAY_MS;
   const live = [...meetings].filter((m) => m.date && !/cancel|postpone/i.test(m.status || ''));
-  const chambers = [...new Set(live.map((m) => m.chamber))].sort((a, b) => (a === 'House' ? -1 : b === 'House' ? 1 : a.localeCompare(b)));
+  const chambers = [...new Set(live.map((m) => chamberName(m.chamber)))].sort((a, b) => chamberRank(a) - chamberRank(b) || a.localeCompare(b));
   const strips: CalendarStrip<CalMeeting>[] = chambers.map((name) => {
     const days = new Map<number, CalMeeting[]>();
-    for (const m of live.filter((x) => x.chamber === name)) {
+    for (const m of live.filter((x) => chamberName(x.chamber) === name)) {
       const t = toT(etDay(m.date));
       if (!days.has(t)) days.set(t, []);
       days.get(t)!.push(m);
@@ -226,6 +231,89 @@ export function meetingCalendar(meetings: Iterable<CalMeeting>, todayIso: string
     .sort((a, b) => Date.parse(a.date) - Date.parse(b.date))
     .slice(0, 6);
   return { today, start, weeks, strips, upcoming };
+}
+
+// The calendar as a grid of days (MeetingCalendar in @congress/ui draws it, on both apps).
+
+/** The least meetings a day has for each of the five shades (scale-1 to 5). */
+const CALENDAR_CUTS = [0, 1, 3, 6, 10];
+const calendarStep = (n: number) => CALENDAR_CUTS.filter((c) => n >= c).length - 1;
+/** The calendar's key: each shade's range of meetings in a day. */
+export const CALENDAR_RANGES: string[] = CALENDAR_CUTS.map((low, i) => {
+  const high = i + 1 < CALENDAR_CUTS.length ? CALENDAR_CUTS[i + 1] - 1 : null;
+  return high == null ? `${low} or more` : high === low ? `${low}` : `${low} to ${high}`;
+});
+export const NO_MEETINGS = 'No meetings in these weeks.';
+
+const enDay = (t: number, o: Intl.DateTimeFormatOptions) => new Date(t).toLocaleDateString('en-US', { ...o, timeZone: 'UTC' });
+const meetingCount = (n: number) => `${n.toLocaleString('en-US')} meeting${n === 1 ? '' : 's'}`;
+
+export type CalendarDay<M> = {
+  t: number;
+  /** Column (0 = the first week) and row (0 = Monday). */
+  week: number;
+  row: number;
+  list: M[];
+  /** The shade, 0 (scale-1) to 4 (scale-5). */
+  step: number;
+  today: boolean;
+  /** "House, Tuesday, December 8, 4 meetings", then ", today" on today. */
+  label: string;
+};
+export type CalendarBlock<M> = { name: string; total: number; totalText: string; days: CalendarDay<M>[] };
+
+/** The calendar's blocks, one per strip (a Joint block only with meetings in the window),
+ *  each with every day of the window, week by week; and the months over the columns. */
+export function calendarGrid<M extends CalendarMeeting>({ strips, start, weeks, today }: CalendarProps<M>) {
+  const at = (week: number, row: number) => start + (week * 7 + row) * DAY_MS;
+  // a month is named over the first week that starts in it, and over the first column
+  const month = (week: number) => new Date(at(week, 0)).getUTCMonth();
+  const firsts = Array.from({ length: weeks }, (_, w) => w).filter((w) => w === 0 || month(w) !== month(w - 1));
+  // the first column's month is partial: drop its name when the next one is right beside it
+  if (firsts.length > 1 && firsts[1] < 2) firsts.shift();
+  const months = firsts.map((week, i) => ({ week, span: (firsts[i + 1] ?? weeks) - week, label: enDay(at(week, 0), { month: 'short' }) }));
+  const blocks: CalendarBlock<M>[] = strips.map(({ name, days }) => {
+    const cells = Array.from({ length: weeks * 7 }, (_, i) => {
+      const week = Math.floor(i / 7);
+      const row = i % 7;
+      const t = at(week, row);
+      const list = days.get(t) ?? [];
+      const label = `${name}, ${enDay(t, { weekday: 'long', month: 'long', day: 'numeric' })}, ${list.length ? meetingCount(list.length) : 'no meetings'}${t === today ? ', today' : ''}`;
+      return { t, week, row, list, step: calendarStep(list.length), today: t === today, label };
+    });
+    const total = cells.reduce((n, d) => n + d.list.length, 0);
+    return { name, total, totalText: meetingCount(total), days: cells };
+  });
+  return { months, blocks: blocks.filter((b) => b.name !== 'Joint' || b.total > 0) };
+}
+
+/** The grid's days with meetings, as a table (in place of the calendar, or beside it). */
+export function meetingCalendarTable<M extends CalendarMeeting>(cal: CalendarProps<M>): DataTable {
+  return {
+    caption: 'Committee meetings per day (days with meetings)',
+    columns: ['Chamber', 'Day', 'Meetings'],
+    rows: calendarGrid(cal).blocks.flatMap((b) => b.days.filter((d) => d.list.length).map((d) => [b.name, fmtDay(d.t), d.list.length])),
+    numeric: [false, false, true],
+  };
+}
+
+export type CalendarArrow = 'ArrowLeft' | 'ArrowRight' | 'ArrowUp' | 'ArrowDown';
+
+/** Where an arrow key goes from a day with meetings, among a block's days with meetings:
+ *  left and right to the nearest such week that way (the same weekday, else the nearest),
+ *  up and down within the week. Empty days are skipped; at an edge it stays. */
+export function calendarMove<D extends { week: number; row: number }>(days: D[], from: D, key: CalendarArrow): D {
+  const back = key === 'ArrowLeft' || key === 'ArrowUp';
+  const [along, across] = key === 'ArrowLeft' || key === 'ArrowRight' ? (['week', 'row'] as const) : (['row', 'week'] as const);
+  const ahead = days.filter((d) => (back ? d[along] < from[along] : d[along] > from[along]) && (along === 'week' || d.week === from.week));
+  return ahead.sort((a, b) => Math.abs(a[along] - from[along]) - Math.abs(b[along] - from[along]) || Math.abs(a[across] - from[across]) - Math.abs(b[across] - from[across]))[0] ?? from;
+}
+
+/** The day a block's one tab stop starts on: the chosen one, else the latest with meetings
+ *  up to today, else the first ahead. None without meetings. */
+export function calendarStop<M>(days: CalendarDay<M>[], today: number, chosen?: number): number | undefined {
+  const full = days.filter((d) => d.list.length);
+  return (full.find((d) => d.t === chosen) ?? full.filter((d) => d.t <= today).at(-1) ?? full[0])?.t;
 }
 
 // ---------- daily Congressional Record: pages per issue ----------
