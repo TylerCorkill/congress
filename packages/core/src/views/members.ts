@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { congressApi, useGetMembersByStateCodeQuery } from '@congress/api/generated';
 import type { MemberListItem } from '@congress/api/types';
+import { useTrack, type FilterName } from '../analytics';
 import { allPages, useAsync, useRefresh } from '../fetching';
 import { FIRST_CONGRESS } from '../fingerprint';
 import { currentCongress, congressFirstYear, ordinal, PAGE_SIZE, PARTY_NAME, partyKey, STATES } from '../format';
@@ -43,6 +44,7 @@ const currentParam = (s: string) => (s === 'current' ? 'true' : s === 'former' ?
 export function useMembersView({ state, chamber, party, status: statusParam, congress, offset }: MembersParams) {
   const nav = useNavigator();
   const dispatch = useAppDispatch();
+  const track = useTrack();
   // The "Go to Bioguide ID" field.
   const [bio, setBio] = useState('');
   // A past Congress's list would be mostly former members, so it shows everyone by default.
@@ -88,6 +90,11 @@ export function useMembersView({ state, chamber, party, status: statusParam, con
   const base = { state, chamber, party, current: currentParam(statusParam), congress: congress === currentCongress() ? '' : congress };
   const href = (o: Record<string, unknown>) => withParams('/members', { ...base, ...o });
   const go = (o: Record<string, unknown>) => nav.push(href({ ...o, offset: '' }), { scroll: false });
+  // Send `filter` before the address changes, unless the control already shows the value.
+  const choose = (name: FilterName, value: string, shown: string, o: Record<string, unknown>) => {
+    if (value !== shown) track('filter', { list: 'members', name });
+    go(o);
+  };
 
   const chips = [
     state && { label: STATES[state], href: href({ state: '' }) },
@@ -131,10 +138,10 @@ export function useMembersView({ state, chamber, party, status: statusParam, con
     href,
     pageHref: (o: number) => href({ offset: o || '' }),
     clearHref: withParams('/members', { congress: base.congress }),
-    setState: (s: string) => go({ state: s }),
-    setChamber: (c: string) => go({ chamber: c === 'all' ? '' : c }),
-    setParty: (p: string) => go({ party: p === 'all' ? '' : p }),
-    setStatus: (s: string) => go({ current: currentParam(s) }),
+    setState: (s: string) => choose('state', s, state, { state: s }),
+    setChamber: (c: string) => choose('chamber', c, chamber || 'all', { chamber: c === 'all' ? '' : c }),
+    setParty: (p: string) => choose('party', p, party || 'all', { party: p === 'all' ? '' : p }),
+    setStatus: (s: string) => choose('status', s, status, { current: currentParam(s) }),
     bio,
     setBio,
     /** Reload the list past the proxy's cache. */

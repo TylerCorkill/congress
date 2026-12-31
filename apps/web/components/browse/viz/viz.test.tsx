@@ -158,12 +158,20 @@ describe('NominationsViz', () => {
     items.id = 'items';
     items.scrollIntoView = jest.fn();
     document.body.appendChild(items);
-    renderWithStore(<NominationsViz {...base} />, { config: { demoKey: false } });
+    const { track } = renderWithStore(<NominationsViz {...base} />, { config: { demoKey: false } });
     await user.click(screen.getByRole('button', { name: 'In committee: 5' }));
     expect(p.pick).toHaveBeenCalledWith('a');
     expect(items.scrollIntoView).toHaveBeenCalled();
+    // One event from the bar, sent before the pick.
+    expect(track).toHaveBeenCalledWith('chart', { chart: 'nomination-stages', action: 'open' });
+    expect(track).toHaveBeenCalledTimes(1);
+    expect(track.mock.invocationCallOrder[0]).toBeLessThan(jest.mocked(p.pick).mock.invocationCallOrder[0]);
     await user.click(screen.getByRole('button', { name: 'Confirmed: 5' }));
+    // And one from the button under it.
+    track.mockClear();
     await user.click(screen.getByRole('button', { name: /^Confirmed\s*5$/ }));
+    expect(track).toHaveBeenCalledWith('chart', { chart: 'nomination-stages', action: 'open' });
+    expect(track).toHaveBeenCalledTimes(1);
     await user.click(screen.getByRole('radio', { name: 'Kind' }));
     expect(p.setSplit).toHaveBeenCalledWith('kind');
     expect(screen.getByText(/confirmation votes/)).toBeInTheDocument();
@@ -177,9 +185,12 @@ describe('NominationsViz', () => {
     const p = pipeline({ picked: 'a', pick: jest.fn<(k: string) => boolean>(() => false) });
     set(vizHooks.useNominationPipeline, p);
     set(vizHooks.useNominationMargins, margins({ median: -2, confirmations: 0 }));
-    renderWithStore(<NominationsViz {...base} />, { config: { demoKey: false } });
+    const { track } = renderWithStore(<NominationsViz {...base} />, { config: { demoKey: false } });
     await user.click(screen.getByRole('button', { name: 'Confirmed: 5' }));
     expect(p.pick).toHaveBeenCalledWith('b');
+    // A pick that changes nothing on the page is still a click on a mark.
+    expect(track).toHaveBeenCalledWith('chart', { chart: 'nomination-stages', action: 'open' });
+    expect(track).toHaveBeenCalledTimes(1);
     expect(screen.queryByText(/confirmation votes/)).toBeNull();
   });
 

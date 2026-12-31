@@ -1,14 +1,15 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { congressApi, useGetBillQuery } from '@congress/api/generated';
+import { useTrack, type SearchResult } from '../analytics';
 import { billStage, sponsorName, sponsorTag } from '../bills';
 import { allPages, useAsync, useNow } from '../fetching';
 import { currentCongress, day, displayName, partyKey, stateCode } from '../format';
 import { useNavigator } from '../nav';
 import { memberHref, searchHref } from '../routes';
 import { directHref, parseQuery, type Reading } from '../search';
-import { useAppDispatch } from '../store';
+import { useAppDispatch, useAppSelector, useAppStore, useDemoKey, type RootState } from '../store';
 
 // /search?q=&congress= (params from parseSearchParams): the API has no full-text search, so
 // the query is read as the records it could name (../search). One record with its Congress
@@ -30,6 +31,44 @@ export const SEARCH_EXAMPLES: { ex: string[]; what: string }[] = [
   { ex: ['https://www.congress.gov/bill/117th-congress/house-bill/3684'], what: 'A congress.gov or api.congress.gov link opens here.' },
 ];
 
+// Each search (a query in a Congress) sends one `search` event, once its result is known;
+// never the text. The ref holds the last search sent, so re-renders and strict mode don't
+// send it again. No result yet means nothing is sent (and nothing ever is, if left first).
+function useSearchEvent() {
+  const track = useTrack();
+  const sent = useRef('');
+  return useCallback(
+    (q: string, congress: number, kind: Reading['kind'] | undefined, result: SearchResult | undefined) => {
+      const search = JSON.stringify([q, congress]);
+      if (!result || sent.current === search) return;
+      sent.current = search;
+      track('search', { kind: kind ?? 'unknown', result });
+    },
+    [track],
+  );
+}
+
+// What came of looking a bill number up in the recent congresses: the answers to the rows'
+// useBillLookup requests, read from the store (this makes no request).
+function billResult(state: RootState, r: Extract<Reading, { kind: 'bill' }>, congress: number): SearchResult | undefined {
+  const answers = recentCongresses(congress).map((c) => congressApi.endpoints.getBill.select({ congress: c, billType: r.type, billNumber: r.number })(state));
+  if (answers.some((a) => a.data?.bill)) return 'listed';
+  if (!answers.every((a) => a.isSuccess || a.isError)) return undefined;
+  return answers.some((a) => a.isError && (a.error as { status?: unknown }).status !== 404) ? 'error' : 'none';
+}
+
+// The result of a search as useSearch knows it; undefined while it isn't known, when
+// nothing was typed, and for a name (useMemberMatches sends that one).
+function searchResult(state: RootState, q: string, congress: number, readings: Reading[], demoKey: boolean): SearchResult | undefined {
+  if (!q.trim()) return undefined;
+  const first = readings[0];
+  if (!first || first.kind === 'external') return 'none';
+  if (first.kind === 'member') return undefined;
+  if (directHref(readings)) return 'opened';
+  // A bill that isn't opened has no Congress. On the demo key its rows aren't looked up.
+  return first.kind === 'bill' && !demoKey ? billResult(state, first, congress) : 'listed';
+}
+
 export function useSearch({ q, congress }: { q: string; congress: number }) {
   const nav = useNavigator();
   const now = useNow();
@@ -37,6 +76,17 @@ export function useSearch({ q, congress }: { q: string; congress: number }) {
   const direct = directHref(readings);
   // The search box's text.
   const [value, setValue] = useState(q);
+
+  const store = useAppStore();
+  const demoKey = useDemoKey();
+  const send = useSearchEvent();
+  const result = useAppSelector((state) => searchResult(state, q, congress, readings, demoKey));
+  // Above the replace below: the event has to be sent while the page is still /search.
+  useEffect(() => {
+    // Read the store again: after Back a failed lookup is still there on render, though the
+    // rows (whose effects run before this one) are already asking again.
+    send(q, congress, readings[0]?.kind, searchResult(store.getState(), q, congress, readings, demoKey));
+  }, [result, q, congress, readings, demoKey, store, send]);
 
   // One record with its Congress: go straight there (replace, so Back skips the search).
   useEffect(() => {
@@ -98,6 +148,12 @@ export function useMemberMatches(name: string, congress: number) {
     const n = fold(m.name || '');
     return words.every((w) => n.includes(w));
   });
+  // The search's event (see useSearch), sent from here: only this knows when the list is in.
+  const send = useSearchEvent();
+  const result = members.loading ? undefined : members.error ? 'error' : matches.length ? 'listed' : 'none';
+  useEffect(() => {
+    send(name, congress, 'member', result);
+  }, [name, congress, result, send]);
   const rows = matches.slice(0, 30).map((m) => {
     const terms = m.terms?.item ?? [];
     return {

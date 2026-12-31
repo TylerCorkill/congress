@@ -251,6 +251,19 @@ describe('committee pages', () => {
     expect(screen.getByText('Oldest first.')).toBeInTheDocument();
   });
 
+  test('choosing another committee tab sends one tab event; the open tab and the tiles send none', async () => {
+    const user = userEvent.setup();
+    set(committeeHooks.useCommittee, committeeModel());
+    set(committeeHooks.committeeSubList, sub);
+    set(detailHooks.useSubList, subState);
+    const { track } = renderWithStore(<CommitteeView chamber="house" code="hsju00" tab="bills" offset={0} />);
+    await user.click(screen.getByRole('tab', { name: /Bills/ }));
+    await user.click(screen.getByRole('link', { name: /1,200/ }));
+    expect(track).not.toHaveBeenCalled();
+    await user.click(screen.getByRole('tab', { name: /Nominations/ }));
+    expect(track.mock.calls).toEqual([['tab', { page: 'committee', tab: 'nominations' }]]);
+  });
+
   test('CommitteeView with no tabs, subcommittees or about', () => {
     set(committeeHooks.useCommittee, committeeModel({ former: false, parent: null, subcommittees: [], about: { established: '', authority: '', formerNames: [] }, tab: '', tabs: [], site: null }));
     renderWithStore(<CommitteeView chamber="house" code="hsju00" tab="" offset={0} />);

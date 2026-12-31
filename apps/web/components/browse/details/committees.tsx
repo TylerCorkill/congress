@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { committeeSubList, shownText, useCommittee, useHearing, useMeeting, usePrint, useReport, type CommitteeTab, type TextLink } from '@congress/core/browse/committees';
+import { useTrack } from '@congress/core/analytics';
 import type { Chamber } from '@congress/core/browse/details';
 import { ExtLinks, Pill } from '../../ui';
 import { AsideCard, Breadcrumbs, CopyLink, DetailHeader, DetailLayout, FactList, LinkedRecords, OpenOn, Panel, PanelHead, SourceCard, StatTiles } from '../../page';
@@ -16,6 +17,7 @@ import { factItems, linkedGroups, NothingPublished } from './recordParts';
 
 export function CommitteeView({ chamber, code, tab: tabParam, offset }: { chamber: Chamber; code: string; tab: string; offset: number }) {
   const router = useRouter();
+  const track = useTrack();
   const { q, m, hrefFor, oldestNote, empty } = useCommittee({ chamber, code, tab: tabParam });
   return (
     <Main q={{ ...q, data: m }} msg="Loading committee…" notFound="Committee not found.">
@@ -91,7 +93,14 @@ export function CommitteeView({ chamber, code, tab: tabParam, offset }: { chambe
             {tabs.length > 0 && <StatTiles tiles={tabs.map((t) => ({ n: t.count.toLocaleString(), label: t.label, href: `${hrefFor(t.key)}#activity` }))} />}
             {tab ? (
               <Panel padded={false} id="activity" className="overflow-hidden">
-                <Tabs selectedKey={tab} onSelectionChange={(k) => router.push(hrefFor(String(k)), { scroll: false })}>
+                <Tabs
+                  selectedKey={tab}
+                  onSelectionChange={(k) => {
+                    const picked = tabs.find((t) => t.key === k)?.key;
+                    if (picked && picked !== tab) track('tab', { page: 'committee', tab: picked });
+                    router.push(hrefFor(String(k)), { scroll: false });
+                  }}
+                >
                   <TabList aria-label="Committee records">
                     {tabs.map((t) => (
                       <Tab key={t.key} id={t.key} count={t.count.toLocaleString()}>

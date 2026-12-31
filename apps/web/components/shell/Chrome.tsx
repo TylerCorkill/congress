@@ -108,8 +108,9 @@ export function Footer() {
       <div className="mx-auto flex max-w-[1280px] flex-wrap gap-x-6 gap-y-2 px-4 py-5 text-small text-muted md:px-8">
         <span>Data from the congress.gov API and senate.gov roll-call XML.</span>
         {last != null && now != null && <span>Fetched {ago(last, now)}</span>}
-        <span className="flex gap-6 md:ml-auto">
+        <span className="flex flex-wrap gap-x-6 gap-y-2 md:ml-auto">
           <Link href="/browse">All collections</Link>
+          <Link href="/privacy">Privacy</Link>
           <a href="https://api.congress.gov/" target="_blank" rel="noopener">
             API documentation
           </a>

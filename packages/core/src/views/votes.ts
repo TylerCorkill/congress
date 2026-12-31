@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { congressApi, useGetHouseVotesByCongressAndSessionQuery } from '@congress/api/generated';
 import type * as G from '@congress/api/generated';
+import { useTrack, type FilterName } from '../analytics';
 import { allPages, toError, useAsync, useKeyedPool, useNow, useRefresh, useThrottled } from '../fetching';
 import { currentCongress, congressFirstYear, ordinal, partyKey } from '../format';
 import { useNavigator } from '../nav';
@@ -94,6 +95,7 @@ export function useVotesView({ chamber, congress, session: sessionParam, result,
   const nav = useNavigator();
   const dispatch = useAppDispatch();
   const demoKey = useDemoKey();
+  const track = useTrack();
   const now = useNow();
   const [mapAll, setMapAll] = useState(false);
   const [allHouse, setAllHouse] = useState(false);
@@ -195,6 +197,14 @@ export function useVotesView({ chamber, congress, session: sessionParam, result,
   const base = { chamber, congress: congress === currentCongress() ? '' : congress, session: sessionParam || '', result, sort };
   const go = (o: Record<string, unknown>) => nav.push(withParams('/votes', { ...base, ...o }), { scroll: false });
   const pageHref = (o: number) => withParams('/votes', { ...base, offset: o || '' });
+  // What the Result and Sort controls show: anything else in the address reads as the default.
+  const shownResult = result === 'passed' || result === 'failed' ? result : '';
+  const shownSort = sort === 'margin' ? 'margin' : '';
+  // Send `filter` before the address changes, unless the control already shows the value.
+  const choose = (name: FilterName, value: string, shown: string, o: Record<string, unknown>) => {
+    if (value !== shown) track('filter', { list: 'votes', name });
+    go(o);
+  };
 
   const loading = (wantHouse && house.loading) || (wantSenate && senate.isLoading);
   const errors = [
@@ -208,8 +218,8 @@ export function useVotesView({ chamber, congress, session: sessionParam, result,
     chamber,
     congress,
     session,
-    result: result === 'passed' || result === 'failed' ? result : '',
-    sort: sort === 'margin' ? 'margin' : '',
+    result: shownResult,
+    sort: shownSort,
     offset,
     pageSize: VOTES_PAGE,
     demoKey,
@@ -236,9 +246,9 @@ export function useVotesView({ chamber, congress, session: sessionParam, result,
     /** Still loading party totals for the map. */
     mapping,
     points,
-    setSession: (s: string) => go({ session: s, offset: '' }),
-    setResult: (r: string) => go({ result: r, offset: '' }),
-    setSort: (s: string) => go({ sort: s, offset: '' }),
+    setSession: (s: string) => choose('session', s, String(session), { session: s, offset: '' }),
+    setResult: (r: string) => choose('result', r, shownResult, { result: r, offset: '' }),
+    setSort: (s: string) => choose('sort', s, shownSort, { sort: s, offset: '' }),
     pageHref,
     open: (r: VoteRow) => nav.push(voteHref(r.chamber, r.congress, r.session, r.roll)),
     openHref: (href: string) => nav.push(href),

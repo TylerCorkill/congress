@@ -2,7 +2,8 @@
 // forwards a picked mark to its callback and offers the data table.
 import { describe, expect, jest, test } from '@jest/globals';
 import userEvent from '@testing-library/user-event';
-import { fireEvent, render, screen } from '@congress/test-utils/render';
+import { fireEvent, render, renderWithStore, screen } from '@congress/test-utils/render';
+import type { ChartName } from '@congress/core/analytics';
 import type { Tip } from '@congress/core/charts/scene';
 import { AmendmentLegend, ProgressChart, SupportChart, VoteChart } from './billCharts';
 import { BarRows, CalendarHeatmap, CongressBars, MarginBars, MarginsChart, MonthBars, PartyMap, RecordChart, ShareBar, Treemap } from './viz';
@@ -11,10 +12,34 @@ const DAY = 86_400_000;
 const T0 = Date.UTC(2024, 0, 1);
 const tip: Tip = [{ head: [{ b: 'Mark' }] }, { hint: 'Click to open' }];
 
-async function table(user: ReturnType<typeof userEvent.setup>) {
+type Track = ReturnType<typeof renderWithStore>['track'];
+
+// Opening the table sends one event, closing it none, and opening it again another.
+async function table(user: ReturnType<typeof userEvent.setup>, track: Track, chart: ChartName) {
+  track.mockClear();
   await user.click(screen.getByRole('button', { name: 'Show data table' }));
+  expect(track).toHaveBeenCalledWith('chart', { chart, action: 'table' });
+  expect(track).toHaveBeenCalledTimes(1);
+  await user.click(screen.getByRole('button', { name: 'Hide data table' }));
+  expect(track).toHaveBeenCalledTimes(1);
+  screen.getByRole('button', { name: 'Show data table' }).focus();
+  await user.keyboard('{Enter}');
+  expect(track).toHaveBeenCalledTimes(2);
+  expect(track).toHaveBeenLastCalledWith('chart', { chart, action: 'table' });
   return screen.getByRole('region');
 }
+
+// A click on a mark sends one event, before the chart's own action.
+function open(mark: Element, track: Track, chart: ChartName, action: jest.Mock) {
+  track.mockClear();
+  fireEvent.click(mark);
+  expect(track).toHaveBeenCalledWith('chart', { chart, action: 'open' });
+  expect(track).toHaveBeenCalledTimes(1);
+  expect(action).toHaveBeenCalledTimes(1);
+  expect(track.mock.invocationCallOrder[0]).toBeLessThan(action.mock.invocationCallOrder[0]);
+}
+
+const clickable = () => screen.getByRole('img').querySelector('[style*="cursor"]')!;
 
 describe('bill charts', () => {
   test('AmendmentLegend names the outcomes', () => {
@@ -25,7 +50,7 @@ describe('bill charts', () => {
 
   test('ProgressChart draws and has a data table', async () => {
     const user = userEvent.setup();
-    render(
+    const { track } = renderWithStore(
       <ProgressChart
         rows={[
           { label: 'Introduced', short: 'Intro', t: T0, until: T0 + 10 * DAY, reached: true, kind: 'stage', tip },
@@ -38,7 +63,7 @@ describe('bill charts', () => {
       />,
     );
     expect(screen.getByRole('img')).toBeInTheDocument();
-    expect(await table(user)).toBeInTheDocument();
+    expect(await table(user, track, 'bill-progress')).toBeInTheDocument();
   });
 
   test('SupportChart draws with events and renders nothing without', async () => {
@@ -48,10 +73,10 @@ describe('bill charts', () => {
       { t: T0 + 3 * DAY, party: 'R' as const, delta: 1 as const, name: 'B' },
       { t: T0 + 9 * DAY, party: 'D' as const, delta: -1 as const, name: 'A' },
     ];
-    const { container, rerender } = render(<SupportChart events={events} start={T0} end={T0 + 30 * DAY} />);
+    const { container, rerender, track } = renderWithStore(<SupportChart events={events} start={T0} end={T0 + 30 * DAY} />);
     expect(screen.getByRole('img')).toBeInTheDocument();
     expect(container.querySelector('.chart-legend')).not.toBeNull();
-    expect(await table(user)).toBeInTheDocument();
+    expect(await table(user, track, 'bill-support')).toBeInTheDocument();
     rerender(<SupportChart events={[]} start={T0} end={T0} />);
     expect(container).toBeEmptyDOMElement();
   });
@@ -59,7 +84,7 @@ describe('bill charts', () => {
   test('VoteChart picks a roll call and has a data table', async () => {
     const user = userEvent.setup();
     const onSelect = jest.fn();
-    render(
+    const { track } = renderWithStore(
       <VoteChart
         onSelect={onSelect}
         votes={[
@@ -70,9 +95,9 @@ describe('bill charts', () => {
     );
     const marks = screen.getByRole('img').querySelectorAll('[style*="cursor"]');
     expect(marks.length).toBeGreaterThan(0);
-    fireEvent.click(marks[0]);
+    open(marks[0], track, 'bill-votes', onSelect);
     expect(onSelect).toHaveBeenCalledWith(expect.any(Number));
-    expect(await table(user)).toBeInTheDocument();
+    expect(await table(user, track, 'bill-votes')).toBeInTheDocument();
   });
 });
 
@@ -84,12 +109,12 @@ describe('Browse charts', () => {
       { d: 0.1, r: 0.8, passed: false, tip },
     ];
     const user = userEvent.setup();
-    const { container, rerender } = render(<PartyMap points={points} onSelect={onSelect} label="Map" />);
+    const { container, rerender, track } = renderWithStore(<PartyMap points={points} onSelect={onSelect} label="Map" />);
     expect(screen.getByRole('img', { name: 'Map' })).toBeInTheDocument();
     expect(container.querySelector('.chart-legend')).not.toBeNull();
-    fireEvent.click(screen.getByRole('img').querySelector('[style*="cursor"]')!);
+    open(clickable(), track, 'party-map', onSelect);
     expect(onSelect).toHaveBeenCalled();
-    expect(await table(user)).toBeInTheDocument();
+    expect(await table(user, track, 'party-map')).toBeInTheDocument();
     rerender(<PartyMap points={points} onSelect={onSelect} legend={null} />);
     expect(container.querySelector('.chart-legend')).toBeNull();
   });
@@ -97,10 +122,10 @@ describe('Browse charts', () => {
   test('MarginBars', async () => {
     const onSelect = jest.fn();
     const user = userEvent.setup();
-    render(<MarginBars bars={[{ t: T0, margin: 30, color: 'var(--yes)', tip }, { t: T0 + 5 * DAY, margin: -12, color: 'var(--no)', tip }]} onSelect={onSelect} />);
-    fireEvent.click(screen.getByRole('img').querySelector('[style*="cursor"]')!);
+    const { track } = renderWithStore(<MarginBars bars={[{ t: T0, margin: 30, color: 'var(--yes)', tip }, { t: T0 + 5 * DAY, margin: -12, color: 'var(--no)', tip }]} onSelect={onSelect} />);
+    open(clickable(), track, 'vote-margins', onSelect);
     expect(onSelect).toHaveBeenCalled();
-    expect(await table(user)).toBeInTheDocument();
+    expect(await table(user, track, 'vote-margins')).toBeInTheDocument();
   });
 
   test('BarRows: buttons when pickable, text otherwise; the selected row is pressed', async () => {
@@ -131,7 +156,7 @@ describe('Browse charts', () => {
   test('MarginsChart', async () => {
     const onSelect = jest.fn();
     const user = userEvent.setup();
-    render(
+    const { track } = renderWithStore(
       <MarginsChart
         start={T0}
         end={T0 + 60 * DAY}
@@ -142,38 +167,36 @@ describe('Browse charts', () => {
         ]}
       />,
     );
-    fireEvent.click(screen.getByRole('img').querySelector('[style*="cursor"]')!);
+    open(clickable(), track, 'nomination-votes', onSelect);
     expect(onSelect).toHaveBeenCalled();
-    expect(await table(user)).toBeInTheDocument();
+    expect(await table(user, track, 'nomination-votes')).toBeInTheDocument();
   });
 
   test('CalendarHeatmap', async () => {
     const onPick = jest.fn();
     const user = userEvent.setup();
     const days = new Map([[T0 + 2 * DAY, [{ title: 'Hearing' }]], [T0 + 3 * DAY, [{ title: 'A' }, { title: 'B' }, { title: 'C' }, { title: 'D' }, { title: 'E' }]]]);
-    const { container } = render(<CalendarHeatmap strips={[{ name: 'House', days }, { name: 'Senate', days: new Map() }]} start={T0} weeks={8} today={T0 + 4 * DAY} onPick={onPick} />);
+    const { container, track } = renderWithStore(<CalendarHeatmap strips={[{ name: 'House', days }, { name: 'Senate', days: new Map() }]} start={T0} weeks={8} today={T0 + 4 * DAY} onPick={onPick} />);
     expect(container).toHaveTextContent('Fewer');
     expect(container).toHaveTextContent('More');
-    const clickable = screen.getByRole('img').querySelector('[style*="cursor"]');
-    expect(clickable).not.toBeNull();
-    fireEvent.click(clickable!);
+    open(clickable(), track, 'meeting-calendar', onPick);
     expect(onPick).toHaveBeenCalledWith(expect.objectContaining({ strip: 'House' }));
-    expect(await table(user)).toBeInTheDocument();
+    expect(await table(user, track, 'meeting-calendar')).toBeInTheDocument();
   });
 
   test('RecordChart', async () => {
     const onSelect = jest.fn();
     const user = userEvent.setup();
-    render(<RecordChart onSelect={onSelect} issues={[{ label: 'Vol 170 No 1', short: '1', pages: { senate: 10, house: 20, ext: 5, digest: 3 }, tip }, { label: 'Vol 170 No 2', short: '2', pages: { senate: 0, house: 0, ext: 0, digest: 0 }, tip }]} />);
-    fireEvent.click(screen.getByRole('img').querySelector('[style*="cursor"]')!);
+    const { track } = renderWithStore(<RecordChart onSelect={onSelect} issues={[{ label: 'Vol 170 No 1', short: '1', pages: { senate: 10, house: 20, ext: 5, digest: 3 }, tip }, { label: 'Vol 170 No 2', short: '2', pages: { senate: 0, house: 0, ext: 0, digest: 0 }, tip }]} />);
+    open(clickable(), track, 'record-pages', onSelect);
     expect(onSelect).toHaveBeenCalled();
-    expect(await table(user)).toBeInTheDocument();
+    expect(await table(user, track, 'record-pages')).toBeInTheDocument();
   });
 
   test('Treemap', async () => {
     const onPick = jest.fn();
     const user = userEvent.setup();
-    render(
+    const { track } = renderWithStore(
       <Treemap
         selected="health"
         onPick={onPick}
@@ -187,25 +210,31 @@ describe('Browse charts', () => {
       />,
     );
     expect(screen.getByRole('img', { name: 'Policy areas' })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('img').querySelector('[style*="cursor"]')!);
+    open(clickable(), track, 'policy-areas', onPick);
     expect(onPick).toHaveBeenCalled();
-    expect(await table(user)).toBeInTheDocument();
+    expect(await table(user, track, 'policy-areas')).toBeInTheDocument();
   });
 
   test('MonthBars and CongressBars', async () => {
     const user = userEvent.setup();
-    const { unmount } = render(<MonthBars months={[{ t: T0, n: 3 }, { t: T0 + 31 * DAY, n: 0 }, { t: T0 + 60 * DAY, n: 9 }]} />);
+    const { unmount, track } = renderWithStore(<MonthBars months={[{ t: T0, n: 3 }, { t: T0 + 31 * DAY, n: 0 }, { t: T0 + 60 * DAY, n: 9 }]} />);
     expect(screen.getByRole('img')).toBeInTheDocument();
-    expect(await table(user)).toBeInTheDocument();
+    // Its marks do nothing, so a click sends nothing.
+    screen.getByRole('img').querySelectorAll('*').forEach((mark) => fireEvent.click(mark));
+    expect(track).not.toHaveBeenCalled();
+    expect(await table(user, track, 'bills-by-month')).toBeInTheDocument();
     unmount();
 
     const onPick = jest.fn();
     const rows = [{ congress: 117, n: 4 }, { congress: 118, n: 6 }];
-    const { rerender } = render(<CongressBars rows={rows} onPick={onPick} />);
-    fireEvent.click(screen.getByRole('img').querySelector('[style*="cursor"]')!);
+    const { rerender, track: congressTrack } = renderWithStore(<CongressBars rows={rows} onPick={onPick} />);
+    open(clickable(), congressTrack, 'bills-by-congress', onPick);
     expect(onPick).toHaveBeenCalledWith(expect.any(Number));
     rerender(<CongressBars rows={rows} />);
     expect(screen.getByRole('img').querySelector('[style*="cursor"]')).toBeNull();
-    expect(await table(user)).toBeInTheDocument();
+    congressTrack.mockClear();
+    screen.getByRole('img').querySelectorAll('*').forEach((mark) => fireEvent.click(mark));
+    expect(congressTrack).not.toHaveBeenCalled();
+    expect(await table(user, congressTrack, 'bills-by-congress')).toBeInTheDocument();
   });
 });

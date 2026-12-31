@@ -6,8 +6,9 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useState } from 'react';
 import { Button, Dialog, Modal, ModalOverlay } from 'react-aria-components';
 import { SearchField, Select } from '@congress/ui';
+import { useTrack, type FilterList } from '@congress/core/analytics';
 import { congressesSince, congressFirstYear, currentCongress, ordinal } from '@congress/core/format';
-import { SECTIONS, activeTab, sectionOf, type Section } from '@congress/core/sections';
+import { SECTIONS, activeTab, sectionOf, type Section, type SectionTab } from '@congress/core/sections';
 import { parseCongressParam } from '@congress/core/routeParams';
 import { withParams } from '@congress/core/routes';
 import { useDemoKey } from '@congress/core/store';
@@ -33,6 +34,13 @@ export function useCongressParam() {
   return parseCongressParam(useSearchParams().get('congress'));
 }
 
+// The `filter` event's name for a tab's list: its collection, else Bills, Members or Votes.
+function listOf(tab: SectionTab): FilterList {
+  if (tab.collection) return tab.collection;
+  const path = tab.href.split('?')[0];
+  return path === '/members' ? 'members' : path === '/votes' ? 'votes' : 'bills';
+}
+
 // Picking a Congress: a list that takes ?congress= keeps its tab and drops its paging;
 // anywhere else goes to the first list of the section (or Bills) for that Congress.
 function useCongressPicker() {
@@ -40,11 +48,13 @@ function useCongressPicker() {
   const pathname = usePathname();
   const sp = useSearchParams();
   const congress = useCongressParam();
+  const track = useTrack();
   const pick = (c: string) => {
     const section = sectionOf(pathname);
     const tab = section && activeTab(section, pathname, sp);
     // /search reads its query in the picked Congress, so it stays put too.
     if (tab?.byCongress || pathname === '/search') {
+      track('filter', { list: tab ? listOf(tab) : 'search', name: 'congress' });
       const params = Object.fromEntries(sp);
       delete params.offset;
       delete params.page;
@@ -53,6 +63,7 @@ function useCongressPicker() {
     }
     const first = section?.tabs.find((t) => t.byCongress) ?? SECTIONS[0].tabs[0];
     const [path, query] = first.href.split('?');
+    track('filter', { list: listOf(first), name: 'congress' });
     router.push(withParams(path, { ...Object.fromEntries(new URLSearchParams(query)), congress: c }));
   };
   return { congress, pick };

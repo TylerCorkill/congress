@@ -1,4 +1,5 @@
-import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
+import { createAction, createSlice, type PayloadAction } from '@reduxjs/toolkit';
+import type { Events } from '../analytics';
 
 // Server settings the UI needs, seeded by the root layout (app/layout.tsx), plus what the
 // API responses say about the data: when it was fetched upstream and whether the key is
@@ -29,4 +30,9 @@ const slice = createSlice({
 });
 
 export const { fetchedAt, rateLimited } = slice.actions;
+// For the store's usage events (./store.ts); they change no state. pageChanged: a new page,
+// so a failure already reported may be reported again. loadFailed: report a failed load
+// (the store does for its own requests; dispatch it for loads that bypass the store).
+export const pageChanged = createAction('config/pageChanged');
+export const loadFailed = createAction<Events['load-error']>('config/loadFailed');
 export default slice.reducer;

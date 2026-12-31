@@ -2,6 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import type * as G from '@congress/api/generated';
+import { useTrack } from '@congress/core/analytics';
 import { useNominationMargins, useNominationPipeline } from '@congress/core/browse/viz';
 import { MarginsChart } from '../../charts/viz';
 import { cx, SegmentedControl } from '@congress/ui';
@@ -26,8 +27,11 @@ export function NominationsViz({ congress, total, showItems, clearSignal }: VizP
 
 function NominationPipeline({ congress, total, showItems, clearSignal }: Pick<VizProps<NominationItem, unknown>, 'congress' | 'total' | 'showItems' | 'clearSignal'>) {
   const v = useNominationPipeline({ congress, total, showItems, clearSignal });
+  const track = useTrack();
   const { q, stages, picked } = v;
+  // Its marks are plain buttons, not SceneSvg's, so this sends the chart event itself.
   const pick = (k: string) => {
+    track('chart', { chart: 'nomination-stages', action: 'open' });
     if (v.pick(k)) document.getElementById('items')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 

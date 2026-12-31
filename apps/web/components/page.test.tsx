@@ -31,6 +31,7 @@ import {
   SourceCard,
   StatTiles,
 } from './page';
+import { TrackProvider, type Track } from '@congress/core/analytics';
 import { fetchedAt } from '@congress/core/store/configSlice';
 
 describe('headers', () => {
@@ -81,6 +82,10 @@ describe('header actions', () => {
   });
 
   describe('CopyLink', () => {
+    const renderWithTracker = (ui: React.ReactElement) => {
+      const track = jest.fn<Track>();
+      return { track, ...render(<TrackProvider track={track}>{ui}</TrackProvider>) };
+    };
     beforeEach(() => {
       jest.useFakeTimers();
     });
@@ -95,10 +100,15 @@ describe('header actions', () => {
       const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
       // userEvent.setup() installs its own clipboard: replace it afterwards.
       Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
-      render(<CopyLink />);
+      const { track } = renderWithTracker(<CopyLink />);
       await user.click(screen.getByRole('button'));
       expect(writeText).toHaveBeenCalledWith(location.href);
       expect(await screen.findByText('Copied')).toBeInTheDocument();
+      expect(track).toHaveBeenCalledWith('copy-link');
+      expect(track).toHaveBeenCalledTimes(1);
+      // A second copy while it still says "Copied" counts too.
+      await user.click(screen.getByRole('button'));
+      expect(track.mock.calls).toEqual([['copy-link'], ['copy-link']]);
       act(() => void jest.advanceTimersByTime(2000));
       expect(screen.getByText('Copy link')).toBeInTheDocument();
     });
@@ -110,13 +120,14 @@ describe('header actions', () => {
       const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
       // userEvent.setup() installs its own clipboard: replace it afterwards.
       Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
-      render(<CopyLink />);
+      const { track } = renderWithTracker(<CopyLink />);
       await user.click(screen.getByRole('button'));
       expect(screen.getByText('Copy link')).toBeInTheDocument();
       // @ts-expect-error simulate no clipboard
       delete navigator.clipboard;
       await user.click(screen.getByRole('button'));
       expect(screen.getByText('Copy link')).toBeInTheDocument();
+      expect(track).not.toHaveBeenCalled();
     });
   });
 

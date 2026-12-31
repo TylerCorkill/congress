@@ -1,6 +1,7 @@
 'use client';
 
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { useTrack, type ChartName } from '@congress/core/analytics';
 import type { DataTable, LegendItem } from '@congress/core/charts/scene';
 import { hideTip, showTip } from './tooltip';
 
@@ -35,17 +36,19 @@ export function useWidth<T extends HTMLElement>() {
 // A chart frame: a full-width div that renders `draw(width)` once it has a width. With
 // `table`, a "Show data table" button follows the chart: visually hidden until it has
 // keyboard focus (so the chart looks as before), and screen readers reach it after the image.
-export function ChartFrame({ draw, table, className = '' }: { draw: (w: number) => ReactNode; table?: () => DataTable; className?: string }) {
+// `name` is what usage events call the chart (@congress/core/analytics).
+export function ChartFrame({ name, draw, table, className = '' }: { name: ChartName; draw: (w: number) => ReactNode; table?: () => DataTable; className?: string }) {
   const [ref, w] = useWidth<HTMLDivElement>();
   return (
     <div ref={ref} className={`chart ${className}`}>
       {w > 0 && draw(w)}
-      {w > 0 && table && <DataTableToggle table={table} />}
+      {w > 0 && table && <DataTableToggle name={name} table={table} />}
     </div>
   );
 }
 
-export function DataTableToggle({ table }: { table: () => DataTable }) {
+export function DataTableToggle({ name, table }: { name: ChartName; table: () => DataTable }) {
+  const track = useTrack();
   const [open, setOpen] = useState(false);
   const t = open ? table() : null;
   return (
@@ -53,7 +56,10 @@ export function DataTableToggle({ table }: { table: () => DataTable }) {
       <button
         type="button"
         aria-expanded={open}
-        onClick={() => setOpen(!open)}
+        onClick={() => {
+          if (!open) track('chart', { chart: name, action: 'table' });
+          setOpen(!open);
+        }}
         className={open ? 'mt-2' : 'sr-only focus-visible:not-sr-only focus-visible:mt-2'}
       >
         {open ? 'Hide data table' : 'Show data table'}

@@ -1,6 +1,7 @@
 'use client';
 
 import { Fragment, useState, type ReactNode } from 'react';
+import { useTrack, type ChartName } from '@congress/core/analytics';
 import type { Mark, Scene, Tip, TipText } from '@congress/core/charts/scene';
 import { Svg, tipProps, TipTable } from './core';
 import { hideTip, showTip } from './tooltip';
@@ -42,13 +43,20 @@ export function TipView({ tip }: { tip: Tip }) {
   );
 }
 
-export function SceneSvg<P>({ scene, onPick }: { scene: Scene<P>; onPick?: (pick: P) => void }) {
+export function SceneSvg<P>({ name, scene, onPick }: { name: ChartName; scene: Scene<P>; onPick?: (pick: P) => void }) {
+  const track = useTrack();
   const [hover, setHover] = useState<number | null>(null);
   const { scrub } = scene;
 
   const draw = (m: Mark, key: number): ReactNode => {
     const t = m.target != null ? scene.targets[m.target] : undefined;
-    const act = t && t.pick !== undefined && onPick ? () => onPick(t.pick as P) : undefined;
+    const act =
+      t && t.pick !== undefined && onPick
+        ? () => {
+            track('chart', { chart: name, action: 'open' });
+            onPick(t.pick as P);
+          }
+        : undefined;
     const events = t ? tipProps(<TipView tip={t.tip} />, act) : {};
     const s = m.style || act ? { ...m.style, ...(act ? { cursor: 'pointer' } : {}) } : undefined;
     const common = { ...events, className: m.cls, ...(s ? { style: s } : {}) };

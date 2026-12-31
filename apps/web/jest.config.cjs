@@ -1,6 +1,7 @@
 // Unit tests for @congress/web. Two projects, both compiled by SWC (presets in @congress/test-utils):
 //   jsdom: pages, views, shell, charts, lib/ (@testing-library/react); `@/` resolves to this folder.
-//          jest.setup.tsx mocks next/navigation, next/link, next/form, next/font/google and next/server.
+//          jest.setup.tsx mocks next/navigation, next/link, next/form, next/font/google, next/script
+//          and next/server.
 //   node:  the server code behind the Route Handlers (lib/server/, app/api/, app/.well-known/).
 // Coverage excludes ambient types, the server tests' helpers and config that has nothing to run.
 const path = require('node:path');

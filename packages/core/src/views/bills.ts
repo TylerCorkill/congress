@@ -1,8 +1,9 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { congressApi, useGetBillsByCongressAndBillTypeQuery, useGetBillsByCongressQuery, useGetLawsByCongressQuery } from '@congress/api/generated';
 import type { BillDetail, BillListItem } from '@congress/api/types';
+import { useTrack, type FilterName } from '../analytics';
 import type { SponsorLike } from '../bills';
 import { usePooledDetails } from '../fetching';
 import { type BillChamber, currentCongress, fmtDate, isBillChamber, isBillType, label, ordinal, PAGE_SIZE, TYPE_LABEL, TYPE_NAME, typeInChamber } from '../format';
@@ -94,7 +95,19 @@ export function useBillsView({ congress, chamber, type, sort: sortParam, offset,
   const sort = BILL_SORTS[sortParam] ? sortParam : 'updated';
   const cfg = BILL_SORTS[sort];
   // "Filter this page": matches the loaded page only.
-  const [q, setQ] = useState('');
+  const [q, setText] = useState('');
+  const track = useTrack();
+  // Each control sends `filter` before the address changes; choosing what it shows doesn't.
+  const filtered = (name: FilterName, changed: boolean) => {
+    if (changed) track('filter', { list: 'bills', name });
+  };
+  // `text` once while the list is open, when the box first gets something in it.
+  const typed = useRef(false);
+  const setQ = (s: string) => {
+    filtered('text', !!s && !typed.current);
+    if (s) typed.current = true;
+    setText(s);
+  };
 
   // The current filters as URL params (defaults left out).
   const params = { congress: congress === currentCongress() ? '' : congress, chamber, type, sort: sort === 'updated' ? '' : sort, from, to, limit: limit === PAGE_SIZE ? '' : limit };
@@ -104,6 +117,7 @@ export function useBillsView({ congress, chamber, type, sort: sortParam, offset,
   // Pick a chamber: Both keeps the type; House or Senate keep the kind of measure.
   const setChamber = (c: BillsChamber) => {
     if (c === (chamber || 'both')) return;
+    filtered('chamber', true);
     go(isBillChamber(c) ? { chamber: c, type: typeInChamber(type, c) } : { chamber: '' });
   };
 
@@ -199,12 +213,23 @@ export function useBillsView({ congress, chamber, type, sort: sortParam, offset,
     pageHref,
     go,
     setChamber,
-    setType: (t: string) => go({ type: t }),
-    setSort: (s: string) => go({ sort: s === 'updated' ? '' : s }),
-    setLimit: (n: number) => go({ limit: n === PAGE_SIZE ? '' : n }),
+    setType: (t: string) => {
+      filtered('type', t !== type);
+      go({ type: t });
+    },
+    setSort: (s: string) => {
+      filtered('sort', s !== sort);
+      go({ sort: s === 'updated' ? '' : s });
+    },
+    setLimit: (n: number) => {
+      filtered('page-size', n !== limit);
+      go({ limit: n === PAGE_SIZE ? '' : n });
+    },
     /** Apply a date range (YYYY-MM-DD or ''); a no-op when it hasn't changed. */
     setRange: (range: { from: string; to: string }) => {
-      if (range.from !== from || range.to !== to) go({ from: range.from, to: range.to });
+      if (range.from === from && range.to === to) return;
+      filtered('dates', true);
+      go({ from: range.from, to: range.to });
     },
   };
 }

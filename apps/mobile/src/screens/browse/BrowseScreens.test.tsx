@@ -5,6 +5,7 @@ import { stubFetch, type FetchStub, type StubRoutes } from '@congress/test-utils
 import { pressInAll, scrollAndRefresh, tapAll } from '@congress/test-utils/fixtures/mobile-helpers';
 import { houseVoteDetail, houseVoteEnvelope, houseVoteListItem, houseVotesEnvelope } from '@congress/test-utils/fixtures/houseVotes';
 import { senateVoteList, senateVoteListItem } from '@congress/test-utils/fixtures/senate';
+import type { CollectionKey } from '@congress/core/browse/keys';
 import { currentCongress } from '@congress/core/format';
 import { CollectionScreen, HubScreen } from './BrowseScreens';
 import { ItemList, RowView, rowLabel, SubList } from './rows';
@@ -27,7 +28,7 @@ const sweep = async () => {
   await tapAll(screen, fireEvent as never);
 };
 
-type Case = { key: string; sub?: string; list: [string, string?]; array: string; item: Record<string, unknown>; detail?: { path: string; body: unknown } };
+type Case = { key: CollectionKey; sub?: string; list: [string, string?]; array: string; item: Record<string, unknown>; detail?: { path: string; body: unknown } };
 const now = () => new Date().toISOString();
 const CASES: Case[] = [
   { key: 'amendments', sub: 'hamdt', list: [`/amendment/${C}`, `/amendment/${C}/hamdt`], array: 'amendments', item: { congress: C, type: 'HAMDT', number: '12' }, detail: { path: `/amendment/${C}/hamdt/12`, body: { amendment: { purpose: 'p' } } } },
