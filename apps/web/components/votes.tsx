@@ -107,6 +107,8 @@ export function VoteBreakdown({ data, summary = true }: { data: RollCall; summar
   );
 }
 
+export const NO_HOUSE_VOTES = 'The congress.gov API has House roll calls from the 115th Congress (2017) on.';
+
 // A roll call card: what it was about, then how members voted (loaded on mount).
 export function VoteCard({ vref, id, showPageLink = false, onLoaded }: { vref: VoteRef; id?: string; showPageLink?: boolean; onLoaded?: (d: RollCall) => void }) {
   const { data, error, isLoading } = useRollCall(vref);
@@ -136,7 +138,7 @@ export function VoteCard({ vref, id, showPageLink = false, onLoaded }: { vref: V
             <ErrorBox
               error={
                 vref.chamber === 'House' && vref.congress < 115
-                  ? 'The congress.gov API has House roll calls from the 115th Congress (2017) on.'
+                  ? NO_HOUSE_VOTES
                   : error || 'Roll call not available.'
               }
             />
