@@ -155,6 +155,8 @@ describe('a bill’s status against the saved histories', () => {
   it.each(HISTORY_EXAMPLES.map((h) => [`${h.congress}/${h.type}/${h.number}`, h] as const))('%s', (_, h) => {
     const header = billStatus(h, h.actions.map((a) => ({ text: a.text, actionDate: a.date })), new Date(`${h.today}T12:00:00Z`));
     expect(header?.text).toBe(h.sentence);
+    // A header is official text when it quotes one of the actions.
+    expect(header?.plain).toBe(!h.actions.some((a) => a.text === h.sentence));
     const row = rowStatus(h, h.latestAction);
     expect(row?.text).toBe(h.row === OFFICIAL ? h.latestAction?.text : h.row);
     expect(row?.plain).toBe(h.row !== OFFICIAL);
@@ -222,5 +224,54 @@ describe('billStatus', () => {
     expect(billStatus({ ...bill, introducedDate: undefined }, [], NOW)).toBeNull();
     expect(rowStatus(bill, null)?.text).toBe('It was introduced.');
     expect(rowStatus({ ...bill, introducedDate: undefined }, undefined)).toBeNull();
+  });
+});
+
+describe('agreement between the chambers', () => {
+  const bill = { type: 'hr', congress: 119, currentCongress: 119 };
+  const passed = { text: 'Passed Senate with an amendment by Voice Vote.', actionDate: '2026-03-01' };
+  const header = (text: string) => billStatus(bill, [{ text, actionDate: '2026-03-10' }, passed], NOW);
+
+  it.each([
+    'On motion that the House agree to the Senate amendment Agreed to by the Yeas and Nays: 216 - 214 (Roll no. 100).',
+    'On motion that the House suspend the rules and agree to the Senate amendments Agreed to by voice vote.',
+    'On motion that the House agree with an amendment to the Senate amendment Agreed to without objection.',
+    'On motion that the House suspend the rules and recede from the House amendment to the Senate amendment to H.R. 7147, and concur in the Senate amendment Agreed to by voice vote.',
+    'Senate agreed to the House amendment to S. 1511 by Unanimous Consent.',
+    'Senate concurred in the House amendment to S. 2938 with an amendment SA (5), and an amendment to the title by Yea-Nay Vote. 65 - 33. Record Vote Number: 242.',
+    'House agreed to Senate amendment with amendment pursuant to H. Res. 1299',
+    'Pursuant to the provisions of H.Res. 1512, the House agreed to the Senate amendment with an amendment.',
+    'On agreeing to the conference report Agreed to by recorded vote: 1 - 0 (Roll no. 1).',
+    'On motion to suspend the rules and agree to the conference report Agreed to by voice vote.',
+    'Senate agreed to conference report by Yea-Nay Vote. 87 - 13. Record Vote Number: 343.',
+    'Conference report agreed to in Senate: Senate agreed to conference report by Voice Vote.',
+  ])('the header moves on: %s', (text) => {
+    expect(header(text)).toEqual({ text, plain: false });
+  });
+
+  it.each([
+    'Amendment SA 1398 agreed to in Senate by Voice Vote.',
+    'On agreeing to the Panetta amendment (A015) Agreed to by voice vote.',
+    'On motion that the House disagree to the Senate amendment, and request a conference Agreed to without objection.',
+    'Motion to table the motion to concur in the House amendment to S. 1 was agreed to in Senate by Voice Vote.',
+    'Mr. Arrington moved that the House agree to the Senate amendment.',
+    'Motion by Senator Lee to concur in the House amendment to S. 1 was not agreed to by Voice Vote.',
+    'Conferees agreed to file conference report.',
+  ])('the passage stays: %s', (text) => {
+    expect(header(text)?.plain).toBe(true);
+  });
+});
+
+describe('passage under an order', () => {
+  it.each([
+    'Passed Senate, under the order of 3/24/2022, having achieved 60 votes in the affirmative, without amendment by Yea-Nay Vote. 1 - 0. Record Vote Number: 1.',
+    'Passed/agreed to in Senate: Passed Senate, under the order of 9/15/22, with an amendment by Unanimous Consent.',
+    'Resolution agreed to in Senate, under the order of 1/2/2025, having achieved 60 votes in the affirmative, without amendment by Voice Vote.',
+  ])('%s', (text) => {
+    expect(read(text, 's')).toMatchObject({ outcome: 'passed', plain: true });
+  });
+
+  it('is not an order on something else', () => {
+    expect(read('Passed Senate, under the order of 3/24/2022, the amendment by Voice Vote.', 's')?.plain).toBe(false);
   });
 });

@@ -48,6 +48,8 @@ export type { AvatarProps } from './Avatar';
 // record pages: presentational
 export { RecordHero } from './RecordHero';
 export type { RecordHeroProps } from './RecordHero';
+export { CountList } from './CountList';
+export type { Count, CountListProps } from './CountList';
 export { DetailLayout, FactList, Frame, RecordSection, shownFacts } from './RecordPage';
 export type { DetailLayoutProps, Fact as RecordFact, FactListProps, FrameProps, RecordSectionProps } from './RecordPage';
 

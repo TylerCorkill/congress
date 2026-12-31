@@ -84,6 +84,9 @@ function tabOfSegments(segments: string[]): TabKey | undefined {
   return isTab(g) ? g : undefined;
 }
 
+// A link may spell a type or a member ID in the other case (/bill/119/HR/1): the same page.
+const samePage = (a: string, b: string) => a.toLowerCase() === b.toLowerCase();
+
 // Gives the focused screen the query of `href`. setParams merges, so the old keys are
 // cleared first (undefined reads as absent everywhere params are parsed).
 function setQuery(href: string, old: string[]) {
@@ -110,7 +113,7 @@ export function ExpoNavigatorProvider({ children }: { children: ReactNode }) {
         const { path } = splitHref(target);
         const { tab, pathname: here } = current.current;
         const own = rootTab(path);
-        if (opts?.scroll === false && path === here) setQuery(target, current.current.query);
+        if (opts?.scroll === false && samePage(path, here)) setQuery(target, current.current.query);
         else if (own && own !== tab) router.navigate(tabHref(own, target));
         else router.push(tabHref(tab ?? tabOf(path), target));
       },
@@ -118,7 +121,7 @@ export function ExpoNavigatorProvider({ children }: { children: ReactNode }) {
         const target = normalizeHref(href);
         const { path } = splitHref(target);
         const { tab, pathname: here, query } = current.current;
-        if (path === here) setQuery(target, query);
+        if (samePage(path, here)) setQuery(target, query);
         // A typed search that comes due after another page has opened must not replace that page.
         else if (opts?.scroll !== false) router.replace(tabHref(tab ?? tabOf(path), target));
       },

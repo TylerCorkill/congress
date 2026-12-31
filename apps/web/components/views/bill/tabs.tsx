@@ -1,70 +1,23 @@
 'use client';
 
 import Link from 'next/link';
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import type { GetBillRelatedBillsApiResponse, GetBillSummariesApiArg, GetBillTextsApiArg } from '@congress/api/generated';
-import type { BillAction, BillAmendment, BillCosponsor, BillDetail } from '@congress/api/types';
-import { Avatar, Button, Party, Pill, SegmentedControl } from '@congress/ui';
+import type { BillAmendment, BillCosponsor, BillDetail } from '@congress/api/types';
+import { Avatar, Party, Pill, SegmentedControl } from '@congress/ui';
 import type { AsyncState } from '@congress/core/fetching';
-import { actionChamber, actionsNewestFirst, useBillSummaries, useBillTexts } from '@congress/core/views/bill';
+import { useBillSummaries, useBillTexts } from '@congress/core/views/bill';
 import { linkCitations } from '@/lib/citations';
 import { amdtLabel, clip, day, label, ordinal, partyKey, safeUrl } from '@congress/core/format';
-import { amendmentHref, apiHref, billHref, memberHref } from '@congress/core/routes';
+import { amendmentHref, billHref, memberHref } from '@congress/core/routes';
 import { sponsorName, sponsorTag } from '../../bills';
 import { Empty, ErrorBox, Loading, photoUrl, SafeHtml } from '../../ui';
 import { amendmentOutcome } from './charts';
 
-// The bill page's tab panels (Votes is in ./votes).
+// The bill page's tab panels.
 
 // Rows in a tab: dividers between, the standard inset.
 const row = 'border-t border-line px-5 py-3 first:border-t-0 md:px-6';
-
-// ---------- actions ----------
-
-const FIRST_ACTIONS = 25;
-
-export function ActionsTab({ actions, congress }: { actions: BillAction[]; congress: number }) {
-  const [all, setAll] = useState(false);
-  // Newest first, as congress.gov lists them.
-  const sorted = useMemo(() => actionsNewestFirst(actions), [actions]);
-  if (!sorted.length) return <Empty>No actions recorded yet.</Empty>;
-  const shown = all ? sorted : sorted.slice(0, FIRST_ACTIONS);
-  return (
-    <>
-      <ol className="m-0 list-none p-0 py-1">
-        {shown.map((a, i) => (
-          <li key={i} className={`grid gap-x-4 gap-y-1 text-control md:grid-cols-[110px_84px_minmax(0,1fr)] ${row}`}>
-            <span className="num text-muted max-md:text-small">
-              {day(a.actionDate)}
-              <span className="md:hidden">{actionChamber(a) && ` · ${actionChamber(a)}`}</span>
-            </span>
-            <span className="text-label tracking-caps text-muted uppercase max-md:hidden">{actionChamber(a)}</span>
-            <span className="flex min-w-0 flex-col gap-0.5">
-              <span>{linkCitations(a.text, congress, a.actionDate)}</span>
-              {!!a.committees?.length && (
-                <span className="text-small text-muted">
-                  {a.committees.map((c, j) => (
-                    <span key={j}>
-                      {j > 0 && ', '}
-                      {apiHref(c.url) ? <Link href={apiHref(c.url)!}>{c.name}</Link> : c.name}
-                    </span>
-                  ))}
-                </span>
-              )}
-            </span>
-          </li>
-        ))}
-      </ol>
-      {sorted.length > FIRST_ACTIONS && (
-        <div className="border-t border-line px-3 py-2 md:px-4">
-          <Button variant="quiet" onPress={() => setAll((x) => !x)} aria-expanded={all}>
-            {all ? 'Fewer actions' : `All actions (${sorted.length.toLocaleString()})`}
-          </Button>
-        </div>
-      )}
-    </>
-  );
-}
 
 // ---------- cosponsors ----------
 
@@ -202,8 +155,8 @@ export function SummariesTab({ arg }: { arg: GetBillSummariesApiArg }) {
 
 // ---------- text ----------
 
-export function TextTab({ arg }: { arg: GetBillTextsApiArg }) {
-  const { q, list } = useBillTexts(arg);
+export function TextTab({ arg, refreshKey }: { arg: GetBillTextsApiArg; refreshKey?: number }) {
+  const { q, list } = useBillTexts(arg, refreshKey);
   if (q.isLoading) return <Loading msg="Loading text versions…" />;
   if (q.error) return <ErrorBox error={q.error} />;
   if (!list.length) return <Empty>No text published yet.</Empty>;

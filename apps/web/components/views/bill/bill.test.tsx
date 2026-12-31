@@ -1,24 +1,13 @@
-import { afterEach, beforeEach, describe, expect, test } from '@jest/globals';
+import { afterEach, describe, expect, test } from '@jest/globals';
 import userEvent from '@testing-library/user-event';
-import { fireEvent, renderWithStore, screen } from '@congress/test-utils/render';
+import { renderWithStore, screen } from '@congress/test-utils/render';
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
-import { billAction, billActionFull, billDetail } from '@congress/test-utils/fixtures/bills';
-import { rollCall } from '@congress/test-utils/fixtures/senate';
+import { billAction, billDetail } from '@congress/test-utils/fixtures/bills';
 import { progressFromActions, stagesFor } from '@congress/core/status';
-import * as rollCallHooks from '@congress/core/views/rollCall';
-import type { VoteRef } from '@congress/core/votes';
 import { ProgressCard, SupportCard } from './charts';
-import { ActionsTab, AmendmentsTab, CosponsorsTab, RelatedTab, SummariesTab, TextTab } from './tabs';
-import { VotesTab } from './votes';
-
-jest.mock('@congress/core/views/rollCall', () => ({ ...jest.requireActual<object>('@congress/core/views/rollCall'), useRollCall: jest.fn() }));
-const useRollCall = jest.mocked(rollCallHooks.useRollCall);
-const answer = (a: object) => useRollCall.mockReturnValue({ data: undefined, error: undefined, isLoading: false, ...a } as ReturnType<typeof rollCallHooks.useRollCall>);
+import { AmendmentsTab, CosponsorsTab, RelatedTab, SummariesTab, TextTab } from './tabs';
 
 let stub: FetchStub;
-beforeEach(() => {
-  useRollCall.mockReset();
-});
 afterEach(() => stub?.restore());
 
 const state = <T,>(over: Partial<{ data: T; error: Error; loading: boolean }> = {}) => ({ data: undefined, error: undefined, loading: false, ...over }) as { data: T | undefined; error: Error | undefined; loading: boolean };
@@ -27,7 +16,7 @@ describe('ProgressCard', () => {
   const bill = billDetail({ amendments: { count: 3 } });
   const actions = [billAction(), billAction({ actionDate: '2025-01-04', text: 'Referred to committee' })];
   const stages = stagesFor('HR', 'House');
-  const progress = progressFromActions(actions);
+  const progress = progressFromActions(actions, 'hr');
   const amdt = (over = {}) => ({ congress: 119, type: 'SAMDT', number: '1', latestAction: { actionDate: '2025-01-04', text: 'agreed to' }, ...over });
   const card = (q: ReturnType<typeof state>, b = bill, a = actions) => <ProgressCard bill={b} actions={a} stages={stages} progress={progress} amendments={q as never} />;
 
@@ -98,21 +87,6 @@ describe('SupportCard', () => {
     expect(screen.queryByText('Bipartisan')).toBeNull();
     rerender(<SupportCard bill={bill} cosponsorCount={0} state={state()} />);
     expect(screen.getByText('No cosponsors yet.')).toBeInTheDocument();
-  });
-});
-
-describe('ActionsTab', () => {
-  test('empty, then newest first with committees and a show-all toggle', async () => {
-    const user = userEvent.setup();
-    const { rerender } = renderWithStore(<ActionsTab actions={[]} congress={119} />);
-    expect(screen.getByText('No actions recorded yet.')).toBeInTheDocument();
-    const many = Array.from({ length: 30 }, (_, i) => billAction({ actionDate: `2025-01-${String(i + 1).padStart(2, '0')}`, text: `Action ${i}` }));
-    rerender(<ActionsTab actions={[billActionFull({ committees: [{ name: 'Linked', url: 'https://api.congress.gov/v3/committee/house/hswm00?format=json' }, { name: 'Plain' }] }), ...many]} congress={119} />);
-    expect(screen.getByRole('link', { name: 'Linked' })).toBeInTheDocument();
-    expect(screen.getByText(/Plain/)).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: /All actions \(31\)/ }));
-    expect(screen.getByRole('button', { name: 'Fewer actions' })).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Fewer actions' }));
   });
 });
 
@@ -262,82 +236,3 @@ describe('RelatedTab', () => {
   });
 });
 
-describe('VotesTab', () => {
-  const ref = (over: Partial<VoteRef> = {}): VoteRef => ({ chamber: 'Senate', congress: 119, session: 1, roll: 372, date: '2025-07-15', label: 'On the nomination', url: 'https://www.senate.gov/x', ...over });
-
-  test('no votes', () => {
-    renderWithStore(<VotesTab votes={[]} />);
-    expect(screen.getByText(/No recorded roll-call votes/)).toBeInTheDocument();
-  });
-
-  test('demo key lists links, with the chart notice only for several', () => {
-    const { rerender } = renderWithStore(<VotesTab votes={[ref(), ref({ chamber: 'House', roll: 190, label: undefined })]} />, { config: { demoKey: true } });
-    expect(screen.getByRole('link', { name: 'Senate · Record vote 372' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'House · Roll no. 190' })).toBeInTheDocument();
-    expect(screen.getByText(/needs a congress.gov API key/)).toBeInTheDocument();
-    rerender(<VotesTab votes={[ref()]} />);
-    expect(screen.queryByText(/needs a congress.gov API key/)).toBeNull();
-  });
-
-  test('a loaded vote shows result, tally and party split', () => {
-    answer({ data: rollCall() });
-    renderWithStore(<VotesTab votes={[ref()]} />);
-    expect(screen.getByText('Nomination Confirmed')).toBeInTheDocument();
-    expect(screen.getByText('2 Yes')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'How each member voted' })).toBeInTheDocument();
-  });
-
-  test('result tones and a vote with no question fall back to the label', () => {
-    answer({ data: rollCall({ result: 'Failed', question: '' }) });
-    const { rerender } = renderWithStore(<VotesTab votes={[ref()]} />);
-    expect(screen.getByText('Failed')).toBeInTheDocument();
-    expect(screen.getByText('On the nomination')).toBeInTheDocument();
-    answer({ data: rollCall({ result: 'Pending' }) });
-    rerender(<VotesTab votes={[ref({ roll: 373 })]} />);
-    expect(screen.getByText('Pending')).toBeInTheDocument();
-  });
-
-  test('loading, errors (modern, pre-115 House, no link) and a vote with no one voting yes or no', () => {
-    answer({ isLoading: true });
-    const { rerender } = renderWithStore(<VotesTab votes={[ref()]} />);
-    expect(screen.getByText('Loading how members voted…')).toBeInTheDocument();
-    answer({ error: 'row fail' });
-    rerender(<VotesTab votes={[ref({ roll: 1 })]} />);
-    expect(screen.getByText(/row fail/)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Open the official roll call ↗' })).toBeInTheDocument();
-    answer({});
-    rerender(<VotesTab votes={[ref({ roll: 2, url: undefined, label: undefined })]} />);
-    expect(screen.getByText(/Roll call not available/)).toBeInTheDocument();
-    rerender(<VotesTab votes={[ref({ chamber: 'House', congress: 110, roll: 3 })]} />);
-    expect(screen.getByText(/from the 115th Congress/)).toBeInTheDocument();
-    answer({ data: rollCall({ members: [] }) });
-    rerender(<VotesTab votes={[ref({ roll: 4 })]} />);
-    expect(screen.getByText(/0 Yes/)).toBeInTheDocument();
-  });
-
-  test('re-delivering the same roll call keeps the loaded map, and same-day votes sort by roll', () => {
-    answer({ data: rollCall() });
-    const a = ref({ roll: 5, date: '2025-07-15' });
-    const b = ref({ roll: 4, date: '2025-07-15' });
-    const { rerender } = renderWithStore(<VotesTab votes={[a, b]} />);
-    rerender(<VotesTab votes={[{ ...a }, { ...b }]} />);
-    expect(screen.getByText('Yes share by party')).toBeInTheDocument();
-  });
-
-  test('two loaded votes draw the chart, and a mark scrolls to its row', () => {
-    answer({ data: rollCall() });
-    const scroll = jest.fn();
-    Element.prototype.scrollIntoView = scroll;
-    renderWithStore(<VotesTab votes={[ref(), ref({ roll: 373, date: '2025-07-16' })]} />);
-    expect(screen.getByText('Yes share by party')).toBeInTheDocument();
-    const marks = screen.getAllByRole('img').flatMap((e) => [...e.querySelectorAll('[style*="cursor"]')]);
-    fireEvent.click(marks[0]);
-    expect(scroll).toHaveBeenCalled();
-  });
-
-  test('two votes still loading show a loader in place of the chart', () => {
-    answer({ isLoading: true });
-    renderWithStore(<VotesTab votes={[ref(), ref({ roll: 373 })]} />);
-    expect(screen.getByText('Loading roll calls…')).toBeInTheDocument();
-  });
-});

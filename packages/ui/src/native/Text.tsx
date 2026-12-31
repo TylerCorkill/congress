@@ -1,11 +1,14 @@
-import { Children, isValidElement, useContext, useState, type ReactNode } from 'react';
-import { Text as RNText, View, type AccessibilityRole, type StyleProp, type TextProps as RNTextProps, type TextStyle, type ViewStyle } from 'react-native';
+import { Children, createContext, isValidElement, useContext, useState, type ReactNode } from 'react';
+import { Platform, Text as RNText, View, type AccessibilityRole, type StyleProp, type TextProps as RNTextProps, type TextStyle, type ViewStyle } from 'react-native';
 import type { ColorToken, TypeToken } from '../tokens.generated';
 import { FocusRingColor } from './ringColor';
-import { num as numStyle, textCap, useTheme, type FontFamily, type FontWeight } from './theme';
+import { num as numStyle, textCap, useLargeText, useTheme, type FontFamily, type FontWeight } from './theme';
 
 // Native-only drawing primitives for screens: the counterparts of the web's
 // `text-body text-muted font-semibold num` class strings and the page background.
+
+// Set inside serif text: a nested Text's line height applies to the whole line.
+const InSerif = createContext(false);
 
 export type TextProps = {
   /** The type token (text-body by default). */
@@ -36,16 +39,24 @@ export type TextProps = {
 export function Text({ token = 'body', family, weight, tone = 'text', num, caps, hidden, maxFontSizeMultiplier, style, children, ...rest }: TextProps) {
   const t = useTheme();
   const type = t.text(token, { family, weight });
+  // Android 14+ scales large sizes less than small ones, so at large text a line height grows
+  // less than its font and cuts the serif's descenders. The font's own line height doesn't.
+  const large = useLargeText();
+  const serif = useContext(InSerif) || family === 'serif';
+  const ownLines = large && serif && Platform.OS === 'android';
+  // Outside the RNText, so its children stay the caller's own.
   return (
-    <RNText
-      {...rest}
-      maxFontSizeMultiplier={maxFontSizeMultiplier ?? textCap(type.fontSize!, t.step)}
-      accessibilityElementsHidden={hidden}
-      importantForAccessibility={hidden ? 'no-hide-descendants' : undefined}
-      style={[type, { color: t.colors[tone] }, num && numStyle, caps && { textTransform: 'uppercase' }, style]}
-    >
-      {children}
-    </RNText>
+    <InSerif value={serif}>
+      <RNText
+        {...rest}
+        maxFontSizeMultiplier={maxFontSizeMultiplier ?? textCap(type.fontSize!, t.step)}
+        accessibilityElementsHidden={hidden}
+        importantForAccessibility={hidden ? 'no-hide-descendants' : undefined}
+        style={[type, { color: t.colors[tone] }, num && numStyle, caps && { textTransform: 'uppercase' }, ownLines && { lineHeight: undefined }, style]}
+      >
+        {children}
+      </RNText>
+    </InSerif>
   );
 }
 

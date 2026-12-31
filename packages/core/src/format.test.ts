@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, jest, test } from '@jest/globals';
 import {
   AMDT_LABEL, BILL_TYPES, DAY_MS, PARTY_NAME, STATES, TYPE_LABEL, TYPE_NAME, amdtLabel, clip, congressesSince, congressFirstYear, congressStart, currentCongress, dateTime,
-  day, daysBetween, displayName, fmtDate, fmtDay, fmtMonthDay, isBillChamber, isBillType, join, label, lc, legLabel, longDay, median, ordinal, partyKey,
+  day, daysBetween, displayName, fmtDate, fmtDay, fmtMonthDay, isBillChamber, isBillType, join, label, lc, legLabel, listDate, longDay, median, ordinal, partyKey,
   plural, safeUrl, stateCode, stripTags, toT, todayIso, typeInChamber, uniqBy,
 } from './format';
 
@@ -181,4 +181,14 @@ test('median', () => {
   expect(median([5, 1, 3])).toBe(3);
   expect(median([1, 2, 4, 9])).toBe(3);
   expect(median([1, 2])).toBe(2);
+});
+
+test('listDate leaves out the year only in the current calendar year in Washington', () => {
+  const now = Date.parse('2027-01-01T03:00:00Z'); // still 2026 in Washington
+  expect(listDate('2026-12-11', now)).toBe('Dec 11');
+  expect(listDate('2025-12-11', now)).toBe('Dec 11, 2025');
+  expect(listDate('2026-03-04T12:00:00Z', now)).toBe('Mar 4');
+  expect(listDate('', now)).toBe('');
+  expect(listDate(undefined, now)).toBe('');
+  expect(listDate('soon', now)).toBe('');
 });

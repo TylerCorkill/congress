@@ -2,277 +2,227 @@
 
 import Link from 'next/link';
 import { useMemo } from 'react';
-import { Button, Notice, Pagination, SegmentedControl, Select } from '@congress/ui';
-import { day, legLabel } from '@congress/core/format';
-import { voteHref } from '@congress/core/routes';
-import { measureHref, voteKey, type VoteRow } from '@congress/core/votes';
-import { useVotesView, type PartyLinePoint, type VotesParams } from '@congress/core/views/votes';
+import { Button, CountList, DetailLayout, Empty, Frame, LoadingRows, Notice, Pager, RadioGroup, RecordSection, SearchField, Select, VoteList } from '@congress/ui';
+import { currentCongress } from '@congress/core/format';
+import { withParams } from '@congress/core/routes';
+import type { VoteListRow } from '@congress/core/votes';
+import { useVotesView, VOTES_TEXT, type VotesParams } from '@congress/core/views/votes';
 import { CHAMBER_COLOR, CHAMBER_MAP_LEGEND, partyLinePoints, voteMarginBars, votesMapLabel } from '@congress/core/charts/browse';
 import { MarginBars, PartyMap } from '../charts/viz';
-import { ChartCard, CongressPicker, KeyRequired, LegendItems, LoadingRow, Panel, PanelHead, PageHeader, ResultRow, ResultsTable } from '../page';
-import { Empty, Loading } from '../ui';
-import { ResultPill } from './votes/parts';
+import { ChartCard, CongressPicker, KeyRequired, LegendItems, MoreFilters, PageHeader } from '../page';
 
-// /votes: House and Senate roll calls of one session side by side (#4 "Votes"). The rows,
-// the House details and the Senate splits come from useVotesView
-// (@congress/core/views/votes); this draws the table and the charts.
+// /votes: House and Senate roll calls of one session. The data, the words and the actions
+// come from useVotesView (@congress/core/views/votes), which the phone app draws too: the
+// intro, the party-line map on request and the margin chart, the "This year" frame (beside
+// them from 1100px), the filters, the count line, 50 votes and the pager.
 
-const COLS = 'grid-cols-[104px_72px_60px_minmax(0,1fr)_128px_150px]';
+type View = ReturnType<typeof useVotesView>;
 
 export function VotesView(props: VotesParams) {
   const v = useVotesView(props);
-  const { sort, offset, demoKey, loading, errors, page, houseTotal, houseLoaded } = v;
+  const { loading, errors, demoKey, sort, houseTotal, houseLoaded } = v;
+
+  const { title, house, senate, latest } = v.thisYear;
+  const known: [string, number | string | undefined][] = [
+    ['House votes', house],
+    ['Senate votes', senate],
+    ['Latest', latest],
+  ];
+  const counts = known.flatMap(([label, value]) => (value === undefined ? [] : [{ label, value }]));
+
   return (
     <>
-      <PageHeader
-        eyebrow={v.eyebrow}
-        title="Roll-call votes"
-        actions={
-          <>
-            <CongressPicker congress={v.congress} className="min-w-[180px]" />
-            <SegmentedControl
-              aria-label="Session"
-              options={[
-                ['1', '1st session'],
-                ['2', '2nd session'],
-              ]}
-              value={String(v.session) as '1' | '2'}
-              onChange={v.setSession}
-            />
-            <Select
-              label="Result"
-              options={[
-                { id: '', label: 'Any result' },
-                { id: 'passed', label: 'Passed or agreed to' },
-                { id: 'failed', label: 'Failed or rejected' },
-              ]}
-              value={v.result}
-              onChange={v.setResult}
-            />
-            <Select
-              label="Sort"
-              options={[
-                { id: '', label: 'Newest first' },
-                { id: 'margin', label: 'Closest margin' },
-              ]}
-              value={sort}
-              onChange={v.setSort}
-            />
-          </>
-        }
-      />
+      <PageHeader title="Votes" blurb={v.intro} />
       {errors.map((e) => (
         <Notice key={e} tone="danger">
           {e}
         </Notice>
       ))}
-      {loading ? (
-        <Loading msg="Loading roll calls…" />
-      ) : (
-        <>
-          <PartyLineCard points={v.points} total={v.mapTotal} mapAll={v.mapAll} mapping={v.mapping} demoKey={demoKey} onMapAll={v.mapEveryVote} onSelect={v.openHref} />
-          <MarginCard
-            known={v.marginRows}
-            chambers={v.chambers}
-            houseMissing={houseTotal - houseLoaded}
-            demoKey={demoKey}
-            wantAll={v.wantAll}
-            onLoadAll={v.loadAllHouse}
-            onSelect={v.open}
-          />
-          {sort === 'margin' && (demoKey ? houseTotal > 0 : houseLoaded < houseTotal) && (
+      <DetailLayout
+        aside={
+          counts.length ? (
+            <Frame title={title}>
+              <CountList counts={counts} />
+            </Frame>
+          ) : undefined
+        }
+      >
+        <PartyLine v={v} />
+        <div className="flex min-w-0 flex-col gap-3">
+          <Margins v={v} />
+          {!loading && sort === 'margin' && (demoKey ? houseTotal > 0 : houseLoaded < houseTotal) && (
             <p className="m-0 text-small text-muted">
               {demoKey
                 ? 'House margins need each vote’s detail, which the demo key can’t afford: House roll calls sort last.'
                 : `Loading House tallies to sort by margin: ${houseLoaded.toLocaleString()} of ${houseTotal.toLocaleString()}.`}
             </p>
           )}
-          {page.length ? (
-            <div className="flex flex-col gap-3.5">
-              <ResultsTable head={['Date', 'Chamber', 'Roll', 'Question · measure', 'Result', 'Tally']} cols={COLS}>
-                {page.map((r) =>
-                  v.pendingHouse(r) ? (
-                    <LoadingRow key={voteKey(r)} cols={COLS} num={`House ${r.roll}`} />
-                  ) : (
-                    <VoteLine key={voteKey(r)} r={r} demoKey={demoKey} />
-                  ),
-                )}
-              </ResultsTable>
-              <Pagination offset={offset} size={v.pageSize} total={v.sorted.length} hrefFor={v.pageHref} className="px-0 py-0" />
-            </div>
-          ) : (
-            <Panel>
-              <Empty>{errors.length ? 'No roll calls loaded.' : 'No roll calls match.'}</Empty>
-            </Panel>
-          )}
-        </>
-      )}
-      <p className="m-0 max-w-[90ch] text-small text-muted">
-        House rows come from the congress.gov <code>house-vote</code> endpoints (from the 118th Congress on); Senate rows from senate.gov roll-call XML. Both map to one{' '}
-        <code>RollCall</code> shape, so the table and charts treat them alike.
-      </p>
+        </div>
+      </DetailLayout>
+
+      <RecordSection title={v.listHeading}>
+        <VoteFilters v={v} session={props.session} />
+        {/* Always here, so that a screen reader hears it change. */}
+        <p role="status" className="num m-0 text-muted empty:hidden">
+          {v.countLine}
+        </p>
+        {loading ? (
+          <LoadingRows rows={6} label="Loading roll calls…" />
+        ) : v.page.length ? (
+          <VoteList votes={v.items.map(listVote)} />
+        ) : (
+          <Empty>{errors.length ? 'No roll calls loaded.' : 'No roll calls match.'}</Empty>
+        )}
+        {!loading && <Pager offset={v.offset} size={v.pageSize} total={v.sorted.length} hrefFor={v.pageHref} />}
+      </RecordSection>
+      <p className="m-0 text-small text-muted">{VOTES_TEXT.source}</p>
     </>
   );
 }
 
-// ---------- table row ----------
+// The shared row's words as the list's props.
+const listVote = (r: VoteListRow) => ({
+  key: r.key,
+  number: r.number,
+  date: r.date || undefined,
+  title: r.title,
+  href: r.href,
+  question: r.question || undefined,
+  measure: r.measureLabel || undefined,
+  measureHref: r.measureHref ?? undefined,
+  yes: r.yes,
+  no: r.no,
+  totalsPending: r.totals === 'loading',
+  noTotalsReason: r.totalsNote,
+  result: r.result || undefined,
+  testID: 'vote-row',
+});
 
-function VoteLine({ r, demoKey }: { r: VoteRow; demoKey: boolean }) {
-  const href = measureHref(r);
-  const label = r.leg ? legLabel(r.leg[0], r.leg[1]) : r.issue;
-  const measure = label && (r.title ? `${label} · ${r.title}` : label);
-  const known = r.yes != null && r.no != null;
-  const total = (r.yes || 0) + (r.no || 0) || 1;
+// ---------- filters ----------
+
+// The page filter and chamber show; Congress, session, result and sort are under "More filters".
+function VoteFilters({ v, session }: { v: View; session: number }) {
+  // How many of the settings inside aren't their default.
+  const count = [v.congress !== currentCongress(), !!session, !!v.result, !!v.sort].filter(Boolean).length;
   return (
-    <ResultRow cols={COLS} className="items-center">
-      <span className="num text-control text-muted">{day(r.date)}</span>
-      <span className="text-control font-semibold">{r.chamber}</span>
-      <Link href={voteHref(r.chamber, r.congress, r.session, r.roll)} className="num text-control font-bold" aria-label={`${r.chamber} roll call ${r.roll}`}>
-        {r.roll}
-      </Link>
-      <span className="flex min-w-0 flex-col gap-0.5 text-control">
-        <span className={r.question ? undefined : 'text-muted'}>{r.question || (r.kind ? `${r.kind} vote` : 'Roll-call vote')}</span>
-        {measure &&
-          (href ? (
-            <Link href={href} className="text-small">
-              {measure}
-            </Link>
-          ) : (
-            <span className="text-small text-muted">{measure}</span>
-          ))}
-      </span>
-      <span>
-        <ResultPill result={r.result} />
-      </span>
-      <span className="flex flex-col items-end gap-1 max-md:items-start">
-        {known ? (
-          <>
-            <span className="num text-small">
-              <span className="font-bold text-yes">{r.yes}</span> – <span className="font-bold text-no">{r.no}</span>
-              <span className="sr-only"> (yea – nay)</span>
-            </span>
-            <span aria-hidden="true" className="flex h-1.5 w-[140px] overflow-hidden rounded-full bg-surface-2">
-              <span className="bg-yes" style={{ width: `${((r.yes || 0) / total) * 100}%` }} />
-              <span className="bg-no" style={{ width: `${((r.no || 0) / total) * 100}%` }} />
-            </span>
-          </>
-        ) : (
-          <span className="text-small text-muted" title={demoKey ? 'House tallies need an API key' : undefined}>
-            –
-          </span>
-        )}
-      </span>
-    </ResultRow>
+    <MoreFilters
+      count={count}
+      shown={
+        <>
+          <SearchField label={VOTES_TEXT.filterLabel} value={v.pageFilter} onChange={v.setPageFilter} autoComplete="off" className="w-full tablet:w-[300px]" />
+          <RadioGroup label={VOTES_TEXT.chamberLabel} options={VOTES_TEXT.chambers.map(([key, label]): [string, string] => [key, label])} value={v.chamber} onChange={v.setChamber} />
+        </>
+      }
+      summary={
+        count > 0 && (
+          <Link href={withParams('/votes', { chamber: v.chamber })} scroll={false} className="inline-flex min-h-11 items-center underline underline-offset-4">
+            Clear filters
+          </Link>
+        )
+      }
+    >
+      <CongressPicker congress={v.congress} />
+      <RadioGroup
+        label="Session"
+        options={[
+          ['1', '1st session'],
+          ['2', '2nd session'],
+        ]}
+        value={String(v.session) as '1' | '2'}
+        onChange={v.setSession}
+      />
+      <Select
+        label="Result"
+        options={[
+          { id: '', label: 'Any result' },
+          { id: 'passed', label: 'Passed or agreed to' },
+          { id: 'failed', label: 'Failed or rejected' },
+        ]}
+        value={v.result}
+        onChange={v.setResult}
+      />
+      <Select
+        label="Sort"
+        options={[
+          { id: '', label: 'Newest first' },
+          { id: 'margin', label: 'Closest margin' },
+        ]}
+        value={v.sort}
+        onChange={v.setSort}
+      />
+    </MoreFilters>
   );
 }
 
 // ---------- charts ----------
 
-function MarginCard({
-  known,
-  chambers,
-  houseMissing,
-  demoKey,
-  wantAll,
-  onLoadAll,
-  onSelect,
-}: {
-  known: VoteRow[];
-  chambers: Set<VoteRow['chamber']>;
-  houseMissing: number;
-  demoKey: boolean;
-  wantAll: boolean;
-  onLoadAll: () => void;
-  onSelect: (r: VoteRow) => void;
-}) {
-  const bars = voteMarginBars(known);
+// The map is asked for: until then, what it will show and the button. The section stays
+// while the lists load, so the filters under it don't jump.
+function PartyLine({ v }: { v: View }) {
+  const points = useMemo(() => partyLinePoints(v.points), [v.points]);
+  return (
+    <RecordSection title="Where the parties split">
+      {v.demoKey ? (
+        <KeyRequired what="The party-line map" />
+      ) : (
+        <div className="flex min-w-0 flex-col items-start gap-3">
+          <p className="m-0 text-muted">{VOTES_TEXT.mapText}</p>
+          {v.mapAll ? (
+            <p aria-live="polite" className="num m-0 text-small text-muted">
+              {VOTES_TEXT.mapProgress(points.length, v.mapTotal)}
+            </p>
+          ) : (
+            <>
+              <p className="m-0 text-small text-muted">{VOTES_TEXT.mapNote}</p>
+              <Button variant="primary" onPress={v.mapEveryVote} isDisabled={v.loading}>
+                {VOTES_TEXT.mapButton}
+              </Button>
+            </>
+          )}
+          {v.failedCount > 0 && <Notice action={<Button onPress={v.retry}>{VOTES_TEXT.retry}</Button>}>{VOTES_TEXT.failed(v.failedCount)}</Notice>}
+          {v.mapAll && points.length > 0 && (
+            <div className="w-full min-w-0">
+              <PartyMap points={points} legend={CHAMBER_MAP_LEGEND} label={votesMapLabel(points.length)} onSelect={(i) => v.openHref(points[i].href)} />
+            </div>
+          )}
+        </div>
+      )}
+    </RecordSection>
+  );
+}
+
+function Margins({ v }: { v: View }) {
+  const known = v.marginRows;
+  const bars = useMemo(() => voteMarginBars(known), [known]);
+  const houseMissing = v.houseTotal - v.houseLoaded;
   return (
     <ChartCard
       title="Margin of each vote"
       blurb="Yes minus No, by date. Hover for the question; click to open."
-      legend={<LegendItems items={(['Senate', 'House'] as const).filter((c) => chambers.has(c)).map((c) => ({ label: c, color: CHAMBER_COLOR[c], shape: 'square' as const }))} />}
+      legend={<LegendItems items={(['Senate', 'House'] as const).filter((c) => v.chambers.has(c)).map((c) => ({ label: c, color: CHAMBER_COLOR[c], shape: 'square' as const }))} />}
       hideable
     >
-      {bars.length ? (
+      {v.loading ? (
+        <LoadingRows rows={2} label="Loading tallies…" />
+      ) : bars.length ? (
         <>
-          <MarginBars bars={bars} onSelect={(i) => onSelect(known[i])} label={`${bars.length} roll calls by date; bar height is Yes minus No, colored by chamber`} />
-          {houseMissing > 0 && !demoKey && (
+          <MarginBars bars={bars} onSelect={(i) => v.open(known[i])} label={`${bars.length} roll calls by date; bar height is Yes minus No, colored by chamber`} />
+          {houseMissing > 0 && !v.demoKey && (
             <p className="m-0 flex flex-wrap items-center gap-3 text-small text-muted">
               {houseMissing.toLocaleString()} House roll calls not charted yet: their tallies load with each vote’s detail.
-              {!wantAll && (
-                <Button variant="quiet" onPress={onLoadAll}>
+              {!v.wantAll && (
+                <Button variant="quiet" onPress={v.loadAllHouse}>
                   Load every House tally
                 </Button>
               )}
             </p>
           )}
         </>
-      ) : demoKey ? (
+      ) : v.demoKey ? (
         <KeyRequired what="Charting House margins" />
       ) : (
         <Empty>No tallies loaded yet.</Empty>
       )}
     </ChartCard>
-  );
-}
-
-function PartyLineCard({
-  points: data,
-  total,
-  mapAll,
-  mapping,
-  demoKey,
-  onMapAll,
-  onSelect,
-}: {
-  points: PartyLinePoint[];
-  total: number;
-  mapAll: boolean;
-  mapping: boolean;
-  demoKey: boolean;
-  onMapAll: () => void;
-  onSelect: (href: string) => void;
-}) {
-  const points = useMemo(() => partyLinePoints(data), [data]);
-  const loadingAll = mapping;
-
-  return (
-    <Panel className="flex flex-wrap gap-x-8 gap-y-5">
-      <div className="flex flex-[1_1_280px] flex-col gap-2.5">
-        <PanelHead title="Party-line map" />
-        <p className="m-0 text-control text-muted">
-          Each dot is a roll call, placed by the share of voting Democrats and Republicans who voted Yea. Consensus votes sit top right; party-line votes in the opposite corners.
-          Click a dot to open it.
-        </p>
-        {!demoKey && (
-          <>
-            <span className="num text-small text-muted" aria-live="polite">
-              {points.length.toLocaleString()} of {total.toLocaleString()} mapped
-            </span>
-            {!mapAll ? (
-              <Button variant="primary" className="self-start" onPress={onMapAll}>
-                Map every vote
-              </Button>
-            ) : (
-              loadingAll && <span className="text-small text-muted">Loading each vote’s party totals, 6 at a time…</span>
-            )}
-          </>
-        )}
-      </div>
-      <div className="min-w-0 flex-[999_1_480px]">
-        {demoKey ? (
-          <KeyRequired what="The party-line map" />
-        ) : points.length ? (
-          <PartyMap
-            points={points}
-            legend={CHAMBER_MAP_LEGEND}
-            label={votesMapLabel(points.length)}
-            onSelect={(i) => onSelect(points[i].href)}
-          />
-        ) : (
-          <Empty>{mapAll ? 'Mapping…' : 'Map every vote to place each roll call by party.'}</Empty>
-        )}
-      </div>
-    </Panel>
   );
 }

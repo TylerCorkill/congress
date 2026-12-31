@@ -82,3 +82,23 @@ export const roll355PartyTotals = [
   { party: { name: "Democratic", type: "D" }, voteParty: "D", yeaTotal: 207, nayTotal: 0, presentTotal: 0, notVotingTotal: 6 },
   { party: { name: "Independent", type: "I" }, voteParty: "I", yeaTotal: 1, nayTotal: 0, presentTotal: 0, notVotingTotal: 0 },
 ];
+
+// H.R. 11270 as the bill endpoint gives it, the fields the bill page's facts read. Sponsor,
+// date, subject, committee and cosponsor count are from the bulk file above. The related-bill
+// and text-version counts are CR-112's, from when the bill had only been introduced; the file
+// has more of both by now.
+export const hr11270Detail = {
+  congress: 119,
+  type: "HR",
+  number: "11270",
+  originChamber: "House",
+  title: hr11270Title,
+  introducedDate: "2026-12-09",
+  sponsors: [{ bioguideId: "T000467", fullName: "Rep. Thompson, Glenn [R-PA-15]", firstName: "Glenn", lastName: "Thompson", party: "R", state: "PA", district: 15 }],
+  policyArea: { name: "Agriculture and Food" },
+  cosponsors: { count: 1, countIncludingWithdrawnCosponsors: 1 },
+  relatedBills: { count: 7 },
+  textVersions: { count: 2 },
+};
+
+export const hr11270Committees = [{ systemCode: "hsag00", name: "Agriculture Committee", chamber: "House", type: "Standing", url: "https://api.congress.gov/v3/committee/house/hsag00?format=json" }];

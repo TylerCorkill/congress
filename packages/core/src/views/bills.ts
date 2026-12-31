@@ -3,8 +3,8 @@
 import { useMemo, useState } from 'react';
 import { congressApi, useGetBillsByCongressAndBillTypeQuery, useGetBillsByCongressQuery, useGetLawsByCongressQuery } from '@congress/api/generated';
 import type { BillDetail, BillListItem } from '@congress/api/types';
-import { withStatus, type BillLike, type SponsorLike } from '../bills';
-import { usePooledDetails } from '../fetching';
+import { billCountLine, billListRow, billRowMeta, countingSupportersText, withStatus, type BillLike, type SponsorLike } from '../bills';
+import { useNow, usePooledDetails } from '../fetching';
 import { type BillChamber, currentCongress, fmtDate, isBillChamber, isBillType, label, ordinal, PAGE_SIZE, TYPE_LABEL, TYPE_NAME, typeInChamber } from '../format';
 import type { BillsParams } from '../routeParams';
 import { useNavigator } from '../nav';
@@ -139,8 +139,24 @@ export function useBillsView({ congress, chamber, type, sort: sortParam, offset,
   const needle = q.trim().toLowerCase();
   const ordered = cfg.compare ? [...bills].sort((a, b) => cfg.compare!(a, b, details)) : bills;
   const shown = needle
-    ? ordered.filter((b) => `${label(b.type, b.number)} ${b.title} ${b.latestAction?.text} ${b.status?.text ?? ''} ${details.get(billKey(b))?.sponsor?.fullName ?? ''}`.toLowerCase().includes(needle))
+    ? ordered.filter((b) => {
+        const d = details.get(billKey(b));
+        // the sponsor both as the row shows the name and as the API writes it
+        const words = [label(b.type, b.number), b.title, b.latestAction?.text, b.status?.text, d?.sponsor?.fullName, d ? billRowMeta({ ...d, supporters: 0 }) : ''];
+        return words.join(' ').toLowerCase().includes(needle);
+      })
     : ordered;
+  const now = useNow();
+  // What each row of the list says, in order.
+  const rows = shown.map((b) => {
+    const d = details.get(billKey(b));
+    return {
+      ...billListRow(b, now),
+      /** The sponsor and supporters are still coming. */
+      loading: enrich && d === undefined,
+      meta: (d && billRowMeta(d)) || undefined,
+    };
+  });
   const counted = bills.filter((b) => details.has(billKey(b))).length;
 
   // Active filters, each a chip that drops it.
@@ -154,7 +170,15 @@ export function useBillsView({ congress, chamber, type, sort: sortParam, offset,
   if (to && type !== 'law') chips.push({ label: `Updated until ${fmtDate(to)}`, href: hrefWith({ to: '' }) });
   // This list's own URL.
   const url = withParams('/', { ...params, offset: offset || '' });
-  const clearHref = chips.length || sort !== 'updated' ? withParams('/', { congress: params.congress }) : undefined;
+
+  // How many of the settings under the web's "More filters" aren't their default. A chamber's
+  // own first type is its default, and the laws list takes no dates.
+  const defaultType = isBillChamber(chamber) ? typeInChamber('', chamber) : '';
+  const noDates = type === 'law';
+  const moreCount = [type !== defaultType, !noDates && !!from, !noDates && !!to, sort !== 'updated', limit !== PAGE_SIZE, congress !== currentCongress()].filter(Boolean).length;
+  // The plain list for this Congress, when there is anything to reset (the page filter too).
+  const changed = chamber || type || from || to || sort !== 'updated' || limit !== PAGE_SIZE || needle;
+  const resetHref = changed ? withParams('/', { congress: params.congress }) : undefined;
 
   const body: BillsBody =
     query.isFetching && !query.data
@@ -166,6 +190,13 @@ export function useBillsView({ congress, chamber, type, sort: sortParam, offset,
           : !shown.length
             ? 'empty'
             : 'list';
+  // The count line holds its last words while the previous rows are still showing.
+  const line =
+    body === 'list' || body === 'empty'
+      ? billCountLine({ loaded: bills.length, total, offset, law: type === 'law', matches: needle ? shown.length : undefined })
+      : '';
+  const [settled, setSettled] = useState(line);
+  if (!stale && settled !== line) setSettled(line);
 
   return {
     congress,
@@ -190,10 +221,14 @@ export function useBillsView({ congress, chamber, type, sort: sortParam, offset,
     enrich,
     details,
     shown,
+    rows,
+    countLine: stale ? settled : line,
+    countingText: countingSupportersText(counted, bills.length),
     counted,
     chips,
     url,
-    clearHref,
+    moreCount,
+    resetHref,
     body,
     hrefWith,
     pageHref,

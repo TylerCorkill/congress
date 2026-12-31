@@ -1,7 +1,7 @@
 import { useContext, useState } from 'react';
 import { Pressable, Text as RNText, TextInput, View, type StyleProp, type TextInputProps, type ViewStyle } from 'react-native';
 import type { FieldProps, SearchFieldCommonProps, TextFieldCommonProps } from './TextField.types';
-import { FIELD_HEIGHT, fieldBox, fieldLabel, fieldPlaceholder, fieldText, focusedField } from './native/field';
+import { FIELD_HEIGHT, fieldBox, fieldLabel, fieldPlaceholder, focusedField, inputText } from './native/field';
 import { textOf } from './native/label';
 import { FocusRingColor } from './native/ringColor';
 import { maxScale, MIN_TOUCH, useTheme } from './native/theme';
@@ -86,7 +86,7 @@ function Field({ search, ...props }: SearchFieldProps & { search?: boolean }) {
           maxFontSizeMultiplier={maxScale.control}
           selectionColor={t.colors.accent}
           testID={testID}
-          style={[fieldText(t, tone, isDisabled), { flex: 1, minHeight: FIELD_HEIGHT - 2, paddingHorizontal: 12, paddingVertical: 8 }]}
+          style={[inputText(t, tone, isDisabled), { flex: 1, minHeight: FIELD_HEIGHT - 2, paddingHorizontal: 12, paddingVertical: 8 }]}
         />
         {search && text !== '' && !isDisabled && (
           <Pressable

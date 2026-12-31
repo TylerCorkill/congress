@@ -6,7 +6,7 @@ import type { MemberListItem } from '@congress/api/types';
 import { allPages, useAsync, useRefresh } from '../fetching';
 import type { StateTileData } from '../charts/fingerprint';
 import { FIRST_CONGRESS, STATE_GRID, stateName } from '../fingerprint';
-import { currentCongress, congressFirstYear, ordinal, PAGE_SIZE, PARTY_NAME, partyKey, plural, STATES, stateCode, type PartyKey } from '../format';
+import { currentCongress, congressFirstYear, PAGE_SIZE, PARTY_NAME, partyKey, plural, STATES, stateCode, type PartyKey } from '../format';
 import { fold } from '../memberList';
 import { useNavigator } from '../nav';
 import type { MemberStatus, MembersParams } from '../routeParams';
@@ -181,8 +181,6 @@ export function useMembersView({ state, chamber, party, status: statusParam, q, 
     intro: membersIntro({ count: served.filter((m) => !state || stateCode(m.state) === state).length, status, state, congress }),
     /** "Showing 1 to 50 of 537 members". */
     countText: membersCount(offset, PAGE_SIZE, list.length),
-    eyebrow: state ? `${STATES[state]} delegation` : `${ordinal(congress)} Congress`,
-    blurb: state ? 'Senators and representatives from this state.' : 'Everyone who served in this Congress. Pick a state for its delegation.',
     loading,
     error,
     loaded,

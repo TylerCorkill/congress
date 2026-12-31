@@ -40,7 +40,7 @@ describe('useBillsView', () => {
     expect(result.current.stale).toBe(false);
     expect(result.current.chamber).toBe('both');
     expect(result.current.sort).toBe('updated');
-    expect(result.current.clearHref).toBeUndefined();
+    expect(result.current.resetHref).toBeUndefined();
     expect(result.current.url).toBe('/');
     expect(result.current.siteHref).toContain('congress.gov/search');
     await waitFor(() => expect(result.current.details.size).toBe(3));
@@ -68,6 +68,52 @@ describe('useBillsView', () => {
     const empty = renderHookWithStore(() => useBillsView(params()));
     await waitFor(() => expect(empty.result.current.body).toBe('empty'));
     expect(empty.result.current.total).toBe(0);
+  });
+
+  test.each([
+    [{}, 0, undefined],
+    [{ chamber: 'senate' }, 0, '/'],
+    [{ chamber: 'senate', type: 'sres' }, 1, '/'],
+    [{ type: 'hr', sort: 'action', limit: '20' }, 3, '/'],
+    [{ congress: '118' }, 1, undefined],
+    [{ congress: '118', from: '2024-01-01', to: '2024-02-01' }, 3, '/?congress=118'],
+    [{ type: 'law', from: '2024-01-01' }, 1, '/'],
+    [{ offset: '50' }, 0, undefined],
+  ])('%j: %i settings under "More filters"', (sp, moreCount, resetHref) => {
+    stub = stubFetch(routes());
+    const { result } = renderHookWithStore(() => useBillsView(params(sp as Record<string, string>)));
+    expect(result.current.moreCount).toBe(moreCount);
+    expect(result.current.resetHref).toBe(resetHref);
+  });
+
+  test('the page filter alone can be reset', () => {
+    stub = stubFetch(routes());
+    const { result } = renderHookWithStore(() => useBillsView(params()));
+    act(() => result.current.setQ('a'));
+    expect(result.current.resetHref).toBe('/');
+  });
+
+  test('rows, the count line and the counting words', async () => {
+    stub = stubFetch(routes());
+    const { result } = renderHookWithStore(() => useBillsView(params()));
+    expect(result.current.countLine).toBe('');
+    await waitFor(() => expect(result.current.details.size).toBe(3));
+    expect(result.current.countLine).toBe('Showing 3 of 120 bills');
+    expect(result.current.countingText).toBe('Counting supporters… 3 of 3');
+    const [first, second, third] = result.current.rows;
+    expect(first).toMatchObject({ key: `${C}-hr-1`, number: 'H.R. 1', href: `/bill/${C}/hr/1`, loading: false, date: expect.stringContaining('Jan 1') });
+    expect(first.meta).toMatch(/4 supporters$/);
+    // no sponsor and no supporters, or failed details: no line
+    expect(second.meta).toBeUndefined();
+    expect(third.meta).toBeUndefined();
+    expect(third.loading).toBe(false);
+  });
+
+  test('a row with no title is named by its number, and one with no action has no date', async () => {
+    stub = stubFetch({ [`/api/cg/bill/${C}`]: { body: billsEnvelope([billListItem({ title: undefined, latestAction: undefined })]) } });
+    const { result } = renderHookWithStore(() => useBillsView(params()), { config: { demoKey: true } });
+    await waitFor(() => expect(result.current.body).toBe('list'));
+    expect(result.current.rows[0]).toMatchObject({ title: 'H.R. 1', date: undefined, loading: false, meta: undefined });
   });
 
   test('filter this page matches title, action and sponsor', async () => {
@@ -134,7 +180,7 @@ describe('useBillsView', () => {
     stub = stubFetch({ '/api/cg/bill/118': { body: billsEnvelope([]) } });
     const { result } = renderHookWithStore(() => useBillsView(params({ congress: '118', sort: 'updated-asc', limit: '20', offset: '20' })));
     expect(result.current.chips[0]?.label).toContain('118th');
-    expect(result.current.clearHref).toBe('/?congress=118');
+    expect(result.current.resetHref).toBe('/?congress=118');
     expect(result.current.pageHref(0)).toBe('/?congress=118&sort=updated-asc&limit=20');
     expect(result.current.pageHref(40)).toContain('offset=40');
     expect(result.current.url).toContain('offset=20');

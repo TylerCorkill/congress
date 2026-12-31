@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useId, useState, type ReactNode } from 'react';
 import { Button, LinkButton, Select, cx } from '@congress/ui';
 import { FIRST_CONGRESS } from '@congress/core/fingerprint';
 import { congressesSince, congressFirstYear, currentCongress, ordinal, safeUrl } from '@congress/core/format';
@@ -335,34 +335,36 @@ export function CongressPicker({ congress, first = FIRST_CONGRESS, className }: 
   );
 }
 
-// The filter aside on list pages (Bills, Members): fieldsets with caps legends.
-export function FilterPanel({ children, clearHref, label = 'Filters' }: { children: ReactNode; clearHref?: string; label?: string }) {
+// A list's filters above it: the ones always showing, what is on (chips), then "More
+// filters", which opens the rest in place. It starts closed and only its button toggles it;
+// the panel stays mounted, so what is typed in it is kept. `count` is how many of the
+// settings inside aren't their default.
+export function MoreFilters({ shown, summary, count = 0, children }: { shown: ReactNode; summary?: ReactNode; count?: number; children: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  const id = useId();
   return (
-    <aside aria-label={label} className="flex flex-col gap-5.5 rounded-card border border-line bg-surface p-5">
-      {children}
-      {clearHref && (
-        <Link href={clearHref} className="text-control">
-          Clear filters
-        </Link>
-      )}
-    </aside>
+    <div className="flex min-w-0 flex-col items-start gap-4">
+      <div className="flex w-full min-w-0 flex-wrap items-end gap-x-12 gap-y-4">{shown}</div>
+      {summary}
+      <Button aria-expanded={open} aria-controls={id} onPress={() => setOpen(!open)}>
+        {count ? `More filters, ${count} on` : 'More filters'}
+      </Button>
+      <div
+        id={id}
+        role="group"
+        aria-label="More filters"
+        hidden={!open}
+        className="grid w-full min-w-0 grid-cols-1 items-start gap-x-6 gap-y-4 border border-line-strong bg-surface p-4 tablet:grid-cols-2 desktop:grid-cols-3"
+      >
+        {children}
+      </div>
+    </div>
   );
 }
 
-export function FilterGroup({ legend, children }: { legend: string; children: ReactNode }) {
-  return (
-    <fieldset className="m-0 flex flex-col gap-2 border-0 p-0">
-      <legend className="mb-2 p-0 text-label tracking-caps text-muted uppercase">{legend}</legend>
-      {children}
-    </fieldset>
-  );
-}
-
-// "Filtered by [119th Congress ×] [House bills ×]": each chip is a link that drops it.
-// List pages put it on its own full-width row above the filter rail and the results, so
-// both columns start with a card and share a top edge.
-export function FilterChips({ chips, aside, className }: { chips: { label: string; href: string }[]; aside?: ReactNode; className?: string }) {
-  if (!chips.length && !aside) return null;
+// "Filtered by [Texas ×] [Senate ×]": each chip is a link that drops it.
+export function FilterChips({ chips, clear, aside, className }: { chips: { label: string; href: string }[]; clear?: ReactNode; aside?: ReactNode; className?: string }) {
+  if (!chips.length && !clear && !aside) return null;
   return (
     <div className={cx('flex flex-wrap items-center gap-2 text-control', className)}>
       {chips.length > 0 && <span className="text-muted">Filtered by</span>}
@@ -372,7 +374,7 @@ export function FilterChips({ chips, aside, className }: { chips: { label: strin
           href={c.href}
           aria-label={`Remove filter ${c.label}`}
           scroll={false}
-          className="inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-surface py-1 pr-1.5 pl-2.5 text-small text-ink hover:bg-surface-2 hover:no-underline"
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line-strong bg-surface pr-2.5 pl-3.5 text-small text-ink hover:bg-surface-2 hover:no-underline"
         >
           {c.label}
           <svg viewBox="0 0 14 14" aria-hidden="true" className="size-3.5 fill-none stroke-muted stroke-[1.5] [stroke-linecap:round]">
@@ -380,6 +382,7 @@ export function FilterChips({ chips, aside, className }: { chips: { label: strin
           </svg>
         </Link>
       ))}
+      {clear}
       {aside && <span className="ml-auto">{aside}</span>}
     </div>
   );

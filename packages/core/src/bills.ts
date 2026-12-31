@@ -1,4 +1,5 @@
-import { currentCongress } from './format';
+import { currentCongress, label, listDate } from './format';
+import { billHref } from './routes';
 import { rowStatus, type BillStatus } from './sentences';
 import { stageFromLatest } from './status';
 
@@ -9,7 +10,7 @@ const STAGE_TEXT: Record<string, string> = { Committee: 'In committee', Law: 'Be
 export const stageText = (stage: string) => STAGE_TEXT[stage] ?? stage;
 
 // A sponsor as the API gives it: fullName "Rep. DeFazio, Peter A. [D-OR-4]".
-export type SponsorLike = { bioguideId?: string; fullName?: string; firstName?: string; lastName?: string; party?: string; state?: string; district?: number | string | null };
+export type SponsorLike = { bioguideId?: string; fullName?: string; firstName?: string; middleName?: string; lastName?: string; party?: string; state?: string; district?: number | string | null };
 export const sponsorName = (s: SponsorLike) => (s.fullName ? s.fullName.replace(/\s*\[.*\]$/, '') : [s.firstName, s.lastName].filter(Boolean).join(' '));
 // "D-OR-4", "R-TX", or what the bracket in fullName says.
 export function sponsorTag(s: SponsorLike): string {
@@ -20,6 +21,50 @@ export function sponsorTag(s: SponsorLike): string {
 // Supporters = sponsor + active cosponsors, as a sentence (undefined while counting is not handled here).
 export const supportersText = (n: number | null) =>
   n == null ? 'Supporter count unavailable' : `${n} supporter${n === 1 ? '' : 's'}: sponsor + ${Math.max(0, n - 1)} cosponsor${n === 2 ? '' : 's'}`;
+
+const count = (n: number) => n.toLocaleString('en-US');
+
+// "Rep. Johnson, Eddie Bernice [D-TX-30]" -> "Eddie Bernice Johnson"; a suffix stays last.
+function readingName(s: SponsorLike): string {
+  const [last, first, ...suffix] = sponsorName(s)
+    .replace(/^(?:Rep|Sen|Del|Res\. ?Comm|Resident Commissioner)\.?\s+/, '')
+    .split(/,\s*/);
+  return [first ? `${first} ${last}` : last, ...suffix].join(', ');
+}
+
+// First, middle and last; fullName's where those are missing or all capitals ("EDDIE JOHNSON").
+/** A sponsor's name in reading order, without the title: "Glenn Thompson". */
+export function rowName(s: SponsorLike): string {
+  const { firstName, middleName, lastName } = s;
+  if (!firstName || !lastName) return sponsorName(s);
+  if (s.fullName && !/\p{Ll}/u.test(`${firstName}${lastName}`)) return readingName(s);
+  return [firstName, middleName, lastName].filter(Boolean).join(' ');
+}
+
+/** The line under a list row's title: "Glenn Thompson (R-PA), 12 supporters". */
+export function billRowMeta({ sponsor, supporters }: { sponsor?: SponsorLike; supporters: number }): string {
+  let who = '';
+  if (sponsor) {
+    const name = rowName(sponsor);
+    // party and state, no district
+    const tag = sponsorTag(sponsor).split('-').slice(0, 2).join('-');
+    who = tag ? `${name} (${tag})` : name;
+  }
+  return [who, supporters ? `${count(supporters)} supporter${supporters === 1 ? '' : 's'}` : ''].filter(Boolean).join(', ');
+}
+
+/**
+ * The line over the bill list: "Showing 50 of 20,654 bills", "Showing 51 to 100 of …" on a
+ * later page, or with the page filter typed "3 matches on this page".
+ */
+export function billCountLine({ loaded, total, offset, law, matches }: { loaded: number; total: number; offset: number; law: boolean; matches?: number }): string {
+  if (matches !== undefined) return `${count(matches)} ${matches === 1 ? 'match' : 'matches'} on this page`;
+  const range = offset && loaded ? `${count(offset + 1)} to ${count(offset + loaded)}` : count(loaded);
+  const noun = law ? 'law' : 'bill';
+  return `Showing ${range} of ${count(total)} ${total === 1 ? noun : `${noun}s`}`;
+}
+
+export const countingSupportersText = (done: number, of: number) => `Counting supporters… ${done} of ${of}`;
 
 export type BillLike = {
   congress?: number;
@@ -42,4 +87,21 @@ export const withStatus = <B extends BillLike>(b: B): WithStatus<B> => ({
   ),
 });
 
-export const billStage = (b: BillLike) => (b.laws?.length ? 'Law' : stageFromLatest(b.latestAction));
+/**
+ * A list row's words for a bill, the same on every list and in both apps: citation, title,
+ * where it goes, the status sentence and the date (with the year outside the current one).
+ */
+export function billListRow(b: WithStatus<BillLike>, now: number) {
+  const type = String(b.type).toLowerCase();
+  const number = label(b.type, b.number);
+  return {
+    key: `${b.congress}-${type}-${b.number}`,
+    number,
+    title: b.title || number,
+    href: billHref(b.congress, type, b.number),
+    status: b.status,
+    date: listDate(b.latestAction?.actionDate, now) || undefined,
+  };
+}
+
+export const billStage = (b: BillLike) => (b.laws?.length ? 'Law' : stageFromLatest(b.latestAction, String(b.type ?? '')));

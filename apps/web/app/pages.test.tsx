@@ -73,6 +73,14 @@ describe('pages', () => {
     expect(Object.keys((el as { props: object }).props)).not.toContain('key');
   });
 
+  test("the bill page passes ?tab= on, outside its key", async () => {
+    const at = (tab?: string) => call(load('bill/[congress]/[type]/[number]'), { congress: '119', type: 'hr', number: '1' }, tab ? { tab } : {});
+    const [plain, text, odd] = await Promise.all([at(), at('text'), at('nonsense')]);
+    expect(text.props).toMatchObject({ tab: 'text' });
+    expect(text.key).toBe(plain.key);
+    expect(odd.props).not.toHaveProperty('tab');
+  });
+
   test('the search page keys on the query', async () => {
     const el = await call(load('search/page'), undefined, { q: 'abc' });
     expect(el.key).toBe('abc');
