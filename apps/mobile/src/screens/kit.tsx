@@ -10,7 +10,7 @@ import { withParams } from '@congress/core/routes';
 import { useDemoKey, useFetchedAt, useLastFetched, useRateLimit } from '@congress/core/store';
 import type { Chip, Crumb, LinkedGroup } from '@congress/core/ui';
 import { Button, Notice, Select } from '@congress/ui';
-import { MIN_TOUCH, Screen, Text, useTheme, type TextProps, useLargeText, useFocusRing } from '@congress/ui/native';
+import { MIN_TOUCH, Screen, Text, useTheme, type TextProps, useLargeText, useFocusRing, maxScale } from '@congress/ui/native';
 import type { ColorToken, TypeToken } from '@congress/ui/tokens';
 import { hideChartTip } from '~/charts';
 import { openExternal } from '~/components/common';
@@ -397,7 +397,8 @@ function FilterChip({ chip }: { chip: Chip }) {
 export function FilterGroup({ legend, children }: { legend: string; children: ReactNode }) {
   return (
     <View style={{ gap: 8 }} accessibilityLabel={legend}>
-      <Text token="bodyStrong" accessibilityRole="header">
+      {/* the fields' own label: the same style and growth as "Congress" above it */}
+      <Text token="bodyStrong" accessibilityRole="header" maxFontSizeMultiplier={maxScale.control}>
         {legend}
       </Text>
       {children}

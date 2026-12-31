@@ -357,6 +357,15 @@ describe('filters', () => {
     );
   });
 
+  test('a group legend grows as far as a field label', async () => {
+    await renderWithStore(
+      <FilterGroup legend="State">
+        <RNText>states</RNText>
+      </FilterGroup>,
+    );
+    expect(screen.getByText('State').props.maxFontSizeMultiplier).toBe(1.6);
+  });
+
   test('FiltersButton labels with and without a count', async () => {
     const onPress = jest.fn();
     await renderWithStore(<FiltersButton count={2} onPress={onPress} />);
