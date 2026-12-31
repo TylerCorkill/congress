@@ -81,13 +81,6 @@ export function useSubList<T, D>({
   return { q, items, details, total, pageSize: PAGE_SIZE, paged: total > PAGE_SIZE, pagerLabels: oldestFirst ? (['Newer', 'Older'] as [string, string]) : undefined };
 }
 
-// Linked-records items for cited roll calls.
-export const voteItems = (refs: VoteRef[], what?: (v: VoteRef) => string) =>
-  refs.map((v) => ({
-    label: join(`${v.chamber === 'Senate' ? 'Record vote' : 'Roll call'} ${v.roll}`, day(v.date), what?.(v)),
-    href: voteHref(v.chamber, v.congress, v.session, v.roll),
-  }));
-
 const PARTY_ORDER = ['R', 'D', 'I'] as const;
 const PARTY_NAME = { D: 'Democrats', R: 'Republicans', I: 'Independents' };
 

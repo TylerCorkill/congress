@@ -4,13 +4,12 @@ import { useMemo } from 'react';
 import * as G from '@congress/api/generated';
 import { congressApi as api } from '@congress/api/generated';
 import { useNow, useRefresh } from '../fetching';
-import { amdtLabel, clip, day, join, lc, legLabel, ordinal, uniqBy } from '../format';
+import { amdtLabel, day, join, lc, legLabel, ordinal, uniqBy } from '../format';
 import { amendmentHref, apiHref, billHref, collectionHref, legHref, memberHref, treatyHref } from '../routes';
 import { amendmentAction, amendmentStatusSentence, withoutLeadIn } from '../sentences';
 import type { VoteRef } from '../votes';
-import { collectionCrumbs, opts, refetchAll, run, useAll, voteItems, type Fact, type RecordGroup } from './details';
+import { opts, refetchAll, run, useAll } from './details';
 import { citedVote, factDate, pageFacts, voteLink, type PageHistory } from './recordPage';
-import { amendmentOutcome } from './rows';
 
 // /amendment/{congress}/{type}/{number}: the amendment, its actions (and the roll calls
 // they record), cosponsors, amendments to it and text versions. Web view:
@@ -174,40 +173,13 @@ export function useAmendment({ congress, type, number }: { congress: number; typ
 
   const m = useMemo(() => {
     if (!a) return undefined;
-    const target = (a.amendedBill || a.amendedAmendment || a.amendedTreaty) as { url?: string; congress?: number; type?: string; number?: unknown; treatyNumber?: unknown; title?: string } | undefined;
-    const targetHref = target ? apiHref(target.url) || legHref(target.congress, target.type, target.number) : null;
-    const targetLabel = target ? (a.amendedTreaty ? `Treaty Doc. ${target.congress}-${target.treatyNumber || target.number}` : legLabel(target.type, target.number)) : '';
-    const sponsor = a.sponsors?.[0];
-    const outcome = amendmentOutcome(a.latestAction?.text);
     const chamberPath = lc(type) === 'hamdt' ? 'house-amendment' : lc(type) === 'samdt' ? 'senate-amendment' : null;
-    const facts: Fact[] = [
-      { k: 'Sponsor', v: sponsor?.fullName, href: sponsor ? memberHref(sponsor.bioguideId) : null },
-      { k: 'Submitted', v: day(a.submittedDate) },
-      { k: 'Proposed', v: day(a.proposedDate) },
-      { k: 'Chamber', v: a.chamber },
-      { k: 'Cosponsors', v: a.cosponsors?.count ? a.cosponsors.count.toLocaleString() : null },
-    ];
-    const linked: RecordGroup[] = [
-      { section: 'Amends', items: target ? [{ label: join(targetLabel, target.title && clip(target.title, 90)), href: targetHref }] : [] },
-      { section: 'Votes', items: voteItems(refs) },
-      { section: 'Sponsor', items: sponsor ? [{ label: sponsor.fullName || '', href: memberHref(sponsor.bioguideId) }] : [] },
-    ];
     return {
       a,
-      crumbs: collectionCrumbs('amendments', congress, name),
-      eyebrow: join(name, `${ordinal(congress)} Congress`, a.chamber),
-      outcome,
-      title: a.purpose || a.description || (target ? `Amendment to ${targetLabel}` : name),
-      /** "Amends H.R. 12: title" */
-      target: target ? { label: targetLabel, href: targetHref, title: target.title ? clip(target.title, 140) : '' } : null,
       site: chamberPath ? `https://www.congress.gov/amendment/${ordinal(congress)}-congress/${chamberPath}/${number}` : null,
-      facts,
-      linked,
-      /** Shown when the purpose and the description differ. */
-      description: a.purpose && a.description && a.purpose !== a.description ? a.description : null,
       apiPath: `amendment/${congress}/${lc(type)}/${number}`,
     };
-  }, [a, refs, congress, type, number, name]);
+  }, [a, congress, type, number]);
 
   /** Amendments to this one, as list items. */
   const amendmentItems = (amendments.data || []).map((x) => ({
@@ -228,7 +200,6 @@ export function useAmendment({ congress, type, number }: { congress: number; typ
     amendments,
     amendmentItems,
     text,
-    refs,
     refreshing: q.isFetching && !q.isLoading,
     refresh: () => {
       bump();

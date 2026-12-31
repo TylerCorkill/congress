@@ -21,7 +21,6 @@ export function NominationScreen({ congress, id }: { congress: number; id: strin
     <Main q={{ ...q, data: page && m && { page, m } }} title={`PN${id}`} heading={`Nomination PN${id}`} msg="Loading the nomination…" notFound="Nomination not found." refreshing={refreshing} onRefresh={refresh}>
       {({ page, m }) => {
         const several = (m.n.nominees || []).reduce((n, p) => n + Number(p.nomineeCount ?? 1), 0) > 1;
-        const groups = m.linked.filter((g) => g.section !== 'Votes');
         return (
           <ScreenScroll title={`PN${id}`} band={<RecordHero number={page.number} title={page.title} status={page.status} actions={<HeroActions site={m.site} />} />} onRefresh={refresh} refreshing={refreshing}>
             <VoteBody>
@@ -29,7 +28,7 @@ export function NominationScreen({ congress, id }: { congress: number; id: strin
                 aside={
                   <>
                     <GlanceFrame facts={page.facts} />
-                    <LinksFrame title="Committees and hearings" groups={linkGroups(groups)} />
+                    <LinksFrame title="Committees and hearings" groups={linkGroups(m.linked)} />
                   </>
                 }
               >
@@ -163,7 +162,7 @@ export function TreatyScreen({ congress, number, suffix }: { congress: number; n
                 aside={
                   <>
                     <GlanceFrame facts={page.facts} />
-                    <LinksFrame title="Committees and documents" groups={linkGroups(m.linked.filter((g) => g.section !== 'Votes'))} />
+                    <LinksFrame title="Committees and documents" groups={linkGroups(m.linked)} />
                   </>
                 }
               >

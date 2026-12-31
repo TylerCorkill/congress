@@ -19,7 +19,6 @@ export function NominationView({ congress, id }: { congress: number; id: string 
     <Main q={{ ...q, data: page && m && { page, m } }} title={`Nomination PN${id}`} msg="Loading the nomination…" notFound="Nomination not found.">
       {({ page, m }) => {
         const several = (m.n.nominees || []).reduce((n, p) => n + Number(p.nomineeCount ?? 1), 0) > 1;
-        const groups = m.linked.filter((g) => g.section !== 'Votes');
         return (
           <>
             <RecordHero number={page.number} title={page.title} status={page.status} actions={<HeroActions site={m.site} />} />
@@ -28,7 +27,7 @@ export function NominationView({ congress, id }: { congress: number; id: string 
                 aside={
                   <>
                     <GlanceFrame facts={page.facts} />
-                    <LinksFrame title="Committees and hearings" groups={linkGroups(groups)} />
+                    <LinksFrame title="Committees and hearings" groups={linkGroups(m.linked)} />
                   </>
                 }
               >
@@ -108,7 +107,7 @@ export function TreatyView({ congress, number, suffix }: { congress: number; num
                 aside={
                   <>
                     <GlanceFrame facts={page.facts} />
-                    <LinksFrame title="Committees and documents" groups={linkGroups(m.linked.filter((g) => g.section !== 'Votes'))} />
+                    <LinksFrame title="Committees and documents" groups={linkGroups(m.linked)} />
                   </>
                 }
               >

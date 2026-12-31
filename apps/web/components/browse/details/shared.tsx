@@ -18,7 +18,7 @@ import { ItemList } from '../common';
 // Helpers shared by the Browse detail pages: breadcrumbs, load states, panels, paged sub-lists.
 // Routes mirror the congress.gov API path (app/nomination/[congress]/[id], ...), so apiHref() links straight here.
 
-export { collectionCrumbs, run, sub0, useAll, voteItems, type Chamber, type Unwrappable } from '@congress/core/browse/details';
+export { collectionCrumbs, run, sub0, useAll, type Chamber, type Unwrappable } from '@congress/core/browse/details';
 
 const retryButton = (onRetry?: () => void) => onRetry && <Button onPress={onRetry}>Try again</Button>;
 
