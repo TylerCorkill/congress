@@ -665,12 +665,44 @@ export type BillActionRow = {
   committees: { name: string; href: string | null }[];
 };
 
-/** A bill's actions as the list shows them, newest first. */
+// A second source repeats an action with a heading of its own in front of the same words.
+const SOURCE_PREFIX = /^(?:Passed\/agreed to in (?:House|Senate)|Resolving differences -- (?:House|Senate) actions|Conference committee actions|Conference report agreed to in (?:House|Senate)|(?:Passed|Failed of passage in) (?:House|Senate)(?: over veto)?):\s*/;
+const bare = (text: string) => text.replace(SOURCE_PREFIX, '').trim();
+// The second report also drops the space before "(" and often the Congressional Record pages.
+const words = (text: string) => bare(text).replace(/\s*\(/g, ' (');
+const RECORD_PAGES = / \((?:consideration|(?:\d\d\/\d\d\/\d{4} )?text)\b[^()]*\)$/;
+const officialOf = (r: BillActionRow) => r.official ?? r.text;
+
+// One event reported twice: the same day and the same words, or the same words with the Record
+// pages left off one of them. The sentences have to agree too, unless one report has none.
+function sameEvent(a: BillActionRow, b: BillActionRow): boolean {
+  if (a.isoDate !== b.isoDate || (a.official && b.official && a.text !== b.text)) return false;
+  const [x, y] = [words(officialOf(a)), words(officialOf(b))];
+  return x === y || x.replace(RECORD_PAGES, '') === y || y.replace(RECORD_PAGES, '') === x;
+}
+
+// The report with the sentence, the fuller official text, and what either knows of who.
+function mergeRows(a: BillActionRow, b: BillActionRow): BillActionRow {
+  const main = !a.official && b.official ? b : a;
+  const other = main === a ? b : a;
+  const more = words(officialOf(b)).length - words(officialOf(a)).length;
+  const full = bare(officialOf(more > 0 || (!more && SOURCE_PREFIX.test(officialOf(a))) ? b : a));
+  const names = new Set(main.committees.map((c) => c.name));
+  return {
+    ...main,
+    ...(main.official ? { official: full } : { text: full }),
+    chamber: main.chamber || other.chamber,
+    committees: [...main.committees, ...other.committees.filter((c) => !names.has(c.name))],
+  };
+}
+
+/** A bill's actions as the list shows them, newest first, an event two sources report once. */
 export function billActionRows(actions: BillAction[], bill: { type: string; congress: number }, now: number): BillActionRow[] {
   const about = { ...bill, currentCongress: currentCongress(now) };
-  return actionsNewestFirst(actions).map((a) => {
+  const rows: BillActionRow[] = [];
+  for (const a of actionsNewestFirst(actions)) {
     const said = actionSentence(a, about);
-    return {
+    const row: BillActionRow = {
       date: a.actionDate ? day(a.actionDate) : '',
       isoDate: a.actionDate ?? '',
       text: said?.text ?? '',
@@ -678,5 +710,9 @@ export function billActionRows(actions: BillAction[], bill: { type: string; cong
       chamber: actionChamber(a),
       committees: (a.committees ?? []).map((c) => ({ name: c.name ?? '', href: apiHref(c.url) })),
     };
-  });
+    const at = rows.findIndex((r) => sameEvent(r, row));
+    if (at < 0) rows.push(row);
+    else rows[at] = mergeRows(rows[at], row);
+  }
+  return rows;
 }

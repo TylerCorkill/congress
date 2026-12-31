@@ -130,7 +130,7 @@ export function VoteSection({
   // A chart point goes to its vote: the chosen one above, or its row in the list.
   const jump = (i: number) => {
     const id = `bill-vote-${chart.keys[i]}`;
-    document.querySelector(`#${id}, [data-testid="${id}"]`)!.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.querySelector(`#${id}, [data-testid="${id}"]`)!.scrollIntoView({ block: 'start' });
   };
   return (
     <RecordSection title={BILL_SECTIONS.vote}>

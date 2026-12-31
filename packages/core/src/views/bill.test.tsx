@@ -503,3 +503,62 @@ describe('useBillPage with the story', () => {
     expect(s.result.current.tab).toBe('text');
   });
 });
+
+// Pairs as the real histories have them.
+describe('billActionRows: an event two sources report', () => {
+  const now = Date.parse('2026-12-31T12:00:00Z');
+  const rows = (...actions: Partial<BillAction>[]) => billActionRows(actions.map((a) => ({ actionDate: '2026-12-18', ...a }) as BillAction), { type: 'hr', congress: 119 }, now);
+  const senate = 'Passed Senate without amendment by Yea-Nay Vote. 88 - 9. Record Vote Number: 317.';
+  const house = { sourceSystem: { name: 'House floor actions' } };
+  const unknown = 'On motion that the House agree to the Senate amendment Agreed to by recorded vote: 218 - 214 (Roll no. 190).';
+
+  test('is one row: the unprefixed words, with either report\u2019s chamber and committees', () => {
+    for (const pair of [
+      [{ text: senate }, { text: `Passed/agreed to in Senate: ${senate}`, ...house, committees: [{ name: 'A' }] }],
+      [{ text: `Passed/agreed to in Senate: ${senate}`, ...house, committees: [{ name: 'A' }] }, { text: senate }],
+    ]) {
+      const out = rows(...pair);
+      expect(out).toHaveLength(1);
+      expect(out[0]).toMatchObject({ official: senate, chamber: 'House', committees: [{ name: 'A', href: null }] });
+      expect(out[0].text).toContain('The Senate passed it.');
+    }
+    expect(rows({ text: senate, committees: [{ name: 'A' }] }, { text: `Passed Senate: ${senate}`, committees: [{ name: 'A' }, { name: 'B' }] })[0].committees.map((c) => c.name)).toEqual(['A', 'B']);
+  });
+
+  test('also with the space before the Record pages gone, or the pages left off one', () => {
+    const full = `${senate} (consideration: CR S1016)`;
+    for (const pair of [
+      [full, `Passed/agreed to in Senate: ${senate}(consideration: CR S1016)`],
+      [full, `Passed/agreed to in Senate: ${senate}`],
+      [`Passed/agreed to in Senate: ${senate}`, full],
+    ]) {
+      const out = rows({ text: pair[0] }, { text: pair[1] });
+      expect(out).toHaveLength(1);
+      expect(out[0].official ?? out[0].text).toBe(full);
+    }
+  });
+
+  test('with no sentence for either, or for one', () => {
+    for (const pair of [
+      [`Resolving differences -- Senate actions: ${senate}`, senate],
+      [senate, `Resolving differences -- Senate actions: ${senate}`],
+    ]) {
+      const out = rows({ text: pair[0] }, { text: pair[1] });
+      expect(out).toHaveLength(1);
+      expect(out[0]).toMatchObject({ official: senate, text: expect.stringContaining('The Senate passed it.') });
+    }
+    for (const pair of [
+      [unknown, `Resolving differences -- House actions: ${unknown}`],
+      [`Resolving differences -- House actions: ${unknown}`, unknown],
+    ]) {
+      expect(rows({ text: pair[0] }, { text: pair[1] })).toEqual([expect.objectContaining({ text: unknown })]);
+    }
+  });
+
+  test('never when the words differ, the pages differ, or the day does', () => {
+    expect(rows({ text: 'Held at the desk.' }, { text: 'Received in the House.' })).toHaveLength(2);
+    expect(rows({ text: 'Referred to the Subcommittee on Aviation.' }, { text: 'Referred to the Subcommittee on Readiness.' })).toHaveLength(2);
+    expect(rows({ text: `${senate} (text: CR H3782)` }, { text: `Passed/agreed to in Senate: ${senate} (text: CR H3782: 1)` })).toHaveLength(2);
+    expect(rows({ text: senate }, { text: `Passed/agreed to in Senate: ${senate}`, actionDate: '2026-12-17' })).toHaveLength(2);
+  });
+});
