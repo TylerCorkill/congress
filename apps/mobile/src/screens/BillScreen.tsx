@@ -14,20 +14,21 @@ import {
   type BillParams,
   type BillTab,
 } from '@congress/core/views/bill';
-import { Button, DetailLayout, LoadingRows, Notice, RecordHero, Tab, TabList, TabPanel, Tabs } from '@congress/ui';
+import { MORE_ABOUT } from '@congress/core/views/billWords';
+import { Button, DetailLayout, LoadingRows, Notice, RecordHero, RecordSection, Tab, TabList, TabPanel, Tabs } from '@congress/ui';
 import { ProgressCard, SupportCard } from './bill/charts';
 import { billFrames } from './bill/frames';
 import { StorySection, VoteSection, WouldSection } from './bill/story';
 import { AmendmentsTab, CosponsorsTab, RelatedTab, SummariesTab, TextTab } from './bill/tabs';
-import { OpenOn, Panel, ProgressStrip, ScreenScroll, SourceCard, useScrollTo } from './kit';
+import { OpenOn, ProgressStrip, ScreenScroll, SourceCard, useScrollTo } from './kit';
 import { VoteBody } from './votes/RollCallScreens';
 
 // A bill (/bill/{congress}/{type}/{number}): useBill / useBillPage
 // (@congress/core/views/bill) drawn natively, a record page like the web's BillView: the
 // title band, "What it would do", "The vote" and "How it got here" (./bill/story) beside
 // (under, on a phone) the "At a glance" and "Related records" frames (./bill/frames), then
-// the other tabs, the support chart, Refresh, congress.gov and the source. Pull to refresh
-// refetches past the proxy's cache, like the web's Refresh button.
+// "More about this bill" in tabs (./bill/tabs), the support chart, Refresh, congress.gov and the
+// source. Pull to refresh refetches past the proxy's cache, like the web's Refresh button.
 
 const NONE: BillAction[] = [];
 
@@ -102,7 +103,7 @@ type Ref_ = RefObject<ComponentRef<typeof View> | null>;
 
 // Inside ScreenScroll, which is what can scroll to a section.
 function BillBody({ bill, actions, actionsStatus, actionsError, arg, refreshKey, busy, onRefresh, v }: PageProps & { actions: BillAction[]; v: ReturnType<typeof useBillPage> }) {
-  const { congress, type, name, sponsor, cosponsorCount, amendmentCount, relatedCount, cosponsorsQ, amendmentsQ, relatedQ, uniqActions, votes, section } = v;
+  const { congress, type, name, cosponsorCount, amendmentCount, relatedCount, cosponsorsQ, amendmentsQ, relatedQ, uniqActions, votes, section } = v;
   const would = useWhatItWouldDo(bill, arg, refreshKey);
   // ?tab=votes opens the other votes; after that the button decides.
   const [opened, setOpen] = useState<boolean>();
@@ -172,32 +173,33 @@ function BillBody({ bill, actions, actionsStatus, actionsError, arg, refreshKey,
       </DetailLayout>
 
       <View ref={tabsRef} collapsable={false}>
-        <Panel padded={false}>
+        <RecordSection title={MORE_ABOUT}>
           <Tabs selectedKey={v.tab} onSelectionChange={(k) => v.setTab(k as BillTab)}>
-            <TabList aria-label={`${name} sections`}>
+            {/* The first tab starts at the page's edge. */}
+            <TabList aria-label={`${name} sections`} style={{ marginHorizontal: -8 }}>
               {v.tabs.map(([k, text, count]) => (
                 <Tab key={k} id={k} count={count || undefined}>
                   {text}
                 </Tab>
               ))}
             </TabList>
-            <TabPanel id="cosponsors">
-              <CosponsorsTab sponsor={sponsor} count={cosponsorCount} state={cosponsorsQ} />
+            <TabPanel id="cosponsors" style={{ paddingTop: 20 }}>
+              <CosponsorsTab count={cosponsorCount} state={cosponsorsQ} />
             </TabPanel>
-            <TabPanel id="amendments">
+            <TabPanel id="amendments" style={{ paddingTop: 20 }}>
               <AmendmentsTab count={amendmentCount} state={amendmentsQ} congress={congress} />
             </TabPanel>
-            <TabPanel id="summaries">
+            <TabPanel id="summaries" style={{ paddingTop: 20 }}>
               <SummariesTab arg={arg} />
             </TabPanel>
-            <TabPanel id="text">
+            <TabPanel id="text" style={{ paddingTop: 20 }}>
               <TextTab arg={arg} refreshKey={refreshKey} />
             </TabPanel>
-            <TabPanel id="related">
+            <TabPanel id="related" style={{ paddingTop: 20 }}>
               <RelatedTab count={relatedCount} query={relatedQ} congress={congress} />
             </TabPanel>
           </Tabs>
-        </Panel>
+        </RecordSection>
       </View>
 
       <SupportCard bill={bill} cosponsorCount={cosponsorCount} state={cosponsorsQ} />

@@ -130,7 +130,7 @@ describe('BillScreen', () => {
     for (const tab of ['Cosponsors', 'Amendments', 'Summaries', 'Text', 'Related']) {
       await fireEvent.press(screen.getByRole('tab', { name: new RegExp(`^${tab}`) }));
       await waitFor(() => expect(screen.queryByText(/^Loading/)).toBeNull(), { timeout: 3000 });
-      if (tab === 'Summaries') await fireEvent.press(await screen.findByText(/▸/));
+      if (tab === 'Summaries') await fireEvent.press(await screen.findByRole('button', { name: /, Show$/ }));
       if (tab === 'Text') await fireEvent.press(await screen.findByText(/PDF/));
       await tapAll(screen, fireEvent as never, { skip: /refresh/i });
     }
@@ -208,7 +208,7 @@ describe('BillScreen', () => {
     });
     await renderWithStore(<BillScreen {...props} />);
     await screen.findAllByText(/active cosponsor/);
-    for (const f of ['Dem', 'All', 'Rep']) await fireEvent.press(screen.getByRole('radio', { name: f }));
+    for (const f of ['Democrats', 'All', 'Republicans']) await fireEvent.press(screen.getByRole('radio', { name: f }));
     expect(await screen.findByText('No cosponsors in this group.')).toBeTruthy();
     await fireEvent.press(screen.getByRole('tab', { name: /Amendments/ }));
     expect(await screen.findByText(/Amdt\. 1/)).toBeTruthy();
@@ -254,6 +254,27 @@ describe('BillScreen', () => {
     for (const [tab, empty] of [['Cosponsors', 'No cosponsors.'], ['Amendments', 'No amendments.'], ['Summaries', /No CRS summary/], ['Text', 'No text published yet.'], ['Related', 'No related bills.']] as const) {
       await fireEvent.press(screen.getByRole('tab', { name: new RegExp(`^${tab}`) }));
       expect(await screen.findByText(empty)).toBeTruthy();
+    }
+  });
+
+  test('the five tabs sit under "More about this bill", with roles and counts; an address opens its tab', async () => {
+    stub = stubFetch(routes());
+    await renderWithStore(<BillScreen {...props} tab="text" />);
+    expect(await screen.findByRole('header', { name: 'More about this bill' })).toBeTruthy();
+    expect(screen.getByLabelText('H.R. 1 sections').props).toMatchObject({ accessibilityRole: 'tablist', horizontal: true });
+    const tabs = screen.getAllByRole('tab');
+    expect(tabs.map((t) => t.props.testID)).toEqual(['tab-cosponsors', 'tab-amendments', 'tab-summaries', 'tab-text', 'tab-related']);
+    expect(screen.getByTestId('tab-related').props.accessibilityLabel).toBe('Related bills, 2');
+    expect(screen.getByTestId('tab-text').props.accessibilityState.selected).toBe(true);
+    expect(await screen.findByRole('link', { name: 'PDF' })).toBeTruthy();
+  });
+
+  test('with the demo key each tab still loads when chosen', async () => {
+    stub = stubFetch(routes());
+    await renderWithStore(<BillScreen {...props} />, { config: { demoKey: true } });
+    for (const [id, words] of [['cosponsors', /active cosponsors/], ['amendments', 'H.Amdt. 1'], ['summaries', /From the Congressional Research Service\.$/], ['text', 'Enrolled'], ['related', '118th Congress']] as const) {
+      await fireEvent.press(await screen.findByTestId(`tab-${id}`));
+      expect((await screen.findAllByText(words)).length).toBeGreaterThan(0);
     }
   });
 

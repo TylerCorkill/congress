@@ -16,6 +16,7 @@ import {
   type BillParams,
   type BillTab,
 } from '@congress/core/views/bill';
+import { MORE_ABOUT } from '@congress/core/views/billWords';
 import { CopyLink, RefreshButton, SourceCard } from '../page';
 import { ErrorBox } from '../ui';
 import { CosponsorSupport, ProgressCard } from './bill/charts';
@@ -142,7 +143,7 @@ function BillPage({
         </DetailLayout>
 
         <div id="bill-tabs" className="scroll-mt-4">
-          <RecordSection title="More about this bill">
+          <RecordSection title={MORE_ABOUT}>
             <Tabs selectedKey={v.tab} onSelectionChange={(k) => v.setTab(k as BillTab)}>
               <TabList aria-label={`${name} sections`} className="px-0!">
                 {v.tabs.map(([k, text, count]) => (

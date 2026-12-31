@@ -46,13 +46,14 @@ import { CitedText, KeyRequired, useOpen } from '../kit';
 type ViewRef = RefObject<ComponentRef<typeof View> | null>;
 
 // A link on its own line: underlined, at least 44pt tall.
-export function LineLink({ text, onPress, testID }: { text: string; onPress: () => void; testID?: string }) {
+export function LineLink({ text, onPress, testID, weight }: { text: string; onPress: () => void; testID?: string; weight?: 700 }) {
   return (
     <Text
       accessibilityRole="link"
       onPress={onPress}
       testID={testID}
       tone="accent"
+      weight={weight}
       style={{ alignSelf: 'flex-start', minHeight: MIN_TOUCH, paddingVertical: 10, textDecorationLine: 'underline' }}
     >
       {text}

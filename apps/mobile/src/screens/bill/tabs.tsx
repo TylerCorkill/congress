@@ -1,114 +1,95 @@
-import { useMemo, useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import type { GetBillRelatedBillsApiResponse, GetBillSummariesApiArg, GetBillTextsApiArg } from '@congress/api/generated';
-import type { BillAction, BillAmendment, BillCosponsor, BillDetail } from '@congress/api/types';
-import { sponsorName, sponsorTag } from '@congress/core/bills';
-import type { AsyncState } from '@congress/core/fetching';
-import { amdtLabel, clip, day, label, ordinal, partyKey, safeUrl } from '@congress/core/format';
-import { amendmentHref, apiHref, billHref, memberHref } from '@congress/core/routes';
-import { billAmendmentOutcome, useBillSummaries, useBillTexts } from '@congress/core/views/bill';
-import { Avatar, Button, Empty, Loading, Party, Pill, SegmentedControl } from '@congress/ui';
-import { MIN_TOUCH, Text, useTheme } from '@congress/ui/native';
-import { ErrorBox, openExternal, photoUrl } from '~/components/common';
+import type { BillAmendment, BillCosponsor } from '@congress/api/types';
+import { toError, type AsyncState } from '@congress/core/fetching';
+import {
+  billAmendmentRows,
+  billCosponsorView,
+  billRelatedRows,
+  billTextRows,
+  shownOfLine,
+  summaryHeading,
+  useBillSummaries,
+  useBillTexts,
+  type CosponsorFilter,
+  type CosponsorRow,
+} from '@congress/core/views/bill';
+import { BILL_TAB_WORDS as WORDS, FROM_CRS, SHOW_COSPONSORS } from '@congress/core/views/billWords';
+import { LoadingRows, Notice, RadioGroup, RecordList } from '@congress/ui';
+import { keepTags, MIN_TOUCH, Text, useLargeText, useTheme } from '@congress/ui/native';
+import { openExternal } from '~/components/common';
 import { SafeHtml } from '~/components/SafeHtml';
-import { CitedText, RowLink, rowStyle, TextLink, useOpen } from '../kit';
+import { CitedText, RowLink, useOpen } from '../kit';
+import { LineLink } from './story';
 
-// The bill screen's tab panels (apps/web/components/views/bill/tabs.tsx). Actions and votes
-// are sections of the page (./story).
+// The bill screen's tab panels (apps/web/components/views/bill/tabs.tsx): hairlines between
+// rows, words rather than tags. The rows' words are @congress/core/views/bill's. Actions and
+// votes are sections of the page (./story).
 
-const pad = { paddingHorizontal: 20, paddingVertical: 20, gap: 16 } as const;
+/** A hairline above each row but the first. */
+function useRowLine() {
+  const t = useTheme();
+  return (first: boolean) => (first ? { paddingBottom: 16 } : { paddingVertical: 16, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: t.colors.border });
+}
+
+const Empty = ({ children }: { children: ReactNode }) => <Notice>{children}</Notice>;
+const Failed = ({ title, error }: { title: string; error: unknown }) => (
+  <Notice urgent title={title}>
+    {toError(error).message}
+  </Notice>
+);
 
 // ---------- cosponsors ----------
 
-function PersonCard({ c }: { c: BillCosponsor }) {
+function Cosponsor({ c }: { c: CosponsorRow }) {
   const t = useTheme();
-  const sub = [
-    c.state && `${c.state}${c.district ? '-' + c.district : ''}`,
-    c.sponsorshipWithdrawnDate ? `withdrew ${day(c.sponsorshipWithdrawnDate)}` : c.isOriginalCosponsor ? 'original cosponsor' : c.sponsorshipDate && `joined ${day(c.sponsorshipDate)}`,
-  ]
-    .filter(Boolean)
-    .join(' · ');
   return (
     <RowLink
-      href={memberHref(c.bioguideId)}
-      label={`${sponsorName(c)}, ${partyKey(c.party)}. ${sub}`}
+      href={c.href}
+      label={[c.name, c.who, c.when].filter(Boolean).join(', ')}
       testID="member-row"
-      style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 8, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: t.colors.surface2, opacity: c.sponsorshipWithdrawnDate ? 0.55 : 1 }}
+      style={{ minHeight: MIN_TOUCH, gap: 2, paddingVertical: 12, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: t.colors.border }}
     >
-      <Party style={{ alignSelf: 'center' }} party={c.party} />
-      <View style={{ flex: 1 }}>
-        <Text weight={500}>{sponsorName(c)}</Text>
-        <Text token="small" tone="muted">
-          {sub}
-        </Text>
-      </View>
+      <Text tone="accent" style={{ textDecorationLine: 'underline' }}>
+        {c.name}
+      </Text>
+      <Text token="small" tone="muted">
+        {c.who}
+      </Text>
+      <Text token="small" tone="muted">
+        {c.when}
+      </Text>
     </RowLink>
   );
 }
 
-type Sponsor = NonNullable<BillDetail['sponsors']>[number];
-
-export function CosponsorsTab({ sponsor, count, state: q }: { sponsor?: Sponsor; count: number; state: AsyncState<BillCosponsor[]> }) {
+export function CosponsorsTab({ count, state: q }: { count: number; state: AsyncState<BillCosponsor[]> }) {
   const t = useTheme();
-  const [filter, setFilter] = useState<string>('all');
-  const cosponsors = q.data || [];
-  const active = cosponsors.filter((c) => !c.sponsorshipWithdrawnDate);
-  const withdrawn = cosponsors.filter((c) => c.sponsorshipWithdrawnDate);
-  const parties = new Set(active.map((c) => partyKey(c.party)));
-  const list = (filter === 'withdrawn' ? withdrawn : active).filter((c) => filter === 'all' || filter === 'withdrawn' || partyKey(c.party) === filter);
-  const filters: [string, string][] = [
-    ['all', 'All'],
-    ['D', 'Dem'],
-    ['R', 'Rep'],
-  ];
-  if (parties.has('I')) filters.push(['I', 'Ind']);
-  if (withdrawn.length) filters.push(['withdrawn', `Withdrawn (${withdrawn.length})`]);
-
+  const large = useLargeText();
+  const [filter, setFilter] = useState<CosponsorFilter>('all');
+  if (count === 0) return <Empty>{WORDS.cosponsors.empty}</Empty>;
+  if (q.loading) return <LoadingRows label={WORDS.cosponsors.loading} />;
+  if (q.error) return <Failed title={WORDS.cosponsors.failed} error={q.error} />;
+  const view = billCosponsorView(q.data ?? [], filter);
+  const columns = large || t.step === 'phone' ? 1 : t.step === 'tablet' ? 2 : 3;
+  // The support chart goes above the choices when it moves into this tab.
   return (
-    <View style={pad}>
-      {sponsor && (
-        <RowLink
-          href={memberHref(sponsor.bioguideId)}
-          label={`Sponsor: ${sponsorName(sponsor)}, ${sponsorTag(sponsor)}`}
-          testID="sponsor-card"
-          style={{ flexDirection: 'row', alignItems: 'center', gap: 14, borderRadius: t.radii.card, backgroundColor: t.colors.surface2, padding: 14 }}
-        >
-          <Avatar url={photoUrl(sponsor.bioguideId)} name={sponsor.fullName} />
-          <View style={{ flex: 1 }}>
-            <Text token="small" tone="muted">
-              Sponsor
-            </Text>
-            <Text weight={600}>{sponsorName(sponsor)}</Text>
-          </View>
-          <Party style={{ alignSelf: 'center' }} party={sponsor.party}>{sponsorTag(sponsor)}</Party>
-        </RowLink>
-      )}
-      {count === 0 ? (
-        <Empty>No cosponsors.</Empty>
-      ) : q.loading ? (
-        <Loading msg="Loading cosponsors…" />
-      ) : q.error ? (
-        <ErrorBox error={q.error} />
-      ) : (
-        <>
-          <View style={{ gap: 10 }}>
-            <Text token="control" weight={600} accessibilityRole="header">
-              {active.length.toLocaleString()} active cosponsor{active.length === 1 ? '' : 's'}
-            </Text>
-            <SegmentedControl aria-label="Show cosponsors" options={filters} value={filter} onChange={setFilter} />
-          </View>
-          {list.length ? (
-            <View style={t.wide ? { flexDirection: 'row', flexWrap: 'wrap', columnGap: 24 } : undefined}>
-              {list.map((c) => (
-                <View key={`${c.bioguideId}-${c.sponsorshipDate}`} style={t.wide ? { width: '47%' } : undefined}>
-                  <PersonCard c={c} />
-                </View>
-              ))}
+    <View style={{ gap: 16 }}>
+      <RadioGroup label={SHOW_COSPONSORS} options={view.filters} value={filter} onChange={setFilter} />
+      <Text weight={700} accessibilityRole="header">
+        {view.countLine}
+      </Text>
+      {view.rows.length ? (
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
+          {view.rows.map((c) => (
+            <View key={c.key} style={{ width: `${100 / columns}%`, paddingRight: columns > 1 ? 24 : 0 }}>
+              <Cosponsor c={c} />
             </View>
-          ) : (
-            <Empty>No cosponsors{filter === 'all' ? '' : ' in this group'}.</Empty>
-          )}
-        </>
+          ))}
+        </View>
+      ) : (
+        <Empty>{view.empty}</Empty>
       )}
     </View>
   );
@@ -116,41 +97,37 @@ export function CosponsorsTab({ sponsor, count, state: q }: { sponsor?: Sponsor;
 
 // ---------- amendments ----------
 
-const OUTCOME_TONE = { Adopted: 'law', Rejected: 'bad', Other: 'neutral' } as const;
-
 export function AmendmentsTab({ count, state: q, congress }: { count: number; state: AsyncState<BillAmendment[]>; congress: number }) {
   const t = useTheme();
-  if (!count) return <Empty>No amendments.</Empty>;
-  if (q.loading) return <Loading msg="Loading amendments…" />;
-  if (q.error) return <ErrorBox error={q.error} />;
-  const list = [...(q.data || [])].sort((a, b) => String(b.latestAction?.actionDate ?? '').localeCompare(String(a.latestAction?.actionDate ?? '')));
+  const open = useOpen();
+  const line = useRowLine();
+  if (!count) return <Empty>{WORDS.amendments.empty}</Empty>;
+  if (q.loading) return <LoadingRows label={WORDS.amendments.loading} />;
+  if (q.error) return <Failed title={WORDS.amendments.failed} error={q.error} />;
+  const rows = billAmendmentRows(q.data ?? [], congress);
+  const short = shownOfLine(rows.length, count);
   return (
     <View>
-      {list.map((a, i) => {
-        const outcome = billAmendmentOutcome(a.latestAction?.text);
-        return (
-          <View key={`${a.type}-${a.number}`} style={rowStyle(t, i === 0)}>
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 10 }}>
-              <TextLink href={amendmentHref(a.congress ?? congress, a.type, a.number)} weight={700}>
-                {amdtLabel(a.type, a.number)}
-              </TextLink>
-              {outcome !== 'Other' && <Pill tone={OUTCOME_TONE[outcome]}>{outcome}</Pill>}
-              {a.latestAction?.actionDate ? (
-                <Text token="small" tone="muted" num style={{ marginLeft: 'auto' }}>
-                  {day(a.latestAction.actionDate)}
-                </Text>
-              ) : null}
-            </View>
-            {a.purpose || a.description ? <Text token="control">{clip(a.purpose || a.description, 300)}</Text> : null}
-            {a.latestAction?.text ? <CitedText text={a.latestAction.text} congress={congress} date={a.latestAction.actionDate} token="small" tone="muted" /> : null}
+      {rows.map((a, i) => (
+        <View key={a.key} style={[line(i === 0), { gap: 4 }]}>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 12 }}>
+            <LineLink text={a.number} weight={700} onPress={() => open(a.href)} />
+            {a.outcome ? <Text weight={700}>{a.outcome}</Text> : null}
+            {a.date ? (
+              <Text token="small" tone="muted" num style={{ marginLeft: 'auto' }}>
+                {a.date}
+              </Text>
+            ) : null}
           </View>
-        );
-      })}
-      {list.length < count && (
-        <Text token="small" tone="muted" style={{ paddingHorizontal: 20, paddingVertical: 12 }}>
-          Showing the first {list.length.toLocaleString()} of {count.toLocaleString()}.
+          {a.purpose ? <Text>{keepTags(a.purpose)}</Text> : null}
+          {a.action ? <CitedText text={keepTags(a.action) as string} congress={congress} date={a.isoDate} token="small" tone="muted" /> : null}
+        </View>
+      ))}
+      {short ? (
+        <Text token="small" tone="muted" style={{ paddingTop: 12, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: t.colors.border }}>
+          {short}
         </Text>
-      )}
+      ) : null}
     </View>
   );
 }
@@ -161,29 +138,31 @@ export function SummariesTab({ arg }: { arg: GetBillSummariesApiArg }) {
   const t = useTheme();
   const { q, list } = useBillSummaries(arg);
   const [openIdx, setOpenIdx] = useState<Set<number>>(new Set());
-  if (q.isLoading) return <Loading msg="Loading summaries…" />;
-  if (q.error) return <ErrorBox error={q.error} />;
-  if (!list.length) return <Empty>No CRS summary yet. Summaries are written by the Congressional Research Service and often lag introduction by weeks.</Empty>;
+  if (q.isLoading) return <LoadingRows label={WORDS.summaries.loading} />;
+  if (q.error) return <Failed title={WORDS.summaries.failed} error={q.error} />;
+  if (!list.length) return <Empty>{WORDS.summaries.empty}</Empty>;
   const [latest, ...older] = list;
-  const head = (s: (typeof list)[number]) => `${s.actionDesc || 'Summary'} · ${day(s.actionDate)}`;
   return (
-    <View style={pad}>
+    <View style={{ gap: 16 }}>
       <Text token="small" tone="muted">
-        {head(latest)} · Congressional Research Service
+        {summaryHeading(latest)}. {FROM_CRS}
       </Text>
       <SafeHtml html={latest.text || ''} />
       {older.map((s, i) => {
         const on = openIdx.has(i);
+        const word = on ? 'Hide' : 'Show';
         return (
           <View key={i} style={{ borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: t.colors.border, paddingTop: 12, gap: 10 }}>
             <Pressable
               accessibilityRole="button"
+              accessibilityLabel={`${summaryHeading(s)}, ${word}`}
               accessibilityState={{ expanded: on }}
               onPress={() => setOpenIdx((m) => (m.has(i) ? new Set([...m].filter((x) => x !== i)) : new Set(m).add(i)))}
-              style={{ minHeight: MIN_TOUCH, justifyContent: 'center' }}
+              style={{ minHeight: MIN_TOUCH, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', columnGap: 12 }}
             >
-              <Text token="control" weight={500}>
-                {on ? '▾' : '▸'} {head(s)}
+              <Text>{summaryHeading(s)}</Text>
+              <Text tone="accent" style={{ textDecorationLine: 'underline' }}>
+                {word}
               </Text>
             </Pressable>
             {on && <SafeHtml html={s.text || ''} />}
@@ -197,33 +176,37 @@ export function SummariesTab({ arg }: { arg: GetBillSummariesApiArg }) {
 // ---------- text ----------
 
 export function TextTab({ arg, refreshKey }: { arg: GetBillTextsApiArg; refreshKey?: number }) {
-  const t = useTheme();
+  const line = useRowLine();
   const { q, list } = useBillTexts(arg, refreshKey);
-  if (q.isLoading) return <Loading msg="Loading text versions…" />;
-  if (q.error) return <ErrorBox error={q.error} />;
-  if (!list.length) return <Empty>No text published yet.</Empty>;
+  if (q.isLoading) return <LoadingRows label={WORDS.text.loading} />;
+  if (q.error) return <Failed title={WORDS.text.failed} error={q.error} />;
+  if (!list.length) return <Empty>{WORDS.text.empty}</Empty>;
   return (
     <View>
-      {list.map((v, i) => (
-        <View key={i} style={rowStyle(t, i === 0)}>
+      {billTextRows(list).map((v, i) => (
+        <View key={i} style={[line(i === 0), { gap: 4 }]}>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', columnGap: 16 }}>
-            <Text token="control" weight={500}>
-              {v.type || 'Text'}
-            </Text>
+            <Text>{v.type}</Text>
             {v.date ? (
               <Text token="small" tone="muted" num>
-                {day(v.date)}
+                {v.date}
               </Text>
             ) : null}
           </View>
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-            {(v.formats || [])
-              .filter((f) => safeUrl(f.url))
-              .map((f) => (
-                <Button key={f.url} onPress={() => openExternal(f.url)} accessibilityHint="Opens in the browser">
-                  {`${f.type || 'Link'} ↗︎`}
-                </Button>
-              ))}
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: 16 }}>
+            {v.formats.map((f) => (
+              <Pressable
+                key={f.url}
+                accessibilityRole="link"
+                accessibilityHint="Opens outside the app"
+                onPress={() => openExternal(f.url)}
+                style={({ pressed }) => [{ minHeight: MIN_TOUCH, minWidth: MIN_TOUCH, justifyContent: 'center' }, pressed && { opacity: 0.6 }]}
+              >
+                <Text tone="accent" style={{ textDecorationLine: 'underline' }}>
+                  {f.label}
+                </Text>
+              </Pressable>
+            ))}
           </View>
         </View>
       ))}
@@ -242,55 +225,23 @@ export function RelatedTab({
   query: { data?: GetBillRelatedBillsApiResponse; isLoading: boolean; isFetching: boolean; error?: unknown };
   congress: number;
 }) {
-  const t = useTheme();
-  if (!count) return <Empty>No related bills.</Empty>;
-  if (q.isLoading || (q.isFetching && !q.data)) return <Loading msg="Loading related bills…" />;
-  if (q.error) return <ErrorBox error={q.error} />;
-  const list = q.data?.relatedBills || [];
+  if (!count) return <Empty>{WORDS.related.empty}</Empty>;
+  if (q.isLoading || (q.isFetching && !q.data)) return <LoadingRows label={WORDS.related.loading} />;
+  if (q.error) return <Failed title={WORDS.related.failed} error={q.error} />;
   return (
-    <View>
-      {list.map((r, i) => {
-        const latest = r.latestAction ?? r.lastestAction;
-        const name = label(r.type, r.number);
-        const by = [...new Set((r.relationshipDetails || []).map((d) => d.identifiedBy).filter(Boolean))].join(', ');
-        return (
-          <RowLink
-            key={`${r.congress}-${r.type}-${r.number}`}
-            href={billHref(r.congress, r.type, r.number)}
-            testID="bill-row"
-            label={[name, r.congress !== congress ? `${ordinal(Number(r.congress))} Congress` : '', (r.relationshipDetails || []).map((d) => d.type).join(', '), r.title, latest?.text].filter(Boolean).join('. ')}
-            style={rowStyle(t, i === 0)}
-          >
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
-              <Text weight={700} tone="accent" num>
-                {name}
-              </Text>
-              {r.congress !== congress ? (
-                <Text token="small" tone="muted">
-                  {ordinal(Number(r.congress))} Congress
-                </Text>
-              ) : null}
-              {r.relationshipDetails?.map((d, j) => (
-                <Pill key={j}>{d.type}</Pill>
-              ))}
-            </View>
-            {r.title ? <Text token="control">{r.title}</Text> : null}
-            {latest?.text ? (
-              <Text token="small" tone="muted">
-                <Text token="small" num>
-                  {day(latest.actionDate)}
-                </Text>{' '}
-                · {latest.text}
-              </Text>
-            ) : null}
-            {by ? (
-              <Text token="small" tone="muted">
-                Identified by {by}
-              </Text>
-            ) : null}
-          </RowLink>
-        );
-      })}
-    </View>
+    <RecordList
+      statusLayout="sentence"
+      records={billRelatedRows(q.data?.relatedBills ?? [], congress).map((r) => ({
+        key: r.key,
+        // Without a title the number takes its place, so that the row still has a link.
+        number: r.title ? [r.number, r.congress].filter(Boolean).join(', ') : r.congress,
+        title: r.title || r.number,
+        href: r.href,
+        meta: [r.relationship, r.identifiedBy].filter(Boolean).join(' · '),
+        status: keepTags(r.action),
+        date: r.date,
+        testID: 'bill-row',
+      }))}
+    />
   );
 }
