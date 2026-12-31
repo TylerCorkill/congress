@@ -278,3 +278,131 @@ describe('useBoundRecord', () => {
     expect(b.result.current.m).toBeUndefined();
   });
 });
+
+describe('useBoundRecord, the rebuilt page', () => {
+  const day = (y: number, m: number, d: number) => `/api/cg/bound-congressional-record/${y}/${m}/${d}`;
+  const record = (extra = {}) => ({ body: { boundCongressionalRecord: [{ date: '1947-03-17', volumeNumber: 93, congress: 80, sessionNumber: 1, ...extra }] } });
+  const none = { body: { boundCongressionalRecord: [] } };
+  const dates = () => stub.calls.map((c) => c.path.replace('/api/cg/bound-congressional-record/', ''));
+  const load = (year = 1947, month = 3, dd = 17, config?: { demoKey: boolean }) => renderHookWithStore(() => useBoundRecord({ year, month, day: dd }), config && { config });
+
+  const sections = [
+    { name: 'Senate', startPage: 2102, endPage: 2137 },
+    { name: 'House', startPage: 2137, endPage: 2150 },
+    { name: 'House', startPage: 2151, endPage: 2166 },
+  ];
+  const pdf = [{ type: 'PDF', url: 'https://x.gov/d.pdf' }];
+
+  test('parts, band and facts', async () => {
+    stub = stubFetch({
+      [day(1947, 3, 17)]: record({ sections: [...sections, { name: 'Daily Digest', startPage: 3, endPage: 29 }], dailyDigest: { text: pdf } }),
+    });
+    const { result } = load();
+    await waitFor(() => expect(result.current.m).toBeTruthy());
+    const m = result.current.m!;
+    expect(m.band).toEqual({ number: 'Congressional Record, Volume 93', status: '80th Congress, first session' });
+    expect(m.parts).toEqual([
+      { name: 'Senate', range: '2102 to 2137', count: '36 pages', href: null, files: [] },
+      { name: 'House of Representatives', range: '2137 to 2166', count: '30 pages', href: null, files: [] },
+      { name: 'Daily Digest', range: '3 to 29', count: '27 pages', href: 'https://x.gov/d.pdf', files: [{ label: 'PDF' }] },
+    ]);
+    expect(m.glance).toEqual([
+      { label: 'Volume', value: '93' },
+      { label: 'Congress', value: '80th' },
+      { label: 'Session', value: 'First' },
+      { label: 'Pages', value: '2102 to 2166' },
+    ]);
+    expect(result.current.allHref).toBe('/browse/bound-record');
+  });
+
+  test('one page, several files, odd sessions and missing values', async () => {
+    const files = [...pdf, { type: 'PDF', url: 'https://x.gov/e.pdf' }, { type: 'Formatted Text', url: 'https://x.gov/t.htm' }];
+    stub = stubFetch({
+      [day(1947, 3, 17)]: record({ sessionNumber: 5, volumeNumber: undefined, sections: [{ name: 'Senate', startPage: 7, endPage: 7, text: files }, { name: 'Other' }] }),
+      [day(1947, 3, 18)]: record({ sessionNumber: 7, congress: undefined }),
+      [day(1947, 3, 19)]: record({ sessionNumber: undefined }),
+    });
+    const a = load();
+    await waitFor(() => expect(a.result.current.m).toBeTruthy());
+    const m = a.result.current.m!;
+    expect(m.band).toEqual({ number: 'Congressional Record', status: '80th Congress, session 5' });
+    expect(m.parts[0]).toMatchObject({ range: '7', count: '1 page', href: 'https://x.gov/d.pdf' });
+    expect(m.parts[0].files.map((f) => f.label)).toEqual(['PDF 1', 'PDF 2', 'Text']);
+    expect(m.parts[1]).toEqual({ name: 'Other', range: '', count: '', href: null, files: [] });
+    expect(m.glance.map((f) => f.value)).toEqual(['', '80th', '5', '7']);
+    const b = load(1947, 3, 18);
+    await waitFor(() => expect(b.result.current.m).toBeTruthy());
+    expect(b.result.current.m!.band.status).toBeUndefined();
+    expect(b.result.current.m!.glance.map((f) => f.value)).toEqual(['93', '', '7', '']);
+    const c = load(1947, 3, 19);
+    await waitFor(() => expect(c.result.current.m).toBeTruthy());
+    expect(c.result.current.m!.band.status).toBe('80th Congress');
+    expect(c.result.current.m!.glance[2].value).toBe('');
+  });
+
+  test('nearby: the closest day within four each way', async () => {
+    stub = stubFetch({
+      [day(1947, 3, 17)]: record(),
+      [day(1947, 3, 16)]: none,
+      [day(1947, 3, 15)]: none,
+      [day(1947, 3, 14)]: none,
+      [day(1947, 3, 13)]: record(),
+      [day(1947, 3, 18)]: record(),
+    });
+    const { result } = load();
+    await waitFor(() => expect(result.current.nearby).toHaveLength(2));
+    expect(result.current.nearby.map((x) => x.href)).toEqual(['/bound-congressional-record/1947/3/13', '/bound-congressional-record/1947/3/18']);
+    expect(result.current.nearby[1].label).toContain('March 18, 1947');
+  });
+
+  test('nearby: none one way after four requests; a "not found" day is looked past', async () => {
+    stub = stubFetch({
+      [day(1947, 3, 17)]: record(),
+      [day(1947, 3, 16)]: none,
+      [day(1947, 3, 15)]: none,
+      [day(1947, 3, 14)]: none,
+      [day(1947, 3, 13)]: none,
+      [day(1947, 3, 18)]: { status: 404, body: { error: 'Not found' } },
+      [day(1947, 3, 19)]: record(),
+    });
+    const { result } = load();
+    await waitFor(() => expect(result.current.nearby).toHaveLength(1));
+    expect(result.current.nearby[0].href).toBe('/bound-congressional-record/1947/3/19');
+    expect(dates().sort()).toEqual(['1947/3/13', '1947/3/14', '1947/3/15', '1947/3/16', '1947/3/17', '1947/3/18', '1947/3/19']);
+  });
+
+  test('nearby: a failed lookup ends that direction and leaves the page', async () => {
+    stub = stubFetch({
+      [day(1947, 3, 17)]: record({ sections }),
+      [day(1947, 3, 16)]: { status: 500, body: { error: 'boom' } },
+      [day(1947, 3, 18)]: record(),
+    });
+    const { result } = load();
+    await waitFor(() => expect(result.current.nearby).toHaveLength(1));
+    expect(result.current.nearby[0].href).toBe('/bound-congressional-record/1947/3/18');
+    expect(dates()).not.toContain('1947/3/15');
+    expect(result.current.m?.parts).toHaveLength(2);
+  });
+
+  test.each([
+    [[1943, 1, 1], '1942/12/31', '1943/1/2'],
+    [[1944, 2, 29], '1944/2/28', '1944/3/1'],
+  ] as const)('nearby across a month or year boundary: %p', async ([y, m, d], before, after) => {
+    stub = stubFetch({
+      [day(y, m, d)]: record(),
+      [`/api/cg/bound-congressional-record/${before}`]: record(),
+      [`/api/cg/bound-congressional-record/${after}`]: record(),
+    });
+    const { result } = load(y, m, d);
+    await waitFor(() => expect(result.current.nearby).toHaveLength(2));
+    expect(result.current.nearby.map((x) => x.href)).toEqual([`/bound-congressional-record/${before}`, `/bound-congressional-record/${after}`]);
+  });
+
+  test('nearby: nothing is asked in demo mode', async () => {
+    stub = stubFetch({ [day(1947, 3, 17)]: record() });
+    const { result } = load(1947, 3, 17, { demoKey: true });
+    await waitFor(() => expect(result.current.m).toBeTruthy());
+    expect(result.current.nearby).toEqual([]);
+    expect(dates()).toEqual(['1947/3/17']);
+  });
+});

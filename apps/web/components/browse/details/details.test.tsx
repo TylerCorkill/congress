@@ -413,14 +413,37 @@ describe('Record pages', () => {
     expect(screen.getByText('No articles.')).toBeInTheDocument();
   });
 
-  test('BoundRecordView with and without sections', () => {
-    const m = { crumbs, eyebrow: 'Bound', title: 'Bound Record', sub: 's', sections: [card()], empty: 'None bound.', apiPath: 'bound-congressional-record/2020/1/1' };
-    set(recordHooks.useBoundRecord, { q: ok, m });
-    const { unmount } = renderWithStore(<BoundRecordView year={2020} month={1} day={1} />);
-    expect(screen.getByText('Senate')).toBeInTheDocument();
+  test('BoundRecordView: the band, the parts and the frames', () => {
+    const part = (name: string, over = {}) => ({ name, range: '1 to 2', count: '2 pages', href: null, files: [], ...over });
+    const m = {
+      title: 'Monday, March 17, 1947',
+      band: { number: 'Congressional Record, Volume 93', status: '80th Congress, first session' },
+      parts: [
+        part('Senate'),
+        part('Daily Digest', { href: 'https://x.gov/d.pdf', files: [{ label: 'PDF' }] }),
+        part('Extensions of Remarks', { href: 'https://x.gov/1.pdf', files: [{ label: 'PDF 1', url: 'https://x.gov/1.pdf' }] }),
+      ],
+      glance: [{ label: 'Volume', value: '93' }, { label: 'Pages', value: '' }],
+      empty: 'None bound.',
+      apiPath: 'bound-congressional-record/1947/3/17',
+    };
+    const nearby = [{ label: 'Tuesday, March 18, 1947', href: '/bound-congressional-record/1947/3/18' }];
+    set(recordHooks.useBoundRecord, { q: ok, m, nearby, allHref: '/browse/bound-record' });
+    const { unmount } = renderWithStore(<BoundRecordView year={1947} month={3} day={17} />);
+    expect(screen.getByRole('heading', { level: 1, name: m.title })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Copy link' })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Senate' })).toBeNull();
+    expect(screen.getByRole('link', { name: 'Daily Digest' })).toHaveAttribute('href', 'https://x.gov/d.pdf');
+    expect(screen.getAllByText('PDF')).toHaveLength(1);
+    expect(screen.queryByRole('link', { name: 'PDF' })).toBeNull();
+    expect(screen.getByRole('link', { name: 'PDF 1' })).toHaveAttribute('href', 'https://x.gov/1.pdf');
+    expect(screen.queryByText('Pages')).toBeNull();
+    expect(screen.getByRole('link', { name: nearby[0].label })).toHaveAttribute('href', nearby[0].href);
+    expect(screen.getByRole('link', { name: 'All bound volumes' })).toHaveAttribute('href', '/browse/bound-record');
     unmount();
-    set(recordHooks.useBoundRecord, { q: ok, m: { ...m, sections: [] } });
-    renderWithStore(<BoundRecordView year={2020} month={1} day={1} />);
+    set(recordHooks.useBoundRecord, { q: ok, m: { ...m, parts: [] }, nearby: [], allHref: '/browse/bound-record' });
+    renderWithStore(<BoundRecordView year={1947} month={3} day={17} />);
     expect(screen.getByText('None bound.')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'All bound volumes' })).toBeInTheDocument();
   });
 });
