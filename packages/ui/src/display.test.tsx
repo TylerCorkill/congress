@@ -272,6 +272,11 @@ describe('StateTileMap', () => {
     render(<StateTileMap tiles={tiles} aria-label="x" />);
     expect(screen.getByText('41', { selector: 'a span' })).toHaveClass('max-tablet:sr-only');
   });
+  test('numbers={false} leaves them to be read, at every width', () => {
+    render(<StateTileMap tiles={tiles} aria-label="x" numbers={false} />);
+    expect(screen.getByText('41', { selector: 'a span' })).toHaveClass('sr-only');
+    expect(screen.getByText('41', { selector: 'a span' })).not.toHaveClass('max-tablet:sr-only');
+  });
   test('Tab reaches every linked tile with the focus ring, and Enter opens it, keeping the scroll position', async () => {
     const user = userEvent.setup();
     const navigate = jest.fn();

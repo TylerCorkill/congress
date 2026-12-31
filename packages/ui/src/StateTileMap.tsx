@@ -23,7 +23,7 @@ const STEPS = [
 const PLAIN = 'bg-bg text-muted';
 const toneOf = (step: number) => STEPS[step] ?? PLAIN;
 
-export function StateTileMap({ tiles, unit, routerOptions, className, 'aria-label': ariaLabel }: StateTileMapProps) {
+export function StateTileMap({ tiles, unit, numbers = true, routerOptions, className, 'aria-label': ariaLabel }: StateTileMapProps) {
   const { stepOf, legend } = stateScale(tiles);
   const tile =
     'relative flex size-full flex-col items-center justify-center border border-mark text-chart leading-tight font-bold no-underline tablet:text-caption';
@@ -37,7 +37,7 @@ export function StateTileMap({ tiles, unit, routerOptions, className, 'aria-labe
           const body = (
             <>
               {t.code}{' '}
-              <span className="num text-chart font-normal max-tablet:sr-only">{t.value == null ? <span aria-hidden="true">{shown}</span> : shown}</span>
+              <span className={cx('num text-chart font-normal', numbers ? 'max-tablet:sr-only' : 'sr-only')}>{t.value == null ? <span aria-hidden="true">{shown}</span> : shown}</span>
               <span className="sr-only">. {t.label}</span>
             </>
           );

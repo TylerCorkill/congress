@@ -187,7 +187,7 @@ describe('FingerprintScreen', () => {
     stub = stubFetch({ '/api/fingerprint/103': { body: big() } });
     await renderWithStore(<FingerprintScreen {...props(103, { party: 'R' })} />);
     expect(await screen.findByText('Share of each area')).toBeTruthy();
-    await fireEvent.press(screen.getByRole('radio', { name: 'Total' }));
+    await fireEvent.press(screen.getByRole('radio', { name: 'Per member' }));
     await sweep();
   });
 
@@ -204,7 +204,7 @@ describe('FingerprintScreen', () => {
     expect(await screen.findByText('Compared with all Republicans')).toBeTruthy();
   });
 
-  test('a tablet’s delegation draws a bar beside each count', async () => {
+  test('a tablet shows the same member rows', async () => {
     await sized(1024);
     stub = stubFetch({ '/api/fingerprint/118': { body: fingerprint() } });
     await renderWithStore(<FingerprintScreen {...props(118, { state: 'TX' })} />);

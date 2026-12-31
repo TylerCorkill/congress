@@ -8,8 +8,9 @@ import type { StateTile, StateTileMapProps } from './StateTileMap.types';
 
 // Native StateTileMap (StateTileMap.tsx): the same 12 × 8 tile grid and legend. Tiles fill
 // the width down to MIN_TILE, then the grid keeps that size and scrolls sideways. A tile
-// with href is a link through the app's Navigator. Each tile reads as its code, the number
-// shown and the label ("OR 41. Oregon: 12 bills per member").
+// with href is a link through the app's Navigator. With numbers={false} the tiles show only
+// their codes and always fit the width, however small. Each tile reads as its code, the
+// number and the label ("OR 41. Oregon: 12 bills per member").
 export type { StateTile, StateTileMapProps };
 
 const COLS = 12;
@@ -28,7 +29,7 @@ const tone = (t: Theme, step: number) => {
   return { bg: t.color(bg), fg: t.color(fg) };
 };
 
-export function StateTileMap({ tiles, unit, routerOptions, 'aria-label': ariaLabel, style }: StateTileMapProps & { style?: StyleProp<ViewStyle> }) {
+export function StateTileMap({ tiles, unit, numbers = true, routerOptions, 'aria-label': ariaLabel, style }: StateTileMapProps & { style?: StyleProp<ViewStyle> }) {
   const t = useTheme();
   const nav = useNavigator();
   const [width, setWidth] = useState(0);
@@ -36,7 +37,8 @@ export function StateTileMap({ tiles, unit, routerOptions, 'aria-label': ariaLab
   const scale = Math.min(maxScale.chart, Math.max(1, useWindowDimensions().fontScale));
   const swatch = 14 * scale;
   const { stepOf, legend } = stateScale(tiles);
-  const size = Math.min(MAX_TILE, Math.max(Math.round(MIN_TILE * scale), Math.floor((width - GAP * (COLS - 1)) / COLS)));
+  const fit = Math.floor((width - GAP * (COLS - 1)) / COLS);
+  const size = Math.min(MAX_TILE, numbers ? Math.max(Math.round(MIN_TILE * scale), fit) : fit);
   const gridW = size * COLS + GAP * (COLS - 1);
   const gridH = size * ROWS + GAP * (ROWS - 1);
   return (
@@ -50,6 +52,7 @@ export function StateTileMap({ tiles, unit, routerOptions, 'aria-label': ariaLab
                   key={tile.code}
                   tile={tile}
                   size={size}
+                  numbers={numbers}
                   {...tone(t, tile.value == null ? -1 : stepOf(tile.value))}
                   onPress={tile.href ? () => nav.push(tile.href!, routerOptions) : undefined}
                 />
@@ -77,7 +80,7 @@ export function StateTileMap({ tiles, unit, routerOptions, 'aria-label': ariaLab
   );
 }
 
-function Tile({ tile, size, bg, fg, onPress }: { tile: StateTile; size: number; bg: string; fg: string; onPress?: () => void }) {
+function Tile({ tile, size, numbers, bg, fg, onPress }: { tile: StateTile; size: number; numbers: boolean; bg: string; fg: string; onPress?: () => void }) {
   const t = useTheme();
   const focus = useFocusRing();
   const shown = tileText(tile);
@@ -91,7 +94,7 @@ function Tile({ tile, size, bg, fg, onPress }: { tile: StateTile; size: number; 
     alignItems: 'center',
     justifyContent: 'center',
     // room between a tile's number and its edges, at any text size
-    paddingHorizontal: 4,
+    paddingHorizontal: numbers ? 4 : 1,
     // The chosen state: a ring inside the tile, in its text colour.
     borderWidth: tile.current ? CHOSEN : 1,
     borderColor: tile.current ? fg : t.colors.mark,
@@ -102,9 +105,11 @@ function Tile({ tile, size, bg, fg, onPress }: { tile: StateTile; size: number; 
       <Text token="chart" weight={700} style={{ color: fg, lineHeight: 16 }} maxFontSizeMultiplier={maxScale.chart} {...FIT}>
         {tile.code}
       </Text>
-      <Text token="chart" weight={400} num style={{ color: fg }} maxFontSizeMultiplier={maxScale.chart} {...FIT}>
-        {shown}
-      </Text>
+      {numbers ? (
+        <Text token="chart" weight={400} num style={{ color: fg }} maxFontSizeMultiplier={maxScale.chart} {...FIT}>
+          {shown}
+        </Text>
+      ) : null}
     </>
   );
   return onPress ? (

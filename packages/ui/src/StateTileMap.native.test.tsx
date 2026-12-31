@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from '@jest/globals';
 import { Dimensions, StyleSheet } from 'react-native';
-import { fireEvent, renderWithStore, screen } from '@congress/test-utils/native';
+import { fireEvent, renderWithStore, screen, within } from '@congress/test-utils/native';
 import { StateTileMap, type StateTile } from './StateTileMap.native';
 import { colors } from './tokens.generated';
 
@@ -19,6 +19,16 @@ async function layout(width: number) {
 
 describe('StateTileMap', () => {
   const legend = () => screen.getAllByLabelText(/^[\d.,]+( to [\d.,]+)?$/).map((n) => n.props.accessibilityLabel);
+
+  test('without numbers the tiles fit the width under 44 points, and still read them', async () => {
+    await renderWithStore(<StateTileMap tiles={tiles} aria-label="m" numbers={false} />);
+    await layout(358);
+    // the number is left out of the tile and still read
+    const or = screen.getByRole('link', { name: 'OR 12. Oregon: 12 bills per member' });
+    expect(box(/^OR/)).toMatchObject({ width: 26, height: 26, paddingHorizontal: 1 });
+    expect(within(or).getByText('OR')).toBeTruthy();
+    expect(within(or).queryByText('12')).toBeNull();
+  });
 
   test('draws nothing but the legend until it has a width', async () => {
     await renderWithStore(<StateTileMap tiles={tiles} unit="bills per member" aria-label="Bills per member" />);
