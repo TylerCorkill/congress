@@ -235,6 +235,19 @@ describe('SubList', () => {
     expect(screen.getByRole('link', { name: 'Older' })).toBeInTheDocument();
   });
 
+  test('with `past`, nothing to show is a plain line: past the last row, or the empty words', () => {
+    useSub.mockReturnValue(sub({ items: [], total: 30 }));
+    const { rerender } = renderWithStore(<SubList {...props} offset={500} past="Past the end" />);
+    expect(screen.getByText('Past the end')).toBeInTheDocument();
+    expect(screen.queryByText('None here')).toBeNull();
+    // the pager leads back, even from a list of a single page
+    expect(screen.getByRole('link', { name: 'Previous page' })).toBeInTheDocument();
+    useSub.mockReturnValue(sub({ items: [], total: 0 }));
+    rerender(<SubList {...props} past="Past the end" />);
+    expect(screen.getByText('None here')).toBeInTheDocument();
+    expect(screen.queryByRole('link')).toBeNull();
+  });
+
   test('an oldest-first list of more than one page shows its newest records first, and pages older', async () => {
     useSub.mockImplementation(jest.requireActual<typeof detailHooks>('@congress/core/browse/details').useSubList);
     const all = Array.from({ length: 60 }, (_, i) => ({ n: i + 1 }));
