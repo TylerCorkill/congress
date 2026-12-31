@@ -268,7 +268,7 @@ describe('voteListRow', () => {
   });
 
   test('a Senate bill vote takes the bill title, never senate.gov’s text', () => {
-    expect(voteListRow(senate(), { billTitle: 'Appropriations Act' })).toMatchObject({ title: 'Appropriations Act', question: 'On the Motion', result: 'Motion Agreed to', measureHref: '/bill/119/hr/1520' });
+    expect(voteListRow(senate(), { billTitle: 'Appropriations Act' })).toMatchObject({ title: 'Appropriations Act', question: 'On the motion', result: 'Motion Agreed to', measureHref: '/bill/119/hr/1520' });
     expect(voteListRow(senate()).title).toBe('H.R. 1520');
   });
 
@@ -280,7 +280,7 @@ describe('voteListRow', () => {
 
   test('a treaty takes senate.gov’s text, else the question', () => {
     expect(voteListRow(senate({ issue: 'Treaty Doc. 117-3', title: 'Protocol with Finland' })).title).toBe('Protocol with Finland');
-    expect(voteListRow(senate({ issue: 'Treaty Doc. 117-3', title: '' }))).toMatchObject({ title: 'On the Motion', question: '' });
+    expect(voteListRow(senate({ issue: 'Treaty Doc. 117-3', title: '' }))).toMatchObject({ title: 'On the motion', question: '' });
   });
 
   test('amendment votes: the bill title, the amendment and its author in the question', () => {
