@@ -14,7 +14,7 @@ import { factItems, linkedGroups } from './recordParts';
 // Routes mirror the congress.gov API path (app/nomination/[congress]/[id], ...), so apiHref() links straight here.
 
 export function AmendmentView({ congress, type, number }: { congress: number; type: string; number: string }) {
-  const { q, name, m, actions, cosponsors, amendments, amendmentItems, text, refs } = useAmendment({ congress, type, number });
+  const { q, name, m, actions, cosponsors, amendments, amendmentItems, text, refs, refresh } = useAmendment({ congress, type, number });
   return (
     <Main q={{ ...q, data: m }} msg={`Loading ${name}…`} notFound="Amendment not found.">
       {({ a, target, outcome, ...m }) => (
@@ -67,12 +67,12 @@ export function AmendmentView({ congress, type, number }: { congress: number; ty
             {!!a.cosponsors?.count && (
               <Panel className="flex flex-col gap-3.5">
                 <PanelHead title="Cosponsors" aside={<span className="num text-small text-muted">{a.cosponsors.count.toLocaleString()}</span>} />
-                <PanelState state={cosponsors}>{() => <MemberCards list={cosponsors.data || []} />}</PanelState>
+                <PanelState state={cosponsors} onRetry={refresh}>{() => <MemberCards list={cosponsors.data || []} />}</PanelState>
               </Panel>
             )}
             {!!a.amendmentsToAmendment?.count && (
               <ListPanel title="Amendments to this amendment">
-                <PanelState state={amendments}>
+                <PanelState state={amendments} onRetry={refresh}>
                   {() => (
                     <ul className="m-0 list-none p-0">
                       {amendmentItems.map((x) => (
@@ -91,7 +91,7 @@ export function AmendmentView({ congress, type, number }: { congress: number; ty
             )}
             {!!a.textVersions?.count && (
               <ListPanel title="Text">
-                <PanelState state={{ loading: text.isLoading, error: text.error }}>
+                <PanelState state={{ loading: text.isLoading, error: text.error }} onRetry={refresh}>
                   {() => (
                     <ul className="m-0 list-none p-0">
                       {(text.data?.textVersions || []).map((v, i) => (
@@ -106,7 +106,7 @@ export function AmendmentView({ congress, type, number }: { congress: number; ty
                 </PanelState>
               </ListPanel>
             )}
-            {!!a.actions?.count && <ActionsPanel state={actions} congress={congress} />}
+            {!!a.actions?.count && <ActionsPanel state={actions} congress={congress} onRetry={refresh} />}
           </DetailLayout>
         </>
       )}
