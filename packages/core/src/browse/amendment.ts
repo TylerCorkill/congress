@@ -144,6 +144,7 @@ export function useAmendment({ congress, type, number }: { congress: number; typ
         return {
           key: String(i),
           date: day(e.actions[0]!.actionDate),
+          ...(e.actions[0]!.actionDate ? { isoDate: e.actions[0]!.actionDate } : {}),
           text: e.plain ? e.said : official,
           ...(e.plain ? { official } : {}),
           ...(v ? { vote: voteLink(v) } : {}),

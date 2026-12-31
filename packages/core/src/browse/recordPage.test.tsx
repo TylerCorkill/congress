@@ -362,7 +362,7 @@ describe('useAmendment page', () => {
     expect(page.otherVotes).toEqual([]);
     expect(page.history[0]).toMatchObject({ date: 'Jul 1, 2025', text: 'Not agreed to in the Senate by a yea-nay vote, 45 to 55.', official: failed.text, vote: { label: 'Senate vote 369', href: '/vote/senate/119/1/369' } });
     // The offering line is listed once, in its bare official words.
-    expect(page.history.slice(1)).toEqual([{ key: '1', date: 'Jul 1, 2025', text: actions[3]!.text }]);
+    expect(page.history.slice(1)).toEqual([{ key: '1', date: 'Jul 1, 2025', isoDate: '2025-07-01', text: actions[3]!.text }]);
     expect(page.facts[0]).toEqual({ label: 'Amends', values: [{ text: 'S.Amdt. 2848', href: '/amendment/119/samdt/2848' }, { text: 'H.R. 1', href: '/bill/119/hr/1' }] });
     expect(texts(page.facts).slice(1)).toEqual([
       ['Chamber', 'Senate'],
