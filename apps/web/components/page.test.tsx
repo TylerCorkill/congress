@@ -80,6 +80,7 @@ describe('headers', () => {
     );
     expect(screen.getByRole('heading', { name: 'T' })).toHaveClass('text-title');
     for (const t of ['E', 'S', 'sub line', 'act', 'lead']) expect(screen.getByText(t)).toBeInTheDocument();
+    expect(screen.getByText('sub line')).toHaveClass('[&_a]:underline');
     rerender(<DetailHeader title="Plain" />);
     expect(screen.getByRole('heading', { name: 'Plain' })).not.toHaveClass('text-title');
     expect(container.querySelector('.text-muted')).toBeNull();

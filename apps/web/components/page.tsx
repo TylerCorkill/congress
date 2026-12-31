@@ -112,7 +112,8 @@ export function DetailHeader({
           </div>
         )}
         <h1 className={size === 'md' ? 'text-title md:text-display-sm' : undefined}>{title}</h1>
-        {sub && <div className="text-body text-muted">{sub}</div>}
+        {/* A link in this line is underlined: its colour is too close to the words around it. */}
+        {sub && <div className="text-body text-muted [&_a]:underline">{sub}</div>}
       </div>
       {actions && <div className="flex flex-[1_1_240px] flex-wrap justify-end gap-2 max-md:justify-start">{actions}</div>}
     </section>

@@ -109,6 +109,7 @@ describe('AmendmentScreen details', () => {
     expect(screen.queryByText(/Open on congress.gov/)).toBeNull();
     expect(screen.getAllByText('Amends').length).toBeGreaterThan(0);
     expect(screen.getAllByText('H.R. 1').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('H.R. 1')[0]).toHaveStyle({ textDecorationLine: 'underline' });
     expect(screen.queryByText('One Big Beautiful Bill Act')).toBeNull();
     await waitFor(() => expect(screen.queryByText(/^Loading/)).toBeNull());
     expect(screen.getByText('Text')).toBeTruthy();
@@ -156,6 +157,7 @@ describe('CommitteeScreen', () => {
     expect(screen.getByText('Loading committee…')).toBeTruthy();
     release();
     expect(await screen.findByText('Former committee')).toBeTruthy();
+    expect(screen.getAllByText('Parent')[0]).toHaveStyle({ textDecorationLine: 'underline' });
     await waitFor(() => expect(screen.getAllByTestId('collection-row').length).toBeGreaterThan(0));
     await sweep();
     expect(navigator.push).toHaveBeenCalled();

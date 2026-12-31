@@ -51,17 +51,19 @@ export function VotesScreen(props: VotesParams) {
           ) : undefined
         }
       >
-        <PartyLine v={v} />
-        <View style={{ gap: t.spacing.unit * 3 }}>
-          <Margins v={v} />
-          {!loading && sort === 'margin' && (demoKey ? houseTotal > 0 : houseLoaded < houseTotal) ? (
-            <Text token="small" tone="muted">
-              {demoKey
-                ? 'House margins need each vote’s detail, which the demo key can’t afford: House roll calls sort last.'
-                : `Loading House tallies to sort by margin: ${houseLoaded.toLocaleString()} of ${houseTotal.toLocaleString()}.`}
-            </Text>
-          ) : null}
-        </View>
+        {v.noVotes ? null : <PartyLine v={v} />}
+        {v.noVotes ? null : (
+          <View style={{ gap: t.spacing.unit * 3 }}>
+            <Margins v={v} />
+            {!loading && sort === 'margin' && (demoKey ? houseTotal > 0 : houseLoaded < houseTotal) ? (
+              <Text token="small" tone="muted">
+                {demoKey
+                  ? 'House margins need each vote’s detail, which the demo key can’t afford: House roll calls sort last.'
+                  : `Loading House tallies to sort by margin: ${houseLoaded.toLocaleString()} of ${houseTotal.toLocaleString()}.`}
+              </Text>
+            ) : null}
+          </View>
+        )}
       </DetailLayout>
       <ListSection title={v.listHeading} offset={v.offset}>
         <SearchField label={VOTES_TEXT.filterLabel} value={v.pageFilter} onChange={v.setPageFilter} />
@@ -87,7 +89,7 @@ export function VotesScreen(props: VotesParams) {
           <Loading msg="Loading roll calls…" />
         ) : (
           <>
-            {v.page.length ? <VoteList votes={v.items.map(listVote)} /> : <Empty>{errors.length ? 'No roll calls loaded.' : 'No roll calls match.'}</Empty>}
+            {v.page.length ? <VoteList votes={v.items.map(listVote)} /> : <Empty>{v.emptyText}</Empty>}
             <Pager offset={v.offset} size={v.pageSize} total={v.sorted.length} hrefFor={v.pageHref} />
           </>
         )}
