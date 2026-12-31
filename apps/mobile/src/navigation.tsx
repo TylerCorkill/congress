@@ -114,12 +114,13 @@ export function ExpoNavigatorProvider({ children }: { children: ReactNode }) {
         else if (own && own !== tab) router.navigate(tabHref(own, target));
         else router.push(tabHref(tab ?? tabOf(path), target));
       },
-      replace(href) {
+      replace(href, opts) {
         const target = normalizeHref(href);
         const { path } = splitHref(target);
         const { tab, pathname: here, query } = current.current;
         if (path === here) setQuery(target, query);
-        else router.replace(tabHref(tab ?? tabOf(path), target));
+        // A typed search that comes due after another page has opened must not replace that page.
+        else if (opts?.scroll !== false) router.replace(tabHref(tab ?? tabOf(path), target));
       },
     }),
     [],

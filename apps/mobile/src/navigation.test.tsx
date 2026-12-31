@@ -118,6 +118,9 @@ describe('ExpoNavigatorProvider', () => {
     await mountAt('/', []);
     nav.push('/member/X');
     expect(router.push).toHaveBeenCalledWith('/(tabs)/(members)/member/X');
+    // a typed search that comes due after leaving its page
+    nav.replace('/members?q=ron', { scroll: false });
+    expect(router.replace).not.toHaveBeenCalled();
     nav.replace('/bill/119/hr/1');
     expect(router.replace).toHaveBeenCalledWith('/(tabs)/(bills)/bill/119/hr/1');
   });
