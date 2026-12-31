@@ -6,8 +6,8 @@ import { actionsEnvelope, billAction, billActionFull, billDetail, billDetailSpar
 import { hr11270Actions, hr11270Summary, hr11270Title, hr11270Titles, hr1Actions, roll355PartyTotals, hr11270Committees, hr11270Detail } from '@congress/test-utils/fixtures/billRecords';
 import { houseVoteDetail, houseVoteEnvelope } from '@congress/test-utils/fixtures/houseVotes';
 import { rollCall, voteMember } from '@congress/test-utils/fixtures/senate';
-import type { BillAction, BillDetail } from '@congress/api/types';
-import { allActionsLabel, billActionRows, billVotes, hasPartyVotes, otherVotesLabel, unrecordedPassage, useBill, useBillPage, useBillSummaries, useBillTexts, useBillVoteSection, useWhatItWouldDo, voteLine, voteListItem, type BillArg, type BillVoteRow, type BillTab, type BillVote } from './bill';
+import type { BillAction, BillAmendment, BillCosponsor, BillDetail } from '@congress/api/types';
+import { allActionsLabel, billActionRows, billAmendmentRows, billCosponsorView, billRelatedRows, billTextRows, shownOfLine, summaryHeading, billVotes, hasPartyVotes, otherVotesLabel, unrecordedPassage, useBill, useBillPage, useBillSummaries, useBillTexts, useBillVoteSection, useWhatItWouldDo, voteLine, voteListItem, type BillArg, type BillVoteRow, type BillTab, type BillVote } from './bill';
 
 let stub: FetchStub;
 afterEach(() => stub?.restore());
@@ -628,5 +628,62 @@ describe('useBillPage: the facts and the related records', () => {
     const { result } = page({ congress: 119, type: 'HR', number: '11270' });
     await waitFor(() => expect(result.current.records).toHaveLength(1));
     expect(result.current.facts).toEqual([{ label: 'Committee', value: 'Select Committee', href: undefined }]);
+  });
+});
+
+describe('the other tabs as plain data', () => {
+  const cos = (over: Partial<BillCosponsor>) => ({ bioguideId: 'C1', fullName: 'Rep. Co, Cy [R-WY]', ...over }) as BillCosponsor;
+
+  test('cosponsors: party and state in words, the district, when, and the choices there are', () => {
+    const list = [
+      cos({ party: 'R', state: 'WY', district: 0, isOriginalCosponsor: true }),
+      cos({ bioguideId: 'C2', party: 'ID', state: 'ZZ' }),
+      cos({ bioguideId: 'C3', party: 'L', sponsorshipDate: '2025-01-02', sponsorshipWithdrawnDate: '2025-02-03' }),
+      cos({ bioguideId: 'C4', district: 7 }),
+    ];
+    const view = billCosponsorView(list, 'all');
+    expect(view.countLine).toBe('3 active cosponsors');
+    expect(view.filters.map(([, l]) => l)).toEqual(['All', 'Democrats', 'Republicans', 'Independents', 'Withdrawn 1']);
+    expect(view.rows.map((r) => [r.who, r.when])).toEqual([['Republican, Wyoming, at large', 'original cosponsor'], ['Independent, ZZ', ''], ['district 7', '']]);
+    expect(billCosponsorView(list, 'withdrawn').rows[0]).toMatchObject({ who: 'L', when: 'withdrew Feb 3, 2025', href: '/member/C3' });
+    expect(billCosponsorView(list, 'R').rows).toHaveLength(1);
+    const one = billCosponsorView([cos({ party: 'D' })], 'all');
+    expect(one).toMatchObject({ countLine: '1 active cosponsor', empty: 'No active cosponsors.' });
+    expect(one.filters).toHaveLength(3);
+    expect(billCosponsorView([], 'D').empty).toBe('No cosponsors in this group.');
+  });
+
+  test('amendments: newest first, the outcome as a word or nothing', () => {
+    const rows = billAmendmentRows(
+      [
+        { type: 'SAMDT', number: '3' },
+        { type: 'SAMDT', number: '1', congress: 118, purpose: 'P', latestAction: { actionDate: '2025-01-01', text: 'Amendment agreed to.' } },
+        { type: 'HAMDT', number: '2', description: 'D', latestAction: { actionDate: '2025-02-01', text: 'Rejected.' } },
+        { type: 'SAMDT', number: '4' },
+      ] as BillAmendment[],
+      119,
+    );
+    expect(rows.map((r) => [r.number, r.outcome, r.purpose, r.date])).toEqual([['H.Amdt. 2', 'Rejected', 'D', 'Feb 1, 2025'], ['S.Amdt. 1', 'Adopted', 'P', 'Jan 1, 2025'], ['S.Amdt. 3', '', '', ''], ['S.Amdt. 4', '', '', '']]);
+    expect(rows[1]?.href).toBe('/amendment/118/samdt/1');
+    expect(shownOfLine(250, 1024)).toBe('Showing the first 250 of 1,024.');
+    expect(shownOfLine(2, 2)).toBe('');
+  });
+
+  test('summary headings, text versions and related bills', () => {
+    expect(summaryHeading({ actionDesc: 'Passed House', actionDate: '2025-07-01' })).toBe('Passed House, Jul 1, 2025');
+    expect(summaryHeading({})).toBe('Summary');
+    expect(billTextRows([{ formats: [{ url: 'javascript:x' }, { url: 'https://x.gov/a' }] }, {}])).toEqual([
+      { type: 'Text', date: '', formats: [{ label: 'Link', url: 'https://x.gov/a' }] },
+      { type: 'Text', date: '', formats: [] },
+    ]);
+    const [a, b] = billRelatedRows(
+      [
+        { congress: 118, type: 'HR', number: 7, lastestAction: { actionDate: '2024-01-02', text: 'Old.' }, relationshipDetails: [{ type: 'Identical bill', identifiedBy: 'CRS' }, { type: 'Related bill', identifiedBy: 'House' }, { type: 'Related bill' }] },
+        { congress: 119, type: 'S', number: 8 },
+      ],
+      119,
+    );
+    expect(a).toMatchObject({ number: 'H.R. 7', congress: '118th Congress', relationship: 'Identical bill, Related bill', identifiedBy: 'Identified by CRS, House', date: 'Jan 2, 2024', action: 'Old.' });
+    expect(b).toMatchObject({ congress: '', title: '', relationship: '', identifiedBy: '', date: '', action: '' });
   });
 });
