@@ -225,6 +225,8 @@ export function useMember({ id, tab, offset, fp }: MemberParams) {
   const m = memberQ.data?.member;
   const tabHref = (t: MemberTab, o = 0, c = fp) => withParams(`/member/${id}`, { tab: t === 'sponsored' ? '' : t, offset: o || '', fp: c || '' });
   const clearPick = () => setPicked(null);
+  // Another page is loading: the last one's rows stay, dimmed, as on the bill list.
+  const stale = listQ.isFetching && !listQ.currentData && !!listQ.data;
 
   const status: 'loading' | 'error' | 'ready' = memberQ.isLoading ? 'loading' : memberQ.error || !m ? 'error' : 'ready';
   const base = {
@@ -236,6 +238,7 @@ export function useMember({ id, tab, offset, fp }: MemberParams) {
     status,
     error: memberQ.error || 'Member not found.',
     listQ,
+    stale,
     tabHref,
     pageSize: PAGE_SIZE,
     /** The subject picked, and the list it swapped in. */
@@ -265,7 +268,7 @@ export function useMember({ id, tab, offset, fp }: MemberParams) {
       void memberQ.refetch();
       if (!listQ.isUninitialized) void listQ.refetch();
     },
-    refreshing: (memberQ.isFetching && !!memberQ.data) || (listQ.isFetching && !!listQ.data),
+    refreshing: (memberQ.isFetching && !!memberQ.data) || (listQ.isFetching && !!listQ.currentData),
   };
   if (!m) return { ...base, member: null };
 

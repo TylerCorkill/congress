@@ -145,7 +145,9 @@ export function MemberView(props: MemberParams) {
                     ) : (
                       <>
                         {v.member!.countNote && <p className="m-0 pt-3 text-small text-muted">{v.member!.countNote}</p>}
-                        {rows.length ? <RecordList records={records(rows)} statusLayout="sentence" /> : <Empty>{v.member!.emptyText}</Empty>}
+                        <div aria-busy={v.stale || undefined} className={v.stale ? 'opacity-60' : undefined}>
+                          {rows.length ? <RecordList records={records(rows)} statusLayout="sentence" /> : <Empty>{v.member!.emptyText}</Empty>}
+                        </div>
                         <div data-pager tabIndex={-1} className={RING}>
                           <Pager offset={offset} size={v.pageSize} total={total} hrefFor={(o) => v.tabHref(tab, o)} labels={['Newer', 'Older']} />
                         </div>

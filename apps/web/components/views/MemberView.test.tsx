@@ -245,6 +245,20 @@ describe('MemberView', () => {
     expect(await screen.findByText(/What they work on needs/)).toBeInTheDocument();
   });
 
+  test('another page loading dims the old rows', async () => {
+    stub = stubFetch(routes());
+    const { rerender } = renderWithStore(<MemberView {...props()} />);
+    const list = () => screen.getAllByTestId('bill-row')[0]!.closest('[aria-busy], .opacity-60');
+    await screen.findByText('A bill sponsored by the member');
+    expect(list()).toBeNull();
+    const release = stub.hold();
+    rerender(<MemberView {...props({ offset: 50 })} />);
+    expect(list()).toHaveClass('opacity-60');
+    expect(list()).toHaveAttribute('aria-busy', 'true');
+    release();
+    await waitFor(() => expect(list()).toBeNull());
+  });
+
   test('a page with only amendments says so and keeps the pager; the counts say what they count', async () => {
     stub = stubFetch(routes({ [`${M}/sponsored-legislation`]: { body: sponsoredEnvelope(Array.from({ length: 50 }, (_, i) => ({ congress: 119, amendmentNumber: String(i) }) as never), { pagination: { count: 200 } }) } }));
     renderWithStore(<MemberView {...props({ offset: 50 })} />);

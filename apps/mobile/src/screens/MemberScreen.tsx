@@ -154,7 +154,9 @@ function MemberBody({ v }: { v: V }) {
                           {v.member!.countNote}
                         </Text>
                       ) : null}
-                      {rows.length ? <RecordList records={records(rows)} statusLayout="sentence" /> : <Empty>{v.member!.emptyText}</Empty>}
+                      <View testID="member-list" style={v.stale && { opacity: 0.6 }}>
+                        {rows.length ? <RecordList records={records(rows)} statusLayout="sentence" /> : <Empty>{v.member!.emptyText}</Empty>}
+                      </View>
                       <Pager offset={offset} size={v.pageSize} total={total} hrefFor={(o) => v.tabHref(tab, o)} labels={['Newer', 'Older']} />
                     </View>
                   )}

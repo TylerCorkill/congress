@@ -242,6 +242,19 @@ describe('MemberScreen', () => {
     expect(navigator.push).toHaveBeenLastCalledWith('/member/W000779', { scroll: false });
   });
 
+  test('another page loading dims the old rows', async () => {
+    stub = stubFetch(routes());
+    const view = await renderWithStore(<MemberScreen {...props()} />);
+    const dimmed = () => StyleSheet.flatten(screen.getByTestId('member-list').props.style)?.opacity;
+    await waitFor(() => expect(screen.getAllByTestId('bill-row').length).toBeGreaterThan(0));
+    expect(dimmed()).toBeUndefined();
+    const release = stub.hold();
+    await view.rerender(<MemberScreen {...props({ offset: 50 })} />);
+    expect(dimmed()).toBe(0.6);
+    await act(async () => release());
+    await waitFor(() => expect(dimmed()).toBeUndefined());
+  });
+
   test('a page with only amendments says so and keeps the pager; the counts say what they count', async () => {
     stub = stubFetch({ ...routes(), [`${M}/sponsored-legislation`]: { body: sponsoredEnvelope(Array.from({ length: 50 }, (_, i) => ({ congress: 119, amendmentNumber: String(i) }) as never), { pagination: { count: 200 } }) } });
     await renderWithStore(<MemberScreen {...props({ offset: 50 })} />);

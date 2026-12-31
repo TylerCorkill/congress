@@ -55,6 +55,20 @@ describe('useMember', () => {
     expect(result.current.member!.total).toBe(200);
   });
 
+  test('while another page loads, the old rows are kept and marked stale', async () => {
+    stub = stubFetch({ [M]: { body: memberEnvelope() }, [`${M}/sponsored-legislation`]: { body: sponsoredEnvelope([sponsoredItem()], { pagination: { count: 200 } }) } });
+    const { result, rerender } = renderHookWithStore((offset: number) => useMember(params({ offset })), { initialProps: 0 });
+    await waitFor(() => expect(result.current.member?.rows).toHaveLength(1));
+    expect(result.current.stale).toBe(false);
+    const release = stub.hold();
+    rerender(50);
+    expect(result.current.stale).toBe(true);
+    expect(result.current.refreshing).toBe(false);
+    expect(result.current.member!.rows).toHaveLength(1);
+    release();
+    await waitFor(() => expect(result.current.stale).toBe(false));
+  });
+
   test('cosponsored tab and a sparse former House member', async () => {
     stub = stubFetch({
       '/api/cg/member/X000001': { body: memberEnvelope(memberDetailSparse()) },
