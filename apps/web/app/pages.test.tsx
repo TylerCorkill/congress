@@ -86,4 +86,8 @@ describe('pages', () => {
     expect(el.key).toBe('abc');
     expect(el.props).toMatchObject({ q: 'abc' });
   });
+
+  test('a search naming one record is redirected to it before the page is drawn', async () => {
+    await expect(call(load('search/page'), undefined, { q: '117 hr 3684' })).rejects.toThrow('NEXT_REDIRECT:/bill/117/hr/3684');
+  });
 });
