@@ -9,7 +9,7 @@ import type { VoteListRow } from '@congress/core/votes';
 import { useVotesView, VOTES_TEXT, type VotesParams } from '@congress/core/views/votes';
 import { CHAMBER_COLOR, CHAMBER_MAP_LEGEND, partyLinePoints, voteMarginBars, votesMapLabel } from '@congress/core/charts/browse';
 import { MarginBars, PartyMap } from '../charts/viz';
-import { ChartCard, CongressPicker, KeyRequired, LegendItems, ListHeader, ListPage, MoreFilters } from '../page';
+import { ChartFigure, CongressPicker, KeyRequired, LegendItems, ListHeader, ListPage, MoreFilters } from '../page';
 
 // /votes: House and Senate roll calls of one session. The data, the words and the actions
 // come from useVotesView (@congress/core/views/votes), which the phone app draws too: the
@@ -199,11 +199,10 @@ function Margins({ v }: { v: View }) {
   const bars = useMemo(() => voteMarginBars(known), [known]);
   const houseMissing = v.houseTotal - v.houseLoaded;
   return (
-    <ChartCard
+    <ChartFigure
       title="Margin of each vote"
       blurb="Yes minus No, by date. Hover for the question; click to open."
       legend={<LegendItems items={(['Senate', 'House'] as const).filter((c) => v.chambers.has(c)).map((c) => ({ label: c, color: CHAMBER_COLOR[c], shape: 'square' as const }))} />}
-      hideable
     >
       {v.loading ? (
         <LoadingRows rows={2} label="Loading tallies…" />
@@ -226,6 +225,6 @@ function Margins({ v }: { v: View }) {
       ) : (
         <Empty>No tallies loaded yet.</Empty>
       )}
-    </ChartCard>
+    </ChartFigure>
   );
 }

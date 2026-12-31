@@ -12,7 +12,7 @@ import type { Chip, Crumb, LinkedGroup } from '@congress/core/ui';
 import { Button, Notice, Select } from '@congress/ui';
 import { MIN_TOUCH, Screen, Text, useTheme, type TextProps, useFocusRing, maxScale } from '@congress/ui/native';
 import type { ColorToken, TypeToken } from '@congress/ui/tokens';
-import { hideChartTip } from '~/charts';
+import { ChartToggle, hideChartTip } from '~/charts';
 import { openExternal } from '~/components/common';
 import { useSideInsets } from '~/insets';
 import { ShareButton, useCurrentHref } from '~/share';
@@ -522,29 +522,28 @@ export function CongressPicker({ path, congress }: { path: string; congress: num
 
 // ---------- charts and figures ----------
 
-// A chart in a card: title, blurb, legend, optional "Hide chart".
-export function ChartCard({ title, blurb, legend, hideable = false, children }: { title: ReactNode; blurb?: ReactNode; legend?: ReactNode; hideable?: boolean; children: ReactNode }) {
+// A chart on the page background: heading with "Hide chart", the sentence under it, then the
+// legend and the chart, which the button hides.
+export function ChartFigure({ title, blurb, legend, children }: { title: string; blurb: string; legend?: ReactNode; children: ReactNode }) {
   const [hidden, setHidden] = useState(false);
   return (
-    <Panel>
-      <PanelHead
-        title={title}
-        blurb={blurb}
-        aside={
-          legend || hideable ? (
-            <>
-              {!hidden && legend}
-              {hideable && (
-                <Button variant="quiet" onPress={() => setHidden((h) => !h)}>
-                  {hidden ? 'Show chart' : 'Hide chart'}
-                </Button>
-              )}
-            </>
-          ) : undefined
-        }
-      />
-      {!hidden && children}
-    </Panel>
+    <View style={{ gap: 8 }}>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', columnGap: 16 }}>
+        <Text weight={700} accessibilityRole="header">
+          {title}
+        </Text>
+        <ChartToggle text={hidden ? 'Show chart' : 'Hide chart'} open={!hidden} onPress={() => setHidden((h) => !h)} />
+      </View>
+      <Text token="small" tone="muted">
+        {blurb}
+      </Text>
+      {!hidden && (
+        <>
+          {legend}
+          {children}
+        </>
+      )}
+    </View>
   );
 }
 
