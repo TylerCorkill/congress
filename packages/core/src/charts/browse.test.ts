@@ -209,12 +209,15 @@ describe('nominations', () => {
     expect(out[0]).toMatchObject({ kind: 'confirm', margin: 2, passed: true, href: '/nomination/119/12-3', t: Date.UTC(2025, 1, 3) });
     expect(out[0].tip).toEqual([
       { head: [{ b: 'A title' }] },
+      { text: 'Confirmation vote' },
       { text: 'Feb 3, 2025, Senate roll call 1' },
       { text: '51–49 · Nomination Confirmed' },
       { hint: 'Click to open PN12-3' },
     ]);
     expect(out[1]).toMatchObject({ kind: 'cloture', margin: -15, passed: false, href: '/nomination/119/7' });
     expect(out[1].tip[0]).toEqual({ head: [{ b: 'PN7' }] });
+    // a failed cloture vote says which kind it was, in the tip and in the table
+    expect(out[1].tip[1]).toEqual({ text: 'Vote to end debate (cloture)' });
     expect(nominationVotes([], 119)).toEqual([]);
   });
 

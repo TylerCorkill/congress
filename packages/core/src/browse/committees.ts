@@ -5,13 +5,11 @@ import { skipToken } from '@reduxjs/toolkit/query';
 import * as G from '@congress/api/generated';
 import { congressApi as api } from '@congress/api/generated';
 import { useNow, usePooledDetails, useRefresh } from '../fetching';
-import { currentCongress, dateTime, day, join, lc, legLabel, ordinal, safeUrl, titleCase, uniqBy } from '../format';
+import { currentCongress, decoded, join, lc, legLabel, ordinal, safeUrl, titleCase, uniqBy } from '../format';
 import type { MeetingChamber } from '../routeParams';
 import { apiHref, collectionHref, legHref, withParams } from '../routes';
 import { useAppDispatch, useDemoKey, type AppDispatch } from '../store';
-import type { Tag } from '../ui';
 import {
-  addressLine,
   chamberName,
   committeeSentence,
   fullDate,
@@ -27,21 +25,18 @@ import {
 import { houseCommRows, nominationRows, reportRows, senateCommRows, shortDate } from './collections';
 import {
   committeeItems,
-  congressCrumb,
   legItems,
   opts,
   refetchAll,
   run,
-  sectionCrumbs,
   sub0,
   textFormats,
   treatyItems,
   type Chamber,
-  type Fact,
   type RecordGroup,
   type RecordLink,
 } from './details';
-import { meetingStatusTag, type RowConfig } from './rows';
+import { type RowConfig } from './rows';
 
 // The Committees section's detail pages: /committee/{chamber}/{code},
 // /committee-report/{c}/{type}/{n}, /committee-print/{c}/{chamber}/{jacket},
@@ -63,7 +58,6 @@ export const committeeBillRows: RowConfig<CommitteeBillItem, G.GetBillApiRespons
     line: b.congress ? `${ordinal(Number(b.congress))} Congress` : undefined,
     status: b.relationshipType,
     date: shortDate(b.actionDate),
-    meta: join(b.relationshipType, b.actionDate && day(b.actionDate), `${ordinal(Number(b.congress))} Congress`),
   }),
 };
 
@@ -114,7 +108,6 @@ export function useCommittee({ chamber, code, tab: tabParam }: { chamber: Chambe
     if (!c) return undefined;
     const hist = byStart(c.history);
     const name = committeeName(c) || code.toUpperCase();
-    const established = hist[hist.length - 1]?.startDate;
     const former = hist.slice(1).filter((h) => historyName(h) !== name);
     const type = c.type || hist[0]?.committeeTypeCode;
     const Chamber = cap(chamber);
@@ -157,7 +150,6 @@ export function useCommittee({ chamber, code, tab: tabParam }: { chamber: Chambe
       ] as [CommitteeTab, string, number | undefined][]
     ).flatMap(([key, label, count]) => (count ? [{ key, label, count }] : []));
     return {
-      c,
       bandLabel: `${Chamber} ${subcommittee ? 'subcommittee' : 'committee'}`,
       sentence: committeeSentence({ type, subcommittee, parent: c.parent?.name, former: isFormer, start, end: (dated[0] || hist[0])?.endDate }, new Date(now)),
       counts,
@@ -177,18 +169,9 @@ export function useCommittee({ chamber, code, tab: tabParam }: { chamber: Chambe
       }),
       newestNote: 'Newest first.',
       subcommitteesNote: 'Current and past.',
-      crumbs: sectionCrumbs('committees', [[Chamber, collectionHref('committees', { chamber })], [code, null]]),
-      eyebrow: join(Chamber, type && (/committee/i.test(type) ? type : `${type} committee`)),
-      former: c.isCurrent === false,
       title: name,
       parent: c.parent ? { label: c.parent.name || '', href: apiHref(c.parent.url) || '#' } : null,
-      website: (c as { committeeWebsiteUrl?: string }).committeeWebsiteUrl,
       subcommittees: (c.subcommittees || []).map((s) => ({ key: String(s.systemCode), label: s.name || '', href: apiHref(s.url) })),
-      about: {
-        established: established ? day(established) : '',
-        authority: hist[0]?.establishingAuthority || '',
-        formerNames: former.map((h) => ({ name: h.officialName || h.libraryOfCongressName || '', dates: `${day(h.startDate)}${h.endDate ? ' – ' + day(h.endDate) : ' – present'}` })),
-      },
       linked,
       tabs,
       tab,
@@ -200,7 +183,6 @@ export function useCommittee({ chamber, code, tab: tabParam }: { chamber: Chambe
     m,
     n,
     hrefFor: (t: string, o = 0) => withParams(`/committee/${chamber}/${code}`, { tab: t, offset: o || '' }),
-    oldestNote: 'Newest first · paged back from the end, the API lists oldest first',
     empty: 'congress.gov lists no bills, reports, nominations or communications for this committee.',
     refreshing: q.isFetching && !q.isLoading,
     refresh: () => {
@@ -264,7 +246,6 @@ const REPORT_PATH: Record<string, string> = { hrpt: 'house-report', srpt: 'senat
 
 /** A record's text links (only the http(s) ones); none: "No text has been published". */
 export type TextLink = { url?: string; type?: string; label?: string };
-export const shownText = (list: TextLink[]) => list.filter((f) => safeUrl(f.url));
 
 /** One part of a report published in parts: parts can come from different committees. */
 export type ReportPart = { key: string; label: string; committees: RecordLink[]; date: string };
@@ -298,17 +279,6 @@ export function useReport({ congress, type, number }: { congress: number; type: 
   const m = useMemo(() => {
     if (!r) return undefined;
     const all = q.data!.committeeReports!;
-    const facts: Fact[] = [
-      { k: 'Chamber', v: chamberName(r.chamber) },
-      { k: 'Issued', v: day(r.issueDate) },
-      { k: 'Session', v: r.sessionNumber },
-      { k: 'Parts', v: all.length > 1 ? all.length : null },
-    ];
-    const linked: RecordGroup[] = [
-      { section: 'Associated legislation', items: legItems(r.associatedBill) },
-      { section: 'Associated treaties', items: treatyItems(r.associatedTreaties as never) },
-      { section: 'Committees', items: committeeItems(r.committees) },
-    ];
     const sorted = [...all].sort((a, b) => Number(a.part) - Number(b.part));
     const committees = uniqBy(sorted.flatMap((p) => p.committees || []), (c) => c.systemCode || c.name);
     const issued = uniqBy(sorted.map((p) => fullDate(p.issueDate)).filter(Boolean), (d) => d);
@@ -318,7 +288,6 @@ export function useReport({ congress, type, number }: { congress: number; type: 
         ? sorted.map((p, i) => ({ key: String(p.part ?? i), label: `Part ${p.part ?? i + 1}`, committees: committeeItems(p.committees), date: fullDate(p.issueDate) }))
         : [];
     return {
-      r,
       bandLabel: `${REPORT_CHAMBER[type] || 'House'} Report ${congress}-${number}`,
       heading: titleCase(r.title || r.citation || `Report ${number}`),
       sentence: reportSentence(
@@ -332,19 +301,12 @@ export function useReport({ congress, type, number }: { congress: number; type: 
         { label: 'Congress', value: r.congress && ordinal(r.congress) },
       ]),
       parts: reportParts,
-      crumbs: sectionCrumbs('reports', [congressCrumb('reports', congress), [r.citation || `Report ${number}`, null]]),
-      eyebrow: `${r.citation} · ${ordinal(congress)} Congress`,
-      conference: !!r.isConferenceReport,
-      title: r.title || r.citation || '',
       site: `https://www.congress.gov/congressional-report/${ordinal(congress)}-congress/${REPORT_PATH[type] || 'house-report'}/${number}`,
-      facts,
-      linked,
       apiPath: `committee-report/${congress}/${type}/${number}`,
     };
   }, [r, q.data, congress, type, number, now]);
-  const textList: TextLink[] = textFormats(text.data?.text).map((f) => ({ ...f, label: f.isErrata === 'Y' ? `${f.type} (errata)` : f.type }));
   const read = readLinks(textFormats(text.data?.text));
-  return { q, m, covers, text, textList, readLinks: read, refreshing: q.isFetching && !q.isLoading, refresh: () => refetchAll(q, text) };
+  return { q, m, covers, text, readLinks: read, refreshing: q.isFetching && !q.isLoading, refresh: () => refetchAll(q, text) };
 }
 
 export function usePrint({ congress, chamber, jacket }: { congress: number; chamber: Chamber; jacket: number }) {
@@ -356,7 +318,6 @@ export function usePrint({ congress, chamber, jacket }: { congress: number; cham
     if (!p) return undefined;
     const house = chamberName(p.chamber) || chamberName(chamber);
     return {
-      p,
       bandLabel: [house, 'Committee Print', p.number].filter(Boolean).join(' '),
       heading: titleCase(p.title || `Jacket ${jacket}`),
       sentence: printSentence({ chamber: p.chamber, congress: p.congress ? ordinal(p.congress) : '' }),
@@ -366,14 +327,6 @@ export function usePrint({ congress, chamber, jacket }: { congress: number; cham
         { label: 'Jacket', value: jacket },
         { label: 'Congress', value: ordinal(congress) },
       ]),
-      crumbs: sectionCrumbs('prints', [congressCrumb('prints', congress), [p.citation ? `CP ${p.citation}` : `Jacket ${jacket}`, null]]),
-      eyebrow: join(p.citation ? `Committee print ${p.citation}` : 'Committee print', chamberName(p.chamber), `${ordinal(congress)} Congress`),
-      title: p.title || `Jacket ${jacket}`,
-      facts: [
-        { k: 'Chamber', v: chamberName(p.chamber) },
-        { k: 'Print number', v: p.number },
-        { k: 'Jacket', v: jacket },
-      ] as Fact[],
       linked: [
         { section: 'Associated legislation', items: legItems(p.associatedBills) },
         { section: 'Committees', items: committeeItems(p.committees) },
@@ -381,9 +334,8 @@ export function usePrint({ congress, chamber, jacket }: { congress: number; cham
       apiPath: `committee-print/${congress}/${chamber}/${jacket}`,
     };
   }, [p, congress, chamber, jacket]);
-  const textList: TextLink[] = textFormats(text.data?.text);
   const read = readLinks(textFormats(text.data?.text));
-  return { q, m, text, textList, readLinks: read, refreshing: q.isFetching && !q.isLoading, refresh: () => refetchAll(q, text) };
+  return { q, m, text, readLinks: read, refreshing: q.isFetching && !q.isLoading, refresh: () => refetchAll(q, text) };
 }
 
 /** A row of a print's "Other prints". */
@@ -452,11 +404,10 @@ export function useMeeting({ congress, chamber, id }: { congress: number; chambe
   const committees = useCommitteeNames(mt?.committees);
   const m = useMemo(() => {
     if (!mt) return undefined;
-    const loc = mt.location ? join([mt.location.room, mt.location.building].filter(Boolean).join(' '), addressLine(mt.location.address)) : '';
     const related = mt.relatedItems || {};
     const docs = [
       ...(mt.meetingDocuments || []).map((d) => ({ url: d.url, label: d.name || d.documentType, sub: join(d.documentType, d.format, d.description !== d.name && d.description) })),
-      ...(mt.witnessDocuments || []).map((d) => ({ url: d.url, label: d.documentType, sub: join('Witness document', d.format, decodeURIComponent(String(d.url).split('/').pop() || '')) })),
+      ...(mt.witnessDocuments || []).map((d) => ({ url: d.url, label: d.documentType, sub: join('Witness document', d.format, decoded(String(d.url).split('/').pop() || '')) })),
     ].filter((d) => safeUrl(d.url));
     const videos = (mt.videos || []).flatMap((v) => {
       const url = safeUrl(v.url);
@@ -488,7 +439,6 @@ export function useMeeting({ congress, chamber, id }: { congress: number; chambe
     const one = chamberName(mt.chamber) || chamberName(chamber);
     const ofChamber = one === 'Joint' ? '' : one;
     return {
-      mt,
       bandLabel,
       heading: titleCase(mt.title || `Event ${id}`),
       sentence: meetingSentence({ date: mt.date, status: mt.meetingStatus, location: mt.location }, new Date(now)),
@@ -506,22 +456,11 @@ export function useMeeting({ congress, chamber, id }: { congress: number; chambe
           href: collectionHref('meetings', { congress, ...chamberFilter(chamber) }),
         },
       ] as RecordLink[],
-      crumbs: sectionCrumbs('meetings', [congressCrumb('meetings', congress), [`Event ${id}`, null]]),
-      eyebrow: join(bandLabel, `${ordinal(congress)} Congress`),
-      status: mt.meetingStatus ? (meetingStatusTag(mt.meetingStatus) as Tag) : null,
-      title: mt.title || `Event ${id}`,
       site: `https://www.congress.gov/event/${ordinal(congress)}-congress/${known}-event/${id}`,
-      facts: [
-        { k: 'When', v: dateTime(mt.date) },
-        { k: 'Where', v: loc },
-        { k: 'Type', v: mt.type },
-        { k: 'Status', v: mt.meetingStatus },
-      ] as Fact[],
       linked,
       videos,
       witnesses,
       docs,
-      hasMain: videos.length > 0 || witnesses.length > 0 || docs.length > 0,
       apiPath: `committee-meeting/${congress}/${chamber}/${id}`,
     };
   }, [mt, committees, congress, chamber, known, id, now]);
@@ -541,7 +480,6 @@ export function useHearing({ congress, chamber, jacket }: { congress: number; ch
     const dates = (h.dates || []).map((d) => d.date);
     const names = (h.committees || []).flatMap((c) => (c.name ? [c.name] : []));
     return {
-      h,
       bandLabel: h.citation || `${chamberName(h.chamber) || chamberName(chamber)} hearing`,
       heading: titleCase(h.title || `Hearing ${jacket}`),
       sentence: hearingSentence({ committees: names, dates }, new Date(now)),
@@ -558,15 +496,6 @@ export function useHearing({ congress, chamber, jacket }: { congress: number; ch
         { label: 'More published hearings', href: collectionHref('hearings', { congress, ...chamberFilter(chamber) }) },
         { label: 'Committee meetings', href: collectionHref('meetings', { congress, ...chamberFilter(chamber) }) },
       ] as RecordLink[],
-      crumbs: sectionCrumbs('hearings', [congressCrumb('hearings', congress), [h.citation || `Jacket ${jacket}`, null]]),
-      eyebrow: join(h.citation || 'Hearing', chamberName(h.chamber), `${ordinal(congress)} Congress`),
-      title: h.title || `Hearing ${jacket}`,
-      facts: [
-        { k: 'Held', v: (h.dates || []).map((d) => day(d.date)).join(', ') },
-        { k: 'Chamber', v: chamberName(h.chamber) },
-        { k: 'Part', v: part },
-        { k: 'Jacket', v: jacket },
-      ] as Fact[],
       linked: [
         { section: 'Committees', items: committeeItems(h.committees) },
         {
@@ -574,7 +503,6 @@ export function useHearing({ congress, chamber, jacket }: { congress: number; ch
           items: h.associatedMeeting ? [{ href: apiHref(h.associatedMeeting.url), label: `Event ${h.associatedMeeting.eventId}`, sub: 'Committee meeting page' }] : [],
         },
       ] as RecordGroup[],
-      transcript: (h.formats || []) as TextLink[],
       witnesses: witnessRows(witnessList),
       apiPath: `hearing/${congress}/${chamber}/${jacket}`,
     };

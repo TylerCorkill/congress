@@ -7,7 +7,7 @@ import { houseShares, voteOutcome, type VoteRow } from '../votes';
 import type { PartyLinePoint } from '../views/votes';
 import type { CalendarMeeting, CalendarProps, CalendarStrip, MarginBar, MarginVote, PartyPoint, RecordIssueBar } from './viz';
 import { nominationStage } from '../browse/outcomes';
-import { RECORD_SECTIONS } from './viz';
+import { RECORD_SECTIONS, MARGINS_LEGEND } from './viz';
 import type { DataTable, LegendItem, Tip } from './scene';
 
 // The data behind the Browse collections' charts and the /votes charts, as plain values
@@ -171,6 +171,8 @@ export function nominationVotes(lists: (SenateVoteList | undefined)[], congress:
         href: `/nomination/${congress}/${id}`,
         tip: [
           { head: [{ b: v.title || v.issue }] },
+          // which kind of vote: a failed one's cross doesn't show it
+          { text: MARGINS_LEGEND[kind === 'cloture' ? 1 : 0]!.text },
           { text: `${fmtDay(toT(v.date))}, Senate roll call ${v.roll}` },
           { text: `${v.yeas}–${v.nays} · ${v.result}` },
           { hint: `Click to open ${v.issue}` },

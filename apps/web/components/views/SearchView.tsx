@@ -28,6 +28,7 @@ import {
   useMemberMatches,
   useSearch,
 } from '@congress/core/views/search';
+import { Held, useKeptFocus } from '../keepFocus';
 import { CongressPicker, ListPage } from '../page';
 import { NothingYet } from '../ui';
 
@@ -156,7 +157,7 @@ function Bills({ r, congress }: { r: BillReading; congress: number }) {
         <RecordList records={recentCongresses(congress).map((c) => demoBillRow(r, c))} />
       ) : (
         // one list a lookup, so their rules are drawn once between them
-        <div className="[&>ul:not(:last-child)]:border-b-0">
+        <div className="[&>div:not(:last-child)>ul]:border-b-0">
           {recentCongresses(congress).map((c) => (
             <BillLookup key={c} r={r} congress={c} />
           ))}
@@ -172,11 +173,7 @@ function BillLookup({ r, congress }: { r: BillReading; congress: number }) {
   const { status, plain, law, failed, ...record } = row;
   const listed: ListRecord = {
     ...record,
-    status: failed ? (
-      <Button variant="quiet" className="-mx-2" onPress={retry}>
-        Try again
-      </Button>
-    ) : (
+    status: failed ? null : (
       status && (
         <>
           {/* official wording is cut short; our own sentence never is */}
@@ -187,7 +184,27 @@ function BillLookup({ r, congress }: { r: BillReading; congress: number }) {
       )
     ),
   };
-  return <RecordList records={[listed]} statusLayout="sentence" />;
+  return (
+    <Held>
+      {(keep) => (
+        <RecordList
+          records={[
+            failed
+              ? {
+                  ...listed,
+                  status: (
+                    <Button variant="quiet" className="-mx-2" onPress={keep(retry)}>
+                      Try again
+                    </Button>
+                  ),
+                }
+              : listed,
+          ]}
+          statusLayout="sentence"
+        />
+      )}
+    </Held>
+  );
 }
 
 // The API has no name search: match the selected Congress's member list.
@@ -210,18 +227,20 @@ function Members({ name, congress, q }: { name: string; congress: number; q: str
 
 function MemberMatches({ name, congress, q }: { name: string; congress: number; q: string }) {
   const members = useMemberMatches(name, congress);
+  const { ref, keep } = useKeptFocus<HTMLElement>();
   if (members.notYet) return <NothingYet {...members.notYet} />;
-  if (!members.loading && !members.error && !members.total) return <NoMatch q={q} words={noMemberMatch(q)} />;
+  const none = !members.loading && !members.error && !members.total;
   return (
-    <RecordSection title={membersTitle(congress)}>
-      {/* the region stays, so the count is announced when it arrives */}
-      <p role="status" className="m-0 text-muted empty:hidden">
-        {members.total ? memberSummary(members.total) : ''}
-      </p>
-      {members.loading ? (
+    <section ref={ref} tabIndex={-1} className="flex min-w-0 flex-col gap-5 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-solid focus-visible:outline-accent">
+      {!none && <h2 className="m-0 font-serif text-section text-balance">{membersTitle(congress)}</h2>}
+      {/* the region stays, so the count or "no match" is announced when it arrives */}
+      <div role="status" className={none ? undefined : 'm-0 text-muted empty:sr-only'}>
+        {none ? <NoMatch q={q} words={noMemberMatch(q)} /> : members.total ? memberSummary(members.total) : null}
+      </div>
+      {none ? null : members.loading ? (
         <LoadingRows label={`Searching members of the ${ordinal(congress)} Congress…`} />
       ) : members.error ? (
-        <Notice urgent action={<Button onPress={members.retry}>Try again</Button>}>
+        <Notice urgent action={<Button onPress={keep(members.retry)}>Try again</Button>}>
           {toError(members.error).message}
         </Notice>
       ) : (
@@ -249,7 +268,7 @@ function MemberMatches({ name, congress, q }: { name: string; congress: number; 
           Browse all members
         </Link>
       )}
-    </RecordSection>
+    </section>
   );
 }
 

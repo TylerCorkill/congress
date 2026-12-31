@@ -103,6 +103,53 @@ describe('useNomination', () => {
     expect(result.current.m?.linked.map((g) => g.items.length)).toEqual([0, 0]);
   });
 
+  test('every nominee of a long list is loaded, six positions at a time', async () => {
+    const nominees = Array.from({ length: 8 }, (_, i) => ({ ordinal: i + 1, positionTitle: `P${i + 1}` }));
+    // 1,500 names under the first position: six pages of 250
+    const page = (offset: number) => ({
+      body: { nominees: Array.from({ length: 250 }, (_, i) => ({ lastName: `L${offset + i}` })), pagination: { count: 1500, ...(offset < 1250 ? { next: 'more' } : {}) } },
+    });
+    stub = stubFetch({
+      ...nomRoutes(),
+      [N]: { body: nomination({ nominees }) },
+      [`${N}/1`]: (call) => page(Number(call.query.get('offset') ?? 0)),
+      're:/nomination/119/1272-5/[2-8]$': { body: { nominees: [] } },
+    });
+    const release = stub.hold(/\/1272-5\/\d$/);
+    const { result } = renderHookWithStore(() => useNomination({ congress: 119, id: '1272-5' }));
+    await waitFor(() => expect(stub.callsTo(/\/1272-5\/\d$/)).toHaveLength(6));
+    await act(async () => release());
+    await waitFor(() => expect(result.current.nominees).toHaveLength(8));
+    expect(result.current.nominees[0]!.people).toHaveLength(1500);
+    expect(result.current.nominees.map((p) => p.title)).toEqual(nominees.map((p) => p.positionTitle));
+  });
+
+  test('failed committees and hearings are named, and each is tried again alone', async () => {
+    const boom = { status: 500, body: { error: 'boom' } };
+    stub = stubFetch({ ...nomRoutes(), [`${N}/committees`]: boom, [`${N}/hearings`]: boom });
+    const { result } = renderHookWithStore(() => useNomination({ congress: 119, id: '1272-5' }));
+    expect(result.current.failures).toEqual([]);
+    await waitFor(() => expect(result.current.failures.map((f) => f.title)).toEqual(['Committees', 'Hearings']));
+    const before = stub.callsTo(`${N}/hearings`).length;
+    stub.restore();
+    stub = stubFetch(nomRoutes());
+    await act(async () => result.current.failures[0]!.retry());
+    await waitFor(() => expect(result.current.m?.linked[0]?.items).toHaveLength(2));
+    expect(result.current.failures.map((f) => f.title)).toEqual(['Hearings']);
+    expect(stub.callsTo(`${N}/hearings`).length).toBeLessThanOrEqual(before);
+    expect(stub.callsTo(`${N}/hearings`)).toHaveLength(0);
+  });
+
+  test('a list the API does not have (404) is no list, not a failure', async () => {
+    const gone = { status: 404, body: { error: 'none' } };
+    stub = stubFetch({ ...nomRoutes(), [`${N}/committees`]: gone, [`${N}/hearings`]: gone });
+    const { result } = renderHookWithStore(() => useNomination({ congress: 119, id: '1272-5' }));
+    await waitFor(() => expect(stub.callsTo(`${N}/committees`)).toHaveLength(1));
+    await waitFor(() => expect(result.current.page).toBeTruthy());
+    await act(async () => new Promise((r) => setTimeout(r, 20)));
+    expect(result.current.failures).toEqual([]);
+  });
+
   test('refresh refetches the nomination, committees and hearings', async () => {
     stub = stubFetch(nomRoutes());
     const { result } = renderHookWithStore(() => useNomination({ congress: 119, id: '1272-5' }));
@@ -155,6 +202,15 @@ const tRoutes = () => ({
 });
 
 describe('useTreaty', () => {
+  test('failed committees are named and tried again', async () => {
+    const C = '/api/cg/treaty/119/9/committees';
+    stub = stubFetch({ '/api/cg/treaty/119/9': { body: { treaty: [{ number: 9 }] } }, [C]: { status: 500, body: { error: 'boom' } } });
+    const { result } = renderHookWithStore(() => useTreaty({ congress: 119, number: 9 }));
+    await waitFor(() => expect(result.current.failures.map((f) => f.title)).toEqual(['Committees']));
+    await act(async () => result.current.failures[0]!.retry());
+    await waitFor(() => expect(stub.callsTo(C)).toHaveLength(2));
+  });
+
   test('whole document: the parts switcher, the texts and the linked records', async () => {
     stub = stubFetch(tRoutes());
     const { result } = renderHookWithStore(() => useTreaty({ congress: 118, number: 5 }));

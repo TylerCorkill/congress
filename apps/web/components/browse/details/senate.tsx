@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { useNomination, useTreaty } from '@congress/core/browse/senate';
-import { Button, DetailLayout, LoadingRows, Notice, ProgressSteps, RecordHero, RecordSection, cx, type ProgressStep } from '@congress/ui';
+import { Button, DetailLayout, Frame, LoadingRows, Notice, ProgressSteps, RecordHero, RecordSection, cx, type ProgressStep } from '@congress/ui';
 import { SafeHtml } from '../../ui';
 import { VoteBody } from '../../views/votes/parts';
 import { Main, PanelState, RollCallsPanel } from './shared';
@@ -14,7 +14,7 @@ import { GlanceFrame, HeroActions, History, LinksFrame, PageEnd, linkGroups } fr
 // (app/nomination/[congress]/[id], ...), so apiHref() links straight here.
 
 export function NominationView({ congress, id }: { congress: number; id: string }) {
-  const { q, m, page, actions, positions, nominees, refs, refresh } = useNomination({ congress, id });
+  const { q, m, page, actions, positions, nominees, refs, failures, refresh } = useNomination({ congress, id });
   return (
     <Main q={{ ...q, data: page && m && { page, m } }} title={`Nomination PN${id}`} msg="Loading the nomination…" notFound="Nomination not found.">
       {({ page, m }) => {
@@ -28,6 +28,7 @@ export function NominationView({ congress, id }: { congress: number; id: string 
                   <>
                     <GlanceFrame facts={page.facts} />
                     <LinksFrame title="Committees and hearings" groups={linkGroups(m.linked)} />
+                    <Failures list={failures} />
                   </>
                 }
               >
@@ -40,7 +41,7 @@ export function NominationView({ congress, id }: { congress: number; id: string 
                 {(page.showNominees || several) && (
                   <RecordSection title="Nominees">
                     <PanelState state={positions} onRetry={refresh}>
-                      {() => <Nominees positions={nominees} onRetry={refresh} />}
+                      {(keep) => <Nominees positions={nominees} onRetry={keep(refresh)} />}
                     </PanelState>
                   </RecordSection>
                 )}
@@ -58,6 +59,18 @@ export function NominationView({ congress, id }: { congress: number; id: string 
 
 function Progress({ loading, steps, label }: { loading: boolean; steps: ProgressStep[]; label: string }) {
   return <RecordSection title="Progress">{loading ? <LoadingRows label="Loading progress" /> : <ProgressSteps steps={steps} aria-label={label} />}</RecordSection>;
+}
+
+// The lists beside the page that did not load: the rest of the page stays.
+function Failures({ list }: { list: ReturnType<typeof useNomination>['failures'] }) {
+  return list.map((f) => (
+    <Frame key={f.title} title={f.title}>
+      <PanelState state={{ loading: false, error: f.error }} onRetry={f.retry}>
+        {/* v8 ignore next -- the state is a failure, so there is never a body to draw */}
+        {() => null}
+      </PanelState>
+    </Frame>
+  ));
 }
 
 // The names under each position.
@@ -93,7 +106,7 @@ function Nominees({ positions, onRetry }: { positions: ReturnType<typeof useNomi
 // ---------- treaty ----------
 
 export function TreatyView({ congress, number, suffix }: { congress: number; number: number; suffix?: string }) {
-  const { q, m, page, actions, refs, refresh } = useTreaty({ congress, number, suffix });
+  const { q, m, page, actions, refs, failures, refresh } = useTreaty({ congress, number, suffix });
   return (
     <Main q={{ ...q, data: page && m && { page, m } }} title={`Treaty Document ${congress}-${number}${suffix ?? ''}`} msg="Loading the treaty…" notFound="Treaty not found.">
       {({ page, m }) => {
@@ -108,6 +121,7 @@ export function TreatyView({ congress, number, suffix }: { congress: number; num
                   <>
                     <GlanceFrame facts={page.facts} />
                     <LinksFrame title="Committees and documents" groups={linkGroups(m.linked)} />
+                    <Failures list={failures} />
                   </>
                 }
               >

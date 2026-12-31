@@ -1,10 +1,11 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { lc, ordinal } from '@congress/core/format';
 import { HUB, HUB_PAGE, useCollectionView, useHubCounts } from '@congress/core/browse/collection';
 import { Button, CountList, Frame, LoadingRows, Notice, Pager, PageTitle, RadioGroup, RecordList, SearchField, Select } from '@congress/ui';
 import { Empty, NothingYet } from '../ui';
+import { useKeptFocus } from '../keepFocus';
 import { CongressPicker, ListPage } from '../page';
 import { COLLECTION_VIZ } from './collections';
 import { CommitteeColumns, CongressGrid, MeetingDays, SummaryGrid } from './layouts';
@@ -44,21 +45,10 @@ export function CollectionView({ colKey, params }: { colKey: string; params: Rec
   const { col, congress, sub, q, subset, stale } = v;
   const Viz = COLLECTION_VIZ[colKey];
   const [chartsOpen, setChartsOpen] = useState(false);
-  // The button by the count line and the one in the error go away when pressed: focus moves to the line.
-  const line = useRef<HTMLParagraphElement>(null);
-  const keepFocus = (act: () => void) => () => {
-    line.current!.focus();
-    act();
-  };
+  // The button by the count line, the one in the error and "Next page" on the last page go
+  // away when pressed: focus moves to the line.
+  const { ref: line, keep: keepFocus } = useKeptFocus<HTMLParagraphElement>(v.offset);
   const loading = (q.loading && !(stale && v.records.length)) || v.awaitingDetails;
-  // "Next page" on the last page (or "Previous page" on the first) goes away with the focus
-  // on it: the count line takes it then too.
-  const offset = useRef(v.offset);
-  useEffect(() => {
-    if (offset.current === v.offset) return;
-    offset.current = v.offset;
-    if (document.activeElement === document.body) line.current!.focus({ preventScroll: true });
-  }, [v.offset]);
 
   return (
     <ListPage>

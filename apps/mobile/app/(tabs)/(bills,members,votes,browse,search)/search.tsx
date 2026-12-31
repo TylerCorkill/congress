@@ -7,9 +7,11 @@ import { SearchScreen } from '~/screens/SearchScreen';
 export default function SearchRoute() {
   const params = useLocalSearchParams();
   const p = parseSearchParams(params);
+  // Keyed by the query, as the web page is (another Congress keeps what is typed), and by
+  // the link that brought it, so the same link again opens its record again.
   return (
     <SearchLinkNavigator>
-      <SearchScreen key={`${p.q}|${p.congress}|${params[FROM_LINK] ?? ''}`} {...p} />
+      <SearchScreen key={`${p.q}|${params[FROM_LINK] ?? ''}`} {...p} />
     </SearchLinkNavigator>
   );
 }

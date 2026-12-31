@@ -55,6 +55,23 @@ const committeeRoutes = (): StubRoutes => ({
 });
 
 describe('CommitteeScreen', () => {
+  test('pull to refresh keeps the rows until the new ones are in', async () => {
+    stub = stubFetch({
+      [C]: { body: committee({ reports: undefined, nominations: undefined, communications: undefined }) },
+      [`${C}/bills`]: { body: { 'committee-bills': { bills: [{ congress: 119, type: 'HR', number: 777 }] }, pagination: { count: 1 } } },
+      '/api/cg/bill/119/hr/777': { body: { bill: { congress: 119, type: 'HR', number: '777', title: 'The row title' } } },
+    });
+    await renderWithStore(<CommitteeScreen chamber="house" code="hswm00" tab="" offset={0} />);
+    expect(await screen.findByText('The row title')).toBeTruthy();
+    const before = stub.callsTo(`${C}/bills`).length;
+    const release = stub.hold();
+    const list = screen.container.queryAll((i) => !!i.props.refreshControl)[0]!;
+    await act(async () => list.props.refreshControl.props.onRefresh());
+    await waitFor(() => expect(stub.callsTo(`${C}/bills`).length).toBeGreaterThan(before));
+    expect(screen.getByText('The row title')).toBeTruthy();
+    await act(async () => release());
+  });
+
   const bare = { history: [], parent: undefined, subcommittees: [], bills: { count: 0 }, reports: { count: 0 }, nominations: { count: 0 }, communications: { count: 0 }, committeeWebsiteUrl: undefined, isCurrent: true };
   const window = (width: number, fontScale = 1) => jest.spyOn(Dimensions, 'get').mockReturnValue({ width, height: 900, scale: 2, fontScale } as ScaledSize);
   const show = (props: Partial<{ tab: string; offset: number }> = {}) => renderWithStore(<CommitteeScreen chamber="house" code="hswm00" tab="" offset={0} {...props} />);
@@ -95,6 +112,14 @@ describe('CommitteeScreen', () => {
     await fireEvent.press(screen.getByRole('link', { name: 'waysandmeans.house.gov' }));
     expect(openBrowser).toHaveBeenCalledWith('https://waysandmeans.house.gov');
     await sweep();
+  });
+
+  test.each(['bills', 'reports', 'nominations', 'communications'])('past the end of the %s', async (tab) => {
+    const list = { bills: 'bills', reports: 'reports', nominations: 'nominations', communications: 'house-communication' }[tab];
+    stub = stubFetch({ ...committeeRoutes(), [`${C}/${list}`]: { body: { pagination: { count: 120 } } } });
+    await show({ tab, offset: 100000 });
+    expect(await screen.findByText(`There are no ${tab} on this page.`)).toBeTruthy();
+    expect(screen.queryByText('Nothing here.')).toBeNull();
   });
 
   test.each(['reports', 'nominations', 'communications'])('the %s tab', async (tab) => {

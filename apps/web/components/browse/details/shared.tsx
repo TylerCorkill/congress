@@ -14,6 +14,7 @@ import { Empty } from '../../ui';
 import { VoteBreakdown } from '../../votes';
 import { VoteBody } from '../../views/votes/parts';
 import { ItemList } from '../common';
+import { Held, useKeptFocus, useLandFocus, type Keep } from '../../keepFocus';
 
 // Helpers shared by the Browse detail pages: breadcrumbs, load states, panels, paged sub-lists.
 // Routes mirror the congress.gov API path (app/nomination/[congress]/[id], ...), so apiHref() links straight here.
@@ -39,20 +40,21 @@ export function Main<T>({
   notFound,
   children,
 }: {
-  q: { data?: T; error?: unknown; isLoading: boolean; refetch?: () => unknown };
+  q: { data?: T; error?: unknown; isLoading: boolean; isFetching?: boolean; refetch?: () => unknown };
   /** The h1 while there is no record; by default the kind of record `notFound` names. */
   title?: string;
   msg: string;
   notFound: string;
   children: (d: T) => ReactNode;
 }) {
+  const keep = useLandFocus(q.isLoading || !!q.isFetching);
   if (!q.isLoading && !q.error && q.data) return <>{children(q.data)}</>;
   const kind = /^(.+) not found\.$/.exec(notFound)?.[1];
   return (
     <>
       <RecordHero title={title ?? kind ?? 'Record'} />
       <VoteBody>
-        {q.isLoading ? <Notice>{msg}</Notice> : q.error ? <Failed error={q.error} onRetry={q.refetch && (() => void q.refetch!())} /> : <Notice urgent>{notFound}</Notice>}
+        {q.isLoading ? <Notice>{msg}</Notice> : q.error ? <Failed error={q.error} onRetry={q.refetch && keep(() => void q.refetch!())} /> : <Notice urgent>{notFound}</Notice>}
       </VoteBody>
     </>
   );
@@ -71,10 +73,8 @@ export function ListPanel({ title, aside, children, id }: { title: string; aside
 }
 
 // A panel's body while its sub-list loads or after it failed.
-export function PanelState({ state, onRetry, children }: { state: { loading: boolean; error?: unknown }; onRetry?: () => void; children: () => ReactNode }) {
-  if (state.loading) return <LoadingRows label="Loading…" />;
-  if (state.error) return <Failed error={state.error} onRetry={onRetry} />;
-  return <>{children()}</>;
+export function PanelState({ state, onRetry, children }: { state: { loading: boolean; error?: unknown }; onRetry?: () => void; children: (keep: Keep) => ReactNode }) {
+  return <Held>{(keep) => (state.loading ? <LoadingRows label="Loading…" /> : state.error ? <Failed error={state.error} onRetry={onRetry && keep(onRetry)} /> : children(keep))}</Held>;
 }
 
 type ActionItem = {
@@ -119,10 +119,11 @@ export function ActionsPanel({ state, congress, title = 'Actions', onRetry }: { 
 function RollCallSummary({ vref }: { vref: VoteRef }) {
   const { skip, data, error, isLoading, tally, parties, neither, href, title, failure, retry } = useCitedRollCall(vref);
   const [open, setOpen] = useState(false);
+  const { ref, keep } = useKeptFocus<HTMLDivElement>();
   // A roll call with no members could not be read: its zeros would say no one voted.
   const read = !error && !!data?.members.length;
   return (
-    <div className="flex min-w-0 flex-col gap-4 border-t border-line pt-5 first:border-t-0 first:pt-0">
+    <div ref={ref} tabIndex={-1} className="flex min-w-0 flex-col gap-4 border-t border-line pt-5 first:border-t-0 first:pt-0 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-solid focus-visible:outline-accent">
       <h3 className="m-0 font-serif text-item">
         <Link href={href} className="underline underline-offset-4">
           {title}
@@ -134,7 +135,7 @@ function RollCallSummary({ vref }: { vref: VoteRef }) {
       ) : isLoading ? (
         <LoadingRows label="Loading the roll call…" />
       ) : !read ? (
-        <Notice urgent action={retryButton(retry)}>
+        <Notice urgent action={retryButton(retry && keep(retry))}>
           {failure}
           {safeUrl(vref.url) && (
             <>
@@ -205,20 +206,28 @@ export function SubList<T, D>({
   // "Try again" loads the page again, like a refresh.
   const [retries, setRetries] = useState(0);
   const { q, items, details, total, pageSize, pagerLabels } = useSubList({ fetchPage, cfg, oldestFirst, offset, deps, refresh: (refresh ?? 0) + retries });
-  if (q.loading) return <LoadingRows label="Loading…" />;
-  if (q.error) return <Failed error={q.error} onRetry={() => setRetries((n) => n + 1)} />;
   return (
-    <div className="flex min-w-0 flex-col gap-4">
-      {/* a panel is narrow beside the page's aside, so the list takes its narrow columns (data-beside) */}
-      {past && !items.length ? (
-        <p className="m-0 text-muted">{total ? past : empty}</p>
-      ) : (
-        <div data-beside>
-          <ItemList items={items} cfg={cfg} details={details} empty={empty} />
-        </div>
-      )}
-      {/* draws nothing for a single page; past the last one it leads back */}
-      <Pager offset={offset} size={pageSize} total={total} hrefFor={hrefFor} labels={pagerLabels} />
-    </div>
+    <Held moved={offset}>
+      {(keep) =>
+        q.loading ? (
+          <LoadingRows label="Loading…" />
+        ) : q.error ? (
+          <Failed error={q.error} onRetry={keep(() => setRetries((n) => n + 1))} />
+        ) : (
+          <div className="flex min-w-0 flex-col gap-4">
+            {/* a panel is narrow beside the page's aside, so the list takes its narrow columns (data-beside) */}
+            {past && !items.length ? (
+              <p className="m-0 text-muted">{total ? past : empty}</p>
+            ) : (
+              <div data-beside>
+                <ItemList items={items} cfg={cfg} details={details} empty={empty} />
+              </div>
+            )}
+            {/* draws nothing for a single page; past the last one it leads back */}
+            <Pager offset={offset} size={pageSize} total={total} hrefFor={hrefFor} labels={pagerLabels} />
+          </div>
+        )
+      }
+    </Held>
   );
 }
