@@ -49,7 +49,8 @@ describe('MembersScreen', () => {
     expect(screen.getByTestId('fingerprint-link')).toBeTruthy();
     expect(rows[0].props.accessibilityRole).toBe('link');
     expect(rows[0].props.accessibilityLabel).toBe('Ron Wyden, Democratic, Oregon, Senator');
-    expect(screen.getByText('(D-OR)')).toBeTruthy();
+    // The word joiner: the tag doesn't break at its hyphen.
+    expect(screen.getByText('(D-\u2060OR)')).toBeTruthy();
     await fireEvent.press(rows[0]);
     expect(navigator.push).toHaveBeenCalledWith('/member/W000779', undefined);
     await pressInAll(screen, fireEvent as never);

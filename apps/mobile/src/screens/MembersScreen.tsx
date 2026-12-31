@@ -234,7 +234,8 @@ function MemberRow({ m, chamber }: { m: MemberListItem; chamber: 'House' | 'Sena
       <Text token="item" family="serif">
         {name}{' '}
         <Text token="small" weight={700} tone={party === 'D' ? 'dem' : party === 'R' ? 'rep' : 'ind'}>
-          {memberTag(m)}
+          {/* A word joiner keeps a narrow row from breaking "(D-NC)" at its hyphen. */}
+          {memberTag(m).replace('-', '-\u2060')}
         </Text>
       </Text>
       <Text token="small" tone="muted">
