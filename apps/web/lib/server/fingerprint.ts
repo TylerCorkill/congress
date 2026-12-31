@@ -15,8 +15,9 @@ import { congressApiWith, isDemoKey } from './congress';
 import { HttpError } from './errors';
 import type { Fetched, FingerprintPending } from './http';
 
-// v3: v1 and v2 stopped paging members' lists early and missed bills.
-export const FINGERPRINT_VERSION = 'v3';
+// v4: stages are read with the bill type, and agree with the sentences (CR-93).
+// v1 and v2 stopped paging members' lists early and missed bills.
+export const FINGERPRINT_VERSION = 'v4';
 export { FIRST_CONGRESS };
 
 /** The cache key; ttlFor gives it a day while the Congress sits, 30 days after. */
@@ -204,7 +205,7 @@ export async function memberBills(id: string, c: number, fresh: boolean): Promis
           type: it.type.toLowerCase(),
           number: it.number,
           title: it.title ?? '',
-          stage: stageFromLatest({ text: it.latestAction?.text ?? '' }),
+          stage: stageFromLatest({ text: it.latestAction?.text ?? '' }, it.type),
           introduced: it.introducedDate ?? '',
         },
         area: it.policyArea?.name ?? '',

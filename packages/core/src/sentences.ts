@@ -4,7 +4,7 @@
 // en-US whatever the reader's locale. Shared by the web and native apps.
 
 import { sentenceDate } from './voteSentences';
-import { cleanText, isAgreedTo, originChamber, otherChamber, readWording, type Chamber, type Outcome, type Wording } from './wordings';
+import { agreedBetweenChambers, cleanText, isAgreedTo, originChamber, otherChamber, readWording, type Chamber, type Outcome, type Wording } from './wordings';
 
 export type { Chamber, Outcome } from './wordings';
 
@@ -157,7 +157,7 @@ export function billStatus(bill: StatusBill, actions: readonly SentenceAction[],
   const newest = read.findIndex((a) => a.changes);
   const unknown = read.slice(0, newest < 0 ? 0 : newest).find((a) => {
     const t = cleanText(a.text);
-    return MOVED.test(t) && !STEP.test(t);
+    return agreedBetweenChambers(a.text) || (MOVED.test(t) && !STEP.test(t));
   });
   if (unknown) return { text: unknown.text, plain: false };
   if (newest < 0) return read.length ? { text: read[0].text, plain: false } : introduced(bill, options);

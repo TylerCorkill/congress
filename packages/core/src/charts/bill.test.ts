@@ -41,7 +41,7 @@ test('constants', () => {
 
 describe('progressData', () => {
   const run = (b: BillDetail, actions: BillAction[], amendments: BillAmendment[] = [], type = 'HR') =>
-    progressData({ bill: b, actions, stages: stagesFor(type), progress: progressFromActions(actions), amendments });
+    progressData({ bill: b, actions, stages: stagesFor(type), progress: progressFromActions(actions, type), amendments });
 
   test('no actions', () => expect(run(bill(), [])).toBeNull());
 
@@ -98,6 +98,11 @@ describe('progressData', () => {
     expect(veto.tip).toHaveLength(2);
     const failed = run(bill(), [act('2025-02-01', 'Failed of passage')], [], 'HRES')!;
     expect(failed.rows.map((r) => r.label)).toEqual(['Introduced', 'Committee', 'Passed House', 'Failed']);
+  });
+
+  test('a failure a later vote cleared gets no row', () => {
+    const d = run(bill(), [act('2025-03-01', 'Passed House'), act('2025-02-01', 'Failed of passage in House')])!;
+    expect(d.rows.map((r) => r.label)).not.toContain('Failed');
   });
 
   test('amendments: labels, outcomes, text fallbacks, undated', () => {

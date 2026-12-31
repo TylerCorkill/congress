@@ -27,7 +27,7 @@ describe('ProgressCard', () => {
   const bill = billDetail({ amendments: { count: 3 } });
   const actions = [billAction(), billAction({ actionDate: '2025-01-04', text: 'Referred to committee' })];
   const stages = stagesFor('HR', 'House');
-  const progress = progressFromActions(actions);
+  const progress = progressFromActions(actions, 'hr');
   const amdt = (over = {}) => ({ congress: 119, type: 'SAMDT', number: '1', latestAction: { actionDate: '2025-01-04', text: 'agreed to' }, ...over });
   const card = (q: ReturnType<typeof state>, b = bill, a = actions) => <ProgressCard bill={b} actions={a} stages={stages} progress={progress} amendments={q as never} />;
 
