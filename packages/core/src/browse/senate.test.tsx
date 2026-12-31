@@ -73,6 +73,7 @@ describe('useNomination', () => {
     expect(result.current.nominees[0]).toEqual({
       title: 'Judge',
       failed: false,
+      cut: false,
       sub: 'Court · 2 nominees',
       people: [
         { name: 'Hon. Jane Q Roe Jr.', where: 'Ohio · effective Mar 2, 2025', vice: 'Vice John Doe' },
@@ -80,7 +81,7 @@ describe('useNomination', () => {
         { name: 'Far', where: 'ZZ', vice: '' },
       ],
     });
-    expect(result.current.nominees[1]).toEqual({ title: 'Position', sub: '', people: [], failed: true });
+    expect(result.current.nominees[1]).toEqual({ title: 'Position', sub: '', people: [], failed: true, cut: false });
   });
 
   test('with no nominees or committees, neither is asked for', async () => {
@@ -122,6 +123,19 @@ describe('useNomination', () => {
     await waitFor(() => expect(result.current.nominees).toHaveLength(8));
     expect(result.current.nominees[0]!.people).toHaveLength(1500);
     expect(result.current.nominees.map((p) => p.title)).toEqual(nominees.map((p) => p.positionTitle));
+  });
+
+  test('a position with more names than are read says it was cut off', async () => {
+    stub = stubFetch({
+      ...nomRoutes(),
+      [N]: { body: nomination({ nominees: [{ ordinal: 1 }] }) },
+      // every page says there is another
+      [`${N}/1`]: { body: { nominees: [{ lastName: 'West' }], pagination: { next: 'more' } } },
+    });
+    const { result } = renderHookWithStore(() => useNomination({ congress: 119, id: '1272-5' }));
+    await waitFor(() => expect(result.current.nominees).toHaveLength(1), { timeout: 15_000 });
+    expect(result.current.nominees[0]).toMatchObject({ cut: true });
+    expect(result.current.nominees[0]!.people).toHaveLength(40);
   });
 
   test('failed committees and hearings are named, and each is tried again alone', async () => {
