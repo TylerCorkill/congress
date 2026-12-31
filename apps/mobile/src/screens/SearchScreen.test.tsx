@@ -94,6 +94,16 @@ describe('SearchScreen', () => {
     expect(await screen.findByText('Jane Doe')).toBeTruthy();
   });
 
+  test('a bill result gives the status sentence, and a law its number after it', async () => {
+    stub = stubFetch(routes());
+    await renderWithStore(<SearchScreen q="hr3684" congress={C} />);
+    const row = await screen.findByLabelText(/It became law/);
+    const b = billDetail({ number: '3684' });
+    expect(row.props.accessibilityLabel).toMatch(new RegExp(`H\\.R\\. 3684: ${b.title}\\. It became law\\. .*\\(.*\\)\\. Public Law 119-21\\. `));
+    expect(screen.getAllByText(/ · It became law\. · Public Law 119-21 · /).length).toBeGreaterThan(0);
+    expect(screen.queryByText('Became law')).toBeNull();
+  });
+
   test('member names: matches, none, error', async () => {
     stub = stubFetch(routes());
     await renderWithStore(<SearchScreen q="Wyden" congress={C} />);

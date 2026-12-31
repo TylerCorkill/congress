@@ -5,11 +5,11 @@ import { Party, Pill, type PillTone } from '@congress/ui';
 import { fmtDate, label, lc } from '@congress/core/format';
 import { billHref, memberHref } from '@congress/core/routes';
 import { stageClass } from '@congress/core/status';
-import { billStage, sponsorName, sponsorTag, stageText, supportersText, type BillLike, type SponsorLike } from '@congress/core/bills';
+import { sponsorName, sponsorTag, stageText, supportersText, type BillLike, type SponsorLike, type WithStatus } from '@congress/core/bills';
 
 // Bill pieces shared by the Bills list, the bill page, search and member pages.
 
-export { billStage, sponsorName, sponsorTag, stageText, type BillLike, type SponsorLike } from '@congress/core/bills';
+export { sponsorName, sponsorTag, stageText, type BillLike, type SponsorLike } from '@congress/core/bills';
 
 export const BillStage = ({ stage }: { stage: string }) => <Pill tone={(stageClass(stage) || 'neutral') as PillTone}>{stageText(stage)}</Pill>;
 
@@ -47,32 +47,5 @@ export function SupportersChip({ n }: { n: number | null | undefined }) {
       </svg>
       {n == null ? '–' : n.toLocaleString()}
     </span>
-  );
-}
-
-// A bill in a plain list (member pages).
-export function BillRow({ b, supporters, showSupporters = false }: { b: BillLike; supporters?: number | null; showSupporters?: boolean }) {
-  const type = lc(b.type);
-  const href = billHref(b.congress, type, b.number);
-  return (
-    <li className="bill-item">
-      <Link className="bill-num" href={href}>
-        {label(type, b.number)}
-      </Link>
-      <div>
-        <Link className="bill-title" href={href}>
-          {b.title}
-        </Link>
-        {b.latestAction && (
-          <div className="mt-[3px] text-small text-muted">
-            <b>{fmtDate(b.latestAction.actionDate)}</b> · {b.latestAction.text}
-          </div>
-        )}
-      </div>
-      <div className="flex items-center gap-1.5">
-        {showSupporters && <SupportersChip n={supporters} />}
-        <BillStage stage={billStage(b)} />
-      </div>
-    </li>
   );
 }

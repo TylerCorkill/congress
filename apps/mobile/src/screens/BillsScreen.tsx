@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ComponentRef, type ReactNode } from 'react';
 import { FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { Stack } from 'expo-router';
 import type { BillListItem } from '@congress/api/types';
-import { billStage, sponsorName, stageText, supportersText } from '@congress/core/bills';
+import { sponsorName, supportersText, type WithStatus } from '@congress/core/bills';
 import { fmtDate, label, ordinal } from '@congress/core/format';
 import type { BillsParams } from '@congress/core/routeParams';
 import { billHref } from '@congress/core/routes';
@@ -11,14 +11,14 @@ import { Button, Empty, Loading, Pagination, SearchField, SegmentedControl, Sele
 import { MIN_TOUCH, Screen, Text, useTheme } from '@congress/ui/native';
 import { hideChartTip } from '~/charts';
 import { ErrorBox, openExternal } from '~/components/common';
-import { BillStage, SponsorLine, SupportersChip } from './bills';
+import { rowLabel, SponsorLine, StatusLine, SupportersChip } from './bills';
 import { CongressPicker, DemoBanner, FilterChips, FilterGroup, FilterPanel, FiltersButton, Footer, PageHeader, RowLink, Sheet } from './kit';
 import { useSideInsets } from '~/insets';
 
 // The Bills list (/): useBillsView (@congress/core/views/bills) drawn natively, at parity
 // with apps/web/components/views/BillsView.tsx: Chamber / Type / Updated / Sort / "Filter
 // this page" filters (a sheet on phones, a rail on tablets) as route params, chips that
-// drop them, stage pills, supporter counts (skipped on the DEMO_KEY), paging with "Per page".
+// drop them, status sentences, supporter counts (skipped on the DEMO_KEY), paging with "Per page".
 
 export function BillsScreen({ params }: { params: BillsParams }) {
   const t = useTheme();
@@ -26,6 +26,7 @@ export function BillsScreen({ params }: { params: BillsParams }) {
   const v = useBillsView(params);
   const { query, bills, chips, offset, limit, total } = v;
   const [sheet, setSheet] = useState(false);
+  const filtersButton = useRef<ComponentRef<typeof View>>(null);
 
   // Paging changes this screen's params in place (src/navigation.tsx): start the new page at the top.
   const listRef = useRef<FlatList<BillsView['shown'][number]>>(null);
@@ -47,10 +48,10 @@ export function BillsScreen({ params }: { params: BillsParams }) {
         title="Bills"
         actions={
           <>
-            {!t.wide && <FiltersButton count={chips.length} onPress={() => setSheet(true)} />}
+            {!t.wide && <FiltersButton ref={filtersButton} count={chips.length} onPress={() => setSheet(true)} />}
             <Pressable accessibilityRole="link" accessibilityHint="Opens in the browser" onPress={() => openExternal(v.siteHref)} style={{ minHeight: MIN_TOUCH, justifyContent: 'center' }}>
               <Text token="control" weight={500} tone="accent">
-                Open this list on congress.gov ↗︎
+                Open this list on congress.gov
               </Text>
             </Pressable>
           </>
@@ -100,7 +101,7 @@ export function BillsScreen({ params }: { params: BillsParams }) {
       ) : (
         <View style={{ flex: 1, opacity: v.stale ? 0.6 : 1 }}>{list}</View>
       )}
-      <Sheet open={sheet} onClose={() => setSheet(false)} title="Filters">
+      <Sheet open={sheet} onClose={() => setSheet(false)} title="Filters" returnTo={filtersButton}>
         {filters}
       </Sheet>
     </Screen>
@@ -202,21 +203,19 @@ function BillFilters({ v }: { v: BillsView }) {
 
 // ---------- rows ----------
 
-function BillResult({ b, first, detail, enrich }: { b: BillListItem; first: boolean; detail: BillRowDetail | null | undefined; enrich: boolean }) {
+function BillResult({ b, first, detail, enrich }: { b: WithStatus<BillListItem>; first: boolean; detail: BillRowDetail | null | undefined; enrich: boolean }) {
   const t = useTheme();
-  const stage = billStage(b);
+  const date = b.latestAction?.actionDate;
   const sponsor = detail?.sponsor;
   const name = label(b.type, b.number);
   const n = detail === undefined ? undefined : (detail?.supporters ?? null);
-  const a11y = [
+  const a11y = rowLabel([
     `${name}: ${b.title}`,
-    stageText(stage),
-    sponsor ? `Sponsor ${sponsorName(sponsor)}` : '',
-    enrich && n !== undefined ? supportersText(n) : '',
-    b.latestAction ? `${fmtDate(b.latestAction.actionDate)}: ${b.latestAction.text}` : '',
-  ]
-    .filter(Boolean)
-    .join('. ');
+    b.status?.text,
+    sponsor && `Sponsor ${sponsorName(sponsor)}`,
+    enrich && n !== undefined && supportersText(n),
+    b.status && date && fmtDate(date),
+  ]);
   // Phones: a card per bill; tablets: rows in one card, like the web's table.
   const box = t.wide
     ? { borderTopWidth: first ? 0 : StyleSheet.hairlineWidth, borderColor: t.colors.border, backgroundColor: t.colors.surface, paddingHorizontal: 20, paddingVertical: 16 }
@@ -227,21 +226,15 @@ function BillResult({ b, first, detail, enrich }: { b: BillListItem; first: bool
         <Text weight={700} tone="accent" num>
           {name}
         </Text>
-        <View style={{ marginLeft: 'auto', flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-          {enrich && <SupportersChip n={n} />}
-          <BillStage stage={stage} />
-        </View>
+        {enrich && (
+          <View style={{ marginLeft: 'auto' }}>
+            <SupportersChip n={n} />
+          </View>
+        )}
       </View>
       <Text weight={500}>{b.title}</Text>
       {sponsor ? <SponsorLine s={sponsor} link={false} /> : null}
-      {b.latestAction ? (
-        <Text token="small" tone="muted" numberOfLines={t.wide ? undefined : 2}>
-          <Text token="small" num>
-            {fmtDate(b.latestAction.actionDate)}
-          </Text>{' '}
-          · {b.latestAction.text}
-        </Text>
-      ) : null}
+      <StatusLine status={b.status} date={date} lines={t.wide ? undefined : 2} />
     </RowLink>
   );
 }

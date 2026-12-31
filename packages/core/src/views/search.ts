@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { congressApi, useGetBillQuery } from '@congress/api/generated';
-import { billStage, sponsorName, sponsorTag } from '../bills';
+import { billStage, sponsorName, sponsorTag, withStatus, type BillLike } from '../bills';
 import { allPages, useAsync, useNow } from '../fetching';
 import { currentCongress, day, displayName, partyKey, stateCode } from '../format';
 import { useNavigator } from '../nav';
@@ -61,7 +61,7 @@ export function useSearch({ q, congress }: { q: string; congress: number }) {
   };
 }
 
-// A bill number in one Congress, looked up for its title, sponsor and stage.
+// A bill number in one Congress, looked up for its title, sponsor, stage and status sentence.
 export function useBillLookup(r: Extract<Reading, { kind: 'bill' }>, congress: number) {
   const q = useGetBillQuery({ congress, billType: r.type, billNumber: r.number });
   const bill = q.data?.bill;
@@ -71,7 +71,7 @@ export function useBillLookup(r: Extract<Reading, { kind: 'bill' }>, congress: n
   const meta = bill
     ? [sponsor && `${sponsorName(sponsor)} (${sponsorTag(sponsor)})`, law ? `Became ${law}` : bill.latestAction?.text, day(bill.latestAction?.actionDate)].filter(Boolean).join(' · ')
     : '';
-  return { q, bill, missing, meta, stage: bill ? billStage(bill) : null };
+  return { q, bill, missing, meta, stage: bill ? billStage(bill) : null, status: bill ? withStatus(bill as BillLike).status : null };
 }
 
 const fold = (s: string) =>

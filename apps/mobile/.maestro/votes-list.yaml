@@ -1,0 +1,23 @@
+# Votes tab → a vote, opened by its title → Back to the list.
+appId: io.github.tylercorkill.congress
+name: Votes list to a vote and back
+tags: [smoke]
+---
+- runFlow: subflows/launch.yaml
+- tapOn: Votes
+# The list is below the map, the charts and the filters. vote-row is a row's title link.
+- scrollUntilVisible:
+    element:
+      id: vote-row
+    direction: DOWN
+    timeout: 60000
+    centerElement: true
+- tapOn:
+    id: vote-row
+    index: 0
+- runFlow: subflows/at-detail.yaml
+- runFlow: subflows/back.yaml
+- assertVisible:
+    id: vote-row
+    index: 0
+- runFlow: subflows/at-root.yaml

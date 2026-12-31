@@ -107,6 +107,14 @@ describe('parseBillRoute', () => {
   test('valid', () => {
     expect(parseBillRoute({ congress: '117', type: 'HR', number: '3684' })).toEqual({ congress: 117, type: 'hr', number: 3684, key: '117-hr-3684' });
   });
+  test('?tab= names one of the seven tabs, and is left out of the key', () => {
+    const p = { congress: '119', type: 'hr', number: '1' };
+    for (const tab of ['actions', 'cosponsors', 'votes', 'amendments', 'summaries', 'text', 'related']) expect(parseBillRoute(p, { tab })).toMatchObject({ tab, key: '119-hr-1' });
+    expect(parseBillRoute(p, { tab: ['text', 'votes'] })?.tab).toBe('text');
+  });
+  test.each([{}, { tab: '' }, { tab: 'nonsense' }, { tab: 'Text' }])('no tab, never "not found": %j', (sp) => {
+    expect(parseBillRoute({ congress: '119', type: 'hr', number: '1' }, sp)).toEqual({ congress: 119, type: 'hr', number: 1, key: '119-hr-1' });
+  });
   test.each([
     [{ congress: 'x', type: 'hr', number: '1' }],
     [{ congress: '117', type: 'hr', number: '1.5' }],

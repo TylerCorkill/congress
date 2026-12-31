@@ -66,9 +66,19 @@
 //   when the text doesn't say which chamber acted (hearings held, a subcommittee referral).
 // - "Signed by President." has no row in the table, so it is official text; "Became Public Law"
 //   follows it.
-// - A tabling that names a bill by number ("H.R. 8034 is laid on the table") is official text: the
-//   patterns aren't given the bill's number. So is a bare "On motion to table".
+// - A tabling that names a bill by number ("H.R. 8034 is laid on the table", "H. Res. 164 is laid
+//   on the table") is official text: the patterns get the type and Congress, not the number, so they
+//   can't be sure which measure is meant. So is a bare "On motion to table".
 // - "Cloture not invoked" that doesn't say on what is official text.
+// - "Committee consideration held" says no mark-up: official text.
+// - An action's own words come alone ("The Senate has received it."). For any status action in the
+//   second chamber, the row or header opens with the first chamber's passage.
+// - A history with no actions but an introduced date reads "It was introduced on ...". A header
+//   with two status changes gives both dates.
+// - On a calendar means the Committee stage, even without a referral.
+//
+// A second writer answered the examples blind (without the sentences) on 2026-12-31, and these
+// rules settled every difference.
 
 import type { BillType } from './format';
 import type { Stage } from './status';
@@ -516,6 +526,22 @@ export const ACTION_EXAMPLES: ActionExample[] = [
   { congress: 119, type: 'hr', number: '3174', ...AS_OF, date: '2025-12-04', text: 'Senate vitiated previous action of 12/02/2025 by Unanimous Consent.', kind: 'official', sentence: OFFICIAL, dated: OFFICIAL },
   { congress: 119, type: 'hr', number: '1834', ...AS_OF, date: '2026-01-16', code: 'H1B000', text: 'Senate returned papers to the House.', kind: 'official', sentence: OFFICIAL, dated: OFFICIAL },
   { congress: 119, type: 'hres', number: '212', ...AS_OF, date: '2025-03-11', code: 'Intro-H', text: '', kind: 'empty', sentence: '', dated: '' },
+  // Passed the Senate under an order, or with the sixty votes it needed
+  { congress: 117, type: 'hr', number: '4521', ...AS_OF, date: '2022-03-28', text: 'Passed Senate, under the order of 3/24/2022, having achieved 60 votes in the affirmative, with an amendment by Yea-Nay Vote. 68 - 28. Record Vote Number: 109.', kind: 'passedWithChanges', sentence: 'The Senate passed it with changes.', dated: 'The Senate passed it with changes on March\u00a028, 2022.', row: 'The House passed it. The Senate passed it with changes.' },
+  { congress: 118, type: 's', number: '870', ...AS_OF, date: '2023-04-20', text: 'Passed Senate, under the order of 4/18/2023, having achieved 60 votes in the affirmative, without amendment by Yea-Nay Vote. 95 - 2. Record Vote Number: 94. (text: S1285)', kind: 'passed', sentence: 'The Senate passed it.', dated: 'The Senate passed it on April\u00a020, 2023.' },
+  { congress: 118, type: 's', number: '870', ...AS_OF, date: '2023-04-20', code: '17000', text: 'Passed/agreed to in Senate: Passed Senate, under the order of 4/18/2023, having achieved 60 votes in the affirmative, without amendment by Yea-Nay Vote. 95 - 2. Record Vote Number: 94.(text: S1285)', kind: 'passed', sentence: 'The Senate passed it.', dated: 'The Senate passed it on April\u00a020, 2023.' },
+  { congress: 117, type: 's', number: '1198', ...AS_OF, date: '2022-09-19', text: 'Passed Senate, under the order of 9/15/22, with an amendment by Unanimous Consent. (text of amendment in the nature of a substitute: CR S4812)', kind: 'passed', sentence: 'The Senate passed it.', dated: 'The Senate passed it on September\u00a019, 2022.' },
+  { congress: 118, type: 'hr', number: '3935', ...AS_OF, date: '2024-05-09', text: 'Passed Senate, under the order of 5/9/2024, having achieved 60 votes in the affirmative with an amendment by Yea-Nay Vote. 88 - 4. Record Vote Number: 162. (text of amendment in the nature of a substitute: 05/07/2024 CR S3381-3495)', kind: 'passedWithChanges', sentence: 'The Senate passed it with changes.', dated: 'The Senate passed it with changes on May\u00a09, 2024.', row: 'The House passed it. The Senate passed it with changes.' },
+  { congress: 117, type: 'hr', number: '1868', ...AS_OF, date: '2021-03-25', text: 'Passed Senate, having achieved 60 votes in the affirmative, with an amendment by Yea-Nay Vote. 90 - 2. Record Vote Number: 142. (text of amendment in the nature of a substitute: CR S1801-1802)', kind: 'passedWithChanges', sentence: 'The Senate passed it with changes.', dated: 'The Senate passed it with changes on March\u00a025, 2021.', row: 'The House passed it. The Senate passed it with changes.' },
+  // One chamber agreeing to the other's amendment: the header shows it, as official text
+  { congress: 119, type: 'hconres', number: '14', ...AS_OF, date: '2025-04-10', code: '19500', text: 'Resolving differences -- House actions: On motion that the House agree to the Senate amendment Agreed to by the Yeas and Nays: 216 - 214 (Roll no. 100).', kind: 'official', sentence: OFFICIAL, dated: OFFICIAL },
+  { congress: 119, type: 's', number: '282', ...AS_OF, date: '2026-12-22', text: 'Senate agreed to the House amendment to S. 282, under the order of 12/20/26, by Unanimous Consent.', kind: 'official', sentence: OFFICIAL, dated: OFFICIAL },
+  { congress: 117, type: 'hr', number: '4346', ...AS_OF, date: '2022-07-28', code: 'H41610', text: 'On motion that the House agree to the Senate amendment to the House amendment to the Senate amendment Agreed to by the Yeas and Nays: 243 - 187, 1 Present (Roll no. 404). (text: CR H7273-7374)', kind: 'official', sentence: OFFICIAL, dated: OFFICIAL },
+  { congress: 117, type: 'hr', number: '4346', ...AS_OF, date: '2022-07-27', text: 'Senate concurred in the House amendment to the Senate amendment to H.R. 4346 with an amendment (SA 5135) by Yea-Nay Vote. 64 - 33. Record Vote Number: 271.', kind: 'official', sentence: OFFICIAL, dated: OFFICIAL },
+  { congress: 119, type: 'hr', number: '6644', ...AS_OF, date: '2026-05-20', code: 'H1B000', text: 'House agreed to Senate amendment with amendment pursuant to H. Res. 1299 (consideration: CR H3643-3644)', kind: 'official', sentence: OFFICIAL, dated: OFFICIAL },
+  // Votes on amendments say nothing about the measure
+  { congress: 118, type: 'hres', number: '199', ...AS_OF, date: '2023-03-08', code: 'H35000', text: 'On ordering the previous question on the amendment (A001) and the resolution. Agreed to by the Yeas and Nays: 217 - 205 (Roll no. 134).', kind: 'official', sentence: OFFICIAL, dated: OFFICIAL },
+  { congress: 110, type: 'hr', number: '2419', ...AS_OF, date: '2007-12-14', text: "Pursuant to the order of December 13, 2007, the following managers' package was agreed to: SA 3855.", kind: 'official', sentence: OFFICIAL, dated: OFFICIAL },
 ];
 
 export const HISTORY_EXAMPLES: HistoryExample[] = [
@@ -1105,5 +1131,50 @@ export const HISTORY_EXAMPLES: HistoryExample[] = [
     sentence: 'It became law on March\u00a026.',
     row: 'It became law.',
     stage: 'Law',
+  },
+  // The House agreed to the Senate's amendment after it passed both: the header moves on.
+  {
+    congress: 119, type: 'hconres', number: '14', ...AS_OF, originChamber: 'House', introducedDate: '2025-02-18',
+    latestAction: { date: '2025-05-20', text: 'Star Print ordered on the reported concurrent resolution.' },
+    actions: [
+      { date: '2025-05-20', text: 'Star Print ordered on the reported concurrent resolution.' },
+      { date: '2025-04-10', code: 'H41931', text: 'Motion to reconsider laid on the table Agreed to without objection.' },
+      { date: '2025-04-10', code: 'H41610', text: 'On motion that the House agree to the Senate amendment Agreed to by the Yeas and Nays: 216 - 214 (Roll no. 100). (text: 4/9/2025 CR H1533-1540)' },
+      { date: '2025-04-10', code: '19500', text: 'Resolving differences -- House actions: On motion that the House agree to the Senate amendment Agreed to by the Yeas and Nays: 216 - 214 (Roll no. 100).' },
+      { date: '2025-04-10', code: 'H8D000', text: 'Pursuant to clause 1(c) of rule XIX, the House resumed consideration of H. Con. Res. 14. (consideration: CR H1579-1580)' },
+      { date: '2025-04-09', code: 'H8D000', text: 'POSTPONED PROCEEDINGS - Pursuant to clause 1(c) of rule XIX, the Chair announced further proceedings on H. Con. Res. 14 would be postponed.' },
+      { date: '2025-04-09', code: 'H41400', text: 'The previous question was ordered pursuant to the rule.' },
+      { date: '2025-04-09', code: 'H8D000', text: 'DEBATE - Pursuant to the provisions of H. Res. 313, the House proceeded with one hour of debate on the motion to agree to the Senate amendment to H. Con. Res. 14.' },
+      { date: '2025-04-09', code: 'H8D000', text: 'Mr. Arrington moved that the House agree to the Senate amendment to H. Con. Res. 14.' },
+      { date: '2025-04-09', code: 'H40150', text: 'Mr. Arrington moved that the House agree to the Senate amendment. (consideration: CR H1533-1550)' },
+      { date: '2025-04-09', code: 'H8D000', text: 'Pursuant to the provisions of H. Res. 313, Mr. Arrington called up the Senate amendment to H. Con. Res. 14.' },
+      { date: '2025-04-07', text: 'Message on Senate action sent to the House.' },
+      { date: '2025-04-05', text: 'Resolution agreed to in Senate with an amendment by Yea-Nay Vote. 51 - 48. Record Vote Number: 191.' },
+      { date: '2025-04-05', code: '17000', text: 'Passed/agreed to in Senate: Resolution agreed to in Senate with an amendment by Yea-Nay Vote. 51 - 48. Record Vote Number: 191.' },
+      { date: '2025-04-04', text: 'Considered by Senate. (consideration: CR S2275-2360)' },
+      { date: '2025-04-03', text: 'Measure laid before Senate by motion. (consideration: CR S2159-2168)' },
+      { date: '2025-04-03', text: 'Motion to proceed to consideration of measure agreed to in Senate by Yea-Nay Vote. 52 - 48. Record Vote Number: 169.' },
+      { date: '2025-04-03', text: 'Motion to proceed to consideration of measure made in Senate. (CR S2159)' },
+      { date: '2025-04-02', text: 'Received in the Senate. Placed on Senate Legislative Calendar under General Orders. Calendar No. 38.' },
+      { date: '2025-02-25', code: 'H37100', text: 'On agreeing to the resolution, as amended Agreed to by the Yeas and Nays: 217 - 215 (Roll no. 50). (text: CR H818-823)' },
+      { date: '2025-02-25', code: '8000', text: 'Passed/agreed to in House: On agreeing to the resolution, as amended Agreed to by the Yeas and Nays: 217 - 215 (Roll no. 50). (text: CR H818-823)' },
+      { date: '2025-02-25', code: 'H30000', text: 'Considered as unfinished business. (consideration: CR H824-825)' },
+      { date: '2025-02-25', code: 'H8D000', text: 'Pursuant to clause 1(c) of rule XIX, the House resumed consideration of H. Con. Res. 14.' },
+      { date: '2025-02-25', code: 'H8D000', text: 'POSTPONED PROCEEDINGS - The Chair announced pursuant to clause 1(c) of rule XIX, further consideration on H. Con. Res. 14 is postponed.' },
+      { date: '2025-02-25', code: 'H35000', text: 'The previous question was ordered pursuant to the rule.' },
+      { date: '2025-02-25', code: 'H32600', text: 'The House rose from the Committee of the Whole House on the state of the Union to report H. Con. Res. 14.' },
+      { date: '2025-02-25', code: 'H8D000', text: 'GENERAL DEBATE - The Committee of the Whole proceeded with three hours of general debate on H. Con. Res. 14.' },
+      { date: '2025-02-25', code: 'H32400', text: 'The Speaker designated the Honorable Steve Womack to act as Chairman of the Committee.' },
+      { date: '2025-02-25', code: 'H32020', text: 'House resolved itself into the Committee of the Whole House on the state of the Union pursuant to H. Res. 161 and Rule XVIII.' },
+      { date: '2025-02-25', code: 'H8D000', text: 'Rule provides for consideration of H.J. Res. 20, H.J. Res. 35 and H. Con. Res. 14. The resolution provides for consideration of two joint resolutions, H.J.Res.20, under a closed rule and H.J.Res. 35, under a closed rule. Also, the resolution provides for consideration of H. Con. Res. 14, under a closed rule. The joint resolutions are debated for one hour each and the concurrent resolution is debated for 3 hours.' },
+      { date: '2025-02-25', code: 'H30000', text: 'Considered under the provisions of rule H. Res. 161. (consideration: CR H791-823)' },
+      { date: '2025-02-25', code: 'H1L220', text: 'Rule H. Res. 161 passed House.' },
+      { date: '2025-02-18', code: 'H12410', text: 'Placed on the Union Calendar, Calendar No. 1.' },
+      { date: '2025-02-18', code: 'H12100', text: 'The House Committee on the Budget reported an original measure, H. Rept. 119-4, by Mr. Arrington.' },
+      { date: '2025-02-18', code: '1010', text: 'The House Committee on the Budget reported an original measure, H. Rept. 119-4, by Mr. Arrington.' },
+    ],
+    sentence: 'On motion that the House agree to the Senate amendment Agreed to by the Yeas and Nays: 216 - 214 (Roll no. 100). (text: 4/9/2025 CR H1533-1540)',
+    row: OFFICIAL,
+    stage: 'Passed Senate',
   },
 ];

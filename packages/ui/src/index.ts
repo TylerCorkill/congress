@@ -48,6 +48,8 @@ export type { AvatarProps } from './Avatar';
 // record pages: presentational
 export { RecordHero } from './RecordHero';
 export type { RecordHeroProps } from './RecordHero';
+export { CountList } from './CountList';
+export type { Count, CountListProps } from './CountList';
 export { DetailLayout, FactList, Frame, RecordSection, shownFacts } from './RecordPage';
 export type { DetailLayoutProps, Fact as RecordFact, FactListProps, FrameProps, RecordSectionProps } from './RecordPage';
 
@@ -63,6 +65,10 @@ export { ActionList } from './ActionList';
 export type { ActionListProps, ListAction } from './ActionList';
 export { ProgressSteps } from './ProgressSteps';
 export type { ProgressStep, ProgressStepsProps } from './ProgressSteps';
+
+// counts as bars
+export { BarList } from './BarList';
+export type { BarItem, BarListProps } from './BarList';
 
 // loading placeholder rows: presentational
 export { LoadingRows } from './LoadingRows';

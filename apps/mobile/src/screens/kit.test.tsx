@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, jest, test } from '@jest/globals';
-import { Dimensions, Linking, Platform, ScrollView, StyleSheet, Text as RNText, View } from 'react-native';
-import { createRef } from 'react';
+import { AccessibilityInfo, Dimensions, Linking, Platform, ScrollView, StyleSheet, Text as RNText, TextInput, View } from 'react-native';
+import { createRef, useRef, useState, type ComponentRef } from 'react';
 import { useLocalSearchParams } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { act, fireEvent, renderWithStore, screen } from '@congress/test-utils/native';
@@ -362,22 +362,111 @@ describe('filters', () => {
     await renderWithStore(<FiltersButton count={2} onPress={onPress} />);
     await fireEvent.press(screen.getByTestId('filters-button'));
     expect(onPress).toHaveBeenCalled();
-    expect(screen.getByText('Filters · 2')).toBeTruthy();
+    expect(screen.getByText('Filters (2)')).toBeTruthy();
     await renderWithStore(<FiltersButton count={0} onPress={onPress} />);
     expect(screen.getByText('Filters')).toBeTruthy();
   });
 
-  test('Sheet shows its children and closes by Done or the backdrop', async () => {
-    const onClose = jest.fn();
+  // The Filters button and its sheet, as the lists wire them.
+  function Filtering() {
+    const [open, setOpen] = useState(false);
+    const button = useRef<ComponentRef<typeof View>>(null);
+    return (
+      <>
+        <FiltersButton ref={button} count={0} onPress={() => setOpen(true)} />
+        <Sheet open={open} onClose={() => setOpen(false)} title="Filter bills" returnTo={button}>
+          <RNText>sheet body</RNText>
+        </Sheet>
+      </>
+    );
+  }
+  const closers = {
+    Done: () => fireEvent.press(screen.getByTestId('sheet-done')),
+    'a tap outside': () => fireEvent.press(screen.getByLabelText('Close', { includeHiddenElements: true })),
+    "Android's back button": () => fireEvent(screen.getByTestId('filter-sheet'), 'requestClose'),
+  };
+
+  test.each(['ios', 'android'] as const)('Sheet on %s: each way of closing, with screen reader focus in and back', async (platform) => {
+    const os = Platform.OS;
+    Platform.OS = platform;
+    jest.useFakeTimers();
+    const focus = jest.spyOn(AccessibilityInfo, 'sendAccessibilityEvent').mockImplementation(() => {});
+    // the label of the view each focus event went to
+    const focused = () => focus.mock.calls.map(([node, event]) => `${event} ${(node as unknown as { props: { accessibilityLabel?: string; testID?: string } }).props.accessibilityLabel ?? ''}`);
+    try {
+      await renderWithStore(<Filtering />);
+      for (const close of Object.values(closers)) {
+        focus.mockClear();
+        await fireEvent.press(screen.getByTestId('filters-button'));
+        expect(screen.getByText('sheet body')).toBeTruthy();
+        await fireEvent(screen.getByTestId('filter-sheet'), 'show');
+        expect(focused()).toEqual(['focus Filter bills']);
+        // the native view stays until iOS has dismissed it; the test renderer drops it at once
+        const sheet = screen.getByTestId('filter-sheet');
+        await close();
+        // iOS tells when the modal has gone; Android gets a short delay
+        if (platform === 'ios') await act(async () => void (sheet.props.onDismiss as () => void)());
+        else await act(async () => void jest.advanceTimersByTime(100));
+        expect(focused()).toEqual(['focus Filter bills', 'focus Filters']);
+        expect(screen.queryByText('sheet body')).toBeNull();
+      }
+    } finally {
+      jest.useRealTimers();
+      Platform.OS = os;
+    }
+  });
+
+  test('Sheet without a button to return to moves focus only inward', async () => {
+    const focus = jest.spyOn(AccessibilityInfo, 'sendAccessibilityEvent').mockImplementation(() => {});
     await renderWithStore(
-      <Sheet open onClose={onClose} title="Filter bills">
-        <RNText>sheet body</RNText>
+      <Sheet open onClose={() => {}} title="Filter bills">
+        <RNText>b</RNText>
       </Sheet>,
     );
-    expect(screen.getByText('sheet body')).toBeTruthy();
-    await fireEvent.press(screen.getByTestId('sheet-done'));
-    await fireEvent.press(screen.getByLabelText('Close'));
-    expect(onClose).toHaveBeenCalledTimes(2);
+    focus.mockClear();
+    await fireEvent(screen.getByTestId('filter-sheet'), 'dismiss');
+    expect(focus).not.toHaveBeenCalled();
+    expect(screen.getByRole('header', { name: 'Filter bills' })).toBeTruthy();
+  });
+
+  test('Sheet scrolls the focused field into view when the keyboard resizes it', async () => {
+    const measureLayout = jest.fn((_inner: unknown, done: (x: number, y: number) => void) => done(0, 500));
+    const field = jest.spyOn(TextInput.State, 'currentlyFocusedInput').mockReturnValue({ measureLayout } as never);
+    const proto = ScrollView.prototype as unknown as Record<string, jest.Mock>;
+    proto.getInnerViewRef.mockReturnValue({});
+    proto.scrollTo.mockClear();
+    await renderWithStore(
+      <Sheet open onClose={() => {}} title="Filter bills">
+        <RNText>b</RNText>
+      </Sheet>,
+    );
+    const layout = async () => {
+      await fireEvent(screen.getByTestId('sheet-scroll'), 'layout');
+      await act(() => new Promise((done) => requestAnimationFrame(done)));
+    };
+    await layout();
+    expect(proto.scrollTo).toHaveBeenLastCalledWith({ y: 452, animated: false });
+    // nothing focused: nothing to do
+    proto.scrollTo.mockClear();
+    field.mockReturnValue(null as never);
+    await layout();
+    expect(proto.scrollTo).not.toHaveBeenCalled();
+  });
+
+  test('every chip and Clear filters are at least 44pt tall', async () => {
+    await renderWithStore(
+      <>
+        <FilterChips chips={[{ label: 'House', href: '/' }]} />
+        <FilterPanel clearHref="/">
+          <RNText>f</RNText>
+        </FilterPanel>
+      </>,
+    );
+    expect(screen.getByRole('button', { name: 'Remove filter House' })).toHaveStyle({ minHeight: 44, borderWidth: 1 });
+    expect(screen.getByText('Remove')).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Clear filters' })).toHaveStyle({ minHeight: 44 });
+    await fireEvent(screen.getByRole('link', { name: 'Clear filters' }), 'focus');
+    expect(screen.getByRole('link', { name: 'Clear filters' })).toHaveStyle({ outlineWidth: 3 });
   });
 
   test('CongressPicker keeps params, resets paging and drops the param for the current Congress', async () => {

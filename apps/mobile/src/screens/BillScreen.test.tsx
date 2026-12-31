@@ -6,7 +6,32 @@ import { pressInAll, scrollAndRefresh, tapAll } from '@congress/test-utils/fixtu
 import { actionsEnvelope, billAction, billActionFull, billDetail, billDetailSparse, billEnvelope } from '@congress/test-utils/fixtures/bills';
 import { houseVoteMembersEnvelope } from '@congress/test-utils/fixtures/houseVotes';
 import { rollCall } from '@congress/test-utils/fixtures/senate';
-import { BillScreen } from './BillScreen';
+import { useMemo, useState, type ComponentProps } from 'react';
+import { NavigatorProvider, useNavigator } from '@congress/core/nav';
+import { parseBillRoute } from '@congress/core/routeParams';
+import { BillScreen as Screen_ } from './BillScreen';
+
+// The tab is in the address: this puts what the screen pushes back into its props.
+function BillScreen(props: ComponentProps<typeof Screen_>) {
+  const [tab, setTab] = useState(props.tab);
+  const outer = useNavigator();
+  const nav = useMemo(
+    () => ({
+      ...outer,
+      push: (href: string, opts?: { scroll?: boolean }) => {
+        outer.push(href, opts);
+        const [path, query] = href.split('?');
+        if (path.startsWith('/bill/')) setTab(parseBillRoute({ congress: '1', type: 'hr', number: '1' }, Object.fromEntries(new URLSearchParams(query)))?.tab);
+      },
+    }),
+    [outer],
+  );
+  return (
+    <NavigatorProvider navigator={nav}>
+      <Screen_ {...props} tab={tab} />
+    </NavigatorProvider>
+  );
+}
 
 jest.mock('~/charts', () => require('@congress/test-utils/fixtures/mobile-stubs').stubCharts(jest.requireActual('~/charts')));
 
@@ -65,6 +90,27 @@ const routes = () => ({
 });
 
 describe('BillScreen', () => {
+  test('the header gives the status sentence, dated, on its own line; no pill', async () => {
+    stub = stubFetch(routes());
+    await renderWithStore(<BillScreen {...props} />);
+    const line = await screen.findByText(/^It became law on .*\.$/);
+    expect(line).toHaveStyle({ width: '100%' });
+    expect(line.props.numberOfLines).toBeUndefined();
+    // the progress strip's last step, and no pill beside the eyebrow
+    expect(screen.getAllByText('Became law')).toHaveLength(1);
+  });
+
+  test('a bill with no action and no introduced date has no status line', async () => {
+    stub = stubFetch({
+      ...routes(),
+      [P]: { body: billEnvelope(billDetail({ introducedDate: undefined, latestAction: undefined, laws: undefined } as never)) },
+      [`${P}/actions`]: { body: actionsEnvelope([]) },
+    });
+    await renderWithStore(<BillScreen {...props} />);
+    expect(await screen.findByText('One Big Beautiful Bill Act')).toBeTruthy();
+    expect(screen.queryByText(/^It /)).toBeNull();
+  });
+
   test('loads the bill; every tab and control', async () => {
     stub = stubFetch(routes());
     const release = stub.hold();

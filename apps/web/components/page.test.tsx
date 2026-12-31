@@ -17,6 +17,7 @@ import {
   FilterChips,
   FilterGroup,
   FilterPanel,
+  MoreFilters,
   KeyRequired,
   LegendItems,
   LinkedRecords,
@@ -284,6 +285,31 @@ describe('filters', () => {
     rerender(<FilterPanel clearHref="/?" label="Bill filters">x</FilterPanel>);
     expect(screen.getByRole('complementary', { name: 'Bill filters' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Clear filters' })).toHaveAttribute('href', '/?');
+  });
+
+  test('MoreFilters keeps the shown controls out and the rest behind its button', async () => {
+    const user = userEvent.setup();
+    render(
+      <MoreFilters shown={<input aria-label="Name" />} summary={<span>chips</span>} count={2}>
+        <input aria-label="Bioguide ID" />
+      </MoreFilters>,
+    );
+    expect(screen.getByRole('textbox', { name: 'Name' })).toBeInTheDocument();
+    expect(screen.getByText('chips')).toBeInTheDocument();
+    expect(screen.queryByRole('textbox', { name: 'Bioguide ID' })).toBeNull();
+    const button = screen.getByRole('button', { name: 'More filters, 2 on' });
+    await user.click(button);
+    await user.type(screen.getByRole('textbox', { name: 'Bioguide ID' }), 'W0');
+    await user.click(button);
+    expect(button).toHaveAttribute('aria-expanded', 'false');
+    // what was typed is kept
+    await user.click(button);
+    expect(screen.getByRole('textbox', { name: 'Bioguide ID' })).toHaveValue('W0');
+  });
+
+  test('FilterChips shows a lone "Clear"', () => {
+    render(<FilterChips chips={[]} clear={<a href="#clear">Clear</a>} />);
+    expect(screen.getByRole('link', { name: 'Clear' })).toBeInTheDocument();
   });
 
   test('FilterChips: links that remove a filter; nothing when empty', () => {

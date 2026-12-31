@@ -58,3 +58,46 @@ describe('RecordHero', () => {
     expect(flat(screen.getByRole('button', { name: 'Share' }))).toMatchObject({ outlineColor: colors.light.onMasthead, outlineWidth: 3 });
   });
 });
+
+describe('RecordHero with a portrait', () => {
+  const portrait = { url: 'https://example.test/p.jpg', name: 'Jane Doe' };
+  const band = (extra = {}) => <RecordHero number="Senator, Ohio" title="Jane Doe" status="Independent" actions={<Button>Open</Button>} {...extra} />;
+  const image = () => screen.getByLabelText('Portrait of Jane Doe');
+  const box = () => screen.getByRole('header').parent!.parent!.parent!;
+
+  test.each([
+    [390, 130, undefined, 'center'],
+    [820, 150, 'row', 'left'],
+    [1360, 170, 'row', 'left'],
+  ])('at %i: %i wide, 4:5, in a gold rule', async (w, size, direction, textAlign) => {
+    width(w);
+    await render(band({ portrait }));
+    expect(flat(image())).toMatchObject({ width: size, height: size * 1.25 });
+    expect(flat(image().parent!)).toMatchObject({ borderWidth: 1, borderColor: colors.light.goldRule, padding: 4 });
+    expect(flat(box()).flexDirection).toBe(direction);
+    expect(flat(screen.getByRole('header')).textAlign).toBe(textAlign);
+    width(390);
+  });
+
+  test('a failed picture leaves the centred band with no frame', async () => {
+    width(820);
+    await render(band({ portrait }));
+    await fireEvent(image(), 'error');
+    expect(screen.queryByLabelText('Portrait of Jane Doe')).toBeNull();
+    expect(flat(screen.getByRole('header')).textAlign).toBe('center');
+    const plain = screen.getByRole('header').parent!.parent!;
+    expect(flat(plain).flexDirection).toBeUndefined();
+    expect(plain.children).toHaveLength(2);
+    width(390);
+  });
+
+  test('without a url there is no picture', async () => {
+    await render(band({ portrait: { name: 'Jane Doe' } }));
+    expect(screen.queryByLabelText('Portrait of Jane Doe')).toBeNull();
+  });
+
+  test('a long name still steps down', async () => {
+    await render(<RecordHero title={'x'.repeat(96)} portrait={portrait} />);
+    expect(flat(screen.getByRole('header')).fontSize).toBe(type.phone.displaySm.fontSize);
+  });
+});

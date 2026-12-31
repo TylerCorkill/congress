@@ -1,119 +1,69 @@
 'use client';
 
-import { useId, useState, type ReactNode } from 'react';
-import { Dialog, Modal, ModalOverlay } from 'react-aria-components';
-import type { BillListItem } from '@congress/api/types';
-import { Button, Empty, Pagination, SearchField, SegmentedControl, Select } from '@congress/ui';
-import { fmtDate, label, ordinal } from '@congress/core/format';
-import { billHref } from '@congress/core/routes';
-import { BILL_LIMITS, billKey, billSortOptions, billTypeOptions, useBillsView, type BillRowDetail, type BillsChamber, type BillsParams } from '@congress/core/views/bills';
-import { BillStage, billStage, SponsorLine, SupportersChip } from '../bills';
-import { CongressPicker, FilterChips, FilterGroup, FilterPanel, PageHeader, ResultRow, ResultsTable, RowNum } from '../page';
-import { ErrorBox, Loading } from '../ui';
+import Link from 'next/link';
+import { useState, type ReactNode } from 'react';
+import { CountList, Empty, Frame, LoadingRows, Pager, RadioGroup, RecordList, SearchField, Select, type ListRecord } from '@congress/ui';
+import { BILL_LIMITS, billSortOptions, billTypeOptions, useBillsView, type BillsChamber, type BillsParams } from '@congress/core/views/bills';
+import { useCongressCounts } from '@congress/core/views/congressCounts';
+import { CongressPicker, FilterChips, MoreFilters, PageHeader } from '../page';
+import { ErrorBox } from '../ui';
 
 // The Bills list. Data, params and filters come from useBillsView (@congress/core/views/bills).
 
-const COLS = 'grid-cols-[104px_minmax(0,1fr)_140px]';
-
 export function BillsView(props: BillsParams) {
   const v = useBillsView(props);
-  const { congress, from, to, offset, limit, query, bills, total, stale, enrich, details, shown, chips, url } = v;
-  const [filtersOpen, setFiltersOpen] = useState(false);
-
-  const filters = (
-    <BillFilters key={`${from}|${to}`} v={v} />
-  );
-
+  const { congress, offset, limit, query, total, stale, rows } = v;
+  // the whole Congress's totals, over the first page only
+  const soFar = useCongressCounts(congress, { skip: offset > 0 });
+  const records: ListRecord[] = rows.map(({ status, ...row }) => ({
+    ...row,
+    testID: 'bill-row',
+    // a sentence is never cut; official wording stops at 2 lines on phones, 3 wider
+    status: status && (status.plain ? status.text : <span className="line-clamp-2 tablet:line-clamp-3">{status.text}</span>),
+  }));
   let body: ReactNode;
-  if (v.body === 'loading') body = <Loading msg="Loading bills…" />;
+  if (v.body === 'loading') body = <LoadingRows rows={6} label="Loading bills…" />;
   else if (v.body === 'error') body = <ErrorBox error={query.error} />;
-  else if (v.body === 'counting') body = <Loading msg={`Counting supporters… ${v.counted} of ${bills.length}`} />;
+  else if (v.body === 'counting') body = <LoadingRows rows={6} label={v.countingText} />;
   else if (v.body === 'empty') body = <Empty>{v.needle ? 'No bills on this page match.' : 'No bills match these filters.'}</Empty>;
-  else
-    body = (
-      <ResultsTable
-        head={['Number', 'Title · sponsor · latest action', 'Stage']}
-        cols={COLS}
-        className="max-md:overflow-visible max-md:border-0 max-md:bg-transparent max-md:shadow-none"
-      >
-        {shown.map((b) => (
-          <BillResult key={billKey(b)} b={b} detail={details.get(billKey(b))} enrich={enrich} />
-        ))}
-      </ResultsTable>
-    );
+  else body = <RecordList records={records} statusLayout="sentence" />;
 
   return (
     <>
-      <PageHeader
-        eyebrow={`${ordinal(congress)} Congress`}
-        title="Bills"
-        actions={
-          <>
-            <a href={v.siteHref} target="_blank" rel="noopener" className="text-control font-medium max-md:hidden">
-              Open this list on congress.gov
-            </a>
-            <Button className="md:hidden" onPress={() => setFiltersOpen(true)}>
-              <svg viewBox="0 0 16 16" aria-hidden="true" className="size-4 fill-none stroke-current stroke-[1.6] [stroke-linecap:round]">
-                <path d="M2 4h12M4.5 8h7M7 12h2" />
-              </svg>
-              Filters
-              {chips.length > 0 && (
-                <span className="num rounded-full bg-accent-soft px-1.5 text-small font-bold text-accent">
-                  {chips.length}
-                  <span className="sr-only"> active</span>
-                </span>
-              )}
-            </Button>
-          </>
-        }
-      />
-
-      {/* The chips sit above both columns so the filter card and the results card share a top edge. */}
-      <div className="flex flex-col gap-3.5">
-        <FilterChips
-          chips={chips}
-          aside={
-            <code className="rounded-control bg-surface-2 px-2 py-1 text-small break-all text-muted max-md:hidden" title="This list's URL">
-              {url}
-            </code>
-          }
-        />
-        <div className="flex flex-wrap items-start gap-6">
-          <div className="max-w-[280px] flex-[1_1_240px] max-md:hidden">{filters}</div>
-
-          <section aria-label="Results" className="flex min-w-0 flex-[999_1_560px] flex-col gap-3.5">
-            {/* While the next page or filter loads, the previous rows stay, dimmed. */}
-            <div aria-busy={stale || undefined} className={stale ? 'opacity-60' : undefined}>
-              {body}
-            </div>
-            {!query.error && bills.length > 0 && (
-              <Pagination
-                className="px-0"
-                offset={offset}
-                size={limit}
-                total={total}
-                hrefFor={v.pageHref}
-                sizes={BILL_LIMITS}
-                onSizeChange={v.setLimit}
-              />
-            )}
-          </section>
-        </div>
+      {/* From 1100px the frame is top right beside the title; below, between it and the list. */}
+      <div className="grid grid-cols-1 items-start gap-6 desktop:grid-cols-[minmax(0,1fr)_350px] desktop:gap-16">
+        <PageHeader title="Bills" />
+        {soFar && (
+          <Frame title={soFar.title}>
+            <CountList counts={soFar.counts} />
+          </Frame>
+        )}
       </div>
 
-      <ModalOverlay isOpen={filtersOpen} onOpenChange={setFiltersOpen} isDismissable className="fixed inset-0 z-40 bg-navy/40 md:hidden">
-        <Modal className="fixed inset-x-0 bottom-0 max-h-[90dvh] overflow-y-auto rounded-t-card bg-bg p-4 outline-hidden">
-          <Dialog aria-label="Filters" className="flex flex-col gap-3 outline-hidden">
-            <div className="flex items-center">
-              <h2 className="font-sans text-heading">Filters</h2>
-              <Button variant="quiet" className="ml-auto min-h-11" onPress={() => setFiltersOpen(false)}>
-                Done
-              </Button>
-            </div>
-            {filters}
-          </Dialog>
-        </Modal>
-      </ModalOverlay>
+      <section aria-label="Results" className="flex min-w-0 flex-col gap-5">
+        <h2 className="text-section">Latest on bills</h2>
+        <BillFilters v={v} />
+        <p role="status" className="num m-0 text-muted empty:hidden">
+          {v.countLine}
+        </p>
+        {/* While the next page or filter loads, the previous rows stay, dimmed. */}
+        <div aria-busy={stale || undefined} className={stale ? 'opacity-60' : undefined}>
+          {body}
+        </div>
+        {!query.error && <Pager offset={offset} size={limit} total={total} hrefFor={v.pageHref} />}
+        <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 pt-3">
+          <p className="m-0 text-small">
+            See{' '}
+            <Link href={`/fingerprint/${congress}`} className="underline underline-offset-4">
+              what this Congress works on
+            </Link>
+            , by subject, state and party.
+          </p>
+          <a href={v.siteHref} target="_blank" rel="noopener" className="text-small">
+            Open this list on congress.gov
+          </a>
+        </div>
+      </section>
     </>
   );
 }
@@ -121,113 +71,78 @@ export function BillsView(props: BillsParams) {
 // ---------- filters ----------
 
 const dateBox =
-  'min-h-10 rounded-control border border-line-strong bg-surface px-2.5 py-1.5 font-sans text-control text-ink outline-hidden focus:outline-2 focus:outline-offset-1 focus:outline-solid focus:outline-accent disabled:opacity-50';
+  'min-h-12 w-full min-w-0 border border-line-strong bg-surface px-3 text-body text-ink focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-solid focus-visible:outline-accent disabled:border-dashed disabled:text-muted';
 
+// Search and chamber above the list; type, dates, sort, page size and Congress under "More filters".
 function BillFilters({ v }: { v: ReturnType<typeof useBillsView> }) {
-  const { congress, chamber, type, from, to, sort, demoKey, q, setQ } = v;
-  // The panel renders twice (aside and phone dialog), so each radio group needs its own name.
-  const radioName = useId();
+  const { congress, chamber, type, from, to, sort, limit, q, setQ, chips, url } = v;
   // Dates apply on blur or Enter: a date input reports every keystroke of the year as a date.
+  // The boxes follow the address when it changes (a chip, Clear, Back) without remounting.
   const [range, setRange] = useState({ from, to });
-  const apply = () => v.setRange(range);
+  const [applied, setApplied] = useState(`${from}|${to}`);
+  if (applied !== `${from}|${to}`) {
+    setApplied(`${from}|${to}`);
+    setRange({ from, to });
+  }
   const noDates = type === 'law';
   return (
-    <FilterPanel clearHref={v.clearHref}>
-      <CongressPicker congress={congress} />
-      <FilterGroup legend="Chamber">
-        <SegmentedControl
-          aria-label="Chamber"
-          className="w-full [&>*]:min-h-10 [&>*]:flex-1"
-          options={[
-            ['both', 'Both'],
-            ['house', 'House'],
-            ['senate', 'Senate'],
-          ]}
-          value={chamber}
-          onChange={(c: BillsChamber) => v.setChamber(c)}
+    <MoreFilters
+      count={v.moreCount}
+      shown={
+        <>
+          <SearchField label="Filter this page" value={q} onChange={setQ} autoComplete="off" className="w-full tablet:w-[300px]" />
+          <RadioGroup
+            label="From"
+            options={[
+              ['both', 'Both'],
+              ['house', 'House'],
+              ['senate', 'Senate'],
+            ]}
+            value={chamber}
+            onChange={(c: BillsChamber) => v.setChamber(c)}
+          />
+        </>
+      }
+      summary={
+        <FilterChips
+          // only the desktop's address box: nothing to space out on a phone
+          className={!chips.length && !v.resetHref ? 'w-full max-md:hidden' : 'w-full'}
+          chips={chips}
+          clear={
+            v.resetHref && (
+              <Link href={v.resetHref} scroll={false} onClick={() => setQ('')} className="inline-flex min-h-11 items-center underline underline-offset-4">
+                Clear
+              </Link>
+            )
+          }
+          aside={
+            <code className="rounded-control bg-surface-2 px-2 py-1 text-small break-all text-muted max-md:hidden" title="This list's URL">
+              {url}
+            </code>
+          }
         />
-      </FilterGroup>
-      <FilterGroup legend="Type">
-        {billTypeOptions(chamber).map((o) => (
-          <label key={o.id} className="flex min-h-7 cursor-pointer items-center gap-2.5 text-control max-md:min-h-11">
-            <input type="radio" name={radioName} checked={type === o.id} onChange={() => v.setType(o.id)} className="size-4 shrink-0 accent-accent" />
-            {o.label}
-            {o.code && <span className="ml-auto text-small text-muted">{o.code}</span>}
+      }
+    >
+      <Select label="Type" options={billTypeOptions(chamber).map((o) => ({ id: o.id, label: o.code ? `${o.label} (${o.code})` : o.label }))} value={type} onChange={v.setType} />
+      <form
+        className="contents"
+        onSubmit={(e) => {
+          e.preventDefault();
+          v.setRange(range);
+        }}
+      >
+        {(['from', 'to'] as const).map((k) => (
+          <label key={k} className="flex min-w-0 flex-col gap-2 text-body-strong">
+            {k === 'from' ? 'Updated from' : 'Updated to'}
+            <input type="date" className={dateBox} value={range[k]} disabled={noDates} onChange={(e) => setRange((r) => ({ ...r, [k]: e.target.value }))} onBlur={() => v.setRange(range)} />
           </label>
         ))}
-      </FilterGroup>
-      <FilterGroup legend="Updated">
-        <form
-          className="flex flex-col gap-2.5"
-          onSubmit={(e) => {
-            e.preventDefault();
-            apply();
-          }}
-        >
-          {(['from', 'to'] as const).map((k) => (
-            <label key={k} className="flex flex-col gap-1 text-small text-muted">
-              {k === 'from' ? 'From' : 'To'}
-              <input
-                type="date"
-                className={dateBox}
-                value={range[k]}
-                disabled={noDates}
-                onChange={(e) => setRange((r) => ({ ...r, [k]: e.target.value }))}
-                onBlur={apply}
-              />
-            </label>
-          ))}
-          {noDates && <span className="text-small text-muted">The laws list has no date filter.</span>}
-          <button type="submit" hidden />
-        </form>
-      </FilterGroup>
-      <Select
-        label="Sort"
-        options={billSortOptions(demoKey)}
-        value={sort}
-        onChange={v.setSort}
-      />
-      <SearchField label="Filter this page" value={q} onChange={setQ} placeholder="Titles, sponsors, actions…" autoComplete="off" />
-    </FilterPanel>
-  );
-}
-
-// ---------- rows ----------
-
-function BillResult({ b, detail, enrich }: { b: BillListItem; detail: BillRowDetail | null | undefined; enrich: boolean }) {
-  const stage = billStage(b);
-  const sponsor = detail?.sponsor;
-  const supporters = enrich && <SupportersChip n={detail === undefined ? undefined : (detail?.supporters ?? null)} />;
-  return (
-    <ResultRow
-      href={billHref(b.congress, String(b.type).toLowerCase(), b.number)}
-      cols={COLS}
-      className="max-md:mb-2 max-md:gap-y-1 max-md:rounded-card max-md:border max-md:border-line max-md:bg-surface max-md:px-3.5 max-md:py-3 max-md:first:border-t"
-    >
-      <span className="flex items-center gap-2">
-        <RowNum>{label(b.type, b.number)}</RowNum>
-        <span className="ml-auto flex items-center gap-2 md:hidden">
-          {supporters}
-          <BillStage stage={stage} />
-        </span>
-      </span>
-      <span className="flex min-w-0 flex-col gap-1">
-        <span className="text-body font-medium">{b.title}</span>
-        {sponsor && (
-          <span className="text-small text-muted">
-            <SponsorLine s={sponsor} link={false} />
-          </span>
-        )}
-        {b.latestAction && (
-          <span className="text-small text-muted max-md:line-clamp-2">
-            <span className="num text-ink">{fmtDate(b.latestAction.actionDate)}</span> · {b.latestAction.text}
-          </span>
-        )}
-      </span>
-      <span className="flex items-center justify-end gap-2 max-md:hidden">
-        {supporters}
-        <BillStage stage={stage} />
-      </span>
-    </ResultRow>
+        <button type="submit" hidden />
+      </form>
+      <Select label="Sort" options={billSortOptions(v.demoKey)} value={sort} onChange={v.setSort} />
+      <Select label="Per page" options={BILL_LIMITS.map((n) => ({ id: String(n), label: String(n) }))} value={String(limit)} onChange={(n) => v.setLimit(Number(n))} />
+      <CongressPicker congress={congress} />
+      {noDates && <span className="text-small text-muted">The laws list has no date filter.</span>}
+    </MoreFilters>
   );
 }

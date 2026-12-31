@@ -7,8 +7,8 @@ export type ListAction = {
   date: string;
   /** What happened, in a sentence; may hold links. */
   text: ReactNode;
-  /** The official wording; left out when it says the same. */
-  official?: string;
+  /** The official wording, which may hold links; left out when it says the same. */
+  official?: ReactNode;
   chamber?: string;
   /** Extras under the sentence, such as committee links. */
   meta?: ReactNode;

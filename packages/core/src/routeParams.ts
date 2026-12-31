@@ -118,13 +118,18 @@ export function parseCollectionRoute(p: PathParams, sp: SearchParams): { colKey:
 
 // ---------- records ----------
 
-export type BillParams = { congress: number; type: BillType; number: number };
-export function parseBillRoute(p: PathParams): (BillParams & { key: string }) | null {
+export const BILL_TABS = ['actions', 'cosponsors', 'votes', 'amendments', 'summaries', 'text', 'related'] as const;
+export type BillTab = (typeof BILL_TABS)[number];
+/** tab: left out when the address has none or an unknown one; each view has its own default. */
+export type BillParams = { congress: number; type: BillType; number: number; tab?: BillTab };
+// /bill/{congress}/{type}/{number}?tab=. The key leaves the tab out: changing it keeps the page.
+export function parseBillRoute(p: PathParams, sp: SearchParams = {}): (BillParams & { key: string }) | null {
   const congress = Number(p1(p, 'congress'));
   const number = Number(p1(p, 'number'));
   const type = p1(p, 'type').toLowerCase();
   if (!Number.isInteger(congress) || !Number.isInteger(number) || !isBillType(type)) return null;
-  return { congress, type, number, key: `${congress}-${type}-${number}` };
+  const tab = BILL_TABS.find((t) => t === str(sp, 'tab'));
+  return { congress, type, number, ...(tab ? { tab } : {}), key: `${congress}-${type}-${number}` };
 }
 
 export type MemberTab = 'sponsored' | 'cosponsored';

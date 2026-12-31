@@ -45,8 +45,11 @@ import {
   type Option,
 } from '@congress/ui';
 import { Screen, Text, useTheme } from '@congress/ui/native';
+import * as CountListStories from '@congress/ui/stories/CountList';
 import * as ActionListStories from '@congress/ui/stories/ActionList';
 import * as ProgressStepsStories from '@congress/ui/stories/ProgressSteps';
+import * as BarListStories from '@congress/ui/stories/BarList';
+import * as RecordHeroStories from '@congress/ui/stories/RecordHero';
 import * as AvatarStories from '@congress/ui/stories/Avatar';
 import * as ButtonStories from '@congress/ui/stories/Button';
 import * as CardStories from '@congress/ui/stories/Card';
@@ -387,6 +390,7 @@ function Presentational() {
           <Avatar url="https://unitedstates.github.io/images/congress/225x275/M001176.jpg" size="lg" />
         </Row>
       </Group>
+      <Group fill title="CountList" stories={CountListStories as StoryModule} />
       <Group fill title="LoadingRows" stories={LoadingRowsStories as StoryModule} />
       <Group fill title="RecordList / RecordRow" stories={RecordListStories as StoryModule}>
         <Text token="small" tone="muted">
@@ -413,6 +417,8 @@ function Presentational() {
       <Group fill title="StateTileMap" stories={StateTileMapStories as StoryModule} />
       <Group fill title="ActionList" stories={ActionListStories as StoryModule} />
       <Group fill title="ProgressSteps" stories={ProgressStepsStories as StoryModule} />
+      <Group fill title="RecordHero" stories={RecordHeroStories as StoryModule} />
+      <Group fill title="BarList" stories={BarListStories as StoryModule} />
       <Group fill title="VoteTotals" stories={VoteTotalsStories as StoryModule} />
       <Group fill title="VoteList" stories={VoteListStories as StoryModule}>
         <Text token="small" tone="muted">

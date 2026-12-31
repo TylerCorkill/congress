@@ -9,12 +9,12 @@ import { MIN_TOUCH, Text, useLargeText, useTheme } from '@congress/ui/native';
 import { RowLink } from '../kit';
 
 // Pieces shared by the roll-call screens (/vote/senate/..., /house-vote/...), the bill's
-// Votes tab and the Votes list (apps/web/components/views/votes/parts.tsx).
+// Votes tab (apps/web/components/views/votes/parts.tsx).
 
-// Result pill: tone "passed" (accent) in lists, "law" (success) on a roll call's own screen.
-export function ResultPill({ result, strong = false }: { result: string; strong?: boolean }) {
+// Result pill: "law" (success) when it passed.
+export function ResultPill({ result }: { result: string }) {
   const o = voteOutcome(result);
-  const tone: PillTone = o === 'failed' ? 'bad' : o === 'passed' ? (strong ? 'law' : 'passed') : 'neutral';
+  const tone: PillTone = o === 'failed' ? 'bad' : o === 'passed' ? 'law' : 'neutral';
   return <Pill tone={tone}>{result}</Pill>;
 }
 

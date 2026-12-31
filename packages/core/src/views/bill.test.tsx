@@ -3,7 +3,11 @@ import { act, waitFor } from '@testing-library/react';
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import { renderHookWithStore } from '@congress/test-utils/render';
 import { actionsEnvelope, billAction, billActionFull, billDetail, billDetailSparse, billEnvelope } from '@congress/test-utils/fixtures/bills';
-import { useBill, useBillPage, useBillSummaries, useBillTexts, type BillArg } from './bill';
+import { hr11270Actions, hr11270Summary, hr11270Title, hr11270Titles, hr1Actions, roll355PartyTotals } from '@congress/test-utils/fixtures/billRecords';
+import { houseVoteDetail, houseVoteEnvelope } from '@congress/test-utils/fixtures/houseVotes';
+import { rollCall, voteMember } from '@congress/test-utils/fixtures/senate';
+import type { BillAction } from '@congress/api/types';
+import { allActionsLabel, billActionRows, billVotes, hasPartyVotes, otherVotesLabel, unrecordedPassage, useBill, useBillPage, useBillSummaries, useBillTexts, useBillVoteSection, useWhatItWouldDo, voteLine, voteListItem, type BillArg, type BillVoteRow, type BillTab, type BillVote } from './bill';
 
 let stub: FetchStub;
 afterEach(() => stub?.restore());
@@ -103,6 +107,7 @@ describe('useBillPage', () => {
     expect(p.name).toBe('H.R. 1');
     expect(p.eyebrow).toBe('H.R. 1 · 119th Congress · Public Law 119-21');
     expect(p.current).toBe('Law');
+    expect(p.status).toMatchObject({ plain: true, text: expect.stringContaining('It became law') });
     expect(p.uniqActions).toHaveLength(5);
     expect(p.votes.map((v) => [v.chamber, v.roll])).toEqual([['House', 190], ['Senate', 5], ['House', 7]]);
     expect(p.votes[1]?.congress).toBe(119);
@@ -128,8 +133,9 @@ describe('useBillPage', () => {
     expect(l['CBO cost estimates']?.map((i) => i.label)).toEqual(['Estimate for H.R. 1 · May 1, 2025', 'Cost estimate']);
     expect(l['Related bills']?.map((i) => i.label)).toEqual(['S. 3 · Identical bill', 'H.R. 4 (118th)']);
     expect(l['CBO cost estimates']?.[0]).toMatchObject({ external: true });
-    act(() => result.current.setTab('votes'));
-    expect(result.current.tab).toBe('votes');
+    expect(result.current.tab).toBe('actions');
+    // The status sentence asks for nothing of its own.
+    expect([...new Set(stub.calls.map((c) => c.path))].sort()).toEqual([`${P}/amendments`, `${P}/committees`, `${P}/cosponsors`, `${P}/relatedbills`]);
   });
 
   test('a sparse bill: no laws, counts, committee or related', () => {
@@ -153,16 +159,43 @@ describe('useBillPage', () => {
 
   test('demo key skips cosponsors, amendments, committees and related until their tab opens', async () => {
     stub = stubFetch(pageRoutes());
-    const { result } = renderHookWithStore(() => useBillPage({ bill, actions, arg, refreshKey: 0 }), { config: { demoKey: true } });
+    let tab: BillTab | undefined;
+    const { result, rerender } = renderHookWithStore(() => useBillPage({ bill, actions, arg, refreshKey: 0, tab }), { config: { demoKey: true } });
+    const open = (t: BillTab) => {
+      tab = t;
+      rerender();
+    };
     expect(stub.calls).toHaveLength(0);
-    act(() => result.current.setTab('cosponsors'));
+    open('cosponsors');
     await waitFor(() => expect(result.current.cosponsorsQ.data).toBeTruthy());
     expect(stub.callsTo(`${P}/amendments`)).toHaveLength(0);
-    act(() => result.current.setTab('amendments'));
+    open('amendments');
     await waitFor(() => expect(result.current.amendmentsQ.data).toBeTruthy());
-    act(() => result.current.setTab('related'));
+    open('related');
     await waitFor(() => expect(result.current.relatedQ.data).toBeTruthy());
     expect(stub.callsTo(`${P}/committees`)).toHaveLength(0);
+  });
+
+  test('the tab is the address: its own for each, nothing for the default, changed without scrolling', () => {
+    stub = stubFetch(pageRoutes());
+    const { result, navigator } = renderHookWithStore(() => useBillPage({ bill, actions, arg, refreshKey: 0, tab: 'text' }));
+    expect(result.current.tab).toBe('text');
+    expect(result.current.tabHref('actions')).toBe('/bill/119/hr/1');
+    expect(result.current.tabHref('related')).toBe('/bill/119/hr/1?tab=related');
+    act(() => result.current.setTab('text'));
+    expect(navigator.push).not.toHaveBeenCalled();
+    act(() => result.current.setTab('votes'));
+    expect(navigator.push).toHaveBeenLastCalledWith('/bill/119/hr/1?tab=votes', { scroll: false });
+    act(() => result.current.setTab('actions'));
+    expect(navigator.push).toHaveBeenLastCalledWith('/bill/119/hr/1', { scroll: false });
+  });
+
+  test("a view's default tab is the one left out of the address", () => {
+    stub = stubFetch(pageRoutes());
+    const { result } = renderHookWithStore(() => useBillPage({ bill, actions, arg, refreshKey: 0, story: true }));
+    expect(result.current.tab).toBe('cosponsors');
+    expect(result.current.tabHref('cosponsors')).toBe('/bill/119/hr/1');
+    expect(result.current.tabHref('actions')).toBe('/bill/119/hr/1?tab=actions');
   });
 
   test('refreshKey forces no-cache for cosponsors', async () => {
@@ -191,5 +224,282 @@ describe('useBillSummaries / useBillTexts', () => {
     stub = stubFetch({});
     expect(renderHookWithStore(() => useBillSummaries(arg)).result.current.list).toEqual([]);
     expect(renderHookWithStore(() => useBillTexts(arg)).result.current.list).toEqual([]);
+  });
+});
+
+const farm = billDetail({ title: hr11270Title, summaries: { count: 1, url: '' } });
+const farmArg: BillArg = { congress: 119, billType: 'hr', billNumber: 11270 };
+const F = '/api/cg/bill/119/hr/11270';
+const summaries = (list: unknown[] = [hr11270Summary]) => ({ body: { summaries: list } });
+const titles = (list: unknown[] = hr11270Titles) => ({ body: { titles: list } });
+const fail = { status: 500, body: { error: 'bad' } };
+
+describe('useWhatItWouldDo', () => {
+  const render = (bill = farm, config?: { demoKey: boolean }) => renderHookWithStore((key: number) => useWhatItWouldDo(bill, farmArg, key), { initialProps: 0, ...(config ? { config } : {}) });
+
+  test('the newest summary; titles are not asked for', async () => {
+    stub = stubFetch({ [`${F}/summaries`]: summaries([{ updateDate: '2000-01-01', text: '<p>Old.</p>' }, hr11270Summary]) });
+    const { result, rerender } = render();
+    expect(result.current).toEqual({ status: 'loading', more: false });
+    await waitFor(() => expect(result.current.status).toBe('ready'));
+    expect(result.current.source).toBe('crs');
+    expect(result.current.text).toMatch(/^This bill/);
+    expect(result.current.more).toBe(true);
+    expect(stub.callsTo(`${F}/titles`)).toHaveLength(0);
+    rerender(1);
+    await waitFor(() => expect(stub.callsTo(`${F}/summaries`)).toHaveLength(2));
+    expect(stub.callsTo(`${F}/summaries`)[1]?.headers['cache-control']).toBe('no-cache');
+  });
+
+  test('a short one of several still links to the rest', async () => {
+    stub = stubFetch({ [`${F}/summaries`]: summaries([{ updateDate: '2025-01-01', text: '<p>New.</p>' }, { text: '<p>Older.</p>' }]) });
+    const { result } = render();
+    await waitFor(() => expect(result.current).toEqual({ status: 'ready', source: 'crs', text: 'New.', more: true }));
+  });
+
+  test('no summary: the official title, without asking for summaries', async () => {
+    stub = stubFetch({ [`${F}/titles`]: titles() });
+    const { result } = render({ ...farm, summaries: undefined });
+    expect(result.current.status).toBe('loading');
+    await waitFor(() => expect(result.current.source).toBe('official-title'));
+    expect(result.current.text).toMatch(/^To provide for the reform/);
+    expect(stub.callsTo(`${F}/summaries`)).toHaveLength(0);
+  });
+
+  test('an empty summary list falls to the titles too', async () => {
+    stub = stubFetch({ [`${F}/summaries`]: summaries([{ updateDate: '2025-01-01' }]), [`${F}/titles`]: titles() });
+    const { result } = render();
+    await waitFor(() => expect(result.current.source).toBe('official-title'));
+  });
+
+  test('left out when the title is already the official one, or there is none', async () => {
+    stub = stubFetch({ [`${F}/titles`]: titles([{ titleType: 'Official Title as Introduced', title: 'to  do a thing' }]) });
+    const same = render({ ...farm, title: 'To do a thing.', summaries: undefined });
+    await waitFor(() => expect(same.result.current).toEqual({ status: 'none', more: false }));
+    stub.restore();
+    stub = stubFetch({ [`${F}/titles`]: titles([]) });
+    const none = render({ ...farm, title: undefined as unknown as string, summaries: undefined });
+    await waitFor(() => expect(none.result.current.status).toBe('none'));
+    stub.restore();
+    stub = stubFetch({ [`${F}/titles`]: titles() });
+    const untitled = render({ ...farm, title: undefined as unknown as string, summaries: undefined });
+    await waitFor(() => expect(untitled.result.current.source).toBe('official-title'));
+  });
+
+  test('titles that fail give the page title; with no title either, nothing', async () => {
+    stub = stubFetch({ [`${F}/titles`]: fail });
+    const { result } = render({ ...farm, summaries: undefined });
+    await waitFor(() => expect(result.current).toEqual({ status: 'ready', source: 'display-title', text: hr11270Title, more: false }));
+    const untitled = render({ ...farm, title: '', summaries: undefined });
+    await waitFor(() => expect(untitled.result.current.status).toBe('none'));
+  });
+
+  test('summaries that fail are this section\'s error', async () => {
+    stub = stubFetch({ [`${F}/summaries`]: fail });
+    const { result } = render();
+    await waitFor(() => expect(result.current.status).toBe('error'));
+    expect(result.current.error?.message).toBe('bad');
+    expect(stub.callsTo(`${F}/titles`)).toHaveLength(0);
+  });
+
+  test('the DEMO_KEY leaves it out and makes no requests', () => {
+    stub = stubFetch({});
+    const { result, rerender } = render(farm, { demoKey: true });
+    rerender(1);
+    expect(result.current).toEqual({ status: 'none', more: false });
+    expect(stub.calls).toHaveLength(0);
+  });
+});
+
+const HOUSE = '/api/cg/house-vote/119/2/355';
+const house355 = () => ({ body: houseVoteEnvelope(houseVoteDetail({ voteQuestion: 'On Passage', result: 'Passed', votePartyTotal: roll355PartyTotals })) });
+const votesOf = (list: unknown[]) => billVotes(list as BillAction[], 119);
+const houseOnly = votesOf(hr11270Actions.filter((a) => a.actionDate <= '2026-12-11'));
+
+describe('useBillVoteSection', () => {
+  const render = (votes: BillVote[], config?: { demoKey: boolean }) =>
+    renderHookWithStore((p: { open: boolean; key: number }) => useBillVoteSection(votes, p.open, p.key), { initialProps: { open: false, key: 0 }, ...(config ? { config } : {}) });
+
+  test('H.R. 11270 on December 11: House roll 355, 376 to 43, and how each party voted', async () => {
+    stub = stubFetch({ [HOUSE]: house355() });
+    const { result } = render(houseOnly);
+    expect(result.current.chosen?.status).toBe('loading');
+    await waitFor(() => expect(result.current.chosen?.status).toBe('ready'));
+    expect(result.current.chosen).toMatchObject({
+      number: 'House vote 355',
+      href: '/house-vote/119/2/355',
+      date: 'Dec 11, 2026',
+      question: 'On passage',
+      result: 'Passed',
+      yes: 376,
+      no: 43,
+      splitSentence: expect.stringContaining('Every Democrat who voted said yes.'),
+    });
+    expect(result.current.chosen?.splitSentence?.replace(/\u00a0/g, ' ')).toBe('Every Democrat who voted said yes. One in five Republicans who voted said no.');
+    expect(result.current.chosen?.parties?.map((p) => p.party)).toEqual(['D', 'I', 'R']);
+    expect(result.current.others).toEqual([]);
+  });
+
+  test('the others are asked for only once opened; Senate votes are counted from their members', async () => {
+    const senate = (roll: number) => ({
+      body: rollCall({ question: 'On Cloture Motion', questionShort: roll === 315 ? undefined : 'On the Cloture Motion', resultShort: roll === 315 ? undefined : 'Agreed to', members: [voteMember({ party: 'D', vote: 'Yes' }), voteMember({ party: 'R', vote: 'No' })] }),
+    });
+    stub = stubFetch({ [HOUSE]: house355(), '/api/vote/senate/119/2/317': senate(317), '/api/vote/senate/119/2/315': senate(315), '/api/vote/senate/119/2/307': senate(307) });
+    const { result, rerender } = render(votesOf(hr11270Actions));
+    await waitFor(() => expect(result.current.chosen?.status).toBe('ready'));
+    expect(result.current.chosen).toMatchObject({ number: 'Senate vote 317', href: '/vote/senate/119/2/317', yes: 1, no: 1 });
+    expect(result.current.others.map((v) => v.status)).toEqual(['loading', 'loading', 'loading']);
+    expect(stub.calls).toHaveLength(1);
+    rerender({ open: true, key: 0 });
+    await waitFor(() => expect(result.current.others.every((v) => v.status === 'ready')).toBe(true));
+    expect(result.current.others.map((v) => v.number)).toEqual(['Senate vote 315', 'Senate vote 307', 'House vote 355']);
+    expect(result.current.others[1]).toMatchObject({ question: 'On the cloture motion', result: expect.any(String) });
+  });
+
+  test('H.R. 1: 22 others and no request for them until opened', async () => {
+    stub = stubFetch({ '/api/cg/house-vote/119/1/190': house355() });
+    const { result } = render(votesOf(hr1Actions));
+    await waitFor(() => expect(result.current.chosen?.status).toBe('ready'));
+    expect(result.current.others).toHaveLength(22);
+    expect(stub.calls).toHaveLength(1);
+  });
+
+  test('a House roll call that fails: the sentence and the official link; a refresh tries again', async () => {
+    let ok = false;
+    stub = stubFetch({ [HOUSE]: () => (ok ? house355() : fail) });
+    const { result, rerender } = render(houseOnly);
+    await waitFor(() => expect(result.current.chosen?.status).toBe('error'));
+    expect(result.current.chosen).toMatchObject({ failedText: 'The roll call could not be loaded.', officialHref: 'https://clerk.house.gov/evs/2026/roll355.xml', href: '/house-vote/119/2/355' });
+    ok = true;
+    rerender({ open: false, key: 1 });
+    await waitFor(() => expect(result.current.chosen?.status).toBe('ready'));
+  });
+
+  test('an answer with no vote, on a vote with no link, label or date', async () => {
+    stub = stubFetch({ [HOUSE]: { body: {} } });
+    const bare: BillVote = { chamber: 'House', congress: 119, session: 2, roll: 355, time: '', deciding: false };
+    const { result } = render([bare]);
+    await waitFor(() => expect(result.current.chosen?.status).toBe('error'));
+    expect(result.current.chosen).not.toHaveProperty('officialHref');
+    expect(result.current.chosen).toMatchObject({ label: '', date: '' });
+  });
+
+  test('an amendment vote with a sparse detail names the amendment', async () => {
+    stub = stubFetch({ [HOUSE]: { body: houseVoteEnvelope({ amendmentType: 'HAMDT', amendmentNumber: '12' }) } });
+    const { result } = render(houseOnly);
+    await waitFor(() => expect(result.current.chosen?.status).toBe('ready'));
+    expect(result.current.chosen).toMatchObject({ question: '', result: '', yes: 0, no: 0, splitSentence: '' });
+  });
+
+  test('a trial vote says what a yes means', async () => {
+    stub = stubFetch({ '/api/vote/senate/119/2/1': { body: rollCall({ resultShort: 'Not Guilty', members: [voteMember({ party: 'D', vote: 'Yes' })] }) } });
+    const { result } = render([{ chamber: 'Senate', congress: 119, session: 2, roll: 1, time: '', deciding: false }]);
+    await waitFor(() => expect(result.current.chosen?.splitSentence).toContain('A yes is a vote of guilty.'));
+  });
+
+  test('no votes: nothing to show; the DEMO_KEY gives links and no requests', () => {
+    stub = stubFetch({});
+    expect(render([]).result.current).toEqual({ chosen: undefined, others: [], chart: { rows: [], keys: [], loading: false } });
+    const { result, rerender } = render(votesOf(hr11270Actions), { demoKey: true });
+    rerender({ open: true, key: 0 });
+    expect(result.current.chosen).toMatchObject({ status: 'link', href: '/vote/senate/119/2/317' });
+    expect(result.current.others.map((v) => v.status)).toEqual(['link', 'link', 'link']);
+    expect(stub.calls).toHaveLength(0);
+  });
+});
+
+describe('the words of the story', () => {
+  const voice = (chamber: 'House' | 'Senate') =>
+    billAction({ text: chamber === 'House' ? 'On motion to suspend the rules and pass the bill Agreed to by voice vote.' : 'Passed Senate without amendment by Voice Vote.' });
+
+  test('passed without a recorded vote: one chamber, both, a resolution, or not at all', () => {
+    expect(unrecordedPassage([voice('House')], 'hr')).toBe('The House passed it without a recorded vote, so there is no list of how members voted.');
+    expect(unrecordedPassage([voice('Senate'), voice('House')], 'hr')).toBe('The House and the Senate passed it without a recorded vote, so there is no list of how members voted.');
+    expect(unrecordedPassage([billAction({ text: 'On agreeing to the resolution Agreed to by voice vote.' })], 'HRES')).toBe(
+      'The House agreed to it without a recorded vote, so there is no list of how members voted.',
+    );
+    expect(unrecordedPassage([billAction()], 'hr')).toBeUndefined();
+    expect(unrecordedPassage([voice('House'), billActionFull()], 'hr')).toBeUndefined();
+  });
+
+  test('labels and lines', () => {
+    expect(otherVotesLabel(1)).toBe('Show the other vote');
+    expect(allActionsLabel(1200)).toBe('All actions (1,200)');
+    expect(otherVotesLabel(1234)).toBe('Show the other 1,234 votes');
+    const row = { key: 'k', number: 'House vote 1', date: 'Jan 2, 2025', question: 'On passage', result: 'Passed', label: 'x'.repeat(300), href: '/h', status: 'ready' } as BillVoteRow;
+    expect(voteLine(row)).toBe('House vote 1, Jan 2, 2025. On passage: Passed.');
+    expect(voteLine({ ...row, date: '', question: undefined, result: undefined })).toBe('House vote 1.');
+    expect(voteListItem(row)).toMatchObject({ title: 'On passage', totalsPending: false, noTotalsReason: undefined, testID: 'bill-vote-k' });
+    const waiting = voteListItem({ ...row, question: undefined, status: 'loading' });
+    expect(waiting.title!.length).toBeLessThan(300);
+    expect(waiting.totalsPending).toBe(true);
+    expect(voteListItem({ ...row, status: 'link' }).noTotalsReason).toBe('Needs an API key');
+    expect(voteListItem({ ...row, status: 'error', failedText: 'no' }).noTotalsReason).toBe('no');
+  });
+
+  test('a party table needs a yes, a no or a present', () => {
+    const p = { party: 'D' as const, yes: 0, no: 0, present: 0, nv: 4 };
+    expect(hasPartyVotes([p])).toBe(false);
+    expect(hasPartyVotes([{ ...p, no: 1 }])).toBe(true);
+  });
+
+  test('action rows: newest first, a sentence with its official text, else the official text', () => {
+    const now = Date.parse('2026-12-31T12:00:00Z');
+    const [empty, passed, odd] = billActionRows(
+      [
+        billAction({ actionDate: '2025-01-01', text: 'Something nobody has words for.', sourceSystem: undefined, committees: [{}] }),
+        billActionFull({ text: 'On motion to suspend the rules and pass the bill Agreed to by voice vote.' }),
+        {} as BillAction,
+      ],
+      { type: 'hr', congress: 119 },
+      now,
+    );
+    expect(passed).toMatchObject({ date: 'Jul 3, 2025', official: 'On motion to suspend the rules and pass the bill Agreed to by voice vote.', committees: [{ name: 'Ways and Means Committee', href: '/committee/house/hswm00' }] });
+    expect(passed.text).not.toBe(passed.official);
+    expect(odd.text).toBe('Something nobody has words for.');
+    expect(odd.official).toBeUndefined();
+    expect(odd.committees).toEqual([{ name: '', href: null }]);
+    expect(empty).toMatchObject({ date: '', isoDate: '', text: '', committees: [] });
+  });
+});
+
+describe('useBillVoteSection chart', () => {
+  test('rows of the loaded votes, oldest first, with their keys', async () => {
+    const votes: BillVote[] = billVotes(
+      [
+        billActionFull(),
+        billAction({ actionDate: '2025-07-03', text: 'Cloture invoked in Senate.', recordedVotes: [{ chamber: 'Senate', congress: 119, sessionNumber: 1, rollNumber: 5 }] }),
+      ],
+      119,
+    );
+    stub = stubFetch({ '/api/cg/house-vote/119/1/190': { body: houseVoteEnvelope() }, '/api/vote/senate/119/1/5': { body: rollCall() } });
+    const { result } = renderHookWithStore(() => useBillVoteSection(votes, true));
+    await waitFor(() => expect(result.current.chart.rows).toHaveLength(2));
+    expect(result.current.chart.keys).toEqual(['Senate-119-1-5', 'House-119-1-190']);
+    expect(result.current.chart.loading).toBe(false);
+    expect(result.current.chart.rows[1]).toMatchObject({ label: 'House #190', parties: { R: { yes: 216, no: 2 } } });
+  });
+
+  test('a House vote before the 115th Congress says why it has no roll call', async () => {
+    const votes = billVotes([billActionFull({ recordedVotes: [{ chamber: 'House', congress: 110, sessionNumber: 1, rollNumber: 3 }] })], 110);
+    stub = stubFetch({});
+    const { result } = renderHookWithStore(() => useBillVoteSection(votes, false));
+    await waitFor(() => expect(result.current.chosen?.status).toBe('error'));
+    expect(result.current.chosen?.failedText).toMatch(/115th Congress/);
+  });
+});
+
+describe('useBillPage with the story', () => {
+  test('?tab=actions and votes name sections, the tabs leave them out; the others are tabs', () => {
+    stub = stubFetch(pageRoutes());
+    const bill = billDetail();
+    const actions = [billAction()];
+    const s = renderHookWithStore((tab: BillTab) => useBillPage({ bill, actions, arg, refreshKey: 0, tab, story: true }), { initialProps: 'votes' as BillTab });
+    expect(s.result.current.section).toBe('votes');
+    expect(s.result.current.tab).toBe('cosponsors');
+    expect(s.result.current.tabs.map(([k]) => k)).toEqual(['cosponsors', 'amendments', 'summaries', 'text', 'related']);
+    s.rerender('text');
+    expect(s.result.current.section).toBeUndefined();
+    expect(s.result.current.tab).toBe('text');
   });
 });
