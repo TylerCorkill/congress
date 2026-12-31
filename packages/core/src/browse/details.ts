@@ -156,6 +156,9 @@ export const committeeItems = (list: CommitteeRef[] = []): RecordLink[] =>
     sub: join(c.chamber, c.referralDate && `referred ${day(c.referralDate)}`, ...(c.activities || []).map((a) => `${a.name} · ${day(a.date)}`)),
   }));
 
+/** What a committee's tab says when the address is past its last record (the tab's key is the noun). */
+export const committeePast = (tab: 'bills' | 'reports' | 'nominations' | 'communications') => `There are no ${tab} on this page.`;
+
 /** A reference is only listed with its number: without one there is nothing to call it or link to. */
 export const hasNumber = (x: { number?: unknown }) => x.number != null && x.number !== '';
 

@@ -16,6 +16,7 @@ import {
   type CommitteeTab,
   type Witness,
 } from '@congress/core/browse/committees';
+import { committeePast } from '@congress/core/browse/details';
 import type { ReadLink } from '@congress/core/browse/committeeSentences';
 import type { Chamber, RecordLink } from '@congress/core/browse/details';
 import type { MeetingChamber } from '@congress/core/routeParams';
@@ -156,7 +157,7 @@ export function CommitteeView({ chamber, code, tab: tabParam, offset }: { chambe
 
 function CommitteeSubList({ tab, chamber, code, offset, hrefFor }: { tab: CommitteeTab; chamber: Chamber; code: string; offset: number; hrefFor: (t: string, o?: number) => string }) {
   const s = committeeSubList(tab, chamber, code);
-  return <SubList oldestFirst={s.oldestFirst} cfg={s.cfg} offset={offset} hrefFor={(o) => hrefFor(tab, o)} deps={s.deps} refresh={s.refresh} empty="Nothing here." fetchPage={s.fetchPage} />;
+  return <SubList oldestFirst={s.oldestFirst} cfg={s.cfg} offset={offset} hrefFor={(o) => hrefFor(tab, o)} deps={s.deps} refresh={s.refresh} empty="Nothing here." past={committeePast(tab)} fetchPage={s.fetchPage} />;
 }
 
 // ---------- the redrawn record pages ----------
