@@ -50,6 +50,6 @@ describe('RecordHero', () => {
     await render(<RecordHero number="H.R. 1" title="A bill" actions={<Button>Share</Button>} />);
     const button = screen.getByRole('button', { name: 'Share' });
     await fireEvent(button, 'focus');
-    expect(flat(screen.getByRole('button', { name: 'Share' }))).toMatchObject({ outlineColor: colors.light.onMasthead, outlineWidth: 2 });
+    expect(flat(screen.getByRole('button', { name: 'Share' }))).toMatchObject({ outlineColor: colors.light.onMasthead, outlineWidth: 3 });
   });
 });

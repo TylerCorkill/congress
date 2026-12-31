@@ -32,7 +32,7 @@ describe('RecordHero', () => {
     expect(screen.getByRole('button', { name: 'Copy link' })).toBeInTheDocument();
     const band = container.firstElementChild!;
     expect(band).toHaveAttribute('data-band');
-    expect(band).toHaveClass('bg-band', 'text-on-masthead', '**:focus-visible:outline-on-masthead!', '**:data-focus-visible:outline-on-masthead!');
+    expect(band).toHaveClass('bg-band', 'text-on-masthead', '[--focus-ring:var(--on-masthead)]');
   });
 
   test.each([

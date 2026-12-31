@@ -38,8 +38,9 @@ export function StateTileMap({
   const tile = 'flex h-full flex-col items-center justify-center rounded-tag text-small leading-4 font-bold no-underline';
   return (
     <div className={cx('flex flex-col gap-3', className)}>
-      {/* The padding keeps the edge tiles' focus ring from being clipped; the margin takes it back. */}
-      <div className="-m-1.5 overflow-x-auto p-1.5">
+      {/* The padding keeps the edge tiles' focus ring from being clipped; the margin takes it back.
+          relative: the sr-only text in the tiles is positioned, and would widen the page otherwise. */}
+      <div className="relative -m-1.5 overflow-x-auto p-1.5">
         <ul aria-label={ariaLabel} className="m-0 grid max-w-[880px] min-w-[34rem] list-none grid-cols-12 grid-rows-[repeat(8,3.25rem)] gap-1 p-0">
           {tiles.map((t) => {
             const shown = t.value == null ? '—' : (t.text ?? t.value.toLocaleString());
