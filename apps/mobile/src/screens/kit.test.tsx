@@ -357,13 +357,21 @@ describe('filters', () => {
     );
   });
 
-  test('a group legend grows as far as a field label', async () => {
+  test('a group legend grows as far as a field label; legend swatches grow with their text', async () => {
+    const window = Dimensions.get('window');
+    jest.spyOn(Dimensions, 'get').mockReturnValue({ ...window, fontScale: 2 });
     await renderWithStore(
-      <FilterGroup legend="State">
-        <RNText>states</RNText>
-      </FilterGroup>,
+      <>
+        <FilterGroup legend="State">
+          <RNText>states</RNText>
+        </FilterGroup>
+        <LegendItems items={[{ label: 'Senate', color: 'var(--c-D)', shape: 'square' }, { label: 'House', color: 'var(--c-R)', shape: 'diamond' }]} />
+      </>,
     );
     expect(screen.getByText('State').props.maxFontSizeMultiplier).toBe(1.6);
+    const dot = (label: string) => StyleSheet.flatten((screen.getByText(label, { includeHiddenElements: true }).parent!.children[0] as unknown as { props: { style: object } }).props.style);
+    expect(dot('Senate')).toMatchObject({ width: 13, height: 13 });
+    expect(dot('House')).toMatchObject({ width: 8 * 1.3, height: 8 * 1.3 });
   });
 
   test('FiltersButton labels with and without a count', async () => {

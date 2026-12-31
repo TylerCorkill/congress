@@ -158,6 +158,7 @@ export function MarginsChart({ votes, start, end, onSelect }: { votes: MarginVot
 
 export function CalendarHeatmap<M extends CalendarMeeting>({ strips, start, weeks, today, onPick }: CalendarProps<M> & { onPick: (p: CalendarPick<M>) => void }) {
   const t = useTheme();
+  const shade = 10 * useChartFontScale();
   const [w, onLayout] = useChartWidth();
   const scene = useMemo(() => (w ? calendarScene({ strips, start, weeks, today }, w) : null), [strips, start, weeks, today, w]);
   return (
@@ -165,7 +166,7 @@ export function CalendarHeatmap<M extends CalendarMeeting>({ strips, start, week
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 8 }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
         <Text style={[t.text('small'), { color: t.colors.muted }]}>Fewer</Text>
         {CALENDAR_SHADES.map((s, i) => (
-          <View key={i} style={{ width: 10, height: 10, borderRadius: 3, backgroundColor: resolveColor(s.color, t.colors), opacity: s.opacity ?? 1 }} />
+          <View key={i} style={{ width: shade, height: shade, borderRadius: 3, backgroundColor: resolveColor(s.color, t.colors), opacity: s.opacity ?? 1 }} />
         ))}
         <Text style={[t.text('small'), { color: t.colors.muted }]}>More</Text>
       </View>

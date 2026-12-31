@@ -3,7 +3,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View, type LayoutChangeEvent }
 import type { DataTable, LegendItem, Scene } from '@congress/core/charts/scene';
 import { useTheme } from '~/theme';
 import { resolveColor } from './colors';
-import { SceneView } from './draw';
+import { SceneView, useChartFontScale } from './draw';
 import { hideChartTip } from './tip';
 
 // A chart's frame on native: the web's ChartFrame (apps/web/components/charts/core.tsx)
@@ -117,13 +117,14 @@ export function DataTableView({ table }: { table: DataTable }) {
 /** The web's chart legend: a swatch (dot, or ring for an outline) and its text per item. */
 export function Legend({ items }: { items: LegendItem[] }) {
   const t = useTheme();
+  const size = 10 * useChartFontScale();
   return (
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: 16, rowGap: 4, marginTop: 8 }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
       {items.map((it) => {
         const c = resolveColor(it.color, t.colors);
         return (
           <View key={it.text} style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-            <View style={[{ width: 10, height: 10, borderRadius: 5 }, it.shape === 'ring' ? { borderWidth: 2, borderColor: c, backgroundColor: t.colors.surface } : { backgroundColor: c }]} />
+            <View style={[{ width: size, height: size, borderRadius: size / 2 }, it.shape === 'ring' ? { borderWidth: 2, borderColor: c, backgroundColor: t.colors.surface } : { backgroundColor: c }]} />
             <Text style={[t.text('small'), { color: t.colors.muted }]}>{it.text}</Text>
           </View>
         );
