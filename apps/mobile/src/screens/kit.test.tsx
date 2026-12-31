@@ -33,7 +33,6 @@ import {
   ScreenScroll,
   Sheet,
   SourceCard,
-  StatTiles,
   TextLink,
   ago,
   rowStyle,
@@ -294,6 +293,13 @@ describe('SourceCard', () => {
     expect(screen.getByText('api.congress.gov/v3/bill/119/hr/1')).toBeTruthy();
   });
 
+  test('framed is a card; unframed has no border', async () => {
+    const boxed = await renderWithStore(<SourceCard apiPath="x" />);
+    expect(JSON.stringify(boxed.toJSON())).toContain('borderWidth');
+    const bare = await renderWithStore(<SourceCard apiPath="x" framed={false} />);
+    expect(JSON.stringify(bare.toJSON())).not.toContain('borderWidth');
+  });
+
   test('senate source with nothing fetched yet', async () => {
     await renderWithStore(<SourceCard apiPath="vote/senate/118/1/1" senate />);
     expect(screen.getByText(/senate.gov roll-call XML/)).toBeTruthy();
@@ -457,23 +463,6 @@ describe('charts and figures', () => {
       { config: { demoKey: true } },
     );
     expect(screen.getByText(/Counts needs/)).toBeTruthy();
-  });
-
-  test('StatTiles: tones and links', async () => {
-    const { navigator } = await renderWithStore(
-      <StatTiles
-        tiles={[
-          { n: 10, label: 'Yea', tone: 'yes' },
-          { n: 2, label: 'Nay', tone: 'no' },
-          { n: 1, label: 'Absent', tone: 'muted' },
-          { n: 5, label: 'Present', tone: 'ink', href: '/votes' },
-          { n: 6, label: 'Plain' },
-        ]}
-      />,
-    );
-    await fireEvent.press(screen.getByText('Present'));
-    expect(navigator.push).toHaveBeenCalledWith('/votes', undefined);
-    expect(screen.getByText('Plain')).toBeTruthy();
   });
 
   test('ProgressStrip: every state, and labels', async () => {
@@ -654,7 +643,6 @@ describe('pressed states and the wide layout', () => {
       <FilterChips chips={[{ label: 'chip', href: '/' }]} />
       <Breadcrumbs items={[['A', '/a'], ['B', undefined]] as never} />
       <LinkedRecords groups={[{ section: 'S', items: [{ label: 'one', href: '/one' }] }]} />
-      <StatTiles tiles={[{ n: 1, label: 'tile', href: '/t' }, { n: 2, label: 'plain' }]} />
       <FilterPanel clearHref="/">
         <RNText>f</RNText>
       </FilterPanel>

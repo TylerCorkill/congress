@@ -313,12 +313,14 @@ export function LinkedRecords({ groups, title = 'Linked records' }: { groups: Li
 
 const ttlText = (s: number) => (s >= 86400 ? `${Math.round(s / 86400)} day${s >= 172800 ? 's' : ''}` : s >= 3600 ? `${Math.round(s / 3600)} h` : `${Math.round(s / 60)} min`);
 
-// "Source": the API path a page shows and when it was fetched upstream.
-export function SourceCard({ apiPath, senate = false }: { apiPath: string; senate?: boolean }) {
+// "Source": the API path a page shows and when it was fetched upstream. framed={false} drops
+// the card (the record pages, which have none).
+export function SourceCard({ apiPath, senate = false, framed = true }: { apiPath: string; senate?: boolean; framed?: boolean }) {
   const f = useFetchedAt(apiPath);
   const now = useClock();
+  const Box = framed ? Panel : View;
   return (
-    <Panel style={{ gap: 6 }}>
+    <Box style={{ gap: 6 }}>
       <Text token="label" tone="muted" caps>
         Source
       </Text>
@@ -331,7 +333,7 @@ export function SourceCard({ apiPath, senate = false }: { apiPath: string; senat
           {f.ttl ? ` · cached ${ttlText(f.ttl)}` : ''}
         </Text>
       ) : null}
-    </Panel>
+    </Box>
   );
 }
 
@@ -537,39 +539,6 @@ export function KeyRequired({ what = 'This chart' }: { what?: string }) {
 }
 export function NeedsKey({ what, children }: { what?: string; children: ReactNode }) {
   return useDemoKey() ? <KeyRequired what={what} /> : <>{children}</>;
-}
-
-// Big numbers in tiles (roll-call totals). A tile with href is a link.
-export function StatTiles({ tiles }: { tiles: { n: ReactNode; label: string; tone?: 'yes' | 'no' | 'muted' | 'ink'; href?: string }[] }) {
-  const t = useTheme();
-  const open = useOpen();
-  return (
-    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
-      {tiles.map((x, i) => {
-        const tone: ColorToken = x.tone === 'yes' ? 'yes' : x.tone === 'no' ? 'no' : x.tone === 'muted' ? 'muted' : 'text';
-        const box: ViewStyle = { flexGrow: 1, flexBasis: t.wide ? 160 : '40%', gap: 2, borderWidth: StyleSheet.hairlineWidth, borderColor: t.colors.border, backgroundColor: t.colors.surface, borderRadius: t.radii.card, paddingHorizontal: 20, paddingVertical: 16 };
-        const inner = (
-          <>
-            <Text token="figure" tone={tone} num>
-              {x.n}
-            </Text>
-            <Text token="control" tone="muted">
-              {x.label}
-            </Text>
-          </>
-        );
-        return x.href ? (
-          <Pressable key={i} accessibilityRole="link" onPress={() => open(x.href!)} style={box}>
-            {inner}
-          </Pressable>
-        ) : (
-          <View key={i} accessible style={box}>
-            {inner}
-          </View>
-        );
-      })}
-    </View>
-  );
 }
 
 // Progress strip of dots (bill): done stages in accent, the final one in success.
