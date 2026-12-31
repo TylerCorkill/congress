@@ -1,5 +1,5 @@
 import { areaCounts, NO_AREA, PASSED, reachOf, reachRows, stateName, type FPChamber, type FPItem, type FPScope } from './fingerprint';
-import { congressFirstYear, ordinal, PARTY_NAME, PARTY_ONE, type PartyKey } from './format';
+import { congressFirstYear, ordinal, PARTY_NAME, PARTY_ONE, plural, type PartyKey } from './format';
 import type { Stage } from './status';
 
 // The words and rows of the redesigned fingerprint page (/fingerprint/{congress}), by fixed
@@ -225,15 +225,18 @@ export function sectionWords({ party, state, chamber }: FPScope, filling: boolea
           ? `Bills per ${PARTY_ADJ[party]} member of each state’s delegation. A dash: none in the delegation. ${pick}`
           : `Bills per member of each state’s delegation, so large and small states compare. ${pick}`,
       },
+      /** The label over the two measures, the measures, and what each legend counts. */
+      measureLabel: 'Measure',
       measures: [
         ['total', 'Total'],
         ['per', 'Per member'],
       ] as ['total' | 'per', string][],
+      units: { total: 'bills', per: 'bills per member' },
     },
     bothParties: { title: 'By party', blurb: 'Bills sponsored in the ten largest policy areas. Pick a side to open that party’s fingerprint.' },
     share: {
       title: 'Share of each area',
-      blurb: party ? `Of all bills in a policy area this Congress, the share ${PARTY_NAME[party]} sponsored. The line marks half. Areas with at least 20 bills.` : '',
+      blurb: party ? `Of all bills in a policy area this Congress, the share ${PARTY_NAME[party]} sponsored. Areas with at least 20 bills.` : '',
     },
     compare: { title: `Compared with ${against}`, who, against, againstLabel: capital(against) },
     members: {
@@ -243,6 +246,9 @@ export function sectionWords({ party, state, chamber }: FPScope, filling: boolea
     },
   };
 }
+
+/** The second line under a delegation member's name; `line` is delegationRows'. */
+export const memberBillsLine = (n: number, line: string) => `${plural(n, 'bill')}, ${line}`;
 
 /** The link to a party's fingerprint. */
 export const partyLinkLabel = (party: PartyKey) => `${PARTY_NAME[party]}’ fingerprint`;
