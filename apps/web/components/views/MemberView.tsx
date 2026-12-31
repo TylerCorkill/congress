@@ -1,19 +1,20 @@
 'use client';
 
 import Link from 'next/link';
-import { Fragment, useCallback, useEffect, useRef } from 'react';
+import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import type { SponsoredItem } from '@congress/api/types';
 import type { billListRow } from '@congress/core/bills';
 import { toError } from '@congress/core/fetching';
-import { ordinal, type PartyKey } from '@congress/core/format';
-import { FILTER_PAGE, termFacts, useMember, useMemberFingerprint, type MemberFact, type MemberParams, type MemberTab } from '@congress/core/views/member';
-import { FingerprintCharts } from '../fingerprint/shared';
+import { NO_AREA } from '@congress/core/fingerprint';
+import type { PartyKey } from '@congress/core/format';
+import { FILTER_PAGE, SUBJECTS_SHOWN, termFacts, useMember, useMemberFingerprint, type MemberFact, type MemberParams, type MemberTab } from '@congress/core/views/member';
+import { StandingCharts } from '../fingerprint/shared';
 import {
-  Button, DetailLayout, FactList, Frame, LinkButton, LoadingRows, Notice, Pager, partyOf, RecordHero, RecordList, RecordSection, Select, Tab as TabItem, TabList, TabPanel,
+  BarList, Button, DetailLayout, FactList, Frame, LinkButton, LoadingRows, Notice, Pager, partyOf, RecordHero, RecordList, RecordSection, Select, Tab as TabItem, TabList, TabPanel,
   Tabs, type ListRecord,
 } from '@congress/ui';
-import { KeyRequired, Panel, PanelHead, SourceCard } from '../page';
+import { KeyRequired, SourceCard } from '../page';
 import { Empty, ErrorBox, Loading } from '../ui';
 import { VoteBody } from './votes/parts';
 
@@ -34,10 +35,11 @@ export function MemberView(props: MemberParams) {
     if (document.activeElement === document.body) listRef.current?.querySelector<HTMLElement>('[data-pager]')?.focus();
   }, [offset]);
 
-  // A chosen subject's list is above the chart: take the reader up to its note, at once.
+  // A chosen subject's list is above the bars: take the reader up to its note, at once.
   const jumpTo = useCallback((note: HTMLParagraphElement | null) => {
     note?.focus({ preventScroll: true });
-    note?.scrollIntoView({ block: 'start' });
+    // Next frame: coming from the other tab, its panel is still on the page during this commit.
+    if (note) requestAnimationFrame(() => note.scrollIntoView({ block: 'start' }));
   }, []);
 
   if (v.status === 'loading')
@@ -60,7 +62,7 @@ export function MemberView(props: MemberParams) {
   const { name, photo, seat, service, facts, terms, total, sponsoredCount, rows } = v.member;
 
   const showAll = () => {
-    // The button goes with the list: focus moves to the tab that takes its place.
+    // The list goes, and its button: focus moves to the tab that takes its place.
     flushSync(v.clearPick);
     listRef.current?.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]')?.focus();
   };
@@ -155,12 +157,11 @@ export function MemberView(props: MemberParams) {
           </RecordSection>
           {sponsoredCount > 0 &&
             (demoKey ? (
-              <Panel className="flex flex-col gap-3">
-                <PanelHead title="Legislative fingerprint" />
-                <KeyRequired what="The legislative fingerprint" />
-              </Panel>
+              <RecordSection title={SUBJECTS_TITLE}>
+                <KeyRequired what={SUBJECTS_TITLE} />
+              </RecordSection>
             ) : (
-              <Fingerprint
+              <Subjects
                 id={id}
                 total={sponsoredCount}
                 state={v.member.stateCode}
@@ -168,7 +169,8 @@ export function MemberView(props: MemberParams) {
                 fp={fp}
                 onCongress={v.setFingerprintCongress}
                 picked={v.fpPick}
-                onPick={v.pick}
+                // choosing it again is "Show all": back to the tab, wherever the chart has moved to
+                onPick={(k, list, note) => (k ? v.pick(k, list, note) : showAll())}
               />
             ))}
         </DetailLayout>
@@ -213,9 +215,12 @@ function FactValue({ label, value, href }: MemberFact) {
   );
 }
 
-// Sponsored bills by policy area (treemap), where they stand, and when they were introduced
-// (components/fingerprint): across the whole career (fp = 0, the default) or for one Congress.
-function Fingerprint({
+const SUBJECTS_TITLE = 'What they work on';
+
+// The bills they sponsored as a bar for each policy area (choosing one lists its bills
+// above), where they stand and when they were introduced: across the whole career (fp = 0,
+// the default) or for one Congress.
+function Subjects({
   id,
   total,
   state,
@@ -236,62 +241,69 @@ function Fingerprint({
   onPick: (key: string | null, list: SponsoredItem[], note: string) => void;
 }) {
   const f = useMemberFingerprint({ id, total, state, party, fp });
-  const { q, usable, congress } = f;
+  const { q, usable, congress, subjects, noArea } = f;
+  const [open, setOpen] = useState(false);
+  const bars = useRef<HTMLDivElement>(null);
 
-  if (q.loading)
-    return (
-      <Panel>
-        <Loading msg={total > 500 ? `Loading ${total.toLocaleString()} sponsored items…` : 'Loading sponsored bills…'} />
-      </Panel>
-    );
-  if (q.error)
-    return (
-      <Panel>
-        <ErrorBox error={q.error} />
-      </Panel>
-    );
-  if (!usable.length) return null;
+  if (q.loading || q.error || !usable.length)
+    return q.loading || q.error ? (
+      <RecordSection title={SUBJECTS_TITLE}>
+        {q.loading ? <Loading msg={total > 500 ? `Loading ${total.toLocaleString()} sponsored items…` : 'Loading sponsored bills…'} /> : <ErrorBox error={q.error} />}
+      </RecordSection>
+    ) : null;
 
-  // The group fingerprints this member belongs to, in the same Congress.
-  const compare = f.compare && (
-    <p className="m-0 text-small text-muted">
-      {f.compare.lead}{' '}
-      {f.compare.links.map((l, i) => (
-        <Fragment key={l.href}>
-          {i > 0 && ' / '}
-          <Link href={l.href}>{l.label}</Link>
-        </Fragment>
-      ))}
-    </p>
-  );
+  const choose = (area: string | null) => {
+    if (!area || area === picked) return onPick(null, [], '');
+    const { list, listNote } = area === NO_AREA ? noArea : f.areaList(area);
+    onPick(area, list, listNote);
+  };
+  const showSubjects = () => {
+    // The button goes: focus moves to the first bar it added.
+    flushSync(() => setOpen(true));
+    bars.current?.querySelectorAll('button')[SUBJECTS_SHOWN]?.focus();
+  };
 
   return (
-    <Panel className="flex flex-col gap-3">
-      <PanelHead
-        title="Legislative fingerprint"
-        blurb={f.blurb}
-        aside={
-          usable.length > 1 ? (
-            <Select aria-label="Congress" options={f.congressOptions} value={congress == null ? 'all' : String(congress)} onChange={(c) => onCongress(c === 'all' ? 0 : Number(c))} />
-          ) : (
-            <span className="text-small text-muted">{ordinal(f.oldest)} Congress</span>
-          )
-        }
-      />
-      <FingerprintCharts
-        items={f.items}
-        congress={congress}
-        now={f.now}
-        picked={picked}
-        extra={compare}
-        scopeNote={congress == null ? 'all they sponsored' : undefined}
-        onCongress={usable.length > 1 ? onCongress : undefined}
-        onPick={(k) => {
-          if (picked === k) return onPick(null, [], '');
-          const { list, listNote } = f.areaList(k);
-          onPick(k, list, listNote);
-        }}
-      />
-    </Panel>
+    <RecordSection title={SUBJECTS_TITLE}>
+      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <p className="m-0 text-small text-muted">{open ? f.noteAll : f.note}</p>
+        {noArea.count > 0 && (
+          <Button variant="quiet" onPress={() => choose(NO_AREA)}>
+            List them
+          </Button>
+        )}
+      </div>
+      {usable.length > 1 && (
+        <div className="max-w-xs">
+          <Select aria-label="Congress" options={f.congressOptions} value={congress == null ? 'all' : String(congress)} onChange={(c) => onCongress(c === 'all' ? 0 : Number(c))} />
+        </div>
+      )}
+      <div ref={bars} className="flex max-w-[45rem] flex-col items-start gap-4">
+        <BarList
+          label="Bills by policy area"
+          items={(open ? subjects : subjects.slice(0, SUBJECTS_SHOWN)).map((s) => ({ id: s.label, label: s.label, value: s.count }))}
+          selected={picked}
+          onSelect={choose}
+          className="w-full"
+        />
+        {!open && subjects.length > SUBJECTS_SHOWN && <Button onPress={showSubjects}>Show all subjects</Button>}
+      </div>
+      {/* The group pages this member belongs to, in the same Congress. */}
+      {f.compare && (
+        <p className="m-0 text-body">
+          {f.compare.lead}
+          {f.compare.links.map((l, i, all) => (
+            <Fragment key={l.href}>
+              {i > 0 && (i === all.length - 1 ? ' or ' : ', ')}
+              <Link href={l.href} className={factLink}>
+                {l.label}
+              </Link>
+            </Fragment>
+          ))}
+          .
+        </p>
+      )}
+      <StandingCharts items={f.items} congress={congress} now={f.now} onCongress={usable.length > 1 ? onCongress : undefined} />
+    </RecordSection>
   );
 }

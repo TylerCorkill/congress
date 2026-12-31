@@ -1,21 +1,22 @@
-import { useCallback, useEffect, useRef, type ComponentRef } from 'react';
-import { Pressable, View } from 'react-native';
+import { useCallback, useEffect, useRef, useState, type ComponentRef } from 'react';
+import { AccessibilityInfo, Pressable, View } from 'react-native';
 import type { SponsoredItem } from '@congress/api/types';
 import type { billListRow } from '@congress/core/bills';
 import { toError } from '@congress/core/fetching';
-import { ordinal, type PartyKey } from '@congress/core/format';
-import { FILTER_PAGE, termFacts, useMember, useMemberFingerprint, type MemberFact, type MemberParams, type MemberTab } from '@congress/core/views/member';
-import { Button, DetailLayout, Empty, FactList, Frame, LinkButton, Loading, LoadingRows, Notice, Pager, partyOf, RecordHero, RecordList, RecordSection, Select, Tab, TabList, TabPanel, Tabs, type ListRecord } from '@congress/ui';
+import { NO_AREA } from '@congress/core/fingerprint';
+import type { PartyKey } from '@congress/core/format';
+import { FILTER_PAGE, SUBJECTS_SHOWN, termFacts, useMember, useMemberFingerprint, type MemberFact, type MemberParams, type MemberTab } from '@congress/core/views/member';
+import { BarList, Button, DetailLayout, Empty, FactList, Frame, LinkButton, Loading, LoadingRows, Notice, Pager, partyOf, RecordHero, RecordList, RecordSection, Select, Tab, TabList, TabPanel, Tabs, type ListRecord } from '@congress/ui';
 import { Text, useTheme } from '@congress/ui/native';
 import { ErrorBox } from '~/components/common';
-import { FingerprintCharts } from './fingerprint/shared';
-import { KeyRequired, Panel, PanelHead, ScreenScroll, SourceCard, TextLink, useOpen, useScrollTo } from './kit';
+import { StandingCharts } from './fingerprint/shared';
+import { KeyRequired, ScreenScroll, SourceCard, TextLink, useOpen, useScrollTo } from './kit';
 import { VoteBody } from './votes/RollCallScreens';
 
 // A member (/member/{id}?tab=&offset=&fp=): useMember / useMemberFingerprint
 // (@congress/core/views/member) drawn natively, a record page like the web's MemberView: the
-// title band with the portrait, the Sponsored / Cosponsored lists (which a subject of the
-// fingerprint swaps for its own), the fingerprint, then the "At a glance" and "Terms" frames
+// title band with the portrait, the Sponsored / Cosponsored lists (which a subject bar
+// swaps for its own), "What they work on", then the "At a glance" and "Terms" frames
 // (beside them from 1100) and the source. Pull to refresh reloads the member and the list.
 
 export function MemberScreen(props: MemberParams) {
@@ -72,6 +73,11 @@ function MemberBody({ v }: { v: V }) {
   const shownOffset = useRef(offset);
   const jump = useRef<ReturnType<typeof setTimeout>>(undefined);
   const toList = useCallback(() => scrollTo(listRef, false), [scrollTo]);
+  const noteRef = useRef<ComponentRef<typeof View>>(null);
+  const toNote = () => {
+    toList();
+    if (noteRef.current) AccessibilityInfo.sendAccessibilityEvent(noteRef.current, 'focus');
+  };
 
   // A new page starts at the top of the list, not where the last one ended.
   useEffect(() => {
@@ -116,7 +122,7 @@ function MemberBody({ v }: { v: V }) {
                   {filtered ? (
                     <View style={{ gap: 12 }}>
                       <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 12, paddingTop: 12 }}>
-                        <View accessibilityLiveRegion="polite" style={{ flexGrow: 1, flexBasis: 200 }}>
+                        <View ref={noteRef} accessible accessibilityLiveRegion="polite" style={{ flexGrow: 1, flexBasis: 200 }}>
                           <Text>{filtered.note}</Text>
                         </View>
                         <Button onPress={v.clearPick} testID="show-all">
@@ -154,12 +160,11 @@ function MemberBody({ v }: { v: V }) {
         </View>
         {sponsoredCount > 0 &&
           (demoKey ? (
-            <Panel>
-              <PanelHead title="Legislative fingerprint" />
-              <KeyRequired what="The legislative fingerprint" />
-            </Panel>
+            <RecordSection title={SUBJECTS_TITLE}>
+              <KeyRequired what={SUBJECTS_TITLE} />
+            </RecordSection>
           ) : (
-            <Fingerprint
+            <Subjects
               id={id}
               total={sponsoredCount}
               state={v.member!.stateCode}
@@ -169,8 +174,9 @@ function MemberBody({ v }: { v: V }) {
               picked={v.fpPick}
               onPick={(k, list, note) => {
                 v.pick(k, list, note);
-                // once the list is there: jump up to it, at once
-                if (k) jump.current = setTimeout(toList, 50);
+                // once the list is there: jump up to it, at once. A chosen subject takes the
+                // reader to its note; one put away, back to the tab's list.
+                jump.current = setTimeout(k ? toNote : toList, 50);
               }}
             />
           ))}
@@ -209,9 +215,12 @@ function FactValue({ label, value, href }: MemberFact) {
   );
 }
 
-// Sponsored bills by policy area, where they stand, and when they were introduced: across
-// the whole career (fp = 0, the default) or one Congress.
-function Fingerprint({
+const SUBJECTS_TITLE = 'What they work on';
+
+// The bills they sponsored as a bar for each policy area (choosing one lists its bills
+// above), where they stand and when they were introduced: across the whole career (fp = 0,
+// the default) or for one Congress.
+function Subjects({
   id,
   total,
   state,
@@ -231,66 +240,62 @@ function Fingerprint({
   onPick: (key: string | null, list: SponsoredItem[], note: string) => void;
 }) {
   const f = useMemberFingerprint({ id, total, state, party, fp });
-  const { q, usable, congress } = f;
-  if (q.loading)
-    return (
-      <Panel>
-        <Loading msg={total > 500 ? `Loading ${total.toLocaleString()} sponsored items…` : 'Loading sponsored bills…'} />
-      </Panel>
-    );
-  if (q.error)
-    return (
-      <Panel>
-        <ErrorBox error={q.error} />
-      </Panel>
-    );
-  if (!usable.length) return null;
+  const { q, usable, congress, subjects, noArea } = f;
+  const [open, setOpen] = useState(false);
 
-  const compare = f.compare ? (
-    <Text token="small" tone="muted">
-      {f.compare.lead}
-      {f.compare.links.map((l, i) => (
-        <Text key={l.href} token="small" tone="muted">
-          {i > 0 ? ' / ' : ''}
-          <TextLink href={l.href} token="small" weight={400}>
-            {l.label}
-          </TextLink>
-        </Text>
-      ))}
-    </Text>
-  ) : null;
+  if (q.loading || q.error || !usable.length)
+    return q.loading || q.error ? (
+      <RecordSection title={SUBJECTS_TITLE}>
+        {q.loading ? <Loading msg={total > 500 ? `Loading ${total.toLocaleString()} sponsored items…` : 'Loading sponsored bills…'} /> : <ErrorBox error={q.error} />}
+      </RecordSection>
+    ) : null;
+
+  const choose = (area: string | null) => {
+    if (!area || area === picked) return onPick(null, [], '');
+    const { list, listNote } = area === NO_AREA ? noArea : f.areaList(area);
+    onPick(area, list, listNote);
+  };
 
   return (
-    <Panel label="Legislative fingerprint">
-      <PanelHead
-        title="Legislative fingerprint"
-        blurb={f.blurb.replace('Click a tile', 'Tap a tile')}
-        aside={
-          usable.length > 1 ? (
-            <View style={{ flex: 1 }}>
-              <Select aria-label="Congress" options={f.congressOptions} value={congress == null ? 'all' : String(congress)} onChange={(c) => onCongress(c === 'all' ? 0 : Number(c))} />
-            </View>
-          ) : (
-            <Text token="small" tone="muted">
-              {ordinal(f.oldest)} Congress
+    <RecordSection title={SUBJECTS_TITLE}>
+      <View style={{ gap: 4, alignItems: 'flex-start' }}>
+        <Text token="small" tone="muted">
+          {open ? f.noteAll : f.note}
+        </Text>
+        {noArea.count > 0 && (
+          <Button variant="quiet" onPress={() => choose(NO_AREA)}>
+            List them
+          </Button>
+        )}
+      </View>
+      {usable.length > 1 && <Select aria-label="Congress" options={f.congressOptions} value={congress == null ? 'all' : String(congress)} onChange={(c) => onCongress(c === 'all' ? 0 : Number(c))} />}
+      <View style={{ gap: 16, maxWidth: 720 }}>
+        <BarList
+          label="Bills by policy area"
+          items={(open ? subjects : subjects.slice(0, SUBJECTS_SHOWN)).map((s) => ({ id: s.label, label: s.label, value: s.count }))}
+          selected={picked}
+          onSelect={choose}
+        />
+        {!open && subjects.length > SUBJECTS_SHOWN && (
+          <View style={{ alignSelf: 'flex-start' }}>
+            <Button onPress={() => setOpen(true)}>Show all subjects</Button>
+          </View>
+        )}
+      </View>
+      {/* The group pages this member belongs to, in the same Congress. */}
+      {f.compare && (
+        <Text>
+          {f.compare.lead}
+          {f.compare.links.map((l, i, all) => (
+            <Text key={l.href}>
+              {i === 0 ? '' : i === all.length - 1 ? ' or ' : ', '}
+              <TextLink href={l.href}>{l.label}</TextLink>
             </Text>
-          )
-        }
-      />
-      <FingerprintCharts
-        items={f.items}
-        congress={congress}
-        now={f.now}
-        picked={picked}
-        extra={compare}
-        scopeNote={congress == null ? 'all they sponsored' : undefined}
-        onCongress={usable.length > 1 ? onCongress : undefined}
-        onPick={(k) => {
-          if (picked === k) return onPick(null, [], '');
-          const { list, listNote } = f.areaList(k);
-          onPick(k, list, listNote);
-        }}
-      />
-    </Panel>
+          ))}
+          .
+        </Text>
+      )}
+      <StandingCharts items={f.items} congress={congress} now={f.now} onCongress={usable.length > 1 ? onCongress : undefined} />
+    </RecordSection>
   );
 }

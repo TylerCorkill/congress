@@ -212,9 +212,13 @@ export function useMember({ id, tab, offset, fp }: MemberParams) {
   const sponsoredQ = useGetMemberSponsoredLegislationQuery(page, { skip: tab !== 'sponsored' });
   const cosponsoredQ = useGetMemberCosponsoredLegislationQuery(page, { skip: tab !== 'cosponsored' });
   const listQ = tab === 'sponsored' ? sponsoredQ : cosponsoredQ;
-  // A fingerprint tile swaps the list for that policy area's bills.
-  const [filtered, setFiltered] = useState<PickedList | null>(null);
-  const [fpPick, setFpPick] = useState<string | null>(null);
+  // A policy area's bar swaps the list for that area's bills.
+  const [picked, setPicked] = useState<(PickedList & { key: string; tab: MemberTab; fp: number }) | null>(null);
+  // It goes with the tab or the Congress it was counted in, however those change (Back, a
+  // link): otherwise the list would not match the bar. Set while rendering, as React asks.
+  if (picked && (picked.tab !== tab || picked.fp !== fp)) setPicked(null);
+  const filtered: PickedList | null = picked && { bills: picked.bills, note: picked.note, shown: picked.shown };
+  const fpPick = picked?.key ?? null;
   const now = useNow();
   const withWords = (list: SponsoredItem[]) => list.map((b) => withStatus(b as SponsoredItem & BillLike));
   const rowsOf = (list: ReturnType<typeof withWords>) => list.map((b) => billListRow(b, now));
@@ -223,10 +227,7 @@ export function useMember({ id, tab, offset, fp }: MemberParams) {
   const code = stateCode(m?.state);
   const crumbs: Crumb[] = [['Members', '/members'], ...(m?.state ? ([[m.state, withParams('/members', { state: code })]] as Crumb[]) : []), [id, null]];
   const tabHref = (t: MemberTab, o = 0, c = fp) => withParams(`/member/${id}`, { tab: t === 'sponsored' ? '' : t, offset: o || '', fp: c || '' });
-  const clearPick = () => {
-    setFiltered(null);
-    setFpPick(null);
-  };
+  const clearPick = () => setPicked(null);
 
   const status: 'loading' | 'error' | 'ready' = memberQ.isLoading ? 'loading' : memberQ.error || !m ? 'error' : 'ready';
   const base = {
@@ -248,12 +249,11 @@ export function useMember({ id, tab, offset, fp }: MemberParams) {
       return { ...filtered, bills, rows: rowsOf(bills) };
     })(),
     /** "Show N more" of a picked list. */
-    showMore: () => setFiltered((f) => (f ? { ...f, shown: f.shown + FILTER_PAGE } : f)),
+    showMore: () => setPicked((f) => (f ? { ...f, shown: f.shown + FILTER_PAGE } : f)),
     clearPick,
     /** Pick a fingerprint tile (null: drop the pick). */
     pick: (key: string | null, list: SponsoredItem[], note: string) => {
-      setFpPick(key);
-      setFiltered(key ? { bills: list, note, shown: FILTER_PAGE } : null);
+      setPicked(key ? { key, tab, fp, bills: list, note, shown: FILTER_PAGE } : null);
     },
     /** Switch the fingerprint to one Congress (0: the whole career). */
     setFingerprintCongress: (c: number) => {

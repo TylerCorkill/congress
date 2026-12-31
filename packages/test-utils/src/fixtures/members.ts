@@ -154,3 +154,20 @@ export const memberDetailRedistricted = (over: Partial<MemberDetail> = {}): Memb
     ],
     ...over,
   });
+
+/** Bills spread over policy areas (null: none assigned yet), newest number first. */
+export const sponsoredCareer = (spread: [area: string | null, count: number][], congress = 119, from = 0): SponsoredItem[] =>
+  spread
+    .flatMap(([area, count]) => Array.from({ length: count }, () => area))
+    .map((area, i) =>
+      sponsoredItem({
+        congress,
+        number: String(from + i + 1),
+        title: `${area ?? 'Unassigned'} bill ${from + i + 1}`,
+        policyArea: area ? { name: area } : undefined,
+        url: `https://api.congress.gov/v3/bill/${congress}/s/${from + i + 1}?format=json`,
+      }),
+    );
+
+/** Fourteen subjects (two past the twelve a page shows first) and three bills with none. */
+export const FOURTEEN_SUBJECTS: [string | null, number][] = [...Array.from({ length: 14 }, (_, i): [string, number] => [`Subject ${String.fromCharCode(65 + i)}`, 15 - i]), [null, 3]];
