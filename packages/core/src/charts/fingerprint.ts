@@ -160,7 +160,7 @@ export function compareRows(fp: Fingerprint, bills: FPBill[], base: FPBill[]) {
 }
 
 export const compareBlurb = (who: string, against: string) =>
-  `Share of bills in each policy area (${NO_AREA.toLowerCase()} left out). A bar past the line: a bigger share of ${who}’s bills than of ${against}’s.`;
+  `Share of bills in each policy area (${NO_AREA.toLowerCase()} left out). A bar past the line: a bigger share for ${who} than for ${against}.`;
 
 /** What the line across a ShareBars bar stands for: half (a party's share of each area)... */
 export const HALF_LINE_NOTE = 'The line marks half.';

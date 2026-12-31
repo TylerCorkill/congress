@@ -19,7 +19,7 @@ export function ByParty({ fp, bills, partyHref }: { fp: Fingerprint; bills: FPBi
     <Panel label="By party">
       <PanelHead
         title="By party"
-        blurb="Bills sponsored in the ten largest policy areas. Pick a side to open that party’s fingerprint."
+        blurb="Bills sponsored in the ten largest policy areas."
         aside={
           <>
             <TextLink href={partyHref('D')} token="control" weight={400}>
