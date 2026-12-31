@@ -2,7 +2,7 @@ import { afterEach, describe, expect, jest, test } from '@jest/globals';
 import {
   AMDT_LABEL, BILL_TYPES, DAY_MS, PARTY_NAME, STATES, TYPE_LABEL, TYPE_NAME, amdtLabel, clip, congressesSince, congressFirstYear, congressStart, currentCongress, dateTime,
   day, daysBetween, displayName, fmtDate, fmtDay, fmtMonthDay, isBillChamber, isBillType, join, label, lc, legLabel, listDate, longDay, median, ordinal, partyKey,
-  plural, safeUrl, stateCode, stripTags, toT, todayIso, typeInChamber, uniqBy,
+  plural, safeUrl, stateCode, stripTags, toT, todayIso, typeInChamber, uniqBy, titleCase
 } from './format';
 
 afterEach(() => {
@@ -191,4 +191,30 @@ test('listDate leaves out the year only in the current calendar year in Washingt
   expect(listDate('', now)).toBe('');
   expect(listDate(undefined, now)).toBe('');
   expect(listDate('soon', now)).toBe('');
+});
+
+describe('titleCase', () => {
+  // Titles of reports and prints, in the capitals the source gives them.
+  test.each([
+    [
+      'PROVIDING FOR CONSIDERATION OF THE BILL (H.R. 11270) TO PROVIDE FOR THE REFORM AND CONTINUATION OF AGRICULTURAL AND OTHER PROGRAMS OF THE DEPARTMENT OF AGRICULTURE THROUGH FISCAL YEAR 2031, AND FOR OTHER PURPOSES.',
+      'Providing for Consideration of the Bill (H.R. 11270) to Provide for the Reform and Continuation of Agricultural and Other Programs of the Department of Agriculture Through Fiscal Year 2031, and for Other Purposes.',
+    ],
+    ['NATIONAL DEFENSE AUTHORIZATION ACT FOR FISCAL YEAR 2026', 'National Defense Authorization Act for Fiscal Year 2026'],
+    ['FULL COMMITTEE BUSINESS MEETING MARK-UP OF SEVERAL BILLS', 'Full Committee Business Meeting Mark-Up of Several Bills'],
+    ['TEXT OF H.R. 7008, THE STOP INSIDER TRADING ACT', 'Text of H.R. 7008, the Stop Insider Trading Act'],
+    ['RULES OF THE COMMITTEE ON FOREIGN RELATIONS UNITED STATES SENATE', 'Rules of the Committee on Foreign Relations United States Senate'],
+    ['REPORT OF THE 115TH CONGRESS, 1ST SESSION: THE U.S.-CHINA COMMISSION', 'Report of the 115th Congress, 1st Session: The U.S.-China Commission'],
+    ['H.J.RES. 7, H.CON.RES.12 AND S. 1 (SEC. 5, PART II)', 'H.J.Res. 7, H.Con.Res.12 and S. 1 (Sec. 5, Part II)'],
+    ["THE FBI'S USE OF AI AT NASA—AN UPDATE ON THE STATE-OF-THE-ART", "The FBI's Use of AI at NASA—An Update on the State-of-the-Art"],
+    ["O'BRIEN AND THE MEMBERS' 5G, F-35 AND 1990S PLANS FOR", "O'Brien and the Members' 5G, F-35 and 1990s Plans For"],
+  ])('%s', (from, to) => {
+    expect(titleCase(from)).toBe(to);
+  });
+
+  test('a title with any lowercase letter is left alone', () => {
+    expect(titleCase('Organizational Meeting of THE COMMITTEE')).toBe('Organizational Meeting of THE COMMITTEE');
+    expect(titleCase('')).toBe('');
+    expect(titleCase(' — ')).toBe(' — ');
+  });
 });

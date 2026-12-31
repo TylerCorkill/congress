@@ -122,6 +122,50 @@ export function uniqBy<T>(list: T[], key: (x: T) => unknown): T[] {
   });
 }
 
+// ---------- titles in capitals ----------
+
+// Lowercase inside a title, capital when first or last.
+const SMALL_WORDS = new Set('a an and as at but by for from in into nor of on or per the to via vs with'.split(' '));
+// Kept in capitals. Only ones that aren't also ordinary words (so no IT, AID or ICE).
+const ACRONYMS = new Set(
+  'AI ATF CBO CBP CCP CDC CIA CISA COVID DEA DHS DOD DOJ EPA EU FAA FBI FCC FDA FDIC FEMA FERC FTC GAO HHS HUD IRS NASA NATO NDAA NIH NIST NOAA NSA NSF OMB SBA SNAP TSA UN US USA USDA USPS VA WTO II III IV VI VII VIII IX XI XII XIII'.split(' '),
+);
+
+function titleWord(word: string, edge: boolean): string {
+  // Always matches: each of the three may be empty.
+  const [, lead, body, tail] = /^([^A-Z0-9]*)(.*?)([^A-Z0-9]*)$/.exec(word) as unknown as [string, string, string, string];
+  const rest = tail.startsWith('.') ? body + '.' : body;
+  const after = tail.startsWith('.') ? tail.slice(1) : tail;
+  // H.R., U.S., S., H.J.RES., with or without a bill's number after it.
+  if (/^(?:[A-Z]\.)+(?:(?:CON\.)?RES\.)?\d*$/.test(rest)) return lead + rest.replace('CON.', 'Con.').replace('RES.', 'Res.') + after;
+  if (/^\d/.test(body)) return lead + (/^\d+(?:ST|ND|RD|TH|S)$/.test(body) ? body.toLowerCase() : body) + tail;
+  // "SEC. 5" is a section, not the Securities and Exchange Commission.
+  const [stem = '', ...suffix] = body.split(/(?=['’])/);
+  if (ACRONYMS.has(stem)) return lead + stem + suffix.join('').toLowerCase() + tail;
+  const lower = body.toLowerCase();
+  if (!edge && SMALL_WORDS.has(lower)) return lead + lower + tail;
+  // O'Brien, D'Amato.
+  return lead + lower.replace(/^(?:([od])(['’]))?(.)/, (_, p: string | undefined, q: string | undefined, c: string) => (p ? p.toUpperCase() + q : '') + c.toUpperCase()) + tail;
+}
+
+/** A title written all in capitals, in title case; any other title as it is. No words change. */
+export function titleCase(title: string): string {
+  if (/\p{Ll}/u.test(title)) return title;
+  // Words sit at the even places, what separates them (spaces, hyphens, dashes) at the odd ones.
+  const parts = title.split(/(\s+|[-—–])/);
+  const words = parts.map((p, i) => (i % 2 ? '' : p)).filter(Boolean);
+  let n = 0;
+  return parts
+    .map((part, i) => {
+      if (i % 2 || !part) return part;
+      const before = parts.slice(0, i).join('').trimEnd();
+      const edge = n === 0 || n === words.length - 1 || /[:—]$/.test(before);
+      n++;
+      return titleWord(part, edge);
+    })
+    .join('');
+}
+
 // ---------- chart time helpers ----------
 
 export const DAY_MS = 864e5;
