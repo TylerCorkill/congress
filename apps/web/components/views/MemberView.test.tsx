@@ -2,7 +2,7 @@ import { afterEach, describe, expect, test } from '@jest/globals';
 import userEvent from '@testing-library/user-event';
 import { fireEvent, renderWithStore, screen, waitFor } from '@congress/test-utils/render';
 import { stubFetch, type FetchStub, type StubRoutes } from '@congress/test-utils/fetchStub';
-import { memberDetail, memberDetailSparse, memberEnvelope, sponsoredEnvelope, sponsoredItem, sponsoredItemSparse } from '@congress/test-utils/fixtures/members';
+import { memberDetail, memberDetailSparse, memberEnvelope, FOURTEEN_SUBJECTS, sponsoredCareer, sponsoredEnvelope, sponsoredItem, sponsoredItemSparse } from '@congress/test-utils/fixtures/members';
 import type { MemberParams } from '@congress/core/routeParams';
 import { MemberView } from './MemberView';
 
@@ -11,6 +11,12 @@ afterEach(() => stub?.restore());
 
 const props = (over: Partial<MemberParams> = {}): MemberParams => ({ id: 'W000779', tab: 'sponsored', offset: 0, fp: 0, ...over });
 const M = '/api/cg/member/W000779';
+
+const heading = () => screen.findByRole('heading', { name: 'What they work on' });
+const bar = (subject: string) => screen.getByRole('button', { name: new RegExp(`^${subject}\\s?, `) });
+const findBar = (subject: string) => screen.findByRole('button', { name: new RegExp(`^${subject}\\s?, `) });
+const rows = () => screen.queryAllByTestId('bill-row').length;
+const list = (bills: ReturnType<typeof sponsoredCareer>) => routes({ [`${M}/sponsored-legislation`]: { body: sponsoredEnvelope(bills, { pagination: { count: bills.length } }) } });
 
 const items = [
   sponsoredItem(),
@@ -27,7 +33,7 @@ const routes = (over: StubRoutes = {}): StubRoutes => ({
 });
 
 describe('MemberView', () => {
-  test('shows the member: title band, facts, terms, sponsored list and fingerprint', async () => {
+  test('shows the member: title band, facts, terms, sponsored list and subjects', async () => {
     stub = stubFetch(routes());
     const release = stub.hold();
     renderWithStore(<MemberView {...props()} />);
@@ -51,51 +57,139 @@ describe('MemberView', () => {
     expect(screen.getByRole('heading', { level: 2, name: 'Legislation' })).toBeInTheDocument();
     expect(screen.getByRole('tab', { name: 'Sponsored, 1,200' })).toHaveAttribute('aria-selected', 'true');
     expect(await screen.findByText('A bill sponsored by the member')).toBeInTheDocument();
-    expect(await screen.findByRole('heading', { name: 'Legislative fingerprint' })).toBeInTheDocument();
+    expect(await heading()).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Older' })).toBeInTheDocument();
   }, 15_000);
 
-  test('clicking a policy-area tile swaps in that area’s bills, which can be cleared', async () => {
+  test('choosing a bar lists its bills; again, or Show all, brings the list back', async () => {
     const user = userEvent.setup();
     stub = stubFetch(routes());
     renderWithStore(<MemberView {...props()} />);
-    await screen.findByRole('heading', { name: 'Legislative fingerprint' });
-    await screen.findByText('A bill sponsored by the member');
-    const treemap = screen.getAllByRole('img').find((e) => e.tagName.toLowerCase() === 'svg' && /policy area/i.test(e.getAttribute('aria-label') || ''))!;
-    const tile = treemap.querySelector('[style*="cursor"]')!;
-    fireEvent.click(tile);
+    const taxation = await findBar('Taxation');
+    expect(taxation).toHaveAttribute('aria-pressed', 'false');
+    await user.click(taxation);
     // the reader is taken to the list's note
-    const note = await screen.findByText(/bills and resolutions on .+ Congress\.$|1 bill or resolution on .+ Congress\.$/);
+    const note = screen.getByText('2 bills and resolutions on Taxation from the 118th to the 119th Congress.');
     expect(note).toHaveFocus();
-    const showAll = screen.getByRole('button', { name: 'Show all' });
-    showAll.focus();
+    expect(bar('Taxation')).toHaveAttribute('aria-pressed', 'true');
+    expect(rows()).toBe(2);
+    await user.click(bar('Taxation'));
+    expect(screen.queryByRole('button', { name: 'Show all' })).toBeNull();
+    expect(rows()).toBe(4);
+    // choosing it again returns the reader to the tab
+    expect(screen.getByRole('tab', { name: /^Sponsored/ })).toHaveFocus();
+    await user.click(bar('Health'));
+    expect(rows()).toBe(1);
+    screen.getByRole('button', { name: 'Show all' }).focus();
     await user.keyboard('{Enter}');
     expect(screen.queryByRole('button', { name: 'Show all' })).toBeNull();
     expect(screen.getByRole('tab', { name: /^Sponsored/ })).toHaveFocus();
-    // click again to pick, and a second click on the same tile drops the pick
-    fireEvent.click(treemap.querySelector('[style*="cursor"]')!);
-    expect(await screen.findByRole('button', { name: 'Show all' })).toBeInTheDocument();
-    fireEvent.click(screen.getAllByRole('img').find((e) => /policy area/i.test(e.getAttribute('aria-label') || ''))!.querySelector('[style*="cursor"]')!);
+    expect(bar('Health')).toHaveAttribute('aria-pressed', 'false');
   }, 15_000);
 
-  test('the Congress picker narrows the fingerprint', async () => {
+  test.each<[string, string, [string | null, number][], number[]]>([
+    ['a House member', 'A000375', [['Taxation', 9], ['Health', 4], [null, 2]], [119]],
+    ['a senator', 'W000779', FOURTEEN_SUBJECTS, [119, 117]],
+    ['a former member', 'M001165', [['Congress', 11], [null, 6], ['Taxation', 5]], [118]],
+  ])('%s (%s): every bar’s number is the number of bills it lists', async (_, __, spread, congresses) => {
+    const bills = congresses.flatMap((c, i) => sponsoredCareer(spread, c, i * 500));
+    stub = stubFetch(list(bills));
+    renderWithStore(<MemberView {...props()} />);
+    await heading();
+    const more = screen.queryByRole('button', { name: 'Show all subjects' });
+    if (more) fireEvent.click(more);
+    let listed = 0;
+    for (const [area, n] of spread) {
+      if (area == null) fireEvent.click(screen.getByRole('button', { name: 'List them' }));
+      else {
+        expect(bar(area)).toHaveAccessibleName(new RegExp(`^${area}\\s?, ${n * congresses.length}$`));
+        fireEvent.click(bar(area));
+      }
+      expect(rows()).toBe(n * congresses.length);
+      listed += rows();
+    }
+    expect(listed).toBe(bills.length);
+  }, 60_000);
+
+  test('twelve subjects first; "Show all subjects" opens the rest and moves to them', async () => {
+    const user = userEvent.setup();
+    stub = stubFetch(list(sponsoredCareer(FOURTEEN_SUBJECTS)));
+    renderWithStore(<MemberView {...props()} />);
+    await findBar('Subject A');
+    expect(screen.getByText(/Showing the twelve largest of 14 policy areas\. 3 have no policy area yet\./)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /^Subject M, / })).toBeNull();
+    screen.getByRole('button', { name: 'Show all subjects' }).focus();
+    await user.keyboard('{Enter}');
+    expect(bar('Subject M')).toHaveFocus();
+    expect(screen.queryByRole('button', { name: 'Show all subjects' })).toBeNull();
+    expect(screen.queryByText(/Showing the twelve largest/)).toBeNull();
+  }, 20_000);
+
+  test('the bills with no policy area are listed, and put away, by "List them"', async () => {
+    const user = userEvent.setup();
+    stub = stubFetch(list(sponsoredCareer([['Health', 2], [null, 3]])));
+    renderWithStore(<MemberView {...props()} />);
+    await findBar('Health');
+    await user.click(screen.getByRole('button', { name: 'List them' }));
+    expect(screen.getByText('3 bills and resolutions with no policy area yet, in the 119th Congress.')).toHaveFocus();
+    expect(rows()).toBe(3);
+    await user.click(screen.getByRole('button', { name: 'List them' }));
+    expect(screen.queryByRole('button', { name: 'Show all' })).toBeNull();
+    expect(rows()).toBe(5);
+  });
+
+  test('a career past the load limit says so, and its bars match their lists', async () => {
+    // full pages of 250, so the cap on pages is what stops the load; the oldest Congress is cut off part way
+    const page = (offset: number) => sponsoredCareer([['Taxation', 3], [null, 247]], 119 - Math.floor(offset / 1000), offset);
+    stub = stubFetch(
+      routes({
+        [M]: { body: memberEnvelope(memberDetail({ sponsoredLegislation: { count: 4000 } })) },
+        [`${M}/sponsored-legislation`]: (c) => ({ body: sponsoredEnvelope(page(Number(c.query.get('offset'))), { pagination: { count: 4000, next: 'x' } }) }),
+      }),
+    );
+    renderWithStore(<MemberView {...props()} />);
+    expect(
+      await screen.findByText(/^The most recent 2,000 bills and resolutions, from the 118th to the 119th Congress, by policy area\. Older ones are not counted\./, {}, { timeout: 30_000 }),
+    ).toBeInTheDocument();
+    expect(bar('Taxation')).toHaveAccessibleName(/^Taxation\s?, 24$/);
+    fireEvent.click(bar('Taxation'));
+    expect(rows()).toBe(24);
+  }, 60_000);
+
+  test('choosing a Congress or a tab clears the chosen subject', async () => {
     const user = userEvent.setup();
     stub = stubFetch(routes());
-    const { navigator } = renderWithStore(<MemberView {...props()} />);
-    await screen.findByRole('heading', { name: 'Legislative fingerprint' });
+    const { navigator, rerender } = renderWithStore(<MemberView {...props()} />);
+    await user.click(await findBar('Health'));
     await user.click(screen.getByRole('button', { name: /Congress/ }));
     const options = await screen.findAllByRole('option');
     await user.click(options[options.length - 1]);
-    expect(navigator.push).toHaveBeenCalled();
-  }, 15_000);
+    expect(navigator.push).toHaveBeenLastCalledWith('/member/W000779?fp=118', { scroll: false });
+    expect(screen.queryByRole('button', { name: 'Show all' })).toBeNull();
+    await user.click(bar('Health'));
+    await user.click(screen.getByRole('tab', { name: /^Cosponsored/ }));
+    expect(screen.queryByRole('button', { name: 'Show all' })).toBeNull();
+    // and so does an address changed from outside (Back)
+    await user.click(bar('Health'));
+    rerender(<MemberView {...props({ fp: 119 })} />);
+    expect(screen.queryByRole('button', { name: 'Show all' })).toBeNull();
+  }, 20_000);
+
+  test('the comparison links make one sentence', async () => {
+    stub = stubFetch(routes());
+    renderWithStore(<MemberView {...props()} />);
+    const link = await screen.findByRole('link', { name: 'Oregon Democrats' });
+    expect(link.parentElement).toHaveTextContent('In the 119th Congress, compare with Oregon, Oregon Democrats, all Democrats or the whole 119th Congress.');
+    expect(screen.getByRole('heading', { name: 'Where they stand' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Introduced per Congress' })).toBeInTheDocument();
+  });
 
   test('Show all on the Cosponsored tab goes back to that tab', async () => {
     const user = userEvent.setup();
     stub = stubFetch(routes());
     renderWithStore(<MemberView {...props({ tab: 'cosponsored' })} />);
-    await screen.findByRole('heading', { name: 'Legislative fingerprint' });
-    fireEvent.click(screen.getAllByRole('img').find((e) => /policy area/i.test(e.getAttribute('aria-label') || ''))!.querySelector('[style*="cursor"]')!);
-    await user.click(await screen.findByRole('button', { name: 'Show all' }));
+    await user.click(await findBar('Taxation'));
+    await user.click(screen.getByRole('button', { name: 'Show all' }));
     expect(screen.getByRole('tab', { name: /^Cosponsored/ })).toHaveFocus();
   }, 15_000);
 
@@ -145,10 +239,10 @@ describe('MemberView', () => {
     expect(navigator.push).toHaveBeenCalledWith(expect.stringContaining('tab=cosponsored'), expect.anything());
   });
 
-  test('demo mode replaces the fingerprint with a key notice', async () => {
+  test('demo mode replaces the subjects with a key notice', async () => {
     stub = stubFetch(routes());
     renderWithStore(<MemberView {...props()} />, { config: { demoKey: true } });
-    expect(await screen.findByText(/The legislative fingerprint needs/)).toBeInTheDocument();
+    expect(await screen.findByText(/What they work on needs/)).toBeInTheDocument();
   });
 
   test('a member with no portrait or sponsored bills: a plain band, no frames, an empty list', async () => {
@@ -163,7 +257,7 @@ describe('MemberView', () => {
     expect(await screen.findByText('No sponsored bills.')).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'At a glance' })).toBeNull();
     expect(screen.queryByRole('heading', { name: 'Terms' })).toBeNull();
-    expect(screen.queryByRole('heading', { name: 'Legislative fingerprint' })).toBeNull();
+    expect(screen.queryByRole('heading', { name: 'What they work on' })).toBeNull();
     rerender(<MemberView {...props({ id: 'X000001', tab: 'cosponsored' })} />);
     expect(await screen.findByText('No cosponsored bills.')).toBeInTheDocument();
   });
@@ -230,32 +324,33 @@ describe('MemberView', () => {
     await waitFor(() => expect(stub.calls.length).toBeGreaterThan(before));
   });
 
-  test('a chosen Congress scopes the fingerprint and the picker can return to all', async () => {
+  test('a chosen Congress scopes the subjects and the picker can return to all', async () => {
     const user = userEvent.setup();
     stub = stubFetch(routes());
     const { navigator } = renderWithStore(<MemberView {...props({ fp: 119 })} />);
-    await screen.findByRole('heading', { name: 'Legislative fingerprint' });
+    await heading();
     await user.click(screen.getByRole('button', { name: /Congress/ }));
     await user.click(await screen.findByRole('option', { name: /All congresses/ }));
     expect(navigator.push).toHaveBeenCalled();
   }, 15_000);
 
-  test('one usable Congress shows its name instead of a picker', async () => {
+  test('one usable Congress has no picker: the note names it', async () => {
     stub = stubFetch(routes({ [`${M}/sponsored-legislation`]: { body: sponsoredEnvelope([sponsoredItem()], { pagination: { count: 1 } }) } }));
     renderWithStore(<MemberView {...props()} />);
-    expect(await screen.findByText('119th Congress', { selector: 'span' })).toBeInTheDocument();
+    expect(await screen.findByText('1 bill or resolution introduced in the 119th Congress, by policy area.')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Congress$/ })).toBeNull();
   });
 
-  test('sponsored items without a type (amendments) are left out and leave no fingerprint', async () => {
+  test('sponsored items without a type (amendments) are left out and leave no section', async () => {
     stub = stubFetch(routes({ [`${M}/sponsored-legislation`]: { body: sponsoredEnvelope([sponsoredItem({ type: undefined, title: 'Typeless item' })], { pagination: { count: 1 } }) } }));
     renderWithStore(<MemberView {...props()} />);
     await screen.findByRole('heading', { level: 1, name: 'Ron Wyden' });
     await waitFor(() => expect(screen.queryByText(/Loading .* sponsored items…/)).toBeNull());
     expect(screen.queryByText('Typeless item')).toBeNull();
-    expect(screen.queryByRole('heading', { name: 'Legislative fingerprint' })).toBeNull();
+    expect(screen.queryByRole('heading', { name: 'What they work on' })).toBeNull();
   });
 
-  test('a small member shows the short loading message; a failed fingerprint load shows its error', async () => {
+  test('a small member shows the short loading message; a failed load of the subjects shows its error', async () => {
     stub = stubFetch(routes({ [M]: { body: memberEnvelope(memberDetail({ sponsoredLegislation: { count: 4 } })) }, [`${M}/sponsored-legislation`]: { body: sponsoredEnvelope(items, { pagination: { count: 4 } }), delay: 50 } }));
     const release = stub.hold(`${M}/sponsored-legislation`);
     const { unmount } = renderWithStore(<MemberView {...props()} />);
@@ -268,16 +363,13 @@ describe('MemberView', () => {
     await waitFor(() => expect(screen.getAllByText(/fp failed|500/).length).toBeGreaterThan(1));
   });
 
-  test('picking a tile lists its bills (rows without type or latest action), paged by 100', async () => {
+  test('a chosen subject lists 100 at a time', async () => {
     const user = userEvent.setup();
     const many = Array.from({ length: 120 }, (_, i) => sponsoredItem({ number: String(i + 1), title: `Tax bill ${i + 1}`, latestAction: undefined }));
-    stub = stubFetch(routes({ [`${M}/sponsored-legislation`]: { body: sponsoredEnvelope(many, { pagination: { count: 120 } }) } }));
+    stub = stubFetch(list(many));
     renderWithStore(<MemberView {...props()} />);
-    await screen.findByRole('heading', { name: 'Legislative fingerprint' });
-    await screen.findByText('Tax bill 1');
-    const treemap = screen.getAllByRole('img').find((e) => /policy area/i.test(e.getAttribute('aria-label') || ''))!;
-    fireEvent.click(treemap.querySelector('[style*="cursor"]')!);
-    expect(await screen.findByText(/Showing 100 of 120/)).toBeInTheDocument();
+    await user.click(await findBar('Taxation'));
+    expect(screen.getByText(/Showing 100 of 120/)).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Show 20 more' }));
     expect(screen.queryByText(/Showing 100 of 120/)).toBeNull();
     // the button is gone: focus is on the first bill it added
@@ -289,9 +381,8 @@ describe('MemberView', () => {
     const many = Array.from({ length: 220 }, (_, i) => sponsoredItem({ number: String(i + 1), title: `Tax bill ${i + 1}` }));
     stub = stubFetch(routes({ [`${M}/sponsored-legislation`]: { body: sponsoredEnvelope(many, { pagination: { count: 220 } }) } }));
     renderWithStore(<MemberView {...props()} />);
-    await screen.findByRole('heading', { name: 'Legislative fingerprint' });
-    fireEvent.click(screen.getAllByRole('img').find((e) => /policy area/i.test(e.getAttribute('aria-label') || ''))!.querySelector('[style*="cursor"]')!);
-    await user.click(await screen.findByRole('button', { name: 'Show 100 more' }));
+    await user.click(await findBar('Taxation'));
+    await user.click(screen.getByRole('button', { name: 'Show 100 more' }));
     expect(screen.getByRole('button', { name: 'Show 20 more' })).toHaveFocus();
   }, 30_000);
 });

@@ -34,29 +34,37 @@ export function FingerprintCharts({
   extra?: ReactNode;
   onCongress?: (congress: number) => void;
 }) {
-  const t = useTheme();
   const tiles = useMemo(() => areaTiles(items, { split, scopeNote }), [items, split, scopeNote]);
-  const reach = useMemo(() => reachRows(items), [items]);
-  const perCongress = useMemo(() => (congress == null ? congressBuckets(items) : []), [items, congress]);
-  const months = useMemo(() => (congress == null ? [] : monthBuckets(items, congress, now)), [items, congress, now]);
   return (
     <>
       <Treemap tiles={tiles} selected={picked} onPick={onPick} height={height} label={`Bills by policy area, ${congress == null ? 'all congresses' : `${ordinal(congress)} Congress`}`} />
       {extra}
-      <View style={{ flexDirection: t.wide ? 'row' : 'column', gap: 24, marginTop: 8 }}>
-        <View style={{ flex: t.wide ? 1 : undefined, gap: 8, minWidth: 0 }}>
-          <Text token="control" weight={600} accessibilityRole="header">
-            Where they stand
-          </Text>
-          <BarRows rows={reach} max={items.length} />
-        </View>
-        <View style={{ flex: t.wide ? 1 : undefined, gap: 8, minWidth: 0 }}>
-          <Text token="control" weight={600} accessibilityRole="header">
-            {congress == null ? 'Introduced per Congress' : 'Introduced per month'}
-          </Text>
-          {congress == null ? <CongressBars rows={perCongress} onPick={onCongress} /> : <MonthBars months={months} />}
-        </View>
-      </View>
+      <StandingCharts items={items} congress={congress} now={now} onCongress={onCongress} />
     </>
+  );
+}
+
+// "Where they stand" and the bills over time, side by side when wide: under the treemap
+// here, and under the subject bars on a member's screen.
+export function StandingCharts({ items, congress, now, onCongress }: { items: FPItem[]; congress: number | null; now: number; onCongress?: (congress: number) => void }) {
+  const t = useTheme();
+  const reach = useMemo(() => reachRows(items), [items]);
+  const perCongress = useMemo(() => (congress == null ? congressBuckets(items) : []), [items, congress]);
+  const months = useMemo(() => (congress == null ? [] : monthBuckets(items, congress, now)), [items, congress, now]);
+  return (
+    <View style={{ flexDirection: t.wide ? 'row' : 'column', gap: 24, marginTop: 8 }}>
+      <View style={{ flex: t.wide ? 1 : undefined, gap: 8, minWidth: 0 }}>
+        <Text token="control" weight={600} accessibilityRole="header">
+          Where they stand
+        </Text>
+        <BarRows rows={reach} max={items.length} />
+      </View>
+      <View style={{ flex: t.wide ? 1 : undefined, gap: 8, minWidth: 0 }}>
+        <Text token="control" weight={600} accessibilityRole="header">
+          {congress == null ? 'Introduced per Congress' : 'Introduced per month'}
+        </Text>
+        {congress == null ? <CongressBars rows={perCongress} onPick={onCongress} /> : <MonthBars months={months} />}
+      </View>
+    </View>
   );
 }
