@@ -26,6 +26,7 @@ describe('RootLayout', () => {
     expect(await demoKeyFor(undefined)).toBe(true);
     expect(connection).toHaveBeenCalled();
     expect(await demoKeyFor('')).toBe(true);
+    expect(await demoKeyFor('DEMO_KEY')).toBe(true);
     expect(await demoKeyFor('real-key')).toBe(false);
   });
 
