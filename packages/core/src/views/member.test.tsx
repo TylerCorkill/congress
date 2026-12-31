@@ -190,6 +190,21 @@ describe('the subjects', () => {
 });
 
 describe('useMemberFingerprint', () => {
+  test('a refresh of the member loads the subjects’ bills again, keeping them meanwhile', async () => {
+    stub = stubFetch({ [M]: { body: memberEnvelope() }, [`${M}/sponsored-legislation`]: { body: sponsoredEnvelope() } });
+    const { result } = renderHookWithStore(() => {
+      const v = useMember(params());
+      return { v, f: useMemberFingerprint({ id: 'W000779', total: 2, state: 'OR', party: 'D', fp: 0, refreshKey: v.refreshKey }) };
+    });
+    await waitFor(() => expect(result.current.f.q.data).toBeTruthy());
+    const loads = () => stub.callsTo(`${M}/sponsored-legislation`).filter((c) => c.query.get('limit') === '250').length;
+    expect(loads()).toBe(1);
+    act(() => result.current.v.refresh());
+    expect(result.current.f.q).toMatchObject({ loading: false, refreshing: true });
+    await waitFor(() => expect(result.current.f.q.refreshing).toBe(false));
+    expect(loads()).toBe(2);
+  });
+
   const route = (list: ReturnType<typeof items>, pagination: Record<string, unknown> = { count: list.length }) => ({
     [`${M}/sponsored-legislation`]: { body: sponsoredEnvelope(list, { pagination }) },
   });

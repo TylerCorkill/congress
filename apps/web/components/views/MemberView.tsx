@@ -170,6 +170,7 @@ export function MemberView(props: MemberParams) {
                 state={v.member.stateCode}
                 party={v.member.partyKey}
                 fp={fp}
+                refreshKey={v.refreshKey}
                 onCongress={v.setFingerprintCongress}
                 picked={v.fpPick}
                 // choosing it again is "Show all": back to the tab, wherever the chart has moved to
@@ -229,6 +230,7 @@ function Subjects({
   state,
   party,
   fp,
+  refreshKey,
   onCongress,
   picked,
   onPick,
@@ -239,11 +241,12 @@ function Subjects({
   state: string;
   party: PartyKey | null;
   fp: number;
+  refreshKey: number;
   onCongress: (congress: number) => void;
   picked: string | null;
   onPick: (key: string | null, list: SponsoredItem[], note: string) => void;
 }) {
-  const f = useMemberFingerprint({ id, total, state, party, fp });
+  const f = useMemberFingerprint({ id, total, state, party, fp, refreshKey });
   const { q, usable, congress, subjects, noArea } = f;
   const [open, setOpen] = useState(false);
   const bars = useRef<HTMLDivElement>(null);
