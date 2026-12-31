@@ -216,7 +216,7 @@ describe('NominationsViz', () => {
   ];
   const table = () => ({ caption: 'Nominations by where they stand', columns: ['Stage'], rows: [['In committee']] });
   const pipeline = (over = {}) => ({ q: { loading: false }, bars, table, picked: null, empty: '', retry: jest.fn(), title: 'Pipeline', blurb: 'b', legend: '10 nominations', loadingMsg: 'Loading nominations…', splits: [['stage', 'Stage'], ['kind', 'Kind']], split: 'stage', setSplit: jest.fn(), pick: jest.fn<(k: string) => boolean>(() => true), ...over });
-  const margins = (over = {}) => ({ loading: false, error: undefined, votes: [{ href: '/vote/senate/119/1/5' }], median: 4, confirmations: 2, close: 1, start: 0, end: 1, title: 'Margins', blurb: 'b', empty: 'No votes.', ...over });
+  const margins = (over = {}) => ({ loading: false, error: undefined, votes: [{ href: '/vote/senate/119/1/5' }], median: 4, confirmations: 2, close: 1, start: 0, end: 1, title: 'Margins', blurb: 'b', empty: 'No votes.', retry: jest.fn(), ...over });
 
   test('the pipeline picks a stage and the margins chart opens a vote', async () => {
     const user = userEvent.setup();
@@ -270,7 +270,7 @@ describe('NominationsViz', () => {
     const { rerender } = renderWithStore(<NominationsViz {...base} />, { config: { demoKey: false } });
     await user.click(screen.getByRole('button', { name: 'Try again' }));
     expect(p.retry).toHaveBeenCalled();
-    const m = margins({ votes: [], error: 'margins broke', retry: jest.fn() });
+    const m = margins({ votes: [], error: 'margins broke' });
     set(vizHooks.useNominationPipeline, pipeline());
     set(vizHooks.useNominationMargins, m);
     rerender(<NominationsViz {...base} />);
