@@ -1,4 +1,4 @@
-import { Children, createContext, isValidElement, useContext, useState, type ReactNode } from 'react';
+import { Children, createContext, cloneElement, isValidElement, useContext, useState, type ReactNode } from 'react';
 import { Platform, Text as RNText, View, type AccessibilityRole, type StyleProp, type TextProps as RNTextProps, type TextStyle, type ViewStyle } from 'react-native';
 import type { ColorToken, TypeToken } from '../tokens.generated';
 import { FocusRingColor } from './ringColor';
@@ -92,6 +92,18 @@ export function inText(children: ReactNode, props: Omit<TextProps, 'children'> =
       </Text>
     ),
   );
+}
+
+/**
+ * A party tag such as "(R-PA)" kept whole: a word joiner after its hyphen, wherever it sits
+ * in the strings of `node` or its elements' children. Rows run their second line through it.
+ */
+export function keepTags(node: ReactNode): ReactNode {
+  if (typeof node === 'string') return node.replace(/\(([A-Z]{1,3})-(?=[A-Z])/g, '($1-\u2060');
+  if (Array.isArray(node)) return node.map(keepTags);
+  if (!isValidElement<{ children?: ReactNode }>(node) || node.props.children == null) return node;
+  const kids = node.props.children;
+  return Array.isArray(kids) ? cloneElement(node, undefined, ...kids.map(keepTags)) : cloneElement(node, undefined, keepTags(kids));
 }
 
 /** Children of a container (Card, Stack): left as they are unless some are bare strings, which inText() wraps. */

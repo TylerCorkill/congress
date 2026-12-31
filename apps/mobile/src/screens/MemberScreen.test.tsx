@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, jest, test } from '@jest/globals';
 import { useState } from 'react';
-import { Dimensions, Linking, Pressable, StyleSheet, type ScaledSize } from 'react-native';
+import { AccessibilityInfo, Dimensions, Linking, Pressable, StyleSheet, type ScaledSize } from 'react-native';
 import { act, fireEvent, renderWithStore, screen, waitFor } from '@congress/test-utils/native';
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import { pressInAll, scrollAndRefresh, tapAll } from '@congress/test-utils/fixtures/mobile-helpers';
-import { memberDetail, memberDetailSparse, memberEnvelope, sponsoredEnvelope, sponsoredItem } from '@congress/test-utils/fixtures/members';
+import { memberDetail, memberDetailSparse, memberEnvelope, FOURTEEN_SUBJECTS, sponsoredCareer, sponsoredEnvelope, sponsoredItem } from '@congress/test-utils/fixtures/members';
 import { MemberScreen } from './MemberScreen';
 
 jest.mock('~/charts', () => require('@congress/test-utils/fixtures/mobile-stubs').stubCharts(jest.requireActual('~/charts')));
@@ -29,6 +29,12 @@ const routes = () => ({
   [`${M}/cosponsored-legislation`]: { body: { cosponsoredLegislation: [sponsoredItem()], pagination: { count: 1 } } },
 });
 
+const bar = (subject: string, n: number) => screen.getByRole('togglebutton', { name: `${subject}, ${n}` });
+const findBar = (subject: string) => screen.findByRole('togglebutton', { name: new RegExp(`^${subject}, `) });
+const rows = () => screen.queryAllByTestId('bill-row').length;
+const list = (bills: ReturnType<typeof sponsoredCareer>) => ({ ...routes(), [`${M}/sponsored-legislation`]: { body: sponsoredEnvelope(bills, { pagination: { count: bills.length } }) } });
+const tick = () => act(async () => void jest.advanceTimersByTime(100));
+
 describe('MemberScreen', () => {
   test('loading, then the title band, frames, sponsored rows and fingerprint', async () => {
     const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
@@ -48,7 +54,7 @@ describe('MemberScreen', () => {
     await text('Terms');
     await text('221 Dirksen Senate Office Building');
     await waitFor(() => expect(screen.getAllByTestId('bill-row').length).toBeGreaterThan(0));
-    await waitFor(() => expect(screen.getByText('Legislative fingerprint')).toBeTruthy());
+    await waitFor(() => expect(screen.getByText('What they work on')).toBeTruthy());
 
     await fireEvent.press(screen.getByText('Open on congress.gov'));
     expect(open).toHaveBeenLastCalledWith('https://www.congress.gov/member/W000779');
@@ -121,32 +127,110 @@ describe('MemberScreen', () => {
     await text('Newer');
   });
 
-  // 210 bills, half in the tile's policy area: just over the 100 a filtered list starts with.
-  test('a fingerprint tile filters the bills; show more and show all', async () => {
+  // 210 bills, half in one policy area: just over the 100 a chosen subject starts with.
+  test('choosing a bar lists its bills 100 at a time; again, or Show all, brings the list back', async () => {
+    const reader = jest.spyOn(AccessibilityInfo, 'sendAccessibilityEvent').mockImplementation(() => {});
     stub = stubFetch({ ...routes(), [`${M}/sponsored-legislation`]: { body: sponsoredEnvelope(items(119, 210), { pagination: { count: 210 } }) } });
     jest.useFakeTimers({ advanceTimers: true });
     try {
       await renderWithStore(<MemberScreen {...props({ fp: 119 })} />);
-      await screen.findByText('Legislative fingerprint');
-      await waitFor(() => expect(screen.getAllByTestId('bill-row').length).toBeGreaterThan(0));
-      await fireEvent.press(screen.getByTestId('chart:Treemap'));
-      await act(async () => {
-        jest.advanceTimersByTime(100);
-      });
-      // the same words as the web's list note
-      expect(await screen.findByText(/^105 bills and resolutions on .+ Congress\.$/)).toBeTruthy();
-      expect(screen.getAllByTestId('bill-row')).toHaveLength(100);
+      await findBar('Health');
+      await waitFor(() => expect(rows()).toBeGreaterThan(0));
+      await fireEvent.press(bar('Health', 105));
+      await tick();
+      // the same words as the web's list note, and the screen reader is taken to it
+      expect(screen.getByText('105 bills and resolutions on Health in the 119th Congress.')).toBeTruthy();
+      expect(reader).toHaveBeenCalledWith(expect.anything(), 'focus');
+      expect(bar('Health', 105).props.accessibilityState.checked).toBe(true);
+      expect(rows()).toBe(100);
       await fireEvent.press(screen.getByText('Show 5 more'));
-      expect(screen.getAllByTestId('bill-row')).toHaveLength(105);
+      expect(rows()).toBe(105);
       await fireEvent.press(screen.getByTestId('show-all'));
       expect(screen.queryByTestId('show-all')).toBeNull();
-      // and the tile that was chosen clears it
-      await fireEvent.press(screen.getByTestId('chart:Treemap'));
-      await fireEvent.press(screen.getByTestId('chart:Treemap'));
-      await tapAll(screen, fireEvent as never);
+      await fireEvent.press(bar('Taxation', 105));
+      await fireEvent.press(bar('Taxation', 105));
+      await tick();
+      expect(screen.queryByTestId('show-all')).toBeNull();
     } finally {
       jest.useRealTimers();
     }
+  });
+
+  test.each<[string, [string | null, number][], number[]]>([
+    ['a House member', [['Taxation', 9], ['Health', 4], [null, 2]], [119]],
+    ['a senator', FOURTEEN_SUBJECTS, [119, 117]],
+    ['a former member', [['Congress', 11], [null, 6], ['Taxation', 5]], [118]],
+  ])('%s: every bar’s number is the number of bills it lists', async (_, spread, congresses) => {
+    const bills = congresses.flatMap((c, i) => sponsoredCareer(spread, c, i * 500));
+    stub = stubFetch(list(bills));
+    await renderWithStore(<MemberScreen {...props()} />);
+    await screen.findByText('What they work on');
+    await findBar(spread.find(([a]) => a)![0]!);
+    const more = screen.queryByText('Show all subjects');
+    if (more) await fireEvent.press(more);
+    let listed = 0;
+    for (const [area, n] of spread) {
+      await fireEvent.press(area == null ? screen.getByText('List them') : bar(area, n * congresses.length));
+      expect(rows()).toBe(n * congresses.length);
+      listed += rows();
+    }
+    expect(listed).toBe(bills.length);
+  }, 60_000);
+
+  test('twelve subjects first; "Show all subjects" opens the rest; "List them" lists those with none', async () => {
+    stub = stubFetch(list(sponsoredCareer(FOURTEEN_SUBJECTS)));
+    await renderWithStore(<MemberScreen {...props()} />);
+    await findBar('Subject A');
+    await text(/Showing the twelve largest of 14 policy areas\. 3 have no policy area yet\./);
+    expect(screen.queryByRole('togglebutton', { name: /^Subject M, / })).toBeNull();
+    await fireEvent.press(screen.getByText('Show all subjects'));
+    expect(bar('Subject M', 3)).toBeTruthy();
+    expect(screen.queryByText('Show all subjects')).toBeNull();
+    expect(screen.queryByText(/Showing the twelve largest/)).toBeNull();
+    await fireEvent.press(screen.getByText('List them'));
+    await text('3 bills and resolutions with no policy area yet, in the 119th Congress.');
+    expect(rows()).toBe(3);
+    await fireEvent.press(screen.getByText('List them'));
+    expect(screen.queryByTestId('show-all')).toBeNull();
+  });
+
+  test('a career past the load limit says so, and its bars match their lists', async () => {
+    // full pages of 250, so the cap on pages is what stops the load
+    const page = (offset: number) => sponsoredCareer([['Taxation', 3], [null, 247]], 119 - Math.floor(offset / 1000), offset);
+    stub = stubFetch({
+      ...routes(),
+      [M]: { body: memberEnvelope(memberDetail({ sponsoredLegislation: { count: 4000 } } as never)) },
+      [`${M}/sponsored-legislation`]: (c) => ({ body: sponsoredEnvelope(page(Number(c.query.get('offset'))), { pagination: { count: 4000, next: 'x' } }) }),
+    });
+    await renderWithStore(<MemberScreen {...props()} />);
+    expect(await screen.findByText(/^The most recent 2,000 bills and resolutions, from the 118th to the 119th Congress, by policy area\. Older ones are not counted\./, {}, { timeout: 30_000 })).toBeTruthy();
+    await fireEvent.press(bar('Taxation', 24));
+    expect(rows()).toBe(24);
+  }, 60_000);
+
+  test('choosing a Congress or a tab clears the chosen subject', async () => {
+    stub = stubFetch(routes());
+    const { navigator } = await renderWithStore(<MemberScreen {...props()} />);
+    await findBar('Health');
+    await fireEvent.press(await findBar('Health'));
+    await fireEvent.press(screen.getByRole('combobox', { name: /Congress/ }));
+    await fireEvent.press(screen.getByText('118th Congress'));
+    expect(navigator.push).toHaveBeenLastCalledWith('/member/W000779?fp=118', { scroll: false });
+    expect(screen.queryByTestId('show-all')).toBeNull();
+    await fireEvent.press(await findBar('Health'));
+    await fireEvent.press(screen.getByTestId('tab-cosponsored'));
+    expect(screen.queryByTestId('show-all')).toBeNull();
+  });
+
+  test('the comparison links make one sentence; where they stand and the time chart follow', async () => {
+    stub = stubFetch(routes());
+    const { navigator } = await renderWithStore(<MemberScreen {...props()} />);
+    await text(/^In the 119th Congress, compare with Oregon, Oregon Democrats, all Democrats or the whole 119th Congress\.$/);
+    await fireEvent.press(screen.getByText('Oregon Democrats'));
+    expect(navigator.push).toHaveBeenLastCalledWith('/fingerprint/119?state=OR&party=D', undefined);
+    expect(screen.getByRole('header', { name: 'Where they stand' })).toBeTruthy();
+    expect(screen.getByRole('header', { name: 'Introduced per Congress' })).toBeTruthy();
+    expect(screen.queryByTestId('chart:Treemap')).toBeNull();
   });
 
   test('the Cosponsored tab', async () => {
@@ -263,20 +347,20 @@ describe('MemberScreen details', () => {
     await renderWithStore(<MemberScreen {...props()} />);
     await screen.findByText('Senator, Oregon');
     expect(await screen.findByText('No sponsored bills.')).toBeTruthy();
-    expect(screen.queryByText('Legislative fingerprint')).toBeNull();
+    expect(screen.queryByText('What they work on')).toBeNull();
   });
 
   test('a member with no state has no comparison links', async () => {
     stub = stubFetch({ ...routes(), [M]: { body: memberEnvelope(memberDetail({ state: undefined, terms: [{ chamber: 'Senate', congress: 119, startYear: 2025 }] } as never)) } });
     await renderWithStore(<MemberScreen {...props()} />);
-    await screen.findByText('Legislative fingerprint');
+    await screen.findByText('What they work on');
     expect(screen.queryByText(/compare with/i)).toBeNull();
   });
 
   test('the Congress select narrows the fingerprint to one Congress', async () => {
     stub = stubFetch(routes());
     const { navigator } = await renderWithStore(<MemberScreen {...props({ fp: 119 })} />);
-    await screen.findByText('Legislative fingerprint');
+    await screen.findByText('What they work on');
     await waitFor(() => expect(screen.getByRole('combobox', { name: /Congress/ })).toBeTruthy());
     expect(screen.getByRole('combobox', { name: /Congress/ }).props.accessibilityValue?.text ?? '').toMatch(/119th/);
     await fireEvent.press(screen.getByRole('combobox', { name: /Congress/ }));
@@ -297,7 +381,7 @@ describe('MemberScreen details', () => {
       );
     }
     const { navigator } = await renderWithStore(<Host />);
-    await screen.findByText('Legislative fingerprint');
+    await screen.findByText('What they work on');
     await fireEvent.press(screen.getByRole('combobox', { name: /Congress/ }));
     await fireEvent.press(screen.getByTestId('to-119'));
     await fireEvent.press(await screen.findByText(/All congresses/));

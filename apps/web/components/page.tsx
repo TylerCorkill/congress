@@ -374,7 +374,7 @@ export function FilterChips({ chips, clear, aside, className }: { chips: { label
           href={c.href}
           aria-label={`Remove filter ${c.label}`}
           scroll={false}
-          className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line-strong bg-surface pr-2.5 pl-3.5 text-small text-ink hover:bg-surface-2 hover:no-underline"
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line-strong bg-surface pr-2.5 pl-3.5 text-small text-ink hover:bg-surface-2 hover:no-underline focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-solid focus-visible:outline-accent"
         >
           {c.label}
           <svg viewBox="0 0 14 14" aria-hidden="true" className="size-3.5 fill-none stroke-muted stroke-[1.5] [stroke-linecap:round]">

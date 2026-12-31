@@ -105,7 +105,7 @@ export function BillItem({ b, first, supporters, showSupporters = false }: { b: 
       label={rowLabel([`${name}: ${b.title}`, b.status?.text, showSupporters && supporters !== undefined && supportersText(supporters), b.status && date && fmtDate(date)])}
       style={rowStyle(t, first)}
     >
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
         <Text weight={700} tone="accent" num>
           {name}
         </Text>

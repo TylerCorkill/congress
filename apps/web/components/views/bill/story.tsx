@@ -26,6 +26,17 @@ import {
   type useBillVoteSection,
   type WhatItWouldDo,
 } from '@congress/core/views/bill';
+import {
+  ACTIONS_FAILED,
+  LOADING_ROLL_CALLS,
+  OFFICIAL_ROLL_CALL,
+  sectionLoading,
+  SUMMARY_FAILED,
+  VOTES_FAILED,
+  YES_SHARE_CHART,
+  YES_SHARE_NOTE,
+  YES_SHARE_TITLE,
+} from '@congress/core/views/billWords';
 import { linkCitations } from '@/lib/citations';
 import { VoteChart } from '../../charts/billCharts';
 import { KeyRequired } from '../../page';
@@ -58,9 +69,9 @@ export function WouldSection({ would, summariesHref, onRetry }: { would: WhatItW
   return (
     <RecordSection title={BILL_SECTIONS.would}>
       {would.status === 'loading' ? (
-        <LoadingRows label={`Loading “${BILL_SECTIONS.would}”`} />
+        <LoadingRows label={sectionLoading(BILL_SECTIONS.would)} />
       ) : would.status === 'error' ? (
-        <Failed title="The summary could not be loaded" error={would.error} onRetry={onRetry} />
+        <Failed title={SUMMARY_FAILED} error={would.error} onRetry={onRetry} />
       ) : (
         <div className="flex flex-col gap-3">
           <p className="m-0 max-w-[38em] font-serif text-reading wrap-break-word text-pretty">{would.text}</p>
@@ -98,7 +109,7 @@ function ChosenVote({ row }: { row: BillVoteRow }) {
       </Link>
       {official && (
         <a href={official} target="_blank" rel="noopener" className={link}>
-          Open the official roll call
+          {OFFICIAL_ROLL_CALL}
         </a>
       )}
     </div>
@@ -135,9 +146,9 @@ export function VoteSection({
   return (
     <RecordSection title={BILL_SECTIONS.vote}>
       {status === 'loading' ? (
-        <LoadingRows label={`Loading “${BILL_SECTIONS.vote}”`} />
+        <LoadingRows label={sectionLoading(BILL_SECTIONS.vote)} />
       ) : status === 'error' ? (
-        <Failed title="The votes could not be loaded" error={error} onRetry={onRetry} />
+        <Failed title={VOTES_FAILED} error={error} onRetry={onRetry} />
       ) : !chosen ? (
         <p className="m-0 max-w-[38em] font-serif text-lede text-pretty">{unrecorded}</p>
       ) : (
@@ -151,15 +162,15 @@ export function VoteSection({
           {open && others.length > 0 && (
             <>
               {demoKey ? (
-                <KeyRequired what="The Yes share by party chart" />
+                <KeyRequired what={YES_SHARE_CHART} />
               ) : chart.rows.length >= 2 ? (
                 <div className="on-page flex flex-col gap-2">
-                  <h3 className="m-0 font-sans text-body-strong">Yes share by party</h3>
-                  <p className="m-0 text-small text-muted">Of members voting Yes or No, in date order</p>
+                  <h3 className="m-0 font-sans text-body-strong">{YES_SHARE_TITLE}</h3>
+                  <p className="m-0 text-small text-muted">{YES_SHARE_NOTE}</p>
                   <VoteChart votes={chart.rows} onSelect={jump} />
                 </div>
               ) : (
-                chart.loading && <Loading msg="Loading roll calls…" />
+                chart.loading && <Loading msg={LOADING_ROLL_CALLS} />
               )}
               <VoteList votes={others.map(voteListItem)} />
             </>
@@ -204,9 +215,9 @@ export function StorySection({
   return (
     <RecordSection title={BILL_SECTIONS.story}>
       {status === 'loading' ? (
-        <LoadingRows label={`Loading “${BILL_SECTIONS.story}”`} />
+        <LoadingRows label={sectionLoading(BILL_SECTIONS.story)} />
       ) : status === 'error' ? (
-        <Failed title="The actions could not be loaded" error={error} onRetry={onRetry} />
+        <Failed title={ACTIONS_FAILED} error={error} onRetry={onRetry} />
       ) : (
         <div className="flex min-w-0 flex-col gap-6">
           <ProgressSteps steps={steps} aria-label={stepsLabel} />

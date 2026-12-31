@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ComponentRef, type ReactNode, type RefObject } from 'react';
-import { AccessibilityInfo, KeyboardAvoidingView, Linking, Modal, Platform, Pressable, RefreshControl, ScrollView, StyleSheet, Text as RNText, TextInput, View, type StyleProp, type ViewStyle } from 'react-native';
+import { AccessibilityInfo, KeyboardAvoidingView, Linking, Modal, Platform, Pressable, RefreshControl, ScrollView, StyleSheet, Text as RNText, TextInput, View, type StyleProp, type ViewStyle, useWindowDimensions } from 'react-native';
 import type { ScrollViewInstance } from 'react-native';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -10,7 +10,7 @@ import { withParams } from '@congress/core/routes';
 import { useDemoKey, useFetchedAt, useLastFetched, useRateLimit } from '@congress/core/store';
 import type { Chip, Crumb, LinkedGroup } from '@congress/core/ui';
 import { Button, Notice, Select } from '@congress/ui';
-import { MIN_TOUCH, Screen, Text, useTheme, type TextProps, useLargeText, useFocusRing } from '@congress/ui/native';
+import { MIN_TOUCH, Screen, Text, useTheme, type TextProps, useLargeText, useFocusRing, maxScale } from '@congress/ui/native';
 import type { ColorToken, TypeToken } from '@congress/ui/tokens';
 import { hideChartTip } from '~/charts';
 import { openExternal } from '~/components/common';
@@ -67,10 +67,10 @@ export function TextLink({ href, children, token, weight = 500, external = false
 }
 
 /** Action text with its citations (bills, amendments, roll calls) as in-app links. */
-export function CitedText({ text, congress, date, token = 'control', tone = 'text' }: { text?: string | null; congress: number; date?: string | null; token?: TypeToken; tone?: ColorToken }) {
+export function CitedText({ text, congress, date, token = 'control', tone = 'text', family }: { text?: string | null; congress: number; date?: string | null; token?: TypeToken; tone?: ColorToken; family?: TextProps['family'] }) {
   const open = useOpen();
   return (
-    <Text token={token} tone={tone}>
+    <Text token={token} tone={tone} family={family}>
       {citationSegments(text, congress, date).map((s, i) =>
         s.href ? (
           <Text key={i} token={token} weight={500} tone="accent" accessibilityRole="link" onPress={() => open(s.href)}>
@@ -397,7 +397,8 @@ function FilterChip({ chip }: { chip: Chip }) {
 export function FilterGroup({ legend, children }: { legend: string; children: ReactNode }) {
   return (
     <View style={{ gap: 8 }} accessibilityLabel={legend}>
-      <Text token="bodyStrong" accessibilityRole="header">
+      {/* the fields' own label: the same style and growth as "Congress" above it */}
+      <Text token="bodyStrong" accessibilityRole="header" maxFontSizeMultiplier={maxScale.control}>
         {legend}
       </Text>
       {children}
@@ -550,21 +551,23 @@ export function ChartCard({ title, blurb, legend, hideable = false, children }: 
 // Legend swatches: dot, square, diamond or ring, colored by a CSS variable (var(--c-D)).
 export function LegendItems({ items }: { items: { label: string; color: string; shape?: 'dot' | 'square' | 'diamond' | 'ring' }[] }) {
   const t = useTheme();
+  // the swatches grow with the text, up to the chart text's cap
+  const scale = Math.min(maxScale.chart, Math.max(1, useWindowDimensions().fontScale));
   return (
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: 16, rowGap: 4 }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
       {items.map((it, i) => {
         const c = t.color(it.color);
         const shape: ViewStyle =
           it.shape === 'ring'
-            ? { borderRadius: 5, borderWidth: 2, borderColor: c }
+            ? { borderRadius: 5 * scale, borderWidth: 2, borderColor: c }
             : it.shape === 'square'
               ? { borderRadius: 2, backgroundColor: c }
               : it.shape === 'diamond'
-                ? { width: 8, height: 8, borderRadius: 1, backgroundColor: c, transform: [{ rotate: '45deg' }] }
-                : { borderRadius: 5, backgroundColor: c };
+                ? { width: 8 * scale, height: 8 * scale, borderRadius: 1, backgroundColor: c, transform: [{ rotate: '45deg' }] }
+                : { borderRadius: 5 * scale, backgroundColor: c };
         return (
           <View key={i} style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-            <View style={[{ width: 10, height: 10 }, shape]} />
+            <View style={[{ width: 10 * scale, height: 10 * scale }, shape]} />
             <Text token="small" tone="muted">
               {it.label}
             </Text>

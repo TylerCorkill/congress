@@ -1,6 +1,6 @@
 import { describe, expect, jest, test } from '@jest/globals';
 import type { ReactElement } from 'react';
-import { Text } from 'react-native';
+import { Dimensions, StyleSheet, Text } from 'react-native';
 import { fireEvent, render, renderWithStore, screen } from '@congress/test-utils/native';
 import type { BarRow } from '@congress/core/charts/viz';
 import {
@@ -85,6 +85,15 @@ describe('bill charts', () => {
     const onSelect = jest.fn();
     await measured(<VoteChart votes={[]} onSelect={onSelect} />, 'bill table row');
     expect(screen.getByText('vote legend', { includeHiddenElements: true })).toBeTruthy();
+  });
+
+  test('legend dots grow with the chart text', async () => {
+    const window = Dimensions.get('window');
+    const spy = jest.spyOn(Dimensions, 'get').mockReturnValue({ ...window, fontScale: 2 });
+    await render(<AmendmentLegend />);
+    const sizes = screen.container.queryAll((n) => StyleSheet.flatten(n.props.style)?.width === 13.5);
+    expect(sizes.length).toBeGreaterThan(0);
+    spy.mockRestore();
   });
 
   test('AmendmentLegend lists the legend items', async () => {

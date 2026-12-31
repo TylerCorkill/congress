@@ -10,7 +10,7 @@ import { memberHref } from '@congress/core/routes';
 import { memberSeat, memberTag } from '@congress/core/views/memberWords';
 import { isCurrentMember, useMembersView, type MembersParams } from '@congress/core/views/members';
 import { Button, ComboBox, Empty, ErrorBox, Frame, Loading, Pager, PartySplit, RecordSection, SearchField, SegmentedControl, StateTileMap, TextField } from '@congress/ui';
-import { Text, useLargeText, useTheme } from '@congress/ui/native';
+import { Text, useLargeText, useTheme, keepTags } from '@congress/ui/native';
 import { CongressPicker, FilterChips, FilterGroup, FilterPanel, FiltersButton, PageHeader, RowLink, ScreenScroll, Sheet, TextLink, useScrollTo } from './kit';
 
 // /members: useMembersView (@congress/core/views/members) as the web page says it (the words
@@ -235,8 +235,7 @@ function MemberRow({ m, chamber }: { m: MemberListItem; chamber: 'House' | 'Sena
       <Text token="item" family="serif">
         {name}{' '}
         <Text token="small" weight={700} tone={party === 'D' ? 'dem' : party === 'R' ? 'rep' : 'ind'}>
-          {/* A word joiner keeps a narrow row from breaking "(D-NC)" at its hyphen. */}
-          {memberTag(m).replace('-', '-\u2060')}
+          {keepTags(memberTag(m))}
         </Text>
       </Text>
       <Text token="small" tone="muted">
