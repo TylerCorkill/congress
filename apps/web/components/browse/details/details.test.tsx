@@ -6,8 +6,7 @@ import * as communicationHooks from '@congress/core/browse/communication';
 import * as committeeHooks from '@congress/core/browse/committees';
 import * as detailHooks from '@congress/core/browse/details';
 import * as recordHooks from '@congress/core/browse/records';
-import * as senateHooks from '@congress/core/browse/senate';
-import { AmendmentView, BoundRecordView, CommitteeView, CommunicationView, CrsView, HearingView, MeetingView, NominationView, PrintView, RecordView, ReportView, RequirementView, TreatyView } from './index';
+import { AmendmentView, BoundRecordView, CommitteeView, CommunicationView, CrsView, HearingView, MeetingView, PrintView, RecordView, ReportView, RequirementView } from './index';
 import { factItems, linkedGroups, linkedItem, withSub } from './recordParts';
 
 jest.mock('@congress/core/browse/amendment', () => ({ useAmendment: jest.fn() }));
@@ -17,6 +16,7 @@ jest.mock('@congress/core/browse/committees', () => ({
   useCommittee: jest.fn(),
   useReport: jest.fn(),
   usePrint: jest.fn(),
+  useOtherPrints: jest.fn(),
   useMeeting: jest.fn(),
   useHearing: jest.fn(),
   committeeSubList: jest.fn(),
@@ -33,7 +33,6 @@ jest.mock('@congress/core/browse/records', () => ({
   useDailyRecord: jest.fn(),
   useRequirement: jest.fn(),
 }));
-jest.mock('@congress/core/browse/senate', () => ({ useNomination: jest.fn(), useTreaty: jest.fn() }));
 
 const mocks = [
   jest.mocked(amendmentHooks.useAmendment),
@@ -41,6 +40,7 @@ const mocks = [
   jest.mocked(committeeHooks.useCommittee),
   jest.mocked(committeeHooks.useReport),
   jest.mocked(committeeHooks.usePrint),
+  jest.mocked(committeeHooks.useOtherPrints),
   jest.mocked(committeeHooks.useMeeting),
   jest.mocked(committeeHooks.useHearing),
   jest.mocked(committeeHooks.committeeSubList),
@@ -50,8 +50,6 @@ const mocks = [
   jest.mocked(recordHooks.useCrsReport),
   jest.mocked(recordHooks.useDailyRecord),
   jest.mocked(recordHooks.useRequirement),
-  jest.mocked(senateHooks.useNomination),
-  jest.mocked(senateHooks.useTreaty),
 ];
 beforeEach(() => mocks.forEach((m) => m.mockReset()));
 
@@ -211,23 +209,122 @@ describe('committee pages', () => {
   const text = [{ url: 'https://www.govinfo.gov/a.pdf', type: 'PDF', label: 'PDF' }, { url: 'javascript:x', label: 'bad' }];
   const detail = (over = {}) => ({ crumbs, eyebrow: 'Report', title: 'H. Rept. 1', facts, linked, apiPath: 'x', site: 'https://www.congress.gov/r', conference: true, ...over });
 
-  test('ReportView and PrintView with text, none, and loading', () => {
-    set(committeeHooks.useReport, { q: ok, m: detail(), text: { isLoading: false }, textList: text });
-    const { unmount } = renderWithStore(<ReportView congress={119} type="hrpt" number={1} />);
-    expect(screen.getByText('Conference report')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /PDF/ })).toBeInTheDocument();
-    unmount();
-    set(committeeHooks.useReport, { q: ok, m: detail({ conference: false }), text: { isLoading: false }, textList: [] });
-    const r2 = renderWithStore(<ReportView congress={119} type="hrpt" number={1} />);
+  const reads = [
+    { label: 'Read the text', url: 'https://www.govinfo.gov/a.htm' },
+    { label: 'Open the PDF', url: 'https://www.govinfo.gov/a.pdf' },
+  ];
+  const loadedText = { isLoading: false, error: undefined, refetch: jest.fn() };
+  const page = (over = {}) => ({
+    bandLabel: 'House Report 119-928',
+    heading: 'Providing for Consideration of the Bill',
+    sentence: 'The Rules Committee filed it on December 9.',
+    glance: [
+      { label: 'Chamber', value: 'House' },
+      { label: 'Committees', value: 'Rules, Ways', links: [{ label: 'Rules', href: '/committee/house/hsru00' }, { label: 'Ways', href: null }] },
+    ],
+    parts: [],
+    linked: [
+      { section: 'Associated legislation', items: [{ label: 'H.R. 1', href: '/bill/119/hr/1' }] },
+      { section: 'Committees', items: [] },
+    ],
+    site: 'https://www.congress.gov/r',
+    apiPath: 'committee-report/119/hrpt/928',
+    ...over,
+  });
+  const report = (over: object = {}, m: object = {}) =>
+    set(committeeHooks.useReport, {
+      q: ok,
+      m: page(m),
+      covers: [
+        { key: 'a', label: 'H.Res. 1693', href: '/bill/119/hres/1693' },
+        { key: 'b', label: 'H.R. 11270', title: 'Farm Act of 2026', href: '/bill/119/hr/11270' },
+        { key: 'c', label: 'Treaty 119-1', href: null },
+      ],
+      text: loadedText,
+      readLinks: reads,
+      ...over,
+    });
+  const headings = () => screen.getAllByRole('heading').map((h) => h.textContent);
+
+  test('ReportView: the band, "Read it", the frames and the source, with no breadcrumbs', () => {
+    report();
+    const { container } = renderWithStore(<ReportView congress={119} type="hrpt" number={928} />);
+    expect(container.firstElementChild).toHaveAttribute('data-band');
+    expect(screen.getByText('House Report 119-928')).toBeInTheDocument();
+    expect(screen.getByText('The Rules Committee filed it on December 9.')).toBeInTheDocument();
+    expect(headings()).toEqual(['Providing for Consideration of the Bill', 'Read it', 'At a glance', 'What it covers']);
+    expect(screen.queryByRole('navigation')).toBeNull();
+    expect(screen.getByRole('button', { name: 'Copy link' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Open on congress.gov' })).toHaveAttribute('href', 'https://www.congress.gov/r');
+    expect(screen.getByRole('link', { name: 'Read the text' })).toHaveAttribute('target', '_blank');
+    expect(screen.getByRole('link', { name: 'Open the PDF' })).toHaveAttribute('href', reads[1]!.url);
+    expect(screen.getByRole('link', { name: 'Rules' })).toHaveAttribute('href', '/committee/house/hsru00');
+    expect(screen.queryByRole('link', { name: 'Ways' })).toBeNull();
+    expect(screen.getByRole('link', { name: 'H.R. 11270' })).toHaveAttribute('href', '/bill/119/hr/11270');
+    expect(screen.getByText('Farm Act of 2026')).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Treaty 119-1' })).toBeNull();
+    expect(screen.getByText('api.congress.gov/v3/committee-report/119/hrpt/928')).toBeInTheDocument();
+  });
+
+  test('ReportView in parts, with nothing it covers, no facts and no sentence', () => {
+    report(
+      { covers: [] },
+      {
+        sentence: '',
+        glance: [],
+        parts: [
+          { key: '1', label: 'Part 1', committees: [{ label: 'Rules', href: '/committee/house/hsru00' }, { label: 'Elsewhere' }], date: 'December 9, 2026' },
+          { key: '2', label: 'Part 2', committees: [], date: '' },
+        ],
+      },
+    );
+    renderWithStore(<ReportView congress={119} type="hrpt" number={928} />);
+    expect(headings()).toEqual(['Providing for Consideration of the Bill', 'Read it', 'Parts']);
+    const parts = screen.getAllByRole('listitem');
+    expect(parts[0]).toHaveTextContent('Part 1RulesElsewhereDecember 9, 2026');
+    expect(parts[1]).toHaveTextContent('Part 2');
+  });
+
+  test('"Read it": none published, nothing while loading, and a failure that can be retried', async () => {
+    report({ readLinks: [] });
+    const none = renderWithStore(<ReportView congress={119} type="hrpt" number={1} />);
     expect(screen.getByText('No text has been published for this record yet.')).toBeInTheDocument();
-    r2.unmount();
-    set(committeeHooks.useReport, { q: ok, m: detail(), text: { isLoading: true }, textList: [] });
-    const r3 = renderWithStore(<ReportView congress={119} type="hrpt" number={1} />);
-    expect(screen.queryByText('Text')).toBeNull();
-    r3.unmount();
-    set(committeeHooks.usePrint, { q: ok, m: detail(), text: { isLoading: false }, textList: text });
+    none.unmount();
+    report({ text: { isLoading: true }, readLinks: [] });
+    const loading = renderWithStore(<ReportView congress={119} type="hrpt" number={1} />);
+    expect(screen.queryByText('Read it')).toBeNull();
+    expect(screen.queryByText(/No text has been published/)).toBeNull();
+    loading.unmount();
+    const refetch = jest.fn();
+    report({ text: { isLoading: false, error: new Error('boom'), refetch }, readLinks: [] });
+    renderWithStore(<ReportView congress={119} type="hrpt" number={1} />);
+    expect(screen.getByRole('alert')).toHaveTextContent('boom');
+    expect(screen.queryByText(/No text has been published/)).toBeNull();
+    await userEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    expect(refetch).toHaveBeenCalled();
+  });
+
+  test('PrintView: "Read it", other prints and what it relates to', () => {
+    set(committeeHooks.usePrint, { q: ok, m: page({ bandLabel: 'House Committee Print 119-3', heading: 'Defense Act', sentence: 'Printed for the House' }), text: loadedText, readLinks: reads });
+    set(committeeHooks.useOtherPrints, [
+      { key: 'house-1', href: '/committee-print/119/house/1', number: 'H. Prt. 119-40', title: 'Another print', meta: 'House print · 119th Congress' },
+      { key: 'senate-2', href: '/committee-print/119/senate/2', number: 'Jacket 2', meta: 'Senate print · 119th Congress' },
+    ]);
+    renderWithStore(<PrintView congress={119} chamber="house" jacket={62660} />);
+    expect(headings()).toEqual(['Defense Act', 'Read it', 'Other prints', 'At a glance', 'Related', 'Associated legislation']);
+    expect(screen.getByRole('link', { name: 'Another print' })).toHaveAttribute('href', '/committee-print/119/house/1');
+    expect(screen.getByRole('link', { name: 'Committee print' })).toHaveAttribute('href', '/committee-print/119/senate/2');
+    expect(screen.getByRole('link', { name: 'H.R. 1' })).toHaveAttribute('href', '/bill/119/hr/1');
+    expect(screen.queryByRole('link', { name: 'Open on congress.gov' })).toBeNull();
+    expect(committeeHooks.useOtherPrints).toHaveBeenCalledWith({ congress: 119, jacket: 62660 });
+  });
+
+  test('PrintView with no other prints and nothing related leaves both out', () => {
+    set(committeeHooks.usePrint, { q: ok, m: page({ sentence: '', linked: [] }), text: loadedText, readLinks: [] });
+    set(committeeHooks.useOtherPrints, []);
     renderWithStore(<PrintView congress={119} chamber="house" jacket={1} />);
-    expect(screen.getByText('Text')).toBeInTheDocument();
+    expect(screen.queryByText('Other prints')).toBeNull();
+    expect(screen.queryByText('Related')).toBeNull();
   });
 
   test('MeetingView with everything and with nothing', () => {
@@ -247,91 +344,6 @@ describe('committee pages', () => {
     set(committeeHooks.useHearing, { q: ok, m: detail({ transcript: text }) });
     renderWithStore(<HearingView congress={119} chamber="house" jacket={1} />);
     expect(screen.getByText('Transcript')).toBeInTheDocument();
-  });
-});
-
-describe('Senate pages', () => {
-  const steps = [{ label: 'Received', done: true, date: 'Jan 1' }, { label: 'Confirmed', done: false, final: true }];
-  const nomination = (over = {}) => ({
-    q: ok,
-    actions: { ...done, loading: false },
-    positions: { loading: false },
-    nominees: [{ title: 'Judge', sub: 'District', people: [{ name: 'Pat', where: 'OR', vice: 'vice Lee' }] }, { title: 'Other', sub: '', people: [] }],
-    refs: [],
-    votesTitle: 'Confirmation vote',
-    votesNote: null,
-    m: { n: { nominees: [{}], actions: { count: 1 } }, crumbs, eyebrow: 'Nomination', status: { label: 'Confirmed', tone: 'law' }, privileged: true, title: 'PN1', site: 'https://www.congress.gov/n', facts, steps, linked, apiPath: 'nomination/119/1' },
-    ...over,
-  });
-
-  test('NominationView with nominees and actions; without', () => {
-    set(senateHooks.useNomination, nomination());
-    const { unmount } = renderWithStore(<NominationView congress={119} id="1" />);
-    expect(screen.getByText('Privileged')).toBeInTheDocument();
-    expect(screen.getByText('Pat')).toBeInTheDocument();
-    expect(screen.getByText('Named in the description above.')).toBeInTheDocument();
-    expect(screen.getByRole('list', { name: 'Nomination progress' })).toBeInTheDocument();
-    unmount();
-    const n = nomination();
-    set(senateHooks.useNomination, { ...n, actions: { ...done, loading: true }, m: { ...n.m, n: {}, privileged: false } });
-    renderWithStore(<NominationView congress={119} id="1" />);
-    expect(screen.queryByText('Nominees')).toBeNull();
-    expect(screen.queryByRole('list', { name: 'Nomination progress' })).toBeNull();
-  });
-
-  const treaty = (over = {}) => ({
-    q: ok,
-    name: 'Treaty Doc. 117-1',
-    actions: { ...done, loading: false },
-    refs: [],
-    votesTitle: 'Ratification vote',
-    m: {
-      t: { actions: { count: 1 } },
-      crumbs,
-      eyebrow: 'Treaty',
-      status: { label: 'Pending', tone: 'neutral' },
-      title: 'A treaty',
-      sub: 'subtitle',
-      site: 'https://www.congress.gov/t',
-      parts: [{ key: 'a', label: 'Part A', href: '/treaty/117/1/A', current: true }, { key: 'b', label: 'Part B', href: '/treaty/117/1/B', current: false }],
-      facts,
-      steps,
-      linked,
-      indexTerms: ['Trade', 'Arms'],
-      apiPath: 'treaty/117/1',
-      formal: 'The formal title.',
-      resolution: '<p>Resolved.</p>',
-      resolutionLong: true,
-      actionsCongress: 117,
-      ...over,
-    },
-  });
-
-  test('TreatyView with parts, index terms and a long resolution that unfolds', async () => {
-    const user = userEvent.setup();
-    set(senateHooks.useTreaty, treaty());
-    renderWithStore(<TreatyView congress={117} number={1} />);
-    expect(screen.getByText('This treaty was split into parts:')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Part A' })).toHaveAttribute('aria-current', 'page');
-    expect(screen.getByText('Trade')).toBeInTheDocument();
-    expect(screen.getByText('The formal title.')).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Show all' }));
-    expect(screen.getByRole('button', { name: 'Show less' })).toBeInTheDocument();
-  });
-
-  test('TreatyView without parts, terms, formal title or resolution', () => {
-    const t = treaty();
-    set(senateHooks.useTreaty, { ...t, actions: { ...done, loading: true }, m: { ...t.m, t: {}, parts: [], indexTerms: [], formal: '', resolution: '', resolutionLong: false } });
-    renderWithStore(<TreatyView congress={117} number={1} suffix="A" />);
-    expect(screen.queryByText('Index terms')).toBeNull();
-    expect(screen.queryByText('Resolution of ratification')).toBeNull();
-  });
-
-  test('a short resolution has no fold button', () => {
-    const t = treaty();
-    set(senateHooks.useTreaty, { ...t, m: { ...t.m, resolutionLong: false } });
-    renderWithStore(<TreatyView congress={117} number={1} />);
-    expect(screen.queryByRole('button', { name: 'Show all' })).toBeNull();
   });
 });
 

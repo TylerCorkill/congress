@@ -1,13 +1,14 @@
 'use client';
 
-import { useCallback, useMemo, useState } from 'react';
-import { useAsync, useRefresh } from '../fetching';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { congressApi } from '@congress/api/generated';
+import { pool, useAsync, useRefresh } from '../fetching';
 import { currentCongress, lc, ordinal, PAGE_SIZE } from '../format';
 import { useNavigator, type NavigateOptions } from '../nav';
 import { withParams } from '../routes';
-import { SECTIONS, sectionOfCollection, type SectionTab } from '../sections';
-import { useAppDispatch, useDemoKey } from '../store';
-import { COLLECTIONS, type Collection } from './collections';
+import { SECTIONS, sectionOfCollection, type SectionKey, type SectionTab } from '../sections';
+import { useAppDispatch, useDemoKey, type AppDispatch } from '../store';
+import { COLLECTIONS, isCounted, type Collection } from './collections';
 import { listRows, recordOf, useRowDetails } from './rows';
 import { previousCongress } from '../newCongress';
 
@@ -17,16 +18,21 @@ import { previousCongress } from '../newCongress';
 
 // ---------- hub ----------
 
-// Hub link text where the section tab's short label isn't enough on its own. Votes lists
-// the two chambers; "All roll calls" is the Votes tab itself.
+// Hub link text where the section tab's short label isn't enough on its own.
 const HUB_TITLE: Record<string, string> = {
-  '/': 'Bills and resolutions',
-  '/members': 'Members of Congress',
-  '/votes?chamber=house': 'House roll calls',
-  '/votes?chamber=senate': 'Senate roll calls',
+  '/members': 'All members',
+  '/browse/house-communications': 'House communications',
 };
 const HUB_EXTRA: Record<string, SectionTab[]> = {
   bills: [{ label: 'Laws', href: '/?type=law', blurb: 'Bills that became public or private law.' }],
+};
+const HUB_BLURB: Record<SectionKey, string> = {
+  bills: 'What members propose, and how far it gets.',
+  members: 'Who serves, where they are from and what they work on.',
+  votes: 'Every recorded vote in both chambers.',
+  committees: 'Where bills are studied before the floor.',
+  senate: 'Business that belongs to the Senate alone.',
+  record: 'The printed proceedings, research and letters from agencies.',
 };
 
 // "All collections" (#4 BrowseHub): one card per section, listing its tabs.
@@ -34,12 +40,61 @@ export const HUB = SECTIONS.map((s) => ({
   key: s.key,
   n: s.n,
   name: s.name,
-  links: [...s.tabs.filter((t) => t.href !== '/votes'), ...(HUB_EXTRA[s.key] || [])].map((t) => ({
-    href: t.href,
-    title: HUB_TITLE[t.href] || (t.collection && COLLECTIONS[t.collection]?.title) || t.label,
-    blurb: t.blurb,
-  })),
+  blurb: HUB_BLURB[s.key],
+  links: [...s.tabs, ...(HUB_EXTRA[s.key] || [])].map((t) => ({ href: t.href, title: HUB_TITLE[t.href] || t.label, blurb: t.blurb })),
 }));
+
+// How many records a hub link's page lists, from the smallest request that carries a count;
+// undefined: congress.gov gave none. The vote links aren't counted.
+function countOf(dispatch: AppDispatch, href: string): (() => Promise<number | undefined>) | null {
+  const congress = currentCongress();
+  const fetched = async (action: unknown) =>
+    (await (dispatch(action as never) as unknown as { unwrap: () => Promise<{ pagination?: { count?: number } }> }).unwrap()).pagination?.count;
+  const one = { congress, limit: 1 };
+  const { endpoints } = congressApi;
+  const opts = { subscribe: false } as const;
+  if (href === '/') return () => fetched(endpoints.getBillsByCongress.initiate(one, opts));
+  if (href === '/?type=law') return () => fetched(endpoints.getLawsByCongress.initiate(one, opts));
+  // Those serving now, as /members shows by default.
+  if (href === '/members') return () => fetched(endpoints.getMembersByCongressNumber.initiate({ ...one, currentMember: true }, opts));
+  const col = href.startsWith('/browse/') ? COLLECTIONS[href.slice('/browse/'.length)] : undefined;
+  if (!col) return null;
+  // By Congress: the current one. Others: everything.
+  return async () => {
+    const r = await col.list(dispatch, { congress: col.minCongress ? Math.max(congress, col.minCongress) : 0, sub: '', offset: 0, limit: 1 });
+    return isCounted(r) ? r.total : undefined;
+  };
+}
+
+/**
+ * The hub's counts, by link href: each appears as it arrives, six requests at a time. A link
+ * with none (still loading, failed, not counted) is not in the map; a count of 0 is. No
+ * requests with the demo key. There is no retry until the page is opened again.
+ */
+export function useHubCounts(): ReadonlyMap<string, number> {
+  const dispatch = useAppDispatch();
+  const demo = useDemoKey();
+  const [counts, setCounts] = useState<ReadonlyMap<string, number>>(() => new Map());
+  useEffect(() => {
+    if (demo) return;
+    const ctrl = new AbortController();
+    const tasks = HUB.flatMap((s) => s.links).flatMap(({ href }) => {
+      const load = countOf(dispatch, href);
+      return load ? [{ href, load }] : [];
+    });
+    void pool(
+      tasks,
+      6,
+      async ({ href, load }) => {
+        const count = await load();
+        if (count !== undefined && !ctrl.signal.aborted) setCounts((m) => new Map(m).set(href, count));
+      },
+      ctrl.signal,
+    );
+    return () => ctrl.abort();
+  }, [dispatch, demo]);
+  return counts;
+}
 
 // ---------- one collection ----------
 
@@ -48,10 +103,11 @@ export const HUB = SECTIONS.map((s) => ({
  * chart's subset, else how much of the collection the page is. Empty when there is nothing
  * to count.
  */
-export function collectionCountLine({ nouns: [one, many], shown, total, matches, note }: { nouns: [string, string]; shown: number; total: number; matches?: number; note?: string }) {
+export function collectionCountLine({ nouns: [one, many], shown, total, matches, note }: { nouns: [string, string]; shown: number; /** Left out when congress.gov gave no count. */ total?: number; matches?: number; note?: string }) {
   const n = (x: number) => x.toLocaleString('en-US');
   if (matches !== undefined) return matches ? `${n(matches)} ${matches === 1 ? 'match' : 'matches'} on this page` : 'Nothing on this page matches. Try a shorter word.';
   if (note) return note;
+  if (total === undefined) return shown ? `Showing ${n(shown)} ${shown === 1 ? one : many}` : '';
   return total ? `Showing ${n(shown)} of ${n(total)} ${total === 1 ? one : many}` : '';
 }
 
@@ -102,11 +158,12 @@ export function useCollectionView(colKey: string, params: Record<string, string>
   const needle = filter.trim();
   const rows = listRows(listed, col, details, demoKey, needle);
   const listTotal = old ? old.total : total;
+  const listData = old || q.data;
   // Nothing is counted while the first page loads or after it fails: never "0".
   const countLine =
     !old && (q.loading || q.error)
       ? ''
-      : collectionCountLine({ nouns: col.nouns, shown: listed.length, total: listTotal, matches: needle ? rows.length : undefined, note: subset?.note });
+      : collectionCountLine({ nouns: col.nouns, shown: listed.length, total: listData && isCounted(listData) ? listTotal : undefined, matches: needle ? rows.length : undefined, note: subset?.note });
   const section = sectionOfCollection(colKey);
   // Nothing of this kind in the current Congress: the one before, if the collection has it.
   const nothing = !q.loading && !q.error && !subset && !total && !items.length && !offset && congress === currentCongress() && congress > col.minCongress!;

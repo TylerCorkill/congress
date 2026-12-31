@@ -7,7 +7,7 @@ import { apiHref, collectionHref, hasHouseVotes, legHref, voteHref } from '../ro
 import { sectionOfCollection } from '../sections';
 import { useAppDispatch, useDemoKey, type AppDispatch } from '../store';
 import type { Crumb } from '../ui';
-import { tallyByParty, type VoteRef } from '../votes';
+import { partyTotalsOf, tallyByParty, type VoteRef } from '../votes';
 import { useRollCall } from '../views/rollCall';
 import { COLLECTIONS } from './collections';
 import { useRowDetails, type RowConfig } from './rows';
@@ -94,12 +94,18 @@ const PARTY_NAME = { D: 'Democrats', R: 'Republicans', I: 'Independents' };
 /** One segment of a cited roll call's party bar. */
 export type RollCallSegment = { k: string; n: number; party: 'D' | 'R' | 'I' | null; faint: boolean; label: string };
 
+/** Who voted neither way, in a sentence: "1 voted present and 3 did not vote."; '' with no one. */
+export function neitherSentence(present: number, notVoting: number): string {
+  const parts = [present && `${present.toLocaleString('en-US')} voted present`, notVoting && `${notVoting.toLocaleString('en-US')} did not vote`].filter(Boolean);
+  return parts.length ? `${parts.join(' and ')}.` : '';
+}
+
 // One roll call a record cites (#4 NominationDetail "Confirmation vote"): its link, the
 // Yea/Nay totals and a bar of the votes by party (Yea by party, then present or not voting,
 // then Nay). House roll calls cost a congress.gov request; the DEMO_KEY gets just the link.
 export function useCitedRollCall(vref: VoteRef) {
   const skip = useDemoKey() && vref.chamber === 'House';
-  const { data, error, isLoading } = useRollCall(vref, skip);
+  const { data, error, isLoading, refetch } = useRollCall(vref, skip);
   const t = useMemo(() => (data ? tallyByParty(data) : null), [data]);
   const bar: RollCallSegment[] | null =
     t &&
@@ -114,6 +120,11 @@ export function useCitedRollCall(vref: VoteRef) {
     error,
     isLoading,
     tally: t,
+    /** The party table's rows. */
+    parties: data ? partyTotalsOf(data.members) : [],
+    neither: t ? neitherSentence(t.all.Present, t.all['Not Voting']) : '',
+    /** Loads it again; undefined when trying again can't help. */
+    retry: vref.chamber === 'House' && !hasHouseVotes(vref.congress) ? undefined : () => void refetch(),
     bar,
     total: data?.members.length || 1,
     href: voteHref(vref.chamber, vref.congress, vref.session, vref.roll),

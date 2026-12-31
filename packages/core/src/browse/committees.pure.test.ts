@@ -1,6 +1,6 @@
 import { describe, expect, test } from '@jest/globals';
 import { COLLECTIONS, houseCommRows, nominationRows, reportRows, senateCommRows } from './collections';
-import { committeeBillRows, committeeSubList, shownText } from './committees';
+import { committeeBillRows, committeeSubList, meetingArg, shownText } from './committees';
 
 describe('committeeBillRows', () => {
   test('key and enrich', () => {
@@ -47,4 +47,12 @@ describe('committeeSubList', () => {
   test('the collections registry is the source of the shared rows', () => {
     expect(COLLECTIONS.reports.row).toBe(reportRows.row);
   });
+});
+
+test('meetingArg reads the Congress, chamber and event from the url', () => {
+  expect(meetingArg('https://api.congress.gov/v3/committee-meeting/119/Senate/338900?format=json')).toEqual({ congress: 119, chamber: 'senate', eventId: '338900' });
+  expect(meetingArg('https://api.congress.gov/v3/committee-meeting/119/joint/1/')).toEqual({ congress: 119, chamber: 'joint', eventId: '1' });
+  expect(meetingArg('https://api.congress.gov/v3/committee-meeting/119/house/1x')).toBeNull();
+  expect(meetingArg('https://api.congress.gov/v3/hearing/119/house/1')).toBeNull();
+  expect(meetingArg(undefined)).toBeNull();
 });

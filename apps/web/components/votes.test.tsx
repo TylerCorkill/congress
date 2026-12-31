@@ -1,18 +1,13 @@
 import { describe, expect, test } from '@jest/globals';
 import userEvent from '@testing-library/user-event';
-import { renderWithStore, screen, within } from '@congress/test-utils/render';
+import { renderWithStore, screen } from '@congress/test-utils/render';
 import { rollCall, voteMember } from '@congress/test-utils/fixtures/senate';
 import { VoteBreakdown } from './votes';
 
 describe('VoteBreakdown', () => {
-  test('shows the result, tally by party, and the members who voted Yes', () => {
+  test('lists the members who voted Yes, with no party table of its own', () => {
     renderWithStore(<VoteBreakdown data={rollCall()} />);
-    expect(screen.getByText('Nomination Confirmed')).toBeInTheDocument();
-    expect(screen.getByText('On the Nomination')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Source ↗' })).toBeInTheDocument();
-    const table = screen.getByRole('table');
-    expect(within(table).getByText('Democrats')).toBeInTheDocument();
-    expect(within(table).getByText('Total')).toBeInTheDocument();
+    expect(screen.queryByRole('table')).toBeNull();
     // Yes is the default filter: Wyden and Cornyn
     expect(screen.getByRole('link', { name: /Wyden/ })).toHaveAttribute('href', '/member/W000779');
     expect(screen.queryByText('Paul')).toBeNull();
@@ -50,16 +45,5 @@ describe('VoteBreakdown', () => {
     expect(screen.getByText('Nobody')).toBeInTheDocument();
     // sorted by state, then name
     expect(screen.getAllByText(/Alpha|Nobody/).map((e) => e.textContent)).toEqual(['Alpha', 'Nobody']);
-  });
-
-  test.each([
-    ['Bill Passed', 'law'],
-    ['Motion Rejected', 'bad'],
-    ['Agreed to', 'law'],
-    ['Cloture Invoked', 'neutral'],
-  ])('result %s is toned %s and no Source link without a source', (result) => {
-    renderWithStore(<VoteBreakdown data={rollCall({ result, source: '' })} />);
-    expect(screen.getByText(result)).toBeInTheDocument();
-    expect(screen.queryByRole('link', { name: 'Source ↗' })).toBeNull();
   });
 });

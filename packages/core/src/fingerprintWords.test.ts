@@ -9,6 +9,7 @@ import {
   fingerprintTiles,
   fingerprintTitle,
   independentsNote,
+  memberBillsLine,
   outcomeCounts,
   partyLinkLabel,
   sectionWords,
@@ -153,12 +154,14 @@ describe('subjectBars', () => {
   });
 });
 
-test('stage rows keep the labels, order and zeros, with no colour', () => {
+test('stage rows keep the labels and zeros, in the order a bill moves, with no colour', () => {
   expect(stageBars([item('Failed'), item('Law')])).toEqual([
-    { id: 'Law', label: 'Became law', value: 1 },
     { id: 'Passed', label: 'Passed a chamber', value: 0 },
+    { id: 'Law', label: 'Became law', value: 1 },
     { id: 'Stopped', label: 'Vetoed or failed', value: 1 },
   ]);
+  const all = (['Vetoed', 'Law', 'To President', 'Passed Senate', 'Committee', 'Introduced'] as const).map((s) => item(s));
+  expect(stageBars(all).map((r) => r.label)).toEqual(['Introduced only', 'In committee', 'Passed a chamber', 'Sent to the President', 'Became law', 'Vetoed or failed']);
 });
 
 describe('the sections below', () => {
@@ -188,6 +191,8 @@ describe('the sections below', () => {
     expect(both.members).toMatchObject({ title: 'Texas Republicans', empty: 'No members listed yet.' });
   });
   test('links, independents, filters and the last line', () => {
+    expect(memberBillsLine(1, 'Senate')).toBe('1 bill, Senate');
+    expect(memberBillsLine(1200, 'House, At-large')).toBe('1,200 bills, House, At-large');
     expect(partyLinkLabel('D')).toBe('Democrats’ fingerprint');
     expect(independentsNote(1)).toBe('Independents sponsored 1 bill, not shown here.');
     expect(independentsNote(1200)).toBe('Independents sponsored 1,200 bills, not shown here.');

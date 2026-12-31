@@ -56,6 +56,7 @@ import * as CardStories from '@congress/ui/stories/Card';
 import * as CheckboxStories from '@congress/ui/stories/Checkbox';
 import * as DivergingBarsStories from '@congress/ui/stories/DivergingBars';
 import * as LoadingRowsStories from '@congress/ui/stories/LoadingRows';
+import * as MeetingCalendarStories from '@congress/ui/stories/MeetingCalendar';
 import * as PagerStories from '@congress/ui/stories/Pager';
 import * as PaginationStories from '@congress/ui/stories/Pagination';
 import * as PartySplitStories from '@congress/ui/stories/PartySplit';
@@ -407,7 +408,9 @@ function Presentational() {
       </Group>
       <Group fill title="ShareBars" stories={ShareBarsStories as StoryModule}>
         <ShareBars
-          color="var(--c-R)"
+          color="var(--mark)"
+          barLabel="Oregon"
+          lineNote="The line marks the share for the whole Congress."
           scale={0.2}
           rows={[
             { key: 'h', label: 'Health', value: 0.12, mark: 0.09, text: <Text token="control" tone="muted" num>12% vs 9%</Text> },
@@ -419,6 +422,7 @@ function Presentational() {
       <Group fill title="StateTileMap" stories={StateTileMapStories as StoryModule} />
       <Group fill title="StatTiles" stories={StatTilesStories as StoryModule} />
       <Group fill title="PageTitle" stories={PageTitleStories as StoryModule} />
+      <Group fill title="MeetingCalendar" stories={MeetingCalendarStories as StoryModule} />
       <Group fill title="ActionList" stories={ActionListStories as StoryModule} />
       <Group fill title="ProgressSteps" stories={ProgressStepsStories as StoryModule} />
       <Group fill title="RecordHero" stories={RecordHeroStories as StoryModule} />

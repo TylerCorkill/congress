@@ -3,14 +3,16 @@
 import { useMemo } from 'react';
 import * as G from '@congress/api/generated';
 import { congressApi as api } from '@congress/api/generated';
-import { allPages, useAsync, useRefresh } from '../fetching';
+import { allPages, useAsync, useNow, useRefresh } from '../fetching';
 import { day, join, ordinal, stripTags } from '../format';
-import { apiHref } from '../routes';
+import { apiHref, collectionHref } from '../routes';
 import { senateVoteRefs } from '../senateRefs';
+import { nominationAction, nominationStatusSentence, treatyAction, treatyStatusSentence } from '../sentences';
 import { useAppDispatch } from '../store';
 import type { Tone } from '../ui';
 import { treatyHref } from './collections';
 import { collectionCrumbs, firstDate, opts, refetchAll, run, useAll, voteItems, type Fact, type RecordGroup, type RecordLink, type Step } from './details';
+import { factDate, pageFacts, pageHistory, stepDate, type PageStep } from './recordPage';
 import { nominationStatus } from './rows';
 
 // The Senate section's detail pages: /nomination/{congress}/{id} and
@@ -24,6 +26,35 @@ const NOMINATION_STAGES: [string, (t: string) => boolean][] = [
   ['Reported', (t) => /reported|placed on .*calendar|discharged/i.test(t)],
   ['Confirmed', (t) => /confirmed/i.test(t)],
 ];
+
+// "NAME, of STATE, to be POSITION[, vice NAME, retired]." and nothing else: several people, a
+// new seat, or any other ending keeps the official words.
+const POSITION = /^(?:(?!, of ).)+?, of (?:the )?[A-Z][A-Za-z ]+, to be (.+?)(?:, vice (.+?), (retired|resigned|deceased|term expired))?\.$/;
+const LEFT: Record<string, string> = { retired: 'who retired', resigned: 'who resigned', deceased: 'who died', 'term expired': 'whose term expired' };
+
+/** "The position" in our words, from the description; the description itself when it isn't certain. */
+export function positionText(description: string): string {
+  const m = POSITION.exec(description.trim());
+  // A "vice" left in the position is a predecessor the rule didn't read.
+  if (!m || /, vice /.test(m[1]!)) return description.trim();
+  const [, position, vice, why] = m;
+  const said = position!.charAt(0).toUpperCase() + position!.slice(1);
+  return vice ? `${said}, replacing ${vice}, ${LEFT[why!]}.` : `${said}.`;
+}
+
+// The one value every item has, or nothing.
+const shared = (values: (string | undefined)[]) => (values.length && values.every((v) => v && v === values[0]) ? values[0] : undefined);
+// A confirmation or approval stands unless a later action took it up again.
+const RECONSIDERED = /\b(?:to reconsider(?!.*\bcloture\b)|to recommit)\b.*\bagreed to\b/i;
+function standing<A extends { text?: string }>(newestFirst: readonly A[], is: (action: A) => boolean): A | undefined {
+  for (const a of newestFirst) {
+    const text = a.text ?? '';
+    if (RECONSIDERED.test(text) && !/\btabl/i.test(text)) return undefined;
+    if (is(a)) return a;
+  }
+  return undefined;
+}
+const byNewest = <A extends { actionDate?: string }>(list: readonly A[]) => [...list].sort((a, b) => (b.actionDate ?? '').localeCompare(a.actionDate ?? ''));
 
 export function useNomination({ congress, id }: { congress: number; id: string }) {
   const arg = { congress, nominationNumber: id };
@@ -53,8 +84,8 @@ export function useNomination({ congress, id }: { congress: number; id: string }
             (r) => r.nominees,
             { maxPages: 4 },
           ).then(
-            (list) => ({ ...p, list }),
-            () => ({ ...p, list: [] }),
+            (list) => ({ ...p, list, failed: false }),
+            () => ({ ...p, list: [], failed: true }),
           ),
         ),
       ),
@@ -63,6 +94,60 @@ export function useNomination({ congress, id }: { congress: number; id: string }
     n,
   );
   const refs = useMemo(() => senateVoteRefs(actions.data || [], congress), [actions.data, congress]);
+  const now = useNow();
+
+  /** What the record page draws; `history` waits for `actions`. */
+  const page = useMemo(() => {
+    if (!nom) return undefined;
+    const at = new Date(now);
+    const status = nominationStatusSentence(actions.data, nom.latestAction, at);
+    const list = byNewest(actions.data?.length ? actions.data : nom.latestAction ? [nom.latestAction] : []);
+    const positionsList = nom.nominees || [];
+    const people = (positions.data || []).flatMap((p) => p.list);
+    const only = positionsList.length === 1 && Number(positionsList[0]!.nomineeCount ?? 1) === 1 && people.length === 1 ? people[0] : undefined;
+    const name = only && [only.firstName, only.middleName, only.lastName, only.suffix].filter(Boolean).join(' ');
+    const title =
+      name || shared(positionsList.map((p) => p.positionTitle)) || shared(positionsList.map((p) => p.organization)) || nom.citation || `PN${id}`;
+
+    const firstOf = (...kinds: string[]) => firstDate(list, (text) => kinds.includes(nominationAction({ text })?.kind ?? ''));
+    const along: PageStep[] = (
+      [['Hearing', ['hearing']], ['Reported', ['ordered', 'reported']], ['Debate limited', ['cloture']]] as const
+    ).flatMap(([label, kinds]) => {
+      const date = firstOf(...kinds);
+      return date ? [{ label, date: stepDate(date, at), done: true }] : [];
+    });
+    const confirmed = standing(list, (a) => ['confirmed', 'voice'].includes(nominationAction(a)?.kind ?? ''));
+    const stopped = status?.result === 'Withdrawn' || status?.result === 'Returned' ? status : undefined;
+    const last: PageStep = stopped
+      ? { label: stopped.result!, date: stepDate(stopped.action?.actionDate, at), done: true, halted: true }
+      : { label: 'Confirmed', date: stepDate(confirmed?.actionDate, at), done: !!confirmed };
+
+    const organizations = [...new Set(positionsList.map((p) => p.organization).filter(Boolean))].join(', ');
+    const military = nom.nominationType?.isMilitary;
+    return {
+      number: `Nomination ${nom.citation || `PN${id}`}`,
+      title,
+      status: status?.text,
+      steps: [{ label: 'Received', date: stepDate(nom.receivedDate, at), done: true }, ...along, last] as PageStep[],
+      /** "The position"; undefined with no description. */
+      position: nom.description ? positionText(nom.description) : undefined,
+      /** Several people, or something to say about them beyond a name. */
+      showNominees: people.length > 1 || people.some((p) => p.state || p.effectiveDate || p.predecessorName),
+      history: pageHistory(actions.data, nominationAction),
+      facts: pageFacts([
+        ['Organization', organizations],
+        ['Received', factDate(nom.receivedDate)],
+        ['Result', status?.result],
+        ['Type', military ? 'Military' : (military === false || nom.nominationType?.isCivilian) && 'Civilian'],
+        ['Congress', ordinal(congress)],
+        ['Referred to', (committees.data?.committees || []).flatMap((c) => (c.name ? [{ text: c.name, href: apiHref(c.url) }] : []))],
+        ['Privileged', nom.isPrivileged && 'Yes'],
+        ['Latest action', factDate(nom.latestAction?.actionDate)],
+        ['Authority date', factDate(nom.authorityDate)],
+      ]),
+      more: { label: 'All nominations', href: collectionHref('nominations') },
+    };
+  }, [nom, actions.data, positions.data, committees.data, congress, id, now]);
 
   const m = useMemo(() => {
     if (!nom) return undefined;
@@ -123,6 +208,8 @@ export function useNomination({ congress, id }: { congress: number; id: string }
   /** The nominees under each position ("Named in the description above" when none are listed). */
   const nominees = (positions.data || []).map((p) => ({
     title: p.positionTitle || 'Position',
+    /** Its names didn't load (refresh tries again). */
+    failed: p.failed,
     sub: join(p.organization, Number(p.nomineeCount) > 1 && `${p.nomineeCount} nominees`),
     people: p.list.map((x) => ({
       name: [x.prefix, x.firstName, x.middleName, x.lastName, x.suffix].filter(Boolean).join(' '),
@@ -134,6 +221,7 @@ export function useNomination({ congress, id }: { congress: number; id: string }
   return {
     q,
     m,
+    page,
     actions,
     positions,
     nominees,
@@ -187,6 +275,53 @@ export function useTreaty({ congress, number, suffix }: { congress: number; numb
         .filter((s): s is string => !!s),
     [main.data],
   );
+
+  const now = useNow();
+
+  const page = useMemo(() => {
+    if (!t) return undefined;
+    const at = new Date(now);
+    const list = byNewest(actions.data || []);
+    // Nothing until the actions are in: an approved treaty would first read as only sent.
+    const waiting = !!t.actions?.count && !actions.data && !actions.error;
+    const status = waiting ? null : treatyStatusSentence(t, actions.data, at);
+    const short = t.titles?.find((x) => /short/i.test(String(x.titleType)))?.title;
+    const formal = t.titles?.find((x) => /formal/i.test(String(x.titleType)))?.title;
+
+    const reported = firstDate(list, (text) => treatyAction({ text })?.kind === 'reported');
+    const approved = standing(list, (a) => treatyAction(a)?.kind === 'approved');
+    const inForce = t.inForceDate || undefined;
+    const steps: PageStep[] = [
+      { label: 'Transmitted', date: stepDate(t.transmittedDate, at), done: true },
+      // An approval with no report on record says nothing about one.
+      ...(reported || !(approved || inForce) ? [{ label: 'Reported', date: stepDate(reported, at), done: !!reported }] : []),
+      { label: 'Approved', date: stepDate(approved?.actionDate, at), done: !!(approved || inForce) },
+      ...(inForce ? [{ label: 'In force', date: stepDate(inForce, at), done: true }] : []),
+    ];
+    const ended = /^(?:(?:Treaty )?(Returned) to the President|(?:Treaty )?(Withdrawn)\b|Received message of (withdrawal))/i.exec(status?.action?.text?.trim() ?? '');
+    const halted = ended ? (ended[1] ? 'Returned' : 'Withdrawn') : undefined;
+    const stop = steps.findIndex((s) => !s.done);
+    if (halted && stop >= 0) steps[stop] = { label: halted, date: stepDate(status!.action!.actionDate, at), done: true, halted: true };
+
+    return {
+      number: `Treaty Document ${congress}-${number}${suffix || ''}`,
+      title: short || formal || t.topic || name,
+      status: status?.text,
+      steps,
+      history: pageHistory(actions.data, treatyAction),
+      facts: pageFacts([
+        ['Party', (t.countriesParties || []).map((x) => x.name).filter(Boolean).join(', ')],
+        ['Topic', t.topic],
+        ['Congress', ordinal(t.congressReceived || congress)],
+        ['Result', halted || status?.result],
+        ['Transmitted', factDate(t.transmittedDate)],
+        ['Considered in', t.congressConsidered && `${ordinal(t.congressConsidered)} Congress`],
+        ['In force', factDate(t.inForceDate)],
+        ['Former number', t.oldNumberDisplayName],
+      ]),
+      more: { label: 'All treaties', href: collectionHref('treaties') },
+    };
+  }, [t, actions.data, actions.error, congress, number, suffix, name, now]);
 
   const m = useMemo(() => {
     if (!t) return undefined;
@@ -260,6 +395,7 @@ export function useTreaty({ congress, number, suffix }: { congress: number; numb
     q,
     name,
     m,
+    page,
     actions,
     refs,
     votesTitle: refs.length > 1 ? 'Votes' : 'Vote',

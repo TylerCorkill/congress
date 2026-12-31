@@ -5,11 +5,11 @@ import {
   areaTiles,
   byPartyRows,
   compareBlurb,
+  compareLineNote,
   compareRows,
   delegationRows,
-  divergingScale,
+  HALF_LINE_NOTE,
   PARTY_COLOR,
-  shareAt,
   shareOfAreasRows,
   sharePct,
   STATE_STEPS,
@@ -57,7 +57,7 @@ describe('areaTiles', () => {
   });
 });
 
-describe('byPartyRows / divergingScale', () => {
+describe('byPartyRows', () => {
   test('top areas with D and R counts; independents counted aside; unassigned areas skipped', () => {
     const bills = [...times(3, bill(0, 0)), ...times(1, bill(1, 0)), ...times(2, bill(1, 1)), bill(3, 1), bill(0, -1), bill(2, 2)];
     const out = byPartyRows(fp(bills), bills);
@@ -75,14 +75,9 @@ describe('byPartyRows / divergingScale', () => {
     expect(out.rows).toHaveLength(10);
     expect(out.rows[0].key).toBe('Area 11');
   });
-  test('scale', () => {
-    const scale = divergingScale([{ left: 10, right: 2 }, { left: 0, right: 5 }]);
-    expect([scale(0), scale(5), scale(10), scale(0.01)]).toEqual([0, 0.5, 1, 0.008]);
-    expect(divergingScale([])(1)).toBe(1);
-  });
 });
 
-describe('shareOfAreasRows / shareAt', () => {
+describe('shareOfAreasRows', () => {
   test('only areas with at least 20 bills, largest share first', () => {
     const mine = [...times(15, bill(0, 0)), ...times(5, bill(0, 1))];
     const all = [...mine, ...times(5, bill(1, 0)), ...times(15, bill(1, 1)), ...times(19, bill(1, 2)), bill(1, -1)];
@@ -93,12 +88,6 @@ describe('shareOfAreasRows / shareAt', () => {
     // An area the party has no bills in has a zero share.
     const all2 = times(20, bill(1, 2));
     expect(shareOfAreasRows(fp(all2), [], all2)).toEqual([{ key: 'Taxes', label: 'Taxes', value: 0, mark: 0.5 }]);
-  });
-  test('shareAt clamps to the bar', () => {
-    expect(shareAt(0.5)).toBe(0.5);
-    expect(shareAt(0.5, 0.25)).toBe(1);
-    expect(shareAt(-1)).toBe(0);
-    expect(shareAt(0.1, 0.4)).toBeCloseTo(0.25);
   });
 });
 
@@ -114,7 +103,7 @@ describe('stateTiles', () => {
     expect(get(tiles, 'NY')).toMatchObject({ value: 1, text: '1.0', label: 'New York: 1 bill from 1 member, 1.0 per member' });
     expect(get(tiles, 'TX')).toMatchObject({ value: null, text: undefined, label: 'Texas: no members in the delegation' });
     const solo = stateTiles(fp(bills), [MEMBERS[0]], bills, '', 'per', href);
-    expect(get(solo, 'CA')).toMatchObject({ value: 14, text: '14' });
+    expect(get(solo, 'CA')).toMatchObject({ value: 14, text: '14.0' });
   });
 
   test('a new Congress whose member list is still filling in says "listed yet", not "none"', () => {
@@ -226,6 +215,8 @@ describe('compareRows / compareBlurb', () => {
     expect(compareRows(fp(all), all, times(1, bill(1, 0))).scale).toBe(1);
   });
   test('blurb', () => {
-    expect(compareBlurb('Texas', 'the nation')).toBe('Share of bills in each policy area (no policy area yet left out). A bar past the line: a bigger share of Texas’s bills than of the nation’s.');
+    expect(HALF_LINE_NOTE).toBe('The line marks half.');
+    expect(compareLineNote('all Democrats')).toBe('The line marks the share for all Democrats.');
+    expect(compareBlurb('Texas', 'the nation')).toBe('Share of bills in each policy area (no policy area yet left out). A bar past the line: a bigger share for Texas than for the nation.');
   });
 });

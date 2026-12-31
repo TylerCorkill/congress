@@ -40,6 +40,9 @@ export const Default: Story = {};
 
 export const WithGaps: Story = { args: { tiles: tiles(true) } };
 
+/** Codes only, as on the phone fingerprint screen: the numbers are read and in the legend. */
+export const NoNumbers: Story = { args: { numbers: false } };
+
 export const Current: Story = { args: { tiles: tiles().map((t) => ({ ...t, current: t.code === 'OR' })) } };
 
 export const NotLinked: Story = { args: { tiles: tiles().map((t) => ({ ...t, href: undefined })) } };

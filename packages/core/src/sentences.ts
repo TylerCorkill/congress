@@ -215,3 +215,344 @@ export function billStatus(bill: StatusBill, actions: readonly SentenceAction[],
   }
   return plain(`${withDate(opening(bill), read[passage].date, now)} ${since.text}`);
 }
+
+// ---------- nominations, treaties and amendments (CR-118, CR-119) ----------
+// The same rules as above, for a record with no bill type: a status line (the newest action that
+// moves the record) and one sentence per action for the history, which leaves the date to the row.
+
+export type RecordAction = { text?: string; actionDate?: string };
+
+/** The official text without the lead-in another source system put before it. */
+export const withoutLeadIn = (text: string) => text.trim().replace(COPY, '');
+
+/** How the record came out, when the status sentence says so. */
+export type RecordResult = 'Confirmed' | 'Returned' | 'Withdrawn' | 'Approved' | 'In force' | 'Agreed to' | 'Not agreed to' | 'Tabled' | 'Ruled out of order';
+
+export type RecordStatus = BillStatus & {
+  /** The action the sentence was read from; unset when it came from the record's own dates. */
+  action?: RecordAction;
+  result?: RecordResult;
+};
+
+export type ActionReading<K extends string> = {
+  /** 'skip': a step that moves nothing. 'other': no rule fits. */
+  kind: K | 'skip' | 'other';
+  /** The history sentence, or the official text. */
+  text: string;
+  plain: boolean;
+  /** The Senate record vote the text cites. */
+  vote?: number;
+};
+
+// Trailing references to the Congressional Record.
+const REFERENCE = /\s*\((?:consideration|text|CR)\b[^()]*\)\s*$/;
+// The same action as other source systems word it.
+const COPY = /^(?:(?:Senate|House) amendment (?:(?:not )?agreed to|considered as adopted)|Roll call votes on amendments in (?:Senate|House)|Amendment (?:agreed to|failed) by House): /;
+const RECORD_VOTE = /\.?\s*Record Vote (?:Number|No)\.?:?\s*(\d+)/i;
+
+// The official text as the rules match it: no source system's lead-in, reference, vote number or
+// closing period.
+function bare(text: string): { t: string; vote?: number } {
+  let t = text.trim().replace(COPY, '');
+  while (REFERENCE.test(t)) t = t.replace(REFERENCE, '');
+  const vote = RECORD_VOTE.exec(t);
+  return { t: t.replace(RECORD_VOTE, '').replace(/\.$/, ''), vote: vote ? Number(vote[1]) : undefined };
+}
+
+const to = (yes: string | number, no: string | number) => `${yes}\u00a0to\u00a0${no}`;
+const on = (date: string | undefined, now: Date) => (date ? ` on ${sentenceDate(date.slice(0, 10), now)}` : '');
+const TALLY = '(\\d+) ?- ?(\\d+)';
+// Newest first; actions of one day keep the order given.
+const newestFirst = <A extends RecordAction>(actions: readonly A[]) => [...actions].sort((a, b) => (b.actionDate ?? '').localeCompare(a.actionDate ?? ''));
+
+// The Senate's committees. A name not listed (or more after it) is left as the official text.
+const SENATE_COMMITTEE = `((?:Select )?Committee on (?:${[
+  'Aging', 'Agriculture, Nutrition, and Forestry', 'Appropriations', 'Armed Services', 'Banking, Housing, and Urban Affairs',
+  'the Budget', 'Commerce, Science, and Transportation', 'Energy and Natural Resources', 'Environment and Public Works',
+  'Finance', 'Foreign Relations', 'Health, Education, Labor, and Pensions', 'Homeland Security and Governmental Affairs',
+  'Indian Affairs', 'Intelligence', 'the Judiciary', 'Rules and Administration', 'Small Business and Entrepreneurship',
+  "Veterans' Affairs",
+].join('|')}))`;
+
+export type NominationKind = 'referred' | 'requested' | 'hearing' | 'ordered' | 'reported' | 'calendar' | 'cloture' | 'confirmed' | 'voice' | 'withdrawn' | 'returned';
+
+// What a rule makes of an action: `status` is the page's sentence, given " on <date>" or "".
+type Match<K> = { kind: K | 'skip'; history?: string; status?: (date: string) => string; result?: RecordResult };
+
+type Rule<K> = { re: RegExp; read: (m: RegExpExecArray) => Match<K> };
+const rule = <K>(pattern: string, read: Rule<K>['read']): Rule<K> => ({ re: new RegExp(`^(?:${pattern})$`), read });
+const skip = <K = never>(pattern: string): Rule<K> => rule<K>(pattern, () => ({ kind: 'skip' }));
+
+// Motions and agreements that leave a record where it was. A motion that could move it (to
+// reconsider, recommit or discharge, agreed to) matches none of these.
+const PROCEDURE: Rule<never>[] = [
+  skip('(?:Upon reconsideration, )?[Cc]loture (?:on [^.]*?)?(?:not )?invoked\\b.*'),
+  skip('(?:Second )?[Cc]loture motion\\b.*'),
+  skip('By unanimous consent agreement,? (?:debate|vote|cloture|the mandatory quorum|mandatory quorum)\\b(?!.*\\b(?:confirmed|withdrawn|returned|recommit)).*'),
+  skip('Motion to proceed\\b.*'),
+  skip('Motion (?:by Senator .+? )?to reconsider (?:tabled|laid on the table|made|entered)\\b.*'),
+  skip('Motion (?:by Senator .+? )?to table the motion to reconsider\\b.*'),
+  skip('(?:On )?[Mm]otion (?:by Senator .+? )?to (?:discharge|recommit|table)\\b.*\\b(?:rejected|not agreed to)\\b.*'),
+  skip('Motion (?:by Senator .+? )?to reconsider the vote by which cloture\\b.*'),
+  skip('Considered by Senate(?: \\(Message from the House considered\\)|\\. By Unanimous Consent)?'),
+];
+
+// The first rule that fits, with the official text's vote.
+function read<K>(rules: readonly Rule<K>[], official: string): Partial<Match<K>> & { vote?: number } {
+  const { t, vote } = bare(official);
+  for (const { re, read: match } of rules) {
+    const m = re.exec(t);
+    if (m) return { ...match(m), vote };
+  }
+  return { vote };
+}
+
+const history = <K extends string>(rules: readonly Rule<K>[], action: RecordAction): ActionReading<K> | null => {
+  const official = action.text?.trim();
+  if (!official) return null;
+  const { kind = 'other', history: said, vote } = read(rules, official);
+  return { kind, text: said ?? official, plain: !!said, vote };
+};
+
+// The actions with text, newest first; the latest action stands in until they load.
+const listed = (actions: readonly RecordAction[] | undefined, latest: RecordAction | undefined) =>
+  newestFirst((actions?.length ? actions : latest ? [latest] : []).filter((a) => a.text?.trim()));
+
+const word = (action: RecordAction): RecordStatus => ({ text: action.text!.trim(), plain: false, action });
+
+// The status from the newest action that isn't a step along the way; null when there is none.
+function moved<K>(rules: readonly Rule<K>[], list: readonly RecordAction[], now: Date): RecordStatus | null {
+  for (const action of list) {
+    const { kind, status, result } = read(rules, action.text!);
+    if (kind === 'skip' || kind === 'cloture') continue;
+    return status ? { text: status(on(action.actionDate, now)), plain: true, action, result } : word(action);
+  }
+  return null;
+}
+
+const NOMINATION_RULES: Rule<NominationKind>[] = [
+  rule(`Confirmed by the Senate by Yea-Nay Vote\\. ${TALLY}`, (m) => ({
+    kind: 'confirmed', result: 'Confirmed', history: `Confirmed by a yea-nay vote, ${to(m[1], m[2])}.`, status: (d) => `Confirmed ${to(m[1], m[2])}${d}.`,
+  })),
+  rule('Confirmed by the Senate by Voice Vote', () => ({ kind: 'voice', result: 'Confirmed', history: 'Confirmed by voice vote.', status: (d) => `Confirmed by voice vote${d}.` })),
+  rule(
+    "Placed on (?:the )?Senate Executive Calendar(?:\\. Calendar No\\. (?:\\d+|DESK))?(?:\\. Subject to (?:the )?nominee['\u2019]s commitment to respond to requests to appear and testify before any duly constituted committee of the Senate)?",
+    () => ({ kind: 'calendar', history: 'Placed on the Senate calendar.', status: (d) => `On the Senate calendar${d.replace(' on ', ' since ')}.` }),
+  ),
+  rule('Received message of withdrawal of nomination from the President', () => ({
+    kind: 'withdrawn',
+    result: 'Withdrawn',
+    history: "The Senate received the President's message withdrawing it.",
+    status: (d) => (d ? `Withdrawn. The Senate received the President's message${d}.` : 'Withdrawn.'),
+  })),
+  rule('Returned to the President (?:under|pursuant to) the provisions of (?:Senate )?Rule XXXI\\b[^.]*', () => ({
+    kind: 'returned', result: 'Returned', history: 'Returned to the President.', status: (d) => `Returned to the President${d}.`,
+  })),
+  rule(`Received in the Senate and referred to the ${SENATE_COMMITTEE}`, (m) => ({
+    kind: 'referred', history: `Received in the Senate and sent to the ${m[1]}.`, status: (d) => `Sent to the ${m[1]}${d}.`,
+  })),
+  rule(`Referred to the ${SENATE_COMMITTEE},? as requested by Senator [A-Z][A-Za-z.' -]+`, (m) => ({ kind: 'requested', status: (d) => `Sent to the ${m[1]}${d}.` })),
+  rule(`${SENATE_COMMITTEE}\\. Hearings held`, (m) => ({
+    kind: 'hearing', history: `The ${m[1]} held a hearing.`, status: (d) => `The ${m[1]} held a hearing${d}.`,
+  })),
+  rule(`${SENATE_COMMITTEE}\\. Ordered to be reported favorably`, (m) => ({
+    kind: 'ordered', history: `The ${m[1]} voted to report it favorably.`, status: (d) => `The ${m[1]} voted to report it favorably${d}.`,
+  })),
+  rule(`Reported by Senator [A-Z][A-Za-z' -]+, ${SENATE_COMMITTEE}(?:, without printed report|, with printed Ex\\. Rept\\. [\\d-]+)?`, (m) => ({
+    kind: 'reported', history: `The ${m[1]} reported it.`, status: (d) => `The ${m[1]} reported it${d}.`,
+  })),
+  rule(`Cloture (?:on the nomination )?invoked (?:in Senate )?by Yea-Nay Vote\\. ${TALLY}`, (m) => ({ kind: 'cloture', history: `Agreed to limit debate, ${to(m[1], m[2])}.` })),
+  ...PROCEDURE,
+  skip(`(?:${SENATE_COMMITTEE}\\. )?Committee requested information (?:was )?received`),
+];
+
+/** One action for the history: our sentence, or the official text. Null with no text. */
+export const nominationAction = (action: RecordAction): ActionReading<NominationKind> | null => history(NOMINATION_RULES, action);
+
+/**
+ * A nomination's status, from its whole action list, or its latest action alone until that
+ * loads. Steps along the way are passed over; an action no rule fits is shown word for word.
+ */
+export function nominationStatusSentence(actions: readonly RecordAction[] | undefined, latest: RecordAction | undefined, now: Date): RecordStatus | null {
+  const list = listed(actions, latest);
+  return moved(NOMINATION_RULES, list, now) ?? (list.length ? word(list[0]) : null);
+}
+
+// ---------- treaties ----------
+
+export type TreatyKind = 'referred' | 'reported' | 'cloture' | 'approved';
+
+// "with 2 reservations and 2 declarations", and nothing that could say "not".
+const CONDITIONS = '(?: with (?:(?:\\d+|a|an|one|two|three|four) (?:reservation|declaration|understanding|condition|proviso|statement|amendment)s?(?:, and |, | and )?)+)?';
+
+// `conditions` is the text's own " with 2 reservations", or ''.
+const approved = (how: string, m: string, conditions: string): Match<TreatyKind> => {
+  const given = conditions && `,${conditions}`;
+  return { kind: 'approved', result: 'Approved', history: `The Senate approved it by ${how}${given}.`, status: (d) => `The Senate approved it ${m}${d}${given}.` };
+};
+
+const TREATY_RULES: Rule<TreatyKind>[] = [
+  rule(`Resolution of advice and consent to ratification(${CONDITIONS}) agreed to in Senate by Yea-Nay Vote\\. ${TALLY}`, (m) =>
+    approved(`a yea-nay vote, ${to(m[2], m[3])}`, to(m[2], m[3]), m[1]),
+  ),
+  rule(`Resolution of advice and consent to ratification(${CONDITIONS}) agreed to in Senate by (Division|Voice) Vote`, (m) => {
+    const vote = `${m[2].toLowerCase()} vote`;
+    return approved(vote, `by ${vote}`, m[1]);
+  }),
+  // The sentence for a referral is the day it was sent, from the record (below).
+  rule(`Received in the Senate and referred to the ${SENATE_COMMITTEE}(?: by unanimous consent removing the injunction of secrecy)?`, (m) => ({
+    kind: 'referred', history: `Received in the Senate and sent to the ${m[1]}.`,
+  })),
+  rule(
+    `Reported by Senator [A-Z][A-Za-z.' -]+, ${SENATE_COMMITTEE}(?:, without printed report| with printed Ex\\. Rept\\. [\\d-]+(?: and a resolution of advice and consent to ratification${CONDITIONS})?)?(?:\\. Executive Calendar No\\. \\d+)?`,
+    (m) => ({ kind: 'reported', history: `The ${m[1]} reported it.`, status: (d) => `The committee reported it${d}.` }),
+  ),
+  rule(`Cloture (?:on the (?:treaty|resolution of ratification) )?invoked (?:in Senate )?by Yea-Nay Vote\\. ${TALLY}`, (m) => ({
+    kind: 'cloture', history: `Agreed to limit debate, ${to(m[1], m[2])}.`,
+  })),
+  ...PROCEDURE,
+  skip(`${SENATE_COMMITTEE}\\. Hearings held`),
+  skip('Treaty moved through its parliamentary stages up to and including presentation of the resolution of advice and consent to ratification'),
+  // An amendment to the treaty or its resolution.
+  skip('Amendment SA \\d+\\b.*'),
+];
+
+export const treatyAction = (action: RecordAction): ActionReading<TreatyKind> | null => history(TREATY_RULES, action);
+
+export type StatusTreaty = { transmittedDate?: string | null; inForceDate?: string | null };
+
+/**
+ * A treaty's (or one part's) status from its own actions. An approval is the Senate's, not the
+ * treaty's coming into force, which only an in-force date says.
+ */
+export function treatyStatusSentence(treaty: StatusTreaty, actions: readonly RecordAction[] | undefined, now: Date): RecordStatus | null {
+  const { inForceDate, transmittedDate } = treaty;
+  if (inForceDate) return { text: `In force since ${sentenceDate(inForceDate.slice(0, 10), now)}.`, plain: true, result: 'In force' };
+  const list = listed(actions, undefined);
+  const sent: RecordStatus | null = transmittedDate ? { text: `Sent to the Senate${on(transmittedDate, now)}.`, plain: true } : null;
+  for (const action of list) {
+    const { kind, status, result } = read(TREATY_RULES, action.text!);
+    if (kind === 'skip' || kind === 'cloture') continue;
+    if (kind === 'referred') return sent ?? word(action);
+    return status ? { text: status(on(action.actionDate, now)), plain: true, action, result } : word(action);
+  }
+  return sent ?? (list.length ? word(list[0]) : null);
+}
+
+// ---------- amendments ----------
+
+export type AmendmentKind = 'agreed' | 'rejected' | 'withdrawn' | 'ruledOut' | 'tabled' | 'cloture' | 'marker';
+
+const AS_CHANGED = '(?:,? as (?:modified|amended),?)*';
+
+// How a chamber decided: `long` for the history ("by ..."), `short` for the status.
+type How = { long: string; short: string };
+const counted = (vote: string, yes: string, no: string): How => ({ long: `by a ${vote}, ${to(yes, no)}`, short: to(yes, no) });
+const uncounted = (how: string): How => ({ long: how, short: how });
+
+function decided(chamber: Chamber, agreed: boolean, { long, short }: How, needed?: string): Match<AmendmentKind> {
+  const needs = needed ? ` It needed ${needed}\u00a0votes.` : '';
+  return {
+    kind: agreed ? 'agreed' : 'rejected',
+    result: agreed ? 'Agreed to' : 'Not agreed to',
+    history: `${agreed ? 'Agreed' : 'Not agreed'} to in the ${chamber} ${long}.${needs}`,
+    status: (d) => `The ${chamber} ${agreed ? 'agreed to' : 'rejected'} it ${short}${d}.${needs}`,
+  };
+}
+
+// One pulled after a vote that fell short says so: it wasn't dropped without one.
+const SHORT_OF = /\b(?:not having|having not|having failed to)\b.*? (\d+) votes\b/;
+function withdrawn({ 0: t }: RegExpExecArray): Match<AmendmentKind> {
+  const needed = SHORT_OF.exec(t)?.[1];
+  const after = needed ? ` after falling short of the ${needed}\u00a0votes it needed` : '';
+  return { kind: 'withdrawn', result: 'Withdrawn', history: `Withdrawn${after}.`, status: (d) => `Withdrawn${d}${after}.` };
+}
+
+/**
+ * The rules for one amendment: an action that names another's number ("SA 12") is not about it.
+ * With no number, as for a House amendment, any is taken.
+ */
+function amendmentRules(number?: string): Rule<AmendmentKind>[] {
+  const sa = `SA ${number ?? '\\d+'}(?!\\d)`;
+  return [
+    rule(`Amendment ${sa}${AS_CHANGED} (not )?agreed to in Senate by (?:Yea-Nay(?: Vote)?\\. ${TALLY}|(Voice)(?: Vote)?|Unanimous Consent)`, (m) =>
+      decided('Senate', !m[1], m[2] ? counted('yea-nay vote', m[2], m[3]) : uncounted(m[4] ? 'by voice vote' : 'by unanimous consent')),
+    ),
+    // "Not having achieved" goes with "not agreed to", and "having" with "agreed to".
+    ...[['(?:not having|having not)', 'not '], ['having', '']].map(([having, not]) =>
+      rule<AmendmentKind>(
+        `Amendment ${sa}${AS_CHANGED},? under the order of [\\d/]+,? ${having} achieved (\\d+) votes in the affirmative,${AS_CHANGED}(?: the amendment)?(?: was)? ${not}agreed to in Senate by Yea-Nay Vote\\. ${TALLY}`,
+        (m) => decided('Senate', !not, counted('yea-nay vote', m[2], m[3]), m[1]),
+      ),
+    ),
+    rule(
+      `On agreeing to the (?:(?:(?!\\b[Mm]otion\\b|\\bamendment).)+? )?amendments?(?: \\(A\\d+\\))?(?: as (?:modified|amended))? (Agreed to|Failed) (?:by (voice vote)|by (recorded vote|the Yeas and Nays): ${TALLY}(?:, \\d+ Present)? \\(Roll no\\. \\d+\\)|(without objection))`,
+      (m) =>
+        decided(
+          'House',
+          m[1] === 'Agreed to',
+          m[3] ? counted(m[3] === 'recorded vote' ? 'recorded vote' : 'yea-nay vote', m[4], m[5]) : uncounted(m[2] ? 'by voice vote' : 'without objection'),
+        ),
+    ),
+    rule(`Proposed amendment ${sa}[^.]*? withdrawn in Senate`, withdrawn),
+    rule('By unanimous consent, the (?:(?!\\bmotion\\b).)+? amendments? (?:was|were) withdrawn', withdrawn),
+    rule(`Amendment ${sa}(?:,? as modified,?)? ruled out of order by the chair`, () => ({
+      kind: 'ruledOut', result: 'Ruled out of order', history: 'Ruled out of order.', status: (d) => `Ruled out of order${d}.`,
+    })),
+    // Tabling ends an amendment; "set aside" is what the Senate calls one that can come back.
+    // The history keeps the official words, which name the motion.
+    rule(`Motion to table amendment ${sa}(?:,? as modified,?)? agreed to in Senate by (?:Yea-Nay Vote\\. ${TALLY}|Voice Vote)`, (m) => ({
+      kind: 'tabled', result: 'Tabled', status: (d) => `The Senate tabled it ${m[1] ? to(m[1], m[2]) : 'by voice vote'}${d}, which ended it.`,
+    })),
+    rule(`Cloture on (?:the )?(?:amendment )?${sa}(?:,? as modified,?)? invoked in Senate by Yea-Nay Vote\\. ${TALLY}`, (m) => ({
+      kind: 'cloture', history: `Agreed to limit debate, ${to(m[1], m[2])}.`,
+    })),
+    // Kept for when nothing else says how it went.
+    rule('Amendment (?:agreed to Committee|failed in Committee) of the Whole', () => ({ kind: 'marker' })),
+    ...PROCEDURE,
+    skip('Motion to waive\\b.*'),
+    skip('(?:.+ )?[Mm]otion to suspend Rule XXII\\b.*'),
+    skip('Motion to table\\b.*\\b(?:rejected|appeal)\\b.*'),
+    skip('Motion by Senator .+?, (?:not agreed to|the question being)\\b.*'),
+    skip('(?:The )?[Pp]oint of order\\b.*'),
+    skip('Ruling of the Chair\\b(?!.*\\bamendment (?:falls|fell)\\b).*'),
+    skip('The previous question was ordered\\b.*'),
+    // Its coming up: "Proposed on ..." is the status until something decides it.
+    skip('(?:Senate|House) [Aa]mendment (?:[Ss]ubmitted|[Pp]roposed|[Oo]ffered)\\b.*'),
+    skip('Amendment SA \\d+ proposed by Senator\\b.*'),
+    skip('Amendments?(?: en bloc)?(?: \\(A\\d+\\))? offered by\\b.*'),
+    skip('Amendment(?: in the nature of a substitute)? reported by\\b.*'),
+    skip('Roll call votes on amendments in (?:Senate|House)'),
+    // Changes to its text.
+    skip('Amendment SA \\d+, previously agreed to, was modified by Unanimous Consent'),
+    skip('.+? amendment \\(A\\d+\\) modified by unanimous consent\\b.*'),
+    skip('Senate struck the language\\b.*'),
+    skip('Amendment SA \\d+ (?:\\([^)]*\\) determined|ruled) in order\\b.*'),
+  ];
+}
+
+/** One action of amendment `number` (a Senate one's "SA" number) for the history. */
+export const amendmentAction = (action: RecordAction, number?: string): ActionReading<AmendmentKind> | null => history(amendmentRules(number), action);
+
+export type StatusAmendment = {
+  /** A Senate amendment's number, to tell its own actions from others'. */
+  number?: string;
+  proposedDate?: string;
+  submittedDate?: string;
+  latestAction?: RecordAction;
+};
+
+/** What decided an amendment, from its actions (or its latest one); else when it was proposed. */
+export function amendmentStatusSentence(amendment: StatusAmendment, actions: readonly RecordAction[] | undefined, now: Date): RecordStatus | null {
+  const rules = amendmentRules(amendment.number);
+  const list = listed(actions, amendment.latestAction);
+  // The committee of the whole's marker says less than the vote's own entry, wherever it sits.
+  const isMarker = (a: RecordAction) => read(rules, a.text!).kind === 'marker';
+  const found = moved(rules, list.filter((a) => !isMarker(a)), now);
+  if (found) return found;
+  const marker = list.find(isMarker);
+  if (marker) return word(marker);
+  const { proposedDate, submittedDate } = amendment;
+  if (proposedDate) return { text: `Proposed${on(proposedDate, now)}.`, plain: true };
+  return submittedDate ? { text: `Submitted${on(submittedDate, now)}.`, plain: true } : null;
+}

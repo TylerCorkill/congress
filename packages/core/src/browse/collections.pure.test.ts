@@ -486,3 +486,11 @@ describe('congresses', () => {
     expect(c.row({ name: 'x', sessions: many }).line).toBe('11 regular sessions');
   });
 });
+
+describe('report and print rows', () => {
+  test('a title written in capitals reads in title case, as on its page', () => {
+    const report = COLLECTIONS.reports!.row({ congress: 119, type: 'HRPT', number: 5, citation: 'H. Rept. 119-5' } as never, { committeeReports: [{ title: 'THE CLEAN WATER ACT OF 2025' }] } as never);
+    const print = COLLECTIONS.prints!.row({ congress: 119, chamber: 'House', jacketNumber: 12 } as never, { committeePrint: [{ title: 'ORGANIZATIONAL MEETING' }] } as never);
+    expect([report.title, print.title]).toEqual(['The Clean Water Act of 2025', 'Organizational Meeting']);
+  });
+});

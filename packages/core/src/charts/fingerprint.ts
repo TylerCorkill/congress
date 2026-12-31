@@ -48,12 +48,6 @@ export function byPartyRows(fp: Fingerprint, bills: FPBill[]) {
   };
 }
 
-/** DivergingBars' scale: the largest count either side, and a bar's width as a fraction. */
-export const divergingScale = (rows: { left: number; right: number }[]) => {
-  const max = Math.max(1, ...rows.map((r) => Math.max(r.left, r.right)));
-  return (n: number) => (n ? Math.max(0.008, n / max) : 0);
-};
-
 /** A party: its share of each area with at least 20 bills (ShareBars rows, marked at half). */
 export function shareOfAreasRows(fp: Fingerprint, bills: FPBill[], all: FPBill[]) {
   const mine = byArea(fp, bills);
@@ -63,9 +57,6 @@ export function shareOfAreasRows(fp: Fingerprint, bills: FPBill[], all: FPBill[]
     .map(([name, n]) => ({ key: name, label: name, value: (mine.get(name) || 0) / n, mark: 0.5 }))
     .sort((a, b) => b.value - a.value);
 }
-
-/** ShareBars' position of a share on a bar that stands for `scale` (0 to 1). */
-export const shareAt = (f: number, scale = 1) => Math.min(1, Math.max(0, f) / scale);
 
 export type StateTileData = { code: string; col: number; row: number; value: number | null; text?: string; label: string; href?: string; current?: boolean };
 
@@ -86,7 +77,7 @@ export function stateTiles(fp: Fingerprint, members: FPMember[], bills: FPBill[]
     const people = served.get(code) || 0;
     const per = people ? n / people : null;
     const value = measure === 'per' ? per : people ? n : null;
-    const text = value == null ? undefined : measure === 'per' ? (per! >= 10 ? Math.round(per!).toString() : per!.toFixed(1)) : n.toLocaleString();
+    const text = value == null ? undefined : measure === 'per' ? per!.toFixed(1) : n.toLocaleString();
     const label = people
       ? `${stateName(code)}: ${n.toLocaleString()} bill${n === 1 ? '' : 's'} from ${people} ${people === 1 ? one : who}, ${(n / people).toFixed(1)} per member`
       : `${stateName(code)}: ${none}`;
@@ -169,4 +160,9 @@ export function compareRows(fp: Fingerprint, bills: FPBill[], base: FPBill[]) {
 }
 
 export const compareBlurb = (who: string, against: string) =>
-  `Share of bills in each policy area (${NO_AREA.toLowerCase()} left out). A bar past the line: a bigger share of ${who}’s bills than of ${against}’s.`;
+  `Share of bills in each policy area (${NO_AREA.toLowerCase()} left out). A bar past the line: a bigger share for ${who} than for ${against}.`;
+
+/** What the line across a ShareBars bar stands for: half (a party's share of each area)... */
+export const HALF_LINE_NOTE = 'The line marks half.';
+/** ...or the group the bars are compared with. */
+export const compareLineNote = (against: string) => `The line marks the share for ${against}.`;

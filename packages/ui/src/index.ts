@@ -38,6 +38,8 @@ export { StateTileMap } from './StateTileMap';
 export type { StateTile, StateTileMapProps } from './StateTileMap';
 export { StatTiles } from './StatTiles';
 export type { StatTile, StatTilesProps } from './StatTiles';
+export { MeetingCalendar } from './MeetingCalendar';
+export type { MeetingCalendarProps } from './MeetingCalendar';
 
 // presentational
 export { Card, cardClass, ErrorBox, Fact, Facts, Notice, Section } from './Card';
