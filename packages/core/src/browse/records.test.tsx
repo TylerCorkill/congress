@@ -1,9 +1,9 @@
-import { afterEach, describe, expect, test } from '@jest/globals';
+import { afterEach, beforeEach, describe, expect, jest, test } from '@jest/globals';
 import { act, waitFor } from '@testing-library/react';
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import { renderHookWithStore } from '@congress/test-utils/render';
 import { makeStore } from '../store';
-import { useBoundRecord, useCrsReport, useDailyRecord, useRequirement } from './records';
+import { requirementRecords, useBoundRecord, useCrsReport, useDailyRecord, useRequirement } from './records';
 
 let stub: FetchStub;
 afterEach(() => stub?.restore());
@@ -406,3 +406,147 @@ describe('useBoundRecord, the rebuilt page', () => {
     expect(dates()).toEqual(['1947/3/17']);
   });
 });
+
+describe('useCrsReport, the rebuilt page', () => {
+  const report = (extra = {}) => ({ body: { CRSReport: { title: 'A title', ...extra } } });
+  const listed = (ids: (string | undefined)[], extra = {}) => ({ body: { CRSReports: ids.map((id) => ({ id, title: `Report ${id}`, contentType: 'Reports', status: 'Active', publishDate: '2026-03-02', ...extra })) } });
+  const load = (id = 'R1', config?: { demoKey: boolean }) => renderHookWithStore(() => useCrsReport({ id }), config && { config });
+
+  beforeEach(() => {
+    jest.useFakeTimers({ now: new Date('2026-12-31T12:00:00Z'), advanceTimers: true });
+  });
+  afterEach(() => {
+    jest.useRealTimers();
+  });
+
+  test('band, buttons and facts', async () => {
+    stub = stubFetch({
+      '/api/cg/crsreport/R1': report({
+        contentType: 'Reports',
+        status: 'Active',
+        publishDate: '2026-12-30T05:00:00Z',
+        updateDate: '2026-12-31T05:00:00Z',
+        version: 2,
+        currentVersion: 14,
+        authors: [{ author: 'Ann' }, { author: 'Ann' }, { author: 'Bo' }, {}],
+        formats: [{ url: 'https://x.gov/a.epub', format: 'EPUB' }, { url: 'https://x.gov/a.pdf', format: 'PDF' }, { url: 'https://x.gov/a.html', format: 'HTML' }, { url: 'https://x.gov/b' }, { url: 'ftp://no' }],
+      }),
+      '/api/cg/crsreport': listed([]),
+    });
+    const { result } = load();
+    await waitFor(() => expect(result.current.m).toBeTruthy());
+    const m = result.current.m!;
+    expect(m.band).toEqual({ number: 'CRS Report R1', status: 'Published December\u00a030' });
+    expect(m.read.map((f) => f.label)).toEqual(['Read the report', 'Open the PDF', 'EPUB', 'Open the file']);
+    expect(m.glance.map((f) => [f.label, f.values.map((v) => v.text).join(', ')])).toEqual([
+      ['Number', 'R1'],
+      ['Published', 'December 30, 2026'],
+      ['Updated', 'December 31, 2026'],
+      ['Version', '14'],
+      ['Type', 'Report'],
+      ['Status', 'Active'],
+      ['Authors', 'Ann, Bo'],
+    ]);
+  });
+
+  test('an archived report says so; missing values are left out', async () => {
+    stub = stubFetch({
+      '/api/cg/crsreport/R1': report({ status: 'Archived', publishDate: '2024-06-03', version: 1, authors: [{ author: 'Ann' }] }),
+      '/api/cg/crsreport/R2': report({ status: 'Withdrawn', contentType: 'Posts' }),
+      '/api/cg/crsreport/R3': report(),
+      '/api/cg/crsreport': listed([]),
+    });
+    const a = load();
+    await waitFor(() => expect(a.result.current.m).toBeTruthy());
+    expect(a.result.current.m!.band.status).toBe('Published June\u00a03, 2024 · Archived');
+    const b = load('R2');
+    await waitFor(() => expect(b.result.current.m).toBeTruthy());
+    expect(b.result.current.m!.band).toEqual({ number: 'CRS Post R2', status: 'Withdrawn' });
+    const c = load('R3');
+    await waitFor(() => expect(c.result.current.m).toBeTruthy());
+    expect(c.result.current.m!.band.status).toBeUndefined();
+    expect(c.result.current.m!.glance.map((f) => f.label)).toEqual(['Number', 'Type']);
+    expect(c.result.current.m!.read).toEqual([]);
+  });
+
+  test('up to seven other reports, without this one', async () => {
+    stub = stubFetch({ '/api/cg/crsreport/R1': report(), '/api/cg/crsreport': listed(['R1', 'R2', undefined, 'R3', 'R4', 'R5', 'R6', 'R7', 'R8', 'R9']) });
+    const { result } = load();
+    await waitFor(() => expect(result.current.others).toHaveLength(7));
+    expect(result.current.others[0]).toEqual({ href: '/crsreport/R2', number: 'R2', title: 'Report R2', type: 'Report', status: 'Active', date: 'Mar 2' });
+    expect(result.current.others.map((r) => r.number)).not.toContain('R1');
+    expect(stub.callsTo('/api/cg/crsreport')[0].url).toContain('limit=8');
+    expect(result.current.allHref).toBe('/browse/crs');
+  });
+
+  test('a sparse row and an older year', async () => {
+    stub = stubFetch({
+      '/api/cg/crsreport/R1': report(),
+      '/api/cg/crsreport': { body: { CRSReports: [{ id: 'R2' }, { id: 'R3', publishDate: '2024-01-05' }] } },
+    });
+    const { result } = load();
+    await waitFor(() => expect(result.current.others).toHaveLength(2));
+    expect(result.current.others[0]).toMatchObject({ title: 'R2', type: '', status: '', date: '' });
+    expect(result.current.others[1].date).toBe('Jan 5, 2024');
+  });
+
+  test('a failed list leaves the page without it, and demo mode never asks', async () => {
+    stub = stubFetch({ '/api/cg/crsreport/R1': report(), '/api/cg/crsreport': { status: 500, body: { error: 'boom' } } });
+    const a = load();
+    await waitFor(() => expect(stub.callsTo('/api/cg/crsreport')).toHaveLength(1));
+    await waitFor(() => expect(a.result.current.m).toBeTruthy());
+    expect(a.result.current.others).toEqual([]);
+    stub.restore();
+    stub = stubFetch({ '/api/cg/crsreport/R1': report() });
+    const b = load('R1', { demoKey: true });
+    await waitFor(() => expect(b.result.current.m).toBeTruthy());
+    expect(stub.callsTo('/api/cg/crsreport')).toHaveLength(0);
+  });
+});
+
+describe('useRequirement, the rebuilt page', () => {
+  const requirement = (extra = {}) => ({ body: { houseRequirement: { number: 8070, ...extra } } });
+  const load = (number: number) => renderHookWithStore(() => useRequirement({ number }));
+
+  test.each([
+    [0, 'No communications have been matched to it.'],
+    [1, '1 communication has been matched to it.'],
+    [92898, '92,898 communications have been matched to it.'],
+    [undefined, undefined],
+  ])('a count of %p', async (count, status) => {
+    stub = stubFetch({ '/api/cg/house-requirement/8070': requirement({ matchingCommunications: { count } }) });
+    const { result } = load(8070);
+    await waitFor(() => expect(result.current.m).toBeTruthy());
+    expect(result.current.m!.band).toEqual({ number: 'House requirement 8070', status });
+    expect(result.current.allHref).toBe('/browse/house-communications');
+  });
+
+  test('At a glance: the parent only when it differs, the status only when known', async () => {
+    stub = stubFetch({
+      '/api/cg/house-requirement/1': requirement({ submittingOfficial: 'Agencies', submittingAgency: 'Agencies', parentAgency: 'Agencies', frequency: 'Annual', legalAuthority: '5 U.S.C. 801', activeRecord: false }),
+      '/api/cg/house-requirement/2': requirement({ submittingOfficial: 'Secretary', submittingAgency: 'FAA', parentAgency: 'Transportation', activeRecord: true }),
+      '/api/cg/house-requirement/3': requirement(),
+    });
+    const rows = async (n: number) => {
+      const { result } = load(n);
+      await waitFor(() => expect(result.current.m).toBeTruthy());
+      return result.current.m!.glance.map((f) => [f.label, f.values.map((v) => v.text).join(' | ')]);
+    };
+    expect(await rows(1)).toEqual([['From', 'Agencies'], ['Frequency', 'Annual'], ['Legal authority', '5 U.S.C. 801'], ['Status', 'Inactive']]);
+    expect(await rows(2)).toEqual([['From', 'Secretary | FAA'], ['Status', 'Active'], ['Parent agency', 'Transportation']]);
+    expect(await rows(3)).toEqual([]);
+  });
+
+  test('rows of the matched list', () => {
+    const cfg = {
+      keyOf: (x: { id: number }) => String(x.id),
+      enrich: () => async () => null,
+      row: (x: { id: number }) => (x.id === 1 ? { href: '/x', num: 'EC-1', title: 'T', line: 'L', status: 'S', date: 'Dec 1' } : x.id === 2 ? { num: 'EC-2', fallback: 'Executive Communication' } : {}),
+    };
+    const rows = requirementRecords([{ id: 1 }, { id: 2 }, { id: 3 }], cfg, new Map([['3', null]]), false);
+    expect(rows[0]).toEqual({ key: '1', href: '/x', number: 'EC-1', title: 'T', meta: 'L', status: 'S', date: 'Dec 1', loading: false });
+    expect(rows[1]).toMatchObject({ title: 'Executive Communication', loading: true, meta: undefined });
+    expect(rows[2]).toMatchObject({ number: '', title: 'Untitled', loading: false, href: undefined });
+  });
+});
+

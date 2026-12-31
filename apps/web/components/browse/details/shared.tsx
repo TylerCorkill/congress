@@ -9,9 +9,10 @@ import type { RowConfig } from '@congress/core/browse/rows';
 import type { VoteRef } from '@congress/core/votes';
 import { linkCitations } from '@/lib/citations';
 import { toError } from '@congress/core/fetching';
-import { ActionList, Button, LoadingRows, Notice, PartyVoteTable, RecordSection, VoteTotals } from '@congress/ui';
-import { Empty, ErrorBox, Loading, Pagination } from '../../ui';
+import { ActionList, Button, LoadingRows, Notice, Pager, PartyVoteTable, RecordHero, RecordSection, VoteTotals } from '@congress/ui';
+import { Empty } from '../../ui';
 import { VoteBreakdown } from '../../votes';
+import { VoteBody } from '../../views/votes/parts';
 import { ItemList } from '../common';
 
 // Helpers shared by the Browse detail pages: breadcrumbs, load states, panels, paged sub-lists.
@@ -31,11 +32,30 @@ function Failed({ error, onRetry }: { error: unknown; onRetry?: () => void }) {
 }
 
 // Loading / error wrapper for the main record of a detail page.
-export function Main<T>({ q, msg, notFound, children }: { q: { data?: T; error?: unknown; isLoading: boolean; refetch?: () => unknown }; msg: string; notFound: string; children: (d: T) => ReactNode }) {
-  if (q.isLoading) return <Notice>{msg}</Notice>;
-  if (q.error) return <Failed error={q.error} onRetry={q.refetch && (() => void q.refetch!())} />;
-  if (!q.data) return <Notice urgent>{notFound}</Notice>;
-  return <>{children(q.data)}</>;
+export function Main<T>({
+  q,
+  title,
+  msg,
+  notFound,
+  children,
+}: {
+  q: { data?: T; error?: unknown; isLoading: boolean; refetch?: () => unknown };
+  /** The h1 while there is no record; by default the kind of record `notFound` names. */
+  title?: string;
+  msg: string;
+  notFound: string;
+  children: (d: T) => ReactNode;
+}) {
+  if (!q.isLoading && !q.error && q.data) return <>{children(q.data)}</>;
+  const kind = /^(.+) not found\.$/.exec(notFound)?.[1];
+  return (
+    <>
+      <RecordHero title={title ?? kind ?? 'Record'} />
+      <VoteBody>
+        {q.isLoading ? <Notice>{msg}</Notice> : q.error ? <Failed error={q.error} onRetry={q.refetch && (() => void q.refetch!())} /> : <Notice urgent>{notFound}</Notice>}
+      </VoteBody>
+    </>
+  );
 }
 
 // A section under a rule, for lists (Nominees, Amendments, Text).
@@ -178,16 +198,18 @@ export function SubList<T, D>({
   refresh?: number;
   empty: string;
 }) {
-  const { q, items, details, total, pageSize, paged, pagerLabels } = useSubList({ fetchPage, cfg, oldestFirst, offset, deps, refresh });
-  if (q.loading) return <Loading />;
-  if (q.error) return <ErrorBox error={q.error} />;
+  // "Try again" loads the page again, like a refresh.
+  const [retries, setRetries] = useState(0);
+  const { q, items, details, total, pageSize, paged, pagerLabels } = useSubList({ fetchPage, cfg, oldestFirst, offset, deps, refresh: (refresh ?? 0) + retries });
+  if (q.loading) return <LoadingRows label="Loading…" />;
+  if (q.error) return <Failed error={q.error} onRetry={() => setRetries((n) => n + 1)} />;
   return (
-    <>
+    <div className="flex min-w-0 flex-col gap-4">
       {/* a panel is narrow beside the page's aside, so the list takes its narrow columns (data-beside) */}
-      <div data-beside className="px-4">
+      <div data-beside>
         <ItemList items={items} cfg={cfg} details={details} empty={empty} />
       </div>
-      {paged && <Pagination offset={offset} size={pageSize} total={total} hrefFor={hrefFor} numbered={!oldestFirst} labels={pagerLabels} />}
-    </>
+      {paged && <Pager offset={offset} size={pageSize} total={total} hrefFor={hrefFor} labels={pagerLabels} />}
+    </div>
   );
 }

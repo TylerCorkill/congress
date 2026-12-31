@@ -4,11 +4,13 @@ import { useMemo, useState } from 'react';
 import * as G from '@congress/api/generated';
 import { congressApi as api } from '@congress/api/generated';
 import { RECORD_SECTIONS } from '../charts/viz';
-import { useAsync, useRefresh } from '../fetching';
-import { day, join, lc, legLabel, longDay, ordinal, safeUrl, uniqBy } from '../format';
+import { useAsync, useNow, useRefresh } from '../fetching';
+import { day, join, lc, legLabel, listDate, longDay, ordinal, safeUrl, uniqBy } from '../format';
 import { apiHref, collectionHref, legHref, withParams } from '../routes';
 import { useAppDispatch, useDemoKey, type AppDispatch } from '../store';
 import { houseCommRows } from './collections';
+import { listRows, type RowConfig } from './rows';
+import { factDate, pageFacts, stepDate } from './recordPage';
 import { opts, refetchAll, run, sectionCrumbs, useAll, type Fact, type RecordGroup } from './details';
 import { pageNum } from './record';
 
@@ -18,14 +20,55 @@ import { pageNum } from './record';
 
 // ---------- House requirement ----------
 
+export const REQUIREMENT_WORDS = {
+  list: 'Matched communications',
+  all: 'All House communications',
+  none: 'No communications have been matched to this requirement.',
+  /** An `?offset=` past the last row. */
+  past: 'There are no communications on this page.',
+  pager: ['Newer', 'Older'] as [string, string],
+};
+
+// How many communications are matched, as a sentence; nothing when the API gives no count.
+function matchedSentence(count: number | undefined) {
+  if (count == null) return undefined;
+  if (!count) return 'No communications have been matched to it.';
+  return count === 1 ? '1 communication has been matched to it.' : `${count.toLocaleString('en-US')} communications have been matched to it.`;
+}
+
+/** The matched communications as rows of the record list. */
+export function requirementRecords<T, D>(items: T[], cfg: RowConfig<T, D>, details: Map<string, D | null>, demoKey: boolean) {
+  return listRows(items, cfg, details, demoKey).map(({ k, r, pending }) => ({
+    key: k,
+    href: r.href || undefined,
+    number: r.num || '',
+    title: r.title || r.fallback || 'Untitled',
+    meta: r.line || undefined,
+    status: r.status || undefined,
+    date: r.date || undefined,
+    loading: pending && !r.title,
+  }));
+}
+
 export function useRequirement({ number }: { number: number }) {
   const [n, bump] = useRefresh();
   const q = G.useGetHouseRequirementByNumberQuery({ requirementNumber: number });
   const r = q.data?.houseRequirement;
   const m = useMemo(() => {
     if (!r) return undefined;
+    const from = [r.submittingOfficial, r.submittingAgency].filter((x, i, all) => !!x && all.indexOf(x) === i);
     return {
       r,
+      /** The title band: the line above the title and the sentence under it. */
+      band: { number: `House requirement ${number}`, status: matchedSentence(r.matchingCommunications?.count) },
+      /** "At a glance". */
+      glance: pageFacts([
+        ['From', from.map((text) => ({ text: text! }))],
+        ['Frequency', r.frequency],
+        ['Legal authority', r.legalAuthority],
+        ['Status', r.activeRecord == null ? '' : r.activeRecord ? 'Active' : 'Inactive'],
+        ['Parent agency', r.parentAgency !== r.submittingAgency && r.parentAgency],
+      ]),
       crumbs: sectionCrumbs('requirements', [[`Requirement ${number}`, null]]),
       eyebrow: `House reporting requirement ${number}`,
       active: !!r.activeRecord,
@@ -45,7 +88,7 @@ export function useRequirement({ number }: { number: number }) {
     oldestFirst: true,
     deps: [number],
     refresh: n,
-    empty: 'No communications have been matched to this requirement.',
+    empty: REQUIREMENT_WORDS.none,
     hrefFor: (o: number) => withParams(`/house-requirement/${number}`, { offset: o || '' }),
     fetchPage: async (d: Parameters<typeof run>[0], offset: number, limit: number) => {
       const res = await run<G.GetHouseRequirementMatchingCommunicationsApiResponse>(
@@ -59,6 +102,7 @@ export function useRequirement({ number }: { number: number }) {
     q,
     m,
     comms,
+    allHref: collectionHref('house-communications'),
     refreshing: q.isFetching && !q.isLoading,
     refresh: () => {
       bump();
@@ -69,7 +113,49 @@ export function useRequirement({ number }: { number: number }) {
 
 // ---------- CRS report ----------
 
+export const CRS_WORDS = {
+  read: 'Read it',
+  summary: 'Summary',
+  topics: 'Topics',
+  // Not "new": the order of congress.gov's list isn't confirmed.
+  others: 'Other reports',
+  all: 'All CRS reports',
+  none: 'No documents have been published for this record yet.',
+};
+
+/** How many of the other reports are listed. */
+export const OTHER_REPORTS = 7;
+
+/** A report's file, as a button. */
+export type CrsFile = { label: string; url: string };
+/** A row of "Other reports". */
+export type CrsOther = { href: string; number: string; title: string; type: string; status: string; date: string };
+
+const FILE_KINDS: [format: string, label: string][] = [
+  ['html', 'Read the report'],
+  ['pdf', 'Open the PDF'],
+];
+
+// The web page first, then the PDF, then whatever else there is under its own name.
+function crsFiles(formats: { format?: string; url?: string }[]): CrsFile[] {
+  const rank = (f: { format?: string }) => {
+    const i = FILE_KINDS.findIndex(([k]) => k === lc(f.format));
+    return i < 0 ? FILE_KINDS.length : i;
+  };
+  return uniqBy(
+    formats.filter((f) => safeUrl(f.url)),
+    (f) => f.url,
+  )
+    .sort((a, b) => rank(a) - rank(b))
+    .map((f) => ({ label: FILE_KINDS[rank(f)]?.[1] ?? (f.format || 'Open the file'), url: f.url! }));
+}
+
+// "Reports" is one Report.
+const oneOf = (contentType?: string) => (contentType || '').replace(/s$/, '');
+
 export function useCrsReport({ id }: { id: string }) {
+  const demoKey = useDemoKey();
+  const now = useNow();
   const q = G.useGetCrsReportByNumberQuery({ reportNumber: id });
   const r = q.data?.CRSReport;
   const m = useMemo(() => {
@@ -88,8 +174,29 @@ export function useCrsReport({ id }: { id: string }) {
         items: related.filter(isLaw).map((x) => ({ label: `${/priv/i.test(String(x.type)) ? 'Private' : 'Public'} Law ${x.number}`, sub: x.title })),
       },
     ];
+    const type = oneOf(r.contentType) || 'Report';
+    const published = stepDate(r.publishDate, new Date(now));
+    const inactive = r.status && r.status !== 'Active' ? r.status : '';
+    const version = (r as { currentVersion?: number }).currentVersion || r.version;
     return {
       r,
+      /** The title band: the line above the title and the sentence under it. */
+      band: {
+        number: `CRS ${type} ${id}`,
+        status: [published && `Published ${published}`, inactive].filter(Boolean).join(' · ') || undefined,
+      },
+      /** The buttons of "Read it". */
+      read: crsFiles(r.formats || []),
+      /** "At a glance". */
+      glance: pageFacts([
+        ['Number', id],
+        ['Published', factDate(r.publishDate)],
+        ['Updated', factDate(r.updateDate)],
+        ['Version', version],
+        ['Type', type],
+        ['Status', r.status],
+        ['Authors', authors.map((text) => ({ text: text || '' })).filter((a) => a.text)],
+      ]),
       crumbs: sectionCrumbs('crs', [[id, null]]),
       eyebrow: `CRS ${r.contentType ? lc(r.contentType).replace(/s$/, '') : 'report'} ${id}`,
       status: r.status && r.status !== 'Active' ? r.status : null,
@@ -97,7 +204,7 @@ export function useCrsReport({ id }: { id: string }) {
       facts: [
         { k: 'Published', v: day(r.publishDate) },
         { k: 'Updated', v: day(r.updateDate) },
-        { k: 'Version', v: (r as { currentVersion?: number }).currentVersion || r.version },
+        { k: 'Version', v: version },
         { k: 'Authors', v: authors.join(', ') },
       ] as Fact[],
       linked,
@@ -109,8 +216,21 @@ export function useCrsReport({ id }: { id: string }) {
       nothing: !formats.length && !r.summary && !r.topics?.length,
       apiPath: `crsreport/${id}`,
     };
-  }, [r, id]);
-  return { q, m, refreshing: q.isFetching && !q.isLoading, refresh: () => refetchAll(q) };
+  }, [r, id, now]);
+  // Asked for after the report; in demo mode, or if it fails, the page does without.
+  const list = G.useGetCrsReportsQuery({ limit: OTHER_REPORTS + 1 }, { skip: demoKey || !r });
+  const others: CrsOther[] = (list.data?.CRSReports || [])
+    .filter((x) => x.id && x.id !== id)
+    .slice(0, OTHER_REPORTS)
+    .map((x) => ({
+      href: `/crsreport/${x.id}`,
+      number: x.id!,
+      title: x.title || x.id!,
+      type: oneOf(x.contentType),
+      status: x.status || '',
+      date: listDate(x.publishDate, now),
+    }));
+  return { q, m, others, allHref: collectionHref('crs'), refreshing: q.isFetching && !q.isLoading, refresh: () => refetchAll(q) };
 }
 
 // ---------- Congressional Record ----------

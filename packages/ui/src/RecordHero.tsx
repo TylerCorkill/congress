@@ -22,9 +22,9 @@ export function RecordHero({ number, title, status, actions, portrait }: RecordH
   const body = (
     <>
       <div className={cx('flex w-full flex-col gap-4', items)}>
-        {number ? <p className="m-0 max-w-[24em] text-body">{number}</p> : null}
-        <h1 className={cx('m-0 max-w-[24em] font-serif text-balance', TITLE[heroTitleSize(title)])}>{title}</h1>
-        {status ? <p className="m-0 max-w-[34em] font-serif text-standfirst text-balance italic">{status}</p> : null}
+        {number ? <p className="m-0 max-w-[min(24em,100%)] text-body">{number}</p> : null}
+        <h1 className={cx('m-0 max-w-[min(24em,100%)] font-serif text-balance', TITLE[heroTitleSize(title)])}>{title}</h1>
+        {status ? <p className="m-0 max-w-[min(34em,100%)] font-serif text-standfirst text-balance italic">{status}</p> : null}
       </div>
       {hasActions(actions) && <div className={cx('flex flex-wrap gap-3', url ? '[justify-content:inherit]' : 'justify-center')}>{actions}</div>}
     </>

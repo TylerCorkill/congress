@@ -2,15 +2,13 @@ import { beforeEach, describe, expect, test } from '@jest/globals';
 import userEvent from '@testing-library/user-event';
 import { useRouter } from 'next/navigation';
 import { act, renderWithStore, screen, within } from '@congress/test-utils/render';
-import * as amendmentHooks from '@congress/core/browse/amendment';
 import * as communicationHooks from '@congress/core/browse/communication';
 import * as committeeHooks from '@congress/core/browse/committees';
 import * as detailHooks from '@congress/core/browse/details';
 import * as recordHooks from '@congress/core/browse/records';
-import { AmendmentView, BoundRecordView, CommitteeView, CommunicationView, CrsView, HearingView, MeetingView, PrintView, RecordView, ReportView, RequirementView } from './index';
+import { BoundRecordView, CommitteeView, CommunicationView, CrsView, HearingView, MeetingView, PrintView, RecordView, ReportView, RequirementView } from './index';
 import { factItems, linkedGroups, linkedItem, withSub } from './recordParts';
 
-jest.mock('@congress/core/browse/amendment', () => ({ useAmendment: jest.fn() }));
 jest.mock('@congress/core/browse/communication', () => ({ useCommunication: jest.fn() }));
 jest.mock('@congress/core/browse/committees', () => ({
   ...jest.requireActual<object>('@congress/core/browse/committees'),
@@ -36,7 +34,6 @@ jest.mock('@congress/core/browse/records', () => ({
 }));
 
 const mocks = [
-  jest.mocked(amendmentHooks.useAmendment),
   jest.mocked(communicationHooks.useCommunication),
   jest.mocked(committeeHooks.useCommittee),
   jest.mocked(committeeHooks.useReport),
@@ -56,7 +53,6 @@ beforeEach(() => mocks.forEach((m) => m.mockReset()));
 
 const set = (fn: unknown, value: unknown) => (fn as jest.Mock).mockReturnValue(value);
 const ok = { isLoading: false, error: undefined };
-const done = { loading: false, error: undefined, data: [] };
 const crumbs = [['Home', '/'], ['Here', null]];
 const facts = [{ k: 'Type', v: 'Bill' }, { k: 'Sponsor', v: 'Wyden', href: '/member/W000779' }];
 const linked = [{ section: 'Related', items: [{ label: 'Item', sub: 'sub', href: '/x' }, { label: 'Plain', href: '/y' }] }];
@@ -67,70 +63,6 @@ describe('recordParts', () => {
     expect(linkedItem({ label: 'A', sub: 'b', href: '/a' }).href).toBe('/a');
     expect(linkedGroups([{ section: 'S', items: [{ label: 'A', href: '/a' }] }])[0].section).toBe('S');
     expect(factItems([{ k: 'a', v: 'b', href: '/x' }, { k: 'c', v: 'd' }])).toHaveLength(2);
-  });
-});
-
-describe('AmendmentView', () => {
-  const base = (over = {}) => ({
-    q: ok,
-    name: 'S.Amdt. 1',
-    m: {
-      a: { latestAction: { actionDate: '2025-01-03', text: 'Agreed to' }, cosponsors: { count: 2 }, amendmentsToAmendment: { count: 1 }, textVersions: { count: 1 }, actions: { count: 1 } },
-      target: { href: '/bill/119/hr/1', label: 'H.R. 1', title: 'Big bill' },
-      outcome: ['Adopted', 'law'],
-      crumbs,
-      eyebrow: 'Amendment',
-      title: 'S.Amdt. 1',
-      site: 'https://www.congress.gov/a',
-      facts,
-      linked,
-      apiPath: 'amendment/119/samdt/1',
-      description: 'To change it.',
-      ...over,
-    },
-    actions: done,
-    cosponsors: { ...done, data: [{ bioguideId: 'C000001', fullName: 'Rep. Co [D-OR]', party: 'D', state: 'OR' }] },
-    amendments: done,
-    amendmentItems: [{ key: 'k', href: '/amendment/119/samdt/2', label: 'S.Amdt. 2', text: 'Purpose', latest: 'Latest' }, { key: 'j', href: '/amendment/119/samdt/3', label: 'S.Amdt. 3' }],
-    text: { isLoading: false, error: undefined, data: { textVersions: [{ type: 'Text', date: '2025-01-01', formats: [{ type: 'PDF', url: 'https://x.gov/a.pdf' }] }, {}] } },
-    refs: [],
-  });
-
-  test('a full amendment page', () => {
-    set(amendmentHooks.useAmendment, base());
-    renderWithStore(<AmendmentView congress={119} type="samdt" number="1" />);
-    expect(screen.getByRole('heading', { name: 'S.Amdt. 1' })).toBeInTheDocument();
-    expect(screen.getByText('Adopted')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'H.R. 1' })).toHaveAttribute('href', '/bill/119/hr/1');
-    expect(screen.getByText(/: Big bill/)).toBeInTheDocument();
-    expect(screen.getByText('To change it.')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'S.Amdt. 2' })).toBeInTheDocument();
-    expect(screen.getByText('Purpose')).toBeInTheDocument();
-    expect(screen.getAllByText('Text').length).toBeGreaterThan(0);
-  });
-
-  test('a bare amendment: a target with no link, nothing else', () => {
-    set(amendmentHooks.useAmendment, base({ a: {}, target: { label: 'H.R. 1' }, outcome: null, site: null, description: '' }));
-    renderWithStore(<AmendmentView congress={119} type="samdt" number="1" />);
-    expect(screen.queryByRole('link', { name: 'H.R. 1' })).toBeNull();
-    expect(screen.queryByText('Description')).toBeNull();
-  });
-
-  test('sub-lists with no data yet render empty', () => {
-    const b = base();
-    set(amendmentHooks.useAmendment, { ...b, cosponsors: { loading: false }, text: { isLoading: false, data: undefined } });
-    renderWithStore(<AmendmentView congress={119} type="samdt" number="1" />);
-    expect(screen.getByText('Cosponsors')).toBeInTheDocument();
-  });
-
-  test('no target and loading', () => {
-    set(amendmentHooks.useAmendment, base({ target: null }));
-    const { unmount } = renderWithStore(<AmendmentView congress={119} type="samdt" number="1" />);
-    expect(screen.queryByText(/Amends/)).toBeNull();
-    unmount();
-    set(amendmentHooks.useAmendment, { ...base(), q: { isLoading: true }, m: undefined });
-    renderWithStore(<AmendmentView congress={119} type="samdt" number="1" />);
-    expect(screen.getByText('Loading S.Amdt. 1…')).toBeInTheDocument();
   });
 });
 
@@ -495,32 +427,82 @@ describe('committee pages', () => {
 describe('Record pages', () => {
   const comms = { oldestFirst: false, cfg: { row: () => ({}) }, deps: [], empty: 'None', fetchPage: async () => ({ items: [], total: 0 }), hrefFor: (o: number) => `/x?o=${o}` };
 
-  test('RequirementView active and inactive', () => {
-    set(detailHooks.useSubList, { q: { loading: false }, items: [], details: new Map(), total: 0, pageSize: 50, paged: false });
-    const m = { crumbs, eyebrow: 'Requirement', active: true, title: 'Req 1', facts, apiPath: 'house-requirement/1' };
-    set(recordHooks.useRequirement, { q: ok, m, comms });
-    const { unmount } = renderWithStore(<RequirementView number={1} offset={0} />);
-    expect(screen.getByText('Active')).toBeInTheDocument();
-    unmount();
-    set(recordHooks.useRequirement, { q: ok, m: { ...m, active: false }, comms });
-    renderWithStore(<RequirementView number={1} offset={0} />);
+  test('RequirementView: the matched communications, newest first', async () => {
+    const m = { band: { number: 'House requirement 8070', status: '1 communication has been matched to it.' }, title: 'Review of rules', glance: [{ label: 'Status', values: [{ text: 'Inactive' }] }], apiPath: 'house-requirement/8070' };
+    const cfg = { keyOf: () => 'k', row: () => ({ href: '/house-communication/119/ec/1', num: 'EC-1', title: 'A rule' }) };
+    const refresh = jest.fn();
+    set(recordHooks.useRequirement, { q: ok, m, comms: { ...comms, cfg }, allHref: '/browse/house-communications', refresh });
+    const list = (over = {}) => set(detailHooks.useSubList, { q: { loading: false }, items: [{}], details: new Map(), total: 120, pageSize: 50, ...over });
+    list();
+    const view = <RequirementView number={8070} offset={0} />;
+    const { rerender } = renderWithStore(view);
+    expect(screen.getByRole('heading', { level: 1, name: 'Review of rules' })).toBeInTheDocument();
     expect(screen.getByText('Inactive')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'A rule' })).toHaveAttribute('href', '/house-communication/119/ec/1');
+    expect(screen.getByText('Page 1 of 3')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Older' })).toHaveAttribute('href', '/x?o=50');
+    expect(screen.getByRole('link', { name: 'All House communications' })).toHaveAttribute('href', '/browse/house-communications');
+
+    list({ q: { loading: true } });
+    rerender(<RequirementView number={8070} offset={0} />);
+    expect(screen.getByText('Loading communications')).toBeInTheDocument();
+
+    list({ q: { loading: false, error: new Error('boom') } });
+    rerender(<RequirementView number={8070} offset={0} />);
+    expect(screen.getByRole('alert')).toHaveTextContent('boom');
+    await userEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    expect(refresh).toHaveBeenCalled();
+
+    list({ items: [], total: 0 });
+    rerender(<RequirementView number={8070} offset={0} />);
+    expect(screen.getByText('None')).toBeInTheDocument();
+
+    list({ items: [], total: 120 });
+    rerender(<RequirementView number={8070} offset={500} />);
+    expect(screen.getByText('There are no communications on this page.')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Newer' })).toBeInTheDocument();
   });
 
-  const crs = (over = {}) => ({ crumbs, eyebrow: 'CRS', status: 'Active', title: 'A report', facts, linked, apiPath: 'crsreport/R1', formats: [{ url: 'https://www.congress.gov/crs.pdf', label: 'PDF' }], summary: '<p>Sum</p>', summaryHtml: true, topics: ['Tax'], nothing: false, ...over });
-  test('CrsView variations', () => {
-    set(recordHooks.useCrsReport, { q: ok, m: crs() });
+  const crs = (over = {}) => ({
+    band: { number: 'CRS Report R1', status: 'Published June 3' },
+    title: 'A report',
+    read: [{ label: 'Read the report', url: 'https://x.gov/a' }, { label: 'Open the PDF', url: 'https://x.gov/a.pdf' }],
+    glance: [{ label: 'Number', values: [{ text: 'R1' }] }],
+    linked: [
+      { section: 'Related legislation', items: [{ href: '/bill/119/hr/1', label: 'H.R. 1', sub: 'A bill' }] },
+      { section: 'Laws', items: [{ label: 'Public Law 119-1' }] },
+      { section: 'Empty group', items: [] },
+    ],
+    summary: '<p>Sum</p>',
+    summaryHtml: true,
+    topics: ['Tax'],
+    nothing: false,
+    apiPath: 'crsreport/R1',
+    ...over,
+  });
+  test('CrsView: read it, the record and the other reports', () => {
+    const other = { href: '/crsreport/R2', number: 'R2', title: 'Another', type: 'Report', status: 'Active', date: 'Dec 30' };
+    set(recordHooks.useCrsReport, { q: ok, m: crs(), others: [other, { ...other, href: '/crsreport/R3', number: 'R3', status: '', date: '' }], allHref: '/browse/crs' });
     const { unmount } = renderWithStore(<CrsView id="R1" />);
-    expect(screen.getByText('Summary')).toBeInTheDocument();
-    expect(screen.getByText('Tax')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Read the report' })).toHaveAttribute('href', 'https://x.gov/a');
+    expect(screen.getByRole('link', { name: 'Open the PDF' })).toBeInTheDocument();
+    expect(screen.getByText('Sum')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'H.R. 1' })).toHaveAttribute('href', '/bill/119/hr/1');
+    expect(screen.getByText('Public Law 119-1')).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Empty group' })).toBeNull();
+    expect(screen.getByRole('heading', { name: 'Other reports' })).toBeInTheDocument();
+    expect(screen.getAllByRole('link', { name: 'Another' })[0]).toHaveAttribute('href', '/crsreport/R2');
+    expect(screen.getByRole('link', { name: 'All CRS reports' })).toHaveAttribute('href', '/browse/crs');
     unmount();
-    set(recordHooks.useCrsReport, { q: ok, m: crs({ summaryHtml: false, summary: 'Plain summary', status: '' }) });
+    set(recordHooks.useCrsReport, { q: ok, m: crs({ summaryHtml: false, summary: 'Plain summary' }), others: [], allHref: '/browse/crs' });
     const r2 = renderWithStore(<CrsView id="R1" />);
     expect(screen.getByText('Plain summary')).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Other reports' })).toBeNull();
     r2.unmount();
-    set(recordHooks.useCrsReport, { q: ok, m: crs({ formats: [], summary: '', topics: [], nothing: true }) });
+    set(recordHooks.useCrsReport, { q: ok, m: crs({ read: [], summary: null, topics: [], linked: [], nothing: true }), others: [], allHref: '/browse/crs' });
     renderWithStore(<CrsView id="R1" />);
     expect(screen.getByText('No documents have been published for this record yet.')).toBeInTheDocument();
+    for (const name of ['Read it', 'Summary', 'Topics']) expect(screen.queryByRole('heading', { name })).toBeNull();
   });
 
   const card = (over = {}) => ({ key: 'senate', name: 'Senate', range: 'S1-S10', pages: 10, share: 1, color: 'red', pdf: [{ url: 'https://x.gov/p.pdf', label: 'PDF' }], text: [{ url: 'https://x.gov/t', label: 'Text' }], ...over });
