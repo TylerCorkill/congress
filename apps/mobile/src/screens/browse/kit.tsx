@@ -509,7 +509,7 @@ export function CitedText({ text, congress, date, token = 'control', lead }: { t
       ) : null}
       {segs.map((s, i) =>
         s.href ? (
-          <Text key={i} token={token} tone="accent" accessibilityRole="link" onPress={() => go(s.href)}>
+          <Text key={i} token={token} tone="accent" accessibilityRole="link" onPress={() => go(s.href)} style={{ textDecorationLine: 'underline' }}>
             {s.text}
           </Text>
         ) : (
