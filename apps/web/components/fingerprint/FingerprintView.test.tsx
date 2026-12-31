@@ -51,7 +51,6 @@ describe('FingerprintView', () => {
     expect(screen.queryByRole('button', { name: 'Show all' })).toBeNull();
     expect(screen.getByRole('region', { name: 'By party' })).toBeInTheDocument();
     expect(screen.getByRole('region', { name: 'By state' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Democrats →' })).toHaveAttribute('href', `/fingerprint/${c}?party=D`);
     const stages = within(screen.getByRole('list', { name: 'Where they stand' })).getAllByRole('listitem');
     expect(stages.map((li) => li.textContent?.replace(/, \d+$/, ''))).toEqual(['Introduced only', 'In committee', 'Passed a chamber', 'Became law']);
     expect(screen.getByRole('heading', { name: 'Introduced per month' })).toBeInTheDocument();
@@ -202,32 +201,128 @@ describe('FingerprintView', () => {
     expect(heading).toHaveFocus();
   });
 
-  test('a party: share of each area and by state', async () => {
+  const scoped = (c: number, scope: Partial<{ party: 'D' | 'R' | 'I' | ''; state: string; chamber: 'house' | 'senate' | '' }>) => (
+    <FingerprintView {...params(c, { scope: { party: '', state: '', chamber: '', ...scope } })} />
+  );
+  const headings = () => screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent);
+  const region = (name: string) => screen.getByRole('region', { name });
+  const after = ['Where they stand', 'Introduced per month'];
+
+  test.each([
+    ['the whole Congress', {}, ['By state', 'By party']],
+    ['one chamber', { chamber: 'house' as const }, ['By state', 'By party']],
+    ['Democrats', { party: 'D' as const }, ['By state', 'Share of each area']],
+    ['Republicans', { party: 'R' as const }, ['By state', 'Share of each area']],
+    ['Independents', { party: 'I' as const }, ['By state', 'Share of each area']],
+  ])('%s: its sections in order', async (_, scope, sections) => {
     const c = fresh();
     stub = serve(c);
-    renderWithStore(<FingerprintView {...params(c, { scope: { party: 'R', state: '', chamber: 'house' } })} />);
-    expect(await screen.findByRole('region', { name: 'Share of each area' })).toBeInTheDocument();
-    expect(screen.getByRole('region', { name: 'By state' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 1, name: 'What Republicans worked on' })).toBeInTheDocument();
+    renderWithStore(scoped(c, scope));
+    await screen.findByRole('region', { name: 'Totals' });
+    expect(headings()).toEqual(['By subject', ...sections, ...after]);
+  });
+
+  test.each([
+    ['a state', { state: 'TX' }, ['Compared with the whole Congress', 'By party'], 'Delegation'],
+    ['a party in a state', { state: 'TX', party: 'R' as const }, ['Compared with all Republicans'], 'Texas Republicans'],
+  ])('%s: its sections in order, its members last but for the stages and months', async (_, scope, sections, members) => {
+    const c = fresh();
+    stub = serve(c);
+    renderWithStore(scoped(c, scope));
+    await screen.findByRole('region', { name: 'Totals' });
+    expect(headings()).toEqual(['By subject', ...sections, members, ...after]);
+  });
+
+  test('the whole Congress: the counts by party, the two-sided bars and the links to each party', async () => {
+    const c = fresh();
+    stub = serve(c);
+    renderWithStore(scoped(c, {}));
+    await screen.findByRole('region', { name: 'Totals' });
+    const byParty = region('By party');
+    const counts = within(byParty).getAllByRole('listitem').map((li) => li.textContent);
+    expect(counts).toEqual(['Republicans 3', 'Democrats 2', 'Independents 1']);
+    expect(within(byParty).getByRole('table')).toBeInTheDocument();
+    expect(within(byParty).getByRole('link', { name: 'Democrats’ fingerprint' })).toHaveAttribute('href', `/fingerprint/${c}?party=D`);
+    expect(within(byParty).getByRole('link', { name: 'Republicans’ fingerprint' })).toHaveAttribute('href', `/fingerprint/${c}?party=R`);
+    expect(within(byParty).getByText('Independents sponsored 1 bill, not shown here.')).toBeInTheDocument();
+    expect(within(byParty).getByRole('link', { name: 'Independents’ fingerprint' })).toHaveAttribute('href', `/fingerprint/${c}?party=I`);
+  });
+
+  test('no independents: the sentence says so, with no link', async () => {
+    const c = fresh();
+    stub = stubFetch({ [`/api/fingerprint/${c}`]: { body: fingerprint({ congress: c, bills: [fpBill()] }) } });
+    renderWithStore(scoped(c, {}));
+    expect(await screen.findByText('No Independent sponsored a bill in this scope.')).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Independents’ fingerprint' })).toBeNull();
+  });
+
+  test('the map opens on total bills and can show bills per member, territories included', async () => {
+    const user = userEvent.setup();
+    const c = fresh();
+    stub = serve(c);
+    renderWithStore(scoped(c, {}));
+    await screen.findByRole('region', { name: 'Totals' });
+    const map = region('By state');
+    const texas = () => within(map).getByRole('link', { name: /^TX/ });
+    expect(within(map).getByRole('radio', { name: 'Total' })).toBeChecked();
+    expect(texas()).toHaveAttribute('href', `/fingerprint/${c}?state=TX`);
+    expect(texas()).toHaveTextContent('TX 3');
+    expect(within(map).getByRole('link', { name: /^GU/ })).toHaveAttribute('href', `/fingerprint/${c}?state=GU`);
+    expect(within(map).getByText('bills')).toBeInTheDocument();
+    await user.click(within(map).getByRole('radio', { name: 'Per member' }));
+    expect(texas()).toHaveTextContent('TX 1.5');
+    expect(within(map).getByText('bills per member')).toBeInTheDocument();
+    expect(within(map).getByText(/Bills per member of each state/)).toBeInTheDocument();
+  });
+
+  test('a party: its share of each area, against half', async () => {
+    const c = fresh();
+    const bills = [...Array.from({ length: 15 }, (_, i) => fpBill({ number: `${i}`, member: 1 })), ...Array.from({ length: 5 }, (_, i) => fpBill({ number: `9${i}` }))];
+    stub = stubFetch({ [`/api/fingerprint/${c}`]: { body: fingerprint({ congress: c, bills }) } });
+    renderWithStore(scoped(c, { party: 'R' }));
+    await screen.findByRole('region', { name: 'Totals' });
+    const share = region('Share of each area');
+    expect(within(share).getByRole('listitem')).toHaveTextContent('Taxation75%');
+    expect(within(share).getByText('The line marks half.')).toBeInTheDocument();
     expect(screen.queryByRole('region', { name: 'By party' })).toBeNull();
   });
 
-  test('a state: the comparison and its delegation', async () => {
+  test('a state: the comparison, the two-sided bars and its members by name', async () => {
     const c = fresh();
     stub = serve(c);
-    renderWithStore(<FingerprintView {...params(c, { scope: { party: '', state: 'TX', chamber: '' } })} />);
-    expect(await screen.findByRole('region', { name: 'Delegation' })).toBeInTheDocument();
-    expect(screen.getByRole('region', { name: 'Compared with the whole Congress' })).toBeInTheDocument();
+    renderWithStore(scoped(c, { state: 'TX' }));
+    await screen.findByRole('region', { name: 'Totals' });
     expect(screen.getByRole('heading', { level: 1, name: 'What Texas worked on' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Open the Texas delegation' })).toBeInTheDocument();
+    const compare = region('Compared with the whole Congress');
+    expect(within(compare).getByText('The line marks the share for the whole Congress.')).toBeInTheDocument();
+    expect(within(compare).getAllByRole('listitem')[0]).toHaveTextContent(/\d+% vs \d+%/);
+    expect(within(region('By party')).queryByText('Republicans', { selector: 'li b' })).toBeNull();
+    expect(within(region('By party')).getByRole('link', { name: 'Republicans’ fingerprint' })).toHaveAttribute('href', `/fingerprint/${c}?party=R&state=TX`);
+    const members = region('Delegation');
+    const rows = within(members).getAllByRole('listitem');
+    expect(rows).toHaveLength(2);
+    expect(rows[0]).toHaveTextContent('Jodey C. Arrington (R-TX)2 bills, House, District 19, most in Health');
+    expect(rows[1]).toHaveTextContent('John Cornyn (R-TX)1 bill, Senate, most in Taxation');
+    expect(within(members).getByRole('link', { name: 'John Cornyn' })).toHaveAttribute('href', '/member/C001056');
+    expect(within(members).queryByRole('img')).toBeNull();
   });
 
   test('a party within a state, in one chamber', async () => {
     const c = fresh();
     stub = serve(c);
-    renderWithStore(<FingerprintView {...params(c, { scope: { party: 'R', state: 'TX', chamber: 'senate' } })} />);
-    expect(await screen.findByRole('region', { name: 'Texas Republicans' })).toBeInTheDocument();
-    expect(screen.getByRole('region', { name: 'Compared with all Republicans' })).toBeInTheDocument();
+    renderWithStore(scoped(c, { party: 'R', state: 'TX', chamber: 'senate' }));
+    await screen.findByRole('region', { name: 'Totals' });
+    expect(within(region('Texas Republicans')).getAllByRole('listitem')).toHaveLength(1);
+    expect(region('Compared with all Republicans')).toBeInTheDocument();
+  });
+
+  test('a state with nobody in it has the notice and no sections', async () => {
+    const c = fresh();
+    stub = serve(c);
+    renderWithStore(scoped(c, { state: 'WY' }));
+    expect(await screen.findByText('No bills or resolutions for this choice.')).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { level: 2 })).toBeNull();
   });
 
   test('a choice with no bills: tiles of zero and one notice', async () => {
@@ -315,39 +410,11 @@ describe('FingerprintView', () => {
     expect(await screen.findByRole('region', { name: 'Totals' })).toBeInTheDocument();
   });
 
-  test('the state tile map can switch between per member and total', async () => {
-    const user = userEvent.setup();
-    const c = fresh();
-    stub = serve(c);
-    const { unmount } = renderWithStore(<FingerprintView {...params(c)} />);
-    await screen.findByRole('region', { name: 'By state' });
-    expect(screen.getByText(/Bills per member of each state/)).toBeInTheDocument();
-    await user.click(screen.getByRole('radio', { name: 'Total' }));
-    expect(screen.getByText(/Bills sponsored by each state/)).toBeInTheDocument();
-    unmount();
-    const c2 = fresh();
-    stub = serve(c2);
-    renderWithStore(<FingerprintView {...params(c2, { scope: { party: 'D', state: '', chamber: '' } })} />);
-    expect(await screen.findByText(/Bills per Democratic member/)).toBeInTheDocument();
-  });
-
   test('a House sponsor is told by party and state, without the district', async () => {
     const c = fresh();
     stub = serve(c);
     renderWithStore(<FingerprintView {...params(c, { area: 'Health' })} />);
     expect((await screen.findAllByTestId('bill-row'))[0]).toHaveTextContent('Jodey C. Arrington (R-TX)');
-  });
-
-  test('independents: none, one or several', async () => {
-    const c = fresh();
-    stub = stubFetch({ [`/api/fingerprint/${c}`]: { body: fingerprint({ congress: c, bills: [fpBill(), fpBill({ number: '2', member: 1 })] }) } });
-    const first = renderWithStore(<FingerprintView {...params(c)} />);
-    expect(await screen.findByText('No Independent sponsored a bill in this scope.')).toBeInTheDocument();
-    first.unmount();
-    const c2 = fresh();
-    stub = stubFetch({ [`/api/fingerprint/${c2}`]: { body: fingerprint({ congress: c2, bills: [fpBill({ member: 3 }), fpBill({ member: 3, number: '2' })] }) } });
-    renderWithStore(<FingerprintView {...params(c2)} />);
-    expect(await screen.findByText(/Independents sponsored 2 bills/)).toBeInTheDocument();
   });
 
   test('the current Congress is cached for a day; no clock yet means no "updated" text', async () => {

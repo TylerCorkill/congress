@@ -233,7 +233,7 @@ export function sectionWords({ party, state, chamber }: FPScope, filling: boolea
       ] as ['total' | 'per', string][],
       units: { total: 'bills', per: 'bills per member' },
     },
-    bothParties: { title: 'By party', blurb: 'Bills sponsored in the ten largest policy areas. Pick a side to open that party’s fingerprint.' },
+    bothParties: { title: 'By party', blurb: 'Bills sponsored in the ten largest policy areas.' },
     share: {
       title: 'Share of each area',
       blurb: party ? `Of all bills in a policy area this Congress, the share ${PARTY_NAME[party]} sponsored. Areas with at least 20 bills.` : '',

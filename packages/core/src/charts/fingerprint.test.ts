@@ -217,6 +217,6 @@ describe('compareRows / compareBlurb', () => {
   test('blurb', () => {
     expect(HALF_LINE_NOTE).toBe('The line marks half.');
     expect(compareLineNote('all Democrats')).toBe('The line marks the share for all Democrats.');
-    expect(compareBlurb('Texas', 'the nation')).toBe('Share of bills in each policy area (no policy area yet left out). A bar past the line: a bigger share of Texas’s bills than of the nation’s.');
+    expect(compareBlurb('Texas', 'the nation')).toBe('Share of bills in each policy area (no policy area yet left out). A bar past the line: a bigger share for Texas than for the nation.');
   });
 });

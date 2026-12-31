@@ -1,23 +1,23 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { BarList, Button, ComboBox, ErrorBox, LinkButton, LoadingRows, Notice, Pager, ProgressBar, RecordList, Select, StatTiles, type ListRecord } from '@congress/ui';
 import { monthBuckets, NO_AREA, type FPChamber, type FPParty } from '@congress/core/fingerprint';
 import { FAILED_TITLE, KEY_TITLE, SHOW_ALL, SHOW_FEWER, SUBJECTS_SHOWN } from '@congress/core/fingerprintWords';
-import { currentCongress, PAGE_SIZE } from '@congress/core/format';
+import { currentCongress, PAGE_SIZE, type PartyKey } from '@congress/core/format';
 import { toError } from '@congress/core/fetching';
 import { useFingerprintView, type FingerprintParams } from '@congress/core/views/fingerprint';
 import { MonthBars } from '../charts/viz';
 import { ListHeader, ListPage } from '../page';
 import { ago, useClock } from '../shell/Chrome';
 import { NothingYet } from '../ui';
-import { ByParty, Compare, Delegation, ShareOfAreas, StateMap } from './panels';
+import { ByParty, Compare, Delegation, Section, ShareOfAreas, StateMap } from './panels';
 
 // /fingerprint/{congress}?party=&state=&chamber=&area=&offset=: what a whole Congress, a party,
 // a state's delegation or a party within a state works on. The data and words come from
 // useFingerprintView (@congress/core/views/fingerprint); the phone app's screen says the same.
-// The sections beside the subject bars (./panels) are not yet restyled.
+// The sections about who introduced the bills are drawn by ./panels.
 
 type View = ReturnType<typeof useFingerprintView>;
 type Loaded = NonNullable<View['view']>;
@@ -114,7 +114,8 @@ function Loaded({ v, view }: { v: View; view: Loaded }) {
 
       <p className="m-0 flex flex-wrap items-center gap-x-4 text-small text-muted">
         <span>{v.builtFrom(v.at && clock ? ago(v.at, clock) : '')}</span>
-        <Button variant="quiet" onPress={v.rebuild}>
+        {/* pulled back by the quiet button's padding, so its words line up with the sentence above */}
+        <Button variant="quiet" className="-ml-2.25" onPress={v.rebuild}>
           Rebuild
         </Button>
       </p>
@@ -129,7 +130,25 @@ function Bills({ v, view }: { v: View; view: Loaded }) {
   const { fp, members, bills, congressBills, list, subjects, words } = view;
   const picked = list?.title ?? null;
   const stateHref = (s: string) => href({ state: s, area: '', offset: 0 });
-  const partyHref = (p: FPParty) => href({ party: p, area: '', offset: 0 });
+  // beside the subject bars, in the order view.sections names them
+  const panel = {
+    map: <StateMap key="map" fp={fp} members={members} bills={bills} party={party} words={words.map} stateHref={stateHref} />,
+    // the counts by party sit under the same heading as the two-sided bars
+    partySplit: null,
+    bothParties: (
+      <ByParty
+        key="bothParties"
+        fp={fp}
+        bills={bills}
+        words={words.bothParties}
+        counts={view.sections.includes('partySplit') ? view.partyCounts : null}
+        links={view.partyLinks}
+        independents={view.independents}
+      />
+    ),
+    share: <ShareOfAreas key="share" fp={fp} party={party as PartyKey} bills={bills} all={congressBills} words={words.share} />,
+    compare: <Compare key="compare" fp={fp} words={words.compare} bills={bills} base={view.partyBase} />,
+  };
 
   // "Show all" isn't in the address. It starts open when the address names a later subject.
   const [all, setAll] = useState<boolean | null>(null);
@@ -206,19 +225,7 @@ function Bills({ v, view }: { v: View; view: Loaded }) {
           )}
         </section>
 
-        <div className="flex min-w-0 flex-col gap-6">
-          {!state && (
-            <>
-              {party ? (
-                <ShareOfAreas fp={fp} party={party} bills={bills} all={congressBills} />
-              ) : (
-                <ByParty fp={fp} bills={bills} partyHref={partyHref} />
-              )}
-              <StateMap fp={fp} members={members} bills={bills} party={party} stateHref={stateHref} />
-            </>
-          )}
-          {state && <Compare fp={fp} title={words.compare.title} who={words.compare.who} against={words.compare.against} bills={bills} base={view.partyBase} />}
-        </div>
+        <div className="flex min-w-0 flex-col gap-11.5 desktop:gap-15">{view.sections.map((id) => panel[id])}</div>
       </div>
 
       {list && (
@@ -239,7 +246,7 @@ function Bills({ v, view }: { v: View; view: Loaded }) {
         </section>
       )}
 
-      {state && <Delegation fp={fp} title={words.members.title} members={members} bills={bills} />}
+      {view.delegation && <Delegation rows={view.delegation} words={words.members} />}
 
       <Section title="Where they stand">
         <div className="max-w-[45rem]">
@@ -252,15 +259,6 @@ function Bills({ v, view }: { v: View; view: Loaded }) {
         </div>
       </Section>
     </>
-  );
-}
-
-function Section({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section aria-label={title} className="flex min-w-0 flex-col gap-5">
-      <h2 className={sectionTitle}>{title}</h2>
-      {children}
-    </section>
   );
 }
 
