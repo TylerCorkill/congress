@@ -36,6 +36,7 @@ import {
   Tabs,
 } from '@congress/ui';
 import { VoteBody } from '../../views/votes/parts';
+import { Held } from '../../keepFocus';
 import { Main, SubList } from './shared';
 import { GlanceFrame, linkGroups, LinksFrame } from './pageParts';
 
@@ -163,25 +164,30 @@ function CommitteeSubList({ tab, chamber, code, offset, hrefFor }: { tab: Commit
 
 // "Read it": nothing while loading; a failed request is not "none published".
 function ReadIt({ title = 'Read it', links, text }: { title?: string; links: ReadLink[]; text?: { isLoading: boolean; error?: unknown; refetch: () => unknown } }) {
-  if (text?.isLoading) return null;
   return (
-    <RecordSection title={title}>
-      {text?.error ? (
-        <Notice urgent title="The text can’t be shown" action={<Button onPress={() => void text.refetch()}>Try again</Button>}>
-          {toError(text.error).message}
-        </Notice>
-      ) : links.length ? (
-        <div className="flex flex-wrap gap-3">
-          {links.map((l, i) => (
-            <LinkButton key={`${l.label}-${l.url}`} variant={i ? 'secondary' : 'primary'} href={l.url} target="_blank" rel="noopener">
-              {l.label}
-            </LinkButton>
-          ))}
-        </div>
-      ) : (
-        <p className="m-0 text-muted">{NO_RECORD_TEXT}</p>
-      )}
-    </RecordSection>
+    <Held>
+      {(keep) =>
+        text?.isLoading ? null : (
+          <RecordSection title={title}>
+            {text?.error ? (
+              <Notice urgent title="The text can’t be shown" action={<Button onPress={keep(() => void text.refetch())}>Try again</Button>}>
+                {toError(text.error).message}
+              </Notice>
+            ) : links.length ? (
+              <div className="flex flex-wrap gap-3">
+                {links.map((l, i) => (
+                  <LinkButton key={`${l.label}-${l.url}`} variant={i ? 'secondary' : 'primary'} href={l.url} target="_blank" rel="noopener">
+                    {l.label}
+                  </LinkButton>
+                ))}
+              </div>
+            ) : (
+              <p className="m-0 text-muted">{NO_RECORD_TEXT}</p>
+            )}
+          </RecordSection>
+        )
+      }
+    </Held>
   );
 }
 
@@ -388,15 +394,19 @@ export function HearingView({ congress, chamber, jacket }: { congress: number; c
               }
             >
               <ReadIt title="Read the transcript" links={m.readLinks} />
-              {witnessesFailed ? (
-                <RecordSection title="Witnesses">
-                  <Notice urgent title="The witnesses can’t be shown" action={<Button onPress={witnessesFailed.retry}>Try again</Button>}>
-                    {toError(witnessesFailed.error).message}
-                  </Notice>
-                </RecordSection>
-              ) : (
-                <Witnesses list={m.witnesses} />
-              )}
+              <Held>
+                {(keep) =>
+                  witnessesFailed ? (
+                    <RecordSection title="Witnesses">
+                      <Notice urgent title="The witnesses can’t be shown" action={<Button onPress={keep(witnessesFailed.retry)}>Try again</Button>}>
+                        {toError(witnessesFailed.error).message}
+                      </Notice>
+                    </RecordSection>
+                  ) : (
+                    <Witnesses list={m.witnesses} />
+                  )
+                }
+              </Held>
             </DetailLayout>
             <SourceCard apiPath={m.apiPath} />
           </VoteBody>

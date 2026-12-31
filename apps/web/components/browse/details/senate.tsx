@@ -40,7 +40,7 @@ export function NominationView({ congress, id }: { congress: number; id: string 
                 {(page.showNominees || several) && (
                   <RecordSection title="Nominees">
                     <PanelState state={positions} onRetry={refresh}>
-                      {() => <Nominees positions={nominees} onRetry={refresh} />}
+                      {(keep) => <Nominees positions={nominees} onRetry={keep(refresh)} />}
                     </PanelState>
                   </RecordSection>
                 )}
