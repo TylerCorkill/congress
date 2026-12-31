@@ -2,12 +2,12 @@ import { memo, useEffect, useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { useNomination, useTreaty } from '@congress/core/browse/senate';
 import { splitColumns } from '@congress/core/memberList';
-import { Button, DetailLayout, LoadingRows, Notice, ProgressSteps, RecordHero, RecordSection, type ProgressStep } from '@congress/ui';
+import { Button, DetailLayout, Frame, LoadingRows, Notice, ProgressSteps, RecordHero, RecordSection, type ProgressStep } from '@congress/ui';
 import { MIN_TOUCH, Text, useLargeText, useTheme } from '@congress/ui/native';
 import { SafeHtml } from '~/components/SafeHtml';
 import { ScreenScroll, useOpen } from '../kit';
 import { VoteBody } from '../votes/RollCallScreens';
-import { PanelState } from './kit';
+import { Failed, PanelState } from './kit';
 import { GlanceFrame, HeroActions, History, linkGroups, LinksFrame, Main, PageEnd } from './pageParts';
 import { RollCallsPanel } from './RollCalls';
 
@@ -16,7 +16,7 @@ import { RollCallsPanel } from './RollCalls';
 
 // /nomination/{congress}/{id}
 export function NominationScreen({ congress, id }: { congress: number; id: string }) {
-  const { q, m, page, actions, positions, nominees, refs, refresh, refreshing } = useNomination({ congress, id });
+  const { q, m, page, actions, positions, nominees, refs, failures, refresh, refreshing } = useNomination({ congress, id });
   return (
     <Main q={{ ...q, data: page && m && { page, m } }} header={`PN${id}`} title={`Nomination PN${id}`} msg="Loading the nomination…" notFound="Nomination not found." refreshing={refreshing} onRefresh={refresh}>
       {({ page, m }) => {
@@ -29,6 +29,7 @@ export function NominationScreen({ congress, id }: { congress: number; id: strin
                   <>
                     <GlanceFrame facts={page.facts} />
                     <LinksFrame title="Committees and hearings" groups={linkGroups(m.linked)} />
+                    <Failures list={failures} />
                   </>
                 }
               >
@@ -57,6 +58,15 @@ export function NominationScreen({ congress, id }: { congress: number; id: strin
       }}
     </Main>
   );
+}
+
+// The lists beside the page that did not load: the rest of the page stays.
+function Failures({ list }: { list: ReturnType<typeof useNomination>['failures'] }) {
+  return list.map((f) => (
+    <Frame key={f.title} title={f.title}>
+      <Failed error={f.error} onRetry={f.retry} />
+    </Frame>
+  ));
 }
 
 function Progress({ loading, steps, label }: { loading: boolean; steps: ProgressStep[]; label: string }) {
@@ -149,7 +159,7 @@ const Nominee = memo(function Nominee({ name, note }: { name: string; note: stri
 
 // /treaty/{congress}/{number}[/{suffix}]
 export function TreatyScreen({ congress, number, suffix }: { congress: number; number: number; suffix?: string }) {
-  const { q, name, m, page, actions, refs, refresh, refreshing } = useTreaty({ congress, number, suffix });
+  const { q, name, m, page, actions, refs, failures, refresh, refreshing } = useTreaty({ congress, number, suffix });
   return (
     <Main q={{ ...q, data: page && m && { page, m } }} header={name} title={`Treaty Document ${congress}-${number}${suffix ?? ''}`} msg="Loading the treaty…" notFound="Treaty not found." refreshing={refreshing} onRefresh={refresh}>
       {({ page, m }) => {
@@ -163,6 +173,7 @@ export function TreatyScreen({ congress, number, suffix }: { congress: number; n
                   <>
                     <GlanceFrame facts={page.facts} />
                     <LinksFrame title="Committees and documents" groups={linkGroups(m.linked)} />
+                    <Failures list={failures} />
                   </>
                 }
               >

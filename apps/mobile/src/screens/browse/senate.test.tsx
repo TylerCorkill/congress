@@ -106,6 +106,17 @@ describe('NominationScreen', () => {
     expect(await screen.findByText('Nomination not found.')).toBeTruthy();
   });
 
+  test('failed committees and hearings say so beside the rest, and try again', async () => {
+    const boom = { status: 500, body: { error: 'congress.gov is down' } };
+    await nom({ ...nomRoutes(), [`${N}/committees`]: boom, [`${N}/hearings`]: boom });
+    expect(await screen.findByRole('header', { name: 'Committees' })).toBeTruthy();
+    expect(screen.getByRole('header', { name: 'Hearings' })).toBeTruthy();
+    inOrder(['Progress', 'At a glance']);
+    const before = stub.callsTo(`${N}/committees`).length;
+    await fireEvent.press(screen.getAllByRole('button', { name: 'Try again' })[0]!);
+    await waitFor(() => expect(stub.callsTo(`${N}/committees`).length).toBeGreaterThan(before));
+  });
+
   test('a failed history says why and tries again; its citations become links', async () => {
     const { navigator } = await nom({ ...nomRoutes(), [`${N}/actions`]: { status: 500, body: { error: 'no actions' } } });
     expect(await screen.findByText('no actions')).toBeTruthy();
@@ -235,6 +246,15 @@ const tRoutes = (over: object = {}): StubRoutes => ({
 });
 
 describe('TreatyScreen', () => {
+  test('failed committees say so, with another try', async () => {
+    stub = stubFetch({ ...tRoutes(), [`${T}/committees`]: { status: 500, body: { error: 'congress.gov is down' } } });
+    await renderWithStore(<TreatyScreen congress={119} number={2} />);
+    expect(await screen.findByRole('header', { name: 'Committees' })).toBeTruthy();
+    const before = stub.callsTo(`${T}/committees`).length;
+    await fireEvent.press(screen.getByRole('button', { name: 'Try again' }));
+    await waitFor(() => expect(stub.callsTo(`${T}/committees`).length).toBeGreaterThan(before));
+  });
+
   test('treaty 119-2: the parts, the sections and frames in order, "Show all"', async () => {
     stub = stubFetch(tRoutes());
     const { navigator } = await renderWithStore(<TreatyScreen congress={119} number={2} />);
