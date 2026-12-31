@@ -21,7 +21,7 @@ describe('xmlText', () => {
 });
 
 test.each([
-  ['Yea', 'Yes'], ['aye', 'Yes'], ['Nay', 'No'], ['No', 'No'], ['Present', 'Present'], ['Present, Giving Live Pair', 'Present'], ['Not Voting', 'Not Voting'], ['', 'Not Voting'],
+  ['Yea', 'Yes'], ['aye', 'Yes'], ['Yes', 'Yes'], ['Guilty', 'Yes'], ['Nay', 'No'], ['No', 'No'], ['Not Guilty', 'No'], ['Present', 'Present'], ['Present, Giving Live Pair', 'Present'], ['Not Voting', 'Not Voting'], ['', 'Not Voting'],
 ])('normalizeVote(%j)', (v, want) => expect(normalizeVote(v)).toBe(want));
 
 describe('senateVote', () => {
@@ -43,14 +43,45 @@ describe('senateVote', () => {
       document: 'PN1272-5 Extra',
       documentTitle: 'Jane Doe, of Ohio',
       majority: '1/2',
+      questionShort: 'On the Nomination',
+      resultShort: 'Nomination Confirmed',
       members: [
-        { lisId: 'S001', name: 'Al Alpha', party: 'R', state: 'AL', vote: 'Yes' },
-        { lisId: 'S002', name: 'Bea Beta', party: 'D', state: 'CA', vote: 'No' },
-        { lisId: 'S003', name: 'Gamma', party: 'I', state: 'VT', vote: 'Present' },
-        { lisId: 'S004', name: 'Dee Delta', party: 'D', state: 'NY', vote: 'Not Voting' },
+        { lisId: 'S001', name: 'Al Alpha', lastName: 'Alpha', party: 'R', state: 'AL', vote: 'Yes' },
+        { lisId: 'S002', name: 'Bea Beta', lastName: 'Beta', party: 'D', state: 'CA', vote: 'No' },
+        { lisId: 'S003', name: 'Gamma', lastName: 'Gamma', party: 'I', state: 'VT', vote: 'Present' },
+        { lisId: 'S004', name: 'Dee Delta', lastName: 'Delta', party: 'D', state: 'NY', vote: 'Not Voting' },
       ],
     });
-    expect(Object.keys(v)).toEqual(['chamber', 'congress', 'session', 'roll', 'question', 'description', 'result', 'date', 'source', 'document', 'documentTitle', 'majority', 'members']);
+    expect(Object.keys(v)).toEqual(['chamber', 'congress', 'session', 'roll', 'question', 'description', 'result', 'date', 'source', 'document', 'documentTitle', 'majority', 'questionShort', 'resultShort', 'members']);
+  });
+
+  test('an amendment vote; empty tags are left out', async () => {
+    stubFetch(
+      () =>
+        new Response(
+          '<question>On the Amendment</question><amendment><amendment_number>S.Amdt. 6883</amendment_number>' +
+            '<amendment_to_document_number>H.R.  2347</amendment_to_document_number></amendment>',
+        ),
+    );
+    expect(await senateVote(119, 2, 267)).toMatchObject({ questionShort: 'On the Amendment', amendment: 'S.Amdt. 6883', amendmentTo: 'H.R. 2347' });
+    stubFetch(() => new Response('<question/><vote_result></vote_result><amendment><amendment_number/><amendment_to_document_number/></amendment>'));
+    const none = await senateVote(119, 2, 1);
+    for (const k of ['questionShort', 'resultShort', 'amendment', 'amendmentTo']) expect(none).not.toHaveProperty(k);
+  });
+
+  test('impeachment votes count, and other words are kept as cast', async () => {
+    const member = (cast: string) => `<member><last_name>X</last_name><vote_cast>${cast}</vote_cast></member>`;
+    stubFetch(() => new Response(['Guilty', 'Not Guilty', 'Harris', 'Not Voting', ''].map(member).join('') + '<member/><member></member>'));
+    const { members } = await senateVote(116, 2, 33);
+    expect(members.map((m) => [m.vote, m.cast])).toEqual([
+      ['Yes', undefined],
+      ['No', undefined],
+      ['Not Voting', 'Harris'],
+      ['Not Voting', undefined],
+      ['Not Voting', undefined],
+      ['Not Voting', undefined],
+    ]);
+    expect(members.at(-1)).not.toHaveProperty('lastName');
   });
 
   test('leaves out what the XML lacks', async () => {

@@ -11,9 +11,12 @@ export type VoteCast = 'Yes' | 'No' | 'Present' | 'Not Voting';
 
 export type VoteMember = {
   name: string;
+  lastName?: string;
   party: string;
   state: string;
   vote: VoteCast;
+  /** The source's own word when it is none of the known ones (a Speaker candidate); vote is then 'Not Voting'. */
+  cast?: string;
   bioguideId?: string;
   lisId?: string;
 };
@@ -33,6 +36,12 @@ export type RollCall = {
   document?: string;
   documentTitle?: string;
   majority?: string;
+  // Senate only: the short question ("On the Nomination") and result ("Nomination Confirmed"),
+  // and an amendment vote's amendment ("S.Amdt. 6883") and the measure it amends ("H.R. 2347").
+  questionShort?: string;
+  resultShort?: string;
+  amendment?: string;
+  amendmentTo?: string;
   members: VoteMember[];
 };
 
@@ -71,17 +80,26 @@ export function houseRollCall(v: HouseVoteMembers): RollCall {
     members: (v.results || []).map((r) => ({
       bioguideId: r.bioguideID,
       name: [r.firstName, r.lastName].filter(Boolean).join(' '),
+      ...(r.lastName ? { lastName: r.lastName } : {}),
       party: r.voteParty || '',
       state: r.voteState || '',
-      vote: normalizeVote(r.voteCast),
+      ...castOf(r.voteCast),
     })),
   };
 }
 
-// Normalize vote strings across chambers: Yea/Aye -> Yes, Nay/No -> No.
+// The counted vote, plus the source's word when it is none of the known ones (keep in step with
+// apps/web/lib/server/senate.ts).
+function castOf(word: string | undefined): Pick<VoteMember, 'vote' | 'cast'> {
+  const vote = normalizeVote(word);
+  return vote === 'Not Voting' && word && !/^not voting$/i.test(word) ? { vote, cast: word } : { vote };
+}
+
+// Normalize vote strings across chambers: Yea/Aye -> Yes, Nay/No -> No. In an impeachment trial
+// Guilty counts as Yes and Not Guilty as No, as senate.gov counts them.
 export function normalizeVote(v: string | undefined): VoteCast {
-  if (/^(yea|aye)$/i.test(v || '')) return 'Yes';
-  if (/^(nay|no)$/i.test(v || '')) return 'No';
+  if (/^(yes|yea|aye|guilty)$/i.test(v || '')) return 'Yes';
+  if (/^(no|nay|not guilty)$/i.test(v || '')) return 'No';
   if (/present/i.test(v || '')) return 'Present';
   return 'Not Voting';
 }

@@ -5,6 +5,7 @@ import type { RollCall, SenateVoteList, SenateVoteListItem, VoteMember } from '@
 
 export const voteMember = (over: Partial<VoteMember> = {}): VoteMember => ({
   name: 'Wyden',
+  lastName: 'Wyden',
   party: 'D',
   state: 'OR',
   vote: 'Yes',
@@ -26,12 +27,14 @@ export const rollCall = (over: Partial<RollCall> = {}): RollCall => ({
   document: 'PN 100',
   documentTitle: 'Jane Roe, of Ohio, to be a Judge',
   majority: '1/2',
+  questionShort: 'On the Nomination',
+  resultShort: 'Nomination Confirmed',
   members: [
     voteMember(),
-    voteMember({ name: 'Cornyn', party: 'R', state: 'TX', vote: 'Yes', lisId: 'S287', bioguideId: 'C001056' }),
-    voteMember({ name: 'Paul', party: 'R', state: 'KY', vote: 'No', lisId: 'S348', bioguideId: 'P000603' }),
-    voteMember({ name: 'Sanders', party: 'I', state: 'VT', vote: 'Present', lisId: 'S313', bioguideId: 'S000033' }),
-    voteMember({ name: 'Warren', party: 'D', state: 'MA', vote: 'Not Voting', lisId: 'S366', bioguideId: 'W000817' }),
+    voteMember({ name: 'Cornyn', lastName: 'Cornyn', party: 'R', state: 'TX', vote: 'Yes', lisId: 'S287', bioguideId: 'C001056' }),
+    voteMember({ name: 'Paul', lastName: 'Paul', party: 'R', state: 'KY', vote: 'No', lisId: 'S348', bioguideId: 'P000603' }),
+    voteMember({ name: 'Sanders', lastName: 'Sanders', party: 'I', state: 'VT', vote: 'Present', lisId: 'S313', bioguideId: 'S000033' }),
+    voteMember({ name: 'Warren', lastName: 'Warren', party: 'D', state: 'MA', vote: 'Not Voting', lisId: 'S366', bioguideId: 'W000817' }),
   ],
   ...over,
 });

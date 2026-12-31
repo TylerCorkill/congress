@@ -1,5 +1,6 @@
 import { describe, expect, test } from '@jest/globals';
 import type { HouseVoteMembers } from '@congress/api/generated';
+import { houseVoteMembersSpeaker } from '@congress/test-utils/fixtures/houseVotes';
 import {
   crossedSet, houseRollCall, houseShares, houseVoteRow, measureHref, normName, normalizeVote, partyTotalsOf, senateVoteRow,
   tallyByParty, totalsTiles, voteKey, voteOutcome, withBioguide, type RollCall, type VoteMember,
@@ -20,7 +21,7 @@ describe('houseRollCall', () => {
     expect(houseRollCall(v)).toEqual({
       chamber: 'House', congress: 119, session: 1, roll: 7, question: 'On Passage', description: 'Yea-and-Nay', result: 'Passed',
       date: '2025-01-03T12:00:00-05:00', source: 'https://x',
-      members: [{ bioguideId: 'A1', name: 'Ann Lee', party: 'D', state: 'CA', vote: 'Yes' }],
+      members: [{ bioguideId: 'A1', name: 'Ann Lee', lastName: 'Lee', party: 'D', state: 'CA', vote: 'Yes' }],
     });
   });
   test('defaults a sparse record', () => {
@@ -28,11 +29,24 @@ describe('houseRollCall', () => {
     expect(r).toMatchObject({ congress: 0, session: 0, roll: 0, question: '', description: '', result: '', date: '', source: '' });
     expect(r.members[0]).toMatchObject({ name: '', party: '', state: '', vote: 'Not Voting' });
     expect(houseRollCall({} as HouseVoteMembers).members).toEqual([]);
+    expect(r.members[0]).not.toHaveProperty('lastName');
+    expect(r.members[0]).not.toHaveProperty('cast');
+  });
+  test('keeps a candidate name as cast, and nothing for Present or Not Voting', () => {
+    const { members } = houseRollCall(houseVoteMembersSpeaker());
+    expect(members.map((x) => [x.lastName, x.vote, x.cast])).toEqual([
+      ['Arrington', 'Not Voting', 'Johnson (LA)'],
+      ['Pelosi', 'Not Voting', 'Jeffries'],
+      ['Present', 'Present', undefined],
+      ['Absent', 'Not Voting', undefined],
+    ]);
+    expect(members[3]).not.toHaveProperty('cast');
   });
 });
 
 test.each([
-  ['Yea', 'Yes'], ['AYE', 'Yes'], ['Nay', 'No'], ['no', 'No'], ['Present', 'Present'], ['Not Voting', 'Not Voting'], [undefined, 'Not Voting'],
+  ['Yea', 'Yes'], ['AYE', 'Yes'], ['Yes', 'Yes'], ['Guilty', 'Yes'], ['Nay', 'No'], ['no', 'No'], ['Not Guilty', 'No'], ['Present', 'Present'],
+  ['Not Voting', 'Not Voting'], ['Jeffries', 'Not Voting'], [undefined, 'Not Voting'],
 ])('normalizeVote(%s) = %s', (input, out) => {
   expect(normalizeVote(input)).toBe(out);
 });

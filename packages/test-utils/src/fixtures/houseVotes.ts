@@ -89,6 +89,20 @@ export const houseVoteMembers = (over: Partial<HouseVoteMembers> = {}): HouseVot
   ...over,
 });
 
+/** The election of the Speaker: members vote a candidate's name. */
+export const houseVoteMembersSpeaker = (over: Partial<HouseVoteMembers> = {}): HouseVoteMembers =>
+  houseVoteMembers({
+    voteQuestion: 'Election of the Speaker',
+    result: 'Johnson (LA)',
+    results: [
+      { bioguideID: 'A000375', firstName: 'Jodey', lastName: 'Arrington', voteCast: 'Johnson (LA)', voteParty: 'R', voteState: 'TX' },
+      { bioguideID: 'P000197', firstName: 'Nancy', lastName: 'Pelosi', voteCast: 'Jeffries', voteParty: 'D', voteState: 'CA' },
+      { bioguideID: 'M000001', firstName: 'Pat', lastName: 'Present', voteCast: 'Present', voteParty: 'I', voteState: 'VT' },
+      { bioguideID: 'N000001', firstName: 'Nora', lastName: 'Absent', voteCast: 'Not Voting', voteParty: 'D', voteState: 'NY' },
+    ],
+    ...over,
+  });
+
 /** No result rows and none of the optional fields. */
 export const houseVoteMembersSparse = (over: Partial<HouseVoteMembers> = {}): HouseVoteMembers => ({
   ...houseVoteDetailSparse(),
