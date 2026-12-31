@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
 import type { DataTable, LegendItem, Scene } from '@congress/core/charts/scene';
 import { useTheme } from '~/theme';
@@ -26,17 +26,20 @@ export function useChartWidth() {
 }
 
 /** A measured chart: `scene` (null until there is a width) drawn as one accessible image,
- *  then the "View as table" toggle. */
+ *  then `legend` and the "View as table" toggle. */
 export function ChartBox<P>({
   scene,
   onLayout,
   onPick,
   table,
+  legend,
 }: {
   scene: Scene<P> | null;
   onLayout: (e: LayoutChangeEvent) => void;
   onPick?: (pick: P) => void;
   table?: () => DataTable;
+  /** Drawn between the chart and the toggle. */
+  legend?: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
   const t = useTheme();
@@ -52,6 +55,7 @@ export function ChartBox<P>({
       >
         {scene && <SceneView scene={scene} onPick={onPick} />}
       </View>
+      {legend}
       {table && (
         <Pressable
           accessibilityRole="button"

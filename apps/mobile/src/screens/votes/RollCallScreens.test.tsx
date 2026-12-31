@@ -1,17 +1,17 @@
 import { afterEach, beforeEach, describe, expect, jest, test } from '@jest/globals';
-import { Dimensions, StyleSheet, type ScaledSize } from 'react-native';
+import { Dimensions, type ScaledSize } from 'react-native';
 import { Stack } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { colors } from '@congress/ui/tokens';
 import { act, fireEvent, renderWithStore, screen, waitFor } from '@congress/test-utils/native';
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import { pressInAll, scrollAndRefresh, tapAll } from '@congress/test-utils/fixtures/mobile-helpers';
-import { houseVote355, houseVoteDetailSparse, houseVoteEnvelope, houseVoteListItemAmendment, houseVoteMembersSpeaker, houseVoteMembersEnvelope, houseVotesEnvelope } from '@congress/test-utils/fixtures/houseVotes';
+import { houseVote355, houseVoteDetailSparse, houseVoteEnvelope, houseVoteListItemAmendment, houseVoteMembers, houseVoteMembersSpeaker, houseVoteMembersEnvelope, houseVotesEnvelope } from '@congress/test-utils/fixtures/houseVotes';
 import { memberListItem, membersEnvelope } from '@congress/test-utils/fixtures/members';
 import { rollCall, senateVote301, senateVoteList, senateVoteListEmpty, senateVoteListItem, voteMember } from '@congress/test-utils/fixtures/senate';
 import { splitSentence, statusSentence } from '@congress/core/voteSentences';
 import { HouseVoteScreen, SenateVoteScreen } from './RollCallScreens';
-import { RollNav, SeatGrid } from './parts';
+import { RollNav } from './parts';
 
 let stub: FetchStub;
 afterEach(() => {
@@ -38,6 +38,20 @@ const members = [
   voteMember({ name: 'Warren', party: 'D', state: 'MA', vote: 'Not Voting', lisId: 'S366', bioguideId: 'W000817' }),
   voteMember({ name: 'Nostate', party: 'D', state: 'ZZ', vote: 'No', lisId: '', bioguideId: '' }),
 ];
+
+// The seat chart: its image, legend and table button, all or none.
+// The chart is the screens' only image.
+const seatImage = () => screen.queryByRole('image');
+const expectNoSeatChart = () => {
+  expect(seatImage()).toBeNull();
+  expect(screen.queryByTestId('seat-legend', { includeHiddenElements: true })).toBeNull();
+  expect(screen.queryByText('View as table')).toBeNull();
+};
+const expectSeatChart = () => {
+  expect(seatImage()).toBeTruthy();
+  expect(screen.getByTestId('seat-legend', { includeHiddenElements: true })).toBeTruthy();
+  expect(screen.getByText('View as table')).toBeTruthy();
+};
 
 // A heading (the band's title, a section's) by name.
 const header = (name: string | RegExp) => screen.queryByRole('header', { name });
@@ -81,7 +95,7 @@ describe('SenateVoteScreen', () => {
     expect(screen.getByLabelText('Republican: 51 yes, 0 no, 2 not voting')).toBeTruthy();
     expect(screen.getByLabelText('Democratic: 0 yes, 44 no, 1 not voting')).toBeTruthy();
     expect(screen.getByLabelText('Total: 51 yes, 46 no, 3 not voting')).toBeTruthy();
-    expect(screen.getByRole('image')).toBeTruthy();
+    expectSeatChart();
     expect(screen.getByText('By party')).toBeTruthy();
     expect(screen.getByText('At a glance')).toBeTruthy();
     expect(screen.getByText('A simple majority')).toBeTruthy();
@@ -104,6 +118,7 @@ describe('SenateVoteScreen', () => {
     await renderWithStore(<SenateVoteScreen congress={119} session={2} roll={301} />, { config: { demoKey: true } });
     expect(header('Senate vote 301')).toBeTruthy();
     expect(screen.getByText('Loading Senate vote 301')).toBeTruthy();
+    expectNoSeatChart();
     expect(screen.queryByTestId('roll-prev')).toBeNull();
     release();
     expect(await screen.findByText(/Senators link to their member pages/)).toBeTruthy();
@@ -116,9 +131,16 @@ describe('SenateVoteScreen', () => {
     await screen.findByText('At a glance');
     expect(screen.queryByText('How the Senate voted')).toBeNull();
     expect(screen.queryByText('By party')).toBeNull();
-    expect(screen.queryByRole('image')).toBeNull();
+    expectNoSeatChart();
     expect(screen.queryByText('Open on senate.gov')).toBeNull();
     expect(screen.queryByText('Needed')).toBeNull();
+  });
+
+  test('nobody voting yes or no: no seat chart', async () => {
+    stub = stubFetch(routes(senateVote301({ members: [voteMember({ vote: 'Present' }), voteMember({ vote: 'Not Voting' })] })));
+    await show();
+    await screen.findByText('How each member voted');
+    expectNoSeatChart();
   });
 
   test('a failing vote: the band, why, previous and next, and Try again', async () => {
@@ -126,6 +148,7 @@ describe('SenateVoteScreen', () => {
     const { navigator } = await show();
     expect(await screen.findByText('This vote can’t be shown')).toBeTruthy();
     expect(screen.getByText('Upstream is down')).toBeTruthy();
+    expectNoSeatChart();
     expect(header('Senate vote 301')).toBeTruthy();
     expect(screen.queryByText('At a glance')).toBeNull();
     await fireEvent.press(screen.getByTestId('roll-next'));
@@ -174,6 +197,10 @@ describe('HouseVoteScreen', () => {
     expect(screen.getByText('Yea-and-Nay')).toBeTruthy();
     expect(screen.queryByText('Needed')).toBeNull();
     expect(screen.getByText('How each member voted')).toBeTruthy();
+    // The chart draws the member list: one yes, one no, one present, one not voting.
+    expectSeatChart();
+    await fireEvent(seatImage()!, 'layout', { nativeEvent: { layout: { width: 358, height: 40, x: 0, y: 0 } } });
+    expect(seatImage()!.props.accessibilityLabel).toMatch(/^4 members, one circle each/);
     expect(screen.getByText('H.R. 11270')).toHaveStyle({ color: colors.light.accent, textDecorationLine: 'underline' });
     await fireEvent.press(screen.getByTestId('measure-link'));
     expect(navigator.push).toHaveBeenLastCalledWith('/bill/119/hr/11270', undefined);
@@ -246,14 +273,27 @@ describe('HouseVoteScreen', () => {
     expect(screen.queryByText(/voted (yes|no)/)).toBeNull();
   });
 
+  test.each([
+    ['an empty member list', []],
+    ['nobody voting yes or no', houseVoteMembers().results!.slice(2)],
+  ])('%s: no seat chart', async (_, results) => {
+    stub = stubFetch(routes(houseVote355(), houseVoteMembersEnvelope(houseVoteMembers({ results }))));
+    await show();
+    await screen.findByLabelText('Name or state');
+    expect(screen.getByText('How the House voted')).toBeTruthy();
+    expectNoSeatChart();
+  });
+
   test('party totals stay while the member votes load and then fail', async () => {
     stub = stubFetch({ ...routes(), [`${H355}/members`]: { status: 500, body: { error: 'Upstream is down' } } });
     const release = stub.hold(`${H355}/members`);
     await show();
     expect(await screen.findByLabelText('376 yes, 43 no')).toBeTruthy();
     expect(screen.getByText('Loading how members voted')).toBeTruthy();
+    expectNoSeatChart();
     release();
     expect(await screen.findByText('Member votes can’t be shown')).toBeTruthy();
+    expectNoSeatChart();
     expect(screen.getByText('Upstream is down')).toBeTruthy();
     expect(screen.getByLabelText('376 yes, 43 no')).toBeTruthy();
     const before = stub.calls.length;
@@ -333,16 +373,4 @@ describe('parts', () => {
     expect(navigator.push).toHaveBeenCalledWith('/x/4', undefined);
   });
 
-  test('SeatGrid draws a dot a senator once measured: party color, filled, ringed or grey', async () => {
-    await renderWithStore(<SeatGrid members={members} />);
-    const grid = screen.getByRole('image');
-    expect(grid.props.accessibilityLabel).toMatch(/^7 seats, filled for Yes, outlined for No, grey for not voting/);
-    await fireEvent(grid, 'layout', { nativeEvent: { layout: { width: 400, height: 100, x: 0, y: 0 } } });
-    const dots = screen.getByRole('image').children.map((d) => StyleSheet.flatten((d as unknown as { props: { style: unknown } }).props.style as never) as { backgroundColor: string; borderColor: string });
-    const c = colors.light;
-    expect(dots).toHaveLength(7);
-    expect(dots).toContainEqual(expect.objectContaining({ backgroundColor: c.dem, borderColor: c.dem }));
-    expect(dots).toContainEqual(expect.objectContaining({ backgroundColor: c.surface, borderColor: c.rep }));
-    expect(dots).toContainEqual(expect.objectContaining({ backgroundColor: c.muted, borderColor: c.muted }));
-  });
 });

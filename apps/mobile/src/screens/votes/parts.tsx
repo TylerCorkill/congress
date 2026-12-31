@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { AccessibilityInfo, Platform, StyleSheet, View } from 'react-native';
-import { PARTY_NAME, partyKey, type PartyKey } from '@congress/core/format';
+import { partyKey } from '@congress/core/format';
 import { countLine, FIRST_ROWS, firstRows, GROUPINGS, isCandidateVote, memberList, partyState, voteChoices, voteWord, type MemberGrouping, type VoteChoice } from '@congress/core/memberList';
 import { memberHref } from '@congress/core/routes';
-import { partyTotalsOf, voteOutcome, type VoteCast, type VoteMember } from '@congress/core/votes';
+import { voteOutcome, type VoteMember } from '@congress/core/votes';
 import { Button, LinkButton, Pill, RadioGroup, SearchField, Select, type PillTone } from '@congress/ui';
 import { MIN_TOUCH, Text, useTheme } from '@congress/ui/native';
 import { RowLink } from '../kit';
@@ -33,42 +33,6 @@ export function RollNav({ roll, last, href }: { roll: number; last?: number; hre
         </LinkButton>
       )}
     </>
-  );
-}
-
-// ---------- the Senate chamber ----------
-
-const PARTY_TOKEN: Record<PartyKey, 'dem' | 'rep' | 'ind'> = { D: 'dem', R: 'rep', I: 'ind' };
-const VOTE_ORDER: Record<VoteCast, number> = { Yes: 0, No: 1, Present: 2, 'Not Voting': 3 };
-
-// One dot per senator, grouped by party (D, I, R) then vote: filled for Yes, a ring for
-// No, grey for present or not voting. 20 to a row, like the web.
-export function SeatGrid({ members }: { members: VoteMember[] }) {
-  const t = useTheme();
-  const [w, setW] = useState(0);
-  const seats = useMemo(
-    () => [...members].sort((a, b) => 'DIR'.indexOf(partyKey(a.party)) - 'DIR'.indexOf(partyKey(b.party)) || VOTE_ORDER[a.vote] - VOTE_ORDER[b.vote]),
-    [members],
-  );
-  const totals = partyTotalsOf(members);
-  const desc = totals.map((r) => `${PARTY_NAME[r.party]}: ${r.yes} yes, ${r.no} no, ${r.present + r.nv} not voting`).join('; ');
-  const gap = t.wide ? 6 : 4;
-  const size = w ? Math.floor((w - gap * 19) / 20) : 0;
-  return (
-    <View
-      accessible
-      accessibilityRole="image"
-      accessibilityLabel={`${members.length} seats, filled for Yes, outlined for No, grey for not voting, colored by party. ${desc}.`}
-      onLayout={(e) => setW(Math.floor(e.nativeEvent.layout.width))}
-      style={{ flexDirection: 'row', flexWrap: 'wrap', gap }}
-    >
-      {size > 0 &&
-        seats.map((m, i) => {
-          const c = t.colors[PARTY_TOKEN[partyKey(m.party)]];
-          const style = m.vote === 'Yes' ? { backgroundColor: c, borderColor: c } : m.vote === 'No' ? { backgroundColor: t.colors.surface, borderColor: c } : { backgroundColor: t.colors.muted, borderColor: t.colors.muted };
-          return <View key={i} style={[{ width: size, height: size, borderRadius: size / 2, borderWidth: 2 }, style]} />;
-        })}
-    </View>
   );
 }
 

@@ -11,7 +11,7 @@ import { useBill, useBillPage } from '@congress/core/views/bill';
 import { useMemberFingerprint } from '@congress/core/views/member';
 import { useVotesView } from '@congress/core/views/votes';
 import { useRollCall } from '@congress/core/views/rollCall';
-import type { RollCall, VoteRef } from '@congress/core/votes';
+import type { RollCall, VoteMember, VoteRef } from '@congress/core/votes';
 import { congressBuckets, monthBuckets, reachRows, type FPItem } from '@congress/core/fingerprint';
 import { progressData, supportData, voteChartRow } from '@congress/core/charts/bill';
 import { calMeetings, houseVotePoints, meetingCalendar, nominationVotes, partyLinePoints, recordIssues, voteMarginBars, type CalMeeting } from '@congress/core/charts/browse';
@@ -34,6 +34,7 @@ import {
   PartyMap,
   ProgressChart,
   RecordChart,
+  SeatChart,
   ShareBar,
   ShareBars,
   StateTileMap,
@@ -165,6 +166,27 @@ function RollCallLoader({ vref, onData }: { vref: VoteRef; onData: (d: RollCall)
   return null;
 }
 
+// ---------- the seat charts of the roll-call screens ----------
+
+// Senators, or representatives, by party: yes, no, not voting.
+const seated = (rows: [string, number, number, number][]): VoteMember[] =>
+  rows.flatMap(([party, ...counts]) =>
+    counts.flatMap((n, i) => Array.from({ length: n }, () => ({ name: '', lastName: '', party, state: '', vote: (['Yes', 'No', 'Not Voting'] as const)[i] }))),
+  );
+const HOUSE_355 = seated([['D', 207, 0, 6], ['I', 1, 0, 0], ['R', 168, 43, 6]]);
+const SENATE_301 = seated([['D', 0, 44, 1], ['I', 0, 2, 0], ['R', 51, 0, 2]]);
+
+/** A live roll call's seats; its fixture when the server can't give it (no API key). */
+function Seats({ title, vref, fixture }: { title: string; vref: VoteRef; fixture: VoteMember[] }) {
+  const { data, error } = useRollCall(vref);
+  const members = data?.members ?? (error ? fixture : null);
+  return (
+    <Section title={data || !error ? title : `${title} (fixture)`}>
+      {members ? <SeatChart members={members} /> : <Waiting what="member votes" />}
+    </Section>
+  );
+}
+
 // ---------- /votes (119th, 1st session) ----------
 
 function VotesCharts() {
@@ -173,6 +195,8 @@ function VotesCharts() {
   const points = useMemo(() => partyLinePoints(v.points), [v.points]);
   return (
     <>
+      <Seats title="Seats · House vote 355" vref={{ chamber: 'House', congress: 119, session: 2, roll: 355 }} fixture={HOUSE_355} />
+      <Seats title="Seats · Senate vote 301" vref={{ chamber: 'Senate', congress: 119, session: 2, roll: 301 }} fixture={SENATE_301} />
       <Section title="Margin of each vote">
         {bars.length ? <MarginBars bars={bars} onSelect={(i) => v.open(v.marginRows[i])} label={`${bars.length} roll calls by date; bar height is Yes minus No, colored by chamber`} /> : <Waiting what="tallies" />}
       </Section>
