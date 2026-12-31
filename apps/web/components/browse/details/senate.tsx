@@ -2,13 +2,12 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import type { RecordGroup } from '@congress/core/browse/details';
 import { useNomination, useTreaty } from '@congress/core/browse/senate';
-import { Button, DetailLayout, Frame, LoadingRows, Notice, ProgressSteps, RecordHero, RecordSection, cx, type ProgressStep } from '@congress/ui';
+import { Button, DetailLayout, LoadingRows, Notice, ProgressSteps, RecordHero, RecordSection, cx, type ProgressStep } from '@congress/ui';
 import { SafeHtml } from '../../ui';
 import { VoteBody } from '../../views/votes/parts';
 import { Main, PanelState, RollCallsPanel } from './shared';
-import { GlanceFrame, HeroActions, History, PageEnd } from './pageParts';
+import { GlanceFrame, HeroActions, History, LinksFrame, PageEnd, linkGroups } from './pageParts';
 
 // Senate section detail pages: nominations and treaties, record pages like a bill's, over
 // `page` of useNomination and useTreaty. Routes mirror the congress.gov API path
@@ -29,7 +28,7 @@ export function NominationView({ congress, id }: { congress: number; id: string 
                 aside={
                   <>
                     <GlanceFrame facts={page.facts} />
-                    <LinkFrame title="Committees and hearings" groups={groups} />
+                    <LinksFrame title="Committees and hearings" groups={linkGroups(groups)} />
                   </>
                 }
               >
@@ -92,35 +91,6 @@ function Nominees({ positions, onRetry }: { positions: ReturnType<typeof useNomi
   );
 }
 
-// Linked records in a frame, grouped; nothing while every group is empty.
-function LinkFrame({ title, groups }: { title: string; groups: RecordGroup[] }) {
-  const shown = groups.filter((g) => g.items.length);
-  if (!shown.length) return null;
-  return (
-    <Frame title={title}>
-      {shown.map((g) => (
-        <div key={g.section} className="border-t border-line py-3">
-          <h3 className="m-0 pb-1 font-sans text-small font-normal text-muted">{g.section}</h3>
-          <ul className="m-0 flex list-none flex-col gap-2 p-0 wrap-anywhere">
-            {g.items.map((it, i) => (
-              <li key={i}>
-                {it.href ? (
-                  <Link href={it.href} className="underline underline-offset-4">
-                    {it.label}
-                  </Link>
-                ) : (
-                  it.label
-                )}
-                {it.sub && <span className="block text-small text-muted">{it.sub}</span>}
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
-    </Frame>
-  );
-}
-
 // ---------- treaty ----------
 
 export function TreatyView({ congress, number, suffix }: { congress: number; number: number; suffix?: string }) {
@@ -138,7 +108,7 @@ export function TreatyView({ congress, number, suffix }: { congress: number; num
                 aside={
                   <>
                     <GlanceFrame facts={page.facts} />
-                    <LinkFrame title="Committees and documents" groups={m.linked.filter((g) => g.section !== 'Votes')} />
+                    <LinksFrame title="Committees and documents" groups={linkGroups(m.linked.filter((g) => g.section !== 'Votes'))} />
                   </>
                 }
               >
