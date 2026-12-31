@@ -10,6 +10,8 @@ import { ErrorBox } from '../ui';
 
 // The Bills list. Data, params and filters come from useBillsView (@congress/core/views/bills).
 
+const linkRing = 'focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-solid focus-visible:outline-accent';
+
 export function BillsView(props: BillsParams) {
   const v = useBillsView(props);
   const { congress, offset, limit, query, total, stale, rows } = v;
@@ -51,15 +53,15 @@ export function BillsView(props: BillsParams) {
           {body}
         </div>
         {!query.error && <Pager offset={offset} size={limit} total={total} hrefFor={v.pageHref} />}
-        <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 pt-3">
-          <p className="m-0 text-small">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 pt-6 tablet:pt-8 desktop:pt-10">
+          <p className="m-0">
             See{' '}
-            <Link href={`/fingerprint/${congress}`} className="underline underline-offset-4">
+            <Link href={`/fingerprint/${congress}`} className={`underline underline-offset-4 ${linkRing}`}>
               what this Congress works on
             </Link>
             , by subject, state and party.
           </p>
-          <a href={v.siteHref} target="_blank" rel="noopener" className="text-small">
+          <a href={v.siteHref} target="_blank" rel="noopener" className={linkRing}>
             Open this list on congress.gov
           </a>
         </div>
@@ -110,7 +112,7 @@ function BillFilters({ v }: { v: ReturnType<typeof useBillsView> }) {
           chips={chips}
           clear={
             v.resetHref && (
-              <Link href={v.resetHref} scroll={false} onClick={() => setQ('')} className="inline-flex min-h-11 items-center underline underline-offset-4">
+              <Link href={v.resetHref} scroll={false} onClick={() => setQ('')} className={`inline-flex min-h-11 items-center underline underline-offset-4 ${linkRing}`}>
                 Clear
               </Link>
             )
