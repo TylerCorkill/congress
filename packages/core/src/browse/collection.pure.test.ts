@@ -6,20 +6,30 @@ describe('HUB', () => {
   test('one card per section', () => {
     expect(HUB.map((s) => [s.key, s.n, s.name])).toEqual(SECTIONS.map((s) => [s.key, s.n, s.name]));
   });
-  test('the Votes tab itself is left out; Bills gains a Laws link', () => {
-    const hrefs = (key: string) => HUB.find((s) => s.key === key)!.links.map((l) => l.href);
-    expect(hrefs('votes')).toEqual(['/votes?chamber=house', '/votes?chamber=senate']);
-    expect(hrefs('bills')).toEqual(['/', '/browse/amendments', '/browse/summaries', '/?type=law']);
-  });
-  test('titles: the hub override, else the collection title, else the tab label', () => {
-    const link = (key: string, href: string) => HUB.find((s) => s.key === key)!.links.find((l) => l.href === href)!;
-    expect(link('bills', '/').title).toBe('Bills and resolutions');
-    expect(link('members', '/members').title).toBe('Members of Congress');
-    expect(link('votes', '/votes?chamber=house').title).toBe('House roll calls');
-    expect(link('bills', '/browse/amendments').title).toBe('Amendments');
-    expect(link('record', '/browse/daily-record').title).toBe('Daily Record');
-    // a tab with neither: the extra "Laws" link
-    expect(link('bills', '/?type=law')).toEqual({ href: '/?type=law', title: 'Laws', blurb: 'Bills that became public or private law.' });
+  test('the links, their names and order, and each section’s introduction', () => {
+    expect(HUB.map((s) => [s.name, s.blurb, s.links.map((l) => `${l.title} ${l.href}`)])).toEqual([
+      ['Bills', 'What members propose, and how far it gets.', ['Bills /', 'Amendments /browse/amendments', 'Summaries /browse/summaries', 'Laws /?type=law']],
+      ['Members', 'Who serves, where they are from and what they work on.', ['All members /members']],
+      ['Votes', 'Every recorded vote in both chambers.', ['All roll calls /votes', 'House /votes?chamber=house', 'Senate /votes?chamber=senate']],
+      [
+        'Committees',
+        'Where bills are studied before the floor.',
+        ['Committees /browse/committees', 'Reports /browse/reports', 'Prints /browse/prints', 'Meetings /browse/meetings', 'Hearings /browse/hearings'],
+      ],
+      ['Senate', 'Business that belongs to the Senate alone.', ['Nominations /browse/nominations', 'Treaties /browse/treaties', 'Communications /browse/senate-communications']],
+      [
+        'Record',
+        'The printed proceedings, research and letters from agencies.',
+        [
+          'Daily Record /browse/daily-record',
+          'Bound Record /browse/bound-record',
+          'CRS reports /browse/crs',
+          'House communications /browse/house-communications',
+          'Requirements /browse/requirements',
+          'Congresses /browse/congresses',
+        ],
+      ],
+    ]);
   });
   test('every link has a blurb', () => {
     for (const s of HUB) for (const l of s.links) expect(l.blurb).toBeTruthy();
