@@ -49,6 +49,16 @@ export const LARGE_TEXT = 1.5;
 /** Whether the system text is large enough (LARGE_TEXT) to lay out for. */
 export const useLargeText = () => useWindowDimensions().fontScale >= LARGE_TEXT;
 
+/**
+ * The largest that system text scaling may draw any text, in points: on a phone a long word in a
+ * title ("Appropriations") still fits a line instead of breaking apart. Body text still grows
+ * to almost three times its size.
+ */
+const LARGEST = { phone: 48, tablet: 96, desktop: 96 } as const;
+
+/** The Dynamic Type cap that keeps text of `fontSize` within LARGEST (never below its own size). */
+export const textCap = (fontSize: number, step: keyof typeof LARGEST) => Math.max(1, LARGEST[step] / fontSize);
+
 /** The smallest touch target (Apple HIG and Material: 44pt / 48dp; 44 here). */
 export const MIN_TOUCH = 44;
 

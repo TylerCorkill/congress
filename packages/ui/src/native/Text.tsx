@@ -2,7 +2,7 @@ import { Children, isValidElement, useContext, useState, type ReactNode } from '
 import { Text as RNText, View, type AccessibilityRole, type StyleProp, type TextProps as RNTextProps, type TextStyle, type ViewStyle } from 'react-native';
 import type { ColorToken, TypeToken } from '../tokens.generated';
 import { FocusRingColor } from './ringColor';
-import { num as numStyle, useTheme, type FontFamily, type FontWeight } from './theme';
+import { num as numStyle, textCap, useTheme, type FontFamily, type FontWeight } from './theme';
 
 // Native-only drawing primitives for screens: the counterparts of the web's
 // `text-body text-muted font-semibold num` class strings and the page background.
@@ -26,21 +26,23 @@ export type TextProps = {
   accessibilityLabel?: string;
   /** Hide from screen readers (decorative text). */
   hidden?: boolean;
-  /** Dynamic Type cap; body text leaves it unset. */
+  /** Dynamic Type cap; by default text stops at 48pt on a phone, 96pt from a tablet up (textCap). */
   maxFontSizeMultiplier?: number;
   style?: StyleProp<TextStyle>;
   children?: ReactNode;
 } & Pick<RNTextProps, 'onPress' | 'ellipsizeMode' | 'testID'>;
 
 /** Text in a type token and a semantic colour: `<Text token="small" tone="muted">`. */
-export function Text({ token = 'body', family, weight, tone = 'text', num, caps, hidden, style, children, ...rest }: TextProps) {
+export function Text({ token = 'body', family, weight, tone = 'text', num, caps, hidden, maxFontSizeMultiplier, style, children, ...rest }: TextProps) {
   const t = useTheme();
+  const type = t.text(token, { family, weight });
   return (
     <RNText
       {...rest}
+      maxFontSizeMultiplier={maxFontSizeMultiplier ?? textCap(type.fontSize!, t.step)}
       accessibilityElementsHidden={hidden}
       importantForAccessibility={hidden ? 'no-hide-descendants' : undefined}
-      style={[t.text(token, { family, weight }), { color: t.colors[tone] }, num && numStyle, caps && { textTransform: 'uppercase' }, style]}
+      style={[type, { color: t.colors[tone] }, num && numStyle, caps && { textTransform: 'uppercase' }, style]}
     >
       {children}
     </RNText>

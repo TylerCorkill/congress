@@ -1,8 +1,9 @@
-import { describe, expect, jest, test } from '@jest/globals';
-import { StyleSheet, Text as RNText, View, useColorScheme } from 'react-native';
+import { afterEach, describe, expect, jest, test } from '@jest/globals';
+import { Dimensions, StyleSheet, Text as RNText, View, useColorScheme } from 'react-native';
 import { act, render, renderHook, screen } from '@congress/test-utils/native';
 import { colors } from '../tokens.generated';
 import { boxChildren, inText, Screen, Text, useFocusRing } from './Text';
+import { textCap } from './theme';
 import { FACES } from './theme';
 
 jest.mock('react-native/Libraries/Utilities/useColorScheme', () => ({ __esModule: true, default: jest.fn(() => 'light') }));
@@ -87,6 +88,30 @@ describe('useFocusRing', () => {
     expect(result.current.ring).toMatchObject({ outlineWidth: 3, outlineColor: colors.light.accent });
     await act(async () => result.current.handlers.onBlur());
     expect(result.current.ring).toBeNull();
+  });
+});
+
+describe('the largest scaled size', () => {
+  const window = Dimensions.get('window');
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+  test.each([
+    [390, 'body', 48],
+    [390, 'display', 48],
+    [820, 'body', 96],
+    [1180, 'display', 96],
+  ] as const)('at %ipx, %s text stops at %ipt', async (width, token, largest) => {
+    jest.spyOn(Dimensions, 'get').mockReturnValue({ ...window, width });
+    await render(<Text token={token}>Big</Text>);
+    const { maxFontSizeMultiplier, style } = screen.getByText('Big').props;
+    expect(maxFontSizeMultiplier * StyleSheet.flatten(style).fontSize).toBeCloseTo(largest);
+  });
+
+  test('never below the text’s own size, and a component’s own cap wins', async () => {
+    expect(textCap(60, 'phone')).toBe(1);
+    await render(<Text maxFontSizeMultiplier={1.3}>Capped</Text>);
+    expect(screen.getByText('Capped').props.maxFontSizeMultiplier).toBe(1.3);
   });
 });
 

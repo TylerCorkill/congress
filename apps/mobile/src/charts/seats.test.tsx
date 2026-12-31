@@ -49,7 +49,7 @@ describe('SeatChart', () => {
     for (const row of table.rows) expect(screen.getByLabelText(row.map((c, i) => `${table.columns[i]}: ${c}`).join(', '))).toBeTruthy();
   });
 
-  test('swatches: a filled dot, a 3pt ring and a small gray dot, in text that wraps with no size cap', async () => {
+  test('swatches: a filled dot, a 3pt ring and a small gray dot, in text that wraps and keeps growing with the system size', async () => {
     await render(<SeatChart members={[voteMember(), voteMember({ party: 'R', vote: 'No' }), voteMember({ vote: 'Present' })]} />);
     const items = legend().children as Node[];
     const swatch = (i: number) => StyleSheet.flatten((items[i].children[0] as Node).props.style as never) as Record<string, unknown>;
@@ -58,7 +58,7 @@ describe('SeatChart', () => {
     expect(swatch(1).backgroundColor).toBeUndefined();
     expect(swatch(2)).toMatchObject({ width: 7, backgroundColor: colors.light.muted });
     expect(StyleSheet.flatten(legend().props.style as never)).toMatchObject({ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' });
-    expect(screen.getByText('Present', hidden).props.maxFontSizeMultiplier).toBeUndefined();
+    expect(screen.getByText('Present', hidden).props.maxFontSizeMultiplier).toBeGreaterThan(2.5);
   });
 
   test.each([

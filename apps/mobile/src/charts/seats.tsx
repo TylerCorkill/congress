@@ -21,7 +21,7 @@ export function SeatChart({ members }: { members: VoteMember[] }) {
 }
 
 // Centred, with swatches that follow the marks: 14pt dots and 3pt rings, a small dot for
-// gray. Its text follows the system size with no cap, and wraps. The chart's label says the
+// gray. Its text grows with the system size, past the chart text's cap, and wraps. The chart's label says the
 // same, so screen readers skip it.
 function SeatLegend({ items }: { items: LegendItem[] }) {
   const t = useTheme();
