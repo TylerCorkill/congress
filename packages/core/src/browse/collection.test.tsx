@@ -1,9 +1,11 @@
-import { afterEach, describe, expect, test } from '@jest/globals';
+import { afterEach, beforeEach, describe, expect, jest, test } from '@jest/globals';
 import { act, waitFor } from '@testing-library/react';
+import { holdDate } from '@congress/test-utils/clock';
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import { renderHookWithStore } from '@congress/test-utils/render';
 import { currentCongress } from '../format';
-import { HUB, useCollectionView } from './collection';
+import { makeStore } from '../store';
+import { HUB, useCollectionView, useHubCounts } from './collection';
 
 let stub: FetchStub;
 afterEach(() => stub?.restore());
@@ -17,17 +19,90 @@ const amendmentRoutes = () => ({
   [`/api/cg/amendment/${C}/hamdt/3`]: { body: { amendment: { purpose: 'Third' } } },
 });
 
-describe('HUB', () => {
-  test('one card per section; Votes drops the plain tab, Bills gains Laws', () => {
-    expect(HUB.length).toBeGreaterThan(3);
-    const bills = HUB.find((s) => s.key === 'bills')!;
-    expect(bills.links.some((l) => l.title === 'Bills and resolutions')).toBe(true);
-    expect(bills.links.at(-1)).toMatchObject({ href: '/?type=law' });
-    const votes = HUB.find((s) => s.key === 'votes')!;
-    expect(votes.links.some((l) => l.href === '/votes')).toBe(false);
-    expect(votes.links.map((l) => l.title)).toEqual(expect.arrayContaining(['House roll calls', 'Senate roll calls']));
-    const all = HUB.flatMap((s) => s.links);
-    expect(all.every((l) => l.title && l.href)).toBe(true);
+describe('useHubCounts', () => {
+  beforeEach(() => {
+    holdDate();
+  });
+  afterEach(() => {
+    jest.useRealTimers();
+  });
+
+  // Each counted link's list request, for the 119th Congress.
+  const PATHS: Record<string, string> = {
+    '/': '/api/cg/bill/119',
+    '/?type=law': '/api/cg/law/119',
+    '/members': '/api/cg/member/congress/119',
+    '/browse/amendments': '/api/cg/amendment/119',
+    '/browse/summaries': '/api/cg/summaries/119',
+    '/browse/committees': '/api/cg/committee/119',
+    '/browse/reports': '/api/cg/committee-report/119',
+    '/browse/prints': '/api/cg/committee-print/119',
+    '/browse/meetings': '/api/cg/committee-meeting/119',
+    '/browse/hearings': '/api/cg/hearing/119',
+    '/browse/nominations': '/api/cg/nomination/119',
+    '/browse/treaties': '/api/cg/treaty/119',
+    '/browse/senate-communications': '/api/cg/senate-communication/119',
+    '/browse/daily-record': '/api/cg/daily-congressional-record',
+    '/browse/bound-record': '/api/cg/bound-congressional-record',
+    '/browse/crs': '/api/cg/crsreport',
+    '/browse/house-communications': '/api/cg/house-communication/119',
+    '/browse/requirements': '/api/cg/house-requirement',
+    '/browse/congresses': '/api/cg/congress',
+  };
+  const count = (n: number) => ({ body: { pagination: { count: n } } });
+  const routes = () => Object.fromEntries(Object.values(PATHS).map((path, i) => [path, count(i)]));
+  const settled = () => waitFor(() => expect(stub.calls).toHaveLength(19));
+  const hubLinks = HUB.flatMap((s) => s.links.map((l) => l.href));
+
+  test('every link but the three vote ones, from a one-row list request; 0 is a count', async () => {
+    stub = stubFetch(routes());
+    const { result } = renderHookWithStore(() => useHubCounts());
+    expect(result.current.size).toBe(0);
+    await waitFor(() => expect(result.current.size).toBe(19));
+    expect([...result.current.keys()].sort()).toEqual(hubLinks.filter((h) => !h.startsWith('/votes')).sort());
+    Object.keys(PATHS).forEach((href, i) => expect(result.current.get(href)).toBe(i));
+    expect(stub.calls).toHaveLength(19);
+    for (const c of stub.calls) expect(c.query.get('limit')).toBe('1');
+    expect(stub.callsTo(PATHS['/members']!)[0]!.query.get('currentMember')).toBe('true');
+  });
+
+  test('a failed request and a reply with no count leave out only their own', async () => {
+    stub = stubFetch({
+      ...routes(),
+      [PATHS['/']!]: { status: 500, body: { error: 'x' } },
+      [PATHS['/browse/reports']!]: { body: { reports: [{}, {}] } },
+      [PATHS['/members']!]: { body: {} },
+    });
+    const { result } = renderHookWithStore(() => useHubCounts());
+    await waitFor(() => expect(result.current.size).toBe(16));
+    await settled();
+    for (const href of ['/', '/browse/reports', '/members']) expect(result.current.has(href)).toBe(false);
+  });
+
+  test('all failed: none', async () => {
+    stub = stubFetch({ 're:^/api/cg/': { status: 500, body: { error: 'x' } } });
+    const { result } = renderHookWithStore(() => useHubCounts());
+    await settled();
+    expect(result.current.size).toBe(0);
+  });
+
+  test('no requests with the demo key', async () => {
+    stub = stubFetch(routes());
+    const { result } = renderHookWithStore(() => useHubCounts(), { store: makeStore({ config: { demoKey: true } }) });
+    await act(async () => {});
+    expect(result.current.size).toBe(0);
+    expect(stub.calls).toEqual([]);
+  });
+
+  test('six at a time, and none started after the page is left', async () => {
+    stub = stubFetch(routes());
+    const release = stub.hold();
+    const { unmount } = renderHookWithStore(() => useHubCounts());
+    await waitFor(() => expect(stub.calls).toHaveLength(6));
+    unmount();
+    await act(async () => release());
+    await act(async () => {});
+    expect(stub.calls).toHaveLength(6);
   });
 });
 

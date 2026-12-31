@@ -38,7 +38,15 @@ export type Collection<T = unknown, D = unknown> = RowConfig<T, D> & {
 // Build a typed collection (keeps T/D inferred inside each entry).
 const collection = <T, D = never>(c: Collection<T, D>) => c as unknown as Collection;
 const run = <R>(dispatch: AppDispatch, action: unknown) => (dispatch(action as never) as unknown as { unwrap: () => Promise<R> }).unwrap();
-const page = <R extends { pagination?: { count?: number } }, T>(r: R, items: T[] | undefined): ListResult<T> => ({ items: items || [], total: r.pagination?.count ?? items?.length ?? 0 });
+// A list with no count from congress.gov: `total` is then only the items in hand.
+const uncounted = new WeakSet<ListResult<unknown>>();
+/** Whether congress.gov counted this list, so `total` is all of it. */
+export const isCounted = (r: ListResult<unknown>) => !uncounted.has(r);
+const page = <R extends { pagination?: { count?: number } }, T>(r: R, items: T[] | undefined): ListResult<T> => {
+  const result = { items: items || [], total: r.pagination?.count ?? items?.length ?? 0 };
+  if (r.pagination?.count === undefined) uncounted.add(result);
+  return result;
+};
 const chamberSub = (extra: [string, string][] = []) => ({ param: 'chamber', name: 'Chamber', options: [['', 'Both chambers'], ['house', 'House'], ['senate', 'Senate'], ...extra] as [string, string][] });
 const sub0 = { subscribe: false } as const;
 const o = (force?: boolean) => ({ subscribe: false, forceRefetch: !!force }) as const;
