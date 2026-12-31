@@ -12,6 +12,7 @@ import { SeatChart } from '~/charts';
 import { openExternal } from '~/components/common';
 import { ScreenScroll, SourceCard, useOpen } from '../kit';
 import { MemberVoteList, RollNav } from './parts';
+import { KeptRecord, RefreshNotice } from '../refreshFailed';
 
 // The roll-call screens: a Senate vote (/vote/senate/{c}/{s}/{roll}, useSenateVote; the
 // web's SenateVoteView) and a House vote (/house-vote/{c}/{s}/{roll}, useHouseVote; the
@@ -28,31 +29,33 @@ export function SenateVoteScreen(props: { congress: number; session: number; rol
   const v = useSenateVote(props);
   const { roll, data, demoKey } = v;
   return (
-    <ScreenScroll
-      title={v.number}
-      band={data ? <RecordHero number={v.number} title={v.title} status={v.statusSentence} /> : <RecordHero title={v.number} />}
-      onRefresh={() => void v.q.refetch()}
-      refreshing={v.q.isFetching && !!v.q.data}
-      testID="senate-vote-screen"
-    >
-      <VoteBody>
-        {!data ? (
-          <VotePending number={v.number} loading={v.status === 'loading'} error={v.error} onRetry={() => void v.q.refetch()} roll={roll} last={v.last} href={v.rollHref} />
-        ) : (
-          <>
-            <VoteOverview chamber="Senate" split={v.splitSentence} parties={v.parties} facts={v.facts}>
-              <SeatChart members={data.members} />
-            </VoteOverview>
-            <RecordSection title="How each member voted">
-              {/* Keyed: another roll call starts with a fresh search, choice and grouping. */}
-              <MemberVoteList key={`${props.congress}/${props.session}/${roll}`} members={data.members} note={demoKey ? 'Senators link to their member pages with an API key (matching them needs the member list).' : undefined} />
-            </RecordSection>
-            <VoteEnd roll={roll} last={v.last} href={v.rollHref} source={data.source} sourceLabel="Open on senate.gov" />
-            <SourceCard apiPath={v.apiPath} senate framed={false} />
-          </>
-        )}
-      </VoteBody>
-    </ScreenScroll>
+    <KeptRecord error={data ? v.q.error : undefined} onRetry={() => void v.q.refetch()}>
+      <ScreenScroll
+        title={v.number}
+        band={data ? <RecordHero number={v.number} title={v.title} status={v.statusSentence} /> : <RecordHero title={v.number} />}
+        onRefresh={() => void v.q.refetch()}
+        refreshing={v.q.isFetching && !!v.q.data}
+        testID="senate-vote-screen"
+      >
+        <VoteBody>
+          {!data ? (
+            <VotePending number={v.number} loading={v.status === 'loading'} error={v.error} onRetry={() => void v.q.refetch()} roll={roll} last={v.last} href={v.rollHref} />
+          ) : (
+            <>
+              <VoteOverview chamber="Senate" split={v.splitSentence} parties={v.parties} facts={v.facts}>
+                <SeatChart members={data.members} />
+              </VoteOverview>
+              <RecordSection title="How each member voted">
+                {/* Keyed: another roll call starts with a fresh search, choice and grouping. */}
+                <MemberVoteList key={`${props.congress}/${props.session}/${roll}`} members={data.members} note={demoKey ? 'Senators link to their member pages with an API key (matching them needs the member list).' : undefined} />
+              </RecordSection>
+              <VoteEnd roll={roll} last={v.last} href={v.rollHref} source={data.source} sourceLabel="Open on senate.gov" />
+              <SourceCard apiPath={v.apiPath} senate framed={false} />
+            </>
+          )}
+        </VoteBody>
+      </ScreenScroll>
+    </KeptRecord>
   );
 }
 
@@ -61,41 +64,43 @@ export function HouseVoteScreen(props: { congress: number; session: 1 | 2; roll:
   const { roll, vote: v, members } = h;
   const none = !hasHouseVotes(props.congress);
   return (
-    <ScreenScroll
-      title={h.number}
-      band={v ? <RecordHero number={h.number} title={h.title} status={h.statusSentence} /> : <RecordHero title={h.number} />}
-      onRefresh={() => void h.q.refetch()}
-      refreshing={h.q.isFetching && !!h.q.data}
-      testID="house-vote-screen"
-    >
-      <VoteBody>
-        {!v ? (
-          <VotePending number={h.number} loading={h.status === 'loading'} error={none ? NO_HOUSE_VOTES : h.error} onRetry={none ? undefined : () => void h.q.refetch()} roll={roll} last={h.last} href={h.rollHref} source={none ? clerkVoteHref(props.congress, props.session, roll) : undefined} sourceLabel={OFFICIAL_ROLL_CALL} />
-        ) : (
-          <>
-            {/* A Speaker election is a vote for a name, so there is no party table. */}
-            <VoteOverview chamber="House" split={h.splitSentence} parties={v.voteQuestion === 'Election of the Speaker' ? [] : h.parties} facts={h.facts}>
-              {/* The member list below reports loading and errors. */}
-              {members.data ? <SeatChart members={members.data.members} /> : null}
-            </VoteOverview>
-            <RecordSection title="How each member voted">
-              {members.isLoading ? (
-                <LoadingRows label="Loading how members voted" />
-              ) : members.data ? (
-                // Keyed: another roll call starts with a fresh search, choice and grouping.
-                <MemberVoteList key={`${props.congress}/${props.session}/${roll}`} members={members.data.members} />
-              ) : (
-                <Notice urgent title="Member votes can’t be shown" action={<Button onPress={() => void members.refetch()}>Try again</Button>}>
-                  {toError(members.error || 'Member votes unavailable.').message}
-                </Notice>
-              )}
-            </RecordSection>
-            <VoteEnd roll={roll} last={h.last} href={h.rollHref} source={v.sourceDataURL} sourceLabel="Clerk XML" />
-            <SourceCard apiPath={h.apiPath} framed={false} />
-          </>
-        )}
-      </VoteBody>
-    </ScreenScroll>
+    <KeptRecord error={v ? h.q.error : undefined} onRetry={() => void h.q.refetch()}>
+      <ScreenScroll
+        title={h.number}
+        band={v ? <RecordHero number={h.number} title={h.title} status={h.statusSentence} /> : <RecordHero title={h.number} />}
+        onRefresh={() => void h.q.refetch()}
+        refreshing={h.q.isFetching && !!h.q.data}
+        testID="house-vote-screen"
+      >
+        <VoteBody>
+          {!v ? (
+            <VotePending number={h.number} loading={h.status === 'loading'} error={none ? NO_HOUSE_VOTES : h.error} onRetry={none ? undefined : () => void h.q.refetch()} roll={roll} last={h.last} href={h.rollHref} source={none ? clerkVoteHref(props.congress, props.session, roll) : undefined} sourceLabel={OFFICIAL_ROLL_CALL} />
+          ) : (
+            <>
+              {/* A Speaker election is a vote for a name, so there is no party table. */}
+              <VoteOverview chamber="House" split={h.splitSentence} parties={v.voteQuestion === 'Election of the Speaker' ? [] : h.parties} facts={h.facts}>
+                {/* The member list below reports loading and errors. */}
+                {members.data ? <SeatChart members={members.data.members} /> : null}
+              </VoteOverview>
+              <RecordSection title="How each member voted">
+                {members.isLoading ? (
+                  <LoadingRows label="Loading how members voted" />
+                ) : members.data ? (
+                  // Keyed: another roll call starts with a fresh search, choice and grouping.
+                  <MemberVoteList key={`${props.congress}/${props.session}/${roll}`} members={members.data.members} />
+                ) : (
+                  <Notice urgent title="Member votes can’t be shown" action={<Button onPress={() => void members.refetch()}>Try again</Button>}>
+                    {toError(members.error || 'Member votes unavailable.').message}
+                  </Notice>
+                )}
+              </RecordSection>
+              <VoteEnd roll={roll} last={h.last} href={h.rollHref} source={v.sourceDataURL} sourceLabel="Clerk XML" />
+              <SourceCard apiPath={h.apiPath} framed={false} />
+            </>
+          )}
+        </VoteBody>
+      </ScreenScroll>
+    </KeptRecord>
   );
 }
 
@@ -109,6 +114,7 @@ export function VoteBody({ children }: { children: React.ReactNode }) {
   // ScreenScroll has padded by 16 (24 when wide) already.
   return (
     <View testID="vote-body" style={{ gap: BETWEEN[t.step], paddingTop: UNDER_BAND[t.step] - (t.wide ? 24 : 16) }}>
+      <RefreshNotice />
       {children}
     </View>
   );

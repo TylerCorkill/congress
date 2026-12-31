@@ -4,6 +4,7 @@ import { useSenateVote } from '@congress/core/views/senateVote';
 import { RecordHero, RecordSection } from '@congress/ui';
 import { SeatChart } from '../charts/seats';
 import { SourceCard } from '../page';
+import { KeptRecord } from '../refreshFailed';
 import { MemberVoteList, VoteActions, VoteBody, VoteOverview, VotePending } from './votes/parts';
 
 // A Senate roll call (/vote/senate/{congress}/{session}/{roll}). The vote, the measure and
@@ -25,7 +26,7 @@ export function SenateVoteView(props: { congress: number; session: number; roll:
     );
 
   return (
-    <>
+    <KeptRecord error={v.q.error} onRetry={v.q.refetch}>
       <RecordHero
         number={number}
         title={v.title}
@@ -45,6 +46,6 @@ export function SenateVoteView(props: { congress: number; session: number; roll:
         </RecordSection>
         <SourceCard apiPath={v.apiPath} senate />
       </VoteBody>
-    </>
+    </KeptRecord>
   );
 }

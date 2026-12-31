@@ -11,6 +11,7 @@ import { Text, useTheme } from '@congress/ui/native';
 import { ErrorBox } from '~/components/common';
 import { StandingCharts } from './fingerprint/shared';
 import { KeyRequired, ScreenScroll, SourceCard, TextLink, useKeepPlace, useOpen, useScrollTo } from './kit';
+import { KeptRecord } from './refreshFailed';
 import { VoteBody } from './votes/RollCallScreens';
 
 // A member (/member/{id}?tab=&offset=&fp=): useMember / useMemberFingerprint
@@ -24,26 +25,28 @@ export function MemberScreen(props: MemberParams) {
   const { id } = props;
   const member = v.member;
   return (
-    <ScreenScroll
-      title={member?.name ?? id}
-      share={false}
-      band={
-        member ? (
-          <RecordHero
-            number={member.seat}
-            title={member.name}
-            status={member.service}
-            portrait={{ url: member.photo, name: member.name }}
-            actions={<LinkButton href={`https://www.congress.gov/member/${id}`}>Open on congress.gov</LinkButton>}
-          />
-        ) : undefined
-      }
-      onRefresh={v.refresh}
-      refreshing={v.refreshing}
-      testID="member-screen"
-    >
-      {v.status === 'loading' ? <LoadingRows label="Loading member…" /> : !member ? <MemberError error={v.error} onRetry={v.refresh} /> : <MemberBody v={v} />}
-    </ScreenScroll>
+    <KeptRecord error={v.refreshError} onRetry={v.refresh}>
+      <ScreenScroll
+        title={member?.name ?? id}
+        share={false}
+        band={
+          member ? (
+            <RecordHero
+              number={member.seat}
+              title={member.name}
+              status={member.service}
+              portrait={{ url: member.photo, name: member.name }}
+              actions={<LinkButton href={`https://www.congress.gov/member/${id}`}>Open on congress.gov</LinkButton>}
+            />
+          ) : undefined
+        }
+        onRefresh={v.refresh}
+        refreshing={v.refreshing}
+        testID="member-screen"
+      >
+        {v.status === 'loading' ? <LoadingRows label="Loading member…" /> : !member ? <MemberError error={v.error} onRetry={v.refresh} /> : <MemberBody v={v} />}
+      </ScreenScroll>
+    </KeptRecord>
   );
 }
 
@@ -144,7 +147,7 @@ function MemberBody({ v }: { v: V }) {
                     </View>
                   ) : listQ.isFetching && !listQ.data ? (
                     <LoadingRows rows={6} label="Loading bills…" />
-                  ) : listQ.error ? (
+                  ) : listQ.error && !listQ.currentData ? (
                     <View style={{ paddingTop: 12 }}>
                       <Notice urgent title="These bills can’t be shown" action={<Button onPress={() => void listQ.refetch()}>Try again</Button>}>
                         {toError(listQ.error).message}

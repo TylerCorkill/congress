@@ -2,6 +2,7 @@ import { afterEach, describe, expect, jest, test } from '@jest/globals';
 import { Dimensions, Text as RNText } from 'react-native';
 import * as WebBrowser from 'expo-web-browser';
 import { act, fireEvent, renderWithStore, screen } from '@congress/test-utils/native';
+import { VoteBody } from '../votes/RollCallScreens';
 import { GlanceFrame, HeroActions, History, linkGroups, LinksFrame, Main, PageEnd } from './pageParts';
 
 const initial = Dimensions.get('window');
@@ -124,5 +125,25 @@ describe('PageEnd', () => {
     await fireEvent.press(screen.getByRole('link', { name: 'All nominations' }));
     expect(navigator.push).toHaveBeenCalledWith('/browse/nomination', undefined);
     expect(screen.getByText('api.congress.gov/v3/nomination/119/1')).toBeTruthy();
+  });
+});
+
+describe('Main after a refresh that failed', () => {
+  test('keeps the record, says so and offers to try again', async () => {
+    const refetch = jest.fn();
+    await renderWithStore(
+      <Main msg="m" notFound="Nope" q={{ data: 'the record', isLoading: false, error: new Error('Upstream is down'), refetch }}>
+        {(d) => (
+          <VoteBody>
+            <RNText>{d}</RNText>
+          </VoteBody>
+        )}
+      </Main>,
+    );
+    expect(screen.getByText('the record')).toBeTruthy();
+    expect(screen.getByText('Couldn’t refresh')).toBeTruthy();
+    expect(screen.getByText('Upstream is down')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'Try again' }));
+    expect(refetch).toHaveBeenCalled();
   });
 });

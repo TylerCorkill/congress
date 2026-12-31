@@ -22,6 +22,7 @@ import { billFrames } from './bill/frames';
 import { StorySection, VoteSection, WouldSection } from './bill/story';
 import { AmendmentsTab, CosponsorsTab, RelatedTab, SummariesTab, TextTab } from './bill/tabs';
 import { OpenOn, ScreenScroll, SourceCard, STACK_FROM, useKeepPlace, useScrollTo } from './kit';
+import { KeptRecord } from './refreshFailed';
 import { VoteBody } from './votes/RollCallScreens';
 
 // A bill (/bill/{congress}/{type}/{number}): useBill / useBillPage
@@ -49,17 +50,19 @@ export function BillScreen(props: BillParams) {
       </ScreenScroll>
     );
   return (
-    <BillPage
-      tab={props.tab}
-      bill={b.bill}
-      actions={b.actions}
-      actionsStatus={b.actionsStatus}
-      actionsError={b.actionsError}
-      arg={b.arg}
-      refreshKey={b.refreshKey}
-      busy={b.busy}
-      onRefresh={b.onRefresh}
-    />
+    <KeptRecord error={b.refreshError} onRetry={b.onRefresh}>
+      <BillPage
+        tab={props.tab}
+        bill={b.bill}
+        actions={b.actions}
+        actionsStatus={b.actionsStatus}
+        actionsError={b.actionsError}
+        arg={b.arg}
+        refreshKey={b.refreshKey}
+        busy={b.busy}
+        onRefresh={b.onRefresh}
+      />
+    </KeptRecord>
   );
 }
 

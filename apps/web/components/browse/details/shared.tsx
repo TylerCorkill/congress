@@ -15,6 +15,7 @@ import { VoteBreakdown } from '../../votes';
 import { VoteBody } from '../../views/votes/parts';
 import { ItemList } from '../common';
 import { Held, useKeptFocus, useLandFocus, type Keep } from '../../keepFocus';
+import { KeptRecord } from '../../refreshFailed';
 
 // Helpers shared by the Browse detail pages: breadcrumbs, load states, panels, paged sub-lists.
 // Routes mirror the congress.gov API path (app/nomination/[congress]/[id], ...), so apiHref() links straight here.
@@ -48,7 +49,12 @@ export function Main<T>({
   children: (d: T) => ReactNode;
 }) {
   const keep = useLandFocus(q.isLoading || !!q.isFetching);
-  if (!q.isLoading && !q.error && q.data) return <>{children(q.data)}</>;
+  if (!q.isLoading && q.data)
+    return (
+      <KeptRecord error={q.error} onRetry={q.refetch && (() => void q.refetch!())}>
+        {children(q.data)}
+      </KeptRecord>
+    );
   const kind = /^(.+) not found\.$/.exec(notFound)?.[1];
   return (
     <>

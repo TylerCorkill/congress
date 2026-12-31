@@ -1,6 +1,8 @@
 import { afterAll, afterEach, beforeAll, describe, expect, test } from '@jest/globals';
 import userEvent from '@testing-library/user-event';
-import { renderWithStore, screen, within } from '@congress/test-utils/render';
+import { act, renderWithStore, screen, waitFor, within } from '@congress/test-utils/render';
+import { congressApi } from '@congress/api/generated';
+import { senateApi } from '@congress/core/store/senateApi';
 import { stubFetch, type FetchStub, type StubRoutes } from '@congress/test-utils/fetchStub';
 import { billDetail, billEnvelope } from '@congress/test-utils/fixtures/bills';
 import { houseVote355, houseVoteDetailSparse, houseVoteEnvelope, houseVoteMembers, houseVoteMembersEnvelope, houseVotesEnvelope } from '@congress/test-utils/fixtures/houseVotes';
@@ -39,6 +41,17 @@ const routes = (over: StubRoutes = {}, detail = houseVote355()): StubRoutes => (
 
 const headings = () => screen.getAllByRole('heading').map((h) => `${h.tagName} ${h.textContent}`);
 const fact = (label: string) => screen.getByText(label, { selector: 'dt' }).nextElementSibling;
+
+// Asks again for everything the page has asked for, past the cache, as a refetch does.
+const again = (store: ReturnType<typeof renderWithStore>['store']) =>
+  act(async () => {
+    for (const api of [congressApi, senateApi]) {
+      for (const q of Object.values(store.getState()[api.reducerPath].queries)) {
+        const endpoint = api.endpoints[q!.endpointName as never] as unknown as { initiate: (a: unknown, o: object) => Parameters<typeof store.dispatch>[0] };
+        store.dispatch(endpoint.initiate(q!.originalArgs, { forceRefetch: true, subscribe: false }));
+      }
+    }
+  });
 
 describe('HouseVoteView', () => {
   test('the full page: band, actions, totals, parties, facts, members and source', async () => {
@@ -192,5 +205,20 @@ describe('HouseVoteView', () => {
     expect(screen.getByRole('link', { name: 'Next roll call, vote 356' })).toBeInTheDocument();
     expect(stub.callsTo('/api/cg/bill/119/hr/11270')).toHaveLength(0);
     expect(stub.callsTo('/api/cg/house-vote/119/2')).toHaveLength(0);
+  });
+});
+
+describe('HouseVoteView after a refresh that failed', () => {
+  test('keeps the vote, says so, and trying again clears it', async () => {
+    stub = stubFetch(routes());
+    const { store } = renderWithStore(<HouseVoteView {...props} />);
+    await screen.findByRole('heading', { name: 'How the House voted' });
+    stub.set({ [VOTE]: { status: 500, body: { error: 'Upstream is down' } } });
+    await again(store);
+    expect(await screen.findByText('Couldn’t refresh')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'How the House voted' })).toBeInTheDocument();
+    stub.set({ [VOTE]: { body: houseVoteEnvelope(houseVote355()) } });
+    await userEvent.setup().click(screen.getByRole('button', { name: 'Try again' }));
+    await waitFor(() => expect(screen.queryByText('Couldn’t refresh')).toBeNull());
   });
 });

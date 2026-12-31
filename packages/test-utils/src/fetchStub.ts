@@ -75,17 +75,18 @@ export type FetchStub = {
   restore(): void;
 };
 
-type Compiled = { test: (call: StubCall) => boolean; specificity: number; route: StubRoute };
+type Compiled = { key: string; test: (call: StubCall) => boolean; specificity: number; route: StubRoute };
 
 function compile(key: string, route: StubRoute): Compiled {
   if (key.startsWith('re:')) {
     const re = new RegExp(key.slice(3));
-    return { test: (c) => re.test(c.path), specificity: 0, route };
+    return { key, test: (c) => re.test(c.path), specificity: 0, route };
   }
   const q = key.indexOf('?');
   const path = q < 0 ? key : key.slice(0, q);
   const need = q < 0 ? new URLSearchParams() : new URLSearchParams(key.slice(q + 1));
   return {
+    key,
     test: (c) => c.path === path && [...need].every(([k, v]) => c.query.get(k) === v),
     specificity: 1 + [...need].length,
     route,
@@ -98,7 +99,7 @@ export function stubFetch(routes: StubRoutes = {}): FetchStub {
   const calls: StubCall[] = [];
   const unmatched: StubCall[] = [];
   const set = (r: StubRoutes) => {
-    compiled = [...compiled, ...Object.entries(r).map(([k, v]) => compile(k, v))].sort((a, b) => b.specificity - a.specificity);
+    compiled = [...compiled.filter((c) => !(c.key in r)), ...Object.entries(r).map(([k, v]) => compile(k, v))].sort((a, b) => b.specificity - a.specificity);
   };
   set(routes);
 

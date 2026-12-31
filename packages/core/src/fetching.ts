@@ -114,6 +114,9 @@ export function usePooledDetails<T, D>(
   return details;
 }
 
+/** Over a record kept on screen because reading it again failed. */
+export const REFRESH_FAILED = 'Couldn’t refresh';
+
 export function toError(e: unknown): Error {
   if (e instanceof Error) return e;
   // RTK Query errors: { status, data: { error } } or { status, error }.

@@ -1,6 +1,8 @@
 import { afterEach, describe, expect, test } from '@jest/globals';
 import userEvent from '@testing-library/user-event';
-import { fireEvent, renderWithStore, screen, waitFor } from '@congress/test-utils/render';
+import { act, fireEvent, renderWithStore, screen, waitFor } from '@congress/test-utils/render';
+import { congressApi } from '@congress/api/generated';
+import { senateApi } from '@congress/core/store/senateApi';
 import { stubFetch, type FetchStub, type StubRoutes } from '@congress/test-utils/fetchStub';
 import { memberDetail, memberDetailSparse, memberEnvelope, FOURTEEN_SUBJECTS, sponsoredCareer, sponsoredEnvelope, sponsoredItem, sponsoredItemSparse } from '@congress/test-utils/fixtures/members';
 import type { MemberParams } from '@congress/core/routeParams';
@@ -31,6 +33,17 @@ const routes = (over: StubRoutes = {}): StubRoutes => ({
   [`${M}/cosponsored-legislation`]: { body: { cosponsoredLegislation: [sponsoredItem({ number: '900', title: 'Cosponsored bill' })], pagination: { count: 3400 } } },
   ...over,
 });
+
+// Asks again for everything the page has asked for, past the cache, as a refetch does.
+const again = (store: ReturnType<typeof renderWithStore>['store']) =>
+  act(async () => {
+    for (const api of [congressApi, senateApi]) {
+      for (const q of Object.values(store.getState()[api.reducerPath].queries)) {
+        const endpoint = api.endpoints[q!.endpointName as never] as unknown as { initiate: (a: unknown, o: object) => Parameters<typeof store.dispatch>[0] };
+        store.dispatch(endpoint.initiate(q!.originalArgs, { forceRefetch: true, subscribe: false }));
+      }
+    }
+  });
 
 describe('MemberView', () => {
   test('shows the member: title band, facts, terms, sponsored list and subjects', async () => {
@@ -409,4 +422,32 @@ describe('MemberView', () => {
     await user.click(screen.getByRole('button', { name: 'Show 100 more' }));
     expect(screen.getByRole('button', { name: 'Show 20 more' })).toHaveFocus();
   }, 30_000);
+});
+
+describe('MemberView after a refresh that failed', () => {
+  test('keeps the member and the list, says so, and trying again clears it', async () => {
+    stub = stubFetch(routes());
+    const { store } = renderWithStore(<MemberView {...props()} />);
+    await screen.findByText('A bill sponsored by the member');
+    stub.set({ [M]: { status: 500, body: { error: 'Upstream is down' } }, [`${M}/sponsored-legislation`]: { status: 500, body: { error: 'Upstream is down' } } });
+    await again(store);
+    expect(await screen.findByText('Couldn’t refresh')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Ron Wyden' })).toBeInTheDocument();
+    expect(screen.getByText('A bill sponsored by the member')).toBeInTheDocument();
+    expect(screen.queryByText('These bills can’t be shown')).toBeNull();
+    stub.set(routes());
+    await userEvent.setup().click(screen.getByRole('button', { name: 'Try again' }));
+    await waitFor(() => expect(screen.queryByText('Couldn’t refresh')).toBeNull());
+  });
+
+  test('says so when only the list failed to refresh', async () => {
+    stub = stubFetch(routes());
+    const { store } = renderWithStore(<MemberView {...props()} />);
+    await screen.findByText('A bill sponsored by the member');
+    stub.set({ [`${M}/sponsored-legislation`]: { status: 500, body: { error: 'List is down' } } });
+    await again(store);
+    expect(await screen.findByText('Couldn’t refresh')).toBeInTheDocument();
+    expect(screen.getByText('List is down')).toBeInTheDocument();
+    expect(screen.getByText('A bill sponsored by the member')).toBeInTheDocument();
+  });
 });

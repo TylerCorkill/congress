@@ -2,9 +2,9 @@
 
 import { useEffect, useMemo, useRef } from 'react';
 import type { BillAction, BillDetail } from '@congress/api/types';
-import { LinkButton, LoadingRows, RecordHero, RecordSection, DetailLayout, Tab, TabList, TabPanel, Tabs } from '@congress/ui';
+import { Button, LinkButton, LoadingRows, Notice, RecordHero, RecordSection, DetailLayout, Tab, TabList, TabPanel, Tabs } from '@congress/ui';
 import { currentCongress, ordinal, safeUrl } from '@congress/core/format';
-import { useNow } from '@congress/core/fetching';
+import { toError, useNow } from '@congress/core/fetching';
 import {
   billActionRows,
   unrecordedPassage,
@@ -18,7 +18,8 @@ import {
 } from '@congress/core/views/bill';
 import { MORE_ABOUT } from '@congress/core/views/billWords';
 import { CopyLink, RefreshButton, SourceCard } from '../page';
-import { ErrorBox } from '../ui';
+import { useLandFocus } from '../keepFocus';
+import { KeptRecord } from '../refreshFailed';
 import { CosponsorSupport, ProgressCard } from './bill/charts';
 import { BillFrames } from './bill/frames';
 import { StorySection, VoteSection, WouldSection } from './bill/story';
@@ -36,25 +37,37 @@ const NONE: BillAction[] = [];
 
 export function BillView(props: BillParams) {
   const b = useBill(props);
+  // "Try again" goes with the error it sat in.
+  const keep = useLandFocus(b.busy);
   if (!b.bill)
     return (
       <>
         <RecordHero title={b.name} />
-        <VoteBody>{b.status === 'loading' ? <LoadingRows label={`Loading ${b.name}`} /> : <ErrorBox error={b.error} />}</VoteBody>
+        <VoteBody>
+          {b.status === 'loading' ? (
+            <LoadingRows label={`Loading ${b.name}`} />
+          ) : (
+            <Notice urgent action={<Button onPress={keep(b.onRefresh)}>Try again</Button>}>
+              {toError(b.error).message}
+            </Notice>
+          )}
+        </VoteBody>
       </>
     );
   return (
-    <BillPage
-      tab={props.tab}
-      bill={b.bill}
-      actions={b.actions}
-      actionsStatus={b.actionsStatus}
-      actionsError={b.actionsError}
-      arg={b.arg}
-      refreshKey={b.refreshKey}
-      busy={b.busy}
-      onRefresh={b.onRefresh}
-    />
+    <KeptRecord error={b.refreshError} onRetry={b.onRefresh}>
+      <BillPage
+        tab={props.tab}
+        bill={b.bill}
+        actions={b.actions}
+        actionsStatus={b.actionsStatus}
+        actionsError={b.actionsError}
+        arg={b.arg}
+        refreshKey={b.refreshKey}
+       
+        onRefresh={b.onRefresh}
+      />
+    </KeptRecord>
   );
 }
 

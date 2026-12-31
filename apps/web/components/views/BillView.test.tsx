@@ -564,3 +564,41 @@ describe('BillView: "More about this bill"', () => {
     expect(tab(/Related/)).toHaveFocus();
   });
 });
+
+describe('BillView after a failed request', () => {
+  test('a refresh that fails keeps the bill, says so, and trying again clears it', async () => {
+    const user = userEvent.setup();
+    stub = stubFetch(routes());
+    renderWithStore(<BillView {...props} />);
+    await user.click(await screen.findByRole('button', { name: 'Refresh' }));
+    const title = screen.getByRole('heading', { level: 1 }).textContent;
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Refresh' })).toBeEnabled());
+    stub.set({ [B]: { status: 500, body: { error: 'Upstream is down' } } });
+    await user.click(screen.getByRole('button', { name: 'Refresh' }));
+    expect(await screen.findByText('Couldn’t refresh')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(title!);
+    stub.set(routes());
+    await user.click(screen.getByRole('button', { name: 'Try again' }));
+    await waitFor(() => expect(screen.queryByText('Couldn’t refresh')).toBeNull());
+  });
+
+  test('so does a refresh whose actions fail', async () => {
+    const user = userEvent.setup();
+    stub = stubFetch(routes());
+    renderWithStore(<BillView {...props} />);
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Refresh' })).toBeEnabled());
+    stub.set({ [`${B}/actions`]: { status: 500, body: { error: 'Actions are down' } } });
+    await user.click(screen.getByRole('button', { name: 'Refresh' }));
+    expect(await screen.findByText('Couldn’t refresh')).toBeInTheDocument();
+    expect(screen.getByText('Actions are down')).toBeInTheDocument();
+  });
+
+  test('a bill that never loaded offers to try again', async () => {
+    stub = stubFetch(routes({ [B]: { status: 500, body: { error: 'Upstream is down' } } }));
+    renderWithStore(<BillView {...props} />);
+    const button = await screen.findByRole('button', { name: 'Try again' });
+    stub.set(routes());
+    await userEvent.setup().click(button);
+    expect(await screen.findByRole('button', { name: 'Refresh' })).toBeInTheDocument();
+  });
+});

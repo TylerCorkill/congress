@@ -657,3 +657,22 @@ describe('BillScreen summaries', () => {
     expect(await screen.findByText(/Showing the first 1 of 9\./)).toBeTruthy();
   });
 });
+
+describe('BillScreen after a refresh that failed', () => {
+  test.each([
+    ['the bill', P],
+    ['its actions', `${P}/actions`],
+  ])('keeps the bill when %s cannot be read again, says so, and trying again clears it', async (_, path) => {
+    stub = stubFetch(routes());
+    await renderWithStore(<BillScreen {...props} />);
+    await screen.findByText('At a glance');
+    await wait(100);
+    stub.set({ [path]: { status: 500, body: { error: 'Upstream is down' } } });
+    await scrollAndRefresh(screen, act);
+    expect(await screen.findByText('Couldn’t refresh')).toBeTruthy();
+    expect(screen.getByText('At a glance')).toBeTruthy();
+    stub.set(routes());
+    await fireEvent.press(screen.getAllByRole('button', { name: 'Try again' })[0]);
+    await waitFor(() => expect(screen.queryByText('Couldn’t refresh')).toBeNull());
+  });
+});

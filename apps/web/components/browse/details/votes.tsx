@@ -9,6 +9,7 @@ import { SeatChart } from '../../charts/seats';
 import { SourceCard } from '../../page';
 import { MemberVoteList, VoteActions, VoteBody, VoteOverview, VotePending } from '../../views/votes/parts';
 import { Held } from '../../keepFocus';
+import { KeptRecord } from '../../refreshFailed';
 
 // Votes section detail pages: House roll calls (Senate roll calls: components/views/SenateVoteView.tsx).
 // Routes mirror the congress.gov API path (app/nomination/[congress]/[id], ...), so apiHref() links straight here.
@@ -34,7 +35,7 @@ export function HouseVoteView(props: { congress: number; session: 1 | 2; roll: n
   }
 
   return (
-    <>
+    <KeptRecord error={h.q.error} onRetry={h.q.refetch}>
       <RecordHero
         number={number}
         title={h.title}
@@ -63,6 +64,6 @@ export function HouseVoteView(props: { congress: number; session: 1 | 2; roll: n
         </RecordSection>
         <SourceCard apiPath={h.apiPath} />
       </VoteBody>
-    </>
+    </KeptRecord>
   );
 }

@@ -417,6 +417,8 @@ export function useBill({ congress, type, number }: BillParams) {
     actionsStatus: (actions ? 'ready' : actionsQ.error ? 'error' : 'loading') as 'loading' | 'error' | 'ready',
     actionsError: actionsQ.error,
     refreshKey,
+    /** A refresh failed: the bill and its actions on screen are the last ones read. */
+    refreshError: bill && actions ? billQ.error || actionsQ.error : undefined,
     busy: billQ.isFetching || actionsQ.loading || !!actionsQ.refreshing,
     onRefresh: () => {
       refresh();
