@@ -23,7 +23,8 @@ export function RecordRow({ number, title, href, meta, status, date, testID, loa
       <div className="min-w-0 wrap-anywhere">
         <div className="font-serif text-item">
           {href ? (
-            <Link href={href} className={cx(titleLink, focusRing)}>
+            // the title is what gets pressed: at least 44px tall on a phone, on one line too, moving nothing
+            <Link href={href} className={cx(titleLink, focusRing, '-my-2.5 inline-block py-2.5')}>
               {title}
             </Link>
           ) : (

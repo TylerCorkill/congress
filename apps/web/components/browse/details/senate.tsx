@@ -16,7 +16,7 @@ import { GlanceFrame, HeroActions, History, LinksFrame, PageEnd, linkGroups } fr
 export function NominationView({ congress, id }: { congress: number; id: string }) {
   const { q, m, page, actions, positions, nominees, refs, refresh } = useNomination({ congress, id });
   return (
-    <Main q={{ ...q, data: page && m && { page, m } }} msg={`Loading PN${id}…`} notFound="Nomination not found.">
+    <Main q={{ ...q, data: page && m && { page, m } }} title={`Nomination PN${id}`} msg="Loading the nomination…" notFound="Nomination not found.">
       {({ page, m }) => {
         const several = (m.n.nominees || []).reduce((n, p) => n + Number(p.nomineeCount ?? 1), 0) > 1;
         const groups = m.linked.filter((g) => g.section !== 'Votes');
@@ -94,9 +94,9 @@ function Nominees({ positions, onRetry }: { positions: ReturnType<typeof useNomi
 // ---------- treaty ----------
 
 export function TreatyView({ congress, number, suffix }: { congress: number; number: number; suffix?: string }) {
-  const { q, name, m, page, actions, refs, refresh } = useTreaty({ congress, number, suffix });
+  const { q, m, page, actions, refs, refresh } = useTreaty({ congress, number, suffix });
   return (
-    <Main q={{ ...q, data: page && m && { page, m } }} msg={`Loading ${name}…`} notFound="Treaty not found.">
+    <Main q={{ ...q, data: page && m && { page, m } }} title={`Treaty Document ${congress}-${number}${suffix ?? ''}`} msg="Loading the treaty…" notFound="Treaty not found.">
       {({ page, m }) => {
         const terms = m.indexTerms.filter(Boolean);
         return (

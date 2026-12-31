@@ -5,7 +5,7 @@ import * as G from '@congress/api/generated';
 import { congressApi as api } from '@congress/api/generated';
 import { RECORD_SECTIONS } from '../charts/viz';
 import { useAsync, useNow, useRefresh } from '../fetching';
-import { day, join, lc, legLabel, longDay, ordinal, safeUrl, uniqBy } from '../format';
+import { day, join, lc, legLabel, listDate, longDay, ordinal, safeUrl, uniqBy } from '../format';
 import { apiHref, collectionHref, legHref, withParams } from '../routes';
 import { useAppDispatch, useDemoKey, type AppDispatch } from '../store';
 import { houseCommRows } from './collections';
@@ -152,17 +152,6 @@ function crsFiles(formats: { format?: string; url?: string }[]): CrsFile[] {
 
 // "Reports" is one Report.
 const oneOf = (contentType?: string) => (contentType || '').replace(/s$/, '');
-
-// "Dec 30", with the year when it isn't this one.
-const listDate = (date: string | undefined, now: number) =>
-  date
-    ? new Date(`${date.slice(0, 10)}T12:00:00Z`).toLocaleDateString('en-US', {
-        timeZone: 'UTC',
-        month: 'short',
-        day: 'numeric',
-        ...(Number(date.slice(0, 4)) === new Date(now).getUTCFullYear() ? {} : { year: 'numeric' }),
-      })
-    : '';
 
 export function useCrsReport({ id }: { id: string }) {
   const demoKey = useDemoKey();

@@ -1,15 +1,14 @@
 import { beforeEach, describe, expect, test } from '@jest/globals';
 import userEvent from '@testing-library/user-event';
-import { renderWithStore, screen, within } from '@congress/test-utils/render';
-import * as amendmentHooks from '@congress/core/browse/amendment';
+import { useRouter } from 'next/navigation';
+import { act, renderWithStore, screen, within } from '@congress/test-utils/render';
 import * as communicationHooks from '@congress/core/browse/communication';
 import * as committeeHooks from '@congress/core/browse/committees';
 import * as detailHooks from '@congress/core/browse/details';
 import * as recordHooks from '@congress/core/browse/records';
-import { AmendmentView, BoundRecordView, CommitteeView, CommunicationView, CrsView, HearingView, MeetingView, PrintView, RecordView, ReportView, RequirementView } from './index';
+import { BoundRecordView, CommitteeView, CommunicationView, CrsView, HearingView, MeetingView, PrintView, RecordView, ReportView, RequirementView } from './index';
 import { factItems, linkedGroups, linkedItem, withSub } from './recordParts';
 
-jest.mock('@congress/core/browse/amendment', () => ({ useAmendment: jest.fn() }));
 jest.mock('@congress/core/browse/communication', () => ({ useCommunication: jest.fn() }));
 jest.mock('@congress/core/browse/committees', () => ({
   ...jest.requireActual<object>('@congress/core/browse/committees'),
@@ -35,7 +34,6 @@ jest.mock('@congress/core/browse/records', () => ({
 }));
 
 const mocks = [
-  jest.mocked(amendmentHooks.useAmendment),
   jest.mocked(communicationHooks.useCommunication),
   jest.mocked(committeeHooks.useCommittee),
   jest.mocked(committeeHooks.useReport),
@@ -55,7 +53,6 @@ beforeEach(() => mocks.forEach((m) => m.mockReset()));
 
 const set = (fn: unknown, value: unknown) => (fn as jest.Mock).mockReturnValue(value);
 const ok = { isLoading: false, error: undefined };
-const done = { loading: false, error: undefined, data: [] };
 const crumbs = [['Home', '/'], ['Here', null]];
 const facts = [{ k: 'Type', v: 'Bill' }, { k: 'Sponsor', v: 'Wyden', href: '/member/W000779' }];
 const linked = [{ section: 'Related', items: [{ label: 'Item', sub: 'sub', href: '/x' }, { label: 'Plain', href: '/y' }] }];
@@ -66,70 +63,6 @@ describe('recordParts', () => {
     expect(linkedItem({ label: 'A', sub: 'b', href: '/a' }).href).toBe('/a');
     expect(linkedGroups([{ section: 'S', items: [{ label: 'A', href: '/a' }] }])[0].section).toBe('S');
     expect(factItems([{ k: 'a', v: 'b', href: '/x' }, { k: 'c', v: 'd' }])).toHaveLength(2);
-  });
-});
-
-describe('AmendmentView', () => {
-  const base = (over = {}) => ({
-    q: ok,
-    name: 'S.Amdt. 1',
-    m: {
-      a: { latestAction: { actionDate: '2025-01-03', text: 'Agreed to' }, cosponsors: { count: 2 }, amendmentsToAmendment: { count: 1 }, textVersions: { count: 1 }, actions: { count: 1 } },
-      target: { href: '/bill/119/hr/1', label: 'H.R. 1', title: 'Big bill' },
-      outcome: ['Adopted', 'law'],
-      crumbs,
-      eyebrow: 'Amendment',
-      title: 'S.Amdt. 1',
-      site: 'https://www.congress.gov/a',
-      facts,
-      linked,
-      apiPath: 'amendment/119/samdt/1',
-      description: 'To change it.',
-      ...over,
-    },
-    actions: done,
-    cosponsors: { ...done, data: [{ bioguideId: 'C000001', fullName: 'Rep. Co [D-OR]', party: 'D', state: 'OR' }] },
-    amendments: done,
-    amendmentItems: [{ key: 'k', href: '/amendment/119/samdt/2', label: 'S.Amdt. 2', text: 'Purpose', latest: 'Latest' }, { key: 'j', href: '/amendment/119/samdt/3', label: 'S.Amdt. 3' }],
-    text: { isLoading: false, error: undefined, data: { textVersions: [{ type: 'Text', date: '2025-01-01', formats: [{ type: 'PDF', url: 'https://x.gov/a.pdf' }] }, {}] } },
-    refs: [],
-  });
-
-  test('a full amendment page', () => {
-    set(amendmentHooks.useAmendment, base());
-    renderWithStore(<AmendmentView congress={119} type="samdt" number="1" />);
-    expect(screen.getByRole('heading', { name: 'S.Amdt. 1' })).toBeInTheDocument();
-    expect(screen.getByText('Adopted')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'H.R. 1' })).toHaveAttribute('href', '/bill/119/hr/1');
-    expect(screen.getByText(/: Big bill/)).toBeInTheDocument();
-    expect(screen.getByText('To change it.')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'S.Amdt. 2' })).toBeInTheDocument();
-    expect(screen.getByText('Purpose')).toBeInTheDocument();
-    expect(screen.getAllByText('Text').length).toBeGreaterThan(0);
-  });
-
-  test('a bare amendment: a target with no link, nothing else', () => {
-    set(amendmentHooks.useAmendment, base({ a: {}, target: { label: 'H.R. 1' }, outcome: null, site: null, description: '' }));
-    renderWithStore(<AmendmentView congress={119} type="samdt" number="1" />);
-    expect(screen.queryByRole('link', { name: 'H.R. 1' })).toBeNull();
-    expect(screen.queryByText('Description')).toBeNull();
-  });
-
-  test('sub-lists with no data yet render empty', () => {
-    const b = base();
-    set(amendmentHooks.useAmendment, { ...b, cosponsors: { loading: false }, text: { isLoading: false, data: undefined } });
-    renderWithStore(<AmendmentView congress={119} type="samdt" number="1" />);
-    expect(screen.getByText('Cosponsors')).toBeInTheDocument();
-  });
-
-  test('no target and loading', () => {
-    set(amendmentHooks.useAmendment, base({ target: null }));
-    const { unmount } = renderWithStore(<AmendmentView congress={119} type="samdt" number="1" />);
-    expect(screen.queryByText(/Amends/)).toBeNull();
-    unmount();
-    set(amendmentHooks.useAmendment, { ...base(), q: { isLoading: true }, m: undefined });
-    renderWithStore(<AmendmentView congress={119} type="samdt" number="1" />);
-    expect(screen.getByText('Loading S.Amdt. 1…')).toBeInTheDocument();
   });
 });
 
@@ -190,21 +123,33 @@ describe('CommunicationView', () => {
 });
 
 describe('committee pages', () => {
+  const headings = () => screen.getAllByRole('heading').map((h) => h.textContent);
   const committeeModel = (over = {}) => ({
     q: ok,
     hrefFor: (t: string, o?: number) => `/committee/house/hsju00?tab=${t}${o ? `&offset=${o}` : ''}`,
-    oldestNote: 'Oldest first.',
     empty: 'Nothing published.',
     m: {
-      crumbs,
-      eyebrow: 'House committee',
-      former: true,
+      bandLabel: 'House committee',
       title: 'Judiciary',
+      sentence: 'A former standing committee.',
       parent: { href: '/committee/house/hsju00', label: 'Judiciary parent' },
-      website: 'https://judiciary.house.gov',
+      counts: [
+        { key: 'bills', label: 'Bills referred', count: 1200 },
+        { key: 'nominations', label: 'Nominations', count: 2 },
+      ],
+      glance: [
+        { label: 'Chamber', value: 'House' },
+        { label: 'Website', value: 'judiciary.house.gov', links: [{ label: 'judiciary.house.gov', href: 'https://judiciary.house.gov' }] },
+      ],
       subcommittees: [{ key: 'a', href: '/committee/house/hsju01', label: 'Courts' }, { key: 'b', label: 'No link' }],
-      about: { established: '1789', authority: 'House rules', formerNames: [{ name: 'Old name', dates: '1900-1950' }] },
-      linked,
+      subcommitteesNote: 'Current and past.',
+      formerNames: [{ name: 'Old name', dates: '1900 to 1950' }, { name: 'Older name', dates: '' }],
+      newestNote: 'Newest first.',
+      linked: [
+        { section: 'Parent committee', items: [{ label: 'Judiciary parent', href: '/committee/house/hsju00' }] },
+        { section: 'Meetings and hearings', items: [{ label: 'House published hearings', href: '/browse/hearings?chamber=house' }] },
+        { section: 'Prints', items: [{ label: 'House committee prints', href: '/browse/prints?chamber=house' }] },
+      ],
       apiPath: 'committee/house/hsju00',
       tab: 'bills',
       tabs: [{ key: 'bills', label: 'Bills', count: 1200 }, { key: 'nominations', label: 'Nominations', count: 2 }],
@@ -214,37 +159,69 @@ describe('committee pages', () => {
   const sub = { oldestFirst: false, cfg: { row: () => ({}) }, deps: [], fetchPage: async () => ({ items: [], total: 0 }) };
   const subState = { q: { loading: false }, items: [], details: new Map(), total: 0, pageSize: 50, paged: false };
 
-  test('CommitteeView with tabs, sidebar and tab switching', async () => {
+  test('CommitteeView: the band, count tiles, the lists, subcommittees and former names', async () => {
     const user = userEvent.setup();
+    const { push } = useRouter();
     set(committeeHooks.useCommittee, committeeModel());
     set(committeeHooks.committeeSubList, sub);
     set(detailHooks.useSubList, { ...subState, paged: true, total: 120 });
-    renderWithStore(<CommitteeView chamber="house" code="hsju00" tab="bills" offset={0} />);
-    expect(screen.getAllByRole('link', { name: /Next|2/ }).some((a) => /tab=bills&offset=50/.test(a.getAttribute('href') || ''))).toBe(true);
-    expect(screen.getByText('Former committee')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Judiciary parent' })).toBeInTheDocument();
+    const { container } = renderWithStore(<CommitteeView chamber="house" code="hsju00" tab="bills" offset={0} />);
+    expect(container.firstElementChild).toHaveAttribute('data-band');
+    expect(headings()).toEqual(['Judiciary', 'Before the committee', 'At a glance', 'Related', 'Subcommittees', 'Former names']);
+    expect(screen.getByText('A former standing committee.')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Parent committee: Judiciary parent' })).toHaveAttribute('href', '/committee/house/hsju00');
+    expect(screen.queryByRole('link', { name: 'Judiciary parent' })).toBeNull();
+    expect(screen.getByRole('link', { name: 'Bills referred' })).toHaveAttribute('href', '/committee/house/hsju00?tab=bills#activity');
+    expect(screen.getByText('1,200')).toBeInTheDocument();
+    const site = screen.getByRole('link', { name: 'judiciary.house.gov' });
+    expect(site).toHaveAttribute('target', '_blank');
+    expect(site).toHaveAttribute('href', 'https://judiciary.house.gov');
+    expect(screen.getByRole('link', { name: 'House committee prints' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Courts' })).toBeInTheDocument();
     expect(screen.getByText('No link')).toBeInTheDocument();
-    expect(screen.getByText('Old name')).toBeInTheDocument();
-    expect(screen.getByText('Oldest first.')).toBeInTheDocument();
+    expect(screen.getByText('Current and past.')).toBeInTheDocument();
+    expect(screen.getByText('1900 to 1950')).toBeInTheDocument();
+    expect(screen.getByText('Newest first.')).toBeInTheDocument();
+    expect(screen.getAllByRole('link', { name: /Next|2/ }).some((a) => /tab=bills&offset=50/.test(a.getAttribute('href') || ''))).toBe(true);
+    // the arrow keys pick a tab, and the address follows
+    act(() => screen.getByRole('tab', { name: /Bills/ }).focus());
+    await user.keyboard('{ArrowRight}');
+    expect(push).toHaveBeenLastCalledWith('/committee/house/hsju00?tab=nominations', { scroll: false });
+    jest.mocked(push).mockClear();
     await user.click(screen.getByRole('tab', { name: /Nominations/ }));
-    expect(screen.getByText('Oldest first.')).toBeInTheDocument();
+    expect(push).toHaveBeenCalledWith('/committee/house/hsju00?tab=nominations', { scroll: false });
   });
 
-  test('CommitteeView with no tabs, subcommittees or about', () => {
-    set(committeeHooks.useCommittee, committeeModel({ former: false, parent: null, subcommittees: [], about: { established: '', authority: '', formerNames: [] }, tab: '', tabs: [], site: null }));
-    renderWithStore(<CommitteeView chamber="house" code="hsju00" tab="" offset={0} />);
-    expect(screen.getByText('Nothing published.')).toBeInTheDocument();
-    expect(screen.queryByText('About')).toBeNull();
-  });
-
-  test('CommitteeView about with only one field', () => {
-    set(committeeHooks.useCommittee, committeeModel({ about: { established: '', authority: '', formerNames: [{ name: 'X', dates: 'y' }] }, tab: 'nominations' }));
+  test('CommitteeView follows the tab in the address, as after Back', () => {
     set(committeeHooks.committeeSubList, sub);
     set(detailHooks.useSubList, subState);
-    renderWithStore(<CommitteeView chamber="house" code="hsju00" tab="nominations" offset={0} />);
-    expect(screen.queryByText('Established')).toBeNull();
-    expect(screen.getByText('Former names')).toBeInTheDocument();
+    set(committeeHooks.useCommittee, committeeModel({ tab: 'nominations' }));
+    const { rerender } = renderWithStore(<CommitteeView chamber="house" code="hsju00" tab="nominations" offset={0} />);
+    expect(screen.getByRole('tab', { name: /Nominations/ })).toHaveAttribute('aria-selected', 'true');
+    // nominations come newest first as they are
+    expect(screen.queryByText('Newest first.')).toBeNull();
+    expect(screen.getByText('Nothing here.')).toBeInTheDocument();
+    set(committeeHooks.useCommittee, committeeModel({ tab: 'bills' }));
+    rerender(<CommitteeView chamber="house" code="hsju00" tab="bills" offset={0} />);
+    expect(screen.getByRole('tab', { name: /Bills/ })).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByText('Newest first.')).toBeInTheDocument();
+  });
+
+  test('CommitteeView with a list that failed', () => {
+    set(committeeHooks.useCommittee, committeeModel());
+    set(committeeHooks.committeeSubList, sub);
+    set(detailHooks.useSubList, { ...subState, q: { loading: false, error: new Error('boom') } });
+    renderWithStore(<CommitteeView chamber="house" code="hsju00" tab="bills" offset={0} />);
+    expect(screen.getByText(/boom/)).toBeInTheDocument();
+    expect(screen.queryByText('Nothing here.')).toBeNull();
+  });
+
+  test('CommitteeView with no records, subcommittees, former names or parent', () => {
+    set(committeeHooks.useCommittee, committeeModel({ sentence: '', parent: null, counts: [], glance: [], subcommittees: [], formerNames: [], linked: [], tab: undefined, tabs: [] }));
+    renderWithStore(<CommitteeView chamber="joint" code="jsec00" tab="" offset={0} />);
+    expect(headings()).toEqual(['Judiciary']);
+    expect(screen.getByText('Nothing published.')).toBeInTheDocument();
+    expect(screen.queryByRole('tablist')).toBeNull();
   });
 
   const reads = [
@@ -282,8 +259,6 @@ describe('committee pages', () => {
       readLinks: reads,
       ...over,
     });
-  const headings = () => screen.getAllByRole('heading').map((h) => h.textContent);
-
   test('ReportView: the band, "Read it", the frames and the source, with no breadcrumbs', () => {
     report();
     const { container } = renderWithStore(<ReportView congress={119} type="hrpt" number={928} />);

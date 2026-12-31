@@ -16,6 +16,13 @@ tags: [smoke]
     visible:
       id: collection-row
     timeout: 60000
+# The title, the charts button and the filters can push the first row off a phone's screen.
+- scrollUntilVisible:
+    element:
+      id: collection-row
+      index: 0
+    direction: DOWN
+    centerElement: true
 - tapOn:
     id: collection-row
     index: 0

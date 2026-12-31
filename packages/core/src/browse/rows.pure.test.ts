@@ -1,8 +1,30 @@
 import { describe, expect, test } from '@jest/globals';
 import {
-  amendmentOutcome, cmteNames, keyFor, latestLine, lines, listRows, meetingStatusTag, meetingStatusTone, nominationId, nominationStatus, rowText,
+  amendmentOutcome, cmteNames, keyFor, latestLine, lines, listRows, meetingStatusTag, meetingStatusTone, nominationId, nominationStatus, recordOf, rowText,
   treatyHref, voteResultTone, type RowConfig, type RowModel,
 } from './rows';
+
+describe('recordOf', () => {
+  test('the row as a record list takes it', () => {
+    const r: RowModel = { href: '/x', num: 'N1', title: 'T', line: 'who', status: 'Reported', date: 'Dec 11' };
+    expect(recordOf({ k: 'a', r, pending: false })).toEqual({ key: 'a', number: 'N1', title: 'T', href: '/x', meta: 'who', status: 'Reported', date: 'Dec 11', testID: 'collection-row', loading: false });
+  });
+
+  test.each([
+    [{ num: 'N1', fallback: 'fb' }, false, 'fb', false],
+    [{ num: 'N1', fallback: 'fb' }, true, 'fb', true],
+    [{ num: 'N1' }, true, 'N1', true],
+    [{ num: 'N1' }, false, 'Untitled', false],
+    [{}, true, 'Untitled', true],
+    [{ num: 'N1', title: 'T' }, true, 'T', false],
+  ])('%j (pending %s) is titled "%s"', (r, pending, title, loading) => {
+    expect(recordOf({ k: 'a', r, pending })).toMatchObject({ title, loading, href: undefined, meta: undefined, status: undefined, date: undefined });
+  });
+
+  test('a row without a number has an empty one', () => {
+    expect(recordOf({ k: 'a', r: {}, pending: false }).number).toBe('');
+  });
+});
 
 describe('keyFor', () => {
   test('uses keyOf or the index', () => {

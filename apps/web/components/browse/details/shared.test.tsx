@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, test } from '@jest/globals';
 import userEvent from '@testing-library/user-event';
-import { renderWithStore, screen, within } from '@congress/test-utils/render';
+import { act, renderWithStore, screen, within } from '@congress/test-utils/render';
 import { rollCall } from '@congress/test-utils/fixtures/senate';
 import * as detailHooks from '@congress/core/browse/details';
 import type { RowConfig } from '@congress/core/browse/rows';
@@ -26,6 +26,19 @@ describe('Main', () => {
       </Main>,
     );
     expect(screen.getByText('Loading it…')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Record' })).toBeInTheDocument();
+    rerender(
+      <Main q={{ isLoading: true }} msg="Loading it…" notFound="Thing not found.">
+        {() => <p>done</p>}
+      </Main>,
+    );
+    expect(screen.getByRole('heading', { level: 1, name: 'Thing' })).toBeInTheDocument();
+    rerender(
+      <Main q={{ isLoading: false }} title="Thing 7" msg="m" notFound="Nope">
+        {() => <p>done</p>}
+      </Main>,
+    );
+    expect(screen.getByRole('heading', { level: 1, name: 'Thing 7' })).toBeInTheDocument();
     rerender(
       <Main q={{ isLoading: false, error: 'bad news' }} msg="m" notFound="Nope">
         {() => <p>done</p>}
@@ -52,6 +65,7 @@ describe('Main', () => {
       </Main>,
     );
     expect(screen.getByText('got 5')).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { level: 1 })).toBeNull();
   });
 });
 
@@ -207,15 +221,28 @@ describe('SubList', () => {
   test('loading, error, a list and a pager', () => {
     useSub.mockReturnValue(sub({ q: { loading: true } }));
     const { rerender } = renderWithStore(<SubList {...props} />);
-    expect(screen.getByRole('progressbar')).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('Loading…');
     useSub.mockReturnValue(sub({ q: { loading: false, error: 'dead' } }));
     rerender(<SubList {...props} />);
     expect(screen.getByText(/dead/)).toBeInTheDocument();
+    act(() => screen.getByRole('button', { name: 'Try again' }).click());
+    expect(useSub).toHaveBeenLastCalledWith(expect.objectContaining({ refresh: 1 }));
     useSub.mockReturnValue(sub());
     rerender(<SubList {...props} />);
     expect(screen.getByText('Item 1')).toBeInTheDocument();
     useSub.mockReturnValue(sub({ paged: true, total: 120, pagerLabels: ['Newer', 'Older'] }));
     rerender(<SubList {...props} oldestFirst />);
     expect(screen.getByRole('link', { name: 'Older' })).toBeInTheDocument();
+  });
+
+  test('an oldest-first list of more than one page shows its newest records first, and pages older', async () => {
+    useSub.mockImplementation(jest.requireActual<typeof detailHooks>('@congress/core/browse/details').useSubList);
+    const all = Array.from({ length: 60 }, (_, i) => ({ n: i + 1 }));
+    renderWithStore(<SubList {...props} oldestFirst fetchPage={async (_d, offset, limit) => ({ items: all.slice(offset, offset + limit), total: all.length })} />);
+    expect(await screen.findByText('Item 60')).toBeInTheDocument();
+    expect(screen.getAllByRole('link', { name: /^Item / })[0]).toHaveTextContent('Item 60');
+    expect(screen.queryByText('Item 10')).toBeNull();
+    expect(screen.getByRole('link', { name: 'Older' })).toHaveAttribute('href', '/p?o=50');
+    expect(screen.queryByRole('link', { name: 'Newer' })).toBeNull();
   });
 });

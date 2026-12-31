@@ -1,14 +1,13 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { lc, ordinal } from '@congress/core/format';
 import { HUB, useCollectionView } from '@congress/core/browse/collection';
-import { Button, Notice, SearchField, SegmentedControl, Select } from '@congress/ui';
-import { ErrorBox, Loading, Pagination, PreviousLink } from '../ui';
-import { CongressPicker, PageHeader, Panel } from '../page';
+import { Button, LoadingRows, Notice, Pager, PageTitle, RadioGroup, RecordList, SearchField, Select } from '@congress/ui';
+import { Empty, NothingYet } from '../ui';
+import { CongressPicker, ListPage, PageHeader, Panel } from '../page';
 import { COLLECTION_VIZ } from './collections';
-import { ItemList } from './common';
 
 // The Browse pages. The hub's cards and each collection's list, filters and subset come
 // from @congress/core/browse/collection; this draws them, with the web's charts.
@@ -50,56 +49,34 @@ export function HubView() {
 
 // ---------- one collection ----------
 
-// React Aria keys can't be empty; the "all" choice of a sub-filter is '' in the URL.
-const ALL = '_all';
+const link =
+  'inline-flex min-h-11 items-center text-body-strong text-accent underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-solid focus-visible:outline-accent';
 
-// One list page per collection (#4 CollectionList / PhoneCollection): header with the
-// sub-filter and "Filter this page", the collection's charts, the results table, pages.
+// One collection's list: its name and a sentence, the charts, then the filters, the count
+// line, a page of records and the pager.
 export function CollectionView({ colKey, params }: { colKey: string; params: Record<string, string> }) {
   const v = useCollectionView(colKey, params);
-  const { col, congress, sub, q, subset } = v;
-  const [chartsOpen, setChartsOpen] = useState(false);
+  const { col, congress, sub, q, subset, stale } = v;
   const Viz = COLLECTION_VIZ[colKey];
+  const [chartsOpen, setChartsOpen] = useState(false);
+  // The button by the count line and the one in the error go away when pressed: focus moves to the line.
+  const line = useRef<HTMLParagraphElement>(null);
+  const keepFocus = (act: () => void) => () => {
+    line.current!.focus();
+    act();
+  };
+  const loading = q.loading && !(stale && v.records.length);
 
   return (
-    <>
-      <PageHeader
-        eyebrow={v.eyebrow}
-        title={col.title}
-        blurb={col.blurb}
-        actions={
-          <>
-            {col.minCongress && <CongressPicker congress={congress} first={col.minCongress} className="min-w-[180px]" />}
-            {col.sub &&
-              (v.segmented ? (
-                <div className="flex flex-col gap-1">
-                  <span aria-hidden="true" className="text-label tracking-caps text-muted uppercase">
-                    {col.sub.name}
-                  </span>
-                  <SegmentedControl
-                    aria-label={col.sub.name}
-                    options={col.sub.options.map(([v, l]) => [v || ALL, l] as [string, string])}
-                    value={sub || ALL}
-                    onChange={(k) => v.pickSub(k === ALL ? '' : k)}
-                  />
-                </div>
-              ) : (
-                <Select label={col.sub.name} className="min-w-[180px]" options={col.sub.options.map(([id, label]) => ({ id, label }))} value={sub} onChange={v.pickSub} />
-              ))}
-            <SearchField label="Filter this page" className="w-[220px] max-md:w-full" value={v.filter} onChange={v.setFilter} placeholder="Search this page…" autoComplete="off" />
-            <a href={col.site || 'https://www.congress.gov/'} target="_blank" rel="noopener" className="pb-2 text-control font-medium">
-              congress.gov ↗
-            </a>
-          </>
-        }
-      />
+    <ListPage>
+      <PageTitle title={col.title} intro={col.blurb} />
       {v.clamped && (
         <Notice>
           congress.gov has {lc(col.title)} from the {ordinal(col.minCongress!)} Congress on, so this shows the {ordinal(congress)}.
         </Notice>
       )}
       {Viz && v.items.length > 0 && (
-        <>
+        <div className="flex min-w-0 flex-col gap-6">
           {/* Phones fold the charts away behind one button (PhoneCollection). */}
           <Button className="min-h-11 md:hidden" onPress={() => setChartsOpen((o) => !o)} aria-expanded={chartsOpen}>
             {chartsOpen ? 'Hide charts' : 'Show charts'}
@@ -107,45 +84,55 @@ export function CollectionView({ colKey, params }: { colKey: string; params: Rec
           <div className={chartsOpen ? 'flex flex-col gap-6' : 'flex flex-col gap-6 max-md:hidden'}>
             <Viz key={`${congress}-${sub}`} congress={congress} sub={sub} total={v.total} items={v.items} details={v.pageDetails} showItems={v.showItems} clearSignal={v.clearSignal} />
           </div>
-        </>
+        </div>
       )}
-      <div id="items" className="flex scroll-mt-4 flex-col gap-2">
-        {q.loading ? (
-          <Panel>
-            <Loading msg={`Loading ${lc(col.title)}…`} />
-          </Panel>
-        ) : q.error ? (
-          <Panel>
-            <ErrorBox error={q.error} />
-          </Panel>
+      <div id="items" className="flex min-w-0 scroll-mt-4 flex-col gap-5">
+        <div className="flex flex-wrap items-end gap-x-12 gap-y-4">
+          <SearchField label="Filter this page" className="w-full tablet:w-[300px]" value={v.filter} onChange={v.setFilter} autoComplete="off" />
+          {col.sub &&
+            (col.sub.options.length <= 4 ? (
+              <RadioGroup label={col.sub.name} options={col.sub.options} value={sub} onChange={(k) => v.pickSub(k, { scroll: false })} />
+            ) : (
+              <Select
+                label={col.sub.name}
+                className="min-w-[180px] max-tablet:w-full"
+                options={col.sub.options.map(([id, label]) => ({ id, label }))}
+                value={sub}
+                onChange={(k) => v.pickSub(k, { scroll: false })}
+              />
+            ))}
+          {col.minCongress && <CongressPicker congress={congress} first={col.minCongress} className="min-w-[180px] max-tablet:w-full" />}
+        </div>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
+          <p ref={line} tabIndex={-1} role="status" className="num m-0 text-muted empty:sr-only">
+            {v.countLine}
+          </p>
+          {subset && (
+            <Button variant="quiet" onPress={keepFocus(v.clearSubset)}>
+              Show this page instead
+            </Button>
+          )}
+        </div>
+        {q.error ? (
+          <Notice tone="danger" action={<Button onPress={keepFocus(v.refresh)}>Try again</Button>}>
+            {q.error.message}
+          </Notice>
+        ) : loading ? (
+          <LoadingRows rows={6} label={`Loading ${lc(col.title)}`} />
         ) : (
-          <>
-            <ItemList
-              items={v.shownItems}
-              cfg={col}
-              details={v.details}
-              filter={v.filter}
-              empty={v.empty}
-              head={col.head}
-              banner={
-                subset && (
-                  <>
-                    <span className="flex-1">{subset.note}</span>
-                    <Button onPress={v.clearSubset}>Show this page instead</Button>
-                  </>
-                )
-              }
-            />
-            {v.previous && (
-              <div>
-                <PreviousLink to={v.previous} />
-              </div>
-            )}
-            {v.paged && <Pagination offset={v.offset} size={v.size} total={v.total} hrefFor={v.pageHref} />}
-          </>
+          <div aria-busy={stale || undefined} className={stale ? 'opacity-60' : undefined}>
+            <RecordList records={v.records} />
+            {!stale && !v.records.length && !v.filter.trim() && (v.previous ? <NothingYet words={v.empty} previous={v.previous} /> : <Empty>{v.empty}</Empty>)}
+          </div>
         )}
+        {!q.error && v.paged && <Pager offset={v.offset} size={v.size} total={v.listTotal} hrefFor={v.pageHref} />}
+        <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-2">
+          {col.note && <p className="m-0 text-small text-muted">{col.note}</p>}
+          <a href={col.site || 'https://www.congress.gov/'} target="_blank" rel="noopener" className={`${link} ml-auto`}>
+            Open this list on congress.gov
+          </a>
+        </div>
       </div>
-      {col.note && <p className="m-0 text-small text-muted">{col.note}</p>}
-    </>
+    </ListPage>
   );
 }
