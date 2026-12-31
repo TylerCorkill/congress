@@ -207,6 +207,18 @@ export function houseVoteRow(v: HouseVoteLike, detail?: (HouseVoteLike & { voteQ
   };
 }
 
+/** A House vote's party totals as PartyTotals, Democrats first. */
+export const houseParties = (totals: HousePartyTotal[] | undefined): PartyTotals[] =>
+  (totals || [])
+    .map((p) => ({
+      party: partyKey(p.party?.type || p.voteParty),
+      yes: p.yeaTotal || 0,
+      no: p.nayTotal || 0,
+      present: p.presentTotal || 0,
+      nv: p.notVotingTotal || 0,
+    }))
+    .sort((a, b) => 'DIR'.indexOf(a.party) - 'DIR'.indexOf(b.party));
+
 // Yea share of each party's Yes/No votes, from House party totals (null: no D or R votes).
 export function houseShares(totals: HousePartyTotal[] | undefined) {
   const find = (t: string) => (totals || []).find((p) => (p.party?.type || p.voteParty) === t);
