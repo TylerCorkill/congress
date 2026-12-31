@@ -53,6 +53,10 @@ describe('layouts', () => {
     seen.screens.length = 0;
     await render(<TabsLayout />);
     expect(seen.tabs.at(-1)).toMatchObject({ screenOptions: { headerShown: false, popToTopOnBlur: false } });
+    // The bar's own look is useTabBarOptions() (tabBar.test.tsx draws it).
+    const options = seen.tabs.at(-1)!.screenOptions as Props;
+    expect(options).toMatchObject({ tabBarStyle: { backgroundColor: colors.light.surface }, tabBarActiveTintColor: colors.light.accent });
+    expect([options.tabBarLabel, options.tabBarButton]).toEqual([expect.any(Function), expect.any(Function)]);
     expect(seen.screens.map((s) => s.name)).toEqual(['(bills)', '(members)', '(votes)', '(browse)', '(search)']);
     expect(seen.screens.map((s) => (s.options as Props).title)).toEqual(['Bills', 'Members', 'Votes', 'Browse', 'Search']);
     const first = seen.screens[0].options as { tabBarAccessibilityLabel: string; tabBarIcon: (a: { color: string; size: number }) => ReactElement };
