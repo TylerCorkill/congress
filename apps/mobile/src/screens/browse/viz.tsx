@@ -8,7 +8,8 @@ import { toError } from '@congress/core/fetching';
 import { BarList, Button, ErrorBox as ErrorMessage, Loading, MeetingCalendar, RecordSection, SegmentedControl, Select, type ListRecord } from '@congress/ui';
 import { Text, useTheme } from '@congress/ui/native';
 import { MarginsChart, PartyMap, RecordChart, TableToggle } from '~/charts';
-import { KeyRequired, NeedsKey, Panel, PanelHead } from './kit';
+import { KeyRequired, NeedsKey } from '../kit';
+import { Panel, PanelHead } from './kit';
 import { MeetingRow } from './layouts';
 
 // The charts above a Browse collection's list (the web's components/browse/viz), keyed

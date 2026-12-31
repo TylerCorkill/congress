@@ -9,7 +9,7 @@ import * as recordHooks from '@congress/core/browse/records';
 import { BoundRecordView, CommitteeView, CommunicationView, CrsView, HearingView, MeetingView, PrintView, ReportView, RequirementView } from './index';
 import { factItems, linkedGroups, linkedItem, withSub } from './recordParts';
 
-jest.mock('@congress/core/browse/communication', () => ({ useCommunication: jest.fn() }));
+jest.mock('@congress/core/browse/communication', () => ({ ...jest.requireActual<object>('@congress/core/browse/communication'), useCommunication: jest.fn() }));
 jest.mock('@congress/core/browse/committees', () => ({
   ...jest.requireActual<object>('@congress/core/browse/committees'),
   useCommittee: jest.fn(),
