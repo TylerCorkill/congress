@@ -80,7 +80,7 @@ export const reachOf = (stage: Stage) =>
 export const PASSED = new Set(['Law', 'To President', 'Passed']);
 
 export const areaOf = (b: SponsoredItem) => b.policyArea?.name || 'No policy area yet';
-export const itemOf = (b: SponsoredItem): FPItem => ({ area: areaOf(b), stage: stageFromLatest(b.latestAction), introduced: String(b.introducedDate || ''), congress: b.congress ?? undefined });
+export const itemOf = (b: SponsoredItem): FPItem => ({ area: areaOf(b), stage: stageFromLatest(b.latestAction, String(b.type ?? '')), introduced: String(b.introducedDate || ''), congress: b.congress ?? undefined });
 
 // Counts by policy area, largest first, with the party split when asked for.
 export function areaCounts(items: FPItem[]) {

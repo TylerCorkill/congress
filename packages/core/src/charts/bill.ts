@@ -65,11 +65,12 @@ export function progressData({
 }) {
   if (!actions.length) return null;
   // One row per stage, dated by the first action that reached it.
-  const ms = milestonesFromActions(actions);
+  const ms = milestonesFromActions(actions, String(bill.type ?? ''));
   if (!ms.has('Introduced') && bill.introducedDate) ms.set('Introduced', { actionDate: bill.introducedDate, text: 'Introduced' });
   const names: Stage[] = [...stages];
   for (const bad of ['Vetoed', 'Failed'] as Stage[]) {
-    if (!ms.has(bad)) continue;
+    // A failure a later vote cleared gets no row; a veto stays, even one that was overridden.
+    if (!ms.has(bad) || (bad === 'Failed' && progress.terminal !== bad)) continue;
     const li = names.indexOf('Law');
     if (li >= 0) names.splice(li, 0, bad);
     else names.push(bad);

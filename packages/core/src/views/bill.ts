@@ -375,10 +375,10 @@ export function useBillPage({ bill, actions, arg, refreshKey }: { bill: BillDeta
     });
   }, [actions]);
   const progress = useMemo(() => {
-    const p = progressFromActions(actions);
+    const p = progressFromActions(actions, type);
     if (bill.laws?.length) p.reached.add('Law');
     return p;
-  }, [actions, bill.laws]);
+  }, [actions, type, bill.laws]);
   // The header's sentence: the newest action that moved the bill, from the whole history.
   const now = useNow();
   const status = useMemo(
@@ -424,7 +424,7 @@ export function useBillPage({ bill, actions, arg, refreshKey }: { bill: BillDeta
 
   // Progress strip: done up to the furthest stage reached, halted after it on a veto or
   // failed vote, dated by the first action that reached each stage.
-  const milestones = useMemo(() => milestonesFromActions(actions), [actions]);
+  const milestones = useMemo(() => milestonesFromActions(actions, type), [actions, type]);
   const lastStageIdx = Math.max(...stages.map((s, i) => (progress.reached.has(s) ? i : 0)));
   const steps = stages.map((s, i) => {
     const halted = !!progress.terminal && i === lastStageIdx + 1;

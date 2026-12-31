@@ -42,4 +42,4 @@ export const withStatus = <B extends BillLike>(b: B): WithStatus<B> => ({
   ),
 });
 
-export const billStage = (b: BillLike) => (b.laws?.length ? 'Law' : stageFromLatest(b.latestAction));
+export const billStage = (b: BillLike) => (b.laws?.length ? 'Law' : stageFromLatest(b.latestAction, String(b.type ?? '')));
