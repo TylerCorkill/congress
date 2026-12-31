@@ -64,6 +64,16 @@ describe('VotesScreen', () => {
     await tapAll(screen, fireEvent as never);
   });
 
+  test('mapping every vote says so until the first tally is in', async () => {
+    stub = stubFetch({ ...routes(), [`${H}/2`]: { body: houseVotesEnvelope([]) } });
+    const release = stub.hold(`/api/vote/senate/${C}/2/372`);
+    await renderWithStore(<VotesScreen {...params()} />);
+    await fireEvent.press(await screen.findByTestId('map-every-vote'));
+    expect(await screen.findByText('Mapping…')).toBeTruthy();
+    release();
+    await waitFor(() => expect(screen.queryByText('Mapping…')).toBeNull());
+  });
+
   test('the House list failing is reported; no results', async () => {
     stub = stubFetch({ [`${H}/2`]: { status: 500, body: { error: 'x' } }, [`/api/votes/senate/${C}/2`]: { status: 500, body: { error: 'x' } } });
     await renderWithStore(<VotesScreen {...params({ result: 'passed' })} />);
