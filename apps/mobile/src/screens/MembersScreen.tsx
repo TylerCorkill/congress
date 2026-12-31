@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState, type ComponentRef } from 'react';
 import { FlatList, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { Stack } from 'expo-router';
 import type { MemberListItem } from '@congress/api/types';
@@ -24,6 +24,7 @@ export function MembersScreen({ params }: { params: MembersParams }) {
   const v = useMembersView(params);
   const { offset, loading, error, list, page, chips } = v;
   const [sheet, setSheet] = useState(false);
+  const filtersButton = useRef<ComponentRef<typeof View>>(null);
   const count = !loading && !error ? (
     <Text token="small" tone="muted" num>
       {list.length.toLocaleString()} members
@@ -40,7 +41,7 @@ export function MembersScreen({ params }: { params: MembersParams }) {
         blurb={v.blurb}
         actions={
           <>
-            {!t.wide && <FiltersButton count={chips.length} onPress={() => setSheet(true)} />}
+            {!t.wide && <FiltersButton ref={filtersButton} count={chips.length} onPress={() => setSheet(true)} />}
             {v.fingerprint && (
               <TextLink href={v.fingerprint.href} token="control" testID="fingerprint-link">
                 {v.fingerprint.label}
@@ -105,7 +106,7 @@ export function MembersScreen({ params }: { params: MembersParams }) {
       ) : (
         listView
       )}
-      <Sheet open={sheet} onClose={() => setSheet(false)} title="Filters">
+      <Sheet open={sheet} onClose={() => setSheet(false)} title="Filters" returnTo={filtersButton}>
         {filters}
       </Sheet>
     </Screen>
@@ -164,7 +165,7 @@ function MemberFilters({ v, onGo }: { v: View_; onGo: () => void }) {
           />
         </FilterGroup>
       </FilterPanel>
-      <Panel style={{ gap: 8 }}>
+      <FilterPanel>
         <TextField
           label="Go to Bioguide ID"
           value={v.bio}
@@ -187,7 +188,7 @@ function MemberFilters({ v, onGo }: { v: View_; onGo: () => void }) {
             Go
           </Button>
         </View>
-      </Panel>
+      </FilterPanel>
     </View>
   );
 }

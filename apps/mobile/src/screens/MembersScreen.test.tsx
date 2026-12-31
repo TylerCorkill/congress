@@ -78,7 +78,7 @@ describe('MembersScreen', () => {
     stub = stubFetch({ '/api/cg/member/OR': { body: membersEnvelope(all) }, [`/api/cg/member/congress/${C}`]: { body: membersEnvelope(all) } });
     const { navigator } = await renderWithStore(<MembersScreen params={params({ state: 'or', chamber: 'senate', party: 'd', current: 'all' })} />);
     await screen.findAllByTestId('member-row');
-    expect(screen.getByText('Filters · 4')).toBeTruthy();
+    expect(screen.getByText('Filters (4)')).toBeTruthy();
     await fireEvent.press(screen.getByTestId('filters-button'));
     await fireEvent.press(screen.getByRole('radio', { name: 'House' }));
     await fireEvent.press(screen.getByRole('radio', { name: 'Rep.' }));

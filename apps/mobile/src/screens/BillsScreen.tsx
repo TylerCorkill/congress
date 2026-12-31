@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useRef, useState, type ComponentRef, type ReactNode } from 'react';
 import { FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { Stack } from 'expo-router';
 import type { BillListItem } from '@congress/api/types';
@@ -26,6 +26,7 @@ export function BillsScreen({ params }: { params: BillsParams }) {
   const v = useBillsView(params);
   const { query, bills, chips, offset, limit, total } = v;
   const [sheet, setSheet] = useState(false);
+  const filtersButton = useRef<ComponentRef<typeof View>>(null);
 
   const filters = <BillFilters key={`${v.from}|${v.to}`} v={v} />;
 
@@ -43,10 +44,10 @@ export function BillsScreen({ params }: { params: BillsParams }) {
         title="Bills"
         actions={
           <>
-            {!t.wide && <FiltersButton count={chips.length} onPress={() => setSheet(true)} />}
+            {!t.wide && <FiltersButton ref={filtersButton} count={chips.length} onPress={() => setSheet(true)} />}
             <Pressable accessibilityRole="link" accessibilityHint="Opens in the browser" onPress={() => openExternal(v.siteHref)} style={{ minHeight: MIN_TOUCH, justifyContent: 'center' }}>
               <Text token="control" weight={500} tone="accent">
-                Open this list on congress.gov ↗︎
+                Open this list on congress.gov
               </Text>
             </Pressable>
           </>
@@ -95,7 +96,7 @@ export function BillsScreen({ params }: { params: BillsParams }) {
       ) : (
         <View style={{ flex: 1, opacity: v.stale ? 0.6 : 1 }}>{list}</View>
       )}
-      <Sheet open={sheet} onClose={() => setSheet(false)} title="Filters">
+      <Sheet open={sheet} onClose={() => setSheet(false)} title="Filters" returnTo={filtersButton}>
         {filters}
       </Sheet>
     </Screen>
