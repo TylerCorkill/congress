@@ -347,7 +347,8 @@ describe('BillsScreen', () => {
     for (const label of ['Type', 'Updated from', 'Updated to', 'Sort', 'Per page', /Congress/]) expect(screen.getAllByLabelText(label).length).toBeGreaterThan(0);
   });
 
-  test.each([1.3, 1.5])('at font scale %d the rows stack on a wide screen, their text whole', async (fontScale) => {
+  // Android's 1.3 setting arrives as a float a hair under it.
+  test.each([Math.fround(1.3), 1.3, 1.5])('at font scale %d the rows stack on a wide screen, their text whole', async (fontScale) => {
     await sized(820, fontScale);
     stub = stubFetch(routes());
     await renderWithStore(<BillsScreen params={params()} />);
