@@ -1,7 +1,8 @@
 import { afterEach, describe, expect, jest, test } from '@jest/globals';
-import { Dimensions } from 'react-native';
+import { Dimensions, StyleSheet } from 'react-native';
 import { fireEvent, renderWithStore, screen } from '@congress/test-utils/native';
 import { Pagination } from './Pagination.native';
+import { colors } from './tokens.generated';
 
 const setWindow = (width: number) => Dimensions.set({ window: { width, height: 800, scale: 2, fontScale: 1 } });
 afterEach(() => setWindow(390));
@@ -46,6 +47,9 @@ describe('Pagination (wide)', () => {
     expect(screen.getByText('51–60 of 1,000')).toBeTruthy();
     expect(screen.getByLabelText('Page 6, current page').props.accessibilityState.selected).toBe(true);
     expect(screen.getByRole('link', { name: 'Page 1' })).toBeTruthy();
+    const look = (n: unknown) => StyleSheet.flatten((n as { props: { style?: never } }).props.style) as Record<string, unknown>;
+    expect(look(screen.getByLabelText('Page 6, current page'))).toMatchObject({ borderRadius: 0, borderColor: colors.light.accent, backgroundColor: colors.light.surface });
+    expect(look(screen.getByRole('link', { name: 'Page 7' }))).toMatchObject({ borderRadius: 0, borderColor: colors.light.borderStrong, backgroundColor: colors.light.surface });
     expect(screen.getByRole('link', { name: 'Page 100' })).toBeTruthy();
     expect(screen.getAllByText('…', { includeHiddenElements: true })).toHaveLength(2);
     expect(screen.queryByText('Page 6')).toBeNull();

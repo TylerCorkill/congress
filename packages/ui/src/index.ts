@@ -30,6 +30,8 @@ export type { CheckboxProps, SwitchProps } from './Checkbox';
 export { Tooltip } from './Tooltip';
 export { Pagination } from './Pagination';
 export type { PaginationProps } from './Pagination';
+export { Pager } from './Pager';
+export type { PagerProps } from './Pager';
 export { Loading, ProgressBar, Spinner } from './ProgressBar';
 export type { LoadingProps, ProgressBarProps, SpinnerProps } from './ProgressBar';
 export { StateTileMap, stepOf } from './StateTileMap';

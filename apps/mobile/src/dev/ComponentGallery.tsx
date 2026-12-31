@@ -16,6 +16,7 @@ import {
   Loading,
   LoadingRows,
   Notice,
+  Pager,
   Party,
   Pill,
   ProgressBar,
@@ -45,6 +46,7 @@ import * as CardStories from '@congress/ui/stories/Card';
 import * as CheckboxStories from '@congress/ui/stories/Checkbox';
 import * as DivergingBarsStories from '@congress/ui/stories/DivergingBars';
 import * as LoadingRowsStories from '@congress/ui/stories/LoadingRows';
+import * as PagerStories from '@congress/ui/stories/Pager';
 import * as PaginationStories from '@congress/ui/stories/Pagination';
 import * as PartyVoteTableStories from '@congress/ui/stories/PartyVoteTable';
 import * as PillStories from '@congress/ui/stories/Pill';
@@ -294,6 +296,7 @@ function Interactive() {
           </Tooltip>
         </Row>
       </Group>
+      <Group fill title="Pager" stories={PagerStories as StoryModule} />
       <Group fill title="Pagination" stories={PaginationStories as StoryModule} />
       <Group title="Loading / Spinner / ProgressBar">
         <Row>
