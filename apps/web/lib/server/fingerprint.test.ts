@@ -228,17 +228,22 @@ describe('fingerprintFor', () => {
   test('builds in the background, reports progress, then serves the cache', async () => {
     let release!: () => void;
     const gate = new Promise<void>((r) => (release = r));
+    let counted!: () => void;
+    const membersCounted = new Promise<void>((r) => (counted = r)); // the build asks for bills once it has every member
     upstream([[{ bioguideId: 'A1' }]], { A1: [[bill(119, 'HR', '1', 'Health')]] });
     const fetch = jest.mocked(globalThis.fetch);
     const real = fetch.getMockImplementation()!;
     fetch.mockImplementation(async (u, i) => {
-      if (String(u).includes('sponsored')) await gate;
+      if (String(u).includes('sponsored')) {
+        counted();
+        await gate;
+      }
       return real(u, i);
     });
 
     expect(await fingerprintFor(119, false, keepAlive)).toEqual({ building: true, done: 0, total: 0 });
     expect(kept).toHaveLength(1);
-    await new Promise((r) => setTimeout(r, 10));
+    await membersCounted;
     expect(await fingerprintFor(119, false, keepAlive)).toEqual({ building: true, done: 0, total: 1 });
     expect(kept).toHaveLength(1);
     release();
