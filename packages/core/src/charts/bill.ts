@@ -403,12 +403,17 @@ export function voteChartRow(v: { chamber: string; roll: number; date?: string; 
     if (m.vote === 'Yes') c.yes++;
     else if (m.vote === 'No') c.no++;
   }
+  return chartRow(v, data.question || v.label || '', data.result, parties);
+}
+
+/** The same row from party totals already counted. */
+export function chartRow(v: { chamber: string; roll: number; date?: string }, question: string, result: string, parties: VoteChartRow['parties']): VoteChartRow {
   return {
     label: `${v.chamber} #${v.roll}`,
     short: new Date(toT(v.date)).toLocaleDateString(undefined, { timeZone: 'UTC', month: 'short', day: 'numeric' }),
     date: fmtDay(toT(v.date)),
-    question: data.question || v.label || '',
-    result: data.result,
+    question,
+    result,
     parties,
   };
 }
