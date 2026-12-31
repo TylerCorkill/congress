@@ -201,9 +201,13 @@ export function parseCommitteePrintRoute(p: PathParams) {
   return { congress: Number(c), chamber, jacket: Number(j), key: `${c}-${chamber}-${j}` };
 }
 
+// The API serves a meeting of no one chamber at committee-meeting/{c}/nochamber/{id}.
+export type MeetingChamber = CommitteeChamber | 'nochamber';
+
 export function parseCommitteeMeetingRoute(p: PathParams) {
   const [c, id] = [p1(p, 'congress'), p1(p, 'id')];
-  const chamber = committeeChamber(p1(p, 'chamber'));
+  const raw = p1(p, 'chamber');
+  const chamber: MeetingChamber | null = raw.toLowerCase() === 'nochamber' ? 'nochamber' : committeeChamber(raw);
   if (!validId(c, id) || !chamber) return null;
   return { congress: Number(c), chamber, id, key: `${c}-${chamber}-${id}` };
 }

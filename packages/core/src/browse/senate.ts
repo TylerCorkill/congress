@@ -4,7 +4,7 @@ import { useMemo } from 'react';
 import * as G from '@congress/api/generated';
 import { congressApi as api } from '@congress/api/generated';
 import { allPages, useAsync, useNow, useRefresh } from '../fetching';
-import { day, join, ordinal, stripTags } from '../format';
+import { day, join, ordinal, STATES, stripTags } from '../format';
 import { apiHref, collectionHref } from '../routes';
 import { senateVoteRefs } from '../senateRefs';
 import { nominationAction, nominationStatusSentence, treatyAction, treatyStatusSentence } from '../sentences';
@@ -93,7 +93,8 @@ export function useNomination({ congress, id }: { congress: number; id: string }
     !!nom?.nominees?.length,
     n,
   );
-  const refs = useMemo(() => senateVoteRefs(actions.data || [], congress), [actions.data, congress]);
+  // Newest first, as the history lists them: the vote that decided it leads.
+  const refs = useMemo(() => senateVoteRefs(actions.data || [], congress).reverse(), [actions.data, congress]);
   const now = useNow();
 
   /** What the record page draws; `history` waits for `actions`. */
@@ -213,7 +214,7 @@ export function useNomination({ congress, id }: { congress: number; id: string }
     sub: join(p.organization, Number(p.nomineeCount) > 1 && `${p.nomineeCount} nominees`),
     people: p.list.map((x) => ({
       name: [x.prefix, x.firstName, x.middleName, x.lastName, x.suffix].filter(Boolean).join(' '),
-      where: join(x.state, x.effectiveDate && `effective ${day(x.effectiveDate)}`),
+      where: join(x.state && (STATES[x.state] || x.state), x.effectiveDate && `effective ${day(x.effectiveDate)}`),
       vice: x.predecessorName ? `Vice ${x.predecessorName}` : '',
     })),
   }));
@@ -266,7 +267,7 @@ export function useTreaty({ congress, number, suffix }: { congress: number; numb
     n,
   );
   const committees = G.useGetTreatyCommitteesQuery({ congress, treatyNumber: number }, { skip: !t });
-  const refs = useMemo(() => senateVoteRefs(actions.data || [], t?.congressConsidered || congress), [actions.data, t?.congressConsidered, congress]);
+  const refs = useMemo(() => senateVoteRefs(actions.data || [], t?.congressConsidered || congress).reverse(), [actions.data, t?.congressConsidered, congress]);
   const name = `Treaty Doc. ${congress}-${number}${suffix || ''}`;
   const parts = useMemo(
     () =>

@@ -247,9 +247,6 @@ describe('committee pages', () => {
     expect(screen.getByText('Former names')).toBeInTheDocument();
   });
 
-  const text = [{ url: 'https://www.govinfo.gov/a.pdf', type: 'PDF', label: 'PDF' }, { url: 'javascript:x', label: 'bad' }];
-  const detail = (over = {}) => ({ crumbs, eyebrow: 'Report', title: 'H. Rept. 1', facts, linked, apiPath: 'x', site: 'https://www.congress.gov/r', conference: true, ...over });
-
   const reads = [
     { label: 'Read the text', url: 'https://www.govinfo.gov/a.htm' },
     { label: 'Open the PDF', url: 'https://www.govinfo.gov/a.pdf' },
@@ -368,23 +365,87 @@ describe('committee pages', () => {
     expect(screen.queryByText('Related')).toBeNull();
   });
 
-  test('MeetingView with everything and with nothing', () => {
-    const full = detail({ status: { label: 'Rescheduled', tone: 'president' }, videos: [{ url: 'https://www.youtube.com/x', label: 'Video' }], witnesses: [{ name: 'Jane', role: 'Expert' }], docs: [{ url: 'https://x.gov/d', label: '', sub: 'a doc' }, { url: 'https://x.gov/e', label: 'Statement', sub: '' }], hasMain: true });
-    set(committeeHooks.useMeeting, { q: ok, m: full });
-    const { unmount } = renderWithStore(<MeetingView congress={119} chamber="house" id="1" />);
-    expect(screen.getByText('Rescheduled')).toBeInTheDocument();
-    expect(screen.getByText('Jane')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Document ↗' })).toBeInTheDocument();
-    unmount();
-    set(committeeHooks.useMeeting, { q: ok, m: detail({ status: null, videos: [], witnesses: [], docs: [], hasMain: false }) });
-    renderWithStore(<MeetingView congress={119} chamber="house" id="1" />);
-    expect(screen.getByText('No documents have been published for this record yet.')).toBeInTheDocument();
+  const meeting = (over = {}) =>
+    page({
+      bandLabel: 'House hearing',
+      heading: 'American Strength',
+      sentence: 'December 16 at 10:00 a.m., in the Capitol.',
+      linked: [{ section: 'Committees', items: [{ label: 'China Committee', href: '/committee/house/hlzs00' }] }],
+      moreLinks: [{ label: 'House committee meetings, 119th Congress', href: '/browse/meetings?congress=119' }],
+      witnesses: [{ name: 'Jane Roe', role: 'Expert' }, { name: 'John Doe', role: '' }],
+      docs: [{ url: 'https://x.gov/d', label: '', sub: 'a doc' }, { url: 'https://x.gov/e', label: 'Statement', sub: '' }],
+      videos: [{ url: 'https://www.youtube.com/x', label: 'YouTube' }],
+      ...over,
+    });
+
+  test('MeetingView: witnesses, documents, video, then what it relates to', () => {
+    set(committeeHooks.useMeeting, { q: ok, m: meeting() });
+    const { container } = renderWithStore(<MeetingView congress={119} chamber="house" id="1" />);
+    expect(container.firstElementChild).toHaveAttribute('data-band');
+    expect(headings()).toEqual(['American Strength', 'Witnesses', 'Documents', 'Video', 'At a glance', 'Related', 'Committees']);
+    expect(screen.queryByRole('navigation')).toBeNull();
+    expect(screen.getByRole('link', { name: 'Open on congress.gov' })).toBeInTheDocument();
+    expect(screen.getByText('Jane Roe')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Document' })).toHaveAttribute('href', 'https://x.gov/d');
+    expect(screen.getByRole('link', { name: 'Statement' })).toHaveAttribute('target', '_blank');
+    expect(screen.getByRole('link', { name: 'YouTube' })).toHaveAttribute('href', 'https://www.youtube.com/x');
+    expect(screen.getByRole('link', { name: 'House committee meetings, 119th Congress' })).toBeInTheDocument();
   });
 
-  test('HearingView shows the transcript', () => {
-    set(committeeHooks.useHearing, { q: ok, m: detail({ transcript: text }) });
+  test('MeetingView with no witnesses, documents or video', () => {
+    set(committeeHooks.useMeeting, { q: ok, m: meeting({ sentence: '', witnesses: [], docs: [], videos: [] }) });
+    renderWithStore(<MeetingView congress={119} chamber="nochamber" id="1" />);
+    expect(screen.queryByText('Witnesses')).toBeNull();
+    expect(screen.getByText('No documents have been posted for this meeting.')).toBeInTheDocument();
+    expect(screen.getByText('No video has been posted for this meeting.')).toBeInTheDocument();
+  });
+
+  const hearing = (over = {}) =>
+    page({
+      bandLabel: 'H. Hrg. 119-1',
+      heading: 'Lowering Healthcare Costs',
+      linked: [
+        { section: 'Committees', items: [{ label: 'Energy', href: '/committee/house/hsif00' }] },
+        { section: 'Meeting', items: [{ label: 'Event 9', sub: 'Committee meeting page', href: '/committee-meeting/119/house/9' }] },
+      ],
+      moreLinks: [{ label: 'More published hearings', href: '/browse/hearings?congress=119' }],
+      readLinks: reads,
+      witnesses: [{ name: 'Jane Roe', role: 'Expert' }],
+      ...over,
+    });
+
+  test('HearingView: the transcript, then the witnesses', () => {
+    set(committeeHooks.useHearing, { q: ok, m: hearing() });
+    renderWithStore(<HearingView congress={119} chamber="house" jacket={63596} />);
+    expect(headings()).toEqual(['Lowering Healthcare Costs', 'Read the transcript', 'Witnesses', 'At a glance', 'Related', 'Meeting']);
+    expect(screen.getByRole('link', { name: 'Read the text' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Event 9' })).toHaveAttribute('href', '/committee-meeting/119/house/9');
+    expect(screen.queryByRole('link', { name: 'Open on congress.gov' })).toBeNull();
+  });
+
+  test('HearingView with no text and no witnesses', () => {
+    set(committeeHooks.useHearing, { q: ok, m: hearing({ readLinks: [], witnesses: [], sentence: '' }) });
     renderWithStore(<HearingView congress={119} chamber="house" jacket={1} />);
-    expect(screen.getByText('Transcript')).toBeInTheDocument();
+    expect(screen.getByText('No text has been published for this record yet.')).toBeInTheDocument();
+    expect(screen.queryByText('Witnesses')).toBeNull();
+  });
+
+  test('HearingView: witnesses that failed to load can be asked for again', async () => {
+    const retry = jest.fn();
+    set(committeeHooks.useHearing, { q: ok, m: hearing({ witnesses: [] }), witnessesFailed: { error: new Error('boom'), retry } });
+    renderWithStore(<HearingView congress={119} chamber="house" jacket={1} />);
+    expect(screen.getByRole('alert')).toHaveTextContent('boom');
+    await userEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    expect(retry).toHaveBeenCalled();
+  });
+
+  test('a record that failed to load offers it again', async () => {
+    const refetch = jest.fn();
+    set(committeeHooks.useReport, { q: { error: new Error('boom'), isLoading: false, refetch }, covers: [], text: loadedText, readLinks: [] });
+    renderWithStore(<ReportView congress={119} type="hrpt" number={1} />);
+    expect(screen.getByRole('alert')).toHaveTextContent('boom');
+    await userEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    expect(refetch).toHaveBeenCalled();
   });
 });
 

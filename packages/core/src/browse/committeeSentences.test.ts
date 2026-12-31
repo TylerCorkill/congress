@@ -23,24 +23,24 @@ describe('committeeSentence', () => {
   const start = '1816-12-10T05:00:00Z';
   const end = '1946-01-02T05:00:00Z';
   test.each<[CommitteeFacts, string]>([
-    [{ type: 'Standing', start }, 'A standing committee since December 10, 1816'],
-    [{ type: 'Select', start }, 'A select committee since December 10, 1816'],
-    [{ type: 'Special Committee', start }, 'A special committee since December 10, 1816'],
-    [{ type: 'Joint', start: '2026-01-06' }, 'A joint committee since January 6'],
-    [{ type: 'Task Force', start }, 'Established December 10, 1816'],
-    [{ start }, 'Established December 10, 1816'],
-    [{ type: 'Standing' }, 'A standing committee'],
+    [{ type: 'Standing', start }, 'A standing committee since December 10, 1816.'],
+    [{ type: 'Select', start }, 'A select committee since December 10, 1816.'],
+    [{ type: 'Special Committee', start }, 'A special committee since December 10, 1816.'],
+    [{ type: 'Joint', start: '2026-01-06' }, 'A joint committee since January 6.'],
+    [{ type: 'Task Force', start }, 'Established December 10, 1816.'],
+    [{ start }, 'Established December 10, 1816.'],
+    [{ type: 'Standing' }, 'A standing committee.'],
     [{ type: 'Other' }, ''],
     [{}, ''],
-    [{ subcommittee: true, parent: 'Committee on the Judiciary', start }, 'A subcommittee of the Committee on the Judiciary since December 10, 1816'],
-    [{ subcommittee: true, parent: 'The Budget Committee' }, 'A subcommittee of The Budget Committee'],
-    [{ subcommittee: true }, 'A subcommittee'],
-    [{ former: true, type: 'Standing', start, end }, 'A former standing committee, from December 10, 1816 to January 2, 1946'],
-    [{ former: true, type: 'Select', start }, 'A former select committee, established December 10, 1816'],
-    [{ former: true, subcommittee: true, parent: 'Judiciary Committee', start, end }, 'A former subcommittee of the Judiciary Committee, from December 10, 1816 to January 2, 1946'],
-    [{ former: true, type: 'Other', start, end }, 'A former committee, from December 10, 1816 to January 2, 1946'],
-    [{ former: true, end }, 'A former committee, until January 2, 1946'],
-    [{ former: true, type: 'Joint' }, 'A former joint committee'],
+    [{ subcommittee: true, parent: 'Committee on the Judiciary', start }, 'A subcommittee of the Committee on the Judiciary since December 10, 1816.'],
+    [{ subcommittee: true, parent: 'The Budget Committee' }, 'A subcommittee of The Budget Committee.'],
+    [{ subcommittee: true }, 'A subcommittee.'],
+    [{ former: true, type: 'Standing', start, end }, 'A former standing committee, from December 10, 1816 to January 2, 1946.'],
+    [{ former: true, type: 'Select', start }, 'A former select committee, established December 10, 1816.'],
+    [{ former: true, subcommittee: true, parent: 'Judiciary Committee', start, end }, 'A former subcommittee of the Judiciary Committee, from December 10, 1816 to January 2, 1946.'],
+    [{ former: true, type: 'Other', start, end }, 'A former committee, from December 10, 1816 to January 2, 1946.'],
+    [{ former: true, end }, 'A former committee, until January 2, 1946.'],
+    [{ former: true, type: 'Joint' }, 'A former joint committee.'],
   ])('%j', (facts, want) => {
     expect(plain(committeeSentence(facts, NOW))).toBe(want);
   });
@@ -67,12 +67,12 @@ describe('reportSentence', () => {
 });
 
 test.each([
-  [{ chamber: 'House', congress: '119th' }, 'Printed for the House in the 119th Congress'],
-  [{ chamber: 'Senate', congress: '119th' }, 'Printed for the Senate in the 119th Congress'],
-  [{ chamber: 'Joint', congress: '119th' }, 'Printed in the 119th Congress'],
-  [{ chamber: 'NoChamber', congress: '119th' }, 'Printed in the 119th Congress'],
-  [{ congress: '119th' }, 'Printed in the 119th Congress'],
-  [{ chamber: 'House' }, 'Printed for the House'],
+  [{ chamber: 'House', congress: '119th' }, 'Printed for the House in the 119th Congress.'],
+  [{ chamber: 'Senate', congress: '119th' }, 'Printed for the Senate in the 119th Congress.'],
+  [{ chamber: 'Joint', congress: '119th' }, 'Printed in the 119th Congress.'],
+  [{ chamber: 'NoChamber', congress: '119th' }, 'Printed in the 119th Congress.'],
+  [{ congress: '119th' }, 'Printed in the 119th Congress.'],
+  [{ chamber: 'House' }, 'Printed for the House.'],
   [{}, ''],
 ])('printSentence %j', (facts, want) => {
   expect(printSentence(facts)).toBe(want);
@@ -112,8 +112,8 @@ describe('meetingSentence', () => {
   const location = { building: 'Capitol', room: 'HVC 210' };
   const date = '2026-12-16T15:00:00Z';
   test.each<[Parameters<typeof meetingSentence>[0], string]>([
-    [{ date, location, status: 'Scheduled' }, 'December 16 at 10:00 a.m., in the Capitol'],
-    [{ date: '2025-12-16T15:00:00Z', location }, 'December 16, 2025 at 10:00 a.m., in the Capitol'],
+    [{ date, location, status: 'Scheduled' }, 'December 16 at 10:00 a.m., in the Capitol.'],
+    [{ date: '2025-12-16T15:00:00Z', location }, 'December 16, 2025 at 10:00 a.m., in the Capitol.'],
     [{ date: '2026-12-02T18:00:00Z', location, status: 'Canceled' }, 'Canceled. It was set for December 2 at 1:00 p.m.'],
     [{ date: '2025-12-02T18:00:00Z', status: 'Postponed' }, 'Postponed. It was set for December 2, 2025 at 1:00 p.m.'],
     [{ date: '2026-12-02', status: 'Canceled' }, 'Canceled. It was set for December 2.'],
@@ -121,7 +121,7 @@ describe('meetingSentence', () => {
     [{ date, location, status: 'Rescheduled' }, 'December 16 at 10:00 a.m., in the Capitol. Rescheduled.'],
     [{ date, status: 'Rescheduled' }, 'December 16 at 10:00 a.m. Rescheduled.'],
     [{ status: 'Rescheduled' }, 'Rescheduled.'],
-    [{ location }, 'In the Capitol'],
+    [{ location }, 'In the Capitol.'],
     [{ date: 'soon' }, ''],
     [{}, ''],
   ])('%j', (meeting, want) => {

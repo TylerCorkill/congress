@@ -73,7 +73,7 @@ describe('useAmendment', () => {
     expect(m?.facts.find((f) => f.k === 'Cosponsors')?.v).toBe('2');
     expect(m?.facts.find((f) => f.k === 'Sponsor')).toMatchObject({ href: '/member/S000001' });
     expect(m?.linked.map((g) => g.items.length)).toEqual([1, 2, 1]);
-    expect(result.current.refs.map((r) => [r.chamber, r.congress])).toEqual([['House', 119], ['Senate', 118]]);
+    expect(result.current.refs.map((r) => [r.chamber, r.congress])).toEqual([['Senate', 118], ['House', 119]]);
     expect(result.current.amendmentItems[0]).toMatchObject({ label: 'H.Amdt. 13', text: 'Sub-amendment', latest: expect.stringContaining('Rejected') });
     expect(result.current.amendmentItems[1]?.text).toBe('Other purpose');
     expect(result.current.amendmentItems[2]).toMatchObject({ text: '', latest: '' });
