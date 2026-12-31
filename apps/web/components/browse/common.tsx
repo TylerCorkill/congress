@@ -2,10 +2,11 @@
 
 import { RecordList } from '@congress/ui';
 import { useDemoKey } from '@congress/core/store';
-import { day, join } from '@congress/core/format';
+import { PARTY_ONE, STATES, day, join, partyKey } from '@congress/core/format';
 import { memberHref } from '@congress/core/routes';
 import { listRows, meetingStatusTone, recordOf, type RowConfig } from '@congress/core/browse/rows';
-import { Empty, Grid, LinkCard, Party, Pill } from '../ui';
+import { NameColumns } from '../NameColumns';
+import { Empty, Pill } from '../ui';
 
 // The web rendering of a Browse list's rows. The rows themselves (RowModel, RowConfig,
 // useRowDetails and the status helpers) are plain data in @congress/core/browse/rows.
@@ -32,22 +33,23 @@ export function ItemList<T, D>({ items, cfg, details, empty = 'Nothing found.' }
 // ---------- shared row/card pieces ----------
 
 type PersonRef = { bioguideId?: string; fullName?: string; firstName?: string; lastName?: string; state?: string; district?: number; party?: string; sponsorshipDate?: string; sponsorshipWithdrawnDate?: string };
+/** Members by name in columns: the party beside the name, then the state and when they joined or withdrew. */
 export function MemberCards({ list = [] }: { list?: PersonRef[] }) {
   return (
-    <Grid>
-      {list.map((c, i) => (
-        <LinkCard
-          key={`${c.bioguideId}-${i}`}
-          href={memberHref(c.bioguideId)}
-          name={String(c.fullName || `${c.firstName} ${c.lastName}`).replace(/\s*\[.*\]$/, '')}
-          sub={join(
-            c.state && `${c.state}${c.district ? '-' + c.district : ''}`,
-            c.sponsorshipWithdrawnDate ? `withdrew ${day(c.sponsorshipWithdrawnDate)}` : c.sponsorshipDate && `joined ${day(c.sponsorshipDate)}`,
-          )}
-          lead={<Party party={c.party} />}
-        />
-      ))}
-    </Grid>
+    <NameColumns
+      rows={list.map((c, i) => ({
+        key: `${c.bioguideId}-${i}`,
+        name: String(c.fullName || `${c.firstName} ${c.lastName}`).replace(/\s*\[.*\]$/, ''),
+        href: memberHref(c.bioguideId),
+        party: partyKey(c.party),
+        // A record with no party says nothing, not "Independent".
+        tag: c.party ? PARTY_ONE[partyKey(c.party)] : '',
+        note: join(
+          c.state && `${STATES[c.state] ?? c.state}${c.district ? `, district ${c.district}` : ''}`,
+          c.sponsorshipWithdrawnDate ? `withdrew ${day(c.sponsorshipWithdrawnDate)}` : c.sponsorshipDate && `joined ${day(c.sponsorshipDate)}`,
+        ),
+      }))}
+    />
   );
 }
 

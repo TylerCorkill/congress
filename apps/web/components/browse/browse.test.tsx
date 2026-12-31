@@ -88,12 +88,16 @@ describe('MemberCards and MeetingStatusPill', () => {
           { bioguideId: 'A1', fullName: 'Rep. Alpha [D-OR-3]', state: 'OR', district: 3, party: 'D', sponsorshipDate: '2025-01-03' },
           { bioguideId: 'B1', firstName: 'Bea', lastName: 'Beta', state: 'TX', party: 'R', sponsorshipWithdrawnDate: '2025-02-03' },
           { bioguideId: 'C1', fullName: 'Gamma' },
+          { bioguideId: 'D1', fullName: 'Delta', state: 'ZZ' },
         ]}
       />,
     );
     expect(screen.getByRole('link', { name: /Rep. Alpha/ })).toHaveAttribute('href', '/member/A1');
-    expect(screen.getByText(/OR-3/)).toBeInTheDocument();
+    expect(screen.getByText('Oregon, district 3 · joined Jan 3, 2025')).toBeInTheDocument();
+    expect(screen.getByText('Democrat')).toBeInTheDocument();
+    expect(screen.queryByText('Independent')).toBeNull();
     expect(screen.getByText(/withdrew/)).toBeInTheDocument();
+    expect(screen.getByText('ZZ')).toBeInTheDocument();
     rerender(<MemberCards />);
     expect(screen.queryByRole('link')).toBeNull();
     rerender(<MeetingStatusPill s="Cancelled" />);

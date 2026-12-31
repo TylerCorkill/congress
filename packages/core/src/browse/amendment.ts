@@ -22,6 +22,8 @@ type Entry = { said: string; plain: boolean; vote?: number; actions: Action[] };
 
 const OFFERED = /^(?:Senate|House) amendment proposed \(on the floor\): (.+)$/;
 
+const TABLING = /motion to table|tabling motion/i;
+
 const spaced = (text = '') => text.trim().replace(/\s*\(/g, ' (');
 
 const bare = (a: Action) => withoutLeadIn(a.text!) === a.text!.trim();
@@ -139,6 +141,8 @@ export function useAmendment({ congress, type, number }: { congress: number; typ
       would: [purpose, description !== purpose && description].filter((x): x is string => !!x),
       /** The vote that decided it, then the other recorded votes. */
       vote,
+      /** What the totals were on, when a Yes didn't mean a vote for the amendment. */
+      voteNote: vote && deciding && deciding.actions.some((x) => TABLING.test(x.text!)) ? 'The vote was on a motion to table it: a Yes was a vote to set it aside.' : undefined,
       otherVotes: refs.filter((r) => !vote || r.chamber !== vote.chamber || r.session !== vote.session || r.roll !== vote.roll),
       history: all.map((e, i): PageHistory => {
         const v = entryVote(e, congress);

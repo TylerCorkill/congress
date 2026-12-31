@@ -1,14 +1,15 @@
 'use client';
 
 import Link from 'next/link';
-import { BOUND_DAY_WORDS, useBoundRecord, useCrsReport, useDailyRecord, useRequirement, type BoundPart, type RecordSectionCard, type RecordSectionKey } from '@congress/core/browse/records';
+import { BOUND_DAY_WORDS, CRS_WORDS, useBoundRecord, useCrsReport, useDailyRecord, useRequirement, type BoundPart, type CrsOther, type RecordSectionCard, type RecordSectionKey } from '@congress/core/browse/records';
 import { linkCitations } from '@/lib/citations';
-import { Empty, ErrorBox, ExtLinks, Loading, Pill, SafeHtml } from '../../ui';
-import { Breadcrumbs, CopyLink, DetailHeader, DetailLayout, FactList, LinkedRecords, OpenOn, Panel, PanelHead, SourceCard } from '../../page';
-import { DetailLayout as Layout, FactList as Facts, Frame, LinkButton, RecordHero, RecordSection, SearchField, SegmentedControl, cx } from '@congress/ui';
+import { Empty, ErrorBox, Loading, Pill, SafeHtml } from '../../ui';
+import { Breadcrumbs, CopyLink, DetailHeader, DetailLayout, FactList, OpenOn, Panel, PanelHead, SourceCard } from '../../page';
+import { DetailLayout as Layout, Frame, LinkButton, RecordHero, RecordSection, SearchField, SegmentedControl, cx } from '@congress/ui';
 import { VoteBody } from '../../views/votes/parts';
 import { Main, SubList } from './shared';
-import { factItems, linkedGroups, NothingPublished } from './recordParts';
+import { GlanceFrame, HeroActions, PageEnd } from './pageParts';
+import { factItems } from './recordParts';
 
 // Record section detail pages: House requirements, CRS reports, daily and bound Congressional
 // Record. Their data is @congress/core/browse/records.
@@ -41,53 +42,109 @@ export function RequirementView({ number, offset }: { number: number; offset: nu
 
 // ---------- CRS report ----------
 
+// One of the other reports: its number, title and type, then its status and date.
+function ReportRow({ report }: { report: CrsOther }) {
+  const facts = [report.status, report.date].filter(Boolean);
+  return (
+    <li className="grid grid-cols-1 items-start gap-x-5 gap-y-1 border-t border-line py-4 tablet:grid-cols-[8.125rem_minmax(0,1fr)_9.375rem]">
+      <span className="num text-muted">{report.number}</span>
+      <span className="min-w-0 wrap-anywhere">
+        <span className="block font-serif text-item">
+          <Link href={report.href} className="-my-2.5 inline-block py-2.5 text-ink underline underline-offset-4">
+            {report.title}
+          </Link>
+        </span>
+        <span className="block text-muted">{report.type}</span>
+      </span>
+      {/* One line on a phone ("Active, Dec 30"), two beside the title from 700px. */}
+      <span className="num flex flex-wrap tablet:flex-col">
+        {facts.map((f, i) => (
+          <span key={f} className={i ? 'text-muted' : undefined}>
+            {f}
+            {i < facts.length - 1 && <span className="tablet:hidden">,&nbsp;</span>}
+          </span>
+        ))}
+      </span>
+    </li>
+  );
+}
+
 export function CrsView({ id }: { id: string }) {
-  const { q, m } = useCrsReport({ id });
+  const { q, m, others, allHref } = useCrsReport({ id });
   return (
     <Main q={{ ...q, data: m }} msg={`Loading ${id}…`} notFound="Report not found.">
       {(m) => (
         <>
-          <Breadcrumbs items={m.crumbs} />
-          <DetailHeader eyebrow={m.eyebrow} status={m.status && <Pill>{m.status}</Pill>} title={m.title} size="md" actions={<CopyLink />} />
-          <FactList facts={factItems(m.facts)} />
-          <DetailLayout
-            aside={
-              <>
-                <LinkedRecords groups={linkedGroups(m.linked)} />
-                <SourceCard apiPath={m.apiPath} />
-              </>
-            }
-          >
-            {m.formats.length > 0 && (
-              <Panel className="flex flex-col gap-3.5">
-                <PanelHead title="Read" />
-                <ExtLinks list={m.formats} />
-              </Panel>
-            )}
-            {m.summary && (
-              <Panel className="flex flex-col gap-3.5">
-                <PanelHead title="Summary" />
-                {m.summaryHtml ? (
-                  <SafeHtml html={m.summary} />
-                ) : (
-                  <div className="summary">
-                    <p>{m.summary}</p>
+          <RecordHero number={m.band.number} title={m.title} status={m.band.status} actions={<HeroActions />} />
+          <VoteBody>
+            <Layout aside={<GlanceFrame facts={m.glance} />}>
+              <RecordSection title={CRS_WORDS.read}>
+                {m.read.length > 0 && (
+                  <div className="flex flex-wrap gap-3">
+                    {m.read.map((f, i) => (
+                      <LinkButton key={f.url} variant={i ? 'secondary' : 'primary'} href={f.url} target="_blank" rel="noopener">
+                        {f.label}
+                      </LinkButton>
+                    ))}
                   </div>
                 )}
-              </Panel>
-            )}
-            {m.topics.length > 0 && (
-              <Panel className="flex flex-col gap-3.5">
-                <PanelHead title="Topics" />
-                <div className="flex flex-wrap gap-1.5">
-                  {m.topics.map((x, i) => (
-                    <Pill key={i}>{x}</Pill>
-                  ))}
-                </div>
-              </Panel>
-            )}
-            {m.nothing && <NothingPublished />}
-          </DetailLayout>
+              </RecordSection>
+              {m.nothing && <p className="m-0 text-muted">{CRS_WORDS.none}</p>}
+              {m.summary && (
+                <RecordSection title={CRS_WORDS.summary}>
+                  <div className="min-w-0 wrap-anywhere">
+                    {m.summaryHtml ? (
+                      <SafeHtml html={m.summary} />
+                    ) : (
+                      <div className="summary">
+                        <p>{m.summary}</p>
+                      </div>
+                    )}
+                  </div>
+                </RecordSection>
+              )}
+              {m.topics.length > 0 && (
+                <RecordSection title={CRS_WORDS.topics}>
+                  <ul className="m-0 flex list-none flex-col gap-2 p-0 wrap-anywhere">
+                    {m.topics.map((x, i) => (
+                      <li key={i}>{x}</li>
+                    ))}
+                  </ul>
+                </RecordSection>
+              )}
+              {m.linked.map(
+                (g) =>
+                  g.items.length > 0 && (
+                    <RecordSection key={g.section} title={g.section}>
+                      <ul className="m-0 flex list-none flex-col border-b border-line p-0 wrap-anywhere">
+                        {g.items.map((x, i) => (
+                          <li key={i} className="border-t border-line py-3">
+                            {x.href ? (
+                              <Link href={x.href} className="-my-2.5 inline-flex min-h-11 items-center underline underline-offset-4">
+                                {x.label}
+                              </Link>
+                            ) : (
+                              x.label
+                            )}
+                            {x.sub && <span className="block text-muted">{x.sub}</span>}
+                          </li>
+                        ))}
+                      </ul>
+                    </RecordSection>
+                  ),
+              )}
+              {others.length > 0 && (
+                <RecordSection title={CRS_WORDS.others}>
+                  <ul className="m-0 list-none border-b border-line p-0">
+                    {others.map((r) => (
+                      <ReportRow key={r.href} report={r} />
+                    ))}
+                  </ul>
+                </RecordSection>
+              )}
+            </Layout>
+            <PageEnd more={{ label: CRS_WORDS.all, href: allHref }} apiPath={m.apiPath} />
+          </VoteBody>
         </>
       )}
     </Main>
@@ -260,14 +317,12 @@ export function BoundRecordView({ year, month, day: dd }: { year: number; month:
     <Main q={{ ...q, data: m }} msg="Loading bound Record…" notFound="No bound Record for that date.">
       {(m) => (
         <>
-          <RecordHero number={m.band.number} title={m.title} status={m.band.status} actions={<CopyLink />} />
+          <RecordHero number={m.band.number} title={m.title} status={m.band.status} actions={<HeroActions />} />
           <VoteBody>
             <Layout
               aside={
                 <>
-                  <Frame title={BOUND_DAY_WORDS.glance}>
-                    <Facts facts={m.glance} />
-                  </Frame>
+                  <GlanceFrame facts={m.glance} />
                   <Frame title={BOUND_DAY_WORDS.nearby}>
                     <ul className="m-0 list-none p-0">
                       {[...nearby, { label: BOUND_DAY_WORDS.all, href: allHref }].map((x) => (
