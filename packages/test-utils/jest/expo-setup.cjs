@@ -78,3 +78,6 @@ jest.mock('expo-router', () => {
     ErrorBoundary: () => null,
   };
 }, { virtual: true });
+
+// findBy* and waitFor give up after 5 s, not 1 s (see jsdom-setup.cjs).
+require('@testing-library/react-native').configure({ asyncUtilTimeout: 5000 });

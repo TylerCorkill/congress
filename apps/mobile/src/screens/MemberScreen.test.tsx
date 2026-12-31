@@ -44,8 +44,9 @@ describe('MemberScreen', () => {
     expect(navigator.push).toHaveBeenCalled();
   });
 
+  // 210 bills, half in the tile's policy area: just over the 100 a filtered list starts with.
   test('a fingerprint tile filters the bills; show more and show all', async () => {
-    stub = stubFetch({ ...routes(), [`${M}/sponsored-legislation`]: { body: sponsoredEnvelope(items(119, 400), { pagination: { count: 400 } }) } });
+    stub = stubFetch({ ...routes(), [`${M}/sponsored-legislation`]: { body: sponsoredEnvelope(items(119, 210), { pagination: { count: 210 } }) } });
     jest.useFakeTimers({ advanceTimers: true });
     try {
       await renderWithStore(<MemberScreen {...props({ fp: 119 })} />);
@@ -55,7 +56,7 @@ describe('MemberScreen', () => {
       await act(async () => {
         jest.advanceTimersByTime(100);
       });
-      await fireEvent.press(await screen.findByText(/Show 100 more/));
+      await fireEvent.press(await screen.findByText('Show 5 more'));
       await fireEvent.press(screen.getByTestId('chart:Treemap'));
       await tapAll(screen, fireEvent as never);
     } finally {
