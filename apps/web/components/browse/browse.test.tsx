@@ -4,6 +4,7 @@ import { renderWithStore, screen, within } from '@congress/test-utils/render';
 import { currentCongress } from '@congress/core/format';
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import * as collectionHooks from '@congress/core/browse/collection';
+import { HUB } from '@congress/core/browse/collection';
 import type { RowConfig } from '@congress/core/browse/rows';
 import { CollectionView, HubView } from './BrowseViews';
 import { COLLECTION_VIZ, COLLECTIONS } from './collections';
@@ -32,11 +33,41 @@ describe('collections', () => {
 });
 
 describe('HubView', () => {
-  test('one card per section with links to its tabs', () => {
+  let stub: FetchStub;
+  afterEach(() => stub?.restore());
+  const links = HUB.flatMap((s) => s.links);
+  const counting = (count: number) => ({ body: { pagination: { count } } });
+  const frames = () => screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent);
+  const linkNames = () => screen.getAllByRole('link').map((l) => [l.getAttribute('aria-label'), l.getAttribute('href')]);
+
+  test('a frame for each section and a link to each list; then the counts, six digits and all', async () => {
+    stub = stubFetch({ 're:^/api/cg/': counting(123456), [`/api/cg/amendment/${currentCongress()}`]: counting(7308) });
     renderWithStore(<HubView />);
-    expect(screen.getByRole('heading', { name: 'All collections' })).toBeInTheDocument();
-    expect(screen.getAllByRole('heading', { level: 2 }).length).toBeGreaterThanOrEqual(6);
-    expect(screen.getAllByRole('link').length).toBeGreaterThan(6);
+    expect(screen.getByRole('heading', { level: 1, name: 'All collections' })).toBeInTheDocument();
+    expect(screen.getByText('Everything on this site, by section.')).toBeInTheDocument();
+    expect(frames()).toEqual(HUB.map((s) => s.name));
+    expect(linkNames()).toHaveLength(22);
+    expect(linkNames().map(([, href]) => href)).toEqual(links.map((l) => l.href));
+    expect(await screen.findByRole('link', { name: 'Amendments, 7,308' })).toBeInTheDocument();
+    expect(await screen.findByRole('link', { name: 'Congresses, 123,456' })).toBeInTheDocument();
+    // The vote lists aren't counted.
+    expect(screen.getByRole('link', { name: 'All roll calls' })).toBeInTheDocument();
+  });
+
+  test('a count that fails is left out, and only that one', async () => {
+    stub = stubFetch({ 're:^/api/cg/': counting(5), [`/api/cg/amendment/${currentCongress()}`]: { status: 500, body: { error: 'x' } } });
+    renderWithStore(<HubView />);
+    expect(await screen.findByRole('link', { name: 'Congresses, 5' })).toBeInTheDocument();
+    const amendments = screen.getByRole('link', { name: 'Amendments' });
+    expect(amendments).toHaveTextContent(/^Amendments 000,000$/);
+    expect(screen.queryByRole('alert')).toBeNull();
+  });
+
+  test('the demo key asks for nothing and says nothing', () => {
+    stub = stubFetch({});
+    renderWithStore(<HubView />, { config: { demoKey: true } });
+    expect(linkNames().map(([name]) => name)).toEqual(links.map((l) => l.title));
+    expect(stub.calls).toEqual([]);
   });
 });
 

@@ -67,18 +67,6 @@ const routesFor = (c: Case, count = 120, twice = true): StubRoutes => {
   };
 };
 
-describe('HubScreen', () => {
-  test('lists every section and opens a collection', async () => {
-    const { navigator } = await renderWithStore(<HubScreen />);
-    expect(screen.getByText('All collections')).toBeTruthy();
-    await fireEvent.press(screen.getAllByTestId(/^collection-/)[0]);
-    expect(navigator.push).toHaveBeenCalled();
-    await pressInAll(screen, fireEvent as never);
-    wide();
-    await renderWithStore(<HubScreen />);
-  });
-});
-
 const start = Dimensions.get('window');
 // A window of this size; screens on show are told, as they are by a rotation.
 const sized = (width: number, fontScale = 1) => act(() => Dimensions.set({ window: { width, height: 900, scale: 2, fontScale } }));

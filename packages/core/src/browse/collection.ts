@@ -36,6 +36,9 @@ const HUB_BLURB: Record<SectionKey, string> = {
   record: 'The printed proceedings, research and letters from agencies.',
 };
 
+/** The hub page's own words. */
+export const HUB_PAGE = { title: 'All collections', intro: 'Everything on this site, by section.' };
+
 // "All collections" (#4 BrowseHub): one card per section, listing its tabs.
 export const HUB = SECTIONS.map((s) => ({
   key: s.key,
