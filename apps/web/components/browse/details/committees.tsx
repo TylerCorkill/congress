@@ -16,6 +16,7 @@ import {
   type CommitteeTab,
   type Witness,
 } from '@congress/core/browse/committees';
+import { committeePast } from '@congress/core/browse/details';
 import type { ReadLink } from '@congress/core/browse/committeeSentences';
 import type { Chamber, RecordLink } from '@congress/core/browse/details';
 import type { MeetingChamber } from '@congress/core/routeParams';
@@ -36,6 +37,7 @@ import {
   Tabs,
 } from '@congress/ui';
 import { VoteBody } from '../../views/votes/parts';
+import { Held } from '../../keepFocus';
 import { Main, SubList } from './shared';
 import { GlanceFrame, linkGroups, LinksFrame } from './pageParts';
 
@@ -155,7 +157,7 @@ export function CommitteeView({ chamber, code, tab: tabParam, offset }: { chambe
 
 function CommitteeSubList({ tab, chamber, code, offset, hrefFor }: { tab: CommitteeTab; chamber: Chamber; code: string; offset: number; hrefFor: (t: string, o?: number) => string }) {
   const s = committeeSubList(tab, chamber, code);
-  return <SubList oldestFirst={s.oldestFirst} cfg={s.cfg} offset={offset} hrefFor={(o) => hrefFor(tab, o)} deps={s.deps} refresh={s.refresh} empty="Nothing here." fetchPage={s.fetchPage} />;
+  return <SubList oldestFirst={s.oldestFirst} cfg={s.cfg} offset={offset} hrefFor={(o) => hrefFor(tab, o)} deps={s.deps} refresh={s.refresh} empty="Nothing here." past={committeePast(tab)} fetchPage={s.fetchPage} />;
 }
 
 // ---------- the redrawn record pages ----------
@@ -163,25 +165,30 @@ function CommitteeSubList({ tab, chamber, code, offset, hrefFor }: { tab: Commit
 
 // "Read it": nothing while loading; a failed request is not "none published".
 function ReadIt({ title = 'Read it', links, text }: { title?: string; links: ReadLink[]; text?: { isLoading: boolean; error?: unknown; refetch: () => unknown } }) {
-  if (text?.isLoading) return null;
   return (
-    <RecordSection title={title}>
-      {text?.error ? (
-        <Notice urgent title="The text can’t be shown" action={<Button onPress={() => void text.refetch()}>Try again</Button>}>
-          {toError(text.error).message}
-        </Notice>
-      ) : links.length ? (
-        <div className="flex flex-wrap gap-3">
-          {links.map((l, i) => (
-            <LinkButton key={`${l.label}-${l.url}`} variant={i ? 'secondary' : 'primary'} href={l.url} target="_blank" rel="noopener">
-              {l.label}
-            </LinkButton>
-          ))}
-        </div>
-      ) : (
-        <p className="m-0 text-muted">{NO_RECORD_TEXT}</p>
-      )}
-    </RecordSection>
+    <Held>
+      {(keep) =>
+        text?.isLoading ? null : (
+          <RecordSection title={title}>
+            {text?.error ? (
+              <Notice urgent title="The text can’t be shown" action={<Button onPress={keep(() => void text.refetch())}>Try again</Button>}>
+                {toError(text.error).message}
+              </Notice>
+            ) : links.length ? (
+              <div className="flex flex-wrap gap-3">
+                {links.map((l, i) => (
+                  <LinkButton key={`${l.label}-${l.url}`} variant={i ? 'secondary' : 'primary'} href={l.url} target="_blank" rel="noopener">
+                    {l.label}
+                  </LinkButton>
+                ))}
+              </div>
+            ) : (
+              <p className="m-0 text-muted">{NO_RECORD_TEXT}</p>
+            )}
+          </RecordSection>
+        )
+      }
+    </Held>
   );
 }
 
@@ -388,15 +395,19 @@ export function HearingView({ congress, chamber, jacket }: { congress: number; c
               }
             >
               <ReadIt title="Read the transcript" links={m.readLinks} />
-              {witnessesFailed ? (
-                <RecordSection title="Witnesses">
-                  <Notice urgent title="The witnesses can’t be shown" action={<Button onPress={witnessesFailed.retry}>Try again</Button>}>
-                    {toError(witnessesFailed.error).message}
-                  </Notice>
-                </RecordSection>
-              ) : (
-                <Witnesses list={m.witnesses} />
-              )}
+              <Held>
+                {(keep) =>
+                  witnessesFailed ? (
+                    <RecordSection title="Witnesses">
+                      <Notice urgent title="The witnesses can’t be shown" action={<Button onPress={keep(witnessesFailed.retry)}>Try again</Button>}>
+                        {toError(witnessesFailed.error).message}
+                      </Notice>
+                    </RecordSection>
+                  ) : (
+                    <Witnesses list={m.witnesses} />
+                  )
+                }
+              </Held>
             </DetailLayout>
             <SourceCard apiPath={m.apiPath} />
           </VoteBody>

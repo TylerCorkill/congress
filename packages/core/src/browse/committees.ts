@@ -5,7 +5,7 @@ import { skipToken } from '@reduxjs/toolkit/query';
 import * as G from '@congress/api/generated';
 import { congressApi as api } from '@congress/api/generated';
 import { useNow, usePooledDetails, useRefresh } from '../fetching';
-import { currentCongress, join, lc, legLabel, ordinal, safeUrl, titleCase, uniqBy } from '../format';
+import { currentCongress, decoded, join, lc, legLabel, ordinal, safeUrl, titleCase, uniqBy } from '../format';
 import type { MeetingChamber } from '../routeParams';
 import { apiHref, collectionHref, legHref, withParams } from '../routes';
 import { useAppDispatch, useDemoKey, type AppDispatch } from '../store';
@@ -407,7 +407,7 @@ export function useMeeting({ congress, chamber, id }: { congress: number; chambe
     const related = mt.relatedItems || {};
     const docs = [
       ...(mt.meetingDocuments || []).map((d) => ({ url: d.url, label: d.name || d.documentType, sub: join(d.documentType, d.format, d.description !== d.name && d.description) })),
-      ...(mt.witnessDocuments || []).map((d) => ({ url: d.url, label: d.documentType, sub: join('Witness document', d.format, decodeURIComponent(String(d.url).split('/').pop() || '')) })),
+      ...(mt.witnessDocuments || []).map((d) => ({ url: d.url, label: d.documentType, sub: join('Witness document', d.format, decoded(String(d.url).split('/').pop() || '')) })),
     ].filter((d) => safeUrl(d.url));
     const videos = (mt.videos || []).flatMap((v) => {
       const url = safeUrl(v.url);

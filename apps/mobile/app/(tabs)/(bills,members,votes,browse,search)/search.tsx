@@ -5,5 +5,6 @@ import { SearchScreen } from '~/screens/SearchScreen';
 // /search?q=&congress=
 export default function SearchRoute() {
   const p = parseSearchParams(useLocalSearchParams());
-  return <SearchScreen key={`${p.q}|${p.congress}`} {...p} />;
+  // Keyed by the query alone, as the web page is: another Congress keeps what is typed.
+  return <SearchScreen key={p.q} {...p} />;
 }

@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, jest, test } from '@jest/globals';
 import { AccessibilityInfo, Dimensions, Platform, type ScaledSize } from 'react-native';
-import { fireEvent, renderWithStore, screen, waitFor } from '@congress/test-utils/native';
+import { fireEvent, renderWithStore, screen, waitFor, act, within } from '@congress/test-utils/native';
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import { holdDate } from '@congress/test-utils/clock';
 import { pressInAll } from '@congress/test-utils/fixtures/mobile-helpers';
@@ -139,6 +139,16 @@ describe('SearchScreen', () => {
     expect(await screen.findByText('35 members match. The first 30 are listed. Add a first name to narrow them.')).toBeTruthy();
     expect(rows()).toHaveLength(30);
     expect(screen.getByText('Browse all members')).toBeTruthy();
+  });
+
+  test('"no member matches" arrives in a live region that was there first (Android reads it)', async () => {
+    stub = stubFetch(members());
+    const release = stub.hold();
+    await renderWithStore(<SearchScreen q="Nobodyatall" congress={C} />);
+    const region = screen.getByTestId('member-news');
+    expect(region.props.accessibilityLiveRegion).toBe('polite');
+    await act(async () => release());
+    expect(await within(region).findByText('No members match “Nobodyatall”. Try a last name or a state.')).toBeTruthy();
   });
 
   test('no member matches, a failed list with a retry, and no list yet', async () => {

@@ -10,7 +10,7 @@ import { apiHref, collectionHref, legHref, withParams } from '../routes';
 import { useAppDispatch, useDemoKey, type AppDispatch } from '../store';
 import { houseCommRows } from './collections';
 import { factDate, pageFacts, stepDate } from './recordPage';
-import { opts, refetchAll, run, useAll, type RecordGroup } from './details';
+import { hasNumber, opts, refetchAll, run, useAll, type RecordGroup } from './details';
 import { pageNum } from './record';
 
 // The Record section's detail pages: /house-requirement/{n}, /crsreport/{id},
@@ -135,7 +135,7 @@ export function useCrsReport({ id }: { id: string }) {
   const m = useMemo(() => {
     if (!r) return undefined;
     const authors = uniqBy(r.authors || [], (a) => a.author).map((a) => a.author);
-    const related = uniqBy(r.relatedMaterials || [], (x) => x.URL || `${x.type}${x.number}`);
+    const related = uniqBy((r.relatedMaterials || []).filter(hasNumber), (x) => x.URL || `${x.type}${x.number}`);
     const isLaw = (x: { type?: string }) => /^pub|^priv/i.test(String(x.type));
     const formats = (r.formats || []).filter((f) => safeUrl(f.url));
     const linked: RecordGroup[] = [
@@ -209,7 +209,6 @@ export const RECORD_SHORT: Record<RecordSectionKey, string> = { senate: 'Senate'
 export type RecordTextLink = { type?: string; url?: string; part?: string };
 type SectionRow = { name?: string; startPage?: string | number; endPage?: string | number; text?: RecordTextLink[] | null };
 export const isPdf = (t: RecordTextLink) => /pdf/i.test(String(t.type));
-export const pageRange = (a?: string | number, b?: string | number) => (a ? `${a}${b && b !== a ? '–' + b : ''}` : '');
 
 // The rows of a day, parts of the same section merged: its pages added up, and its links.
 function mergeSections(rows: SectionRow[]) {
