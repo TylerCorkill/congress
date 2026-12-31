@@ -440,12 +440,16 @@ describe('filters', () => {
         <RNText>b</RNText>
       </Sheet>,
     );
-    await fireEvent(screen.getByTestId('sheet-scroll'), 'layout');
+    const layout = async () => {
+      await fireEvent(screen.getByTestId('sheet-scroll'), 'layout');
+      await act(() => new Promise((done) => requestAnimationFrame(done)));
+    };
+    await layout();
     expect(proto.scrollTo).toHaveBeenLastCalledWith({ y: 452, animated: false });
     // nothing focused: nothing to do
     proto.scrollTo.mockClear();
     field.mockReturnValue(null as never);
-    await fireEvent(screen.getByTestId('sheet-scroll'), 'layout');
+    await layout();
     expect(proto.scrollTo).not.toHaveBeenCalled();
   });
 
