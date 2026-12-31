@@ -212,36 +212,43 @@ function MemberMatches({ name, congress, q }: { name: string; congress: number; 
   const none = !members.loading && !members.error && !members.notYet && !members.total;
   useAnnounce(none ? noMemberMatch(q) : found);
   if (members.notYet) return <NothingYet {...members.notYet} />;
-  if (none) return <NoMatch q={q} words={noMemberMatch(q)} />;
   return (
-    <RecordSection title={membersTitle(congress)}>
-      {/* Android reads this region when it changes. */}
-      <View accessibilityLiveRegion="polite">{found ? <Text tone="muted">{found}</Text> : null}</View>
-      {members.loading ? (
-        <LoadingRows label={`Searching members of the ${ordinal(congress)} Congress…`} />
-      ) : members.error ? (
-        <Notice urgent action={<Button onPress={members.retry}>Try again</Button>}>
-          {toError(members.error).message}
-        </Notice>
-      ) : (
-        <RecordList
-          records={members.rows.map((m) => ({
-            key: m.key,
-            number: m.chamber ?? '',
-            title: m.name,
-            href: m.href,
-            testID,
-            meta: (
-              <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
-                {m.partyWord ? <Party party={m.party}>{m.partyWord}</Party> : null}
-                <Text tone="muted">{m.place}</Text>
-              </View>
-            ),
-          }))}
-        />
+    <View>
+      {/* there before its words, so Android reads "no member matches" when it arrives */}
+      <View testID="member-news" accessibilityLiveRegion="polite">
+        {none ? <NoMatch q={q} words={noMemberMatch(q)} /> : null}
+      </View>
+      {none ? null : (
+        <RecordSection title={membersTitle(congress)}>
+          {/* Android reads this region when it changes. */}
+          <View accessibilityLiveRegion="polite">{found ? <Text tone="muted">{found}</Text> : null}</View>
+          {members.loading ? (
+            <LoadingRows label={`Searching members of the ${ordinal(congress)} Congress…`} />
+          ) : members.error ? (
+            <Notice urgent action={<Button onPress={members.retry}>Try again</Button>}>
+              {toError(members.error).message}
+            </Notice>
+          ) : (
+            <RecordList
+              records={members.rows.map((m) => ({
+                key: m.key,
+                number: m.chamber ?? '',
+                title: m.name,
+                href: m.href,
+                testID,
+                meta: (
+                  <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
+                    {m.partyWord ? <Party party={m.party}>{m.partyWord}</Party> : null}
+                    <Text tone="muted">{m.place}</Text>
+                  </View>
+                ),
+              }))}
+            />
+          )}
+          {members.total > members.rows.length ? <TextLink href="/members">Browse all members</TextLink> : null}
+        </RecordSection>
       )}
-      {members.total > members.rows.length ? <TextLink href="/members">Browse all members</TextLink> : null}
-    </RecordSection>
+    </View>
   );
 }
 
