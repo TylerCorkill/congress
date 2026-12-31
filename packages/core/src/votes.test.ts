@@ -189,9 +189,11 @@ describe('a roll call in words', () => {
   test('voteQuestionText', () => {
     expect(voteQuestionText('On Passage of the Bill')).toBe('On passage of the bill');
     expect(voteQuestionText('On Motion to Recommit')).toBe('On motion to recommit');
-    expect(voteQuestionText('On the Cloture Motion', 'S.Amdt. 1')).toBe('On the cloture motion S.Amdt. 1');
+    expect(voteQuestionText('On the Cloture Motion', 'S.Amdt. 1')).toBe('On the cloture motion, S.Amdt. 1');
+    expect(voteQuestionText('On the Motion to Table', 'S.Amdt. 1')).toBe('On the motion to table S.Amdt. 1');
     expect(voteQuestionText('On the Amendment S.Amdt. 1', 'S.Amdt. 1')).toBe('On the Amendment S.Amdt. 1');
-    expect(voteQuestionText('On Overriding the Veto')).toBe('On Overriding the Veto');
+    expect(voteQuestionText('On Overriding the Veto')).toBe('On overriding the veto');
+    expect(voteQuestionText('On the Decision of the Chair')).toBe('On the Decision of the Chair');
     expect(voteQuestionText('', 'S.Amdt. 1')).toBe('');
   });
 

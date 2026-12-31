@@ -315,13 +315,16 @@ const QUESTIONS = [
   'On passage', 'On passage of the bill', 'On the nomination', 'On the cloture motion', 'On the motion to proceed',
   'On the motion to table', 'On the resolution', 'On the joint resolution', 'On the concurrent resolution',
   'On the amendment', 'On agreeing to the resolution', 'On agreeing to the amendment', 'On motion to recommit',
-  'On motion to suspend the rules and pass',
+  'On motion to suspend the rules and pass', 'On the motion', 'On the motion to discharge', 'On cloture on the motion to proceed',
+  'On overriding the veto', 'On the point of order',
 ];
 
 /** A vote's question as shown, naming the amendment ("S.Amdt. 6883") when it was on one. */
 export function voteQuestionText(question: string, amendment?: string): string {
   const q = QUESTIONS.find((s) => s.toLowerCase() === question.toLowerCase()) ?? question;
-  return q && amendment && !q.includes(amendment) ? `${q} ${amendment}` : q;
+  if (!q || !amendment || q.includes(amendment)) return q;
+  // "On the amendment S.Amdt. 1", but "On the cloture motion, S.Amdt. 1"
+  return `${q}${/(amendment|to table)$/i.test(q) ? '' : ','} ${amendment}`;
 }
 
 export type VoteTitleSource = {
