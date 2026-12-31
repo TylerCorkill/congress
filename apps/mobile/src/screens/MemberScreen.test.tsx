@@ -44,6 +44,15 @@ describe('MemberScreen', () => {
     expect(navigator.push).toHaveBeenCalled();
   });
 
+  test('bill rows give the status sentence, not the stage or the official text', async () => {
+    const law = sponsoredItem({ congress: 119, number: '1', latestAction: { actionDate: '2025-01-01', text: 'Became Public Law No: 119-1.' } });
+    stub = stubFetch({ ...routes(), [`${M}/sponsored-legislation`]: { body: sponsoredEnvelope([law], { pagination: { count: 1 } }) } });
+    await renderWithStore(<MemberScreen {...props()} />);
+    const rows = await screen.findAllByTestId('bill-row');
+    expect(rows[0].props.accessibilityLabel).toMatch(/^.+: .+\. It became law\. /);
+    expect(screen.queryByText(/Became Public Law/)).toBeNull();
+  });
+
   // 210 bills, half in the tile's policy area: just over the 100 a filtered list starts with.
   test('a fingerprint tile filters the bills; show more and show all', async () => {
     stub = stubFetch({ ...routes(), [`${M}/sponsored-legislation`]: { body: sponsoredEnvelope(items(119, 210), { pagination: { count: 210 } }) } });

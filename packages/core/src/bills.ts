@@ -1,3 +1,5 @@
+import { currentCongress } from './format';
+import { rowStatus, type BillStatus } from './sentences';
 import { stageFromLatest } from './status';
 
 // Bill helpers shared by the Bills list, the bill page, search and member pages.
@@ -26,6 +28,18 @@ export type BillLike = {
   title?: string;
   latestAction?: { actionDate?: string; text?: string };
   laws?: unknown[];
+  introducedDate?: string;
 };
+
+export type WithStatus<B> = B & { status: BillStatus | null };
+
+/** A list row's bill with its status sentence, from what the row already has: no requests. */
+export const withStatus = <B extends BillLike>(b: B): WithStatus<B> => ({
+  ...b,
+  status: rowStatus(
+    { type: String(b.type ?? ''), congress: Number(b.congress), currentCongress: currentCongress(), laws: b.laws, introducedDate: b.introducedDate },
+    b.latestAction,
+  ),
+});
 
 export const billStage = (b: BillLike) => (b.laws?.length ? 'Law' : stageFromLatest(b.latestAction));

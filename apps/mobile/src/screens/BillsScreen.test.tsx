@@ -5,7 +5,8 @@ import { act, fireEvent, renderWithStore, screen, waitFor } from '@congress/test
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import { pressInAll, scrollAndRefresh } from '@congress/test-utils/fixtures/mobile-helpers';
 import { billDetail, billDetailSparse, billEnvelope, billListItem, billListItemSparse, billsEnvelope } from '@congress/test-utils/fixtures/bills';
-import { currentCongress } from '@congress/core/format';
+import { withStatus } from '@congress/core/bills';
+import { currentCongress, fmtDate } from '@congress/core/format';
 import { parseBillsParams } from '@congress/core/routeParams';
 import { BillsScreen } from './BillsScreen';
 
@@ -49,6 +50,30 @@ describe('BillsScreen', () => {
     await pressInAll(screen, fireEvent as never);
     await fireEvent.press(screen.getByText(/Open this list on congress.gov/));
     expect(WebBrowser.openBrowserAsync).toHaveBeenCalled();
+  });
+
+  test('a row shows its status sentence, read out after number and title, and no stage', async () => {
+    stub = stubFetch(routes());
+    await renderWithStore(<BillsScreen params={params()} />);
+    const rows = await screen.findAllByTestId('bill-row');
+    const label = (title: string) => rows.map((r) => String(r.props.accessibilityLabel)).find((l) => l.includes(title));
+    const b = billListItem();
+    const status = withStatus(billListItem({ latestAction: items[0].latestAction })).status!;
+    // official text, since 'Older action' is in no wording we know
+    expect(status.plain).toBe(false);
+    expect(label(`${b.title}.`)).toMatch(new RegExp(`^H\\.R\\. 1: ${b.title}\\. Older action\\. .*${fmtDate('2025-01-01')}$`));
+    expect(screen.getByText(/Older action/).props.numberOfLines).toBe(2);
+    expect(label('A bill with little data')).toBe('S. 3: A bill with little data. Supporter count unavailable');
+    expect(screen.queryByText('Introduced')).toBeNull();
+  });
+
+  test('a law row says so in a sentence', async () => {
+    stub = stubFetch({ ...routes(), [`/api/cg/bill/${C}`]: { body: billsEnvelope([billListItem()]) } });
+    await renderWithStore(<BillsScreen params={params()} />);
+    const row = await screen.findByTestId('bill-row');
+    expect(row.props.accessibilityLabel).toContain('. It became law');
+    expect(screen.getByText(/It became law\./).props.numberOfLines).toBeUndefined();
+    expect(screen.queryByText('Became law')).toBeNull();
   });
 
   test('pull to refresh shows the spinner while the list reloads, then settles', async () => {

@@ -14,11 +14,12 @@ import {
 } from '@congress/api/generated';
 import type { BillAction, BillDetail } from '@congress/api/types';
 import { stageText } from '../bills';
-import { allPages, toError, useAsync, useKeyedPool, useRefresh } from '../fetching';
-import { day, label, legLabel, ordinal, type BillType } from '../format';
+import { allPages, toError, useAsync, useKeyedPool, useNow, useRefresh } from '../fetching';
+import { currentCongress, day, label, legLabel, ordinal, type BillType } from '../format';
 import { htmlBlocks, sanitizedTree } from '../html';
 import type { BillParams } from '../routeParams';
 import { apiHref, billHref, voteHref, withParams } from '../routes';
+import { billStatus } from '../sentences';
 import { milestonesFromActions, progressFromActions, stagesFor, type Stage } from '../status';
 import { senateApi, useAppDispatch, useDemoKey } from '../store';
 import type { Crumb, LinkedGroup } from '../ui';
@@ -378,6 +379,12 @@ export function useBillPage({ bill, actions, arg, refreshKey }: { bill: BillDeta
     if (bill.laws?.length) p.reached.add('Law');
     return p;
   }, [actions, bill.laws]);
+  // The header's sentence: the newest action that moved the bill, from the whole history.
+  const now = useNow();
+  const status = useMemo(
+    () => billStatus({ type, congress, currentCongress: currentCongress(now), laws: bill.laws, introducedDate: bill.introducedDate }, actions, new Date(now)),
+    [type, congress, bill.laws, bill.introducedDate, actions, now],
+  );
   const stages = stagesFor(type, bill.originChamber);
   const current: Stage = bill.laws?.length ? 'Law' : progress.stage;
 
@@ -470,6 +477,7 @@ export function useBillPage({ bill, actions, arg, refreshKey }: { bill: BillDeta
     crumbs,
     eyebrow: [name, `${ordinal(congress)} Congress`, lawText].filter(Boolean).join(' · '),
     current,
+    status,
     uniqActions,
     progress,
     stages,

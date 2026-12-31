@@ -66,9 +66,19 @@
 //   when the text doesn't say which chamber acted (hearings held, a subcommittee referral).
 // - "Signed by President." has no row in the table, so it is official text; "Became Public Law"
 //   follows it.
-// - A tabling that names a bill by number ("H.R. 8034 is laid on the table") is official text: the
-//   patterns aren't given the bill's number. So is a bare "On motion to table".
+// - A tabling that names a bill by number ("H.R. 8034 is laid on the table", "H. Res. 164 is laid
+//   on the table") is official text: the patterns get the type and Congress, not the number, so they
+//   can't be sure which measure is meant. So is a bare "On motion to table".
 // - "Cloture not invoked" that doesn't say on what is official text.
+// - "Committee consideration held" says no mark-up: official text.
+// - An action's own words come alone ("The Senate has received it."). For any status action in the
+//   second chamber, the row or header opens with the first chamber's passage.
+// - A history with no actions but an introduced date reads "It was introduced on ...". A header
+//   with two status changes gives both dates.
+// - On a calendar means the Committee stage, even without a referral.
+//
+// A second writer answered the examples blind (without the sentences) on 2026-12-31, and these
+// rules settled every difference.
 
 import type { BillType } from './format';
 import type { Stage } from './status';

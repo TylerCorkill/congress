@@ -23,6 +23,10 @@ describe('useMember', () => {
     await waitFor(() => expect(result.current.status).toBe('ready'));
     await waitFor(() => expect(result.current.member?.bills).toHaveLength(2));
     const m = result.current.member!;
+    expect(m.bills.every((b) => 'status' in b)).toBe(true);
+    act(() => result.current.pick('Health', [sponsoredItem()], 'note'));
+    expect(result.current.filtered?.bills[0]).toHaveProperty('status');
+    act(() => result.current.clearPick());
     expect(m.name).toBe('Ron Wyden');
     expect(m.eyebrow).toBe('Senator · Oregon · Current member');
     expect(m.senator).toBe(true);
@@ -33,6 +37,10 @@ describe('useMember', () => {
     expect(m.stateCode).toBe('OR');
     expect(m.sponsoredCount).toBe(1200);
     expect(m.tabCounts).toEqual({ sponsored: 1200, cosponsored: 3400 });
+    expect(m.seat).toBe('Senator, Oregon');
+    expect(m.service).toBe('Democratic, in the Senate since 2025');
+    expect(m.facts.map((f) => f.label)).toContain('Delegation');
+    expect(m.terms.map((t) => t.chamber)).toEqual(['Senate', 'House']);
     expect(m.total).toBe(3);
     expect(m.linked.map((g) => g.items.length)).toEqual([1, 1, 1]);
     expect(m.linked[1]?.items[0]?.label).toBe('Chair · 118th Congress (current)');
@@ -106,7 +114,7 @@ describe('useMember', () => {
     const list = [sponsoredItem()];
     act(() => result.current.pick('Taxation', list, 'note'));
     expect(result.current.fpPick).toBe('Taxation');
-    expect(result.current.filtered).toEqual({ bills: list, note: 'note', shown: FILTER_PAGE });
+    expect(result.current.filtered).toMatchObject({ bills: list, note: 'note', shown: FILTER_PAGE });
     act(() => result.current.showMore());
     expect(result.current.filtered?.shown).toBe(2 * FILTER_PAGE);
     act(() => result.current.pick(null, [], ''));
@@ -145,6 +153,29 @@ describe('useMember', () => {
 
 const items = (congress: number, n: number, over = {}) =>
   Array.from({ length: n }, (_, i) => sponsoredItem({ congress, number: String(congress * 1000 + i), policyArea: { name: i % 2 ? 'Health' : 'Taxation' }, latestAction: i === 0 ? { actionDate: '2025-01-01', text: 'Became Public Law No: 1.' } : undefined, ...over }));
+
+describe('the subjects', () => {
+  const bill = (congress: number, number: number, area?: string) => sponsoredItem({ congress, number: String(number), policyArea: area ? { name: area } : undefined, latestAction: undefined });
+  const list = [bill(119, 1, 'Health'), bill(119, 2, 'Health'), bill(119, 3, 'Taxation'), bill(119, 4), bill(118, 5, 'Taxation'), bill(118, 6, 'Health')];
+
+  test.each([
+    [0, [['Health', 3], ['Taxation', 2]], 'from the 118th to the 119th Congress'],
+    [119, [['Health', 2], ['Taxation', 1]], 'in the 119th Congress'],
+  ])('fp=%i: each bar matches its list, and the bars and the rest make the total', async (fp, bars, when) => {
+    stub = stubFetch({ [`${M}/sponsored-legislation`]: { body: sponsoredEnvelope(list, { pagination: { count: list.length } }) } });
+    const { result } = renderHookWithStore(() => useMemberFingerprint({ id: 'W000779', total: 6, state: 'OR', party: 'D', fp }));
+    await waitFor(() => expect(result.current.items.length).toBeGreaterThan(0));
+    const f = result.current;
+    expect(f.subjects.map((s) => [s.label, s.count])).toEqual(bars);
+    for (const s of f.subjects) expect(f.areaList(s.label).list).toHaveLength(s.count);
+    expect(f.subjects.reduce((n, s) => n + s.count, 0) + f.noArea.count).toBe(f.items.length);
+    expect(f.noArea.list).toHaveLength(1);
+    expect(f.noArea.listNote).toBe(`1 bill or resolution with no policy area yet, ${when}.`);
+    expect(f.areaList('Health').listNote).toBe(`${bars[0]![1]} bills and resolutions on Health ${when}.`);
+    expect(f.note).toBe(`${f.items.length} bills and resolutions introduced ${when}, by policy area. 1 has no policy area yet.`);
+    expect(f.noteAll).toBe(f.note);
+  });
+});
 
 describe('useMemberFingerprint', () => {
   const route = (list: ReturnType<typeof items>, pagination: Record<string, unknown> = { count: list.length }) => ({
@@ -215,5 +246,6 @@ describe('useMemberFingerprint', () => {
     await waitFor(() => expect(result.current.usable).toEqual([119]));
     expect(result.current.blurb).toContain('Partial: the most recent');
     expect(result.current.blurb).toContain('of 5,000 sponsored items loaded');
+    expect(result.current.note).toContain('Older ones are not counted.');
   });
 });

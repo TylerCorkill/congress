@@ -82,6 +82,19 @@ describe('useBillsView', () => {
     expect(result.current.body).toBe('empty');
   });
 
+  test('rows carry their status, the filter matches it and the official text, and no more is requested', async () => {
+    const passed = billListItem({ number: '1', latestAction: { actionDate: '2025-01-01', text: 'On passage Passed by voice vote.' } });
+    stub = stubFetch({ ...routes(), [`/api/cg/bill/${C}`]: { body: billsEnvelope([passed]) } });
+    const { result } = renderHookWithStore(() => useBillsView(params()));
+    await waitFor(() => expect(result.current.details.size).toBe(1));
+    expect(result.current.shown[0]?.status).toMatchObject({ plain: true, text: expect.stringContaining('The House passed it.') });
+    act(() => result.current.setQ('by voice vote'));
+    expect(result.current.shown).toHaveLength(1);
+    act(() => result.current.setQ('the house passed it'));
+    expect(result.current.shown).toHaveLength(1);
+    expect(stub.calls.map((c) => c.path)).toEqual([`/api/cg/bill/${C}`, `/api/cg/bill/${C}/hr/1`]);
+  });
+
   test('action sorts reorder the page', async () => {
     stub = stubFetch(routes());
     const newest = renderHookWithStore(() => useBillsView(params({ sort: 'action' })));

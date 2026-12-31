@@ -3,14 +3,16 @@
 import { useMemo, useState } from 'react';
 import { congressApi, useGetMemberByBioguideIdQuery, useGetMemberCosponsoredLegislationQuery, useGetMemberSponsoredLegislationQuery } from '@congress/api/generated';
 import type { MemberDetail, SponsoredItem } from '@congress/api/types';
+import { withStatus, type BillLike } from '../bills';
 import { allPages, useAsync, useNow } from '../fetching';
-import { areaOf, FIRST_CONGRESS, itemOf } from '../fingerprint';
+import { areaCounts, areaOf, FIRST_CONGRESS, itemOf, NO_AREA } from '../fingerprint';
 import { ordinal, PAGE_SIZE, PARTY_NAME, partyKey, stateCode, STATES, type PartyKey } from '../format';
 import { useNavigator } from '../nav';
 import type { MemberParams, MemberTab } from '../routeParams';
 import { withParams } from '../routes';
 import { useAppDispatch, useDemoKey } from '../store';
 import type { Crumb, LinkedGroup } from '../ui';
+import { memberRole } from './memberWords';
 
 // A member's page (/member/{id}?tab=&offset=&fp=, params from parseMemberRoute): the
 // member, their sponsored / cosponsored lists, and the legislative fingerprint of what they
@@ -34,6 +36,161 @@ export function termSpans(terms: Term[]): TermSpan[] {
   }
   return spans.reverse();
 }
+
+// ---------- a member in words ----------
+
+const startOf = (t: Term) => t.startYear || 0;
+// An open term sorts after one that ended.
+const endOf = (t: Term) => t.endYear ?? 9999;
+const byStart = (a: Term, b: Term) => startOf(a) - startOf(b) || endOf(a) - endOf(b);
+const chamberOf = (t: Term) => (/senate/i.test(t.chamber || '') ? ('Senate' as const) : ('House' as const));
+
+/** The latest unbroken stretch in the latest chamber, whatever the districts. */
+export function serviceStretch(terms: Term[]): { chamber: 'House' | 'Senate'; start?: number; end?: number } | undefined {
+  let stretch: ReturnType<typeof serviceStretch>;
+  for (const t of [...terms].sort(byStart)) {
+    const chamber = chamberOf(t);
+    if (stretch?.chamber === chamber && (stretch.end == null || (t.startYear || 0) <= stretch.end + 1)) stretch.end = t.endYear;
+    else stretch = { chamber, start: t.startYear, end: t.endYear };
+  }
+  return stretch;
+}
+
+type PartyEntry = NonNullable<MemberDetail['partyHistory']>[number];
+const partiesInOrder = (history: PartyEntry[] | undefined) => [...(history || [])].sort((a, b) => (a.startYear || 0) - (b.startYear || 0));
+/** The party of the history entry that started last. */
+export const latestParty = (history: PartyEntry[] | undefined) => partiesInOrder(history).at(-1)?.partyName || '';
+
+// States with one seat. Montana had one until the 118th Congress.
+const ONE_SEAT = new Set(['AK', 'DE', 'ND', 'SD', 'VT', 'WY']);
+const atLarge = (code: string, district: number | undefined, congress: number | undefined) =>
+  district === 0 || (district == null && (ONE_SEAT.has(code) || (code === 'MT' && !!congress && congress < 118)));
+
+/** "Representative, Texas district 19", "Former delegate, Guam". */
+export function seatLine(m: MemberDetail): string {
+  const last = [...(m.terms || [])].sort(byStart).at(-1);
+  const state = m.state || last?.stateName || '';
+  const code = stateCode(state);
+  const role = last ? memberRole(code, chamberOf(last)) : 'Member';
+  const district = last?.district ?? m.district;
+  let seat = state;
+  if (role === 'Representative') {
+    if (atLarge(code, district, last?.congress)) seat = `${state} at large`;
+    else if (district) seat = `${state} district ${district}`;
+  }
+  const who = m.currentMember ? role : `Former ${role.toLowerCase()}`;
+  return state ? `${who}, ${seat}` : who;
+}
+
+/** "Republican, in the House since 2017"; a former member's gives the years served. */
+export function serviceLine(m: MemberDetail): string {
+  const party = latestParty(m.partyHistory);
+  const s = serviceStretch(m.terms || []);
+  let served = '';
+  if (s?.start) {
+    if (m.currentMember) served = `in the ${s.chamber} since ${s.start}`;
+    else {
+      const years = !s.end ? '' : s.end === s.start ? ` in ${s.start}` : ` from ${s.start} to ${s.end}`;
+      served = `served in the ${s.chamber}${years}`;
+    }
+  }
+  if (!party) return served.charAt(0).toUpperCase() + served.slice(1);
+  return served ? `${party}, ${served}` : party;
+}
+
+export type MemberFact = { label: string; value: string; href?: string };
+
+/** The "At a glance" facts, each left out when there is no value. */
+export function memberFacts(m: MemberDetail): MemberFact[] {
+  const code = stateCode(m.state);
+  const parties = partiesInOrder(m.partyHistory).filter((p) => p.partyName);
+  const posts = [...(m.leadership || [])]
+    .sort((a, b) => (b.congress || 0) - (a.congress || 0))
+    .flatMap((l) => (l.type ? [l.congress ? `${l.type}, ${ordinal(l.congress)} Congress` : l.type] : []));
+  const phone = m.addressInformation?.phoneNumber;
+  const site = m.officialWebsiteUrl;
+  const fact = (label: string, value: string | undefined, href?: string): MemberFact[] => (value ? [{ label, value, ...(href ? { href } : {}) }] : []);
+  return [
+    ...fact('Party', latestParty(m.partyHistory)),
+    ...fact('Born', m.birthYear),
+    ...fact('Died', m.deathYear),
+    ...fact('Office', m.addressInformation?.officeAddress),
+    ...fact('Phone', phone, `tel:${phone?.replace(/[^\d+]/g, '')}`),
+    ...fact('Website', site?.replace(/^https?:\/\//, '').replace(/\/$/, ''), site),
+    ...(code ? fact('Delegation', `Members from ${m.state}`, withParams('/members', { state: code })) : []),
+    ...fact('Leadership', posts.join('; ')),
+    ...(parties.length > 1 ? fact('Party history', parties.map((p) => (p.startYear ? `${p.partyName} since ${p.startYear}` : p.partyName)).join('; ')) : []),
+  ];
+}
+
+export type TermRow = {
+  /** "2017 to 2023", "2017 to present". */
+  years: string;
+  /** "115th to 117th Congress". */
+  congresses: string;
+  /** Set only for a member who served in both chambers. */
+  chamber?: 'House' | 'Senate';
+  /** "District 19" or "At large", set only when the House rows differ. */
+  district?: string;
+};
+
+/** The Terms frame's rows, newest first (termSpans, in words). */
+export function termRows(m: MemberDetail): TermRow[] {
+  const spans = termSpans(m.terms || []);
+  const code = stateCode(m.state);
+  const both = new Set(spans.map((s) => s.chamber)).size > 1;
+  const districts = new Set(spans.filter((s) => s.chamber === 'House').map((s) => s.district)).size > 1;
+  return spans.map((s, i) => {
+    const end = s.end ?? (i === 0 && m.currentMember ? 'present' : undefined);
+    const years = s.start && end && end !== s.start ? `${s.start} to ${end}` : String(s.start || s.end || '');
+    const congresses = !s.first ? '' : s.last === s.first ? `${ordinal(s.first)} Congress` : `${ordinal(s.first)} to ${ordinal(s.last!)} Congress`;
+    const district = s.chamber !== 'House' || !districts ? '' : atLarge(code, s.district, s.first) ? 'At large' : s.district ? `District ${s.district}` : '';
+    return { years, congresses, ...(both ? { chamber: s.chamber as 'House' | 'Senate' } : {}), ...(district ? { district } : {}) };
+  });
+}
+
+// ---------- the subjects' words ----------
+
+/** How many subjects a page shows before "Show all subjects". */
+export const SUBJECTS_SHOWN = 12;
+export type SubjectBar = { label: string; count: number };
+
+const num = (n: number) => n.toLocaleString('en-US');
+const measures = (n: number) => (n === 1 ? '1 bill or resolution' : `${num(n)} bills and resolutions`);
+
+/** "in the 119th Congress", or "from the 115th to the 119th Congress" (congresses newest first). */
+const during = (congresses: number[]) =>
+  congresses.length > 1 ? `from the ${ordinal(congresses[congresses.length - 1])} to the ${ordinal(congresses[0])} Congress` : `in the ${ordinal(congresses[0])} Congress`;
+
+type NoteSource = {
+  total: number;
+  /** The Congresses counted, newest first: one for a chosen Congress. */
+  congresses: number[];
+  /** The whole career was too long to load. */
+  partial: boolean;
+  laws: number;
+  subjects: number;
+  noArea: number;
+};
+
+/** The note under the subjects' heading. allShown: every subject is open, so none are left to mention. */
+export function subjectsNote({ total, congresses, partial, laws, subjects, noArea }: NoteSource, allShown = false): string {
+  if (!total) return '';
+  const career = congresses.length > 1;
+  const counted = partial
+    ? [`The most recent ${measures(total)}, ${during(congresses)}, by policy area.`, 'Older ones are not counted.']
+    : [`${measures(total)} introduced ${during(congresses)}, by policy area.`];
+  return [
+    ...counted,
+    ...((career || partial) && laws ? [`${num(laws)} became law (${Math.max(1, Math.round((laws / total) * 100))}%).`] : []),
+    ...(!allShown && subjects > SUBJECTS_SHOWN ? [`Showing the twelve largest of ${num(subjects)} policy areas.`] : []),
+    ...(noArea ? [`${num(noArea)} ${noArea === 1 ? 'has' : 'have'} no policy area yet.`] : []),
+  ].join(' ');
+}
+
+/** The note above one subject's bills; area may be NO_AREA. */
+export const subjectListNote = (area: string, count: number, congresses: number[]) =>
+  `${measures(count)} ${area === NO_AREA ? 'with no policy area yet,' : `on ${area}`} ${during(congresses)}.`;
 
 // A fingerprint tile's bill list shows this many at a time.
 export const FILTER_PAGE = 100;
@@ -79,7 +236,7 @@ export function useMember({ id, tab, offset, fp }: MemberParams) {
     pageSize: PAGE_SIZE,
     /** The fingerprint tile picked, and the list it swapped in. */
     fpPick,
-    filtered,
+    filtered: filtered && { ...filtered, bills: filtered.bills.map((b) => withStatus(b as SponsoredItem & BillLike)) },
     /** "Show N more" of a picked list. */
     showMore: () => setFiltered((f) => (f ? { ...f, shown: f.shown + FILTER_PAGE } : f)),
     clearPick,
@@ -107,17 +264,16 @@ export function useMember({ id, tab, offset, fp }: MemberParams) {
   if (!m) return { ...base, member: null };
 
   const terms = m.terms || [];
-  const last = [...terms].sort((a, b) => (a.startYear || 0) - (b.startYear || 0)).at(-1) || {};
+  const last = [...terms].sort(byStart).at(-1) || {};
   const senator = /senate/i.test(last.chamber || '');
   const chamberName = senator ? 'Senate' : 'House';
   const role = last.memberType || (senator ? 'Senator' : 'Representative');
-  // Continuous service in the current chamber: walk back while the terms stay in it.
   const spans = termSpans(terms);
-  const since = spans[0]?.chamber === chamberName ? spans[0].start : undefined;
-  const party = m.partyHistory?.[m.partyHistory.length - 1]?.partyName || '';
+  const since = serviceStretch(terms)?.start;
+  const party = latestParty(m.partyHistory);
   const listData = tab === 'sponsored' ? sponsoredQ.data?.sponsoredLegislation : cosponsoredQ.data?.cosponsoredLegislation;
   // Amendments come back with no bill type; leave them out of the bill list.
-  const bills = (listData || []).filter((b) => b.type && b.number);
+  const bills = (listData || []).filter((b) => b.type && b.number).map((b) => withStatus(b as SponsoredItem & BillLike));
   const linked: LinkedGroup[] = [
     { section: 'Delegation', items: code ? [{ label: `Members from ${m.state}`, href: withParams('/members', { state: code }) }] : [] },
     {
@@ -135,6 +291,11 @@ export function useMember({ id, tab, offset, fp }: MemberParams) {
     member: {
       m,
       name: m.directOrderName || `${m.firstName} ${m.lastName}`,
+      /** In words: above the name, below it, the "At a glance" facts and the Terms rows. */
+      seat: seatLine(m),
+      service: serviceLine(m),
+      facts: memberFacts(m),
+      terms: termRows(m),
       eyebrow: [role, m.state, m.currentMember ? 'Current member' : 'Former member'].filter(Boolean).join(' · '),
       photo: m.depiction?.imageUrl,
       stateCode: code,
@@ -219,9 +380,32 @@ export function useMemberFingerprint({ id, total, state, party, fp }: { id: stri
         }
       : null;
 
+  const subjects: SubjectBar[] = areaCounts(items)
+    .filter(([area]) => area !== NO_AREA)
+    .map(([label, c]) => ({ label, count: c.n }));
+  // The Congresses in this scope, newest first.
+  const counted = congress == null ? usable : [congress];
+  const areaBills = (area: string) => bills.filter((b) => areaOf(b) === area);
+  const noArea = areaBills(NO_AREA);
+  const note: NoteSource = {
+    total: bills.length,
+    congresses: counted,
+    partial: congress == null && partial,
+    laws: items.filter((b) => b.stage === 'Law').length,
+    subjects: subjects.length,
+    noArea: noArea.length,
+  };
+
   return {
     q,
     now,
+    /** A bar for every policy area in this scope, largest first. */
+    subjects,
+    /** The bills that have no policy area yet (not a bar), and the note above their list. */
+    noArea: { count: noArea.length, list: noArea, listNote: subjectListNote(NO_AREA, noArea.length, counted) },
+    /** The note under the heading, with the rest of the subjects closed, and open. */
+    note: subjectsNote(note),
+    noteAll: subjectsNote(note, true),
     /** The congresses the career view covers, newest first. */
     usable,
     /** The Congress shown, or null for the whole career. */
@@ -234,8 +418,13 @@ export function useMemberFingerprint({ id, total, state, party, fp }: { id: stri
     congressOptions: [{ id: 'all', label: `All congresses (${span})` }, ...usable.map((c) => ({ id: String(c), label: `${ordinal(c)} Congress` }))],
     /** A tile's bills and the note above them ("12 sponsored in the 118th Congress · Health"). */
     areaList: (area: string) => {
-      const list = bills.filter((b) => areaOf(b) === area);
-      return { list, note: `${list.length.toLocaleString()} sponsored ${congress == null ? `across all congresses (${span})` : `in the ${ordinal(congress)} Congress`} · ${area}` };
+      const list = areaBills(area);
+      return {
+        list,
+        note: `${list.length.toLocaleString()} sponsored ${congress == null ? `across all congresses (${span})` : `in the ${ordinal(congress)} Congress`} · ${area}`,
+        /** The new page's words for the same list. */
+        listNote: subjectListNote(area, list.length, counted),
+      };
     },
   };
 }
