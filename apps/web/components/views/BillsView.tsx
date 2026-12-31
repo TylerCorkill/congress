@@ -8,7 +8,7 @@ import { fmtDate, label, ordinal } from '@congress/core/format';
 import { billHref } from '@congress/core/routes';
 import { BILL_LIMITS, billKey, billSortOptions, billTypeOptions, useBillsView, type BillRowDetail, type BillsChamber, type BillsParams } from '@congress/core/views/bills';
 import { BillStage, billStage, SponsorLine, SupportersChip } from '../bills';
-import { FilterChips, FilterGroup, FilterPanel, PageHeader, ResultRow, ResultsTable, RowNum } from '../page';
+import { CongressPicker, FilterChips, FilterGroup, FilterPanel, PageHeader, ResultRow, ResultsTable, RowNum } from '../page';
 import { ErrorBox, Loading } from '../ui';
 
 // The Bills list. Data, params and filters come from useBillsView (@congress/core/views/bills).
@@ -124,7 +124,7 @@ const dateBox =
   'min-h-10 rounded-control border border-line-strong bg-surface px-2.5 py-1.5 font-sans text-control text-ink outline-hidden focus:outline-2 focus:outline-offset-1 focus:outline-solid focus:outline-accent disabled:opacity-50';
 
 function BillFilters({ v }: { v: ReturnType<typeof useBillsView> }) {
-  const { chamber, type, from, to, sort, demoKey, q, setQ } = v;
+  const { congress, chamber, type, from, to, sort, demoKey, q, setQ } = v;
   // The panel renders twice (aside and phone dialog), so each radio group needs its own name.
   const radioName = useId();
   // Dates apply on blur or Enter: a date input reports every keystroke of the year as a date.
@@ -133,6 +133,7 @@ function BillFilters({ v }: { v: ReturnType<typeof useBillsView> }) {
   const noDates = type === 'law';
   return (
     <FilterPanel clearHref={v.clearHref}>
+      <CongressPicker congress={congress} />
       <FilterGroup legend="Chamber">
         <SegmentedControl
           aria-label="Chamber"

@@ -189,3 +189,23 @@ describe('BillsView', () => {
     expect(navigator.push).toHaveBeenLastCalledWith(expect.stringContaining('limit=20'), { scroll: false });
   });
 });
+
+// The Congress picker's options are named "119th (2025–2027)".
+const congressOption = (c: number) => screen.getByRole('option', { name: new RegExp(`^${c}(st|nd|rd|th) `) });
+
+describe('BillsView: the Congress picker', () => {
+  test('is first in the filter panel and in the phone filter dialog', async () => {
+    const user = userEvent.setup();
+    const now = currentCongress();
+    stub = stubFetch({ [`/api/cg/bill/${now}`]: { body: billsEnvelope([]) } });
+    const { navigator } = renderWithStore(<BillsView {...params({ congress: now })} />);
+    const panel = screen.getByRole('complementary', { name: 'Filters' });
+    expect(within(panel).getAllByRole('button')[0]).toHaveAccessibleName(/Congress$/);
+    await user.click(screen.getByRole('button', { name: /^Filters/ }));
+    const dialog = screen.getByRole('dialog', { name: 'Filters' });
+    await user.click(within(dialog).getByRole('button', { name: /Congress$/ }));
+    await user.click(congressOption(now - 1));
+    expect(navigator.push).toHaveBeenCalledWith(`/?congress=${now - 1}`, { scroll: false });
+    expect(screen.getByRole('dialog', { name: 'Filters' })).toBeInTheDocument();
+  });
+});

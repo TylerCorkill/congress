@@ -1,9 +1,13 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname, useSearchParams } from 'next/navigation';
 import { useEffect, useState, type ReactNode } from 'react';
-import { Button, LinkButton, cx } from '@congress/ui';
-import { safeUrl } from '@congress/core/format';
+import { Button, LinkButton, Select, cx } from '@congress/ui';
+import { FIRST_CONGRESS } from '@congress/core/fingerprint';
+import { congressesSince, congressFirstYear, currentCongress, ordinal, safeUrl } from '@congress/core/format';
+import { useNavigator } from '@congress/core/nav';
+import { withParams } from '@congress/core/routes';
 import { useDemoKey, useFetchedAt } from '@congress/core/store';
 import { ago, useClock } from './shell/Chrome';
 
@@ -302,6 +306,34 @@ export function LoadingRow({ cols, num }: { cols: string; num?: ReactNode }) {
 }
 
 // ---------- filters ----------
+
+export const congressLabel = (c: number) => `${ordinal(c)} (${congressFirstYear(c)}–${congressFirstYear(c) + 2})`;
+
+// The Congress choice of a list that takes ?congress=. A change keeps the other filters,
+// drops the paging and leaves the scroll where it is; the current Congress is left out of
+// the address. `congress` is the one the page shows: the address can name one before
+// `first` or after today's, which then joins the options.
+export function CongressPicker({ congress, first = FIRST_CONGRESS, className }: { congress: number; first?: number; className?: string }) {
+  const nav = useNavigator();
+  const pathname = usePathname();
+  const sp = useSearchParams();
+  const options = congressesSince(first);
+  if (!options.includes(congress)) options.push(congress);
+  return (
+    <Select
+      label="Congress"
+      className={cx('[&_button]:min-h-11', className)}
+      options={options.sort((a, b) => b - a).map((c) => ({ id: String(c), label: congressLabel(c) }))}
+      value={String(congress)}
+      onChange={(c) => {
+        const params = Object.fromEntries(sp);
+        delete params.offset;
+        delete params.page;
+        nav.push(withParams(pathname, { ...params, congress: Number(c) === currentCongress() ? '' : c }), { scroll: false });
+      }}
+    />
+  );
+}
 
 // The filter aside on list pages (Bills, Members): fieldsets with caps legends.
 export function FilterPanel({ children, clearHref, label = 'Filters' }: { children: ReactNode; clearHref?: string; label?: string }) {

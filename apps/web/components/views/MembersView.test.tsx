@@ -1,8 +1,9 @@
 import { afterEach, describe, expect, test } from '@jest/globals';
 import userEvent from '@testing-library/user-event';
-import { renderWithStore, screen } from '@congress/test-utils/render';
+import { renderWithStore, screen, within } from '@congress/test-utils/render';
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import { memberListItem, memberListItemHouse, memberListItemSparse, membersEnvelope } from '@congress/test-utils/fixtures/members';
+import { currentCongress } from '@congress/core/format';
 import type { MembersParams } from '@congress/core/routeParams';
 import { MembersView } from './MembersView';
 
@@ -118,5 +119,22 @@ describe('MembersView', () => {
     renderWithStore(<MembersView {...params({ offset: 50 })} />);
     expect(await screen.findByText('Test Member59')).toBeInTheDocument();
     expect(screen.queryByText('Test Member00')).toBeNull();
+  });
+});
+
+// The Congress picker's options are named "119th (2025–2027)".
+const congressOption = (c: number) => screen.getByRole('option', { name: new RegExp(`^${c}(st|nd|rd|th) `) });
+
+describe('MembersView: the Congress picker', () => {
+  test('is first in the filter panel', async () => {
+    const user = userEvent.setup();
+    const now = currentCongress();
+    stub = stubFetch({ [`/api/cg/member/congress/${now}`]: { body: membersEnvelope([]) } });
+    const { navigator } = renderWithStore(<MembersView {...params({ congress: now })} />);
+    const picker = within(screen.getByRole('complementary', { name: 'Filters' })).getAllByRole('button')[0];
+    expect(picker).toHaveAccessibleName(/Congress$/);
+    await user.click(picker);
+    await user.click(congressOption(now - 1));
+    expect(navigator.push).toHaveBeenCalledWith(`/?congress=${now - 1}`, { scroll: false });
   });
 });

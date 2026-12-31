@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, test } from '@jest/globals';
 import userEvent from '@testing-library/user-event';
 import { fireEvent, renderWithStore, screen } from '@congress/test-utils/render';
 import type { VoteRow } from '@congress/core/votes';
+import { currentCongress } from '@congress/core/format';
 import * as votesHook from '@congress/core/views/votes';
 import type { PartyLinePoint } from '@congress/core/views/votes';
 import { VotesView } from './VotesView';
@@ -202,5 +203,21 @@ describe('VotesView', () => {
   test('the margin sort in demo mode with no House votes says nothing', () => {
     show({ sort: 'margin', demoKey: true, houseTotal: 0 }, { demoKey: true });
     expect(screen.queryByText(/sort last/)).toBeNull();
+  });
+});
+
+// The Congress picker's options are named "119th (2025–2027)".
+const congressOption = (c: number) => screen.getByRole('option', { name: new RegExp(`^${c}(st|nd|rd|th) `) });
+
+describe('VotesView: the Congress picker', () => {
+  test('is first in the header controls', async () => {
+    const user = userEvent.setup();
+    const now = currentCongress();
+    const { navigator } = show({ congress: now });
+    const picker = screen.getByRole('button', { name: /Congress$/ });
+    expect(picker.compareDocumentPosition(screen.getByRole('radiogroup', { name: 'Session' })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    await user.click(picker);
+    await user.click(congressOption(now - 1));
+    expect(navigator.push).toHaveBeenCalledWith(`/?congress=${now - 1}`, { scroll: false });
   });
 });

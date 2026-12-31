@@ -6,7 +6,7 @@ import { lc, ordinal } from '@congress/core/format';
 import { HUB, useCollectionView } from '@congress/core/browse/collection';
 import { Button, Notice, SearchField, SegmentedControl, Select } from '@congress/ui';
 import { ErrorBox, Loading, Pagination } from '../ui';
-import { PageHeader, Panel } from '../page';
+import { CongressPicker, PageHeader, Panel } from '../page';
 import { COLLECTION_VIZ } from './collections';
 import { ItemList } from './common';
 
@@ -69,6 +69,7 @@ export function CollectionView({ colKey, params }: { colKey: string; params: Rec
         blurb={col.blurb}
         actions={
           <>
+            {col.minCongress && <CongressPicker congress={congress} first={col.minCongress} className="min-w-[180px]" />}
             {col.sub &&
               (v.segmented ? (
                 <div className="flex flex-col gap-1">

@@ -8,7 +8,7 @@ import { label, ordinal } from '@congress/core/format';
 import { citation, congressGovSearch, describe, hrefOf, type Reading } from '@congress/core/search';
 import { recentCongresses, SEARCH_EXAMPLES, SEARCH_RECENT, useBillLookup, useMemberMatches, useSearch } from '@congress/core/views/search';
 import { BillStage } from '../bills';
-import { CapsHead, Eyebrow, Panel, ResultRow } from '../page';
+import { CapsHead, CongressPicker, Eyebrow, Panel, ResultRow } from '../page';
 import { ErrorBox, Loading } from '../ui';
 
 // /search?q=: the API has no full-text search, so the query is read as the records it could
@@ -52,6 +52,7 @@ export function SearchView(props: { q: string; congress: number }) {
               Go
             </Button>
           </div>
+          <CongressPicker congress={congress} className="self-start min-w-[180px]" />
           {q && readings.length > 0 && <ReadAs readings={readings} congress={congress} listed={s.listed} />}
         </form>
 

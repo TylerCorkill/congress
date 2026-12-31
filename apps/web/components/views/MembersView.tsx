@@ -5,7 +5,7 @@ import { Avatar, Button, ComboBox, Pagination, Party, SegmentedControl, TextFiel
 import { displayName, PAGE_SIZE, partyKey, STATES, stateCode } from '@congress/core/format';
 import { memberHref } from '@congress/core/routes';
 import { isCurrentMember, useMembersView, type MembersParams } from '@congress/core/views/members';
-import { FilterChips, FilterGroup, FilterPanel, PageHeader, ResultRow, ResultsTable } from '../page';
+import { CongressPicker, FilterChips, FilterGroup, FilterPanel, PageHeader, ResultRow, ResultsTable } from '../page';
 import { Empty, ErrorBox, Loading } from '../ui';
 
 // /members: the filters, the list and the paging come from useMembersView
@@ -40,6 +40,7 @@ export function MembersView(props: MembersParams) {
         <div className="flex flex-wrap items-start gap-6">
           <div className="flex max-w-full flex-[1_1_240px] flex-col gap-4 md:max-w-[300px]">
             <FilterPanel clearHref={v.clearHref}>
+              <CongressPicker congress={v.congress} />
               <FilterGroup legend="State">
                 <ComboBox
                   aria-label="State"

@@ -1,11 +1,14 @@
 import { afterEach, beforeEach, describe, expect, jest, test } from '@jest/globals';
 import userEvent from '@testing-library/user-event';
 import { act, render, renderWithStore, screen, within } from '@congress/test-utils/render';
+import { usePathname, useSearchParams, type ReadonlyURLSearchParams } from 'next/navigation';
+import { currentCongress } from '@congress/core/format';
 import {
   AsideCard,
   Breadcrumbs,
   CapsHead,
   ChartCard,
+  CongressPicker,
   CopyLink,
   DetailHeader,
   DetailLayout,
@@ -414,5 +417,73 @@ describe('charts and figures', () => {
   test('ProgressStrip default label', () => {
     render(<ProgressStrip steps={[{ label: 'x', done: false }]} />);
     expect(screen.getByRole('list', { name: 'Progress' })).toBeInTheDocument();
+  });
+});
+
+describe('CongressPicker', () => {
+  const at = (path: string, query = '') => {
+    jest.mocked(usePathname).mockReturnValue(path);
+    jest.mocked(useSearchParams).mockReturnValue(new URLSearchParams(query) as ReadonlyURLSearchParams);
+  };
+  afterEach(() => at('/'));
+  const picker = () => screen.getByRole('button', { name: /Congress$/ });
+  const options = () => screen.getAllByRole('option').map((o) => o.textContent);
+  const option = (c: number) => screen.getByRole('option', { name: new RegExp(`^${c}(st|nd|rd|th) `) });
+
+  test('a change keeps the other filters, drops the paging and keeps the scroll', async () => {
+    const user = userEvent.setup();
+    const now = currentCongress();
+    at('/members', `state=OR&party=D&offset=50&page=2&congress=${now}`);
+    const { navigator } = renderWithStore(<CongressPicker congress={now} />);
+    await user.click(picker());
+    await user.click(option(now - 1));
+    expect(navigator.push).toHaveBeenCalledWith(`/members?state=OR&party=D&congress=${now - 1}`, { scroll: false });
+  });
+
+  test('the current Congress leaves the address', async () => {
+    const user = userEvent.setup();
+    const now = currentCongress();
+    at('/votes', `session=2&congress=${now - 1}&offset=25`);
+    const { navigator } = renderWithStore(<CongressPicker congress={now - 1} />);
+    await user.click(picker());
+    await user.click(option(now));
+    expect(navigator.push).toHaveBeenCalledWith('/votes?session=2', { scroll: false });
+  });
+
+  test('can be chosen with the keyboard, and is at least 44px tall', async () => {
+    const user = userEvent.setup();
+    const now = currentCongress();
+    const { navigator } = renderWithStore(<CongressPicker congress={now} />);
+    await user.tab();
+    expect(picker()).toHaveFocus();
+    await user.keyboard('{Enter}');
+    await user.keyboard('{ArrowDown}{Enter}');
+    expect(navigator.push).toHaveBeenCalledWith(`/?congress=${now - 1}`, { scroll: false });
+    // jsdom lays nothing out: the height is the class on the trigger.
+    expect(picker().closest('[class*="min-h-11"]')).toHaveClass('[&_button]:min-h-11');
+  });
+
+  test('offers the first Congress onwards, newest first, with their years', async () => {
+    const user = userEvent.setup();
+    const now = currentCongress();
+    renderWithStore(<CongressPicker congress={now} first={now - 2} />);
+    await user.click(picker());
+    expect(options()).toHaveLength(3);
+    expect(options()[0]).toMatch(new RegExp(`^${now}\\D+ \\(\\d{4}–\\d{4}\\)`));
+  });
+
+  test('a Congress before the range or after the current one joins the options', async () => {
+    const user = userEvent.setup();
+    const now = currentCongress();
+    const { unmount } = renderWithStore(<CongressPicker congress={82} />);
+    expect(picker()).toHaveTextContent('82nd (1951–1953)');
+    await user.click(picker());
+    expect(options()).toHaveLength(now - 93 + 2);
+    expect(options().at(-1)).toContain('82nd');
+    await user.keyboard('{Escape}');
+    unmount();
+    renderWithStore(<CongressPicker congress={now + 1} />);
+    await user.click(picker());
+    expect(options()[0]).toMatch(new RegExp(`^${now + 1}`));
   });
 });
