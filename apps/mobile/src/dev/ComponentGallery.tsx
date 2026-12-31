@@ -21,6 +21,7 @@ import {
   PartyVoteTable,
   Pill,
   ProgressBar,
+  ProgressSteps,
   RadioGroup,
   RecordList,
   RecordRow,
@@ -40,9 +41,12 @@ import {
   ToggleButton,
   Tooltip,
   VoteTag,
+  VoteList,
   type Option,
 } from '@congress/ui';
 import { Screen, Text, useTheme } from '@congress/ui/native';
+import * as ActionListStories from '@congress/ui/stories/ActionList';
+import * as ProgressStepsStories from '@congress/ui/stories/ProgressSteps';
 import * as AvatarStories from '@congress/ui/stories/Avatar';
 import * as ButtonStories from '@congress/ui/stories/Button';
 import * as CardStories from '@congress/ui/stories/Card';
@@ -60,6 +64,7 @@ import * as StateTileMapStories from '@congress/ui/stories/StateTileMap';
 import * as TextFieldStories from '@congress/ui/stories/TextField';
 import * as TooltipStories from '@congress/ui/stories/Tooltip';
 import * as VoteTotalsStories from '@congress/ui/stories/VoteTotals';
+import * as VoteListStories from '@congress/ui/stories/VoteList';
 
 // The component gallery (development builds only: /dev/components, e.g.
 // `xcrun simctl openurl booted congress://dev/components`): every @congress/ui component's
@@ -406,7 +411,15 @@ function Presentational() {
       </Group>
       <Group fill title="PartySplit" stories={PartySplitStories as StoryModule} />
       <Group fill title="StateTileMap" stories={StateTileMapStories as StoryModule} />
+      <Group fill title="ActionList" stories={ActionListStories as StoryModule} />
+      <Group fill title="ProgressSteps" stories={ProgressStepsStories as StoryModule} />
       <Group fill title="VoteTotals" stories={VoteTotalsStories as StoryModule} />
+      <Group fill title="VoteList" stories={VoteListStories as StoryModule}>
+        <Text token="small" tone="muted">
+          Beside a filter column (stacked):
+        </Text>
+        <VoteList stacked votes={VoteListStories.default.args.votes.slice(0, 2)} />
+      </Group>
       <Group fill title="PartyVoteTable" stories={PartyVoteTableStories as StoryModule}>
         <Text token="small" tone="muted">
           With large system text:
