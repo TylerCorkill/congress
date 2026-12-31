@@ -2,15 +2,13 @@ import { beforeEach, describe, expect, test } from '@jest/globals';
 import userEvent from '@testing-library/user-event';
 import { useRouter } from 'next/navigation';
 import { act, renderWithStore, screen, within } from '@congress/test-utils/render';
-import * as amendmentHooks from '@congress/core/browse/amendment';
 import * as communicationHooks from '@congress/core/browse/communication';
 import * as committeeHooks from '@congress/core/browse/committees';
 import * as detailHooks from '@congress/core/browse/details';
 import * as recordHooks from '@congress/core/browse/records';
-import { AmendmentView, BoundRecordView, CommitteeView, CommunicationView, CrsView, HearingView, MeetingView, PrintView, RecordView, ReportView, RequirementView } from './index';
+import { BoundRecordView, CommitteeView, CommunicationView, CrsView, HearingView, MeetingView, PrintView, RecordView, ReportView, RequirementView } from './index';
 import { factItems, linkedGroups, linkedItem, withSub } from './recordParts';
 
-jest.mock('@congress/core/browse/amendment', () => ({ useAmendment: jest.fn() }));
 jest.mock('@congress/core/browse/communication', () => ({ useCommunication: jest.fn() }));
 jest.mock('@congress/core/browse/committees', () => ({
   ...jest.requireActual<object>('@congress/core/browse/committees'),
@@ -36,7 +34,6 @@ jest.mock('@congress/core/browse/records', () => ({
 }));
 
 const mocks = [
-  jest.mocked(amendmentHooks.useAmendment),
   jest.mocked(communicationHooks.useCommunication),
   jest.mocked(committeeHooks.useCommittee),
   jest.mocked(committeeHooks.useReport),
@@ -56,7 +53,6 @@ beforeEach(() => mocks.forEach((m) => m.mockReset()));
 
 const set = (fn: unknown, value: unknown) => (fn as jest.Mock).mockReturnValue(value);
 const ok = { isLoading: false, error: undefined };
-const done = { loading: false, error: undefined, data: [] };
 const crumbs = [['Home', '/'], ['Here', null]];
 const facts = [{ k: 'Type', v: 'Bill' }, { k: 'Sponsor', v: 'Wyden', href: '/member/W000779' }];
 const linked = [{ section: 'Related', items: [{ label: 'Item', sub: 'sub', href: '/x' }, { label: 'Plain', href: '/y' }] }];
@@ -67,70 +63,6 @@ describe('recordParts', () => {
     expect(linkedItem({ label: 'A', sub: 'b', href: '/a' }).href).toBe('/a');
     expect(linkedGroups([{ section: 'S', items: [{ label: 'A', href: '/a' }] }])[0].section).toBe('S');
     expect(factItems([{ k: 'a', v: 'b', href: '/x' }, { k: 'c', v: 'd' }])).toHaveLength(2);
-  });
-});
-
-describe('AmendmentView', () => {
-  const base = (over = {}) => ({
-    q: ok,
-    name: 'S.Amdt. 1',
-    m: {
-      a: { latestAction: { actionDate: '2025-01-03', text: 'Agreed to' }, cosponsors: { count: 2 }, amendmentsToAmendment: { count: 1 }, textVersions: { count: 1 }, actions: { count: 1 } },
-      target: { href: '/bill/119/hr/1', label: 'H.R. 1', title: 'Big bill' },
-      outcome: ['Adopted', 'law'],
-      crumbs,
-      eyebrow: 'Amendment',
-      title: 'S.Amdt. 1',
-      site: 'https://www.congress.gov/a',
-      facts,
-      linked,
-      apiPath: 'amendment/119/samdt/1',
-      description: 'To change it.',
-      ...over,
-    },
-    actions: done,
-    cosponsors: { ...done, data: [{ bioguideId: 'C000001', fullName: 'Rep. Co [D-OR]', party: 'D', state: 'OR' }] },
-    amendments: done,
-    amendmentItems: [{ key: 'k', href: '/amendment/119/samdt/2', label: 'S.Amdt. 2', text: 'Purpose', latest: 'Latest' }, { key: 'j', href: '/amendment/119/samdt/3', label: 'S.Amdt. 3' }],
-    text: { isLoading: false, error: undefined, data: { textVersions: [{ type: 'Text', date: '2025-01-01', formats: [{ type: 'PDF', url: 'https://x.gov/a.pdf' }] }, {}] } },
-    refs: [],
-  });
-
-  test('a full amendment page', () => {
-    set(amendmentHooks.useAmendment, base());
-    renderWithStore(<AmendmentView congress={119} type="samdt" number="1" />);
-    expect(screen.getByRole('heading', { name: 'S.Amdt. 1' })).toBeInTheDocument();
-    expect(screen.getByText('Adopted')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'H.R. 1' })).toHaveAttribute('href', '/bill/119/hr/1');
-    expect(screen.getByText(/: Big bill/)).toBeInTheDocument();
-    expect(screen.getByText('To change it.')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'S.Amdt. 2' })).toBeInTheDocument();
-    expect(screen.getByText('Purpose')).toBeInTheDocument();
-    expect(screen.getAllByText('Text').length).toBeGreaterThan(0);
-  });
-
-  test('a bare amendment: a target with no link, nothing else', () => {
-    set(amendmentHooks.useAmendment, base({ a: {}, target: { label: 'H.R. 1' }, outcome: null, site: null, description: '' }));
-    renderWithStore(<AmendmentView congress={119} type="samdt" number="1" />);
-    expect(screen.queryByRole('link', { name: 'H.R. 1' })).toBeNull();
-    expect(screen.queryByText('Description')).toBeNull();
-  });
-
-  test('sub-lists with no data yet render empty', () => {
-    const b = base();
-    set(amendmentHooks.useAmendment, { ...b, cosponsors: { loading: false }, text: { isLoading: false, data: undefined } });
-    renderWithStore(<AmendmentView congress={119} type="samdt" number="1" />);
-    expect(screen.getByText('Cosponsors')).toBeInTheDocument();
-  });
-
-  test('no target and loading', () => {
-    set(amendmentHooks.useAmendment, base({ target: null }));
-    const { unmount } = renderWithStore(<AmendmentView congress={119} type="samdt" number="1" />);
-    expect(screen.queryByText(/Amends/)).toBeNull();
-    unmount();
-    set(amendmentHooks.useAmendment, { ...base(), q: { isLoading: true }, m: undefined });
-    renderWithStore(<AmendmentView congress={119} type="samdt" number="1" />);
-    expect(screen.getByText('Loading S.Amdt. 1…')).toBeInTheDocument();
   });
 });
 

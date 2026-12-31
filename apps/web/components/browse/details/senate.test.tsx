@@ -68,7 +68,7 @@ describe('NominationView', () => {
     stub = stubFetch(nomRoutes());
     const release = stub.hold(`${N}/actions`);
     renderWithStore(<NominationView congress={119} id="1272-16" />);
-    expect(screen.getByText('Loading PN1272-16…')).toBeInTheDocument();
+    expect(screen.getByText('Loading the nomination…')).toBeInTheDocument();
     expect(await screen.findByText('Loading what the senate did')).toBeInTheDocument();
     expect(screen.getByText('Loading progress')).toBeInTheDocument();
     release();
@@ -196,7 +196,7 @@ describe('TreatyView', () => {
   test('loading, then an error with another try', async () => {
     stub = stubFetch({ [T]: { status: 500, body: { error: 'no treaty' } } });
     renderWithStore(<TreatyView congress={119} number={2} />);
-    expect(screen.getByText('Loading Treaty Doc. 119-2…')).toBeInTheDocument();
+    expect(screen.getByText('Loading the treaty…')).toBeInTheDocument();
     expect(await screen.findByRole('alert')).toHaveTextContent('no treaty');
   });
 

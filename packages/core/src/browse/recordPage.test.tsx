@@ -360,6 +360,7 @@ describe('useAmendment page', () => {
     expect(page.would).toEqual(['To strike a provision.']);
     expect(page.vote).toMatchObject({ chamber: 'Senate', roll: 369, session: 1 });
     expect(page.otherVotes).toEqual([]);
+    expect(page.voteNote).toBeUndefined();
     expect(page.history[0]).toMatchObject({ date: 'Jul 1, 2025', text: 'Not agreed to in the Senate by a yea-nay vote, 45 to 55.', official: failed.text, vote: { label: 'Senate vote 369', href: '/vote/senate/119/1/369' } });
     // The offering line is listed once, in its bare official words.
     expect(page.history.slice(1)).toEqual([{ key: '1', date: 'Jul 1, 2025', isoDate: '2025-07-01', text: actions[3]!.text }]);
@@ -374,6 +375,12 @@ describe('useAmendment page', () => {
       ['Cosponsors', '1'],
     ]);
     expect(page.more).toEqual({ label: 'The bill’s amendments', href: '/bill/119/hr/1' });
+  });
+
+  test('a tabled one says the vote was on the motion to table', async () => {
+    const tabled = { actionDate: '2025-07-01', text: 'Motion to table amendment SA 2849 agreed to in Senate by Yea-Nay Vote. 60 - 39. Record Vote Number: 369.', recordedVotes: [vote] };
+    const result = await amdtPage(aRoutes([tabled], { latestAction: tabled }));
+    expect(result.current.page?.voteNote).toBe('The vote was on a motion to table it: a Yes was a vote to set it aside.');
   });
 
   test('a vote only the text cites, and another recorded vote', async () => {
