@@ -44,7 +44,7 @@ export const HUB = SECTIONS.map((s) => ({
 
 // One list page per collection (#4 CollectionList / PhoneCollection): the sub-filter,
 // "Filter this page", the page of items with their details, and a subset a chart can swap
-// in. The Congress comes from ?congress= (the masthead picker writes it).
+// in. The Congress comes from ?congress= (the list's Congress picker writes it).
 export function useCollectionView(colKey: string, params: Record<string, string>) {
   const col = COLLECTIONS[colKey] as Collection;
   const nav = useNavigator();

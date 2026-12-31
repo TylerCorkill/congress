@@ -78,7 +78,7 @@ export function parseVotesParams(sp: SearchParams): VotesParams & { key: string 
   return { ...props, offset: num(sp, 'offset'), key: JSON.stringify(props) };
 }
 
-// The Congress a page shows (?congress=, which the masthead picker writes), else the
+// The Congress a page shows (?congress=, which the list's Congress picker writes), else the
 // current one.
 export function parseCongressParam(value: string | null | undefined): number {
   const c = Number(value);

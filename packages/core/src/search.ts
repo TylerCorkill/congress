@@ -1,4 +1,4 @@
-// The masthead search (/search?q=): congress.gov has no full-text search, so a query is
+// Search (/search?q=): congress.gov has no full-text search, so a query is
 // read as the records it could name. Pure: parseQuery() returns every reading, and the
 // search page loads, lists or opens them.
 //
