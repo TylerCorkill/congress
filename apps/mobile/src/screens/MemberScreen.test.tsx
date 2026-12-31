@@ -166,10 +166,12 @@ describe('MemberScreen details', () => {
   });
 
   test('the sponsored list says it is loading, with a size-specific message for the fingerprint', async () => {
-    stub = stubFetch({ ...routes(), [M]: { body: memberEnvelope(memberDetail({ sponsoredLegislation: { count: 40, url: '' } })) }, [`${M}/sponsored-legislation`]: { delay: 80, body: sponsoredEnvelope(items(119, 5), { pagination: { count: 5 } }) } });
+    stub = stubFetch({ ...routes(), [M]: { body: memberEnvelope(memberDetail({ sponsoredLegislation: { count: 40, url: '' } })) }, [`${M}/sponsored-legislation`]: { body: sponsoredEnvelope(items(119, 5), { pagination: { count: 5 } }) } });
+    const release = stub.hold(`${M}/sponsored-legislation`);
     await renderWithStore(<MemberScreen {...props()} />);
     expect(await screen.findByText('Loading sponsored bills…')).toBeTruthy();
     expect(screen.getAllByText('Loading…').length).toBeGreaterThan(0);
+    release();
     await waitFor(() => expect(screen.getAllByTestId('bill-row').length).toBe(5));
   });
 

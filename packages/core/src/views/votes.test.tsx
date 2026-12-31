@@ -160,12 +160,14 @@ describe('useVotesView', () => {
 
   test('a House row without a detail is pending', async () => {
     clock(firstYear);
-    stub = stubFetch({ [`${H}/1`]: list(1, houseVoteListItem()), [`${H}/1/190`]: { delay: 50, body: houseVoteEnvelope() }, ...senateRoutes(1) });
+    stub = stubFetch({ [`${H}/1`]: list(1, houseVoteListItem()), [`${H}/1/190`]: { body: houseVoteEnvelope() }, ...senateRoutes(1) });
+    const release = stub.hold(`${H}/1/190`);
     const { result } = renderHookWithStore(() => useVotesView(params({ session: '1' })));
     await waitFor(() => expect(result.current.rows.some((r) => r.chamber === 'House')).toBe(true));
     const row = result.current.rows.find((r) => r.chamber === 'House')!;
     expect(result.current.pendingHouse(row)).toBe(true);
     expect(result.current.pendingHouse({ ...row, chamber: 'Senate' })).toBe(false);
+    release();
     await waitFor(() => expect(result.current.houseLoaded).toBe(1));
   });
 

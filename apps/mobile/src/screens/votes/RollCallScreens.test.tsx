@@ -122,9 +122,11 @@ describe('HouseVoteScreen', () => {
   });
 
   test('while the member votes load the panel says so, then lists them', async () => {
-    stub = stubFetch({ [H]: { body: houseVoteEnvelope() }, [`${H}/members`]: { delay: 80, body: houseVoteMembersEnvelope() }, '/api/cg/house-vote/119/1': { body: {} } });
+    stub = stubFetch({ [H]: { body: houseVoteEnvelope() }, [`${H}/members`]: { body: houseVoteMembersEnvelope() }, '/api/cg/house-vote/119/1': { body: {} } });
+    const release = stub.hold(`${H}/members`);
     await renderWithStore(<HouseVoteScreen congress={119} session={1} roll={190} />);
     expect(await screen.findByText('Loading how members voted…')).toBeTruthy();
+    release();
     await waitFor(() => expect(screen.queryByText('Loading how members voted…')).toBeNull());
     expect(screen.getByLabelText('Find a member or state')).toBeTruthy();
   });
