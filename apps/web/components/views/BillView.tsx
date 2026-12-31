@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { BillAction, BillDetail } from '@congress/api/types';
-import { LinkButton, LoadingRows, RecordHero, DetailLayout, Tab, TabList, TabPanel, Tabs } from '@congress/ui';
+import { LinkButton, LoadingRows, RecordHero, RecordSection, DetailLayout, Tab, TabList, TabPanel, Tabs } from '@congress/ui';
 import { currentCongress, ordinal, safeUrl } from '@congress/core/format';
 import { useNow } from '@congress/core/fetching';
 import {
@@ -16,9 +16,10 @@ import {
   type BillParams,
   type BillTab,
 } from '@congress/core/views/bill';
-import { CopyLink, Panel, RefreshButton, SourceCard } from '../page';
+import { MORE_ABOUT } from '@congress/core/views/billWords';
+import { CopyLink, RefreshButton, SourceCard } from '../page';
 import { ErrorBox } from '../ui';
-import { ProgressCard, SupportCard } from './bill/charts';
+import { CosponsorSupport, ProgressCard } from './bill/charts';
 import { BillFrames } from './bill/frames';
 import { StorySection, VoteSection, WouldSection } from './bill/story';
 import { AmendmentsTab, CosponsorsTab, RelatedTab, SummariesTab, TextTab } from './bill/tabs';
@@ -27,7 +28,7 @@ import { VoteBody } from './votes/parts';
 // A bill's page. Loading and everything derived from the bill and its actions come from
 // @congress/core/views/bill; this draws them: the title band, then "What it would do",
 // "The vote" and "How it got here" (./bill/story) beside the "At a glance" and "Related
-// records" frames (./bill/frames), then the other tabs and the source.
+// records" frames (./bill/frames), then "More about this bill" in tabs (./bill/tabs) and the source.
 
 export type { BillArg } from '@congress/core/views/bill';
 
@@ -80,7 +81,7 @@ function BillPage({
 }) {
   const actions = loaded ?? NONE;
   const v = useBillPage({ bill, actions, arg, refreshKey, tab, story: true });
-  const { congress, type, name, sponsor, cosponsorCount, amendmentCount, relatedCount, cosponsorsQ, amendmentsQ, relatedQ, uniqActions, votes, section } = v;
+  const { congress, type, name, cosponsorCount, amendmentCount, relatedCount, cosponsorsQ, amendmentsQ, relatedQ, uniqActions, votes, section } = v;
   const would = useWhatItWouldDo(bill, arg, refreshKey);
   // ?tab=votes opens the other votes; after that the button decides.
   const [opened, setOpen] = useState<boolean>();
@@ -141,34 +142,38 @@ function BillPage({
           </div>
         </DetailLayout>
 
-        <Panel padded={false} id="bill-tabs">
-          <Tabs selectedKey={v.tab} onSelectionChange={(k) => v.setTab(k as BillTab)}>
-            <TabList aria-label={`${name} sections`}>
-              {v.tabs.map(([k, text, count]) => (
-                <Tab key={k} id={k} count={count || undefined}>
-                  {text}
-                </Tab>
-              ))}
-            </TabList>
-            <TabPanel id="cosponsors" className="px-5 py-5 md:px-6">
-              <CosponsorsTab sponsor={sponsor} count={cosponsorCount} state={cosponsorsQ} />
-            </TabPanel>
-            <TabPanel id="amendments">
-              <AmendmentsTab count={amendmentCount} state={amendmentsQ} congress={congress} />
-            </TabPanel>
-            <TabPanel id="summaries" className="px-5 py-5 md:px-6">
-              <SummariesTab arg={arg} />
-            </TabPanel>
-            <TabPanel id="text">
-              <TextTab arg={arg} refreshKey={refreshKey} />
-            </TabPanel>
-            <TabPanel id="related">
-              <RelatedTab count={relatedCount} query={relatedQ} congress={congress} />
-            </TabPanel>
-          </Tabs>
-        </Panel>
+        <div id="bill-tabs" className="scroll-mt-4">
+          <RecordSection title={MORE_ABOUT}>
+            <Tabs selectedKey={v.tab} onSelectionChange={(k) => v.setTab(k as BillTab)}>
+              <TabList aria-label={`${name} sections`} className="px-0!">
+                {v.tabs.map(([k, text, count]) => (
+                  <Tab key={k} id={k} count={count || undefined}>
+                    {text}
+                  </Tab>
+                ))}
+              </TabList>
+              <TabPanel id="cosponsors" className="pt-5">
+                <div className="flex flex-col gap-8">
+                  <CosponsorSupport bill={bill} cosponsorCount={cosponsorCount} state={cosponsorsQ} />
+                  <CosponsorsTab count={cosponsorCount} state={cosponsorsQ} />
+                </div>
+              </TabPanel>
+              <TabPanel id="amendments" className="pt-5">
+                <AmendmentsTab count={amendmentCount} state={amendmentsQ} congress={congress} />
+              </TabPanel>
+              <TabPanel id="summaries" className="pt-5">
+                <SummariesTab arg={arg} />
+              </TabPanel>
+              <TabPanel id="text" className="pt-5">
+                <TextTab arg={arg} refreshKey={refreshKey} />
+              </TabPanel>
+              <TabPanel id="related" className="pt-5">
+                <RelatedTab count={relatedCount} query={relatedQ} congress={congress} />
+              </TabPanel>
+            </Tabs>
+          </RecordSection>
+        </div>
 
-        <SupportCard bill={bill} cosponsorCount={cosponsorCount} state={cosponsorsQ} />
         <SourceCard apiPath={v.apiPath} />
       </VoteBody>
     </>

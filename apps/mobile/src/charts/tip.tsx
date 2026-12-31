@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, Text, View, useWindowDimensions, type LayoutRect
 import { usePathname } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { hintAction, type Tip, type TipText } from '@congress/core/charts/scene';
+import { MIN_TOUCH } from '@congress/ui/native';
 import { useTheme } from '~/theme';
 import { resolveColor } from './colors';
 
@@ -110,9 +111,7 @@ function TipCard({ state }: { state: TipState }) {
           maxWidth: Math.min(340, win.width - 16),
           opacity: size ? 1 : 0,
           backgroundColor: t.colors.surface,
-          borderColor: t.colors.border,
-          borderRadius: t.radii.card,
-          boxShadow: '0 4px 16px rgba(0, 0, 0, 0.18)',
+          borderColor: t.colors.borderStrong,
         },
       ]}
     >
@@ -165,16 +164,15 @@ function TipCard({ state }: { state: TipState }) {
           }}
           style={({ pressed }) => ({
             marginTop: 8,
-            minHeight: 36,
+            minHeight: MIN_TOUCH,
             alignSelf: 'flex-start',
             justifyContent: 'center',
-            paddingHorizontal: 12,
-            borderRadius: t.radii.control,
-            backgroundColor: t.colors.accent,
+            paddingHorizontal: 16,
+            backgroundColor: t.colors.button,
             opacity: pressed ? 0.75 : 1,
           })}
         >
-          <Text style={[t.text('control', { weight: 500 }), { color: t.colors.onAccent }]}>{hintAction(state.tip)} →</Text>
+          <Text style={[t.text('small', { weight: 700 }), { color: t.colors.onButton }]}>{hintAction(state.tip)}</Text>
         </Pressable>
       )}
     </View>
@@ -183,5 +181,5 @@ function TipCard({ state }: { state: TipState }) {
 
 const styles = StyleSheet.create({
   fill: { flex: 1 },
-  card: { position: 'absolute', borderWidth: StyleSheet.hairlineWidth, paddingHorizontal: 10, paddingVertical: 8, zIndex: 50, elevation: 8 },
+  card: { position: 'absolute', borderWidth: 1, paddingHorizontal: 10, paddingVertical: 8, zIndex: 50 },
 });

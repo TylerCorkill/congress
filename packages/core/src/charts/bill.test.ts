@@ -4,6 +4,7 @@ import { progressFromActions, stagesFor } from '../status';
 import type { RollCall } from '../votes';
 import {
   AMENDMENT_LEGEND,
+  chartRow,
   OUTCOMES,
   partyBars,
   partyColor,
@@ -11,7 +12,6 @@ import {
   progressScene,
   progressTable,
   supportData,
-  supportLegend,
   supportScene,
   supportTable,
   voteChartRow,
@@ -36,7 +36,7 @@ test('constants', () => {
   expect(AMENDMENT_LEGEND.map((l) => l.text)).toEqual(['Adopted', 'Rejected', 'Other / pending']);
   expect(partyColor('D')).toBe('var(--c-D)');
   // Results take passed/failed colors; yes and no stay for votes.
-  expect(OUTCOMES.map(([, c]) => c)).toEqual(['var(--text)', 'var(--mark)', 'var(--scale-3)']);
+  expect(OUTCOMES.map(([, c]) => c)).toEqual(['var(--text)', 'var(--text)', 'var(--mark)']);
 });
 
 describe('progressData', () => {
@@ -181,6 +181,20 @@ describe('progressScene / progressTable', () => {
     expect(sc.marks.filter((m) => m.kind === 'rect' && m.cls === 'seg')).toHaveLength(3);
   });
 
+  test('outcomes are told by fill: solid, outline, solid, with a gap between segments', () => {
+    const am: AmendmentMark[] = (['Adopted', 'Rejected', 'Other'] as const).map((outcome, i) => ({ t: T('2025-01-03'), outcome, label: `A ${i}`, text: '' }));
+    const seg = progressScene({ rows: [], actions: [], amendments: am }, 800).marks.flatMap((m) => (m.kind === 'rect' && m.cls === 'seg' ? [m] : []));
+    expect(seg.map((m) => m.style)).toEqual([
+      { fill: 'var(--text)', stroke: 'none' },
+      { fill: 'none', stroke: 'var(--text)', strokeWidth: 1.5 },
+      { fill: 'var(--mark)', stroke: 'none' },
+    ]);
+    expect(seg.every((m) => m.width >= 4)).toBe(true);
+    // The first segment's top and the second's bottom leave the gap (the outline sits 0.75 inside).
+    expect(seg[0].y - (seg[1].y + seg[1].height)).toBeCloseTo(2.75, 0);
+    expect(AMENDMENT_LEGEND.map((l) => l.shape)).toEqual([undefined, 'ring', undefined]);
+  });
+
   test('amendments across a long span bucket into several days; narrow labels; overflow note', () => {
     const am = [...many(7), { t: T('2025-12-01'), outcome: 'Adopted' as const, label: 'B', text: 't' }];
     const sc = progressScene(mk(am), 400);
@@ -275,11 +289,10 @@ describe('support scene', () => {
     expect(supportScene({ events: [], start: 0, end: 0 }, 600)).toBeNull();
   });
 
-  test('legend, table and scrub', () => {
+  test('table and scrub', () => {
     const props = { events, start: T('2025-01-01'), end: T('2025-03-01') };
-    expect(supportLegend(props).map((l) => l.text)).toEqual(['Democrats', 'Republicans', 'Independents']);
     const sc = supportScene(props, 800)!;
-    expect(sc.label).toBe('Supporters by party over time: Democrats 3, Republicans 2, Independents 1');
+    expect(sc.label).toBe('Support over time, from Jan 1, 2025 to Mar 1, 2025, 6 active cosponsors: 3 Democrats, 2 Republicans, 1 Independent');
     expect(sc.h).toBe(10 + 210 + 24);
     expect(sc.scrub!.points).toHaveLength(3);
     const day2 = sc.scrub!.points[1].tip;
@@ -295,6 +308,15 @@ describe('support scene', () => {
     expect(table.columns).toEqual(['Date', 'Democrats', 'Republicans', 'Independents', 'Joined', 'Withdrew']);
     expect(table.rows[2]).toEqual(['Jan 3, 2025', 3, 2, 1, 1, 1]);
     expect(table.numeric).toEqual([false, true, true, true, true, true]);
+  });
+
+  test('the sentence names the sponsor, one day, and a party that left entirely', () => {
+    const sponsor: SupportEvent = { ...ev('2025-01-01', 'D', 1, 'A'), sponsor: true };
+    expect(supportScene({ events: [sponsor], start: T('2025-01-01'), end: 0 }, 600)!.label).toBe(
+      'Support over time, on Jan 1, 2025, the sponsor and 0 active cosponsors: 1 Democrat',
+    );
+    const gone = [ev('2025-01-02', 'R', 1, 'B'), ev('2025-01-03', 'R', -1, 'B')];
+    expect(supportScene({ events: gone, start: T('2025-01-02'), end: 0 }, 600)!.label).toBe('Support over time, from Jan 2, 2025 to Jan 3, 2025, 0 active cosponsors');
   });
 
   test('short span is padded; labels that would collide are pushed apart and kept above the axis', () => {
@@ -391,4 +413,10 @@ describe('vote chart', () => {
     const dots = flat(sc.marks).filter((m) => m.kind === 'circle');
     expect(dots).toHaveLength(40);
   });
+});
+
+test('the Yes share chart says how many roll calls and over what dates', () => {
+  const v = (date: string) => chartRow({ chamber: 'House', roll: 1, date }, 'On passage', 'Passed', {});
+  expect(voteScene({ votes: [v('2025-01-03'), v('2025-02-01')] }, 600).label).toBe('Share of each party voting Yes on 2 roll calls, from Jan 3, 2025 to Feb 1, 2025');
+  expect(voteScene({ votes: [v('2025-01-03')] }, 600).label).toBe('Share of each party voting Yes on 1 roll call, on Jan 3, 2025');
 });

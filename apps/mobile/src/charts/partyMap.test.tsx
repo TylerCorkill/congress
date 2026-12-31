@@ -24,7 +24,7 @@ describe('the party map on a phone', () => {
     );
     const corner = { locationX: 330, locationY: 36, pageX: 330, pageY: 236 };
     await fireEvent.press(screen.getByTestId('wrap').children[0] as never, { nativeEvent: corner });
-    await fireEvent.press(screen.getByText('Open →'));
+    await fireEvent.press(screen.getByText('Open'));
     // The dot under the finger: both parties at 100%.
     expect(onPick).toHaveBeenCalledWith(0);
   });

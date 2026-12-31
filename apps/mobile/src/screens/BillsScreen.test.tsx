@@ -12,7 +12,11 @@ import { BillsScreen } from './BillsScreen';
 const C = currentCongress();
 
 let stub: FetchStub;
-afterEach(() => {
+const start = Dimensions.get('window');
+// A window of this width; screens on show are told, as they are by a rotation.
+const sized = (width: number, fontScale = 1) => act(() => Dimensions.set({ window: { width, height: 900, scale: 2, fontScale } }));
+afterEach(async () => {
+  await act(() => Dimensions.set({ window: start }));
   stub?.restore();
   jest.restoreAllMocks();
 });
@@ -227,17 +231,86 @@ describe('BillsScreen', () => {
     expect(screen.getByLabelText('Remove filter House bills (H.R.)')).toBeTruthy();
   });
 
-  test('tablets keep a filter column, with the rows stacked beside it; laws have no date filter', async () => {
-    wide();
+  // the row around the first link, and the direction it lays its columns in
+  const rowDirection = () => {
+    let n = screen.getAllByTestId('bill-row')[0] as unknown as { props: { role?: string; style?: unknown }; parent: unknown };
+    while (n.props.role !== 'listitem') n = n.parent as typeof n;
+    return (StyleSheet.flatten(n.props.style as never) as { flexDirection?: string }).flexDirection;
+  };
+  const list = () => screen.getByTestId('bills-list');
+
+  test.each([
+    [390, 'column', 16],
+    [820, 'row', 32],
+    [1180, 'row', 40],
+  ])('at %d the rows are a %s and every filter is in the sheet', async (width, direction, gutter) => {
+    await sized(width);
+    stub = stubFetch(routes());
+    await renderWithStore(<BillsScreen params={params()} />);
+    await screen.findAllByTestId('bill-row');
+    expect(rowDirection()).toBe(direction);
+    expect(StyleSheet.flatten(list().props.contentContainerStyle)).toMatchObject({ padding: gutter, maxWidth: 1200 });
+    expect(screen.queryByLabelText('Type')).toBeNull();
+    await openSheet();
+    for (const label of ['Type', 'Updated from', 'Updated to', 'Sort', 'Per page', /Congress/]) expect(screen.getAllByLabelText(label).length).toBeGreaterThan(0);
+  });
+
+  test.each([1.3, 1.5])('at font scale %d the rows stack on a wide screen, their text whole', async (fontScale) => {
+    await sized(820, fontScale);
+    stub = stubFetch(routes());
+    await renderWithStore(<BillsScreen params={params()} />);
+    await screen.findAllByTestId('bill-row');
+    expect(rowDirection()).toBe('column');
+    expect(screen.getByText('Older action').props.numberOfLines).toBeUndefined();
+  });
+
+  test('laws have no date filter', async () => {
     stub = stubFetch(routes());
     await renderWithStore(<BillsScreen params={params({ type: 'law' })} />);
     await screen.findAllByTestId('bill-row');
+    await openSheet();
     expect(screen.getByText('The laws list has no date filter.')).toBeTruthy();
-    expect(screen.queryByTestId('filters-button')).toBeNull();
-    let n = screen.getAllByTestId('bill-row')[0] as unknown as { props: { role?: string; style?: unknown }; parent: unknown };
-    while (n.props.role !== 'listitem') n = n.parent as typeof n;
-    expect(StyleSheet.flatten(n.props.style as never)).toMatchObject({ flexDirection: 'column' });
     await pressInAll(screen, fireEvent as never);
+  });
+
+  const scrolled = (y: number) => fireEvent.scroll(list(), { nativeEvent: { contentOffset: { x: 0, y }, contentSize: { width: 390, height: 4000 }, layoutMeasurement: { width: 390, height: 900 } } });
+  const atTop = (index: number | null) => fireEvent(list(), 'viewableItemsChanged', { viewableItems: index === null ? [] : [{ index, key: String(index), isViewable: true, item: {} }], changed: [] });
+  const relayout = () => act(() => new Promise((done) => setTimeout(done, 200)));
+
+  test('a change of width keeps the filters, the search text and the row on screen', async () => {
+    const toIndex = jest.spyOn(FlatList.prototype, 'scrollToIndex').mockImplementation(() => {});
+    const toOffset = jest.spyOn(FlatList.prototype, 'scrollToOffset').mockImplementation(() => {});
+    await sized(390);
+    stub = stubFetch(routes());
+    await renderWithStore(<BillsScreen params={params({ chamber: 'house' })} />);
+    await screen.findAllByTestId('bill-row');
+    await fireEvent.changeText(screen.getByLabelText('Filter this page'), 'bill');
+    await fireEvent(screen.getByText('Latest on bills').parent!, 'layout', { nativeEvent: { layout: { height: 500, width: 390, x: 0, y: 0 } } });
+
+    // with the heading still in view nothing is scrolled
+    await scrolled(100);
+    await sized(820);
+    await relayout();
+    expect(toIndex).not.toHaveBeenCalled();
+
+    await scrolled(900);
+    await atTop(1);
+    await atTop(null);
+    await sized(1180);
+    await scrolled(50); // the relayout's own, not the reader's
+    await atTop(0);
+    await relayout();
+    expect(toIndex).toHaveBeenCalledWith({ index: 1, animated: false });
+    expect(screen.getByLabelText('Filter this page').props.value).toBe('bill');
+    expect(screen.getByRole('radio', { name: 'House' }).props.accessibilityState.checked).toBe(true);
+
+    // a row not drawn yet: near it first, then to it
+    toIndex.mockClear();
+    toOffset.mockClear();
+    await fireEvent(list(), 'scrollToIndexFailed', { index: 2, averageItemLength: 100, highestMeasuredFrameIndex: 0 });
+    expect(toOffset).toHaveBeenCalledWith({ offset: 700, animated: false });
+    await relayout();
+    expect(toIndex).toHaveBeenCalledWith({ index: 2, animated: false });
   });
 
   test('tablet, official text stops at three lines; demo key has no sponsor or count', async () => {

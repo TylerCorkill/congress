@@ -4,7 +4,7 @@ import { renderWithStore, screen } from '@congress/test-utils/render';
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import { billAction, billDetail } from '@congress/test-utils/fixtures/bills';
 import { progressFromActions, stagesFor } from '@congress/core/status';
-import { ProgressCard, SupportCard } from './charts';
+import { CosponsorSupport, ProgressCard } from './charts';
 import { AmendmentsTab, CosponsorsTab, RelatedTab, SummariesTab, TextTab } from './tabs';
 
 let stub: FetchStub;
@@ -60,42 +60,56 @@ describe('ProgressCard', () => {
   });
 });
 
-describe('SupportCard', () => {
+describe('CosponsorSupport', () => {
   const cos = (over = {}) => ({ bioguideId: 'C1', fullName: 'Rep. Co [D-OR]', party: 'D', state: 'OR', sponsorshipDate: '2025-02-01', ...over });
   const bill = billDetail();
 
   test('nothing without sponsor or cosponsors', () => {
-    const { container } = renderWithStore(<SupportCard bill={billDetail({ sponsors: undefined })} cosponsorCount={0} state={state()} />);
+    const { container } = renderWithStore(<CosponsorSupport bill={billDetail({ sponsors: undefined })} cosponsorCount={0} state={state()} />);
     expect(container).toBeEmptyDOMElement();
   });
 
-  test('loading, error and the party bars with a chart', () => {
-    const { rerender } = renderWithStore(<SupportCard bill={bill} cosponsorCount={2} state={state({ loading: true })} />);
-    expect(screen.getByText('Loading cosponsors…')).toBeInTheDocument();
-    rerender(<SupportCard bill={bill} cosponsorCount={2} state={state({ error: new Error('cos boom') })} />);
-    expect(screen.getByText(/cos boom/)).toBeInTheDocument();
-    rerender(<SupportCard bill={bill} cosponsorCount={2} state={state({ data: [cos(), cos({ bioguideId: 'C2', party: 'R' })] as never })} />);
-    expect(screen.getByText('Bipartisan')).toBeInTheDocument();
-    expect(screen.getByText('Support over time')).toBeInTheDocument();
+  test('nothing while loading or failed (the list says so), then the party bars and a chart', () => {
+    const { container, rerender } = renderWithStore(<CosponsorSupport bill={bill} cosponsorCount={2} state={state({ loading: true })} />);
+    expect(container).toBeEmptyDOMElement();
+    rerender(<CosponsorSupport bill={bill} cosponsorCount={2} state={state({ error: new Error('cos boom') })} />);
+    expect(container).toBeEmptyDOMElement();
+    rerender(<CosponsorSupport bill={bill} cosponsorCount={2} state={state({ data: [cos(), cos({ bioguideId: 'C2', party: 'R' })] as never })} />);
+    expect(screen.getByText(/Bipartisan/)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Support over time' })).toBeInTheDocument();
+  });
+
+  test('the demo key says why there is no chart', () => {
+    renderWithStore(<CosponsorSupport bill={bill} cosponsorCount={2} state={state({ loading: true })} />, { config: { demoKey: true } });
+    expect(screen.getByRole('heading', { name: 'Cosponsor support' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Support by party' })).toBeNull();
+    expect(screen.getByText(/API key/)).toBeInTheDocument();
   });
 
   test('single party, a lone sponsor and no cosponsors', () => {
-    const { rerender } = renderWithStore(<SupportCard bill={bill} cosponsorCount={1} state={state({ data: [cos({ party: 'R' })] as never })} />);
-    expect(screen.getByText('Single-party')).toBeInTheDocument();
-    rerender(<SupportCard bill={bill} cosponsorCount={0} state={state({ data: [] })} />);
-    expect(screen.getByText('No cosponsors yet.')).toBeInTheDocument();
-    expect(screen.queryByText('Bipartisan')).toBeNull();
-    rerender(<SupportCard bill={bill} cosponsorCount={0} state={state()} />);
-    expect(screen.getByText('No cosponsors yet.')).toBeInTheDocument();
+    const { rerender } = renderWithStore(<CosponsorSupport bill={bill} cosponsorCount={1} state={state({ data: [cos({ party: 'R' })] as never })} />);
+    expect(screen.getByText(/Single-party|Bipartisan/)).toBeInTheDocument();
+    rerender(<CosponsorSupport bill={bill} cosponsorCount={0} state={state({ data: [] })} />);
+    expect(screen.getByRole('heading', { name: 'Support by party' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Support over time' })).toBeNull();
+    expect(screen.queryByText(/Bipartisan|Single-party/)).toBeNull();
+    rerender(<CosponsorSupport bill={bill} cosponsorCount={0} state={state()} />);
+    expect(screen.getByRole('heading', { name: 'Support by party' })).toBeInTheDocument();
+  });
+
+  test('the progress chart can be hidden and shown', async () => {
+    renderWithStore(<ProgressCard bill={bill} actions={[billAction()]} stages={stagesFor('HR', 'House')} progress={progressFromActions([billAction()], 'hr')} amendments={state({ data: [] }) as never} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Hide chart' }));
+    expect(screen.queryByRole('img', { name: /Timeline/ })).toBeNull();
+    await userEvent.click(screen.getByRole('button', { name: 'Show chart' }));
+    expect(screen.getByRole('button', { name: 'Hide chart' })).toBeInTheDocument();
   });
 });
 
 describe('CosponsorsTab', () => {
   const cos = (over = {}) => ({ bioguideId: 'C1', firstName: 'Cy', lastName: 'Co', fullName: 'Rep. Co, Cy [D-OR-3]', party: 'D', state: 'OR', district: 3, sponsorshipDate: '2025-02-01', ...over });
-  const sponsor = billDetail().sponsors![0];
-
   test('count zero, loading and error', () => {
-    const { rerender } = renderWithStore(<CosponsorsTab sponsor={sponsor} count={0} state={state()} />);
+    const { rerender } = renderWithStore(<CosponsorsTab count={0} state={state()} />);
     expect(screen.getByText('No cosponsors.')).toBeInTheDocument();
     rerender(<CosponsorsTab count={2} state={state({ loading: true })} />);
     expect(screen.getByText('Loading cosponsors…')).toBeInTheDocument();
@@ -106,22 +120,25 @@ describe('CosponsorsTab', () => {
   test('filters by party, independents and withdrawn; an empty group says so', async () => {
     const user = userEvent.setup();
     const data = [cos(), cos({ bioguideId: 'C2', party: 'I', fullName: 'Rep. In, Al [I-VT]', isOriginalCosponsor: true, sponsorshipDate: '2025-03-01', state: 'VT', district: undefined }), cos({ bioguideId: 'C3', sponsorshipWithdrawnDate: '2025-04-01' })] as never;
-    renderWithStore(<CosponsorsTab sponsor={sponsor} count={3} state={state({ data })} />);
+    renderWithStore(<CosponsorsTab count={3} state={state({ data })} />);
+    expect(screen.getByRole('radiogroup', { name: 'Show cosponsors' })).toBeInTheDocument();
     expect(screen.getByText('2 active cosponsors')).toBeInTheDocument();
-    expect(screen.getByText(/original cosponsor/)).toBeInTheDocument();
-    await user.click(screen.getByRole('radio', { name: 'Rep' }));
+    expect(screen.getByRole('link', { name: 'Rep. Co, Cy' })).toHaveAttribute('href', '/member/C1');
+    expect(screen.getByText('Democrat, Oregon, district 3')).toBeInTheDocument();
+    expect(screen.getByText('original cosponsor, joined Mar 1, 2025')).toBeInTheDocument();
+    await user.click(screen.getByRole('radio', { name: 'Republicans' }));
     expect(screen.getByText('No cosponsors in this group.')).toBeInTheDocument();
-    await user.click(screen.getByRole('radio', { name: 'Ind' }));
-    expect(screen.getByText(/In, Al/)).toBeInTheDocument();
-    await user.click(screen.getByRole('radio', { name: /Withdrawn/ }));
-    expect(screen.getByText(/withdrew/)).toBeInTheDocument();
+    await user.click(screen.getByRole('radio', { name: 'Independents' }));
+    expect(screen.getByText('Independent, Vermont')).toBeInTheDocument();
+    await user.click(screen.getByRole('radio', { name: 'Withdrawn 1' }));
+    expect(screen.getByText('withdrew Apr 1, 2025')).toBeInTheDocument();
   });
 
   test('one cosponsor is singular; no data yet is empty', () => {
     const { rerender } = renderWithStore(<CosponsorsTab count={1} state={state({ data: [cos()] as never })} />);
     expect(screen.getByText('1 active cosponsor')).toBeInTheDocument();
     rerender(<CosponsorsTab count={1} state={state()} />);
-    expect(screen.getByText('No cosponsors.')).toBeInTheDocument();
+    expect(screen.getByText('No active cosponsors.')).toBeInTheDocument();
   });
 });
 
@@ -162,8 +179,8 @@ describe('SummariesTab and TextTab', () => {
     const { unmount } = renderWithStore(<SummariesTab arg={arg} />);
     expect(screen.getByText('Loading summaries…')).toBeInTheDocument();
     release();
-    expect(await screen.findByText(/New · Feb 1, 2025/)).toBeInTheDocument();
-    expect(screen.getAllByText(/Summary ·/).length).toBeGreaterThan(0);
+    expect(await screen.findByText('New, Feb 1, 2025. From the Congressional Research Service.')).toBeInTheDocument();
+    expect(screen.getAllByText(/^Summary/).length).toBeGreaterThan(0);
     unmount();
     stub.restore();
     stub = stubFetch({ [`${B}/summaries`]: { body: { summaries: [] } } });
@@ -179,7 +196,7 @@ describe('SummariesTab and TextTab', () => {
   test('summaries: a latest with no text', async () => {
     stub = stubFetch({ [`${B}/summaries`]: { body: { summaries: [{ actionDesc: 'Only', actionDate: '2025-02-01', updateDate: '2025-02-02' }] } } });
     renderWithStore(<SummariesTab arg={arg} />);
-    expect(await screen.findByText(/Only · /)).toBeInTheDocument();
+    expect(await screen.findByText(/Only, /)).toBeInTheDocument();
   });
 
   test('text versions: loading, links with safe urls only, no type or date, none, error', async () => {
@@ -188,9 +205,9 @@ describe('SummariesTab and TextTab', () => {
     const { unmount } = renderWithStore(<TextTab arg={arg} />);
     expect(screen.getByText('Loading text versions…')).toBeInTheDocument();
     release();
-    expect(await screen.findByRole('link', { name: 'PDF ↗' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Link ↗' })).toBeInTheDocument();
-    expect(screen.queryByRole('link', { name: 'Bad ↗' })).toBeNull();
+    expect(await screen.findByRole('link', { name: 'PDF' })).toHaveAttribute('target', '_blank');
+    expect(screen.getByRole('link', { name: 'Link' })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Bad' })).toBeNull();
     expect(screen.getByText('Text')).toBeInTheDocument();
     unmount();
     stub.restore();
@@ -232,6 +249,7 @@ describe('RelatedTab', () => {
     expect(screen.getByText('Identified by CRS')).toBeInTheDocument();
     expect(screen.getByText('118th Congress')).toBeInTheDocument();
     expect(screen.getByText('Old.', { exact: false })).toBeInTheDocument();
+    expect(screen.getByText('Identical bill, Related')).toBeInTheDocument();
     expect(screen.getByText('Companion')).toBeInTheDocument();
   });
 });

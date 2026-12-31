@@ -105,3 +105,9 @@ export function billListRow(b: WithStatus<BillLike>, now: number) {
 }
 
 export const billStage = (b: BillLike) => (b.laws?.length ? 'Law' : stageFromLatest(b.latestAction, String(b.type ?? '')));
+
+// An amendment's outcome, read from its latest action. Here so that neither the bill page's
+// view-model nor its charts own it.
+export type AmendmentOutcome = 'Adopted' | 'Rejected' | 'Other';
+export const billAmendmentOutcome = (text = ''): AmendmentOutcome =>
+  /not agreed|failed|rejected|tabled|fell|ruled out of order/i.test(text) ? 'Rejected' : /agreed to|adopted/i.test(text) ? 'Adopted' : 'Other';

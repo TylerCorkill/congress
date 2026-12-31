@@ -3,6 +3,7 @@ import { AccessibilityInfo, Platform, View, type DimensionValue, type StyleProp,
 import { COLUMNS } from './RecordList.types';
 import { titleWidth, type LoadingRowsProps } from './LoadingRows.types';
 import { BesideFrames } from './native/frameCell';
+import { StackRows } from './native/stackRows';
 import { Text } from './native/Text';
 import { useLargeText, useTheme } from './native/theme';
 
@@ -13,9 +14,10 @@ export type { LoadingRowsProps };
 export function LoadingRows({ rows = 4, label, style }: LoadingRowsProps & { style?: StyleProp<ViewStyle> }) {
   const t = useTheme();
   const large = useLargeText();
+  const asked = useContext(StackRows);
   const beside = useContext(BesideFrames);
   // RecordRow's columns: one on a phone and with large text.
-  const columns = t.step === 'phone' || large ? null : COLUMNS[t.step === 'desktop' && beside ? 'beside' : t.step];
+  const columns = t.step === 'phone' || large || asked ? null : COLUMNS[t.step === 'desktop' && beside ? 'beside' : t.step];
   const bar = (width: DimensionValue, height = 16) => <View style={{ width, height, backgroundColor: t.colors.border }} />;
   // accessibilityLiveRegion is Android only; VoiceOver is told directly.
   useEffect(() => {

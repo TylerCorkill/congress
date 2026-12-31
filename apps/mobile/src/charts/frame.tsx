@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
 import type { DataTable, LegendItem, Scene } from '@congress/core/charts/scene';
+import { MIN_TOUCH } from '@congress/ui/native';
 import { useTheme } from '~/theme';
 import { resolveColor } from './colors';
 import { SceneView, useChartFontScale } from './draw';
@@ -33,6 +34,7 @@ export function ChartBox<P>({
   onPick,
   table,
   legend,
+  onPage,
 }: {
   scene: Scene<P> | null;
   onLayout: (e: LayoutChangeEvent) => void;
@@ -40,6 +42,8 @@ export function ChartBox<P>({
   table?: () => DataTable;
   /** Drawn between the chart and the toggle. */
   legend?: ReactNode;
+  /** The chart sits on the page background, not on a card. */
+  onPage?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const t = useTheme();
@@ -53,22 +57,29 @@ export function ChartBox<P>({
         style={{ minHeight: 40 }}
         onLayout={onLayout}
       >
-        {scene && <SceneView scene={scene} onPick={onPick} />}
+        {scene && <SceneView scene={scene} onPick={onPick} onPage={onPage} />}
       </View>
       {legend}
       {table && (
-        <Pressable
-          accessibilityRole="button"
-          accessibilityState={{ expanded: open }}
-          onPress={() => setOpen(!open)}
-          hitSlop={8}
-          style={({ pressed }) => ({ alignSelf: 'flex-start', paddingVertical: 4, opacity: pressed ? 0.6 : 1 })}
-        >
-          <Text style={[t.text('small', { weight: 500 }), { color: t.colors.accent }]}>{open ? 'Hide table' : 'View as table'}</Text>
-        </Pressable>
+        <ChartToggle text={open ? 'Hide table' : 'View as table'} open={open} onPress={() => setOpen(!open)} />
       )}
       {table && open && <DataTableView table={table()} />}
     </View>
+  );
+}
+
+/** A chart's show/hide control: underlined text, at least 44pt tall. */
+export function ChartToggle({ text, open, onPress }: { text: string; open: boolean; onPress: () => void }) {
+  const t = useTheme();
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ expanded: open }}
+      onPress={onPress}
+      style={({ pressed }) => ({ alignSelf: 'flex-start', minHeight: MIN_TOUCH, justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
+    >
+      <Text style={[t.text('small'), { color: t.colors.accent, textDecorationLine: 'underline' }]}>{text}</Text>
+    </Pressable>
   );
 }
 
@@ -79,13 +90,13 @@ export function DataTableView({ table }: { table: DataTable }) {
   // A wide table scrolls sideways; narrow ones fill the width.
   const minW = cols > 3 ? cols * 110 : undefined;
   return (
-    <View accessibilityLabel={table.caption} style={{ borderWidth: StyleSheet.hairlineWidth, borderColor: t.colors.border, borderRadius: t.radii.control, overflow: 'hidden' }}>
+    <View accessibilityLabel={table.caption} style={{ borderBottomWidth: StyleSheet.hairlineWidth, borderColor: t.colors.border }}>
       <ScrollView horizontal={!!minW} scrollEnabled={!!minW}>
         {/* A definite width, or the flex cells size to their text and the columns don't line up. */}
         <View style={{ width: minW, flexGrow: 1 }}>
-          <View accessibilityRole="header" style={[styles.row, { backgroundColor: t.colors.surface2 }]}>
+          <View accessibilityRole="header" style={[styles.row, { borderBottomWidth: 1, borderBottomColor: t.colors.borderStrong }]}>
             {table.columns.map((c, i) => (
-              <Text key={i} style={[cell, styles.cell, { color: t.colors.text, textAlign: table.numeric?.[i] ? 'right' : 'left' }, t.text('small', { weight: 600 }), i === 0 && styles.first]}>
+              <Text key={i} style={[cell, styles.cell, { color: t.colors.text, textAlign: table.numeric?.[i] ? 'right' : 'left' }, t.text('small', { weight: 700 }), i === 0 && styles.first]}>
                 {c}
               </Text>
             ))}
@@ -95,7 +106,7 @@ export function DataTableView({ table }: { table: DataTable }) {
               key={i}
               accessible
               accessibilityLabel={r.map((c, j) => `${table.columns[j]}: ${typeof c === 'number' ? c.toLocaleString() : c}`).join(', ')}
-              style={[styles.row, { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: t.colors.border }]}
+              style={[styles.row, i > 0 && { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: t.colors.border }]}
             >
               {r.map((c, j) => (
                 <Text
@@ -107,7 +118,7 @@ export function DataTableView({ table }: { table: DataTable }) {
               ))}
             </View>
           ))}
-          {!table.rows.length && <Text style={[cell, { color: t.colors.muted, padding: 8 }]}>No data.</Text>}
+          {!table.rows.length && <Text style={[cell, { color: t.colors.muted, paddingVertical: 8 }]}>No data.</Text>}
         </View>
       </ScrollView>
     </View>
@@ -124,7 +135,7 @@ export function Legend({ items }: { items: LegendItem[] }) {
         const c = resolveColor(it.color, t.colors);
         return (
           <View key={it.text} style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-            <View style={[{ width: size, height: size, borderRadius: size / 2 }, it.shape === 'ring' ? { borderWidth: 2, borderColor: c, backgroundColor: t.colors.surface } : { backgroundColor: c }]} />
+            <View style={[{ width: size, height: size, borderRadius: size / 2 }, it.shape === 'ring' ? { borderWidth: 2, borderColor: c } : { backgroundColor: c }]} />
             <Text style={[t.text('small'), { color: t.colors.muted }]}>{it.text}</Text>
           </View>
         );
@@ -134,7 +145,7 @@ export function Legend({ items }: { items: LegendItem[] }) {
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', paddingHorizontal: 8 },
+  row: { flexDirection: 'row' },
   cell: { flex: 1, paddingVertical: 4, paddingHorizontal: 4 },
   first: { flex: 2 },
 });
