@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ComponentRef, type ReactNode, type RefObject } from 'react';
-import { Linking, Modal, Pressable, RefreshControl, ScrollView, StyleSheet, Text as RNText, View, type StyleProp, type ViewStyle } from 'react-native';
+import { KeyboardAvoidingView, Linking, Modal, Platform, Pressable, RefreshControl, ScrollView, StyleSheet, Text as RNText, View, type StyleProp, type ViewStyle } from 'react-native';
 import type { ScrollViewInstance } from 'react-native';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -10,7 +10,7 @@ import { withParams } from '@congress/core/routes';
 import { useDemoKey, useFetchedAt, useLastFetched, useRateLimit } from '@congress/core/store';
 import type { Chip, Crumb, LinkedGroup } from '@congress/core/ui';
 import { Button, Notice, Select } from '@congress/ui';
-import { MIN_TOUCH, Screen, Text, useTheme, type TextProps } from '@congress/ui/native';
+import { MIN_TOUCH, Screen, Text, useTheme, type TextProps, useLargeText } from '@congress/ui/native';
 import type { ColorToken, TypeToken } from '@congress/ui/tokens';
 import { hideChartTip } from '~/charts';
 import { openExternal } from '~/components/common';
@@ -546,12 +546,14 @@ export function NeedsKey({ what, children }: { what?: string; children: ReactNod
 // Progress strip of dots (bill): done stages in accent, the final one in success.
 export function ProgressStrip({ steps, label = 'Progress' }: { steps: { label: string; date?: string; done: boolean; final?: boolean; halted?: boolean }[]; label?: string }) {
   const t = useTheme();
+  // With large text the columns are too narrow for a date, so each step takes a row.
+  const large = useLargeText();
   const summary = `${label}: ${steps.map((s) => `${s.label}${s.done ? ' done' : s.halted ? ' halted' : ' not yet'}${s.date ? ` ${s.date}` : ''}`).join(', ')}`;
   return (
     <View
       accessible
       accessibilityLabel={summary}
-      style={{ flexDirection: 'row', gap: 4, borderWidth: StyleSheet.hairlineWidth, borderColor: t.colors.border, backgroundColor: t.colors.surface, borderRadius: t.radii.card, paddingHorizontal: 8, paddingVertical: 16 }}
+      style={{ flexDirection: large ? 'column' : 'row', gap: large ? 12 : 4, borderWidth: StyleSheet.hairlineWidth, borderColor: t.colors.border, backgroundColor: t.colors.surface, borderRadius: t.radii.card, paddingHorizontal: 8, paddingVertical: 16 }}
     >
       {steps.map((s, i) => {
         const dot: ViewStyle = s.halted
@@ -560,22 +562,24 @@ export function ProgressStrip({ steps, label = 'Progress' }: { steps: { label: s
             ? { backgroundColor: s.final ? t.colors.success : t.colors.accent, borderColor: s.final ? t.colors.success : t.colors.accent }
             : { backgroundColor: t.colors.surface, borderColor: t.colors.borderStrong };
         return (
-          <View key={i} style={{ flex: 1, alignItems: 'center', gap: 6 }}>
+          <View key={i} style={large ? { flexDirection: 'row', alignItems: 'flex-start', gap: 12 } : { flex: 1, alignItems: 'center', gap: 6 }}>
             <View style={[{ width: 16, height: 16, borderRadius: 8, borderWidth: 2 }, dot]} />
-            {/* RN Text: the one-word stage names shrink to fit their column instead of breaking mid-word. */}
-            <RNText
-              numberOfLines={s.label.includes(' ') ? 2 : 1}
-              adjustsFontSizeToFit
-              minimumFontScale={0.7}
-              style={[t.text('chart', { weight: s.done ? 600 : 400 }), { color: s.done ? t.colors.text : t.colors.muted, textAlign: 'center', alignSelf: 'stretch' }]}
-            >
-              {s.label}
-            </RNText>
-            {s.date ? (
-              <Text token="chart" tone="muted" num style={{ textAlign: 'center' }}>
-                {s.date}
-              </Text>
-            ) : null}
+            <View style={large ? { flex: 1, gap: 2 } : { alignSelf: 'stretch', alignItems: 'center', gap: 6 }}>
+              {/* RN Text: the one-word stage names shrink to fit their column instead of breaking mid-word. */}
+              <RNText
+                numberOfLines={large ? undefined : s.label.includes(' ') ? 2 : 1}
+                adjustsFontSizeToFit={!large}
+                minimumFontScale={0.7}
+                style={[t.text('chart', { weight: s.done ? 600 : 400 }), { color: s.done ? t.colors.text : t.colors.muted, textAlign: large ? 'left' : 'center', alignSelf: 'stretch' }]}
+              >
+                {s.label}
+              </RNText>
+              {s.date ? (
+                <Text token="chart" tone="muted" num style={{ textAlign: large ? 'left' : 'center' }}>
+                  {s.date}
+                </Text>
+              ) : null}
+            </View>
           </View>
         );
       })}
@@ -639,6 +643,11 @@ export const useScrollTo = () => useContext(ScrollToContext);
 // How far the fills above and below a banded screen reach: further than any overscroll.
 const OVERSCROLL = 1000;
 
+/** Calls `set` with a view's distance from the top of the window, once it is mounted. */
+export function measureTop(view: { measureInWindow: (done: (x: number, y: number) => void) => void } | null, set: (y: number) => void) {
+  view?.measureInWindow((_x, y) => set(y));
+}
+
 // A screen: its header title (with a Share button for the page's web URL), the banner,
 // content in a scroll view with pull to refresh (a forced refetch), and the footer.
 // `band` (a record page's RecordHero) runs edge to edge above the padded content. Then
@@ -664,6 +673,9 @@ export function ScreenScroll({
   const t = useTheme();
   const href = useCurrentHref();
   const ref = useRef<ScrollViewInstance>(null);
+  // How far down the window the screen starts (under the header), for KeyboardAvoidingView.
+  const box = useRef<ComponentRef<typeof View>>(null);
+  const [top, setTop] = useState(0);
   const scrollTo = useCallback<ScrollTo>((target) => {
     const sv = ref.current;
     const inner = sv?.getInnerViewRef();
@@ -685,32 +697,39 @@ export function ScreenScroll({
     <Screen style={band ? undefined : sides}>
       <Stack.Screen options={{ title, headerRight: share ? () => <ShareButton href={href} title={title} /> : undefined }} />
       <ScrollToContext value={scrollTo}>
-      <ScrollView
-        ref={ref}
-        testID={testID}
-        style={band ? { backgroundColor: t.colors.masthead } : undefined}
-        contentContainerStyle={band ? { flexGrow: 1, backgroundColor: t.colors.bg } : pad}
-        onScrollBeginDrag={() => hideChartTip()}
-        keyboardShouldPersistTaps="handled"
-        refreshControl={
-          // Android draws the arrow on its own disc: masthead under a banded screen's.
-          onRefresh ? <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={spinner} colors={[spinner]} progressBackgroundColor={band ? t.colors.masthead : undefined} /> : undefined
-        }
-      >
-        {band ? (
-          <>
-            <View testID="band-inset" style={[{ backgroundColor: t.colors.band }, sides]}>
-              {band}
-            </View>
-            <View testID="content-inset" style={sides}>
-              <View style={pad}>{content}</View>
-            </View>
-            <View testID="overscroll-fill" pointerEvents="none" style={{ position: 'absolute', top: '100%', left: 0, right: 0, height: OVERSCROLL, backgroundColor: t.colors.bg }} />
-          </>
-        ) : (
-          content
-        )}
-      </ScrollView>
+      {/* Keeps a focused field above the keyboard: the inset on iOS, padding on Android,
+          whose edge-to-edge window the keyboard covers without resizing it. */}
+      <View ref={box} testID="keyboard-box" style={{ flex: 1 }} onLayout={() => measureTop(box.current, setTop)}>
+        <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'android' ? 'padding' : undefined} keyboardVerticalOffset={top}>
+          <ScrollView
+            ref={ref}
+            testID={testID}
+            style={band ? { backgroundColor: t.colors.masthead } : undefined}
+            contentContainerStyle={band ? { flexGrow: 1, backgroundColor: t.colors.bg } : pad}
+            onScrollBeginDrag={() => hideChartTip()}
+            keyboardShouldPersistTaps="handled"
+            automaticallyAdjustKeyboardInsets
+            refreshControl={
+              // Android draws the arrow on its own disc: masthead under a banded screen's.
+              onRefresh ? <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={spinner} colors={[spinner]} progressBackgroundColor={band ? t.colors.masthead : undefined} /> : undefined
+            }
+          >
+            {band ? (
+              <>
+                <View testID="band-inset" style={[{ backgroundColor: t.colors.band }, sides]}>
+                  {band}
+                </View>
+                <View testID="content-inset" style={sides}>
+                  <View style={pad}>{content}</View>
+                </View>
+                <View testID="overscroll-fill" pointerEvents="none" style={{ position: 'absolute', top: '100%', left: 0, right: 0, height: OVERSCROLL, backgroundColor: t.colors.bg }} />
+              </>
+            ) : (
+              content
+            )}
+          </ScrollView>
+        </KeyboardAvoidingView>
+      </View>
       </ScrollToContext>
     </Screen>
   );

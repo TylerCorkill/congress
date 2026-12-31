@@ -54,7 +54,10 @@ export function MemberVoteList({ members, note }: { members: VoteMember[]; note?
   const [all, setAll] = useState(false);
   // The list stays mounted as the window changes, so the search and the choices are kept.
   const { step } = useTheme();
-  const columns = useLargeText() ? 1 : COLUMNS[step];
+  const large = useLargeText();
+  const columns = large ? 1 : COLUMNS[step];
+  // From a tablet up the controls share a row at the web's widths (w-60, w-36).
+  const row = step !== 'phone' && !large;
   const candidates = useMemo(() => isCandidateVote(members), [members]);
   const choices = useMemo(() => voteChoices(members), [members]);
   const list = useMemo(() => memberList(members, { query, vote, group }), [members, query, vote, group]);
@@ -72,9 +75,15 @@ export function MemberVoteList({ members, note }: { members: VoteMember[]; note?
 
   return (
     <View style={{ gap: 20 }}>
-      <SearchField label="Name or state" value={query} onChange={change(setQuery)} autoComplete="off" />
-      {!candidates && <RadioGroup label="Vote" options={choices} value={vote} onChange={change(setVote)} />}
-      <Select label="Group by" options={GROUPINGS} value={group} onChange={change(setGroup)} />
+      <View testID="member-controls" style={row ? { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end', columnGap: 32, rowGap: 16 } : { gap: 20 }}>
+        <View style={row && { width: 240 }}>
+          <SearchField label="Name or state" value={query} onChange={change(setQuery)} autoComplete="off" />
+        </View>
+        {!candidates && <RadioGroup label="Vote" options={choices} value={vote} onChange={change(setVote)} />}
+        <View style={row && { width: 144 }}>
+          <Select label="Group by" options={GROUPINGS} value={group} onChange={change(setGroup)} />
+        </View>
+      </View>
       <ResultLine text={countLine(shown, list)} />
       {groups.map((g) => (
         <View key={g.key}>

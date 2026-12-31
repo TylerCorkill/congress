@@ -92,6 +92,16 @@ describe('Select sheet', () => {
     expect(screen.getByRole('header', { name: 'State' })).toBeTruthy();
   });
 
+  test.each([
+    [30, 'at the selected row', false],
+    [4, 'at the top, so no row is left blank', true],
+  ])('a list of %d opens %s', async (n, _, firstShown) => {
+    const many = Array.from({ length: n }, (__, i) => ({ id: `${i}`, label: `Option ${i}` }));
+    await render(<Select label="Many" options={many} value={`${n - 2}`} onChange={() => {}} />);
+    await fireEvent.press(screen.getByRole('combobox'));
+    expect(screen.queryByText('Option 0') !== null).toBe(firstShown);
+  });
+
   test('choosing another option reports and closes', async () => {
     const onChange = jest.fn();
     await render(<Select label="State" options={options} value="or" onChange={onChange} />);
