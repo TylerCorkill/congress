@@ -242,6 +242,16 @@ describe('MemberScreen', () => {
     expect(navigator.push).toHaveBeenLastCalledWith('/member/W000779', { scroll: false });
   });
 
+  test('a page with only amendments says so and keeps the pager; the counts say what they count', async () => {
+    stub = stubFetch({ ...routes(), [`${M}/sponsored-legislation`]: { body: sponsoredEnvelope(Array.from({ length: 50 }, (_, i) => ({ congress: 119, amendmentNumber: String(i) }) as never), { pagination: { count: 200 } }) } });
+    await renderWithStore(<MemberScreen {...props({ offset: 50 })} />);
+    await text('This page of the list has only amendments.');
+    expect(screen.queryByText('No sponsored bills.')).toBeNull();
+    await text('Counts and pages include amendments. Only bills and resolutions are listed.');
+    await text('Page 2 of 4');
+    expect(screen.getByRole('link', { name: 'Older' })).toBeTruthy();
+  });
+
   test('a sparse former member without a portrait, frames or bills', async () => {
     stub = stubFetch({
       '/api/cg/member/X000001': { body: memberEnvelope(memberDetailSparse({ state: undefined })) },

@@ -245,6 +245,16 @@ describe('MemberView', () => {
     expect(await screen.findByText(/What they work on needs/)).toBeInTheDocument();
   });
 
+  test('a page with only amendments says so and keeps the pager; the counts say what they count', async () => {
+    stub = stubFetch(routes({ [`${M}/sponsored-legislation`]: { body: sponsoredEnvelope(Array.from({ length: 50 }, (_, i) => ({ congress: 119, amendmentNumber: String(i) }) as never), { pagination: { count: 200 } }) } }));
+    renderWithStore(<MemberView {...props({ offset: 50 })} />);
+    expect(await screen.findByText('This page of the list has only amendments.')).toBeInTheDocument();
+    expect(screen.queryByText('No sponsored bills.')).toBeNull();
+    expect(screen.getByText('Counts and pages include amendments. Only bills and resolutions are listed.')).toBeInTheDocument();
+    expect(screen.getByText('Page 2 of 4')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Older' })).toBeInTheDocument();
+  });
+
   test('a member with no portrait or sponsored bills: a plain band, no frames, an empty list', async () => {
     stub = stubFetch({
       '/api/cg/member/X000001': { body: memberEnvelope(memberDetailSparse({ state: undefined })) },

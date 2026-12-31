@@ -43,6 +43,18 @@ describe('useMember', () => {
     expect(stub.callsTo(`${M}/cosponsored-legislation`)).toHaveLength(0);
   });
 
+  test('a page with only amendments says so, not that there are no bills; the counts say what they count', async () => {
+    const amendments = Array.from({ length: 50 }, (_, i) => ({ congress: 119, amendmentNumber: String(i) }) as never);
+    stub = stubFetch({ [M]: { body: memberEnvelope() }, [`${M}/sponsored-legislation`]: { body: sponsoredEnvelope(amendments, { pagination: { count: 200 } }) } });
+    const { result } = renderHookWithStore(() => useMember(params({ offset: 50 })));
+    await waitFor(() => expect(result.current.listQ.data).toBeTruthy());
+    await waitFor(() => expect(result.current.member).toBeTruthy());
+    expect(result.current.member!.rows).toEqual([]);
+    expect(result.current.member!.emptyText).toBe('This page of the list has only amendments.');
+    expect(result.current.member!.countNote).toBe('Counts and pages include amendments. Only bills and resolutions are listed.');
+    expect(result.current.member!.total).toBe(200);
+  });
+
   test('cosponsored tab and a sparse former House member', async () => {
     stub = stubFetch({
       '/api/cg/member/X000001': { body: memberEnvelope(memberDetailSparse()) },

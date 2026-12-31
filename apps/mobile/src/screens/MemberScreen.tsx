@@ -149,7 +149,12 @@ function MemberBody({ v }: { v: V }) {
                     </View>
                   ) : (
                     <View style={{ gap: t.spacing.unit * 3 }}>
-                      {rows.length ? <RecordList records={records(rows)} statusLayout="sentence" /> : <Empty>No {key} bills.</Empty>}
+                      {v.member!.countNote ? (
+                        <Text token="small" tone="muted">
+                          {v.member!.countNote}
+                        </Text>
+                      ) : null}
+                      {rows.length ? <RecordList records={records(rows)} statusLayout="sentence" /> : <Empty>{v.member!.emptyText}</Empty>}
                       <Pager offset={offset} size={v.pageSize} total={total} hrefFor={(o) => v.tabHref(tab, o)} labels={['Newer', 'Older']} />
                     </View>
                   )}

@@ -291,6 +291,10 @@ export function useMember({ id, tab, offset, fp }: MemberParams) {
       bills,
       /** The tab's list as rows (billListRow). */
       rows: rowsOf(bills),
+      /** In place of the rows when a page has none. congress.gov pages amendments with the bills. */
+      emptyText: listData?.length ? 'This page of the list has only amendments.' : `No ${tab} bills.`,
+      /** What the tab counts and page numbers count ('' when the tab has nothing). */
+      countNote: (tab === 'sponsored' ? m.sponsoredLegislation : m.cosponsoredLegislation)?.count ? 'Counts and pages include amendments. Only bills and resolutions are listed.' : '',
       total: listQ.data?.pagination?.count ?? 0,
     },
   };
