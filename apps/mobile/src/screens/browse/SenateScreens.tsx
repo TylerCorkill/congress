@@ -18,7 +18,7 @@ import { RollCallsPanel } from './RollCalls';
 export function NominationScreen({ congress, id }: { congress: number; id: string }) {
   const { q, m, page, actions, positions, nominees, refs, refresh, refreshing } = useNomination({ congress, id });
   return (
-    <Main q={{ ...q, data: page && m && { page, m } }} title={`PN${id}`} heading={`Nomination PN${id}`} msg="Loading the nomination…" notFound="Nomination not found." refreshing={refreshing} onRefresh={refresh}>
+    <Main q={{ ...q, data: page && m && { page, m } }} header={`PN${id}`} title={`Nomination PN${id}`} msg="Loading the nomination…" notFound="Nomination not found." refreshing={refreshing} onRefresh={refresh}>
       {({ page, m }) => {
         const several = (m.n.nominees || []).reduce((n, p) => n + Number(p.nomineeCount ?? 1), 0) > 1;
         const groups = m.linked.filter((g) => g.section !== 'Votes');
@@ -152,7 +152,7 @@ const Nominee = memo(function Nominee({ name, note }: { name: string; note: stri
 export function TreatyScreen({ congress, number, suffix }: { congress: number; number: number; suffix?: string }) {
   const { q, name, m, page, actions, refs, refresh, refreshing } = useTreaty({ congress, number, suffix });
   return (
-    <Main q={{ ...q, data: page && m && { page, m } }} title={name} heading={`Treaty Document ${congress}-${number}${suffix ?? ''}`} msg="Loading the treaty…" notFound="Treaty not found." refreshing={refreshing} onRefresh={refresh}>
+    <Main q={{ ...q, data: page && m && { page, m } }} header={name} title={`Treaty Document ${congress}-${number}${suffix ?? ''}`} msg="Loading the treaty…" notFound="Treaty not found." refreshing={refreshing} onRefresh={refresh}>
       {({ page, m }) => {
         const terms = m.indexTerms.filter(Boolean);
         return (
