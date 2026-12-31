@@ -1,4 +1,4 @@
-import { memo, useCallback, useEffect, useMemo, useRef, useState, type ComponentRef, type ReactNode } from 'react';
+import { createRef, memo, useCallback, useEffect, useMemo, useRef, useState, type ComponentRef, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useFocusEffect } from 'expo-router';
 import type { MemberListItem } from '@congress/api/types';
@@ -13,7 +13,7 @@ import { isCurrentMember, useMembersView, type MembersParams } from '@congress/c
 import { Button, ComboBox, Empty, ErrorBox, Frame, Loading, Pager, PartySplit, RecordSection, SearchField, SegmentedControl, StateTileMap, TextField } from '@congress/ui';
 import { useAnnounce } from '~/announce';
 import { Text, useLargeText, useTheme, keepTags } from '@congress/ui/native';
-import { CongressPicker, FilterChips, FilterGroup, FilterPanel, FiltersButton, PageHeader, RowLink, ScreenScroll, Sheet, TextLink, useScrollTo } from './kit';
+import { CongressPicker, FilterChips, FilterGroup, FilterPanel, FiltersButton, PageHeader, RowLink, ScreenScroll, Sheet, TextLink, useKeepPlace, useScrollTo } from './kit';
 
 // /members: useMembersView (@congress/core/views/members) as the web page says it (the words
 // are views/memberWords): the intro and fingerprint link, the state map, the party counts,
@@ -46,7 +46,7 @@ export function MembersScreen({ params }: { params: MembersParams }) {
   const mapNav = useMemo<Navigator>(() => ({ replace: nav.replace, push: (state, opts) => nav.push(href.current({ state }), opts) }), [nav]);
 
   return (
-    <ScreenScroll title="Members" share={false} onRefresh={v.refresh} refreshing={v.refreshing}>
+    <ScreenScroll testID="members-screen" title="Members" share={false} onRefresh={v.refresh} refreshing={v.refreshing}>
       <PageHeader
         title="Members"
         blurb={ready ? v.intro || undefined : undefined}
@@ -136,12 +136,17 @@ function Names({ members, chamberOf }: { members: MemberListItem[]; chamberOf: V
   const t = useTheme();
   const large = useLargeText();
   const columns = splitColumns(members, t.step === 'phone' || large ? 1 : 2);
+  // A rotation goes back to the name on screen, whichever column it is in by then.
+  const refs = useMemo(() => Array.from({ length: members.length }, () => createRef<ComponentRef<typeof View>>()), [members.length]);
+  useKeepPlace(refs);
   return (
     <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: t.spacing.unit * 6 }}>
       {columns.map((column, i) => (
         <View key={i} testID="member-column" style={{ flex: 1 }}>
           {column.map((m, row) => (
-            <MemberRow key={m.bioguideId ?? `${m.name}-${row}`} m={m} chamber={chamberOf(m)} />
+            <View key={m.bioguideId ?? `${m.name}-${row}`} ref={refs[columns.slice(0, i).flat().length + row]} collapsable={false}>
+              <MemberRow m={m} chamber={chamberOf(m)} />
+            </View>
           ))}
         </View>
       ))}

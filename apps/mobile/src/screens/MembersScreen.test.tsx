@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, jest, test } from '@jest/globals';
-import { AccessibilityInfo, Dimensions, Platform, StyleSheet, type ScaledSize } from 'react-native';
+import { AccessibilityInfo, Dimensions, Platform, ScrollView, StyleSheet, type ScaledSize } from 'react-native';
 import { act, fireEvent, renderWithStore, screen, waitFor } from '@congress/test-utils/native';
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import { pressInAll, scrollAndRefresh, tapAll } from '@congress/test-utils/fixtures/mobile-helpers';
@@ -178,6 +178,25 @@ describe('MembersScreen', () => {
     await waitFor(() => expect(navigator.replace).toHaveBeenCalledTimes(2));
     expect(navigator.replace).toHaveBeenLastCalledWith('/members?q=wyden', { scroll: false });
     jest.mocked(useFocusEffect).mockReset();
+  });
+
+  test('a rotation goes back to what was on screen', async () => {
+    const native = require('@react-native/jest-preset/jest/MockNativeMethods').default as { measureLayout: jest.Mock<(inner: unknown, cb: (x: number, y: number, w: number, h: number) => void) => void> };
+    native.measureLayout.mockImplementation((_inner, cb) => cb(0, 120, 0, 100));
+    const proto = ScrollView.prototype as unknown as Record<string, jest.Mock>;
+    proto.getInnerViewRef.mockReturnValue({});
+    const window = Dimensions.get('window');
+    const sized = (width: number) => act(() => Dimensions.set({ window: { width, height: 900, scale: 2, fontScale: 1 } }));
+    await sized(390);
+    stub = stubFetch({ [PATH]: { body: membersEnvelope(many(50)) } });
+    await renderWithStore(<MembersScreen params={params({ current: 'all' })} />);
+    await screen.findAllByTestId('member-row');
+    await fireEvent.scroll(screen.getByTestId('members-screen'), { nativeEvent: { contentOffset: { x: 0, y: 200 }, layoutMeasurement: { width: 390, height: 800 } } });
+    proto.scrollTo.mockClear();
+    await sized(844);
+    await act(() => new Promise<void>((done) => setTimeout(done, 200)));
+    expect(proto.scrollTo).toHaveBeenLastCalledWith({ y: 200, animated: false });
+    await act(() => Dimensions.set({ window }));
   });
 
   test('a past Congress is counted on the Filters button', async () => {

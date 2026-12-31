@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, jest, test } from '@jest/globals';
 import { useState } from 'react';
-import { AccessibilityInfo, Dimensions, Linking, Pressable, StyleSheet, type ScaledSize } from 'react-native';
+import { AccessibilityInfo, Dimensions, Linking, Pressable, ScrollView, StyleSheet, type ScaledSize } from 'react-native';
 import { act, fireEvent, renderWithStore, screen, waitFor } from '@congress/test-utils/native';
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import { pressInAll, scrollAndRefresh, tapAll } from '@congress/test-utils/fixtures/mobile-helpers';
@@ -253,6 +253,25 @@ describe('MemberScreen', () => {
     expect(dimmed()).toBe(0.6);
     await act(async () => release());
     await waitFor(() => expect(dimmed()).toBeUndefined());
+  });
+
+  test('a rotation goes back to what was on screen', async () => {
+    const native = require('@react-native/jest-preset/jest/MockNativeMethods').default as { measureLayout: jest.Mock<(inner: unknown, cb: (x: number, y: number, w: number, h: number) => void) => void> };
+    native.measureLayout.mockImplementation((_inner, cb) => cb(0, 120, 0, 100));
+    const proto = ScrollView.prototype as unknown as Record<string, jest.Mock>;
+    proto.getInnerViewRef.mockReturnValue({});
+    const window = Dimensions.get('window');
+    const sized = (width: number) => act(() => Dimensions.set({ window: { width, height: 900, scale: 2, fontScale: 1 } }));
+    await sized(390);
+    stub = stubFetch(routes());
+    await renderWithStore(<MemberScreen {...props()} />);
+    await screen.findByText('What they work on');
+    await fireEvent.scroll(screen.getByTestId('member-screen'), { nativeEvent: { contentOffset: { x: 0, y: 200 }, layoutMeasurement: { width: 390, height: 800 } } });
+    proto.scrollTo.mockClear();
+    await sized(844);
+    await act(() => new Promise<void>((done) => setTimeout(done, 200)));
+    expect(proto.scrollTo).toHaveBeenLastCalledWith({ y: 200, animated: false });
+    await act(() => Dimensions.set({ window }));
   });
 
   test('a page with only amendments says so and keeps the pager; the counts say what they count', async () => {

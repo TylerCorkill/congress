@@ -10,7 +10,7 @@ import { BarList, Button, DetailLayout, Empty, FactList, Frame, LinkButton, Load
 import { Text, useTheme } from '@congress/ui/native';
 import { ErrorBox } from '~/components/common';
 import { StandingCharts } from './fingerprint/shared';
-import { KeyRequired, ScreenScroll, SourceCard, TextLink, useOpen, useScrollTo } from './kit';
+import { KeyRequired, ScreenScroll, SourceCard, TextLink, useKeepPlace, useOpen, useScrollTo } from './kit';
 import { VoteBody } from './votes/RollCallScreens';
 
 // A member (/member/{id}?tab=&offset=&fp=): useMember / useMemberFingerprint
@@ -74,6 +74,9 @@ function MemberBody({ v }: { v: V }) {
   const jump = useRef<ReturnType<typeof setTimeout>>(undefined);
   const toList = useCallback(() => scrollTo(listRef, false), [scrollTo]);
   const noteRef = useRef<ComponentRef<typeof View>>(null);
+  const subjectsRef = useRef<ComponentRef<typeof View>>(null);
+  // A rotation goes back to the section that was on screen.
+  useKeepPlace([listRef, subjectsRef]);
   const toNote = () => {
     toList();
     if (noteRef.current) AccessibilityInfo.sendAccessibilityEvent(noteRef.current, 'focus');
@@ -165,29 +168,32 @@ function MemberBody({ v }: { v: V }) {
             </Tabs>
           </RecordSection>
         </View>
-        {sponsoredCount > 0 &&
-          (demoKey ? (
-            <RecordSection title={SUBJECTS_TITLE}>
-              <KeyRequired what={SUBJECTS_TITLE} />
-            </RecordSection>
-          ) : (
-            <Subjects
-              id={id}
-              total={sponsoredCount}
-              state={v.member!.stateCode}
-              party={v.member!.partyKey}
-              fp={fp}
-              refreshKey={v.refreshKey}
-              onCongress={v.setFingerprintCongress}
-              picked={v.fpPick}
-              onPick={(k, list, note) => {
-                v.pick(k, list, note);
-                // once the list is there: jump up to it, at once. A chosen subject takes the
-                // reader to its note; one put away, back to the tab's list.
-                jump.current = setTimeout(k ? toNote : toList, 50);
-              }}
-            />
-          ))}
+        {sponsoredCount > 0 && (
+          <View ref={subjectsRef} collapsable={false}>
+            {demoKey ? (
+              <RecordSection title={SUBJECTS_TITLE}>
+                <KeyRequired what={SUBJECTS_TITLE} />
+              </RecordSection>
+            ) : (
+              <Subjects
+                id={id}
+                total={sponsoredCount}
+                state={v.member!.stateCode}
+                party={v.member!.partyKey}
+                fp={fp}
+                refreshKey={v.refreshKey}
+                onCongress={v.setFingerprintCongress}
+                picked={v.fpPick}
+                onPick={(k, list, note) => {
+                  v.pick(k, list, note);
+                  // once the list is there: jump up to it, at once. A chosen subject takes the
+                  // reader to its note; one put away, back to the tab's list.
+                  jump.current = setTimeout(k ? toNote : toList, 50);
+                }}
+              />
+            )}
+          </View>
+        )}
       </DetailLayout>
       <SourceCard apiPath={`member/${id}`} framed={false} />
     </VoteBody>
