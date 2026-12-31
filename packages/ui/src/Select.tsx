@@ -1,6 +1,6 @@
 'use client';
 
-import type { Key } from 'react';
+import type { Key, ReactNode } from 'react';
 import {
   Button,
   ComboBox as RACComboBox,
@@ -23,10 +23,10 @@ const EMPTY = '\u0000';
 const enc = (k: string | null | undefined) => (k == null ? null : k === '' ? EMPTY : k);
 const dec = (k: Key) => (k === EMPTY ? '' : String(k));
 
-function OptionList<K extends string>({ options }: { options: Option<K>[] }) {
+function OptionList<K extends string>({ options, empty }: { options: Option<K>[]; empty?: () => ReactNode }) {
   return (
     <Popover className={popover}>
-      <ListBox items={options.map((o) => ({ ...o, id: enc(o.id)! }))} className="outline-hidden">
+      <ListBox items={options.map((o) => ({ ...o, id: enc(o.id)! }))} className="outline-hidden" renderEmptyState={empty}>
         {(o) => (
           <ListBoxItem id={o.id} textValue={o.label} className={listItem}>
             {o.label}
@@ -36,6 +36,9 @@ function OptionList<K extends string>({ options }: { options: Option<K>[] }) {
     </Popover>
   );
 }
+
+// The list's row when nothing typed matches.
+const noMatches = () => <div className="flex min-h-11 items-center px-3 py-2 text-body text-muted">No matches</div>;
 
 const disabledKeys = <K extends string>(options: Option<K>[]) => options.filter((o) => o.disabled).map((o) => enc(o.id)!);
 
@@ -63,7 +66,8 @@ export function Select<K extends string>({ label, options, value, onChange, plac
 }
 
 // A select you can type into to filter a long list (states). Keyboard: type to filter,
-// the arrow keys move through matches, Enter picks, Escape restores the selection.
+// the arrow keys move through matches, Enter picks, Escape restores the selection. The list
+// stays open and says "No matches" when nothing does.
 export function ComboBox<K extends string>({ label, options, value, onChange, placeholder, isDisabled, className, 'aria-label': ariaLabel }: PickerProps<K>) {
   return (
     <RACComboBox
@@ -73,6 +77,7 @@ export function ComboBox<K extends string>({ label, options, value, onChange, pl
       disabledKeys={disabledKeys(options)}
       isDisabled={isDisabled}
       menuTrigger="focus"
+      allowsEmptyCollection
       className={cx('flex flex-col gap-2', className)}
     >
       {label && <Label className={fieldLabel}>{label}</Label>}
@@ -82,7 +87,7 @@ export function ComboBox<K extends string>({ label, options, value, onChange, pl
           <ChevronDown />
         </Button>
       </div>
-      <OptionList options={options} />
+      <OptionList options={options} empty={noMatches} />
     </RACComboBox>
   );
 }

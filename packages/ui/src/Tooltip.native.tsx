@@ -81,7 +81,7 @@ export function Tooltip({ content, children, placement = 'top', delay = 500 }: T
       onTouchMove={clear}
     >
       {child}
-      <Modal visible={!!at} transparent animationType="fade" statusBarTranslucent navigationBarTranslucent onRequestClose={() => setAt(null)}>
+      <Modal visible={!!at} transparent animationType="none" statusBarTranslucent navigationBarTranslucent onRequestClose={() => setAt(null)}>
         <Pressable accessibilityLabel="Hide hint" style={{ flex: 1 }} onPress={() => setAt(null)}>
           <View
             onLayout={(e) => !bubble && setBubble({ width: e.nativeEvent.layout.width, height: e.nativeEvent.layout.height })}
@@ -92,15 +92,15 @@ export function Tooltip({ content, children, placement = 'top', delay = 500 }: T
                 left: pos?.left ?? 0,
                 top: pos?.top ?? 0,
                 opacity: pos ? 1 : 0,
-                backgroundColor: t.colors.navy,
-                borderRadius: t.radii.control,
-                paddingHorizontal: 10,
-                paddingVertical: 6,
+                backgroundColor: t.colors.masthead,
+                borderWidth: 1,
+                borderColor: t.colors.borderStrong,
+                paddingHorizontal: 12,
+                paddingVertical: 8,
               },
-              t.shadow.pop,
             ]}
           >
-            <Text token="small" tone="onNavy">
+            <Text token="small" tone="onMasthead">
               {content}
             </Text>
           </View>

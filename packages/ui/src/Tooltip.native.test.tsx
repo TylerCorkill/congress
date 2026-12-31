@@ -4,6 +4,7 @@ import { AccessibilityInfo, Dimensions, StyleSheet, Text as RNText, View } from 
 import { act, fireEvent, render, screen } from '@congress/test-utils/native';
 import { Button } from './Button.native';
 import { Tooltip } from './Tooltip.native';
+import { colors } from './tokens.generated';
 
 type Measure = (cb: (x: number, y: number, w: number, h: number) => void) => void;
 const proto = View.prototype as unknown as { measureInWindow?: Measure };
@@ -98,6 +99,22 @@ describe('Tooltip', () => {
     await fireEvent(screen.getByRole('button'), 'longPress');
     await layoutBubble(w, h);
     expect(bubbleStyle()).toMatchObject(expected);
+  });
+
+  test('a square masthead bubble with an outline, shown without a fade or shadow', async () => {
+    await render(
+      <Tooltip content="Mark as seen">
+        <Button>Seen</Button>
+      </Tooltip>,
+    );
+    await fireEvent(screen.getByRole('button'), 'longPress');
+    expect(bubbleStyle()).toMatchObject({ backgroundColor: colors.light.masthead, borderWidth: 1, borderColor: colors.light.borderStrong });
+    expect(bubbleStyle().borderRadius).toBeUndefined();
+    expect(bubbleStyle().boxShadow).toBeUndefined();
+    expect(StyleSheet.flatten(screen.getByText('Mark as seen').props.style).color).toBe(colors.light.onMasthead);
+    let modal = screen.getByLabelText('Hide hint');
+    while (modal.type !== 'Modal') modal = modal.parent!;
+    expect(modal.props.animationType).toBe('none');
   });
 
   test('measuring only happens once per show (a second layout keeps the first size)', async () => {
