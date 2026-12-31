@@ -257,8 +257,8 @@ export type TypeToken = keyof typeof type.phone;
 
 /**
  * The text-* scale in px (16px root): fontSize, lineHeight, and where the token fixes them
- * fontWeight and letterSpacing (px). `phone` is below breakpoints.md, `wide` at or above it
- * (only the display sizes, heading, body-lg and figure step up).
+ * fontWeight and letterSpacing (px). `phone` is below breakpoints.tablet, `desktop` at or
+ * above breakpoints.desktop and `tablet` between them.
  */
 export const type = {
   phone: {
@@ -317,7 +317,7 @@ export const type = {
       fontWeight: 600
     }
   },
-  wide: {
+  tablet: {
     displayXl: {
       fontSize: 44,
       lineHeight: 52,
@@ -373,7 +373,63 @@ export const type = {
       fontWeight: 600
     }
   },
-} as const satisfies Record<'phone' | 'wide', Record<string, TypeStyle>>;
+  desktop: {
+    displayXl: {
+      fontSize: 44,
+      lineHeight: 52,
+      fontWeight: 600,
+      letterSpacing: -0.44
+    },
+    display: {
+      fontSize: 34,
+      lineHeight: 42,
+      fontWeight: 600,
+      letterSpacing: -0.34
+    },
+    title: {
+      fontSize: 26,
+      lineHeight: 34,
+      fontWeight: 600
+    },
+    heading: {
+      fontSize: 19,
+      lineHeight: 28,
+      fontWeight: 600
+    },
+    bodyLg: {
+      fontSize: 17,
+      lineHeight: 28
+    },
+    body: {
+      fontSize: 15,
+      lineHeight: 24
+    },
+    control: {
+      fontSize: 14,
+      lineHeight: 20
+    },
+    small: {
+      fontSize: 13,
+      lineHeight: 20
+    },
+    label: {
+      fontSize: 12,
+      lineHeight: 16,
+      fontWeight: 600,
+      letterSpacing: 0.96
+    },
+    caption: {
+      fontSize: 11,
+      lineHeight: 14,
+      fontWeight: 500
+    },
+    figure: {
+      fontSize: 32,
+      lineHeight: 36,
+      fontWeight: 600
+    }
+  },
+} as const satisfies Record<'phone' | 'tablet' | 'desktop', Record<string, TypeStyle>>;
 
 /** Corner radii in px. */
 export const radii = {
@@ -398,8 +454,11 @@ export const spacing = {
   section: 32
 } as const;
 
-/** Width breakpoints in px: md (48rem) is the phone/desktop split. */
-export const breakpoints = { md: 768 } as const;
+/**
+ * Width breakpoints in px: `tablet` and `desktop` step the type scale; md (48rem) is the
+ * phone/desktop layout split.
+ */
+export const breakpoints = { tablet: 700, md: 768, desktop: 1100 } as const;
 
 export type Shadow = { boxShadow: string; offsetX: number; offsetY: number; blur: number; color: string; opacity: number };
 
