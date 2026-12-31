@@ -311,6 +311,41 @@ describe('BillsScreen', () => {
     expect(toOffset).toHaveBeenCalledWith({ offset: 700, animated: false });
     await relayout();
     expect(toIndex).toHaveBeenCalledWith({ index: 2, animated: false });
+
+    // failing again: that was the one retry
+    toOffset.mockClear();
+    await fireEvent(list(), 'scrollToIndexFailed', { index: 2, averageItemLength: 100, highestMeasuredFrameIndex: 0 });
+    expect(toOffset).not.toHaveBeenCalled();
+  });
+
+  test('a list that got shorter is not scrolled to a row it no longer has', async () => {
+    const toIndex = jest.spyOn(FlatList.prototype, 'scrollToIndex').mockImplementation(() => {});
+    const toOffset = jest.spyOn(FlatList.prototype, 'scrollToOffset').mockImplementation(() => {});
+    await sized(390);
+    stub = stubFetch(routes());
+    const view = await renderWithStore(<BillsScreen params={params()} />);
+    await screen.findAllByTestId('bill-row');
+    await scrolled(900);
+    await atTop(2);
+    await sized(820);
+    await fireEvent.changeText(screen.getByLabelText('Filter this page'), 'Second');
+    await relayout();
+    expect(toIndex).not.toHaveBeenCalled();
+    toOffset.mockClear();
+    await fireEvent(list(), 'scrollToIndexFailed', { index: 2, averageItemLength: 100, highestMeasuredFrameIndex: 0 });
+    expect(toOffset).not.toHaveBeenCalled();
+
+    // shorter between the failed scroll and the retry
+    await fireEvent.changeText(screen.getByLabelText('Filter this page'), '');
+    await atTop(2);
+    await sized(1180);
+    await relayout();
+    toIndex.mockClear();
+    await fireEvent(list(), 'scrollToIndexFailed', { index: 2, averageItemLength: 100, highestMeasuredFrameIndex: 0 });
+    await fireEvent.changeText(screen.getByLabelText('Filter this page'), 'Second');
+    await relayout();
+    expect(toIndex).not.toHaveBeenCalled();
+    await view.unmount();
   });
 
   test('tablet, official text stops at three lines; demo key has no sponsor or count', async () => {
