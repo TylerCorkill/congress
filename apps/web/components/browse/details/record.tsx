@@ -27,7 +27,7 @@ export function RequirementView({ number, offset }: { number: number; offset: nu
                 <PanelHead title="Matching communications" blurb="Newest first" />
               </div>
               <div className="px-1 pb-3 md:px-2">
-                <SubList oldestFirst={comms.oldestFirst} cfg={comms.cfg} offset={offset} hrefFor={comms.hrefFor} deps={comms.deps} empty={comms.empty} fetchPage={comms.fetchPage} />
+                <SubList oldestFirst={comms.oldestFirst} cfg={comms.cfg} offset={offset} hrefFor={comms.hrefFor} deps={comms.deps} refresh={comms.refresh} empty={comms.empty} fetchPage={comms.fetchPage} />
               </div>
             </Panel>
           </DetailLayout>

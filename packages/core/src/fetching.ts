@@ -37,14 +37,18 @@ export async function pool<T>(list: T[], n: number, fn: (x: T) => Promise<void>,
   );
 }
 
-export type AsyncState<T> = { data: T | undefined; error: Error | undefined; loading: boolean };
+export type AsyncState<T> = { data: T | undefined; error: Error | undefined; loading: boolean; refreshing?: boolean };
 
 // Run an async loader when deps change; a newer run (or unmount) aborts the older
 // one, so a stale result never lands. Replaces the old alive() checks.
-export function useAsync<T>(load: (signal: AbortSignal) => Promise<T>, deps: unknown[], enabled = true): AsyncState<T> {
+//
+// deps name what is loaded. `refresh` (useRefresh) loads the same thing again: what was
+// loaded stays, with `refreshing` true, until the new result is in. It never goes in deps,
+// and nothing is kept when deps change, so one page's data can't show on another.
+export function useAsync<T>(load: (signal: AbortSignal) => Promise<T>, deps: unknown[], enabled = true, refresh = 0): AsyncState<T> {
   // Results are tagged with the deps they were loaded for; anything else is loading.
   const key = JSON.stringify(deps);
-  const [done, setDone] = useState<{ key: string; data?: T; error?: Error } | null>(null);
+  const [done, setDone] = useState<{ key: string; refresh: number; data?: T; error?: Error } | null>(null);
   const loadRef = useRef(load);
   useEffect(() => {
     loadRef.current = load;
@@ -53,14 +57,15 @@ export function useAsync<T>(load: (signal: AbortSignal) => Promise<T>, deps: unk
     if (!enabled) return;
     const ctrl = new AbortController();
     loadRef.current(ctrl.signal).then(
-      (data) => !ctrl.signal.aborted && setDone({ key, data }),
-      (error) => !ctrl.signal.aborted && setDone({ key, error: toError(error) }),
+      (data) => !ctrl.signal.aborted && setDone({ key, refresh, data }),
+      (error) => !ctrl.signal.aborted && setDone({ key, refresh, error: toError(error) }),
     );
     return () => ctrl.abort();
-  }, [enabled, key]);
-  if (!enabled) return { data: undefined, error: undefined, loading: false };
-  const current = done?.key === key ? done : null;
-  return { data: current?.data, error: current?.error, loading: !current };
+  }, [enabled, key, refresh]);
+  if (!enabled) return { data: undefined, error: undefined, loading: false, refreshing: false };
+  // An error is not kept over a refresh: that is the load being tried again.
+  const current = done?.key === key && (done.refresh === refresh || !done.error) ? done : null;
+  return { data: current?.data, error: current?.error, loading: !current, refreshing: !!current && current.refresh !== refresh };
 }
 
 // The time when the component mounted (render must stay pure, so not Date.now()).
@@ -132,7 +137,7 @@ export function useThrottled<T>(value: T, ms = 300): T {
   return v;
 }
 
-// A counter for useAsync deps: bump it to reload (with { forceRefetch } where the loader
+// A counter for useAsync's `refresh`: bump it to reload (with { forceRefetch } where the loader
 // can pass it, which sends Cache-Control: no-cache past the proxy's disk cache).
 export function useRefresh() {
   const [n, setN] = useState(0);

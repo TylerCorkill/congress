@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, jest, test } from '@jest/globals';
-import { Dimensions, FlatList, StyleSheet, type ScaledSize } from 'react-native';
+import { AccessibilityInfo, Dimensions, FlatList, Platform, StyleSheet, type ScaledSize } from 'react-native';
 import * as WebBrowser from 'expo-web-browser';
 import { act, fireEvent, renderWithStore, screen, waitFor } from '@congress/test-utils/native';
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
@@ -217,6 +217,17 @@ describe('BillsScreen', () => {
     expect(screen.getAllByTestId('bill-row')).toHaveLength(1);
     await fireEvent.changeText(screen.getByLabelText('Filter this page'), 'zzzz');
     expect(await screen.findByText('No bills on this page match.')).toBeTruthy();
+  });
+
+  test('VoiceOver is told when the page filter changes the count line', async () => {
+    jest.replaceProperty(Platform, 'OS', 'ios');
+    const say = jest.spyOn(AccessibilityInfo, 'announceForAccessibility').mockImplementation(() => {});
+    stub = stubFetch(routes());
+    await renderWithStore(<BillsScreen params={params()} />);
+    await screen.findAllByTestId('bill-row');
+    say.mockClear();
+    await fireEvent.changeText(screen.getByLabelText('Filter this page'), 'second');
+    expect(say).toHaveBeenLastCalledWith('1 match on this page');
   });
 
   test('the sheet: type, dates, sort, per page, clear; chips drop filters', async () => {

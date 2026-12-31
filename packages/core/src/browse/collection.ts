@@ -65,7 +65,7 @@ export function useCollectionView(colKey: string, params: Record<string, string>
     withParams(`/browse/${colKey}`, { congress: congress && congress !== currentCongress() ? congress : '', ...(col.sub ? { [col.sub.param]: sub } : {}), ...o });
 
   const [n, bump] = useRefresh();
-  const q = useAsync(() => col.list(dispatch, { congress, sub, offset, limit: size, force: n > 0 }), [colKey, congress, sub, offset, size, n]);
+  const q = useAsync(() => col.list(dispatch, { congress, sub, offset, limit: size, force: n > 0 }), [colKey, congress, sub, offset, size], true, n);
   const items = useMemo(() => {
     const list = q.data?.items || [];
     return col.sortPage ? [...list].sort(col.sortPage) : list;

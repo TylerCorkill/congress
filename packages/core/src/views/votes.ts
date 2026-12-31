@@ -212,8 +212,9 @@ export function useVotesView({ chamber, congress, session: sessionParam, result,
       const total = pagination?.count ?? items.length;
       return { items, total, truncated: !!pagination?.next || total > items.length };
     },
-    [congress, session, demoKey, refreshKey],
+    [congress, session, demoKey],
     wantHouse,
+    refreshKey,
   );
   const houseItems = useMemo(() => (house.data?.items || []) as HouseVoteItem[], [house.data]);
   const houseByKey = useMemo(
@@ -407,6 +408,6 @@ export function useVotesView({ chamber, congress, session: sessionParam, result,
       if (wantSenate) void senate.refetch();
     },
     /** A refresh is under way (the lists are loaded and reloading). */
-    refreshing: refreshKey > 0 && ((wantHouse && house.loading) || (wantSenate && senate.isFetching)),
+    refreshing: (wantHouse && !!house.refreshing) || (refreshKey > 0 && wantSenate && senate.isFetching),
   };
 }

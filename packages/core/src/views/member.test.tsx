@@ -43,6 +43,32 @@ describe('useMember', () => {
     expect(stub.callsTo(`${M}/cosponsored-legislation`)).toHaveLength(0);
   });
 
+  test('a page with only amendments says so, not that there are no bills; the counts say what they count', async () => {
+    const amendments = Array.from({ length: 50 }, (_, i) => ({ congress: 119, amendmentNumber: String(i) }) as never);
+    stub = stubFetch({ [M]: { body: memberEnvelope() }, [`${M}/sponsored-legislation`]: { body: sponsoredEnvelope(amendments, { pagination: { count: 200 } }) } });
+    const { result } = renderHookWithStore(() => useMember(params({ offset: 50 })));
+    await waitFor(() => expect(result.current.listQ.data).toBeTruthy());
+    await waitFor(() => expect(result.current.member).toBeTruthy());
+    expect(result.current.member!.rows).toEqual([]);
+    expect(result.current.member!.emptyText).toBe('This page of the list has only amendments.');
+    expect(result.current.member!.countNote).toBe('Counts and pages include amendments. Only bills and resolutions are listed.');
+    expect(result.current.member!.total).toBe(200);
+  });
+
+  test('while another page loads, the old rows are kept and marked stale', async () => {
+    stub = stubFetch({ [M]: { body: memberEnvelope() }, [`${M}/sponsored-legislation`]: { body: sponsoredEnvelope([sponsoredItem()], { pagination: { count: 200 } }) } });
+    const { result, rerender } = renderHookWithStore((offset: number) => useMember(params({ offset })), { initialProps: 0 });
+    await waitFor(() => expect(result.current.member?.rows).toHaveLength(1));
+    expect(result.current.stale).toBe(false);
+    const release = stub.hold();
+    rerender(50);
+    expect(result.current.stale).toBe(true);
+    expect(result.current.refreshing).toBe(false);
+    expect(result.current.member!.rows).toHaveLength(1);
+    release();
+    await waitFor(() => expect(result.current.stale).toBe(false));
+  });
+
   test('cosponsored tab and a sparse former House member', async () => {
     stub = stubFetch({
       '/api/cg/member/X000001': { body: memberEnvelope(memberDetailSparse()) },
@@ -164,6 +190,21 @@ describe('the subjects', () => {
 });
 
 describe('useMemberFingerprint', () => {
+  test('a refresh of the member loads the subjects’ bills again, keeping them meanwhile', async () => {
+    stub = stubFetch({ [M]: { body: memberEnvelope() }, [`${M}/sponsored-legislation`]: { body: sponsoredEnvelope() } });
+    const { result } = renderHookWithStore(() => {
+      const v = useMember(params());
+      return { v, f: useMemberFingerprint({ id: 'W000779', total: 2, state: 'OR', party: 'D', fp: 0, refreshKey: v.refreshKey }) };
+    });
+    await waitFor(() => expect(result.current.f.q.data).toBeTruthy());
+    const loads = () => stub.callsTo(`${M}/sponsored-legislation`).filter((c) => c.query.get('limit') === '250').length;
+    expect(loads()).toBe(1);
+    act(() => result.current.v.refresh());
+    expect(result.current.f.q).toMatchObject({ loading: false, refreshing: true });
+    await waitFor(() => expect(result.current.f.q.refreshing).toBe(false));
+    expect(loads()).toBe(2);
+  });
+
   const route = (list: ReturnType<typeof items>, pagination: Record<string, unknown> = { count: list.length }) => ({
     [`${M}/sponsored-legislation`]: { body: sponsoredEnvelope(list, { pagination }) },
   });

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import type { BillAction, BillDetail } from '@congress/api/types';
 import { LinkButton, LoadingRows, RecordHero, RecordSection, DetailLayout, Tab, TabList, TabPanel, Tabs } from '@congress/ui';
 import { currentCongress, ordinal, safeUrl } from '@congress/core/format';
@@ -84,8 +84,7 @@ function BillPage({
   const { congress, type, name, cosponsorCount, amendmentCount, relatedCount, cosponsorsQ, amendmentsQ, relatedQ, uniqActions, votes, section } = v;
   const would = useWhatItWouldDo(bill, arg, refreshKey);
   // ?tab=votes opens the other votes; after that the button decides.
-  const [opened, setOpen] = useState<boolean>();
-  const open = opened ?? section === 'votes';
+  const { votesOpen: open, setVotesOpen: setOpen } = v;
   const voteSection = useBillVoteSection(votes, open, refreshKey);
   const now = useNow();
   const rows = useMemo(() => billActionRows(uniqActions, { type, congress }, now), [uniqActions, type, congress, now]);

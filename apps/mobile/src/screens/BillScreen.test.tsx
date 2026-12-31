@@ -326,6 +326,16 @@ describe('BillScreen', () => {
     expect(to).toHaveBeenCalledTimes(1);
   });
 
+  test('?tab=votes: the other votes stay open whatever tab is chosen', async () => {
+    stub = stubFetch(routes());
+    await renderWithStore(<BillScreen {...props} tab="votes" />);
+    expect(await screen.findByText('Hide the other votes')).toBeTruthy();
+    await wait(500);
+    await fireEvent.press(screen.getByRole('tab', { name: /Amendments/ }));
+    await wait(100);
+    expect(screen.getAllByTestId('vote-link')).toHaveLength(3);
+  });
+
   test('a count in "At a glance" and "Read more" open their tab', async () => {
     stub = stubFetch({ ...routes(), [`${P}/summaries`]: { body: { summaries: [{ updateDate: '2025-03-01', actionDate: '2025-03-01', text: `<p>${'A long summary sentence. '.repeat(60)}</p>` }] } } });
     await renderWithStore(<BillScreen {...props} />);

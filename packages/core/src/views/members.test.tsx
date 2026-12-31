@@ -37,6 +37,32 @@ describe('useMembersView', () => {
     expect(stub.callsTo(`/api/cg/member/congress/${C}`)[0]?.query.get('currentMember')).toBe('false');
   });
 
+  test('a refresh keeps the list on screen', async () => {
+    stub = stubFetch({ [`/api/cg/member/congress/${C}`]: { body: membersEnvelope(all) } });
+    const { result } = renderHookWithStore(() => useMembersView(params()));
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    const release = stub.hold();
+    act(() => result.current.refresh());
+    expect(result.current.refreshing).toBe(true);
+    expect(result.current.loading).toBe(false);
+    expect(result.current.list).toHaveLength(1);
+    release();
+    await waitFor(() => expect(result.current.refreshing).toBe(false));
+  });
+
+  test('a dropped search is sent again when asked', () => {
+    stub = stubFetch({ [`/api/cg/member/congress/${C}`]: { body: membersEnvelope(all) } });
+    jest.useFakeTimers();
+    const { result, navigator } = renderHookWithStore(() => useMembersView(params()));
+    act(() => result.current.setSearch('wyden'));
+    act(() => void jest.advanceTimersByTime(SEARCH_PAUSE_MS));
+    // the address is unchanged: the replace was dropped
+    act(() => result.current.resendSearch());
+    act(() => void jest.advanceTimersByTime(SEARCH_PAUSE_MS));
+    expect(navigator.replace).toHaveBeenCalledTimes(2);
+    expect(navigator.replace).toHaveBeenLastCalledWith('/members?q=wyden', { scroll: false });
+  });
+
   test('an older Congress defaults to all, filters by chamber and party', async () => {
     stub = stubFetch({
       '/api/cg/member/congress/118': (c) => (c.query.get('offset') === '0' ? { body: membersEnvelope(all, { pagination: { count: 3, next: 'x' } }) } : { body: membersEnvelope([]) }),
@@ -112,8 +138,7 @@ describe('useMembersView', () => {
     await waitFor(() => expect(result.current.loading).toBe(false));
     for (const combo of combos) {
       rerender(combo);
-      const { tiles, parties, partyCounts, partyTotal, list } = result.current;
-      expect(partyTotal).toBe(list.length);
+      const { tiles, parties, partyCounts, list } = result.current;
       expect(parties.reduce((n, p) => n + p.count, 0)).toBe(list.length);
       expect(parties.map((p) => p.count)).toEqual([...parties.map((p) => p.count)].sort((a, b) => b - a));
       expect(partyCounts.D + partyCounts.I + partyCounts.R).toBe(list.length);

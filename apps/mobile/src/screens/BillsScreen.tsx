@@ -6,6 +6,7 @@ import { BILL_LIMITS, billSortOptions, billTypeOptions, useBillsView, type Bills
 import { useCongressCounts } from '@congress/core/views/congressCounts';
 import { Button, CountList, Empty, Frame, LoadingRows, Pager, RadioGroup, RecordRow, SearchField, Select, TextField } from '@congress/ui';
 import { MIN_TOUCH, Screen, StackRows, Text, useLargeText, useTheme } from '@congress/ui/native';
+import { useAnnounce } from '~/announce';
 import { hideChartTip } from '~/charts';
 import { ErrorBox, openExternal } from '~/components/common';
 import { CongressPicker, DemoBanner, FilterChips, FilterGroup, FilterPanel, FiltersButton, Footer, PageHeader, RELAYOUT_MS, Sheet, STACK_FROM, TextLink } from './kit';
@@ -32,6 +33,7 @@ export function BillsScreen({ params }: { params: BillsParams }) {
   // Paging changes this screen's params in place (src/navigation.tsx): start the new page at the top.
   const listRef = useRef<FlatList<BillsView['rows'][number]>>(null);
   useEffect(() => listRef.current?.scrollToOffset({ offset: 0, animated: false }), [offset]);
+  useAnnounce(v.countLine);
   const keep = useKeepRow(listRef, v.body === 'list' ? rows.length : 0);
 
   const { fontScale } = useWindowDimensions();

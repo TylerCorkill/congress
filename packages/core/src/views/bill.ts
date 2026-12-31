@@ -27,7 +27,7 @@ import { actionSentence, billStatus, lawsBorneOut } from '../sentences';
 import { milestonesFromActions, progressFromActions, stagesFor, type Stage } from '../status';
 import { showsAmendment, undoes } from '../wordings';
 import { senateApi, useAppDispatch, useDemoKey } from '../store';
-import type { Crumb, LinkedGroup } from '../ui';
+import type { LinkedGroup } from '../ui';
 import { splitSentence } from '../voteSentences';
 import { houseParties, partyTotalsOf, voteQuestionText, type PartyTotals, type VoteRef } from '../votes';
 
@@ -393,7 +393,9 @@ export function useBill({ congress, type, number }: BillParams) {
         (offset, limit) => dispatch(congressApi.endpoints.getBillActions.initiate({ ...arg, offset, limit }, { subscribe: false, forceRefetch: refreshKey > 0 })).unwrap(),
         (r) => r.actions,
       ),
-    [congress, type, number, refreshKey],
+    [congress, type, number],
+    true,
+    refreshKey,
   );
   // Keep showing the last actions while a refresh reloads them.
   const [kept, setKept] = useState<BillAction[]>();
@@ -415,7 +417,7 @@ export function useBill({ congress, type, number }: BillParams) {
     actionsStatus: (actions ? 'ready' : actionsQ.error ? 'error' : 'loading') as 'loading' | 'error' | 'ready',
     actionsError: actionsQ.error,
     refreshKey,
-    busy: billQ.isFetching || actionsQ.loading,
+    busy: billQ.isFetching || actionsQ.loading || !!actionsQ.refreshing,
     onRefresh: () => {
       refresh();
       void billQ.refetch();
@@ -467,6 +469,15 @@ export function useBillPage({
   const tabHref = (t: BillTab) => withParams(billHref(congress, type, number), { tab: t === defaultTab ? '' : t });
   const name = label(type, number);
 
+  // The other votes: ?tab=votes opens them, and they stay open until the reader closes
+  // them, whatever tab is chosen. Another bill starts afresh.
+  const id = `${congress}-${type}-${number}`;
+  const [opened, setOpened] = useState<{ id: string; open: boolean }>();
+  const chosenOpen = opened?.id === id ? opened.open : undefined;
+  if (chosenOpen === undefined && section === 'votes') setOpened({ id, open: true });
+  const votesOpen = chosenOpen ?? section === 'votes';
+  const setVotesOpen = (open: boolean) => setOpened({ id, open });
+
   // Actions are reported by several source systems; collapse duplicates.
   const uniqActions = useMemo(() => {
     const seen = new Set<string>();
@@ -507,8 +518,9 @@ export function useBillPage({
         (offset, limit) => dispatch(congressApi.endpoints.getBillCosponsors.initiate({ ...arg, offset, limit }, { subscribe: false, forceRefetch: refreshKey > 0 })).unwrap(),
         (r) => r.cosponsors,
       ),
-    [congress, type, number, refreshKey],
+    [congress, type, number],
     cosponsorCount > 0 && (!demoKey || tab === 'cosponsors'),
+    refreshKey,
   );
   const amendmentsQ = useAsync(
     () =>
@@ -516,11 +528,12 @@ export function useBillPage({
         (offset, limit) => dispatch(congressApi.endpoints.getBillAmendments.initiate({ ...arg, offset, limit }, { subscribe: false, forceRefetch: refreshKey > 0 })).unwrap(),
         (r) => r.amendments,
       ),
-    [congress, type, number, refreshKey],
+    [congress, type, number],
     // On the DEMO_KEY the chart goes without its amendment marks: they load with the tab.
     amendmentCount > 0 && (!demoKey || tab === 'amendments'),
+    refreshKey,
   );
-  // Only the header's committee link and the rail use these, so the DEMO_KEY skips them.
+  // Only "At a glance" and "Related records" use these, so the DEMO_KEY skips them.
   const committeesQ = useGetBillCommitteesQuery(arg, { skip: demoKey });
   const relatedCount = bill.relatedBills?.count ?? 0;
   const relatedQ = useGetBillRelatedBillsQuery({ ...arg, limit: 250 }, { skip: !relatedCount || (demoKey && tab !== 'related') });
@@ -540,7 +553,6 @@ export function useBillPage({
     return { label: stage === 'Committee' ? 'Committee' : stageText(stage), date: date ? day(date) : undefined, done: progress.reached.has(s) || i < lastStageIdx, final: s === 'Law', halted };
   });
 
-  const lawText = laws?.map((l) => `${l.type} ${l.number}`).join(', ');
   const committee = committees[0];
   const allTabs: [key: BillTab, label: string, count?: number][] = [
     ['actions', 'Actions', uniqActions.length],
@@ -581,12 +593,8 @@ export function useBillPage({
     ...lawsOfType('Private Law'),
   ];
 
+  // "Related records": what the facts and the page's votes don't already show.
   const linked: LinkedGroup[] = [
-    { section: 'Law', items: (laws ?? []).map((l) => ({ label: `${l.type} ${l.number}`, href: withParams('/', { congress, type: 'law' }) })) },
-    {
-      section: 'Votes',
-      items: votes.map((v) => ({ label: `${v.chamber} roll call ${v.roll} (${ordinal(v.congress)}, ${ordinal(v.session)} session)`, href: voteHref(v.chamber, v.congress, v.session, v.roll) })),
-    },
     { section: 'Committees', items: committees.map((c) => ({ label: [c.chamber, c.name].filter(Boolean).join(' · '), href: apiHref(c.url) })) },
     { section: 'Committee reports', items: (bill.committeeReports ?? []).map((r) => ({ label: String(r.citation ?? ''), href: apiHref(r.url) })) },
     {
@@ -598,26 +606,13 @@ export function useBillPage({
     },
     { section: 'CBO cost estimates', items: (bill.cboCostEstimates ?? []).map((c) => ({ label: `${c.title || 'Cost estimate'}${c.pubDate ? ` · ${day(c.pubDate)}` : ''}`, href: c.url, external: true })) },
   ];
-
-  // "Related records": the linked records the facts and the page's votes don't already show.
-  const records = linked
-    .filter((g) => g.section !== 'Law' && g.section !== 'Votes')
-    .map((g) => ({ ...g, items: g.items.filter((i) => i.label) }))
-    .filter((g) => g.items.length);
-
-  const crumbs: Crumb[] = [
-    ['Bills', '/'],
-    [`${ordinal(congress)} Congress`, withParams('/', { congress })],
-    [name, null],
-  ];
+  const records = linked.map((g) => ({ ...g, items: g.items.filter((i) => i.label) })).filter((g) => g.items.length);
 
   return {
     congress,
     type,
     number,
     name,
-    crumbs,
-    eyebrow: [name, `${ordinal(congress)} Congress`, lawText].filter(Boolean).join(' · '),
     current,
     status,
     uniqActions,
@@ -626,8 +621,6 @@ export function useBillPage({
     steps,
     votes,
     sponsor,
-    committee,
-    committeeHref: committee ? apiHref(committee.url) : null,
     cosponsorCount,
     amendmentCount,
     relatedCount,
@@ -641,9 +634,10 @@ export function useBillPage({
     setTab: (t: BillTab) => {
       if (t !== tab) nav.push(tabHref(t), { scroll: false });
     },
-    linked,
     facts,
     records,
+    votesOpen,
+    setVotesOpen,
     /** congress.gov's page for the bill. */
     siteHref: bill.legislationUrl || `https://www.congress.gov/bill/${ordinal(congress)}-congress`,
     apiPath: `bill/${congress}/${type}/${number}`,

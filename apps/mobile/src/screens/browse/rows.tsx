@@ -120,6 +120,7 @@ export function SubList<T, D>(props: {
   offset: number;
   hrefFor: (o: number) => string;
   deps: unknown[];
+  refresh?: number;
   empty: string;
 }) {
   const { q, items, details, total, pageSize, paged, pagerLabels } = useSubList(props);
