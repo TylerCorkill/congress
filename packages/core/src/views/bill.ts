@@ -13,13 +13,13 @@ import {
   type GetBillTextsApiArg,
 } from '@congress/api/generated';
 import type { BillAction, BillDetail } from '@congress/api/types';
-import { stageText } from '../bills';
+import { rowName, sponsorTag, stageText, type SponsorLike } from '../bills';
 import { chartRow, type VoteChartRow } from '../charts/bill';
 import { allPages, toError, useAsync, useKeyedPool, useNow, useRefresh } from '../fetching';
 import { clip, currentCongress, day, label, legLabel, ordinal, type BillType } from '../format';
 import { htmlBlocks, sanitizedTree } from '../html';
 import type { BillParams, BillTab } from '../routeParams';
-import { apiHref, billHref, voteHref, withParams } from '../routes';
+import { apiHref, billHref, memberHref, voteHref, withParams } from '../routes';
 import { useNavigator } from '../nav';
 import { actionSentence, billStatus } from '../sentences';
 import { milestonesFromActions, progressFromActions, stagesFor, type Stage } from '../status';
@@ -407,6 +407,19 @@ export function useBill({ congress, type, number }: BillParams) {
   };
 }
 
+/** A row of the bill page's "At a glance". `href` is an in-app path; `tab` marks a count that
+ *  opens that tab of the page; `note` follows the value, "(R-PA)". */
+export type BillFact = { label: string; value: string; href?: string; tab?: BillTab; note?: string };
+
+// "(R-PA)": party and state, no district.
+function partyState(s: SponsorLike): string | undefined {
+  const tag = sponsorTag(s).split('-').slice(0, 2).join('-');
+  return tag ? `(${tag})` : undefined;
+}
+
+// "December 9, 2026"
+const fullDay = (d: string) => new Date(`${d.slice(0, 10)}T12:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' });
+
 export function useBillPage({
   bill,
   actions,
@@ -521,6 +534,28 @@ export function useBillPage({
   ];
   const tabs = story ? allTabs.filter(([k]) => k !== 'actions' && k !== 'votes') : allTabs;
 
+  // "At a glance": what the bill has, in the frame's order; a count of zero is left out.
+  const textCount = bill.textVersions?.count ?? 0;
+  const counted = (t: BillTab, rowLabel: string, n: number, noun?: string): BillFact[] =>
+    n ? [{ label: rowLabel, value: `${n.toLocaleString('en-US')}${noun ? ` ${noun}${n === 1 ? '' : 's'}` : ''}`, href: tabHref(t), tab: t }] : [];
+  const lawsOfType = (t: string): BillFact[] => {
+    const numbers = (bill.laws ?? []).filter((l) => l.type === t).map((l) => l.number);
+    return numbers.length ? [{ label: t === 'Private Law' ? 'Private law' : 'Public law', value: numbers.join(', '), href: withParams('/', { congress, type: 'law' }) }] : [];
+  };
+  const facts: BillFact[] = [
+    ...(sponsor
+      ? [{ label: 'Sponsor', value: rowName(sponsor), ...(sponsor.bioguideId ? { href: memberHref(sponsor.bioguideId) } : {}), note: partyState(sponsor) }]
+      : []),
+    ...(bill.introducedDate ? [{ label: 'Introduced', value: fullDay(bill.introducedDate) }] : []),
+    ...(committee?.name ? [{ label: 'Committee', value: committee.name, href: apiHref(committee.url) ?? undefined }] : []),
+    ...(bill.policyArea?.name ? [{ label: 'Subject', value: bill.policyArea.name }] : []),
+    ...counted('cosponsors', 'Cosponsors', cosponsorCount),
+    ...counted('related', 'Related bills', relatedCount, 'bill'),
+    ...counted('text', 'Text', textCount, 'version'),
+    ...lawsOfType('Public Law'),
+    ...lawsOfType('Private Law'),
+  ];
+
   const linked: LinkedGroup[] = [
     { section: 'Law', items: (bill.laws ?? []).map((l) => ({ label: `${l.type} ${l.number}`, href: withParams('/', { congress, type: 'law' }) })) },
     {
@@ -538,6 +573,12 @@ export function useBillPage({
     },
     { section: 'CBO cost estimates', items: (bill.cboCostEstimates ?? []).map((c) => ({ label: `${c.title || 'Cost estimate'}${c.pubDate ? ` · ${day(c.pubDate)}` : ''}`, href: c.url, external: true })) },
   ];
+
+  // "Related records": the linked records the facts and the page's votes don't already show.
+  const records = linked
+    .filter((g) => g.section !== 'Law' && g.section !== 'Votes')
+    .map((g) => ({ ...g, items: g.items.filter((i) => i.label) }))
+    .filter((g) => g.items.length);
 
   const crumbs: Crumb[] = [
     ['Bills', '/'],
@@ -576,6 +617,8 @@ export function useBillPage({
       if (t !== tab) nav.push(tabHref(t), { scroll: false });
     },
     linked,
+    facts,
+    records,
     /** congress.gov's page for the bill. */
     siteHref: bill.legislationUrl || `https://www.congress.gov/bill/${ordinal(congress)}-congress`,
     apiPath: `bill/${congress}/${type}/${number}`,

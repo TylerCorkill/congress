@@ -3,10 +3,10 @@ import { act, waitFor } from '@testing-library/react';
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import { renderHookWithStore } from '@congress/test-utils/render';
 import { actionsEnvelope, billAction, billActionFull, billDetail, billDetailSparse, billEnvelope } from '@congress/test-utils/fixtures/bills';
-import { hr11270Actions, hr11270Summary, hr11270Title, hr11270Titles, hr1Actions, roll355PartyTotals } from '@congress/test-utils/fixtures/billRecords';
+import { hr11270Actions, hr11270Summary, hr11270Title, hr11270Titles, hr1Actions, roll355PartyTotals, hr11270Committees, hr11270Detail } from '@congress/test-utils/fixtures/billRecords';
 import { houseVoteDetail, houseVoteEnvelope } from '@congress/test-utils/fixtures/houseVotes';
 import { rollCall, voteMember } from '@congress/test-utils/fixtures/senate';
-import type { BillAction } from '@congress/api/types';
+import type { BillAction, BillDetail } from '@congress/api/types';
 import { allActionsLabel, billActionRows, billVotes, hasPartyVotes, otherVotesLabel, unrecordedPassage, useBill, useBillPage, useBillSummaries, useBillTexts, useBillVoteSection, useWhatItWouldDo, voteLine, voteListItem, type BillArg, type BillVoteRow, type BillTab, type BillVote } from './bill';
 
 let stub: FetchStub;
@@ -560,5 +560,73 @@ describe('billActionRows: an event two sources report', () => {
     expect(rows({ text: 'Referred to the Subcommittee on Aviation.' }, { text: 'Referred to the Subcommittee on Readiness.' })).toHaveLength(2);
     expect(rows({ text: `${senate} (text: CR H3782)` }, { text: `Passed/agreed to in Senate: ${senate} (text: CR H3782: 1)` })).toHaveLength(2);
     expect(rows({ text: senate }, { text: `Passed/agreed to in Senate: ${senate}`, actionDate: '2026-12-17' })).toHaveLength(2);
+  });
+});
+
+describe('useBillPage: the facts and the related records', () => {
+  const at = '/api/cg/bill/119/hr/11270';
+  const page = (detail: object, config = { demoKey: false }) =>
+    renderHookWithStore(() => useBillPage({ bill: detail as BillDetail, actions: [], arg: { congress: 119, billType: 'hr', billNumber: 11270 }, refreshKey: 0, story: true }), { config });
+  const routes = () => ({
+    [`${at}/committees`]: { body: { committees: hr11270Committees } },
+    [`${at}/relatedbills`]: { body: { relatedBills: [{ congress: 119, type: 'HRES', number: 1693, relationshipDetails: [{ type: 'Procedurally related' }] }] } },
+    [`${at}/cosponsors`]: { body: { cosponsors: [], pagination: { count: 0 } } },
+  });
+
+  test('H.R. 11270', async () => {
+    stub = stubFetch(routes());
+    const { result } = page(hr11270Detail);
+    await waitFor(() => expect(result.current.records).toHaveLength(2));
+    expect(result.current.facts).toEqual([
+      { label: 'Sponsor', value: 'Glenn Thompson', href: '/member/T000467', note: '(R-PA)' },
+      { label: 'Introduced', value: 'December 9, 2026' },
+      { label: 'Committee', value: 'Agriculture Committee', href: '/committee/house/hsag00' },
+      { label: 'Subject', value: 'Agriculture and Food' },
+      { label: 'Cosponsors', value: '1', href: '/bill/119/hr/11270', tab: 'cosponsors' },
+      { label: 'Related bills', value: '7 bills', href: '/bill/119/hr/11270?tab=related', tab: 'related' },
+      { label: 'Text', value: '2 versions', href: '/bill/119/hr/11270?tab=text', tab: 'text' },
+    ]);
+    expect(result.current.records.map((g) => [g.section, g.items.map((i) => i.label)])).toEqual([
+      ['Committees', ['House · Agriculture Committee']],
+      ['Related bills', ['H.Res. 1693 · Procedurally related']],
+    ]);
+  });
+
+  test('laws by kind, one of each count, a sponsor with no id or state', () => {
+    stub = stubFetch(routes());
+    const { result } = page(
+      {
+        ...hr11270Detail,
+        sponsors: [{ fullName: 'Rep. Somebody' }],
+        policyArea: undefined,
+        cosponsors: { count: 1200 },
+        relatedBills: { count: 1 },
+        textVersions: { count: 1 },
+        laws: [{ type: 'Public Law', number: '119-1' }, { type: 'Public Law', number: '119-2' }, { type: 'Private Law', number: '119-3' }],
+      },
+      { demoKey: true },
+    );
+    expect(result.current.facts.map((f) => [f.label, f.value, f.note])).toEqual([
+      ['Sponsor', 'Rep. Somebody', undefined],
+      ['Introduced', 'December 9, 2026', undefined],
+      ['Cosponsors', '1,200', undefined],
+      ['Related bills', '1 bill', undefined],
+      ['Text', '1 version', undefined],
+      ['Public law', '119-1, 119-2', undefined],
+      ['Private law', '119-3', undefined],
+    ]);
+    expect(result.current.facts[0]).not.toHaveProperty('href');
+    expect(result.current.facts.at(-1)?.href).toBe('/?congress=119&type=law');
+    // the demo key: no committee and no related-bill links until that tab loads them
+    expect(result.current.records).toEqual([]);
+    expect(stub.callsTo(`${at}/committees`)).toHaveLength(0);
+    expect(stub.callsTo(`${at}/relatedbills`)).toHaveLength(0);
+  });
+
+  test('a bill with none of it has no rows; a committee with no page has no link', async () => {
+    stub = stubFetch({ [`${at}/committees`]: { body: { committees: [{ name: 'Select Committee' }] } } });
+    const { result } = page({ congress: 119, type: 'HR', number: '11270' });
+    await waitFor(() => expect(result.current.records).toHaveLength(1));
+    expect(result.current.facts).toEqual([{ label: 'Committee', value: 'Select Committee', href: undefined }]);
   });
 });

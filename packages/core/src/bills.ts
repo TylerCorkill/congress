@@ -33,7 +33,8 @@ function readingName(s: SponsorLike): string {
 }
 
 // First, middle and last; fullName's where those are missing or all capitals ("EDDIE JOHNSON").
-function rowName(s: SponsorLike): string {
+/** A sponsor's name in reading order, without the title: "Glenn Thompson". */
+export function rowName(s: SponsorLike): string {
   const { firstName, middleName, lastName } = s;
   if (!firstName || !lastName) return sponsorName(s);
   if (s.fullName && !/\p{Ll}/u.test(`${firstName}${lastName}`)) return readingName(s);
