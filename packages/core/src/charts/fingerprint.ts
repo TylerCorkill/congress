@@ -1,5 +1,5 @@
-import { areaCounts, NO_AREA, STATE_GRID, stateName, type Fingerprint, type FPBill, type FPItem, type FPMember } from '../fingerprint';
-import { PARTY_NAME, type PartyKey } from '../format';
+import { areaCounts, memberListFilling, NO_AREA, STATE_GRID, stateName, type Fingerprint, type FPBill, type FPItem, type FPMember } from '../fingerprint';
+import { PARTY_NAME, PARTY_ONE, type PartyKey } from '../format';
 import type { Tile } from './viz';
 
 // The legislative fingerprint's chart data, shared by a member's page and the group pages
@@ -79,6 +79,8 @@ export function stateTiles(fp: Fingerprint, members: FPMember[], bills: FPBill[]
     count.set(st, (count.get(st) || 0) + 1);
   }
   const who = party ? PARTY_NAME[party] : 'members';
+  const one = party ? PARTY_ONE[party] : 'member';
+  const none = memberListFilling(fp) ? `no ${who} listed yet` : `no ${who} in the delegation`;
   return Object.entries(STATE_GRID).map(([code, [col, row]]) => {
     const n = count.get(code) || 0;
     const people = served.get(code) || 0;
@@ -86,8 +88,8 @@ export function stateTiles(fp: Fingerprint, members: FPMember[], bills: FPBill[]
     const value = measure === 'per' ? per : people ? n : null;
     const text = value == null ? undefined : measure === 'per' ? (per! >= 10 ? Math.round(per!).toString() : per!.toFixed(1)) : n.toLocaleString();
     const label = people
-      ? `${stateName(code)}: ${n.toLocaleString()} bill${n === 1 ? '' : 's'} from ${people} ${party ? PARTY_NAME[party] : 'member' + (people === 1 ? '' : 's')}, ${(n / people).toFixed(1)} per member`
-      : `${stateName(code)}: no ${who} in the delegation`;
+      ? `${stateName(code)}: ${n.toLocaleString()} bill${n === 1 ? '' : 's'} from ${people} ${people === 1 ? one : who}, ${(n / people).toFixed(1)} per member`
+      : `${stateName(code)}: ${none}`;
     return { code, col, row, value, text, label, href: stateHref(code) };
   });
 }
@@ -136,12 +138,16 @@ export function delegationRows(fp: Fingerprint, members: FPMember[], bills: FPBi
       const list = per.get(idx.get(m.bioguideId)!) || [];
       const areas = byArea(fp, list);
       const topArea = [...areas].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0]?.[0];
+      const place = m.chamber === 'Senate' ? ['Senate'] : ['House', m.district ? `District ${m.district}` : 'At-large'];
+      const most = topArea ? [`most in ${topArea}`] : [];
       return {
         m,
         n: list.length,
         topArea,
         tag: [m.party, m.state, m.chamber === 'House' && m.district ? m.district : null].filter(Boolean).join('-'),
-        seat: `${m.chamber === 'Senate' ? 'Senate' : m.district ? `House · District ${m.district}` : 'House · At-large'}${topArea ? ` · most in ${topArea}` : ''}`,
+        seat: [...place, ...most].join(' · '),
+        /** `seat` with commas, for the redesigned lists. */
+        line: [...place, ...most].join(', '),
       };
     })
     .sort((a, b) => b.n - a.n || a.m.name.localeCompare(b.m.name));

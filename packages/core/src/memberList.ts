@@ -37,7 +37,7 @@ const WORD: Record<VoteCast, string> = { Yes: 'Yes', No: 'No', Present: 'Present
 export const voteWord = (m: VoteMember) => m.cast || WORD[m.vote];
 
 /** "(D-NC)", or "(D)" with no state. */
-export const partyState = (m: VoteMember) => `(${[partyKey(m.party), m.state].filter(Boolean).join('-')})`;
+export const partyState = (m: Pick<VoteMember, 'party' | 'state'>) => `(${[partyKey(m.party), m.state].filter(Boolean).join('-')})`;
 
 /** A vote for candidates (Speaker): names instead of yes and no, so there is no vote choice. */
 export const isCandidateVote = (members: VoteMember[]) => members.some((m) => m.cast) && !members.some((m) => m.vote === 'Yes' || m.vote === 'No');

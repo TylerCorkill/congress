@@ -1,5 +1,5 @@
 import type { SponsoredItem } from '@congress/api/types';
-import { congressFirstYear, STATES, type PartyKey } from './format';
+import { congressFirstYear, currentCongress, STATES, type PartyKey } from './format';
 import { stageFromLatest, type Stage } from './status';
 
 // The legislative fingerprint of a Congress (/fingerprint/{congress}): one aggregate per
@@ -47,6 +47,12 @@ export type FPScope = { party: FPParty; state: string; chamber: FPChamber };
 
 export const NO_AREA = 'No policy area yet';
 export const areaName = (fp: Fingerprint, b: FPBill) => (b.area >= 0 ? fp.areas[b.area] : NO_AREA);
+// Whether a Congress that has just begun may still be missing members from congress.gov's
+// list: in its first two months, with fewer listed than the seats (less a few vacancies).
+// Until then nothing can say how many served or that a whole delegation did anything.
+export const memberListFilling = (fp: Fingerprint, now = Date.now()) =>
+  fp.congress === currentCongress(now) && now < Date.UTC(congressFirstYear(fp.congress), 2, 3) && fp.members.length < 530;
+
 // A bill's chamber is its type's: hr, hres, ... House; s, sres, ... Senate.
 export const billChamber = (b: FPBill): 'house' | 'senate' => (b.type.startsWith('s') ? 'senate' : 'house');
 

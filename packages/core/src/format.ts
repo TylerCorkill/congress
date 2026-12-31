@@ -72,6 +72,7 @@ export const partyKey = (p: unknown): PartyKey => {
   return s === 'D' || s === 'R' ? s : 'I';
 };
 export const PARTY_NAME: Record<PartyKey, string> = { D: 'Democrats', R: 'Republicans', I: 'Independents' };
+export const PARTY_ONE: Record<PartyKey, string> = { D: 'Democrat', R: 'Republican', I: 'Independent' };
 // "Last, First M." -> "First M. Last"
 export const displayName = (n?: string) =>
   n?.includes(',') ? n.split(',').slice(1).join(',').trim() + ' ' + n.split(',')[0] : n || '';
