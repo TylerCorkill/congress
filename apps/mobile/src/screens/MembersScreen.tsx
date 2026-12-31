@@ -11,7 +11,7 @@ import { memberSeat, memberTag } from '@congress/core/views/memberWords';
 import { isCurrentMember, useMembersView, type MembersParams } from '@congress/core/views/members';
 import { Button, ComboBox, Empty, ErrorBox, Frame, Loading, Pager, PartySplit, RecordSection, SearchField, SegmentedControl, StateTileMap, TextField } from '@congress/ui';
 import { Text, useLargeText, useTheme } from '@congress/ui/native';
-import { CongressPicker, FilterChips, FilterGroup, FilterPanel, FiltersButton, PageHeader, Panel, RowLink, ScreenScroll, Sheet, TextLink, useScrollTo } from './kit';
+import { CongressPicker, FilterChips, FilterGroup, FilterPanel, FiltersButton, PageHeader, RowLink, ScreenScroll, Sheet, TextLink, useScrollTo } from './kit';
 
 // /members: useMembersView (@congress/core/views/members) as the web page says it (the words
 // are views/memberWords): the intro and fingerprint link, the state map, the party counts,
@@ -25,6 +25,7 @@ export function MembersScreen({ params }: { params: MembersParams }) {
   const v = useMembersView(params);
   const { loading, error, list, page, chips } = v;
   const [sheet, setSheet] = useState(false);
+  const filtersButton = useRef<ComponentRef<typeof View>>(null);
   const ready = !loading && !error;
 
   // The map is drawn again only when a count or the chosen state changes, so its tiles carry
@@ -66,7 +67,7 @@ export function MembersScreen({ params }: { params: MembersParams }) {
       <ListSection offset={v.offset}>
         <SearchField label="Name or state" value={v.search} onChange={v.setSearch} />
         <View style={{ flexDirection: 'row' }}>
-          <FiltersButton count={chips.length} onPress={() => setSheet(true)} />
+          <FiltersButton ref={filtersButton} count={chips.length} onPress={() => setSheet(true)} />
         </View>
         <FilterChips chips={chips} />
         {error ? null : loading ? (
@@ -85,7 +86,7 @@ export function MembersScreen({ params }: { params: MembersParams }) {
           </>
         )}
       </ListSection>
-      <Sheet open={sheet} onClose={() => setSheet(false)} title="Filters">
+      <Sheet open={sheet} onClose={() => setSheet(false)} title="Filters" returnTo={filtersButton}>
         <MemberFilters v={v} onGo={() => setSheet(false)} />
       </Sheet>
     </ScreenScroll>
@@ -190,7 +191,7 @@ function MemberFilters({ v, onGo }: { v: View_; onGo: () => void }) {
           />
         </FilterGroup>
       </FilterPanel>
-      <Panel style={{ gap: 8 }}>
+      <FilterPanel>
         <TextField
           label="Go to Bioguide ID"
           value={v.bio}
@@ -213,7 +214,7 @@ function MemberFilters({ v, onGo }: { v: View_; onGo: () => void }) {
             Go
           </Button>
         </View>
-      </Panel>
+      </FilterPanel>
     </View>
   );
 }

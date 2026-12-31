@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Linking, Pressable, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+import { useState, type ComponentRef, type Ref } from 'react';
+import { Linking, Pressable, type StyleProp, type TextStyle, type View, type ViewStyle } from 'react-native';
 import { useNavigator } from '@congress/core/nav';
 import { buttonClass } from './classes';
 import type { ButtonCommonProps, ButtonVariant, LinkButtonCommonProps, ToggleButtonCommonProps, ToggleButtonVariant } from './Button.types';
@@ -20,7 +20,8 @@ type NativeExtras = {
   onLongPress?: () => void;
   accessibilityHint?: string;
 };
-export type ButtonProps = ButtonCommonProps & NativeExtras;
+/** `ref` reaches the button's view, to move screen reader focus to it. */
+export type ButtonProps = ButtonCommonProps & NativeExtras & { ref?: Ref<ComponentRef<typeof View>> };
 export type LinkButtonProps = LinkButtonCommonProps & NativeExtras;
 export type ToggleButtonProps = ToggleButtonCommonProps & NativeExtras;
 
@@ -78,11 +79,12 @@ function useLook(variant: ButtonVariant) {
   return { look: buttonLook(t, variant), off: disabledLook(t, variant) };
 }
 
-export function Button({ variant = 'secondary', isDisabled, onPress, onLongPress, children, style, testID, accessibilityHint, 'aria-label': ariaLabel }: ButtonProps) {
+export function Button({ variant = 'secondary', isDisabled, onPress, onLongPress, children, style, testID, accessibilityHint, ref, 'aria-label': ariaLabel }: ButtonProps) {
   const { look, off } = useLook(variant);
   const focus = useFocusRing();
   return (
     <Pressable
+      ref={ref}
       accessibilityRole="button"
       accessibilityLabel={ariaLabel}
       accessibilityHint={accessibilityHint}

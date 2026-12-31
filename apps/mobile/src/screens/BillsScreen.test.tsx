@@ -116,7 +116,7 @@ describe('BillsScreen', () => {
     stub = stubFetch(routes());
     const { navigator } = await renderWithStore(<BillsScreen params={params({ chamber: 'house', from: '2025-01-01' })} />);
     await screen.findAllByTestId('bill-row');
-    expect(screen.getByText('Filters · 2')).toBeTruthy();
+    expect(screen.getByText('Filters (2)')).toBeTruthy();
     await fireEvent.press(screen.getByTestId('filters-button'));
     await fireEvent.press(screen.getByRole('radio', { name: 'Senate' }));
     expect(navigator.push).toHaveBeenCalled();
