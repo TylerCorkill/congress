@@ -11,7 +11,14 @@ export type RecordHeroProps = {
   status?: string;
   /** Controls under the status (secondary buttons). */
   actions?: ReactNode;
+  /**
+   * A member's picture, 4:5 in a gold rule: left of the text from 700px, above it on a
+   * phone. Without a url, or when it fails to load, the band is the plain centred one.
+   */
+  portrait?: { url?: string; name: string };
 };
+
+export const portraitAlt = (name: string) => `Portrait of ${name}`;
 
 /** The type token of a record title: long titles step down so the band stays short. */
 export const heroTitleSize = (title: string) => (title.length <= 48 ? 'display' : title.length <= 95 ? 'displayMd' : 'displaySm');

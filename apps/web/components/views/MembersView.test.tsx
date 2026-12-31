@@ -10,7 +10,7 @@ import { MembersView } from './MembersView';
 let stub: FetchStub;
 afterEach(() => stub?.restore());
 
-const params = (over: Partial<MembersParams> = {}): MembersParams => ({ state: '', chamber: '', party: '', status: '', congress: 119, offset: 0, ...over });
+const params = (over: Partial<MembersParams> = {}): MembersParams => ({ state: '', chamber: '', party: '', status: '', q: '', congress: 119, offset: 0, ...over });
 const current = (over = {}) => memberListItem(over);
 const former = () => memberListItemHouse();
 
@@ -30,17 +30,16 @@ describe('MembersView', () => {
     expect(screen.getByRole('link', { name: 'Legislative fingerprint' })).toHaveAttribute('href', '/fingerprint/119');
   });
 
-  test('a state is its delegation; At-large when the House member has no district; truncated lists say so', async () => {
+  test('a state filters the Congress list to its delegation; At-large when the House member has no district', async () => {
     stub = stubFetch({
-      '/api/cg/member/OR': {
-        body: membersEnvelope([current(), memberListItemHouse({ district: undefined, terms: { item: [{ chamber: 'House of Representatives', startYear: 2021 }] } })], { pagination: { count: 300 } }),
+      '/api/cg/member/congress/119': {
+        body: membersEnvelope([current(), memberListItemHouse({ state: 'Oregon', district: undefined, terms: { item: [{ chamber: 'House of Representatives', startYear: 2025 }] } }), memberListItemSparse()]),
       },
     });
     renderWithStore(<MembersView {...params({ state: 'OR', chamber: 'house', party: 'R', status: 'current' })} />);
     expect(await screen.findByText('Jodey C. Arrington')).toBeInTheDocument();
     expect(screen.getByText(/At-large/)).toBeInTheDocument();
     expect(screen.queryByText('Ron Wyden')).toBeNull();
-    expect(screen.getByText(/From the first 2 of 300 Oregon members/)).toBeInTheDocument();
     expect(screen.getByText('Oregon delegation')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Oregon’s fingerprint' })).toBeInTheDocument();
     expect(screen.getAllByRole('link', { name: /^Remove filter/ })).toHaveLength(8);

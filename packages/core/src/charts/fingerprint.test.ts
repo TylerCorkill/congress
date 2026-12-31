@@ -8,12 +8,13 @@ import {
   delegationRows,
   divergingScale,
   PARTY_COLOR,
-  quantileStep,
   shareAt,
   shareOfAreasRows,
   sharePct,
   STATE_STEPS,
+  stateScale,
   stateTiles,
+  tileText,
 } from './fingerprint';
 
 const member = (id: string, party: FPMember['party'], state: string, chamber: FPMember['chamber'], district: number | null, name = id): FPMember => ({ bioguideId: id, name, party, state, chamber, district });
@@ -125,20 +126,55 @@ describe('stateTiles', () => {
   });
 });
 
-describe('quantileStep', () => {
-  const sorted = [1, 2, 3, 4, 5, 6, 7, 8];
-  test('rank among the values', () => {
-    expect(STATE_STEPS).toHaveLength(8);
-    expect(quantileStep(1, sorted)).toBe(0);
-    expect(quantileStep(4, sorted)).toBe(3);
-    expect(quantileStep(8, sorted)).toBe(7);
-    expect(quantileStep(100, sorted)).toBe(7);
-    expect(quantileStep(0, sorted)).toBe(0);
-    expect(quantileStep(2, [1, 2], 4)).toBe(3);
+describe('stateScale', () => {
+  const of = (...values: (number | null)[]) => values.map((value) => ({ value }));
+  const labels = (tiles: { value: number | null; text?: string }[]) => stateScale(tiles).legend.map((l) => l.label);
+
+  test('five steps of the neutral scale', () => {
+    expect(STATE_STEPS).toEqual([
+      ['var(--scale-1)', 'var(--on-scale-low)'],
+      ['var(--scale-2)', 'var(--on-scale-low)'],
+      ['var(--scale-3)', 'var(--on-scale-low)'],
+      ['var(--scale-4)', 'var(--on-scale-high)'],
+      ['var(--scale-5)', 'var(--on-scale-high)'],
+    ]);
   });
-  test('too few values: the top step', () => {
-    expect(quantileStep(1, [])).toBe(7);
-    expect(quantileStep(1, [1])).toBe(7);
+  test('whole numbers: cut at 20, 45, 70 and 90% by rank, with each range as the tiles show it', () => {
+    const tiles = of(...Array.from({ length: 20 }, (_, i) => 20 - i));
+    const { stepOf, legend } = stateScale(tiles);
+    expect([1, 4, 5, 9, 10, 14, 15, 18, 19, 1000].map(stepOf)).toEqual([0, 0, 1, 1, 2, 2, 3, 3, 4, 4]);
+    expect(legend).toEqual(['1 to 4', '5 to 9', '10 to 14', '15 to 18', '19 to 20'].map((label, step) => ({ step, label })));
+    expect(labels(of(1500, 2000))).toEqual(['1,500', '2,000']);
+  });
+  test('decimals print as the tiles show them', () => {
+    const tiles = [0.5, 1.25, 3.5, 4.75, 9.9, 12.4, 14.6, 20.1, 31, 44].map((value) => ({ value, text: value >= 10 ? String(Math.round(value)) : value.toFixed(1) }));
+    expect(labels(tiles)).toEqual(['0.5 to 1.3', '3.5 to 4.8', '9.9 to 15', '20 to 31', '44']);
+  });
+  test('equal values share a step, and only groups with states are printed', () => {
+    const same = stateScale(of(5, 5, 5));
+    expect(same.stepOf(5)).toBe(4);
+    expect(same.legend).toEqual([{ step: 4, label: '5' }]);
+    expect(labels(of(1, 1, 1, 1, 1, 1, 1, 2, 3, 10))).toEqual(['1', '2 to 3', '10']);
+    expect(labels(of(3))).toEqual(['3']);
+    expect(labels(of(1, 2, 3))).toEqual(['1', '2', '3']);
+  });
+  test('0 is outside the groups with its own entry; missing values are left out', () => {
+    const { stepOf, legend } = stateScale(of(0, null, 2, 0, 8));
+    expect(stepOf(0)).toBe(-1);
+    expect(legend).toEqual([
+      { step: -1, label: '0' },
+      { step: 2, label: '2' },
+      { step: 4, label: '8' },
+    ]);
+    expect(labels(of(0, null))).toEqual(['0']);
+    expect(labels(of(null))).toEqual([]);
+    expect(labels([])).toEqual([]);
+  });
+  test('tileText', () => {
+    expect(tileText({ value: null })).toBe('—');
+    expect(tileText({ value: 0, text: '0.0' })).toBe('0');
+    expect(tileText({ value: 1234 })).toBe('1,234');
+    expect(tileText({ value: 3, text: '3.0' })).toBe('3.0');
   });
 });
 

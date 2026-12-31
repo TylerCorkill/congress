@@ -8,7 +8,6 @@ import { hasBody, hasValue } from './Card.types';
 import { pageList } from './Pagination.types';
 import { partyOf } from './Pill.types';
 import { shareAt, sharePct } from './ShareBars.types';
-import { stepOf, STEP_COUNT } from './StateTileMap.types';
 
 describe('classes and cx', () => {
   test('cx drops falsy values', () => {
@@ -67,13 +66,6 @@ describe('types helpers', () => {
     expect(shareAt(0.5, 1)).toBe(50);
     expect(shareAt(0.5, 0.2)).toBe(100);
     expect(shareAt(-1, 1)).toBe(0);
-  });
-  test('stepOf', () => {
-    expect(stepOf(5, [])).toBe(STEP_COUNT - 1);
-    expect(stepOf(1, [1, 2, 3, 4])).toBe(0);
-    expect(stepOf(4, [1, 2, 3, 4])).toBe(STEP_COUNT - 1);
-    expect(stepOf(99, [1, 2, 3, 4])).toBe(STEP_COUNT - 1);
-    expect(stepOf(2.5, [1, 2, 3, 4])).toBe(Math.floor((2 / 3) * STEP_COUNT));
   });
 });
 

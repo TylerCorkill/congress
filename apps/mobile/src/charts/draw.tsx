@@ -17,7 +17,7 @@ import { hideChartTip, showChartTip, useChartId, useChartTip } from './tip';
 /** How much chart text follows the system font size: up to 1.35×, so labels stay in their margins. */
 export const useChartFontScale = () => Math.min(1.35, Math.max(1, useWindowDimensions().fontScale));
 
-type ClassStyle = MarkStyle & { strokeDasharray?: number[]; strokeOpacity?: number; strokeLinecap?: 'round'; strokeLinejoin?: 'round'; font?: 'chart'; weight?: 400 | 500 | 700; none?: boolean };
+type ClassStyle = MarkStyle & { strokeDasharray?: number[]; strokeLinecap?: 'round'; strokeLinejoin?: 'round'; font?: 'chart'; weight?: 400 | 500 | 700; none?: boolean };
 
 // app/globals.css's `.chart .<class>` rules.
 const CLASS_STYLES: Record<string, ClassStyle> = {
@@ -56,7 +56,7 @@ function drawMarks(marks: Mark[], palette: Palette, scale: number, keyPrefix = '
       fillOpacity: s.fillOpacity,
       stroke: col(s.stroke),
       strokeWidth: s.strokeWidth,
-      strokeOpacity: c.strokeOpacity,
+      strokeOpacity: s.strokeOpacity,
       strokeDasharray: c.strokeDasharray,
       strokeLinecap: c.strokeLinecap,
       strokeLinejoin: c.strokeLinejoin,

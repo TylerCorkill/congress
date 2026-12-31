@@ -21,7 +21,10 @@ import {
   PartyVoteTable,
   Pill,
   ProgressBar,
+  ProgressSteps,
   RadioGroup,
+  RecordList,
+  RecordRow,
   SearchField,
   Section,
   SegmentedControl,
@@ -38,9 +41,14 @@ import {
   ToggleButton,
   Tooltip,
   VoteTag,
+  VoteList,
   type Option,
 } from '@congress/ui';
 import { Screen, Text, useTheme } from '@congress/ui/native';
+import * as ActionListStories from '@congress/ui/stories/ActionList';
+import * as ProgressStepsStories from '@congress/ui/stories/ProgressSteps';
+import * as BarListStories from '@congress/ui/stories/BarList';
+import * as RecordHeroStories from '@congress/ui/stories/RecordHero';
 import * as AvatarStories from '@congress/ui/stories/Avatar';
 import * as ButtonStories from '@congress/ui/stories/Button';
 import * as CardStories from '@congress/ui/stories/Card';
@@ -49,13 +57,16 @@ import * as DivergingBarsStories from '@congress/ui/stories/DivergingBars';
 import * as LoadingRowsStories from '@congress/ui/stories/LoadingRows';
 import * as PagerStories from '@congress/ui/stories/Pager';
 import * as PaginationStories from '@congress/ui/stories/Pagination';
+import * as PartySplitStories from '@congress/ui/stories/PartySplit';
 import * as PartyVoteTableStories from '@congress/ui/stories/PartyVoteTable';
 import * as PillStories from '@congress/ui/stories/Pill';
+import * as RecordListStories from '@congress/ui/stories/RecordList';
 import * as ShareBarsStories from '@congress/ui/stories/ShareBars';
 import * as StateTileMapStories from '@congress/ui/stories/StateTileMap';
 import * as TextFieldStories from '@congress/ui/stories/TextField';
 import * as TooltipStories from '@congress/ui/stories/Tooltip';
 import * as VoteTotalsStories from '@congress/ui/stories/VoteTotals';
+import * as VoteListStories from '@congress/ui/stories/VoteList';
 
 // The component gallery (development builds only: /dev/components, e.g.
 // `xcrun simctl openurl booted congress://dev/components`): every @congress/ui component's
@@ -379,6 +390,14 @@ function Presentational() {
         </Row>
       </Group>
       <Group fill title="LoadingRows" stories={LoadingRowsStories as StoryModule} />
+      <Group fill title="RecordList / RecordRow" stories={RecordListStories as StoryModule}>
+        <Text token="small" tone="muted">
+          RecordRow on its own:
+        </Text>
+        <View role="list">
+          <RecordRow number="H.R. 11270" title="Farm, Food, and National Security Act of 2026" href="/bill/119/hr/11270" meta="Glenn Thompson (R-PA)" status="Passed House" date="Dec 11" />
+        </View>
+      </Group>
       <Group fill title="DivergingBars" stories={DivergingBarsStories as StoryModule}>
         <DivergingBars rows={DIVERGING} leftLabel="Democrats" rightLabel="Republicans" middleLabel="Area" leftColor="var(--c-D)" rightColor="var(--c-R)" caption="Bills by party" />
       </Group>
@@ -392,8 +411,19 @@ function Presentational() {
           ]}
         />
       </Group>
+      <Group fill title="PartySplit" stories={PartySplitStories as StoryModule} />
       <Group fill title="StateTileMap" stories={StateTileMapStories as StoryModule} />
+      <Group fill title="ActionList" stories={ActionListStories as StoryModule} />
+      <Group fill title="ProgressSteps" stories={ProgressStepsStories as StoryModule} />
+      <Group fill title="RecordHero" stories={RecordHeroStories as StoryModule} />
+      <Group fill title="BarList" stories={BarListStories as StoryModule} />
       <Group fill title="VoteTotals" stories={VoteTotalsStories as StoryModule} />
+      <Group fill title="VoteList" stories={VoteListStories as StoryModule}>
+        <Text token="small" tone="muted">
+          Beside a filter column (stacked):
+        </Text>
+        <VoteList stacked votes={VoteListStories.default.args.votes.slice(0, 2)} />
+      </Group>
       <Group fill title="PartyVoteTable" stories={PartyVoteTableStories as StoryModule}>
         <Text token="small" tone="muted">
           With large system text:

@@ -100,7 +100,7 @@ export function StateMap({ fp, members, bills, party, stateHref }: { fp: Fingerp
           />
         }
       />
-      <StateTileMap tiles={tiles} aria-label="States" legend={['Fewer', measure === 'per' ? 'More bills per member' : 'More bills']} />
+      <StateTileMap tiles={tiles} aria-label="States" unit={measure === 'per' ? 'bills per member' : 'bills'} />
     </Panel>
   );
 }

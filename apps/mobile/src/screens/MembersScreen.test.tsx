@@ -1,14 +1,17 @@
 import { afterEach, describe, expect, jest, test } from '@jest/globals';
-import { Dimensions, type ScaledSize } from 'react-native';
+import { Dimensions, StyleSheet, type ScaledSize } from 'react-native';
 import { act, fireEvent, renderWithStore, screen, waitFor } from '@congress/test-utils/native';
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import { pressInAll, scrollAndRefresh, tapAll } from '@congress/test-utils/fixtures/mobile-helpers';
 import { memberListItem, memberListItemHouse, memberListItemSparse, membersEnvelope } from '@congress/test-utils/fixtures/members';
-import { currentCongress } from '@congress/core/format';
+import { currentCongress, ordinal } from '@congress/core/format';
+import { NO_MATCH } from '@congress/core/memberList';
 import { parseMembersParams } from '@congress/core/routeParams';
+import * as kit from './kit';
 import { MembersScreen } from './MembersScreen';
 
 const C = currentCongress();
+const PATH = `/api/cg/member/congress/${C}`;
 
 let stub: FetchStub;
 afterEach(() => {
@@ -19,63 +22,140 @@ afterEach(() => {
 const bioguideInput = () => screen.container.queryAll((i) => i.props.placeholder === 'e.g. P000197')[0]!;
 const all = [memberListItem(), memberListItemHouse(), memberListItemSparse()];
 const params = (sp: Record<string, string> = {}) => parseMembersParams(sp);
-const wide = () => jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 1024, height: 768, scale: 2, fontScale: 1 } as ScaledSize);
+const size = (width: number, fontScale = 1) => jest.spyOn(Dimensions, 'get').mockReturnValue({ width, height: 800, scale: 2, fontScale } as ScaledSize);
+const many = (n: number) => Array.from({ length: n }, (_, i) => memberListItem({ bioguideId: `M${i}`, name: `Name${String(i).padStart(3, '0')}, Ann` }));
+// The map draws its tiles once it knows its width.
+const layout = async () => {
+  for (const view of screen.container.queryAll((n) => typeof n.props.onLayout === 'function'))
+    await fireEvent(view, 'layout', { persist: () => {}, nativeEvent: { layout: { x: 0, y: 0, width: 390, height: 400 } } });
+};
+const names = () => screen.getAllByTestId('member-row').map((r) => r.props.accessibilityLabel as string);
 
 describe('MembersScreen', () => {
-  test('loading, then current members; rows link to the member', async () => {
-    stub = stubFetch({ [`/api/cg/member/congress/${C}`]: { delay: 30, body: membersEnvelope(all) } });
+  test('loading, then the current members with the map, the party frame and the words', async () => {
+    stub = stubFetch({ [PATH]: { body: membersEnvelope(all) } });
     const release = stub.hold();
     const { navigator } = await renderWithStore(<MembersScreen params={params()} />);
     expect(screen.getByText('Loading members…')).toBeTruthy();
+    expect(screen.getByText('By state')).toBeTruthy();
+    expect(screen.queryByText('By party')).toBeNull();
+    expect(screen.queryByText(/serving in/)).toBeNull();
     release();
     const rows = await screen.findAllByTestId('member-row');
     expect(rows).toHaveLength(1);
-    expect(screen.getByText('1 members')).toBeTruthy();
+    expect(screen.getByText(`The one person serving in the ${ordinal(C)} Congress.`)).toBeTruthy();
+    expect(screen.getByText('Showing 1 of 1 member')).toBeTruthy();
+    expect(screen.getByText('By party')).toBeTruthy();
     expect(screen.getByTestId('fingerprint-link')).toBeTruthy();
+    expect(rows[0].props.accessibilityRole).toBe('link');
+    expect(rows[0].props.accessibilityLabel).toBe('Ron Wyden, Democratic, Oregon, Senator');
+    expect(screen.getByText('(D-OR)')).toBeTruthy();
     await fireEvent.press(rows[0]);
     expect(navigator.push).toHaveBeenCalledWith('/member/W000779', undefined);
     await pressInAll(screen, fireEvent as never);
     await scrollAndRefresh(screen, act);
   });
 
-  test('all members: former, House at-large and districts, sparse', async () => {
-    stub = stubFetch({ [`/api/cg/member/congress/${C}`]: { body: membersEnvelope([...all, memberListItemHouse({ bioguideId: 'B000001', name: 'Roe, Jane', district: undefined, terms: { item: [{ chamber: 'House of Representatives', startYear: 2021 }] } })]) } });
-    await renderWithStore(<MembersScreen params={params({ current: 'all' })} />);
-    expect((await screen.findAllByTestId('member-row')).length).toBe(4);
-    expect(screen.getAllByText('Former member').length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/At-large/).length).toBeGreaterThan(0);
-    expect(screen.getByText(/District 19/)).toBeTruthy();
-  });
-
-  test('rows for members with no Bioguide ID or an unlisted or missing state still draw', async () => {
+  test('everyone: seats in words, former members, and a row with little on record', async () => {
     stub = stubFetch({
-      [`/api/cg/member/congress/${C}`]: {
+      [PATH]: {
         body: membersEnvelope([
-          memberListItem({ bioguideId: undefined, name: 'Nobody, No', state: 'Atlantis' } as never),
-          memberListItem({ bioguideId: 'Z000002', name: 'Stateless, Sam', state: undefined } as never),
+          ...all,
+          memberListItem({ bioguideId: undefined, name: 'Nobody, No', state: 'Atlantis', partyName: undefined } as never),
+          memberListItem({ bioguideId: undefined, name: 'Stateless, Sam', state: undefined, partyName: undefined } as never),
         ]),
       },
     });
     await renderWithStore(<MembersScreen params={params({ current: 'all' })} />);
-    expect(await screen.findByText(/Atlantis/)).toBeTruthy();
-    expect(screen.getByText('Sam Stateless')).toBeTruthy();
-    expect(screen.getByText('No Nobody')).toBeTruthy();
+    await screen.findAllByTestId('member-row');
+    expect(names()).toContain('Jodey C. Arrington, Republican, Texas, Representative, district 19. Former member');
+    expect(names()).toContain('No Nobody, Independents, Atlantis, Senator');
+    expect(names()).toContain('Sam Stateless, Independents, Senator');
+    expect(screen.getByText(/who have served in .* including those who left early/)).toBeTruthy();
   });
 
-  test('error and empty', async () => {
-    stub = stubFetch({ [`/api/cg/member/congress/${C}`]: { status: 500, body: { error: 'down' } } });
+  test('the map opens a state with the filters and search of the moment', async () => {
+    stub = stubFetch({ [PATH]: { body: membersEnvelope(all) } });
+    const { navigator } = await renderWithStore(<MembersScreen params={params({ q: 'wy', party: 'D' })} />);
+    await screen.findAllByTestId('member-row');
+    await layout();
+    await fireEvent.press(screen.getByRole('link', { name: /Texas: no members/ }));
+    expect(navigator.push).toHaveBeenCalledWith('/members?state=TX&party=D&q=wy', { scroll: false });
+  });
+
+  test('50 a page: one column on a phone, two on a tablet, read down', async () => {
+    size(390);
+    stub = stubFetch({ [PATH]: { body: membersEnvelope(many(53)) } });
+    const { navigator } = await renderWithStore(<MembersScreen params={params()} />);
+    await screen.findAllByTestId('member-row');
+    expect(screen.getAllByTestId('member-column')).toHaveLength(1);
+    expect(names()).toHaveLength(50);
+    expect(screen.getByText('Showing 1 to 50 of 53 members')).toBeTruthy();
+    expect(screen.getByText('Page 1 of 2')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('link', { name: 'Next page' }));
+    expect(navigator.push).toHaveBeenCalledWith('/members?offset=50', { scroll: false });
+  });
+
+  test('a new page starts at the top of the list, not before', async () => {
+    const scrollTo = jest.fn();
+    jest.spyOn(kit, 'useScrollTo').mockReturnValue(scrollTo);
+    stub = stubFetch({ [PATH]: { body: membersEnvelope(many(53)) } });
+    const view = await renderWithStore(<MembersScreen params={params()} />);
+    await screen.findAllByTestId('member-row');
+    expect(scrollTo).not.toHaveBeenCalled();
+    await view.rerender(<MembersScreen params={params({ offset: '50' })} />);
+    expect(screen.getByText('Showing 51 to 53 of 53 members')).toBeTruthy();
+    expect(scrollTo).toHaveBeenCalledTimes(1);
+  });
+
+  test('the tablet columns, and one column again at the largest text', async () => {
+    stub = stubFetch({ [PATH]: { body: membersEnvelope(many(3)) } });
+    size(820);
     await renderWithStore(<MembersScreen params={params()} />);
-    await waitFor(() => expect(screen.queryByText('Loading members…')).toBeNull());
+    await screen.findAllByTestId('member-row');
+    const columns = screen.getAllByTestId('member-column');
+    expect(columns).toHaveLength(2);
+    expect(columns.map((c) => c.queryAll((n) => n.props.testID === 'member-row' && n.props.accessibilityRole === 'link').length)).toEqual([2, 1]);
+    expect(StyleSheet.flatten(columns[0].props.style).flex).toBe(1);
+    size(820, 2);
+    await renderWithStore(<MembersScreen params={params()} />);
+    await screen.findAllByTestId('member-row');
+    expect(screen.getAllByTestId('member-column')).toHaveLength(1);
+  });
+
+  test('one error with "Try again" covers the list and the map', async () => {
+    stub = stubFetch({ [PATH]: { status: 500, body: { error: 'down' } } });
+    await renderWithStore(<MembersScreen params={params()} />);
+    expect(await screen.findByText('down')).toBeTruthy();
+    expect(screen.queryByText('By state')).toBeNull();
+    expect(screen.queryByText('By party')).toBeNull();
     expect(screen.queryByTestId('member-row')).toBeNull();
-    expect(screen.queryByText('No members match these filters.')).toBeNull();
+    expect(screen.queryByText(NO_MATCH)).toBeNull();
     stub.restore();
-    stub = stubFetch({ [`/api/cg/member/congress/${C}`]: { body: membersEnvelope([]) } });
-    await renderWithStore(<MembersScreen params={params()} />);
-    expect(await screen.findByText('No members match these filters.')).toBeTruthy();
+    stub = stubFetch({ [PATH]: { body: membersEnvelope(all) } });
+    await fireEvent.press(screen.getByText('Try again'));
+    expect(await screen.findAllByTestId('member-row')).toHaveLength(1);
+    expect(screen.getByText('By state')).toBeTruthy();
   });
 
-  test('phone filter sheet: every control and the Bioguide ID box', async () => {
-    stub = stubFetch({ '/api/cg/member/OR': { body: membersEnvelope(all) }, [`/api/cg/member/congress/${C}`]: { body: membersEnvelope(all) } });
+  test('no results keeps the map and drops the party frame and the intro', async () => {
+    stub = stubFetch({ [PATH]: { body: membersEnvelope([]) } });
+    await renderWithStore(<MembersScreen params={params()} />);
+    expect(await screen.findByText(NO_MATCH)).toBeTruthy();
+    expect(screen.getByText('By state')).toBeTruthy();
+    expect(screen.queryByText('By party')).toBeNull();
+    expect(screen.queryByText(/serving in/)).toBeNull();
+  });
+
+  test('a page past the end offers the way back', async () => {
+    stub = stubFetch({ [PATH]: { body: membersEnvelope(all) } });
+    await renderWithStore(<MembersScreen params={params({ offset: '50' })} />);
+    expect(await screen.findByRole('link', { name: 'Previous page' })).toBeTruthy();
+    expect(screen.queryByText(/^Showing/)).toBeNull();
+  });
+
+  test('the filter sheet: every control and the Bioguide ID box', async () => {
+    stub = stubFetch({ [PATH]: { body: membersEnvelope(all) } });
     const { navigator } = await renderWithStore(<MembersScreen params={params({ state: 'or', chamber: 'senate', party: 'd', current: 'all' })} />);
     await screen.findAllByTestId('member-row');
     expect(screen.getByText('Filters (4)')).toBeTruthy();
@@ -88,16 +168,8 @@ describe('MembersScreen', () => {
     await fireEvent(bioguideInput(), 'submitEditing');
     await fireEvent.press(screen.getByTestId('filters-button'));
     await fireEvent.press(screen.getByText('Go'));
+    await waitFor(() => expect(navigator.push).toHaveBeenCalledWith('/member/P000197'));
     await fireEvent.press(screen.getByTestId('filters-button'));
     await tapAll(screen, fireEvent as never, { text: 'a000375' });
-  });
-
-  test('tablet: rail of filters, chips and a truncation note', async () => {
-    wide();
-    stub = stubFetch({ '/api/cg/member/OH': { body: membersEnvelope(all, { pagination: { count: 900 } }) }, [`/api/cg/member/congress/${C}`]: { body: membersEnvelope(all) } });
-    await renderWithStore(<MembersScreen params={params({ state: 'OH', current: 'all' })} />);
-    await screen.findAllByTestId('member-row');
-    expect(screen.queryByTestId('filters-button')).toBeNull();
-    await tapAll(screen, fireEvent as never);
   });
 });

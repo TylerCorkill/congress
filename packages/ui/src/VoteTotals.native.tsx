@@ -12,7 +12,8 @@ export function VoteTotals({ yes, no, compact, style }: VoteTotalsProps & { styl
   const [y, n] = voteShares(yes, no);
   const side = (count: number, word: string, tone: 'yes' | 'no') =>
     compact ? (
-      <Text tone={tone} weight={700} num maxFontSizeMultiplier={maxScale.chart}>
+      // the list-row form grows with the system size like the text around it
+      <Text tone={tone} weight={700} num>
         {`${voteCount(count)} ${word.toLowerCase()}`}
       </Text>
     ) : (

@@ -40,6 +40,7 @@ module.exports = {
     '!src/RadioGroup.types.ts',
     '!src/SegmentedControl.types.ts',
     '!src/Select.types.ts',
+    '!src/StateTileMap.types.ts',
     '!src/TextField.types.ts',
     '!src/Tooltip.types.ts',
   ],
