@@ -35,10 +35,12 @@ function TabLabel({ focused, color, position, children }: LabelProps) {
 }
 
 // The built-in button plus the bar, which lies over the tab and takes no room.
-function TabButton({ children, ...props }: BottomTabBarButtonProps) {
+function TabButton({ children, style, ...props }: BottomTabBarButtonProps) {
   const t = useTheme();
+  const { width } = useWindowDimensions();
   return (
-    <PlatformPressable {...props}>
+    // Below 360pt a fifth of the screen less the built-in padding cuts "Members" short.
+    <PlatformPressable {...props} style={width < 360 ? [style, { paddingHorizontal: 0 }] : style}>
       {props['aria-selected'] ? (
         <View testID="tab-mark" style={{ position: 'absolute', top: 0, left: 0, right: 0, height: MARK, backgroundColor: t.colors.accent }} />
       ) : null}
