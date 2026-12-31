@@ -16,6 +16,8 @@ export type { EmptyProps, StackProps } from './layout';
 // interactive (React Aria on the web)
 export { Button, LinkButton, ToggleButton, buttonClass } from './Button';
 export type { ButtonProps, ButtonVariant, LinkButtonProps, ToggleButtonProps, ToggleButtonVariant } from './Button';
+export { RadioGroup } from './RadioGroup';
+export type { RadioGroupProps } from './RadioGroup';
 export { SegmentedControl } from './SegmentedControl';
 export type { SegmentedControlProps } from './SegmentedControl';
 export { Tab, TabList, TabPanel, Tabs } from './Tabs';
@@ -46,6 +48,10 @@ export { RecordHero } from './RecordHero';
 export type { RecordHeroProps } from './RecordHero';
 export { DetailLayout, FactList, Frame, RecordSection, shownFacts } from './RecordPage';
 export type { DetailLayoutProps, Fact as RecordFact, FactListProps, FrameProps, RecordSectionProps } from './RecordPage';
+
+// loading placeholder rows: presentational
+export { LoadingRows } from './LoadingRows';
+export type { LoadingRowsProps } from './LoadingRows';
 
 // charts (no SVG): presentational
 export { DivergingBars } from './DivergingBars';

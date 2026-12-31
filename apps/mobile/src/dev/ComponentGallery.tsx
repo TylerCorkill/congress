@@ -14,10 +14,12 @@ import {
   Facts,
   LinkButton,
   Loading,
+  LoadingRows,
   Notice,
   Party,
   Pill,
   ProgressBar,
+  RadioGroup,
   SearchField,
   Section,
   SegmentedControl,
@@ -42,6 +44,7 @@ import * as ButtonStories from '@congress/ui/stories/Button';
 import * as CardStories from '@congress/ui/stories/Card';
 import * as CheckboxStories from '@congress/ui/stories/Checkbox';
 import * as DivergingBarsStories from '@congress/ui/stories/DivergingBars';
+import * as LoadingRowsStories from '@congress/ui/stories/LoadingRows';
 import * as PaginationStories from '@congress/ui/stories/Pagination';
 import * as PartyVoteTableStories from '@congress/ui/stories/PartyVoteTable';
 import * as PillStories from '@congress/ui/stories/Pill';
@@ -156,6 +159,7 @@ function Interactive() {
   const [toggle, setToggle] = useState(false);
   const [star, setStar] = useState(true);
   const [seg, setSeg] = useState<'all' | 'yes' | 'no'>('all');
+  const [party, setParty] = useState<'' | 'D'>('');
   const [tab, setTab] = useState<string | number>('actions');
   const [congress, setCongress] = useState<string | null>('119');
   const [state, setState] = useState<string | null>('');
@@ -190,6 +194,27 @@ function Interactive() {
           </ToggleButton>
           <ToggleButton isDisabled>Disabled</ToggleButton>
         </Row>
+      </Group>
+      <Group title="RadioGroup">
+        <RadioGroup
+          label="Show votes"
+          options={[
+            ['all', 'All 431'],
+            ['yes', 'Yes 376'],
+            ['no', 'No 43'],
+          ]}
+          value={seg}
+          onChange={setSeg}
+        />
+        <RadioGroup
+          label="Party"
+          options={[
+            ['', 'Any party'],
+            ['D', 'Democratic members only, with a label that wraps'],
+          ]}
+          value={party}
+          onChange={setParty}
+        />
       </Group>
       <Group title="SegmentedControl">
         <SegmentedControl
@@ -349,6 +374,7 @@ function Presentational() {
           <Avatar url="https://unitedstates.github.io/images/congress/225x275/M001176.jpg" size="lg" />
         </Row>
       </Group>
+      <Group fill title="LoadingRows" stories={LoadingRowsStories as StoryModule} />
       <Group fill title="DivergingBars" stories={DivergingBarsStories as StoryModule}>
         <DivergingBars rows={DIVERGING} leftLabel="Democrats" rightLabel="Republicans" middleLabel="Area" leftColor="var(--c-D)" rightColor="var(--c-R)" caption="Bills by party" />
       </Group>

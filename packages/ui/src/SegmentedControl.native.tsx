@@ -16,7 +16,7 @@ function Segment({ text, selected, first, onPress }: { text: SegmentedControlPro
       accessibilityLabel={textOf(text) || undefined}
       onPress={onPress}
       {...focus.handlers}
-      style={({ pressed }) => [
+      style={[
         {
           minHeight: MIN_TOUCH,
           flexShrink: 1,
@@ -25,13 +25,17 @@ function Segment({ text, selected, first, onPress }: { text: SegmentedControlPro
           paddingHorizontal: 12,
           paddingVertical: 6,
           borderLeftWidth: first ? 0 : 1,
-          borderColor: t.colors.borderStrong,
-          backgroundColor: selected ? t.colors.accentSoft : pressed ? t.colors.surface2 : t.colors.surface,
+          borderLeftColor: t.colors.borderStrong,
+          borderBottomWidth: 3,
+          borderBottomColor: selected ? t.colors.accent : 'transparent',
+          backgroundColor: t.colors.surface,
         },
         focus.ring && { ...focus.ring, outlineOffset: -3 },
       ]}
     >
-      {label(text, [t.text('control', { weight: selected ? 600 : 400 }), { color: selected ? t.colors.accent : t.colors.text }], maxScale.control)}
+      {({ pressed }) =>
+        label(text, [t.text('control', { weight: selected ? 700 : 400 }), { color: t.colors.text }, pressed && { textDecorationLine: 'underline' }], maxScale.control)
+      }
     </Pressable>
   );
 }
@@ -43,7 +47,7 @@ export function SegmentedControl<K extends string>({ options, value, onChange, '
     <View
       accessibilityRole="radiogroup"
       accessibilityLabel={ariaLabel}
-      style={[{ flexDirection: 'row', alignSelf: 'flex-start', maxWidth: '100%', overflow: 'hidden', borderRadius: t.radii.control, borderWidth: 1, borderColor: t.colors.borderStrong }, style]}
+      style={[{ flexDirection: 'row', alignSelf: 'flex-start', maxWidth: '100%', overflow: 'hidden', borderWidth: 1, borderColor: t.colors.borderStrong }, style]}
     >
       {options.map(([k, text], i) => (
         <Segment key={k} text={text} selected={k === value} first={i === 0} onPress={() => k !== value && onChange(k)} />
