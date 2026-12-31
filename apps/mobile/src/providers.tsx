@@ -109,7 +109,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
     );
   return (
     <ThemeProvider value={theme}>
-      {/* Headers are navy (the web masthead) in both schemes: light status-bar content. */}
+      {/* Headers are the web's dark masthead in both schemes: light status-bar content. */}
       <StatusBar style="light" />
       <NavigationBar style={t.scheme === 'dark' ? 'light' : 'dark'} />
       {'store' in boot ? (

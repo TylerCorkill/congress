@@ -1,9 +1,12 @@
 import { afterEach, beforeEach, describe, expect, jest, test } from '@jest/globals';
-import { Platform, Share } from 'react-native';
+import { Platform, Share, useColorScheme } from 'react-native';
 import { useGlobalSearchParams, usePathname, useSegments } from 'expo-router';
 import { StyleSheet } from 'react-native';
 import { fireEvent, render, renderHook, screen } from '@testing-library/react-native';
 import { holdPress } from '@congress/test-utils/fixtures/mobile-helpers';
+import { colors } from '@congress/ui/tokens';
+
+jest.mock('react-native/Libraries/Utilities/useColorScheme', () => ({ __esModule: true, default: jest.fn(() => 'light') }));
 
 // WEB_ORIGIN is read at import: pin it (and the API origin it falls back to).
 jest.mock('./config', () => ({ API_ORIGIN: 'https://api.example.com' }));
@@ -102,6 +105,17 @@ describe('ShareButton', () => {
     await render(<ShareButton testID="mine" />);
     await fireEvent.press(screen.getByTestId('mine'));
     expect(spy).toHaveBeenCalledWith({ url: 'https://api.example.com/here', title: undefined }, expect.anything());
+  });
+
+  test.each(['light', 'dark'] as const)('the icon is tinted on-masthead in %s, in a 44pt touch area', async (scheme) => {
+    jest.mocked(useColorScheme).mockReturnValue(scheme);
+    await render(<ShareButton />);
+    expect(screen.getByTestId('symbol-view').props).toMatchObject({ tintColor: colors[scheme].onMasthead, size: 22 });
+    const button = screen.getByTestId('share-button');
+    expect(StyleSheet.flatten(button.props.style).minWidth).toBe(44);
+    expect(button.props.hitSlop).toEqual({ top: 11, bottom: 11, left: 11, right: 11 });
+    expect(button.props.accessibilityLabel).toBe('Share');
+    jest.mocked(useColorScheme).mockReturnValue('light');
   });
 
   test('the button dims while a finger is on it', async () => {
