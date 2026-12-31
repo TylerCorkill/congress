@@ -67,10 +67,10 @@ export function TextLink({ href, children, token, weight = 500, external = false
 }
 
 /** Action text with its citations (bills, amendments, roll calls) as in-app links. */
-export function CitedText({ text, congress, date, token = 'control', tone = 'text' }: { text?: string | null; congress: number; date?: string | null; token?: TypeToken; tone?: ColorToken }) {
+export function CitedText({ text, congress, date, token = 'control', tone = 'text', family }: { text?: string | null; congress: number; date?: string | null; token?: TypeToken; tone?: ColorToken; family?: TextProps['family'] }) {
   const open = useOpen();
   return (
-    <Text token={token} tone={tone}>
+    <Text token={token} tone={tone} family={family}>
       {citationSegments(text, congress, date).map((s, i) =>
         s.href ? (
           <Text key={i} token={token} weight={500} tone="accent" accessibilityRole="link" onPress={() => open(s.href)}>

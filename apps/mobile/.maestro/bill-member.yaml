@@ -15,10 +15,11 @@ tags: [smoke]
 - tapOn:
     id: bill-row
     index: 0
-# The sponsor is in the bill's header, near the top once it loads.
-- extendedWaitUntil:
-    visible:
+# The sponsor is in "At a glance", under the story.
+- scrollUntilVisible:
+    element:
       id: sponsor-link
+    direction: DOWN
     timeout: 60000
 - tapOn:
     id: sponsor-link

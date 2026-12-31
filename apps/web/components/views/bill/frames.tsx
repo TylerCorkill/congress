@@ -5,6 +5,7 @@ import { useEffect, useRef, type MouseEvent } from 'react';
 import { FactList, Frame } from '@congress/ui';
 import type { BillFact, BillTab } from '@congress/core/views/bill';
 import type { LinkedGroup } from '@congress/core/ui';
+import { AT_A_GLANCE, RELATED_RECORDS } from '@congress/core/views/billWords';
 
 // The frames beside the bill's story: "At a glance" (useBillPage().facts) and "Related
 // records" (useBillPage().records). Each is left out when it has nothing.
@@ -35,7 +36,7 @@ export function BillFrames({ facts, records, tab, setTab }: { facts: BillFact[];
   return (
     <>
       {facts.length > 0 && (
-        <Frame title="At a glance">
+        <Frame title={AT_A_GLANCE}>
           <FactList
             facts={facts.map((f) => ({
               label: f.label,
@@ -60,7 +61,7 @@ export function BillFrames({ facts, records, tab, setTab }: { facts: BillFact[];
         </Frame>
       )}
       {records.length > 0 && (
-        <Frame title="Related records">
+        <Frame title={RELATED_RECORDS}>
           {records.map((g) => (
             <div key={g.section} className="border-t border-line py-3">
               <h3 className="m-0 pb-1 font-sans text-small font-normal text-muted">{g.section}</h3>
