@@ -39,6 +39,11 @@ describe('RecordHero', () => {
     width(390);
   });
 
+  test('without a number only the title is drawn', async () => {
+    await render(<RecordHero title="House vote 355" />);
+    expect(screen.getByRole('header').parent!.children).toHaveLength(1);
+  });
+
   test('without status or actions there is no empty element', async () => {
     await render(<RecordHero number="H.R. 1" title="A bill" actions={[false]} />);
     const group = screen.getByRole('header').parent!;

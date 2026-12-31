@@ -31,6 +31,7 @@ export const Short: Story = {};
 export const WithActions: Story = { args: { actions } };
 export const NoStatus: Story = { args: { status: undefined, title: AT_48 } };
 export const NumberAndTitleOnly: Story = { args: { status: undefined, actions: undefined } };
+export const NoNumber: Story = { args: { number: undefined, title: 'House vote 355', status: undefined } };
 export const Long: Story = { args: { number: 'Senate vote 274', title: AT_49 } };
 export const LongAt95: Story = { args: { number: 'S.J. Res. 61', title: AT_95, actions } };
 export const VeryLong: Story = { args: { number: 'H.J. Res. 88', title: AT_96, actions } };
