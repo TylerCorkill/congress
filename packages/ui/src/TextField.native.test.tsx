@@ -58,6 +58,11 @@ describe('TextField', () => {
     expect(screen.getByTestId('b').props.accessibilityLabel).toBeUndefined();
   });
 
+  test('the input sets no line height, which would drop the text in the box on iOS', async () => {
+    await render(<TextField label="F" />);
+    expect(StyleSheet.flatten(screen.getByLabelText('F').props.style).lineHeight).toBeUndefined();
+  });
+
   test('focus shows the accent ring on the box', async () => {
     await render(<TextField aria-label="F" />);
     expect(JSON.stringify(screen.toJSON())).not.toContain('outlineWidth');

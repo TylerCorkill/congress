@@ -90,7 +90,7 @@ export type MarginBar = { t: number; margin: number; chamber: 'House' | 'Senate'
 export const MARGIN_BARS_LABEL = 'Each roll call by date; bar height is Yes minus No';
 
 export function marginBarsScene({ bars, label = MARGIN_BARS_LABEL }: { bars: MarginBar[]; label?: string }, w: number): Scene {
-  const L = 40;
+  const L = 48; // room for "+400" in the phone app's largest chart text
   const R = 8;
   const T = 8;
   const PH = 200;

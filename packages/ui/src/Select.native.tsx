@@ -3,7 +3,7 @@ import { FlatList, KeyboardAvoidingView, Modal, Platform, Pressable, Text as RNT
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ChevronDown, Close } from './icons';
 import type { Option, PickerProps } from './Select.types';
-import { fieldBox, fieldLabel, fieldPlaceholder, fieldRing, fieldText, focusedField } from './native/field';
+import { fieldBox, fieldLabel, fieldPlaceholder, fieldRing, fieldText, focusedField, inputText } from './native/field';
 import { textOf } from './native/label';
 import { FocusRingColor } from './native/ringColor';
 import { Text, useFocusRing } from './native/Text';
@@ -160,7 +160,7 @@ function Sheet<K extends string>({
                     if (first) onPick(first.id);
                   }}
                   maxFontSizeMultiplier={maxScale.control}
-                  style={[fieldBox(t), fieldText(t), inputFocused && focusedField(t)]}
+                  style={[fieldBox(t), inputText(t), inputFocused && focusedField(t)]}
                 />
               </View>
             )}
