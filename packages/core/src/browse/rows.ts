@@ -20,6 +20,13 @@ export type RowModel = {
   title?: string | null;
   /** Shown (muted) while there's no title. */
   fallback?: string | null;
+  /** The one muted line under the title. */
+  line?: string | null;
+  /** Where it stands, in plain words ("Confirmed", "Agreed to, 51 to 50"). */
+  status?: string | null;
+  /** The row's date as shown ("Dec 11"; the year only when it isn't this year's). */
+  date?: string | null;
+  /** The old mixed line and tags, drawn until the lists move to line, status and date. */
   meta?: RowMeta | null;
   /** Status tags on the right (phones: beside the number). */
   side?: Tag[];
@@ -38,7 +45,7 @@ export type RowConfig<T, D = unknown> = {
 export const keyFor = <T, D>(cfg: RowConfig<T, D>, it: T, i: number) => (cfg.keyOf ? cfg.keyOf(it, i) : String(i));
 
 // The text "Filter this page" matches a row against.
-export const rowText = (r: RowModel) => lc([r.num || '', r.title || r.fallback, typeof r.meta === 'string' ? r.meta : '', ...(r.search || [])].join(' '));
+export const rowText = (r: RowModel) => lc([r.num || '', r.title || r.fallback, r.line, r.status, r.date, typeof r.meta === 'string' ? r.meta : '', ...(r.search || [])].join(' '));
 
 // Fetch each row's detail (6 at a time; skipped on the DEMO_KEY). Returns the map.
 export function useRowDetails<T, D>(items: T[], cfg: RowConfig<T, D>): Map<string, D | null> {
