@@ -2,7 +2,7 @@ import type { BillAction, BillAmendment, BillCosponsor, BillDetail } from '@cong
 import { AMDT_LABEL, DAY_MS, fmtDay, partyKey, PARTY_NAME, plural, toT, type PartyKey } from '../format';
 import { milestonesFromActions, SHORT_STAGE, type Progress, type Stage } from '../status';
 import type { RollCall } from '../votes';
-import { billAmendmentOutcome } from '../views/bill';
+import { billAmendmentOutcome } from '../bills';
 import { countTicks, g, line, r1, rect, text, timeTicks, type DataTable, type LegendItem, type Mark, type Scene, type Target, type Tip } from './scene';
 
 // The bill page's charts:
