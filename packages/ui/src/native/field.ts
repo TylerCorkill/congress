@@ -28,6 +28,9 @@ export function fieldText(t: Theme, tone: FieldTone = 'default', disabled = fals
   return { ...t.text('body'), color: tone === 'navy' ? t.colors.onNavy : t.colors.text };
 }
 
+/** fieldText for a TextInput: without the line height, which iOS adds above the glyphs, so the text sits low in the box. */
+export const inputText = (t: Theme, tone: FieldTone = 'default', disabled = false): TextStyle => ({ ...fieldText(t, tone, disabled), lineHeight: undefined });
+
 export function fieldPlaceholder(t: Theme, tone: FieldTone = 'default'): string {
   return tone === 'navy' ? t.colors.onNavyMuted : t.colors.muted;
 }
