@@ -3,7 +3,7 @@ import { describe, expect, test } from '@jest/globals';
 import { buttonClass, cardClass, fieldBoxFor, fieldLabelFor, fieldBox, fieldLabel } from './classes';
 import { cx } from './cx';
 import { initials, AVATAR_PX } from './Avatar.types';
-import { barWidth } from './DivergingBars.types';
+import { barMax, barWidth } from './DivergingBars.types';
 import { hasBody, hasValue } from './Card.types';
 import { pageList } from './Pagination.types';
 import { partyOf } from './Pill.types';
@@ -37,8 +37,11 @@ describe('types helpers', () => {
   });
   test('barWidth', () => {
     expect(barWidth(0, 10)).toBe(0);
-    expect(barWidth(1, 1000)).toBe(0.8);
+    // the 2px floor is each drawing's min width
+    expect(barWidth(1, 1000)).toBe(0.1);
     expect(barWidth(5, 10)).toBe(50);
+    expect(barMax([])).toBe(1);
+    expect(barMax([{ key: 'a', label: 'A', left: 3, right: 7 }])).toBe(7);
   });
   test('hasBody / hasValue', () => {
     expect(hasBody(null)).toBe(false);

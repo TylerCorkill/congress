@@ -8,7 +8,6 @@ import {
   BarRows,
   CalendarHeatmap,
   CongressBars,
-  DivergingBars,
   MarginBars,
   MarginsChart,
   MonthBars,
@@ -17,8 +16,6 @@ import {
   ProgressChart,
   RecordChart,
   ShareBar,
-  ShareBars,
-  StateTileMap,
   SupportChart,
   Treemap,
   VoteChart,
@@ -197,69 +194,5 @@ describe('bar views', () => {
   test('ShareBar draws a segment per row', async () => {
     const { toJSON } = await render(<ShareBar rows={rows} />);
     expect(toJSON()).toBeTruthy();
-  });
-});
-
-describe('plain charts', () => {
-  test('DivergingBars: labels and counts per row', async () => {
-    await render(
-      <DivergingBars
-        rows={[
-          { key: 'x', label: 'Health', left: 12, right: 3 },
-          { key: 'y', label: <>Tax</>, left: 0, right: 1500 },
-        ]}
-        leftLabel="Democrats"
-        rightLabel="Republicans"
-        middleLabel="Area"
-        leftColor="var(--c-D)"
-        rightColor="var(--c-R)"
-        caption="By area"
-      />,
-    );
-    expect(screen.getByLabelText('Health: Democrats 12, Republicans 3')).toBeTruthy();
-    expect(screen.getByLabelText('y: Democrats 0, Republicans 1,500')).toBeTruthy();
-    expect(screen.getByLabelText('By area')).toBeTruthy();
-  });
-
-  test('ShareBars: shares, a reference mark and custom value text', async () => {
-    await render(
-      <ShareBars
-        color="var(--c-D)"
-        scale={0.8}
-        rows={[
-          { key: 'a', label: 'Dems', value: 0.4, mark: 0.5 },
-          { key: 'b', label: <>Reps</>, value: 0.6, text: <Text>custom</Text> },
-        ]}
-      />,
-    );
-    expect(screen.getByLabelText('Dems: 40%, reference 50%')).toBeTruthy();
-    expect(screen.getByLabelText('b: 60%')).toBeTruthy();
-    expect(screen.getByText('custom')).toBeTruthy();
-  });
-
-  test('StateTileMap: tiles link through the navigator, others are static', async () => {
-    const { navigator } = await renderWithStore(
-      <StateTileMap
-        aria-label="Bills by state"
-        legend={['Less', 'More']}
-        tiles={[
-          { code: 'OR', col: 1, row: 1, value: 10, label: 'Oregon', href: '/members?state=OR', current: true },
-          { code: 'WA', col: 2, row: 1, value: 5, text: '5.0', label: 'Washington' },
-          { code: 'AK', col: 3, row: 1, value: null, label: 'Alaska' },
-          { code: 'HI', col: 4, row: 1, value: 1, label: 'Hawaii' },
-        ]}
-      />,
-    );
-    await fireEvent(screen.getByLabelText('Bills by state'), 'layout', { nativeEvent: { layout: { width: 900 } } });
-    await fireEvent.press(screen.getByRole('link', { name: 'OR 10. Oregon' }));
-    expect(navigator.push).toHaveBeenCalledWith('/members?state=OR');
-    expect(screen.getByLabelText('WA 5.0. Washington')).toBeTruthy();
-    expect(screen.getByLabelText('AK . Alaska')).toBeTruthy();
-    expect(screen.getByText('Less', { includeHiddenElements: true })).toBeTruthy();
-  });
-
-  test('StateTileMap with the default legend and no layout yet', async () => {
-    await renderWithStore(<StateTileMap aria-label="m" tiles={[]} />);
-    expect(screen.getByText('Fewer', { includeHiddenElements: true })).toBeTruthy();
   });
 });

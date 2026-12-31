@@ -4,10 +4,10 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { DivergingBars, Party, SegmentedControl, ShareBars, sharePct, StateTileMap, type StateTile } from '@congress/ui';
 import { type Fingerprint, type FPBill, type FPMember } from '@congress/core/fingerprint';
-import { byPartyRows, compareBlurb, compareRows, delegationRows, PARTY_COLOR, shareOfAreasRows, stateTiles } from '@congress/core/charts/fingerprint';
+import { byPartyRows, compareBlurb, compareLineNote, compareRows, delegationRows, HALF_LINE_NOTE, PARTY_COLOR, shareOfAreasRows, stateTiles } from '@congress/core/charts/fingerprint';
 import { displayName, PARTY_NAME, type PartyKey } from '@congress/core/format';
 import { memberHref } from '@congress/core/routes';
-import { LegendItems, Panel, PanelHead } from '../page';
+import { Panel, PanelHead } from '../page';
 import { Avatar, photoUrl } from '../ui';
 
 // The scope-specific panels of /fingerprint/{congress}: By party and By state (whole
@@ -65,9 +65,9 @@ export function ShareOfAreas({ fp, party, bills, all }: { fp: Fingerprint; party
     <Panel className="flex flex-col gap-3.5" label="Share of each area">
       <PanelHead
         title="Share of each area"
-        blurb={`Of all bills in a policy area this Congress, the share ${PARTY_NAME[party]} sponsored. The line marks half. Areas with at least 20 bills.`}
+        blurb={`Of all bills in a policy area this Congress, the share ${PARTY_NAME[party]} sponsored. Areas with at least 20 bills.`}
       />
-      <ShareBars rows={rows} color={PARTY_COLOR[party]} />
+      <ShareBars rows={rows} color={PARTY_COLOR[party]} lineNote={HALF_LINE_NOTE} />
     </Panel>
   );
 }
@@ -165,7 +165,7 @@ export function Compare({
     ...r,
     text: (
       <>
-        <b className="font-semibold text-ink">{sharePct(r.value)}</b> vs {sharePct(r.mark)}
+        <b className="font-bold text-ink">{sharePct(r.value)}</b> vs {sharePct(r.mark)}
       </>
     ),
   }));
@@ -173,13 +173,7 @@ export function Compare({
   return (
     <Panel className="flex flex-col gap-3" label={title}>
       <PanelHead title={title} blurb={compareBlurb(who, against)} />
-      <LegendItems
-        items={[
-          { label: who, color: 'var(--mark)', shape: 'square' },
-          { label: against.replace(/^the /, 'The '), color: 'var(--text)', shape: 'diamond' },
-        ]}
-      />
-      <ShareBars rows={rows} color="var(--mark)" scale={scale} labelWidth="md:grid-cols-[minmax(0,12rem)_minmax(0,1fr)_5.5rem]" />
+      <ShareBars rows={rows} color="var(--mark)" barLabel={who} lineNote={compareLineNote(against)} scale={scale} labelWidth="@xl:grid-cols-[minmax(0,12rem)_minmax(0,1fr)_7rem]" />
     </Panel>
   );
 }

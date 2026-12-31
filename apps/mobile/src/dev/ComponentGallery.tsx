@@ -406,7 +406,9 @@ function Presentational() {
       </Group>
       <Group fill title="ShareBars" stories={ShareBarsStories as StoryModule}>
         <ShareBars
-          color="var(--c-R)"
+          color="var(--mark)"
+          barLabel="Oregon"
+          lineNote="The line marks the share for the whole Congress."
           scale={0.2}
           rows={[
             { key: 'h', label: 'Health', value: 0.12, mark: 0.09, text: <Text token="control" tone="muted" num>12% vs 9%</Text> },

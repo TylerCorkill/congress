@@ -184,36 +184,62 @@ describe('DivergingBars', () => {
     { key: 'a', label: 'Health', left: 10, right: 5 },
     { key: 'b', label: 'Tax', left: 0, right: 1500 },
   ];
-  test('renders a table with both counts per row', () => {
-    render(<DivergingBars rows={rows} leftLabel="Dems" rightLabel="Reps" middleLabel="Area" leftColor="red" rightColor="blue" caption="Bills" className="x" />);
-    expect(screen.getByRole('region', { name: 'Bills' })).toHaveClass('x');
+  test('a table with both counts per row, square bars on one scale and no bar for 0', () => {
+    const { container } = render(<DivergingBars rows={rows} leftLabel="Dems" rightLabel="Reps" middleLabel="Area" leftColor="red" rightColor="blue" caption="Bills" className="x" />);
+    expect(screen.getByRole('table', { name: 'Bills' })).toBeInTheDocument();
+    expect(container.firstChild).toHaveClass('x', '@container');
     expect(screen.getByRole('rowheader', { name: 'Tax' })).toBeInTheDocument();
-    expect(screen.getByText('1,500')).toBeInTheDocument();
     expect(screen.getByRole('columnheader', { name: 'Area' })).toBeInTheDocument();
+    expect(screen.getByText('1,500')).toHaveStyle({ width: '5ch' });
+    const bars = container.querySelectorAll<HTMLElement>('[style*="background"]');
+    // three: Tax has no Democrats
+    expect(Array.from(bars, (b) => b.style.background)).toEqual(['red', 'blue', 'blue']);
+    expect(bars[1].style.width).toBe(`${(5 / 1500) * 100}%`);
+    expect(bars[1]).toHaveClass('min-w-0.5');
+    expect(bars[1].className).not.toMatch(/rounded/);
+    expect(screen.getAllByRole('row')[1]).toHaveClass('border-t');
   });
   test('defaults: no caption, empty rows', () => {
     render(<DivergingBars rows={[]} leftLabel="L" rightLabel="R" leftColor="a" rightColor="b" />);
-    expect(screen.getByRole('region', { name: 'Chart' })).toBeInTheDocument();
+    expect(screen.getByRole('table')).not.toHaveAccessibleName();
   });
 });
 
 describe('ShareBars', () => {
-  test('percent text by default, custom text and marks', () => {
+  test('percent text by default, custom text, and a legend with the tick in words', () => {
     const { container } = render(
       <ShareBars
         color="red"
+        lineNote="The line marks half."
+        barLabel="Oregon"
         scale={0.5}
         className="x"
         rows={[
           { key: 'a', label: 'A', value: 0.25, mark: 0.5 },
-          { key: 'b', label: 'B', value: 0.1, text: 'ten' },
+          { key: 'b', label: 'B', value: 0.001, text: 'tiny' },
+          { key: 'c', label: 'C', value: 0 },
         ]}
       />,
     );
     expect(screen.getByText('25%')).toBeInTheDocument();
-    expect(screen.getByText('ten')).toBeInTheDocument();
-    expect(container.querySelectorAll('li')).toHaveLength(2);
-    expect(container.querySelector('ul')).toHaveClass('x');
+    expect(screen.getByText('tiny')).toBeInTheDocument();
+    expect(screen.getByText('The line marks half.')).toBeInTheDocument();
+    expect(screen.getByText('Oregon')).toBeInTheDocument();
+    expect(container.querySelectorAll('li')).toHaveLength(3);
+    expect(container.firstChild).toHaveClass('x', '@container');
+    // no track behind a bar, and none for 0
+    expect(container.querySelectorAll('li .bg-surface-2')).toHaveLength(0);
+    const fills = container.querySelectorAll<HTMLElement>('li [style*="background"]');
+    expect(fills).toHaveLength(2);
+    expect(fills[1]).toHaveClass('min-w-0.5');
+  });
+  test('no legend without a mark', () => {
+    render(<ShareBars color="red" lineNote="The line marks half." rows={[{ key: 'a', label: 'A', value: 1 }]} />);
+    expect(screen.queryByText('The line marks half.')).toBeNull();
+  });
+  test('the legend needs no bar label', () => {
+    const { container } = render(<ShareBars color="red" lineNote="The line marks half." rows={[{ key: 'a', label: 'A', value: 1, mark: 0.5 }]} />);
+    expect(container.querySelectorAll('p > span')).toHaveLength(1);
   });
 });
 

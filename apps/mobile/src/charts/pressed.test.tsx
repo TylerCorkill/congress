@@ -6,7 +6,7 @@ import type { Scene } from '@congress/core/charts/scene';
 import { ChartBox } from './frame';
 import { SceneView } from './draw';
 import { ChartTipLayer, hideChartTip } from './tip';
-import { BarRows, DivergingBars, StateTileMap } from './index';
+import { BarRows } from './index';
 
 const flat = (el: { props: { style?: unknown } }) => StyleSheet.flatten(el.props.style as never) as Record<string, unknown>;
 
@@ -22,15 +22,6 @@ describe('pressed states', () => {
     expect(screen.getByRole('button', { name: 'Hide table' })).toBeTruthy();
   });
 
-  test('a state tile link dims while pressed', async () => {
-    await renderWithStore(<StateTileMap aria-label="map" tiles={[{ code: 'OR', col: 1, row: 1, value: 10, label: 'Oregon', href: '/members?state=OR' }]} />);
-    await fireEvent(screen.getByLabelText('map'), 'layout', { nativeEvent: { layout: { width: 900 } } });
-    const tile = screen.getByRole('link', { name: 'OR 10. Oregon' });
-    expect(flat(tile).opacity).toBeUndefined();
-    await holdPress(fireEvent, tile);
-    expect(flat(screen.getByRole('link', { name: 'OR 10. Oregon' })).opacity).toBe(0.7);
-  });
-
   test('a pickable bar row that is not selected shades while pressed', async () => {
     await render(<BarRows rows={[{ key: 'a', label: 'Alpha', n: 5, color: 'var(--c-D)' }]} onPick={jest.fn()} />);
     const row = screen.getByRole('button', { name: 'Alpha: 5' });
@@ -39,10 +30,6 @@ describe('pressed states', () => {
     expect(flat(screen.getByRole('button', { name: 'Alpha: 5' })).backgroundColor).not.toBe('transparent');
   });
 
-  test('DivergingBars needs no middle label', async () => {
-    await render(<DivergingBars rows={[{ key: 'x', label: 'Health', left: 1, right: 2 }]} leftLabel="D" rightLabel="R" leftColor="var(--c-D)" rightColor="var(--c-R)" />);
-    expect(screen.getByLabelText('Health: D 1, R 2')).toBeTruthy();
-  });
 });
 
 // Two rects 5pt apart (A is bigger) and a third that straddles nothing.

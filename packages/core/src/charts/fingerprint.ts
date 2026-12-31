@@ -48,12 +48,6 @@ export function byPartyRows(fp: Fingerprint, bills: FPBill[]) {
   };
 }
 
-/** DivergingBars' scale: the largest count either side, and a bar's width as a fraction. */
-export const divergingScale = (rows: { left: number; right: number }[]) => {
-  const max = Math.max(1, ...rows.map((r) => Math.max(r.left, r.right)));
-  return (n: number) => (n ? Math.max(0.008, n / max) : 0);
-};
-
 /** A party: its share of each area with at least 20 bills (ShareBars rows, marked at half). */
 export function shareOfAreasRows(fp: Fingerprint, bills: FPBill[], all: FPBill[]) {
   const mine = byArea(fp, bills);
@@ -63,9 +57,6 @@ export function shareOfAreasRows(fp: Fingerprint, bills: FPBill[], all: FPBill[]
     .map(([name, n]) => ({ key: name, label: name, value: (mine.get(name) || 0) / n, mark: 0.5 }))
     .sort((a, b) => b.value - a.value);
 }
-
-/** ShareBars' position of a share on a bar that stands for `scale` (0 to 1). */
-export const shareAt = (f: number, scale = 1) => Math.min(1, Math.max(0, f) / scale);
 
 export type StateTileData = { code: string; col: number; row: number; value: number | null; text?: string; label: string; href?: string; current?: boolean };
 
@@ -164,3 +155,8 @@ export function compareRows(fp: Fingerprint, bills: FPBill[], base: FPBill[]) {
 
 export const compareBlurb = (who: string, against: string) =>
   `Share of bills in each policy area (${NO_AREA.toLowerCase()} left out). A bar past the line: a bigger share of ${who}’s bills than of ${against}’s.`;
+
+/** What the line across a ShareBars bar stands for: half (a party's share of each area)... */
+export const HALF_LINE_NOTE = 'The line marks half.';
+/** ...or the group the bars are compared with. */
+export const compareLineNote = (against: string) => `The line marks the share for ${against}.`;

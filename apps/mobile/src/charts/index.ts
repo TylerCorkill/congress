@@ -2,7 +2,6 @@
 // @congress/core/charts/*; see CLAUDE.md "Charts".
 export { AmendmentLegend, PartyBars, ProgressChart, SupportChart, VoteChart } from './bill';
 export { BarRows, CalendarHeatmap, CongressBars, MarginBars, MarginsChart, MonthBars, PartyMap, RecordChart, ShareBar, Treemap } from './viz';
-export { DivergingBars, ShareBars, StateTileMap, type DivergingRow, type ShareRow, type StateTile } from './plain';
 export { SeatChart } from './seats';
 export { ChartBox, ChartToggle, DataTableView, Legend, useChartWidth } from './frame';
 export { SceneView, useChartFontScale } from './draw';
