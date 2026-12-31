@@ -267,7 +267,8 @@ export function AsideCard({ title, children }: { title: string; children: ReactN
 }
 
 /** A tappable line of text (a link). */
-export function LinkText({ href, children, sub, token = 'control' }: { href?: string | null; children: string; sub?: string | null; token?: 'control' | 'body' | 'small' }) {
+/** `inline`: beside words of its own line, so underlined, since colour alone doesn't set it apart. */
+export function LinkText({ href, children, sub, token = 'control', inline }: { href?: string | null; children: string; sub?: string | null; token?: 'control' | 'body' | 'small'; inline?: boolean }) {
   const go = useGo();
   const external = !!href && /^https?:/i.test(href);
   if (!href)
@@ -291,7 +292,7 @@ export function LinkText({ href, children, sub, token = 'control' }: { href?: st
       onPress={() => go(href)}
       style={({ pressed }) => ({ minHeight: MIN_TOUCH, justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
     >
-      <Text token={token} tone="accent">
+      <Text token={token} tone="accent" style={inline ? { textDecorationLine: 'underline' } : undefined}>
         {external ? `${children} \u2197\uFE0E` : children}
       </Text>
       {sub ? (

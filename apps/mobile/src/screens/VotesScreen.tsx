@@ -8,7 +8,7 @@ import type { VoteListRow, VoteRow } from '@congress/core/votes';
 import { Button, DetailLayout, Empty, FactList, Frame, Loading, Notice, Pager, RecordSection, SearchField, SegmentedControl, Select, shownFacts, VoteList } from '@congress/ui';
 import { Text, useTheme } from '@congress/ui/native';
 import { MarginBars, PartyMap } from '~/charts';
-import { ChartFigure, CongressPicker, FilterGroup, FilterPanel, FiltersButton, KeyRequired, LegendItems, PageHeader, ScreenScroll, Sheet, useScrollTo } from './kit';
+import { ChartFigure, CongressPicker, FilterGroup, FilterPanel, FiltersButton, KeyRequired, LegendItems, NothingYet, PageHeader, ScreenScroll, Sheet, useScrollTo } from './kit';
 
 // /votes: House and Senate roll calls of one session. useVotesView (@congress/core/views/votes)
 // drawn natively, saying what the web page says: the intro, the party-line map on request and
@@ -42,27 +42,32 @@ export function VotesScreen(props: VotesParams) {
           {e}
         </Notice>
       ))}
-      <DetailLayout
-        aside={
-          shownFacts(facts).length ? (
-            <Frame title={title}>
-              <FactList facts={facts} />
-            </Frame>
-          ) : undefined
-        }
-      >
-        <PartyLine v={v} />
-        <View style={{ gap: t.spacing.unit * 3 }}>
-          <Margins v={v} />
-          {!loading && sort === 'margin' && (demoKey ? houseTotal > 0 : houseLoaded < houseTotal) ? (
-            <Text token="small" tone="muted">
-              {demoKey
-                ? 'House margins need each vote’s detail, which the demo key can’t afford: House roll calls sort last.'
-                : `Loading House tallies to sort by margin: ${houseLoaded.toLocaleString()} of ${houseTotal.toLocaleString()}.`}
-            </Text>
-          ) : null}
-        </View>
-      </DetailLayout>
+      {/* Nothing voted on yet: no counts and no charts to draw from nothing. */}
+      {!v.notYet && (
+        <DetailLayout
+          aside={
+            shownFacts(facts).length ? (
+              <Frame title={title}>
+                <FactList facts={facts} />
+              </Frame>
+            ) : undefined
+          }
+        >
+          {v.noVotes ? null : <PartyLine v={v} />}
+          {v.noVotes ? null : (
+            <View style={{ gap: t.spacing.unit * 3 }}>
+              <Margins v={v} />
+              {!loading && sort === 'margin' && (demoKey ? houseTotal > 0 : houseLoaded < houseTotal) ? (
+                <Text token="small" tone="muted">
+                  {demoKey
+                    ? 'House margins need each vote’s detail, which the demo key can’t afford: House roll calls sort last.'
+                    : `Loading House tallies to sort by margin: ${houseLoaded.toLocaleString()} of ${houseTotal.toLocaleString()}.`}
+                </Text>
+              ) : null}
+            </View>
+          )}
+        </DetailLayout>
+      )}
       <ListSection title={v.listHeading} offset={v.offset}>
         <SearchField label={VOTES_TEXT.filterLabel} value={v.pageFilter} onChange={v.setPageFilter} />
         <View style={{ gap: 6 }}>
@@ -87,7 +92,7 @@ export function VotesScreen(props: VotesParams) {
           <Loading msg="Loading roll calls…" />
         ) : (
           <>
-            {v.page.length ? <VoteList votes={v.items.map(listVote)} /> : <Empty>{errors.length ? 'No roll calls loaded.' : 'No roll calls match.'}</Empty>}
+            {v.page.length ? <VoteList votes={v.items.map(listVote)} /> : v.notYet ? <NothingYet {...v.notYet} /> : <Empty>{v.emptyText}</Empty>}
             <Pager offset={v.offset} size={v.pageSize} total={v.sorted.length} hrefFor={v.pageHref} />
           </>
         )}

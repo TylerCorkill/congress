@@ -8,7 +8,7 @@ import { Button, ComboBox, LinkButton, Loading, Pagination, Party, ProgressBar, 
 import { Text, useTheme } from '@congress/ui/native';
 import { ErrorBox } from '~/components/common';
 import { BillStage } from '../bills';
-import { ago, Breadcrumbs, KeyRequired, LegendItems, PageHeader, Panel, PanelHead, RowLink, rowStyle, ScreenScroll, TextLink, useClock, useScrollTo } from '../kit';
+import { ago, Breadcrumbs, KeyRequired, LegendItems, NothingYet, PageHeader, Panel, PanelHead, RowLink, rowStyle, ScreenScroll, TextLink, useClock, useScrollTo } from '../kit';
 import { ByParty, Compare, Delegation, ShareOfAreas, StateMap } from './panels';
 import { FingerprintCharts } from './shared';
 
@@ -157,6 +157,16 @@ function FingerprintBody({ v, area }: { v: ReturnType<typeof useFingerprintView>
               The first load of a Congress reads every member’s sponsored legislation from congress.gov, which can take ten minutes; you can leave this screen and come back. After that it’s cached on the server ({congress === currentCongress() ? 'for a day' : 'for 30 days'}).
             </Text>
           ) : null}
+        </Panel>
+      </>
+    );
+
+  if (v.notYet)
+    return (
+      <>
+        {top}
+        <Panel>
+          <NothingYet {...v.notYet} />
         </Panel>
       </>
     );

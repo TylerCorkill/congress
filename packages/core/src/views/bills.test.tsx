@@ -1,17 +1,22 @@
-import { afterEach, describe, expect, test } from '@jest/globals';
+import { afterEach, beforeEach, describe, expect, jest, test } from '@jest/globals';
 import { act, waitFor } from '@testing-library/react';
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
+import { holdDate } from '@congress/test-utils/clock';
 import { renderHookWithStore } from '@congress/test-utils/render';
 import { billDetail, billDetailSparse, billEnvelope, billListItem, billListItemSparse, billsEnvelope } from '@congress/test-utils/fixtures/bills';
-import { currentCongress } from '../format';
 import { parseBillsParams, type BillsParams } from '../routeParams';
 import { useBillsView } from './bills';
 
 let stub: FetchStub;
-afterEach(() => stub?.restore());
+beforeEach(() => holdDate());
+afterEach(() => {
+  stub?.restore();
+  jest.useRealTimers();
+});
 
 const params = (sp: Record<string, string> = {}) => parseBillsParams(sp);
-const C = currentCongress();
+// The fixtures' Congress; the date is held there.
+const C = 119;
 
 const items = [
   billListItem({ number: '1', latestAction: { actionDate: '2025-01-01', text: 'Older action' } }),

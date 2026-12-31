@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { lc, ordinal } from '@congress/core/format';
 import { HUB, useCollectionView } from '@congress/core/browse/collection';
 import { Button, Notice, SearchField, SegmentedControl, Select } from '@congress/ui';
-import { ErrorBox, Loading, Pagination } from '../ui';
+import { ErrorBox, Loading, Pagination, PreviousLink } from '../ui';
 import { CongressPicker, PageHeader, Panel } from '../page';
 import { COLLECTION_VIZ } from './collections';
 import { ItemList } from './common';
@@ -98,7 +98,7 @@ export function CollectionView({ colKey, params }: { colKey: string; params: Rec
           congress.gov has {lc(col.title)} from the {ordinal(col.minCongress!)} Congress on, so this shows the {ordinal(congress)}.
         </Notice>
       )}
-      {Viz && q.data && (
+      {Viz && v.items.length > 0 && (
         <>
           {/* Phones fold the charts away behind one button (PhoneCollection). */}
           <Button className="min-h-11 md:hidden" onPress={() => setChartsOpen((o) => !o)} aria-expanded={chartsOpen}>
@@ -136,6 +136,11 @@ export function CollectionView({ colKey, params }: { colKey: string; params: Rec
                 )
               }
             />
+            {v.previous && (
+              <div>
+                <PreviousLink to={v.previous} />
+              </div>
+            )}
             {v.paged && <Pagination offset={v.offset} size={v.size} total={v.total} hrefFor={v.pageHref} />}
           </>
         )}

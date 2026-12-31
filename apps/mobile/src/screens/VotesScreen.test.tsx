@@ -199,11 +199,27 @@ describe('VotesScreen', () => {
     expect(screen.queryByText('This year')).toBeNull();
   });
 
+  test('House only, before the 115th Congress: says why, with no charts and nothing asked for', async () => {
+    stub = stubFetch({});
+    await renderWithStore(<VotesScreen {...params({ congress: '114', chamber: 'house' })} />);
+    expect((await screen.findAllByText('House votes are available from the 115th Congress (2017) on.')).length).toBe(1);
+    expect(screen.queryByText('Where the parties split')).toBeNull();
+    expect(screen.queryByText('Margin of each vote')).toBeNull();
+    expect(stub.calls).toEqual([]);
+  });
+
   test('empty lists, and no tallies yet', async () => {
     stub = stubFetch({ [`${H}/2`]: { body: houseVotesEnvelope([]) }, [`/api/votes/senate/${C}/2`]: { body: { votes: [] } } });
     await renderWithStore(<VotesScreen {...params()} />);
+    expect(await screen.findByText(/^No roll calls in the 2nd session of the \d+th Congress yet\.$/)).toBeTruthy();
+    // nothing voted on: no chart sections to offer
+    expect(screen.queryByText('Margin of each vote')).toBeNull();
+  });
+
+  test('a result filter that leaves nothing says nothing matches', async () => {
+    stub = stubFetch({ ...routes(), [`/api/votes/senate/${C}/2`]: { body: senateVoteList({ votes: [] }) }, [`${H}/2`]: { body: houseVotesEnvelope([{ ...houseVoteListItem({ congress: C, sessionNumber: 2 }), result: 'Passed' }]) } });
+    await renderWithStore(<VotesScreen {...params({ result: 'failed' })} />);
     expect(await screen.findByText('No roll calls match.')).toBeTruthy();
-    expect(screen.getByText('No tallies loaded yet.')).toBeTruthy();
   });
 
   test('margin sort says how far the tallies have got; loading every tally can be asked for', async () => {
@@ -236,9 +252,10 @@ describe('VotesScreen', () => {
   });
 
   test('on the demo key with no tallies the margin chart asks for a key', async () => {
-    stub = stubFetch({ [`${H}/2`]: { body: houseVotesEnvelope([]) }, [`/api/votes/senate/${C}/2`]: { body: { votes: [] } } });
-    await renderWithStore(<VotesScreen {...params()} />, { config: { demoKey: true } });
-    await screen.findByText('No roll calls match.');
+    stub = stubFetch(routes());
+    // House tallies need each vote's detail, so there is nothing to chart
+    await renderWithStore(<VotesScreen {...params({ chamber: 'house' })} />, { config: { demoKey: true } });
+    await loaded();
     expect(screen.getAllByTestId('key-required')).toHaveLength(2);
   });
 });

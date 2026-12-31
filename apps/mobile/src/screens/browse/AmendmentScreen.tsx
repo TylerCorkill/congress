@@ -25,7 +25,7 @@ export function AmendmentScreen({ congress, type, number }: { congress: number; 
               target && (
                 <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 6 }}>
                   <Text tone="muted">Amends</Text>
-                  <LinkText href={target.href} token="body">
+                  <LinkText href={target.href} token="body" inline>
                     {target.label}
                   </LinkText>
                   {target.title ? <Text tone="muted">{target.title}</Text> : null}

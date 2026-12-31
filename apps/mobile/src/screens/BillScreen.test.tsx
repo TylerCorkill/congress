@@ -1,7 +1,8 @@
-import { afterEach, describe, expect, jest, test } from '@jest/globals';
+import { afterEach, beforeEach, describe, expect, jest, test } from '@jest/globals';
 import { Dimensions, ScrollView, StyleSheet, type ScaledSize } from 'react-native';
 import { act, fireEvent, renderWithStore, screen, waitFor } from '@congress/test-utils/native';
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
+import { holdDate } from '@congress/test-utils/clock';
 import { pressInAll, scrollAndRefresh, tapAll } from '@congress/test-utils/fixtures/mobile-helpers';
 import { actionsEnvelope, billAction, billActionFull, billDetail, billDetailSparse, billEnvelope } from '@congress/test-utils/fixtures/bills';
 import { houseVoteEnvelope } from '@congress/test-utils/fixtures/houseVotes';
@@ -39,9 +40,12 @@ function BillScreen(props: ComponentProps<typeof Screen_>) {
 jest.mock('~/charts', () => require('@congress/test-utils/fixtures/mobile-stubs').stubCharts(jest.requireActual('~/charts')));
 
 let stub: FetchStub;
+// The fixtures are the 119th Congress's: today is held there.
+beforeEach(() => holdDate());
 afterEach(() => {
   stub?.restore();
   jest.restoreAllMocks();
+  jest.useRealTimers();
 });
 
 const P = '/api/cg/bill/119/hr/1';

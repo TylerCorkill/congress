@@ -1,21 +1,25 @@
-import { afterEach, describe, expect, jest, test } from '@jest/globals';
+import { afterEach, beforeEach, describe, expect, jest, test } from '@jest/globals';
 import { AccessibilityInfo, Dimensions, FlatList, Platform, StyleSheet, type ScaledSize } from 'react-native';
 import * as WebBrowser from 'expo-web-browser';
 import { act, fireEvent, renderWithStore, screen, waitFor } from '@congress/test-utils/native';
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
+import { holdDate } from '@congress/test-utils/clock';
 import { pressInAll, scrollAndRefresh } from '@congress/test-utils/fixtures/mobile-helpers';
 import { billDetail, billDetailSparse, billEnvelope, billListItem, billListItemSparse, billsEnvelope } from '@congress/test-utils/fixtures/bills';
-import { congressFirstYear, currentCongress, fmtDate, ordinal } from '@congress/core/format';
+import { congressFirstYear, fmtDate, ordinal } from '@congress/core/format';
 import { parseBillsParams } from '@congress/core/routeParams';
 import { BillsScreen } from './BillsScreen';
 
-const C = currentCongress();
+// The fixtures' Congress; the date is held there.
+const C = 119;
 
 let stub: FetchStub;
 const start = Dimensions.get('window');
 // A window of this width; screens on show are told, as they are by a rotation.
 const sized = (width: number, fontScale = 1) => act(() => Dimensions.set({ window: { width, height: 900, scale: 2, fontScale } }));
+beforeEach(() => holdDate());
 afterEach(async () => {
+  jest.useRealTimers();
   await act(() => Dimensions.set({ window: start }));
   stub?.restore();
   jest.restoreAllMocks();
@@ -181,7 +185,7 @@ describe('BillsScreen', () => {
     expect(await screen.findByText(/boom/)).toBeTruthy();
     stub.restore();
     stub = stubFetch({ [`/api/cg/bill/${C}`]: { body: billsEnvelope([]) } });
-    await renderWithStore(<BillsScreen params={params()} />);
+    await renderWithStore(<BillsScreen params={params({ from: '2025-02-01' })} />);
     expect(await screen.findByText('No bills match these filters.')).toBeTruthy();
   });
 

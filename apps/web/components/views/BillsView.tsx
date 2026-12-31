@@ -6,7 +6,7 @@ import { CountList, Empty, Frame, LoadingRows, Pager, RadioGroup, RecordList, Se
 import { BILL_LIMITS, billSortOptions, billTypeOptions, useBillsView, type BillsChamber, type BillsParams } from '@congress/core/views/bills';
 import { useCongressCounts } from '@congress/core/views/congressCounts';
 import { CongressPicker, FilterChips, ListPage, MoreFilters, PageHeader } from '../page';
-import { ErrorBox } from '../ui';
+import { ErrorBox, NothingYet } from '../ui';
 
 // The Bills list. Data, params and filters come from useBillsView (@congress/core/views/bills).
 
@@ -27,7 +27,7 @@ export function BillsView(props: BillsParams) {
   if (v.body === 'loading') body = <LoadingRows rows={6} label="Loading bills…" />;
   else if (v.body === 'error') body = <ErrorBox error={query.error} />;
   else if (v.body === 'counting') body = <LoadingRows rows={6} label={v.countingText} />;
-  else if (v.body === 'empty') body = <Empty>{v.needle ? 'No bills on this page match.' : 'No bills match these filters.'}</Empty>;
+  else if (v.body === 'empty') body = v.notYet ? <NothingYet {...v.notYet} /> : <Empty>{v.needle ? 'No bills on this page match.' : 'No bills match these filters.'}</Empty>;
   else body = <RecordList records={records} statusLayout="sentence" />;
 
   return (

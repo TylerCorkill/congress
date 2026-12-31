@@ -10,7 +10,7 @@ import { useFingerprintView, type FingerprintParams } from '@congress/core/views
 import { BillStage } from '../bills';
 import { Breadcrumbs, KeyRequired, LegendItems, PageHeader, Panel, PanelHead } from '../page';
 import { ago, useClock } from '../shell/Chrome';
-import { ErrorBox, Loading } from '../ui';
+import { ErrorBox, Loading, NothingYet } from '../ui';
 import { FingerprintCharts } from './shared';
 import { ByParty, Compare, Delegation, ShareOfAreas, StateMap } from './panels';
 
@@ -140,6 +140,16 @@ export function FingerprintView(props: FingerprintParams) {
               The first load of a Congress reads every member’s sponsored legislation from congress.gov, which can take ten minutes; you can leave this page and come back. After that it’s cached on the server ({congress === currentCongress() ? 'for a day' : 'for 30 days'}).
             </p>
           )}
+        </Panel>
+      </>
+    );
+
+  if (v.notYet)
+    return (
+      <>
+        {top}
+        <Panel>
+          <NothingYet {...v.notYet} />
         </Panel>
       </>
     );

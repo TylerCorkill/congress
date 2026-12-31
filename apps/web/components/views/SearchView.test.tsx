@@ -1,14 +1,20 @@
-import { afterEach, describe, expect, test } from '@jest/globals';
+import { afterEach, beforeEach, describe, expect, jest, test } from '@jest/globals';
 import userEvent from '@testing-library/user-event';
 import { renderWithStore, screen, waitFor, within } from '@congress/test-utils/render';
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
+import { holdDate } from '@congress/test-utils/clock';
 import { billDetail, billDetailSparse, billEnvelope } from '@congress/test-utils/fixtures/bills';
 import { memberListItem, memberListItemHouse, membersEnvelope } from '@congress/test-utils/fixtures/members';
 import { currentCongress } from '@congress/core/format';
 import { SearchView } from './SearchView';
 
 let stub: FetchStub;
-afterEach(() => stub?.restore());
+// The fixtures are the 119th Congress's: today is held there.
+beforeEach(() => holdDate());
+afterEach(() => {
+  stub?.restore();
+  jest.useRealTimers();
+});
 
 describe('SearchView', () => {
   test('an empty search shows the form and the examples', () => {

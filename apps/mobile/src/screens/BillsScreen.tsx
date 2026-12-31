@@ -9,7 +9,7 @@ import { MIN_TOUCH, Screen, StackRows, Text, useLargeText, useTheme } from '@con
 import { useAnnounce } from '~/announce';
 import { hideChartTip } from '~/charts';
 import { ErrorBox, openExternal } from '~/components/common';
-import { CongressPicker, DemoBanner, FilterChips, FilterGroup, FilterPanel, FiltersButton, Footer, PageHeader, RELAYOUT_MS, Sheet, STACK_FROM, TextLink } from './kit';
+import { CongressPicker, DemoBanner, FilterChips, FilterGroup, FilterPanel, FiltersButton, Footer, NothingYet, PageHeader, RELAYOUT_MS, Sheet, STACK_FROM, TextLink } from './kit';
 import { useSideInsets } from '~/insets';
 
 // The Bills list (/): useBillsView (@congress/core/views/bills) drawn natively, saying what
@@ -49,7 +49,7 @@ export function BillsScreen({ params }: { params: BillsParams }) {
   if (v.body === 'loading') empty = <LoadingRows rows={6} label="Loading bills…" />;
   else if (v.body === 'error') empty = <ErrorBox error={query.error} />;
   else if (v.body === 'counting') empty = <LoadingRows rows={6} label={v.countingText} />;
-  else if (v.body === 'empty') empty = <Empty>{v.needle ? 'No bills on this page match.' : 'No bills match these filters.'}</Empty>;
+  else if (v.body === 'empty') empty = v.notYet ? <NothingYet {...v.notYet} /> : <Empty>{v.needle ? 'No bills on this page match.' : 'No bills match these filters.'}</Empty>;
 
   const header = (
     <View style={{ gap: 16, paddingBottom: 12 }} onLayout={keep.onHeaderLayout}>

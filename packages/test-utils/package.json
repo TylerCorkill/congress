@@ -10,6 +10,7 @@
     "./jest/jsdom": "./jest/jsdom.cjs",
     "./jest/expo": "./jest/expo.cjs",
     "./jest/shared": "./jest/shared.cjs",
+    "./clock": "./src/clock.ts",
     "./fetchStub": "./src/fetchStub.ts",
     "./render": "./src/render.tsx",
     "./native": "./src/native.tsx",

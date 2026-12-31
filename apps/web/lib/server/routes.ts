@@ -44,8 +44,9 @@ export const senateVoteGET = (req: Request, p: { congress: string; session: stri
   serve(req, async (v) => {
     const [c, s, roll] = [int(p.congress), int(p.session), int(p.roll)];
     // v3: earlier entries lack the short question and result, amendment and last names, and count
-    // Guilty and Not Guilty as not voting.
-    return cached(`vote/senate/v3/${c}/${s}/${roll}`, 30 * DAY, false, () => {
+    // Guilty and Not Guilty as not voting. v4: v3 could hold an empty roll call for one not yet
+    // taken.
+    return cached(`vote/senate/v4/${c}/${s}/${roll}`, 30 * DAY, false, () => {
       v.upstream();
       return senateVote(c, s, roll);
     });
@@ -55,7 +56,8 @@ export const senateVoteGET = (req: Request, p: { congress: string; session: stri
 export const senateVoteListGET = (req: Request, p: { congress: string; session: string }) =>
   serve(req, async (v) => {
     const [c, s] = [int(p.congress), int(p.session)];
-    return cached(`votes/senate/${c}/${s}`, HOUR, parseQuery(search(req)).fresh === '1', () => {
+    // v2: earlier entries could hold another session's votes (senate.gov's file for a new one).
+    return cached(`votes/senate/v2/${c}/${s}`, HOUR, parseQuery(search(req)).fresh === '1', () => {
       v.upstream();
       return senateVoteList(c, s);
     });
