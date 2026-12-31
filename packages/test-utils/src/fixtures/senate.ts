@@ -105,3 +105,20 @@ export const senateVoteList = (over: Partial<SenateVoteList> = {}): SenateVoteLi
 });
 
 export const senateVoteListEmpty = (over: Partial<SenateVoteList> = {}): SenateVoteList => senateVoteList({ votes: [], ...over });
+
+/** The shape of House vote 355 of 2026: 431 members, 376 yes, 43 no, 12 not voting. */
+export const houseVote355Members = (): VoteMember[] =>
+  (
+    [
+      ['R', 168, 43, 6],
+      ['D', 207, 0, 6],
+      ['I', 1, 0, 0],
+    ] as const
+  ).flatMap(([party, ...counts]) =>
+    counts.flatMap((n, i) =>
+      Array.from({ length: n }, (_, k) => {
+        const lastName = `${party}${i}-${String(k).padStart(3, '0')}`;
+        return voteMember({ name: `Pat ${lastName}`, lastName, party, state: k % 2 ? 'TX' : 'CA', vote: (['Yes', 'No', 'Not Voting'] as const)[i], lisId: undefined, bioguideId: lastName });
+      }),
+    ),
+  );
