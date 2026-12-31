@@ -131,15 +131,22 @@ describe.each(CASES)('CollectionScreen: $key', (c) => {
   });
 
   test('filters to nothing, pages and refreshes', async () => {
-    stub = stubFetch(routesFor(c, 600, false));
+    // Committees and Congresses are read whole: no count line, no pager.
+    const { whole } = COLLECTIONS[c.key];
+    stub = stubFetch(routesFor(c, whole ? 1 : 600, false));
     const { navigator } = await renderWithStore(page());
     await loaded();
     await fireEvent.changeText(screen.getByLabelText('Filter this page'), 'qqqqqq');
     expect(screen.getByText('Nothing on this page matches. Try a shorter word.')).toBeTruthy();
     await waitFor(() => expect(screen.queryByTestId('collection-row')).toBeNull());
     await fireEvent.changeText(screen.getByLabelText('Filter this page'), '');
-    await fireEvent.press(screen.getByRole('link', { name: 'Next page' }));
-    expect(navigator.push).toHaveBeenLastCalledWith(expect.stringMatching(/offset=/), { scroll: false });
+    if (whole) {
+      expect(screen.queryByText(/^Showing /)).toBeNull();
+      expect(screen.queryByRole('link', { name: 'Next page' })).toBeNull();
+    } else {
+      await fireEvent.press(screen.getByRole('link', { name: 'Next page' }));
+      expect(navigator.push).toHaveBeenLastCalledWith(expect.stringMatching(/offset=/), { scroll: false });
+    }
     const asked = stub.calls.length;
     await act(async () => spin().props.onRefresh());
     await waitFor(() => expect(stub.calls.length).toBeGreaterThan(asked));
