@@ -5,6 +5,10 @@
 @source '../src';
 
 @layer base {
+  /* Only 400 of the serif and 400 and 700 of the sans are loaded: no faked bold. */
+  html {
+    font-synthesis-weight: none;
+  }
   body {
     margin: 0;
     background: var(--bg);
@@ -29,6 +33,7 @@
   h1,
   h2 {
     font-family: var(--font-serif);
+    font-weight: 400;
   }
   h2 {
     font-size: var(--text-title);

@@ -12,16 +12,23 @@ import { breakpoints, colors, radii, ramps, shadows, spacing, type, type ColorSc
 export type FontFamily = 'sans' | 'serif';
 export type FontWeight = 400 | 500 | 600 | 700;
 
-// One registered face per weight (React Native can't pick a weight out of a family on
+// One registered face per file (React Native can't pick a weight out of a family on
 // Android), named as @expo-google-fonts exports them. The app loads exactly these
-// (apps/mobile/src/fonts.ts).
+// (apps/mobile/src/fonts.ts). Karla comes in 400 and 700, so 500 shows as 400 and 600 as
+// 700, as a browser does. Libre Caslon Text is used at 400 only, upright or italic.
 export const FACES: Record<FontFamily, Record<FontWeight, string>> = {
-  sans: { 400: 'PublicSans_400Regular', 500: 'PublicSans_500Medium', 600: 'PublicSans_600SemiBold', 700: 'PublicSans_700Bold' },
-  serif: { 400: 'SourceSerif4_400Regular', 500: 'SourceSerif4_500Medium', 600: 'SourceSerif4_600SemiBold', 700: 'SourceSerif4_700Bold' },
+  sans: { 400: 'Karla_400Regular', 500: 'Karla_400Regular', 600: 'Karla_700Bold', 700: 'Karla_700Bold' },
+  serif: { 400: 'LibreCaslonText_400Regular', 500: 'LibreCaslonText_400Regular', 600: 'LibreCaslonText_400Regular', 700: 'LibreCaslonText_400Regular' },
 };
+const SERIF_ITALIC = 'LibreCaslonText_400Regular_Italic';
 
-/** The font face for a family and weight (fontFamily only: never set fontWeight with it). */
-export const face = (family: FontFamily = 'sans', weight: FontWeight = 400): TextStyle => ({ fontFamily: FACES[family][weight] });
+/**
+ * The font face for a family and weight (fontFamily only: never set fontWeight with it).
+ * `italic` only changes the serif; sans stays upright, since no Karla italic is loaded.
+ */
+export const face = (family: FontFamily = 'sans', weight: FontWeight = 400, italic = false): TextStyle => ({
+  fontFamily: italic && family === 'serif' ? SERIF_ITALIC : FACES[family][weight],
+});
 
 /** Tabular lining figures: the web's `num` utility. */
 export const num: TextStyle = { fontVariant: ['tabular-nums', 'lining-nums'] };
@@ -47,7 +54,7 @@ export type Theme = {
   /** At or above breakpoints.md (48rem): the tablet layout and the wide type steps. */
   wide: boolean;
   /** A text-* token as a React Native text style, in the token's weight unless given one. */
-  text: (token: TypeToken, opts?: { family?: FontFamily; weight?: FontWeight }) => TextStyle;
+  text: (token: TypeToken, opts?: { family?: FontFamily; weight?: FontWeight; italic?: boolean }) => TextStyle;
   radii: typeof radii;
   spacing: typeof spacing;
   /** shadow-card as a style (nothing in dark mode). */
@@ -91,7 +98,7 @@ export function makeTheme(scheme: ColorScheme, wide: boolean): Theme {
     text: (token, opts = {}) => {
       const t: { fontSize: number; lineHeight: number; fontWeight?: number; letterSpacing?: number } = scale[token];
       const weight = (opts.weight ?? t.fontWeight ?? 400) as FontWeight;
-      return { fontSize: t.fontSize, lineHeight: t.lineHeight, letterSpacing: t.letterSpacing, ...face(opts.family, weight) };
+      return { fontSize: t.fontSize, lineHeight: t.lineHeight, letterSpacing: t.letterSpacing, ...face(opts.family, weight, opts.italic) };
     },
     radii,
     spacing,

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Public_Sans, Source_Serif_4 } from 'next/font/google';
+import { Karla, Libre_Caslon_Text } from 'next/font/google';
 import { connection } from 'next/server';
 import { Suspense } from 'react';
 import './globals.css';
@@ -11,8 +11,8 @@ import { TooltipLayer } from '@/components/charts/tooltip';
 
 // Design system fonts (self-hosted by next/font). tokens.css builds --font-sans and
 // --font-serif on these variables.
-const sans = Public_Sans({ subsets: ['latin'], variable: '--font-public-sans' });
-const serif = Source_Serif_4({ subsets: ['latin'], axes: ['opsz'], variable: '--font-source-serif' });
+const sans = Karla({ subsets: ['latin'], weight: ['400', '700'], variable: '--font-karla' });
+const serif = Libre_Caslon_Text({ subsets: ['latin'], weight: '400', style: ['normal', 'italic'], variable: '--font-libre-caslon' });
 
 // The API routes (lib/server) read the same variable.
 const isDemoKey = () => !process.env.CONGRESS_API_KEY;
