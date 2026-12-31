@@ -117,35 +117,31 @@ function NominationPipeline({ congress, total, showItems, clearSignal }: Pick<Vi
 function NominationMargins({ congress }: { congress: number }) {
   const nav = useNavigator();
   const v = useNominationMargins({ congress });
-  const { votes, median: m } = v;
+  const { votes } = v;
+  const again = (
+    <Button onPress={v.retry} isDisabled={v.retrying}>
+      Try again
+    </Button>
+  );
   return (
-    <ChartSection title={v.title} blurb={v.blurb} status={!v.loading && votes.length > 0 && `${votes.length.toLocaleString()} votes`} hideable={votes.length > 0}>
+    <ChartSection title={v.title} blurb={v.blurb} status={!v.loading && votes.length > 0 && v.count} hideable={votes.length > 0}>
       {v.loading ? (
         <Loading msg="Loading Senate votes…" />
-      ) : !votes.length ? (
-        v.error ? (
-          <ErrorMessage action={<Button onPress={v.retry}>Try again</Button>}>{toError(v.error).message}</ErrorMessage>
-        ) : (
-          <Text token="control" tone="muted" style={{ textAlign: 'center', paddingVertical: 24 }}>
-            {v.empty}
-          </Text>
-        )
+      ) : v.error ? (
+        <ErrorMessage action={again}>{toError(v.error).message}</ErrorMessage>
       ) : (
         <>
-          {v.confirmations > 0 && m != null && (
-            <Text token="control">
-              {`${v.confirmations.toLocaleString()} confirmation votes · median margin `}
-              <Text token="control" weight={700} num>
-                {`${m > 0 ? '+' : ''}${m}`}
-              </Text>
-              {' · '}
-              <Text token="control" weight={700} num>
-                {v.close.toLocaleString()}
-              </Text>
-              {' decided by 10 votes or fewer'}
+          {v.missing ? <ErrorMessage action={again}>{v.missing}</ErrorMessage> : null}
+          {votes.length ? (
+            <>
+              {v.summary ? <Text token="control">{v.summary}</Text> : null}
+              <MarginsChart votes={votes} start={v.start} end={v.end} onSelect={(i) => nav.push(votes[i].href)} />
+            </>
+          ) : v.missing ? null : (
+            <Text token="control" tone="muted" style={{ textAlign: 'center', paddingVertical: 24 }}>
+              {v.empty}
             </Text>
           )}
-          <MarginsChart votes={votes} start={v.start} end={v.end} onSelect={(i) => nav.push(votes[i].href)} />
         </>
       )}
     </ChartSection>

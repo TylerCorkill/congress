@@ -157,11 +157,20 @@ export function shareBar(rows: BarRow[]) {
 // ---------- Senate vote margins ----------
 
 export type MarginVote = { t: number; margin: number; kind: 'confirm' | 'cloture'; passed: boolean; tip: Tip };
+// No colour tells the marks apart: filled is a confirmation, a ring a vote to end debate,
+// and a cross a vote of either kind that failed.
 export const MARGINS_LEGEND: LegendItem[] = [
-  { color: 'var(--c-pass)', text: 'Confirmation vote' },
-  { color: 'var(--c-pass)', text: 'Cloture vote', shape: 'ring' },
-  { color: 'var(--c-fail)', text: 'Failed or rejected' },
+  { color: 'var(--text)', text: 'Confirmation vote' },
+  { color: 'var(--text)', text: 'Vote to end debate (cloture)', shape: 'ring' },
+  { color: 'var(--text)', text: 'Failed', shape: 'cross' },
 ];
+
+/** A dot's radius, and the reach of a cross's arms and of the gap around it. */
+const DOT = 4.5;
+const ARM = 3.5;
+const GAP = 6.5;
+/** About the width of "More yes votes". */
+const WORDS = 100;
 
 export function marginsScene({ votes, start, end }: { votes: MarginVote[]; start: number; end: number }, w: number): Scene {
   const L = 42;
@@ -170,22 +179,49 @@ export function marginsScene({ votes, start, end }: { votes: MarginVote[]; start
   const PH = 220;
   const B = 24;
   const H = T + PH + B;
-  const lo = Math.min(-10, Math.floor(Math.min(...votes.map((v) => v.margin), 0) / 10) * 10);
   const hi = Math.max(60, Math.ceil(Math.max(...votes.map((v) => v.margin), 0) / 10) * 10);
+  let lo = Math.min(-10, Math.floor(Math.min(...votes.map((v) => v.margin), 0) / 10) * 10);
+  // room under the zero line for its words, at the phone's largest chart text
+  while ((-lo / (hi - lo)) * PH < 26) lo -= 10;
   const x = (t: number) => r1(L + ((t - start) / Math.max(DAY_MS, end - start)) * (w - L - R));
   const y = (m: number) => r1(T + (1 - (m - lo) / (hi - lo)) * PH);
   const step = hi - lo > 80 ? 20 : 10;
   const grid = [];
   for (let m = Math.ceil(lo / step) * step; m <= hi; m += step) grid.push(m);
   const targets: Target[] = [];
+  const dots: Mark[] = [];
+  const crosses: Mark[] = [];
+  votes.forEach((v, i) => {
+    const target = targets.push({ tip: v.tip, pick: i }) - 1;
+    const cx = x(v.t);
+    const cy = y(v.margin);
+    const at = { kind: 'circle', r: DOT, cx, cy, target } as const;
+    if (v.passed) {
+      dots.push({ ...at, style: v.kind === 'cloture' ? { fill: 'var(--bg)', stroke: 'var(--text)', strokeWidth: 2 } : { fill: 'var(--text)' } });
+    } else {
+      const arm = (dx: number) => line(r1(cx - dx), r1(cx + dx), r1(cy - ARM), r1(cy + ARM));
+      crosses.push(
+        g([
+          { kind: 'circle', r: GAP, cx, cy, style: { fill: 'var(--bg)' } },
+          ...[arm(ARM), arm(-ARM)].map((m): Mark => ({ ...m, style: { stroke: 'var(--text)', strokeWidth: 2 } })),
+          // the tap target: a dot's size, unseen
+          { ...at, style: { fill: 'transparent' } },
+        ]),
+      );
+    }
+  });
+  // the zero line's words go to the end with fewer marks in their way
+  const inTheWay = (from: number) => votes.filter((v) => x(v.t) > from - DOT && x(v.t) < from + WORDS + DOT && Math.abs(y(v.margin) - y(0)) < 26).length;
+  const atEnd = inTheWay(w - R - WORDS) < inTheWay(L);
+  const words = (dy: number, s: string) => text(atEnd ? w - R - 4 : L + 4, y(0) + dy, s, 'tick', atEnd ? 'end' : undefined);
   const marks: Mark[] = [
     ...grid.map((m) => g([line(L, w - R, y(m), y(m), `grid ${m === 0 ? 'base' : ''}`), text(L - 8, y(m) + 4, `${m > 0 ? '+' : ''}${m}`, 'tick', 'end')])),
     ...timeTicks(start, end, Math.max(2, Math.floor((w - L) / 80))).map((tk) => text(x(tk.t), T + PH + 16, tk.label, 'tick', 'middle')),
-    ...votes.map((v, i): Mark => {
-      const color = `var(${v.passed ? '--c-pass' : '--c-fail'})`;
-      const t = targets.push({ tip: v.tip, pick: i }) - 1;
-      return { kind: 'circle', r: 4.5, cx: x(v.t), cy: y(v.margin), target: t, style: v.kind === 'cloture' ? { fill: 'var(--surface)', stroke: color, strokeWidth: 2 } : { fill: color } };
-    }),
+    words(-6, 'More yes votes'),
+    words(18, 'More no votes'),
+    ...dots,
+    // drawn last, so a failed vote shows in a crowd
+    ...crosses,
   ];
   return { w, h: H, label: 'Senate nomination votes by date and margin', marks, targets };
 }
@@ -194,7 +230,7 @@ export function marginsTable({ votes }: { votes: MarginVote[] }): DataTable {
   return {
     caption: 'Senate nomination votes by date and margin',
     columns: ['Date', 'Vote', 'Margin', 'Outcome'],
-    rows: votes.map((v) => [fmtDay(v.t), v.kind === 'cloture' ? 'Cloture' : 'Confirmation', `${v.margin > 0 ? '+' : ''}${v.margin}`, v.passed ? 'Passed' : 'Failed']),
+    rows: votes.map((v) => [fmtDay(v.t), v.kind === 'cloture' ? 'End debate' : 'Confirmation', `${v.margin > 0 ? '+' : ''}${v.margin}`, v.passed ? 'Passed' : 'Failed']),
   };
 }
 

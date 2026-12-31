@@ -1,6 +1,6 @@
 import { describe, expect, test } from '@jest/globals';
 import { DAY_MS } from '../format';
-import type { Mark, Tip } from './scene';
+import type { Mark, Scene, Tip } from './scene';
 import {
   barRows,
   calendarScene,
@@ -11,6 +11,7 @@ import {
   fitName,
   marginBarsScene,
   marginBarsTable,
+  MARGINS_LEGEND,
   marginsScene,
   marginsTable,
   monthBarsScene,
@@ -136,25 +137,50 @@ describe('bar rows', () => {
 
 describe('senate margins', () => {
   const v = (d: string, margin: number, kind: 'confirm' | 'cloture', passed: boolean) => ({ t: T(d), margin, kind, passed, tip: tip(`${margin}`) });
-  test('scene: kinds, outcomes, 20-step grid on a wide range', () => {
+  const circles = (sc: Scene) => flat(sc.marks).filter((m) => m.kind === 'circle');
+  test('scene: a filled dot, a ring, and a cross over a gap drawn last; 20-step grid on a wide range', () => {
     const votes = [v('2025-01-10', 90, 'confirm', true), v('2025-02-10', -50, 'cloture', false), v('2025-03-10', 10, 'cloture', true)];
     const sc = marginsScene({ votes, start: T('2025-01-01'), end: T('2025-04-01') }, 600);
     expect(sc.targets.map((t) => t.pick)).toEqual([0, 1, 2]);
-    const dots = flat(sc.marks).filter((m) => m.kind === 'circle');
-    expect(dots[0].style).toEqual({ fill: 'var(--c-pass)' });
-    expect(dots[1].style).toEqual({ fill: 'var(--surface)', stroke: 'var(--c-fail)', strokeWidth: 2 });
-    expect(texts(sc.marks)).toEqual(expect.arrayContaining(['+80', '0', '-40', 'Feb']));
+    const [filled, ring, gap, hit] = circles(sc);
+    expect(filled.style).toEqual({ fill: 'var(--text)' });
+    expect(ring.style).toEqual({ fill: 'var(--bg)', stroke: 'var(--text)', strokeWidth: 2 });
+    expect(gap).toMatchObject({ r: 6.5, style: { fill: 'var(--bg)' } });
+    expect(gap.target).toBeUndefined();
+    expect(hit).toMatchObject({ r: 4.5, target: 1, style: { fill: 'transparent' } });
+    // the cross is the last group, so nothing covers it
+    const last = sc.marks.at(-1) as Extract<Mark, { kind: 'g' }>;
+    expect(last.marks.map((m) => m.kind)).toEqual(['circle', 'line', 'line', 'circle']);
+    expect(last.marks.filter((m) => m.kind === 'line').map((m) => m.style)).toEqual([{ stroke: 'var(--text)', strokeWidth: 2 }, { stroke: 'var(--text)', strokeWidth: 2 }]);
+    expect(texts(sc.marks)).toEqual(expect.arrayContaining(['+80', '0', '-40', 'Feb', 'More yes votes', 'More no votes']));
     expect(texts(sc.marks)).not.toContain('+70');
   });
-  test('scene: default range uses a 10 step; empty votes; zero-length range', () => {
+  test('scene: default range uses a 10 step and keeps room for the words under zero; empty votes; zero-length range', () => {
     const sc = marginsScene({ votes: [v('2025-01-10', 20, 'confirm', true)], start: T('2025-01-10'), end: T('2025-01-10') }, 400);
     expect(texts(sc.marks)).toEqual(expect.arrayContaining(['-10', '+10', '+60']));
+    const zero = flat(sc.marks).find((m) => m.kind === 'line' && m.cls === 'grid base') as Extract<Mark, { kind: 'line' }>;
+    const bottom = flat(sc.marks).filter((m) => m.kind === 'line').reduce((y, m) => Math.max(y, (m as Extract<Mark, { kind: 'line' }>).y1), 0);
+    expect(bottom - zero.y1).toBeGreaterThanOrEqual(26);
+    const tall = marginsScene({ votes: [v('2025-01-10', 100, 'confirm', true)], start: T('2025-01-01'), end: T('2025-02-01') }, 400);
+    expect(texts(tall.marks)).toEqual(expect.arrayContaining(['-20', '+100']));
     expect(marginsScene({ votes: [], start: T('2025-01-01'), end: T('2025-02-01') }, 400).targets).toEqual([]);
+  });
+  test('the words on the zero line move to the end that has fewer marks', () => {
+    const words = (votes: ReturnType<typeof v>[]) => flat(marginsScene({ votes, start: T('2025-01-01'), end: T('2025-12-31') }, 600).marks).find((m) => m.kind === 'text' && m.text === 'More no votes') as Extract<Mark, { kind: 'text' }>;
+    expect(words([v('2025-10-10', 0, 'confirm', true)])).toMatchObject({ x: 46 });
+    expect(words([v('2025-01-10', 0, 'confirm', true)])).toMatchObject({ x: 584, anchor: 'end' });
+  });
+  test('legend: the three marks, none told apart by colour', () => {
+    expect(MARGINS_LEGEND.map((i) => [i.text, i.shape ?? 'dot', i.color])).toEqual([
+      ['Confirmation vote', 'dot', 'var(--text)'],
+      ['Vote to end debate (cloture)', 'ring', 'var(--text)'],
+      ['Failed', 'cross', 'var(--text)'],
+    ]);
   });
   test('table', () => {
     expect(marginsTable({ votes: [v('2025-01-10', 90, 'confirm', true), v('2025-02-10', -5, 'cloture', false)] }).rows).toEqual([
       ['Jan 10, 2025', 'Confirmation', '+90', 'Passed'],
-      ['Feb 10, 2025', 'Cloture', '-5', 'Failed'],
+      ['Feb 10, 2025', 'End debate', '-5', 'Failed'],
     ]);
   });
 });

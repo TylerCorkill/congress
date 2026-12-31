@@ -216,7 +216,7 @@ describe('NominationsViz', () => {
   ];
   const table = () => ({ caption: 'Nominations by where they stand', columns: ['Stage'], rows: [['In committee']] });
   const pipeline = (over = {}) => ({ q: { loading: false }, bars, table, picked: null, empty: '', retry: jest.fn(), title: 'Pipeline', blurb: 'b', legend: '10 nominations', loadingMsg: 'Loading nominations…', splits: [['stage', 'Stage'], ['kind', 'Kind']], split: 'stage', setSplit: jest.fn(), pick: jest.fn<(k: string) => boolean>(() => true), ...over });
-  const margins = (over = {}) => ({ loading: false, error: undefined, votes: [{ href: '/vote/senate/119/1/5' }], median: 4, confirmations: 2, close: 1, start: 0, end: 1, title: 'Margins', blurb: 'b', empty: 'No votes.', retry: jest.fn(), ...over });
+  const margins = (over = {}) => ({ loading: false, error: undefined, votes: [{ href: '/vote/senate/119/1/5' }], count: '1 vote', summary: 'The summary.', missing: '', retrying: false, start: 0, end: 1, title: 'Margins', blurb: 'b', empty: 'No votes.', retry: jest.fn(), ...over });
 
   test('the pipeline picks a stage and the margins chart opens a vote', async () => {
     const user = userEvent.setup();
@@ -236,8 +236,8 @@ describe('NominationsViz', () => {
     expect(screen.getByRole('table', { name: 'Nominations by where they stand' })).toBeInTheDocument();
     await user.click(screen.getByRole('radio', { name: 'Kind' }));
     expect(p.setSplit).toHaveBeenCalledWith('kind');
-    expect(screen.getByText(/confirmation votes/)).toBeInTheDocument();
-    expect(screen.getByText('+4')).toBeInTheDocument();
+    expect(screen.getByText('The summary.')).toBeInTheDocument();
+    expect(screen.getByText('1 vote')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'margins 1' }));
     expect(router.push).toHaveBeenCalledWith('/vote/senate/119/1/5');
   });
@@ -246,20 +246,37 @@ describe('NominationsViz', () => {
     const user = userEvent.setup();
     const p = pipeline({ picked: 'a', pick: jest.fn<(k: string) => boolean>(() => false) });
     set(vizHooks.useNominationPipeline, p);
-    set(vizHooks.useNominationMargins, margins({ median: -2, confirmations: 0 }));
+    set(vizHooks.useNominationMargins, margins({ summary: '' }));
     renderWithStore(<NominationsViz {...base} />, { config: { demoKey: false } });
     await user.click(screen.getByRole('button', { name: /^In committee ?, 5/, pressed: true }));
     expect(p.pick).toHaveBeenCalledWith('a');
-    expect(screen.queryByText(/confirmation votes/)).toBeNull();
+    expect(screen.queryByText('The summary.')).toBeNull();
   });
 
-  test('a picked stage with no #items element and a median of zero', async () => {
+  test('a picked stage with no #items element', async () => {
     const user = userEvent.setup();
     set(vizHooks.useNominationPipeline, pipeline());
-    set(vizHooks.useNominationMargins, margins({ median: 0, close: 0 }));
+    set(vizHooks.useNominationMargins, margins());
     renderWithStore(<NominationsViz {...base} />, { config: { demoKey: false } });
     await user.click(screen.getByRole('button', { name: /^Confirmed ?, 5/ }));
     expect(screen.getByText('margins 1')).toBeInTheDocument();
+  });
+
+  test('one session missing: the line and "Try again" over the chart, or alone with no votes', async () => {
+    const user = userEvent.setup();
+    const missing = 'Votes from the first session didn’t load.';
+    const m = margins({ missing });
+    set(vizHooks.useNominationPipeline, pipeline());
+    set(vizHooks.useNominationMargins, m);
+    const { rerender } = renderWithStore(<NominationsViz {...base} />, { config: { demoKey: false } });
+    expect(screen.getByText(missing)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'margins 1' })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Try again' }));
+    expect(m.retry).toHaveBeenCalled();
+    set(vizHooks.useNominationMargins, margins({ missing, votes: [] }));
+    rerender(<NominationsViz {...base} />);
+    expect(screen.getByText(missing)).toBeInTheDocument();
+    expect(screen.queryByText('No votes.')).toBeNull();
   });
 
   test('a failed load offers "Try again"; an empty Congress says so, with no chart or count', async () => {

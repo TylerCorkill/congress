@@ -82,7 +82,7 @@ describe('nominations by stage', () => {
     ...over,
   });
   // the margins chart below needs its own state
-  const margins = () => ({ loading: false, error: null, votes: [], median: null, confirmations: 0, close: 0, start: 0, end: 1, title: 'Margins', blurb: '', empty: 'No Senate votes yet.' });
+  const margins = () => ({ loading: false, error: null, votes: [], count: '2 votes', summary: '', missing: '', retrying: false, start: 0, end: 1, title: 'Margins', blurb: '', empty: 'No Senate votes yet.' });
 
   test('while loading it says how many are coming; a failure shows the error', async () => {
     hook('useNominationMargins').mockReturnValue(margins());
@@ -167,7 +167,7 @@ describe('a chart section', () => {
   });
 
   test('on the demo key the stages keep their heading and load nothing', async () => {
-    hook('useNominationMargins').mockReturnValue({ loading: false, error: null, votes: [], median: null, confirmations: 0, close: 0, start: 0, end: 1, title: 'Margins', blurb: '', empty: 'No Senate votes yet.' });
+    hook('useNominationMargins').mockReturnValue({ loading: false, error: null, votes: [], count: '2 votes', summary: '', missing: '', retrying: false, start: 0, end: 1, title: 'Margins', blurb: '', empty: 'No Senate votes yet.' });
     const Viz = COLLECTION_VIZ.nominations;
     await renderWithStore(<Viz {...props} />, { config: { demoKey: true } });
     expect(screen.getByRole('header', { name: vizHooks.NOMINATION_PIPELINE.title })).toBeTruthy();
@@ -178,7 +178,7 @@ describe('a chart section', () => {
 
 describe('Senate vote margins', () => {
   const pipeline = { q: { loading: false, error: null }, title: 'Stages', blurb: '', legend: '', loadingMsg: '', splits: [['all', 'All']], split: 'all', setSplit: jest.fn(), bars: [], table: () => ({ caption: '', columns: [], rows: [] }), empty: '', picked: null, pick: jest.fn() };
-  const margins = (over: object = {}) => ({ loading: false, error: null, votes: [], median: null, confirmations: 0, close: 0, start: 0, end: 1, title: 'Margins', blurb: '', empty: 'No Senate votes yet.', ...over });
+  const margins = (over: object = {}) => ({ loading: false, error: null, votes: [], count: '2 votes', summary: '', missing: '', retrying: false, start: 0, end: 1, title: 'Margins', blurb: '', empty: 'No Senate votes yet.', ...over });
   const votes = [{ href: '/vote/senate/119/1/5' }, { href: '/vote/senate/119/1/6' }];
 
   test('no votes: its empty note, or the error when the votes failed to load', async () => {
@@ -194,24 +194,30 @@ describe('Senate vote margins', () => {
     expect(screen.getByText('Loading Senate votes…')).toBeTruthy();
   });
 
-  test('the median margin shows its sign: plus when positive, a minus when negative; a bar opens its vote', async () => {
+  test('the summary line and the count; a mark opens its vote', async () => {
     hook('useNominationPipeline').mockReturnValue(pipeline);
-    hook('useNominationMargins').mockReturnValue(margins({ votes, median: 4, confirmations: 2, close: 1 }));
+    hook('useNominationMargins').mockReturnValue(margins({ votes, summary: 'The summary.' }));
     const { navigator } = await render('nominations');
-    expect(screen.getByText('+4')).toBeTruthy();
+    expect(screen.getByText('The summary.')).toBeTruthy();
     expect(screen.getByText('2 votes')).toBeTruthy();
     await fireEvent.press(screen.getByTestId('chart:MarginsChart'));
     expect(navigator.push).toHaveBeenCalledWith(expect.stringMatching(/^\/vote\/senate\/119\/1\/[56]$/));
-    hook('useNominationMargins').mockReturnValue(margins({ votes, median: -3, confirmations: 2, close: 1 }));
-    await render('nominations');
-    expect(screen.getByText('-3')).toBeTruthy();
   });
 
-  test('with no confirmation votes there is no summary line', async () => {
+  test('one session missing: the line and "Try again" over the chart, or alone with no votes', async () => {
+    const retry = jest.fn();
+    const missing = 'Votes from the first session didn’t load.';
     hook('useNominationPipeline').mockReturnValue(pipeline);
-    hook('useNominationMargins').mockReturnValue(margins({ votes, median: null, confirmations: 0 }));
+    hook('useNominationMargins').mockReturnValue(margins({ votes, missing, retry }));
     await render('nominations');
-    expect(screen.queryByText(/confirmation votes/)).toBeNull();
+    expect(screen.getByText(missing)).toBeTruthy();
+    expect(screen.getByTestId('chart:MarginsChart')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'Try again' }));
+    expect(retry).toHaveBeenCalled();
+    hook('useNominationMargins').mockReturnValue(margins({ missing }));
+    await render('nominations');
+    expect(screen.getByText(missing)).toBeTruthy();
+    expect(screen.queryByText('No Senate votes yet.')).toBeNull();
   });
 });
 
@@ -219,7 +225,7 @@ describe('chart loading failures', () => {
   test('the margins chart and the calendar fill offer "Try again"', async () => {
     const retry = jest.fn();
     hook('useNominationPipeline').mockReturnValue({ q: { loading: true, error: null }, title: 'Stages', blurb: '', legend: '', loadingMsg: 'Loading…', empty: '' });
-    hook('useNominationMargins').mockReturnValue({ loading: false, error: new Error('Votes down'), retry, votes: [], median: null, confirmations: 0, close: 0, start: 0, end: 1, title: 'Margins', blurb: '', empty: '' });
+    hook('useNominationMargins').mockReturnValue({ loading: false, error: new Error('Votes down'), retry, votes: [], count: '2 votes', summary: '', missing: '', retrying: false, start: 0, end: 1, title: 'Margins', blurb: '', empty: '' });
     await render('nominations');
     await fireEvent.press(screen.getByRole('button', { name: 'Try again' }));
     expect(retry).toHaveBeenCalled();
