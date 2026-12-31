@@ -100,12 +100,43 @@ const pageRoutes = () => ({
 });
 
 describe('useBillPage', () => {
+  test('a refresh keeps the cosponsors and amendments on screen', async () => {
+    const P = '/api/cg/bill/119/hr/1';
+    stub = stubFetch({
+      [`${P}/cosponsors`]: { body: { cosponsors: [{ bioguideId: 'A1' }], pagination: { count: 1 } } },
+      [`${P}/amendments`]: { body: { amendments: [{ number: '1' }], pagination: { count: 1 } } },
+    });
+    const bill = billDetail({ cosponsors: { count: 1 }, amendments: { count: 1 } });
+    const { result, rerender } = renderHookWithStore((refreshKey: number) => useBillPage({ bill, actions: [], arg: { congress: 119, billType: 'hr', billNumber: 1 }, refreshKey }), { initialProps: 0 });
+    await waitFor(() => expect(result.current.cosponsorsQ.data).toHaveLength(1));
+    await waitFor(() => expect(result.current.amendmentsQ.data).toHaveLength(1));
+    const release = stub.hold();
+    rerender(1);
+    for (const q of [result.current.cosponsorsQ, result.current.amendmentsQ]) expect(q).toMatchObject({ loading: false, refreshing: true, data: [expect.anything()] });
+    release();
+    await waitFor(() => expect(result.current.cosponsorsQ.refreshing).toBe(false));
+  });
+
+  test('?tab=votes opens the other votes; they stay open over a change of tab, until closed or another bill', () => {
+    const { result, rerender } = renderHookWithStore((p: { tab?: BillTab; billNumber: number }) => useBillPage({ bill: billDetail(), actions: [], arg: { congress: 119, billType: 'hr', billNumber: p.billNumber }, refreshKey: 0, tab: p.tab, story: true }), {
+      initialProps: { tab: 'votes', billNumber: 1 },
+      config: { demoKey: true },
+    });
+    expect(result.current.votesOpen).toBe(true);
+    rerender({ tab: 'amendments', billNumber: 1 });
+    expect(result.current.votesOpen).toBe(true);
+    act(() => result.current.setVotesOpen(false));
+    rerender({ tab: 'text', billNumber: 1 });
+    expect(result.current.votesOpen).toBe(false);
+    act(() => result.current.setVotesOpen(true));
+    rerender({ billNumber: 2 });
+    expect(result.current.votesOpen).toBe(false);
+  });
   test('derives votes, steps, tabs and linked records', async () => {
     stub = stubFetch(pageRoutes());
     const { result } = renderHookWithStore(() => useBillPage({ bill, actions, arg, refreshKey: 0 }));
     const p = result.current;
     expect(p.name).toBe('H.R. 1');
-    expect(p.eyebrow).toBe('H.R. 1 · 119th Congress · Public Law 119-21');
     expect(p.current).toBe('Law');
     expect(p.status).toMatchObject({ plain: true, text: expect.stringContaining('It became law') });
     expect(p.uniqActions).toHaveLength(5);
@@ -119,17 +150,13 @@ describe('useBillPage', () => {
     expect(p.steps.at(-1)).toMatchObject({ final: true, done: true });
     expect(p.siteHref).toContain('congress.gov/bill/119th-congress/house-bill/1');
     expect(p.apiPath).toBe('bill/119/hr/1');
-    expect(p.crumbs[2]).toEqual(['H.R. 1', null]);
     await waitFor(() => expect(result.current.cosponsorsQ.data).toHaveLength(1));
     await waitFor(() => expect(result.current.amendmentsQ.data).toHaveLength(1));
-    await waitFor(() => expect(result.current.committee?.name).toBe('Ways and Means'));
+    await waitFor(() => expect(result.current.facts.find((f) => f.label === 'Committee')).toMatchObject({ value: 'Ways and Means', href: '/committee/house/hswm00' }));
     await waitFor(() => expect(result.current.relatedQ.data).toBeTruthy());
-    const l = Object.fromEntries(result.current.linked.map((g) => [g.section, g.items]));
-    expect(l['Law']?.[0]).toEqual({ label: 'Public Law 119-21', href: '/?congress=119&type=law' });
-    expect(l['Votes']).toHaveLength(3);
+    const l = Object.fromEntries(result.current.records.map((g) => [g.section, g.items]));
     expect(l['Committees']?.[0]?.label).toBe('House · Ways and Means');
-    expect(result.current.committeeHref).toBe('/committee/house/hswm00');
-    expect(l['Committee reports']?.map((i) => i.label)).toEqual(['H. Rept. 119-106', '']);
+    expect(l['Committee reports']?.map((i) => i.label)).toEqual(['H. Rept. 119-106']);
     expect(l['CBO cost estimates']?.map((i) => i.label)).toEqual(['Estimate for H.R. 1 · May 1, 2025', 'Cost estimate']);
     expect(l['Related bills']?.map((i) => i.label)).toEqual(['S. 3 · Identical bill', 'H.R. 4 (118th)']);
     expect(l['CBO cost estimates']?.[0]).toMatchObject({ external: true });
@@ -145,16 +172,13 @@ describe('useBillPage', () => {
       useBillPage({ bill: sparse, actions: [billAction({ text: 'Failed passage', type: 'Floor' }), billAction({ actionDate: '2025-02-01', text: 'Vetoed by President.', type: 'President' })], arg: { congress: 119, billType: 's', billNumber: 2 }, refreshKey: 0 }),
     );
     const p = result.current;
-    expect(p.eyebrow).toBe('S. 2 · 119th Congress');
-    expect(p.committeeHref).toBeNull();
-    expect(p.committee).toBeUndefined();
     expect(p.sponsor).toBeUndefined();
     expect(p.tabs.map((t) => t[2])).toEqual([1 + 1, 0, 0, 0, 0, 0, 0]);
     expect(p.siteHref).toBe('https://www.congress.gov/bill/119th-congress');
     expect(p.steps[0]?.date).toBeTruthy();
     expect(p.steps.some((s) => s.halted)).toBe(true);
     expect(result.current.cosponsorsQ.loading).toBe(false);
-    expect(result.current.linked.find((g) => g.section === 'Related bills')?.items).toEqual([]);
+    expect(result.current.records.find((g) => g.section === 'Related bills')).toBeUndefined();
   });
 
   test('demo key skips cosponsors, amendments, committees and related until their tab opens', async () => {
@@ -484,8 +508,24 @@ describe('useBillVoteSection chart', () => {
     const votes = billVotes([billActionFull({ recordedVotes: [{ chamber: 'House', congress: 110, sessionNumber: 1, rollNumber: 3 }] })], 110);
     stub = stubFetch({});
     const { result } = renderHookWithStore(() => useBillVoteSection(votes, false));
-    await waitFor(() => expect(result.current.chosen?.status).toBe('error'));
+    expect(result.current.chosen?.status).toBe('error');
     expect(result.current.chosen?.failedText).toMatch(/115th Congress/);
+  });
+
+  test('a House vote before the 115th links to the Clerk, not to a page here, and is never asked for', () => {
+    const rv = (rollNumber: number) => ({ chamber: 'House', congress: 114, sessionNumber: 2, rollNumber });
+    const votes = billVotes([billActionFull({ recordedVotes: [rv(564), rv(100)] })], 114);
+    stub = stubFetch({});
+    for (const demoKey of [false, true]) {
+      const { result } = renderHookWithStore(() => useBillVoteSection(votes, true), { config: { demoKey } });
+      const { chosen, others } = result.current;
+      for (const row of [chosen!, ...others]) {
+        const clerk = `https://clerk.house.gov/Votes/2016${row.roll}`;
+        expect(row).toMatchObject({ status: 'error', noPage: true, href: clerk, officialHref: clerk });
+      }
+      expect(voteListItem(others[0])).toMatchObject({ href: expect.stringContaining('clerk.house.gov'), noTotalsReason: expect.stringMatching(/115th/) });
+    }
+    expect(stub.calls).toHaveLength(0);
   });
 });
 
@@ -582,9 +622,9 @@ describe('useBillPage: the facts and the related records', () => {
       { label: 'Introduced', value: 'December 9, 2026' },
       { label: 'Committee', value: 'Agriculture Committee', href: '/committee/house/hsag00' },
       { label: 'Subject', value: 'Agriculture and Food' },
-      { label: 'Cosponsors', value: '1', href: '/bill/119/hr/11270', tab: 'cosponsors' },
-      { label: 'Related bills', value: '7 bills', href: '/bill/119/hr/11270?tab=related', tab: 'related' },
-      { label: 'Text', value: '2 versions', href: '/bill/119/hr/11270?tab=text', tab: 'text' },
+      { label: 'Cosponsors', value: '1', name: '1 cosponsor', href: '/bill/119/hr/11270', tab: 'cosponsors' },
+      { label: 'Related bills', value: '7 bills', name: '7 bills related to this one', href: '/bill/119/hr/11270?tab=related', tab: 'related' },
+      { label: 'Text', value: '2 versions', name: '2 versions of the text', href: '/bill/119/hr/11270?tab=text', tab: 'text' },
     ]);
     expect(result.current.records.map((g) => [g.section, g.items.map((i) => i.label)])).toEqual([
       ['Committees', ['House · Agriculture Committee']],
@@ -615,6 +655,7 @@ describe('useBillPage: the facts and the related records', () => {
       ['Public law', '119-1, 119-2', undefined],
       ['Private law', '119-3', undefined],
     ]);
+    expect(result.current.facts.slice(2).map((f) => f.name)).toEqual(['1,200 cosponsors', '1 bill related to this one', '1 version of the text', '119-1, 119-2, public law', '119-3, private law']);
     expect(result.current.facts[0]).not.toHaveProperty('href');
     expect(result.current.facts.at(-1)?.href).toBe('/?congress=119&type=law');
     // the demo key: no committee and no related-bill links until that tab loads them
@@ -685,5 +726,40 @@ describe('the other tabs as plain data', () => {
     );
     expect(a).toMatchObject({ number: 'H.R. 7', congress: '118th Congress', relationship: 'Identical bill, Related bill', identifiedBy: 'Identified by CRS, House', date: 'Jan 2, 2024', action: 'Old.' });
     expect(b).toMatchObject({ congress: '', title: '', relationship: '', identifiedBy: '', date: '', action: '' });
+  });
+});
+
+describe('billActionRows: what the rest of the history changes', () => {
+  const now = Date.parse('2026-12-31T12:00:00Z');
+  const rows = (texts: string[], type = 'sjres') =>
+    billActionRows(texts.map((text, i) => ({ text, actionDate: `2025-03-${String(20 - i).padStart(2, '0')}` })) as never, { type, congress: 119 }, now)
+      .map((r) => r.text.replaceAll('\u00a0', ' '));
+  const passed = 'Passed Senate without amendment by Voice Vote.';
+
+  test('no "It now goes" once the measure is sent back', () => {
+    expect(rows([passed])).toEqual(['The Senate passed it. It now goes to the House.']);
+    expect(rows(['Message received in Senate: Returned to the Senate pursuant to the provisions of H.Res. 212.', passed])).toContain('The Senate passed it.');
+  });
+
+  test('the second chamber’s passage reads "with changes" when the history shows it', () => {
+    const house = 'On passage Passed by voice vote.';
+    expect(rows(['Message on House action received in Senate and at desk: House amendment to Senate bill.', house], 's')).toContain('The House passed it with changes.');
+  });
+});
+
+describe('billActionRows: a failed override from two sources (H.R. 131 of the 119th)', () => {
+  const vote = 'On passage, the objections of the President to the contrary notwithstanding Failed by the Yeas and Nays: (2/3 required): 248 - 177, 1 Present (Roll no. 9).';
+
+  test('is listed once, though the second heading has no colon', () => {
+    const rows = billActionRows(
+      [
+        { actionDate: '2026-01-08', text: vote },
+        { actionDate: '2026-01-08', text: `Failed of passage in House over veto ${vote}` },
+      ] as never,
+      { type: 'hr', congress: 119 },
+      Date.parse('2026-12-31T12:00:00Z'),
+    );
+    expect(rows).toHaveLength(1);
+    expect(rows[0].official ?? rows[0].text).toBe(vote);
   });
 });

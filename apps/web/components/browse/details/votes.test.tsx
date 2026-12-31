@@ -113,6 +113,8 @@ describe('HouseVoteView', () => {
     renderWithStore(<HouseVoteView congress={114} session={1} roll={5} />);
     expect(await screen.findByRole('alert')).toHaveTextContent('from the 115th Congress (2017) on');
     expect(screen.queryByRole('button', { name: 'Try again' })).toBeNull();
+    expect(screen.getByRole('link', { name: 'Open the official roll call' })).toHaveAttribute('href', 'https://clerk.house.gov/Votes/20155');
+    expect(screen.getByRole('link', { name: 'Previous roll call, vote 4' })).toHaveAttribute('href', 'https://clerk.house.gov/Votes/20154');
   });
 
   test('members fail on their own, and can be retried', async () => {

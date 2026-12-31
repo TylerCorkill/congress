@@ -144,7 +144,10 @@ export function MemberView(props: MemberParams) {
                       </Notice>
                     ) : (
                       <>
-                        {rows.length ? <RecordList records={records(rows)} statusLayout="sentence" /> : <Empty>No {t} bills.</Empty>}
+                        {v.member!.countNote && <p className="m-0 pt-3 text-small text-muted">{v.member!.countNote}</p>}
+                        <div aria-busy={v.stale || undefined} className={v.stale ? 'opacity-60' : undefined}>
+                          {rows.length ? <RecordList records={records(rows)} statusLayout="sentence" /> : <Empty>{v.member!.emptyText}</Empty>}
+                        </div>
                         <div data-pager tabIndex={-1} className={RING}>
                           <Pager offset={offset} size={v.pageSize} total={total} hrefFor={(o) => v.tabHref(tab, o)} labels={['Newer', 'Older']} />
                         </div>
@@ -167,6 +170,7 @@ export function MemberView(props: MemberParams) {
                 state={v.member.stateCode}
                 party={v.member.partyKey}
                 fp={fp}
+                refreshKey={v.refreshKey}
                 onCongress={v.setFingerprintCongress}
                 picked={v.fpPick}
                 // choosing it again is "Show all": back to the tab, wherever the chart has moved to
@@ -226,6 +230,7 @@ function Subjects({
   state,
   party,
   fp,
+  refreshKey,
   onCongress,
   picked,
   onPick,
@@ -236,11 +241,12 @@ function Subjects({
   state: string;
   party: PartyKey | null;
   fp: number;
+  refreshKey: number;
   onCongress: (congress: number) => void;
   picked: string | null;
   onPick: (key: string | null, list: SponsoredItem[], note: string) => void;
 }) {
-  const f = useMemberFingerprint({ id, total, state, party, fp });
+  const f = useMemberFingerprint({ id, total, state, party, fp, refreshKey });
   const { q, usable, congress, subjects, noArea } = f;
   const [open, setOpen] = useState(false);
   const bars = useRef<HTMLDivElement>(null);

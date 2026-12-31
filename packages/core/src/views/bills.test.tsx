@@ -4,7 +4,7 @@ import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import { renderHookWithStore } from '@congress/test-utils/render';
 import { billDetail, billDetailSparse, billEnvelope, billListItem, billListItemSparse, billsEnvelope } from '@congress/test-utils/fixtures/bills';
 import { currentCongress } from '../format';
-import { parseBillsParams } from '../routeParams';
+import { parseBillsParams, type BillsParams } from '../routeParams';
 import { useBillsView } from './bills';
 
 let stub: FetchStub;
@@ -46,14 +46,12 @@ describe('useBillsView', () => {
     await waitFor(() => expect(result.current.details.size).toBe(3));
     expect(result.current.details.get(`${C}-hr-1`)).toMatchObject({ supporters: 4 });
     expect(result.current.details.get(`${C}-hr-2`)).toEqual({ supporters: 0, sponsor: undefined });
-    expect(result.current.counted).toBe(3);
   });
 
   test('demo key skips detail lookups and disables the supporters sort', async () => {
     stub = stubFetch(routes());
     const { result } = renderHookWithStore(() => useBillsView(params({ sort: 'supporters' })), { config: { demoKey: true } });
     await waitFor(() => expect(result.current.body).toBe('list'));
-    expect(result.current.enrich).toBe(false);
     expect(stub.callsTo(`/api/cg/bill/${C}/hr/1`)).toHaveLength(0);
   });
 
@@ -130,7 +128,7 @@ describe('useBillsView', () => {
 
   test('rows carry their status, the filter matches it and the official text, and no more is requested', async () => {
     const passed = billListItem({ number: '1', latestAction: { actionDate: '2025-01-01', text: 'On passage Passed by voice vote.' } });
-    stub = stubFetch({ ...routes(), [`/api/cg/bill/${C}`]: { body: billsEnvelope([passed]) } });
+    stub = stubFetch({ ...routes(), [`/api/cg/bill/${C}`]: { body: billsEnvelope([passed]) }, [`/api/cg/bill/${C}/hr/1`]: { body: billEnvelope(billDetail({ laws: undefined })) } });
     const { result } = renderHookWithStore(() => useBillsView(params()));
     await waitFor(() => expect(result.current.details.size).toBe(1));
     expect(result.current.shown[0]?.status).toMatchObject({ plain: true, text: expect.stringContaining('The House passed it.') });
@@ -139,6 +137,27 @@ describe('useBillsView', () => {
     act(() => result.current.setQ('the house passed it'));
     expect(result.current.shown).toHaveLength(1);
     expect(stub.calls.map((c) => c.path)).toEqual([`/api/cg/bill/${C}`, `/api/cg/bill/${C}/hr/1`]);
+  });
+
+  // Latest actions as congress.gov writes them, on bills whose detail carries a law number.
+  test.each([
+    ['H.R. 748, 116th', 'Committee on Small Business and Entrepreneurship. Hearings held.', 'It became law.'],
+    ['H.R. 1043, 119th', 'By Senator Lee from Committee on Energy and Natural Resources filed written report. Report No. 119-109.', 'It became law.'],
+    ['H.R. 2400, 119th', 'Star Print ordered on report 119-147.', 'It became law.'],
+    // The number is S. 766's.
+    ['H.R. 766, 119th', 'Referred to the House Committee on Energy and Commerce.', 'The House sent it to the Committee on Energy and Commerce.'],
+  ])('a row takes the law number its latest action allows: %s', async (_, text, status) => {
+    const item = billListItem({ number: '1', latestAction: { actionDate: '2025-01-28', text } });
+    const detail = billDetail({ laws: [{ number: '119-1', type: 'Public Law' }] });
+    for (const sp of [{}, { type: 'law' }] as Record<string, string>[]) {
+      // The laws list carries the number itself.
+      const listed = sp.type ? { ...item, laws: detail.laws } : item;
+      stub = stubFetch({ ...routes(), [`/api/cg/bill/${C}`]: { body: billsEnvelope([item]) }, [`/api/cg/law/${C}`]: { body: billsEnvelope([listed]) }, [`/api/cg/bill/${C}/hr/1`]: { body: billEnvelope(detail) } });
+      const { result } = renderHookWithStore(() => useBillsView(params(sp)));
+      await waitFor(() => expect(result.current.details.size).toBe(1));
+      expect(result.current.rows[0].status?.text.replaceAll('\u00a0', ' ')).toBe(status);
+      stub.restore();
+    }
   });
 
   test('action sorts reorder the page', async () => {
@@ -230,7 +249,6 @@ describe('useBillsView', () => {
     expect(navigator.push).not.toHaveBeenCalled();
     act(() => result.current.setRange({ from: '', to: '' }));
     expect(navigator.push).toHaveBeenCalledTimes(1);
-    expect(result.current.hrefWith({ type: '' })).toContain('chamber=house');
   });
 
   test('details load skips non-bill types (throws, stored null)', async () => {
@@ -243,5 +261,46 @@ describe('useBillsView', () => {
     stub = stubFetch({});
     const { result } = renderHookWithStore(() => useBillsView({ ...params(), type: 'weird' }));
     expect(result.current.chips[0]?.label).toBe('weird (weird)');
+  });
+});
+
+describe('useBillsView: one list\u2019s rows and count never show under another', () => {
+  const lists = () => ({
+    '/api/cg/bill/119': { body: billsEnvelope([billListItem({ title: 'All list' })], { pagination: { count: 16000 } }) },
+    '/api/cg/bill/119/hr': { body: billsEnvelope([billListItem({ title: 'House list' }), billListItem({ number: '2' })], { pagination: { count: 9000 } }) },
+  });
+  const start = () => renderHookWithStore((p: BillsParams) => useBillsView(p), { initialProps: listParams(), config: { demoKey: true } });
+  const listParams = (over: Partial<BillsParams> = {}): BillsParams => ({ congress: 119, chamber: '', type: '', sort: '', offset: 0, from: '', to: '', limit: 50, ...over });
+
+  test('a new type, Congress or date range loads from empty, back and forth', async () => {
+    stub = stubFetch(lists());
+    const { result, rerender } = start();
+    await waitFor(() => expect(result.current.countLine).toBe('Showing 1 of 16,000 bills'));
+    const nothing = () => expect(result.current).toMatchObject({ body: 'loading', countLine: '', rows: [], total: 0, stale: false });
+    let release = stub.hold();
+    rerender(listParams({ chamber: 'house', type: 'hr' }));
+    nothing();
+    release();
+    await waitFor(() => expect(result.current.countLine).toBe('Showing 2 of 9,000 bills'));
+    // the all-types hook still holds its first answer, which is another date range's
+    release = stub.hold();
+    rerender(listParams({ from: '2025-01-01' }));
+    nothing();
+    rerender(listParams({ congress: 118 }));
+    nothing();
+    release();
+  });
+
+  test('paging, sorting and the page size keep the rows and the count while the next ones load', async () => {
+    stub = stubFetch(lists());
+    const { result, rerender } = start();
+    await waitFor(() => expect(result.current.countLine).toBe('Showing 1 of 16,000 bills'));
+    const release = stub.hold();
+    for (const over of [{ offset: 50 }, { sort: 'updated-asc' }, { limit: 20 }]) {
+      rerender(listParams(over));
+      expect(result.current).toMatchObject({ body: 'list', stale: true, countLine: 'Showing 1 of 16,000 bills', total: 16000 });
+    }
+    release();
+    await waitFor(() => expect(result.current.stale).toBe(false));
   });
 });

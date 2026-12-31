@@ -1,11 +1,11 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useRef, type MouseEvent } from 'react';
 import { FactList, Frame } from '@congress/ui';
 import type { BillFact, BillTab } from '@congress/core/views/bill';
 import type { LinkedGroup } from '@congress/core/ui';
 import { AT_A_GLANCE, RELATED_RECORDS } from '@congress/core/views/billWords';
+import { useOpenTab } from './openTab';
 
 // The frames beside the bill's story: "At a glance" (useBillPage().facts) and "Related
 // records" (useBillPage().records). Each is left out when it has nothing.
@@ -13,25 +13,8 @@ import { AT_A_GLANCE, RELATED_RECORDS } from '@congress/core/views/billWords';
 const link = 'underline underline-offset-4';
 
 export function BillFrames({ facts, records, tab, setTab }: { facts: BillFact[]; records: LinkedGroup[]; tab: BillTab; setTab: (t: BillTab) => void }) {
-  // A count opens its tab: once that tab is the selected one, focus goes to it.
-  const wanted = useRef<BillTab>(undefined);
-  const focusTab = () => {
-    wanted.current = undefined;
-    const el = document.querySelector<HTMLElement>('#bill-tabs [role="tab"][aria-selected="true"]')!;
-    el.scrollIntoView({ block: 'start' });
-    el.focus({ preventScroll: true });
-  };
-  useEffect(() => {
-    if (wanted.current === tab) focusTab();
-  }, [tab]);
-  const open = (e: MouseEvent, t: BillTab) => {
-    // A modified click opens the address in a new tab or window, as any link does.
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    e.preventDefault();
-    if (t === tab) return focusTab();
-    wanted.current = t;
-    setTab(t);
-  };
+  // A count opens its tab.
+  const open = useOpenTab(tab, setTab);
 
   return (
     <>
@@ -41,19 +24,21 @@ export function BillFrames({ facts, records, tab, setTab }: { facts: BillFact[];
             facts={facts.map((f) => ({
               label: f.label,
               value: f.tab ? (
-                <a href={f.href} className={link} onClick={(e) => open(e, f.tab!)}>
+                <a href={f.href} className={link} aria-label={f.name} onClick={(e) => open(e, f.tab!)}>
                   {f.value}
                 </a>
               ) : (
                 <>
                   {f.href ? (
-                    <Link href={f.href} className={link} data-testid={f.label === 'Sponsor' ? 'sponsor-link' : undefined}>
+                    <Link href={f.href} className={link} aria-label={f.name} data-testid={f.label === 'Sponsor' ? 'sponsor-link' : undefined}>
                       {f.value}
                     </Link>
                   ) : (
                     f.value
                   )}
-                  {f.note && <span className="whitespace-nowrap"> {f.note}</span>}
+                  {/* The space stays outside, so a long name breaks before the note, not inside itself. */}
+                  {f.note && ' '}
+                  {f.note && <span className="whitespace-nowrap">{f.note}</span>}
                 </>
               ),
             }))}

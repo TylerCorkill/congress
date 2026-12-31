@@ -1,6 +1,6 @@
 import { currentCongress, label, listDate } from './format';
 import { billHref } from './routes';
-import { rowStatus, type BillStatus } from './sentences';
+import { rowLaws, rowStatus, type BillStatus } from './sentences';
 import { stageFromLatest } from './status';
 
 // Bill helpers shared by the Bills list, the bill page, search and member pages.
@@ -17,10 +17,6 @@ export function sponsorTag(s: SponsorLike): string {
   if (s.party && s.state) return [s.party, s.state, s.district || null].filter(Boolean).join('-');
   return s.fullName?.match(/\[(.*)\]$/)?.[1] ?? s.party ?? '';
 }
-
-// Supporters = sponsor + active cosponsors, as a sentence (undefined while counting is not handled here).
-export const supportersText = (n: number | null) =>
-  n == null ? 'Supporter count unavailable' : `${n} supporter${n === 1 ? '' : 's'}: sponsor + ${Math.max(0, n - 1)} cosponsor${n === 2 ? '' : 's'}`;
 
 const count = (n: number) => n.toLocaleString('en-US');
 
@@ -55,11 +51,13 @@ export function billRowMeta({ sponsor, supporters }: { sponsor?: SponsorLike; su
 
 /**
  * The line over the bill list: "Showing 50 of 20,654 bills", "Showing 51 to 100 of …" on a
- * later page, or with the page filter typed "3 matches on this page".
+ * later page, or with the page filter typed "3 matches on this page". Nothing for no bills.
  */
 export function billCountLine({ loaded, total, offset, law, matches }: { loaded: number; total: number; offset: number; law: boolean; matches?: number }): string {
   if (matches !== undefined) return `${count(matches)} ${matches === 1 ? 'match' : 'matches'} on this page`;
-  const range = offset && loaded ? `${count(offset + 1)} to ${count(offset + loaded)}` : count(loaded);
+  // nothing to count: the list's empty message says so
+  if (!loaded) return '';
+  const range = offset ? `${count(offset + 1)} to ${count(offset + loaded)}` : count(loaded);
   const noun = law ? 'law' : 'bill';
   return `Showing ${range} of ${count(total)} ${total === 1 ? noun : `${noun}s`}`;
 }
@@ -104,7 +102,10 @@ export function billListRow(b: WithStatus<BillLike>, now: number) {
   };
 }
 
-export const billStage = (b: BillLike) => (b.laws?.length ? 'Law' : stageFromLatest(b.latestAction, String(b.type ?? '')));
+export function billStage(b: BillLike) {
+  const type = String(b.type ?? '');
+  return rowLaws(b.laws, b.latestAction, type)?.length ? 'Law' : stageFromLatest(b.latestAction, type);
+}
 
 // An amendment's outcome, read from its latest action. Here so that neither the bill page's
 // view-model nor its charts own it.

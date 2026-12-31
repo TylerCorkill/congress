@@ -220,6 +220,15 @@ describe('BillView', () => {
     expect(screen.queryByRole('link', { name: 'Unlinked Committee' })).toBeNull();
   });
 
+  test('a House vote before the 115th links only to the Clerk’s official roll call', async () => {
+    const old = billActionFull({ recordedVotes: [{ chamber: 'House', congress: 114, sessionNumber: 2, rollNumber: 564, url: 'https://clerk.house.gov/evs/2016/roll564.xml' }] });
+    stub = stubFetch(routes({ [`${B}/actions`]: { body: actionsEnvelope([old]) } }));
+    await renderWithStore(<BillView {...props} />);
+    await screen.findByRole('heading', { level: 2, name: 'The vote' });
+    expect(screen.queryByRole('link', { name: 'See how each member voted' })).toBeNull();
+    expect(screen.getByRole('link', { name: 'Open the official roll call' })).toHaveAttribute('href', 'https://clerk.house.gov/Votes/2016564');
+  });
+
   test('demo mode: no "What it would do", the vote and the other votes are links, charts need a key', async () => {
     const user = userEvent.setup();
     stub = stubFetch(routes({ [`${B}/actions`]: { body: actionsEnvelope(twoVotes()) } }));
@@ -260,6 +269,23 @@ describe('BillView: the three sections', () => {
     expect(screen.getByRole('tab', { name: /Summaries/ })).toHaveAttribute('aria-selected', 'true');
   });
 
+  test('"Read more" moves focus to the Summaries tab; a new-tab click is the browser\u2019s', async () => {
+    const user = userEvent.setup();
+    stub = stubFetch(voteRoutes());
+    Element.prototype.scrollIntoView = jest.fn();
+    const { navigator } = await renderWithStore(<BillView {...props} />);
+    const link = await screen.findByRole('link', { name: 'Read more under Summaries' });
+    for (const how of [{ metaKey: true }, { ctrlKey: true }, { shiftKey: true }, { button: 1 }]) fireEvent.click(link, how);
+    // the page stayed as it was: the new tab or window is the browser's
+    expect(screen.getByRole('tab', { name: /Summaries/ })).toHaveAttribute('aria-selected', 'false');
+    expect(navigator.push).not.toHaveBeenCalled();
+    link.focus();
+    await user.keyboard('{Enter}');
+    const tab = screen.getByRole('tab', { name: /Summaries/ });
+    expect(tab).toHaveAttribute('aria-selected', 'true');
+    expect(tab).toHaveFocus();
+  });
+
   test('a summary that fails is that section\u2019s alone, and can be tried again', async () => {
     stub = stubFetch(voteRoutes({ [`${B}/summaries`]: { status: 500, body: { error: 'No summaries today' } } }));
     await renderWithStore(<BillView {...props} />);
@@ -291,6 +317,15 @@ describe('BillView: the three sections', () => {
     expect(scroll).toHaveBeenCalled();
     await userEvent.click(screen.getByRole('button', { name: 'Hide the other votes' }));
     expect(screen.queryByTestId('bill-vote-Senate-119-1-5')).toBeNull();
+  });
+
+  test('?tab=votes: the other votes stay open whatever tab is chosen', async () => {
+    stub = stubFetch(voteRoutes());
+    Element.prototype.scrollIntoView = jest.fn();
+    await renderWithStore(<BillView {...props} tab="votes" />);
+    expect(await screen.findByTestId('bill-vote-Senate-119-1-5')).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('tab', { name: /Text/ }));
+    expect(screen.getByTestId('bill-vote-Senate-119-1-5')).toBeInTheDocument();
   });
 
   test('while the other votes load, the chart says so', async () => {
@@ -446,12 +481,13 @@ describe('BillView: the frames', () => {
     expect(facts.getByTestId('sponsor-link')).toHaveAttribute('href', '/member/T000467');
     expect(facts.getByTestId('sponsor-link')).toHaveTextContent('Glenn Thompson');
     expect(facts.getByText('(R-PA)')).toHaveClass('whitespace-nowrap');
+    expect(facts.getByText('(R-PA)').previousSibling?.textContent).toBe(' ');
     expect(facts.getByText('December 9, 2026')).toBeInTheDocument();
     expect(facts.getByRole('link', { name: 'Agriculture Committee' })).toHaveAttribute('href', '/committee/house/hsag00');
     expect(facts.getByText('Agriculture and Food')).toBeInTheDocument();
-    expect(facts.getByRole('link', { name: '1' })).toHaveAttribute('href', '/bill/119/hr/11270');
-    expect(facts.getByRole('link', { name: '7 bills' })).toHaveAttribute('href', '/bill/119/hr/11270?tab=related');
-    expect(facts.getByRole('link', { name: '2 versions' })).toHaveAttribute('href', '/bill/119/hr/11270?tab=text');
+    expect(facts.getByRole('link', { name: '1 cosponsor' })).toHaveAttribute('href', '/bill/119/hr/11270');
+    expect(facts.getByRole('link', { name: '7 bills related to this one' })).toHaveAttribute('href', '/bill/119/hr/11270?tab=related');
+    expect(facts.getByRole('link', { name: '2 versions of the text' })).toHaveAttribute('href', '/bill/119/hr/11270?tab=text');
     const records = frame('Related records');
     await records.findByRole('link', { name: 'H.Res. 1693' });
     expect(records.getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual(['Committees', 'Committee reports', 'Related bills', 'CBO cost estimates']);
@@ -467,19 +503,19 @@ describe('BillView: the frames', () => {
     await screen.findByRole('tablist');
     const facts = frame('At a glance');
 
-    await user.click(facts.getByRole('link', { name: '7 bills' }));
+    await user.click(facts.getByRole('link', { name: '7 bills related to this one' }));
     const related = screen.getByRole('tab', { name: /Related/ });
     expect(navigator.push).toHaveBeenLastCalledWith('/bill/119/hr/11270?tab=related', { scroll: false });
     expect(related).toHaveAttribute('aria-selected', 'true');
     expect(related).toHaveFocus();
 
-    facts.getByRole('link', { name: '2 versions' }).focus();
+    facts.getByRole('link', { name: '2 versions of the text' }).focus();
     await user.keyboard('{Enter}');
     expect(screen.getByRole('tab', { name: /Text/ })).toHaveFocus();
 
     // the tab already open: focus only, no new step in the history
     const pushed = (navigator.push as jest.Mock).mock.calls.length;
-    await user.click(facts.getByRole('link', { name: '2 versions' }));
+    await user.click(facts.getByRole('link', { name: '2 versions of the text' }));
     expect(screen.getByRole('tab', { name: /Text/ })).toHaveFocus();
     expect(navigator.push).toHaveBeenCalledTimes(pushed);
 
@@ -488,10 +524,10 @@ describe('BillView: the frames', () => {
     expect(screen.getByRole('tab', { name: /Related/ })).toHaveFocus();
 
     // a modified click is the browser's: a new tab or window
-    fireEvent.click(facts.getByRole('link', { name: '2 versions' }), { metaKey: true });
-    fireEvent.click(facts.getByRole('link', { name: '2 versions' }), { ctrlKey: true });
-    fireEvent.click(facts.getByRole('link', { name: '2 versions' }), { shiftKey: true });
-    fireEvent.click(facts.getByRole('link', { name: '2 versions' }), { altKey: true });
+    fireEvent.click(facts.getByRole('link', { name: '2 versions of the text' }), { metaKey: true });
+    fireEvent.click(facts.getByRole('link', { name: '2 versions of the text' }), { ctrlKey: true });
+    fireEvent.click(facts.getByRole('link', { name: '2 versions of the text' }), { shiftKey: true });
+    fireEvent.click(facts.getByRole('link', { name: '2 versions of the text' }), { altKey: true });
     expect(screen.getByRole('tab', { name: /Related/ })).toHaveAttribute('aria-selected', 'true');
   });
 

@@ -1,5 +1,5 @@
 import { describe, expect, test } from '@jest/globals';
-import { actionSentence } from './sentences';
+import { actionSentence, lawsBorneOut } from './sentences';
 import { ACTION_EXAMPLES, HISTORY_EXAMPLES } from './sentences.examples';
 import { STAGES, SHORT_STAGE, milestonesFromActions, progressFromActions, stageClass, stageFromLatest, stagesFor, type Stage } from './status';
 
@@ -229,6 +229,7 @@ describe('the stage and the sentence agree', () => {
     vetoed: () => 'Vetoed',
     pocketVetoed: () => 'Vetoed',
     overrideFailed: () => 'Vetoed',
+    signed: () => 'Law',
     law: () => 'Law',
   };
 
@@ -246,10 +247,11 @@ describe('the stage and the sentence agree', () => {
   // The header's sentences, read back: the first that matches.
   const HEADERS: [RegExp, (m: RegExpMatchArray) => Stage][] = [
     [/^It became law/, () => 'Law'],
+    [/^The President signed it/, () => 'Law'],
     [/veto/i, () => 'Vetoed'],
     [/^Congress sent it to the President/, () => 'To President'],
     [/did not pass/, () => 'Failed'],
-    [/voted not to|set it aside/, () => 'Committee'],
+    [/voted not to|set it aside|^The (?:House|Senate) sent it to/, () => 'Committee'],
     // The last chamber to pass it, as the sentence tells it.
     [/(?:^|.*\. )The (House|Senate) (?:passed|agreed to) it/, (m) => `Passed ${m[1] as 'House' | 'Senate'}`],
     [/^It was introduced/, () => 'Introduced'],
@@ -257,10 +259,27 @@ describe('the stage and the sentence agree', () => {
 
   test.each(HISTORY_EXAMPLES)('$type $number: $sentence', (h) => {
     const actions = h.actions.map((a) => ({ text: a.text, actionCode: a.code, actionDate: a.date }));
-    const stage = h.laws ? 'Law' : progressFromActions(actions, h.type).stage;
+    const stage = lawsBorneOut(h.laws, actions, h.type) ? 'Law' : progressFromActions(actions, h.type).stage;
     expect(stage).toBe(h.stage);
     if (h.actions.some((a) => a.text === h.sentence)) return; // official text
     const [re, of] = HEADERS.find(([r]) => r.test(h.sentence))!;
     expect(stage).toBe(of(h.sentence.match(re)!));
+  });
+});
+
+describe('a passage the chamber takes back', () => {
+  const passed = act('Passed Senate without amendment by Voice Vote.', undefined, '2019-04-10');
+  const vitiated = act('Senate vitiated previous passage. (CR S2502)', undefined, '2019-04-30');
+
+  test('counts for no stage, step or milestone', () => {
+    const p = progressFromActions([vitiated, passed], 's');
+    expect([p.stage, p.reached.has('Passed Senate')]).toEqual(['Introduced', false]);
+    expect(milestonesFromActions([vitiated, passed], 's').has('Passed Senate')).toBe(false);
+  });
+
+  test('a later passage counts, from its own day', () => {
+    const again = act('Passed Senate with amendments by Unanimous Consent.', undefined, '2019-05-01');
+    expect(progressFromActions([again, vitiated, passed], 's').stage).toBe('Passed Senate');
+    expect(milestonesFromActions([again, vitiated, passed], 's').get('Passed Senate')).toBe(again);
   });
 });

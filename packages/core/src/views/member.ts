@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import { congressApi, useGetMemberByBioguideIdQuery, useGetMemberCosponsoredLegislationQuery, useGetMemberSponsoredLegislationQuery } from '@congress/api/generated';
 import type { MemberDetail, SponsoredItem } from '@congress/api/types';
 import { billListRow, withStatus, type BillLike } from '../bills';
-import { allPages, useAsync, useNow } from '../fetching';
+import { allPages, useAsync, useNow, useRefresh } from '../fetching';
 import { areaCounts, areaOf, FIRST_CONGRESS, itemOf, NO_AREA } from '../fingerprint';
 import { ordinal, PAGE_SIZE, PARTY_NAME, partyKey, stateCode, STATES, type PartyKey } from '../format';
 import { useNavigator } from '../nav';
@@ -219,12 +219,16 @@ export function useMember({ id, tab, offset, fp }: MemberParams) {
   const filtered: PickedList | null = picked && { bills: picked.bills, note: picked.note, shown: picked.shown };
   const fpPick = picked?.key ?? null;
   const now = useNow();
+  // For useMemberFingerprint, which loads on its own.
+  const [refreshKey, bump] = useRefresh();
   const withWords = (list: SponsoredItem[]) => list.map((b) => withStatus(b as SponsoredItem & BillLike));
   const rowsOf = (list: ReturnType<typeof withWords>) => list.map((b) => billListRow(b, now));
 
   const m = memberQ.data?.member;
   const tabHref = (t: MemberTab, o = 0, c = fp) => withParams(`/member/${id}`, { tab: t === 'sponsored' ? '' : t, offset: o || '', fp: c || '' });
   const clearPick = () => setPicked(null);
+  // Another page is loading: the last one's rows stay, dimmed, as on the bill list.
+  const stale = listQ.isFetching && !listQ.currentData && !!listQ.data;
 
   const status: 'loading' | 'error' | 'ready' = memberQ.isLoading ? 'loading' : memberQ.error || !m ? 'error' : 'ready';
   const base = {
@@ -236,6 +240,7 @@ export function useMember({ id, tab, offset, fp }: MemberParams) {
     status,
     error: memberQ.error || 'Member not found.',
     listQ,
+    stale,
     tabHref,
     pageSize: PAGE_SIZE,
     /** The subject picked, and the list it swapped in. */
@@ -260,12 +265,14 @@ export function useMember({ id, tab, offset, fp }: MemberParams) {
       clearPick();
       nav.push(tabHref(t), { scroll: false });
     },
-    /** Reload the member and the list past the proxy's cache (pull to refresh). */
+    /** Reload the member, the list and the subjects past the proxy's cache (pull to refresh). */
+    refreshKey,
     refresh: () => {
+      bump();
       void memberQ.refetch();
       if (!listQ.isUninitialized) void listQ.refetch();
     },
-    refreshing: (memberQ.isFetching && !!memberQ.data) || (listQ.isFetching && !!listQ.data),
+    refreshing: (memberQ.isFetching && !!memberQ.data) || (listQ.isFetching && !!listQ.currentData),
   };
   if (!m) return { ...base, member: null };
 
@@ -291,6 +298,10 @@ export function useMember({ id, tab, offset, fp }: MemberParams) {
       bills,
       /** The tab's list as rows (billListRow). */
       rows: rowsOf(bills),
+      /** In place of the rows when a page has none. congress.gov pages amendments with the bills. */
+      emptyText: listData?.length ? 'This page of the list has only amendments.' : `No ${tab} bills.`,
+      /** What the tab counts and page numbers count ('' when the tab has nothing). */
+      countNote: (tab === 'sponsored' ? m.sponsoredLegislation : m.cosponsoredLegislation)?.count ? 'Counts and pages include amendments. Only bills and resolutions are listed.' : '',
       total: listQ.data?.pagination?.count ?? 0,
     },
   };
@@ -298,18 +309,20 @@ export function useMember({ id, tab, offset, fp }: MemberParams) {
 
 // Sponsored bills by policy area, where they stand, and when they were introduced: across
 // the whole career (fp = 0, the default) or for one Congress. total sizes the load.
-export function useMemberFingerprint({ id, total, state, party, fp }: { id: string; total: number; state: string; party: PartyKey | null; fp: number }) {
+export function useMemberFingerprint({ id, total, state, party, fp, refreshKey = 0 }: { id: string; total: number; state: string; party: PartyKey | null; fp: number; refreshKey?: number }) {
   const dispatch = useAppDispatch();
   // total counts amendments too; it only sizes the load, since allPages stops at the last page.
   const maxPages = Math.min(MAX_PAGES, Math.ceil(total / 250) + 1);
   const q = useAsync(
     (signal) =>
       allPages(
-        (offset, limit) => dispatch(congressApi.endpoints.getMemberSponsoredLegislation.initiate({ bioguideId: id, offset, limit }, { subscribe: false })).unwrap(),
+        (offset, limit) => dispatch(congressApi.endpoints.getMemberSponsoredLegislation.initiate({ bioguideId: id, offset, limit }, { subscribe: false, forceRefetch: refreshKey > 0 })).unwrap(),
         (r) => r.sponsoredLegislation,
         { maxPages, signal },
       ).then((list) => ({ n: list.length, list: list.filter((b) => b.type && b.number) })),
     [id, maxPages],
+    true,
+    refreshKey,
   );
   const now = useNow();
   const all = useMemo(() => q.data?.list || [], [q.data]);

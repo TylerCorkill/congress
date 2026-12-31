@@ -21,12 +21,13 @@ import { allPages, toError, useAsync, useKeyedPool, useNow, useRefresh } from '.
 import { amdtLabel, clip, currentCongress, day, label, legLabel, ordinal, partyKey, safeUrl, STATES, type BillType } from '../format';
 import { htmlBlocks, sanitizedTree } from '../html';
 import type { BillParams, BillTab } from '../routeParams';
-import { amendmentHref, apiHref, billHref, memberHref, voteHref, withParams } from '../routes';
+import { amendmentHref, apiHref, billHref, memberHref, hasHouseVotes, voteHref, withParams } from '../routes';
 import { useNavigator } from '../nav';
-import { actionSentence, billStatus } from '../sentences';
+import { actionSentence, billStatus, lawsBorneOut } from '../sentences';
 import { milestonesFromActions, progressFromActions, stagesFor, type Stage } from '../status';
+import { showsAmendment, undoes } from '../wordings';
 import { senateApi, useAppDispatch, useDemoKey } from '../store';
-import type { Crumb, LinkedGroup } from '../ui';
+import type { LinkedGroup } from '../ui';
 import { splitSentence } from '../voteSentences';
 import { houseParties, partyTotalsOf, voteQuestionText, type PartyTotals, type VoteRef } from '../votes';
 
@@ -137,7 +138,10 @@ const sameText = (a: string, b: string) => {
 
 const SUMMARY_LENGTH = 600;
 // A period after one of these (or a single letter, as in "U.S.") doesn't end a sentence.
-const ABBREVIATION = /(^|[\s.(])([a-z]|mr|mrs|ms|dr|st|no|sec|jr|sr|rev|gen|inc|co|corp|pub|vs)\.$/i;
+const ABBREVIATION = /(^|[\s.(])([a-z]|mr|mrs|ms|dr|st|no|sec|jr|sr|rev|gen|inc|co|corp|pub|vs|res|con|rept|amdt)\.$/i;
+
+// CRS opens a later version's summary with this note when it only repeats an earlier one.
+const REPEATED_NOTE = /^(?:\(\s*This measure has not been amended\b[^()]*\)\s*)+/i;
 
 function sentences(text: string): string[] {
   const out: string[] = [];
@@ -161,6 +165,10 @@ export function summaryExcerpt(html: string, title = ''): { text: string; more: 
     text: b.runs.map((r) => ('br' in r ? ' ' : r.text)).join('').trim(),
     bold: b.runs.every((r) => 'br' in r || r.bold),
   }));
+  // The note says nothing about the bill: leave it to the Summaries tab, if real text follows.
+  while (blocks.length > 1 && !blocks[0].text.replace(REPEATED_NOTE, '')) blocks.shift();
+  const rest = blocks[0]?.text.replace(REPEATED_NOTE, '');
+  if (rest) blocks[0] = { ...blocks[0], text: rest };
   if (blocks.length > 1 && (blocks[0].bold || sameText(blocks[0].text, title))) blocks.shift();
   const all = sentences(blocks.map((b) => b.text).join(' '));
   let n = 0;
@@ -274,7 +282,11 @@ export type BillVoteRow = {
   splitSentence?: string;
   failedText?: string;
   officialHref?: string;
+  /** A House vote before the 115th Congress: no page here, `href` is the Clerk's. */
+  noPage?: boolean;
 };
+
+const noHouseVote = (v: VoteRef) => v.chamber === 'House' && !hasHouseVotes(v.congress);
 
 const voteId = (v: VoteRef) => `${v.chamber}-${v.congress}-${v.session}-${v.roll}`;
 
@@ -289,12 +301,14 @@ function billVoteRow(v: BillVote, demoKey: boolean, data: RollSummary | null | u
     date: v.date ? day(v.date) : '',
     isoDate: v.date ?? '',
     label: v.label ?? '',
-    ...(demoKey
+    ...(noHouseVote(v)
+      ? { status: 'error', failedText: HOUSE_VOTES_FROM, officialHref: voteHref(v.chamber, v.congress, v.session, v.roll), noPage: true }
+      : demoKey
       ? { status: 'link' }
       : data
         ? { status: 'ready', ...data, yes: sum('yes'), no: sum('no') }
         : data === null
-          ? { status: 'error', failedText: v.chamber === 'House' && v.congress < 115 ? HOUSE_VOTES_FROM : ROLL_CALL_FAILED, ...(v.url ? { officialHref: v.url } : {}) }
+          ? { status: 'error', failedText: ROLL_CALL_FAILED, ...(v.url ? { officialHref: v.url } : {}) }
           : { status: 'loading' }),
   };
 }
@@ -347,8 +361,8 @@ export function useBillVoteSection(
 } {
   const demoKey = useDemoKey();
   const { chosen, others } = useMemo(() => chooseVote(votes), [votes]);
-  const first = useRollSummaries(chosen ? [chosen] : [], !demoKey, refreshKey);
-  const rest = useRollSummaries(others, open && !demoKey, refreshKey);
+  const first = useRollSummaries(chosen && !noHouseVote(chosen) ? [chosen] : [], !demoKey, refreshKey);
+  const rest = useRollSummaries(others.filter((v) => !noHouseVote(v)), open && !demoKey, refreshKey);
   const chosenRow = chosen && billVoteRow(chosen, demoKey, first.get(voteId(chosen)));
   const otherRows = others.map((v) => billVoteRow(v, demoKey, rest.get(voteId(v))));
   // chooseVote's order is newest first apart from the chosen one, so sort them all again.
@@ -379,7 +393,9 @@ export function useBill({ congress, type, number }: BillParams) {
         (offset, limit) => dispatch(congressApi.endpoints.getBillActions.initiate({ ...arg, offset, limit }, { subscribe: false, forceRefetch: refreshKey > 0 })).unwrap(),
         (r) => r.actions,
       ),
-    [congress, type, number, refreshKey],
+    [congress, type, number],
+    true,
+    refreshKey,
   );
   // Keep showing the last actions while a refresh reloads them.
   const [kept, setKept] = useState<BillAction[]>();
@@ -401,7 +417,7 @@ export function useBill({ congress, type, number }: BillParams) {
     actionsStatus: (actions ? 'ready' : actionsQ.error ? 'error' : 'loading') as 'loading' | 'error' | 'ready',
     actionsError: actionsQ.error,
     refreshKey,
-    busy: billQ.isFetching || actionsQ.loading,
+    busy: billQ.isFetching || actionsQ.loading || !!actionsQ.refreshing,
     onRefresh: () => {
       refresh();
       void billQ.refetch();
@@ -410,8 +426,9 @@ export function useBill({ congress, type, number }: BillParams) {
 }
 
 /** A row of the bill page's "At a glance". `href` is an in-app path; `tab` marks a count that
- *  opens that tab of the page; `note` follows the value, "(R-PA)". */
-export type BillFact = { label: string; value: string; href?: string; tab?: BillTab; note?: string };
+ *  opens that tab of the page; `note` follows the value, "(R-PA)"; `name` is the link's
+ *  accessible name where the value alone doesn't say what it is, "4 cosponsors". */
+export type BillFact = { label: string; value: string; name?: string; href?: string; tab?: BillTab; note?: string };
 
 // "(R-PA)": party and state, no district.
 function partyState(s: SponsorLike): string | undefined {
@@ -452,6 +469,15 @@ export function useBillPage({
   const tabHref = (t: BillTab) => withParams(billHref(congress, type, number), { tab: t === defaultTab ? '' : t });
   const name = label(type, number);
 
+  // The other votes: ?tab=votes opens them, and they stay open until the reader closes
+  // them, whatever tab is chosen. Another bill starts afresh.
+  const id = `${congress}-${type}-${number}`;
+  const [opened, setOpened] = useState<{ id: string; open: boolean }>();
+  const chosenOpen = opened?.id === id ? opened.open : undefined;
+  if (chosenOpen === undefined && section === 'votes') setOpened({ id, open: true });
+  const votesOpen = chosenOpen ?? section === 'votes';
+  const setVotesOpen = (open: boolean) => setOpened({ id, open });
+
   // Actions are reported by several source systems; collapse duplicates.
   const uniqActions = useMemo(() => {
     const seen = new Set<string>();
@@ -462,11 +488,13 @@ export function useBillPage({
       return true;
     });
   }, [actions]);
+  // The law numbers the history bears out: they alone don't make a bill law.
+  const laws = useMemo(() => lawsBorneOut(bill.laws, actions, type), [bill.laws, actions, type]);
   const progress = useMemo(() => {
     const p = progressFromActions(actions, type);
-    if (bill.laws?.length) p.reached.add('Law');
+    if (laws?.length) p.reached.add('Law');
     return p;
-  }, [actions, type, bill.laws]);
+  }, [actions, type, laws]);
   // The header's sentence: the newest action that moved the bill, from the whole history.
   const now = useNow();
   const status = useMemo(
@@ -474,7 +502,7 @@ export function useBillPage({
     [type, congress, bill.laws, bill.introducedDate, actions, now],
   );
   const stages = stagesFor(type, bill.originChamber);
-  const current: Stage = bill.laws?.length ? 'Law' : progress.stage;
+  const current: Stage = laws?.length ? 'Law' : progress.stage;
 
   const votes = useMemo(() => billVotes(actions, congress), [actions, congress]);
 
@@ -490,8 +518,9 @@ export function useBillPage({
         (offset, limit) => dispatch(congressApi.endpoints.getBillCosponsors.initiate({ ...arg, offset, limit }, { subscribe: false, forceRefetch: refreshKey > 0 })).unwrap(),
         (r) => r.cosponsors,
       ),
-    [congress, type, number, refreshKey],
+    [congress, type, number],
     cosponsorCount > 0 && (!demoKey || tab === 'cosponsors'),
+    refreshKey,
   );
   const amendmentsQ = useAsync(
     () =>
@@ -499,11 +528,12 @@ export function useBillPage({
         (offset, limit) => dispatch(congressApi.endpoints.getBillAmendments.initiate({ ...arg, offset, limit }, { subscribe: false, forceRefetch: refreshKey > 0 })).unwrap(),
         (r) => r.amendments,
       ),
-    [congress, type, number, refreshKey],
+    [congress, type, number],
     // On the DEMO_KEY the chart goes without its amendment marks: they load with the tab.
     amendmentCount > 0 && (!demoKey || tab === 'amendments'),
+    refreshKey,
   );
-  // Only the header's committee link and the rail use these, so the DEMO_KEY skips them.
+  // Only "At a glance" and "Related records" use these, so the DEMO_KEY skips them.
   const committeesQ = useGetBillCommitteesQuery(arg, { skip: demoKey });
   const relatedCount = bill.relatedBills?.count ?? 0;
   const relatedQ = useGetBillRelatedBillsQuery({ ...arg, limit: 250 }, { skip: !relatedCount || (demoKey && tab !== 'related') });
@@ -523,7 +553,6 @@ export function useBillPage({
     return { label: stage === 'Committee' ? 'Committee' : stageText(stage), date: date ? day(date) : undefined, done: progress.reached.has(s) || i < lastStageIdx, final: s === 'Law', halted };
   });
 
-  const lawText = bill.laws?.map((l) => `${l.type} ${l.number}`).join(', ');
   const committee = committees[0];
   const allTabs: [key: BillTab, label: string, count?: number][] = [
     ['actions', 'Actions', uniqActions.length],
@@ -538,11 +567,17 @@ export function useBillPage({
 
   // "At a glance": what the bill has, in the frame's order; a count of zero is left out.
   const textCount = bill.textVersions?.count ?? 0;
-  const counted = (t: BillTab, rowLabel: string, n: number, noun?: string): BillFact[] =>
-    n ? [{ label: rowLabel, value: `${n.toLocaleString('en-US')}${noun ? ` ${noun}${n === 1 ? '' : 's'}` : ''}`, href: tabHref(t), tab: t }] : [];
+  // `name` is what a screen reader calls the link: the value, then what it counts.
+  const counted = (t: BillTab, rowLabel: string, n: number, noun: string | undefined, more: string): BillFact[] => {
+    const value = `${n.toLocaleString('en-US')}${noun ? ` ${noun}${n === 1 ? '' : 's'}` : ''}`;
+    return n ? [{ label: rowLabel, value, name: `${value} ${more}`, href: tabHref(t), tab: t }] : [];
+  };
   const lawsOfType = (t: string): BillFact[] => {
-    const numbers = (bill.laws ?? []).filter((l) => l.type === t).map((l) => l.number);
-    return numbers.length ? [{ label: t === 'Private Law' ? 'Private law' : 'Public law', value: numbers.join(', '), href: withParams('/', { congress, type: 'law' }) }] : [];
+    const numbers = (laws ?? []).filter((l) => l.type === t).map((l) => l.number);
+    if (!numbers.length) return [];
+    const kind = t === 'Private Law' ? 'Private law' : 'Public law';
+    const value = numbers.join(', ');
+    return [{ label: kind, value, name: `${value}, ${kind.toLowerCase()}`, href: withParams('/', { congress, type: 'law' }) }];
   };
   const facts: BillFact[] = [
     ...(sponsor
@@ -551,19 +586,15 @@ export function useBillPage({
     ...(bill.introducedDate ? [{ label: 'Introduced', value: fullDay(bill.introducedDate) }] : []),
     ...(committee?.name ? [{ label: 'Committee', value: committee.name, href: apiHref(committee.url) ?? undefined }] : []),
     ...(bill.policyArea?.name ? [{ label: 'Subject', value: bill.policyArea.name }] : []),
-    ...counted('cosponsors', 'Cosponsors', cosponsorCount),
-    ...counted('related', 'Related bills', relatedCount, 'bill'),
-    ...counted('text', 'Text', textCount, 'version'),
+    ...counted('cosponsors', 'Cosponsors', cosponsorCount, undefined, cosponsorCount === 1 ? 'cosponsor' : 'cosponsors'),
+    ...counted('related', 'Related bills', relatedCount, 'bill', 'related to this one'),
+    ...counted('text', 'Text', textCount, 'version', 'of the text'),
     ...lawsOfType('Public Law'),
     ...lawsOfType('Private Law'),
   ];
 
+  // "Related records": what the facts and the page's votes don't already show.
   const linked: LinkedGroup[] = [
-    { section: 'Law', items: (bill.laws ?? []).map((l) => ({ label: `${l.type} ${l.number}`, href: withParams('/', { congress, type: 'law' }) })) },
-    {
-      section: 'Votes',
-      items: votes.map((v) => ({ label: `${v.chamber} roll call ${v.roll} (${ordinal(v.congress)}, ${ordinal(v.session)} session)`, href: voteHref(v.chamber, v.congress, v.session, v.roll) })),
-    },
     { section: 'Committees', items: committees.map((c) => ({ label: [c.chamber, c.name].filter(Boolean).join(' · '), href: apiHref(c.url) })) },
     { section: 'Committee reports', items: (bill.committeeReports ?? []).map((r) => ({ label: String(r.citation ?? ''), href: apiHref(r.url) })) },
     {
@@ -575,26 +606,13 @@ export function useBillPage({
     },
     { section: 'CBO cost estimates', items: (bill.cboCostEstimates ?? []).map((c) => ({ label: `${c.title || 'Cost estimate'}${c.pubDate ? ` · ${day(c.pubDate)}` : ''}`, href: c.url, external: true })) },
   ];
-
-  // "Related records": the linked records the facts and the page's votes don't already show.
-  const records = linked
-    .filter((g) => g.section !== 'Law' && g.section !== 'Votes')
-    .map((g) => ({ ...g, items: g.items.filter((i) => i.label) }))
-    .filter((g) => g.items.length);
-
-  const crumbs: Crumb[] = [
-    ['Bills', '/'],
-    [`${ordinal(congress)} Congress`, withParams('/', { congress })],
-    [name, null],
-  ];
+  const records = linked.map((g) => ({ ...g, items: g.items.filter((i) => i.label) })).filter((g) => g.items.length);
 
   return {
     congress,
     type,
     number,
     name,
-    crumbs,
-    eyebrow: [name, `${ordinal(congress)} Congress`, lawText].filter(Boolean).join(' · '),
     current,
     status,
     uniqActions,
@@ -603,8 +621,6 @@ export function useBillPage({
     steps,
     votes,
     sponsor,
-    committee,
-    committeeHref: committee ? apiHref(committee.url) : null,
     cosponsorCount,
     amendmentCount,
     relatedCount,
@@ -618,9 +634,10 @@ export function useBillPage({
     setTab: (t: BillTab) => {
       if (t !== tab) nav.push(tabHref(t), { scroll: false });
     },
-    linked,
     facts,
     records,
+    votesOpen,
+    setVotesOpen,
     /** congress.gov's page for the bill. */
     siteHref: bill.legislationUrl || `https://www.congress.gov/bill/${ordinal(congress)}-congress`,
     apiPath: `bill/${congress}/${type}/${number}`,
@@ -708,7 +725,8 @@ export type BillActionRow = {
 };
 
 // A second source repeats an action with a heading of its own in front of the same words.
-const SOURCE_PREFIX = /^(?:Passed\/agreed to in (?:House|Senate)|Resolving differences -- (?:House|Senate) actions|Conference committee actions|Conference report agreed to in (?:House|Senate)|(?:Passed|Failed of passage in) (?:House|Senate)(?: over veto)?):\s*/;
+// After an override vote the heading may have no colon.
+const SOURCE_PREFIX = /^(?:(?:Passed\/agreed to in (?:House|Senate)|Resolving differences -- (?:House|Senate) actions|Conference committee actions|Conference report agreed to in (?:House|Senate)|(?:Passed|Failed of passage in) (?:House|Senate)(?: over veto)?):\s*|(?:Passed|Failed of passage in) (?:House|Senate) over veto\s+(?=On passage|Two-thirds))/;
 const bare = (text: string) => text.replace(SOURCE_PREFIX, '').trim();
 // The second report also drops the space before "(" and often the Congressional Record pages.
 const words = (text: string) => bare(text).replace(/\s*\(/g, ' (');
@@ -740,10 +758,14 @@ function mergeRows(a: BillActionRow, b: BillActionRow): BillActionRow {
 
 /** A bill's actions as the list shows them, newest first, an event two sources report once. */
 export function billActionRows(actions: BillAction[], bill: { type: string; congress: number }, now: number): BillActionRow[] {
-  const about = { ...bill, currentCongress: currentCongress(now) };
+  // A measure sent back or dropped is not on its way anywhere, so no row says "It now goes".
+  const undone = actions.some((a) => undoes(a.text ?? ''));
+  const about = { ...bill, currentCongress: undone ? 0 : currentCongress(now) };
+  // The rows say what the header says of a passage the second chamber made with changes.
+  const amended = actions.some((a) => showsAmendment(a.text ?? '', bill.type));
   const rows: BillActionRow[] = [];
   for (const a of actionsNewestFirst(actions)) {
-    const said = actionSentence(a, about);
+    const said = actionSentence(a, about, { amended });
     const row: BillActionRow = {
       date: a.actionDate ? day(a.actionDate) : '',
       isoDate: a.actionDate ?? '',

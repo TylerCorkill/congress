@@ -177,6 +177,7 @@ export function SubList<T, D>({
   offset,
   hrefFor,
   deps,
+  refresh,
   empty,
 }: {
   fetchPage: (dispatch: AppDispatch, offset: number, limit: number) => Promise<{ items: T[]; total: number }>;
@@ -185,9 +186,10 @@ export function SubList<T, D>({
   offset: number;
   hrefFor: (o: number) => string;
   deps: unknown[];
+  refresh?: number;
   empty: string;
 }) {
-  const { q, items, details, total, pageSize, paged, pagerLabels } = useSubList({ fetchPage, cfg, oldestFirst, offset, deps });
+  const { q, items, details, total, pageSize, paged, pagerLabels } = useSubList({ fetchPage, cfg, oldestFirst, offset, deps, refresh });
   if (q.loading) return <Loading />;
   if (q.error) return <ErrorBox error={q.error} />;
   return (

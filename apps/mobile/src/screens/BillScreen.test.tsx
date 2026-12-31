@@ -94,6 +94,37 @@ const routes = () => ({
   '/api/vote/senate/119/1/5': { body: rollCall({ roll: 5, session: 1 }) },
 });
 
+type Spoken = { accessibilityRole?: string; role?: string; accessibilityLabel?: string; accessibilityElementsHidden?: boolean; accessibilityState?: Record<string, unknown>; accessibilityValue?: { text?: string }; editable?: boolean; testID?: string };
+// What a screen reader meets, in reading order: each element with a role, as
+// "role name (states)". `within` is the testID to read under.
+function spoken(within?: string) {
+  const out: string[] = [];
+  const words = (n: unknown): string => {
+    if (typeof n === 'string') return n;
+    const node = n as { children?: unknown[] } | null;
+    return (node?.children ?? []).map(words).join(' ');
+  };
+  const walk = (n: unknown, on: boolean) => {
+    if (!n || typeof n === 'string') return;
+    if (Array.isArray(n)) return n.forEach((c) => walk(c, on));
+    const { type, props, children } = n as { type: string; props: Spoken; children?: unknown[] };
+    const inside = on || props.testID === within;
+    const role = props.accessibilityRole ?? props.role ?? (type === 'TextInput' ? 'textbox' : undefined);
+    if (inside && role && !props.accessibilityElementsHidden) {
+      // a group is named by its label alone, not by everything in it
+      const name = (props.accessibilityLabel ?? (['list', 'radiogroup', 'tablist'].includes(role) ? '' : words(n))).replace(/\s+/g, ' ').trim();
+      const state = props.accessibilityState ?? {};
+      const states = ['checked', 'selected', 'expanded', 'disabled'].filter((k) => state[k] !== undefined && !(k === 'disabled' && !state[k])).map((k) => `${k}=${state[k]}`);
+      if (props.editable === false && !state.disabled) states.push('disabled=true');
+      if (props.accessibilityValue?.text) states.push(`value=${props.accessibilityValue.text}`);
+      out.push([role, name, states.length ? `(${states.join(', ')})` : ''].filter(Boolean).join(' '));
+    }
+    walk(children ?? [], inside);
+  };
+  walk(screen.toJSON(), !within);
+  return out;
+}
+
 describe('BillScreen', () => {
   test('the band gives the number, title and status sentence; the sections and frames are headings', async () => {
     at(390);
@@ -104,6 +135,15 @@ describe('BillScreen', () => {
     // the web's breadcrumbs, pill and header block are gone
     expect(screen.queryByTestId('sponsor')).toBeNull();
     expect(screen.queryByRole('link', { name: 'Bills' })).toBeNull();
+  });
+
+  test('a House vote before the 115th offers only the Clerk’s official roll call', async () => {
+    at(390);
+    const old = billActionFull({ recordedVotes: [{ chamber: 'House', congress: 114, sessionNumber: 2, rollNumber: 564, url: 'https://clerk.house.gov/evs/2016/roll564.xml' }] });
+    stub = stubFetch({ ...routes(), [`${P}/actions`]: { body: actionsEnvelope([old]) } });
+    await renderWithStore(<BillScreen {...props} />);
+    expect(await screen.findByText('Open the official roll call')).toBeTruthy();
+    expect(screen.queryByText('See how each member voted')).toBeNull();
   });
 
   test.each([320, 390, 820, 1180])('at %i points every section, fact and control is there and works', async (width) => {
@@ -160,12 +200,84 @@ describe('BillScreen', () => {
     await act(() => Dimensions.set({ window }));
   });
 
+  test('the screen reads in order: headings and controls, each with its role, name and state', async () => {
+    at(390);
+    const two = [billAction({ actionDate: '2025-05-20', text: 'Introduced in House', actionCode: 'Intro-H' }), billAction({ actionDate: '2025-07-03', text: 'On passage Passed by the Yeas and Nays: 218 - 214 (Roll no. 190).', type: 'Floor', recordedVotes: [{ chamber: 'House', congress: 119, sessionNumber: 1, rollNumber: 190, date: '2025-07-03T00:00:00Z', url: 'https://clerk.house.gov/evs/2025/roll190.xml' }] })];
+    stub = stubFetch({ ...routes(), [`${P}/actions`]: { body: actionsEnvelope(two) } });
+    await renderWithStore(<BillScreen {...props} />);
+    await screen.findByRole('header', { name: 'How it got here' });
+    await screen.findByText('From the Congressional Research Service summary.');
+    await waitFor(() => expect(screen.queryByText(/^Loading/)).toBeNull(), { timeout: 3000 });
+    expect(spoken('bill-screen')).toEqual([
+      'header One Big Beautiful Bill Act',
+      'header What it would do',
+      'link Read more under Summaries',
+      'header The vote',
+      'link See how each member voted',
+      'header How it got here',
+      'list Progress of H.R. 1',
+      'listitem Introduced, done, May 20, 2025',
+      'listitem Committee, done, Date not recorded',
+      'listitem Passed House, done, Jul 3, 2025',
+      // The law number alone doesn't count: these two actions don't bear it out.
+      'listitem Passed Senate, Not yet',
+      'listitem To President, Not yet',
+      'listitem Became law, Not yet',
+      'list',
+      'listitem Jul 3, 2025 The House passed it. It now goes to the Senate. On passage Passed by the Yeas and Nays: 218 - 214 ( Roll no. 190 ). House',
+      'link Roll no. 190',
+      'listitem May 20, 2025 It was introduced. Introduced in House House',
+      'header Progress and amendments',
+      'button Hide chart (expanded=true)',
+      'header At a glance',
+      'link Jodey C. Arrington',
+      'link Ways and Means',
+      'link 4 cosponsors',
+      'link 2 bills related to this one',
+      'link 2 versions of the text',
+      'header Related records',
+      'header Committees',
+      'link House · Ways and Means',
+      'header Committee reports',
+      'link H. Rept. 119-106',
+      'header Related bills',
+      'link S. 3 · Identical bill',
+      'link H.R. 4 (118th)',
+      'header CBO cost estimates',
+      'link Estimate for H.R. 1 · May 1, 2025',
+      'header More about this bill',
+      'tablist H.R. 1 sections',
+      'tab Cosponsors, 4 (selected=true)',
+      'tab Amendments, 2 (selected=false)',
+      'tab Summaries, 1 (selected=false)',
+      'tab Text, 2 (selected=false)',
+      'tab Related bills, 2 (selected=false)',
+      'header Cosponsor support',
+      'header Support by party',
+      'header Support over time',
+      'radiogroup Show cosponsors',
+      'radio All (checked=true)',
+      'radio Democrats (checked=false)',
+      'radio Republicans (checked=false)',
+      'radio Independents (checked=false)',
+      'radio Withdrawn 1 (checked=false)',
+      'header 3 active cosponsors',
+      'link Rep. A, Democrat, California, district 1, original cosponsor, joined Jan 10, 2025',
+      'link Rep. B, Republican, Texas, joined Jan 11, 2025',
+      'link Sen. C, Independent, Vermont, joined Feb 11, 2025',
+      'button Open on congress.gov',
+      'button Refresh',
+    ]);
+  });
+
   test('every action: the first 25, then all of them, with their committees', async () => {
     stub = stubFetch(routes());
     const { navigator } = await renderWithStore(<BillScreen {...props} />);
     const all = await screen.findByRole('button', { name: /^All \d+ actions|All actions/ });
     expect(screen.queryByText(/Action 0 /)).toBeNull();
+    expect(all.props.accessibilityState.expanded).toBe(false);
     await fireEvent.press(all);
+    expect(screen.getByTestId('all-actions').props.accessibilityState.expanded).toBe(true);
     expect(screen.getByText(/Action 0 /)).toBeTruthy();
     await fireEvent.press(screen.getByText('Judiciary'));
     expect(navigator.push).toHaveBeenLastCalledWith('/committee/house/hsju00', undefined);
@@ -181,7 +293,9 @@ describe('BillScreen', () => {
     await wait(2000);
     const calls = () => ['/api/cg/house-vote/119/1/190', '/api/cg/house-vote/119/1/9', '/api/vote/senate/119/1/5'].reduce((n, p) => n + stub.callsTo(p).length, 0);
     expect(calls()).toBe(1);
+    expect(more.props.accessibilityState.expanded).toBe(false);
     await fireEvent.press(more);
+    expect(screen.getByTestId('other-votes').props.accessibilityState.expanded).toBe(true);
     await waitFor(() => expect(calls()).toBe(3));
     await fireEvent.press(await screen.findByTestId('chart:VoteChart'));
     await wait(100);
@@ -210,6 +324,16 @@ describe('BillScreen', () => {
     await screen.findByRole('header', { name: 'How it got here' });
     await wait(1000);
     expect(to).toHaveBeenCalledTimes(1);
+  });
+
+  test('?tab=votes: the other votes stay open whatever tab is chosen', async () => {
+    stub = stubFetch(routes());
+    await renderWithStore(<BillScreen {...props} tab="votes" />);
+    expect(await screen.findByText('Hide the other votes')).toBeTruthy();
+    await wait(500);
+    await fireEvent.press(screen.getByRole('tab', { name: /Amendments/ }));
+    await wait(100);
+    expect(screen.getAllByTestId('vote-link')).toHaveLength(3);
   });
 
   test('a count in "At a glance" and "Read more" open their tab', async () => {

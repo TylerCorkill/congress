@@ -44,6 +44,13 @@ const labels = () => rows().map((r) => String(r.props.accessibilityLabel));
 const openSheet = () => fireEvent.press(screen.getByTestId('filters-button'));
 const loaded = () => screen.findAllByTestId('vote-row');
 
+// The live region a text sits in, so that a screen reader hears it change.
+const liveRegion = (text: string | RegExp) => {
+  let at: ReturnType<typeof screen.getByText> | null = screen.getByText(text);
+  while (at && !at.props.accessibilityLiveRegion) at = at.parent;
+  return at?.props.accessibilityLiveRegion;
+};
+
 describe('VotesScreen', () => {
   test('lists House and Senate roll calls, the year so far and the links', async () => {
     stub = stubFetch(routes());
@@ -56,7 +63,7 @@ describe('VotesScreen', () => {
     expect(screen.getByText('Latest votes')).toBeTruthy();
     expect(screen.getByText('House votes')).toBeTruthy();
     expect(screen.getByText('Senate votes')).toBeTruthy();
-    expect(screen.getByText(/^Showing \d+ of \d+ votes in the /)).toBeTruthy();
+    expect(liveRegion(/^Showing \d+ of \d+ votes in the /)).toBe('polite');
     expect(screen.getByText(VOTES_TEXT.source)).toBeTruthy();
     await waitFor(() => expect(labels().some((l) => l.startsWith('House vote 190, '))).toBe(true));
     await fireEvent.press(rows()[0]);
@@ -116,7 +123,7 @@ describe('VotesScreen', () => {
     expect(screen.queryByTestId('chart:PartyMap')).toBeNull();
     expect(stub.calls.some((c) => c.url.includes('/api/vote/senate/'))).toBe(false);
     await fireEvent.press(screen.getByTestId('map-every-vote'));
-    expect(screen.getByText(VOTES_TEXT.mapProgress(0, 2))).toBeTruthy();
+    expect(liveRegion(VOTES_TEXT.mapProgress(0, 2))).toBe('polite');
     release();
     expect(await screen.findByTestId('chart:PartyMap')).toBeTruthy();
   });
@@ -233,5 +240,24 @@ describe('VotesScreen', () => {
     await renderWithStore(<VotesScreen {...params()} />, { config: { demoKey: true } });
     await screen.findByText('No roll calls match.');
     expect(screen.getAllByTestId('key-required')).toHaveLength(2);
+  });
+});
+
+describe('VotesScreen: a change of session', () => {
+  test('the map, the margin chart and the count\u2019s live region stay while it loads', async () => {
+    stub = stubFetch(routes());
+    const view = await renderWithStore(<VotesScreen {...params()} />);
+    await loaded();
+    const region = () => screen.root!.queryAll((n) => n.props.accessibilityLiveRegion === 'polite')[0];
+    await fireEvent.press(screen.getByRole('button', { name: 'Hide chart' }));
+    const release = stub.hold();
+    await view.rerender(<VotesScreen {...params({ congress: '118', session: '2' })} />);
+    expect(screen.getByText('Loading roll calls…')).toBeTruthy();
+    expect(screen.getByText('Where the parties split')).toBeTruthy();
+    expect(screen.getByText('Margin of each vote')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Show chart' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Map every vote' }).props.accessibilityState).toMatchObject({ disabled: true });
+    expect(region()).toBeTruthy();
+    release();
   });
 });

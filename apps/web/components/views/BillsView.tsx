@@ -5,7 +5,7 @@ import { useState, type ReactNode } from 'react';
 import { CountList, Empty, Frame, LoadingRows, Pager, RadioGroup, RecordList, SearchField, Select, type ListRecord } from '@congress/ui';
 import { BILL_LIMITS, billSortOptions, billTypeOptions, useBillsView, type BillsChamber, type BillsParams } from '@congress/core/views/bills';
 import { useCongressCounts } from '@congress/core/views/congressCounts';
-import { CongressPicker, FilterChips, MoreFilters, PageHeader } from '../page';
+import { CongressPicker, FilterChips, ListPage, MoreFilters, PageHeader } from '../page';
 import { ErrorBox } from '../ui';
 
 // The Bills list. Data, params and filters come from useBillsView (@congress/core/views/bills).
@@ -31,7 +31,7 @@ export function BillsView(props: BillsParams) {
   else body = <RecordList records={records} statusLayout="sentence" />;
 
   return (
-    <>
+    <ListPage>
       {/* From 1100px the frame is top right beside the title; below, between it and the list. */}
       <div className="grid grid-cols-1 items-start gap-6 desktop:grid-cols-[minmax(0,1fr)_350px] desktop:gap-16">
         <PageHeader title="Bills" />
@@ -66,7 +66,7 @@ export function BillsView(props: BillsParams) {
           </a>
         </div>
       </section>
-    </>
+    </ListPage>
   );
 }
 
@@ -80,11 +80,12 @@ function BillFilters({ v }: { v: ReturnType<typeof useBillsView> }) {
   const { congress, chamber, type, from, to, sort, limit, q, setQ, chips, url } = v;
   // Dates apply on blur or Enter: a date input reports every keystroke of the year as a date.
   // The boxes follow the address when it changes (a chip, Clear, Back) without remounting.
+  // A box typed in since keeps its words: the change may be an earlier date arriving late.
   const [range, setRange] = useState({ from, to });
-  const [applied, setApplied] = useState(`${from}|${to}`);
-  if (applied !== `${from}|${to}`) {
-    setApplied(`${from}|${to}`);
-    setRange({ from, to });
+  const [applied, setApplied] = useState({ from, to });
+  if (applied.from !== from || applied.to !== to) {
+    setApplied({ from, to });
+    setRange((r) => ({ from: r.from === applied.from ? from : r.from, to: r.to === applied.to ? to : r.to }));
   }
   const noDates = type === 'law';
   return (

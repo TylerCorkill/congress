@@ -1,17 +1,19 @@
-import { memo, useEffect, useMemo, useRef, useState, type ComponentRef, type ReactNode } from 'react';
+import { createRef, memo, useCallback, useEffect, useMemo, useRef, useState, type ComponentRef, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
+import { useFocusEffect } from 'expo-router';
 import type { MemberListItem } from '@congress/api/types';
 import type { StateTileData } from '@congress/core/charts/fingerprint';
 import { toError } from '@congress/core/fetching';
-import { displayName, PARTY_NAME, partyKey, STATES, stateCode } from '@congress/core/format';
+import { currentCongress, displayName, PARTY_NAME, partyKey, STATES, stateCode } from '@congress/core/format';
 import { NO_MATCH, splitColumns } from '@congress/core/memberList';
 import { NavigatorProvider, useNavigator, type Navigator } from '@congress/core/nav';
 import { memberHref } from '@congress/core/routes';
 import { memberSeat, memberTag } from '@congress/core/views/memberWords';
 import { isCurrentMember, useMembersView, type MembersParams } from '@congress/core/views/members';
 import { Button, ComboBox, Empty, ErrorBox, Frame, Loading, Pager, PartySplit, RecordSection, SearchField, SegmentedControl, StateTileMap, TextField } from '@congress/ui';
+import { useAnnounce } from '~/announce';
 import { Text, useLargeText, useTheme, keepTags } from '@congress/ui/native';
-import { CongressPicker, FilterChips, FilterGroup, FilterPanel, FiltersButton, PageHeader, RowLink, ScreenScroll, Sheet, TextLink, useScrollTo } from './kit';
+import { CongressPicker, FilterChips, FilterGroup, FilterPanel, FiltersButton, PageHeader, RowLink, ScreenScroll, Sheet, TextLink, useKeepPlace, useScrollTo } from './kit';
 
 // /members: useMembersView (@congress/core/views/members) as the web page says it (the words
 // are views/memberWords): the intro and fingerprint link, the state map, the party counts,
@@ -24,9 +26,15 @@ type View_ = ReturnType<typeof useMembersView>;
 export function MembersScreen({ params }: { params: MembersParams }) {
   const v = useMembersView(params);
   const { loading, error, list, page, chips } = v;
+  // A search typed just before another page opened is put in the address on the way back.
+  const { resendSearch } = v;
+  useFocusEffect(useCallback(() => resendSearch(), [resendSearch]));
   const [sheet, setSheet] = useState(false);
   const filtersButton = useRef<ComponentRef<typeof View>>(null);
   const ready = !loading && !error;
+  // The result line, or that nothing matched: read out when a filter changes it.
+  const result = !ready ? '' : list.length ? v.countText : NO_MATCH;
+  useAnnounce(result);
 
   // The map is drawn again only when a count or the chosen state changes, so its tiles carry
   // state codes and the address is made at the tap, with the filters and search of then.
@@ -38,7 +46,7 @@ export function MembersScreen({ params }: { params: MembersParams }) {
   const mapNav = useMemo<Navigator>(() => ({ replace: nav.replace, push: (state, opts) => nav.push(href.current({ state }), opts) }), [nav]);
 
   return (
-    <ScreenScroll title="Members" share={false} onRefresh={v.refresh} refreshing={v.refreshing}>
+    <ScreenScroll testID="members-screen" title="Members" share={false} onRefresh={v.refresh} refreshing={v.refreshing}>
       <PageHeader
         title="Members"
         blurb={ready ? v.intro || undefined : undefined}
@@ -67,20 +75,22 @@ export function MembersScreen({ params }: { params: MembersParams }) {
       <ListSection offset={v.offset}>
         <SearchField label="Name or state" value={v.search} onChange={v.setSearch} />
         <View style={{ flexDirection: 'row' }}>
-          <FiltersButton ref={filtersButton} count={chips.length} onPress={() => setSheet(true)} />
+          <FiltersButton ref={filtersButton} count={chips.length + (v.congress === currentCongress() ? 0 : 1)} onPress={() => setSheet(true)} />
         </View>
         <FilterChips chips={chips} />
+        {/* Android reads this region when it changes. */}
+        <View accessibilityLiveRegion="polite" testID="member-result">
+          {ready && !list.length ? <Empty>{NO_MATCH}</Empty> : null}
+          {ready && list.length && v.countText ? (
+            <Text token="small" tone="muted" num>
+              {v.countText}
+            </Text>
+          ) : null}
+        </View>
         {error ? null : loading ? (
           <Loading msg="Loading members…" />
-        ) : !list.length ? (
-          <Empty>{NO_MATCH}</Empty>
-        ) : (
+        ) : !list.length ? null : (
           <>
-            {v.countText ? (
-              <Text token="small" tone="muted" num>
-                {v.countText}
-              </Text>
-            ) : null}
             <Names members={page} chamberOf={v.chamberOf} />
             <Pager offset={v.offset} size={v.pageSize} total={list.length} hrefFor={v.pageHref} />
           </>
@@ -126,12 +136,17 @@ function Names({ members, chamberOf }: { members: MemberListItem[]; chamberOf: V
   const t = useTheme();
   const large = useLargeText();
   const columns = splitColumns(members, t.step === 'phone' || large ? 1 : 2);
+  // A rotation goes back to the name on screen, whichever column it is in by then.
+  const refs = useMemo(() => Array.from({ length: members.length }, () => createRef<ComponentRef<typeof View>>()), [members.length]);
+  useKeepPlace(refs);
   return (
     <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: t.spacing.unit * 6 }}>
       {columns.map((column, i) => (
         <View key={i} testID="member-column" style={{ flex: 1 }}>
           {column.map((m, row) => (
-            <MemberRow key={m.bioguideId ?? `${m.name}-${row}`} m={m} chamber={chamberOf(m)} />
+            <View key={m.bioguideId ?? `${m.name}-${row}`} ref={refs[columns.slice(0, i).flat().length + row]} collapsable={false}>
+              <MemberRow m={m} chamber={chamberOf(m)} />
+            </View>
           ))}
         </View>
       ))}

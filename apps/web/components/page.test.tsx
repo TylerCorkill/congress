@@ -8,6 +8,7 @@ import {
   Breadcrumbs,
   CapsHead,
   ChartCard,
+  ChartFigure,
   CongressPicker,
   CopyLink,
   DetailHeader,
@@ -22,6 +23,8 @@ import {
   LoadingRow,
   NeedsKey,
   OpenOn,
+  ListHeader,
+  ListPage,
   PageHeader,
   Panel,
   PanelHead,
@@ -45,6 +48,21 @@ describe('headers', () => {
     expect(screen.getByRole('button', { name: 'Act' })).toBeInTheDocument();
     rerender(<Eyebrow className="extra">x</Eyebrow>);
     expect(screen.getByText('x')).toHaveClass('extra');
+  });
+
+  test('ListPage holds a list page, and ListHeader its title in the display size', () => {
+    const { rerender } = render(<ListHeader title="Votes" />);
+    expect(screen.getByRole('heading', { level: 1, name: 'Votes' })).toHaveClass('text-display');
+    expect(document.querySelector('p')).toBeNull();
+    rerender(
+      <ListPage>
+        <ListHeader title="Members" blurb="Everyone">
+          <button>Act</button>
+        </ListHeader>
+      </ListPage>,
+    );
+    expect(screen.getByText('Everyone')).toHaveClass('font-serif', 'text-lede');
+    expect(screen.getByRole('button', { name: 'Act' })).toBeInTheDocument();
   });
 
   test('Breadcrumbs link everything but the last item', () => {
@@ -335,6 +353,29 @@ describe('charts and figures', () => {
     rerender(<ChartCard title="L" legend={<span>leg</span>}>content</ChartCard>);
     expect(screen.getByText('leg')).toBeInTheDocument();
     expect(screen.queryByRole('button')).toBeNull();
+  });
+
+  test('ChartFigure: "Hide chart" takes the legend and the chart, not the sentence', async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(
+      <ChartFigure title="A chart" blurb="about" legend={<span>legend</span>}>
+        <p>content</p>
+      </ChartFigure>,
+    );
+    expect(screen.getByRole('heading', { level: 2, name: 'A chart' })).toBeInTheDocument();
+    expect(screen.getByText('legend')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Hide chart' }));
+    expect(screen.queryByText('content')).toBeNull();
+    expect(screen.queryByText('legend')).toBeNull();
+    expect(screen.getByText('about')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Show chart' }));
+    expect(screen.getByText('content')).toBeInTheDocument();
+    rerender(
+      <ChartFigure as="h3" title="A chart" blurb="about">
+        <p>content</p>
+      </ChartFigure>,
+    );
+    expect(screen.getByRole('heading', { level: 3, name: 'A chart' })).toBeInTheDocument();
   });
 
   test('LegendItems draw each shape', () => {

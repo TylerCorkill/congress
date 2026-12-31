@@ -27,6 +27,11 @@ describe('citationHref', () => {
 });
 
 describe('citationSegments', () => {
+  test('a House roll call before the 115th links to the Clerk; before 1990 it stays text', () => {
+    expect(citationSegments('Passed (Roll no. 564).', 114, '2016-09-28')[1]).toEqual({ text: 'Roll no. 564', href: 'https://clerk.house.gov/Votes/2016564' });
+    expect(citationSegments('Passed (Roll no. 3).', 101, '1989-03-01')).toEqual([{ text: 'Passed (Roll no. 3).' }]);
+  });
+
   test('plain text is one segment', () => {
     expect(citationSegments('Referred to committee.', 119)).toEqual([{ text: 'Referred to committee.' }]);
     expect(citationSegments(null, 119)).toEqual([]);

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, jest, test } from '@jest/globals';
 import { useState } from 'react';
-import { AccessibilityInfo, Dimensions, Linking, Pressable, StyleSheet, type ScaledSize } from 'react-native';
+import { AccessibilityInfo, Dimensions, Linking, Pressable, ScrollView, StyleSheet, type ScaledSize } from 'react-native';
 import { act, fireEvent, renderWithStore, screen, waitFor } from '@congress/test-utils/native';
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import { pressInAll, scrollAndRefresh, tapAll } from '@congress/test-utils/fixtures/mobile-helpers';
@@ -240,6 +240,48 @@ describe('MemberScreen', () => {
     expect(screen.getByTestId('tab-cosponsored').props.accessibilityState.selected).toBe(true);
     await fireEvent.press(screen.getByTestId('tab-sponsored'));
     expect(navigator.push).toHaveBeenLastCalledWith('/member/W000779', { scroll: false });
+  });
+
+  test('another page loading dims the old rows', async () => {
+    stub = stubFetch(routes());
+    const view = await renderWithStore(<MemberScreen {...props()} />);
+    const dimmed = () => StyleSheet.flatten(screen.getByTestId('member-list').props.style)?.opacity;
+    await waitFor(() => expect(screen.getAllByTestId('bill-row').length).toBeGreaterThan(0));
+    expect(dimmed()).toBeUndefined();
+    const release = stub.hold();
+    await view.rerender(<MemberScreen {...props({ offset: 50 })} />);
+    expect(dimmed()).toBe(0.6);
+    await act(async () => release());
+    await waitFor(() => expect(dimmed()).toBeUndefined());
+  });
+
+  test('a rotation goes back to what was on screen', async () => {
+    const native = require('@react-native/jest-preset/jest/MockNativeMethods').default as { measureLayout: jest.Mock<(inner: unknown, cb: (x: number, y: number, w: number, h: number) => void) => void> };
+    native.measureLayout.mockImplementation((_inner, cb) => cb(0, 120, 0, 100));
+    const proto = ScrollView.prototype as unknown as Record<string, jest.Mock>;
+    proto.getInnerViewRef.mockReturnValue({});
+    const window = Dimensions.get('window');
+    const sized = (width: number) => act(() => Dimensions.set({ window: { width, height: 900, scale: 2, fontScale: 1 } }));
+    await sized(390);
+    stub = stubFetch(routes());
+    await renderWithStore(<MemberScreen {...props()} />);
+    await screen.findByText('What they work on');
+    await fireEvent.scroll(screen.getByTestId('member-screen'), { nativeEvent: { contentOffset: { x: 0, y: 200 }, layoutMeasurement: { width: 390, height: 800 } } });
+    proto.scrollTo.mockClear();
+    await sized(844);
+    await act(() => new Promise<void>((done) => setTimeout(done, 200)));
+    expect(proto.scrollTo).toHaveBeenLastCalledWith({ y: 200, animated: false });
+    await act(() => Dimensions.set({ window }));
+  });
+
+  test('a page with only amendments says so and keeps the pager; the counts say what they count', async () => {
+    stub = stubFetch({ ...routes(), [`${M}/sponsored-legislation`]: { body: sponsoredEnvelope(Array.from({ length: 50 }, (_, i) => ({ congress: 119, amendmentNumber: String(i) }) as never), { pagination: { count: 200 } }) } });
+    await renderWithStore(<MemberScreen {...props({ offset: 50 })} />);
+    await text('This page of the list has only amendments.');
+    expect(screen.queryByText('No sponsored bills.')).toBeNull();
+    await text('Counts and pages include amendments. Only bills and resolutions are listed.');
+    await text('Page 2 of 4');
+    expect(screen.getByRole('link', { name: 'Older' })).toBeTruthy();
   });
 
   test('a sparse former member without a portrait, frames or bills', async () => {

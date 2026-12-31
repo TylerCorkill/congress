@@ -8,7 +8,7 @@ import {
   AsideCard,
   Breadcrumbs,
   CapsHead,
-  ChartCard,
+  ChartFigure,
   CitedText,
   CongressPicker,
   DemoBanner,
@@ -506,39 +506,20 @@ describe('filters', () => {
 });
 
 describe('charts and figures', () => {
-  test('ChartCard: hideable, legend hidden with the chart', async () => {
+  test('ChartFigure: "Hide chart" takes the legend and the chart, not the sentence', async () => {
     await renderWithStore(
-      <ChartCard title="A chart" blurb="about" legend={<RNText>legend</RNText>} hideable>
+      <ChartFigure title="A chart" blurb="about" legend={<RNText>legend</RNText>}>
         <RNText>the chart</RNText>
-      </ChartCard>,
+      </ChartFigure>,
     );
-    expect(screen.getByText('the chart')).toBeTruthy();
-    await fireEvent.press(screen.getByText('Hide chart'));
+    expect(screen.getByRole('header', { name: 'A chart' })).toBeTruthy();
+    expect(screen.getByText('legend')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'Hide chart' }));
     expect(screen.queryByText('the chart')).toBeNull();
     expect(screen.queryByText('legend')).toBeNull();
-    await fireEvent.press(screen.getByText('Show chart'));
+    expect(screen.getByText('about')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'Show chart' }));
     expect(screen.getByText('the chart')).toBeTruthy();
-  });
-
-  test('ChartCard: legend only, and neither', async () => {
-    await renderWithStore(
-      <ChartCard title="L" legend={<RNText>just legend</RNText>}>
-        <RNText>c1</RNText>
-      </ChartCard>,
-    );
-    expect(screen.getByText('just legend')).toBeTruthy();
-    await renderWithStore(
-      <ChartCard title="N">
-        <RNText>c2</RNText>
-      </ChartCard>,
-    );
-    expect(screen.getByText('c2')).toBeTruthy();
-    await renderWithStore(
-      <ChartCard title="H" hideable>
-        <RNText>c3</RNText>
-      </ChartCard>,
-    );
-    expect(screen.getByText('c3')).toBeTruthy();
   });
 
   test('LegendItems draws every shape', async () => {

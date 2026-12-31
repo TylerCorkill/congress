@@ -88,7 +88,7 @@ beforeEach(() => {
   useVotesView.mockReset();
 });
 
-// the Margin card draws one image, the map another
+// the margin chart draws one image, the map another
 const margins = () => screen.getByRole('img', { name: /roll calls by date/ });
 const more = () => screen.getByRole('button', { name: /^More filters/ });
 
@@ -212,6 +212,9 @@ describe('VotesView', () => {
     expect(screen.queryByText(/votes loaded/)).toBeNull();
     await user.click(screen.getByRole('button', { name: 'Map every vote' }));
     expect(model.mapEveryVote).toHaveBeenCalled();
+    // the button goes away, so focus is on the line that will count the votes
+    expect(screen.getByText(votesHook.VOTES_TEXT.mapNote)).toHaveFocus();
+    expect(screen.getByText(votesHook.VOTES_TEXT.mapNote)).toHaveAttribute('aria-live', 'polite');
   });
 
   test('once asked for it says how far it has got and opens a vote', () => {
@@ -234,6 +237,7 @@ describe('VotesView', () => {
     expect(screen.getByText('3 votes could not be loaded.')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Try again' }));
     expect(model.retry).toHaveBeenCalled();
+    expect(document.activeElement).toHaveAttribute('aria-live', 'polite');
   });
 
   test('demo key: the charts say they need a key', () => {
@@ -278,5 +282,16 @@ describe('VotesView with its own hook', () => {
     expect(screen.getByRole('status')).toHaveTextContent(votesHook.VOTES_TEXT.noMatches);
     await user.click(screen.getByRole('button', { name: 'Map every vote' }));
     await waitFor(() => expect(senateDetails().length).toBeGreaterThan(0));
+  });
+});
+
+describe('VotesView: a list that failed', () => {
+  test('each notice can try again, and focus moves to the count line', async () => {
+    const user = userEvent.setup();
+    const refresh = jest.fn();
+    show({ errors: ['Senate roll calls: down'], page: [], items: [], sorted: [], countLine: '', refresh });
+    await user.click(screen.getByRole('button', { name: 'Try again' }));
+    expect(refresh).toHaveBeenCalled();
+    expect(screen.getByRole('status')).toHaveFocus();
   });
 });

@@ -1,5 +1,5 @@
 import { describe, expect, test } from '@jest/globals';
-import { billCountLine, billRowMeta, billStage, countingSupportersText, sponsorName, sponsorTag, stageText, supportersText, withStatus } from './bills';
+import { billCountLine, billRowMeta, billStage, countingSupportersText, sponsorName, sponsorTag, stageText, withStatus } from './bills';
 
 test('stageText renames only Committee and Law', () => {
   expect(stageText('Committee')).toBe('In committee');
@@ -32,14 +32,6 @@ describe('sponsorTag', () => {
   ])('%j', (s, out) => {
     expect(sponsorTag(s)).toBe(out);
   });
-});
-
-test('supportersText', () => {
-  expect(supportersText(null)).toBe('Supporter count unavailable');
-  expect(supportersText(1)).toBe('1 supporter: sponsor + 0 cosponsors');
-  expect(supportersText(2)).toBe('2 supporters: sponsor + 1 cosponsor');
-  expect(supportersText(5)).toBe('5 supporters: sponsor + 4 cosponsors');
-  expect(supportersText(0)).toBe('0 supporters: sponsor + 0 cosponsors');
 });
 
 test('billStage', () => {
@@ -79,7 +71,8 @@ describe('billCountLine', () => {
     [page, 'Showing 50 of 20,654 bills'],
     [{ ...page, offset: 50 }, 'Showing 51 to 100 of 20,654 bills'],
     [{ ...page, offset: 1000 }, 'Showing 1,001 to 1,050 of 20,654 bills'],
-    [{ ...page, loaded: 0, offset: 50, total: 10 }, 'Showing 0 of 10 bills'],
+    [{ ...page, loaded: 0, offset: 50, total: 10 }, ''],
+    [{ ...page, loaded: 0, total: 0 }, ''],
     [{ ...page, loaded: 1, total: 1 }, 'Showing 1 of 1 bill'],
     [{ ...page, law: true }, 'Showing 50 of 20,654 laws'],
     [{ ...page, loaded: 1, total: 1, law: true }, 'Showing 1 of 1 law'],

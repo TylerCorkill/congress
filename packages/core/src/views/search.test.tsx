@@ -59,6 +59,18 @@ describe('useSearch', () => {
 const reading = { kind: 'bill', type: 'hr', number: 1 } as const;
 
 describe('useBillLookup', () => {
+  // H.R. 766 of the 119th: its record carries S. 766's law number.
+  test('a referred bill’s law number is not trusted: no law in the card', async () => {
+    const latestAction = { actionDate: '2025-01-28', text: 'Referred to the House Committee on Energy and Commerce.' };
+    stub = stubFetch({ '/api/cg/bill/119/hr/1': { body: billEnvelope(billDetail({ latestAction, laws: [{ number: '119-120', type: 'Public Law' }] })) } });
+    const { result } = renderHookWithStore(() => useBillLookup(reading, 119));
+    await waitFor(() => expect(result.current.bill).toBeTruthy());
+    expect(result.current.law).toBeUndefined();
+    expect(result.current.meta).not.toContain('Became');
+    expect(result.current.stage).toBe('Committee');
+    expect(result.current.status?.text.replaceAll('\u00a0', ' ')).toBe('The House sent it to the Committee on Energy and Commerce.');
+  });
+
   test('found: sponsor, law and stage', async () => {
     stub = stubFetch({ '/api/cg/bill/119/hr/1': { body: billEnvelope() } });
     const { result } = renderHookWithStore(() => useBillLookup(reading, 119));

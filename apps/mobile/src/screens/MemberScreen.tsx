@@ -10,7 +10,7 @@ import { BarList, Button, DetailLayout, Empty, FactList, Frame, LinkButton, Load
 import { Text, useTheme } from '@congress/ui/native';
 import { ErrorBox } from '~/components/common';
 import { StandingCharts } from './fingerprint/shared';
-import { KeyRequired, ScreenScroll, SourceCard, TextLink, useOpen, useScrollTo } from './kit';
+import { KeyRequired, ScreenScroll, SourceCard, TextLink, useKeepPlace, useOpen, useScrollTo } from './kit';
 import { VoteBody } from './votes/RollCallScreens';
 
 // A member (/member/{id}?tab=&offset=&fp=): useMember / useMemberFingerprint
@@ -74,6 +74,9 @@ function MemberBody({ v }: { v: V }) {
   const jump = useRef<ReturnType<typeof setTimeout>>(undefined);
   const toList = useCallback(() => scrollTo(listRef, false), [scrollTo]);
   const noteRef = useRef<ComponentRef<typeof View>>(null);
+  const subjectsRef = useRef<ComponentRef<typeof View>>(null);
+  // A rotation goes back to the section that was on screen.
+  useKeepPlace([listRef, subjectsRef]);
   const toNote = () => {
     toList();
     if (noteRef.current) AccessibilityInfo.sendAccessibilityEvent(noteRef.current, 'focus');
@@ -149,7 +152,14 @@ function MemberBody({ v }: { v: V }) {
                     </View>
                   ) : (
                     <View style={{ gap: t.spacing.unit * 3 }}>
-                      {rows.length ? <RecordList records={records(rows)} statusLayout="sentence" /> : <Empty>No {key} bills.</Empty>}
+                      {v.member!.countNote ? (
+                        <Text token="small" tone="muted">
+                          {v.member!.countNote}
+                        </Text>
+                      ) : null}
+                      <View testID="member-list" style={v.stale && { opacity: 0.6 }}>
+                        {rows.length ? <RecordList records={records(rows)} statusLayout="sentence" /> : <Empty>{v.member!.emptyText}</Empty>}
+                      </View>
                       <Pager offset={offset} size={v.pageSize} total={total} hrefFor={(o) => v.tabHref(tab, o)} labels={['Newer', 'Older']} />
                     </View>
                   )}
@@ -158,28 +168,32 @@ function MemberBody({ v }: { v: V }) {
             </Tabs>
           </RecordSection>
         </View>
-        {sponsoredCount > 0 &&
-          (demoKey ? (
-            <RecordSection title={SUBJECTS_TITLE}>
-              <KeyRequired what={SUBJECTS_TITLE} />
-            </RecordSection>
-          ) : (
-            <Subjects
-              id={id}
-              total={sponsoredCount}
-              state={v.member!.stateCode}
-              party={v.member!.partyKey}
-              fp={fp}
-              onCongress={v.setFingerprintCongress}
-              picked={v.fpPick}
-              onPick={(k, list, note) => {
-                v.pick(k, list, note);
-                // once the list is there: jump up to it, at once. A chosen subject takes the
-                // reader to its note; one put away, back to the tab's list.
-                jump.current = setTimeout(k ? toNote : toList, 50);
-              }}
-            />
-          ))}
+        {sponsoredCount > 0 && (
+          <View ref={subjectsRef} collapsable={false}>
+            {demoKey ? (
+              <RecordSection title={SUBJECTS_TITLE}>
+                <KeyRequired what={SUBJECTS_TITLE} />
+              </RecordSection>
+            ) : (
+              <Subjects
+                id={id}
+                total={sponsoredCount}
+                state={v.member!.stateCode}
+                party={v.member!.partyKey}
+                fp={fp}
+                refreshKey={v.refreshKey}
+                onCongress={v.setFingerprintCongress}
+                picked={v.fpPick}
+                onPick={(k, list, note) => {
+                  v.pick(k, list, note);
+                  // once the list is there: jump up to it, at once. A chosen subject takes the
+                  // reader to its note; one put away, back to the tab's list.
+                  jump.current = setTimeout(k ? toNote : toList, 50);
+                }}
+              />
+            )}
+          </View>
+        )}
       </DetailLayout>
       <SourceCard apiPath={`member/${id}`} framed={false} />
     </VoteBody>
@@ -226,6 +240,7 @@ function Subjects({
   state,
   party,
   fp,
+  refreshKey,
   onCongress,
   picked,
   onPick,
@@ -235,11 +250,12 @@ function Subjects({
   state: string;
   party: PartyKey | null;
   fp: number;
+  refreshKey: number;
   onCongress: (congress: number) => void;
   picked: string | null;
   onPick: (key: string | null, list: SponsoredItem[], note: string) => void;
 }) {
-  const f = useMemberFingerprint({ id, total, state, party, fp });
+  const f = useMemberFingerprint({ id, total, state, party, fp, refreshKey });
   const { q, usable, congress, subjects, noArea } = f;
   const [open, setOpen] = useState(false);
 

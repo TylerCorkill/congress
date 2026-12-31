@@ -110,7 +110,7 @@ function ChosenVote({ row }: { row: BillVoteRow }) {
         </Text>
       ) : null}
       {row.parties && hasPartyVotes(row.parties) && <PartyVoteTable parties={row.parties.map(({ nv, ...p }) => ({ ...p, notVoting: nv }))} />}
-      <LineLink text={VOTE_MEMBERS_LINK} onPress={() => open(row.href)} testID="vote-link" />
+      {!row.noPage && <LineLink text={VOTE_MEMBERS_LINK} onPress={() => open(row.href)} testID="vote-link" />}
       {official && <LineLink text={OFFICIAL_ROLL_CALL} onPress={() => openExternal(official)} />}
     </View>
   );
@@ -163,7 +163,7 @@ export function VoteSection({
           </View>
           {others.length > 0 && (
             <View style={{ alignSelf: 'flex-start' }}>
-              <Button onPress={() => setOpen(!open)} testID="other-votes">
+              <Button onPress={() => setOpen(!open)} testID="other-votes" aria-expanded={open}>
                 {open ? HIDE_OTHER_VOTES : otherVotesLabel(others.length)}
               </Button>
             </View>
@@ -260,7 +260,7 @@ export function StorySection({
           )}
           {rows.length > FIRST_ACTIONS && (
             <View style={{ alignSelf: 'flex-start' }}>
-              <Button variant="quiet" onPress={() => setAll((x) => !x)} testID="all-actions">
+              <Button variant="quiet" onPress={() => setAll((x) => !x)} testID="all-actions" aria-expanded={all}>
                 {all ? FEWER_ACTIONS : allActionsLabel(rows.length)}
               </Button>
             </View>

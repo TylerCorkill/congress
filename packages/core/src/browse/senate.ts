@@ -33,8 +33,10 @@ export function useNomination({ congress, id }: { congress: number; id: string }
   const actions = useAll(
     (d, offset, limit) => run<G.GetNominationActionsApiResponse>(d, api.endpoints.getNominationActions.initiate({ ...arg, offset, limit }, opts(n))),
     (r) => r.actions,
-    [congress, id, n],
+    [congress, id],
     !!nom?.actions?.count,
+    undefined,
+    n,
   );
   const committees = G.useGetNominationCommitteesQuery(arg, { skip: !nom?.committees?.count });
   const hearings = G.useGetNominationHearingsQuery(arg, { skip: !nom });
@@ -56,8 +58,9 @@ export function useNomination({ congress, id }: { congress: number; id: string }
           ),
         ),
       ),
-    [congress, id, nom?.nominees?.length, n],
+    [congress, id, nom?.nominees?.length],
     !!nom?.nominees?.length,
+    n,
   );
   const refs = useMemo(() => senateVoteRefs(actions.data || [], congress), [actions.data, congress]);
 
@@ -169,8 +172,10 @@ export function useTreaty({ congress, number, suffix }: { congress: number; numb
         ? run<G.GetTreatyPartitionActionsApiResponse>(d, api.endpoints.getTreatyPartitionActions.initiate({ congress, treatyNumber: number, treatySuffix: suffix, offset, limit }, opts(n)))
         : run<G.GetTreatyActionsApiResponse>(d, api.endpoints.getTreatyActions.initiate({ congress, treatyNumber: number, offset, limit }, opts(n))),
     (r) => r.actions,
-    [congress, number, suffix, n],
+    [congress, number, suffix],
     !!t?.actions?.count,
+    undefined,
+    n,
   );
   const committees = G.useGetTreatyCommitteesQuery({ congress, treatyNumber: number }, { skip: !t });
   const refs = useMemo(() => senateVoteRefs(actions.data || [], t?.congressConsidered || congress), [actions.data, t?.congressConsidered, congress]);

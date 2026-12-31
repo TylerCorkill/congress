@@ -79,7 +79,7 @@ function useLook(variant: ButtonVariant) {
   return { look: buttonLook(t, variant), off: disabledLook(t, variant) };
 }
 
-export function Button({ variant = 'secondary', isDisabled, onPress, onLongPress, children, style, testID, accessibilityHint, ref, 'aria-label': ariaLabel }: ButtonProps) {
+export function Button({ variant = 'secondary', isDisabled, onPress, onLongPress, children, style, testID, accessibilityHint, ref, 'aria-label': ariaLabel, 'aria-expanded': expanded }: ButtonProps) {
   const { look, off } = useLook(variant);
   const focus = useFocusRing();
   return (
@@ -88,7 +88,7 @@ export function Button({ variant = 'secondary', isDisabled, onPress, onLongPress
       accessibilityRole="button"
       accessibilityLabel={ariaLabel}
       accessibilityHint={accessibilityHint}
-      accessibilityState={{ disabled: !!isDisabled }}
+      accessibilityState={{ disabled: !!isDisabled, ...(expanded === undefined ? {} : { expanded }) }}
       disabled={isDisabled}
       onPress={onPress}
       onLongPress={onLongPress}

@@ -23,6 +23,24 @@ export function Eyebrow({ children, className }: { children: ReactNode; classNam
   return <div className={cx('text-label tracking-caps text-gold uppercase', className)}>{children}</div>;
 }
 
+// A redesigned list page (Bills, Members, Votes), around all it shows: 46 / 52 / 60px between
+// sections at the three widths, and what the frame's own padding lacks of 36 / 48 / 58px above
+// and 60 / 72 / 84px below.
+export function ListPage({ children }: { children: ReactNode }) {
+  return <div className="flex min-w-0 flex-col gap-11.5 pt-3 pb-3 tablet:gap-13 tablet:pt-4 tablet:pb-6 desktop:gap-15 desktop:pt-6.5 desktop:pb-9">{children}</div>;
+}
+
+// Its title, in the largest type, with the line under it; anything more goes below that.
+export function ListHeader({ title, blurb, children }: { title: string; blurb?: ReactNode; children?: ReactNode }) {
+  return (
+    <div className="flex flex-col items-start gap-3.5 tablet:gap-4 desktop:gap-4.5">
+      <h1 className="m-0 text-display">{title}</h1>
+      {blurb && <p className="m-0 max-w-[38em] font-serif text-lede text-pretty">{blurb}</p>}
+      {children}
+    </div>
+  );
+}
+
 // A list page's header: eyebrow, serif h1, optional blurb, actions on the right.
 export function PageHeader({ eyebrow, title, blurb, actions }: { eyebrow?: ReactNode; title: ReactNode; blurb?: ReactNode; actions?: ReactNode }) {
   return (
@@ -427,6 +445,41 @@ export function ChartCard({
       />
       {!hidden && children}
     </Panel>
+  );
+}
+
+// A chart on the page background: heading with "Hide chart", the sentence under it, then the
+// legend and the chart, which the button hides.
+export function ChartFigure({
+  title,
+  blurb,
+  legend,
+  as: Tag = 'h2',
+  children,
+}: {
+  title: string;
+  blurb: string;
+  legend?: ReactNode;
+  as?: 'h2' | 'h3';
+  children: ReactNode;
+}) {
+  const [hidden, setHidden] = useState(false);
+  return (
+    <div className="on-page flex min-w-0 flex-col gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-x-4">
+        <Tag className="m-0 font-sans text-body-strong">{title}</Tag>
+        <Button variant="quiet" onPress={() => setHidden((h) => !h)} aria-expanded={!hidden}>
+          {hidden ? 'Show chart' : 'Hide chart'}
+        </Button>
+      </div>
+      <p className="m-0 text-small text-muted">{blurb}</p>
+      {!hidden && (
+        <>
+          {legend}
+          {children}
+        </>
+      )}
+    </div>
   );
 }
 

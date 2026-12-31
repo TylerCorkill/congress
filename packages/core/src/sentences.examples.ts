@@ -64,8 +64,8 @@
 //   action alone, given where it differs: once the other chamber is acting, it opens with the first
 //   chamber's passage ("The House passed it. The Senate put it on its calendar."). It is left out
 //   when the text doesn't say which chamber acted (hearings held, a subcommittee referral).
-// - "Signed by President." has no row in the table, so it is official text; "Became Public Law"
-//   follows it.
+// - "Signed by President." has no row in the table; CR-96 gives it "The President signed it."
+//   "Became Public Law" follows it, and once it does, the status is "It became law.".
 // - A tabling that names a bill by number ("H.R. 8034 is laid on the table", "H. Res. 164 is laid
 //   on the table") is official text: the patterns get the type and Congress, not the number, so they
 //   can't be sure which measure is meant. So is a bare "On motion to table".
@@ -94,7 +94,7 @@ export type ActionKind =
   | 'introduced' | 'referred' | 'referredSeveral' | 'subcommittee' | 'hearing' | 'markup' | 'reported'
   | 'calendar' | 'passed' | 'passedWithChanges' | 'agreed' | 'agreedWithChanges' | 'failed'
   | 'proceedRejected' | 'dischargeRejected' | 'cloture' | 'clotureProceed' | 'tabled' | 'received'
-  | 'presented' | 'vetoed' | 'overrideFailed' | 'law' | 'official' | 'empty';
+  | 'presented' | 'vetoed' | 'overrideFailed' | 'signed' | 'law' | 'official' | 'empty';
 
 type BillRef = { congress: number; type: BillType; number: string; currentCongress: number; today: string };
 
@@ -478,7 +478,7 @@ export const ACTION_EXAMPLES: ActionExample[] = [
   { congress: 110, type: 'hr', number: '1495', ...AS_OF, date: '2007-11-09', code: 'E40000', text: 'Became Public Law No: 110-114.', kind: 'law', sentence: 'It became law.', dated: 'It became law on November\u00a09, 2007.' },
   { congress: 119, type: 'hr', number: '3377', ...AS_OF, date: '2026-03-26', code: 'E40000', text: 'Became Private Law No: 119-1.', kind: 'law', sentence: 'It became law.', dated: 'It became law on March\u00a026.' },
   { congress: 119, type: 'hr', number: '7194', ...AS_OF, date: '2026-03-26', code: 'E40000', text: 'Became Private Law No: 119-2.', kind: 'law', sentence: 'It became law.', dated: 'It became law on March\u00a026.' },
-  { congress: 119, type: 'hjres', number: '20', ...AS_OF, date: '2025-05-09', code: 'E30000', text: 'Signed by President.', kind: 'official', sentence: OFFICIAL, dated: OFFICIAL },
+  { congress: 119, type: 'hjres', number: '20', ...AS_OF, date: '2025-05-09', code: 'E30000', text: 'Signed by President.', kind: 'signed', sentence: 'The President signed it.', dated: 'The President signed it on May\u00a09, 2025.' },
   { congress: 119, type: 'hr', number: '6644', ...AS_OF, date: '2026-07-11', code: 'E30000', text: 'Sent to Archivist of the United States unsigned.', kind: 'official', sentence: OFFICIAL, dated: OFFICIAL },
   { congress: 111, type: 'hjres', number: '64', ...AS_OF, date: '2009-12-19', text: 'Cleared for White House.', kind: 'official', sentence: OFFICIAL, dated: OFFICIAL },
   // not a status change
@@ -542,6 +542,11 @@ export const ACTION_EXAMPLES: ActionExample[] = [
   // Votes on amendments say nothing about the measure
   { congress: 118, type: 'hres', number: '199', ...AS_OF, date: '2023-03-08', code: 'H35000', text: 'On ordering the previous question on the amendment (A001) and the resolution. Agreed to by the Yeas and Nays: 217 - 205 (Roll no. 134).', kind: 'official', sentence: OFFICIAL, dated: OFFICIAL },
   { congress: 110, type: 'hr', number: '2419', ...AS_OF, date: '2007-12-14', text: "Pursuant to the order of December 13, 2007, the following managers' package was agreed to: SA 3855.", kind: 'official', sentence: OFFICIAL, dated: OFFICIAL },
+  // CR-96: the note beside the House's vote says it rewrote the Senate's bill.
+  { congress: 119, type: 's', number: '1318', ...AS_OF, date: '2026-04-29', code: 'H37100', text: 'On passage Passed by the Yeas and Nays: 235 - 191 (Roll no. 142). (text of amendment in the nature of a substitute: CR H3160-3161)', kind: 'passedWithChanges', sentence: 'The House passed it with changes.', dated: 'The House passed it with changes on April\u00a029.', row: 'The Senate passed it. The House passed it with changes.' },
+  // CR-96: wordings that were not read, so these pages showed the step before them.
+  { congress: 118, type: 'sres', number: '126', ...AS_OF, date: '2023-11-06', text: 'Resolution agreed to in Senate with an amendment and an amended preamble by Unanimous Consent. (text: CR S5365-5366)', kind: 'agreed', sentence: 'The Senate agreed to it.', dated: 'The Senate agreed to it on November\u00a06, 2023.' },
+  { congress: 118, type: 'hres', number: '377', ...AS_OF, date: '2023-06-13', code: 'H37300', text: 'On motion to suspend the rules and agree to the resolution, as amended Agreed to by recorded vote (2/3 required): 422 - 0 (Roll no. 256). (text: 6/12/2023 CR H2795-2796)', kind: 'agreed', sentence: 'The House agreed to it.', dated: 'The House agreed to it on June\u00a013, 2023.' },
 ];
 
 export const HISTORY_EXAMPLES: HistoryExample[] = [
@@ -1176,5 +1181,139 @@ export const HISTORY_EXAMPLES: HistoryExample[] = [
     sentence: 'On motion that the House agree to the Senate amendment Agreed to by the Yeas and Nays: 216 - 214 (Roll no. 100). (text: 4/9/2025 CR H1533-1540)',
     row: OFFICIAL,
     stage: 'Passed Senate',
+  },
+  // CR-96: the law number on it is S. 766's. No action made it law; a row, which has no history, still takes the number.
+  {
+    congress: 119, type: 'hr', number: '766', ...AS_OF, originChamber: 'House', introducedDate: '2025-01-28',
+    laws: [{ type: 'Public Law', number: '119-120' }],
+    latestAction: { date: '2025-01-28', text: 'Referred to the House Committee on Energy and Commerce.' },
+    actions: [
+      { date: '2025-01-28', code: 'H11100', text: 'Referred to the House Committee on Energy and Commerce.' },
+      { date: '2025-01-28', code: 'Intro-H', text: 'Introduced in House' },
+      { date: '2025-01-28', code: '1000', text: 'Introduced in House' },
+    ],
+    sentence: 'The House sent it to the Committee on Energy and Commerce on January\u00a028, 2025.',
+    row: 'The House sent it to the Committee on Energy and Commerce.',
+    stage: 'Committee',
+  },
+  // CR-96: the House sent it back, so it is not on its way there.
+  {
+    congress: 119, type: 'sjres', number: '3', ...AS_OF, originChamber: 'Senate', introducedDate: '2025-01-21',
+    latestAction: { date: '2025-03-12', text: 'Message received in Senate: Returned to the Senate pursuant to the provisions of H.Res. 212.' },
+    actions: [
+      { date: '2025-03-12', text: 'Message received in Senate: Returned to the Senate pursuant to the provisions of H.Res. 212.' },
+      { date: '2025-03-11', code: 'H1B000', text: 'Papers returned to Senate pursuant to H. Res. 212' },
+      { date: '2025-03-10', code: 'H15000', text: 'Held at the Desk' },
+      { date: '2025-03-10', code: 'H14000', text: 'Received in the House' },
+      { date: '2025-03-06', text: 'Message on Senate action sent to the House.' },
+      { date: '2025-03-04', text: 'Passed Senate without amendment by Yea-Nay Vote. 70 - 27. Record Vote Number: 102. (text: CR S1488)' },
+      { date: '2025-03-04', code: '17000', text: 'Passed/agreed to in Senate: Passed Senate without amendment by Yea-Nay Vote. 70 - 27. Record Vote Number: 102.' },
+      { date: '2025-03-04', text: 'Measure laid before Senate by motion. (consideration: CR S1471, S1477, S1485-1488)' },
+      { date: '2025-03-04', text: 'Motion to proceed to consideration of measure agreed to in Senate by Yea-Nay Vote. 70 - 28. Record Vote Number: 101. (CR S1470-1471)' },
+      { date: '2025-02-12', text: 'Placed on Senate Legislative Calendar under General Orders. Calendar No. 11.' },
+      { date: '2025-02-12', text: 'Senate Committee on Finance discharged, by petition, pursuant to 5 U.S.C. 802(c).' },
+      { date: '2025-02-12', code: '14500', text: 'Senate Committee on Finance discharged, by petition, pursuant to 5 U.S.C. 802(c).' },
+      { date: '2025-01-21', text: 'Read twice and referred to the Committee on Finance.' },
+      { date: '2025-01-21', code: '10000', text: 'Introduced in Senate' },
+    ],
+    sentence: 'Message received in Senate: Returned to the Senate pursuant to the provisions of H.Res. 212.',
+    row: OFFICIAL,
+    stage: 'Passed Senate',
+  },
+  // CR-96: the passage was taken back and the bill dropped.
+  {
+    congress: 116, type: 's', number: '94', ...AS_OF, originChamber: 'Senate', introducedDate: '2019-01-10',
+    latestAction: { date: '2019-04-30', text: 'Indefinitely postponed by Senate by Unanimous Consent.' },
+    actions: [
+      { date: '2019-04-30', text: 'Indefinitely postponed by Senate by Unanimous Consent.' },
+      { date: '2019-04-30', text: 'Senate vitiated previous passage. (CR S2502)' },
+      { date: '2019-04-10', text: 'Passed Senate without amendment by Voice Vote. (consideration: CR S2393; text: CR S2393)' },
+      { date: '2019-04-10', code: '17000', text: 'Passed/agreed to in Senate: Passed Senate without amendment by Voice Vote.(consideration: CR S2393; text: CR S2393)' },
+      { date: '2019-03-14', text: 'By Senator Barrasso from Committee on Environment and Public Works filed written report. Report No. 116-8.' },
+      { date: '2019-03-14', code: '14900', text: 'By Senator Barrasso from Committee on Environment and Public Works filed written report. Report No. 116-8.' },
+      { date: '2019-02-05', text: 'Placed on Senate Legislative Calendar under General Orders. Calendar No. 18.' },
+      { date: '2019-02-05', text: 'Committee on Environment and Public Works. Reported by Senator Barrasso without amendment. Without written report.' },
+      { date: '2019-02-05', code: '14000', text: 'Committee on Environment and Public Works. Reported by Senator Barrasso without amendment. Without written report.' },
+      { date: '2019-02-05', text: 'Committee on Environment and Public Works. Ordered to be reported without amendment favorably.' },
+      { date: '2019-01-10', text: 'Read twice and referred to the Committee on Environment and Public Works.' },
+      { date: '2019-01-10', code: '10000', text: 'Introduced in Senate' },
+    ],
+    sentence: 'Indefinitely postponed by Senate by Unanimous Consent.',
+    row: OFFICIAL,
+    stage: 'Committee',
+  },
+  // CR-96: the House rewrote it, which the note on its vote and its message to the Senate say.
+  {
+    congress: 119, type: 's', number: '1318', ...AS_OF, originChamber: 'Senate', introducedDate: '2025-04-07',
+    latestAction: { date: '2026-06-05', text: 'Motion to proceed to consideration of the House message to accompany S. 1318 rejected in Senate by Yea-Nay Vote. 47 - 52. Record Vote Number: 164.' },
+    actions: [
+      { date: '2026-06-05', text: 'Motion to proceed to consideration of the House message to accompany S. 1318 rejected in Senate by Yea-Nay Vote. 47 - 52. Record Vote Number: 164.' },
+      { date: '2026-04-29', text: 'Message on House action received in Senate and at desk: House amendment to Senate bill.' },
+      { date: '2026-04-29', code: 'H38310', text: 'Motion to reconsider laid on the table Agreed to without objection.' },
+      { date: '2026-04-29', code: 'H37100', text: 'On passage Passed by the Yeas and Nays: 235 - 191 (Roll no. 142). (text of amendment in the nature of a substitute: CR H3160-3161)' },
+      { date: '2026-04-29', code: '8000', text: 'Passed/agreed to in House: On passage Passed by the Yeas and Nays: 235 - 191 (Roll no. 142). (text of amendment in the nature of a substitute: CR H3160-3161)' },
+      { date: '2026-04-29', code: 'H35000', text: 'The previous question was ordered pursuant to the rule.' },
+      { date: '2026-04-29', code: 'H8D000', text: 'DEBATE - The House proceeded with one hour of debate on S. 1318.' },
+      { date: '2026-04-29', code: 'H8D000', text: 'Rule provides for consideration of H.R. 7567, H.R. 2616, S. Con. Res. 33, S. 1318 and H.R. 1346. The resolution provides for consideration of H.R. 7567 under a structured rule and H.R. 2616, S. Con. Res. 33, S. 1318, and H.R. 1346 under a closed rule, with one hour of general debate on each measure. The resolution provides for one motion to recommit on H.R. 7567, H.R. 2616, and H.R. 1346, and one motion to commit on S. 1318.' },
+      { date: '2026-04-29', code: 'H30000', text: 'Considered under the provisions of rule H. Res. 1224. (consideration: CR H3160-3168)' },
+      { date: '2026-04-29', code: 'H1L210', text: 'Rules Committee Resolution H. Res. 1224 Reported to House. Rule provides for consideration of H.R. 7567, H.R. 2616, S. Con. Res. 33, S. 1318 and H.R. 1346. The resolution provides for consideration of H.R. 7567 under a structured rule and H.R. 2616, S. Con. Res. 33, S. 1318, and H.R. 1346 under a closed rule, with one hour of general debate on each measure. The resolution provides for one motion to recommit on H.R. 7567, H.R. 2616, and H.R. 1346, and one motion to commit on S. 1318.' },
+      { date: '2025-11-20', code: 'H15000', text: 'Held at the desk.' },
+      { date: '2025-11-20', code: 'H14000', text: 'Received in the House.' },
+      { date: '2025-11-20', text: 'Message on Senate action sent to the House.' },
+      { date: '2025-11-20', text: 'Passed Senate without amendment by Unanimous Consent. (consideration: CR S8399; text: CR S8399)' },
+      { date: '2025-11-20', code: '17000', text: 'Passed/agreed to in Senate: Passed Senate without amendment by Unanimous Consent.' },
+      { date: '2025-10-22', text: 'Placed on Senate Legislative Calendar under General Orders. Calendar No. 201.' },
+      { date: '2025-10-22', text: "Committee on Veterans' Affairs. Reported by Senator Moran without amendment. With written report No. 119-89." },
+      { date: '2025-10-22', code: '14000', text: "Committee on Veterans' Affairs. Reported by Senator Moran without amendment. With written report No. 119-89." },
+      { date: '2025-07-30', text: "Committee on Veterans' Affairs. Ordered to be reported without amendment favorably." },
+      { date: '2025-05-21', text: "Committee on Veterans' Affairs. Hearings held. Hearings printed: S.Hrg. 119-86." },
+      { date: '2025-04-07', text: "Read twice and referred to the Committee on Veterans' Affairs." },
+      { date: '2025-04-07', code: '10000', text: 'Introduced in Senate' },
+    ],
+    sentence: 'The Senate passed it on November\u00a020, 2025. The House passed it with changes on April\u00a029.',
+    row: OFFICIAL,
+    stage: 'Passed Senate',
+  },
+  // CR-96: signed, with no "Became Public Law" action yet.
+  {
+    congress: 119, type: 'hr', number: '11270', ...AS_OF, originChamber: 'House', introducedDate: '2026-12-09',
+    latestAction: { date: '2026-12-23', text: 'Signed by President.' },
+    actions: [
+      { date: '2026-12-23', code: 'E30000', text: 'Signed by President.' },
+      { date: '2026-12-23', code: '36000', text: 'Signed by President.' },
+      { date: '2026-12-18', code: 'E20000', text: 'Presented to President.' },
+      { date: '2026-12-18', code: '28000', text: 'Presented to President.' },
+      { date: '2026-12-18', text: 'Message on Senate action sent to the House.' },
+      { date: '2026-12-18', text: 'Passed Senate without amendment by Yea-Nay Vote. 88 - 9. Record Vote Number: 317.' },
+      { date: '2026-12-18', code: '17000', text: 'Passed Senate: Passed Senate without amendment by Yea-Nay Vote. 88 - 9. Record Vote Number: 317.' },
+      { date: '2026-12-18', text: 'Considered by Senate. (consideration: CR S6701-6702)' },
+      { date: '2026-12-17', text: 'Motion by Senator Thune to commit to Senate Committee on Agriculture, Nutrition, and Forestry with instructions to report back forthwith with the following amendment (SA 7097) fell when cloture was invoked on the measure in Senate.' },
+      { date: '2026-12-17', text: 'Cloture invoked in Senate by Yea-Nay Vote. 92 - 7. Record Vote Number: 315. (CR S6641)' },
+      { date: '2026-12-17', text: 'Considered by Senate. (consideration: CR S6637)' },
+      { date: '2026-12-15', text: 'Cloture motion on the measure presented in Senate. (CR S6539)' },
+      { date: '2026-12-15', text: 'Motion by Senator Thune to commit to Senate Committee on Agriculture, Nutrition, and Forestry with instructions to report back forthwith with the following amendment (SA 7097) made in Senate. (text: CR S6539)' },
+      { date: '2026-12-15', text: 'Measure laid before Senate by motion. (consideration: CR S6538-6539)' },
+      { date: '2026-12-15', text: 'Motion to proceed to consideration of measure agreed to in Senate by Voice Vote.' },
+      { date: '2026-12-15', text: 'Motion to proceed to measure considered in Senate. (CR S6538)' },
+      { date: '2026-12-14', text: 'Motion to proceed to measure considered in Senate. (CR S6491)' },
+      { date: '2026-12-14', text: 'Cloture on the motion to proceed to the measure invoked in Senate by Yea-Nay Vote. 83 - 6. Record Vote Number: 307. (CR S6490-6491)' },
+      { date: '2026-12-11', text: 'Cloture motion on the motion to proceed to the measure presented in Senate. (CR S6394)' },
+      { date: '2026-12-11', text: 'Motion to proceed to consideration of measure made in Senate. (CR S6394)' },
+      { date: '2026-12-11', text: 'Received in the Senate, read twice, under the order of 12/11/26.' },
+      { date: '2026-12-11', code: 'H38310', text: 'Motion to reconsider laid on the table Agreed to without objection.' },
+      { date: '2026-12-11', code: 'H37100', text: 'On passage Passed by the Yeas and Nays: 376 - 43 (Roll no. 355). (text: CR H6875-7012)' },
+      { date: '2026-12-11', code: '8000', text: 'Passed House: On passage Passed by the Yeas and Nays: 376 - 43 (Roll no. 355). (text: CR H6875-7012)' },
+      { date: '2026-12-11', code: 'H35000', text: 'The previous question was ordered pursuant to the rule.' },
+      { date: '2026-12-11', code: 'H8D000', text: 'DEBATE - The House resumed debate on H.R. 11270.' },
+      { date: '2026-12-11', code: 'H8D000', text: 'DEBATE - The House proceeded with one hour of debate on H.R. 11270.' },
+      { date: '2026-12-11', code: 'H8D000', text: 'Rule provides for consideration of H.R. 11270 with 1 hour of general debate. Motion to recommit allowed. Bill is closed to amendments.' },
+      { date: '2026-12-11', code: 'H30000', text: 'Considered under the provisions of rule H. Res. 1693. (consideration: CR H6875-7021)' },
+      { date: '2026-12-10', code: 'H1L220', text: 'Rule H. Res. 1693 passed House.' },
+      { date: '2026-12-09', code: 'H1L210', text: 'Rules Committee Resolution H. Res. 1693 Reported to House. Rule provides for consideration of H.R. 11270 with 1 hour of general debate. Motion to recommit allowed. Bill is closed to amendments.' },
+      { date: '2026-12-09', code: 'H11100', text: 'Referred to the House Committee on Agriculture.' },
+      { date: '2026-12-09', code: 'Intro-H', text: 'Introduced in House' },
+      { date: '2026-12-09', code: '1000', text: 'Introduced in House' },
+    ],
+    sentence: 'The President signed it on December\u00a023.', row: 'The President signed it.', stage: 'Law',
   },
 ];

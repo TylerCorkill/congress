@@ -1,11 +1,12 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { AccessibilityInfo, Platform, StyleSheet, View } from 'react-native';
+import { useMemo, useState, type ReactNode } from 'react';
+import { StyleSheet, View } from 'react-native';
 import { partyKey } from '@congress/core/format';
 import { COLUMNS, countLine, FIRST_ROWS, firstRows, GROUPINGS, isCandidateVote, memberList, partyState, splitColumns, voteChoices, voteWord, type MemberGrouping, type VoteChoice } from '@congress/core/memberList';
 import { memberHref } from '@congress/core/routes';
 import { voteOutcome, type VoteMember } from '@congress/core/votes';
 import { Button, LinkButton, Pill, RadioGroup, SearchField, Select, type PillTone } from '@congress/ui';
 import { MIN_TOUCH, Text, useLargeText, useTheme } from '@congress/ui/native';
+import { useAnnounce } from '~/announce';
 import { RowLink } from '../kit';
 
 // Pieces shared by the roll-call screens (/vote/senate/..., /house-vote/...), the bill's
@@ -115,13 +116,7 @@ export function MemberVoteList({ members, note }: { members: VoteMember[]; note?
 
 // The count line, announced when it changes (not when it first appears).
 function ResultLine({ text }: { text: string }) {
-  const said = useRef(text);
-  useEffect(() => {
-    if (said.current === text) return;
-    said.current = text;
-    // accessibilityLiveRegion is Android only; VoiceOver is told directly.
-    if (Platform.OS === 'ios') AccessibilityInfo.announceForAccessibility(text);
-  }, [text]);
+  useAnnounce(text);
   return (
     <View accessibilityLiveRegion="polite">
       <Text token="small" tone="muted" num>

@@ -22,20 +22,26 @@ export function useAmendment({ congress, type, number }: { congress: number; typ
   const actions = useAll(
     (d, offset, limit) => run<G.GetAmendmentActionsApiResponse>(d, api.endpoints.getAmendmentActions.initiate({ ...arg, offset, limit }, opts(n))),
     (r) => r.actions,
-    [congress, type, number, n],
+    [congress, type, number],
     !!a?.actions?.count,
+    undefined,
+    n,
   );
   const cosponsors = useAll(
     (d, offset, limit) => run<G.GetAmendmentCosponsorsApiResponse>(d, api.endpoints.getAmendmentCosponsors.initiate({ ...arg, offset, limit }, opts(n))),
     (r) => r.cosponsors,
-    [congress, type, number, n],
+    [congress, type, number],
     !!a?.cosponsors?.count,
+    undefined,
+    n,
   );
   const amendments = useAll(
     (d, offset, limit) => run<G.GetAmendmentAmendmentsApiResponse>(d, api.endpoints.getAmendmentAmendments.initiate({ ...arg, offset, limit }, opts(n))),
     (r) => r.amendments,
-    [congress, type, number, n],
+    [congress, type, number],
     !!a?.amendmentsToAmendment?.count,
+    undefined,
+    n,
   );
   const text = G.useGeAmendmentTextsQuery(arg, { skip: !a?.textVersions?.count });
   const refs = useMemo(() => {
