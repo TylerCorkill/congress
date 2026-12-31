@@ -7,7 +7,7 @@ import * as collectionHooks from '@congress/core/browse/collection';
 import type { RowConfig } from '@congress/core/browse/rows';
 import { CollectionView, HubView } from './BrowseViews';
 import { COLLECTION_VIZ, COLLECTIONS } from './collections';
-import { ItemList, MeetingStatusPill, MemberCards, ROW_COLS } from './common';
+import { ItemList, MeetingStatusPill, MemberCards } from './common';
 
 jest.mock('@congress/core/browse/collection', () => ({ ...jest.requireActual<object>('@congress/core/browse/collection'), useCollectionView: jest.fn() }));
 jest.mock('./collections', () => ({
@@ -48,35 +48,35 @@ const cfg: RowConfig<Item, { d: string }> = {
 };
 
 describe('ItemList', () => {
-  const col = { ...cfg };
-  test('rows with number, title, meta runs and side tags; with the column head', () => {
-    renderWithStore(<ItemList items={[{ id: 1, t: 'One' }, { id: 2, t: 'Two' }]} cfg={col} details={new Map()} head={['Number', 'Title', 'Status']} banner={<span>a banner</span>} />);
-    expect(screen.getByText('One')).toBeInTheDocument();
-    expect(screen.getByText('plain meta')).toBeInTheDocument();
-    expect(screen.getByText('Bold')).toBeInTheDocument();
-    expect(screen.getByText('a banner')).toBeInTheDocument();
-    expect(screen.getAllByText('Law').length).toBeGreaterThan(0);
-    expect(ROW_COLS).toMatch(/grid-cols/);
+  const plain: RowConfig<Item, { d: string }> = { ...cfg, row: (i, d) => ({ href: `/x/${i.id}`, num: `N${i.id}`, title: i.t ?? d?.d, line: 'who or where', status: 'Reported', date: 'Dec 11' }) };
+
+  test('a record list: number, title, line, status and date, and only the title is a link', () => {
+    renderWithStore(<ItemList items={[{ id: 1, t: 'One' }, { id: 2, t: 'Two' }]} cfg={plain} details={new Map()} />);
+    const rows = screen.getAllByTestId('collection-row');
+    expect(rows).toHaveLength(2);
+    expect(rows[0]).toHaveTextContent('N1Onewho or whereReported, Dec 11');
+    expect(screen.getAllByRole('link').map((a) => [a.textContent, a.getAttribute('href')])).toEqual([
+      ['One', '/x/1'],
+      ['Two', '/x/2'],
+    ]);
   });
 
-  test('without a head the rows sit in a box; untitled rows, loading rows, filters and empties', () => {
-    const noSide: RowConfig<Item, { d: string }> = { row: (i) => ({ href: '/y', num: `N${i.id}`, title: null, fallback: null, meta: null }) };
-    const { rerender } = renderWithStore(<ItemList items={[{ id: 5 }]} cfg={noSide} details={new Map()} />);
-    expect(screen.getByText('Untitled')).toBeInTheDocument();
-    rerender(<ItemList items={[{ id: 3 }]} cfg={{ ...cfg, row: () => ({ num: 'N3', title: null }) }} details={new Map()} />);
-    expect(screen.queryByText('Untitled')).toBeNull();
-    rerender(<ItemList items={[{ id: 1, t: 'One' }]} cfg={col} details={new Map()} filter="zzz" />);
-    expect(screen.getByText('Nothing on this page matches.')).toBeInTheDocument();
-    rerender(<ItemList items={[]} cfg={col} details={new Map()} empty="Empty list." />);
+  test('a row waiting for its detail says so under its number; then it shows the detail', () => {
+    const { rerender } = renderWithStore(<ItemList items={[{ id: 3 }]} cfg={plain} details={new Map()} />);
+    expect(screen.getByTestId('collection-row')).toHaveTextContent('N3N3Loading details');
+    rerender(<ItemList items={[{ id: 3 }]} cfg={plain} details={new Map([['3', { d: 'detail' }]])} />);
+    expect(screen.getByRole('link', { name: 'detail' })).toBeInTheDocument();
+  });
+
+  test('a row with no title is Untitled; no items says so', () => {
+    const bare: RowConfig<Item, { d: string }> = { row: () => ({ title: null, fallback: null }) };
+    const { rerender } = renderWithStore(<ItemList items={[{ id: 5 }]} cfg={bare} details={new Map()} />);
+    expect(screen.getByTestId('collection-row')).toHaveTextContent('Untitled');
+    expect(screen.queryByRole('link')).toBeNull();
+    rerender(<ItemList items={[]} cfg={plain} details={new Map()} empty="Empty list." />);
     expect(screen.getByText('Empty list.')).toBeInTheDocument();
-    rerender(<ItemList items={[]} cfg={col} details={new Map()} />);
+    rerender(<ItemList items={[]} cfg={plain} details={new Map()} />);
     expect(screen.getByText('Nothing found.')).toBeInTheDocument();
-  });
-
-  test('a row with a loaded detail and a row with no side tags', () => {
-    const noTags: RowConfig<Item, { d: string }> = { ...cfg, row: (i, d) => ({ href: '/z', num: 'N3', title: d?.d, side: [] }) };
-    renderWithStore(<ItemList items={[{ id: 3 }]} cfg={noTags} details={new Map([['3', { d: 'detail' }]])} />);
-    expect(screen.getByText('detail')).toBeInTheDocument();
   });
 });
 
@@ -105,40 +105,39 @@ describe('CollectionView', () => {
   const col = (over = {}) => ({
     title: 'House Votes',
     blurb: 'blurb',
-    head: ['Roll', 'Vote', 'Result'] as [string, string, string],
     site: 'https://www.congress.gov/x',
     note: 'A footnote.',
     minCongress: 118,
     sub: { name: 'Session', param: 'session', options: [['', 'All'], ['1', 'First'], ['2', 'Second']] },
-    row: cfg.row,
-    enrich: undefined,
-    keyOf: cfg.keyOf,
     ...over,
   });
+  const record = { key: '1', number: 'N1', title: 'One', href: '/x/1', testID: 'collection-row' };
   const view = (over = {}) => ({
     col: col(),
     congress: 119,
     sub: '',
     q: { loading: false, error: undefined, data: {} },
-    items: [{ id: 1, t: 'One' }],
-    shownItems: [{ id: 1, t: 'One' }],
-    details: new Map(),
+    items: [{ id: 1 }],
     pageDetails: new Map(),
+    records: [record],
+    countLine: 'Showing 1 of 120 roll calls',
+    stale: false,
     subset: null,
     showItems: jest.fn(),
     clearSignal: 0,
     clearSubset: jest.fn(),
+    refresh: jest.fn(),
     filter: '',
     setFilter: jest.fn(),
-    eyebrow: 'Votes · 119th Congress',
     empty: 'None.',
+    previous: null,
     clamped: false,
-    segmented: true,
     pickSub: jest.fn(),
     paged: true,
     offset: 0,
     size: 50,
     total: 120,
+    listTotal: 120,
     pageHref: (o: number) => `/browse/house-votes?offset=${o}`,
     ...over,
   });
@@ -146,52 +145,90 @@ describe('CollectionView', () => {
     useView.mockReturnValue(v as never);
     return renderWithStore(<CollectionView colKey={key} params={{}} />);
   };
+  const countLine = () => screen.getAllByRole('status').find((e) => e.tagName === 'P')!;
 
-  test('segmented sub-filter, charts toggle, filter, rows and pagination', async () => {
+  test('the opening, radio sub-filter, charts, filter, count line, rows and pager', async () => {
     const user = userEvent.setup();
     const v = view();
     show(v);
-    expect(screen.getByRole('heading', { name: 'House Votes' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'House Votes' })).toBeInTheDocument();
+    expect(screen.getByText('blurb')).toBeInTheDocument();
     expect(screen.getByText('the chart')).toBeInTheDocument();
     await user.click(screen.getByRole('radio', { name: 'First' }));
-    expect(v.pickSub).toHaveBeenCalledWith('1');
-    await user.click(screen.getByRole('radio', { name: 'All' }));
-    expect(v.pickSub).toHaveBeenCalledWith('');
+    expect(v.pickSub).toHaveBeenCalledWith('1', { scroll: false });
     await user.type(screen.getByRole('searchbox', { name: 'Filter this page' }), 'a');
-    expect(v.setFilter).toHaveBeenCalled();
+    expect(v.setFilter).toHaveBeenCalledWith('a');
     await user.click(screen.getByRole('button', { name: 'Show charts' }));
     expect(screen.getByRole('button', { name: 'Hide charts' })).toBeInTheDocument();
-    expect(screen.getByText('One')).toBeInTheDocument();
+    expect(countLine()).toHaveTextContent('Showing 1 of 120 roll calls');
+    expect(screen.getByRole('link', { name: 'One' })).toHaveAttribute('href', '/x/1');
     expect(screen.getByText('A footnote.')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'congress.gov ↗' })).toHaveAttribute('href', 'https://www.congress.gov/x');
-    expect(screen.getByRole('link', { name: 'Next' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Open this list on congress.gov' })).toHaveAttribute('href', 'https://www.congress.gov/x');
+    expect(screen.getByText('Page 1 of 3')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Next page' })).toHaveAttribute('href', '/browse/house-votes?offset=50');
+  });
+
+  test('the filter has a "Clear", and nothing matching draws no empty message of its own', async () => {
+    const user = userEvent.setup();
+    const v = view({ filter: 'zzz', records: [], countLine: 'Nothing on this page matches. Try a shorter word.' });
+    show(v);
+    expect(screen.queryByText('None.')).toBeNull();
+    await user.click(screen.getByRole('button', { name: 'Clear' }));
+    expect(v.setFilter).toHaveBeenCalledWith('');
   });
 
   test('a select sub-filter, the clamped notice, no chart for this key, no site or note', async () => {
     const user = userEvent.setup();
-    const v = view({ segmented: false, clamped: true, paged: false, col: col({ site: undefined, note: undefined }) });
+    const options = [['', 'All types'], ['a', 'One'], ['b', 'Two'], ['c', 'Three'], ['d', 'Four']];
+    const v = view({ clamped: true, paged: false, col: col({ site: undefined, note: undefined, sub: { name: 'Type', param: 'type', options } }) });
     show(v, 'bills');
     expect(screen.getByText(/congress.gov has house votes from the 118th Congress on/)).toBeInTheDocument();
     expect(screen.queryByText('the chart')).toBeNull();
-    expect(screen.getByRole('link', { name: 'congress.gov ↗' })).toHaveAttribute('href', 'https://www.congress.gov/');
-    await user.click(screen.getByRole('button', { name: /Session/ }));
-    await user.click(await screen.findByRole('option', { name: 'Second' }));
-    expect(v.pickSub).toHaveBeenCalledWith('2');
+    expect(screen.queryByRole('link', { name: 'Next page' })).toBeNull();
+    expect(screen.getByRole('link', { name: 'Open this list on congress.gov' })).toHaveAttribute('href', 'https://www.congress.gov/');
+    await user.click(screen.getByRole('button', { name: /Type/ }));
+    await user.click(await screen.findByRole('option', { name: 'Two' }));
+    expect(v.pickSub).toHaveBeenCalledWith('b', { scroll: false });
   });
 
-  test('no sub-filter; a chart subset with a clear button; loading and error', async () => {
+  test('a chart subset has a way back', async () => {
     const user = userEvent.setup();
-    const v = view({ col: col({ sub: undefined }), subset: { note: 'Showing 3 picked.' }, q: { loading: false, error: undefined, data: undefined } });
-    const { rerender } = show(v);
-    expect(screen.getByText('Showing 3 picked.')).toBeInTheDocument();
+    const v = view({ col: col({ sub: undefined }), subset: { note: 'Showing 3 picked.' }, countLine: 'Showing 3 picked.' });
+    show(v);
+    expect(countLine()).toHaveTextContent('Showing 3 picked.');
     await user.click(screen.getByRole('button', { name: 'Show this page instead' }));
     expect(v.clearSubset).toHaveBeenCalled();
-    useView.mockReturnValue(view({ q: { loading: true } }) as never);
+    expect(countLine()).toHaveFocus();
+  });
+
+  test('loading, the page before kept while the next loads, and a failure that can be tried again', async () => {
+    const user = userEvent.setup();
+    const { rerender } = show(view({ q: { loading: true }, records: [], countLine: '', items: [] }));
+    expect(screen.getByText('Loading house votes')).toBeInTheDocument();
+    expect(countLine()).toBeEmptyDOMElement();
+    useView.mockReturnValue(view({ q: { loading: true }, stale: true }) as never);
     rerender(<CollectionView colKey="house-votes" params={{}} />);
-    expect(screen.getByText('Loading house votes…')).toBeInTheDocument();
-    useView.mockReturnValue(view({ q: { loading: false, error: 'list failed' } }) as never);
+    expect(screen.queryByText('Loading house votes')).toBeNull();
+    expect(screen.getByRole('link', { name: 'One' }).closest('[aria-busy="true"]')).not.toBeNull();
+    useView.mockReturnValue(view({ q: { loading: true }, stale: true, records: [] }) as never);
     rerender(<CollectionView colKey="house-votes" params={{}} />);
-    expect(screen.getByText(/list failed/)).toBeInTheDocument();
+    expect(screen.getByText('Loading house votes')).toBeInTheDocument();
+    const v = view({ q: { loading: false, error: new Error('list failed') }, records: [], countLine: '', items: [] });
+    useView.mockReturnValue(v as never);
+    rerender(<CollectionView colKey="house-votes" params={{}} />);
+    expect(screen.getByRole('alert')).toHaveTextContent('list failed');
+    expect(screen.queryByRole('link', { name: 'Next page' })).toBeNull();
+    await user.click(screen.getByRole('button', { name: 'Try again' }));
+    expect(v.refresh).toHaveBeenCalled();
+  });
+
+  test('an empty list, and one of a Congress just begun', () => {
+    const { rerender } = show(view({ records: [], countLine: '', items: [], paged: false }));
+    expect(screen.getByText('None.')).toBeInTheDocument();
+    useView.mockReturnValue(view({ records: [], empty: 'None yet.', previous: { label: 'See the 119th Congress', href: '/browse/nominations?congress=119' } }) as never);
+    rerender(<CollectionView colKey="house-votes" params={{}} />);
+    expect(screen.getByText('None yet.')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'See the 119th Congress' })).toHaveAttribute('href', '/browse/nominations?congress=119');
   });
 });
 
@@ -207,12 +244,12 @@ describe('CollectionView: the Congress picker', () => {
   });
   afterEach(() => stub.restore());
 
-  test('comes first in the header controls and starts at the collection\u2019s first Congress', async () => {
+  test('sits after the filter and starts at the collection\u2019s first Congress', async () => {
     const user = userEvent.setup();
     const now = currentCongress();
     const { navigator } = renderWithStore(<CollectionView colKey="treaties" params={{}} />);
     const picker = screen.getByRole('button', { name: /Congress$/ });
-    expect(picker.compareDocumentPosition(screen.getByRole('searchbox')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.getByRole('searchbox').compareDocumentPosition(picker) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     await user.click(picker);
     expect(screen.getAllByRole('option')).toHaveLength(now - 90 + 1);
     await user.click(congressOption(90));

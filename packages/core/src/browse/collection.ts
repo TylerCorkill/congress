@@ -6,9 +6,9 @@ import { currentCongress, lc, ordinal, PAGE_SIZE } from '../format';
 import { useNavigator, type NavigateOptions } from '../nav';
 import { withParams } from '../routes';
 import { SECTIONS, sectionOfCollection, type SectionTab } from '../sections';
-import { useAppDispatch } from '../store';
+import { useAppDispatch, useDemoKey } from '../store';
 import { COLLECTIONS, type Collection } from './collections';
-import { useRowDetails } from './rows';
+import { listRows, recordOf, useRowDetails } from './rows';
 import { previousCongress } from '../newCongress';
 
 // The Browse pages: the "All collections" hub and one collection's list page
@@ -43,6 +43,18 @@ export const HUB = SECTIONS.map((s) => ({
 
 // ---------- one collection ----------
 
+/**
+ * The line over a list that says what it shows: the filter's matches, else the note of a
+ * chart's subset, else how much of the collection the page is. Empty when there is nothing
+ * to count.
+ */
+export function collectionCountLine({ nouns: [one, many], shown, total, matches, note }: { nouns: [string, string]; shown: number; total: number; matches?: number; note?: string }) {
+  const n = (x: number) => x.toLocaleString('en-US');
+  if (matches !== undefined) return matches ? `${n(matches)} ${matches === 1 ? 'match' : 'matches'} on this page` : 'Nothing on this page matches. Try a shorter word.';
+  if (note) return note;
+  return total ? `Showing ${n(shown)} of ${n(total)} ${total === 1 ? one : many}` : '';
+}
+
 // One list page per collection (#4 CollectionList / PhoneCollection): the sub-filter,
 // "Filter this page", the page of items with their details, and a subset a chart can swap
 // in. The Congress comes from ?congress= (the list's Congress picker writes it).
@@ -56,9 +68,14 @@ export function useCollectionView(colKey: string, params: Record<string, string>
   const sub = col.sub && col.sub.options.some(([v]) => v === params[col.sub!.param]) ? params[col.sub.param] : '';
   const offset = Number(params.offset) || 0;
   const size = col.pageSize || PAGE_SIZE;
-  const [filter, setFilter] = useState('');
-  // A subset of items a chart picked, shown in place of the page.
-  const [subset, setSubset] = useState<{ items: unknown[]; note: string } | null>(null);
+  // "Filter this page", and a subset of items a chart picked, shown in place of the page.
+  // Both belong to one page of one filtering: another starts with neither.
+  const view = JSON.stringify([colKey, congress, sub, offset]);
+  const [local, setLocal] = useState<{ view: string; filter: string; subset: { items: unknown[]; note: string } | null }>({ view, filter: '', subset: null });
+  if (local.view !== view) setLocal({ view, filter: '', subset: null });
+  const { filter, subset } = local.view === view ? local : { filter: '', subset: null };
+  const setFilter = useCallback((filter: string) => setLocal((l) => ({ ...l, filter })), []);
+  const setSubset = useCallback((subset: { items: unknown[]; note: string } | null) => setLocal((l) => ({ ...l, subset })), []);
   // Bumped when the list drops a chart's subset, so the chart unpicks too.
   const [clearSignal, setClearSignal] = useState(0);
 
@@ -67,16 +84,29 @@ export function useCollectionView(colKey: string, params: Record<string, string>
 
   const [n, bump] = useRefresh();
   const q = useAsync(() => col.list(dispatch, { congress, sub, offset, limit: size, force: n > 0 }), [colKey, congress, sub, offset, size], true, n);
-  const items = useMemo(() => {
-    const list = q.data?.items || [];
-    return col.sortPage ? [...list].sort(col.sortPage) : list;
-  }, [q.data, col]);
+  const sorted = useCallback((list: unknown[] = []) => (col.sortPage ? [...list].sort(col.sortPage) : list), [col]);
+  const items = useMemo(() => sorted(q.data?.items), [q.data, sorted]);
   const total = q.data?.total ?? 0;
+  // While another page or filtering of this collection loads, the rows before it stay (dimmed).
+  const [kept, setKept] = useState<{ colKey: string; data: NonNullable<typeof q.data> } | null>(null);
+  if (q.data && kept?.data !== q.data) setKept({ colKey, data: q.data });
+  const old = q.loading && kept?.colKey === colKey ? kept.data : undefined;
+  const oldItems = useMemo(() => sorted(old?.items), [old, sorted]);
   const shownItems = subset ? subset.items : items;
-  const details = useRowDetails(shownItems, col);
+  const listed = old ? oldItems : shownItems;
+  const details = useRowDetails(listed, col);
   // The page's own details stay with the chart even while a subset is shown.
   const pageDetails = useRowDetails(items, col);
-  const showItems = useCallback((list: unknown[] | null, note = '') => setSubset(list ? { items: list, note } : null), []);
+  const showItems = useCallback((list: unknown[] | null, note = '') => setSubset(list ? { items: list, note } : null), [setSubset]);
+  const demoKey = useDemoKey();
+  const needle = filter.trim();
+  const rows = listRows(listed, col, details, demoKey, needle);
+  const listTotal = old ? old.total : total;
+  // Nothing is counted while the first page loads or after it fails: never "0".
+  const countLine =
+    !old && (q.loading || q.error)
+      ? ''
+      : collectionCountLine({ nouns: col.nouns, shown: listed.length, total: listTotal, matches: needle ? rows.length : undefined, note: subset?.note });
   const section = sectionOfCollection(colKey);
   // Nothing of this kind in the current Congress: the one before, if the collection has it.
   const nothing = !q.loading && !q.error && !subset && !total && !items.length && !offset && congress === currentCongress() && congress > col.minCongress!;
@@ -92,6 +122,13 @@ export function useCollectionView(colKey: string, params: Record<string, string>
     q,
     items,
     total,
+    /** The page's rows, filtered, as the record list draws them. */
+    records: rows.map(recordOf),
+    countLine,
+    /** The rows are the page before this one, while this one loads. */
+    stale: !!old,
+    /** The collection's size for the pager, which stays while the next page loads. */
+    listTotal,
     /** The page, or the subset a chart picked. */
     shownItems,
     /** Details for shownItems. */
@@ -118,7 +155,7 @@ export function useCollectionView(colKey: string, params: Record<string, string>
     pickSub: (v: string, opts?: NavigateOptions) => nav.push(hrefWith({ [col.sub!.param]: v, offset: '' }), opts),
     /** This collection's page with other params (the Congress picker: { congress, offset: '' }). */
     hrefWith,
-    paged: !subset && (total > size || offset > 0),
+    paged: !subset && (listTotal > size || offset > 0),
     pageHref: (o: number) => hrefWith({ offset: o || '' }),
     /** Pull to refresh: reload the page past the caches (the rows' details stay). */
     refresh: () => {

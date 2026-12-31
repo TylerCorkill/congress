@@ -3,7 +3,8 @@ import { act, waitFor } from '@testing-library/react';
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import { renderHookWithStore } from '@congress/test-utils/render';
 import { currentCongress } from '../format';
-import { HUB, useCollectionView } from './collection';
+import { COLLECTIONS } from './collections';
+import { collectionCountLine, HUB, useCollectionView } from './collection';
 
 let stub: FetchStub;
 afterEach(() => stub?.restore());
@@ -28,6 +29,25 @@ describe('HUB', () => {
     expect(votes.links.map((l) => l.title)).toEqual(expect.arrayContaining(['House roll calls', 'Senate roll calls']));
     const all = HUB.flatMap((s) => s.links);
     expect(all.every((l) => l.title && l.href)).toBe(true);
+  });
+});
+
+describe('collectionCountLine', () => {
+  const of = (over: object) => collectionCountLine({ nouns: ['nomination', 'nominations'], shown: 50, total: 2457, ...over });
+  test.each([
+    [{}, 'Showing 50 of 2,457 nominations'],
+    [{ shown: 7 }, 'Showing 7 of 2,457 nominations'],
+    [{ shown: 1, total: 1 }, 'Showing 1 of 1 nomination'],
+    [{ total: 0, shown: 0 }, ''],
+    [{ matches: 3 }, '3 matches on this page'],
+    [{ matches: 1 }, '1 match on this page'],
+    [{ matches: 0 }, 'Nothing on this page matches. Try a shorter word.'],
+    [{ note: '12 confirmed' }, '12 confirmed'],
+    [{ note: '12 confirmed', matches: 2 }, '2 matches on this page'],
+  ])('%j reads "%s"', (over, line) => expect(of(over)).toBe(line));
+
+  test('every collection names one of its rows and several', () => {
+    for (const col of Object.values(COLLECTIONS)) expect(col.nouns.every(Boolean)).toBe(true);
   });
 });
 
@@ -148,5 +168,43 @@ describe('useCollectionView', () => {
     const { result } = renderHookWithStore(() => useCollectionView('amendments', {}));
     await waitFor(() => expect(result.current.q.error?.message).toBe('down'));
     expect(result.current.total).toBe(0);
+  });
+
+  test('records and the count line: none while loading, then the page, then the filter', async () => {
+    stub = stubFetch(amendmentRoutes());
+    const { result } = renderHookWithStore(() => useCollectionView('amendments', {}));
+    expect(result.current.countLine).toBe('');
+    expect(result.current.records).toEqual([]);
+    await waitFor(() => expect(result.current.records[0]?.title).toBe('Detail purpose'));
+    expect(result.current.countLine).toBe('Showing 2 of 120 amendments');
+    expect(result.current.records.map((r) => r.number)).toEqual(['H.Amdt. 1', 'H.Amdt. 2']);
+    expect(result.current.records[1]).toMatchObject({ href: `/amendment/${C}/hamdt/2`, title: 'has one', testID: 'collection-row' });
+    act(() => result.current.setFilter(' has one '));
+    expect(result.current.countLine).toBe('1 match on this page');
+    expect(result.current.records).toHaveLength(1);
+    act(() => result.current.setFilter('zzz'));
+    expect(result.current.countLine).toBe('Nothing on this page matches. Try a shorter word.');
+  });
+
+  test('another page keeps the rows before it until its own are in, and drops the filter and subset', async () => {
+    stub = stubFetch(amendmentRoutes());
+    const { result, rerender } = renderHookWithStore((p: Record<string, string>) => useCollectionView('amendments', p), { initialProps: {} });
+    await waitFor(() => expect(result.current.records).toHaveLength(2));
+    act(() => {
+      result.current.setFilter('has');
+      result.current.showItems([amdt(3)], 'Three');
+    });
+    const release = stub.hold();
+    rerender({ offset: '50' });
+    expect(result.current.filter).toBe('');
+    expect(result.current.subset).toBeNull();
+    expect(result.current.stale).toBe(true);
+    expect(result.current.records).toHaveLength(2);
+    expect(result.current.items).toEqual([]);
+    expect(result.current.listTotal).toBe(120);
+    expect(result.current.paged).toBe(true);
+    expect(result.current.countLine).toBe('Showing 2 of 120 amendments');
+    await act(async () => release());
+    await waitFor(() => expect(result.current.stale).toBe(false));
   });
 });

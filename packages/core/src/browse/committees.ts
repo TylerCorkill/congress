@@ -8,7 +8,7 @@ import { currentCongress, dateTime, day, join, lc, legLabel, ordinal, safeUrl } 
 import { apiHref, collectionHref, legHref, withParams } from '../routes';
 import type { AppDispatch } from '../store';
 import type { Tag } from '../ui';
-import { houseCommRows, nominationRows, reportRows, senateCommRows } from './collections';
+import { houseCommRows, nominationRows, reportRows, senateCommRows, shortDate } from './collections';
 import {
   committeeItems,
   congressCrumb,
@@ -40,6 +40,9 @@ export const committeeBillRows: RowConfig<CommitteeBillItem, G.GetBillApiRespons
     href: legHref(b.congress, b.type, b.number),
     num: legLabel(b.type, b.number),
     title: d?.bill?.title,
+    line: b.congress ? `${ordinal(Number(b.congress))} Congress` : undefined,
+    status: b.relationshipType,
+    date: shortDate(b.actionDate),
     meta: join(b.relationshipType, b.actionDate && day(b.actionDate), `${ordinal(Number(b.congress))} Congress`),
   }),
 };
