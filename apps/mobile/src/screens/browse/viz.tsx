@@ -187,28 +187,29 @@ function MeetingsViz({ congress, sub, items, details }: VizProps<never, never>) 
       {v.demoKey ? (
         <KeyRequired />
       ) : (
-        <>
-          {v.fillError && <ErrorMessage action={<Button onPress={() => void v.fillIn()}>Try again</Button>}>{v.fillError.message}</ErrorMessage>}
-          {v.canFill && !v.fillError && (
-            <Button variant="primary" isDisabled={v.filling} onPress={() => void v.fillIn()} accessibilityHint={v.fillHint} style={{ alignSelf: 'flex-start' }}>
-              {v.fillLabel}
-            </Button>
-          )}
-          {v.waiting ? (
-            <Loading msg="Waiting for meeting details…" />
-          ) : !v.strips.length ? (
-            <Text tone="muted">{v.none}</Text>
-          ) : (
-            <>
-              <Meetings heading="Coming up" records={v.upcoming} empty={v.noneUpcoming} />
-              <View>
-                <MeetingCalendar {...cal} selected={v.picked} onSelect={v.setPicked} />
-                <TableToggle table={() => meetingCalendarTable(cal)} />
-              </View>
-              {v.picked && <Meetings heading={v.pickedTitle} records={v.pickedList} />}
-            </>
-          )}
-        </>
+        // the section's own gap between the button, "Coming up" and the calendar
+        <View style={{ gap: 20 }}>
+            {v.fillError && <ErrorMessage action={<Button onPress={() => void v.fillIn()}>Try again</Button>}>{v.fillError.message}</ErrorMessage>}
+            {v.canFill && !v.fillError && (
+              <Button variant="primary" isDisabled={v.filling} onPress={() => void v.fillIn()} accessibilityHint={v.fillHint} style={{ alignSelf: 'flex-start' }}>
+                {v.fillLabel}
+              </Button>
+            )}
+            {v.waiting ? (
+              <Loading msg="Waiting for meeting details…" />
+            ) : !v.strips.length ? (
+              <Text tone="muted">{v.none}</Text>
+            ) : (
+              <>
+                <Meetings heading="Coming up" records={v.upcoming} empty={v.noneUpcoming} />
+                <View>
+                  <MeetingCalendar {...cal} selected={v.picked} onSelect={v.setPicked} />
+                  <TableToggle table={() => meetingCalendarTable(cal)} />
+                </View>
+                {v.picked && <Meetings heading={v.pickedTitle} records={v.pickedList} />}
+              </>
+            )}
+        </View>
       )}
     </ChartSection>
   );

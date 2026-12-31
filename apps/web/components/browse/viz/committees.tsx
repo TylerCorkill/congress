@@ -41,37 +41,38 @@ export function MeetingsViz({ congress, sub, items, details }: VizProps<MeetingI
       {v.demoKey ? (
         <KeyRequired />
       ) : (
-        <>
-          {v.fillError && <ErrorMessage action={<Button onPress={v.fillIn}>Try again</Button>}>{v.fillError.message}</ErrorMessage>}
-          {v.canFill && !v.fillError && (
-            <Tooltip content={v.fillHint}>
-              <Button variant="primary" isDisabled={v.filling} onPress={v.fillIn} className="self-start">
-                {v.fillLabel}
-              </Button>
-            </Tooltip>
-          )}
-          {/* always there, so what appears in them is read out */}
-          <span role="status" className="sr-only">
-            {v.announce}
-          </span>
-          <span role="status" className="sr-only">
-            {v.pickedAnnounce}
-          </span>
-          {v.waiting ? (
-            <Loading msg="Waiting for meeting details…" />
-          ) : !v.strips.length ? (
-            <p className="m-0 text-muted">{v.none}</p>
-          ) : (
-            <>
-              <Meetings heading="Coming up" records={v.upcoming} empty={v.noneUpcoming} />
-              <div>
-                <MeetingCalendar {...cal} selected={v.picked} onSelect={v.setPicked} />
-                <DataTableToggle table={() => meetingCalendarTable(cal)} />
-              </div>
-              {v.picked && <Meetings heading={v.pickedTitle} records={v.pickedList} />}
-            </>
-          )}
-        </>
+        // the section's own gap between the button, "Coming up" and the calendar
+        <div className="flex min-w-0 flex-col gap-5">
+            {v.fillError && <ErrorMessage action={<Button onPress={v.fillIn}>Try again</Button>}>{v.fillError.message}</ErrorMessage>}
+            {v.canFill && !v.fillError && (
+              <Tooltip content={v.fillHint}>
+                <Button variant="primary" isDisabled={v.filling} onPress={v.fillIn} className="self-start">
+                  {v.fillLabel}
+                </Button>
+              </Tooltip>
+            )}
+            {/* always there, so what appears in them is read out */}
+            <span role="status" className="sr-only">
+              {v.announce}
+            </span>
+            <span role="status" className="sr-only">
+              {v.pickedAnnounce}
+            </span>
+            {v.waiting ? (
+              <Loading msg="Waiting for meeting details…" />
+            ) : !v.strips.length ? (
+              <p className="m-0 text-muted">{v.none}</p>
+            ) : (
+              <>
+                <Meetings heading="Coming up" records={v.upcoming} empty={v.noneUpcoming} />
+                <div>
+                  <MeetingCalendar {...cal} selected={v.picked} onSelect={v.setPicked} />
+                  <DataTableToggle table={() => meetingCalendarTable(cal)} />
+                </div>
+                {v.picked && <Meetings heading={v.pickedTitle} records={v.pickedList} />}
+              </>
+            )}
+        </div>
       )}
     </ChartSection>
   );

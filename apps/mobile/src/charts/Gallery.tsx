@@ -7,6 +7,7 @@ import { useNavigator } from '@congress/core/nav';
 import { useAppDispatch, useGetSenateVoteListQuery } from '@congress/core/store';
 import { allPages, pool, useAsync, useNow } from '@congress/core/fetching';
 import { congressStart, fmtDay, lc, todayIso, type PartyKey } from '@congress/core/format';
+import { useNominationPipeline } from '@congress/core/browse/viz';
 import { useBill, useBillPage } from '@congress/core/views/bill';
 import { useMemberFingerprint } from '@congress/core/views/member';
 import { useVotesView } from '@congress/core/views/votes';
@@ -19,7 +20,7 @@ import { areaTiles, HALF_LINE_NOTE, PARTY_COLOR, type StateTileData } from '@con
 import { STATE_GRID, stateName } from '@congress/core/fingerprint';
 import type { CalendarPick } from '@congress/core/charts/viz';
 import { useTheme } from '~/theme';
-import { Button, Card, DivergingBars, MeetingCalendar, ShareBars, StateTileMap } from '@congress/ui';
+import { BarList, Button, Card, DivergingBars, MeetingCalendar, ShareBars, StateTileMap } from '@congress/ui';
 import { Screen, Text as Txt } from '@congress/ui/native';
 import {
   AmendmentLegend,
@@ -224,6 +225,8 @@ function BrowseCharts() {
   const s1 = useGetSenateVoteListQuery({ congress, session: 1 });
   const s2 = useGetSenateVoteListQuery({ congress, session: 2 });
   const noms = useMemo(() => nominationVotes([s1.data, s2.data], congress), [s1.data, s2.data]);
+  /* v8 ignore next -- the list only shows the stages, so nothing is ever picked or cleared */
+  const stands = useNominationPipeline({ congress, total: 0, showItems: () => {}, clearSignal: 0 });
 
   // house-votes: the newest 40 roll calls' details
   const house = useAsync(
@@ -299,6 +302,9 @@ function BrowseCharts() {
 
   return (
     <>
+      <Section title="Where they stand (nominations)">
+        {stands.bars.some((b) => b.value) ? <BarList label="Nominations by stage" items={stands.bars} /> : <Waiting what="nominations" />}
+      </Section>
       <Section title="How close were the votes? (nominations)">
         {noms.length ? <MarginsChart votes={noms} start={congressStart(congress)} end={Math.min(now, congressStart(congress + 1))} onSelect={(i) => nav.push(noms[i].href)} /> : <Waiting what="Senate votes" />}
       </Section>

@@ -39,6 +39,7 @@ const routes = (): StubRoutes => ({
   're:^/api/votes/senate/119/\\d$': { body: senateVoteList({ votes: [senateVoteListItem({ issue: 'PN12-3', question: 'On the Nomination', result: 'Confirmed' })] }) },
   '/api/cg/daily-congressional-record': { body: { dailyCongressionalRecord: [{ volumeNumber: 170, issueNumber: 1 }] } },
   '/api/cg/daily-congressional-record/170/1': { body: { issue: { issueDate: '2024-01-03', volumeNumber: 170, issueNumber: 1, fullIssue: { sections: [{ name: 'Senate', startPage: 'S1', endPage: 'S4' }] } } } },
+  '/api/cg/nomination/119': { body: { nominations: [{ congress: 119, number: 1, receivedDate: '2025-01-20', latestAction: { actionDate: '2025-02-01', text: 'Confirmed by the Senate by Voice Vote.' } }], pagination: { count: 1 } } },
   '/api/cg/committee-meeting/119': { body: { committeeMeetings: [{ eventId: '1', congress: 119, chamber: 'House' }, { eventId: '2', congress: 119, chamber: 'House' }] } },
   '/api/cg/committee-meeting/119/house/1': { body: { committeeMeeting: { eventId: '1', congress: 119, chamber: 'House', title: 'M', date: new Date().toISOString(), meetingStatus: 'Scheduled', committees: [{ name: 'Judiciary' }] } } },
   // untitled, on the same day
@@ -59,6 +60,12 @@ describe('ChartGallery', () => {
       await fireEvent.press(day!);
       expect(screen.getByText('Untitled meeting')).toBeTruthy();
     }
+  });
+
+  test('the nomination stages are a bar list', async () => {
+    stub = stubFetch(routes());
+    await renderWithStore(<ChartGallery only="browse" />);
+    expect(await screen.findByLabelText('Nominations by stage', {}, { timeout: 4000 })).toBeTruthy();
   });
 
   test('the seat charts are live votes, or labelled fixtures when the server has neither', async () => {
