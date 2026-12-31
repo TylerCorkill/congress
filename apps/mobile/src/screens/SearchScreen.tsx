@@ -28,6 +28,7 @@ import {
 import { Button, DetailLayout, Frame, LoadingRows, Notice, PageTitle, Party, RecordList, RecordSection, SearchField, type ListRecord } from '@congress/ui';
 import { MIN_TOUCH, Text, useTheme } from '@congress/ui/native';
 import { useAnnounce } from '~/announce';
+import { useKeptUnder } from '~/navigation';
 import { CongressPicker, NothingYet, ScreenScroll, TextLink, useOpen } from './kit';
 
 // /search?q=&congress=: the API has no full-text search, so the query is read as the
@@ -41,6 +42,8 @@ export function SearchScreen(props: { q: string; congress: number }) {
   const t = useTheme();
   const s = useSearch(props);
   const { q, congress, readings, direct, value, setValue } = s;
+  // Under the record a link opened, it is seen again on Back: a link to it, not "Opening".
+  const kept = useKeptUnder();
   // Read out if a new query on this screen finds nothing.
   useAnnounce(q && !readings.length ? noMatch(q) : '');
   const ways = <OtherWays hrefOf={s.exampleHref} />;
@@ -64,7 +67,13 @@ export function SearchScreen(props: { q: string; congress: number }) {
         </View>
         {q ? (
           <DetailLayout aside={ways}>
-            {direct ? (
+            {direct && kept ? (
+              <Text>
+                <TextLink href={direct} testID="search-direct">
+                  Open {citation(readings[0])}
+                </TextLink>
+              </Text>
+            ) : direct ? (
               <LoadingRows rows={0} label={`Opening ${citation(readings[0])}…`} />
             ) : readings.length ? (
               <Results readings={readings} congress={congress} q={q} />

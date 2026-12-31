@@ -17,7 +17,7 @@ import { act, fireEvent, renderRouter, screen } from 'expo-router/testing-librar
 import { useSearch } from '@congress/core/views/search';
 import SearchRoute from '../../app/(tabs)/(bills,members,votes,browse,search)/search';
 import TabsLayout from '../../app/(tabs)/_layout';
-import { deepLinkHref, ExpoNavigatorProvider, openDeepLink } from '../../src/navigation';
+import { deepLinkHref, ExpoNavigatorProvider, openDeepLink, useKeptUnder } from '../../src/navigation';
 
 // The real route, with the screen cut down to what it opens and what it holds.
 jest.mock('~/screens/SearchScreen', () => ({ SearchScreen: (p: { q: string; congress: number }) => mockBox(p) }));
@@ -26,8 +26,10 @@ function mockBox(p: { q: string; congress: number }) {
 }
 function Box(p: { q: string; congress: number }) {
   const s = useSearch(p);
+  const kept = useKeptUnder();
   return (
     <>
+      <Text>{kept ? 'kept' : 'not kept'}</Text>
       <Text>{`box:${s.value}`}</Text>
       <Text onPress={s.submit}>submit</Text>
     </>
@@ -91,6 +93,7 @@ async function backToTheSearch() {
   await run(() => router.back());
   expect(at()).toEqual(['/search', '(search)']);
   expect(screen.getByText(QUERY)).toBeTruthy();
+  expect(screen.getByText('kept')).toBeTruthy();
   await pressSearchTab();
   expect(screen.getPathname()).toBe('/search');
 }
@@ -139,6 +142,7 @@ describe('a link to a search that opens one record', () => {
     await run(() => router.back());
     expect(at()).toEqual(['/search', '(search)']);
     expect(screen.getByText('box:')).toBeTruthy();
+    expect(screen.getByText('not kept')).toBeTruthy();
     expect(screen.queryByText(QUERY)).toBeNull();
   });
 });

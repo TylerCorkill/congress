@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { router, useGlobalSearchParams, useLocalSearchParams, usePathname, useSegments } from 'expo-router';
 import { NavigatorProvider, useNavigator, type Navigator } from '@congress/core/nav';
 import { sectionOf, sectionOfCollection } from '@congress/core/sections';
@@ -93,10 +93,18 @@ export function SearchLinkNavigator({ children }: { children: ReactNode }) {
   return linked ? <KeptUnder>{children}</KeptUnder> : children;
 }
 
+const Kept = createContext(false);
+/** Whether this search screen stays under the record it opens, so is seen again on Back. */
+export const useKeptUnder = () => useContext(Kept);
+
 function KeptUnder({ children }: { children: ReactNode }) {
   const navigator = useNavigator();
   const own = useMemo<Navigator>(() => ({ push: navigator.push, replace: (href) => router.push(tabHref('search', normalizeHref(href))) }), [navigator]);
-  return <NavigatorProvider navigator={own}>{children}</NavigatorProvider>;
+  return (
+    <Kept value>
+      <NavigatorProvider navigator={own}>{children}</NavigatorProvider>
+    </Kept>
+  );
 }
 
 /**

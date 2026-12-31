@@ -7,6 +7,8 @@ import { pressInAll } from '@congress/test-utils/fixtures/mobile-helpers';
 import { billDetail, billEnvelope } from '@congress/test-utils/fixtures/bills';
 import { memberListItem, memberListItemSparse, membersEnvelope } from '@congress/test-utils/fixtures/members';
 import { SEARCH_EXAMPLES } from '@congress/core/views/search';
+import { router, useLocalSearchParams } from 'expo-router';
+import { SearchLinkNavigator } from '~/navigation';
 import { SearchScreen } from './SearchScreen';
 
 let stub: FetchStub;
@@ -73,6 +75,23 @@ describe('SearchScreen', () => {
     const { navigator } = await renderWithStore(<SearchScreen q="117 hr 3684" congress={C} />);
     expect(screen.getByText('Opening H.R. 3684…')).toBeTruthy();
     expect(navigator.replace).toHaveBeenCalledWith('/bill/117/hr/3684');
+  });
+
+  test('under the record a link opened, it links to it rather than opening', async () => {
+    stub = stubFetch();
+    jest.mocked(useLocalSearchParams).mockReturnValue({ q: '117 hr 3684', from: '1' });
+    const { navigator } = await renderWithStore(
+      <SearchLinkNavigator>
+        <SearchScreen q="117 hr 3684" congress={C} />
+      </SearchLinkNavigator>,
+    );
+    // the record goes on top, in the Search tab
+    expect(router.push).toHaveBeenCalledWith('/(tabs)/(search)/bill/117/hr/3684');
+    expect(navigator.replace).not.toHaveBeenCalled();
+    expect(screen.queryByText('Opening H.R. 3684…')).toBeNull();
+    await fireEvent.press(screen.getByTestId('search-direct'));
+    expect(navigator.push).toHaveBeenLastCalledWith('/bill/117/hr/3684', undefined);
+    jest.mocked(useLocalSearchParams).mockReturnValue({});
   });
 
   test('the demo key skips lookups and member search', async () => {
