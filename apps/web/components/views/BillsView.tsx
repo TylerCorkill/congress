@@ -150,7 +150,7 @@ function BillFilters({ v }: { v: ReturnType<typeof useBillsView> }) {
       <FilterGroup legend="Type">
         {billTypeOptions(chamber).map((o) => (
           <label key={o.id} className="flex min-h-7 cursor-pointer items-center gap-2.5 text-control max-md:min-h-11">
-            <input type="radio" name={radioName} checked={type === o.id} onChange={() => v.setType(o.id)} className="size-4 accent-accent" />
+            <input type="radio" name={radioName} checked={type === o.id} onChange={() => v.setType(o.id)} className="size-4 shrink-0 accent-accent" />
             {o.label}
             {o.code && <span className="ml-auto text-small text-muted">{o.code}</span>}
           </label>
