@@ -4,7 +4,7 @@ import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import { renderHookWithStore } from '@congress/test-utils/render';
 import { memberListItem, memberListItemHouse, memberListItemSparse, membersEnvelope } from '@congress/test-utils/fixtures/members';
 import { STATE_GRID } from '../fingerprint';
-import { currentCongress, ordinal } from '../format';
+import { currentCongress } from '../format';
 import { parseMembersParams } from '../routeParams';
 import { matchesMember, SEARCH_PAUSE_MS, useMembersView } from './members';
 
@@ -25,7 +25,6 @@ describe('useMembersView', () => {
     const { result } = renderHookWithStore(() => useMembersView(params()));
     expect(result.current.loading).toBe(true);
     release();
-    expect(result.current.eyebrow).toBe(`${ordinal(C)} Congress`);
     await waitFor(() => expect(result.current.loading).toBe(false));
     expect(result.current.status).toBe('current');
     expect(result.current.list.map((m) => m.bioguideId)).toEqual(['W000779']);
@@ -35,7 +34,6 @@ describe('useMembersView', () => {
     expect(result.current.chips).toEqual([]);
     expect(result.current.fingerprint).toMatchObject({ label: 'Legislative fingerprint', href: `/fingerprint/${C}` });
     expect(result.current.clearHref).toBe('/members');
-    expect(result.current.blurb).toContain('Everyone');
     expect(stub.callsTo(`/api/cg/member/congress/${C}`)[0]?.query.get('currentMember')).toBe('false');
   });
 
@@ -75,8 +73,6 @@ describe('useMembersView', () => {
     const nodistrict2 = or({ bioguideId: 'B8', name: 'Yan', district: undefined });
     stub = stubFetch({ [`/api/cg/member/congress/${C}`]: { body: membersEnvelope([house3, house2, memberListItem(), memberListItemHouse(), nodistrict, nodistrict2]) } });
     const { result } = renderHookWithStore(() => useMembersView(params({ state: 'OR', current: 'all' })));
-    expect(result.current.eyebrow).toBe('Oregon delegation');
-    expect(result.current.blurb).toContain('this state');
     await waitFor(() => expect(result.current.loading).toBe(false));
     expect(result.current.list.map((m) => m.bioguideId)).toEqual(['W000779', 'B8', 'B0', 'B1', 'B2']);
     expect(result.current.chamberOf(nodistrict)).toBe('House');

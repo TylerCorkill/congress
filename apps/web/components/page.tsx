@@ -362,32 +362,7 @@ export function MoreFilters({ shown, summary, count = 0, children }: { shown: Re
   );
 }
 
-// The filter aside on the Members list: fieldsets with caps legends.
-export function FilterPanel({ children, clearHref, label = 'Filters' }: { children: ReactNode; clearHref?: string; label?: string }) {
-  return (
-    <aside aria-label={label} className="flex flex-col gap-5.5 rounded-card border border-line bg-surface p-5">
-      {children}
-      {clearHref && (
-        <Link href={clearHref} className="text-control">
-          Clear filters
-        </Link>
-      )}
-    </aside>
-  );
-}
-
-export function FilterGroup({ legend, children }: { legend: string; children: ReactNode }) {
-  return (
-    <fieldset className="m-0 flex flex-col gap-2 border-0 p-0">
-      <legend className="mb-2 p-0 text-label tracking-caps text-muted uppercase">{legend}</legend>
-      {children}
-    </fieldset>
-  );
-}
-
-// "Filtered by [119th Congress ×] [House bills ×]": each chip is a link that drops it.
-// List pages put it on its own full-width row above the filter rail and the results, so
-// both columns start with a card and share a top edge.
+// "Filtered by [Texas ×] [Senate ×]": each chip is a link that drops it.
 export function FilterChips({ chips, clear, aside, className }: { chips: { label: string; href: string }[]; clear?: ReactNode; aside?: ReactNode; className?: string }) {
   if (!chips.length && !clear && !aside) return null;
   return (
