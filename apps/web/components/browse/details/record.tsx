@@ -1,39 +1,66 @@
 'use client';
 
 import Link from 'next/link';
-import { BOUND_DAY_WORDS, CRS_WORDS, useBoundRecord, useCrsReport, useDailyRecord, useRequirement, type BoundPart, type CrsOther, type RecordSectionCard, type RecordSectionKey } from '@congress/core/browse/records';
+import { useSubList } from '@congress/core/browse/details';
+import { BOUND_DAY_WORDS, CRS_WORDS, REQUIREMENT_WORDS, requirementRecords, useBoundRecord, useCrsReport, useDailyRecord, useRequirement, type BoundPart, type CrsOther, type RecordSectionCard, type RecordSectionKey } from '@congress/core/browse/records';
+import { toError } from '@congress/core/fetching';
+import { useDemoKey } from '@congress/core/store';
 import { linkCitations } from '@/lib/citations';
-import { Empty, ErrorBox, Loading, Pill, SafeHtml } from '../../ui';
-import { Breadcrumbs, CopyLink, DetailHeader, DetailLayout, FactList, OpenOn, Panel, PanelHead, SourceCard } from '../../page';
-import { DetailLayout as Layout, Frame, LinkButton, RecordHero, RecordSection, SearchField, SegmentedControl, cx } from '@congress/ui';
+import { Empty, ErrorBox, Loading, SafeHtml } from '../../ui';
+import { Breadcrumbs, CopyLink, DetailHeader, OpenOn, Panel, PanelHead, SourceCard } from '../../page';
+import { DetailLayout as Layout, Button, Frame, LinkButton, LoadingRows, Notice, Pager, RecordHero, RecordList, RecordSection, SearchField, SegmentedControl, cx } from '@congress/ui';
 import { VoteBody } from '../../views/votes/parts';
-import { Main, SubList } from './shared';
+import { Main } from './shared';
 import { GlanceFrame, HeroActions, PageEnd } from './pageParts';
-import { factItems } from './recordParts';
 
 // Record section detail pages: House requirements, CRS reports, daily and bound Congressional
 // Record. Their data is @congress/core/browse/records.
 // Routes mirror the congress.gov API path (app/nomination/[congress]/[id], ...), so apiHref() links straight here.
 
+// One page of the matched communications, newest first: the API lists them oldest first, so
+// the list is paged back from the end.
+function Matched({ comms, offset, onRetry }: { comms: ReturnType<typeof useRequirement>['comms']; offset: number; onRetry: () => void }) {
+  const demoKey = useDemoKey();
+  const { q, items, details, total, pageSize } = useSubList({ ...comms, offset });
+  if (q.loading) return <LoadingRows label="Loading communications" />;
+  if (q.error)
+    return (
+      <Notice urgent action={<Button onPress={onRetry}>Try again</Button>}>
+        {toError(q.error).message}
+      </Notice>
+    );
+  return (
+    <>
+      {items.length ? (
+        <RecordList records={requirementRecords(items, comms.cfg, details, demoKey)} />
+      ) : (
+        <p className="m-0 text-muted">{total ? REQUIREMENT_WORDS.past : comms.empty}</p>
+      )}
+      <Pager offset={offset} size={pageSize} total={total} hrefFor={comms.hrefFor} labels={REQUIREMENT_WORDS.pager} />
+    </>
+  );
+}
+
 export function RequirementView({ number, offset }: { number: number; offset: number }) {
-  const { q, m, comms } = useRequirement({ number });
+  const { q, m, comms, allHref, refresh } = useRequirement({ number });
   return (
     <Main q={{ ...q, data: m }} msg="Loading requirement…" notFound="Requirement not found.">
       {(m) => (
         <>
-          <Breadcrumbs items={m.crumbs} />
-          <DetailHeader eyebrow={m.eyebrow} status={m.active ? <Pill tone="law">Active</Pill> : <Pill>Inactive</Pill>} title={m.title} size="md" actions={<CopyLink />} />
-          <FactList facts={factItems(m.facts)} />
-          <DetailLayout aside={<SourceCard apiPath={m.apiPath} />}>
-            <Panel padded={false} className="overflow-hidden">
-              <div className="border-b border-line px-5 py-3.5 md:px-6">
-                <PanelHead title="Matching communications" blurb="Newest first" />
-              </div>
-              <div className="px-1 pb-3 md:px-2">
-                <SubList oldestFirst={comms.oldestFirst} cfg={comms.cfg} offset={offset} hrefFor={comms.hrefFor} deps={comms.deps} refresh={comms.refresh} empty={comms.empty} fetchPage={comms.fetchPage} />
-              </div>
-            </Panel>
-          </DetailLayout>
+          <RecordHero number={m.band.number} title={m.title} status={m.band.status} actions={<HeroActions />} />
+          <VoteBody>
+            <Layout aside={<GlanceFrame facts={m.glance} />}>
+              <RecordSection title={REQUIREMENT_WORDS.list}>
+                <Matched comms={comms} offset={offset} onRetry={refresh} />
+                <p className="m-0">
+                  <Link href={allHref} className="inline-flex min-h-11 items-center underline underline-offset-4">
+                    {REQUIREMENT_WORDS.all}
+                  </Link>
+                </p>
+              </RecordSection>
+            </Layout>
+            <SourceCard apiPath={m.apiPath} />
+          </VoteBody>
         </>
       )}
     </Main>
