@@ -3,12 +3,12 @@
 import { useMemo, useState } from 'react';
 import { congressApi, useGetBillsByCongressAndBillTypeQuery, useGetBillsByCongressQuery, useGetLawsByCongressQuery } from '@congress/api/generated';
 import type { BillDetail, BillListItem } from '@congress/api/types';
-import { withStatus, type BillLike, type SponsorLike } from '../bills';
-import { usePooledDetails } from '../fetching';
-import { type BillChamber, currentCongress, fmtDate, isBillChamber, isBillType, label, ordinal, PAGE_SIZE, TYPE_LABEL, TYPE_NAME, typeInChamber } from '../format';
+import { billCountLine, billRowMeta, countingSupportersText, withStatus, type BillLike, type SponsorLike } from '../bills';
+import { useNow, usePooledDetails } from '../fetching';
+import { type BillChamber, currentCongress, fmtDate, isBillChamber, isBillType, label, listDate, ordinal, PAGE_SIZE, TYPE_LABEL, TYPE_NAME, typeInChamber } from '../format';
 import type { BillsParams } from '../routeParams';
 import { useNavigator } from '../nav';
-import { withParams } from '../routes';
+import { billHref, withParams } from '../routes';
 import { useAppDispatch, useDemoKey } from '../store';
 import type { Chip } from '../ui';
 
@@ -139,8 +139,31 @@ export function useBillsView({ congress, chamber, type, sort: sortParam, offset,
   const needle = q.trim().toLowerCase();
   const ordered = cfg.compare ? [...bills].sort((a, b) => cfg.compare!(a, b, details)) : bills;
   const shown = needle
-    ? ordered.filter((b) => `${label(b.type, b.number)} ${b.title} ${b.latestAction?.text} ${b.status?.text ?? ''} ${details.get(billKey(b))?.sponsor?.fullName ?? ''}`.toLowerCase().includes(needle))
+    ? ordered.filter((b) => {
+        const d = details.get(billKey(b));
+        // the sponsor both as the row shows the name and as the API writes it
+        const words = [label(b.type, b.number), b.title, b.latestAction?.text, b.status?.text, d?.sponsor?.fullName, d ? billRowMeta({ ...d, supporters: 0 }) : ''];
+        return words.join(' ').toLowerCase().includes(needle);
+      })
     : ordered;
+  const now = useNow();
+  // What each row of the list says, in order.
+  const rows = shown.map((b) => {
+    const key = billKey(b);
+    const d = details.get(key);
+    const number = label(b.type, b.number);
+    return {
+      key,
+      number,
+      title: b.title || number,
+      href: billHref(b.congress, String(b.type).toLowerCase(), b.number),
+      /** The sponsor and supporters are still coming. */
+      loading: enrich && d === undefined,
+      meta: (d && billRowMeta(d)) || undefined,
+      status: b.status,
+      date: listDate(b.latestAction?.actionDate, now) || undefined,
+    };
+  });
   const counted = bills.filter((b) => details.has(billKey(b))).length;
 
   // Active filters, each a chip that drops it.
@@ -166,6 +189,13 @@ export function useBillsView({ congress, chamber, type, sort: sortParam, offset,
           : !shown.length
             ? 'empty'
             : 'list';
+  // The count line holds its last words while the previous rows are still showing.
+  const line =
+    body === 'list' || body === 'empty'
+      ? billCountLine({ loaded: bills.length, total, offset, law: type === 'law', matches: needle ? shown.length : undefined })
+      : '';
+  const [settled, setSettled] = useState(line);
+  if (!stale && settled !== line) setSettled(line);
 
   return {
     congress,
@@ -190,6 +220,9 @@ export function useBillsView({ congress, chamber, type, sort: sortParam, offset,
     enrich,
     details,
     shown,
+    rows,
+    countLine: stale ? settled : line,
+    countingText: countingSupportersText(counted, bills.length),
     counted,
     chips,
     url,

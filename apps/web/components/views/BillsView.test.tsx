@@ -28,19 +28,23 @@ describe('BillsView', () => {
     expect(await screen.findAllByText('One Big Beautiful Bill Act')).not.toHaveLength(0);
     expect(screen.getByText('A bill with little data')).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 1, name: 'Bills' })).toBeInTheDocument();
-    expect(screen.getByText('119th Congress', { selector: 'div' })).toBeInTheDocument();
-    // sponsor from the detail lookup, 5 supporters (1 sponsor + 4 cosponsors)
-    expect(await screen.findByText('Arrington, Jodey C.', { exact: false })).toBeInTheDocument();
-    await waitFor(() => expect(screen.getAllByLabelText(/5 supporters/).length).toBeGreaterThan(0));
-    const rows = screen.getAllByRole('link').filter((l) => l.getAttribute('href') === '/bill/119/hr/1');
-    expect(rows).toHaveLength(1);
-    // the shared hook's words after the date, in place of the pill and the official text
-    expect(rows[0]).toHaveTextContent('Jul 4, 2025 · It became law.');
-    expect(rows[0]).not.toHaveTextContent('Public Law');
-    expect(rows[0]).not.toHaveTextContent('Became law');
-    expect(rows[0].querySelector('[class*="line-clamp"]')).toBeNull();
-    expect(screen.getByText('Supporters')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Next' })).toHaveAttribute('href', '/?offset=50');
+    expect(screen.getByRole('heading', { level: 2, name: 'Latest on bills' })).toBeInTheDocument();
+    // the sponsor and supporters (1 sponsor + 4 cosponsors) from the detail lookup, in words
+    expect(await screen.findByText('Jodey C. Arrington (R-TX), 5 supporters', { exact: false })).toBeInTheDocument();
+    // only the title is a link
+    const links = screen.getAllByRole('link').filter((l) => l.getAttribute('href') === '/bill/119/hr/1');
+    expect(links).toHaveLength(1);
+    expect(links[0]).toHaveTextContent(/^One Big Beautiful Bill Act$/);
+    const row = links[0].closest('li')!;
+    expect(row).toHaveAttribute('data-testid', 'bill-row');
+    // the shared hook's words and the latest action's date, without the official text
+    expect(row).toHaveTextContent('H.R. 1');
+    expect(row).toHaveTextContent('It became law.');
+    expect(row).toHaveTextContent('Jul 4');
+    expect(row).not.toHaveTextContent('Public Law');
+    expect(row.querySelector('[class*="line-clamp"]')).toBeNull();
+    expect(screen.getByRole('link', { name: 'Next page' })).toHaveAttribute('href', '/?offset=50');
+    expect(screen.queryByRole('link', { name: 'Previous page' })).toBeNull();
   });
 
   test('in demo mode there are no detail lookups', async () => {
@@ -48,7 +52,9 @@ describe('BillsView', () => {
     renderWithStore(<BillsView {...params()} />, { config: { demoKey: true } });
     await screen.findAllByText('One Big Beautiful Bill Act');
     expect(stub.callsTo('/api/cg/bill/119/hr/1')).toHaveLength(0);
-    expect(screen.queryByLabelText(/supporters/)).toBeNull();
+    expect(screen.queryByText(/supporter/, { selector: 'li *' })).toBeNull();
+    expect(screen.queryByText('Loading details')).toBeNull();
+    expect(screen.getByRole('link', { name: 'One Big Beautiful Bill Act' }).closest('li')).toHaveTextContent('It became law.');
   });
 
   test('official wording is cut at two lines on phones and three wider; no status, no line', async () => {
@@ -61,21 +67,21 @@ describe('BillsView', () => {
       },
     });
     renderWithStore(<BillsView {...params()} />, { config: { demoKey: true } });
-    expect(await screen.findByText('Something nobody has worded before.', { exact: false })).toHaveClass('line-clamp-2', 'md:line-clamp-3');
-    const empty = screen.getByRole('link', { name: /Nothing yet/ });
-    expect(empty).toHaveTextContent(/^H\.R\. 2Nothing yet$/);
-    expect(screen.queryByText('Supporters')).toBeNull();
+    expect(await screen.findByText('Something nobody has worded before.')).toHaveClass('line-clamp-2', 'tablet:line-clamp-3');
+    // no latest action: the number and title, no date, no empty line
+    const row = screen.getByRole('link', { name: 'Nothing yet' }).closest('li')!;
+    expect(row).toHaveTextContent(/^H\.R\. 2Nothing yet$/);
   });
 
-  test('a failed detail lookup leaves the row without a supporter count', async () => {
+  test('a failed detail lookup leaves the sponsor line out', async () => {
     stub = stubFetch({
       '/api/cg/bill/119': { body: billsEnvelope([billListItem()]) },
       '/api/cg/bill/119/hr/1': { status: 500, body: { error: 'nope' } },
     });
     renderWithStore(<BillsView {...params()} />);
     await screen.findAllByText('One Big Beautiful Bill Act');
-    await waitFor(() => expect(stub.callsTo('/api/cg/bill/119/hr/1').length).toBeGreaterThan(0));
-    expect(screen.queryByLabelText(/5 supporters/)).toBeNull();
+    await waitFor(() => expect(screen.queryByText('Loading details')).toBeNull());
+    expect(screen.queryByText(/supporter/, { selector: 'li *' })).toBeNull();
   });
 
   test('a failed list shows the error and no pager', async () => {
@@ -205,10 +211,128 @@ describe('BillsView', () => {
     const { navigator } = renderWithStore(<BillsView {...params({ congress: currentCongress() })} />);
     await screen.findAllByText('One Big Beautiful Bill Act');
     expect(within(screen.getByRole('button', { name: /^Filters/ })).queryByText('active')).toBeNull();
-    const perPage = screen.getByRole('button', { name: /Results per page/ });
+    const perPage = within(screen.getByRole('complementary', { name: 'Filters' })).getByRole('button', { name: /Per page/ });
     await user.click(perPage);
     await user.click(await screen.findByRole('option', { name: '20' }));
     expect(navigator.push).toHaveBeenLastCalledWith(expect.stringContaining('limit=20'), { scroll: false });
+  });
+});
+
+describe('BillsView: the count line, loading and paging', () => {
+  const some = (n: number, count: number, type = 'bill') => ({
+    [`/api/cg/${type}/119`]: { body: billsEnvelope(Array.from({ length: n }, (_, i) => billListItem({ number: String(i + 1), title: `Bill ${i + 1}` })), { pagination: { count } }) },
+  });
+  const status = () => screen.getAllByRole('status').map((e) => e.textContent);
+  const demo = { config: { demoKey: true } };
+
+  test.each([
+    ['the first page', {}, some(2, 20654), 'Showing 2 of 20,654 bills'],
+    ['a later page', { offset: 50 }, some(2, 20654), 'Showing 51 to 52 of 20,654 bills'],
+    ['one bill', {}, some(1, 1), 'Showing 1 of 1 bill'],
+    ['none', {}, some(0, 0), 'Showing 0 of 0 bills'],
+    ['laws', { type: 'law' }, some(2, 160, 'law'), 'Showing 2 of 160 laws'],
+    ['one law', { type: 'law' }, some(1, 1, 'law'), 'Showing 1 of 1 law'],
+  ] as const)('%s is announced', async (_, over, routes, line) => {
+    stub = stubFetch(routes);
+    const release = stub.hold();
+    renderWithStore(<BillsView {...params(over)} />, demo);
+    // the status element is there before its words, so the change is read out
+    const region = screen.getAllByRole('status')[0];
+    expect(region).toBeEmptyDOMElement();
+    expect(status()).toContain('Loading bills…');
+    release();
+    await waitFor(() => expect(region).toHaveTextContent(line));
+    expect(status()).not.toContain('Loading bills…');
+  });
+
+  test('the page filter counts matches, by sentence, official text, number and sponsor', async () => {
+    const user = userEvent.setup();
+    stub = stubFetch({
+      ...listRoutes(),
+      '/api/cg/bill/119': {
+        body: billsEnvelope([billListItem(), billListItem({ number: '2', title: 'Second', latestAction: { actionDate: '2025-02-01', text: 'Referred to the House Committee on Ways and Means.' } })]),
+      },
+      '/api/cg/bill/119/hr/2': { body: billEnvelope(billDetailSparse()) },
+    });
+    renderWithStore(<BillsView {...params()} />);
+    await screen.findByText(/Jodey C. Arrington/);
+    const box = screen.getAllByRole('searchbox', { name: 'Filter this page' })[0];
+    const region = screen.getAllByRole('status')[0];
+    for (const [typed, title] of [
+      ['it became law', 'One Big Beautiful Bill Act'], // the sentence
+      ['public law no', 'One Big Beautiful Bill Act'], // the official text it replaces
+      ['referred to the house', 'Second'],
+      ['the house sent it', 'Second'],
+      ['h.r. 2', 'Second'],
+      ['jodey c. arrington', 'One Big Beautiful Bill Act'], // the name as the row shows it
+      ['arrington, jodey', 'One Big Beautiful Bill Act'],
+    ]) {
+      await user.clear(box);
+      await user.type(box, typed);
+      expect(region).toHaveTextContent('1 match on this page');
+      expect(screen.getByRole('link', { name: title })).toBeInTheDocument();
+    }
+    await user.clear(box);
+    await user.type(box, 'bill');
+    expect(region).toHaveTextContent('1 match on this page');
+    await user.clear(box);
+    await user.type(box, '2025');
+    await user.clear(box);
+    await user.type(box, 'h.r.');
+    expect(region).toHaveTextContent('2 matches on this page');
+    await user.type(box, ' nothing');
+    expect(region).toHaveTextContent('0 matches on this page');
+    expect(screen.getByText('No bills on this page match.')).toBeInTheDocument();
+  });
+
+  test('counting supporters shows loading rows with how far it is', async () => {
+    stub = stubFetch(listRoutes());
+    const release = stub.hold('/api/cg/bill/119/s/2');
+    renderWithStore(<BillsView {...params({ sort: 'supporters' })} />);
+    expect(await screen.findByText('Counting supporters… 1 of 2')).toHaveAttribute('role', 'status');
+    expect(screen.queryByRole('listitem')).toBeNull();
+    release();
+    await waitFor(() => expect(screen.getAllByRole('listitem')).toHaveLength(2));
+    expect(screen.queryByText(/Counting supporters/)).toBeNull();
+  });
+
+  test('the sponsor line says it is loading until the details arrive', async () => {
+    stub = stubFetch(listRoutes());
+    const release = stub.hold('/api/cg/bill/119/hr/1');
+    renderWithStore(<BillsView {...params()} />);
+    const row = (await screen.findByRole('link', { name: 'One Big Beautiful Bill Act' })).closest('li')!;
+    expect(row).toHaveTextContent('Loading details');
+    release();
+    await waitFor(() => expect(row).toHaveTextContent('Jodey C. Arrington (R-TX), 5 supporters'));
+  });
+
+  test('the previous rows and count line stay, dimmed, while the next page loads', async () => {
+    stub = stubFetch({
+      '/api/cg/bill/119': ({ url }: { url: string }) => {
+        const offset = Number(new URL(url, 'http://x').searchParams.get('offset') ?? 0);
+        return { body: billsEnvelope([billListItem({ number: String(offset + 1), title: `From ${offset}` })], { pagination: { count: 120 } }) };
+      },
+    });
+    const { rerender } = renderWithStore(<BillsView {...params({ limit: 20 })} />, demo);
+    await screen.findByText('From 0');
+    const region = screen.getAllByRole('status')[0];
+    const release = stub.hold();
+    rerender(<BillsView {...params({ limit: 20, offset: 20 })} />);
+    expect(screen.getByText('From 0').closest('[aria-busy]')).toHaveClass('opacity-60');
+    expect(region).toHaveTextContent('Showing 1 of 120 bills');
+    release();
+    await screen.findByText('From 20');
+    expect(screen.queryByText('From 0')).toBeNull();
+    expect(region).toHaveTextContent('Showing 21 to 21 of 120 bills');
+  });
+
+  test('previous and next keep the page size and filters; the two links sit under the list', async () => {
+    stub = stubFetch({ '/api/cg/bill/118/hr': { body: billsEnvelope([billListItem({ congress: 118 })], { pagination: { count: 100 } }) } });
+    renderWithStore(<BillsView {...params({ congress: 118, type: 'hr', sort: 'action', limit: 20, offset: 20 })} />, demo);
+    expect(await screen.findByRole('link', { name: 'Previous page' })).toHaveAttribute('href', '/?congress=118&type=hr&sort=action&limit=20');
+    expect(screen.getByRole('link', { name: 'Next page' })).toHaveAttribute('href', '/?congress=118&type=hr&sort=action&limit=20&offset=40');
+    expect(screen.getByRole('link', { name: 'what this Congress works on' })).toHaveAttribute('href', '/fingerprint/118');
+    expect(screen.getAllByRole('link', { name: 'Open this list on congress.gov' })).toHaveLength(1);
   });
 });
 
