@@ -65,6 +65,19 @@ const headerOptions = () => {
   return () => seen.at(-1)!;
 };
 
+// The space under the band and between sections follows the web's, loaded or not.
+test.each([
+  [390, 20, 46],
+  [820, 24, 52],
+  [1180, 34, 60],
+])('at %ipx the body starts and spaces as the web does', async (width, paddingTop, gap) => {
+  size(width);
+  stub = stubFetch({});
+  stub.hold();
+  await renderWithStore(<SenateVoteScreen congress={119} session={2} roll={301} />);
+  expect(StyleSheet.flatten(screen.getByTestId('vote-body').props.style)).toEqual({ paddingTop, gap });
+});
+
 describe('SenateVoteScreen', () => {
   beforeEach(() => void phone());
   const S301 = '/api/vote/senate/119/2/301';
@@ -169,6 +182,37 @@ describe('HouseVoteScreen', () => {
     '/api/cg/bill/119/hr/11270': { body: { bill: { title: 'Farm, Food, and National Security Act of 2026' } } },
   });
   const show = (config?: { demoKey: boolean }) => renderWithStore(<HouseVoteScreen congress={119} session={2} roll={355} />, config && { config });
+
+  test('a screen reader meets the totals, then the parties, then the members, each as one element', async () => {
+    stub = stubFetch(routes());
+    await show();
+    await screen.findByText('How each member voted');
+    await screen.findAllByTestId('member-row');
+    // Labelled elements in the order they are drawn, which is the order they are read in.
+    const read = screen.container
+      .queryAll((n) => typeof n.props.accessibilityLabel === 'string' && typeof n.type === 'string')
+      .map((n) => ({ label: String(n.props.accessibilityLabel), props: n.props }));
+    const first = read.findIndex((e) => e.label === '376 yes, 43 no');
+    expect(read.slice(first, first + 6).map((e) => e.label)).toEqual([
+      '376 yes, 43 no',
+      'Votes by party',
+      'Republican: 168 yes, 43 no, 6 not voting',
+      'Democratic: 207 yes, 0 no, 6 not voting',
+      'Independent: 1 yes, 0 no, 0 not voting',
+      'Total: 376 yes, 43 no, 12 not voting',
+    ]);
+    // Totals and party rows are single elements; the column heads are hidden.
+    for (const e of [read[first], ...read.slice(first + 2, first + 6)]) expect(e.props.accessible).toBe(true);
+    expect(screen.queryByText('Party')).toBeNull();
+    expect(screen.getByText('Party', { includeHiddenElements: true })).toBeTruthy();
+    // Then the members, each a link: name with party and state, then the vote.
+    const rows = screen.getAllByTestId('member-row');
+    expect(read.findIndex((e) => e.props.testID === 'member-row')).toBeGreaterThan(first + 5);
+    for (const row of rows) {
+      expect(row.props.accessibilityRole).toBe('link');
+      expect(row.props.accessibilityLabel).toMatch(/^.+ \([DRI](-\w\w)?\), (Yes|No|Present|Not voting)$/);
+    }
+  });
 
   test('vote 355: 376 to 43, the shared sentences, the party table, facts and the end of the page', async () => {
     const options = headerOptions();
