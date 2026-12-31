@@ -399,6 +399,17 @@ describe('Congressional Record screens', () => {
     expect(screen.getByText(/ · 3 pages$/)).toBeTruthy();
   });
 
+  test('articles still loading say so under the issue', async () => {
+    const I = '/api/cg/daily-congressional-record/170/8';
+    stub = stubFetch({ [I]: { body: { issue: { issueDate: '2024-01-08' } } }, [`${I}/articles`]: { body: { articles: [] } } });
+    const release = stub.hold(`${I}/articles`);
+    await renderWithStore(<DailyRecordScreen volume={170} issue={8} />);
+    await screen.findAllByText('Articles');
+    expect(screen.getByText('Loading…')).toBeTruthy();
+    await act(async () => release());
+    await waitFor(() => expect(screen.queryByText('Loading…')).toBeNull());
+  });
+
   test('an empty issue; articles failing', async () => {
     stub = stubFetch({ '/api/cg/daily-congressional-record/170/1': { body: { issue: { issueDate: '2024-01-03' } } }, '/api/cg/daily-congressional-record/170/1/articles': { status: 500, body: { error: 'x' } }, '/api/cg/daily-congressional-record/170/2': { status: 404, body: { error: 'none' } } });
     await renderWithStore(<DailyRecordScreen volume={170} issue={1} />);

@@ -9,7 +9,7 @@ import type { VoteListRow } from '@congress/core/votes';
 import { useVotesView, VOTES_TEXT, type VotesParams } from '@congress/core/views/votes';
 import { CHAMBER_COLOR, CHAMBER_MAP_LEGEND, partyLinePoints, voteMarginBars, votesMapLabel } from '@congress/core/charts/browse';
 import { MarginBars, PartyMap } from '../charts/viz';
-import { ChartCard, CongressPicker, KeyRequired, LegendItems, ListHeader, ListPage, MoreFilters } from '../page';
+import { ChartFigure, CongressPicker, KeyRequired, LegendItems, ListHeader, ListPage, MoreFilters } from '../page';
 
 // /votes: House and Senate roll calls of one session. The data, the words and the actions
 // come from useVotesView (@congress/core/views/votes), which the phone app draws too: the
@@ -29,12 +29,18 @@ export function VotesView(props: VotesParams) {
     ['Latest', latest],
   ];
   const counts = known.flatMap(([label, value]) => (value === undefined ? [] : [{ label, value }]));
+  // The notice's button goes away when pressed, so focus moves to the list's count line.
+  const line = useRef<HTMLParagraphElement>(null);
+  const retryLists = () => {
+    line.current!.focus();
+    v.refresh();
+  };
 
   return (
     <ListPage>
       <ListHeader title="Votes" blurb={v.intro} />
       {errors.map((e) => (
-        <Notice key={e} tone="danger">
+        <Notice key={e} tone="danger" action={<Button onPress={retryLists}>{VOTES_TEXT.retry}</Button>}>
           {e}
         </Notice>
       ))}
@@ -63,7 +69,7 @@ export function VotesView(props: VotesParams) {
       <RecordSection title={v.listHeading}>
         <VoteFilters v={v} session={props.session} />
         {/* Always here, so that a screen reader hears it change. */}
-        <p role="status" className="num m-0 text-muted empty:hidden">
+        <p ref={line} tabIndex={-1} role="status" className="num m-0 text-muted empty:sr-only">
           {v.countLine}
         </p>
         {loading ? (
@@ -199,11 +205,10 @@ function Margins({ v }: { v: View }) {
   const bars = useMemo(() => voteMarginBars(known), [known]);
   const houseMissing = v.houseTotal - v.houseLoaded;
   return (
-    <ChartCard
+    <ChartFigure
       title="Margin of each vote"
       blurb="Yes minus No, by date. Hover for the question; click to open."
       legend={<LegendItems items={(['Senate', 'House'] as const).filter((c) => v.chambers.has(c)).map((c) => ({ label: c, color: CHAMBER_COLOR[c], shape: 'square' as const }))} />}
-      hideable
     >
       {v.loading ? (
         <LoadingRows rows={2} label="Loading tallies…" />
@@ -226,6 +231,6 @@ function Margins({ v }: { v: View }) {
       ) : (
         <Empty>No tallies loaded yet.</Empty>
       )}
-    </ChartCard>
+    </ChartFigure>
   );
 }

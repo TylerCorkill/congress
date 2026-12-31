@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { congressApi } from '@congress/api/generated';
 import type { MemberListItem } from '@congress/api/types';
 import { allPages, useAsync, useRefresh } from '../fetching';
@@ -71,7 +71,7 @@ export function useMembersView({ state, chamber, party, status: statusParam, q, 
 
   // Pull to refresh (native): reload past the proxy's cache.
   const [refreshKey, bump] = useRefresh();
-  const { data, loading, error } = useAsync(
+  const { data, loading, error, refreshing } = useAsync(
     (signal) =>
       allPages(
         (o, l) =>
@@ -82,7 +82,9 @@ export function useMembersView({ state, chamber, party, status: statusParam, q, 
         (r) => r.members,
         { maxPages: 4, signal },
       ),
-    [congress, refreshKey],
+    [congress],
+    true,
+    refreshKey,
   );
   const loaded = useMemo(() => (data || []) as MemberListItem[], [data]);
 
@@ -122,6 +124,10 @@ export function useMembersView({ state, chamber, party, status: statusParam, q, 
   const [typed, setTyped] = useState({ text: q, seen: q, sent: q });
   // A new search in the address that typing didn't put there (Back, "Clear", a chip) refills the field.
   if (typed.seen !== q) setTyped({ text: q === typed.sent ? typed.text : q, seen: q, sent: q });
+  // The app's navigator drops a search that comes due after another page has opened, so the
+  // screen asks again when it is shown again.
+  const [asked, setAsked] = useState(0);
+  const resendSearch = useCallback(() => setAsked((n) => n + 1), []);
   useEffect(() => {
     const next = typed.text.trim();
     if (next === q) return;
@@ -131,7 +137,7 @@ export function useMembersView({ state, chamber, party, status: statusParam, q, 
       nav.replace(withParams('/members', { state, chamber, party, current, q: next, congress: congress === currentCongress() ? '' : congress }), { scroll: false });
     }, SEARCH_PAUSE_MS);
     return () => clearTimeout(timer);
-  }, [typed.text, q, state, chamber, party, statusParam, congress, nav]);
+  }, [typed.text, asked, q, state, chamber, party, statusParam, congress, nav]);
 
   // The state map: each state's count among `scoped`, and the address the state field gives.
   const counts = new Map<string, number>();
@@ -192,7 +198,6 @@ export function useMembersView({ state, chamber, party, status: statusParam, q, 
     /** The list's members by party, largest first (all three, 0 included). */
     parties,
     partyCounts,
-    partyTotal: list.length,
     chips,
     fingerprint,
     href,
@@ -204,12 +209,14 @@ export function useMembersView({ state, chamber, party, status: statusParam, q, 
     setStatus: (s: string) => go({ current: currentParam(s) }),
     /** The name field's text; typing puts it in the address after a short pause. */
     search: typed.text,
+    /** Send the field's text again if the address doesn't have it (a screen shown again). */
+    resendSearch,
     setSearch: (text: string) => setTyped((s) => ({ ...s, text })),
     bio,
     setBio,
     /** Reload the list past the proxy's cache. */
     refresh: bump,
-    refreshing: refreshKey > 0 && loading,
+    refreshing,
     /** Open the member with the typed Bioguide ID. */
     goToBioguide: () => {
       if (bio.trim()) nav.push(memberHref(bio.trim().toUpperCase()));

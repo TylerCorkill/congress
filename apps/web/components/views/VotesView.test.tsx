@@ -90,7 +90,7 @@ beforeEach(() => {
   useVotesView.mockReset();
 });
 
-// the Margin card draws one image, the map another
+// the margin chart draws one image, the map another
 const margins = () => screen.getByRole('img', { name: /roll calls by date/ });
 const more = () => screen.getByRole('button', { name: /^More filters/ });
 
@@ -291,5 +291,16 @@ describe('VotesView with its own hook', () => {
     expect(screen.getByRole('status')).toHaveTextContent(votesHook.VOTES_TEXT.noMatches);
     await user.click(screen.getByRole('button', { name: 'Map every vote' }));
     await waitFor(() => expect(senateDetails().length).toBeGreaterThan(0));
+  });
+});
+
+describe('VotesView: a list that failed', () => {
+  test('each notice can try again, and focus moves to the count line', async () => {
+    const user = userEvent.setup();
+    const refresh = jest.fn();
+    show({ errors: ['Senate roll calls: down'], page: [], items: [], sorted: [], countLine: '', refresh });
+    await user.click(screen.getByRole('button', { name: 'Try again' }));
+    expect(refresh).toHaveBeenCalled();
+    expect(screen.getByRole('status')).toHaveFocus();
   });
 });

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from '@jest/globals';
 import userEvent from '@testing-library/user-event';
-import { act, renderWithStore, screen, waitFor, within } from '@congress/test-utils/render';
+import { act, fireEvent, renderWithStore, screen, waitFor, within } from '@congress/test-utils/render';
 import { stubFetch, type FetchStub, type StubRoutes } from '@congress/test-utils/fetchStub';
 import { billDetail, billDetailSparse, billEnvelope, billListItem, billListItemSparse, billsEnvelope } from '@congress/test-utils/fixtures/bills';
 import { currentCongress } from '@congress/core/format';
@@ -460,5 +460,30 @@ describe('BillsView: "This Congress so far"', () => {
     renderWithStore(<BillsView {...params()} />, demo);
     await screen.findByText('No bills match these filters.');
     expect(screen.queryByRole('term')).toBeNull();
+  });
+});
+
+describe('BillsView: the date boxes and a late navigation', () => {
+  test('a date typed while an earlier one is still being applied stays; the address still wins over an untouched box', async () => {
+    stub = stubFetch(listRoutes());
+    const view = await renderWithStore(<BillsView {...params()} />);
+    await screen.findAllByText('One Big Beautiful Bill Act');
+    fireEvent.click(more());
+    const from = screen.getByLabelText('Updated from');
+    const to = screen.getByLabelText('Updated to');
+    fireEvent.change(from, { target: { value: '2025-01-01' } });
+    fireEvent.blur(from);
+    fireEvent.change(to, { target: { value: '2025-06-01' } });
+    view.rerender(<BillsView {...params({ from: '2025-01-01' })} />);
+    expect(from).toHaveValue('2025-01-01');
+    expect(to).toHaveValue('2025-06-01');
+    // the same box typed again before its own navigation lands
+    fireEvent.change(from, { target: { value: '2025-02-02' } });
+    view.rerender(<BillsView {...params({ from: '2025-03-03' })} />);
+    expect(from).toHaveValue('2025-02-02');
+    // Back or a chip: an untouched box follows
+    view.rerender(<BillsView {...params({ from: '2025-03-03', to: '2025-06-01' })} />);
+    view.rerender(<BillsView {...params({ from: '2025-03-03' })} />);
+    expect(to).toHaveValue('');
   });
 });

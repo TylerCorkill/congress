@@ -1,11 +1,11 @@
 import { afterEach, describe, expect, jest, test } from '@jest/globals';
-import { Dimensions, FlatList, StyleSheet, type ScaledSize } from 'react-native';
+import { AccessibilityInfo, Dimensions, FlatList, Platform, StyleSheet, type ScaledSize } from 'react-native';
 import * as WebBrowser from 'expo-web-browser';
 import { act, fireEvent, renderWithStore, screen, waitFor } from '@congress/test-utils/native';
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import { pressInAll, scrollAndRefresh } from '@congress/test-utils/fixtures/mobile-helpers';
 import { billDetail, billDetailSparse, billEnvelope, billListItem, billListItemSparse, billsEnvelope } from '@congress/test-utils/fixtures/bills';
-import { currentCongress, fmtDate } from '@congress/core/format';
+import { congressFirstYear, currentCongress, fmtDate, ordinal } from '@congress/core/format';
 import { parseBillsParams } from '@congress/core/routeParams';
 import { BillsScreen } from './BillsScreen';
 
@@ -32,7 +32,7 @@ const routes = (count = 120) => ({
   [`/api/cg/bill/${C}`]: ({ query }: { query: URLSearchParams }) => ({ body: billsEnvelope(items, { pagination: { count: query.get('limit') === '1' ? 20654 : count } }) }),
   [`/api/cg/bill/${C}/hr`]: { body: billsEnvelope(items) },
   [`/api/cg/law/${C}`]: ({ query }: { query: URLSearchParams }) => ({ body: billsEnvelope([billListItem()], { pagination: { count: query.get('limit') === '1' ? 162 : 1 } }) }),
-  [`/api/cg/bill/${C}/hr/1`]: { body: billEnvelope(billDetail({ cosponsors: { count: 3, countIncludingWithdrawnCosponsors: 3, url: '' } })) },
+  [`/api/cg/bill/${C}/hr/1`]: { body: billEnvelope(billDetail({ laws: undefined, cosponsors: { count: 3, countIncludingWithdrawnCosponsors: 3, url: '' } })) },
   [`/api/cg/bill/${C}/hr/2`]: { body: billEnvelope(billDetailSparse({ sponsors: undefined })) },
   [`/api/cg/bill/${C}/s/3`]: { status: 500, body: { error: 'x' } },
 });
@@ -54,6 +54,37 @@ const rowsRead = () => screen.getAllByTestId('bill-row').map((link) => {
 });
 const phone = () => jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 390, height: 844, scale: 3, fontScale: 1 } as ScaledSize);
 const openSheet = () => fireEvent.press(screen.getByTestId('filters-button'));
+
+type Spoken = { accessibilityRole?: string; role?: string; accessibilityLabel?: string; accessibilityElementsHidden?: boolean; accessibilityState?: Record<string, unknown>; accessibilityValue?: { text?: string }; editable?: boolean; testID?: string };
+// What a screen reader meets, in reading order: each element with a role, as
+// "role name (states)". `within` is the testID to read under.
+function spoken(within?: string) {
+  const out: string[] = [];
+  const words = (n: unknown): string => {
+    if (typeof n === 'string') return n;
+    const node = n as { children?: unknown[] } | null;
+    return (node?.children ?? []).map(words).join(' ');
+  };
+  const walk = (n: unknown, on: boolean) => {
+    if (!n || typeof n === 'string') return;
+    if (Array.isArray(n)) return n.forEach((c) => walk(c, on));
+    const { type, props, children } = n as { type: string; props: Spoken; children?: unknown[] };
+    const inside = on || props.testID === within;
+    const role = props.accessibilityRole ?? props.role ?? (type === 'TextInput' ? 'textbox' : undefined);
+    if (inside && role && !props.accessibilityElementsHidden) {
+      // a group is named by its label alone, not by everything in it
+      const name = (props.accessibilityLabel ?? (['list', 'radiogroup', 'tablist'].includes(role) ? '' : words(n))).replace(/\s+/g, ' ').trim();
+      const state = props.accessibilityState ?? {};
+      const states = ['checked', 'selected', 'expanded', 'disabled'].filter((k) => state[k] !== undefined && !(k === 'disabled' && !state[k])).map((k) => `${k}=${state[k]}`);
+      if (props.editable === false && !state.disabled) states.push('disabled=true');
+      if (props.accessibilityValue?.text) states.push(`value=${props.accessibilityValue.text}`);
+      out.push([role, name, states.length ? `(${states.join(', ')})` : ''].filter(Boolean).join(' '));
+    }
+    walk(children ?? [], inside);
+  };
+  walk(screen.toJSON(), !within);
+  return out;
+}
 
 describe('BillsScreen', () => {
   test('the title, the frame, the filters, the count line and the rows', async () => {
@@ -188,6 +219,17 @@ describe('BillsScreen', () => {
     expect(await screen.findByText('No bills on this page match.')).toBeTruthy();
   });
 
+  test('VoiceOver is told when the page filter changes the count line', async () => {
+    jest.replaceProperty(Platform, 'OS', 'ios');
+    const say = jest.spyOn(AccessibilityInfo, 'announceForAccessibility').mockImplementation(() => {});
+    stub = stubFetch(routes());
+    await renderWithStore(<BillsScreen params={params()} />);
+    await screen.findAllByTestId('bill-row');
+    say.mockClear();
+    await fireEvent.changeText(screen.getByLabelText('Filter this page'), 'second');
+    expect(say).toHaveBeenLastCalledWith('1 match on this page');
+  });
+
   test('the sheet: type, dates, sort, per page, clear; chips drop filters', async () => {
     stub = stubFetch(routes());
     const { navigator } = await renderWithStore(<BillsScreen params={params({ chamber: 'house', from: '2025-01-01' })} />);
@@ -221,6 +263,56 @@ describe('BillsScreen', () => {
     await fireEvent.press(screen.getByText('Clear filters'));
     expect(last()).toBe('/');
     await fireEvent.press(screen.getByTestId('sheet-done'));
+  });
+
+  test('the list reads in order, each control with its role, name and state', async () => {
+    stub = stubFetch(routes());
+    await renderWithStore(<BillsScreen params={params()} />);
+    await screen.findByRole('header', { name: 'This Congress so far' });
+    await screen.findAllByTestId('bill-row');
+    expect(spoken()).toEqual([
+      'header Bills',
+      'header This Congress so far',
+      'header Latest on bills',
+      'textbox Filter this page',
+      'radiogroup From',
+      'radio Both (checked=true)',
+      'radio House (checked=false)',
+      'radio Senate (checked=false)',
+      'button Filters',
+      'listitem H.R. 1 One Big Beautiful Bill Act Jodey C. Arrington (R-\u2060TX), 4 supporters Older action Jan 1, 2025',
+      'link One Big Beautiful Bill Act',
+      'listitem H.R. 2 Second bill Newer action Jun 1, 2025',
+      'link Second bill',
+      'listitem S. 3 A bill with little data',
+      'link A bill with little data',
+      'link Next page',
+      'link what this Congress works on',
+      'link Open this list on congress.gov',
+    ]);
+  });
+
+  test('the sheet reads in order, each field with its role, name, value and state', async () => {
+    stub = stubFetch(routes());
+    await renderWithStore(<BillsScreen params={params({ type: 'law' })} />, { config: { demoKey: true } });
+    await screen.findAllByTestId('bill-row');
+    await openSheet();
+    expect(spoken('filter-sheet')).toEqual([
+      'button Close',
+      'header Filters',
+      'button Done',
+      `combobox Congress (expanded=false, value=${ordinal(C)} (${congressFirstYear(C)}–${congressFirstYear(C) + 2}))`,
+      'combobox Type (expanded=false, value=Became law)',
+      'header Updated',
+      'textbox Updated from (disabled=true)',
+      'textbox Updated to (disabled=true)',
+      'combobox Sort (expanded=false, value=Recently updated)',
+      'combobox Per page (expanded=false, value=50)',
+      'link Clear filters',
+    ]);
+    expect(screen.getByLabelText('Updated from').props).toMatchObject({ editable: false });
+    await fireEvent.press(screen.getByLabelText('Sort'));
+    expect(screen.getByRole('button', { name: 'Most supporters (this page) (needs API key)' }).props.accessibilityState).toEqual({ selected: false, disabled: true });
   });
 
   test('a filtered link opens the filtered list', async () => {
@@ -311,6 +403,41 @@ describe('BillsScreen', () => {
     expect(toOffset).toHaveBeenCalledWith({ offset: 700, animated: false });
     await relayout();
     expect(toIndex).toHaveBeenCalledWith({ index: 2, animated: false });
+
+    // failing again: that was the one retry
+    toOffset.mockClear();
+    await fireEvent(list(), 'scrollToIndexFailed', { index: 2, averageItemLength: 100, highestMeasuredFrameIndex: 0 });
+    expect(toOffset).not.toHaveBeenCalled();
+  });
+
+  test('a list that got shorter is not scrolled to a row it no longer has', async () => {
+    const toIndex = jest.spyOn(FlatList.prototype, 'scrollToIndex').mockImplementation(() => {});
+    const toOffset = jest.spyOn(FlatList.prototype, 'scrollToOffset').mockImplementation(() => {});
+    await sized(390);
+    stub = stubFetch(routes());
+    const view = await renderWithStore(<BillsScreen params={params()} />);
+    await screen.findAllByTestId('bill-row');
+    await scrolled(900);
+    await atTop(2);
+    await sized(820);
+    await fireEvent.changeText(screen.getByLabelText('Filter this page'), 'Second');
+    await relayout();
+    expect(toIndex).not.toHaveBeenCalled();
+    toOffset.mockClear();
+    await fireEvent(list(), 'scrollToIndexFailed', { index: 2, averageItemLength: 100, highestMeasuredFrameIndex: 0 });
+    expect(toOffset).not.toHaveBeenCalled();
+
+    // shorter between the failed scroll and the retry
+    await fireEvent.changeText(screen.getByLabelText('Filter this page'), '');
+    await atTop(2);
+    await sized(1180);
+    await relayout();
+    toIndex.mockClear();
+    await fireEvent(list(), 'scrollToIndexFailed', { index: 2, averageItemLength: 100, highestMeasuredFrameIndex: 0 });
+    await fireEvent.changeText(screen.getByLabelText('Filter this page'), 'Second');
+    await relayout();
+    expect(toIndex).not.toHaveBeenCalled();
+    await view.unmount();
   });
 
   test('tablet, official text stops at three lines; demo key has no sponsor or count', async () => {

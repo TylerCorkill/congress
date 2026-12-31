@@ -224,7 +224,7 @@ export function CollectionScreen({ colKey, params }: { colKey: string; params: R
       contentContainerStyle={{ padding: t.spacing.card, paddingBottom: t.spacing.section * 2 }}
       refreshControl={
         <RefreshControl
-          refreshing={pulled && q.loading}
+          refreshing={pulled && !!q.refreshing}
           onRefresh={() => {
             setPulled(true);
             v.refresh();

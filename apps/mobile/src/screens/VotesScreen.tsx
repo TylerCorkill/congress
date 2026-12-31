@@ -8,7 +8,7 @@ import type { VoteListRow, VoteRow } from '@congress/core/votes';
 import { Button, DetailLayout, Empty, FactList, Frame, Loading, Notice, Pager, RecordSection, SearchField, SegmentedControl, Select, shownFacts, VoteList } from '@congress/ui';
 import { Text, useTheme } from '@congress/ui/native';
 import { MarginBars, PartyMap } from '~/charts';
-import { ChartCard, CongressPicker, FilterGroup, FilterPanel, FiltersButton, KeyRequired, LegendItems, PageHeader, ScreenScroll, Sheet, useScrollTo } from './kit';
+import { ChartFigure, CongressPicker, FilterGroup, FilterPanel, FiltersButton, KeyRequired, LegendItems, PageHeader, ScreenScroll, Sheet, useScrollTo } from './kit';
 
 // /votes: House and Senate roll calls of one session. useVotesView (@congress/core/views/votes)
 // drawn natively, saying what the web page says: the intro, the party-line map on request and
@@ -38,7 +38,7 @@ export function VotesScreen(props: VotesParams) {
     <ScreenScroll title="Votes" share={false} onRefresh={v.refresh} refreshing={v.refreshing}>
       <PageHeader title="Votes" blurb={v.intro} />
       {errors.map((e) => (
-        <Notice key={e} tone="danger">
+        <Notice key={e} tone="danger" action={<Button onPress={v.refresh}>{VOTES_TEXT.retry}</Button>}>
           {e}
         </Notice>
       ))}
@@ -51,11 +51,11 @@ export function VotesScreen(props: VotesParams) {
           ) : undefined
         }
       >
-        {loading || v.noVotes ? null : <PartyLine v={v} />}
-        {loading || v.noVotes ? null : (
+        {v.noVotes ? null : <PartyLine v={v} />}
+        {v.noVotes ? null : (
           <View style={{ gap: t.spacing.unit * 3 }}>
             <Margins v={v} />
-            {sort === 'margin' && (demoKey ? houseTotal > 0 : houseLoaded < houseTotal) ? (
+            {!loading && sort === 'margin' && (demoKey ? houseTotal > 0 : houseLoaded < houseTotal) ? (
               <Text token="small" tone="muted">
                 {demoKey
                   ? 'House margins need each vote’s detail, which the demo key can’t afford: House roll calls sort last.'
@@ -79,15 +79,16 @@ export function VotesScreen(props: VotesParams) {
         <View style={{ flexDirection: 'row' }}>
           <FiltersButton ref={filtersButton} count={active} onPress={() => setSheet(true)} />
         </View>
+        {/* Always here, so that TalkBack hears it change; out of the flow while it is empty. */}
+        <View accessibilityLiveRegion="polite" style={v.countLine ? undefined : { position: 'absolute' }}>
+          <Text token="small" tone="muted" num>
+            {v.countLine}
+          </Text>
+        </View>
         {loading ? (
           <Loading msg="Loading roll calls…" />
         ) : (
           <>
-            <View accessibilityLiveRegion="polite">
-              <Text token="small" tone="muted" num>
-                {v.countLine}
-              </Text>
-            </View>
             {v.page.length ? <VoteList votes={v.items.map(listVote)} /> : <Empty>{v.emptyText}</Empty>}
             <Pager offset={v.offset} size={v.pageSize} total={v.sorted.length} hrefFor={v.pageHref} />
           </>
@@ -204,7 +205,7 @@ function PartyLine({ v }: { v: View_ }) {
                 {VOTES_TEXT.mapNote}
               </Text>
               <View style={{ alignSelf: 'flex-start' }}>
-                <Button variant="primary" onPress={v.mapEveryVote} testID="map-every-vote">
+                <Button variant="primary" onPress={v.mapEveryVote} isDisabled={v.loading} testID="map-every-vote">
                   {VOTES_TEXT.mapButton}
                 </Button>
               </View>
@@ -225,13 +226,14 @@ function Margins({ v }: { v: View_ }) {
   const bars = useMemo(() => voteMarginBars(known), [known]);
   const houseMissing = v.houseTotal - v.houseLoaded;
   return (
-    <ChartCard
+    <ChartFigure
       title="Margin of each vote"
       blurb="Yes minus No, by date. Tap a bar for the question, then open it."
       legend={<LegendItems items={(['Senate', 'House'] as const).filter((c) => v.chambers.has(c)).map((c) => ({ label: c, color: CHAMBER_COLOR[c], shape: 'square' as const }))} />}
-      hideable
     >
-      {bars.length ? (
+      {v.loading ? (
+        <Loading msg="Loading tallies…" />
+      ) : bars.length ? (
         <>
           <MarginBars bars={bars} onSelect={(i) => v.open(known[i])} label={`${bars.length} roll calls by date; bar height is Yes minus No, colored by chamber`} />
           {houseMissing > 0 && !v.demoKey ? (
@@ -254,6 +256,6 @@ function Margins({ v }: { v: View_ }) {
       ) : (
         <Empty>No tallies loaded yet.</Empty>
       )}
-    </ChartCard>
+    </ChartFigure>
   );
 }

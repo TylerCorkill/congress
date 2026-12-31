@@ -5,7 +5,6 @@ import { useState, type ReactNode } from 'react';
 import { ActionList, Button, LoadingRows, Notice, PartyVoteTable, ProgressSteps, RecordSection, VoteList, type ProgressStep } from '@congress/ui';
 import { toError } from '@congress/core/fetching';
 import { safeUrl } from '@congress/core/format';
-import { useNavigator } from '@congress/core/nav';
 import { useDemoKey } from '@congress/core/store';
 import {
   allActionsLabel,
@@ -22,6 +21,7 @@ import {
   voteListItem,
   WOULD_SOURCE,
   type BillActionRow,
+  type BillTab,
   type BillVoteRow,
   type useBillVoteSection,
   type WhatItWouldDo,
@@ -41,6 +41,7 @@ import { linkCitations } from '@/lib/citations';
 import { VoteChart } from '../../charts/billCharts';
 import { KeyRequired } from '../../page';
 import { Loading } from '../../ui';
+import { useOpenTab } from './openTab';
 
 // The bill page's three sections: "What it would do", "The vote" and "How it got here". What
 // they say and when comes from @congress/core/views/bill.
@@ -56,15 +57,20 @@ function Failed({ title, error, onRetry }: { title: string; error?: unknown; onR
   );
 }
 
-export function WouldSection({ would, summariesHref, onRetry }: { would: WhatItWouldDo; summariesHref: string; onRetry: () => void }) {
-  const nav = useNavigator();
-  // The tab is further down the page: go there, then choose it.
-  const toSummaries = () => {
-    const tabs = document.getElementById('bill-tabs')!;
-    tabs.scrollIntoView();
-    tabs.focus({ preventScroll: true });
-    nav.push(summariesHref, { scroll: false });
-  };
+export function WouldSection({
+  would,
+  summariesHref,
+  tab,
+  setTab,
+  onRetry,
+}: {
+  would: WhatItWouldDo;
+  summariesHref: string;
+  tab: BillTab;
+  setTab: (t: BillTab) => void;
+  onRetry: () => void;
+}) {
+  const open = useOpenTab(tab, setTab);
   if (would.status === 'none') return null;
   return (
     <RecordSection title={BILL_SECTIONS.would}>
@@ -77,14 +83,7 @@ export function WouldSection({ would, summariesHref, onRetry }: { would: WhatItW
           <p className="m-0 max-w-[38em] font-serif text-reading wrap-break-word text-pretty">{would.text}</p>
           <p className="m-0 text-small text-muted">{WOULD_SOURCE[would.source!]}</p>
           {would.more && (
-            <Link
-              href={summariesHref}
-              className={link}
-              onClick={(e) => {
-                e.preventDefault();
-                toSummaries();
-              }}
-            >
+            <Link href={summariesHref} className={link} onClick={(e) => open(e, 'summaries')}>
               {MORE_SUMMARY_LINK}
             </Link>
           )}

@@ -1,6 +1,7 @@
 import { describe, expect, it } from '@jest/globals';
 import { ACTION_EXAMPLES, HISTORY_EXAMPLES, OFFICIAL } from './sentences.examples';
-import { actionSentence, billStatus, rowStatus, withDate } from './sentences';
+import { actionSentence, billStatus, lawsBorneOut, rowLaws, rowStatus, withDate } from './sentences';
+import { showsAmendment } from './wordings';
 
 const NOW = new Date('2026-12-31T12:00:00Z');
 
@@ -64,7 +65,8 @@ const PATTERNS: [string, string, string, string?][] = [
   ['vetoed', 'Vetoed by President.', 'Veto message received in Senate.'],
   ['pocketVetoed', 'Pocket vetoed by President.', 'Pocket veto discussed.'],
   ['overrideFailed', `Failed of passage in Senate over veto ${HOW}`, `Passed Senate over veto ${HOW}`],
-  ['law', 'Became Public Law No: 119-1.', 'Signed by President.'],
+  ['signed', 'Signed by President.', 'Signed by Speaker.'],
+  ['law', 'Became Public Law No: 119-1.', 'Became law.'],
 ];
 
 describe('each pattern and its near miss', () => {
@@ -184,8 +186,15 @@ describe('billStatus', () => {
     );
   });
 
+  it('says who signed a bill until it has its law number', () => {
+    expect(status(['Signed by President.', 'Presented to President.'])).toBe('The President signed it on March 20.');
+    expect(status(['Became Public Law No: 119-1.', 'Signed by President.'])).toBe('It became law on March 20.');
+    // A signature bears out a law number as much as the law's own action.
+    expect(status(['Signed by President.'], { laws: [{}] })).toBe('It became law.');
+  });
+
   it('shows official text for passage or a veto in words it does not know', () => {
-    for (const text of ['Signed by President.', 'Passed House over veto by some means.', 'Failed to report favorably.']) {
+    for (const text of ['Passed House over veto by some means.', 'Failed to report favorably.']) {
       expect(status([text, 'Presented to President.'])).toBe(text);
     }
     expect(status(['Rule H. Res. 5 passed House.', 'On motion to recommit Failed by voice vote.', passed])).toBe(
@@ -205,13 +214,18 @@ describe('billStatus', () => {
     expect(status(['Received in the Senate.'])).toBe('The House passed it. The Senate has received it.');
   });
 
-  it('says a law from the laws field alone, and over a veto when there was one', () => {
-    expect(status([passed], { laws: [{}] })).toBe('It became law.');
+  it('says a law from the laws field only without a history, and over a veto when there was one', () => {
     expect(status(['Became Public Law No: 119-1.', 'Vetoed by President.'])).toBe(
       "It became law over the President's veto on March 20.",
     );
-    expect(billStatus({ ...bill, laws: [{}] }, [{}], NOW)?.text).toBe('It became law.');
+    expect(billStatus(bill, [{ text: 'Became Public Law No: 119-1.' }, {}], NOW)?.text).toBe('It became law.');
+    // With no history, the law number is all there is.
+    expect(billStatus({ ...bill, laws: [{}] }, [], NOW)?.text).toBe('It became law.');
     expect(rowStatus({ ...bill, laws: [{}] }, { text: passed })?.text).toBe('It became law.');
+  });
+
+  it('does not take a law number that no action bears out', () => {
+    expect(status([passed], { laws: [{}] })).toBe('The House passed it on March 20. It now goes to the Senate.');
   });
 
   it('falls back to the newest action, then the introduced date, then nothing', () => {
@@ -273,5 +287,102 @@ describe('passage under an order', () => {
 
   it('is not an order on something else', () => {
     expect(read('Passed Senate, under the order of 3/24/2022, the amendment by Voice Vote.', 's')?.plain).toBe(false);
+  });
+});
+
+describe('what the rest of the history changes', () => {
+  const bill = { type: 's', congress: 119, currentCongress: 119 };
+  const read = (actions: [string, string][], type = 's') =>
+    spaced(billStatus({ ...bill, type }, actions.map(([actionDate, text]) => ({ actionDate, text })), NOW)?.text);
+  const senate: [string, string] = ['2026-02-01', 'Passed Senate without amendment by Unanimous Consent.'];
+  const house: [string, string] = ['2026-03-01', 'On passage Passed by the Yeas and Nays: 230 - 190 (Roll no. 1).'];
+  const plainly = 'The Senate passed it on February 1. The House passed it on March 1.';
+  const changed = 'The Senate passed it on February 1. The House passed it with changes on March 1.';
+
+  it.each([
+    'Message on House action received in Senate and at desk: House amendment to Senate bill.',
+    'Senate concurred in the House amendment to S. 1301 with an amendment (SA 3847) by Yea-Nay Vote. 50 - 48.',
+    'Resolving differences -- Senate actions: Senate agreed to the House amendment to S. 610 by Yea-Nay Vote. 59 - 35.',
+  ])('counts as showing the second chamber changed it: %s', (later) => {
+    expect(showsAmendment(later, 's')).toBe(true);
+    expect(showsAmendment(later, 'hr')).toBe(false);
+  });
+
+  it('says "with changes" of the second chamber’s passage when a later action shows it', () => {
+    expect(read([['2026-03-02', 'Message on House action received in Senate and at desk: House amendment to Senate bill.'], house, senate])).toBe(changed);
+  });
+
+  it.each([
+    'Motion by Senator Thune to concur in the House amendment to S. 1071 made in Senate.',
+    'On agreeing to the amendment (A001) Failed by voice vote.',
+    'Senate disagreed to the House amendment to S. 1 by Voice Vote.',
+  ])('not from an amendment only offered or refused: %s', (step) => {
+    expect(read([['2026-03-02', step], house, senate])).toBe(plainly);
+  });
+
+  it('leaves the first chamber’s passage alone', () => {
+    expect(read([['2026-02-01', 'On passage Passed by voice vote. (text of amendment in the nature of a substitute: CR H1)']], 'hr')).toBe(
+      'The House passed it on February 1. It now goes to the Senate.',
+    );
+  });
+
+  it('shows a return or a postponement as written, and never "It now goes"', () => {
+    for (const text of [
+      'Message received in Senate: Returned to the Senate pursuant to the provisions of H.Res. 212.',
+      'Papers returned to Senate pursuant to H. Res. 212',
+      'Senate returned papers to the House by Voice Vote.',
+      'Indefinitely postponed by Senate by Unanimous Consent.',
+    ]) {
+      expect(read([['2026-03-02', text], senate])).toBe(text);
+    }
+  });
+
+  it('lets a later step outrank a return', () => {
+    expect(read([['2026-03-01', 'Received in the House.'], ['2026-02-03', 'Papers returned to Senate'], senate])).toBe(
+      'The Senate passed it on February 1. The House has received it.',
+    );
+  });
+
+  it('does not open with a passage that was taken back', () => {
+    expect(read([['2026-02-03', 'Read twice and referred to the Committee on Finance.'], ['2026-02-02', 'Senate vitiated previous passage.'], senate])).toBe(
+      'The Senate sent it to the Committee on Finance on February 3.',
+    );
+  });
+
+  it('says a concurrent resolution was agreed to with changes, past actions with no text', () => {
+    const actions = [{ actionDate: '2026-03-02' }, { text: 'Message on Senate action received in House and at desk: Senate amendment to House concurrent resolution.' }];
+    const agreed = { actionDate: '2026-03-01', text: 'Passed Senate without amendment by Voice Vote.' };
+    const house = { actionDate: '2026-02-01', text: 'On agreeing to the resolution Agreed to by voice vote.' };
+    expect(spaced(billStatus({ ...bill, type: 'hconres' }, [...actions, agreed, house, {}], NOW)?.text)).toContain('The Senate agreed to it with changes');
+  });
+
+  it('shows an agreed article of a resolution as written, not the step before it', () => {
+    const article = 'On agreeing to Article II of the resolution Agreed to by recorded vote: 229 - 198, 1 Present (Roll no. 696).';
+    expect(read([['2019-12-18', article], ['2019-12-16', 'Placed on the House Calendar, Calendar No. 74.']], 'hres')).toBe(article);
+  });
+
+  it('keeps a law number only where an action bears it out', () => {
+    expect(lawsBorneOut([1], [], 'hr')).toEqual([1]);
+    expect(lawsBorneOut([1], [{ text: 'Became Private Law No: 116-1.' }], 'hr')).toEqual([1]);
+    expect(lawsBorneOut([1], [{ text: 'Introduced in House' }, {}], 'hr')).toBeUndefined();
+  });
+});
+
+describe('a row’s law number (H.R. 766 of the 119th)', () => {
+  const bill = { type: 'hr', congress: 119, currentCongress: 119, laws: [{}] };
+
+  it.each([
+    'Referred to the House Committee on Energy and Commerce.',
+    'Referred to the Committee on Ways and Means, and in addition to the Committee on Rules, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned.',
+    'Introduced in House',
+  ])('is not trusted after "%s"', (text) => {
+    expect(rowLaws(bill.laws, { text }, 'hr')).toBeUndefined();
+    expect(rowStatus(bill, { text })?.text).not.toBe('It became law.');
+  });
+
+  it('is trusted after anything that may follow enactment, or with no latest action', () => {
+    for (const latest of [{ text: 'Star Print ordered on report 119-147.' }, { text: 'Referred to the Subcommittee on Health.' }, {}, null]) {
+      expect(rowStatus(bill, latest)?.text).toBe('It became law.');
+    }
   });
 });

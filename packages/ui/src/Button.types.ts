@@ -22,6 +22,8 @@ type Common = {
 
 export type ButtonCommonProps = Common & {
   variant?: ButtonVariant;
+  /** A button that shows and hides something: whether it is showing. */
+  'aria-expanded'?: boolean;
   onPress?: () => void;
 };
 

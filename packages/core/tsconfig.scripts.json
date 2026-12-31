@@ -1,0 +1,7 @@
+{
+  // scripts/status-report.ts (repo root) runs core's sentences in Node, so it is typed here. Its own
+  // config keeps Node's globals out of core, which also runs on React Native.
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "allowImportingTsExtensions": true, "types": ["node"] },
+  "include": ["../../scripts/status-report.ts"]
+}

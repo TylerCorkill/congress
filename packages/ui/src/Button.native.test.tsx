@@ -55,6 +55,13 @@ describe('Button', () => {
     expect(onPress).toHaveBeenCalledTimes(1);
   });
 
+  test('a button that shows and hides something says whether it is showing', async () => {
+    const view = await renderWithStore(<Button aria-expanded={false}>More</Button>);
+    expect(screen.getByRole('button', { name: 'More' }).props.accessibilityState).toEqual({ disabled: false, expanded: false });
+    await view.rerender(<Button aria-expanded>More</Button>);
+    expect(screen.getByRole('button', { name: 'More' }).props.accessibilityState).toEqual({ disabled: false, expanded: true });
+  });
+
   test('long press and hint', async () => {
     const onLongPress = jest.fn();
     await renderWithStore(

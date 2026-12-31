@@ -171,11 +171,11 @@ describe('useVotesView', () => {
     await waitFor(() => expect(result.current.houseLoaded).toBe(1));
   });
 
-  test('a failing probe counts as empty; list items without session or roll numbers use the session', async () => {
+  test('an empty probe; list items without session or roll numbers use the session', async () => {
     clock(secondYear);
     stub = stubFetch({
-      [`${H}/2`]: { status: 500, body: { error: 'x' } },
-      [`/api/votes/senate/${C}/2`]: { status: 500, body: { error: 'x' } },
+      [`${H}/2`]: { body: houseVotesEnvelope([]) },
+      [`/api/votes/senate/${C}/2`]: { body: senateVoteListEmpty() },
       [`${H}/1`]: { body: houseVotesEnvelope([{ congress: C, startDate: '2025-02-01T00:00:00Z' }]) },
       [`${H}/1/0`]: { status: 404, body: {} },
       [`/api/votes/senate/${C}/1`]: { body: senateVoteListEmpty() },
@@ -495,5 +495,42 @@ describe('useVotesView: titles', () => {
     await waitFor(() => expect(result.current.loading).toBe(false));
     expect(result.current.items.find((r) => r.chamber === 'House')).toMatchObject({ title: 'H.R. 1', question: 'Yea-and-Nay vote', totals: 'none', totalsNote: 'Needs an API key' });
     expect(stub.callsTo(B)).toHaveLength(0);
+  });
+});
+
+describe('useVotesView: an empty or failed list', () => {
+  test('has no count line', async () => {
+    clock(firstYear);
+    stub = stubFetch({ 're:^/api/': { status: 500, body: { error: 'down' } } });
+    const { result } = renderHookWithStore(() => useVotesView(params({ session: '1' })));
+    await waitFor(() => expect(result.current.errors).toHaveLength(2));
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    expect(result.current.countLine).toBe('');
+    act(() => result.current.setPageFilter('x'));
+    expect(result.current.countLine).toBe('');
+  });
+
+  test.each(['senate', 'house'])('a failed %s session 2 says so and can be tried again, not session 1', async (chamber) => {
+    clock(secondYear);
+    const down = { status: 500, body: { error: 'down' } };
+    const at = chamber === 'senate' ? `/api/votes/senate/${C}/2` : `${H}/2`;
+    let reply: { status?: number; body: unknown } = down;
+    stub = stubFetch({
+      [at]: () => reply,
+      [`${H}/1`]: list(1, houseVoteListItem()),
+      [`/api/votes/senate/${C}/1`]: { body: senateVoteList() },
+      ...detailRoutes(1),
+    });
+    const { result } = renderHookWithStore(() => useVotesView(params({ chamber })));
+    await waitFor(() => expect(result.current.errors).toHaveLength(1));
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    expect(result.current.session).toBe(2);
+    expect(result.current.rows).toEqual([]);
+    // the retry finds session 2 empty: today's fallback
+    reply = { body: chamber === 'senate' ? senateVoteListEmpty() : houseVotesEnvelope([]) };
+    act(() => result.current.refresh());
+    await waitFor(() => expect(result.current.session).toBe(1));
+    await waitFor(() => expect(result.current.rows.length).toBeGreaterThan(0));
+    expect(result.current.errors).toEqual([]);
   });
 });

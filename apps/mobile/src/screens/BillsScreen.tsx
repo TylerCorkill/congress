@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ComponentRef, type ReactNode, type RefObject } from 'react';
+import { useCallback, useEffect, useRef, useState, type ComponentRef, type ReactNode, type RefObject } from 'react';
 import { FlatList, Pressable, RefreshControl, useWindowDimensions, View, type LayoutChangeEvent, type NativeScrollEvent, type NativeSyntheticEvent, type FlatListProps } from 'react-native';
 import { Stack } from 'expo-router';
 import type { BillsParams } from '@congress/core/routeParams';
@@ -6,6 +6,7 @@ import { BILL_LIMITS, billSortOptions, billTypeOptions, useBillsView, type Bills
 import { useCongressCounts } from '@congress/core/views/congressCounts';
 import { Button, CountList, Empty, Frame, LoadingRows, Pager, RadioGroup, RecordRow, SearchField, Select, TextField } from '@congress/ui';
 import { MIN_TOUCH, Screen, StackRows, Text, useLargeText, useTheme } from '@congress/ui/native';
+import { useAnnounce } from '~/announce';
 import { hideChartTip } from '~/charts';
 import { ErrorBox, openExternal } from '~/components/common';
 import { CongressPicker, DemoBanner, FilterChips, FilterGroup, FilterPanel, FiltersButton, Footer, PageHeader, RELAYOUT_MS, Sheet, STACK_FROM, TextLink } from './kit';
@@ -32,7 +33,8 @@ export function BillsScreen({ params }: { params: BillsParams }) {
   // Paging changes this screen's params in place (src/navigation.tsx): start the new page at the top.
   const listRef = useRef<FlatList<BillsView['rows'][number]>>(null);
   useEffect(() => listRef.current?.scrollToOffset({ offset: 0, animated: false }), [offset]);
-  const keep = useKeepRow(listRef);
+  useAnnounce(v.countLine);
+  const keep = useKeepRow(listRef, v.body === 'list' ? rows.length : 0);
 
   const { fontScale } = useWindowDimensions();
   const large = useLargeText();
@@ -113,7 +115,7 @@ export function BillsScreen({ params }: { params: BillsParams }) {
       viewabilityConfig={VIEWABLE}
       onScrollToIndexFailed={keep.onScrollToIndexFailed}
       keyboardShouldPersistTaps="handled"
-      refreshControl={<RefreshControl refreshing={query.isFetching && !!query.data && !stale} onRefresh={() => void query.refetch()} tintColor={t.colors.accent} colors={[t.colors.accent]} />}
+      refreshControl={<RefreshControl refreshing={query.isFetching && !!query.currentData} onRefresh={() => void query.refetch()} tintColor={t.colors.accent} colors={[t.colors.accent]} />}
       ListHeaderComponent={header}
       ListEmptyComponent={empty ? <View>{empty}</View> : undefined}
       ListFooterComponent={
@@ -152,7 +154,7 @@ const VIEWABLE = { itemVisiblePercentThreshold: 1 };
 
 // Which row is at the top, to go back to it when the width changes. With the header still in
 // view the offset is left alone, so the heading stays put.
-function useKeepRow(list: RefObject<FlatList<BillsView['rows'][number]> | null>) {
+function useKeepRow(list: RefObject<FlatList<BillsView['rows'][number]> | null>, count: number) {
   const { width } = useWindowDimensions();
   const at = useRef({ offset: 0, header: 0, row: 0 });
   const moving = useRef(false);
@@ -160,6 +162,21 @@ function useKeepRow(list: RefObject<FlatList<BillsView['rows'][number]> | null>)
     const first = viewableItems[0]?.index;
     if (!moving.current && first != null) at.current.row = first;
   });
+  // The list can get shorter while a timer runs (a filter, the search, a new page), and
+  // FlatList throws on a row it no longer has.
+  const rowsNow = useRef(count);
+  useEffect(() => {
+    rowsNow.current = count;
+  });
+  const retry = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const retried = useRef(false);
+  useEffect(() => () => clearTimeout(retry.current), []);
+  const toRow = useCallback(
+    (index: number) => {
+      if (index < rowsNow.current) list.current?.scrollToIndex({ index, animated: false });
+    },
+    [list],
+  );
   const before = useRef(width);
   useEffect(() => {
     if (before.current === width) return;
@@ -167,12 +184,14 @@ function useKeepRow(list: RefObject<FlatList<BillsView['rows'][number]> | null>)
     const { offset, header, row } = at.current;
     if (offset <= header) return;
     moving.current = true;
+    clearTimeout(retry.current);
     const timer = setTimeout(() => {
       moving.current = false;
-      list.current?.scrollToIndex({ index: row, animated: false });
+      retried.current = false;
+      toRow(row);
     }, RELAYOUT_MS);
     return () => clearTimeout(timer);
-  }, [width, list]);
+  }, [width, toRow]);
   return {
     onViewableItemsChanged,
     onScroll: (e: NativeSyntheticEvent<NativeScrollEvent>) => {
@@ -181,10 +200,12 @@ function useKeepRow(list: RefObject<FlatList<BillsView['rows'][number]> | null>)
     onHeaderLayout: (e: LayoutChangeEvent) => {
       if (!moving.current) at.current.header = e.nativeEvent.layout.height;
     },
-    // A row not drawn yet: get near it by the rows' average height, then ask again.
+    // A row not drawn yet: get near it by the rows' average height, then ask once more.
     onScrollToIndexFailed: ({ index, averageItemLength }: { index: number; averageItemLength: number }) => {
+      if (retried.current || index >= rowsNow.current) return;
+      retried.current = true;
       list.current?.scrollToOffset({ offset: at.current.header + index * averageItemLength, animated: false });
-      setTimeout(() => list.current?.scrollToIndex({ index, animated: false }), RELAYOUT_MS);
+      retry.current = setTimeout(() => toRow(index), RELAYOUT_MS);
     },
   };
 }

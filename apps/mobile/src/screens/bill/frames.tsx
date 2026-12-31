@@ -11,9 +11,9 @@ import { useOpen } from '../kit';
 // Each is left out when it has nothing.
 
 // An underlined link in a frame; hitSlop and the row's height give a thumb its 44pt.
-function FrameLink({ text, onPress, testID, row = false, external = false }: { text: string; onPress: () => void; testID?: string; row?: boolean; external?: boolean }) {
+function FrameLink({ text, name, onPress, testID, row = false, external = false }: { text: string; name?: string; onPress: () => void; testID?: string; row?: boolean; external?: boolean }) {
   return (
-    <Pressable accessibilityRole="link" accessibilityHint={external ? 'Opens outside the app' : undefined} onPress={onPress} hitSlop={10} testID={testID} style={({ pressed }) => [row && { minHeight: MIN_TOUCH, justifyContent: 'center' }, pressed && { opacity: 0.6 }]}>
+    <Pressable accessibilityRole="link" accessibilityLabel={name} accessibilityHint={external ? 'Opens outside the app' : undefined} onPress={onPress} hitSlop={10} testID={testID} style={({ pressed }) => [row && { minHeight: MIN_TOUCH, justifyContent: 'center' }, pressed && { opacity: 0.6 }]}>
       <Text tone="accent" style={{ textDecorationLine: 'underline' }}>
         {text}
       </Text>
@@ -26,7 +26,7 @@ function FactValue({ fact, openTab }: { fact: BillFact; openTab: (t: BillTab) =>
   const press = fact.tab ? () => openTab(fact.tab!) : fact.href ? () => open(fact.href!) : undefined;
   return (
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 6 }}>
-      {press ? <FrameLink text={fact.value} onPress={press} testID={fact.label === 'Sponsor' ? 'sponsor-link' : undefined} /> : <Text>{fact.value}</Text>}
+      {press ? <FrameLink text={fact.value} name={fact.name} onPress={press} testID={fact.label === 'Sponsor' ? 'sponsor-link' : undefined} /> : <Text>{fact.value}</Text>}
       {/* A word joiner keeps "(R-PA)" from breaking at its hyphen. */}
       {fact.note ? <Text>{fact.note.replace('-', '-\u2060')}</Text> : null}
     </View>

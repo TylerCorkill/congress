@@ -23,7 +23,8 @@ describe('committeeSubList', () => {
     stub = stubFetch({ [path]: { body } });
     const sub = committeeSubList(tab, chamber, 'hswm00', 2);
     expect(sub.oldestFirst).toBe(oldest);
-    expect(sub.deps).toEqual([chamber, 'hswm00', 2]);
+    expect(sub.deps).toEqual([chamber, 'hswm00']);
+    expect(sub.refresh).toBe(2);
     const store = makeStore({ config: { demoKey: false } });
     const page = await sub.fetchPage(store.dispatch, 10, 5);
     expect(page).toEqual({ items: expect.any(Array), total: 9 });

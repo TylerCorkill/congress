@@ -31,11 +31,12 @@ describe('committeeSubList', () => {
     const r = committeeSubList(tab, 'house', 'hsag00');
     expect(r.cfg).toBe(cfg);
     expect(r.oldestFirst).toBe(oldestFirst);
-    expect(r.deps).toEqual(['house', 'hsag00', 0]);
+    expect(r.deps).toEqual(['house', 'hsag00']);
+    expect(r.refresh).toBe(0);
     expect(typeof r.fetchPage).toBe('function');
   });
   test('communications follow the committee\'s chamber', () => {
-    expect(committeeSubList('communications', 'senate', 'ssju00', 3)).toMatchObject({ cfg: senateCommRows, oldestFirst: true, deps: ['senate', 'ssju00', 3] });
+    expect(committeeSubList('communications', 'senate', 'ssju00', 3)).toMatchObject({ cfg: senateCommRows, oldestFirst: true, deps: ['senate', 'ssju00'], refresh: 3 });
     expect(committeeSubList('communications', 'house', 'hsag00').cfg).toBe(houseCommRows);
     expect(committeeSubList('communications', 'joint', 'jsec00').cfg).toBe(houseCommRows);
   });

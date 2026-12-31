@@ -249,7 +249,7 @@ function LinkRow({ href, lead, text, sub, aside, first, a11y }: { href: string |
 
 // A bill number in one Congress, looked up for its title, sponsor and status sentence.
 function BillLookup({ r, congress, first }: { r: Extract<Reading, { kind: 'bill' }>; congress: number; first: boolean }) {
-  const { q, bill, missing, status } = useBillLookup(r, congress);
+  const { q, bill, missing, law, status } = useBillLookup(r, congress);
   if (q.isLoading)
     return (
       <LinkRow
@@ -276,7 +276,6 @@ function BillLookup({ r, congress, first }: { r: Extract<Reading, { kind: 'bill'
   const s = bill.sponsors?.[0];
   const sponsor = s && `${sponsorName(s)} (${sponsorTag(s)})`;
   // A law keeps its number after the sentence.
-  const law = bill.laws?.map((l) => `${l.type} ${l.number}`).join(', ');
   const date = day(bill.latestAction?.actionDate);
   const title = bill.title || label(r.type, r.number);
   return (

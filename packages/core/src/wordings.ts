@@ -13,7 +13,7 @@ export type Outcome =
   | 'introduced' | 'referred' | 'referredSeveral' | 'subcommittee' | 'hearing' | 'markup' | 'reported'
   | 'calendar' | 'passed' | 'passedWithChanges' | 'agreed' | 'agreedWithChanges' | 'failed'
   | 'proceedRejected' | 'dischargeRejected' | 'cloture' | 'clotureProceed' | 'tabled' | 'received'
-  | 'presented' | 'vetoed' | 'pocketVetoed' | 'overrideFailed' | 'law' | 'official';
+  | 'presented' | 'vetoed' | 'pocketVetoed' | 'overrideFailed' | 'signed' | 'law' | 'official';
 
 export type Wording = {
   outcome: Exclude<Outcome, 'official'>;
@@ -45,10 +45,10 @@ export function cleanText(text: string): string {
 
 // How a vote was taken, with its numbers.
 const HOW =
-  '(?:by (?:voice vote|Voice Vote|Unanimous Consent)|without objection|by (?:the )?(?:Yeas and Nays|Yea-Nay Vote|recorded vote)' +
-  '(?:[:.] (?:\\(2/3 required\\): )?\\d+ ?- ?\\d+(?:, \\d+ Present)?)?(?:\\. Record Vote Number: \\d+)?)';
+  '(?:by (?:voice vote|Voice Vote|Unanimous Consent)|without objection|by (?:the )?(?:Yeas and Nays|Yea-Nay(?: Vote)?|recorded vote)' +
+  '(?:(?: \\(2/3 required\\))?[:.] (?:\\(2/3 required\\): )?\\d+ ?- ?\\d+(?:, \\d+ Present)?)?(?:\\. Record Vote Number: \\d+)?)';
 const AMENDMENT =
-  '(without amendment|with an amendment|with amendments)(?: and (?:with a preamble|an amendment to the Title))?';
+  '(without amendment|with an amendment|with amendments)(?: and (?:with a preamble|an amendment to the Title|an amended preamble))*';
 
 // A committee's name: capitalised words, with "and", "the" and commas between them.
 const WORD = "[A-Z][A-Za-z'’-]*";
@@ -196,6 +196,7 @@ const RULES = [
 
   // The President
   rule('Presented to (?:the )?President', () => ({ outcome: 'presented' })),
+  rule('Signed by (?:the )?President', () => ({ outcome: 'signed' })),
   rule('Vetoed by (?:the )?President', () => ({ outcome: 'vetoed' })),
   rule('Pocket [Vv]etoed by (?:the )?President', () => ({ outcome: 'pocketVetoed' })),
   rule(
@@ -206,16 +207,52 @@ const RULES = [
   rule('Became (?:Public|Private) Law No: \\d+-\\d+', () => ({ outcome: 'law' })),
 ];
 
+// The House's note beside its vote on a Senate bill it rewrote. The note goes with the other
+// brackets before the wording is read, so it is looked for first.
+const REWRITTEN = /\(text of amendment in the nature of a substitute\b/i;
+
+/** A passage by the second chamber, as one that changed the measure. Anything else is returned as is. */
+export function withChanges(wording: Wording, type: string): Wording {
+  const { outcome, chamber } = wording;
+  if (chamber === originChamber(type) || (outcome !== 'passed' && outcome !== 'agreed')) return wording;
+  return { ...wording, outcome: outcome === 'passed' ? 'passedWithChanges' : 'agreedWithChanges' };
+}
+
 /** What an action's text says, or null when it is no wording we know. */
 export function readWording(text: string, type: string): Wording | null {
   const t = cleanText(text);
   const kind = type.toLowerCase();
   for (const { re, read } of RULES) {
     const m = re.exec(t);
-    if (m) return read(m, kind);
+    if (!m) continue;
+    const wording = read(m, kind);
+    return wording && REWRITTEN.test(text) ? withChanges(wording, kind) : wording;
   }
   return null;
 }
+
+/**
+ * Whether an action shows the second chamber changed the measure: its amendment to it arriving
+ * back, or the first chamber agreeing to it. An amendment only offered or rejected says nothing.
+ */
+export function showsAmendment(text: string, type: string): boolean {
+  const origin = originChamber(type);
+  const second = otherChamber(origin);
+  const measure = '(?:bill|joint resolution|concurrent resolution|resolution)';
+  return new RegExp(
+    `^(?:Message on ${second} action received in ${origin} and at desk: ${second} amendments? to ${origin} ${measure}\\b` +
+      `|(?:Resolving differences -- ${origin} actions: )?${origin} (?:agreed to|concurred in) the ${second} amendments? to (?:the )?[HS]\\.)`,
+  ).test(cleanText(text));
+}
+
+/** The chamber that took back its passage of the measure, when the action says so. */
+export const vitiatedPassage = (text: string) => (/^(House|Senate) vitiated previous passage\b/.exec(cleanText(text))?.[1] ?? null) as Chamber | null;
+
+// The measure dropped, or its papers sent back: what was said of its passage no longer stands as
+// the latest word.
+const UNDONE = /^(?:(?:House|Senate) vitiated previous passage\b|Indefinitely postponed\b|Papers returned to\b|(?:House|Senate) returned papers to\b)|\bReturned to the (?:House|Senate) (?:pursuant|in compliance)\b/;
+
+export const undoes = (text: string) => UNDONE.test(cleanText(text));
 
 // One chamber agreeing to the other's amendment, or to a conference report. Not a wording with a
 // sentence of its own, but it moves a bill past the passage a page would otherwise still show. A

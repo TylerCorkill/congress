@@ -43,9 +43,10 @@ export function useAll<R extends { pagination?: { count?: number; next?: string 
   deps: unknown[],
   enabled = true,
   maxPages = 8,
+  refresh = 0,
 ) {
   const dispatch = useAppDispatch();
-  return useAsync((signal) => allPages((o, l) => fetchPage(dispatch, o, l), pick, { maxPages, signal }), deps, enabled);
+  return useAsync((signal) => allPages((o, l) => fetchPage(dispatch, o, l), pick, { maxPages, signal }), deps, enabled, refresh);
 }
 
 // One page of a congress.gov sub-list, with its rows' details. Some of these come oldest
@@ -57,12 +58,14 @@ export function useSubList<T, D>({
   oldestFirst,
   offset,
   deps,
+  refresh,
 }: {
   fetchPage: (dispatch: AppDispatch, offset: number, limit: number) => Promise<{ items: T[]; total: number }>;
   cfg: RowConfig<T, D>;
   oldestFirst?: boolean;
   offset: number;
   deps: unknown[];
+  refresh?: number;
 }) {
   const dispatch = useAppDispatch();
   const q = useAsync(async () => {
@@ -71,7 +74,7 @@ export function useSubList<T, D>({
     const limit = Math.max(0, Math.min(PAGE_SIZE, total - offset));
     const items = limit ? [...(await fetchPage(dispatch, Math.max(0, total - offset - limit), limit)).items].reverse() : [];
     return { items, total };
-  }, [...deps, offset]);
+  }, [...deps, offset], true, refresh);
   const items = useMemo(() => q.data?.items || [], [q.data]);
   const details = useRowDetails(items, cfg);
   const total = q.data?.total ?? 0;
