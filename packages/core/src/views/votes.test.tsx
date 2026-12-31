@@ -393,9 +393,9 @@ describe('useVotesView: the "This year" frame, failures and filters', () => {
     expect(result.current.listHeading).toBe('Latest votes');
     expect(result.current.isFiltered).toBe(false);
     expect(result.current.countLine).toBe(`Showing 2 of 2 votes in the ${C}th Congress, 1st session`);
-    act(() => result.current.setPageFilter(' big beautiful '));
+    act(() => result.current.setPageFilter(' jane roe '));
     expect(result.current.isFiltered).toBe(true);
-    expect(result.current.shown.map((r) => r.roll)).toEqual([371]);
+    expect(result.current.items.map((r) => r.roll)).toEqual([372]);
     expect(result.current.countLine).toBe('1 match on this page');
     act(() => result.current.setPageFilter('senate vote'));
     expect(result.current.countLine).toBe('2 matches on this page');
@@ -411,4 +411,54 @@ test('a House list with no pagination counts its items', async () => {
   stub = stubFetch({ '/api/cg/house-vote/118/1': { body: { houseRollCallVotes: [{ congress: 118, sessionNumber: 1, rollCallNumber: 1, startDate: '' }] } }, '/api/cg/house-vote/118/1/1': { status: 500, body: {} } });
   const { result } = renderHookWithStore(() => useVotesView(parseVotesParams({ congress: '118', session: '1', chamber: 'house' })));
   await waitFor(() => expect(result.current.thisYear).toEqual({ title: '2023', house: 1 }));
+});
+
+describe('useVotesView: titles', () => {
+  const bill = (title: string) => ({ body: { bill: { title }, request: {} } });
+  const two = () => ({
+    [`${H}/1`]: list(1, houseVoteListItem(), houseVoteListItem({ rollCallNumber: 189 })),
+    [`${H}/1/190`]: { body: houseVoteEnvelope() },
+    [`${H}/1/189`]: { status: 500, body: { error: 'x' } },
+    ...senateRoutes(1),
+  });
+  const B = `/api/cg/bill/${C}/hr/1`;
+
+  test('one lookup per bill, shared by House and Senate rows; the page filter matches the title', async () => {
+    clock(firstYear);
+    stub = stubFetch({ ...two(), [B]: bill('Lower Energy Costs Act') });
+    const { result } = renderHookWithStore(() => useVotesView(params({ session: '1' })));
+    await waitFor(() => expect(result.current.items.filter((r) => r.title === 'Lower Energy Costs Act')).toHaveLength(3));
+    expect(stub.callsTo(B)).toHaveLength(1);
+    expect(result.current.items.find((r) => r.number === 'House vote 189')).toMatchObject({ totals: 'none', totalsNote: 'Could not be loaded' });
+    act(() => result.current.setPageFilter('energy costs'));
+    expect(result.current.items).toHaveLength(3);
+    expect(result.current.countLine).toBe('3 matches on this page');
+  });
+
+  test('a failed or missing title shows the measure, and a retry looks again', async () => {
+    clock(firstYear);
+    let reply: { status?: number; body: unknown } = { body: { request: {} } };
+    stub = stubFetch({ ...two(), [B]: () => reply });
+    const { result } = renderHookWithStore(() => useVotesView(params({ session: '1', chamber: 'house' })));
+    await waitFor(() => expect(stub.callsTo(B)).toHaveLength(1));
+    expect(result.current.items.map((r) => r.title)).toEqual(['H.R. 1', 'H.R. 1']);
+    // A 200 without a title is kept by the store; an error is asked for again.
+    stub.restore();
+    reply = { status: 500, body: { error: 'x' } };
+    stub = stubFetch({ ...two(), [B]: () => reply });
+    const again = renderHookWithStore(() => useVotesView(params({ session: '1', chamber: 'house' })));
+    await waitFor(() => expect(stub.callsTo(B)).toHaveLength(1));
+    reply = bill('Found');
+    act(() => again.result.current.retry());
+    await waitFor(() => expect(again.result.current.items[0]!.title).toBe('Found'));
+  });
+
+  test('the demo key makes no title lookup', async () => {
+    clock(firstYear);
+    stub = stubFetch({ ...two(), [B]: bill('Nope') });
+    const { result } = renderHookWithStore(() => useVotesView(params({ session: '1' })), { config: { demoKey: true } });
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    expect(result.current.items.find((r) => r.chamber === 'House')).toMatchObject({ title: 'H.R. 1', question: 'Yea-and-Nay vote', totals: 'none', totalsNote: 'Needs an API key' });
+    expect(stub.callsTo(B)).toHaveLength(0);
+  });
 });

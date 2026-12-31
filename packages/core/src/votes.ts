@@ -1,7 +1,7 @@
 import type { HouseVoteMembers } from '@congress/api/generated';
 import { citationHref } from './citations';
-import { isBillType, label, ordinal, partyKey, type BillType, type PartyKey } from './format';
-import { billHref, legHref, treatyHref, votesHref } from './routes';
+import { isBillType, label, legLabel, ordinal, partyKey, type BillType, type PartyKey } from './format';
+import { billHref, legHref, treatyHref, voteHref, votesHref } from './routes';
 
 // One roll call in the shape the vote breakdown renders, from either chamber:
 // House roll calls come from the generated congress.gov house-vote endpoints
@@ -123,6 +123,9 @@ export type VoteRow = {
   leg?: [string, string];
   /** Senate: the measure's title from the vote menu. */
   title: string;
+  /** House: the amendment voted on ("H.Amdt. 12") and who offered it. */
+  amendment?: string;
+  amendmentAuthor?: string;
   /** House vote type ("Yea-and-Nay") when the question isn't known yet. */
   kind?: string;
   result: string;
@@ -171,6 +174,9 @@ type HouseVoteLike = {
   voteType?: string;
   legislationType?: string;
   legislationNumber?: string;
+  amendmentType?: string;
+  amendmentNumber?: string;
+  amendmentAuthor?: string;
 };
 type HousePartyTotal = { yeaTotal?: number; nayTotal?: number; presentTotal?: number; notVotingTotal?: number; voteParty?: string; party?: { name?: string; type?: string } };
 
@@ -180,6 +186,8 @@ export function houseVoteRow(v: HouseVoteLike, detail?: (HouseVoteLike & { voteQ
   const totals = d?.votePartyTotal;
   const sum = (rows: HousePartyTotal[], k: 'yeaTotal' | 'nayTotal') => rows.reduce((n, p) => n + (p[k] || 0), 0);
   const type = v.legislationType || '';
+  const amdtType = d?.amendmentType || v.amendmentType;
+  const author = d?.amendmentAuthor || v.amendmentAuthor;
   return {
     chamber: 'House',
     congress: v.congress ?? 0,
@@ -190,6 +198,8 @@ export function houseVoteRow(v: HouseVoteLike, detail?: (HouseVoteLike & { voteQ
     issue: type ? `${type} ${v.legislationNumber ?? ''}`.trim() : '',
     leg: type ? [type, String(v.legislationNumber ?? '')] : undefined,
     title: '',
+    ...(amdtType ? { amendment: legLabel(amdtType, d?.amendmentNumber || v.amendmentNumber) } : {}),
+    ...(author ? { amendmentAuthor: author } : {}),
     kind: v.voteType,
     result: d?.result || v.result || '',
     yes: totals?.length ? sum(totals, 'yeaTotal') : undefined,
@@ -332,15 +342,79 @@ const unprefixed = (s = '') => s.replace(/^(Confirmation|Motion to Invoke Clotur
 
 /**
  * What a vote was about. A bill's title comes only from the bill (senate.gov's text can be out of
- * date), else its citation. A nomination takes its document's title; anything else the menu title
+ * date), else its citation. A nomination takes the vote menu's title (the list has no other, so the
+ * list and the page agree), else its document's; anything else the menu title
  * without a repeat of the number. With no measure, the question.
  */
 export function voteTitle({ measure, bill, billTitle, question, menuTitle = '', documentTitle, description }: VoteTitleSource): string {
   if (bill) return billTitle || label(bill.type, bill.number);
   if (!measure) return question;
-  if (/^PN/i.test(measure)) return unprefixed(documentTitle) || unprefixed(menuTitle) || unprefixed(description) || question;
+  if (/^PN/i.test(measure)) return unprefixed(menuTitle) || unprefixed(documentTitle) || unprefixed(description) || question;
   const menu = menuTitle.startsWith(measure) ? menuTitle.slice(measure.length).replace(/^[\s;:,.·-]+/, '') : menuTitle;
   return menu || documentTitle || description || question;
+}
+
+// ---------- a row of the Votes list ----------
+
+/** The bill or resolution a list row's vote was on (or amended); null for anything else. */
+export const rowBill = (row: Pick<VoteRow, 'issue' | 'leg'>): BillRef | null => (row.leg ? billRef(row.leg[0], row.leg[1]) : citedBill(row.issue));
+
+/** What a row of the Votes list shows; plain values only. */
+export type VoteListRow = {
+  key: string;
+  chamber: 'House' | 'Senate';
+  roll: number;
+  /** The vote's page. */
+  href: string;
+  /** "House vote 355" */
+  number: string;
+  /** "Dec 11"; '' when unknown. */
+  date: string;
+  title: string;
+  /** The procedural question; '' when it is already the title. */
+  question: string;
+  /** "H.R. 1520", "PN12-3"; '' when the vote had no measure. */
+  measureLabel: string;
+  measureHref: string | null;
+  /** The totals: with yes and no, still to come, or not to be had (totalsNote says why, if known). */
+  totals: 'ready' | 'loading' | 'none';
+  yes?: number;
+  no?: number;
+  totalsNote?: string;
+  /** The source's own words. */
+  result: string;
+  /** The whole row is waiting for its vote's detail. */
+  pending: boolean;
+};
+
+export function voteListRow(row: VoteRow, { billTitle, pending = false, note }: { billTitle?: string; pending?: boolean; note?: string } = {}): VoteListRow {
+  // The vote menu ends an amendment vote's question with the amendment's number.
+  const cited = row.question.match(/^(.*?)\s*(S\.(?:Up\.)?\s?Amdt\.\s*\d+)$/i);
+  const [words, amendment] = cited ? [cited[1], cited[2]] : [row.question, row.amendment];
+  // As the vote's page words it.
+  const asked = voteQuestionText(words, amendment) || (row.kind ? `${row.kind} vote` : 'Roll-call vote');
+  const question = row.amendmentAuthor && /^on agreeing to the amendment/i.test(words) ? `${asked}: ${row.amendmentAuthor}` : asked;
+  const measureLabel = row.leg ? legLabel(row.leg[0], row.leg[1]) : row.issue;
+  const title = voteTitle({ measure: measureLabel, bill: rowBill(row), billTitle, question: asked, menuTitle: row.title });
+  // Quorum calls and Speaker elections have no yes or no.
+  const counted = !/quorum|election of the speaker/i.test(row.question) && !!(row.yes || row.no);
+  const uncounted = row.yes == null || row.no == null;
+  return {
+    key: voteKey(row),
+    chamber: row.chamber,
+    roll: row.roll,
+    href: voteHref(row.chamber, row.congress, row.session, row.roll),
+    number: `${row.chamber} vote ${row.roll}`,
+    date: shortDay(row.date),
+    title,
+    question: question === title ? '' : question,
+    measureLabel,
+    measureHref: measureLabel ? measureHref(row) : null,
+    ...(counted ? { totals: 'ready' as const, yes: row.yes, no: row.no } : { totals: pending ? ('loading' as const) : ('none' as const) }),
+    ...(!counted && !pending && uncounted && note ? { totalsNote: note } : {}),
+    result: row.result,
+    pending,
+  };
 }
 
 /** One "At a glance" fact. */

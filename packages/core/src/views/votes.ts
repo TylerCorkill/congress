@@ -9,13 +9,14 @@ import { useNavigator } from '../nav';
 import type { VotesParams } from '../routeParams';
 import { voteHref, withParams } from '../routes';
 import { senateApi, useAppDispatch, useDemoKey, useGetSenateVoteListQuery } from '../store';
-import { houseShares, houseVoteRow, senateVoteRow, shortDay, voteKey, voteOutcome, type RollCall, type VoteRow } from '../votes';
+import { houseShares, houseVoteRow, rowBill, senateVoteRow, shortDay, voteKey, voteListRow, voteOutcome, type BillRef, type RollCall, type VoteRow } from '../votes';
 
 // /votes (params from parseVotesParams): House and Senate roll calls of one session side
 // by side (#4 "Votes"). House rows come from the congress.gov house-vote list, which has no
 // question or tally: each row's detail fills them in, 6 at a time, for the rows on screen
 // (every row once "Map every vote" or the margin sort asks for them). Senate rows come
-// whole from senate.gov's vote menu. Demo mode skips the per-vote lookups. The web view is
+// whole from senate.gov's vote menu. Each row's words are voteListRow's; a bill vote's title
+// takes one bill request per bill on the page. Demo mode skips these lookups. The web view is
 // apps/web/components/views/VotesView.tsx.
 
 export type { VotesParams } from '../routeParams';
@@ -46,6 +47,8 @@ export const VOTES_TEXT = {
   mapProgress: (loaded: number, total: number) => `${loaded.toLocaleString()} of ${total.toLocaleString()} votes loaded`,
   failed: (n: number) => `${count(n, 'vote')} could not be loaded.`,
   retry: 'Try again',
+  totalsFailed: 'Could not be loaded',
+  totalsNeedKey: 'Needs an API key',
   source: 'House votes come from congress.gov, from the 118th Congress on. Senate votes come from senate.gov.',
 } as const;
 
@@ -308,14 +311,39 @@ export function useVotesView({ chamber, congress, session: sessionParam, result,
     senateList && !senate.error ? { count: senateRows.length, dates: senateRows.map((r) => r.date), whole: true } : undefined,
   );
 
+  // The bills' titles for this page's rows: one lookup per bill, none with the DEMO_KEY.
+  const billKey = (b: BillRef) => `${congress}:${b.type}:${b.number}`;
+  const titles = useThrottled(
+    useKeyedPool<string>(
+      loading || demoKey ? [] : [...new Set(page.flatMap((r) => (rowBill(r) ? [billKey(rowBill(r)!)] : [])))],
+      async (key) => {
+        const [, type, number] = key.split(':');
+        const r = await dispatch(congressApi.endpoints.getBill.initiate({ congress, billType: type as BillRef['type'], billNumber: Number(number) }, sub0)).unwrap();
+        if (!r.bill?.title) throw new Error('No title');
+        return r.bill.title;
+      },
+      !demoKey,
+      attempt,
+    ),
+  );
+  const pendingHouse = (r: VoteRow) => r.chamber === 'House' && !r.question && !demoKey && !houseDetails.has(voteKey(r));
+  const listRows = page.map((r) => {
+    const bill = rowBill(r);
+    const failed = r.chamber === 'House' && houseDetails.get(voteKey(r)) === null;
+    return voteListRow(r, {
+      billTitle: (bill && titles.get(billKey(bill))) || undefined,
+      pending: pendingHouse(r),
+      note: failed ? VOTES_TEXT.totalsFailed : r.chamber === 'House' && demoKey ? VOTES_TEXT.totalsNeedKey : undefined,
+    });
+  });
   const needle = pageFilter.trim();
-  const shown = needle ? page.filter((r) => matchesFilter(needle, [`${r.chamber} vote ${r.roll}`, r.title, r.question, r.result])) : page;
+  const items = needle ? listRows.filter((r) => matchesFilter(needle, [r.number, r.title, r.question, r.result])) : listRows;
   const resultFilter = result === 'passed' || result === 'failed' ? result : '';
   const countLine = loading
     ? ''
     : needle
-      ? shown.length
-        ? VOTES_TEXT.matches(shown.length)
+      ? items.length
+        ? VOTES_TEXT.matches(items.length)
         : VOTES_TEXT.noMatches
       : `Showing ${page.length.toLocaleString()} of ${count(sorted.length, resultFilter ? 'matching vote' : 'vote')} in the ${ordinal(congress)} Congress, ${ordinal(session)} session`;
 
@@ -335,8 +363,8 @@ export function useVotesView({ chamber, congress, session: sessionParam, result,
     filtered,
     sorted,
     page,
-    /** The page's rows that hold the page filter. */
-    shown,
+    /** The page's rows as the list shows them, less those the page filter leaves out. */
+    items,
     pageFilter,
     setPageFilter,
     /** A result filter or a page filter is set (the chamber and the sort don't count). */
@@ -348,7 +376,7 @@ export function useVotesView({ chamber, congress, session: sessionParam, result,
     houseTotal,
     houseLoaded,
     /** A House row on this page still waiting for its detail. */
-    pendingHouse: (r: VoteRow) => r.chamber === 'House' && !r.question && !demoKey && !houseDetails.has(voteKey(r)),
+    pendingHouse,
     /** Every House tally is wanted (the map, the margin sort or "Load every House tally"). */
     wantAll,
     loadAllHouse: () => setAsked((a) => ({ ...a, house: true })),
