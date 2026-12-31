@@ -1,8 +1,8 @@
-import { useState, type ReactNode } from 'react';
+import { type ReactNode } from 'react';
 import { Pressable, RefreshControl, ScrollView, View, type StyleProp, type ViewStyle } from 'react-native';
 import { Stack } from 'expo-router';
 import { citationSegments } from '@congress/core/citations';
-import type { Fact, RecordGroup, Step } from '@congress/core/browse/details';
+import type { Fact, RecordGroup } from '@congress/core/browse/details';
 import { toError, useNow } from '@congress/core/fetching';
 import { safeUrl } from '@congress/core/format';
 import { useNavigator } from '@congress/core/nav';
@@ -16,7 +16,7 @@ import { useSideInsets } from '~/insets';
 
 // Native page building blocks for the Browse screens: the counterparts of
 // apps/web/components/page.tsx (Breadcrumbs, DetailHeader, Panel, FactList,
-// LinkedRecords, SourceCard, ProgressStrip, ChartCard, KeyRequired, ...),
+// LinkedRecords, SourceCard, KeyRequired, ...),
 // drawn from the theme. Their data comes from the @congress/core/browse hooks.
 
 /** Open an href: an app path through the Navigator, an http(s) URL in the browser sheet. */
@@ -380,41 +380,6 @@ export function SourceCard({ apiPath }: { apiPath: string }) {
   );
 }
 
-/** A strip of stage dots: done in accent, the final one in success, a halted one in danger. */
-export function ProgressStrip({ steps, label = 'Progress' }: { steps: Step[]; label?: string }) {
-  const t = useTheme();
-  return (
-    <View
-      accessible
-      accessibilityLabel={`${label}: ${steps.map((s) => `${s.label}${s.date ? ' ' + s.date : ''} (${s.done ? 'done' : 'not yet'})`).join(', ')}`}
-      style={{ flexDirection: 'row', backgroundColor: t.colors.surface, borderColor: t.colors.border, borderWidth: 1, borderRadius: t.radii.card, paddingVertical: 16, paddingHorizontal: 8 }}
-    >
-      {steps.map((s, i) => (
-        <View key={i} style={{ flex: 1, alignItems: 'center', gap: 6 }}>
-          <View
-            style={{
-              width: 16,
-              height: 16,
-              borderRadius: 8,
-              borderWidth: 2,
-              borderColor: s.halted ? t.colors.danger : s.done ? (s.final ? t.colors.success : t.colors.accent) : t.colors.borderStrong,
-              backgroundColor: s.halted ? t.colors.danger : s.done ? (s.final ? t.colors.success : t.colors.accent) : t.colors.surface,
-            }}
-          />
-          <Text token="chart" weight={s.done ? 600 : 400} tone={s.done ? 'text' : 'muted'} style={{ textAlign: 'center' }}>
-            {s.label}
-          </Text>
-          {s.date ? (
-            <Text token="chart" tone="muted" num style={{ textAlign: 'center' }}>
-              {s.date}
-            </Text>
-          ) : null}
-        </View>
-      ))}
-    </View>
-  );
-}
-
 /** In demo mode, in place of a chart or count that needs per-item lookups. */
 export function KeyRequired({ what = 'This chart' }: { what?: string }) {
   const t = useTheme();
@@ -430,32 +395,6 @@ export function KeyRequired({ what = 'This chart' }: { what?: string }) {
 
 export function NeedsKey({ what, children }: { what?: string; children: ReactNode }) {
   return useDemoKey() ? <KeyRequired what={what} /> : <>{children}</>;
-}
-
-/** A chart in a card: title, blurb, legend, optional "Hide chart". */
-export function ChartCard({ title, blurb, legend, hideable = false, children }: { title: string; blurb?: string; legend?: ReactNode; hideable?: boolean; children: ReactNode }) {
-  const [hidden, setHidden] = useState(false);
-  return (
-    <Panel>
-      <PanelHead
-        title={title}
-        blurb={blurb}
-        aside={
-          (legend || hideable) && (
-            <>
-              {!hidden && legend}
-              {hideable && (
-                <Button variant="quiet" onPress={() => setHidden((h) => !h)}>
-                  {hidden ? 'Show chart' : 'Hide chart'}
-                </Button>
-              )}
-            </>
-          )
-        }
-      />
-      {!hidden && children}
-    </Panel>
-  );
 }
 
 // ---------- text ----------
@@ -494,12 +433,3 @@ export function NothingPublished({ what = 'No documents have been published for 
     </Panel>
   );
 }
-
-/** Index terms, topics: a wrap of neutral tags. */
-export const TagWrap = ({ list }: { list: string[] }) => (
-  <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
-    {list.map((x, i) => (
-      <Pill key={i}>{x}</Pill>
-    ))}
-  </View>
-);

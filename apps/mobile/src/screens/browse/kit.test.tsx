@@ -3,7 +3,7 @@ import { afterEach, describe, expect, jest, test } from '@jest/globals';
 import * as WebBrowser from 'expo-web-browser';
 import { act, fireEvent, renderWithStore, screen } from '@congress/test-utils/native';
 import * as store from '@congress/core/store';
-import { Breadcrumbs, ChartCard, CitedText, DetailHeader, DetailLayout, FactList, LinkedRecords, LinkText, NeedsKey, Tags, PanelHead, ProgressStrip, SourceCard, useGo } from './kit';
+import { Breadcrumbs, CitedText, DetailHeader, DetailLayout, FactList, LinkedRecords, LinkText, Main, NeedsKey, NothingPublished, OpenOn, Tags, PanelHead, SourceCard, useGo } from './kit';
 
 jest.mock('@congress/core/store', () => ({ ...jest.requireActual<object>('@congress/core/store'), useFetchedAt: jest.fn(() => undefined) }));
 const useFetchedAt = store.useFetchedAt as jest.Mock;
@@ -105,55 +105,6 @@ describe('SourceCard', () => {
   });
 });
 
-describe('ProgressStrip', () => {
-  test('the default label is "Progress"; a custom one replaces it', async () => {
-    const steps = [{ label: 'Introduced', done: true, date: 'Jan 1' }, { label: 'Passed', done: false }] as never;
-    await renderWithStore(<ProgressStrip steps={steps} />);
-    expect(screen.getByLabelText('Progress: Introduced Jan 1 (done), Passed (not yet)')).toBeTruthy();
-    await renderWithStore(<ProgressStrip steps={steps} label="Stages" />);
-    expect(screen.getByLabelText(/^Stages: /)).toBeTruthy();
-  });
-});
-
-describe('ChartCard', () => {
-  test('without a legend or a hide button there is no aside; hideable charts hide and show', async () => {
-    await renderWithStore(
-      <ChartCard title="Plain">
-        <RNText>plain chart</RNText>
-      </ChartCard>,
-    );
-    expect(screen.getByText('plain chart')).toBeTruthy();
-    expect(screen.queryByText('Hide chart')).toBeNull();
-    await renderWithStore(
-      <ChartCard title="Hideable" blurb="By month" legend={<RNText>legend</RNText>} hideable>
-        <RNText>hideable chart</RNText>
-      </ChartCard>,
-    );
-    expect(screen.getByText('By month')).toBeTruthy();
-    await fireEvent.press(screen.getByText('Hide chart'));
-    expect(screen.queryByText('hideable chart')).toBeNull();
-    expect(screen.queryByText('legend')).toBeNull();
-    await fireEvent.press(screen.getByText('Show chart'));
-    expect(screen.getByText('hideable chart')).toBeTruthy();
-  });
-
-  test('a legend without a hide button, and a hide button without a legend', async () => {
-    await renderWithStore(
-      <ChartCard title="Legend only" legend={<RNText>just legend</RNText>}>
-        <RNText>c</RNText>
-      </ChartCard>,
-    );
-    expect(screen.getByText('just legend')).toBeTruthy();
-    expect(screen.queryByText('Hide chart')).toBeNull();
-    await renderWithStore(
-      <ChartCard title="Button only" hideable>
-        <RNText>d</RNText>
-      </ChartCard>,
-    );
-    expect(screen.getByText('Hide chart')).toBeTruthy();
-  });
-});
-
 describe('NeedsKey', () => {
   test('on the demo key it says what needs a key; with a key it shows its content', async () => {
     await renderWithStore(
@@ -199,11 +150,10 @@ describe('Tags', () => {
 
 // Pieces the screens not rebuilt still draw, in the states only the rebuilt ones used to reach.
 describe('old pieces', () => {
-  test('a fact with somewhere to go is a link; a halted and a final step are told apart; action text can lead with its date', async () => {
+  test('a fact with somewhere to go is a link; action text can lead with its date', async () => {
     const { navigator } = await renderWithStore(
       <>
         <FactList facts={[{ k: 'Sponsor', v: 'Rep. A', href: '/member/A' }, { k: 'Chamber', v: 'House' }]} />
-        <ProgressStrip label="Progress" steps={[{ label: 'Stopped', done: true, halted: true }, { label: 'Law', done: true, final: true }]} />
         <CitedText text="Passed." congress={119} date="2025-01-01" lead="Jan 1 · " />
         <CitedText text="No lead, at body size." congress={119} token="body" />
         <CitedText text="No lead or size." congress={119} />
@@ -213,7 +163,6 @@ describe('old pieces', () => {
     expect(navigator.push).toHaveBeenCalledWith('/member/A');
     expect(screen.getByText('House')).toBeTruthy();
     expect(screen.getByText('Jan 1 · ')).toBeTruthy();
-    expect(screen.getByLabelText(/Stopped \(done\), Law \(done\)/)).toBeTruthy();
   });
 
   test('on a wide window the rail sits beside the record and the facts’ cells are wider', async () => {
@@ -231,5 +180,29 @@ describe('old pieces', () => {
     expect(screen.getByRole('link', { name: 'All collections' })).toBeTruthy();
     expect(screen.toJSON()).toMatchObject({ props: { style: { flexDirection: 'row' } } });
     await act(() => Dimensions.set({ window: initial }));
+  });
+
+  test('a record that is missing says so; an outbound link needs somewhere to go; heads and empty notes take their own words', async () => {
+    await renderWithStore(
+      <Main q={{ isLoading: false }} msg="Loading…" notFound="Report not found." title="Report">
+        {() => <RNText>the record</RNText>}
+      </Main>,
+    );
+    expect(screen.getByText('Report not found.')).toBeTruthy();
+    expect(screen.queryByText('the record')).toBeNull();
+    await renderWithStore(
+      <>
+        <OpenOn url={null} />
+        <OpenOn url="https://www.congress.gov/x" label="Open the record" />
+        <OpenOn url="https://www.congress.gov/y" />
+        <PanelHead title="With an aside" aside={<RNText>beside</RNText>} />
+        <NothingPublished />
+        <NothingPublished what="Nothing here." />
+      </>,
+    );
+    expect(screen.getByText(/^Open the record/)).toBeTruthy();
+    expect(screen.getAllByRole('button')).toHaveLength(2);
+    expect(screen.getByText('beside')).toBeTruthy();
+    expect(screen.getByText('Nothing here.')).toBeTruthy();
   });
 });
