@@ -3,7 +3,7 @@ import { act, waitFor } from '@testing-library/react';
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import { renderHookWithStore } from '@congress/test-utils/render';
 import { makeStore } from '../store';
-import { useBoundRecord, useCrsReport, useDailyRecord, useRequirement } from './records';
+import { requirementRecords, useBoundRecord, useCrsReport, useDailyRecord, useRequirement } from './records';
 
 let stub: FetchStub;
 afterEach(() => stub?.restore());
@@ -501,6 +501,52 @@ describe('useCrsReport, the rebuilt page', () => {
     const b = load('R1', { demoKey: true });
     await waitFor(() => expect(b.result.current.m).toBeTruthy());
     expect(stub.callsTo('/api/cg/crsreport')).toHaveLength(0);
+  });
+});
+
+describe('useRequirement, the rebuilt page', () => {
+  const requirement = (extra = {}) => ({ body: { houseRequirement: { number: 8070, ...extra } } });
+  const load = (number: number) => renderHookWithStore(() => useRequirement({ number }));
+
+  test.each([
+    [0, 'No communications have been matched to it.'],
+    [1, '1 communication has been matched to it.'],
+    [92898, '92,898 communications have been matched to it.'],
+    [undefined, undefined],
+  ])('a count of %p', async (count, status) => {
+    stub = stubFetch({ '/api/cg/house-requirement/8070': requirement({ matchingCommunications: { count } }) });
+    const { result } = load(8070);
+    await waitFor(() => expect(result.current.m).toBeTruthy());
+    expect(result.current.m!.band).toEqual({ number: 'House requirement 8070', status });
+    expect(result.current.allHref).toBe('/browse/house-communications');
+  });
+
+  test('At a glance: the parent only when it differs, the status only when known', async () => {
+    stub = stubFetch({
+      '/api/cg/house-requirement/1': requirement({ submittingOfficial: 'Agencies', submittingAgency: 'Agencies', parentAgency: 'Agencies', frequency: 'Annual', legalAuthority: '5 U.S.C. 801', activeRecord: false }),
+      '/api/cg/house-requirement/2': requirement({ submittingOfficial: 'Secretary', submittingAgency: 'FAA', parentAgency: 'Transportation', activeRecord: true }),
+      '/api/cg/house-requirement/3': requirement(),
+    });
+    const rows = async (n: number) => {
+      const { result } = load(n);
+      await waitFor(() => expect(result.current.m).toBeTruthy());
+      return result.current.m!.glance.map((f) => [f.label, f.values.map((v) => v.text).join(' | ')]);
+    };
+    expect(await rows(1)).toEqual([['From', 'Agencies'], ['Frequency', 'Annual'], ['Legal authority', '5 U.S.C. 801'], ['Status', 'Inactive']]);
+    expect(await rows(2)).toEqual([['From', 'Secretary | FAA'], ['Status', 'Active'], ['Parent agency', 'Transportation']]);
+    expect(await rows(3)).toEqual([]);
+  });
+
+  test('rows of the matched list', () => {
+    const cfg = {
+      keyOf: (x: { id: number }) => String(x.id),
+      enrich: () => async () => null,
+      row: (x: { id: number }) => (x.id === 1 ? { href: '/x', num: 'EC-1', title: 'T', line: 'L', status: 'S', date: 'Dec 1' } : x.id === 2 ? { num: 'EC-2', fallback: 'Executive Communication' } : {}),
+    };
+    const rows = requirementRecords([{ id: 1 }, { id: 2 }, { id: 3 }], cfg, new Map([['3', null]]), false);
+    expect(rows[0]).toEqual({ key: '1', href: '/x', number: 'EC-1', title: 'T', meta: 'L', status: 'S', date: 'Dec 1', loading: false });
+    expect(rows[1]).toMatchObject({ title: 'Executive Communication', loading: true, meta: undefined });
+    expect(rows[2]).toMatchObject({ number: '', title: 'Untitled', loading: false, href: undefined });
   });
 });
 

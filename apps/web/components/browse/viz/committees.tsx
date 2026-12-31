@@ -5,11 +5,11 @@ import type * as G from '@congress/api/generated';
 import type { CalMeeting } from '@congress/core/charts/browse';
 import { meetingLine, useMeetingsViz } from '@congress/core/browse/viz';
 import { CalendarHeatmap } from '../../charts/viz';
-import { Button, Tooltip } from '@congress/ui';
+import { Button, ErrorBox as ErrorMessage, Tooltip } from '@congress/ui';
 import { Loading } from '../../ui';
 import { MeetingStatusPill } from '../common';
-import { ChartCard, KeyRequired } from '../../page';
-import { type VizProps } from './shared';
+import { KeyRequired } from '../../page';
+import { ChartSection, type VizProps } from './shared';
 
 // ---------- committee meetings: calendar heatmap ----------
 
@@ -33,22 +33,23 @@ function MeetingLi({ m }: { m: CalMeeting }) {
 
 export function MeetingsViz({ congress, sub, details }: VizProps<MeetingItem, MeetingDetail>) {
   const v = useMeetingsViz({ congress, sub, details });
+  // No count before the first meeting arrives: "0 meetings loaded" would read as a result.
   return (
-    <ChartCard hideable title={v.title} blurb={v.blurb}>
+    <ChartSection hideable title={v.title} blurb={v.blurb} status={!v.demoKey && v.strips.length > 0 && v.count}>
       {v.demoKey ? (
         <KeyRequired />
       ) : (
         <>
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="num text-small text-muted">{v.count}</span>
-            {v.canFill && (
-              <Tooltip content={v.fillHint}>
-                <Button variant="primary" isDisabled={v.filling} onPress={v.fillIn} className="ml-auto">
-                  {v.fillLabel}
-                </Button>
-              </Tooltip>
-            )}
-          </div>
+          {v.fillError && (
+            <ErrorMessage action={<Button onPress={v.fillIn}>Try again</Button>}>{v.fillError.message}</ErrorMessage>
+          )}
+          {v.canFill && !v.fillError && (
+            <Tooltip content={v.fillHint}>
+              <Button variant="primary" isDisabled={v.filling} onPress={v.fillIn} className="self-start">
+                {v.fillLabel}
+              </Button>
+            </Tooltip>
+          )}
           {v.upcoming.length > 0 && (
             <div className="flex flex-col gap-1">
               <h3 className="font-sans text-label tracking-caps text-muted uppercase">Coming up</h3>
@@ -72,6 +73,6 @@ export function MeetingsViz({ congress, sub, details }: VizProps<MeetingItem, Me
           )}
         </>
       )}
-    </ChartCard>
+    </ChartSection>
   );
 }

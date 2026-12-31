@@ -3,8 +3,7 @@ import { afterEach, describe, expect, jest, test } from '@jest/globals';
 import * as WebBrowser from 'expo-web-browser';
 import { fireEvent, renderWithStore, screen } from '@congress/test-utils/native';
 import * as store from '@congress/core/store';
-import { MemberCards } from './parts';
-import { Breadcrumbs, ChartCard, CitedText, DetailHeader, LinkedRecords, Tags, PanelHead, ProgressStrip, SourceCard, StatTiles, useGo } from './kit';
+import { Breadcrumbs, ChartCard, CitedText, DetailHeader, LinkedRecords, NeedsKey, Tags, PanelHead, ProgressStrip, SourceCard, StatTiles, useGo } from './kit';
 
 jest.mock('@congress/core/store', () => ({ ...jest.requireActual<object>('@congress/core/store'), useFetchedAt: jest.fn(() => undefined) }));
 const useFetchedAt = store.useFetchedAt as jest.Mock;
@@ -179,6 +178,26 @@ describe('ChartCard', () => {
   });
 });
 
+describe('NeedsKey', () => {
+  test('on the demo key it says what needs a key; with a key it shows its content', async () => {
+    await renderWithStore(
+      <NeedsKey what="The calendar">
+        <RNText>calendar</RNText>
+      </NeedsKey>,
+      { config: { demoKey: true } },
+    );
+    expect(screen.getByText(/^The calendar needs a congress.gov API key/)).toBeTruthy();
+    expect(screen.queryByText('calendar')).toBeNull();
+    await renderWithStore(
+      <NeedsKey>
+        <RNText>chart</RNText>
+      </NeedsKey>,
+      { config: { demoKey: false } },
+    );
+    expect(screen.getByText('chart')).toBeTruthy();
+  });
+});
+
 describe('CitedText', () => {
   test('a citation in the text is a link into the app; the rest is plain', async () => {
     const { navigator } = await renderWithStore(<CitedText text="Passed as amended. See H.R. 12 for more." congress={119} date="2025-03-01" lead="Mar 1 · " />);
@@ -197,13 +216,3 @@ describe('Tags', () => {
   });
 });
 
-describe('MemberCards', () => {
-  test('a cosponsor shows state and district, and no party when there is none; nobody means no cards', async () => {
-    const { navigator } = await renderWithStore(<MemberCards list={[{ bioguideId: 'C1', fullName: 'Rep. C [D-CA-12]', state: 'CA', district: 12 }, { bioguideId: 'C2', firstName: 'D', lastName: 'E', party: 'R', state: 'TX' }] as never} />);
-    expect(screen.getByLabelText('Rep. C, , CA-12')).toBeTruthy();
-    await fireEvent.press(screen.getByLabelText('D E, R, TX'));
-    expect(navigator.push).toHaveBeenCalledWith('/member/C2');
-    const empty = await renderWithStore(<MemberCards />);
-    expect(empty.toJSON()).toBeTruthy();
-  });
-});

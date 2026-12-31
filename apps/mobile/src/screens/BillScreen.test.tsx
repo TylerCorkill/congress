@@ -179,7 +179,8 @@ describe('BillScreen', () => {
       await tapAll(screen, fireEvent as never, { skip: /refresh/i });
     }
     expect(navigator.push).toHaveBeenCalled();
-  });
+    // Presses every control on the screen: about 5 s alone, far more on a busy machine.
+  }, 120_000);
 
   test('while the actions first load there is no pull spinner over the title', async () => {
     stub = stubFetch(routes());

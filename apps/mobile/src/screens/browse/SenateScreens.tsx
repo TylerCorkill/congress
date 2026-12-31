@@ -43,7 +43,7 @@ export function NominationScreen({ congress, id }: { congress: number; id: strin
           >
             {!!n.nominees?.length && (
               <ListPanel title="Nominees">
-                <PanelState state={positions}>
+                <PanelState state={positions} onRetry={v.refresh}>
                   {() =>
                     v.nominees.map((p, i) => (
                       <View key={i} style={{ borderTopWidth: i ? 1 : 0, borderColor: t.colors.border }}>
@@ -59,7 +59,7 @@ export function NominationScreen({ congress, id }: { congress: number; id: strin
                         </View>
                         {p.people.length ? (
                           p.people.map((x, j) => (
-                            <View key={j} accessible style={{ borderTopWidth: j ? 1 : 0, borderColor: t.colors.surface2, paddingHorizontal: t.spacing.group, paddingVertical: 10, gap: 2 }}>
+                            <View key={j} accessible style={{ borderTopWidth: j ? 1 : 0, borderColor: t.colors.border, paddingVertical: 10, gap: 2 }}>
                               <Text token="control" weight={700}>
                                 {x.name}
                               </Text>
@@ -87,7 +87,7 @@ export function NominationScreen({ congress, id }: { congress: number; id: strin
               </ListPanel>
             )}
             <RollCallsPanel title={v.votesTitle} refs={refs} loading={actions.loading} note={v.votesNote} />
-            {!!n.actions?.count && <ActionsPanel state={actions} congress={congress} />}
+            {!!n.actions?.count && <ActionsPanel state={actions} congress={congress} onRetry={v.refresh} />}
           </DetailLayout>
         </>
       )}
@@ -160,7 +160,7 @@ export function TreatyScreen({ congress, number, suffix }: { congress: number; n
             )}
             {m.resolution && <ResolutionPanel html={m.resolution} long={m.resolutionLong} />}
             <RollCallsPanel title={v.votesTitle} refs={refs} loading={actions.loading} />
-            {!!treaty.actions?.count && <ActionsPanel state={actions} congress={m.actionsCongress} />}
+            {!!treaty.actions?.count && <ActionsPanel state={actions} congress={m.actionsCongress} onRetry={v.refresh} />}
           </DetailLayout>
         </>
       )}

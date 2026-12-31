@@ -6,6 +6,10 @@ export type BarItem = {
   value: number;
   /** A row that leads somewhere. */
   href?: string;
+  /** A muted line under the bar. */
+  note?: string;
+  /** With onSelect: a row that can't be chosen (nothing behind it). */
+  disabled?: boolean;
 };
 
 export type BarListProps = {

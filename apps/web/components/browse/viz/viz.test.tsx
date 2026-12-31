@@ -4,7 +4,8 @@ import { renderWithStore, screen } from '@congress/test-utils/render';
 import * as vizHooks from '@congress/core/browse/viz';
 import type { VizProps } from '@congress/core/browse/viz';
 import { HouseVotesViz, MeetingsViz, NominationsViz, RecordViz } from './index';
-import { NeedKey, VizCard } from './shared';
+import { DataTableToggle } from '../../charts/core';
+import { ChartSection, NeedKey, VizCard } from './shared';
 import * as recordExports from './record';
 
 const { router } = jest.requireMock<{ router: { push: jest.Mock } }>('next/navigation');
@@ -49,6 +50,49 @@ describe('shared', () => {
     expect(screen.getByText(/needs a congress.gov API key/)).toBeInTheDocument();
   });
 
+  test('ChartSection: heading, note and status; "Hide chart" keeps the heading and note', async () => {
+    const user = userEvent.setup();
+    renderWithStore(
+      <ChartSection title="Pages" blurb="How long." status="Loaded 500 of 2,456" hideable>
+        kid
+      </ChartSection>,
+    );
+    expect(screen.getByRole('heading', { level: 2, name: 'Pages' })).toBeInTheDocument();
+    expect(screen.getByText('Loaded 500 of 2,456')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Hide chart', expanded: true }));
+    expect(screen.queryByText('kid')).toBeNull();
+    expect(screen.queryByText('Loaded 500 of 2,456')).toBeNull();
+    expect(screen.getByRole('heading', { name: 'Pages' })).toBeInTheDocument();
+    expect(screen.getByText('How long.')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Show chart', expanded: false }));
+    expect(screen.getByText('kid')).toBeInTheDocument();
+  });
+
+  test('ChartSection: without a status or a hide button there is no row', () => {
+    renderWithStore(
+      <ChartSection title="Pages" blurb="How long.">
+        kid
+      </ChartSection>,
+    );
+    expect(screen.queryByRole('button')).toBeNull();
+  });
+
+  test('ChartSection shows the table button, which opens and closes by mouse and keyboard', async () => {
+    const user = userEvent.setup();
+    const table = () => ({ caption: 'Pages per issue', columns: ['Issue'], rows: [['No. 5']] });
+    renderWithStore(
+      <ChartSection title="Pages" blurb="How long.">
+        <DataTableToggle table={table} />
+      </ChartSection>,
+    );
+    const button = screen.getByRole('button', { name: 'Show data table', expanded: false });
+    expect(button.className).not.toContain('sr-only');
+    await user.click(button);
+    expect(screen.getByRole('table', { name: 'Pages per issue' })).toBeInTheDocument();
+    await user.keyboard('{Enter}');
+    expect(screen.queryByRole('table')).toBeNull();
+  });
+
   test('record re-exports the page helpers', () => {
     expect(typeof recordExports.pageNum).toBe('function');
     expect(typeof recordExports.recordPages).toBe('function');
@@ -88,6 +132,7 @@ describe('MeetingsViz', () => {
     fillHint: 'Fetch details',
     filling: false,
     fillIn: jest.fn(),
+    fillError: null,
     fillLabel: 'Fill in',
     upcoming: [meeting],
     strips: [{}],
@@ -99,6 +144,29 @@ describe('MeetingsViz', () => {
     pickedTitle: 'Jan 3',
     pickedList: [{ ...meeting, href: '/meeting/2' }],
     ...over,
+  });
+
+  test('the meeting count waits for the first meeting, and is left out on the demo key', () => {
+    set(vizHooks.useMeetingsViz, v({ strips: [] }));
+    const { rerender } = renderWithStore(<MeetingsViz {...base} />);
+    expect(screen.queryByText('5 meetings')).toBeNull();
+    set(vizHooks.useMeetingsViz, v());
+    rerender(<MeetingsViz {...base} />);
+    expect(screen.getByText('5 meetings')).toBeInTheDocument();
+    set(vizHooks.useMeetingsViz, v({ demoKey: true }));
+    rerender(<MeetingsViz {...base} />);
+    expect(screen.queryByText('5 meetings')).toBeNull();
+  });
+
+  test('a fill that failed says why and offers "Try again"', async () => {
+    const user = userEvent.setup();
+    const model = v({ fillError: new Error('Upstream is down') });
+    set(vizHooks.useMeetingsViz, model);
+    renderWithStore(<MeetingsViz {...base} />);
+    expect(screen.getByText('Upstream is down')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Fill in' })).toBeNull();
+    await user.click(screen.getByRole('button', { name: 'Try again' }));
+    expect(model.fillIn).toHaveBeenCalled();
   });
 
   test('upcoming meetings, the calendar, a picked day and filling in', async () => {
@@ -141,13 +209,14 @@ describe('RecordViz', () => {
 });
 
 describe('NominationsViz', () => {
-  const stages = [
-    { key: 'a', label: 'In committee', n: 5, share: 0.5, color: 'red', note: 'a note' },
-    { key: 'b', label: 'Confirmed', n: 5, share: 0.5, color: 'green' },
-    { key: 'c', label: 'Withdrawn', n: 0, share: 0, color: 'grey' },
+  const bars = [
+    { id: 'a', label: 'In committee', value: 5, note: 'a note', disabled: false },
+    { id: 'b', label: 'Confirmed', value: 5, disabled: false },
+    { id: 'c', label: 'Withdrawn', value: 0, disabled: true },
   ];
-  const pipeline = (over = {}) => ({ q: { loading: false }, stages, picked: null, title: 'Pipeline', blurb: 'b', legend: '10 nominations', loadingMsg: 'Loading nominations…', splits: [['stage', 'Stage'], ['kind', 'Kind']], split: 'stage', setSplit: jest.fn(), pick: jest.fn<(k: string) => boolean>(() => true), ...over });
-  const margins = (over = {}) => ({ loading: false, error: undefined, votes: [{ href: '/vote/senate/119/1/5' }], median: 4, confirmations: 2, close: 1, start: 0, end: 1, title: 'Margins', blurb: 'b', empty: 'No votes.', ...over });
+  const table = () => ({ caption: 'Nominations by where they stand', columns: ['Stage'], rows: [['In committee']] });
+  const pipeline = (over = {}) => ({ q: { loading: false }, bars, table, picked: null, empty: '', retry: jest.fn(), title: 'Pipeline', blurb: 'b', legend: '10 nominations', loadingMsg: 'Loading nominations…', splits: [['stage', 'Stage'], ['kind', 'Kind']], split: 'stage', setSplit: jest.fn(), pick: jest.fn<(k: string) => boolean>(() => true), ...over });
+  const margins = (over = {}) => ({ loading: false, error: undefined, votes: [{ href: '/vote/senate/119/1/5' }], median: 4, confirmations: 2, close: 1, start: 0, end: 1, title: 'Margins', blurb: 'b', empty: 'No votes.', retry: jest.fn(), ...over });
 
   test('the pipeline picks a stage and the margins chart opens a vote', async () => {
     const user = userEvent.setup();
@@ -159,11 +228,12 @@ describe('NominationsViz', () => {
     items.scrollIntoView = jest.fn();
     document.body.appendChild(items);
     renderWithStore(<NominationsViz {...base} />, { config: { demoKey: false } });
-    await user.click(screen.getByRole('button', { name: 'In committee: 5' }));
+    await user.click(screen.getByRole('button', { name: /^In committee ?, 5/ }));
     expect(p.pick).toHaveBeenCalledWith('a');
-    expect(items.scrollIntoView).toHaveBeenCalled();
-    await user.click(screen.getByRole('button', { name: 'Confirmed: 5' }));
-    await user.click(screen.getByRole('button', { name: /^Confirmed\s*5$/ }));
+    expect(items.scrollIntoView).toHaveBeenCalledWith({ block: 'start' });
+    expect(screen.queryByRole('button', { name: /Withdrawn/ })).toBeNull();
+    await user.click(screen.getByRole('button', { name: 'Show data table' }));
+    expect(screen.getByRole('table', { name: 'Nominations by where they stand' })).toBeInTheDocument();
     await user.click(screen.getByRole('radio', { name: 'Kind' }));
     expect(p.setSplit).toHaveBeenCalledWith('kind');
     expect(screen.getByText(/confirmation votes/)).toBeInTheDocument();
@@ -172,14 +242,14 @@ describe('NominationsViz', () => {
     expect(router.push).toHaveBeenCalledWith('/vote/senate/119/1/5');
   });
 
-  test('a pick that is declined, a picked stage dims others, and no #items to scroll to', async () => {
+  test('choosing the chosen stage again unpicks it, and nothing scrolls', async () => {
     const user = userEvent.setup();
     const p = pipeline({ picked: 'a', pick: jest.fn<(k: string) => boolean>(() => false) });
     set(vizHooks.useNominationPipeline, p);
     set(vizHooks.useNominationMargins, margins({ median: -2, confirmations: 0 }));
     renderWithStore(<NominationsViz {...base} />, { config: { demoKey: false } });
-    await user.click(screen.getByRole('button', { name: 'Confirmed: 5' }));
-    expect(p.pick).toHaveBeenCalledWith('b');
+    await user.click(screen.getByRole('button', { name: /^In committee ?, 5/, pressed: true }));
+    expect(p.pick).toHaveBeenCalledWith('a');
     expect(screen.queryByText(/confirmation votes/)).toBeNull();
   });
 
@@ -188,8 +258,31 @@ describe('NominationsViz', () => {
     set(vizHooks.useNominationPipeline, pipeline());
     set(vizHooks.useNominationMargins, margins({ median: 0, close: 0 }));
     renderWithStore(<NominationsViz {...base} />, { config: { demoKey: false } });
-    await user.click(screen.getByRole('button', { name: 'In committee: 5' }));
+    await user.click(screen.getByRole('button', { name: /^Confirmed ?, 5/ }));
     expect(screen.getByText('margins 1')).toBeInTheDocument();
+  });
+
+  test('a failed load offers "Try again"; an empty Congress says so, with no chart or count', async () => {
+    const user = userEvent.setup();
+    const p = pipeline({ q: { loading: false, error: 'pipeline broke' } });
+    set(vizHooks.useNominationPipeline, p);
+    set(vizHooks.useNominationMargins, margins({ votes: [], error: undefined }));
+    const { rerender } = renderWithStore(<NominationsViz {...base} />, { config: { demoKey: false } });
+    await user.click(screen.getByRole('button', { name: 'Try again' }));
+    expect(p.retry).toHaveBeenCalled();
+    const m = margins({ votes: [], error: 'margins broke' });
+    set(vizHooks.useNominationPipeline, pipeline());
+    set(vizHooks.useNominationMargins, m);
+    rerender(<NominationsViz {...base} />);
+    await user.click(screen.getByRole('button', { name: 'Try again' }));
+    expect(m.retry).toHaveBeenCalled();
+    set(vizHooks.useNominationMargins, margins({ votes: [], error: undefined }));
+    set(vizHooks.useNominationPipeline, pipeline({ empty: 'No nominations in this Congress yet.', legend: '0 nominations' }));
+    rerender(<NominationsViz {...base} />);
+    expect(screen.getByText('No nominations in this Congress yet.')).toBeInTheDocument();
+    expect(screen.queryByText('0 nominations')).toBeNull();
+    expect(screen.queryByRole('radio')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Hide chart' })).toBeNull();
   });
 
   test('loading, error and empty states', () => {
@@ -202,16 +295,20 @@ describe('NominationsViz', () => {
     set(vizHooks.useNominationMargins, margins({ votes: [], error: 'margins broke' }));
     rerender(<NominationsViz {...base} />);
     expect(screen.getByText(/pipeline broke/)).toBeInTheDocument();
+    expect(screen.queryByText('10 nominations')).toBeNull();
     expect(screen.getByText(/margins broke/)).toBeInTheDocument();
     set(vizHooks.useNominationMargins, margins({ votes: [], error: undefined }));
     rerender(<NominationsViz {...base} />);
     expect(screen.getByText('No votes.')).toBeInTheDocument();
   });
 
-  test('the pipeline needs a key on the demo key', () => {
-    set(vizHooks.useNominationPipeline, pipeline());
+  test('the pipeline needs a key on the demo key: its heading shows and nothing loads', () => {
+    (vizHooks.useNominationPipeline as jest.Mock).mockClear();
     set(vizHooks.useNominationMargins, margins());
     renderWithStore(<NominationsViz {...base} />, { config: { demoKey: true } });
+    expect(screen.getByRole('heading', { name: vizHooks.NOMINATION_PIPELINE.title })).toBeInTheDocument();
+    expect(screen.getByText(vizHooks.NOMINATION_PIPELINE.blurb)).toBeInTheDocument();
     expect(screen.getByText(/needs a congress.gov API key/)).toBeInTheDocument();
+    expect(vizHooks.useNominationPipeline).not.toHaveBeenCalled();
   });
 });

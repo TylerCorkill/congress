@@ -3,12 +3,12 @@ import { Pressable, RefreshControl, ScrollView, View, type StyleProp, type ViewS
 import { Stack } from 'expo-router';
 import { citationSegments } from '@congress/core/citations';
 import type { Fact, RecordGroup, Step } from '@congress/core/browse/details';
-import { useNow } from '@congress/core/fetching';
+import { toError, useNow } from '@congress/core/fetching';
 import { safeUrl } from '@congress/core/format';
 import { useNavigator } from '@congress/core/nav';
 import { useDemoKey, useFetchedAt } from '@congress/core/store';
 import type { Crumb, Tag } from '@congress/core/ui';
-import { Button, Loading, Pill } from '@congress/ui';
+import { Button, Loading, LoadingRows, Notice, Pill, RecordSection } from '@congress/ui';
 import { MIN_TOUCH, Screen, Text, useTheme } from '@congress/ui/native';
 import { ErrorBox, openExternal } from '~/components/common';
 import { ShareButton, useCurrentHref } from '~/share';
@@ -217,29 +217,43 @@ export function PanelHead({ title, blurb, aside }: { title: string; blurb?: Reac
   );
 }
 
-/** A panel whose title sits on a rule, for lists that run edge to edge. */
-export function ListPanel({ title, aside, blurb, children }: { title: string; aside?: ReactNode; blurb?: string; children: ReactNode }) {
-  const t = useTheme();
+/** A request that failed, with a way to try it again when there is one. */
+export function Failed({ error, onRetry }: { error: unknown; onRetry?: () => void }) {
   return (
-    <Panel padded={false}>
-      <View style={{ borderBottomWidth: 1, borderColor: t.colors.border, paddingHorizontal: t.spacing.group, paddingVertical: 14 }}>
-        <PanelHead title={title} aside={aside} blurb={blurb} />
-      </View>
-      {children}
-    </Panel>
+    <Notice urgent action={onRetry && <Button onPress={onRetry}>Try again</Button>}>
+      {toError(error).message}
+    </Notice>
   );
 }
 
-/** A row inside a ListPanel. */
-export function ListRow({ children, first, style }: { children: ReactNode; first?: boolean; style?: StyleProp<ViewStyle> }) {
+/** A section under a rule, for lists (Nominees, Amendments, Text): no card. `blurb` and `aside` sit under the heading. */
+export function ListPanel({ title, aside, blurb, children }: { title: string; aside?: ReactNode; blurb?: string; children: ReactNode }) {
   const t = useTheme();
-  return <View style={[{ borderTopWidth: first ? 0 : 1, borderColor: t.colors.surface2, paddingHorizontal: t.spacing.group, paddingVertical: 12, gap: 3 }, style]}>{children}</View>;
+  return (
+    <View style={{ borderTopWidth: 1, borderTopColor: t.colors.borderStrong, paddingTop: 20 }}>
+      <RecordSection title={title}>
+        {blurb ? (
+          <Text token="small" tone="muted">
+            {blurb}
+          </Text>
+        ) : null}
+        {aside}
+        <View>{children}</View>
+      </RecordSection>
+    </View>
+  );
 }
 
-/** A sub-list's body while it loads or after it failed. */
-export function PanelState({ state, children }: { state: { loading: boolean; error?: unknown }; children: () => ReactNode }) {
-  if (state.loading) return <Loading />;
-  if (state.error) return <ErrorBox error={state.error} />;
+/** A row inside a ListPanel, under a thin rule. */
+export function ListRow({ children, first, style }: { children: ReactNode; first?: boolean; style?: StyleProp<ViewStyle> }) {
+  const t = useTheme();
+  return <View style={[{ borderTopWidth: first ? 0 : 1, borderColor: t.colors.border, paddingVertical: 12, gap: 3 }, style]}>{children}</View>;
+}
+
+/** A panel's body while its sub-list loads or after it failed. */
+export function PanelState({ state, onRetry, children }: { state: { loading: boolean; error?: unknown }; onRetry?: () => void; children: () => ReactNode }) {
+  if (state.loading) return <LoadingRows label="Loading…" />;
+  if (state.error) return <Failed error={state.error} onRetry={onRetry} />;
   return <>{children()}</>;
 }
 

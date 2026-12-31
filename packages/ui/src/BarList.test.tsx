@@ -85,6 +85,23 @@ describe('BarList', () => {
     expect(screen.getByText('X'.repeat(200))).toHaveClass('wrap-anywhere');
   });
 
+  test('a note sits under its bar; a disabled row is plain, lined up with the choices', () => {
+    render(
+      <BarList
+        label="Stages"
+        onSelect={() => {}}
+        items={[
+          { id: 'a', label: 'Confirmed', value: 2, note: 'median 3 days to confirm' },
+          { id: 'b', label: 'Returned', value: 0, disabled: true },
+        ]}
+      />,
+    );
+    expect(screen.getByRole('button', { name: /median 3 days to confirm/ })).toBeInTheDocument();
+    expect(screen.getByText('median 3 days to confirm')).toHaveClass('text-muted', 'font-normal');
+    expect(screen.getAllByRole('button')).toHaveLength(1);
+    expect(rows()[1].firstElementChild).toHaveClass('border-l-3', 'pl-3');
+  });
+
   test('barPct of zeroes', () => {
     expect(barPct(0, [{ id: 'a', label: 'a', value: 0 }])).toBe(0);
   });

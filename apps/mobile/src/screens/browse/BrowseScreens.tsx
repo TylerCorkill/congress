@@ -13,6 +13,7 @@ import { openExternal } from '~/components/common';
 import { useKeepRow, VIEWABLE } from '../keepRow';
 import { DemoBanner, FilterPanel, FiltersButton, Footer, NothingYet, Sheet, STACK_FROM } from '../kit';
 import { Eyebrow, Panel, useGo } from './kit';
+import { layoutItems, type LayoutItem } from './layouts';
 import { COLLECTION_VIZ } from './viz';
 import { useSideInsets } from '~/insets';
 
@@ -108,21 +109,28 @@ export function CollectionScreen({ colKey, params }: { colKey: string; params: R
   const [chartsOpen, setChartsOpen] = useState(false);
   const [pulled, setPulled] = useState(false);
   const Viz = COLLECTION_VIZ[colKey];
-  const loading = q.loading && !(stale && v.records.length);
-  const rows = q.error || loading ? [] : v.records;
+  const loading = (q.loading && !(stale && v.records.length)) || v.awaitingDetails;
+  const { fontScale } = useWindowDimensions();
+  const stack = fontScale >= STACK_FROM;
+  const across = t.step !== 'phone' && !stack;
+  // A collection with a layout of its own, else a row for each record.
+  const layout = layoutItems(colKey, v, across, t.colors.text);
+  const rows: LayoutItem[] =
+    q.error || loading
+      ? []
+      : (layout ?? v.records.map(({ key, ...record }) => ({ key, ids: [key], render: (dim) => <RecordRow {...record} style={dim} /> })));
+  // The line under the last row: the plain list's and the meetings', not under cells.
+  const ruled = rows.length > 0 && (!layout || !!v.days);
   const nav = { scroll: false } as const;
   const congresses = col.minCongress ? congressesSince(col.minCongress) : [];
   const active = [!!sub, !!congress && congress !== currentCongress()].filter(Boolean).length;
 
   // Paging changes this screen's params in place (src/navigation.tsx): start the new page at the top.
-  const listRef = useRef<FlatList<(typeof rows)[number]>>(null);
+  const listRef = useRef<FlatList<LayoutItem>>(null);
   useEffect(() => listRef.current?.scrollToOffset({ offset: 0, animated: false }), [offset]);
   useAnnounce(v.countLine);
-  const keep = useKeepRow(listRef, rows.length);
+  const keep = useKeepRow(listRef, rows.length, rows.map((r) => r.ids));
 
-  const { fontScale } = useWindowDimensions();
-  const stack = fontScale >= STACK_FROM;
-  const across = t.step !== 'phone' && !stack;
   const gutter = t.step === 'phone' ? 16 : t.step === 'tablet' ? 32 : 40;
 
   const header = (
@@ -147,7 +155,7 @@ export function CollectionScreen({ colKey, params }: { colKey: string; params: R
       )}
       <View style={across ? { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end', gap: 24 } : { gap: 16 }}>
         <View style={across && { width: 300 }}>
-          <SearchField label="Filter this page" value={v.filter} onChange={v.setFilter} autoComplete="off" />
+          <SearchField label={col.filterLabel || 'Filter this page'} value={v.filter} onChange={v.setFilter} autoComplete="off" />
         </View>
         {(col.sub || congresses.length > 1) && (
           <View style={{ flexDirection: 'row' }}>
@@ -187,7 +195,7 @@ export function CollectionScreen({ colKey, params }: { colKey: string; params: R
       testID="collection-list"
       data={rows}
       keyExtractor={(r) => r.key}
-      renderItem={({ item: { key, ...record } }) => <RecordRow key={key} {...record} style={stale && { opacity: 0.6 }} />}
+      renderItem={({ item }) => item.render(stale && { opacity: 0.6 })}
       style={{ flex: 1 }}
       contentContainerStyle={{ width: '100%', maxWidth: 1200, alignSelf: 'center', padding: gutter, paddingBottom: 32 }}
       onScrollBeginDrag={() => {
@@ -223,7 +231,7 @@ export function CollectionScreen({ colKey, params }: { colKey: string; params: R
         ) : undefined
       }
       ListFooterComponent={
-        <View style={{ gap: 16, paddingTop: 16, borderTopWidth: rows.length ? 1 : 0, borderTopColor: t.colors.border }}>
+        <View style={{ gap: 16, paddingTop: 16, borderTopWidth: ruled ? 1 : 0, borderTopColor: t.colors.border }}>
           {!q.error && v.paged && <Pager offset={v.offset} size={v.size} total={v.listTotal} hrefFor={v.pageHref} />}
           {col.note ? (
             <Text token="small" tone="muted">

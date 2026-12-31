@@ -109,7 +109,11 @@ export function CommitteeScreen({ chamber, code, tab: tabParam, offset }: { cham
                           {v.oldestNote}
                         </Text>
                       )}
-                      {tab === x.key && <CommitteeSubList key={`${tab}-${v.n}`} tab={tab} chamber={chamber} code={code} offset={offset} n={v.n} hrefFor={v.hrefFor} />}
+                      {tab === x.key && (
+                        <View style={{ paddingHorizontal: t.spacing.group, paddingBottom: 12 }}>
+                          <CommitteeSubList key={`${tab}-${v.n}`} tab={tab} chamber={chamber} code={code} offset={offset} n={v.n} hrefFor={v.hrefFor} />
+                        </View>
+                      )}
                     </TabPanel>
                   ))}
                 </Tabs>
@@ -147,7 +151,7 @@ export function ReportScreen({ congress, type, number }: { congress: number; typ
               </>
             }
           >
-            <TextPanel loading={v.text.isLoading} list={v.textList} />
+            <TextPanel loading={v.text.isLoading} error={v.text.error} onRetry={v.refresh} list={v.textList} />
           </DetailLayout>
         </>
       )}
@@ -173,7 +177,7 @@ export function PrintScreen({ congress, chamber, jacket }: { congress: number; c
               </>
             }
           >
-            <TextPanel loading={v.text.isLoading} list={v.textList} />
+            <TextPanel loading={v.text.isLoading} error={v.text.error} onRetry={v.refresh} list={v.textList} />
           </DetailLayout>
         </>
       )}
