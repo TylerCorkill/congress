@@ -76,45 +76,90 @@ describe('Facts and Fact', () => {
   });
 });
 
+const alerts = (json: unknown): number => {
+  if (!json || typeof json !== 'object') return 0;
+  if (Array.isArray(json)) return json.reduce((n: number, c) => n + alerts(c), 0);
+  const node = json as { props: Record<string, unknown>; children?: unknown };
+  return (node.props.accessibilityRole === 'alert' ? 1 : 0) + alerts(node.children);
+};
+const regions = (json: unknown): number => {
+  if (!json || typeof json !== 'object') return 0;
+  if (Array.isArray(json)) return json.reduce((n: number, c) => n + regions(c), 0);
+  const node = json as { props: Record<string, unknown>; children?: unknown };
+  return (node.props.accessibilityLiveRegion ? 1 : 0) + regions(node.children);
+};
+// The box is the one element with a live region, above the Text and its wrapper.
+const boxOf = (text: string) => screen.getByText(text).parent!.parent!;
+
 describe('Notice', () => {
-  test('info is a polite summary in accent', async () => {
-    await render(<Notice>Demo key</Notice>);
-    const n = screen.getByText('Demo key').parent!;
+  test.each([undefined, 'info', 'warning', 'success'] as const)('an ordinary notice (tone %s) is a polite summary with no tint and no alert', async (tone) => {
+    const { toJSON } = await render(<Notice tone={tone}>Msg</Notice>);
+    const n = boxOf('Msg');
     expect(n.props.accessibilityRole).toBe('summary');
     expect(n.props.accessibilityLiveRegion).toBe('polite');
-    expect(flat(n).backgroundColor).toBe(colors.light.accentSoft);
-    expect(flat(screen.getByText('Demo key')).color).toBe(colors.light.accent);
+    expect(flat(n)).toMatchObject({ backgroundColor: colors.light.surface, borderColor: colors.light.borderStrong, borderWidth: 1, paddingHorizontal: 20, paddingVertical: 16 });
+    expect(flat(n).borderRadius).toBeUndefined();
+    expect(flat(screen.getByText('Msg')).color).toBe(colors.light.text);
+    expect(alerts(toJSON())).toBe(0);
   });
 
   test.each([
-    ['warning', 'warningSoft', 'warning'],
-    ['success', 'successSoft', 'success'],
-  ] as const)('%s tone', async (tone, bg, fg) => {
-    await render(<Notice tone={tone}>Msg</Notice>);
-    expect(flat(screen.getByText('Msg').parent!).backgroundColor).toBe(colors.light[bg]);
-    expect(flat(screen.getByText('Msg')).color).toBe(colors.light[fg]);
+    ['urgent', <Notice key="u" urgent>bad</Notice>],
+    ['the danger tone', <Notice key="d" tone="danger">bad</Notice>],
+    ['an ErrorBox', <ErrorBox key="e">bad</ErrorBox>],
+  ])('%s is exactly one assertive alert, with no live region inside', async (_name, el) => {
+    const { toJSON } = await render(el);
+    expect(boxOf('bad').props.accessibilityLiveRegion).toBe('assertive');
+    expect(alerts(toJSON())).toBe(1);
+    expect(regions(toJSON())).toBe(1);
+    expect(flat(boxOf('bad')).backgroundColor).toBe(colors.light.surface);
+    expect(flat(screen.getByText('bad')).color).toBe(colors.light.text);
   });
 
-  test('danger is an assertive alert', async () => {
-    await render(
-      <Notice tone="danger" style={{ marginTop: 2 }}>
-        Failed
+  test('urgent overrides the tone', async () => {
+    const { toJSON } = await render(
+      <Notice tone="danger" urgent={false} style={{ marginTop: 2 }}>
+        calm
       </Notice>,
     );
-    const n = screen.getByText('Failed').parent!;
-    expect(n.props.accessibilityRole).toBe('alert');
-    expect(n.props.accessibilityLiveRegion).toBe('assertive');
-    expect(flat(n).marginTop).toBe(2);
+    expect(alerts(toJSON())).toBe(0);
+    expect(flat(boxOf('calm')).marginTop).toBe(2);
+  });
+
+  test('a bold title over the text and the action under it', async () => {
+    await render(
+      <Notice title="Heads up" action={<RNText>Go</RNText>}>
+        body
+      </Notice>,
+    );
+    expect(flat(screen.getByText('Heads up')).fontFamily).toContain('700');
+    expect(screen.getByText('body')).toBeTruthy();
+    expect(screen.getByText('Go')).toBeTruthy();
+  });
+
+  test('a title alone draws no body', async () => {
+    const { toJSON } = await render(<Notice title="Only" />);
+    expect((toJSON() as { children: unknown[] }).children).toHaveLength(1);
+  });
+
+  test('is dark in the dark theme', async () => {
+    scheme.mockReturnValue('dark');
+    await render(<Notice>Msg</Notice>);
+    expect(flat(boxOf('Msg')).backgroundColor).toBe(colors.dark.surface);
+    scheme.mockReturnValue('light');
   });
 });
 
 describe('ErrorBox', () => {
-  test('an assertive alert with the message and a hidden warning mark', async () => {
-    await render(<ErrorBox style={{ marginTop: 1 }}>Could not load</ErrorBox>);
-    const box = screen.getByText(/Could not load/).parent!;
-    expect(box.props.accessibilityRole).toBe('alert');
-    expect(box.props.accessibilityLiveRegion).toBe('assertive');
-    expect(screen.getByText(/Could not load/)).toBeTruthy();
-    expect(screen.getByText('⚠', { exact: false, includeHiddenElements: true }).props.importantForAccessibility).toBe('no-hide-descendants');
+  test('16px around the box, no warning mark, with an optional title and action', async () => {
+    await render(
+      <ErrorBox title="Could not load" action={<RNText>Try again</RNText>} style={{ marginTop: 1 }}>
+        Failed
+      </ErrorBox>,
+    );
+    expect(flat(boxOf('Failed'))).toMatchObject({ margin: 16, marginTop: 1 });
+    expect(screen.getByText('Could not load')).toBeTruthy();
+    expect(screen.getByText('Try again')).toBeTruthy();
+    expect(screen.queryByText('⚠', { exact: false, includeHiddenElements: true })).toBeNull();
   });
 });
