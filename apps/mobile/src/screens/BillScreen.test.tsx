@@ -232,9 +232,9 @@ describe('BillScreen', () => {
       'header At a glance',
       'link Jodey C. Arrington',
       'link Ways and Means',
-      'link 4',
-      'link 2 bills',
-      'link 2 versions',
+      'link 4 cosponsors',
+      'link 2 bills related to this one',
+      'link 2 versions of the text',
       'header Related records',
       'header Committees',
       'link House · Ways and Means',
@@ -275,7 +275,9 @@ describe('BillScreen', () => {
     const { navigator } = await renderWithStore(<BillScreen {...props} />);
     const all = await screen.findByRole('button', { name: /^All \d+ actions|All actions/ });
     expect(screen.queryByText(/Action 0 /)).toBeNull();
+    expect(all.props.accessibilityState.expanded).toBe(false);
     await fireEvent.press(all);
+    expect(screen.getByTestId('all-actions').props.accessibilityState.expanded).toBe(true);
     expect(screen.getByText(/Action 0 /)).toBeTruthy();
     await fireEvent.press(screen.getByText('Judiciary'));
     expect(navigator.push).toHaveBeenLastCalledWith('/committee/house/hsju00', undefined);
@@ -291,7 +293,9 @@ describe('BillScreen', () => {
     await wait(2000);
     const calls = () => ['/api/cg/house-vote/119/1/190', '/api/cg/house-vote/119/1/9', '/api/vote/senate/119/1/5'].reduce((n, p) => n + stub.callsTo(p).length, 0);
     expect(calls()).toBe(1);
+    expect(more.props.accessibilityState.expanded).toBe(false);
     await fireEvent.press(more);
+    expect(screen.getByTestId('other-votes').props.accessibilityState.expanded).toBe(true);
     await waitFor(() => expect(calls()).toBe(3));
     await fireEvent.press(await screen.findByTestId('chart:VoteChart'));
     await wait(100);

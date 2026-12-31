@@ -424,8 +424,9 @@ export function useBill({ congress, type, number }: BillParams) {
 }
 
 /** A row of the bill page's "At a glance". `href` is an in-app path; `tab` marks a count that
- *  opens that tab of the page; `note` follows the value, "(R-PA)". */
-export type BillFact = { label: string; value: string; href?: string; tab?: BillTab; note?: string };
+ *  opens that tab of the page; `note` follows the value, "(R-PA)"; `name` is the link's
+ *  accessible name where the value alone doesn't say what it is, "4 cosponsors". */
+export type BillFact = { label: string; value: string; name?: string; href?: string; tab?: BillTab; note?: string };
 
 // "(R-PA)": party and state, no district.
 function partyState(s: SponsorLike): string | undefined {
@@ -554,11 +555,17 @@ export function useBillPage({
 
   // "At a glance": what the bill has, in the frame's order; a count of zero is left out.
   const textCount = bill.textVersions?.count ?? 0;
-  const counted = (t: BillTab, rowLabel: string, n: number, noun?: string): BillFact[] =>
-    n ? [{ label: rowLabel, value: `${n.toLocaleString('en-US')}${noun ? ` ${noun}${n === 1 ? '' : 's'}` : ''}`, href: tabHref(t), tab: t }] : [];
+  // `name` is what a screen reader calls the link: the value, then what it counts.
+  const counted = (t: BillTab, rowLabel: string, n: number, noun: string | undefined, more: string): BillFact[] => {
+    const value = `${n.toLocaleString('en-US')}${noun ? ` ${noun}${n === 1 ? '' : 's'}` : ''}`;
+    return n ? [{ label: rowLabel, value, name: `${value} ${more}`, href: tabHref(t), tab: t }] : [];
+  };
   const lawsOfType = (t: string): BillFact[] => {
     const numbers = (laws ?? []).filter((l) => l.type === t).map((l) => l.number);
-    return numbers.length ? [{ label: t === 'Private Law' ? 'Private law' : 'Public law', value: numbers.join(', '), href: withParams('/', { congress, type: 'law' }) }] : [];
+    if (!numbers.length) return [];
+    const kind = t === 'Private Law' ? 'Private law' : 'Public law';
+    const value = numbers.join(', ');
+    return [{ label: kind, value, name: `${value}, ${kind.toLowerCase()}`, href: withParams('/', { congress, type: 'law' }) }];
   };
   const facts: BillFact[] = [
     ...(sponsor
@@ -567,9 +574,9 @@ export function useBillPage({
     ...(bill.introducedDate ? [{ label: 'Introduced', value: fullDay(bill.introducedDate) }] : []),
     ...(committee?.name ? [{ label: 'Committee', value: committee.name, href: apiHref(committee.url) ?? undefined }] : []),
     ...(bill.policyArea?.name ? [{ label: 'Subject', value: bill.policyArea.name }] : []),
-    ...counted('cosponsors', 'Cosponsors', cosponsorCount),
-    ...counted('related', 'Related bills', relatedCount, 'bill'),
-    ...counted('text', 'Text', textCount, 'version'),
+    ...counted('cosponsors', 'Cosponsors', cosponsorCount, undefined, cosponsorCount === 1 ? 'cosponsor' : 'cosponsors'),
+    ...counted('related', 'Related bills', relatedCount, 'bill', 'related to this one'),
+    ...counted('text', 'Text', textCount, 'version', 'of the text'),
     ...lawsOfType('Public Law'),
     ...lawsOfType('Private Law'),
   ];
