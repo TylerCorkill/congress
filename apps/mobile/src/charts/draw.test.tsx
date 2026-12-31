@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, jest, test } from '@jest/globals';
-import { View, type ScaledSize } from 'react-native';
+import { View, type ScaledSize, StyleSheet } from 'react-native';
 import { usePathname } from 'expo-router';
 import { act, fireEvent, render, renderHook, screen } from '@testing-library/react-native';
 import type { Scene } from '@congress/core/charts/scene';
@@ -64,6 +64,15 @@ describe('SceneView', () => {
     for (const kind of ['RNSVGLine', 'RNSVGRect', 'RNSVGCircle', 'RNSVGPath', 'RNSVGText', 'RNSVGGroup']) expect(json).toContain(kind);
   });
 
+  test('on the page background a dot is ringed in the page colour', async () => {
+    const stroke = () => screen.container.queryAll((n) => n.type === 'RNSVGCircle' && n.props.strokeWidth === 2)[0].props.stroke;
+    await render(<SceneView scene={scene} />);
+    const onCard = JSON.stringify(stroke());
+    await screen.unmount();
+    await render(<SceneView scene={scene} onPage />);
+    expect(JSON.stringify(stroke())).not.toBe(onCard);
+  });
+
   test('a tap on a rect shows its tip with an action that picks', async () => {
     const onPick = jest.fn();
     await render(
@@ -74,7 +83,7 @@ describe('SceneView', () => {
     await press(pressable(), 20, 20);
     expect(screen.getByText(/Rect/)).toBeTruthy();
     expect(screen.getByText('a line')).toBeTruthy();
-    await fireEvent.press(screen.getByText('Open the thing →'));
+    await fireEvent.press(screen.getByText('Open the thing'));
     expect(onPick).toHaveBeenCalledWith('rect');
     expect(screen.queryByText('a line')).toBeNull();
   });
@@ -91,7 +100,7 @@ describe('SceneView', () => {
     expect(screen.getByText('20')).toBeTruthy();
     expect(screen.getByText('Other')).toBeTruthy();
     // no onPick given: no action button
-    expect(screen.queryByText(/→/)).toBeNull();
+    expect(screen.queryByRole('button', { name: /^Open/ })).toBeNull();
   });
 
   test('targets with no pick have no action; group, nested and bbox-less targets', async () => {
@@ -103,7 +112,7 @@ describe('SceneView', () => {
     const p = pressable();
     await press(p, 215, 25);
     expect(screen.getByText('Group')).toBeTruthy();
-    expect(screen.getByText(/→/)).toBeTruthy(); // hint-less tip: "Open →"
+    expect(screen.getByRole('button', { name: /^Open/ })).toBeTruthy(); // hint-less tip: "Open"
     await press(p, 260, 70);
     expect(screen.getByText('No-hint pick')).toBeTruthy();
   });
@@ -284,6 +293,7 @@ describe('frame', () => {
     await render(<ChartBox scene={scene} onLayout={onLayout} table={() => ({ caption: 'cap', columns: ['A', 'B'], rows: [['x', 1234]] })} />);
     expect(screen.getByRole('image', { name: 'A test chart' })).toBeTruthy();
     expect(screen.queryByText('1,234')).toBeNull();
+    expect(StyleSheet.flatten(screen.getByRole('button', { name: 'View as table' }).props.style).minHeight).toBe(44);
     await fireEvent.press(screen.getByText('View as table'));
     expect(screen.getByText('1,234')).toBeTruthy();
     await fireEvent.press(screen.getByText('Hide table'));

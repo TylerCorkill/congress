@@ -15,20 +15,19 @@ import {
   type BillTab,
 } from '@congress/core/views/bill';
 import { MORE_ABOUT } from '@congress/core/views/billWords';
-import { Button, DetailLayout, LoadingRows, Notice, RecordHero, RecordSection, Tab, TabList, TabPanel, Tabs } from '@congress/ui';
-import { ProgressCard, SupportCard } from './bill/charts';
+import { Button, DetailLayout, LoadingRows, Notice, ProgressSteps, RecordHero, RecordSection, Tab, TabList, TabPanel, Tabs } from '@congress/ui';
+import { CosponsorSupport, ProgressCard } from './bill/charts';
 import { billFrames } from './bill/frames';
 import { StorySection, VoteSection, WouldSection } from './bill/story';
 import { AmendmentsTab, CosponsorsTab, RelatedTab, SummariesTab, TextTab } from './bill/tabs';
-import { OpenOn, ProgressStrip, ScreenScroll, SourceCard, useScrollTo } from './kit';
+import { OpenOn, ScreenScroll, SourceCard, useScrollTo } from './kit';
 import { VoteBody } from './votes/RollCallScreens';
 
 // A bill (/bill/{congress}/{type}/{number}): useBill / useBillPage
 // (@congress/core/views/bill) drawn natively, a record page like the web's BillView: the
 // title band, "What it would do", "The vote" and "How it got here" (./bill/story) beside
 // (under, on a phone) the "At a glance" and "Related records" frames (./bill/frames), then
-// "More about this bill" in tabs (./bill/tabs), the support chart, Refresh, congress.gov and the
-// source. Pull to refresh refetches past the proxy's cache, like the web's Refresh button.
+// "More about this bill" in tabs (./bill/tabs), Refresh, congress.gov and the source. Pull to refresh refetches past the proxy's cache, like the web's Refresh button.
 
 const NONE: BillAction[] = [];
 
@@ -166,7 +165,7 @@ function BillBody({ bill, actions, actionsStatus, actionsError, arg, refreshKey,
             onRetry={onRefresh}
             rows={rows}
             congress={congress}
-            before={<ProgressStrip steps={v.steps} label={`Progress of ${name}`} />}
+            before={<ProgressSteps steps={v.steps} aria-label={`Progress of ${name}`} />}
             after={<ProgressCard bill={bill} actions={uniqActions} stages={v.stages} progress={v.progress} amendments={amendmentsQ} />}
           />
         </View>
@@ -184,7 +183,10 @@ function BillBody({ bill, actions, actionsStatus, actionsError, arg, refreshKey,
               ))}
             </TabList>
             <TabPanel id="cosponsors" style={{ paddingTop: 20 }}>
-              <CosponsorsTab count={cosponsorCount} state={cosponsorsQ} />
+              <View style={{ gap: 32 }}>
+                <CosponsorSupport bill={bill} cosponsorCount={cosponsorCount} state={cosponsorsQ} />
+                <CosponsorsTab count={cosponsorCount} state={cosponsorsQ} />
+              </View>
             </TabPanel>
             <TabPanel id="amendments" style={{ paddingTop: 20 }}>
               <AmendmentsTab count={amendmentCount} state={amendmentsQ} congress={congress} />
@@ -201,8 +203,6 @@ function BillBody({ bill, actions, actionsStatus, actionsError, arg, refreshKey,
           </Tabs>
         </RecordSection>
       </View>
-
-      <SupportCard bill={bill} cosponsorCount={cosponsorCount} state={cosponsorsQ} />
 
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 12 }}>
         <OpenOn url={v.siteHref} />

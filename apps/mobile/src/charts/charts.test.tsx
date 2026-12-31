@@ -38,7 +38,6 @@ jest.mock('@congress/core/charts/bill', () => {
     progressTable: jest.fn(table),
     supportTable: jest.fn(table),
     voteTable: jest.fn(table),
-    supportLegend: jest.fn(() => [{ color: 'var(--c-D)', text: 'support legend' }]),
     voteLegend: jest.fn(() => [{ color: 'var(--c-R)', text: 'vote legend' }]),
   };
 });
@@ -70,10 +69,10 @@ describe('bill charts', () => {
     await measured(<ProgressChart rows={[]} actions={[]} amendments={[]} />, 'bill table row');
   });
 
-  test('SupportChart: legend, scene and table; nothing without events', async () => {
+  test('SupportChart: scene and table, no legend', async () => {
     const e = { t: 1, party: 'D', joined: true } as never;
     await measured(<SupportChart events={[e]} start={0} end={1} />, 'bill table row');
-    expect(screen.getByText('support legend', { includeHiddenElements: true })).toBeTruthy();
+    expect(screen.queryByText('Democrats', { includeHiddenElements: true })).toBeNull();
   });
 
   test('SupportChart renders nothing with no events', async () => {
@@ -106,6 +105,18 @@ describe('bill charts', () => {
     expect(screen.getByLabelText('Democrats 30, Republicans 10')).toBeTruthy();
     expect(screen.getByLabelText('Democrats: 30')).toBeTruthy();
     expect(screen.getByLabelText('Republicans: 10')).toBeTruthy();
+  });
+});
+
+describe('PartyBars with large text', () => {
+  test('puts each name and count above its bar', async () => {
+    const window = Dimensions.get('window');
+    const spy = jest.spyOn(Dimensions, 'get').mockReturnValue({ ...window, fontScale: 2 });
+    await render(<PartyBars counts={{ D: 1200 }} total={1200} />);
+    const row = screen.getByLabelText('Democrats: 1200');
+    expect(StyleSheet.flatten(row.props.style).flexDirection).toBeUndefined();
+    expect(screen.getByText('1,200')).toBeTruthy();
+    spy.mockRestore();
   });
 });
 

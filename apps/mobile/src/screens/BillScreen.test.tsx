@@ -106,7 +106,7 @@ describe('BillScreen', () => {
     expect(screen.queryByRole('link', { name: 'Bills' })).toBeNull();
   });
 
-  test.each([390, 820, 1180])('at %i points every section, fact and control is there and works', async (width) => {
+  test.each([320, 390, 820, 1180])('at %i points every section, fact and control is there and works', async (width) => {
     at(width);
     stub = stubFetch(routes());
     const release = stub.hold();
@@ -321,15 +321,58 @@ describe('BillScreen', () => {
     }
   });
 
-  test('the support chart says why it has no cosponsors: none yet, or they failed to load', async () => {
+  test('the Cosponsors tab opens with the support chart; with none, loading or failed it draws none', async () => {
+    stub = stubFetch(routes());
+    await renderWithStore(<BillScreen {...props} />);
+    expect(await screen.findByRole('header', { name: 'Cosponsor support' })).toBeTruthy();
+    expect(screen.getByRole('header', { name: 'Support over time' })).toBeTruthy();
+    expect(screen.getByTestId('chart:SupportChart')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('tab', { name: /^Text/ }));
+    expect(screen.queryByRole('header', { name: 'Cosponsor support' })).toBeNull();
+    await screen.unmount();
+    stub.restore();
     stub = stubFetch({ ...routes(), [`${P}/cosponsors`]: { body: { cosponsors: [], pagination: { count: 0 } } } });
     await renderWithStore(<BillScreen {...props} />);
-    expect(await screen.findByText('No cosponsors yet.')).toBeTruthy();
+    expect(await screen.findByRole('header', { name: 'Support by party' })).toBeTruthy();
+    await waitFor(() => expect(screen.queryByRole('header', { name: 'Support over time' })).toBeNull());
+    expect(screen.queryByTestId('chart:SupportChart')).toBeNull();
     await screen.unmount();
     stub.restore();
     stub = stubFetch({ ...routes(), [`${P}/cosponsors`]: { status: 500, body: { error: 'cosponsors down' } } });
     await renderWithStore(<BillScreen {...props} />);
-    await waitFor(() => expect(screen.getAllByText('cosponsors down')).toHaveLength(2));
+    expect(await screen.findByText('cosponsors down')).toBeTruthy();
+    expect(screen.queryByRole('header', { name: 'Cosponsor support' })).toBeNull();
+  });
+
+  test('a sponsor whose cosponsors all withdrew has no bars; no sponsor and no cosponsors, no chart at all', async () => {
+    stub = stubFetch({ ...routes(), [P]: { body: billEnvelope(billDetail({ sponsors: undefined })) }, [`${P}/cosponsors`]: { body: { cosponsors: [{ ...cosponsors[3] }], pagination: { count: 1 } } } });
+    await renderWithStore(<BillScreen {...props} />);
+    expect(await screen.findByRole('header', { name: 'Support by party' })).toBeTruthy();
+    expect(screen.queryByTestId('chart:PartyBars')).toBeNull();
+    await screen.unmount();
+    stub.restore();
+    stub = stubFetch({ ...routes(), [P]: { body: billEnvelope(billDetail({ sponsors: undefined, cosponsors: undefined })) } });
+    await renderWithStore(<BillScreen {...props} />);
+    expect(await screen.findByText('No cosponsors.')).toBeTruthy();
+    expect(screen.queryByRole('header', { name: 'Cosponsor support' })).toBeNull();
+  });
+
+  test('the progress steps are a list; a vetoed or failed bill says so in words', async () => {
+    stub = stubFetch({ ...routes(), [`${P}/actions`]: { body: actionsEnvelope([billAction({ actionDate: '2025-02-01', text: 'Introduced in House', actionCode: 'Intro-H' }), billAction({ actionDate: '2025-03-01', text: 'Vetoed by President.', type: 'President', actionCode: 'E30000' })]) }, [P]: { body: billEnvelope(billDetail({ laws: undefined, latestAction: { actionDate: '2025-03-01', text: 'Vetoed by President.' } })) } });
+    await renderWithStore(<BillScreen {...props} />);
+    expect(await screen.findByLabelText('Progress of H.R. 1')).toBeTruthy();
+    expect(screen.getByText('Vetoed')).toBeTruthy();
+    expect(screen.getAllByText('Not yet').length).toBeGreaterThan(0);
+  });
+
+  test('"Hide chart" takes the progress chart away and "Show chart" brings it back', async () => {
+    stub = stubFetch(routes());
+    await renderWithStore(<BillScreen {...props} />);
+    expect(await screen.findByTestId('chart:ProgressChart')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'Hide chart' }));
+    expect(screen.queryByTestId('chart:ProgressChart')).toBeNull();
+    await fireEvent.press(screen.getByRole('button', { name: 'Show chart' }));
+    expect(await screen.findByTestId('chart:ProgressChart')).toBeTruthy();
   });
 
   test('the bill failing to load says why and tries again', async () => {
@@ -358,7 +401,7 @@ describe('BillScreen at the edges', () => {
   test('a bill that says it has no cosponsors asks for none', async () => {
     stub = stubFetch({ ...routes(), [P]: { body: billEnvelope(billDetail({ cosponsors: undefined })) } });
     await renderWithStore(<BillScreen {...props} />);
-    expect(await screen.findByText('No cosponsors yet.')).toBeTruthy();
+    expect(await screen.findByText('No cosponsors.')).toBeTruthy();
     expect(stub.callsTo(`${P}/cosponsors`)).toHaveLength(0);
   });
 
@@ -366,9 +409,11 @@ describe('BillScreen at the edges', () => {
     stub = stubFetch(routes());
     stub.hold(`${P}/amendments`);
     stub.hold(`${P}/cosponsors`);
-    await renderWithStore(<BillScreen {...props} tab="amendments" />);
-    expect(await screen.findAllByText('Loading amendments…')).not.toHaveLength(0);
+    await renderWithStore(<BillScreen {...props} />);
+    expect(await screen.findByText('Loading amendments…')).toBeTruthy();
     expect(screen.getByText('Loading cosponsors…')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('tab', { name: /^Amendments/ }));
+    expect(screen.getAllByText('Loading amendments…')).toHaveLength(2);
   });
 
   test('another Congress is named in the band; a related record can open outside the app or be plain text', async () => {
@@ -404,16 +449,16 @@ describe('BillScreen summaries', () => {
   const co = (party: string, id: string, extra: object = {}) => ({ bioguideId: id, fullName: `Rep. ${id} [${party}-CA-1]`, party, state: 'CA', sponsorshipDate: '2025-01-10', ...extra });
 
   test.each([
-    ['one cosponsor and no sponsor: no party badge, no "Sponsor +"', { sponsors: undefined }, [co('R', 'A1')], /^1 active cosponsor$/, null],
-    ['a sponsor and one cosponsor of the same party: single-party', {}, [co('R', 'A1')], /^Sponsor \+ 1 active cosponsor$/, 'Single-party'],
-    ['cosponsors of both parties: bipartisan, plural', { sponsors: undefined }, [co('R', 'A1'), co('D', 'B1')], /^2 active cosponsors$/, 'Bipartisan'],
+    ['one cosponsor and no sponsor: no party word, no "Sponsor +"', { sponsors: undefined }, [co('R', 'A1')], /^1 active cosponsor$/, null],
+    ['a sponsor and one cosponsor of the same party: single-party', {}, [co('R', 'A1')], /^Single-party\. Sponsor \+ 1 active cosponsor$/, 'Single-party'],
+    ['cosponsors of both parties: bipartisan, plural', { sponsors: undefined }, [co('R', 'A1'), co('D', 'B1')], /^Bipartisan\. 2 active cosponsors$/, 'Bipartisan'],
   ])('support by party, %s', async (_name, over, cos, summary, pill) => {
     stub = stubFetch({ ...routes(), [P]: { body: billEnvelope(billDetail(over as never)) }, ...cosponsorsOf(cos) });
     await renderWithStore(<BillScreen {...props} />);
     expect((await screen.findAllByText(summary)).length).toBeGreaterThan(0);
     for (const label of ['Single-party', 'Bipartisan']) {
-      if (label === pill) expect(screen.getByText(label)).toBeTruthy();
-      else expect(screen.queryByText(label)).toBeNull();
+      if (label === pill) expect(screen.getByText(`${label}.`, { exact: false })).toBeTruthy();
+      else expect(screen.queryByText(label, { exact: false })).toBeNull();
     }
   });
 

@@ -73,7 +73,6 @@ export function CosponsorsTab({ count, state: q }: { count: number; state: Async
   if (q.error) return <Failed title={WORDS.cosponsors.failed} error={q.error} />;
   const view = billCosponsorView(q.data ?? [], filter);
   const columns = large || t.step === 'phone' ? 1 : t.step === 'tablet' ? 2 : 3;
-  // The support chart goes above the choices when it moves into this tab.
   return (
     <View style={{ gap: 16 }}>
       <RadioGroup label={SHOW_COSPONSORS} options={view.filters} value={filter} onChange={setFilter} />
