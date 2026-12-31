@@ -235,7 +235,7 @@ describe('committees', () => {
   test('key and row', () => {
     expect(c.keyOf?.({ systemCode: 'ssju00' }, 0)).toBe('ssju00');
     expect(c.row({ chamber: 'Senate', systemCode: 'ssju00', name: 'Judiciary', committeeTypeCode: 'Standing' })).toEqual({
-      href: '/committee/senate/ssju00', num: 'Senate', title: 'Judiciary', line: undefined, meta: 'Standing',
+      href: '/committee/senate/ssju00', num: 'Senate', title: 'Judiciary', line: undefined, meta: 'Standing', chamber: 'Senate', standing: true,
     });
     expect(c.row({ chamber: 'Senate', name: 'Finance Committee', parent: { name: 'Judiciary Committee' } })).toMatchObject({ title: 'Finance', line: 'Subcommittee of Judiciary' });
     expect(c.row({ chamber: 'Joint' }).title).toBe('');
@@ -314,6 +314,8 @@ describe('meetings', () => {
       line: 'A',
       status: 'Canceled',
       date: 'Mar 4, 2025',
+      day: '2025-03-04',
+      at: Date.parse('2025-03-04T15:00:00Z'),
       search: ['House'],
       meta: 'Mar 4, 2025, 10:00 AM ET · Hearing · A',
       side: [{ label: 'Cancelled', tone: 'bad' }],
@@ -472,7 +474,8 @@ describe('congresses', () => {
       title: '119th Congress',
       line: 'One regular session, one special',
       status: 'Current',
-      search: ['Session 1: Jan 3, 2025 – Dec 31, 2025', 'Session 2 (special): Jan 3, 2026 – present'],
+      // "Number or year" matches these alone, not the sessions' dates.
+      match: '119th Congress 2025 to 2027',
       meta: 'Session 1: Jan 3, 2025 – Dec 31, 2025 · Session 2 (special): Jan 3, 2026 – present',
     });
   });

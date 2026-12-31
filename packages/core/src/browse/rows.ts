@@ -32,6 +32,17 @@ export type RowModel = {
   side?: Tag[];
   /** Extra text the "Filter this page" box should match (meta that isn't one plain line). */
   search?: (string | null | undefined)[];
+  /** All the text the filter matches, in place of the fields above. */
+  match?: string;
+  // What ./groups groups by.
+  /** A committee's chamber ("House"), its parent's key, and whether it is a standing one. */
+  chamber?: string;
+  parent?: string;
+  standing?: boolean;
+  /** A meeting's Eastern day ("2026-12-23") and moment (Unix ms); unloaded: its record failed to load. */
+  day?: string;
+  at?: number;
+  unloaded?: boolean;
 };
 
 // How a list's rows render, and (optionally) how to fetch each row's detail record when
@@ -45,7 +56,7 @@ export type RowConfig<T, D = unknown> = {
 export const keyFor = <T, D>(cfg: RowConfig<T, D>, it: T, i: number) => (cfg.keyOf ? cfg.keyOf(it, i) : String(i));
 
 // The text "Filter this page" matches a row against.
-export const rowText = (r: RowModel) => lc([r.num || '', r.title || r.fallback, r.line, r.status, r.date, typeof r.meta === 'string' ? r.meta : '', ...(r.search || [])].join(' '));
+export const rowText = (r: RowModel) => lc(r.match ?? [r.num || '', r.title || r.fallback, r.line, r.status, r.date, typeof r.meta === 'string' ? r.meta : '', ...(r.search || [])].join(' '));
 
 // Fetch each row's detail (6 at a time; skipped on the DEMO_KEY). Returns the map.
 export function useRowDetails<T, D>(items: T[], cfg: RowConfig<T, D>): Map<string, D | null> {
