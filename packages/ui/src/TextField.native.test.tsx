@@ -2,6 +2,7 @@ import { describe, expect, jest, test } from '@jest/globals';
 import { StyleSheet, Text } from 'react-native';
 import { fireEvent, render, screen } from '@congress/test-utils/native';
 import { SearchField, TextField } from './TextField.native';
+import { FocusRingColor } from './native/ringColor';
 import { colors } from './tokens.generated';
 
 describe('TextField', () => {
@@ -66,7 +67,7 @@ describe('TextField', () => {
     expect(JSON.stringify(screen.toJSON())).not.toContain('outlineWidth');
   });
 
-  test('disabled and read-only are not editable; disabled is dimmed', async () => {
+  test('disabled and read-only are not editable; disabled is dashed and muted', async () => {
     await render(
       <>
         <TextField aria-label="D" isDisabled />
@@ -78,6 +79,20 @@ describe('TextField', () => {
     expect(screen.getByLabelText('D', { includeHiddenElements: true }).props.accessibilityState.disabled).toBe(true);
     expect(screen.getByLabelText('R').props.editable).toBe(false);
     expect(screen.getByLabelText('E').props.editable).toBe(true);
+    const disabled = screen.getByLabelText('D', { includeHiddenElements: true });
+    expect(StyleSheet.flatten(disabled.props.style).color).toBe(colors.light.muted);
+    expect(StyleSheet.flatten(disabled.parent!.props.style)).toMatchObject({ borderStyle: 'dashed' });
+    expect(StyleSheet.flatten(disabled.parent!.props.style).opacity).toBeUndefined();
+  });
+
+  test('the box is 48px, and its ring takes FocusRingColor', async () => {
+    await render(
+      <FocusRingColor value="#abcdef">
+        <TextField aria-label="F" />
+      </FocusRingColor>,
+    );
+    await fireEvent(screen.getByLabelText('F'), 'focus');
+    expect(StyleSheet.flatten(screen.getByLabelText('F').parent!.props.style)).toMatchObject({ minHeight: 48, outlineColor: '#abcdef' });
   });
 
   test('keyboard options pass through; autoComplete maps known hints, else off', async () => {
@@ -116,6 +131,12 @@ describe('SearchField', () => {
     expect(screen.queryByLabelText('Clear')).toBeNull();
   });
 
+  test('the clear button says "Clear"', async () => {
+    await render(<SearchField aria-label="Search" defaultValue="tax" />);
+    expect(screen.getByText('Clear')).toBeTruthy();
+    expect(screen.queryByText('\u00d7')).toBeNull();
+  });
+
   test('the clear button appears with text and clears it', async () => {
     const onChange = jest.fn();
     const onClear = jest.fn();
@@ -139,6 +160,6 @@ describe('SearchField', () => {
     await render(<SearchField aria-label="S" returnKeyType="done" autoCapitalize="sentences" />);
     expect(screen.getByLabelText('S').props.returnKeyType).toBe('done');
     expect(screen.getByLabelText('S').props.autoCapitalize).toBe('sentences');
-    expect(StyleSheet.flatten(screen.getByLabelText('S').props.style).minHeight).toBe(42);
+    expect(StyleSheet.flatten(screen.getByLabelText('S').props.style).minHeight).toBe(46);
   });
 });

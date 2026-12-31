@@ -10,7 +10,7 @@ export type Option<K extends string> = { id: K; label: string; disabled?: boolea
 export type { FieldTone };
 
 export type PickerProps<K extends string> = {
-  /** Visible caps label; give aria-label instead when there is none. */
+  /** Visible label; give aria-label instead when there is none. */
   label?: ReactNode;
   'aria-label'?: string;
   options: Option<K>[];

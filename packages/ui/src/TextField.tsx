@@ -10,7 +10,6 @@ import {
   type SearchFieldProps as RACSearchFieldProps,
   type TextFieldProps as RACTextFieldProps,
 } from 'react-aria-components';
-import { Close } from './icons';
 import { cx, fieldBox, fieldBoxFor, fieldLabel, fieldLabelFor, focusRingFor, inputFocus, inputFocusFor, type FieldTone } from './styles';
 import type { FieldProps } from './TextField.types';
 
@@ -20,11 +19,11 @@ export type SearchFieldProps = Omit<RACSearchFieldProps, 'className' | 'children
 // A labelled text input (filters, "Go to bill").
 export function TextField({ label, description, placeholder, size, className, inputClassName, ...props }: TextFieldProps) {
   return (
-    <RACTextField {...props} className={cx('flex flex-col gap-1', className)}>
+    <RACTextField {...props} className={cx('flex flex-col gap-2', className)}>
       {label && <Label className={fieldLabel}>{label}</Label>}
       <Input placeholder={placeholder} size={size} className={cx(fieldBox, inputFocus, inputClassName)} />
       {description && (
-        <Text slot="description" className="text-small text-muted">
+        <Text slot="description" className="text-caption text-muted">
           {description}
         </Text>
       )}
@@ -44,27 +43,27 @@ export function SearchField({
   ...props
 }: SearchFieldProps) {
   return (
-    <RACSearchField {...props} className={cx('group flex flex-col gap-1', className)}>
+    <RACSearchField {...props} className={cx('group flex flex-col gap-2', className)}>
       {label && <Label className={fieldLabelFor(tone)}>{label}</Label>}
       <div className="relative flex">
         <Input
           placeholder={placeholder}
           size={size}
-          className={cx(fieldBoxFor(tone), inputFocusFor(tone), 'w-full pr-9 [&::-webkit-search-cancel-button]:hidden', inputClassName)}
+          className={cx(fieldBoxFor(tone), inputFocusFor(tone), 'w-full pr-20 [&::-webkit-search-cancel-button]:hidden', inputClassName)}
         />
         <Button
           aria-label="Clear"
           className={cx(
-            'absolute inset-y-0 right-0 flex w-9 cursor-pointer items-center justify-center border-0 bg-transparent group-data-empty:hidden',
-            tone === 'navy' ? 'text-on-navy-muted data-hovered:text-on-navy' : 'text-muted data-hovered:text-ink',
+            'absolute inset-y-0 right-0 flex min-w-11 cursor-pointer items-center justify-center border-0 bg-transparent px-3 font-sans text-small underline underline-offset-4 group-data-empty:hidden data-disabled:hidden',
+            tone === 'navy' ? 'text-on-navy-muted data-hovered:decoration-2' : 'text-accent data-hovered:decoration-2',
             focusRingFor(tone),
           )}
         >
-          <Close />
+          Clear
         </Button>
       </div>
       {description && (
-        <Text slot="description" className="text-small text-muted">
+        <Text slot="description" className="text-caption text-muted">
           {description}
         </Text>
       )}

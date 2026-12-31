@@ -1,26 +1,31 @@
 import type { TextStyle, ViewStyle } from 'react-native';
 import type { FieldTone } from '../classes';
-import { MIN_TOUCH, type Theme } from './theme';
+import type { Theme } from './theme';
 
 // The native counterparts of classes.ts' fieldBox / fieldBoxNavy / fieldLabel: the box of a
-// text input or select trigger, its text, and the caps label over it.
+// text input or select trigger (square, 48px, dashed when disabled), its text, and the
+// label over it.
 
-export function fieldBox(t: Theme, tone: FieldTone = 'default'): ViewStyle {
+export const FIELD_HEIGHT = 48;
+
+export function fieldBox(t: Theme, tone: FieldTone = 'default', disabled = false): ViewStyle {
   return {
-    minHeight: MIN_TOUCH,
+    minHeight: FIELD_HEIGHT,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-    borderRadius: t.radii.control,
+    borderRadius: 0,
     borderWidth: 1,
+    borderStyle: disabled ? 'dashed' : 'solid',
     borderColor: tone === 'navy' ? t.colors.navyLine : t.colors.borderStrong,
     backgroundColor: tone === 'navy' ? t.colors.navyField : t.colors.surface,
-    paddingHorizontal: 10,
+    paddingHorizontal: 12,
   };
 }
 
-export function fieldText(t: Theme, tone: FieldTone = 'default'): TextStyle {
-  return { ...t.text('control'), color: tone === 'navy' ? t.colors.onNavy : t.colors.text };
+export function fieldText(t: Theme, tone: FieldTone = 'default', disabled = false): TextStyle {
+  if (disabled) return { ...t.text('body'), color: fieldPlaceholder(t, tone) };
+  return { ...t.text('body'), color: tone === 'navy' ? t.colors.onNavy : t.colors.text };
 }
 
 export function fieldPlaceholder(t: Theme, tone: FieldTone = 'default'): string {
@@ -28,15 +33,18 @@ export function fieldPlaceholder(t: Theme, tone: FieldTone = 'default'): string 
 }
 
 export function fieldLabel(t: Theme, tone: FieldTone = 'default'): TextStyle {
-  return { ...t.text('label'), textTransform: 'uppercase', color: tone === 'navy' ? t.colors.onNavyMuted : t.colors.muted };
+  return { ...t.text('bodyStrong'), color: tone === 'navy' ? t.colors.onNavyMuted : t.colors.text };
 }
 
-/** The keyboard focus ring of a field: the theme's (accent), on-masthead on the masthead. */
-export const fieldRing = (t: Theme, tone: FieldTone = 'default'): ViewStyle =>
-  tone === 'navy' ? { ...t.focusRing, outlineColor: t.colors.onMasthead } : t.focusRing;
+/**
+ * The keyboard focus ring of a field: the theme's (accent, or `color` from FocusRingColor);
+ * on the masthead, on-masthead inside the box.
+ */
+export const fieldRing = (t: Theme, tone: FieldTone = 'default', color?: string | null): ViewStyle =>
+  tone === 'navy' ? { ...t.focusRing, outlineColor: t.colors.onMasthead, outlineOffset: -3 } : color ? { ...t.focusRing, outlineColor: color } : t.focusRing;
 
 /** The ring an input shows while focused (inputFocus on the web). */
-export const focusedField = (t: Theme, tone: FieldTone = 'default'): ViewStyle => ({
-  ...fieldRing(t, tone),
-  borderColor: tone === 'navy' ? t.colors.onMasthead : t.colors.accent,
-});
+export const focusedField = (t: Theme, tone: FieldTone = 'default', color?: string | null): ViewStyle => {
+  const ring = fieldRing(t, tone, color);
+  return { ...ring, borderColor: ring.outlineColor };
+};

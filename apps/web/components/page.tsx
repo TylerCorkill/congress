@@ -322,7 +322,7 @@ export function CongressPicker({ congress, first = FIRST_CONGRESS, className }: 
   return (
     <Select
       label="Congress"
-      className={cx('[&_button]:min-h-11', className)}
+      className={className}
       options={options.sort((a, b) => b - a).map((c) => ({ id: String(c), label: congressLabel(c) }))}
       value={String(congress)}
       onChange={(c) => {

@@ -237,6 +237,32 @@ describe('Select and ComboBox', () => {
     await user.click(await screen.findByRole('option', { name: 'All' }));
     expect(onChange).toHaveBeenLastCalledWith('');
   });
+  test('Select: 48px trigger, 44px options, the selected one bold with a bar and no check mark', async () => {
+    const user = userEvent.setup();
+    render(<Select label="Chamber" options={options} value="hr" onChange={jest.fn()} />);
+    const trigger = screen.getByRole('button', { name: /Chamber/ });
+    expect(trigger).toHaveClass('min-h-12', 'px-3', 'rounded-none', 'border-line-strong', 'data-disabled:border-dashed');
+    expect(trigger.className).not.toMatch(/opacity/);
+    expect(screen.getByText('Chamber', { selector: 'label, label *, span' })).not.toHaveClass('uppercase');
+    await user.click(trigger);
+    const selected = await screen.findByRole('option', { name: 'House' });
+    expect(selected).toHaveClass('min-h-11', 'data-selected:font-bold', 'data-selected:shadow-[inset_3px_0_0_var(--accent)]');
+    expect(selected.querySelector('svg')).toBeNull();
+    expect(selected).toHaveTextContent(/^House$/);
+    const popover = screen.getByRole('listbox').parentElement!;
+    expect(popover).toHaveClass('rounded-none', 'border-line-strong');
+    expect(popover.className).not.toMatch(/shadow/);
+  });
+  test('ComboBox: 48px box, no check mark in its list', async () => {
+    const user = userEvent.setup();
+    render(<ComboBox label="State" options={options} value="hr" onChange={jest.fn()} />);
+    const input = screen.getByRole('combobox', { name: /State/ });
+    expect(input).toHaveClass('min-h-12');
+    await user.click(input);
+    const selected = await screen.findByRole('option', { name: 'House' });
+    expect(selected).toHaveClass('min-h-11');
+    expect(selected.querySelector('svg')).toBeNull();
+  });
   test('Select: placeholder with null value, navy tone, disabled, aria-label', () => {
     const { rerender } = render(<Select aria-label="Pick" options={options} value={null} onChange={jest.fn()} placeholder="Choose" tone="navy" className="sel" />);
     const trigger = screen.getByRole('button', { name: /Pick/ });
@@ -331,7 +357,11 @@ describe('TextField and SearchField', () => {
     const input = screen.getByRole('searchbox', { name: 'Search' });
     expect(input).toHaveAccessibleDescription('Find');
     await user.type(input, 'tax');
-    await user.click(screen.getByRole('button', { name: 'Clear' }));
+    expect(input).toHaveClass('min-h-12');
+    const clear = screen.getByRole('button', { name: 'Clear' });
+    expect(clear).toHaveTextContent(/^Clear$/);
+    expect(clear.querySelector('svg')).toBeNull();
+    await user.click(clear);
     expect(input).toHaveValue('');
     expect(onClear).toHaveBeenCalledTimes(1);
     await user.type(input, 'x{Escape}');

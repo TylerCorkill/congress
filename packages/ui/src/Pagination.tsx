@@ -71,7 +71,7 @@ export function Pagination({
         </LinkButton>
       </span>
       {sizes && onSizeChange && (
-        <span className="flex items-center gap-2 text-control text-muted max-md:hidden [&_button]:min-h-11 [&_button]:px-3">
+        <span className="flex items-center gap-2 text-control text-muted max-md:hidden">
           Per page
           <Select
             aria-label="Results per page"

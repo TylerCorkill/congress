@@ -450,7 +450,7 @@ describe('CongressPicker', () => {
     expect(navigator.push).toHaveBeenCalledWith('/votes?session=2', { scroll: false });
   });
 
-  test('can be chosen with the keyboard, and is at least 44px tall', async () => {
+  test('can be chosen with the keyboard, and is at least 48px tall', async () => {
     const user = userEvent.setup();
     const now = currentCongress();
     const { navigator } = renderWithStore(<CongressPicker congress={now} />);
@@ -460,7 +460,7 @@ describe('CongressPicker', () => {
     await user.keyboard('{ArrowDown}{Enter}');
     expect(navigator.push).toHaveBeenCalledWith(`/?congress=${now - 1}`, { scroll: false });
     // jsdom lays nothing out: the height is the class on the trigger.
-    expect(picker().closest('[class*="min-h-11"]')).toHaveClass('[&_button]:min-h-11');
+    expect(picker()).toHaveClass('min-h-12');
   });
 
   test('offers the first Congress onwards, newest first, with their years', async () => {
