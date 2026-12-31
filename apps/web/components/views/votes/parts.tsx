@@ -27,12 +27,15 @@ export { useSenateBioguide } from '@congress/core/views/rollCall';
 // Party / Yea / Nay / (Present) / Not voting.
 export function PartyTable({ rows }: { rows: PartyTotals[] }) {
   const present = rows.some((r) => r.present);
-  const cols = present ? 'grid-cols-[minmax(0,1fr)_56px_56px_64px_80px]' : 'grid-cols-[minmax(0,1fr)_64px_64px_88px]';
+  // Narrower columns on a phone, so the party pill ("Independents") keeps its width.
+  const cols = present
+    ? 'grid-cols-[minmax(0,1fr)_32px_32px_64px_56px] md:grid-cols-[minmax(0,1fr)_56px_56px_64px_80px]'
+    : 'grid-cols-[minmax(0,1fr)_40px_40px_72px] md:grid-cols-[minmax(0,1fr)_64px_64px_88px]';
   const head = ['Party', 'Yea', 'Nay', ...(present ? ['Present'] : []), 'Not voting'];
   return (
     <Panel padded={false} className="flex-[1_1_380px] overflow-hidden">
       <div role="table" aria-label="Votes by party">
-        <div role="row" className={cx('grid gap-3 bg-surface-2 px-5 py-3 text-label tracking-caps text-muted uppercase', cols)}>
+        <div role="row" className={cx('grid gap-2 bg-surface-2 px-3 py-3 md:gap-3 md:px-5 text-label tracking-caps text-muted uppercase', cols)}>
           {head.map((h, i) => (
             <span key={h} role="columnheader" className={i ? 'text-right' : undefined}>
               {h}
@@ -40,7 +43,7 @@ export function PartyTable({ rows }: { rows: PartyTotals[] }) {
           ))}
         </div>
         {rows.map((r) => (
-          <div key={r.party} role="row" className={cx('num grid gap-3 border-t border-line px-5 py-3 text-body', cols)}>
+          <div key={r.party} role="row" className={cx('num grid gap-2 border-t border-line px-3 py-3 text-body md:gap-3 md:px-5', cols)}>
             <span role="cell">
               <Party party={r.party}>{PARTY_NAME[r.party]}</Party>
             </span>
