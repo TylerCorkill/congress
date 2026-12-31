@@ -102,6 +102,11 @@ describe('margin bars', () => {
     // Months closer than a label apart are skipped, not every month after the first.
     expect(months.length).toBeGreaterThanOrEqual(4);
   });
+  test('the margin labels keep room for their text at the phone app\'s largest chart size', () => {
+    const labels = flat(marginBarsScene({ bars: [bar('2025-01-10', 320)] }, 300).marks).filter((m) => m.kind === 'text' && m.anchor === 'end');
+    // "+400" at 13px × 1.35 is about 39px wide and ends at x.
+    for (const m of labels) expect((m as { x: number }).x).toBeGreaterThanOrEqual(40);
+  });
   test('table', () => {
     expect(marginBarsTable({ bars: [bar('2025-01-10', 5), bar('2025-01-11', -2), bar('2025-01-12', 0)] }).rows).toEqual([
       ['Jan 10, 2025', 'House', '+5'],
