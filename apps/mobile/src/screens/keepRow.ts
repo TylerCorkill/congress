@@ -17,9 +17,11 @@ export const FOLLOW_MS = 1000;
 
 // Which row is at the top, to go back to it when the width changes. With the header still in
 // view the offset is left alone, so the heading stays put.
-export function useKeepRow<T>(list: RefObject<FlatList<T> | null>, count: number) {
+// `ids` (for a list whose items change with the width, such as rows of cells): what each item
+// holds, so that the place is found again however they are dealt out.
+export function useKeepRow<T>(list: RefObject<FlatList<T> | null>, count: number, ids?: string[][]) {
   const { width } = useWindowDimensions();
-  const at = useRef({ offset: 0, header: 0, row: 0 });
+  const at = useRef<{ offset: number; header: number; row: number; id?: string }>({ offset: 0, header: 0, row: 0 });
   const moving = useRef(false);
   const settle = useRef<ReturnType<typeof setTimeout>>(undefined);
   // From a change of width until the reader drags the list again, the row stays the one
@@ -27,18 +29,28 @@ export function useKeepRow<T>(list: RefObject<FlatList<T> | null>, count: number
   // up the list with every rotation.
   const held = useRef(false);
   const quiet = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const idsNow = useRef(ids);
   const [onViewableItemsChanged] = useState(() => ({ viewableItems }: Parameters<NonNullable<FlatListProps<unknown>['onViewableItemsChanged']>>[0]) => {
     const first = viewableItems[0]?.index;
     if (held.current || first == null) return;
     clearTimeout(settle.current);
-    settle.current = setTimeout(() => (at.current.row = first), ROW_SETTLE_MS);
+    // Read now: by the time it has settled, the items may have been dealt out again.
+    const id = idsNow.current?.[first]?.[0];
+    settle.current = setTimeout(() => Object.assign(at.current, { row: first, id }), ROW_SETTLE_MS);
   });
   // The list can get shorter while a timer runs (a filter, the search, a new page), and
   // FlatList throws on a row it no longer has.
   const rowsNow = useRef(count);
   useEffect(() => {
     rowsNow.current = count;
+    idsNow.current = ids;
   });
+  // The item that now holds what was at the top.
+  const placeOf = useCallback(() => {
+    const { row, id } = at.current;
+    const found = id === undefined ? -1 : idsNow.current!.findIndex((held) => held.includes(id));
+    return found < 0 ? row : found;
+  }, []);
   const retry = useRef<ReturnType<typeof setTimeout>>(undefined);
   const retried = useRef(false);
   useEffect(
@@ -62,14 +74,14 @@ export function useKeepRow<T>(list: RefObject<FlatList<T> | null>, count: number
     quiet.current = setTimeout(() => {
       moving.current = false;
       retried.current = false;
-      toRow(at.current.row);
+      toRow(placeOf());
     }, FOLLOW_MS);
-  }, [toRow]);
+  }, [toRow, placeOf]);
   const before = useRef(width);
   useEffect(() => {
     if (before.current === width) return;
     before.current = width;
-    const { offset, header, row } = at.current;
+    const { offset, header } = at.current;
     if (offset <= header) return;
     moving.current = true;
     clearTimeout(retry.current);
@@ -77,18 +89,18 @@ export function useKeepRow<T>(list: RefObject<FlatList<T> | null>, count: number
     held.current = true;
     const timer = setTimeout(() => {
       retried.current = false;
-      toRow(row);
+      toRow(placeOf());
     }, RELAYOUT_MS);
     follow();
     return () => clearTimeout(timer);
-  }, [width, toRow, follow]);
+  }, [width, toRow, follow, placeOf]);
   return {
     onViewableItemsChanged,
     // The rows are measured at the new width a few at a time, and the first scroll goes
     // by the old heights: follow the row as they come in.
     onContentSizeChange: () => {
       if (!moving.current) return;
-      toRow(at.current.row);
+      toRow(placeOf());
       follow();
     },
     onScrollBeginDrag: () => {

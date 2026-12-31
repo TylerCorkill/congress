@@ -93,7 +93,10 @@ const listitem = (link: unknown) => {
 };
 const direction = () => (StyleSheet.flatten(listitem(screen.getAllByTestId('collection-row')[0]).props.style as never) as { flexDirection?: string }).flexDirection;
 
+const OWN_LAYOUT = ['committees', 'meetings', 'summaries', 'congresses'];
+
 describe.each(CASES)('CollectionScreen: $key', (c) => {
+  const filterLabel = COLLECTIONS[c.key].filterLabel || 'Filter this page';
   const page = (params: Record<string, string> = {}) => <CollectionScreen colKey={c.key} params={{ ...(c.sub ? { sub: c.sub } : {}), ...params }} />;
 
   test.each([320, 390, 820].flatMap((w) => [1, Math.fround(1.3), 2].map((s) => [w, s] as const)))('at %d and text size %d: title, rows, filters and the way out', async (width, fontScale) => {
@@ -103,9 +106,10 @@ describe.each(CASES)('CollectionScreen: $key', (c) => {
     await loaded();
     expect(screen.getByRole('header', { name: COLLECTIONS[c.key].title })).toBeTruthy();
     expect(screen.getByText(COLLECTIONS[c.key].blurb)).toBeTruthy();
-    expect(screen.getByLabelText('Filter this page')).toBeTruthy();
+    expect(screen.getByLabelText(filterLabel)).toBeTruthy();
     expect(screen.getByRole('link', { name: 'Open this list on congress.gov' })).toBeTruthy();
-    expect(direction()).toBe(width >= 700 && fontScale === 1 ? 'row' : 'column');
+    // The four with layouts of their own have their columns tested below.
+    if (!OWN_LAYOUT.includes(c.key)) expect(direction()).toBe(width >= 700 && fontScale === 1 ? 'row' : 'column');
     expect(StyleSheet.flatten(screen.getByTestId('collection-list').props.contentContainerStyle)).toMatchObject({ padding: width >= 700 ? 32 : 16 });
   });
 
@@ -136,10 +140,10 @@ describe.each(CASES)('CollectionScreen: $key', (c) => {
     stub = stubFetch(routesFor(c, whole ? 1 : 600, false));
     const { navigator } = await renderWithStore(page());
     await loaded();
-    await fireEvent.changeText(screen.getByLabelText('Filter this page'), 'qqqqqq');
+    await fireEvent.changeText(screen.getByLabelText(filterLabel), 'qqqqqq');
     expect(screen.getByText('Nothing on this page matches. Try a shorter word.')).toBeTruthy();
     await waitFor(() => expect(screen.queryByTestId('collection-row')).toBeNull());
-    await fireEvent.changeText(screen.getByLabelText('Filter this page'), '');
+    await fireEvent.changeText(screen.getByLabelText(filterLabel), '');
     if (whole) {
       expect(screen.queryByText(/^Showing /)).toBeNull();
       expect(screen.queryByRole('link', { name: 'Next page' })).toBeNull();
