@@ -81,7 +81,8 @@ export function DataTableView({ table }: { table: DataTable }) {
   return (
     <View accessibilityLabel={table.caption} style={{ borderWidth: StyleSheet.hairlineWidth, borderColor: t.colors.border, borderRadius: t.radii.control, overflow: 'hidden' }}>
       <ScrollView horizontal={!!minW} scrollEnabled={!!minW}>
-        <View style={{ minWidth: minW, flexGrow: 1 }}>
+        {/* A definite width, or the flex cells size to their text and the columns don't line up. */}
+        <View style={{ width: minW, flexGrow: 1 }}>
           <View accessibilityRole="header" style={[styles.row, { backgroundColor: t.colors.surface2 }]}>
             {table.columns.map((c, i) => (
               <Text key={i} style={[cell, styles.cell, { color: t.colors.text, textAlign: table.numeric?.[i] ? 'right' : 'left' }, t.text('small', { weight: 600 }), i === 0 && styles.first]}>
