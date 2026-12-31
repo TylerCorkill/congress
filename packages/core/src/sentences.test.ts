@@ -1,6 +1,6 @@
 import { describe, expect, it } from '@jest/globals';
-import { ACTION_EXAMPLES, OFFICIAL } from './sentences.examples';
-import { actionSentence, withDate } from './sentences';
+import { ACTION_EXAMPLES, HISTORY_EXAMPLES, OFFICIAL } from './sentences.examples';
+import { actionSentence, billStatus, rowStatus, withDate } from './sentences';
 
 const NOW = new Date('2026-12-31T12:00:00Z');
 
@@ -137,5 +137,90 @@ describe('the words', () => {
     expect(actionSentence({ text: 'Presented to President.' }, bill, { dated: true, now })?.text).toBe('Congress sent it to the President.');
     expect(withDate('It became law.', '2025-07-04T00:00:00Z', now)).toBe('It became law on July\u00a04, 2025.');
     expect(withDate('It became law.', '2026-07-04', NOW)).toBe('It became law on July\u00a04.');
+  });
+});
+
+const spaced = (text?: string) => text?.replaceAll('\u00a0', ' ');
+
+describe('rowStatus against the saved examples', () => {
+  it.each(ACTION_EXAMPLES.map((e) => [`${e.congress}/${e.type}/${e.number} ${e.text}`, e] as const))('%s', (_, e) => {
+    const row = rowStatus(e, { text: e.text, actionDate: e.date });
+    if (e.kind === 'empty') expect(row).toBeNull();
+    else if (e.sentence === OFFICIAL) expect(row).toEqual({ text: e.text.trim(), plain: false });
+    else expect(row).toEqual({ text: e.row ?? e.sentence, plain: true });
+  });
+});
+
+describe('a bill’s status against the saved histories', () => {
+  it.each(HISTORY_EXAMPLES.map((h) => [`${h.congress}/${h.type}/${h.number}`, h] as const))('%s', (_, h) => {
+    const header = billStatus(h, h.actions.map((a) => ({ text: a.text, actionDate: a.date })), new Date(`${h.today}T12:00:00Z`));
+    expect(header?.text).toBe(h.sentence);
+    const row = rowStatus(h, h.latestAction);
+    expect(row?.text).toBe(h.row === OFFICIAL ? h.latestAction?.text : h.row);
+    expect(row?.plain).toBe(h.row !== OFFICIAL);
+  });
+});
+
+describe('billStatus', () => {
+  const bill = { type: 'hr', congress: 119, currentCongress: 119, introducedDate: '2026-01-05' };
+  const status = (texts: string[], extra: Partial<typeof bill> & { laws?: unknown[] } = {}) => {
+    const actions = texts.map((text, i) => ({ text, actionDate: `2026-03-${String(20 - i).padStart(2, '0')}` }));
+    return spaced(billStatus({ ...bill, ...extra }, actions, NOW)?.text);
+  };
+  const reconsider = 'Motion to reconsider laid on the table Agreed to without objection.';
+  const passed = 'On passage Passed by voice vote.';
+  const failed = 'On passage Failed by voice vote.';
+
+  it('reads a motion to reconsider as whatever the vote before it was', () => {
+    expect(status([reconsider, failed])).toBe('It did not pass the House on March 19.');
+    expect(status([reconsider, passed])).toBe('The House passed it on March 19. It now goes to the Senate.');
+  });
+
+  it('shows the pocket veto', () => {
+    expect(status(['Pocket vetoed by President.', 'Presented to President.'])).toBe(
+      'The President did not sign it, so it did not become law.',
+    );
+  });
+
+  it('shows official text for passage or a veto in words it does not know', () => {
+    for (const text of ['Signed by President.', 'Passed House over veto by some means.', 'Failed to report favorably.']) {
+      expect(status([text, 'Presented to President.'])).toBe(text);
+    }
+    expect(status(['Rule H. Res. 5 passed House.', 'On motion to recommit Failed by voice vote.', passed])).toBe(
+      'The House passed it on March 18. It now goes to the Senate.',
+    );
+  });
+
+  it('keeps the passage when the first chamber acts again, but not over a failure', () => {
+    expect(status(['Laid on the table.', passed])).toBe('The House passed it on March 19. It now goes to the Senate.');
+    expect(status([failed, passed])).toBe('It did not pass the House on March 20.');
+  });
+
+  it('opens with the passage for a step in the other chamber, even one that names none', () => {
+    expect(status(['Referred to the Subcommittee on Health.', 'Received in the Senate.', passed])).toBe(
+      'The House passed it on March 18. It was sent to a subcommittee on March 20.',
+    );
+    expect(status(['Received in the Senate.'])).toBe('The House passed it. The Senate has received it.');
+  });
+
+  it('says a law from the laws field alone, and over a veto when there was one', () => {
+    expect(status([passed], { laws: [{}] })).toBe('It became law.');
+    expect(status(['Became Public Law No: 119-1.', 'Vetoed by President.'])).toBe(
+      "It became law over the President's veto on March 20.",
+    );
+    expect(billStatus({ ...bill, laws: [{}] }, [{}], NOW)?.text).toBe('It became law.');
+    expect(rowStatus({ ...bill, laws: [{}] }, { text: passed })?.text).toBe('It became law.');
+  });
+
+  it('falls back to the newest action, then the introduced date, then nothing', () => {
+    expect(billStatus(bill, [{ text: 'Star Print ordered.' }, { text: 'Conference held.' }], NOW)).toEqual({
+      text: 'Star Print ordered.',
+      plain: false,
+    });
+    expect(status([])).toBe('It was introduced on January 5.');
+    expect(status([''])).toBe('It was introduced on January 5.');
+    expect(billStatus({ ...bill, introducedDate: undefined }, [], NOW)).toBeNull();
+    expect(rowStatus(bill, null)?.text).toBe('It was introduced.');
+    expect(rowStatus({ ...bill, introducedDate: undefined }, undefined)).toBeNull();
   });
 });

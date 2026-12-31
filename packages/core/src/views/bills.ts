@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import { congressApi, useGetBillsByCongressAndBillTypeQuery, useGetBillsByCongressQuery, useGetLawsByCongressQuery } from '@congress/api/generated';
 import type { BillDetail, BillListItem } from '@congress/api/types';
-import type { SponsorLike } from '../bills';
+import { withStatus, type BillLike, type SponsorLike } from '../bills';
 import { usePooledDetails } from '../fetching';
 import { type BillChamber, currentCongress, fmtDate, isBillChamber, isBillType, label, ordinal, PAGE_SIZE, TYPE_LABEL, TYPE_NAME, typeInChamber } from '../format';
 import type { BillsParams } from '../routeParams';
@@ -114,7 +114,7 @@ export function useBillsView({ congress, chamber, type, sort: sortParam, offset,
   const byType = useGetBillsByCongressAndBillTypeQuery({ ...page, ...dates, billType: isBillType(type) ? type : 'hr' }, { skip: !isBillType(type) });
   const all = useGetBillsByCongressQuery({ ...page, ...dates }, { skip: type === 'law' || isBillType(type) });
   const query = type === 'law' ? laws : isBillType(type) ? byType : all;
-  const bills = useMemo(() => (query.data?.bills || []) as BillListItem[], [query.data]);
+  const bills = useMemo(() => ((query.data?.bills || []) as (BillListItem & BillLike)[]).map(withStatus), [query.data]);
   const total = query.data?.pagination?.count ?? bills.length;
   // While the next page or filter loads, the previous rows stay (dimmed).
   const stale = query.isFetching && !query.currentData;
@@ -139,7 +139,7 @@ export function useBillsView({ congress, chamber, type, sort: sortParam, offset,
   const needle = q.trim().toLowerCase();
   const ordered = cfg.compare ? [...bills].sort((a, b) => cfg.compare!(a, b, details)) : bills;
   const shown = needle
-    ? ordered.filter((b) => `${label(b.type, b.number)} ${b.title} ${b.latestAction?.text} ${details.get(billKey(b))?.sponsor?.fullName ?? ''}`.toLowerCase().includes(needle))
+    ? ordered.filter((b) => `${label(b.type, b.number)} ${b.title} ${b.latestAction?.text} ${b.status?.text ?? ''} ${details.get(billKey(b))?.sponsor?.fullName ?? ''}`.toLowerCase().includes(needle))
     : ordered;
   const counted = bills.filter((b) => details.has(billKey(b))).length;
 

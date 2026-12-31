@@ -1,5 +1,5 @@
 import { describe, expect, test } from '@jest/globals';
-import { billStage, sponsorName, sponsorTag, stageText, supportersText } from './bills';
+import { billStage, sponsorName, sponsorTag, stageText, supportersText, withStatus } from './bills';
 
 test('stageText renames only Committee and Law', () => {
   expect(stageText('Committee')).toBe('In committee');
@@ -46,4 +46,10 @@ test('billStage', () => {
   expect(billStage({ laws: [{}] })).toBe('Law');
   expect(billStage({ laws: [], latestAction: { text: 'Passed House' } })).toBe('Passed House');
   expect(billStage({})).toBe('Introduced');
+});
+
+test('withStatus adds the row sentence, from what the row has', () => {
+  expect(withStatus({ type: 'HR', congress: 119, laws: [{}] }).status).toEqual({ text: 'It became law.', plain: true });
+  expect(withStatus({ latestAction: { text: 'Star Print ordered.' } }).status).toEqual({ text: 'Star Print ordered.', plain: false });
+  expect(withStatus({}).status).toBeNull();
 });

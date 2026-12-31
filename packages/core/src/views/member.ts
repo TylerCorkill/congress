@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { congressApi, useGetMemberByBioguideIdQuery, useGetMemberCosponsoredLegislationQuery, useGetMemberSponsoredLegislationQuery } from '@congress/api/generated';
 import type { MemberDetail, SponsoredItem } from '@congress/api/types';
+import { withStatus, type BillLike } from '../bills';
 import { allPages, useAsync, useNow } from '../fetching';
 import { areaOf, FIRST_CONGRESS, itemOf } from '../fingerprint';
 import { ordinal, PAGE_SIZE, PARTY_NAME, partyKey, stateCode, STATES, type PartyKey } from '../format';
@@ -79,7 +80,7 @@ export function useMember({ id, tab, offset, fp }: MemberParams) {
     pageSize: PAGE_SIZE,
     /** The fingerprint tile picked, and the list it swapped in. */
     fpPick,
-    filtered,
+    filtered: filtered && { ...filtered, bills: filtered.bills.map((b) => withStatus(b as SponsoredItem & BillLike)) },
     /** "Show N more" of a picked list. */
     showMore: () => setFiltered((f) => (f ? { ...f, shown: f.shown + FILTER_PAGE } : f)),
     clearPick,
@@ -117,7 +118,7 @@ export function useMember({ id, tab, offset, fp }: MemberParams) {
   const party = m.partyHistory?.[m.partyHistory.length - 1]?.partyName || '';
   const listData = tab === 'sponsored' ? sponsoredQ.data?.sponsoredLegislation : cosponsoredQ.data?.cosponsoredLegislation;
   // Amendments come back with no bill type; leave them out of the bill list.
-  const bills = (listData || []).filter((b) => b.type && b.number);
+  const bills = (listData || []).filter((b) => b.type && b.number).map((b) => withStatus(b as SponsoredItem & BillLike));
   const linked: LinkedGroup[] = [
     { section: 'Delegation', items: code ? [{ label: `Members from ${m.state}`, href: withParams('/members', { state: code }) }] : [] },
     {

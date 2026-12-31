@@ -4,7 +4,7 @@
 // en-US whatever the reader's locale. Shared by the web and native apps.
 
 import { sentenceDate } from './voteSentences';
-import { isAgreedTo, originChamber, otherChamber, readWording, type Chamber, type Outcome, type Wording } from './wordings';
+import { cleanText, isAgreedTo, originChamber, otherChamber, readWording, type Chamber, type Outcome, type Wording } from './wordings';
 
 export type { Chamber, Outcome } from './wordings';
 
@@ -89,4 +89,90 @@ export function actionSentence(action: SentenceAction, bill: SentenceBill, { dat
   // when it didn't: neither takes one.
   if (dated && now && outcome !== 'received' && outcome !== 'pocketVetoed') text = withDate(text, action.actionDate, now);
   return { text, plain: true, changes: true, outcome, chamber };
+}
+
+/** What a page shows for a bill's status: our sentence, or the official text. */
+export type BillStatus = { text: string; plain: boolean };
+
+export type StatusBill = SentenceBill & {
+  /** Set once the bill is law; wins over the actions. */
+  laws?: readonly unknown[];
+  introducedDate?: string;
+};
+
+type Read = ActionSentence & { date?: string };
+
+// Actions about the measure as a whole that end its route: they need no word on passage.
+const STANDS_ALONE: Outcome[] = ['presented', 'vetoed', 'pocketVetoed', 'overrideFailed', 'law'];
+const PASSAGE: Outcome[] = ['passed', 'passedWithChanges', 'agreed', 'agreedWithChanges'];
+// Words that may mean the status has moved on, in a wording we don't know.
+const MOVED = /\b(?:passed|passage|failed|veto(?:ed)?|signed by (?:the )?president)\b/i;
+// ... unless they are about something else: another measure, a motion or an amendment.
+const STEP = /^(?:Rule H\. Res\.|(?:On )?[Mm]otion (?:to(?! suspend)|by)|On ordering|On agreeing to the amendment|Point of order)|\bAmdt\b|\bamendment SA\b/;
+
+const plain = (text: string): BillStatus => ({ text, plain: true });
+
+// The first chamber's passage, as the opening of what the second did with it.
+const opening = (bill: SentenceBill) => {
+  const chamber = originChamber(bill.type);
+  return `The ${chamber} ${isAgreedTo(bill.type) ? 'agreed to' : 'passed'} it.`;
+};
+
+// Whether an action is the second chamber acting on a bill that has left the first.
+const inSecond = (a: ActionSentence, bill: SentenceBill) =>
+  a.chamber !== undefined && a.chamber !== originChamber(bill.type) && !STANDS_ALONE.includes(a.outcome) && !/^[hs]res$/i.test(bill.type);
+
+const introduced = (bill: StatusBill, options: SentenceOptions): BillStatus | null => {
+  if (!bill.introducedDate) return null;
+  const { dated, now } = options;
+  return plain(dated && now ? withDate('It was introduced.', bill.introducedDate, now) : 'It was introduced.');
+};
+
+/** For list rows: from the latest action alone. It may say less than billStatus, never otherwise. */
+export function rowStatus(bill: StatusBill, latestAction: SentenceAction | null | undefined): BillStatus | null {
+  if (bill.laws?.length) return plain('It became law.');
+  if (!latestAction?.text?.trim()) return introduced(bill, {});
+  const a = actionSentence(latestAction, bill)!;
+  if (!a.plain) return { text: a.text, plain: false };
+  return plain(inSecond(a, bill) ? `${opening(bill)} ${a.text}` : a.text);
+}
+
+/** For the bill page: from every action, newest first as the API lists them. Dated. */
+export function billStatus(bill: StatusBill, actions: readonly SentenceAction[], now: Date): BillStatus | null {
+  const options = { dated: true, now };
+  const read: Read[] = actions.flatMap((action) => {
+    const a = actionSentence(action, bill, options);
+    return a ? [{ ...a, date: action.actionDate }] : [];
+  });
+
+  const law = read.find((a) => a.outcome === 'law');
+  if (law || bill.laws?.length) {
+    // A vetoed bill that is law anyway became law over the veto.
+    const text = actions.some((a) => /vetoed by|over veto|veto message/i.test(a.text ?? ''))
+      ? "It became law over the President's veto."
+      : 'It became law.';
+    return plain(withDate(text, law?.date, now));
+  }
+
+  const newest = read.findIndex((a) => a.changes);
+  const unknown = read.slice(0, newest < 0 ? 0 : newest).find((a) => {
+    const t = cleanText(a.text);
+    return MOVED.test(t) && !STEP.test(t);
+  });
+  if (unknown) return { text: unknown.text, plain: false };
+  if (newest < 0) return read.length ? { text: read[0].text, plain: false } : introduced(bill, options);
+
+  const status = read[newest];
+  if (STANDS_ALONE.includes(status.outcome)) return plain(status.text);
+  const origin = originChamber(bill.type);
+  const passage = read.findIndex((a) => PASSAGE.includes(a.outcome) && a.chamber === origin);
+  if (passage < 0) return plain(inSecond(status, bill) ? `${opening(bill)} ${status.text}` : status.text);
+  // What happened since the first chamber passed it, in the other one. A step whose text names no
+  // chamber is taken to be there too.
+  const since = read.slice(0, passage).find((a) => a.changes && a.chamber !== origin);
+  if (!since) {
+    // A later failure in the first chamber outranks its earlier passage.
+    return plain(status.outcome === 'failed' ? status.text : read[passage].text);
+  }
+  return plain(`${withDate(opening(bill), read[passage].date, now)} ${since.text}`);
 }
