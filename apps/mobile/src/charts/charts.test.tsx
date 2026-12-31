@@ -111,6 +111,13 @@ describe('bill charts', () => {
     expect(cross.children).toHaveLength(2);
   });
 
+  test('a legend swatch can be a square', async () => {
+    await render(<Legend items={[{ color: 'var(--mark)', text: 'House', shape: 'square' }]} />);
+    const style = StyleSheet.flatten(screen.getByTestId('square', { includeHiddenElements: true }).props.style);
+    expect(style.borderRadius).toBeUndefined();
+    expect(style.width).toBe(style.height);
+  });
+
   test('AmendmentLegend lists the legend items', async () => {
     await render(<AmendmentLegend />);
     expect(screen.getAllByText(/./, { includeHiddenElements: true }).length).toBeGreaterThan(0);

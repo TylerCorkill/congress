@@ -293,14 +293,14 @@ describe('recordIssues', () => {
     ]);
     expect(out.map((o) => o.date)).toEqual(['2025-01-02', '2025-01-03']);
     expect(out[0].bar.pages).toEqual({ senate: 0, house: 0, ext: 0, digest: 0 });
-    expect(out[0].bar.tip[2]).toEqual({ table: [] });
+    expect(out[0].bar.tip[2]).toEqual({ table: [['var(--text)', 'Senate', 0], ['var(--mark)', 'House', 0], [null, 'Extensions of Remarks', 0], [null, 'Daily Digest', 0]] });
     expect(out[1].bar.pages).toEqual({ senate: 2, house: 0, ext: 0, digest: 0 });
     expect(out[1]).toMatchObject({ href: '/daily-congressional-record/171/2' });
-    expect(out[1].bar).toMatchObject({ label: 'No. 2', short: 'Jan 3' });
+    expect(out[1].bar).toMatchObject({ label: 'No. 2', short: 'Jan 3', date: '2025-01-03' });
     expect(out[1].bar.tip).toEqual([
       { head: [{ b: 'Friday, January 3, 2025' }] },
-      { text: 'Vol. 171, No. 2 · 2 pages' },
-      { table: [['var(--text)', 'Senate', 2]] },
+      { text: 'Vol. 171, No. 2' },
+      { table: [['var(--text)', 'Senate', 2], ['var(--mark)', 'House', 0], [null, 'Extensions of Remarks', 0], [null, 'Daily Digest', 0]] },
       { hint: 'Click to open the issue' },
     ]);
     const full = recordIssues([issue(3, '2025-01-04T00:00:00', [{ name: 'Senate', startPage: 'S10', endPage: 'S19' }, { name: 'House', startPage: 'H5', endPage: 'H5' }])]);

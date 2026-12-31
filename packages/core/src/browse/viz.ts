@@ -23,6 +23,8 @@ export type VizProps<T, D> = {
   details: Map<string, D | null>;
   showItems: (subset: T[] | null, note?: string) => void;
   clearSignal: number;
+  /** Where the list's page starts: 0 on the newest. */
+  offset?: number;
 };
 
 // ---------- House roll calls: party-line map ----------
@@ -295,13 +297,18 @@ export function useMeetingsViz({ congress, sub, details }: Pick<VizProps<unknown
 
 type IssueDetail = G.GetDailyCongressionalRecordIssueApiResponse;
 
-export function useRecordViz({ details }: Pick<VizProps<unknown, IssueDetail>, 'details'>) {
+/** Counts the issues drawn so far, and says no count while there are none. */
+const recordTitle = (n: number, earlier: boolean) => {
+  if (earlier) return n ? `Pages in ${n} earlier issue${n === 1 ? '' : 's'}` : 'Pages in earlier issues';
+  return n === 1 ? 'Pages in the last issue' : n ? `Pages in the last ${n} issues` : 'Pages in recent issues';
+};
+
+export function useRecordViz({ details, offset = 0 }: Pick<VizProps<unknown, IssueDetail>, 'details' | 'offset'>) {
   const list = useThrottled(useMemo(() => recordIssues(details.values()), [details]));
   const bars = useMemo(() => list.map((x) => x.bar), [list]);
   return {
-    title: 'Pages per issue',
-    blurb:
-      'How long each issue on this page ran, by section. A long Senate section usually means a floor fight; a long House section, a big vote series. Choose a bar to open the issue.',
+    title: recordTitle(bars.length, offset > 0),
+    blurb: 'Senate and House pages in each issue. Extensions of Remarks and the Daily Digest are in the table. Choose a column to open the issue.',
     list,
     bars,
   };

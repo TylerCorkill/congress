@@ -216,9 +216,9 @@ function MeetingsViz({ congress, sub, details }: VizProps<unknown, never>) {
 
 // ---------- Congressional Record ----------
 
-function RecordViz({ details }: VizProps<unknown, never>) {
+function RecordViz({ details, offset }: VizProps<unknown, never>) {
   const nav = useNavigator();
-  const v = useRecordViz({ details });
+  const v = useRecordViz({ details, offset });
   return (
     <ChartSection hideable title={v.title} blurb={v.blurb}>
       <NeedsKey>{v.list.length ? <RecordChart issues={v.bars} onSelect={(i) => nav.push(v.list[i].href)} /> : <Loading msg="Loading issues…" />}</NeedsKey>

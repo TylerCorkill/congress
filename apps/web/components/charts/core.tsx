@@ -136,14 +136,16 @@ export function Legend({ items }: { items: [color: string, text: string, style?:
 const CROSS = 'polygon(20% 0, 50% 30%, 80% 0, 100% 20%, 70% 50%, 100% 80%, 80% 100%, 50% 70%, 20% 100%, 0 80%, 30% 50%, 0 20%)';
 
 /** A core LegendItem list as <Legend> items (a ring is an outlined swatch, `ring` px thick,
- *  a cross an X). */
+ *  a cross an X, a square 14px). */
 export const legendOf = (items: LegendItem[], ring = 2): [string, string, React.CSSProperties?][] =>
   items.map((it) =>
     it.shape === 'ring'
       ? ['transparent', it.text, { boxShadow: `inset 0 0 0 ${ring}px ${it.color}` }]
       : it.shape === 'cross'
         ? [it.color, it.text, { borderRadius: 0, clipPath: CROSS }]
-        : [it.color, it.text],
+        : it.shape === 'square'
+          ? [it.color, it.text, { borderRadius: 0, width: 14, height: 14 }]
+          : [it.color, it.text],
   );
 
 // A small key/value table for tooltips, with a colored dot per row.
