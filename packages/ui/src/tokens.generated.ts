@@ -288,171 +288,441 @@ export type TypeToken = keyof typeof type.phone;
  */
 export const type = {
   phone: {
-    displayXl: {
-      fontSize: 32,
-      lineHeight: 40,
-      fontWeight: 600,
-      letterSpacing: -0.32
+    wordmark: {
+      fontSize: 36,
+      lineHeight: 39.6,
+      fontWeight: 400,
+      letterSpacing: -1.08
     },
     display: {
-      fontSize: 26,
-      lineHeight: 34,
-      fontWeight: 600,
-      letterSpacing: -0.26
+      fontSize: 42,
+      lineHeight: 47.04,
+      fontWeight: 400,
+      letterSpacing: -0.84
+    },
+    displayMd: {
+      fontSize: 32,
+      lineHeight: 36.8,
+      fontWeight: 400,
+      letterSpacing: -0.64
+    },
+    displaySm: {
+      fontSize: 28,
+      lineHeight: 34.16,
+      fontWeight: 400,
+      letterSpacing: -0.56
+    },
+    section: {
+      fontSize: 28,
+      lineHeight: 34.16,
+      fontWeight: 400,
+      letterSpacing: -0.56
+    },
+    panel: {
+      fontSize: 24,
+      lineHeight: 30,
+      fontWeight: 400,
+      letterSpacing: -0.48
+    },
+    item: {
+      fontSize: 19,
+      lineHeight: 26.6,
+      fontWeight: 400,
+      letterSpacing: 0
+    },
+    lede: {
+      fontSize: 19,
+      lineHeight: 31.35,
+      fontWeight: 400,
+      letterSpacing: 0
+    },
+    standfirst: {
+      fontSize: 18,
+      lineHeight: 28.8,
+      fontWeight: 400,
+      letterSpacing: 0
+    },
+    reading: {
+      fontSize: 18,
+      lineHeight: 30.6,
+      fontWeight: 400,
+      letterSpacing: 0
+    },
+    voteTotal: {
+      fontSize: 58,
+      lineHeight: 58,
+      fontWeight: 400,
+      letterSpacing: -1.74
+    },
+    figure: {
+      fontSize: 30,
+      lineHeight: 37.5,
+      fontWeight: 400,
+      letterSpacing: 0
+    },
+    figureSm: {
+      fontSize: 24,
+      lineHeight: 30,
+      fontWeight: 400,
+      letterSpacing: 0
+    },
+    body: {
+      fontSize: 17,
+      lineHeight: 26.35,
+      fontWeight: 400,
+      letterSpacing: 0
+    },
+    bodyStrong: {
+      fontSize: 17,
+      lineHeight: 26.35,
+      fontWeight: 700,
+      letterSpacing: 0
+    },
+    small: {
+      fontSize: 16,
+      lineHeight: 24,
+      fontWeight: 400,
+      letterSpacing: 0
+    },
+    caption: {
+      fontSize: 15,
+      lineHeight: 22.5,
+      fontWeight: 400,
+      letterSpacing: 0
+    },
+    chart: {
+      fontSize: 13,
+      lineHeight: 15.6,
+      fontWeight: 400,
+      letterSpacing: 0
+    },
+    displayXl: {
+      fontSize: 32,
+      lineHeight: 36.8,
+      fontWeight: 400,
+      letterSpacing: -0.64
     },
     title: {
-      fontSize: 22,
+      fontSize: 24,
       lineHeight: 30,
-      fontWeight: 600
+      fontWeight: 400,
+      letterSpacing: -0.48
     },
     heading: {
       fontSize: 17,
-      lineHeight: 24,
-      fontWeight: 600
+      lineHeight: 26.35,
+      fontWeight: 700,
+      letterSpacing: 0
     },
     bodyLg: {
-      fontSize: 16,
-      lineHeight: 26
-    },
-    body: {
-      fontSize: 15,
-      lineHeight: 24
+      fontSize: 17,
+      lineHeight: 26.35,
+      fontWeight: 400,
+      letterSpacing: 0
     },
     control: {
-      fontSize: 14,
-      lineHeight: 20
-    },
-    small: {
-      fontSize: 13,
-      lineHeight: 20
+      fontSize: 16,
+      lineHeight: 24,
+      fontWeight: 400,
+      letterSpacing: 0
     },
     label: {
-      fontSize: 12,
-      lineHeight: 16,
-      fontWeight: 600,
-      letterSpacing: 0.96
-    },
-    caption: {
-      fontSize: 11,
-      lineHeight: 14,
-      fontWeight: 500
-    },
-    figure: {
-      fontSize: 26,
-      lineHeight: 30,
-      fontWeight: 600
+      fontSize: 13,
+      lineHeight: 17.55,
+      fontWeight: 700,
+      letterSpacing: 1.04
     }
   },
   tablet: {
-    displayXl: {
-      fontSize: 44,
-      lineHeight: 52,
-      fontWeight: 600,
-      letterSpacing: -0.44
+    wordmark: {
+      fontSize: 60,
+      lineHeight: 66,
+      fontWeight: 400,
+      letterSpacing: -1.8
     },
     display: {
+      fontSize: 54,
+      lineHeight: 60.48,
+      fontWeight: 400,
+      letterSpacing: -1.08
+    },
+    displayMd: {
+      fontSize: 42,
+      lineHeight: 48.3,
+      fontWeight: 400,
+      letterSpacing: -0.84
+    },
+    displaySm: {
+      fontSize: 32,
+      lineHeight: 39.04,
+      fontWeight: 400,
+      letterSpacing: -0.64
+    },
+    section: {
+      fontSize: 32,
+      lineHeight: 39.04,
+      fontWeight: 400,
+      letterSpacing: -0.64
+    },
+    panel: {
+      fontSize: 24,
+      lineHeight: 30,
+      fontWeight: 400,
+      letterSpacing: -0.48
+    },
+    item: {
+      fontSize: 19,
+      lineHeight: 26.6,
+      fontWeight: 400,
+      letterSpacing: 0
+    },
+    lede: {
+      fontSize: 20,
+      lineHeight: 33,
+      fontWeight: 400,
+      letterSpacing: 0
+    },
+    standfirst: {
+      fontSize: 20,
+      lineHeight: 32,
+      fontWeight: 400,
+      letterSpacing: 0
+    },
+    reading: {
+      fontSize: 18,
+      lineHeight: 30.6,
+      fontWeight: 400,
+      letterSpacing: 0
+    },
+    voteTotal: {
+      fontSize: 72,
+      lineHeight: 72,
+      fontWeight: 400,
+      letterSpacing: -2.16
+    },
+    figure: {
       fontSize: 34,
-      lineHeight: 42,
-      fontWeight: 600,
-      letterSpacing: -0.34
+      lineHeight: 42.5,
+      fontWeight: 400,
+      letterSpacing: 0
+    },
+    figureSm: {
+      fontSize: 24,
+      lineHeight: 30,
+      fontWeight: 400,
+      letterSpacing: 0
+    },
+    body: {
+      fontSize: 17,
+      lineHeight: 26.35,
+      fontWeight: 400,
+      letterSpacing: 0
+    },
+    bodyStrong: {
+      fontSize: 17,
+      lineHeight: 26.35,
+      fontWeight: 700,
+      letterSpacing: 0
+    },
+    small: {
+      fontSize: 16,
+      lineHeight: 24,
+      fontWeight: 400,
+      letterSpacing: 0
+    },
+    caption: {
+      fontSize: 15,
+      lineHeight: 22.5,
+      fontWeight: 400,
+      letterSpacing: 0
+    },
+    chart: {
+      fontSize: 13,
+      lineHeight: 15.6,
+      fontWeight: 400,
+      letterSpacing: 0
+    },
+    displayXl: {
+      fontSize: 42,
+      lineHeight: 48.3,
+      fontWeight: 400,
+      letterSpacing: -0.84
     },
     title: {
-      fontSize: 26,
-      lineHeight: 34,
-      fontWeight: 600
+      fontSize: 24,
+      lineHeight: 30,
+      fontWeight: 400,
+      letterSpacing: -0.48
     },
     heading: {
-      fontSize: 19,
-      lineHeight: 28,
-      fontWeight: 600
+      fontSize: 17,
+      lineHeight: 26.35,
+      fontWeight: 700,
+      letterSpacing: 0
     },
     bodyLg: {
       fontSize: 17,
-      lineHeight: 28
-    },
-    body: {
-      fontSize: 15,
-      lineHeight: 24
+      lineHeight: 26.35,
+      fontWeight: 400,
+      letterSpacing: 0
     },
     control: {
-      fontSize: 14,
-      lineHeight: 20
-    },
-    small: {
-      fontSize: 13,
-      lineHeight: 20
+      fontSize: 16,
+      lineHeight: 24,
+      fontWeight: 400,
+      letterSpacing: 0
     },
     label: {
-      fontSize: 12,
-      lineHeight: 16,
-      fontWeight: 600,
-      letterSpacing: 0.96
-    },
-    caption: {
-      fontSize: 11,
-      lineHeight: 14,
-      fontWeight: 500
-    },
-    figure: {
-      fontSize: 32,
-      lineHeight: 36,
-      fontWeight: 600
+      fontSize: 13,
+      lineHeight: 17.55,
+      fontWeight: 700,
+      letterSpacing: 1.04
     }
   },
   desktop: {
-    displayXl: {
-      fontSize: 44,
-      lineHeight: 52,
-      fontWeight: 600,
-      letterSpacing: -0.44
+    wordmark: {
+      fontSize: 80,
+      lineHeight: 88,
+      fontWeight: 400,
+      letterSpacing: -2.4
     },
     display: {
+      fontSize: 64,
+      lineHeight: 71.68,
+      fontWeight: 400,
+      letterSpacing: -1.28
+    },
+    displayMd: {
+      fontSize: 48,
+      lineHeight: 55.2,
+      fontWeight: 400,
+      letterSpacing: -0.96
+    },
+    displaySm: {
+      fontSize: 36,
+      lineHeight: 43.92,
+      fontWeight: 400,
+      letterSpacing: -0.72
+    },
+    section: {
       fontSize: 34,
-      lineHeight: 42,
-      fontWeight: 600,
-      letterSpacing: -0.34
+      lineHeight: 41.48,
+      fontWeight: 400,
+      letterSpacing: -0.68
+    },
+    panel: {
+      fontSize: 24,
+      lineHeight: 30,
+      fontWeight: 400,
+      letterSpacing: -0.48
+    },
+    item: {
+      fontSize: 20,
+      lineHeight: 28,
+      fontWeight: 400,
+      letterSpacing: 0
+    },
+    lede: {
+      fontSize: 21,
+      lineHeight: 34.65,
+      fontWeight: 400,
+      letterSpacing: 0
+    },
+    standfirst: {
+      fontSize: 21,
+      lineHeight: 33.6,
+      fontWeight: 400,
+      letterSpacing: 0
+    },
+    reading: {
+      fontSize: 18,
+      lineHeight: 30.6,
+      fontWeight: 400,
+      letterSpacing: 0
+    },
+    voteTotal: {
+      fontSize: 76,
+      lineHeight: 76,
+      fontWeight: 400,
+      letterSpacing: -2.28
+    },
+    figure: {
+      fontSize: 38,
+      lineHeight: 47.5,
+      fontWeight: 400,
+      letterSpacing: 0
+    },
+    figureSm: {
+      fontSize: 24,
+      lineHeight: 30,
+      fontWeight: 400,
+      letterSpacing: 0
+    },
+    body: {
+      fontSize: 17,
+      lineHeight: 26.35,
+      fontWeight: 400,
+      letterSpacing: 0
+    },
+    bodyStrong: {
+      fontSize: 17,
+      lineHeight: 26.35,
+      fontWeight: 700,
+      letterSpacing: 0
+    },
+    small: {
+      fontSize: 16,
+      lineHeight: 24,
+      fontWeight: 400,
+      letterSpacing: 0
+    },
+    caption: {
+      fontSize: 15,
+      lineHeight: 22.5,
+      fontWeight: 400,
+      letterSpacing: 0
+    },
+    chart: {
+      fontSize: 13,
+      lineHeight: 15.6,
+      fontWeight: 400,
+      letterSpacing: 0
+    },
+    displayXl: {
+      fontSize: 48,
+      lineHeight: 55.2,
+      fontWeight: 400,
+      letterSpacing: -0.96
     },
     title: {
-      fontSize: 26,
-      lineHeight: 34,
-      fontWeight: 600
+      fontSize: 24,
+      lineHeight: 30,
+      fontWeight: 400,
+      letterSpacing: -0.48
     },
     heading: {
-      fontSize: 19,
-      lineHeight: 28,
-      fontWeight: 600
+      fontSize: 17,
+      lineHeight: 26.35,
+      fontWeight: 700,
+      letterSpacing: 0
     },
     bodyLg: {
       fontSize: 17,
-      lineHeight: 28
-    },
-    body: {
-      fontSize: 15,
-      lineHeight: 24
+      lineHeight: 26.35,
+      fontWeight: 400,
+      letterSpacing: 0
     },
     control: {
-      fontSize: 14,
-      lineHeight: 20
-    },
-    small: {
-      fontSize: 13,
-      lineHeight: 20
+      fontSize: 16,
+      lineHeight: 24,
+      fontWeight: 400,
+      letterSpacing: 0
     },
     label: {
-      fontSize: 12,
-      lineHeight: 16,
-      fontWeight: 600,
-      letterSpacing: 0.96
-    },
-    caption: {
-      fontSize: 11,
-      lineHeight: 14,
-      fontWeight: 500
-    },
-    figure: {
-      fontSize: 32,
-      lineHeight: 36,
-      fontWeight: 600
+      fontSize: 13,
+      lineHeight: 17.55,
+      fontWeight: 700,
+      letterSpacing: 1.04
     }
   },
 } as const satisfies Record<'phone' | 'tablet' | 'desktop', Record<string, TypeStyle>>;

@@ -154,6 +154,17 @@ describe('useTheme', () => {
     expect(result.current.text('display').fontSize).toBe(type[step].display.fontSize);
   });
 
+  test.each([
+    [390, 28, 24],
+    [820, 32, 24],
+    [1360, 36, 24],
+  ])('at %ipx: text() of a new style and of an old name', async (width, displaySm, title) => {
+    setWindow(width);
+    const { result } = await renderHook(() => useTheme());
+    expect(result.current.text('displaySm')).toMatchObject({ fontSize: displaySm, lineHeight: Math.round(displaySm * 122) / 100, letterSpacing: Math.round(displaySm * -2) / 100 });
+    expect(result.current.text('title')).toEqual({ fontSize: title, lineHeight: 30, letterSpacing: -0.48, fontFamily: FACES.sans[400] });
+  });
+
   test('the md breakpoint is the layout split', () => {
     expect(breakpoints).toEqual({ tablet: 700, md: 768, desktop: 1100 });
   });

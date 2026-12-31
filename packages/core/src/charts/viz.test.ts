@@ -267,7 +267,7 @@ describe('treemap', () => {
   const tile = (key: string, n: number, split?: Tile['split']): Tile => ({ key, name: `${key} policy area name`, n, tip: tip(key), split });
   test('fitName', () => {
     expect(fitName('Short', 200)).toBe('Short');
-    expect(fitName('A very long policy area name', 100)).toBe('A very long…');
+    expect(fitName('A very long policy area name', 100)).toBe('A very lon…');
     expect(fitName('A very long policy area name', 100, 14)).toBe('A ver…');
   });
   test('scene: labels, strips, selection, small tiles, zero tiles dropped', () => {

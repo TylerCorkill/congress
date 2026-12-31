@@ -29,7 +29,7 @@ const partyTones: Record<PartyKey, string> = {
   I: 'bg-ind-soft text-ind',
 };
 export function Party({ party, children, className }: PartyProps) {
-  return <span className={cx('inline-block rounded-tag px-tag-x py-tag-y text-caption font-bold', partyTones[partyOf(party)], className)}>{children ?? party}</span>;
+  return <span className={cx('inline-block rounded-tag px-tag-x py-tag-y text-chart font-bold', partyTones[partyOf(party)], className)}>{children ?? party}</span>;
 }
 
 // How a member voted.
@@ -40,10 +40,10 @@ const voteTones: Record<VotePosition, string> = {
   'Not Voting': 'bg-surface-2 text-muted',
 };
 export function VoteTag({ vote, children, className }: VoteTagProps) {
-  return <span className={cx('inline-block rounded-tag px-tag-x py-tag-y text-caption font-bold', voteTones[vote], className)}>{children ?? vote}</span>;
+  return <span className={cx('inline-block rounded-tag px-tag-x py-tag-y text-chart font-bold', voteTones[vote], className)}>{children ?? vote}</span>;
 }
 
 // Small count marker (e.g. a number of new items).
 export function Badge({ children, className }: BadgeProps) {
-  return <span className={cx('inline-block min-w-4.5 rounded-full bg-danger px-1.5 text-center text-caption font-bold text-on-accent', className)}>{children}</span>;
+  return <span className={cx('inline-block min-w-4.5 rounded-full bg-danger px-1.5 text-center text-chart font-bold text-on-accent', className)}>{children}</span>;
 }

@@ -44,13 +44,14 @@
     font-weight: 400;
   }
   h1 {
-    font-size: var(--text-display);
-    line-height: var(--text-display--line-height);
-    letter-spacing: var(--text-display--letter-spacing);
+    font-size: var(--text-display-sm);
+    line-height: var(--text-display-sm--line-height);
+    letter-spacing: var(--text-display-sm--letter-spacing);
   }
   h2 {
     font-size: var(--text-title);
     line-height: var(--text-title--line-height);
+    letter-spacing: var(--text-title--letter-spacing);
   }
   h3 {
     font-size: var(--text-heading);
@@ -272,7 +273,7 @@
   .chart svg {
     display: block;
     overflow: visible;
-    font-size: var(--text-caption);
+    font-size: var(--text-chart);
     font-weight: 500;
     font-variant-numeric: tabular-nums lining-nums;
     touch-action: pan-y;
@@ -298,8 +299,8 @@
   }
   .chart .lbl {
     fill: var(--text);
-    font-size: var(--text-label);
-    font-weight: 600;
+    font-size: var(--text-chart);
+    font-weight: 700;
   }
   .chart .lbl.off {
     fill: var(--muted);

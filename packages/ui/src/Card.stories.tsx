@@ -24,7 +24,7 @@ export const TitledSection: Story = {
 export const FactsRow: Story = {
   render: () => (
     <Card padded>
-      <h1 className="font-serif text-display">Infrastructure Investment and Jobs Act</h1>
+      <h1 className="font-serif text-display-sm">Infrastructure Investment and Jobs Act</h1>
       <Facts>
         <Fact name="Introduced">Jun 4, 2021</Fact>
         <Fact name="Cosponsors">0</Fact>

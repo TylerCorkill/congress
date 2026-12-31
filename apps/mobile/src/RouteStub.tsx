@@ -15,7 +15,7 @@ export function RouteStub({ title, parsed, issue }: { title: string; parsed: obj
     <Screen>
       <Stack.Screen options={{ title }} />
       <ScrollView contentContainerStyle={{ padding: t.spacing.card, gap: t.spacing.stack * 2 }}>
-        <Text token="display" family="serif" accessibilityRole="header">
+        <Text token="displaySm" family="serif" accessibilityRole="header">
           {title}
         </Text>
         <Text tone="muted">This screen is coming ({issue}). Its route and parameters are already wired.</Text>

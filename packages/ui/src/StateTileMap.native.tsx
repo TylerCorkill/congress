@@ -63,7 +63,7 @@ export function StateTileMap({ tiles, legend = ['Fewer', 'More'], 'aria-label': 
                     <Text token="small" weight={700} style={{ color: fg, lineHeight: 16 }} maxFontSizeMultiplier={maxScale.chart}>
                       {tile.code}
                     </Text>
-                    <Text token="caption" weight={400} num style={{ color: fg }} maxFontSizeMultiplier={maxScale.chart}>
+                    <Text token="chart" weight={400} num style={{ color: fg }} maxFontSizeMultiplier={maxScale.chart}>
                       {shown}
                     </Text>
                   </>

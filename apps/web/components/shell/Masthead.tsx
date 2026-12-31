@@ -100,7 +100,7 @@ export function Masthead() {
           <span className="font-serif text-heading font-semibold">Congress</span>
         </Link>
         {demoKey && (
-          <span className="rounded-full bg-warning-soft px-2 py-0.5 text-caption font-bold tracking-caps text-warning uppercase md:hidden">Demo</span>
+          <span className="rounded-full bg-warning-soft px-2 py-0.5 text-chart font-bold tracking-caps text-warning uppercase md:hidden">Demo</span>
         )}
         <nav aria-label="Sections" className="flex flex-wrap gap-1 max-md:hidden">
           {SECTIONS.map((s) => (

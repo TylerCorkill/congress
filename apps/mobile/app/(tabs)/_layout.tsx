@@ -27,7 +27,7 @@ export default function TabsLayout() {
         tabBarActiveTintColor: t.colors.accent,
         tabBarInactiveTintColor: t.colors.muted,
         tabBarStyle: { backgroundColor: t.colors.surface, borderTopColor: t.colors.border },
-        tabBarLabelStyle: t.text('caption', { weight: 500 }),
+        tabBarLabelStyle: t.text('chart', { weight: 500 }),
         // Leaving a tab and coming back keeps its stack, like browser tabs.
         popToTopOnBlur: false,
       }}

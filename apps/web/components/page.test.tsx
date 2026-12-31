@@ -404,7 +404,7 @@ describe('charts and figures', () => {
         ]}
       />,
     );
-    expect(screen.getByRole('list', { name: 'Bill progress' })).toBeInTheDocument();
+    expect(screen.getByRole('list', { name: 'Bill progress' }).style.getPropertyValue('--strip')).toBe('repeat(4, minmax(0, 1fr))');
     const dots = container.querySelectorAll('li > span[aria-hidden=true]');
     expect(dots[0]).toHaveClass('bg-accent');
     expect(dots[1]).toHaveClass('bg-danger');

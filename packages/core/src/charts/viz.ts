@@ -388,13 +388,13 @@ function partyStrip(x: number, y: number, w: number, split: { D: number; R: numb
   return g(marks, { hidden: true });
 }
 
-/** Tile text: the name cut to fit `w` at ~7px a character (`charW` scales it for larger text). */
-export const fitName = (name: string, w: number, charW = 7) => {
+/** Tile text: the name cut to fit `w` at ~7.5px a character, 13px bold (`charW` scales it for larger text). */
+export const fitName = (name: string, w: number, charW = 7.5) => {
   const maxChars = Math.floor((w - 16) / charW);
   return name.length > maxChars ? name.slice(0, maxChars - 1) + '…' : name;
 };
 
-export function treemapScene({ tiles, selected, height = 240, label = TREEMAP_LABEL }: TreemapProps, w: number, charW = 7): Scene<string> {
+export function treemapScene({ tiles, selected, height = 240, label = TREEMAP_LABEL }: TreemapProps, w: number, charW = 7.5): Scene<string> {
   const rects = squarify(
     tiles.filter((t) => t.n > 0),
     0,

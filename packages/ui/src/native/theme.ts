@@ -99,8 +99,8 @@ export function makeTheme(scheme: ColorScheme, wide: boolean, step: Theme['step'
     wide,
     step,
     text: (token, opts = {}) => {
-      const t: { fontSize: number; lineHeight: number; fontWeight?: number; letterSpacing?: number } = scale[token];
-      const weight = (opts.weight ?? t.fontWeight ?? 400) as FontWeight;
+      const t = scale[token];
+      const weight = (opts.weight ?? t.fontWeight) as FontWeight;
       return { fontSize: t.fontSize, lineHeight: t.lineHeight, letterSpacing: t.letterSpacing, ...face(opts.family, weight, opts.italic) };
     },
     radii,
