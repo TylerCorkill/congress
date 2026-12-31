@@ -24,7 +24,7 @@ type Case = [name: string, load: () => Route, screen: string, valid: Record<stri
 // Each route file: valid params -> its screen with the parsed props; `{}` -> Not found.
 const CASES: Case[] = [
   ['amendment', () => require(`${R}/amendment/[congress]/[type]/[number]`), 'AmendmentScreen', { congress: '119', type: 'hamdt', number: '5' }, { congress: 119, type: 'hamdt', number: '5' }],
-  ['bill', () => require(`${R}/bill/[congress]/[type]/[number]`), 'BillScreen', { congress: '119', type: 'hr', number: '1' }, { congress: 119, type: 'hr', number: 1 }],
+  ['bill', () => require(`${R}/bill/[congress]/[type]/[number]`), 'BillScreen', { congress: '119', type: 'hr', number: '1', tab: 'text' }, { congress: 119, type: 'hr', number: 1, tab: 'text' }],
   ['bound record', () => require(`${R}/bound-congressional-record/[year]/[month]/[day]`), 'BoundRecordScreen', { year: '2024', month: '3', day: '4' }, { year: 2024, month: 3, day: 4 }],
   ['collection', () => require(`${R}/browse/[key]`), 'CollectionScreen', { key: 'nominations', congress: '118' }, { colKey: 'nominations' }],
   ['meeting', () => require(`${R}/committee-meeting/[congress]/[chamber]/[id]`), 'MeetingScreen', { congress: '118', chamber: 'house', id: '1234' }, { congress: 118, chamber: 'house', id: '1234' }],

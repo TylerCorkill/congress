@@ -26,14 +26,14 @@ export function BillScreen(props: BillParams) {
       ) : b.status === 'error' || !b.bill || !b.actions ? (
         <ErrorBox error={b.error} />
       ) : (
-        <BillPage bill={b.bill} actions={b.actions} arg={b.arg} refreshKey={b.refreshKey} busy={b.busy} onRefresh={b.onRefresh} />
+        <BillPage tab={props.tab} bill={b.bill} actions={b.actions} arg={b.arg} refreshKey={b.refreshKey} busy={b.busy} onRefresh={b.onRefresh} />
       )}
     </ScreenScroll>
   );
 }
 
-function BillPage({ bill, actions, arg, refreshKey, busy, onRefresh }: { bill: BillDetail; actions: BillAction[]; arg: BillArg; refreshKey: number; busy: boolean; onRefresh: () => void }) {
-  const v = useBillPage({ bill, actions, arg, refreshKey });
+function BillPage({ tab, bill, actions, arg, refreshKey, busy, onRefresh }: { tab?: BillTab; bill: BillDetail; actions: BillAction[]; arg: BillArg; refreshKey: number; busy: boolean; onRefresh: () => void }) {
+  const v = useBillPage({ bill, actions, arg, refreshKey, tab });
   const { congress, name, sponsor, committee, cosponsorCount, amendmentCount, relatedCount, cosponsorsQ, amendmentsQ, relatedQ, uniqActions, votes } = v;
 
   return (

@@ -21,7 +21,7 @@ export function BillView(props: BillParams) {
   const b = useBill(props);
   if (b.status === 'loading') return <Loading msg={`Loading ${b.name}…`} />;
   if (b.status === 'error' || !b.bill || !b.actions) return <ErrorBox error={b.error} />;
-  return <BillPage bill={b.bill} actions={b.actions} arg={b.arg} refreshKey={b.refreshKey} busy={b.busy} onRefresh={b.onRefresh} />;
+  return <BillPage tab={props.tab} bill={b.bill} actions={b.actions} arg={b.arg} refreshKey={b.refreshKey} busy={b.busy} onRefresh={b.onRefresh} />;
 }
 
 function BillPage({
@@ -31,7 +31,9 @@ function BillPage({
   refreshKey,
   busy,
   onRefresh,
+  tab,
 }: {
+  tab?: BillTab;
   bill: BillDetail;
   actions: BillAction[];
   arg: BillArg;
@@ -39,7 +41,7 @@ function BillPage({
   busy: boolean;
   onRefresh: () => void;
 }) {
-  const v = useBillPage({ bill, actions, arg, refreshKey });
+  const v = useBillPage({ bill, actions, arg, refreshKey, tab });
   const { congress, name, sponsor, committee, cosponsorCount, amendmentCount, relatedCount, cosponsorsQ, amendmentsQ, relatedQ, uniqActions, votes } = v;
 
   return (
