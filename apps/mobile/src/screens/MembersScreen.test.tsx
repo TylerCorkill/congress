@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, jest, test } from '@jest/globals';
-import { Dimensions, StyleSheet, type ScaledSize } from 'react-native';
+import { AccessibilityInfo, Dimensions, Platform, StyleSheet, type ScaledSize } from 'react-native';
 import { act, fireEvent, renderWithStore, screen, waitFor } from '@congress/test-utils/native';
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import { pressInAll, scrollAndRefresh, tapAll } from '@congress/test-utils/fixtures/mobile-helpers';
@@ -162,6 +162,29 @@ describe('MembersScreen', () => {
     expect(screen.getByText('By state')).toBeTruthy();
     expect(screen.queryByText('By party')).toBeNull();
     expect(screen.queryByText(/serving in/)).toBeNull();
+  });
+
+  test('a past Congress is counted on the Filters button', async () => {
+    stub = stubFetch({ '/api/cg/member/congress/118': { body: membersEnvelope(all) } });
+    await renderWithStore(<MembersScreen params={params({ congress: '118' })} />);
+    expect(await screen.findByText('Filters (1)')).toBeTruthy();
+  });
+
+  test('the count and "no match" are a live region, and VoiceOver is told when a filter changes them', async () => {
+    jest.replaceProperty(Platform, 'OS', 'ios');
+    const say = jest.spyOn(AccessibilityInfo, 'announceForAccessibility').mockImplementation(() => {});
+    stub = stubFetch({ [PATH]: { body: membersEnvelope(all) } });
+    const view = await renderWithStore(<MembersScreen params={params()} />);
+    await screen.findByText('Showing 1 of 1 member');
+    expect(screen.getByTestId('member-result').props.accessibilityLiveRegion).toBe('polite');
+    say.mockClear();
+    await view.rerender(<MembersScreen params={params({ current: 'all' })} />);
+    expect(say).toHaveBeenLastCalledWith('Showing 1 to 3 of 3 members');
+    await view.rerender(<MembersScreen params={params({ q: 'nobody' })} />);
+    expect(say).toHaveBeenLastCalledWith(NO_MATCH);
+    say.mockClear();
+    await view.rerender(<MembersScreen params={params({ q: 'nobody' })} />);
+    expect(say).not.toHaveBeenCalled();
   });
 
   test('a page past the end offers the way back', async () => {

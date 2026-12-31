@@ -3,13 +3,14 @@ import { StyleSheet, View } from 'react-native';
 import type { MemberListItem } from '@congress/api/types';
 import type { StateTileData } from '@congress/core/charts/fingerprint';
 import { toError } from '@congress/core/fetching';
-import { displayName, PARTY_NAME, partyKey, STATES, stateCode } from '@congress/core/format';
+import { currentCongress, displayName, PARTY_NAME, partyKey, STATES, stateCode } from '@congress/core/format';
 import { NO_MATCH, splitColumns } from '@congress/core/memberList';
 import { NavigatorProvider, useNavigator, type Navigator } from '@congress/core/nav';
 import { memberHref } from '@congress/core/routes';
 import { memberSeat, memberTag } from '@congress/core/views/memberWords';
 import { isCurrentMember, useMembersView, type MembersParams } from '@congress/core/views/members';
 import { Button, ComboBox, Empty, ErrorBox, Frame, Loading, Pager, PartySplit, RecordSection, SearchField, SegmentedControl, StateTileMap, TextField } from '@congress/ui';
+import { useAnnounce } from '~/announce';
 import { Text, useLargeText, useTheme, keepTags } from '@congress/ui/native';
 import { CongressPicker, FilterChips, FilterGroup, FilterPanel, FiltersButton, PageHeader, RowLink, ScreenScroll, Sheet, TextLink, useScrollTo } from './kit';
 
@@ -27,6 +28,9 @@ export function MembersScreen({ params }: { params: MembersParams }) {
   const [sheet, setSheet] = useState(false);
   const filtersButton = useRef<ComponentRef<typeof View>>(null);
   const ready = !loading && !error;
+  // The result line, or that nothing matched: read out when a filter changes it.
+  const result = !ready ? '' : list.length ? v.countText : NO_MATCH;
+  useAnnounce(result);
 
   // The map is drawn again only when a count or the chosen state changes, so its tiles carry
   // state codes and the address is made at the tap, with the filters and search of then.
@@ -67,20 +71,22 @@ export function MembersScreen({ params }: { params: MembersParams }) {
       <ListSection offset={v.offset}>
         <SearchField label="Name or state" value={v.search} onChange={v.setSearch} />
         <View style={{ flexDirection: 'row' }}>
-          <FiltersButton ref={filtersButton} count={chips.length} onPress={() => setSheet(true)} />
+          <FiltersButton ref={filtersButton} count={chips.length + (v.congress === currentCongress() ? 0 : 1)} onPress={() => setSheet(true)} />
         </View>
         <FilterChips chips={chips} />
+        {/* Android reads this region when it changes. */}
+        <View accessibilityLiveRegion="polite" testID="member-result">
+          {ready && !list.length ? <Empty>{NO_MATCH}</Empty> : null}
+          {ready && list.length && v.countText ? (
+            <Text token="small" tone="muted" num>
+              {v.countText}
+            </Text>
+          ) : null}
+        </View>
         {error ? null : loading ? (
           <Loading msg="Loading members…" />
-        ) : !list.length ? (
-          <Empty>{NO_MATCH}</Empty>
-        ) : (
+        ) : !list.length ? null : (
           <>
-            {v.countText ? (
-              <Text token="small" tone="muted" num>
-                {v.countText}
-              </Text>
-            ) : null}
             <Names members={page} chamberOf={v.chamberOf} />
             <Pager offset={v.offset} size={v.pageSize} total={list.length} hrefFor={v.pageHref} />
           </>
