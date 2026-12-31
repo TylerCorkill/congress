@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, jest, test } from '@jest/globals';
-import { Linking, ScrollView, Text as RNText, View } from 'react-native';
+import { Dimensions, Linking, ScrollView, StyleSheet, Text as RNText, View } from 'react-native';
 import { createRef } from 'react';
 import { useLocalSearchParams } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
@@ -467,6 +467,17 @@ describe('charts and figures', () => {
       { config: { demoKey: true } },
     );
     expect(screen.getByText(/Counts needs/)).toBeTruthy();
+  });
+
+  test.each([
+    [1, 'row'],
+    [2, 'column'],
+  ])('ProgressStrip at text scale %d lays its steps in a %s', async (fontScale, flexDirection) => {
+    const window = Dimensions.get('window');
+    await act(() => Dimensions.set({ window: { ...window, fontScale } }));
+    await renderWithStore(<ProgressStrip steps={[{ label: 'Introduced', date: 'Jan 3, 2025', done: true }]} />);
+    expect(StyleSheet.flatten(screen.getByLabelText('Progress: Introduced done Jan 3, 2025').props.style).flexDirection).toBe(flexDirection);
+    await act(() => Dimensions.set({ window }));
   });
 
   test('ProgressStrip: every state, and labels', async () => {

@@ -10,7 +10,7 @@ import { withParams } from '@congress/core/routes';
 import { useDemoKey, useFetchedAt, useLastFetched, useRateLimit } from '@congress/core/store';
 import type { Chip, Crumb, LinkedGroup } from '@congress/core/ui';
 import { Button, Notice, Select } from '@congress/ui';
-import { MIN_TOUCH, Screen, Text, useTheme, type TextProps } from '@congress/ui/native';
+import { MIN_TOUCH, Screen, Text, useTheme, type TextProps, useLargeText } from '@congress/ui/native';
 import type { ColorToken, TypeToken } from '@congress/ui/tokens';
 import { hideChartTip } from '~/charts';
 import { openExternal } from '~/components/common';
@@ -546,12 +546,14 @@ export function NeedsKey({ what, children }: { what?: string; children: ReactNod
 // Progress strip of dots (bill): done stages in accent, the final one in success.
 export function ProgressStrip({ steps, label = 'Progress' }: { steps: { label: string; date?: string; done: boolean; final?: boolean; halted?: boolean }[]; label?: string }) {
   const t = useTheme();
+  // With large text the columns are too narrow for a date, so each step takes a row.
+  const large = useLargeText();
   const summary = `${label}: ${steps.map((s) => `${s.label}${s.done ? ' done' : s.halted ? ' halted' : ' not yet'}${s.date ? ` ${s.date}` : ''}`).join(', ')}`;
   return (
     <View
       accessible
       accessibilityLabel={summary}
-      style={{ flexDirection: 'row', gap: 4, borderWidth: StyleSheet.hairlineWidth, borderColor: t.colors.border, backgroundColor: t.colors.surface, borderRadius: t.radii.card, paddingHorizontal: 8, paddingVertical: 16 }}
+      style={{ flexDirection: large ? 'column' : 'row', gap: large ? 12 : 4, borderWidth: StyleSheet.hairlineWidth, borderColor: t.colors.border, backgroundColor: t.colors.surface, borderRadius: t.radii.card, paddingHorizontal: 8, paddingVertical: 16 }}
     >
       {steps.map((s, i) => {
         const dot: ViewStyle = s.halted
@@ -560,22 +562,24 @@ export function ProgressStrip({ steps, label = 'Progress' }: { steps: { label: s
             ? { backgroundColor: s.final ? t.colors.success : t.colors.accent, borderColor: s.final ? t.colors.success : t.colors.accent }
             : { backgroundColor: t.colors.surface, borderColor: t.colors.borderStrong };
         return (
-          <View key={i} style={{ flex: 1, alignItems: 'center', gap: 6 }}>
+          <View key={i} style={large ? { flexDirection: 'row', alignItems: 'flex-start', gap: 12 } : { flex: 1, alignItems: 'center', gap: 6 }}>
             <View style={[{ width: 16, height: 16, borderRadius: 8, borderWidth: 2 }, dot]} />
-            {/* RN Text: the one-word stage names shrink to fit their column instead of breaking mid-word. */}
-            <RNText
-              numberOfLines={s.label.includes(' ') ? 2 : 1}
-              adjustsFontSizeToFit
-              minimumFontScale={0.7}
-              style={[t.text('chart', { weight: s.done ? 600 : 400 }), { color: s.done ? t.colors.text : t.colors.muted, textAlign: 'center', alignSelf: 'stretch' }]}
-            >
-              {s.label}
-            </RNText>
-            {s.date ? (
-              <Text token="chart" tone="muted" num style={{ textAlign: 'center' }}>
-                {s.date}
-              </Text>
-            ) : null}
+            <View style={large ? { flex: 1, gap: 2 } : { alignSelf: 'stretch', alignItems: 'center', gap: 6 }}>
+              {/* RN Text: the one-word stage names shrink to fit their column instead of breaking mid-word. */}
+              <RNText
+                numberOfLines={large ? undefined : s.label.includes(' ') ? 2 : 1}
+                adjustsFontSizeToFit={!large}
+                minimumFontScale={0.7}
+                style={[t.text('chart', { weight: s.done ? 600 : 400 }), { color: s.done ? t.colors.text : t.colors.muted, textAlign: large ? 'left' : 'center', alignSelf: 'stretch' }]}
+              >
+                {s.label}
+              </RNText>
+              {s.date ? (
+                <Text token="chart" tone="muted" num style={{ textAlign: large ? 'left' : 'center' }}>
+                  {s.date}
+                </Text>
+              ) : null}
+            </View>
           </View>
         );
       })}
