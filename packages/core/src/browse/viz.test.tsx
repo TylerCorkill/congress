@@ -85,6 +85,15 @@ describe('useNominationPipeline', () => {
     expect(result.current.legend).toBe('4 nominations');
     expect(result.current.splits.map(([k]) => k)).toEqual(['all', 'civ', 'mil', 'org:Judiciary', 'org:State']);
     expect(result.current.split).toBe('all');
+    for (const [split] of result.current.splits) {
+      act(() => result.current.setSplit(split));
+      const total = result.current.stages.reduce((n, s) => n + s.n, 0);
+      expect(result.current.legend).toBe(`${total.toLocaleString()} nominations`);
+    }
+    act(() => result.current.setSplit('all'));
+    expect(result.current.bars[0]).toMatchObject({ id: result.current.stages[0].key, value: result.current.stages[0].n, disabled: false });
+    expect(result.current.bars.at(-1)).toMatchObject({ value: 0, disabled: true });
+    expect(result.current.table().rows).toHaveLength(result.current.stages.length);
     const confirmed = result.current.stages.find((s) => s.key === 'confirmed')!;
     expect(confirmed.n).toBeGreaterThan(0);
     let picked = false;
@@ -93,7 +102,7 @@ describe('useNominationPipeline', () => {
     });
     expect(picked).toBe(true);
     expect(result.current.picked).toBe('confirmed');
-    expect(showItems).toHaveBeenLastCalledWith(expect.any(Array), expect.stringContaining('· All'));
+    expect(showItems).toHaveBeenLastCalledWith(expect.any(Array), expect.stringContaining(', All'));
     const shown = showItems.mock.calls.at(-1)![0] as { receivedDate?: string }[];
     expect([...shown].map((n) => n.receivedDate)).toEqual([...shown].map((n) => n.receivedDate).sort().reverse());
     act(() => {
@@ -123,8 +132,21 @@ describe('useNominationPipeline (empty)', () => {
   test('a Congress with no nominations', async () => {
     stub = stubFetch({ '/api/cg/nomination/118': { body: {} } });
     const { result } = renderHookWithStore(() => useNominationPipeline({ congress: 118, total: 0, showItems: jest.fn(), clearSignal: 0 }));
+    expect(result.current.empty).toBe('');
     await waitFor(() => expect(result.current.q.loading).toBe(false));
     expect(result.current.legend).toBe('0 nominations');
+    expect(result.current.empty).toBe('No nominations in this Congress yet.');
+  });
+
+  test('"Try again" loads after a failure', async () => {
+    stub = stubFetch({ '/api/cg/nomination/117': { status: 500, body: { error: 'x' } } });
+    const { result } = renderHookWithStore(() => useNominationPipeline({ congress: 117, total: 1, showItems: jest.fn(), clearSignal: 0 }));
+    await waitFor(() => expect(result.current.q.error).toBeTruthy());
+    expect(result.current.empty).toBe('');
+    stub.restore();
+    stub = stubFetch({ '/api/cg/nomination/117': { body: { nominations: [nom()], pagination: { count: 1 } } } });
+    act(() => result.current.retry());
+    await waitFor(() => expect(result.current.q.data).toHaveLength(1));
   });
 });
 
@@ -146,6 +168,19 @@ describe('useNominationMargins', () => {
     expect(result.current.error).toBeNull();
     expect(result.current.empty).toContain('119th Congress');
     expect(result.current.start).toBeLessThan(result.current.end);
+  });
+
+  test('"Try again" loads both sessions again after both failed', async () => {
+    stub = stubFetch({ '/api/votes/senate/117/1': { status: 500, body: { error: 'x' } }, '/api/votes/senate/117/2': { status: 500, body: { error: 'x' } } });
+    const { result } = renderHookWithStore(() => useNominationMargins({ congress: 117 }));
+    await waitFor(() => expect(result.current.error).toBeTruthy());
+    stub.restore();
+    stub = stubFetch({ '/api/votes/senate/117/1': { body: senateVoteList({ votes: [senateVoteListItem({ issue: 'PN5', question: 'On the Nomination' })] }) }, '/api/votes/senate/117/2': { body: senateVoteList({ votes: [] }) } });
+    const release = stub.hold();
+    act(() => result.current.retry());
+    await waitFor(() => expect(result.current.loading).toBe(true));
+    release();
+    await waitFor(() => expect(result.current.votes).toHaveLength(1));
   });
 
   test('an error only when both sessions fail', async () => {
@@ -181,6 +216,20 @@ describe('useMeetingsViz', () => {
     expect(result.current.pickedTitle).toContain('House ·');
     expect(result.current.pickedList).toHaveLength(2);
     expect(Date.parse(result.current.pickedList[0]!.date)).toBeLessThanOrEqual(Date.parse(result.current.pickedList[1]!.date));
+  });
+
+  test('a fill whose list fails says so and can be tried again', async () => {
+    stub = stubFetch({ '/api/cg/committee-meeting/119': { status: 500, body: { error: 'down' } } });
+    const { result } = renderHookWithStore(() => useMeetingsViz({ congress: 119, sub: '', details: new Map() }));
+    await act(() => result.current.fillIn());
+    expect(result.current.fillError).toBeTruthy();
+    expect(result.current.filling).toBe(false);
+    expect(result.current.canFill).toBe(true);
+    stub.restore();
+    stub = stubFetch({ '/api/cg/committee-meeting/119': { body: { committeeMeetings: [] } } });
+    await act(() => result.current.fillIn());
+    expect(result.current.fillError).toBeNull();
+    expect(result.current.canFill).toBe(false);
   });
 
   test.each([

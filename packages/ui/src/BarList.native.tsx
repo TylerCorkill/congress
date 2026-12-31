@@ -16,7 +16,10 @@ function Row({ item, pct, chosen, onSelect }: RowProps) {
   const large = useLargeText();
   const nav = useNavigator();
   const focus = useFocusRing();
-  const name = `${item.label}, ${barValue(item.value)}`;
+  const name = [item.label, barValue(item.value), item.note].filter(Boolean).join(', ');
+  const choose = item.disabled ? undefined : onSelect;
+  // every row of a list to choose from keeps a 3px edge, so all bars start at one line
+  const edge = onSelect && { borderLeftWidth: 3, borderLeftColor: chosen ? t.colors.accent : 'transparent', paddingLeft: 12 };
   const weight = chosen ? 700 : 400;
   const body = (pressed: boolean) => (
     <>
@@ -29,26 +32,30 @@ function Row({ item, pct, chosen, onSelect }: RowProps) {
         </Text>
       </View>
       {pct > 0 && <View testID="bar" style={{ marginTop: 4, height: 10, minWidth: 2, width: `${pct}%`, backgroundColor: t.colors.mark }} />}
+      {item.note ? (
+        <Text token="small" tone="muted" style={{ marginTop: 4 }}>
+          {item.note}
+        </Text>
+      ) : null}
     </>
   );
-  if (!onSelect && !item.href)
+  if (!choose && !item.href)
     return (
-      <View role="listitem" accessible accessibilityLabel={name}>
+      <View role="listitem" accessible accessibilityLabel={name} style={edge}>
         {body(false)}
       </View>
     );
   return (
     <View role="listitem">
       <Pressable
-        accessibilityRole={onSelect ? 'togglebutton' : 'link'}
-        accessibilityState={onSelect ? { checked: chosen } : undefined}
+        accessibilityRole={choose ? 'togglebutton' : 'link'}
+        accessibilityState={choose ? { checked: chosen } : undefined}
         accessibilityLabel={name}
-        onPress={() => (onSelect ? onSelect(chosen ? null : item.id) : openHref(item.href!, nav.push))}
+        onPress={() => (choose ? choose(chosen ? null : item.id) : openHref(item.href!, nav.push))}
         {...focus.handlers}
         style={[
           { minHeight: MIN_TOUCH, justifyContent: 'center' },
-          // the 3px edge is kept on every choice, so all bars start at one line
-          onSelect && { borderLeftWidth: 3, borderLeftColor: chosen ? t.colors.accent : 'transparent', paddingLeft: 12 },
+          edge,
           focus.ring,
         ]}
       >

@@ -59,7 +59,7 @@ export function DataTableToggle({ table }: { table: () => DataTable }) {
   return (
     <>
       {shown ? (
-        <Button variant="quiet" className="mt-1" aria-expanded={open} onPress={() => setOpen(!open)}>
+        <Button variant="quiet" className="mt-1 -ml-2.25" aria-expanded={open} onPress={() => setOpen(!open)}>
           {text}
         </Button>
       ) : (

@@ -45,8 +45,6 @@ export function ChartBox<P>({
   /** The chart sits on the page background, not on a card. */
   onPage?: boolean;
 }) {
-  const [open, setOpen] = useState(false);
-  const t = useTheme();
   return (
     <View style={{ marginTop: 6, gap: 6 }}>
       <View
@@ -60,11 +58,19 @@ export function ChartBox<P>({
         {scene && <SceneView scene={scene} onPick={onPick} onPage={onPage} />}
       </View>
       {legend}
-      {table && (
-        <ChartToggle text={open ? 'Hide table' : 'View as table'} open={open} onPress={() => setOpen(!open)} />
-      )}
-      {table && open && <DataTableView table={table()} />}
+      {table && <TableToggle table={table} />}
     </View>
+  );
+}
+
+/** "View as table" and the table it opens, for a chart or for a drawing with no ChartBox. */
+export function TableToggle({ table }: { table: () => DataTable }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <ChartToggle text={open ? 'Hide table' : 'View as table'} open={open} onPress={() => setOpen(!open)} />
+      {open && <DataTableView table={table()} />}
+    </>
   );
 }
 

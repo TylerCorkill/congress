@@ -9,7 +9,7 @@ import { cx, focusRing } from './styles';
 const row = `flex min-h-11 w-full cursor-pointer flex-col justify-center text-left text-body text-ink no-underline underline-offset-4 ${focusRing}`;
 const hoverLabel = 'group-data-hovered:underline group-data-pressed:underline';
 
-type Row = { label: string; value: number; pct: number };
+type Row = { label: string; value: number; pct: number; note?: string };
 
 export function BarLink({ href, ...body }: Row & { href: string }) {
   return (
