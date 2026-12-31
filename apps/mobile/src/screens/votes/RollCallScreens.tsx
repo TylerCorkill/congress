@@ -3,6 +3,8 @@ import { safeUrl } from '@congress/core/format';
 import { toError } from '@congress/core/fetching';
 import { useHouseVote } from '@congress/core/views/houseVote';
 import { useSenateVote } from '@congress/core/views/senateVote';
+import { clerkVoteHref, hasHouseVotes } from '@congress/core/routes';
+import { OFFICIAL_ROLL_CALL } from '@congress/core/views/billWords';
 import type { PartyTotals, VoteFact } from '@congress/core/votes';
 import { Button, DetailLayout, FactList, Frame, LoadingRows, Notice, PartyVoteTable, RecordHero, RecordSection, shownFacts, VoteTotals } from '@congress/ui';
 import { Text, useLargeText, useTheme } from '@congress/ui/native';
@@ -57,7 +59,7 @@ export function SenateVoteScreen(props: { congress: number; session: number; rol
 export function HouseVoteScreen(props: { congress: number; session: 1 | 2; roll: number }) {
   const h = useHouseVote(props);
   const { roll, vote: v, members } = h;
-  const none = props.congress < 115;
+  const none = !hasHouseVotes(props.congress);
   return (
     <ScreenScroll
       title={h.number}
@@ -68,7 +70,7 @@ export function HouseVoteScreen(props: { congress: number; session: 1 | 2; roll:
     >
       <VoteBody>
         {!v ? (
-          <VotePending number={h.number} loading={h.status === 'loading'} error={none ? NO_HOUSE_VOTES : h.error} onRetry={none ? undefined : () => void h.q.refetch()} roll={roll} last={h.last} href={h.rollHref} />
+          <VotePending number={h.number} loading={h.status === 'loading'} error={none ? NO_HOUSE_VOTES : h.error} onRetry={none ? undefined : () => void h.q.refetch()} roll={roll} last={h.last} href={h.rollHref} source={none ? clerkVoteHref(props.congress, props.session, roll) : undefined} sourceLabel={OFFICIAL_ROLL_CALL} />
         ) : (
           <>
             {/* A Speaker election is a vote for a name, so there is no party table. */}
@@ -114,14 +116,14 @@ export function VoteBody({ children }: { children: React.ReactNode }) {
 
 // Under the band while the vote loads, or in its place when it can't be shown. A failed vote
 // keeps previous and next, so it isn't a dead end. No onRetry: trying again wouldn't help.
-function VotePending({ number, loading, error, onRetry, roll, last, href }: { number: string; loading: boolean; error: unknown; onRetry?: () => void; roll: number; last?: number; href: (roll: number) => string }) {
+function VotePending({ number, loading, error, onRetry, roll, last, href, source, sourceLabel }: { number: string; loading: boolean; error: unknown; onRetry?: () => void; roll: number; last?: number; href: (roll: number) => string; source?: string; sourceLabel?: string }) {
   if (loading) return <LoadingRows label={`Loading ${number}`} />;
   return (
     <>
       <Notice urgent title="This vote can’t be shown" action={onRetry && <Button onPress={onRetry}>Try again</Button>}>
         {toError(error).message}
       </Notice>
-      <VoteEnd roll={roll} last={last} href={href} />
+      <VoteEnd roll={roll} last={last} href={href} source={source} sourceLabel={sourceLabel} />
     </>
   );
 }

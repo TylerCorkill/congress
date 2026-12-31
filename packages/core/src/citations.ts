@@ -1,10 +1,10 @@
-import { billHref, amendmentHref, houseVoteHref, senateVoteHref } from './routes';
+import { billHref, amendmentHref, clerkYear, houseVoteHref, senateVoteHref } from './routes';
 import { sessionOf } from './senateRefs';
 
 // Citations inside action text become in-app links (#4 cross-linking):
 //   "H.R. 1234", "S.J.Res. 5"          -> /bill/{congress}/{type}/{n}
 //   "S.Amdt. 2137", "H.Amdt. 12"        -> /amendment/{congress}/{type}/{n}
-//   "Roll no. 369"                      -> /house-vote/{congress}/{session}/{roll}
+//   "Roll no. 369"                      -> /house-vote/{congress}/{session}/{roll} (the Clerk's page before the 115th)
 //   "Record Vote Number: 314"           -> /vote/senate/{congress}/{session}/{roll}
 // The Congress is the record's own; the session comes from the action date.
 
@@ -39,6 +39,8 @@ export function citationHref(kind: 'leg' | 'house' | 'senate', a: string, n: str
   }
   if (!date) return null;
   const session = sessionOf(congress, date);
+  // The Clerk's online roll calls start in 1990: an earlier one stays text.
+  if (kind === 'house' && clerkYear(congress, session) < 1990) return null;
   return kind === 'house' ? houseVoteHref(congress, session, n) : senateVoteHref(congress, session, n);
 }
 

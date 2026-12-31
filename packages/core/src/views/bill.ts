@@ -21,7 +21,7 @@ import { allPages, toError, useAsync, useKeyedPool, useNow, useRefresh } from '.
 import { amdtLabel, clip, currentCongress, day, label, legLabel, ordinal, partyKey, safeUrl, STATES, type BillType } from '../format';
 import { htmlBlocks, sanitizedTree } from '../html';
 import type { BillParams, BillTab } from '../routeParams';
-import { amendmentHref, apiHref, billHref, memberHref, voteHref, withParams } from '../routes';
+import { amendmentHref, apiHref, billHref, memberHref, hasHouseVotes, voteHref, withParams } from '../routes';
 import { useNavigator } from '../nav';
 import { actionSentence, billStatus } from '../sentences';
 import { milestonesFromActions, progressFromActions, stagesFor, type Stage } from '../status';
@@ -274,7 +274,11 @@ export type BillVoteRow = {
   splitSentence?: string;
   failedText?: string;
   officialHref?: string;
+  /** A House vote before the 115th Congress: no page here, `href` is the Clerk's. */
+  noPage?: boolean;
 };
+
+const noHouseVote = (v: VoteRef) => v.chamber === 'House' && !hasHouseVotes(v.congress);
 
 const voteId = (v: VoteRef) => `${v.chamber}-${v.congress}-${v.session}-${v.roll}`;
 
@@ -289,12 +293,14 @@ function billVoteRow(v: BillVote, demoKey: boolean, data: RollSummary | null | u
     date: v.date ? day(v.date) : '',
     isoDate: v.date ?? '',
     label: v.label ?? '',
-    ...(demoKey
+    ...(noHouseVote(v)
+      ? { status: 'error', failedText: HOUSE_VOTES_FROM, officialHref: voteHref(v.chamber, v.congress, v.session, v.roll), noPage: true }
+      : demoKey
       ? { status: 'link' }
       : data
         ? { status: 'ready', ...data, yes: sum('yes'), no: sum('no') }
         : data === null
-          ? { status: 'error', failedText: v.chamber === 'House' && v.congress < 115 ? HOUSE_VOTES_FROM : ROLL_CALL_FAILED, ...(v.url ? { officialHref: v.url } : {}) }
+          ? { status: 'error', failedText: ROLL_CALL_FAILED, ...(v.url ? { officialHref: v.url } : {}) }
           : { status: 'loading' }),
   };
 }
@@ -347,8 +353,8 @@ export function useBillVoteSection(
 } {
   const demoKey = useDemoKey();
   const { chosen, others } = useMemo(() => chooseVote(votes), [votes]);
-  const first = useRollSummaries(chosen ? [chosen] : [], !demoKey, refreshKey);
-  const rest = useRollSummaries(others, open && !demoKey, refreshKey);
+  const first = useRollSummaries(chosen && !noHouseVote(chosen) ? [chosen] : [], !demoKey, refreshKey);
+  const rest = useRollSummaries(others.filter((v) => !noHouseVote(v)), open && !demoKey, refreshKey);
   const chosenRow = chosen && billVoteRow(chosen, demoKey, first.get(voteId(chosen)));
   const otherRows = others.map((v) => billVoteRow(v, demoKey, rest.get(voteId(v))));
   // chooseVote's order is newest first apart from the chosen one, so sort them all again.

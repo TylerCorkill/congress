@@ -110,7 +110,7 @@ function ChosenVote({ row }: { row: BillVoteRow }) {
         </Text>
       ) : null}
       {row.parties && hasPartyVotes(row.parties) && <PartyVoteTable parties={row.parties.map(({ nv, ...p }) => ({ ...p, notVoting: nv }))} />}
-      <LineLink text={VOTE_MEMBERS_LINK} onPress={() => open(row.href)} testID="vote-link" />
+      {!row.noPage && <LineLink text={VOTE_MEMBERS_LINK} onPress={() => open(row.href)} testID="vote-link" />}
       {official && <LineLink text={OFFICIAL_ROLL_CALL} onPress={() => openExternal(official)} />}
     </View>
   );

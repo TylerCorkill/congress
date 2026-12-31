@@ -380,6 +380,7 @@ describe('HouseVoteScreen', () => {
     await renderWithStore(<HouseVoteScreen congress={114} session={2} roll={355} />);
     expect(await screen.findByText(/from the 115th Congress/)).toBeTruthy();
     expect(screen.queryByText('Try again')).toBeNull();
+    expect(screen.getByText('Open the official roll call')).toBeTruthy();
   });
 });
 

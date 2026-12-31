@@ -184,7 +184,15 @@ describe('hrefOf and directHref', () => {
     expect(hrefOf({ kind: 'member', name: 'x' })).toBeNull();
     expect(hrefOf({ kind: 'external', href: 'x' })).toBeNull();
   });
+  test('a House vote before the 115th is listed with the Clerk\u2019s address, not opened', () => {
+    const old: Reading = { kind: 'vote', chamber: 'House', congress: 114, session: 2, roll: 564, given: true };
+    expect(hrefOf(old)).toBe('https://clerk.house.gov/Votes/2016564');
+    expect(directHref([old])).toBeNull();
+    expect(directHref([{ ...old, chamber: 'Senate' }])).toBe('/vote/senate/114/2/564');
+  });
+
   test('directHref only for one reading that names one record', () => {
+
     expect(directHref([])).toBeNull();
     expect(directHref([bill, bill])).toBeNull();
     expect(directHref([bill])).toBeNull();

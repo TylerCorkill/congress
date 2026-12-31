@@ -6,7 +6,14 @@ import { AMDT_LABEL, currentCongress, TYPE_LABEL, lc } from './format';
 export const billHref = (congress: unknown, type: unknown, number: unknown) => `/bill/${congress}/${lc(type)}/${number}`;
 export const memberHref = (id: unknown) => `/member/${id}`;
 export const amendmentHref = (congress: unknown, type: unknown, number: unknown) => `/amendment/${congress}/${lc(type)}/${number}`;
-export const houseVoteHref = (congress: unknown, session: unknown, roll: unknown) => `/house-vote/${congress}/${session}/${roll}`;
+// The congress.gov API has House roll calls from the 115th Congress on. An older one has no page
+// with its data here, so every link to it goes to the Clerk of the House instead.
+export const hasHouseVotes = (congress: unknown) => Number(congress) >= 115;
+/** The calendar year of a session, which the Clerk files by: the 114th Congress's 2nd is 2016. */
+export const clerkYear = (congress: unknown, session: unknown) => 1786 + 2 * Number(congress) + Number(session);
+export const clerkVoteHref = (congress: unknown, session: unknown, roll: unknown) => `https://clerk.house.gov/Votes/${clerkYear(congress, session)}${roll}`;
+export const houseVoteHref = (congress: unknown, session: unknown, roll: unknown) =>
+  hasHouseVotes(congress) ? `/house-vote/${congress}/${session}/${roll}` : clerkVoteHref(congress, session, roll);
 export const treatyHref = (c: unknown, n: unknown, suffix?: string | null) => `/treaty/${c}/${n}${suffix ? '/' + suffix : ''}`;
 // Senate roll calls come from senate.gov, not the API, so this route has no API twin.
 export const senateVoteHref = (congress: unknown, session: unknown, roll: unknown) => `/vote/senate/${congress}/${session}/${roll}`;

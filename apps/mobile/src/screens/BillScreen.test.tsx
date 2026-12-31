@@ -106,6 +106,15 @@ describe('BillScreen', () => {
     expect(screen.queryByRole('link', { name: 'Bills' })).toBeNull();
   });
 
+  test('a House vote before the 115th offers only the Clerk’s official roll call', async () => {
+    at(390);
+    const old = billActionFull({ recordedVotes: [{ chamber: 'House', congress: 114, sessionNumber: 2, rollNumber: 564, url: 'https://clerk.house.gov/evs/2016/roll564.xml' }] });
+    stub = stubFetch({ ...routes(), [`${P}/actions`]: { body: actionsEnvelope([old]) } });
+    await renderWithStore(<BillScreen {...props} />);
+    expect(await screen.findByText('Open the official roll call')).toBeTruthy();
+    expect(screen.queryByText('See how each member voted')).toBeNull();
+  });
+
   test.each([320, 390, 820, 1180])('at %i points every section, fact and control is there and works', async (width) => {
     at(width);
     stub = stubFetch(routes());

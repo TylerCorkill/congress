@@ -220,6 +220,15 @@ describe('BillView', () => {
     expect(screen.queryByRole('link', { name: 'Unlinked Committee' })).toBeNull();
   });
 
+  test('a House vote before the 115th links only to the Clerk’s official roll call', async () => {
+    const old = billActionFull({ recordedVotes: [{ chamber: 'House', congress: 114, sessionNumber: 2, rollNumber: 564, url: 'https://clerk.house.gov/evs/2016/roll564.xml' }] });
+    stub = stubFetch(routes({ [`${B}/actions`]: { body: actionsEnvelope([old]) } }));
+    await renderWithStore(<BillView {...props} />);
+    await screen.findByRole('heading', { level: 2, name: 'The vote' });
+    expect(screen.queryByRole('link', { name: 'See how each member voted' })).toBeNull();
+    expect(screen.getByRole('link', { name: 'Open the official roll call' })).toHaveAttribute('href', 'https://clerk.house.gov/Votes/2016564');
+  });
+
   test('demo mode: no "What it would do", the vote and the other votes are links, charts need a key', async () => {
     const user = userEvent.setup();
     stub = stubFetch(routes({ [`${B}/actions`]: { body: actionsEnvelope(twoVotes()) } }));

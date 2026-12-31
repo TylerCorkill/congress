@@ -484,8 +484,24 @@ describe('useBillVoteSection chart', () => {
     const votes = billVotes([billActionFull({ recordedVotes: [{ chamber: 'House', congress: 110, sessionNumber: 1, rollNumber: 3 }] })], 110);
     stub = stubFetch({});
     const { result } = renderHookWithStore(() => useBillVoteSection(votes, false));
-    await waitFor(() => expect(result.current.chosen?.status).toBe('error'));
+    expect(result.current.chosen?.status).toBe('error');
     expect(result.current.chosen?.failedText).toMatch(/115th Congress/);
+  });
+
+  test('a House vote before the 115th links to the Clerk, not to a page here, and is never asked for', () => {
+    const rv = (rollNumber: number) => ({ chamber: 'House', congress: 114, sessionNumber: 2, rollNumber });
+    const votes = billVotes([billActionFull({ recordedVotes: [rv(564), rv(100)] })], 114);
+    stub = stubFetch({});
+    for (const demoKey of [false, true]) {
+      const { result } = renderHookWithStore(() => useBillVoteSection(votes, true), { config: { demoKey } });
+      const { chosen, others } = result.current;
+      for (const row of [chosen!, ...others]) {
+        const clerk = `https://clerk.house.gov/Votes/2016${row.roll}`;
+        expect(row).toMatchObject({ status: 'error', noPage: true, href: clerk, officialHref: clerk });
+      }
+      expect(voteListItem(others[0])).toMatchObject({ href: expect.stringContaining('clerk.house.gov'), noTotalsReason: expect.stringMatching(/115th/) });
+    }
+    expect(stub.calls).toHaveLength(0);
   });
 });
 
