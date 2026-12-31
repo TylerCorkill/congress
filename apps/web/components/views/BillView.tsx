@@ -18,7 +18,7 @@ import {
 } from '@congress/core/views/bill';
 import { CopyLink, RefreshButton, SourceCard } from '../page';
 import { ErrorBox } from '../ui';
-import { ProgressCard, SupportCard } from './bill/charts';
+import { CosponsorSupport, ProgressCard } from './bill/charts';
 import { BillFrames } from './bill/frames';
 import { StorySection, VoteSection, WouldSection } from './bill/story';
 import { AmendmentsTab, CosponsorsTab, RelatedTab, SummariesTab, TextTab } from './bill/tabs';
@@ -152,7 +152,10 @@ function BillPage({
                 ))}
               </TabList>
               <TabPanel id="cosponsors" className="pt-5">
-                <CosponsorsTab count={cosponsorCount} state={cosponsorsQ} />
+                <div className="flex flex-col gap-8">
+                  <CosponsorSupport bill={bill} cosponsorCount={cosponsorCount} state={cosponsorsQ} />
+                  <CosponsorsTab count={cosponsorCount} state={cosponsorsQ} />
+                </div>
               </TabPanel>
               <TabPanel id="amendments" className="pt-5">
                 <AmendmentsTab count={amendmentCount} state={amendmentsQ} congress={congress} />
@@ -170,7 +173,6 @@ function BillPage({
           </RecordSection>
         </div>
 
-        <SupportCard bill={bill} cosponsorCount={cosponsorCount} state={cosponsorsQ} />
         <SourceCard apiPath={v.apiPath} />
       </VoteBody>
     </>

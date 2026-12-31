@@ -459,7 +459,7 @@ export function KeyRequired({ what = 'This chart' }: { what?: string }) {
   return (
     <div className="rounded-control border border-dashed border-line-strong bg-bg px-4 py-6 text-center text-control text-muted">
       {what} needs a congress.gov API key: the demo key allows about 10 requests an hour.{' '}
-      <a href="https://api.congress.gov/sign-up/" target="_blank" rel="noopener">
+      <a href="https://api.congress.gov/sign-up/" target="_blank" rel="noopener" className="underline underline-offset-4">
         Get a free key
       </a>
     </div>
