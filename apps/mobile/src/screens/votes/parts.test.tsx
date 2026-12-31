@@ -3,7 +3,7 @@ import { AccessibilityInfo, Dimensions, Platform, StyleSheet } from 'react-nativ
 import { act, fireEvent, renderWithStore, screen, within } from '@congress/test-utils/native';
 import { houseVote355Members, voteMember } from '@congress/test-utils/fixtures/senate';
 import { crossedSet, type VoteMember } from '@congress/core/votes';
-import { MemberVoteList } from './parts';
+import { MemberVoteList, ResultPill } from './parts';
 
 const os = Platform.OS;
 const jestWindow = Dimensions.get('window');
@@ -249,5 +249,14 @@ describe('MemberVoteList on a tablet and with large text', () => {
     await show(small);
     expect(columns()).toHaveLength(1);
     for (const label of ['Ted Cruz (R-TX), Yes', 'Rand Paul (R-KY), No']) expect(StyleSheet.flatten(screen.getByLabelText(label).props.style).flexDirection).toBe('column');
+  });
+});
+
+describe('ResultPill', () => {
+  test('any result, passed, failed or neither, is shown in its own words', async () => {
+    for (const result of ['Passed', 'Failed', 'Tabled']) {
+      await renderWithStore(<ResultPill result={result} />);
+      expect(screen.getByText(result)).toBeTruthy();
+    }
   });
 });
