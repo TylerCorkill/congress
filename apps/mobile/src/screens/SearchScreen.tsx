@@ -54,7 +54,8 @@ export function SearchScreen(props: { q: string; congress: number }) {
             <View style={{ flexGrow: 1, flexBasis: 224 }}>
               <SearchField label={SEARCH_LABEL} value={value} onChange={setValue} onSubmit={s.submit} autoComplete="off" autoFocus={!q} />
             </View>
-            <Button variant="primary" onPress={s.submit} testID="search-go">
+            {/* the field's 48 points: the button's own padding would make it 52 */}
+            <Button variant="primary" onPress={s.submit} testID="search-go" style={{ paddingVertical: 8, minHeight: 48 }}>
               Search
             </Button>
           </View>

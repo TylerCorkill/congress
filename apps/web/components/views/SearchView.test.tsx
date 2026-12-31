@@ -26,7 +26,7 @@ describe('SearchView', () => {
     renderWithStore(<SearchView q="" congress={119} />);
     expect(main()).toBeInTheDocument();
     expect(screen.getByRole('searchbox', { name: 'Record number, member or state' })).toHaveFocus();
-    expect(screen.getByRole('button', { name: 'Search' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Search' })).toHaveClass('min-h-12!', 'py-2!'); // as tall as the field
     expect(screen.getByRole('heading', { name: 'Other ways in' })).toBeInTheDocument();
     for (const f of SEARCH_EXAMPLES) expect(screen.getByText(f.what)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'H.R. 3684' })).toHaveAttribute('href', '/search?q=H.R.+3684');

@@ -54,7 +54,8 @@ function CountLink(c: Count) {
       >
         {({ pressed }) => (
           <>
-            <Text style={[{ flexGrow: 1, flexShrink: 1 }, pressed && { textDecorationLine: 'underline' }]}>{c.label}</Text>
+            {/* no shrinking: Android would squeeze a word apart rather than drop the number */}
+            <Text style={[{ flexGrow: 1, flexShrink: 0, maxWidth: '100%' }, pressed && { textDecorationLine: 'underline' }]}>{c.label}</Text>
             <View style={{ marginLeft: 'auto' }}>
               {/* the widest count, unseen, holds the place */}
               <Text token="figureSm" family="serif" num style={{ opacity: 0 }}>

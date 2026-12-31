@@ -41,6 +41,8 @@ describe('SearchScreen', () => {
     await fireEvent.press(screen.getByText('every collection'));
     expect(navigator.push).toHaveBeenLastCalledWith('/browse', undefined);
     await fireEvent.changeText(screen.getByLabelText('Record number, member or state'), 'S. 5');
+    // As tall as the field beside it.
+    expect(screen.getByTestId('search-go')).toHaveStyle({ minHeight: 48, paddingVertical: 8 });
     await fireEvent.press(screen.getByTestId('search-go'));
     expect(navigator.push).toHaveBeenLastCalledWith(expect.stringContaining('/search?q=S.+5'));
     await pressInAll(screen, fireEvent as never);
