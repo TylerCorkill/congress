@@ -18,6 +18,7 @@ import {
   Party,
   Pill,
   ProgressBar,
+  RadioGroup,
   SearchField,
   Section,
   SegmentedControl,
@@ -156,6 +157,7 @@ function Interactive() {
   const [toggle, setToggle] = useState(false);
   const [star, setStar] = useState(true);
   const [seg, setSeg] = useState<'all' | 'yes' | 'no'>('all');
+  const [party, setParty] = useState<'' | 'D'>('');
   const [tab, setTab] = useState<string | number>('actions');
   const [congress, setCongress] = useState<string | null>('119');
   const [state, setState] = useState<string | null>('');
@@ -190,6 +192,27 @@ function Interactive() {
           </ToggleButton>
           <ToggleButton isDisabled>Disabled</ToggleButton>
         </Row>
+      </Group>
+      <Group title="RadioGroup">
+        <RadioGroup
+          label="Show votes"
+          options={[
+            ['all', 'All 431'],
+            ['yes', 'Yes 376'],
+            ['no', 'No 43'],
+          ]}
+          value={seg}
+          onChange={setSeg}
+        />
+        <RadioGroup
+          label="Party"
+          options={[
+            ['', 'Any party'],
+            ['D', 'Democratic members only, with a label that wraps'],
+          ]}
+          value={party}
+          onChange={setParty}
+        />
       </Group>
       <Group title="SegmentedControl">
         <SegmentedControl

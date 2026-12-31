@@ -37,6 +37,7 @@ module.exports = {
     '!src/Checkbox.types.ts',
     '!src/layout.types.ts',
     '!src/ProgressBar.types.ts',
+    '!src/RadioGroup.types.ts',
     '!src/SegmentedControl.types.ts',
     '!src/Select.types.ts',
     '!src/Tabs.types.ts',

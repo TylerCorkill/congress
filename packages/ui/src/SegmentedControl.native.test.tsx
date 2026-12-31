@@ -20,7 +20,10 @@ describe('SegmentedControl', () => {
     expect(screen.getAllByRole('radio')).toHaveLength(3);
     const house = screen.getByRole('radio', { name: 'House' });
     expect(house.props.accessibilityState).toMatchObject({ checked: true, selected: true });
-    expect(flat(house).backgroundColor).toBe(colors.light.accentSoft);
+    expect(flat(house)).toMatchObject({ backgroundColor: colors.light.surface, borderBottomWidth: 3, borderBottomColor: colors.light.accent });
+    expect(flat(screen.getByText('House')).fontFamily).toBe('Karla_700Bold');
+    expect(flat(screen.getByText('All')).fontFamily).toBe('Karla_400Regular');
+    expect(flat(screen.getByRole('radio', { name: 'All' })).borderBottomColor).toBe('transparent');
     expect(screen.getByRole('radio', { name: 'All' }).props.accessibilityState.checked).toBe(false);
   });
 
@@ -45,7 +48,7 @@ describe('SegmentedControl', () => {
     await render(<SegmentedControl aria-label="c" options={options} value="all" onChange={() => {}} />);
     const house = () => screen.getByRole('radio', { name: 'House' });
     await hold(house());
-    expect(flat(house()).backgroundColor).toBe(colors.light.surface2);
+    expect(flat(screen.getByText('House')).textDecorationLine).toBe('underline');
     await fireEvent(house(), 'focus');
     expect(flat(house()).outlineWidth).toBe(3);
     await fireEvent(house(), 'blur');

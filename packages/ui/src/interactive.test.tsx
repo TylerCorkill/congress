@@ -202,6 +202,8 @@ describe('SegmentedControl', () => {
     };
     render(<Wrapper />);
     const group = screen.getByRole('radiogroup', { name: 'Split' });
+    expect(group).not.toHaveClass('rounded-control');
+    expect(within(group).getByRole('radio', { name: 'All' })).toHaveClass('min-h-11', 'data-selected:font-bold', 'data-selected:border-b-accent', 'data-hovered:underline');
     expect(within(group).getByRole('radio', { name: 'All' })).toBeChecked();
     await user.click(within(group).getByRole('radio', { name: 'Yes' }));
     expect(onChange).toHaveBeenCalledWith('b');

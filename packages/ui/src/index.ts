@@ -16,6 +16,8 @@ export type { EmptyProps, StackProps } from './layout';
 // interactive (React Aria on the web)
 export { Button, LinkButton, ToggleButton, buttonClass } from './Button';
 export type { ButtonProps, ButtonVariant, LinkButtonProps, ToggleButtonProps, ToggleButtonVariant } from './Button';
+export { RadioGroup } from './RadioGroup';
+export type { RadioGroupProps } from './RadioGroup';
 export { SegmentedControl } from './SegmentedControl';
 export type { SegmentedControlProps } from './SegmentedControl';
 export { Tab, TabList, TabPanel, Tabs } from './Tabs';
