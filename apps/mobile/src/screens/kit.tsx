@@ -461,7 +461,8 @@ export function Sheet({ open, onClose, title, returnTo, children }: { open: bool
   }, [open, returnTo]);
   const scroll = useRef<ScrollViewInstance>(null);
   // The keyboard shrinks the sheet, which can leave the focused field below its new end:
-  // bring the field and its label into view once the scroll view has its new size.
+  // bring the field and its label into view once the scroll view has its new size. A frame
+  // later, because Android lays out before it resizes the view and would stop short.
   const showField = () => {
     const field = TextInput.State.currentlyFocusedInput();
     const inner = scroll.current?.getInnerViewRef();
@@ -494,7 +495,7 @@ export function Sheet({ open, onClose, title, returnTo, children }: { open: bool
               Done
             </Button>
           </View>
-          <ScrollView ref={scroll} testID="sheet-scroll" onLayout={showField} style={{ flexShrink: 1 }} contentContainerStyle={{ padding: 16, paddingTop: 8, gap: 12 }} keyboardShouldPersistTaps="handled">
+          <ScrollView ref={scroll} testID="sheet-scroll" onLayout={() => requestAnimationFrame(showField)} style={{ flexShrink: 1 }} contentContainerStyle={{ padding: 16, paddingTop: 8, gap: 12 }} keyboardShouldPersistTaps="handled">
             {children}
           </ScrollView>
         </View>
