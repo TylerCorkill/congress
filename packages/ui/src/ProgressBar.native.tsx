@@ -56,8 +56,8 @@ export function ProgressBar({ label, value, max = 100, valueLabel, style }: Prog
           {valueText}
         </Text>
       </View>
-      <View style={{ height: 8, overflow: 'hidden', borderRadius: 999, backgroundColor: t.colors.surface2 }}>
-        <View style={{ height: '100%', width: `${pct}%`, borderRadius: 999, backgroundColor: t.colors.accent }} />
+      <View style={{ height: 8, overflow: 'hidden', backgroundColor: t.colors.border }}>
+        <View style={{ height: '100%', width: `${pct}%`, backgroundColor: t.colors.mark }} />
       </View>
     </View>
   );

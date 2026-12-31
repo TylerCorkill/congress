@@ -172,7 +172,7 @@ function Sheet<K extends string>({
               getItemLayout={(_, i) => ({ length: 48, offset: 48 * i, index: i })}
               renderItem={({ item }) => <OptionRow option={item} selected={item.id === value} onPick={() => onPick(item.id)} />}
               ListEmptyComponent={
-                <Text tone="muted" style={{ padding: 16, textAlign: 'center' }}>
+                <Text tone="muted" style={{ minHeight: 48, padding: 12 }}>
                   No matches
                 </Text>
               }

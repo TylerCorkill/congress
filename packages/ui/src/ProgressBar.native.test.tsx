@@ -59,11 +59,13 @@ describe('ProgressBar', () => {
     expect(screen.getByText('0%')).toBeTruthy();
   });
 
-  test('the fill is the accent at the percentage width', async () => {
+  test('the fill is the mark colour at the percentage width, square on a border track', async () => {
     await render(<ProgressBar label="x" value={25} />);
     const fill = JSON.stringify(screen.toJSON());
     expect(fill).toContain('"width":"25%"');
-    expect(fill).toContain(colors.light.accent);
+    expect(fill).toContain(colors.light.mark);
+    expect(fill).toContain(colors.light.border);
+    expect(fill).not.toContain('borderRadius');
     expect(StyleSheet.flatten(screen.getByRole('progressbar').props.style).gap).toBe(6);
   });
 });

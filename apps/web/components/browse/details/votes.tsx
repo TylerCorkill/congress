@@ -4,11 +4,12 @@ import { useHouseVote } from '@congress/core/views/houseVote';
 import { toError } from '@congress/core/fetching';
 import { Button, LoadingRows, Notice, RecordHero, RecordSection } from '@congress/ui';
 import { SourceCard } from '../../page';
-import { NO_HOUSE_VOTES, VoteBreakdown } from '../../votes';
-import { VoteActions, VoteBody, VoteOverview, VotePending } from '../../views/votes/parts';
+import { MemberVoteList, VoteActions, VoteBody, VoteOverview, VotePending } from '../../views/votes/parts';
 
 // Votes section detail pages: House roll calls (Senate roll calls: components/views/SenateVoteView.tsx).
 // Routes mirror the congress.gov API path (app/nomination/[congress]/[id], ...), so apiHref() links straight here.
+
+const NO_HOUSE_VOTES = 'The congress.gov API has House roll calls from the 115th Congress (2017) on.';
 
 export function HouseVoteView(props: { congress: number; session: 1 | 2; roll: number }) {
   const h = useHouseVote(props);
@@ -43,7 +44,7 @@ export function HouseVoteView(props: { congress: number; session: 1 | 2; roll: n
           {members.isLoading ? (
             <LoadingRows label="Loading how members voted" />
           ) : members.data ? (
-            <VoteBreakdown data={members.data} summary={false} />
+            <MemberVoteList key={h.apiPath} members={members.data.members} />
           ) : (
             <Notice urgent title="Member votes can’t be shown" action={<Button onPress={members.refetch}>Try again</Button>}>
               {toError(members.error || 'Member votes unavailable.').message}

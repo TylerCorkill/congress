@@ -5,6 +5,7 @@ import { Checkbox, Switch } from './Checkbox.native';
 import { colors } from './tokens.generated';
 
 const hold = (el: Parameters<typeof fireEvent>[0]) => fireEvent(el, 'responderGrant', { persist: () => {}, nativeEvent: { touches: [], changedTouches: [], target: 1, timestamp: 0 }, touchHistory: { touchBank: [], numberActiveTouches: 0, indexOfSingleActiveTouch: -1, mostRecentTimeStamp: 0 } });
+const tree = () => JSON.stringify(screen.toJSON());
 const flat = (n: { props: { style?: unknown } }) => StyleSheet.flatten(n.props.style as never) as Record<string, unknown>;
 
 describe('Checkbox', () => {
@@ -62,7 +63,7 @@ describe('Checkbox', () => {
     expect(screen.getByTestId('b').props.accessibilityLabel).toBeUndefined();
   });
 
-  test('disabled does not toggle and is dimmed', async () => {
+  test('disabled does not toggle: a dashed box with no fill, and muted text', async () => {
     const onChange = jest.fn();
     await render(
       <Checkbox isDisabled onChange={onChange} style={{ marginTop: 2 }}>
@@ -71,9 +72,31 @@ describe('Checkbox', () => {
     );
     const c = screen.getByRole('checkbox');
     expect(c.props.accessibilityState.disabled).toBe(true);
-    expect(flat(c).opacity).toBe(0.5);
+    expect(flat(c).opacity).toBeUndefined();
+    expect(flat(screen.getByText('Off')).color).toBe(colors.light.muted);
+    expect(tree()).toContain('"borderStyle":"dashed"');
     await fireEvent.press(c);
     expect(onChange).not.toHaveBeenCalled();
+  });
+
+  test.each([
+    ['checked', { defaultSelected: true }],
+    ['indeterminate', { isIndeterminate: true }],
+  ])('a disabled %s box keeps its mark, in muted, without the accent', async (_name, props) => {
+    await render(
+      <Checkbox isDisabled {...props}>
+        Off
+      </Checkbox>,
+    );
+    expect(tree()).toContain(colors.light.muted);
+    expect(tree()).not.toContain(colors.light.accent);
+  });
+
+  test('a square box, at least 44pt both ways', async () => {
+    await render(<Checkbox aria-label="Row" />);
+    expect(flat(screen.getByRole('checkbox'))).toMatchObject({ minHeight: 44, minWidth: 44 });
+    expect(tree()).toContain('"width":18,"height":18');
+    expect(tree()).not.toContain('borderRadius');
   });
 
   test('focus ring and pressed opacity', async () => {
@@ -122,5 +145,32 @@ describe('Switch', () => {
     await render(<Switch isDisabled aria-label="Dark" onChange={onChange} />);
     await fireEvent.press(screen.getByRole('switch', { name: 'Dark' }));
     expect(onChange).not.toHaveBeenCalled();
+  });
+
+  test('a square track and thumb; on fills the track; disabled is dashed with a muted thumb', async () => {
+    const { rerender } = await render(<Switch isSelected={false}>X</Switch>);
+    expect(tree()).toContain(colors.light.borderStrong);
+    expect(tree()).not.toContain('borderRadius');
+    await rerender(<Switch isSelected>X</Switch>);
+    expect(tree()).toContain(`"backgroundColor":"${colors.light.accent}"`);
+    await rerender(
+      <Switch isSelected isDisabled>
+        X
+      </Switch>,
+    );
+    expect(tree()).toContain('"borderStyle":"dashed"');
+    expect(tree()).toContain(`"backgroundColor":"${colors.light.muted}"`);
+    expect(tree()).toContain('"translateX":16');
+    expect(tree()).not.toContain(colors.light.accent);
+  });
+
+  test('focus ring and pressed opacity', async () => {
+    await render(<Switch>Ring</Switch>);
+    await fireEvent(screen.getByRole('switch'), 'focus');
+    expect(tree()).toContain('"outlineWidth":3');
+    await fireEvent(screen.getByRole('switch'), 'blur');
+    expect(tree()).not.toContain('outlineWidth');
+    await hold(screen.getByRole('switch'));
+    expect(flat(screen.getByRole('switch')).opacity).toBe(0.7);
   });
 });

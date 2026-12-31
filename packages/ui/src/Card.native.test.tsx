@@ -1,5 +1,5 @@
-import { describe, expect, jest, test } from '@jest/globals';
-import { StyleSheet, Text as RNText, View, useColorScheme } from 'react-native';
+import { afterEach, beforeEach, describe, expect, jest, test } from '@jest/globals';
+import { AccessibilityInfo, Platform, StyleSheet, Text as RNText, View, useColorScheme } from 'react-native';
 import { render, screen } from '@congress/test-utils/native';
 import { Card, ErrorBox, Fact, Facts, Notice, Section } from './Card.native';
 import { colors } from './tokens.generated';
@@ -147,6 +147,61 @@ describe('Notice', () => {
     await render(<Notice>Msg</Notice>);
     expect(flat(boxOf('Msg')).backgroundColor).toBe(colors.dark.surface);
     scheme.mockReturnValue('light');
+  });
+});
+
+describe('VoiceOver', () => {
+  const os = Platform.OS;
+  const announce = () => jest.mocked(AccessibilityInfo.announceForAccessibility);
+  beforeEach(() => {
+    jest.spyOn(AccessibilityInfo, 'announceForAccessibility').mockImplementation(() => {});
+    announce().mockClear();
+    Platform.OS = 'ios';
+  });
+  afterEach(() => {
+    jest.restoreAllMocks();
+    Platform.OS = os;
+  });
+
+  test('an urgent notice is announced, title and text together, when it appears and when its text changes', async () => {
+    const { rerender } = await render(
+      <ErrorBox title="Could not load" action={<RNText>Try again</RNText>}>
+        Failed
+      </ErrorBox>,
+    );
+    expect(announce().mock.calls).toEqual([['Could not load, Failed']]);
+    await rerender(<ErrorBox title="Could not load">Failed</ErrorBox>);
+    expect(announce()).toHaveBeenCalledTimes(1);
+    await rerender(<ErrorBox title="Could not load">Timed out</ErrorBox>);
+    expect(announce()).toHaveBeenLastCalledWith('Could not load, Timed out');
+    expect(announce()).toHaveBeenCalledTimes(2);
+  });
+
+  test('a notice that becomes urgent is announced then; text in elements is read', async () => {
+    const { rerender } = await render(<Notice>Slow down</Notice>);
+    expect(announce()).not.toHaveBeenCalled();
+    await rerender(
+      <Notice urgent>
+        <RNText>Slow down</RNText>
+      </Notice>,
+    );
+    expect(announce().mock.calls).toEqual([['Slow down']]);
+  });
+
+  test('nothing for an ordinary notice, or an urgent one with no text', async () => {
+    await render(
+      <>
+        <Notice title="Heads up">body</Notice>
+        <Notice urgent />
+      </>,
+    );
+    expect(announce()).not.toHaveBeenCalled();
+  });
+
+  test('Android relies on the live region', async () => {
+    Platform.OS = 'android';
+    await render(<ErrorBox>Failed</ErrorBox>);
+    expect(announce()).not.toHaveBeenCalled();
   });
 });
 

@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { screen, userEvent } from 'storybook/test';
 import { Button, ToggleButton } from './Button';
 import { Tooltip } from './Tooltip';
 
@@ -31,3 +32,10 @@ export const OnIconButton: Story = {
   },
 };
 export const Bottom: Story = { args: { placement: 'bottom', content: 'Loads the 500 most recently updated meetings' } };
+export const Open: Story = {
+  args: { delay: 0 },
+  play: async () => {
+    await userEvent.tab();
+    await screen.findByRole('tooltip');
+  },
+};

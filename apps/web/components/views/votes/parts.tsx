@@ -1,18 +1,35 @@
 'use client';
 
 import Link from 'next/link';
-import { useMemo, useState, type ReactNode } from 'react';
+import { useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { flushSync } from 'react-dom';
 import {
-  Button, DetailLayout, FactList, Frame, LinkButton, LoadingRows, Notice, Party, PartyVoteTable, Pill, RecordHero, RecordSection, SegmentedControl, Select, VoteTag, VoteTotals,
-  cx, shownFacts, type PillTone,
+  Button, DetailLayout, FactList, Frame, LinkButton, LoadingRows, Notice, Party, PartyVoteTable, Pill, RadioGroup, RecordHero, RecordSection, SearchField, SegmentedControl, Select,
+  VoteTag, VoteTotals, cx, shownFacts, type PillTone,
 } from '@congress/ui';
 import { toError } from '@congress/core/fetching';
 import { PARTY_NAME, partyKey, safeUrl, STATES, type PartyKey } from '@congress/core/format';
+import {
+  countLine,
+  FIRST_ROWS,
+  firstRows,
+  GROUPINGS,
+  isCandidateVote,
+  memberList,
+  partyState,
+  voteChoices,
+  voteWord,
+  type MemberGrouping,
+  type VoteChoice,
+} from '@congress/core/memberList';
 import { memberHref } from '@congress/core/routes';
 import { crossedSet, partyTotalsOf, voteOutcome, VOTE_LABEL, type PartyTotals, type RollCall, type VoteCast, type VoteFact, type VoteMember } from '@congress/core/votes';
 import { Panel, PanelHead } from '../../page';
 
 // Pieces shared by the roll-call pages (/vote/senate/..., /house-vote/...) and the Votes list.
+
+// The keyboard ring of a plain link, as the library's controls draw it.
+const linkRing = 'focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-solid focus-visible:outline-accent';
 
 // ---------- results and measures ----------
 
@@ -217,6 +234,114 @@ function MemberLine({ m, label }: { m: VoteMember; label: string }) {
   );
 }
 
+// ---------- how each member voted (both chambers) ----------
+
+// The layout's steps: Tailwind's `desktop:` (1100px) and `tablet:` (700px).
+const DESKTOP = '(min-width: 68.75rem)';
+const TABLET = '(min-width: 43.75rem)';
+
+function onWidthChange(notify: () => void) {
+  const queries = [DESKTOP, TABLET].map((q) => window.matchMedia(q));
+  queries.forEach((q) => q.addEventListener('change', notify));
+  return () => queries.forEach((q) => q.removeEventListener('change', notify));
+}
+const firstRowsHere = () => FIRST_ROWS[window.matchMedia(DESKTOP).matches ? 'desktop' : window.matchMedia(TABLET).matches ? 'tablet' : 'phone'];
+const firstRowsOnServer = () => FIRST_ROWS.desktop;
+
+const PARTY_TONE: Record<PartyKey, string> = { D: 'text-dem', R: 'text-rep', I: 'text-ind' };
+const VOTE_TONE: Record<VoteCast, string> = { Yes: 'text-yes', No: 'text-no', Present: 'text-muted', 'Not Voting': 'text-muted' };
+
+/**
+ * Every member's vote: a "Name or state" search, the vote choice, grouping, and the first
+ * 60, 40 or 20 rows (desktop, tablet, phone) until "Show all". It draws no title: put it in a
+ * RecordSection. Its logic and wording are @congress/core/memberList.
+ */
+export function MemberVoteList({ members, note }: { members: VoteMember[]; note?: ReactNode }) {
+  const [query, setQuery] = useState('');
+  const [vote, setVote] = useState<VoteChoice>('all');
+  const [group, setGroup] = useState<MemberGrouping>('none');
+  const [all, setAll] = useState(false);
+  const listRef = useRef<HTMLDivElement>(null);
+  const limit = useSyncExternalStore(onWidthChange, firstRowsHere, firstRowsOnServer);
+  const candidates = useMemo(() => isCandidateVote(members), [members]);
+  const choices = useMemo(() => voteChoices(members), [members]);
+  const list = useMemo(() => memberList(members, { query, vote, group }), [members, query, vote, group]);
+  const groups = all ? list.groups : firstRows(list.groups, limit);
+  const shown = all ? list.matched : Math.min(limit, list.matched);
+
+  // A new search, choice or grouping goes back to the first rows.
+  const change =
+    <T,>(set: (v: T) => void) =>
+    (v: T) => {
+      set(v);
+      setAll(false);
+    };
+  // Focus goes to the first name that wasn't showing.
+  const showAll = () => {
+    flushSync(() => setAll(true));
+    listRef.current!.querySelectorAll<HTMLElement>('[data-name]')[limit].focus();
+  };
+
+  return (
+    <div className="flex min-w-0 flex-col gap-5">
+      <div className="flex flex-wrap items-end gap-x-8 gap-y-4">
+        <SearchField label="Name or state" value={query} onChange={change(setQuery)} autoComplete="off" className="w-full tablet:w-60" />
+        {!candidates && <RadioGroup label="Vote" options={choices} value={vote} onChange={change(setVote)} />}
+        <Select label="Group by" options={GROUPINGS} value={group} onChange={change(setGroup)} className="w-full tablet:w-36" />
+      </div>
+      <p role="status" className="num m-0 text-small text-muted">
+        {countLine(shown, list)}
+      </p>
+      <div ref={listRef} aria-live="off" className="flex flex-col gap-8 empty:hidden">
+        {groups.map((g) =>
+          g.heading ? (
+            <section key={g.key} aria-label={g.heading} className="flex flex-col gap-2">
+              <h3 className="m-0 font-sans text-body-strong">
+                {g.heading}, <span className="num">{g.total}</span>
+              </h3>
+              <MemberRows members={g.members} />
+            </section>
+          ) : (
+            <MemberRows key={g.key} members={g.members} />
+          ),
+        )}
+      </div>
+      {shown < list.matched && (
+        <Button variant="primary" className="self-start" onPress={showAll}>
+          Show all {list.matched}
+        </Button>
+      )}
+      {note && <p className="m-0 text-small text-muted">{note}</p>}
+    </div>
+  );
+}
+
+// Names read down the columns: three on a desktop, two on a tablet, one on a phone.
+function MemberRows({ members }: { members: VoteMember[] }) {
+  const name = cx('inline-flex min-h-11 items-center font-serif text-item', linkRing);
+  return (
+    <ul className="m-0 list-none columns-1 gap-x-12 p-0 tablet:columns-2 desktop:columns-3">
+      {members.map((m, i) => (
+        <li key={m.bioguideId || m.lisId || `${m.name}-${i}`} className="flex min-w-0 break-inside-avoid items-baseline gap-3 border-b border-line">
+          <span className="flex min-w-0 flex-wrap items-baseline gap-x-2">
+            {m.bioguideId ? (
+              <Link data-name href={memberHref(m.bioguideId)} className={cx(name, 'text-ink underline-offset-4')}>
+                {m.name}
+              </Link>
+            ) : (
+              <span data-name tabIndex={-1} className={name}>
+                {m.name}
+              </span>
+            )}
+            <span className={cx('text-small font-bold whitespace-nowrap', PARTY_TONE[partyKey(m.party)])}>{partyState(m)}</span>
+          </span>
+          <span className={cx('ml-auto text-right text-small font-bold', m.cast ? 'text-ink' : VOTE_TONE[m.vote])}>{voteWord(m)}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 // ---------- a roll call's page (both chambers) ----------
 
 // The vote is still loading, or failed to load. The band names the page from the address at
@@ -283,7 +408,7 @@ export function VoteOverview({
       label,
       value: href ? (
         // At least 44px to tap, without spreading the row.
-        <Link href={href} className="-my-2.5 inline-flex min-h-11 items-center underline underline-offset-4">
+        <Link href={href} className={cx('-my-2.5 inline-flex min-h-11 items-center underline underline-offset-4', linkRing)}>
           {text}
         </Link>
       ) : (

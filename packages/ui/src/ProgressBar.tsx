@@ -25,7 +25,7 @@ export function Loading({ msg = 'Loading…' }: LoadingProps) {
   );
 }
 
-// Determinate progress: "Counting supporters… 12 of 50".
+// Determinate progress, still (the width isn't animated): "Counting supporters… 12 of 50".
 export function ProgressBar({ label, value, max = 100, valueLabel, className }: ProgressBarProps) {
   return (
     <RACProgressBar value={value} maxValue={max} valueLabel={valueLabel} className={cx('flex flex-col gap-1.5', className)}>
@@ -35,9 +35,9 @@ export function ProgressBar({ label, value, max = 100, valueLabel, className }: 
             <Label>{label}</Label>
             <span className="num">{valueText}</span>
           </span>
-          <span className="block h-2 overflow-hidden rounded-full bg-surface-2">
+          <span className="block h-2 overflow-hidden bg-line">
             {/* v8 ignore next -- percentage is only undefined for an indeterminate bar, which this one never is */}
-            <span className="block h-full rounded-full bg-accent transition-[width]" style={{ width: `${percentage ?? 0}%` }} />
+            <span className="block h-full bg-mark" style={{ width: `${percentage ?? 0}%` }} />
           </span>
         </>
       )}
