@@ -29,9 +29,11 @@ export function RecordHero({ number, title, status, actions }: RecordHeroProps) 
           }}
         >
           <View style={{ alignSelf: 'stretch', alignItems: 'center', gap: 16 }}>
-            <Text tone="onMasthead" style={{ maxWidth: em('body', 24), textAlign: 'center' }}>
-              {number}
-            </Text>
+            {number ? (
+              <Text tone="onMasthead" style={{ maxWidth: em('body', 24), textAlign: 'center' }}>
+                {number}
+              </Text>
+            ) : null}
             <Text token={size} family="serif" tone="onMasthead" accessibilityRole="header" style={{ maxWidth: em(size, 24), textAlign: 'center' }}>
               {title}
             </Text>

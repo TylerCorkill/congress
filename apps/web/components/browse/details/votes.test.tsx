@@ -69,8 +69,12 @@ describe('HouseVoteView', () => {
     renderWithStore(<HouseVoteView {...props} />);
     expect(screen.getByRole('status')).toHaveTextContent('Loading House vote 355');
     expect(screen.getByRole('heading', { level: 1, name: 'House vote 355' })).toBeInTheDocument();
+    expect(screen.queryByRole('link')).toBeNull();
     release();
-    expect(await screen.findByRole('alert')).toHaveTextContent('upstream broke');
+    expect(await screen.findByRole('alert')).toHaveTextContent('This vote can’t be shownupstream broke');
+    expect(screen.getByRole('heading', { level: 1, name: 'House vote 355' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Previous roll call, vote 354' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Next roll call, vote 356' })).toBeInTheDocument();
     stub.restore();
     stub = stubFetch(routes());
     await user.click(screen.getByRole('button', { name: 'Try again' }));

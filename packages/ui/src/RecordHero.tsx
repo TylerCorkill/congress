@@ -15,7 +15,7 @@ export function RecordHero({ number, title, status, actions }: RecordHeroProps) 
     <div data-band="" className="bg-band text-on-masthead [--focus-ring:var(--on-masthead)]">
       <div className="mx-auto flex max-w-300 flex-col items-center gap-5 px-4 py-10 text-center wrap-break-word tablet:px-8 desktop:px-10 desktop:py-12">
         <div className="flex w-full flex-col items-center gap-4">
-          <p className="m-0 max-w-[24em] text-body">{number}</p>
+          {number ? <p className="m-0 max-w-[24em] text-body">{number}</p> : null}
           <h1 className={cx('m-0 max-w-[24em] font-serif text-balance', TITLE[heroTitleSize(title)])}>{title}</h1>
           {status ? <p className="m-0 max-w-[34em] font-serif text-standfirst text-balance italic">{status}</p> : null}
         </div>

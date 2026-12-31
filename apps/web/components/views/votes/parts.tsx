@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useMemo, useState, type ReactNode } from 'react';
 import {
-  Button, DetailLayout, FactList, Frame, LinkButton, LoadingRows, Notice, Party, PartyVoteTable, Pill, RecordSection, SegmentedControl, Select, VoteTag, VoteTotals,
+  Button, DetailLayout, FactList, Frame, LinkButton, LoadingRows, Notice, Party, PartyVoteTable, Pill, RecordHero, RecordSection, SegmentedControl, Select, VoteTag, VoteTotals,
   cx, shownFacts, type PillTone,
 } from '@congress/ui';
 import { toError } from '@congress/core/fetching';
@@ -219,30 +219,33 @@ function MemberLine({ m, label }: { m: VoteMember; label: string }) {
 
 // ---------- a roll call's page (both chambers) ----------
 
-// The vote failed to load, or is still loading: there is no band yet, so the number is the
-// page's h1 for screen readers. No onRetry: trying again wouldn't help.
-export function VotePending({ number, loading, error, onRetry }: { number: string; loading: boolean; error: unknown; onRetry?: () => void }) {
+// The vote is still loading, or failed to load. The band names the page from the address at
+// once, so it doesn't pop in with the data. actions (previous and next) show only on a
+// failure, so it isn't a dead end. No onRetry: trying again wouldn't help.
+export function VotePending({ number, loading, error, onRetry, actions }: { number: string; loading: boolean; error: unknown; onRetry?: () => void; actions?: ReactNode }) {
   return (
     <>
-      <h1 className="sr-only">{number}</h1>
-      {loading ? (
-        <LoadingRows label={`Loading ${number}`} />
-      ) : (
-        <Notice urgent title={`${number} can’t be shown`} action={onRetry && <Button onPress={onRetry}>Try again</Button>}>
-          {toError(error).message}
-        </Notice>
-      )}
+      <RecordHero title={number} actions={!loading && actions} />
+      <VoteBody>
+        {loading ? (
+          <LoadingRows label={`Loading ${number}`} />
+        ) : (
+          <Notice urgent title="This vote can’t be shown" action={onRetry && <Button onPress={onRetry}>Try again</Button>}>
+            {toError(error).message}
+          </Notice>
+        )}
+      </VoteBody>
     </>
   );
 }
 
 // The band's controls: previous and next vote, and the official record.
-export function VoteActions({ roll, last, href, source, sourceLabel }: { roll: number; last?: number; href: (roll: number) => string; source?: string; sourceLabel: string }) {
+export function VoteActions({ roll, last, href, source, sourceLabel }: { roll: number; last?: number; href: (roll: number) => string; source?: string; sourceLabel?: string }) {
   const url = safeUrl(source);
   return (
     <>
       <RollNav roll={roll} last={last} href={href} />
-      {url && (
+      {url && sourceLabel && (
         <LinkButton href={url} target="_blank" rel="noopener">
           {sourceLabel}
         </LinkButton>

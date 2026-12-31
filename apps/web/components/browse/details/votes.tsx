@@ -17,7 +17,15 @@ export function HouseVoteView(props: { congress: number; session: 1 | 2; roll: n
   if (h.status === 'loading' || !v) {
     // The source has no House votes before the 115th Congress.
     const none = props.congress < 115;
-    return <VotePending number={number} loading={h.status === 'loading'} error={none ? NO_HOUSE_VOTES : h.error} onRetry={none ? undefined : h.q.refetch} />;
+    return (
+      <VotePending
+        number={number}
+        loading={h.status === 'loading'}
+        error={none ? NO_HOUSE_VOTES : h.error}
+        onRetry={none ? undefined : h.q.refetch}
+        actions={<VoteActions roll={h.roll} last={h.last} href={h.rollHref} />}
+      />
+    );
   }
 
   return (
