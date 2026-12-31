@@ -70,6 +70,29 @@ describe('useBillsView', () => {
     expect(empty.result.current.total).toBe(0);
   });
 
+  test.each([
+    [{}, 0, undefined],
+    [{ chamber: 'senate' }, 0, '/'],
+    [{ chamber: 'senate', type: 'sres' }, 1, '/'],
+    [{ type: 'hr', sort: 'action', limit: '20' }, 3, '/'],
+    [{ congress: '118' }, 1, undefined],
+    [{ congress: '118', from: '2024-01-01', to: '2024-02-01' }, 3, '/?congress=118'],
+    [{ type: 'law', from: '2024-01-01' }, 1, '/'],
+    [{ offset: '50' }, 0, undefined],
+  ])('%j: %i settings under "More filters"', (sp, moreCount, resetHref) => {
+    stub = stubFetch(routes());
+    const { result } = renderHookWithStore(() => useBillsView(params(sp as Record<string, string>)));
+    expect(result.current.moreCount).toBe(moreCount);
+    expect(result.current.resetHref).toBe(resetHref);
+  });
+
+  test('the page filter alone can be reset', () => {
+    stub = stubFetch(routes());
+    const { result } = renderHookWithStore(() => useBillsView(params()));
+    act(() => result.current.setQ('a'));
+    expect(result.current.resetHref).toBe('/');
+  });
+
   test('rows, the count line and the counting words', async () => {
     stub = stubFetch(routes());
     const { result } = renderHookWithStore(() => useBillsView(params()));

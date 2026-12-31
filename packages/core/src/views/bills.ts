@@ -179,6 +179,15 @@ export function useBillsView({ congress, chamber, type, sort: sortParam, offset,
   const url = withParams('/', { ...params, offset: offset || '' });
   const clearHref = chips.length || sort !== 'updated' ? withParams('/', { congress: params.congress }) : undefined;
 
+  // How many of the settings under the web's "More filters" aren't their default. A chamber's
+  // own first type is its default, and the laws list takes no dates.
+  const defaultType = isBillChamber(chamber) ? typeInChamber('', chamber) : '';
+  const noDates = type === 'law';
+  const moreCount = [type !== defaultType, !noDates && !!from, !noDates && !!to, sort !== 'updated', limit !== PAGE_SIZE, congress !== currentCongress()].filter(Boolean).length;
+  // The plain list for this Congress, when there is anything to reset (the page filter too).
+  const changed = chamber || type || from || to || sort !== 'updated' || limit !== PAGE_SIZE || needle;
+  const resetHref = changed ? withParams('/', { congress: params.congress }) : undefined;
+
   const body: BillsBody =
     query.isFetching && !query.data
       ? 'loading'
@@ -227,6 +236,8 @@ export function useBillsView({ congress, chamber, type, sort: sortParam, offset,
     chips,
     url,
     clearHref,
+    moreCount,
+    resetHref,
     body,
     hrefWith,
     pageHref,
