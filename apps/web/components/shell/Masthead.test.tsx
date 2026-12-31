@@ -1,42 +1,16 @@
 import { afterEach, describe, expect, jest, test } from '@jest/globals';
 import userEvent from '@testing-library/user-event';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { renderHookWithStore, renderWithStore, screen, within } from '@congress/test-utils/render';
-import { currentCongress } from '@congress/core/format';
+import { usePathname, useSearchParams } from 'next/navigation';
+import { act, renderWithStore, screen, within } from '@congress/test-utils/render';
 import { SECTIONS } from '@congress/core/sections';
-import { Masthead, MastheadFallback, Seal, useCongressParam } from './Masthead';
+import { Masthead, MastheadFallback } from './Masthead';
 
 const at = (path: string, query = '') => {
   jest.mocked(usePathname).mockReturnValue(path);
   jest.mocked(useSearchParams).mockReturnValue(new URLSearchParams(query) as ReturnType<typeof useSearchParams>);
 };
-const useTestRouter = () => useRouter() as unknown as { push: jest.Mock };
-
 afterEach(() => {
   at('/');
-  useTestRouter().push.mockClear();
-});
-
-async function pickCongress(user: ReturnType<typeof userEvent.setup>, label: RegExp) {
-  await user.click(screen.getByRole('button', { name: 'Menu' }));
-  const dialog = await screen.findByRole('dialog', { name: 'Menu' });
-  await user.click(within(dialog).getByRole('button', { name: /Congress/ }));
-  await user.click(await screen.findByRole('option', { name: label }));
-}
-
-describe('Seal / useCongressParam', () => {
-  test('the seal is decorative', () => {
-    const { container } = renderWithStore(<Seal className="size-9" />);
-    expect(container.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
-    expect(container.querySelector('svg')).toHaveClass('size-9');
-  });
-
-  test('useCongressParam reads ?congress= or falls back to the current Congress', () => {
-    at('/', 'congress=118');
-    expect(renderHookWithStore(() => useCongressParam()).result.current).toBe(118);
-    at('/');
-    expect(renderHookWithStore(() => useCongressParam()).result.current).toBe(currentCongress());
-  });
 });
 
 const header = () => screen.getByRole('banner');
@@ -97,7 +71,7 @@ describe('Masthead', () => {
   test('under 700px the row is Menu, wordmark and Search, and the sections are hidden', () => {
     renderWithStore(<Masthead />);
     const menu = screen.getByRole('button', { name: 'Menu' });
-    expect(menu.parentElement).toHaveClass('col-start-1', 'row-start-1', 'tablet:hidden');
+    expect(menu).toHaveClass('col-start-1', 'row-start-1', 'tablet:hidden');
     expect(screen.getByRole('link', { name: 'Congress' })).toHaveClass('col-start-2', 'row-start-1');
     expect(searchLink()).toHaveClass('col-start-3', 'row-start-1');
     expect(screen.getByRole('navigation', { name: 'Sections' })).toHaveClass('max-tablet:hidden');
@@ -124,99 +98,167 @@ describe('Masthead', () => {
     expect(search).toHaveClass(...searchLink().className.split(' ').filter((c) => !c.includes('outline')), 'invisible');
   });
 
-  test('the phone menu rings in on-masthead on its bar and in accent on its surface', async () => {
+});
+
+describe('phone menu', () => {
+  const button = () => screen.getByRole('button', { name: /^(Menu|Close)$/ });
+  const menu = () => screen.queryByRole('navigation', { name: 'Menu' });
+  const menuLink = (name: string) => within(menu()!).getByRole('link', { name });
+  async function open() {
+    const user = userEvent.setup();
+    const view = renderWithStore(<Masthead />);
+    await user.click(button());
+    return { user, ...view };
+  }
+
+  test('the button opens and closes it, changes its word, and controls it', async () => {
+    const user = userEvent.setup();
+    renderWithStore(<Masthead />);
+    const toggle = button();
+    const controlled = () => document.getElementById(toggle.getAttribute('aria-controls')!)!;
+    expect(toggle).toHaveTextContent('Menu');
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    expect(controlled()).not.toBeVisible();
+    expect(menu()).toBeNull();
+    await user.click(toggle);
+    expect(toggle).toHaveTextContent('Close');
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    expect(menu()).toBe(controlled());
+    expect(screen.queryByRole('dialog')).toBeNull();
+    await user.click(toggle);
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    expect(menu()).toBeNull();
+  });
+
+  test.each(['{Enter}', ' '])('the key %j opens and closes it', async (key) => {
+    const user = userEvent.setup();
+    renderWithStore(<Masthead />);
+    button().focus();
+    await user.keyboard(key);
+    expect(button()).toHaveAttribute('aria-expanded', 'true');
+    await user.keyboard(key);
+    expect(button()).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  test('the six sections, then All collections, under the rule, with inset rings', async () => {
+    await open();
+    const links = within(menu()!).getAllByRole('link');
+    expect(links.map((l) => l.textContent)).toEqual([...SECTIONS.map((s) => s.name), 'All collections']);
+    expect(links.map((l) => l.getAttribute('href'))).toEqual([...SECTIONS.map((s) => s.tabs[0].href), '/browse']);
+    for (const link of links) {
+      expect(link).toHaveClass(...onMasthead, 'py-3', 'block');
+      expect(link.parentElement).toHaveClass('border-t', 'border-band');
+    }
+    expect(menu()).toHaveClass('row-start-3', 'tablet:hidden');
+    expect(menu()!.querySelector('svg, img')).toBeNull();
+  });
+
+  test.each([
+    ['/votes', ['Votes']],
+    ['/bill/119/hr/1', ['Bills']],
+    ['/browse/treaties', ['Senate']],
+    ['/browse', ['All collections']],
+    ['/search', []],
+  ])('on %s it marks %j in bold', async (path, marked) => {
+    at(path);
+    await open();
+    const current = within(menu()!)
+      .getAllByRole('link')
+      .filter((l) => l.getAttribute('aria-current') === 'page');
+    expect(current.map((l) => l.textContent)).toEqual(marked);
+    for (const link of current) expect(link).toHaveClass('aria-[current]:font-bold');
+  });
+
+  test('Escape closes it and returns focus to the button, also from past the menu', async () => {
+    const user = userEvent.setup();
+    renderWithStore(
+      <>
+        <Masthead />
+        <button type="button">After</button>
+      </>,
+    );
+    await user.click(button());
+    await user.tab();
+    await user.keyboard('{Escape}');
+    expect(menu()).toBeNull();
+    expect(button()).toHaveFocus();
+    await user.click(button());
+    const after = screen.getByRole('button', { name: 'After' });
+    // Nothing traps focus: tabbing runs out of the menu, which stays open.
+    for (let i = 0; i < 30 && document.activeElement !== after; i++) await user.tab();
+    expect(after).toHaveFocus();
+    expect(menu()).not.toBeNull();
+    await user.keyboard('a');
+    expect(menu()).not.toBeNull();
+    await user.keyboard('{Escape}');
+    expect(menu()).toBeNull();
+    expect(button()).toHaveFocus();
+  });
+
+  test('a click outside it leaves it open', async () => {
+    const user = userEvent.setup();
+    renderWithStore(
+      <>
+        <Masthead />
+        <p>page</p>
+      </>,
+    );
+    await user.click(button());
+    await user.click(screen.getByText('page'));
+    expect(menu()).not.toBeNull();
+  });
+
+  test.each([
+    ['a menu link', () => menuLink('Members')],
+    ['the link to the current page', () => menuLink('Votes')],
+    ['All collections', () => menuLink('All collections')],
+    ['the wordmark', () => screen.getByRole('link', { name: 'Congress' })],
+    ['Search', () => searchLink()],
+  ])('%s closes it', async (_, link) => {
     at('/votes');
-    const user = userEvent.setup();
-    renderWithStore(<Masthead />);
-    await user.click(screen.getByRole('button', { name: 'Menu' }));
-    const dialog = await screen.findByRole('dialog', { name: 'Menu' });
-    expect(within(dialog).getByRole('button', { name: 'Close menu' })).toHaveClass(...onMasthead);
-    expect(within(dialog).getByRole('link', { name: 'Search' })).toHaveClass(...onMasthead);
-    expect(within(dialog).getByRole('button', { name: 'Votes lists' })).toHaveClass('focus-visible:outline-accent');
+    const { user } = await open();
+    await user.click(link());
+    expect(menu()).toBeNull();
   });
 
-  test('picking a Congress on a by-Congress list keeps the tab and drops paging', async () => {
-    at('/', 'offset=20&chamber=house');
-    const user = userEvent.setup();
-    renderWithStore(<Masthead />);
-    await pickCongress(user, /118th/);
-    expect(useTestRouter().push).toHaveBeenCalledWith('/?chamber=house&congress=118');
+  test.each([
+    ['page', '/members', ''],
+    ['address', '/', 'chamber=house'],
+  ])('a change of %s closes it, and coming back does not reopen it', async (_, path, query) => {
+    const { rerender } = await open();
+    at(path, query);
+    rerender(<Masthead />);
+    expect(menu()).toBeNull();
+    at('/');
+    rerender(<Masthead />);
+    expect(menu()).toBeNull();
+    expect(button()).toHaveTextContent('Menu');
   });
 
-  test('picking the current Congress clears the param', async () => {
-    at('/', 'congress=118');
-    const user = userEvent.setup();
-    renderWithStore(<Masthead />);
-    await pickCongress(user, new RegExp(`^${currentCongress()}`));
-    expect(useTestRouter().push).toHaveBeenCalledWith('/');
-  });
-
-  test('picking a Congress on /search stays on /search', async () => {
-    at('/search', 'q=hr+1');
-    const user = userEvent.setup();
-    renderWithStore(<Masthead />);
-    await pickCongress(user, /117th/);
-    expect(useTestRouter().push).toHaveBeenCalledWith('/search?q=hr+1&congress=117');
-  });
-
-  test('picking a Congress elsewhere goes to the first by-Congress list of the section', async () => {
-    at('/bill/119/hr/1');
-    const user = userEvent.setup();
-    const first = renderWithStore(<Masthead />);
-    await pickCongress(user, /117th/);
-    expect(useTestRouter().push).toHaveBeenCalledWith(expect.stringContaining('congress=117'));
-    useTestRouter().push.mockClear();
-    first.unmount();
-    at('/nowhere');
-    renderWithStore(<Masthead />);
-    await pickCongress(user, /116th/);
-    expect(useTestRouter().push).toHaveBeenCalledWith(expect.stringContaining('congress=116'));
-  });
-
-  describe('phone menu', () => {
-    test('opens with the current section expanded, links close it, Escape closes it', async () => {
-      at('/votes');
-      const user = userEvent.setup();
-      renderWithStore(<Masthead />);
-      await user.click(screen.getByRole('button', { name: 'Menu' }));
-      const dialog = await screen.findByRole('dialog', { name: 'Menu' });
-      expect(within(dialog).getByRole('button', { name: 'Votes lists' })).toHaveAttribute('aria-expanded', 'true');
-      expect(within(dialog).getByRole('link', { name: 'All collections' })).toHaveAttribute('href', '/browse');
-      await user.click(within(dialog).getByRole('link', { name: 'All collections' }));
-      expect(screen.queryByRole('dialog')).toBeNull();
-
-      await user.click(screen.getByRole('button', { name: 'Menu' }));
-      await screen.findByRole('dialog');
-      await user.keyboard('{Escape}');
-      expect(screen.queryByRole('dialog')).toBeNull();
-    });
-
-    test('expands and collapses sections; single-tab sections have no toggle', async () => {
-      at('/nowhere');
-      const user = userEvent.setup();
-      renderWithStore(<Masthead />);
-      await user.click(screen.getByRole('button', { name: 'Menu' }));
-      const dialog = await screen.findByRole('dialog');
-      const toggle = within(dialog).getByRole('button', { name: 'Bills lists' });
-      expect(toggle).toHaveAttribute('aria-expanded', 'false');
-      await user.click(toggle);
-      expect(toggle).toHaveAttribute('aria-expanded', 'true');
-      await user.click(toggle);
-      expect(toggle).toHaveAttribute('aria-expanded', 'false');
-      expect(within(dialog).queryByRole('button', { name: 'Members lists' })).toBeNull();
-    });
-
-    test('the close and search buttons close the menu', async () => {
-      at('/votes');
-      const user = userEvent.setup();
-      renderWithStore(<Masthead />);
-      await user.click(screen.getByRole('button', { name: 'Menu' }));
-      await user.click(await screen.findByRole('button', { name: 'Close menu' }));
-      expect(screen.queryByRole('dialog')).toBeNull();
-      await user.click(screen.getByRole('button', { name: 'Menu' }));
-      const dialog = await screen.findByRole('dialog');
-      await user.click(within(dialog).getByRole('link', { name: 'Search' }));
-      expect(screen.queryByRole('dialog')).toBeNull();
-    });
+  test('growing to 700px closes it, and shrinking back leaves it closed', async () => {
+    let wide = false;
+    const listeners = new Set<() => void>();
+    const query = {
+      get matches() {
+        return wide;
+      },
+      addEventListener: (_: string, l: () => void) => listeners.add(l),
+      removeEventListener: (_: string, l: () => void) => listeners.delete(l),
+    };
+    const matchMedia = jest.spyOn(window, 'matchMedia').mockReturnValue(query as unknown as MediaQueryList);
+    const resize = (to: boolean) => {
+      wide = to;
+      act(() => listeners.forEach((l) => l()));
+    };
+    await open();
+    expect(matchMedia).toHaveBeenCalledWith('(min-width: 43.75rem)');
+    resize(false);
+    expect(menu()).not.toBeNull();
+    resize(true);
+    expect(menu()).toBeNull();
+    expect(listeners.size).toBe(0);
+    resize(false);
+    expect(menu()).toBeNull();
+    matchMedia.mockRestore();
   });
 });
