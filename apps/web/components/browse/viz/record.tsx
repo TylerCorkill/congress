@@ -6,8 +6,8 @@ import { pageNum, recordPages } from '@congress/core/browse/record';
 import { useRecordViz } from '@congress/core/browse/viz';
 import { RecordChart } from '../../charts/viz';
 import { Loading } from '../../ui';
-import { ChartCard, NeedsKey } from '../../page';
-import { type VizProps } from './shared';
+import { NeedsKey } from '../../page';
+import { ChartSection, type VizProps } from './shared';
 
 // ---------- Congressional Record: pages per issue ----------
 
@@ -20,8 +20,8 @@ export function RecordViz({ details }: VizProps<DailyItem, IssueDetail>) {
   const router = useRouter();
   const v = useRecordViz({ details });
   return (
-    <ChartCard hideable title={v.title} blurb={v.blurb}>
+    <ChartSection hideable title={v.title} blurb={v.blurb}>
       <NeedsKey>{v.list.length ? <RecordChart issues={v.bars} onSelect={(i) => router.push(v.list[i].href)} /> : <Loading msg="Loading issues…" />}</NeedsKey>
-    </ChartCard>
+    </ChartSection>
   );
 }

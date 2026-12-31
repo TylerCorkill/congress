@@ -2,23 +2,30 @@
 
 import { useRouter } from 'next/navigation';
 import type * as G from '@congress/api/generated';
-import { useNominationMargins, useNominationPipeline } from '@congress/core/browse/viz';
+import { NOMINATION_PIPELINE, useNominationMargins, useNominationPipeline } from '@congress/core/browse/viz';
+import { useDemoKey } from '@congress/core/store';
 import { MarginsChart } from '../../charts/viz';
 import { cx, SegmentedControl } from '@congress/ui';
 import { ErrorBox, Loading } from '../../ui';
-import { ChartCard, NeedsKey } from '../../page';
-import { type VizProps } from './shared';
+import { KeyRequired } from '../../page';
+import { ChartSection, type VizProps } from './shared';
 
 // ---------- nominations: pipeline + Senate vote margins ----------
 
 type NominationItem = NonNullable<G.GetNominationsByCongressApiResponse['nominations']>[number];
 
 export function NominationsViz({ congress, total, showItems, clearSignal }: VizProps<NominationItem, unknown>) {
+  const demoKey = useDemoKey();
   return (
     <>
-      <NeedsKey what="This chart">
+      {/* The stages read every nomination, which the demo key can't: they don't load at all. */}
+      {demoKey ? (
+        <ChartSection {...NOMINATION_PIPELINE}>
+          <KeyRequired />
+        </ChartSection>
+      ) : (
         <NominationPipeline congress={congress} total={total} showItems={showItems} clearSignal={clearSignal} />
-      </NeedsKey>
+      )}
       <NominationMargins congress={congress} />
     </>
   );
@@ -28,11 +35,11 @@ function NominationPipeline({ congress, total, showItems, clearSignal }: Pick<Vi
   const v = useNominationPipeline({ congress, total, showItems, clearSignal });
   const { q, stages, picked } = v;
   const pick = (k: string) => {
-    if (v.pick(k)) document.getElementById('items')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (v.pick(k)) document.getElementById('items')?.scrollIntoView({ block: 'start' });
   };
 
   return (
-    <ChartCard title={v.title} blurb={v.blurb} legend={<span className="num text-small text-muted">{v.legend}</span>} hideable>
+    <ChartSection title={v.title} blurb={v.blurb} status={!q.error && v.legend} hideable>
       {q.loading ? (
         <Loading msg={v.loadingMsg} />
       ) : q.error ? (
@@ -81,7 +88,7 @@ function NominationPipeline({ congress, total, showItems, clearSignal }: Pick<Vi
           </div>
         </>
       )}
-    </ChartCard>
+    </ChartSection>
   );
 }
 
@@ -90,12 +97,7 @@ function NominationMargins({ congress }: { congress: number }) {
   const v = useNominationMargins({ congress });
   const { votes, median: m } = v;
   return (
-    <ChartCard
-      title={v.title}
-      blurb={v.blurb}
-      legend={!v.loading && votes.length > 0 && <span className="num text-small text-muted">{votes.length.toLocaleString()} votes</span>}
-      hideable={votes.length > 0}
-    >
+    <ChartSection title={v.title} blurb={v.blurb} status={!v.loading && votes.length > 0 && `${votes.length.toLocaleString()} votes`} hideable={votes.length > 0}>
       {v.loading ? (
         <Loading msg="Loading Senate votes…" />
       ) : !votes.length ? (
@@ -119,6 +121,6 @@ function NominationMargins({ congress }: { congress: number }) {
           <MarginsChart votes={votes} start={v.start} end={v.end} onSelect={(i) => router.push(votes[i].href)} />
         </>
       )}
-    </ChartCard>
+    </ChartSection>
   );
 }

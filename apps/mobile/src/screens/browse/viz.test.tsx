@@ -133,6 +133,38 @@ describe('nominations by stage', () => {
   });
 });
 
+describe('a chart section', () => {
+  const issues = { title: 'Pages per issue', blurb: 'How long each ran.', list: [{ href: '/record/170/5' }], bars: [{}] };
+
+  test('"Hide chart" keeps the heading and note, and "Show chart" brings the chart back', async () => {
+    hook('useRecordViz').mockReturnValue(issues);
+    await render('daily-record');
+    await fireEvent.press(screen.getByRole('button', { name: 'Hide chart' }));
+    expect(screen.queryByTestId('chart:RecordChart')).toBeNull();
+    expect(screen.getByRole('header', { name: 'Pages per issue' })).toBeTruthy();
+    expect(screen.getByText('How long each ran.')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'Show chart' }));
+    expect(screen.getByTestId('chart:RecordChart')).toBeTruthy();
+  });
+
+  test('the status text goes with the chart', async () => {
+    hook('useMeetingsViz').mockReturnValue({ demoKey: false, title: 'Calendar', blurb: '', count: '3 meetings', canFill: false, upcoming: [], strips: [{}], picked: null });
+    await render('meetings');
+    expect(screen.getByText('3 meetings')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'Hide chart' }));
+    expect(screen.queryByText('3 meetings')).toBeNull();
+  });
+
+  test('on the demo key the stages keep their heading and load nothing', async () => {
+    hook('useNominationMargins').mockReturnValue({ loading: false, error: null, votes: [], median: null, confirmations: 0, close: 0, start: 0, end: 1, title: 'Margins', blurb: '', empty: 'No Senate votes yet.' });
+    const Viz = COLLECTION_VIZ.nominations;
+    await renderWithStore(<Viz {...props} />, { config: { demoKey: true } });
+    expect(screen.getByRole('header', { name: vizHooks.NOMINATION_PIPELINE.title })).toBeTruthy();
+    expect(screen.getByText(/needs a congress.gov API key/)).toBeTruthy();
+    expect(hook('useNominationPipeline')).not.toHaveBeenCalled();
+  });
+});
+
 describe('Senate vote margins', () => {
   const pipeline = { q: { loading: false, error: null }, title: 'Stages', blurb: '', legend: '', loadingMsg: '', splits: [['all', 'All']], split: 'all', setSplit: jest.fn(), stages: [], picked: null, pick: jest.fn() };
   const margins = (over: object = {}) => ({ loading: false, error: null, votes: [], median: null, confirmations: 0, close: 0, start: 0, end: 1, title: 'Margins', blurb: '', empty: 'No Senate votes yet.', ...over });
