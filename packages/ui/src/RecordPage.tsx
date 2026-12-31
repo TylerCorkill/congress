@@ -35,9 +35,10 @@ export function FactList({ facts }: FactListProps) {
   const shown = shownFacts(facts);
   if (!shown.length) return null;
   return (
-    <dl className="m-0 text-body">
+    <dl className="@container m-0 text-body">
       {shown.map(({ label, value }) => (
-        <div key={label} className="grid grid-cols-[7rem_minmax(0,1fr)] gap-3 border-t border-line py-3">
+        // too narrow for two columns (a frame on a 320px phone): the label goes over the value
+        <div key={label} className="grid grid-cols-[7rem_minmax(0,1fr)] gap-x-3 border-t border-line py-3 @max-2xs:grid-cols-1">
           <dt className="text-muted">{label}</dt>
           <dd className="m-0 wrap-anywhere">{value}</dd>
         </div>

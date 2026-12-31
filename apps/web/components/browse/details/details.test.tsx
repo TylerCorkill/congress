@@ -134,17 +134,58 @@ describe('AmendmentView', () => {
 });
 
 describe('CommunicationView', () => {
-  const model = (over = {}) => ({ q: ok, m: { crumbs, eyebrow: 'House communication', title: 'EC-1', rulemaking: true, facts, linked, apiPath: 'house-communication/119/ec/1', abstract: 'The abstract.', noAbstract: 'No abstract.', ...over } });
-  test('with and without an abstract or rulemaking flag', () => {
-    set(communicationHooks.useCommunication, model());
-    const { unmount } = renderWithStore(<CommunicationView prefix="house-communication" congress={119} type="ec" number={1} />);
-    expect(screen.getByText('The abstract.')).toBeInTheDocument();
-    expect(screen.getByText('Rulemaking')).toBeInTheDocument();
-    unmount();
-    set(communicationHooks.useCommunication, model({ abstract: '', rulemaking: false }));
-    renderWithStore(<CommunicationView prefix="senate-communication" congress={119} type="ec" number={1} />);
+  const page = (over = {}) => ({
+    number: 'House communication EC-1',
+    title: 'A report',
+    status: 'From Dept. Received December 10.',
+    text: 'The official text.',
+    noText: 'No abstract.',
+    facts: [{ label: 'Chamber', values: [{ text: 'House' }] }],
+    requirements: [{ label: 'Requirement 8', href: '/house-requirement/8' }],
+    documents: ['H. Doc. 1'],
+    more: { label: 'All House communications', href: '/browse/house-communications' },
+    ...over,
+  });
+  const model = (over = {}) => ({ q: ok, m: { apiPath: 'house-communication/119/ec/1' }, page: page(), sameDay: [], record: null, ...over });
+  const view = () => renderWithStore(<CommunicationView prefix="house-communication" congress={119} type="ec" number={1} />);
+
+  test('the band, the official text, the records and the frames', () => {
+    set(
+      communicationHooks.useCommunication,
+      model({ sameDay: [{ key: '2', number: 'EC-2', title: 'Another', href: '/house-communication/119/ec/2' }], record: { label: 'December 10 issue', href: '/daily-congressional-record/172/190' } }),
+    );
+    view();
+    expect(screen.getByRole('heading', { level: 1, name: 'A report' })).toBeInTheDocument();
+    expect(screen.getByText('House communication EC-1')).toBeInTheDocument();
+    expect(screen.getByText('From Dept. Received December 10.')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /copy link/i })).toBeInTheDocument();
+    expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual(
+      expect.arrayContaining(['What it says', 'Reporting requirement', 'House documents', 'Received the same day', 'At a glance', 'In the Record']),
+    );
+    expect(screen.getByText('The official text.')).toBeInTheDocument();
+    expect(screen.getByText('H. Doc. 1')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Requirement 8' })).toHaveAttribute('href', '/house-requirement/8');
+    expect(screen.getByRole('link', { name: 'Another' })).toHaveAttribute('href', '/house-communication/119/ec/2');
+    expect(screen.getByRole('link', { name: 'December 10 issue' })).toHaveAttribute('href', '/daily-congressional-record/172/190');
+    expect(screen.getByRole('link', { name: 'All House communications' })).toHaveAttribute('href', '/browse/house-communications');
+    expect(screen.queryByRole('navigation')).toBeNull();
+  });
+
+  test('with no text and nothing else to show, the other sections are left out', () => {
+    set(communicationHooks.useCommunication, model({ page: page({ text: null, status: undefined, requirements: [], documents: [] }) }));
+    view();
     expect(screen.getByText('No abstract.')).toBeInTheDocument();
-    expect(screen.queryByText('Rulemaking')).toBeNull();
+    for (const name of ['Reporting requirement', 'House documents', 'Received the same day', 'In the Record']) expect(screen.queryByRole('heading', { name })).toBeNull();
+  });
+
+  test('loading, then not found', () => {
+    set(communicationHooks.useCommunication, model({ q: { isLoading: true }, m: undefined, page: undefined }));
+    const { unmount } = view();
+    expect(screen.getByText('Loading communication…')).toBeInTheDocument();
+    unmount();
+    set(communicationHooks.useCommunication, model({ m: undefined, page: undefined }));
+    view();
+    expect(screen.getByText('Communication not found.')).toBeInTheDocument();
   });
 });
 
