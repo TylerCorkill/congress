@@ -51,6 +51,7 @@ import * as DivergingBarsStories from '@congress/ui/stories/DivergingBars';
 import * as LoadingRowsStories from '@congress/ui/stories/LoadingRows';
 import * as PagerStories from '@congress/ui/stories/Pager';
 import * as PaginationStories from '@congress/ui/stories/Pagination';
+import * as PartySplitStories from '@congress/ui/stories/PartySplit';
 import * as PartyVoteTableStories from '@congress/ui/stories/PartyVoteTable';
 import * as PillStories from '@congress/ui/stories/Pill';
 import * as RecordListStories from '@congress/ui/stories/RecordList';
@@ -403,6 +404,7 @@ function Presentational() {
           ]}
         />
       </Group>
+      <Group fill title="PartySplit" stories={PartySplitStories as StoryModule} />
       <Group fill title="StateTileMap" stories={StateTileMapStories as StoryModule} />
       <Group fill title="VoteTotals" stories={VoteTotalsStories as StoryModule} />
       <Group fill title="PartyVoteTable" stories={PartyVoteTableStories as StoryModule}>

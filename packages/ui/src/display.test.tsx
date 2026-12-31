@@ -1,5 +1,7 @@
-import { describe, expect, test } from '@jest/globals';
-import { fireEvent, render, screen } from '@congress/test-utils/render';
+import { describe, expect, jest, test } from '@jest/globals';
+import userEvent from '@testing-library/user-event';
+import { RouterProvider } from 'react-aria-components';
+import { fireEvent, render, screen, within } from '@congress/test-utils/render';
 import { Avatar } from './Avatar';
 import { Badge, Party, VoteTag, Pill } from './Pill';
 import { Card, ErrorBox, Fact, Facts, Notice, Section } from './Card';
@@ -222,21 +224,48 @@ describe('StateTileMap', () => {
     { code: 'ID', col: 3, row: 1, value: 3000, text: '3k', label: 'Idaho' },
     { code: 'NV', col: 4, row: 1, value: null, label: 'Nevada', href: '/nv' },
     { code: 'UT', col: 5, row: 1, value: null, label: 'Utah' },
+    { code: 'AZ', col: 6, row: 1, value: 0, label: 'Arizona', href: '/az' },
   ];
-  test('links, current page, dashes and legend', () => {
-    render(<StateTileMap tiles={tiles} aria-label="Bills by state" legend={['Low', 'High']} className="m" />);
+  test('links, current page, dashes and the legend of ranges', () => {
+    render(<StateTileMap tiles={tiles} aria-label="Bills by state" unit="bills per member" className="m" />);
     expect(screen.getByRole('list', { name: 'Bills by state' })).toBeInTheDocument();
-    const or = screen.getByRole('link', { name: /OR 41/ });
+    const or = screen.getByRole('link', { name: /^OR 41/ });
     expect(or).toHaveAttribute('href', '/or');
     expect(or).toHaveAttribute('aria-current', 'page');
+    expect(or).toHaveClass('ring-3', 'ring-current', 'bg-scale-3', 'text-on-scale-low', 'border-mark');
     expect(screen.getByRole('link', { name: /WA/ })).not.toHaveAttribute('aria-current');
-    expect(screen.getByText('3k')).toBeInTheDocument();
-    expect(screen.getAllByText('—').length).toBeGreaterThan(0);
-    expect(screen.getByText('Low')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /WA/ })).toHaveClass('bg-scale-2', 'data-hovered:ring-2');
+    // No data is a dash on the plain tile; 0 is a 0 on one.
+    expect(screen.getByRole('link', { name: /^NV/ })).toHaveClass('bg-bg');
+    expect(screen.getAllByText('—')).toHaveLength(2);
+    expect(screen.getByRole('link', { name: /^AZ 0/ })).toHaveClass('bg-bg');
+    expect(within(screen.getByRole('list', { name: 'Legend' })).getAllByRole('listitem').map((i) => i.textContent)).toEqual(['0', '3', '41', '3k']);
+    expect(screen.getByText('bills per member')).toBeInTheDocument();
   });
-  test('default legend', () => {
-    render(<StateTileMap tiles={[]} aria-label="x" />);
-    expect(screen.getByText('Fewer')).toBeInTheDocument();
-    expect(screen.getByText('More')).toBeInTheDocument();
+  test('numbers are only hidden from view when narrow, and stay in the name', () => {
+    render(<StateTileMap tiles={tiles} aria-label="x" />);
+    expect(screen.getByText('41', { selector: 'a span' })).toHaveClass('max-tablet:sr-only');
+  });
+  test('Tab reaches every linked tile with the focus ring, and Enter opens it, keeping the scroll position', async () => {
+    const user = userEvent.setup();
+    const navigate = jest.fn();
+    render(
+      <RouterProvider navigate={navigate}>
+        <StateTileMap tiles={tiles} aria-label="x" routerOptions={{ scroll: false }} />
+      </RouterProvider>,
+    );
+    for (const t of tiles.filter((x) => x.href)) {
+      await user.tab();
+      const link = document.activeElement!;
+      expect(link).toHaveAttribute('href', t.href);
+      expect(link).toHaveAttribute('data-focus-visible', 'true');
+      expect(link).toHaveClass('data-focus-visible:outline-3');
+      await user.keyboard('{Enter}');
+      expect(navigate).toHaveBeenLastCalledWith(t.href, { scroll: false });
+    }
+  });
+  test('no tiles: no legend entries and no unit', () => {
+    const { container } = render(<StateTileMap tiles={[]} aria-label="x" />);
+    expect(container.querySelectorAll('li')).toHaveLength(0);
   });
 });

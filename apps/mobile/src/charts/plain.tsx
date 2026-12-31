@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { Pressable, ScrollView, Text, View, type LayoutChangeEvent } from 'react-native';
 import { useNavigator } from '@congress/core/nav';
-import { divergingScale, quantileStep, shareAt, sharePct, STATE_STEPS, type StateTileData } from '@congress/core/charts/fingerprint';
+import { divergingScale, shareAt, sharePct, STATE_STEPS, stateScale, type StateTileData } from '@congress/core/charts/fingerprint';
 import { useTheme } from '~/theme';
 import { resolveColor } from './colors';
 
@@ -92,16 +92,13 @@ export function ShareBars({ rows, color, scale = 1 }: { rows: ShareRow[]; color:
 
 export type StateTile = StateTileData;
 
-/** A tile grid map: one square per state on a 12 × 8 grid, shaded on the blue ramp by rank.
+/** A tile grid map: one square per state on a 12 × 8 grid, in five neutral steps by rank.
  *  A tile with href opens it (through the app's Navigator). Narrow screens scroll it sideways. */
 export function StateTileMap({ tiles, legend = ['Fewer', 'More'], 'aria-label': ariaLabel }: { tiles: StateTile[]; legend?: [ReactNode, ReactNode]; 'aria-label': string }) {
   const t = useTheme();
   const nav = useNavigator();
   const [w, setW] = useState(0);
-  const sorted = tiles
-    .map((x) => x.value)
-    .filter((v): v is number => v != null)
-    .sort((a, b) => a - b);
+  const { stepOf } = stateScale(tiles);
   const gap = 4;
   const size = Math.max(40, Math.floor((Math.min(w || 0, 880) - 11 * gap) / 12));
   return (
@@ -109,7 +106,8 @@ export function StateTileMap({ tiles, legend = ['Fewer', 'More'], 'aria-label': 
       <ScrollView horizontal showsHorizontalScrollIndicator={false} accessibilityLabel={ariaLabel}>
         <View style={{ width: 12 * size + 11 * gap, height: 8 * size + 7 * gap }}>
           {tiles.map((tile) => {
-            const [bg, fg] = tile.value == null ? [t.colors.surface2, t.colors.muted] : STATE_STEPS[quantileStep(tile.value, sorted)].map((c) => resolveColor(c, t.colors)!);
+            const step = tile.value == null ? -1 : stepOf(tile.value);
+            const [bg, fg] = step < 0 ? [t.colors.bg, t.colors.muted] : STATE_STEPS[step].map((c) => resolveColor(c, t.colors)!);
             const shown = tile.value == null ? '—' : (tile.text ?? tile.value.toLocaleString());
             const style = {
               position: 'absolute' as const,

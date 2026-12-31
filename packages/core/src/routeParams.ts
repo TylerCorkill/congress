@@ -42,9 +42,9 @@ export function parseBillsParams(sp: SearchParams): BillsParams {
 export type MemberChamber = '' | 'house' | 'senate';
 export type MemberParty = '' | 'D' | 'R' | 'I';
 export type MemberStatus = '' | 'current' | 'former' | 'all';
-export type MembersParams = { state: string; chamber: MemberChamber; party: MemberParty; status: MemberStatus; congress: number; offset: number };
+export type MembersParams = { state: string; chamber: MemberChamber; party: MemberParty; status: MemberStatus; q: string; congress: number; offset: number };
 
-// /members?state=&chamber=house|senate&party=D|R|I&current=true|false|all&congress=&offset=
+// /members?state=&chamber=house|senate&party=D|R|I&current=true|false|all&q=&congress=&offset=
 export function parseMembersParams(sp: SearchParams): MembersParams {
   const state = str(sp, 'state').toUpperCase();
   const chamber = str(sp, 'chamber');
@@ -55,6 +55,7 @@ export function parseMembersParams(sp: SearchParams): MembersParams {
     chamber: chamber === 'house' || chamber === 'senate' ? chamber : '',
     party: (['D', 'R', 'I'].includes(party) ? party : '') as MemberParty,
     status: current === 'true' ? 'current' : current === 'false' ? 'former' : current === 'all' ? 'all' : '',
+    q: str(sp, 'q').trim(),
     congress: Math.min(num(sp, 'congress', currentCongress()), currentCongress()),
     offset: num(sp, 'offset'),
   };

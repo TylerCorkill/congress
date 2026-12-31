@@ -24,13 +24,13 @@ describe('parseBillsParams', () => {
 
 describe('parseMembersParams', () => {
   test('defaults', () => {
-    expect(parseMembersParams({})).toEqual({ state: '', chamber: '', party: '', status: '', congress: currentCongress(), offset: 0 });
+    expect(parseMembersParams({})).toEqual({ state: '', chamber: '', party: '', status: '', q: '', congress: currentCongress(), offset: 0 });
   });
   test.each([
-    [{ state: 'or', chamber: 'senate', party: 'd', current: 'true', congress: '118', offset: '5' }, { state: 'OR', chamber: 'senate', party: 'D', status: 'current', congress: 118, offset: 5 }],
-    [{ state: 'ZZ', chamber: 'both', party: 'X', current: 'false', congress: '9999' }, { state: '', chamber: '', party: '', status: 'former', congress: currentCongress(), offset: 0 }],
-    [{ chamber: 'house', party: 'I', current: 'all' }, { state: '', chamber: 'house', party: 'I', status: 'all', congress: currentCongress(), offset: 0 }],
-    [{ current: 'maybe' }, { state: '', chamber: '', party: '', status: '', congress: currentCongress(), offset: 0 }],
+    [{ state: 'or', chamber: 'senate', party: 'd', current: 'true', congress: '118', offset: '5' }, { state: 'OR', chamber: 'senate', party: 'D', status: 'current', q: '', congress: 118, offset: 5 }],
+    [{ state: 'ZZ', chamber: 'both', party: 'X', current: 'false', congress: '9999' }, { state: '', chamber: '', party: '', status: 'former', q: '', congress: currentCongress(), offset: 0 }],
+    [{ chamber: 'house', party: 'I', current: 'all', q: ' ann lee ' }, { state: '', chamber: 'house', party: 'I', status: 'all', q: 'ann lee', congress: currentCongress(), offset: 0 }],
+    [{ current: 'maybe' }, { state: '', chamber: '', party: '', status: '', q: '', congress: currentCongress(), offset: 0 }],
   ])('%j', (sp, out) => {
     expect(parseMembersParams(sp)).toEqual(out);
   });

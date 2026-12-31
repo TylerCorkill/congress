@@ -56,8 +56,8 @@ export function voteChoices(members: VoteMember[]): [VoteChoice, string][] {
   ];
 }
 
-// No accents or case, and a straight apostrophe.
-const fold = (s: string) =>
+/** No accents or case, and a straight apostrophe: what name searches compare. */
+export const fold = (s: string) =>
   s
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')

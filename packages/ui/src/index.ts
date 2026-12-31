@@ -34,7 +34,7 @@ export { Pager } from './Pager';
 export type { PagerProps } from './Pager';
 export { Loading, ProgressBar, Spinner } from './ProgressBar';
 export type { LoadingProps, ProgressBarProps, SpinnerProps } from './ProgressBar';
-export { StateTileMap, stepOf } from './StateTileMap';
+export { StateTileMap } from './StateTileMap';
 export type { StateTile, StateTileMapProps } from './StateTileMap';
 
 // presentational
@@ -64,6 +64,8 @@ export { DivergingBars } from './DivergingBars';
 export type { DivergingBarsProps, DivergingRow } from './DivergingBars';
 export { ShareBars, sharePct } from './ShareBars';
 export type { ShareBarsProps, ShareRow } from './ShareBars';
+export { PartySplit } from './PartySplit';
+export type { PartySplitProps } from './PartySplit';
 
 // roll calls: presentational
 export { VoteTotals, voteShares } from './VoteTotals';
