@@ -1,13 +1,14 @@
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import { label, ordinal } from '@congress/core/format';
+import { sponsorName, sponsorTag } from '@congress/core/bills';
+import { day, label, ordinal } from '@congress/core/format';
 import { citation, congressGovSearch, describe, hrefOf, type Reading } from '@congress/core/search';
 import { useDemoKey } from '@congress/core/store';
 import { recentCongresses, SEARCH_EXAMPLES, SEARCH_RECENT, useBillLookup, useMemberMatches, useSearch } from '@congress/core/views/search';
 import { Button, Loading, Party, SearchField } from '@congress/ui';
 import { MIN_TOUCH, Text, useTheme } from '@congress/ui/native';
 import { ErrorBox } from '~/components/common';
-import { BillStage } from './bills';
+import { rowLabel } from './bills';
 import { CapsHead, CongressPicker, Eyebrow, Panel, RowLink, ScreenScroll, TextLink, useOpen } from './kit';
 
 // /search?q=&congress=: the API has no full-text search, so the query is read as the
@@ -203,14 +204,14 @@ function Result({ r, congress, q }: { r: Reading; congress: number; q: string })
   }
 }
 
-function LinkRow({ href, lead, text, sub, aside, first }: { href: string | null; lead: string; text: ReactNode; sub?: ReactNode; aside?: ReactNode; first: boolean }) {
+function LinkRow({ href, lead, text, sub, aside, first, a11y }: { href: string | null; lead: string; text: ReactNode; sub?: ReactNode; aside?: ReactNode; first: boolean; a11y?: string }) {
   const t = useTheme();
   const textLabel = typeof text === 'string' ? text : '';
   const subLabel = typeof sub === 'string' ? sub : '';
   return (
     <RowLink
       href={href}
-      label={[lead, textLabel, subLabel].filter(Boolean).join('. ')}
+      label={a11y ?? [lead, textLabel, subLabel].filter(Boolean).join('. ')}
       testID="search-row"
       style={{ flexDirection: t.wide ? 'row' : 'column', alignItems: t.wide ? 'center' : 'stretch', gap: t.wide ? 14 : 4, borderTopWidth: first ? 0 : StyleSheet.hairlineWidth, borderTopColor: t.colors.border, paddingHorizontal: 20, paddingVertical: 14, minHeight: MIN_TOUCH }}
     >
@@ -243,9 +244,9 @@ function LinkRow({ href, lead, text, sub, aside, first }: { href: string | null;
   );
 }
 
-// A bill number in one Congress, looked up for its title, sponsor and stage.
+// A bill number in one Congress, looked up for its title, sponsor and status sentence.
 function BillLookup({ r, congress, first }: { r: Extract<Reading, { kind: 'bill' }>; congress: number; first: boolean }) {
-  const { q, bill, missing, meta, stage } = useBillLookup(r, congress);
+  const { q, bill, missing, status } = useBillLookup(r, congress);
   if (q.isLoading)
     return (
       <LinkRow
@@ -269,15 +270,20 @@ function BillLookup({ r, congress, first }: { r: Extract<Reading, { kind: 'bill'
         sub={!missing && q.error ? <ErrorBox error={q.error} /> : undefined}
       />
     );
+  const s = bill.sponsors?.[0];
+  const sponsor = s && `${sponsorName(s)} (${sponsorTag(s)})`;
+  // A law keeps its number after the sentence.
+  const law = bill.laws?.map((l) => `${l.type} ${l.number}`).join(', ');
+  const date = day(bill.latestAction?.actionDate);
+  const title = bill.title || label(r.type, r.number);
   return (
     <LinkRow
       first={first}
       href={hrefOf(r, congress)}
       lead={ordinal(congress)}
-      text={bill.title || label(r.type, r.number)}
-      sub={meta}
-      /* v8 ignore next -- a loaded bill always has a stage (Introduced at the least) */
-      aside={stage ? <BillStage stage={stage} /> : undefined}
+      text={title}
+      sub={[sponsor, status?.text, law, date].filter(Boolean).join(' · ')}
+      a11y={rowLabel([ordinal(congress), bill.title ? `${label(r.type, r.number)}: ${title}` : title, status?.text, sponsor, law, date])}
     />
   );
 }

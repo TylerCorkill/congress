@@ -8,12 +8,12 @@ import { ErrorBox } from '~/components/common';
 import { ProgressCard, SupportCard } from './bill/charts';
 import { ActionsTab, AmendmentsTab, CosponsorsTab, RelatedTab, SummariesTab, TextTab } from './bill/tabs';
 import { VotesTab } from './bill/votes';
-import { BillStage, SponsorLine } from './bills';
+import { SponsorLine } from './bills';
 import { Breadcrumbs, DetailHeader, DetailLayout, LinkedRecords, OpenOn, Panel, ProgressStrip, ScreenScroll, SourceCard, TextLink } from './kit';
 
 // A bill (/bill/{congress}/{type}/{number}): useBill / useBillPage
 // (@congress/core/views/bill) drawn natively, at parity with
-// apps/web/components/views/BillView.tsx: breadcrumbs, header, progress strip, the
+// apps/web/components/views/BillView.tsx: breadcrumbs, header with the status sentence, progress strip, the
 // progress chart, the seven tabs with counts, linked records, source, cosponsor support.
 // Pull to refresh refetches past the proxy's cache, like the web's Refresh button.
 
@@ -41,11 +41,11 @@ function BillPage({ bill, actions, arg, refreshKey, busy, onRefresh }: { bill: B
       <Breadcrumbs items={v.crumbs} />
       <DetailHeader
         eyebrow={v.eyebrow}
-        status={<BillStage stage={v.current} />}
         title={bill.title || name}
         size={(bill.title?.length ?? 0) > 90 ? 'md' : 'lg'}
         sub={
           <>
+            {v.status ? <Text style={{ width: '100%' }}>{v.status.text}</Text> : null}
             {sponsor && (
               <View testID="sponsor" style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6, flexShrink: 1 }}>
                 <Text tone="muted">Sponsor</Text>

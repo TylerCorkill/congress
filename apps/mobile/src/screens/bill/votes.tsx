@@ -165,7 +165,7 @@ function VoteRow({ vref: v, onLoaded }: { vref: VoteRef; onLoaded: (d: RollCall)
     <View style={{ gap: 8 }}>
       {head}
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
-        <ResultPill result={data.result} strong />
+        <ResultPill result={data.result} />
         <Text token="small" tone="muted" style={{ flexShrink: 1 }}>
           {clip(data.question || v.label, 220)}
         </Text>

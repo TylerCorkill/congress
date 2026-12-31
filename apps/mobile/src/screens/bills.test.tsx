@@ -2,7 +2,9 @@ import { describe, expect, test } from '@jest/globals';
 import { fireEvent, renderWithStore, screen } from '@congress/test-utils/native';
 import { pressInAll } from '@congress/test-utils/fixtures/mobile-helpers';
 import { billListItem, billListItemSparse } from '@congress/test-utils/fixtures/bills';
-import { BillItem, BillStage, SponsorLine, SupportersChip } from './bills';
+import { supportersText, withStatus } from '@congress/core/bills';
+import { fmtDate } from '@congress/core/format';
+import { BillItem, BillStage, rowLabel, SponsorLine, StatusLine, SupportersChip } from './bills';
 
 describe('bill pieces', () => {
   test('BillStage shows the stage text', async () => {
@@ -35,13 +37,38 @@ describe('bill pieces', () => {
     expect(screen.getByText('1,234')).toBeTruthy();
   });
 
-  test('BillItem: a row with latest action and supporters, or sparse without', async () => {
-    const { navigator } = await renderWithStore(<BillItem b={billListItem()} first showSupporters supporters={5} />);
+  test('BillItem: the sentence with its date, read out after number and title', async () => {
+    const b = withStatus(billListItem());
+    const { navigator } = await renderWithStore(<BillItem b={b} first showSupporters supporters={5} />);
     await fireEvent.press(screen.getByTestId('bill-row'));
     expect(navigator.push).toHaveBeenCalledWith(expect.stringContaining('/bill/119/hr/1'), undefined);
     expect(screen.getByText('5')).toBeTruthy();
+    expect(screen.getByText(new RegExp(b.status!.text))).toBeTruthy();
+    expect(screen.getByTestId('bill-row').props.accessibilityLabel).toBe(
+      rowLabel([`H.R. 1: ${b.title}`, b.status!.text, supportersText(5), fmtDate(b.latestAction!.actionDate)]),
+    );
+    expect(screen.queryByText('Became law')).toBeNull();
     await pressInAll(screen, fireEvent as never);
-    await renderWithStore(<BillItem b={billListItemSparse()} first={false} />);
-    expect(screen.getByText('A bill with little data')).toBeTruthy();
+    await renderWithStore(<BillItem b={withStatus(billListItemSparse())} first={false} />);
+    expect(screen.getByTestId('bill-row').props.accessibilityLabel).toBe('S. 2: A bill with little data');
+  });
+
+  test('BillItem: still counting supporters reads none', async () => {
+    await renderWithStore(<BillItem b={withStatus(billListItemSparse())} first showSupporters />);
+    expect(screen.getByTestId('bill-row').props.accessibilityLabel).not.toMatch(/supporter/);
+  });
+
+  test('StatusLine: our sentence is never cut, official text is; no status, no line', async () => {
+    await renderWithStore(<StatusLine status={{ text: 'The House passed it.', plain: true }} lines={2} />);
+    expect(screen.getByText('The House passed it.').props.numberOfLines).toBeUndefined();
+    await renderWithStore(<StatusLine status={{ text: 'Some official text.', plain: false }} date="2025-07-04" lines={2} />);
+    expect(screen.getByText(/Some official text/).props.numberOfLines).toBe(2);
+    expect(screen.getByText(fmtDate('2025-07-04'))).toBeTruthy();
+    const none = await renderWithStore(<StatusLine status={null} date="2025-07-04" />);
+    expect(none.toJSON()).toBeNull();
+  });
+
+  test('rowLabel drops empty parts and doubled full stops', () => {
+    expect(rowLabel(['A: title.', '', undefined, false, 'It became law.', 'Jul 4'])).toBe('A: title. It became law. Jul 4');
   });
 });

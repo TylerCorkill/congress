@@ -8,10 +8,13 @@ tags: [smoke]
     file: subflows/open-link.yaml
     env:
       LINK: congress://votes?chamber=house
-- extendedWaitUntil:
-    visible:
+# The list is below the map, the charts and the filters. vote-row is a row's title link.
+- scrollUntilVisible:
+    element:
       id: vote-row
+    direction: DOWN
     timeout: 60000
+    centerElement: true
 - tapOn:
     id: vote-row
     index: 0
