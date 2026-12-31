@@ -11,7 +11,7 @@ const meta = {
       { label: 'Became law', value: 162 },
     ],
   },
-  parameters: { docs: { description: { component: 'Labels with serif numbers, a line over each, for use inside a `Frame`. A description list; numbers are written with commas. Nothing without counts.' } } },
+  parameters: { docs: { description: { component: 'Labels with serif numbers, a line over each, for use inside a `Frame`. A description list; numbers are written with commas. Nothing without counts. With an `href` on any, it is a list of links: the whole row is the link, named "Amendments, 7,308", at least 44px tall, with room kept for a six-digit number so nothing moves when it arrives. Keyboard: Tab to each row, Enter opens it.' } } },
 } satisfies Meta<typeof CountList>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -22,6 +22,16 @@ export const ZeroAndLongLabel: Story = {
     counts: [
       { label: 'Bills, joint resolutions and other measures introduced in both chambers', value: 1234567 },
       { label: 'Became law', value: 0 },
+    ],
+  },
+};
+export const Links: Story = {
+  args: {
+    counts: [
+      { label: 'Bills', value: 20654, href: '/' },
+      { label: 'House communications', value: 123456, href: '/browse/house-communications' },
+      { label: 'Treaties', value: 0, href: '/browse/treaties' },
+      { label: 'All roll calls', href: '/votes' },
     ],
   },
 };

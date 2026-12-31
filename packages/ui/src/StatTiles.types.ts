@@ -1,11 +1,11 @@
-import type { Count } from './CountList.types';
+import type { CountValue } from './CountList.types';
 import type { NavigateOptions } from './router';
 
 // StatTiles' props on every platform (StatTiles.tsx / StatTiles.native.tsx).
 export type StatTile = {
   label: string;
   /** A number is written with commas ("20,654"); a string as given. */
-  value: Count['value'];
+  value: CountValue;
   /** The tile opens this page, through the app's router. */
   href?: string;
   /** The tile does this when pressed (on native, in place of opening href). */

@@ -1,50 +1,34 @@
 'use client';
 
-import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { lc, ordinal } from '@congress/core/format';
-import { HUB, useCollectionView } from '@congress/core/browse/collection';
-import { Button, LoadingRows, Notice, Pager, PageTitle, RadioGroup, RecordList, SearchField, Select } from '@congress/ui';
+import { HUB, HUB_PAGE, useCollectionView, useHubCounts } from '@congress/core/browse/collection';
+import { Button, CountList, Frame, LoadingRows, Notice, Pager, PageTitle, RadioGroup, RecordList, SearchField, Select } from '@congress/ui';
 import { Empty, NothingYet } from '../ui';
-import { CongressPicker, ListPage, PageHeader, Panel } from '../page';
+import { CongressPicker, ListPage } from '../page';
 import { COLLECTION_VIZ } from './collections';
 import { CommitteeColumns, CongressGrid, MeetingDays, SummaryGrid } from './layouts';
 
-// The Browse pages. The hub's cards and each collection's list, filters and subset come
+// The Browse pages. The hub's frames and each collection's list, filters and subset come
 // from @congress/core/browse/collection; this draws them, with the web's charts.
 
 // ---------- hub ----------
 
-// "All collections" (#4 BrowseHub): one card per section, listing its tabs.
+// "All collections": a frame for each section, its lists with their counts.
 export function HubView() {
+  const counts = useHubCounts();
   return (
-    <>
-      <PageHeader
-        eyebrow="Index"
-        title="All collections"
-        blurb="Every kind of record the app reads, grouped the way the top navigation is. The six sections are the everyday way in."
-      />
-      <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,360px),1fr))] gap-5">
+    <ListPage>
+      <PageTitle title={HUB_PAGE.title} intro={HUB_PAGE.intro} />
+      <div className="grid grid-cols-1 items-start gap-7 tablet:grid-cols-2 desktop:grid-cols-3 desktop:gap-8">
         {HUB.map((s) => (
-          <Panel key={s.key} padded={false} className="flex flex-col overflow-hidden">
-            <h2 className="flex items-baseline gap-2.5 border-b border-line px-5 pt-4 pb-3">
-              <span className="font-sans text-label text-gold">{s.n}</span>
-              {s.name}
-            </h2>
-            <ul className="m-0 list-none p-0">
-              {s.links.map((t) => (
-                <li key={t.href} className="border-b border-surface-2 last:border-b-0">
-                  <Link href={t.href} className="flex flex-col gap-0.5 px-5 py-3 hover:bg-surface-2 hover:no-underline">
-                    <span className="text-body font-semibold text-accent">{t.title}</span>
-                    <span className="text-small text-muted">{t.blurb}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </Panel>
+          <Frame key={s.key} title={s.name}>
+            <p className="m-0 pb-4 text-center text-muted text-balance">{s.blurb}</p>
+            <CountList counts={s.links.map((l) => ({ label: l.title, href: l.href, value: counts.get(l.href) }))} />
+          </Frame>
         ))}
       </div>
-    </>
+    </ListPage>
   );
 }
 

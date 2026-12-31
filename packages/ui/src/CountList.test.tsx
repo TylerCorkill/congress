@@ -20,6 +20,32 @@ describe('CountList', () => {
     expect(screen.getByText('20,654')).toHaveClass('font-serif', 'num');
   });
 
+  test('with links, each row is one, named as a phrase, with room kept for its number', () => {
+    render(
+      <CountList
+        counts={[
+          { label: 'Amendments', value: 7308, href: '/browse/amendments', testID: 'a' },
+          { label: 'Treaties', value: 0, href: '/browse/treaties' },
+          { label: 'House', href: '/votes?chamber=house' },
+        ]}
+      />,
+    );
+    const links = screen.getAllByRole('link');
+    expect(links.map((l) => [l.getAttribute('aria-label'), l.getAttribute('href')])).toEqual([
+      ['Amendments, 7,308', '/browse/amendments'],
+      ['Treaties, 0', '/browse/treaties'],
+      ['House', '/votes?chamber=house'],
+    ]);
+    expect(screen.getByTestId('a')).toBe(links[0]);
+    expect(screen.getAllByText('000,000')).toHaveLength(3);
+    for (const l of links) expect(l).toHaveClass('min-h-11');
+  });
+
+  test('a row with no value leaves the place empty', () => {
+    render(<CountList counts={[{ label: 'House' }]} />);
+    expect(screen.getByRole('definition').textContent).toBe('');
+  });
+
   test('nothing without counts', () => {
     const { container } = render(<CountList counts={[]} />);
     expect(container).toBeEmptyDOMElement();
