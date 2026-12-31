@@ -34,7 +34,7 @@ export { Pager } from './Pager';
 export type { PagerProps } from './Pager';
 export { Loading, ProgressBar, Spinner } from './ProgressBar';
 export type { LoadingProps, ProgressBarProps, SpinnerProps } from './ProgressBar';
-export { StateTileMap, stepOf } from './StateTileMap';
+export { StateTileMap } from './StateTileMap';
 export type { StateTile, StateTileMapProps } from './StateTileMap';
 
 // presentational

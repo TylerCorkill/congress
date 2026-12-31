@@ -24,6 +24,9 @@ const TEXT: Pairs[] = [
   [['button', 'buttonHover', 'accent'], ['onButton']],
   [['masthead', 'band'], ['onMasthead']],
   [['scale2'], ['text', 'muted', 'accent']],
+  // The state map's tiles (its plain tile is muted on bg, above).
+  [['scale1', 'scale2', 'scale3'], ['onScaleLow']],
+  [['scale4', 'scale5'], ['onScaleHigh']],
   [['border'], ['text']], // avatar initials
 ];
 // Control outlines and chart marks.
