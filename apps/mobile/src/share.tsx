@@ -10,7 +10,7 @@ import { useTheme } from './theme';
 // on screen is WEB_ORIGIN + its path and query. A link shared from the app opens the
 // same page on the web, or in the app where it's installed (universal links / App Links).
 //
-// Detail screens put the button in their navy header:
+// Detail screens put the button in their masthead header:
 //
 //   import { ShareButton } from '~/share';
 //   <Stack.Screen options={{ title, headerRight: () => <ShareButton href={billHref(c, type, n)} title={title} /> }} />
@@ -62,7 +62,7 @@ export function useCurrentHref(): string {
   return pathname + (qs ? `?${qs}` : '');
 }
 
-/** A header button (navy header: on-navy icon) that shares the page's web URL. */
+/** A header button (masthead header: on-masthead icon) that shares the page's web URL. */
 export function ShareButton({ href, title, testID = 'share-button' }: { href?: string; title?: string; testID?: string }) {
   const t = useTheme();
   const current = useCurrentHref();
@@ -79,7 +79,7 @@ export function ShareButton({ href, title, testID = 'share-button' }: { href?: s
       hitSlop={slopFor(size)}
       style={({ pressed }) => ({ minWidth: MIN_TOUCH, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
     >
-      <SymbolView name={{ ios: 'square.and.arrow.up', android: 'share', web: 'share' }} tintColor={t.colors.onNavy} size={size} />
+      <SymbolView name={{ ios: 'square.and.arrow.up', android: 'share', web: 'share' }} tintColor={t.colors.onMasthead} size={size} />
     </Pressable>
   );
 }
