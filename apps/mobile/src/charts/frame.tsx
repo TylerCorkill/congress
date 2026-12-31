@@ -147,6 +147,8 @@ export function Legend({ items }: { items: LegendItem[] }) {
                   <View key={turn} style={{ position: 'absolute', width: size * 1.3, left: -size * 0.15, height: 2, backgroundColor: c, transform: [{ rotate: turn }] }} />
                 ))}
               </View>
+            ) : it.shape === 'square' ? (
+              <View testID="square" style={{ width: size * 1.4, height: size * 1.4, backgroundColor: c }} />
             ) : (
               <View style={[{ width: size, height: size, borderRadius: size / 2 }, it.shape === 'ring' ? { borderWidth: 2, borderColor: c } : { backgroundColor: c }]} />
             )}

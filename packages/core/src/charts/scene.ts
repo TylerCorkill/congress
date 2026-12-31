@@ -97,7 +97,7 @@ export type Scene<P = number> = {
 };
 
 /** A legend entry: swatch colour, text, and its shape (dot by default; ring = an outline). */
-export type LegendItem = { color: Color; text: string; shape?: 'dot' | 'ring' | 'cross'; opacity?: number };
+export type LegendItem = { color: Color; text: string; shape?: 'dot' | 'ring' | 'cross' | 'square'; opacity?: number };
 
 /** A chart's data as a table: the screen-reader / "View as table" fallback. */
 export type DataTable = { caption: string; columns: string[]; rows: (string | number)[][]; numeric?: boolean[] };

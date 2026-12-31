@@ -323,48 +323,55 @@ export const RECORD_SECTIONS = [
   ['ext', 'Extensions of Remarks', 'var(--scale-3)'],
   ['digest', 'Daily Digest', 'var(--scale-2)'],
 ] as const;
-export const RECORD_LEGEND: LegendItem[] = RECORD_SECTIONS.map(([, n, c]) => ({ color: c, text: n }));
+// The chart draws the two chambers; the other sections are in each issue's tip and in the table.
+export const RECORD_LEGEND: LegendItem[] = RECORD_SECTIONS.slice(0, 2).map(([, n, c]) => ({ color: c, text: n, shape: 'square' }));
 export type RecordPages = Record<(typeof RECORD_SECTIONS)[number][0], number>;
-export type RecordIssueBar = { label: string; short: string; pages: RecordPages; tip: Tip };
+export type RecordIssueBar = { label: string; short: string; date: string; pages: RecordPages; tip: Tip };
+
+const RECORD_LABEL = 'Senate and House pages printed in each issue of the Daily Record';
 
 export function recordScene({ issues }: { issues: RecordIssueBar[] }, w: number): Scene {
   const L = 40;
   const R = 8;
   const T = 10;
-  const PH = 200;
-  const B = 34;
+  const PH = 180;
+  const B = 22;
   const H = T + PH + B;
-  const totals = issues.map((d) => RECORD_SECTIONS.reduce((n, [k]) => n + (d.pages[k] || 0), 0));
-  const ticks = countTicks(Math.max(...totals, 10));
+  const ticks = countTicks(Math.max(10, ...issues.map((d) => (d.pages.senate || 0) + (d.pages.house || 0))));
   const top = ticks[ticks.length - 1];
   const y = (v: number) => r1(T + PH - (v / top) * PH);
   const band = (w - L - R) / Math.max(1, issues.length);
-  const bw = Math.max(2, Math.min(28, band * 0.72));
-  const every = Math.max(1, Math.ceil((issues.length * 52) / (w - L)));
+  // 6 between columns, down to 1 where they are narrow
+  const bw = Math.min(48, band - Math.max(1, Math.min(6, band / 4)));
   const targets: Target[] = [];
+  const columns = issues.map((d, i) => {
+    const x = r1(L + band * (i + 0.5) - bw / 2);
+    const senate = d.pages.senate || 0;
+    const house = d.pages.house || 0;
+    const inner: Mark[] = [];
+    if (senate) inner.push(rect(x, y(senate), r1(bw), r1(y(0) - y(senate)), { style: { fill: RECORD_SECTIONS[0][2] } }));
+    // lifted 2 above the Senate's, so its height is still its own pages
+    if (house) inner.push(rect(x, r1(y(senate + house) - (senate ? 2 : 0)), r1(bw), r1(y(senate) - y(senate + house)), { style: { fill: RECORD_SECTIONS[1][2] } }));
+    inner.push(rect(r1(L + band * i), T, r1(band), PH, { cls: 'hit', target: targets.push({ tip: d.tip, pick: i }) - 1 }));
+    return g(inner);
+  });
+  const first = issues[0];
+  const last = issues[issues.length - 1];
+  const years = !!first && first.date.slice(0, 4) !== last.date.slice(0, 4);
+  const day = (d: RecordIssueBar) => (years ? `${d.short}, ${d.date.slice(0, 4)}` : d.short);
   const marks: Mark[] = [
-    ...ticks.map((v) => g([line(L, w - R, y(v), y(v), `grid ${v ? '' : 'base'}`), text(L - 8, y(v) + 4, String(v), 'tick', 'end')])),
-    ...issues.map((d, i) => {
-      const cx = L + band * (i + 0.5);
-      let acc = 0;
-      const inner: Mark[] = [];
-      for (const [k, , color] of RECORD_SECTIONS) {
-        const n = d.pages[k] || 0;
-        if (!n) continue;
-        inner.push(rect(r1(cx - bw / 2), y(acc + n), r1(bw), r1(y(acc) - y(acc + n)), { cls: 'seg', style: { fill: color } }));
-        acc += n;
-      }
-      if (i % every === 0) inner.push(text(r1(cx), T + PH + 15, d.label, 'tick', 'middle'), text(r1(cx), T + PH + 29, d.short, 'tick faint', 'middle'));
-      inner.push(rect(r1(L + band * i), T, r1(band), PH, { cls: 'hit', target: targets.push({ tip: d.tip, pick: i }) - 1 }));
-      return g(inner);
-    }),
+    ...ticks.filter((v) => v).map((v) => g([line(L, w - R, y(v), y(v), 'grid'), text(L - 8, y(v) + 4, String(v), 'tick', 'end')])),
+    g([{ ...line(L, w - R, y(0), y(0)), style: { stroke: 'var(--border-strong)', strokeWidth: 2 } }, text(L - 8, y(0) + 4, '0', 'tick', 'end')]),
+    ...columns,
+    ...(first ? [text(L, H - 4, day(first), 'tick')] : []),
+    ...(issues.length > 1 ? [text(w - R, H - 4, day(last), 'tick', 'end')] : []),
   ];
-  return { w, h: H, label: 'Congressional Record pages per issue by section', marks, targets };
+  return { w, h: H, label: RECORD_LABEL, marks, targets };
 }
 
 export function recordTable({ issues }: { issues: RecordIssueBar[] }): DataTable {
   return {
-    caption: 'Congressional Record pages per issue by section',
+    caption: RECORD_LABEL,
     columns: ['Issue', 'Date', ...RECORD_SECTIONS.map(([, n]) => n)],
     rows: issues.map((d) => [d.label, d.short, ...RECORD_SECTIONS.map(([k]) => d.pages[k] || 0)]),
     numeric: [false, false, ...RECORD_SECTIONS.map(() => true)],

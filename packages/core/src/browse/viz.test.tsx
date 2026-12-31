@@ -310,7 +310,23 @@ describe('useRecordViz', () => {
     const { result } = renderHookWithStore(() => useRecordViz({ details }));
     await waitFor(() => expect(result.current.bars).toHaveLength(1));
     expect(result.current.bars[0]?.pages.senate).toBe(4);
-    expect(result.current.title).toBe('Pages per issue');
+    expect(result.current.title).toBe('Pages in the last issue');
     expect(result.current.list[0]?.href).toBe('/daily-congressional-record/170/1');
+  });
+
+  test('the title counts the issues drawn, and says earlier past the first page', async () => {
+    stub = stubFetch();
+    const issues = (n: number) => new Map(Array.from({ length: n }, (_, i) => [String(i), { issue: { issueDate: `2024-01-0${i + 1}`, volumeNumber: 170, issueNumber: i + 1 } }])) as unknown as Parameters<typeof useRecordViz>[0]['details'];
+    const title = async (n: number, offset?: number) => {
+      const details = issues(n);
+      const { result } = renderHookWithStore(() => useRecordViz({ details, offset }));
+      await waitFor(() => expect(result.current.bars).toHaveLength(n));
+      return result.current.title;
+    };
+    expect(await title(0)).toBe('Pages in recent issues');
+    expect(await title(3)).toBe('Pages in the last 3 issues');
+    expect(await title(0, 50)).toBe('Pages in earlier issues');
+    expect(await title(1, 50)).toBe('Pages in 1 earlier issue');
+    expect(await title(3, 100)).toBe('Pages in 3 earlier issues');
   });
 });
