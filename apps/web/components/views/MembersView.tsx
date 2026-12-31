@@ -3,13 +3,13 @@
 import Link from 'next/link';
 import { useRef } from 'react';
 import { Button, ComboBox, cx, ErrorBox, Frame, LoadingRows, Pager, PartySplit, RadioGroup, SearchField, StateTileMap, TextField } from '@congress/ui';
-import type { MemberListItem } from '@congress/api/types';
 import { toError } from '@congress/core/fetching';
-import { currentCongress, displayName, partyKey, STATES, type PartyKey } from '@congress/core/format';
+import { currentCongress, displayName, partyKey, STATES } from '@congress/core/format';
 import { NO_MATCH } from '@congress/core/memberList';
 import { memberHref } from '@congress/core/routes';
 import { memberSeat, memberTag } from '@congress/core/views/memberWords';
 import { isCurrentMember, useMembersView, type MembersParams } from '@congress/core/views/members';
+import { NameColumns } from '../NameColumns';
 import { CongressPicker, FilterChips, ListHeader, ListPage, MoreFilters } from '../page';
 import { PreviousLink } from '../ui';
 
@@ -20,7 +20,6 @@ import { PreviousLink } from '../ui';
 type View = ReturnType<typeof useMembersView>;
 
 const focus = 'focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-solid focus-visible:outline-accent';
-const PARTY_TONE: Record<PartyKey, string> = { D: 'text-dem', R: 'text-rep', I: 'text-ind' };
 
 export function MembersView(props: MembersParams) {
   const v = useMembersView(props);
@@ -91,32 +90,24 @@ export function MembersView(props: MembersParams) {
             <LoadingRows rows={6} label="Loading members…" />
           ) : error ? null : (
             <>
-              {page.length > 0 && <Names members={page} chamberOf={v.chamberOf} />}
+              {page.length > 0 && (
+                <NameColumns
+                  rows={page.map((x, i) => ({
+                    key: x.bioguideId ?? `${x.name}-${i}`,
+                    name: displayName(x.name),
+                    href: memberHref(x.bioguideId),
+                    party: partyKey(x.partyName),
+                    tag: memberTag(x),
+                    note: memberSeat(x, v.chamberOf(x), !isCurrentMember(x)),
+                  }))}
+                />
+              )}
               <Pager offset={v.offset} size={v.pageSize} total={list.length} hrefFor={v.pageHref} />
             </>
           )}
         </div>
       </section>
     </ListPage>
-  );
-}
-
-// Names read down the columns: three from 1100px, two from 700px, one below.
-function Names({ members, chamberOf }: { members: MemberListItem[]; chamberOf: View['chamberOf'] }) {
-  return (
-    <ul className="m-0 list-none columns-1 gap-x-12 p-0 tablet:columns-2 desktop:columns-3">
-      {members.map((m, i) => (
-        <li key={m.bioguideId ?? `${m.name}-${i}`} className="break-inside-avoid border-b border-line py-3">
-          <span className="block font-serif text-item">
-            <Link href={memberHref(m.bioguideId)} className={cx('-my-2 inline-block py-2 text-ink underline-offset-4', focus)}>
-              {displayName(m.name)}
-            </Link>{' '}
-            <span className={cx('font-sans text-small font-bold whitespace-nowrap', PARTY_TONE[partyKey(m.partyName)])}>{memberTag(m)}</span>
-          </span>
-          <span className="block text-small text-muted">{memberSeat(m, chamberOf(m), !isCurrentMember(m))}</span>
-        </li>
-      ))}
-    </ul>
   );
 }
 
