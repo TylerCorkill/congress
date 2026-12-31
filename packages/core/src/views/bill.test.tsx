@@ -107,6 +107,7 @@ describe('useBillPage', () => {
     expect(p.name).toBe('H.R. 1');
     expect(p.eyebrow).toBe('H.R. 1 · 119th Congress · Public Law 119-21');
     expect(p.current).toBe('Law');
+    expect(p.status).toMatchObject({ plain: true, text: expect.stringContaining('It became law') });
     expect(p.uniqActions).toHaveLength(5);
     expect(p.votes.map((v) => [v.chamber, v.roll])).toEqual([['House', 190], ['Senate', 5], ['House', 7]]);
     expect(p.votes[1]?.congress).toBe(119);
@@ -134,6 +135,8 @@ describe('useBillPage', () => {
     expect(l['CBO cost estimates']?.[0]).toMatchObject({ external: true });
     act(() => result.current.setTab('votes'));
     expect(result.current.tab).toBe('votes');
+    // The status sentence asks for nothing of its own.
+    expect([...new Set(stub.calls.map((c) => c.path))].sort()).toEqual([`${P}/amendments`, `${P}/committees`, `${P}/cosponsors`, `${P}/relatedbills`]);
   });
 
   test('a sparse bill: no laws, counts, committee or related', () => {

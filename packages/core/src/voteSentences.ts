@@ -29,8 +29,8 @@ const RESOLUTION = [
 ];
 const SPEAKER = 'Election of the Speaker';
 
-// "December 11" in now's year, else "February 5, 2020". The year now is read in Eastern time.
-function when(date: string, now: Date): string {
+/** "December 11" in now's year, else "February 5, 2020". The year now is read in Eastern time. */
+export function sentenceDate(date: string, now: Date): string {
   if (!date) return '';
   const day = new Date(`${date}T12:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric' }).replace(' ', NB);
   const year = date.slice(0, 4);
@@ -48,7 +48,7 @@ function verbs(chamber: StatusVote['chamber'], question: string): [string, strin
 export function statusSentence({ chamber, question, result, totals, date }: StatusVote, now: Date): string {
   const sum = (k: 'yes' | 'no' | 'present') => totals.reduce((n, p) => n + p[k], 0);
   const [yes, no, present] = [sum('yes'), sum('no'), sum('present')];
-  const d = when(date, now);
+  const d = sentenceDate(date, now);
   const on = d ? ` on ${d}` : '';
   // The official result and the date, for the forms that open with it.
   const official = (counts = '') => (result ? `${result}${counts}${on ? `,${on}` : ''}` : '');

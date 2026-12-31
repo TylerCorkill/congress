@@ -68,6 +68,7 @@ describe('useBillLookup', () => {
     expect(result.current.meta).toContain('Rep. Arrington');
     expect(result.current.meta).toContain('Became Public Law 119-21');
     expect(result.current.stage).toBeTruthy();
+    expect(result.current.status).toEqual({ text: 'It became law.', plain: true });
     expect(result.current.missing).toBe(false);
   });
 

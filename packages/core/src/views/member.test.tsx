@@ -23,6 +23,10 @@ describe('useMember', () => {
     await waitFor(() => expect(result.current.status).toBe('ready'));
     await waitFor(() => expect(result.current.member?.bills).toHaveLength(2));
     const m = result.current.member!;
+    expect(m.bills.every((b) => 'status' in b)).toBe(true);
+    act(() => result.current.pick('Health', [sponsoredItem()], 'note'));
+    expect(result.current.filtered?.bills[0]).toHaveProperty('status');
+    act(() => result.current.clearPick());
     expect(m.name).toBe('Ron Wyden');
     expect(m.eyebrow).toBe('Senator · Oregon · Current member');
     expect(m.senator).toBe(true);
@@ -110,7 +114,7 @@ describe('useMember', () => {
     const list = [sponsoredItem()];
     act(() => result.current.pick('Taxation', list, 'note'));
     expect(result.current.fpPick).toBe('Taxation');
-    expect(result.current.filtered).toEqual({ bills: list, note: 'note', shown: FILTER_PAGE });
+    expect(result.current.filtered).toMatchObject({ bills: list, note: 'note', shown: FILTER_PAGE });
     act(() => result.current.showMore());
     expect(result.current.filtered?.shown).toBe(2 * FILTER_PAGE);
     act(() => result.current.pick(null, [], ''));
