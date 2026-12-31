@@ -294,6 +294,13 @@ describe('SourceCard', () => {
     expect(screen.getByText('api.congress.gov/v3/bill/119/hr/1')).toBeTruthy();
   });
 
+  test('framed is a card; unframed has no border', async () => {
+    const boxed = await renderWithStore(<SourceCard apiPath="x" />);
+    expect(JSON.stringify(boxed.toJSON())).toContain('borderWidth');
+    const bare = await renderWithStore(<SourceCard apiPath="x" framed={false} />);
+    expect(JSON.stringify(bare.toJSON())).not.toContain('borderWidth');
+  });
+
   test('senate source with nothing fetched yet', async () => {
     await renderWithStore(<SourceCard apiPath="vote/senate/118/1/1" senate />);
     expect(screen.getByText(/senate.gov roll-call XML/)).toBeTruthy();

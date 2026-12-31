@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, jest, test } from '@jest/globals';
+import { afterEach, beforeEach, describe, expect, jest, test } from '@jest/globals';
 import { Dimensions, StyleSheet, type ScaledSize } from 'react-native';
 import { Stack } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
@@ -19,7 +19,10 @@ afterEach(() => {
   jest.restoreAllMocks();
 });
 
-const wide = () => jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 1024, height: 768, scale: 2, fontScale: 1 } as ScaledSize);
+const size = (width: number) => jest.spyOn(Dimensions, 'get').mockReturnValue({ width, height: 844, scale: 2, fontScale: 1 } as ScaledSize);
+const wide = () => size(1024);
+// jest's own window is 750 wide, a tablet by the type scale.
+const phone = () => size(390);
 const S = '/api/vote/senate/119/1/372';
 const H = '/api/cg/house-vote/119/1/190';
 const sweep = async () => {
@@ -51,6 +54,7 @@ const headerOptions = () => {
 };
 
 describe('SenateVoteScreen', () => {
+  beforeEach(() => void phone());
   const S301 = '/api/vote/senate/119/2/301';
   const routes = (vote = senateVote301()) => ({
     [S301]: { body: vote },
@@ -95,12 +99,14 @@ describe('SenateVoteScreen', () => {
     await sweep();
   });
 
-  test('loading, then a tablet with the demo key: it says why senators are not links', async () => {
+  test('loading shows the band at once, with no previous or next; demo mode says why senators are not links', async () => {
     wide();
     stub = stubFetch(routes());
     const release = stub.hold();
     await renderWithStore(<SenateVoteScreen congress={119} session={2} roll={301} />, { config: { demoKey: true } });
-    expect(screen.getByText('Loading Senate roll call 301…')).toBeTruthy();
+    expect(header('Senate vote 301')).toBeTruthy();
+    expect(screen.getByText('Loading Senate vote 301')).toBeTruthy();
+    expect(screen.queryByTestId('roll-prev')).toBeNull();
     release();
     expect(await screen.findByText(/Senators link to their member pages/)).toBeTruthy();
     await sweep();
@@ -117,21 +123,23 @@ describe('SenateVoteScreen', () => {
     expect(screen.queryByText('Needed')).toBeNull();
   });
 
-  test('a failing vote', async () => {
-    stub = stubFetch({ [S301]: { status: 500, body: { error: 'x' } }, '/api/votes/senate/119/2': { body: senateVoteListEmpty() } });
-    await show();
-    await waitFor(() => expect(screen.queryByText(/Loading Senate/)).toBeNull());
+  test('a failing vote: the band, why, previous and next, and Try again', async () => {
+    stub = stubFetch({ [S301]: { status: 500, body: { error: 'Upstream is down' } }, '/api/votes/senate/119/2': { body: senateVoteListEmpty() } });
+    const { navigator } = await show();
+    expect(await screen.findByText('This vote can’t be shown')).toBeTruthy();
+    expect(screen.getByText('Upstream is down')).toBeTruthy();
+    expect(header('Senate vote 301')).toBeTruthy();
     expect(screen.queryByText('At a glance')).toBeNull();
-  });
-
-  test('a missing vote', async () => {
-    stub = stubFetch({ [S301]: { status: 404, body: { error: 'Roll call not found.' } }, '/api/votes/senate/119/2': { body: senateVoteListEmpty() } });
-    await show();
-    expect(await screen.findByText('Roll call not found.')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('roll-next'));
+    expect(navigator.push).toHaveBeenLastCalledWith('/vote/senate/119/2/302', undefined);
+    const before = stub.calls.length;
+    await fireEvent.press(screen.getByText('Try again'));
+    await waitFor(() => expect(stub.calls.length).toBeGreaterThan(before));
   });
 });
 
 describe('HouseVoteScreen', () => {
+  beforeEach(() => void phone());
   const H355 = '/api/cg/house-vote/119/2/355';
   const routes = (vote = houseVote355(), members = houseVoteMembersEnvelope()) => ({
     [H355]: { body: houseVoteEnvelope(vote) },
@@ -146,7 +154,9 @@ describe('HouseVoteScreen', () => {
     stub = stubFetch(routes());
     const release = stub.hold();
     const { navigator } = await show();
-    expect(screen.getByText('Loading roll call 355…')).toBeTruthy();
+    expect(header('House vote 355')).toBeTruthy();
+    expect(screen.getByText('Loading House vote 355')).toBeTruthy();
+    expect(screen.queryByTestId('roll-next')).toBeNull();
     release();
     expect(await screen.findByRole('header', { name: /Farm, Food, and National Security Act/ })).toBeTruthy();
     expect(options().title).toBe('House vote 355');
@@ -215,6 +225,7 @@ describe('HouseVoteScreen', () => {
     expect(screen.getByText('At a glance')).toBeTruthy();
     expect(screen.getByLabelText('Total: 0 yes, 0 no, 390 present, 2 not voting')).toBeTruthy();
     expect(screen.queryByTestId('measure-link')).toBeNull();
+    expect(screen.getByTestId('vote-frames')).toHaveStyle({ flexDirection: 'column' });
   });
 
   test('a Speaker election: no totals and no party table, on a tablet', async () => {
@@ -225,6 +236,14 @@ describe('HouseVoteScreen', () => {
     expect(screen.queryByText('How the House voted')).toBeNull();
     expect(screen.queryByText('By party')).toBeNull();
     expect(screen.getByText('How each member voted')).toBeTruthy();
+    expect(screen.getByTestId('vote-frames')).toHaveStyle({ flexDirection: 'row' });
+  });
+
+  test('totals with no major party have no split sentence', async () => {
+    stub = stubFetch(routes(houseVote355({ votePartyTotal: [{ party: { type: 'I' }, voteParty: 'I', yeaTotal: 2, nayTotal: 1 }] })));
+    await show();
+    expect(await screen.findByLabelText('2 yes, 1 no')).toBeTruthy();
+    expect(screen.queryByText(/voted (yes|no)/)).toBeNull();
   });
 
   test('party totals stay while the member votes load and then fail', async () => {
@@ -237,6 +256,9 @@ describe('HouseVoteScreen', () => {
     expect(await screen.findByText('Member votes can’t be shown')).toBeTruthy();
     expect(screen.getByText('Upstream is down')).toBeTruthy();
     expect(screen.getByLabelText('376 yes, 43 no')).toBeTruthy();
+    const before = stub.calls.length;
+    await fireEvent.press(screen.getByText('Try again'));
+    await waitFor(() => expect(stub.calls.length).toBeGreaterThan(before));
     expect(screen.getByText('By party')).toBeTruthy();
   });
 
@@ -250,14 +272,30 @@ describe('HouseVoteScreen', () => {
     expect(stub.calls.some((c) => String(JSON.stringify(c)).includes('/bill/'))).toBe(false);
   });
 
-  test('a failing vote and a missing one', async () => {
-    stub = stubFetch({ [H355]: { status: 404, body: { error: 'Roll call not found.' } } });
-    await show();
-    expect(await screen.findByText('Roll call not found.')).toBeTruthy();
-    stub.restore();
+  test('a failing vote: the band, why, previous and next, and Try again', async () => {
+    stub = stubFetch({ [H355]: { status: 404, body: { error: 'No such roll call' } } });
+    const { navigator } = await show();
+    expect(await screen.findByText('This vote can’t be shown')).toBeTruthy();
+    expect(screen.getByText('No such roll call')).toBeTruthy();
+    expect(header('House vote 355')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('roll-prev'));
+    expect(navigator.push).toHaveBeenLastCalledWith('/house-vote/119/2/354', undefined);
+    const before = stub.calls.length;
+    await fireEvent.press(screen.getByText('Try again'));
+    await waitFor(() => expect(stub.calls.length).toBeGreaterThan(before));
+  });
+
+  test('a missing vote', async () => {
     stub = stubFetch({ [H355]: { body: {} } });
     await show();
     expect(await screen.findByText('Roll call not found.')).toBeTruthy();
+  });
+
+  test('before the 115th Congress there are no House votes, and nothing to try again', async () => {
+    stub = stubFetch({ '/api/cg/house-vote/114/2/355': { status: 404, body: { error: 'x' } } });
+    await renderWithStore(<HouseVoteScreen congress={114} session={2} roll={355} />);
+    expect(await screen.findByText(/from the 115th Congress/)).toBeTruthy();
+    expect(screen.queryByText('Try again')).toBeNull();
   });
 });
 

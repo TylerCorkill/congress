@@ -4,9 +4,9 @@ import { toError } from '@congress/core/fetching';
 import { useHouseVote } from '@congress/core/views/houseVote';
 import { useSenateVote } from '@congress/core/views/senateVote';
 import type { PartyTotals, VoteFact } from '@congress/core/votes';
-import { Button, DetailLayout, FactList, Frame, Loading, LoadingRows, Notice, PartyVoteTable, RecordHero, RecordSection, shownFacts, VoteTotals } from '@congress/ui';
+import { Button, DetailLayout, FactList, Frame, LoadingRows, Notice, PartyVoteTable, RecordHero, RecordSection, shownFacts, VoteTotals } from '@congress/ui';
 import { Text, useTheme } from '@congress/ui/native';
-import { ErrorBox, openExternal } from '~/components/common';
+import { openExternal } from '~/components/common';
 import { LegendItems, ScreenScroll, SourceCard, useOpen } from '../kit';
 import { MemberVotes, RollNav, SeatGrid, VoteBreakdown } from './parts';
 
@@ -15,7 +15,11 @@ import { MemberVotes, RollNav, SeatGrid, VoteBreakdown } from './parts';
 // web's HouseVoteView). Both are record pages: a title band, how the chamber voted beside
 // (under, on a phone) the "By party" and "At a glance" frames, the members, then previous
 // and next, the official record and the source. Pull to refresh refetches past the proxy's
-// cache. Every word comes from the view-models, so the app and the web agree.
+// cache. Every word comes from the view-models, so the app and the web agree. While a vote
+// loads, or when it can't be shown, the band is already there, titled with the number.
+
+// The House votes the source has start with the 115th Congress (the web says the same).
+const NO_HOUSE_VOTES = 'The congress.gov API has House roll calls from the 115th Congress (2017) on.';
 
 export function SenateVoteScreen(props: { congress: number; session: number; roll: number }) {
   const v = useSenateVote(props);
@@ -23,15 +27,13 @@ export function SenateVoteScreen(props: { congress: number; session: number; rol
   return (
     <ScreenScroll
       title={v.number}
-      band={data && <RecordHero number={v.number} title={v.title} status={v.statusSentence} />}
+      band={data ? <RecordHero number={v.number} title={v.title} status={v.statusSentence} /> : <RecordHero title={v.number} />}
       onRefresh={() => void v.q.refetch()}
       refreshing={v.q.isFetching && !!v.q.data}
       testID="senate-vote-screen"
     >
-      {v.status === 'loading' ? (
-        <Loading msg={`Loading Senate roll call ${roll}…`} />
-      ) : !data ? (
-        <ErrorBox error={v.error} />
+      {!data ? (
+        <VotePending number={v.number} loading={v.status === 'loading'} error={v.error} onRetry={() => void v.q.refetch()} roll={roll} last={v.last} href={v.rollHref} />
       ) : (
         <>
           <VoteOverview chamber="Senate" split={v.splitSentence} parties={v.parties} facts={v.facts}>
@@ -50,18 +52,17 @@ export function SenateVoteScreen(props: { congress: number; session: number; rol
 export function HouseVoteScreen(props: { congress: number; session: 1 | 2; roll: number }) {
   const h = useHouseVote(props);
   const { roll, vote: v, members } = h;
+  const none = props.congress < 115;
   return (
     <ScreenScroll
       title={h.number}
-      band={v && <RecordHero number={h.number} title={h.title} status={h.statusSentence} />}
+      band={v ? <RecordHero number={h.number} title={h.title} status={h.statusSentence} /> : <RecordHero title={h.number} />}
       onRefresh={() => void h.q.refetch()}
       refreshing={h.q.isFetching && !!h.q.data}
       testID="house-vote-screen"
     >
-      {h.status === 'loading' ? (
-        <Loading msg={`Loading roll call ${roll}…`} />
-      ) : !v ? (
-        <ErrorBox error={h.error} />
+      {!v ? (
+        <VotePending number={h.number} loading={h.status === 'loading'} error={none ? NO_HOUSE_VOTES : h.error} onRetry={none ? undefined : () => void h.q.refetch()} roll={roll} last={h.last} href={h.rollHref} />
       ) : (
         <>
           {/* A Speaker election is a vote for a name, so there is no party table. */}
@@ -72,7 +73,7 @@ export function HouseVoteScreen(props: { congress: number; session: 1 | 2; roll:
             ) : members.data ? (
               <VoteBreakdown data={members.data} summary={false} />
             ) : (
-              <Notice urgent title="Member votes can’t be shown" action={<Button onPress={members.refetch}>Try again</Button>}>
+              <Notice urgent title="Member votes can’t be shown" action={<Button onPress={() => void members.refetch()}>Try again</Button>}>
                 {toError(members.error || 'Member votes unavailable.').message}
               </Notice>
             )}
@@ -85,12 +86,27 @@ export function HouseVoteScreen(props: { congress: number; session: 1 | 2; roll:
   );
 }
 
+// Under the band while the vote loads, or in its place when it can't be shown. A failed vote
+// keeps previous and next, so it isn't a dead end. No onRetry: trying again wouldn't help.
+function VotePending({ number, loading, error, onRetry, roll, last, href }: { number: string; loading: boolean; error: unknown; onRetry?: () => void; roll: number; last?: number; href: (roll: number) => string }) {
+  if (loading) return <LoadingRows label={`Loading ${number}`} />;
+  return (
+    <>
+      <Notice urgent title="This vote can’t be shown" action={onRetry && <Button onPress={onRetry}>Try again</Button>}>
+        {toError(error).message}
+      </Notice>
+      <VoteEnd roll={roll} last={last} href={href} />
+    </>
+  );
+}
+
 // "How the House voted" (split sentence, totals, then children: the Senate's seats) and the
 // two frames, as the web's VoteOverview. With no yes or no votes (a quorum call, a Speaker
 // election) there is no such section. The party table is left out when no one voted yes, no
 // or present; pass no parties to leave it out.
 function VoteOverview({ chamber, split, parties, facts, children }: { chamber: 'House' | 'Senate'; split: string; parties: PartyTotals[]; facts: VoteFact[]; children?: React.ReactNode }) {
-  const t = useTheme();
+  const { step } = useTheme();
+  const stacked = step === 'phone';
   const yes = parties.reduce((n, p) => n + p.yes, 0);
   const no = parties.reduce((n, p) => n + p.no, 0);
   const shown = shownFacts(facts.map(({ label, text, href }) => ({ label, value: href ? <FactLink label={label} text={text} href={href} /> : text })));
@@ -108,9 +124,9 @@ function VoteOverview({ chamber, split, parties, facts, children }: { chamber: '
   ].filter(Boolean);
   if (!yes && !no)
     return (
-      <View style={{ flexDirection: t.step === 'phone' ? 'column' : 'row', alignItems: t.step === 'phone' ? 'stretch' : 'flex-start', gap: 32 }}>
+      <View testID="vote-frames" style={{ flexDirection: stacked ? 'column' : 'row', alignItems: stacked ? 'stretch' : 'flex-start', gap: 32 }}>
         {frames.map((frame, i) => (
-          <View key={i} style={t.step === 'phone' ? undefined : { flex: 1 }}>
+          <View key={i} style={stacked ? undefined : { flex: 1 }}>
             {frame}
           </View>
         ))}
@@ -161,7 +177,7 @@ function SeatLegend() {
 }
 
 // The end of the page: previous and next vote, and the official record.
-function VoteEnd({ roll, last, href, source, sourceLabel }: { roll: number; last?: number; href: (roll: number) => string; source?: string; sourceLabel: string }) {
+function VoteEnd({ roll, last, href, source, sourceLabel }: { roll: number; last?: number; href: (roll: number) => string; source?: string; sourceLabel?: string }) {
   const url = safeUrl(source);
   return (
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 12 }}>
