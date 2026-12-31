@@ -574,7 +574,11 @@ describe('BillView after a failed request', () => {
     const title = screen.getByRole('heading', { level: 1 }).textContent;
     await waitFor(() => expect(screen.getByRole('button', { name: 'Refresh' })).toBeEnabled());
     stub.set({ [B]: { status: 500, body: { error: 'Upstream is down' } } });
+    const release = stub.hold(B);
     await user.click(screen.getByRole('button', { name: 'Refresh' }));
+    // no second refresh while one is under way
+    expect(screen.getByRole('button', { name: 'Refreshing…' })).toBeDisabled();
+    release();
     expect(await screen.findByText('Couldn’t refresh')).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(title!);
     stub.set(routes());

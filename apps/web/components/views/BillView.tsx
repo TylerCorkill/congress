@@ -64,7 +64,7 @@ export function BillView(props: BillParams) {
         actionsError={b.actionsError}
         arg={b.arg}
         refreshKey={b.refreshKey}
-       
+        busy={b.busy}
         onRefresh={b.onRefresh}
       />
     </KeptRecord>
