@@ -15,6 +15,33 @@ const PARTIES: PartyKey[] = ['D', 'R', 'I'];
 const PARTY_SHORT: Record<PartyKey, string> = { D: 'Dem', R: 'Rep', I: 'Ind' };
 export const partyColor = (p: PartyKey) => `var(--c-${p})`;
 
+// About how wide a character of chart text is (13px Karla), to keep labels inside the chart:
+// the dates and counts, and the bold labels at the ends of the support lines.
+const TICK_CHAR = 6.5;
+const DIGIT_CHAR = 8;
+const END_CHAR = 8;
+/** The least space between two dates. */
+const DATE_GAP = 4;
+
+/**
+ * How each date under a chart is anchored. One that would pass an edge is anchored inwards (at
+ * the left edge: `undefined`, the start), and a date it would then run into is left out (null).
+ */
+export function dateAnchors(ticks: { x: number; label: string }[], w: number, textScale = 1): ('middle' | 'end' | undefined | null)[] {
+  const boxes = ticks.map(({ x, label }) => {
+    const width = label.length * TICK_CHAR * textScale;
+    const anchor = x + width / 2 > w ? ('end' as const) : x - width / 2 < 0 ? undefined : ('middle' as const);
+    const left = anchor === 'end' ? x - width : anchor ? x - width / 2 : x;
+    return { anchor, left, right: left + width };
+  });
+  const kept = boxes.map(() => true);
+  boxes.forEach((b, i) => {
+    if (!b.anchor) for (let j = i + 1; j < boxes.length && boxes[j].left < b.right + DATE_GAP; j++) kept[j] = false;
+    if (b.anchor === 'end') for (let j = i - 1; j >= 0 && boxes[j].right + DATE_GAP > b.left; j--) kept[j] = false;
+  });
+  return boxes.map((b, i) => (kept[i] ? b.anchor : null));
+}
+
 // ---------- progress & amendments ----------
 
 // An outcome is told by its fill as well as its name: adopted is solid text, rejected is an
@@ -131,7 +158,8 @@ function progressSpan({ rows, actions, amendments }: ProgressProps) {
   return [t0, t1] as const;
 }
 
-export function progressScene(props: ProgressProps, w: number): Scene {
+/** `textScale`: how much larger than 13px the chart's text is drawn (a phone's font size). */
+export function progressScene(props: ProgressProps, w: number, textScale = 1): Scene {
   const { rows, actions, amendments } = props;
   const [t0, t1] = progressSpan(props);
   const narrow = w < 560;
@@ -153,10 +181,13 @@ export function progressScene(props: ProgressProps, w: number): Scene {
   const targets: Target[] = [];
   const target = (tip: Tip) => targets.push({ tip }) - 1;
 
-  for (const k of timeTicks(t0, t1, Math.max(2, Math.floor(plotW / 80)))) {
-    out.push(line(x(k.t), x(k.t), top, axisY, 'grid'));
-    out.push(text(x(k.t), axisY + 14, k.label, 'tick', 'middle'));
-  }
+  const dates = timeTicks(t0, t1, Math.max(2, Math.floor(plotW / 80))).map((k) => ({ x: x(k.t), label: k.label }));
+  const anchors = dateAnchors(dates, w, textScale);
+  dates.forEach((k, i) => {
+    out.push(line(k.x, k.x, top, axisY, 'grid'));
+    const anchor = anchors[i];
+    if (anchor !== null) out.push(text(k.x, axisY + 14, k.label, 'tick', anchor));
+  });
 
   rows.forEach((r, i) => {
     const y = top + i * ROW + ROW / 2;
@@ -325,7 +356,7 @@ function supportSentence(events: SupportEvent[], states: ReturnType<typeof suppo
 }
 
 /** null when there are no events. */
-export function supportScene(props: SupportProps, w: number): Scene | null {
+export function supportScene(props: SupportProps, w: number, textScale = 1): Scene | null {
   const { start, end } = props;
   const { parties, states } = supportStates(props);
   if (!states.length) return null;
@@ -336,26 +367,36 @@ export function supportScene(props: SupportProps, w: number): Scene | null {
   const yTicks = countTicks(maxV);
   const final = states[states.length - 1].counts;
 
-  const L = 34;
-  const R = 76;
+  // Larger text needs wider margins: for the counts at the left and the labels at the lines' ends.
+  const room = (s: string, char: number) => (textScale > 1 ? Math.ceil(s.length * char * textScale) : 0);
+  const L = Math.max(34, 10 + room(String(yTicks[yTicks.length - 1]), DIGIT_CHAR));
+  const R = Math.max(76, 22 + Math.max(0, ...parties.map((p) => room(`${PARTY_SHORT[p]} ${final[p]}`, END_CHAR))));
   const top = 10;
   const PH = w < 560 ? 170 : 210;
   const base = top + PH;
-  const H = base + 24;
+  // The dates sit under the chart, lower with larger text so they clear the labels above.
+  const dateY = base + 4 + 13 * textScale;
+  const H = dateY + 7 * textScale;
   const plotW = w - L - R;
   const x = (t: number) => r1(L + ((t - t0) / (t1 - t0)) * plotW);
   const y = (v: number) => r1(base - (v / yTicks[yTicks.length - 1]) * PH);
 
   // Direct labels at the right edge, nudged apart so they don't collide.
   const labels = parties.map((p) => ({ p, y: y(final[p]) })).sort((a, b) => a.y - b.y);
-  for (let i = 1; i < labels.length; i++) labels[i].y = Math.max(labels[i].y, labels[i - 1].y + 15);
+  for (let i = 1; i < labels.length; i++) labels[i].y = Math.max(labels[i].y, labels[i - 1].y + 15 * textScale);
   /* v8 ignore next -- there is a state, so there is at least one party and one label */
   const overflow = labels.length ? labels[labels.length - 1].y - base : 0;
   if (overflow > 0) labels.forEach((l) => (l.y -= overflow));
 
+  const dates = timeTicks(t0, t1, Math.max(2, Math.floor(plotW / 80))).map((k) => ({ x: x(k.t), label: k.label }));
+  const anchors = dateAnchors(dates, w, textScale);
+
   const marks: Mark[] = [
     ...yTicks.map((v) => g([line(L, w - R, y(v), y(v), `grid ${v ? '' : 'base'}`), text(L - 8, y(v) + 4, String(v), 'tick', 'end')])),
-    ...timeTicks(t0, t1, Math.max(2, Math.floor(plotW / 80))).map((k) => g([line(x(k.t), x(k.t), base, base + 4, 'tickmark'), text(x(k.t), base + 17, k.label, 'tick', 'middle')])),
+    ...dates.map((k, i) => {
+      const anchor = anchors[i];
+      return g([line(k.x, k.x, base, base + 4, 'tickmark'), ...(anchor !== null ? [text(k.x, dateY, k.label, 'tick', anchor)] : [])]);
+    }),
     ...parties.map((p): Mark => {
       let d = `M${x(t0)},${y(0)}`;
       for (const st of states) d += `H${x(st.t)}V${y(st.counts[p])}`;

@@ -17,6 +17,7 @@ import {
 import type { PartyKey } from '@congress/core/format';
 import { useLargeText } from '@congress/ui/native';
 import { useTheme } from '~/theme';
+import { useChartFontScale } from './draw';
 import { ChartBox, Legend, useChartWidth } from './frame';
 
 // The bill page's charts on native, with the web's props (apps/web/components/charts/
@@ -30,13 +31,15 @@ export const AmendmentLegend = () => <Legend items={AMENDMENT_LEGEND} />;
 
 export function ProgressChart({ rows, actions, amendments }: ProgressProps) {
   const [w, onLayout] = useChartWidth();
-  const scene = useMemo(() => (w ? progressScene({ rows, actions, amendments }, w) : null), [rows, actions, amendments, w]);
+  const textScale = useChartFontScale();
+  const scene = useMemo(() => (w ? progressScene({ rows, actions, amendments }, w, textScale) : null), [rows, actions, amendments, w, textScale]);
   return <ChartBox scene={scene} onLayout={onLayout} onPage table={() => progressTable({ rows, actions, amendments })} />;
 }
 
 export function SupportChart({ events, start, end }: SupportProps) {
   const [w, onLayout] = useChartWidth();
-  const scene = useMemo(() => (w ? supportScene({ events, start, end }, w) : null), [events, start, end, w]);
+  const textScale = useChartFontScale();
+  const scene = useMemo(() => (w ? supportScene({ events, start, end }, w, textScale) : null), [events, start, end, w, textScale]);
   if (!events.length) return null;
   // No legend: the chart names each line at its end.
   return <ChartBox scene={scene} onLayout={onLayout} onPage table={() => supportTable({ events, start, end })} />;
