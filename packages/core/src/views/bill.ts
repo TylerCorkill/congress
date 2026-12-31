@@ -21,8 +21,9 @@ import { htmlBlocks, sanitizedTree } from '../html';
 import type { BillParams, BillTab } from '../routeParams';
 import { apiHref, billHref, memberHref, voteHref, withParams } from '../routes';
 import { useNavigator } from '../nav';
-import { actionSentence, billStatus } from '../sentences';
+import { actionSentence, billStatus, lawsBorneOut } from '../sentences';
 import { milestonesFromActions, progressFromActions, stagesFor, type Stage } from '../status';
+import { showsAmendment, undoes } from '../wordings';
 import { senateApi, useAppDispatch, useDemoKey } from '../store';
 import type { Crumb, LinkedGroup } from '../ui';
 import { splitSentence } from '../voteSentences';
@@ -460,11 +461,13 @@ export function useBillPage({
       return true;
     });
   }, [actions]);
+  // The law numbers the history bears out: they alone don't make a bill law.
+  const laws = useMemo(() => lawsBorneOut(bill.laws, actions, type), [bill.laws, actions, type]);
   const progress = useMemo(() => {
     const p = progressFromActions(actions, type);
-    if (bill.laws?.length) p.reached.add('Law');
+    if (laws?.length) p.reached.add('Law');
     return p;
-  }, [actions, type, bill.laws]);
+  }, [actions, type, laws]);
   // The header's sentence: the newest action that moved the bill, from the whole history.
   const now = useNow();
   const status = useMemo(
@@ -472,7 +475,7 @@ export function useBillPage({
     [type, congress, bill.laws, bill.introducedDate, actions, now],
   );
   const stages = stagesFor(type, bill.originChamber);
-  const current: Stage = bill.laws?.length ? 'Law' : progress.stage;
+  const current: Stage = laws?.length ? 'Law' : progress.stage;
 
   const votes = useMemo(() => billVotes(actions, congress), [actions, congress]);
 
@@ -521,7 +524,7 @@ export function useBillPage({
     return { label: stage === 'Committee' ? 'Committee' : stageText(stage), date: date ? day(date) : undefined, done: progress.reached.has(s) || i < lastStageIdx, final: s === 'Law', halted };
   });
 
-  const lawText = bill.laws?.map((l) => `${l.type} ${l.number}`).join(', ');
+  const lawText = laws?.map((l) => `${l.type} ${l.number}`).join(', ');
   const committee = committees[0];
   const allTabs: [key: BillTab, label: string, count?: number][] = [
     ['actions', 'Actions', uniqActions.length],
@@ -539,7 +542,7 @@ export function useBillPage({
   const counted = (t: BillTab, rowLabel: string, n: number, noun?: string): BillFact[] =>
     n ? [{ label: rowLabel, value: `${n.toLocaleString('en-US')}${noun ? ` ${noun}${n === 1 ? '' : 's'}` : ''}`, href: tabHref(t), tab: t }] : [];
   const lawsOfType = (t: string): BillFact[] => {
-    const numbers = (bill.laws ?? []).filter((l) => l.type === t).map((l) => l.number);
+    const numbers = (laws ?? []).filter((l) => l.type === t).map((l) => l.number);
     return numbers.length ? [{ label: t === 'Private Law' ? 'Private law' : 'Public law', value: numbers.join(', '), href: withParams('/', { congress, type: 'law' }) }] : [];
   };
   const facts: BillFact[] = [
@@ -557,7 +560,7 @@ export function useBillPage({
   ];
 
   const linked: LinkedGroup[] = [
-    { section: 'Law', items: (bill.laws ?? []).map((l) => ({ label: `${l.type} ${l.number}`, href: withParams('/', { congress, type: 'law' }) })) },
+    { section: 'Law', items: (laws ?? []).map((l) => ({ label: `${l.type} ${l.number}`, href: withParams('/', { congress, type: 'law' }) })) },
     {
       section: 'Votes',
       items: votes.map((v) => ({ label: `${v.chamber} roll call ${v.roll} (${ordinal(v.congress)}, ${ordinal(v.session)} session)`, href: voteHref(v.chamber, v.congress, v.session, v.roll) })),
@@ -709,7 +712,8 @@ export type BillActionRow = {
 };
 
 // A second source repeats an action with a heading of its own in front of the same words.
-const SOURCE_PREFIX = /^(?:Passed\/agreed to in (?:House|Senate)|Resolving differences -- (?:House|Senate) actions|Conference committee actions|Conference report agreed to in (?:House|Senate)|(?:Passed|Failed of passage in) (?:House|Senate)(?: over veto)?):\s*/;
+// After an override vote the heading may have no colon.
+const SOURCE_PREFIX = /^(?:(?:Passed\/agreed to in (?:House|Senate)|Resolving differences -- (?:House|Senate) actions|Conference committee actions|Conference report agreed to in (?:House|Senate)|(?:Passed|Failed of passage in) (?:House|Senate)(?: over veto)?):\s*|(?:Passed|Failed of passage in) (?:House|Senate) over veto\s+(?=On passage|Two-thirds))/;
 const bare = (text: string) => text.replace(SOURCE_PREFIX, '').trim();
 // The second report also drops the space before "(" and often the Congressional Record pages.
 const words = (text: string) => bare(text).replace(/\s*\(/g, ' (');
@@ -741,10 +745,14 @@ function mergeRows(a: BillActionRow, b: BillActionRow): BillActionRow {
 
 /** A bill's actions as the list shows them, newest first, an event two sources report once. */
 export function billActionRows(actions: BillAction[], bill: { type: string; congress: number }, now: number): BillActionRow[] {
-  const about = { ...bill, currentCongress: currentCongress(now) };
+  // A measure sent back or dropped is not on its way anywhere, so no row says "It now goes".
+  const undone = actions.some((a) => undoes(a.text ?? ''));
+  const about = { ...bill, currentCongress: undone ? 0 : currentCongress(now) };
+  // The rows say what the header says of a passage the second chamber made with changes.
+  const amended = actions.some((a) => showsAmendment(a.text ?? '', bill.type));
   const rows: BillActionRow[] = [];
   for (const a of actionsNewestFirst(actions)) {
-    const said = actionSentence(a, about);
+    const said = actionSentence(a, about, { amended });
     const row: BillActionRow = {
       date: a.actionDate ? day(a.actionDate) : '',
       isoDate: a.actionDate ?? '',

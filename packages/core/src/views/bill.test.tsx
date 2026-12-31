@@ -630,3 +630,38 @@ describe('useBillPage: the facts and the related records', () => {
     expect(result.current.facts).toEqual([{ label: 'Committee', value: 'Select Committee', href: undefined }]);
   });
 });
+
+describe('billActionRows: what the rest of the history changes', () => {
+  const now = Date.parse('2026-12-31T12:00:00Z');
+  const rows = (texts: string[], type = 'sjres') =>
+    billActionRows(texts.map((text, i) => ({ text, actionDate: `2025-03-${String(20 - i).padStart(2, '0')}` })) as never, { type, congress: 119 }, now)
+      .map((r) => r.text.replaceAll('\u00a0', ' '));
+  const passed = 'Passed Senate without amendment by Voice Vote.';
+
+  test('no "It now goes" once the measure is sent back', () => {
+    expect(rows([passed])).toEqual(['The Senate passed it. It now goes to the House.']);
+    expect(rows(['Message received in Senate: Returned to the Senate pursuant to the provisions of H.Res. 212.', passed])).toContain('The Senate passed it.');
+  });
+
+  test('the second chamber’s passage reads "with changes" when the history shows it', () => {
+    const house = 'On passage Passed by voice vote.';
+    expect(rows(['Message on House action received in Senate and at desk: House amendment to Senate bill.', house], 's')).toContain('The House passed it with changes.');
+  });
+});
+
+describe('billActionRows: a failed override from two sources (H.R. 131 of the 119th)', () => {
+  const vote = 'On passage, the objections of the President to the contrary notwithstanding Failed by the Yeas and Nays: (2/3 required): 248 - 177, 1 Present (Roll no. 9).';
+
+  test('is listed once, though the second heading has no colon', () => {
+    const rows = billActionRows(
+      [
+        { actionDate: '2026-01-08', text: vote },
+        { actionDate: '2026-01-08', text: `Failed of passage in House over veto ${vote}` },
+      ] as never,
+      { type: 'hr', congress: 119 },
+      Date.parse('2026-12-31T12:00:00Z'),
+    );
+    expect(rows).toHaveLength(1);
+    expect(rows[0].official ?? rows[0].text).toBe(vote);
+  });
+});

@@ -17,7 +17,8 @@ registerHooks({
   resolve: (specifier, context, next) =>
     next(specifier.startsWith('.') && !specifier.endsWith('.ts') && context.parentURL?.endsWith('.ts') ? `${specifier}.ts` : specifier, context),
 });
-const { actionSentence, billStatus, rowStatus } = await import('../packages/core/src/sentences.ts');
+const { actionSentence, billStatus, lawsBorneOut, rowStatus } = await import('../packages/core/src/sentences.ts');
+const { showsAmendment } = await import('../packages/core/src/wordings.ts');
 const { currentCongress } = await import('../packages/core/src/format.ts');
 
 type Action = { text?: string; actionDate?: string };
@@ -164,7 +165,7 @@ const pairs = new Map<string, Pair>();
 const staleLaws = new Map<number, { laws: number; wrong: Map<string, string[]> }>();
 
 // The wordings behind these are listed for someone to read.
-const LISTED = new Set(['passed', 'passedWithChanges', 'agreed', 'agreedWithChanges', 'failed', 'proceedRejected', 'dischargeRejected', 'cloture', 'clotureProceed', 'tabled', 'vetoed', 'pocketVetoed', 'overrideFailed', 'law']);
+const LISTED = new Set(['passed', 'passedWithChanges', 'agreed', 'agreedWithChanges', 'failed', 'proceedRejected', 'dischargeRejected', 'cloture', 'clotureProceed', 'tabled', 'vetoed', 'pocketVetoed', 'overrideFailed', 'signed', 'law']);
 const OVER_VETO = /vetoed by|over veto|veto message/i;
 // Vote numbers, dates and page numbers differ; the words don't. A bracketed note that only says
 // where to look ("(Roll no. N)", "(consideration: CR ...)") is left out.
@@ -187,9 +188,10 @@ for (const [id, b] of bills) {
   const actions = b.actions ?? [];
   if (b.actions) t.histories++;
 
-  // Every action on its own says what a sentence may be built from.
+  // Every action on its own says what a sentence may be built from, with what the history adds.
+  const amended = actions.some((a) => showsAmendment(a.text ?? '', b.type));
   for (const a of [...actions, ...(b.latestAction ? [b.latestAction] : [])]) {
-    const s = actionSentence(a, of);
+    const s = actionSentence(a, of, { amended });
     if (s?.plain && LISTED.has(s.outcome)) note(s.text.replace(/\u00a0/g, ' '), a.text!.trim(), id);
   }
 
@@ -198,7 +200,7 @@ for (const [id, b] of bills) {
   if (!b.latestAction?.text?.trim()) t.none++;
   else {
     t.latest++;
-    if (b.laws?.length) t.laws++;
+    if (lawsBorneOut(b.laws, actions, b.type)?.length) t.laws++;
     else if (row?.plain) t.plain++;
     else t.official++;
   }
@@ -211,7 +213,7 @@ for (const [id, b] of bills) {
   }
   if (said === law && !actions.some((a) => actionSentence(a, of)?.outcome === 'law')) note('It became law.', '(no action says so: the bill has a law number)', id);
 
-  if (b.laws?.length) {
+  if (lawsBorneOut(b.laws, actions, b.type)?.length) {
     const s = staleLaws.get(b.congress) ?? { laws: 0, wrong: new Map<string, string[]>() };
     staleLaws.set(b.congress, s);
     s.laws++;

@@ -17,7 +17,8 @@ import type { Fetched, FingerprintPending } from './http';
 
 // v4: stages are read with the bill type, and agree with the sentences (CR-93).
 // v1 and v2 stopped paging members' lists early and missed bills.
-export const FINGERPRINT_VERSION = 'v4';
+// v5: more passage wordings are read (CR-96).
+export const FINGERPRINT_VERSION = 'v5';
 export { FIRST_CONGRESS };
 
 /** The cache key; ttlFor gives it a day while the Congress sits, 30 days after. */

@@ -5,7 +5,7 @@
 // An action whose whole wording is known (wordings.ts) gives the stage its sentence says, so the
 // two can't disagree. The rest are read by their action code or by words in the text.
 
-import { agreedBetweenChambers, cleanText, originChamber, otherChamber, readWording, STAGE_RULES, type Chamber, type Wording } from './wordings';
+import { agreedBetweenChambers, cleanText, originChamber, otherChamber, readWording, STAGE_RULES, vitiatedPassage, type Chamber, type Wording } from './wordings';
 
 export const STAGES = ['Introduced', 'Committee', 'Passed House', 'Passed Senate', 'To President', 'Law'] as const;
 export type Stage = (typeof STAGES)[number] | 'Vetoed' | 'Failed';
@@ -39,6 +39,7 @@ function fromWording({ outcome, chamber }: Wording, type: string): Read {
     case 'pocketVetoed':
     case 'overrideFailed':
       return { stage: 'Vetoed' };
+    case 'signed':
     case 'law':
       return { stage: 'Law' };
     // Committee steps, calendars and the motions that leave a bill where it was.
@@ -87,6 +88,8 @@ export function progressFromActions(actions: ActionLike[], type: string): Progre
   const failed = new Set<Chamber>();
   let vetoed = false;
   for (const a of inOrder(actions)) {
+    const taken = vitiatedPassage(a.text ?? '');
+    if (taken) reached.delete(passed(taken));
     const r = read(a, type, true);
     if (!r) continue;
     if (r.stage === 'Vetoed') vetoed = true;
@@ -118,6 +121,8 @@ export function progressFromActions(actions: ActionLike[], type: string): Progre
 export function milestonesFromActions<A extends ActionLike>(actions: A[], type: string): Map<Stage, A> {
   const first = new Map<Stage, A>();
   for (const a of inOrder(actions)) {
+    const taken = vitiatedPassage(a.text ?? '');
+    if (taken) first.delete(passed(taken));
     const stage = read(a, type, true)?.stage;
     if (stage && (stage === 'Failed' || !first.has(stage))) first.set(stage, a);
   }
