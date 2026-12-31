@@ -1,18 +1,18 @@
 import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import { FlatList, Pressable, RefreshControl, ScrollView, useWindowDimensions, View } from 'react-native';
 import { Stack } from 'expo-router';
-import { HUB, useCollectionView } from '@congress/core/browse/collection';
+import { HUB, HUB_PAGE, useCollectionView, useHubCounts } from '@congress/core/browse/collection';
 import { congressesSince, congressFirstYear, currentCongress, lc, ordinal } from '@congress/core/format';
 import { useNavigator } from '@congress/core/nav';
 import { sectionOfCollection } from '@congress/core/sections';
-import { Button, Empty, LoadingRows, Notice, Pager, PageTitle, RadioGroup, RecordRow, SearchField, Select, Tab, TabList, Tabs } from '@congress/ui';
+import { Button, CountList, Empty, Frame, LoadingRows, Notice, Pager, PageTitle, RadioGroup, RecordRow, SearchField, Select, Tab, TabList, Tabs } from '@congress/ui';
 import { MIN_TOUCH, Screen, StackRows, Text, useTheme } from '@congress/ui/native';
 import { useAnnounce } from '~/announce';
 import { hideChartTip } from '~/charts';
 import { openExternal } from '~/components/common';
 import { useKeepRow, VIEWABLE } from '../keepRow';
 import { DemoBanner, FilterPanel, FiltersButton, Footer, NothingYet, Sheet, STACK_FROM } from '../kit';
-import { Eyebrow, Panel, useGo } from './kit';
+import { useGo } from './kit';
 import { layoutItems, type LayoutItem } from './layouts';
 import { COLLECTION_VIZ } from './viz';
 import { useSideInsets } from '~/insets';
@@ -25,50 +25,36 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
 /** A hub link's test id: its collection key, else its title as a slug ("bills-and-resolutions"). */
 const hubKey = (href: string, title: string) => (href.startsWith('/browse/') ? href.slice(8) : slug(title));
 
+/** "All collections": a frame for each section, its lists with their counts. */
 export function HubScreen() {
   const t = useTheme();
   const sides = useSideInsets();
-  const go = useGo();
+  const counts = useHubCounts();
+  const { fontScale } = useWindowDimensions();
+  // One across on a phone and with large text, two on a tablet, three from the desktop width.
+  const across = fontScale >= STACK_FROM || t.step === 'phone' ? 1 : t.step === 'tablet' ? 2 : 3;
+  const gutter = { phone: 16, tablet: 32, desktop: 40 }[t.step];
+  const gap = across === 3 ? 32 : 28;
   return (
     <Screen style={sides}>
-      <Stack.Screen options={{ title: 'All collections' }} />
-      <ScrollView contentContainerStyle={{ padding: t.spacing.card, gap: t.spacing.card, paddingBottom: t.spacing.section * 2 }}>
-        <View style={{ gap: 6 }}>
-          <Eyebrow>Browse</Eyebrow>
-          <Text token={t.wide ? 'displaySm' : 'title'} family="serif" accessibilityRole="header">
-            All collections
-          </Text>
-          <Text tone="muted">Every congress.gov collection this app reads, by section.</Text>
-        </View>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: t.spacing.card }}>
-          {HUB.map((s) => (
-            <Panel key={s.key} padded={false} style={{ flexGrow: 1, flexBasis: t.wide ? 320 : '100%' }}>
-              <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 10, paddingHorizontal: t.spacing.group, paddingTop: 16, paddingBottom: 8 }}>
-                <Text token="label" tone="gold" num>
-                  {s.n}
-                </Text>
-                <Text token="title" family="serif" accessibilityRole="header">
-                  {s.name}
-                </Text>
-              </View>
-              {s.links.map((l) => (
-                <Pressable
-                  key={l.href}
-                  testID={`collection-${hubKey(l.href, l.title)}`}
-                  accessibilityRole="link"
-                  accessibilityLabel={`${l.title}. ${l.blurb}`}
-                  onPress={() => go(l.href)}
-                  style={({ pressed }) => ({ borderTopWidth: 1, borderColor: t.colors.border, paddingHorizontal: t.spacing.group, paddingVertical: 12, gap: 2, backgroundColor: pressed ? t.colors.surface2 : 'transparent' })}
-                >
-                  <Text weight={600} tone="accent">
-                    {l.title}
-                  </Text>
-                  <Text token="small" tone="muted">
-                    {l.blurb}
-                  </Text>
-                </Pressable>
+      <Stack.Screen options={{ title: HUB_PAGE.title }} />
+      <ScrollView testID="hub" contentContainerStyle={{ width: '100%', maxWidth: 1200, alignSelf: 'center', padding: gutter, paddingBottom: t.spacing.section * 2, gap: { phone: 46, tablet: 52, desktop: 60 }[t.step] }}>
+        <PageTitle title={HUB_PAGE.title} intro={HUB_PAGE.intro} />
+        <View style={{ gap }}>
+          {Array.from({ length: Math.ceil(HUB.length / across) }, (_, row) => (
+            // Side by side, each frame keeps its own height.
+            <View key={row} testID="hub-row" style={{ flexDirection: 'row', alignItems: 'flex-start', gap }}>
+              {HUB.slice(row * across, (row + 1) * across).map((s) => (
+                <View key={s.key} style={{ flex: 1, minWidth: 0 }}>
+                  <Frame title={s.name}>
+                    <Text tone="muted" style={{ textAlign: 'center', paddingBottom: 16 }}>
+                      {s.blurb}
+                    </Text>
+                    <CountList counts={s.links.map((l) => ({ label: l.title, href: l.href, value: counts.get(l.href), testID: `collection-${hubKey(l.href, l.title)}` }))} />
+                  </Frame>
+                </View>
               ))}
-            </Panel>
+            </View>
           ))}
         </View>
       </ScrollView>
@@ -150,7 +136,7 @@ export function CollectionScreen({ colKey, params }: { colKey: string; params: R
               {chartsOpen ? 'Hide charts' : 'Show charts'}
             </Button>
           )}
-          {(t.wide || chartsOpen) && <Viz key={`${congress}-${sub}`} congress={congress} sub={sub} total={v.total} items={v.items} details={v.pageDetails} showItems={v.showItems} clearSignal={v.clearSignal} />}
+          {(t.wide || chartsOpen) && <Viz key={`${congress}-${sub}`} congress={congress} sub={sub} offset={v.offset} total={v.total} items={v.items} details={v.pageDetails} showItems={v.showItems} clearSignal={v.clearSignal} />}
         </View>
       )}
       <View style={across ? { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end', gap: 24 } : { gap: 16 }}>

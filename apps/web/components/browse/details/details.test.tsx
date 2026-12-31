@@ -1,12 +1,12 @@
 import { beforeEach, describe, expect, test } from '@jest/globals';
 import userEvent from '@testing-library/user-event';
 import { useRouter } from 'next/navigation';
-import { act, renderWithStore, screen, within } from '@congress/test-utils/render';
+import { act, renderWithStore, screen } from '@congress/test-utils/render';
 import * as communicationHooks from '@congress/core/browse/communication';
 import * as committeeHooks from '@congress/core/browse/committees';
 import * as detailHooks from '@congress/core/browse/details';
 import * as recordHooks from '@congress/core/browse/records';
-import { BoundRecordView, CommitteeView, CommunicationView, CrsView, HearingView, MeetingView, PrintView, RecordView, ReportView, RequirementView } from './index';
+import { BoundRecordView, CommitteeView, CommunicationView, CrsView, HearingView, MeetingView, PrintView, ReportView, RequirementView } from './index';
 import { factItems, linkedGroups, linkedItem, withSub } from './recordParts';
 
 jest.mock('@congress/core/browse/communication', () => ({ useCommunication: jest.fn() }));
@@ -29,7 +29,6 @@ jest.mock('@congress/core/browse/records', () => ({
   ...jest.requireActual<object>('@congress/core/browse/records'),
   useBoundRecord: jest.fn(),
   useCrsReport: jest.fn(),
-  useDailyRecord: jest.fn(),
   useRequirement: jest.fn(),
 }));
 
@@ -46,16 +45,12 @@ const mocks = [
   jest.mocked(detailHooks.useSubList),
   jest.mocked(recordHooks.useBoundRecord),
   jest.mocked(recordHooks.useCrsReport),
-  jest.mocked(recordHooks.useDailyRecord),
   jest.mocked(recordHooks.useRequirement),
 ];
 beforeEach(() => mocks.forEach((m) => m.mockReset()));
 
 const set = (fn: unknown, value: unknown) => (fn as jest.Mock).mockReturnValue(value);
 const ok = { isLoading: false, error: undefined };
-const crumbs = [['Home', '/'], ['Here', null]];
-const facts = [{ k: 'Type', v: 'Bill' }, { k: 'Sponsor', v: 'Wyden', href: '/member/W000779' }];
-const linked = [{ section: 'Related', items: [{ label: 'Item', sub: 'sub', href: '/x' }, { label: 'Plain', href: '/y' }] }];
 
 describe('recordParts', () => {
   test('helpers build labels, groups and facts', () => {
@@ -430,9 +425,8 @@ describe('Record pages', () => {
   test('RequirementView: the matched communications, newest first', async () => {
     const m = { band: { number: 'House requirement 8070', status: '1 communication has been matched to it.' }, title: 'Review of rules', glance: [{ label: 'Status', values: [{ text: 'Inactive' }] }], apiPath: 'house-requirement/8070' };
     const cfg = { keyOf: () => 'k', row: () => ({ href: '/house-communication/119/ec/1', num: 'EC-1', title: 'A rule' }) };
-    const refresh = jest.fn();
-    set(recordHooks.useRequirement, { q: ok, m, comms: { ...comms, cfg }, allHref: '/browse/house-communications', refresh });
-    const list = (over = {}) => set(detailHooks.useSubList, { q: { loading: false }, items: [{}], details: new Map(), total: 120, pageSize: 50, ...over });
+    set(recordHooks.useRequirement, { q: ok, m, comms: { ...comms, cfg }, allHref: '/browse/house-communications' });
+    const list = (over = {}) => set(detailHooks.useSubList, { q: { loading: false }, items: [{}], details: new Map(), total: 120, pageSize: 50, pagerLabels: ['Newer', 'Older'], ...over });
     list();
     const view = <RequirementView number={8070} offset={0} />;
     const { rerender } = renderWithStore(view);
@@ -445,13 +439,13 @@ describe('Record pages', () => {
 
     list({ q: { loading: true } });
     rerender(<RequirementView number={8070} offset={0} />);
-    expect(screen.getByText('Loading communications')).toBeInTheDocument();
+    expect(screen.getByText('Loading…')).toBeInTheDocument();
 
     list({ q: { loading: false, error: new Error('boom') } });
     rerender(<RequirementView number={8070} offset={0} />);
     expect(screen.getByRole('alert')).toHaveTextContent('boom');
     await userEvent.click(screen.getByRole('button', { name: 'Try again' }));
-    expect(refresh).toHaveBeenCalled();
+    expect(detailHooks.useSubList).toHaveBeenLastCalledWith(expect.objectContaining({ refresh: 1 }));
 
     list({ items: [], total: 0 });
     rerender(<RequirementView number={8070} offset={0} />);
@@ -503,53 +497,6 @@ describe('Record pages', () => {
     renderWithStore(<CrsView id="R1" />);
     expect(screen.getByText('No documents have been published for this record yet.')).toBeInTheDocument();
     for (const name of ['Read it', 'Summary', 'Topics']) expect(screen.queryByRole('heading', { name })).toBeNull();
-  });
-
-  const card = (over = {}) => ({ key: 'senate', name: 'Senate', range: 'S1-S10', pages: 10, share: 1, color: 'red', pdf: [{ url: 'https://x.gov/p.pdf', label: 'PDF' }], text: [{ url: 'https://x.gov/t', label: 'Text' }], ...over });
-  const daily = (over = {}) => ({
-    q: ok,
-    m: { crumbs, eyebrow: 'Record', title: 'Issue 1', sub: 'sub', prevHref: '/record/170/1', nextHref: '/record/170/3', fullPdf: 'https://x.gov/full.pdf', entire: [{ url: 'https://x.gov/e', label: 'Entire' }], sections: [card(), card({ key: null, name: 'Other', pages: 0, pdf: [], text: [] }), card({ key: 'house', name: 'House', pages: 1 })], congress: 119, r: { issueDate: '2025-01-03' }, apiPath: 'daily-congressional-record/170/2' },
-    articles: { loading: false, error: undefined },
-    present: ['senate', 'house'],
-    setSection: jest.fn(),
-    section: 'senate',
-    sectionOptions: [['senate', 'Senate'], ['house', 'House']],
-    hasArticles: true,
-    filter: '',
-    setFilter: jest.fn(),
-    count: '2 articles',
-    groups: [{ name: 'Senate', rows: [{ title: 'Article about H.R. 1', pages: 'S1', links: [{ url: 'https://x.gov/a', label: 'PDF' }] }] }],
-    empty: 'No articles.',
-    ...over,
-  });
-
-  test('RecordView lists articles and switches sections', async () => {
-    const user = userEvent.setup();
-    const v = daily();
-    set(recordHooks.useDailyRecord, v);
-    renderWithStore(<RecordView volume={170} issue={2} />);
-    expect(screen.getByRole('link', { name: 'Previous issue' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Next issue' })).toBeInTheDocument();
-    expect(screen.getByText('1 page', { exact: false })).toBeInTheDocument();
-    await user.click(within(screen.getByRole('region', { name: 'Sections' })).getAllByRole('link', { name: 'Articles' })[0]);
-    expect(v.setSection).toHaveBeenCalledWith('senate');
-    await user.click(screen.getByRole('radio', { name: 'House' }));
-    expect(v.setSection).toHaveBeenCalledWith('house');
-    await user.type(screen.getByRole('searchbox'), 'x');
-    expect(v.setFilter).toHaveBeenCalled();
-  });
-
-  test('RecordView loading, error, empty and bare header', () => {
-    const bare = daily();
-    set(recordHooks.useDailyRecord, daily({ articles: { loading: true }, present: ['senate'], hasArticles: false, m: { ...bare.m, prevHref: null, nextHref: null, entire: [], sections: [] } }));
-    const { rerender } = renderWithStore(<RecordView volume={170} issue={2} />);
-    expect(screen.queryByRole('link', { name: 'Previous issue' })).toBeNull();
-    set(recordHooks.useDailyRecord, daily({ articles: { loading: false, error: 'bad' } }));
-    rerender(<RecordView volume={170} issue={2} />);
-    expect(screen.getByText(/bad/)).toBeInTheDocument();
-    set(recordHooks.useDailyRecord, daily({ groups: [] }));
-    rerender(<RecordView volume={170} issue={2} />);
-    expect(screen.getByText('No articles.')).toBeInTheDocument();
   });
 
   test('BoundRecordView: the band, the parts and the frames', () => {

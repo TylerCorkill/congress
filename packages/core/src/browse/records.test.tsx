@@ -3,7 +3,7 @@ import { act, waitFor } from '@testing-library/react';
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import { renderHookWithStore } from '@congress/test-utils/render';
 import { makeStore } from '../store';
-import { requirementRecords, useBoundRecord, useCrsReport, useDailyRecord, useRequirement } from './records';
+import { useBoundRecord, useCrsReport, useDailyRecord, useRequirement } from './records';
 
 let stub: FetchStub;
 afterEach(() => stub?.restore());
@@ -536,17 +536,119 @@ describe('useRequirement, the rebuilt page', () => {
     expect(await rows(2)).toEqual([['From', 'Secretary | FAA'], ['Status', 'Active'], ['Parent agency', 'Transportation']]);
     expect(await rows(3)).toEqual([]);
   });
-
-  test('rows of the matched list', () => {
-    const cfg = {
-      keyOf: (x: { id: number }) => String(x.id),
-      enrich: () => async () => null,
-      row: (x: { id: number }) => (x.id === 1 ? { href: '/x', num: 'EC-1', title: 'T', line: 'L', status: 'S', date: 'Dec 1' } : x.id === 2 ? { num: 'EC-2', fallback: 'Executive Communication' } : {}),
-    };
-    const rows = requirementRecords([{ id: 1 }, { id: 2 }, { id: 3 }], cfg, new Map([['3', null]]), false);
-    expect(rows[0]).toEqual({ key: '1', href: '/x', number: 'EC-1', title: 'T', meta: 'L', status: 'S', date: 'Dec 1', loading: false });
-    expect(rows[1]).toMatchObject({ title: 'Executive Communication', loading: true, meta: undefined });
-    expect(rows[2]).toMatchObject({ number: '', title: 'Untitled', loading: false, href: undefined });
-  });
 });
 
+
+describe('useDailyRecord (the flat list)', () => {
+  const Q = '/api/cg/daily-congressional-record/172/188';
+  const many = (name: string, from: string, n: number) => ({ name, sectionArticles: Array.from({ length: n }, (_, i) => ({ title: `${name} item ${i + 1}`, startPage: `${from}${i + 1}` })) });
+  const body = {
+    issue: {
+      issueDate: '2026-12-10',
+      congress: 119,
+      sessionNumber: 2,
+      fullIssue: {
+        articles: { count: 244 },
+        entireIssue: [
+          { type: 'PDF', url: 'https://x.gov/full.pdf' },
+          { type: 'PDF', part: '2', url: 'https://x.gov/2.pdf' },
+        ],
+        sections: [
+          { name: 'Senate Section', startPage: 'S6107', endPage: 'S6345', text: [{ type: 'PDF', url: 'https://x.gov/s1.pdf' }] },
+          { name: 'Senate Section', startPage: 'S6346', endPage: 'S6346', text: [{ type: 'PDF', url: 'https://x.gov/s2.pdf' }] },
+          { name: 'House Section', startPage: 'H1', endPage: 'H1' },
+          { name: 'Extensions of Remarks Section', text: [{ type: 'Formatted Text', url: 'https://x.gov/e.htm' }] },
+          { name: 'Daily Digest', startPage: 'D1', endPage: 'D6' },
+        ],
+      },
+    },
+  };
+  const routes = (list: unknown[]) => stubFetch({ [Q]: { body }, [`${Q}/articles`]: { body: { articles: list } } });
+  const render = () => renderHookWithStore(() => useDailyRecord({ volume: 172, issue: 188 }), { config: { demoKey: true } });
+
+  test('the band, the tiles and the files', async () => {
+    stub = routes([]);
+    const { result } = render();
+    await waitFor(() => expect(result.current.m).toBeTruthy());
+    const m = result.current.m!;
+    expect(m.volumeLine).toBe('Congressional Record, Volume 172, No. 188');
+    expect(m.sentence).toBe('244 articles, 119th Congress, second session');
+    // end minus start plus 1, parts of a kind added up; a part with no pages has no tile
+    expect(m.tiles).toEqual([
+      { label: 'Senate pages', value: 240 },
+      { label: 'House page', value: 1 },
+      { label: 'Daily Digest pages', value: 6 },
+    ]);
+    expect(m.files.map((f) => [f.name, f.links.map((x) => x.label)])).toEqual([
+      ['Senate', ['PDF 1', 'PDF 2']],
+      ['Extensions of Remarks', ['Text']],
+      ['Entire issue', ['PDF']],
+    ]);
+  });
+
+  test('a session past the fourth is numbered, one article is singular, and unknowns are left out', async () => {
+    stub = stubFetch({
+      [Q]: { body: { issue: { congress: 119, sessionNumber: 5, fullIssue: { articles: { count: 1 } } } } },
+      [`${Q}/articles`]: { body: { articles: [{ sectionArticles: [{}] }] } },
+    });
+    const { result } = render();
+    await waitFor(() => expect(result.current.line).toBe('Showing 1 of 1 article'));
+    expect(result.current.m?.sentence).toBe('1 article, 119th Congress, session 5');
+    expect(result.current.rows).toEqual([{ page: '', title: '', part: '', links: [] }]);
+    stub.restore();
+    stub = stubFetch({ [Q]: { body: { issue: {} } }, [`${Q}/articles`]: { body: {} } });
+    const bare = render();
+    await waitFor(() => expect(bare.result.current.m).toBeTruthy());
+    expect(bare.result.current.m?.sentence).toBe('');
+    expect(bare.result.current.m?.tiles).toEqual([]);
+    expect(bare.result.current.m?.files).toEqual([]);
+  });
+
+  test('24 first, all on demand, and back to 24 when the search or the section changes', async () => {
+    stub = routes([many('Daily Digest', 'D', 6), many('Senate Section', 'S', 200), many('House Section', 'H', 38)]);
+    const { result } = render();
+    await waitFor(() => expect(result.current.rows).toHaveLength(24));
+    expect(result.current.line).toBe('Showing 24 of 244 articles');
+    expect(result.current.moreLabel).toBe('Show all 244');
+    expect(result.current.cutNote).toBeNull();
+    expect(result.current.choices).toEqual([['all', 'Everything'], ['senate', 'Senate'], ['house', 'House'], ['digest', 'Digest']]);
+    // congress.gov's order
+    expect(result.current.rows.slice(5, 7).map((r) => [r.page, r.part])).toEqual([['Page D6', 'Daily Digest'], ['Page S1', 'Senate']]);
+    act(() => result.current.showAll());
+    expect(result.current.rows).toHaveLength(244);
+    expect(result.current.line).toBe('Showing 244 of 244 articles');
+    expect(result.current.moreLabel).toBeNull();
+    act(() => result.current.setSection('house'));
+    expect(result.current.line).toBe('38 matches');
+    expect(result.current.rows).toHaveLength(24);
+    expect(result.current.moreLabel).toBe('Show all 38');
+    act(() => result.current.showAll());
+    act(() => result.current.setFilter('item 38'));
+    expect(result.current.line).toBe('1 match');
+    act(() => result.current.setFilter('item'));
+    expect(result.current.rows).toHaveLength(24);
+    act(() => result.current.setFilter('zebra'));
+    expect(result.current.line).toBe('Nothing matches. Try a shorter word.');
+    expect(result.current.rows).toEqual([]);
+    act(() => result.current.setFilter(''));
+    act(() => result.current.setSection('digest'));
+    expect(result.current.line).toBe('6 matches');
+    act(() => result.current.setSection('senate'));
+    expect(result.current.line).toBe('200 matches');
+    act(() => result.current.setSection('all'));
+    expect(result.current.line).toBe('Showing 24 of 244 articles');
+  });
+
+  test('reads 8 pages at most and says when there are more; a retry reads again', async () => {
+    stub = stubFetch({
+      [Q]: { body },
+      [`${Q}/articles`]: { body: { articles: [many('Senate Section', 'S', 250)], pagination: { next: 'more' } } },
+    });
+    const { result } = render();
+    await waitFor(() => expect(result.current.cutNote).toBe('Showing the first 2,000'));
+    expect(result.current.line).toBe('Showing 24 of 2,000 articles');
+    expect(stub.callsTo(`${Q}/articles`)).toHaveLength(8);
+    act(() => result.current.retry());
+    await waitFor(() => expect(stub.callsTo(`${Q}/articles`)).toHaveLength(16));
+  });
+});

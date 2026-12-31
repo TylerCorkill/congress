@@ -23,6 +23,8 @@ export type VizProps<T, D> = {
   details: Map<string, D | null>;
   showItems: (subset: T[] | null, note?: string) => void;
   clearSignal: number;
+  /** Where the list's page starts: 0 on the newest. */
+  offset?: number;
 };
 
 // ---------- House roll calls: party-line map ----------
@@ -164,30 +166,50 @@ export function useNominationPipeline({ congress, total, showItems, clearSignal 
   };
 }
 
+const counted = (n: number, one: string) => `${n.toLocaleString()} ${one}${n === 1 ? '' : 's'}`;
+
 export function useNominationMargins({ congress }: { congress: number }) {
   const now = useNow();
   const s1 = useGetSenateVoteListQuery({ congress, session: 1 });
   const s2 = useGetSenateVoteListQuery({ congress, session: 2 });
-  // A retry after both failed loads again: without this the error would just sit there.
-  const loading = s1.isLoading || s2.isLoading || (!s1.data && !s2.data && (s1.isFetching || s2.isFetching));
+  // The second session starts a year after the Congress does: until then its list isn't
+  // missing, whatever the request says.
+  const started = now >= Date.UTC(new Date(congressStart(congress)).getUTCFullYear() + 1, 0, 3);
+  const sessions = [
+    { q: s1, name: 'first' },
+    ...(started ? [{ q: s2, name: 'second' }] : []),
+  ];
+  const failed = sessions.filter(({ q }) => q.error && !q.data);
+  const error = failed.length === sessions.length ? failed[0].q.error : null;
+  const fetching = s1.isFetching || s2.isFetching;
   const votes = useMemo(() => nominationVotes([s1.data, s2.data], congress), [s1.data, s2.data, congress]);
+  // With nothing to draw a retry is a load again: neither the old error nor "no votes" while it runs.
+  const loading = s1.isLoading || s2.isLoading || (!votes.length && fetching);
   const { confirmations, median, close } = marginsSummary(votes);
   return {
     title: 'How close were the votes?',
-    blurb: 'Senate cloture and confirmation votes on nominations this Congress, by date and margin (yeas minus nays). Choose a dot to open the nomination.',
+    blurb: 'Each mark is a Senate vote on a nominee, placed by date and by yes votes minus no votes. Choose one to open the nomination.',
     loading,
     votes,
-    /** Both sessions failed. */
-    error: s1.error && s2.error ? s1.error : null,
-    /** "Try again" after that. */
+    count: counted(votes.length, 'vote'),
+    summary:
+      median == null
+        ? ''
+        : [
+            `${counted(confirmations, 'confirmation vote')}.`,
+            `The median margin was ${median > 0 ? '+' : ''}${median}.`,
+            close ? `${close.toLocaleString()} ${close === 1 ? 'was' : 'were'} decided by 10 votes or fewer.` : 'None were decided by 10 votes or fewer.',
+          ].join(' '),
+    /** Every session so far failed. */
+    error,
+    /** One session failed: which one is missing; '' otherwise. */
+    missing: !error && failed.length ? `Votes from the ${failed[0].name} session didn’t load.` : '',
+    retrying: fetching,
+    /** "Try again" after either. */
     retry: () => {
-      void s1.refetch();
-      void s2.refetch();
+      for (const { q } of failed) void q.refetch();
     },
     empty: `No Senate votes on nominations found for the ${ordinal(congress)} Congress.`,
-    confirmations,
-    median,
-    close,
     start: congressStart(congress),
     end: Math.min(now, congressStart(congress + 1)),
   };
@@ -275,13 +297,18 @@ export function useMeetingsViz({ congress, sub, details }: Pick<VizProps<unknown
 
 type IssueDetail = G.GetDailyCongressionalRecordIssueApiResponse;
 
-export function useRecordViz({ details }: Pick<VizProps<unknown, IssueDetail>, 'details'>) {
+/** Counts the issues drawn so far, and says no count while there are none. */
+const recordTitle = (n: number, earlier: boolean) => {
+  if (earlier) return n ? `Pages in ${n} earlier issue${n === 1 ? '' : 's'}` : 'Pages in earlier issues';
+  return n === 1 ? 'Pages in the last issue' : n ? `Pages in the last ${n} issues` : 'Pages in recent issues';
+};
+
+export function useRecordViz({ details, offset = 0 }: Pick<VizProps<unknown, IssueDetail>, 'details' | 'offset'>) {
   const list = useThrottled(useMemo(() => recordIssues(details.values()), [details]));
   const bars = useMemo(() => list.map((x) => x.bar), [list]);
   return {
-    title: 'Pages per issue',
-    blurb:
-      'How long each issue on this page ran, by section. A long Senate section usually means a floor fight; a long House section, a big vote series. Choose a bar to open the issue.',
+    title: recordTitle(bars.length, offset > 0),
+    blurb: 'Senate and House pages in each issue. Extensions of Remarks and the Daily Digest are in the table. Choose a column to open the issue.',
     list,
     bars,
   };

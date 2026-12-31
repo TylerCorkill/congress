@@ -23,7 +23,7 @@ import { Failed } from './kit';
 export function Main<T>({
   q,
   title,
-  header,
+  heading: h1,
   msg,
   notFound,
   refreshing,
@@ -31,10 +31,10 @@ export function Main<T>({
   children,
 }: {
   q: { data?: T; error?: unknown; isLoading: boolean; refetch?: () => unknown };
-  /** The h1 while there is no record; by default the kind of record `notFound` names. */
+  /** The navigation header's short title; by default the h1. */
   title?: string;
-  /** The navigation header's title while there is no record; by default the h1. */
-  header?: string;
+  /** The h1 while there is no record; by default `title`, else the kind of record `notFound` names. */
+  heading?: string;
   msg: string;
   notFound: string;
   refreshing?: boolean;
@@ -43,9 +43,9 @@ export function Main<T>({
 }) {
   if (!q.isLoading && !q.error && q.data) return <>{children(q.data)}</>;
   const kind = /^(.+) not found\.$/.exec(notFound)?.[1];
-  const heading = title ?? kind ?? 'Record';
+  const heading = h1 ?? title ?? kind ?? 'Record';
   return (
-    <ScreenScroll title={header ?? heading} band={<RecordHero title={heading} />} refreshing={refreshing} onRefresh={onRefresh}>
+    <ScreenScroll title={title ?? heading} band={<RecordHero title={heading} />} refreshing={refreshing} onRefresh={onRefresh}>
       <VoteBody>
         {q.isLoading ? <Notice>{msg}</Notice> : q.error ? <Failed error={q.error} onRetry={q.refetch && (() => void q.refetch!())} /> : <Notice urgent>{notFound}</Notice>}
       </VoteBody>

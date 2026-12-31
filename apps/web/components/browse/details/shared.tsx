@@ -188,6 +188,7 @@ export function SubList<T, D>({
   deps,
   refresh,
   empty,
+  past,
 }: {
   fetchPage: (dispatch: AppDispatch, offset: number, limit: number) => Promise<{ items: T[]; total: number }>;
   cfg: RowConfig<T, D>;
@@ -197,19 +198,27 @@ export function SubList<T, D>({
   deps: unknown[];
   refresh?: number;
   empty: string;
+  /** For a list that is its section's whole body: with no rows, a plain line at the left rather
+   *  than the centred one, saying this when the offset is past the last row and `empty` otherwise. */
+  past?: string;
 }) {
   // "Try again" loads the page again, like a refresh.
   const [retries, setRetries] = useState(0);
-  const { q, items, details, total, pageSize, paged, pagerLabels } = useSubList({ fetchPage, cfg, oldestFirst, offset, deps, refresh: (refresh ?? 0) + retries });
+  const { q, items, details, total, pageSize, pagerLabels } = useSubList({ fetchPage, cfg, oldestFirst, offset, deps, refresh: (refresh ?? 0) + retries });
   if (q.loading) return <LoadingRows label="Loading…" />;
   if (q.error) return <Failed error={q.error} onRetry={() => setRetries((n) => n + 1)} />;
   return (
     <div className="flex min-w-0 flex-col gap-4">
       {/* a panel is narrow beside the page's aside, so the list takes its narrow columns (data-beside) */}
-      <div data-beside>
-        <ItemList items={items} cfg={cfg} details={details} empty={empty} />
-      </div>
-      {paged && <Pager offset={offset} size={pageSize} total={total} hrefFor={hrefFor} labels={pagerLabels} />}
+      {past && !items.length ? (
+        <p className="m-0 text-muted">{total ? past : empty}</p>
+      ) : (
+        <div data-beside>
+          <ItemList items={items} cfg={cfg} details={details} empty={empty} />
+        </div>
+      )}
+      {/* draws nothing for a single page; past the last one it leads back */}
+      <Pager offset={offset} size={pageSize} total={total} hrefFor={hrefFor} labels={pagerLabels} />
     </div>
   );
 }
