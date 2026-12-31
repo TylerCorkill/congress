@@ -147,7 +147,7 @@ describe('AmendmentView', () => {
     stub = stubFetch(routes({}, [], { [`${S}/actions`]: { status: 500, body: { error: 'no actions' } } }));
     const release = stub.hold(`${S}/actions`);
     renderWithStore(<AmendmentView congress={119} type="samdt" number="2849" />);
-    expect(screen.getByText('Loading S.Amdt. 2849…')).toBeInTheDocument();
+    expect(screen.getByText('Loading the amendment…')).toBeInTheDocument();
     expect(await screen.findByText('Loading how it got here')).toBeInTheDocument();
     release();
     expect(await screen.findByRole('alert')).toHaveTextContent('no actions');

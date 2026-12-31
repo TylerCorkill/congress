@@ -18,7 +18,7 @@ import { GlanceFrame, HeroActions, History, PageEnd } from './pageParts';
 export function AmendmentView({ congress, type, number }: { congress: number; type: string; number: string }) {
   const { q, name, m, page, actions, cosponsors, amendments, amendmentItems, text, refresh } = useAmendment({ congress, type, number });
   return (
-    <Main q={{ ...q, data: page && m && { page, m } }} msg={`Loading ${name}…`} notFound="Amendment not found.">
+    <Main q={{ ...q, data: page && m && { page, m } }} title={name} msg="Loading the amendment…" notFound="Amendment not found.">
       {({ page, m }) => (
         <>
           <RecordHero number={page.number} title={page.title} status={page.status} actions={<HeroActions site={m.site} />} />
