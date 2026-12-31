@@ -1,5 +1,5 @@
-import { describe, expect, test } from '@jest/globals';
-import { StyleSheet } from 'react-native';
+import { afterEach, describe, expect, test } from '@jest/globals';
+import { Dimensions, StyleSheet } from 'react-native';
 import { render, screen } from '@congress/test-utils/native';
 import { PartyVoteTable, partyVoteRows, type PartyVote } from './PartyVoteTable.native';
 import { colors } from './tokens.generated';
@@ -34,6 +34,31 @@ describe('PartyVoteTable', () => {
     await render(<PartyVoteTable parties={[{ ...house[2], present: 2 }]} />);
     expect(screen.getByText('Present', { includeHiddenElements: true })).toBeTruthy();
     expect(labels()).toEqual(['Republican: 168 yes, 43 no, 2 present, 6 not voting', 'Total: 168 yes, 43 no, 2 present, 6 not voting']);
+  });
+
+  describe('large text', () => {
+    const window = Dimensions.get('window');
+    afterEach(() => Dimensions.set({ window }));
+
+    test('each party is a block of labeled counts, with the same sentences', async () => {
+      Dimensions.set({ window: { ...window, fontScale: 2 } });
+      await render(<PartyVoteTable parties={house} />);
+      expect(labels()).toEqual([
+        'Republican: 168 yes, 43 no, 6 not voting',
+        'Democratic: 207 yes, 0 no, 6 not voting',
+        'Independent: 1 yes, 0 no, 0 not voting',
+        'Total: 376 yes, 43 no, 12 not voting',
+      ]);
+      // every block names its counts, and there is no row of column heads
+      for (const word of ['Yes', 'No', 'Not voting']) expect(screen.getAllByText(word)).toHaveLength(4);
+      expect(screen.queryByText('Party', { includeHiddenElements: true })).toBeNull();
+      expect(StyleSheet.flatten(screen.getByText('Republican').props.style).color).toBe(colors.light.rep);
+    });
+
+    test('`stacked` picks the form whatever the text size', async () => {
+      await render(<PartyVoteTable parties={[{ ...house[2], present: 2 }]} stacked />);
+      expect(screen.getAllByText('Present')).toHaveLength(2);
+    });
   });
 
   test('re-exports partyVoteRows', () => {

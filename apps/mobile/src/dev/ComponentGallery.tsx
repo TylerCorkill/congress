@@ -18,6 +18,7 @@ import {
   Notice,
   Pager,
   Party,
+  PartyVoteTable,
   Pill,
   ProgressBar,
   RadioGroup,
@@ -393,7 +394,12 @@ function Presentational() {
       </Group>
       <Group fill title="StateTileMap" stories={StateTileMapStories as StoryModule} />
       <Group fill title="VoteTotals" stories={VoteTotalsStories as StoryModule} />
-      <Group fill title="PartyVoteTable" stories={PartyVoteTableStories as StoryModule} />
+      <Group fill title="PartyVoteTable" stories={PartyVoteTableStories as StoryModule}>
+        <Text token="small" tone="muted">
+          With large system text:
+        </Text>
+        <PartyVoteTable stacked parties={PartyVoteTableStories.default.args.parties} />
+      </Group>
     </>
   );
 }

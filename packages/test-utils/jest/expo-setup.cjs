@@ -81,3 +81,8 @@ jest.mock('expo-router', () => {
 
 // findBy* and waitFor give up after 5 s, not 1 s (see jsdom-setup.cjs).
 require('@testing-library/react-native').configure({ asyncUtilTimeout: 5000 });
+
+// React Native's mock window reports a font scale of 2; tests start at the default text size (1), so
+// that layouts for large text are only rendered where a test asks for them (Dimensions.set / spy).
+const { Dimensions } = require('react-native');
+Dimensions.set({ window: { ...Dimensions.get('window'), fontScale: 1 }, screen: { ...Dimensions.get('screen'), fontScale: 1 } });

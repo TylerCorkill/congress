@@ -5,7 +5,7 @@ import { useHouseVote } from '@congress/core/views/houseVote';
 import { useSenateVote } from '@congress/core/views/senateVote';
 import type { PartyTotals, VoteFact } from '@congress/core/votes';
 import { Button, DetailLayout, FactList, Frame, LoadingRows, Notice, PartyVoteTable, RecordHero, RecordSection, shownFacts, VoteTotals } from '@congress/ui';
-import { Text, useTheme } from '@congress/ui/native';
+import { Text, useLargeText, useTheme } from '@congress/ui/native';
 import { openExternal } from '~/components/common';
 import { LegendItems, ScreenScroll, SourceCard, useOpen } from '../kit';
 import { MemberVoteList, RollNav, SeatGrid } from './parts';
@@ -110,7 +110,7 @@ function VotePending({ number, loading, error, onRetry, roll, last, href }: { nu
 // or present; pass no parties to leave it out.
 function VoteOverview({ chamber, split, parties, facts, children }: { chamber: 'House' | 'Senate'; split: string; parties: PartyTotals[]; facts: VoteFact[]; children?: React.ReactNode }) {
   const { step } = useTheme();
-  const stacked = step === 'phone';
+  const stacked = useLargeText() || step === 'phone';
   const yes = parties.reduce((n, p) => n + p.yes, 0);
   const no = parties.reduce((n, p) => n + p.no, 0);
   const shown = shownFacts(facts.map(({ label, text, href }) => ({ label, value: href ? <FactLink label={label} text={text} href={href} /> : text })));

@@ -1,18 +1,23 @@
 import { afterEach, beforeEach, describe, expect, jest, test } from '@jest/globals';
-import { AccessibilityInfo, Platform, StyleSheet } from 'react-native';
-import { fireEvent, renderWithStore, screen } from '@congress/test-utils/native';
+import { AccessibilityInfo, Dimensions, Platform, StyleSheet } from 'react-native';
+import { act, fireEvent, renderWithStore, screen, within } from '@congress/test-utils/native';
 import { houseVote355Members, voteMember } from '@congress/test-utils/fixtures/senate';
 import { crossedSet, type VoteMember } from '@congress/core/votes';
 import { MemberVoteList } from './parts';
 
 const os = Platform.OS;
-beforeEach(() => {
+const jestWindow = Dimensions.get('window');
+// Jest's own window is 750 wide, a tablet; most cases here are about a phone.
+const resize = (width: number, fontScale = 1) => act(() => Dimensions.set({ window: { ...jestWindow, width, fontScale } }));
+beforeEach(async () => {
+  await resize(390);
   jest.spyOn(AccessibilityInfo, 'announceForAccessibility').mockImplementation(() => {});
   jest.mocked(AccessibilityInfo.announceForAccessibility).mockClear();
 });
-afterEach(() => {
+afterEach(async () => {
   jest.restoreAllMocks();
   Platform.OS = os;
+  await act(() => Dimensions.set({ window: jestWindow }));
 });
 
 const member = (name: string, party: string, state: string, vote: VoteMember['vote'], over: Partial<VoteMember> = {}) =>
@@ -173,5 +178,66 @@ describe('MemberVoteList', () => {
     await choose('Yes 3');
     expect(region('3 members match')).toBe('polite');
     expect(AccessibilityInfo.announceForAccessibility).not.toHaveBeenCalled();
+  });
+});
+
+describe('MemberVoteList on a tablet and with large text', () => {
+  const columns = () => screen.getAllByTestId('member-column');
+  // The names in each column, top to bottom.
+  const byColumn = () =>
+    columns().map((c) => within(c).queryAllByLabelText(/\), /).map((r) => String(r.props.accessibilityLabel).split(' (')[0]));
+
+  test.each([
+    [390, 1, 20],
+    [700, 2, 40],
+    [820, 2, 40],
+    [1100, 3, 60],
+    [1180, 3, 60],
+  ])('at %ipx: %i columns, the first %i', async (width, count, first) => {
+    await resize(width);
+    await show(houseVote355Members());
+    expect(columns()).toHaveLength(count);
+    expect(rows()).toHaveLength(first);
+    expect(line(`Showing ${first} of 431 members`)).toBeTruthy();
+  });
+
+  test('an uneven number reads down the columns by last name, earlier ones longer, and rebalances', async () => {
+    await resize(820);
+    await show(small.slice(0, 5));
+    expect(byColumn()).toEqual([
+      ['Nanette Barragán', 'John Cornyn', 'Ted Cruz'],
+      ['Rand Paul', 'Bernie Sanders'],
+    ]);
+    await resize(1180);
+    expect(byColumn()).toEqual([['Nanette Barragán', 'John Cornyn'], ['Ted Cruz', 'Rand Paul'], ['Bernie Sanders']]);
+  });
+
+  test('each group has its own columns', async () => {
+    await resize(820);
+    await show(small);
+    await groupBy('Party');
+    expect(columns()).toHaveLength(6);
+  });
+
+  test('a rotation keeps the search text, the choice and the grouping', async () => {
+    await resize(820);
+    await show(small);
+    await choose('Yes 3');
+    await groupBy('State');
+    await search('tx');
+    for (const width of [1180, 390, 820]) {
+      await resize(width);
+      expect(screen.getByLabelText('Name or state').props.value).toBe('tx');
+      expect(screen.getByRole('radio', { name: 'Yes 3' })).toBeChecked();
+      expect(headings()).toEqual(['Texas, 2']);
+      expect(names()).toEqual(['John Cornyn', 'Ted Cruz']);
+    }
+  });
+
+  test('large text: one column at any width, the vote under the name', async () => {
+    await resize(1180, 2);
+    await show(small);
+    expect(columns()).toHaveLength(1);
+    for (const label of ['Ted Cruz (R-TX), Yes', 'Rand Paul (R-KY), No']) expect(StyleSheet.flatten(screen.getByLabelText(label).props.style).flexDirection).toBe('column');
   });
 });
