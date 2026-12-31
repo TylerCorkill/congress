@@ -45,6 +45,7 @@ import {
   type Option,
 } from '@congress/ui';
 import { Screen, Text, useTheme } from '@congress/ui/native';
+import * as CountListStories from '@congress/ui/stories/CountList';
 import * as ActionListStories from '@congress/ui/stories/ActionList';
 import * as ProgressStepsStories from '@congress/ui/stories/ProgressSteps';
 import * as BarListStories from '@congress/ui/stories/BarList';
@@ -389,6 +390,7 @@ function Presentational() {
           <Avatar url="https://unitedstates.github.io/images/congress/225x275/M001176.jpg" size="lg" />
         </Row>
       </Group>
+      <Group fill title="CountList" stories={CountListStories as StoryModule} />
       <Group fill title="LoadingRows" stories={LoadingRowsStories as StoryModule} />
       <Group fill title="RecordList / RecordRow" stories={RecordListStories as StoryModule}>
         <Text token="small" tone="muted">
