@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, jest, test } from '@jest/globals';
 import { Dimensions, useColorScheme } from 'react-native';
 import { renderHook } from '@congress/test-utils/native';
-import { breakpoints, colors, ramps } from '../tokens.generated';
+import { breakpoints, colors, ramps, type } from '../tokens.generated';
 import { FACES, face, makeTheme, maxScale, MIN_TOUCH, num, resolveColor, slopFor, useTheme } from './theme';
 
 jest.mock('react-native/Libraries/Utilities/useColorScheme', () => ({ __esModule: true, default: jest.fn(() => 'light') }));
@@ -69,6 +69,13 @@ describe('resolveColor', () => {
 });
 
 describe('makeTheme', () => {
+  test('the step defaults from wide and can be given', () => {
+    expect(makeTheme('light', false).step).toBe('phone');
+    expect(makeTheme('light', true).step).toBe('tablet');
+    expect(makeTheme('light', true, 'desktop').step).toBe('desktop');
+    expect(makeTheme('light', false, 'tablet').text('display').fontSize).toBe(type.tablet.display.fontSize);
+  });
+
   test('phone and wide pick the type scale', () => {
     const phone = makeTheme('light', false);
     const wide = makeTheme('light', true);
@@ -113,10 +120,26 @@ describe('useTheme', () => {
     expect(result.current.colors).toBe(colors.dark);
   });
 
-  test('wide at the md breakpoint', async () => {
-    setWindow(breakpoints.md);
+  test.each([
+    [390, 'phone', false],
+    [699, 'phone', false],
+    [700, 'tablet', false],
+    [767, 'tablet', false],
+    [768, 'tablet', true],
+    [820, 'tablet', true],
+    [1099, 'tablet', true],
+    [1100, 'desktop', true],
+    [1360, 'desktop', true],
+  ] as const)('at %i: %s text, wide %s', async (width, step, wide) => {
+    setWindow(width);
     const { result } = await renderHook(() => useTheme());
-    expect(result.current.wide).toBe(true);
+    expect(result.current.step).toBe(step);
+    expect(result.current.wide).toBe(wide);
+    expect(result.current.text('display').fontSize).toBe(type[step].display.fontSize);
+  });
+
+  test('the md breakpoint is the layout split', () => {
+    expect(breakpoints).toEqual({ tablet: 700, md: 768, desktop: 1100 });
   });
 
   test('the theme is a stable object', async () => {

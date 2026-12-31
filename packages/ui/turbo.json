@@ -3,7 +3,7 @@
   "extends": ["//"],
   "tasks": {
     "codegen": {
-      "inputs": ["src/tokens.css", "scripts/native-tokens.mjs"],
+      "inputs": ["src/tokens.css", "scripts/native-tokens.mjs", "scripts/tokensFromCss.ts"],
       "outputs": ["src/tokens.generated.ts"]
     }
   }

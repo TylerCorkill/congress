@@ -51,8 +51,10 @@ export const slopFor = (height: number) => {
 export type Theme = {
   scheme: ColorScheme;
   colors: Palette;
-  /** At or above breakpoints.md (48rem): the tablet layout and the wide type steps. */
+  /** At or above breakpoints.md (48rem): the tablet layout. */
   wide: boolean;
+  /** The type scale's step: tablet from breakpoints.tablet (700), desktop from breakpoints.desktop (1100). */
+  step: keyof typeof type;
   /** A text-* token as a React Native text style, in the token's weight unless given one. */
   text: (token: TypeToken, opts?: { family?: FontFamily; weight?: FontWeight; italic?: boolean }) => TextStyle;
   radii: typeof radii;
@@ -86,8 +88,8 @@ export function resolveColor(css: string, palette: Palette): string {
   return (palette as Record<string, string>)[key] ?? css;
 }
 
-export function makeTheme(scheme: ColorScheme, wide: boolean): Theme {
-  const scale = type[wide ? 'wide' : 'phone'];
+export function makeTheme(scheme: ColorScheme, wide: boolean, step: Theme['step'] = wide ? 'tablet' : 'phone'): Theme {
+  const scale = type[step];
   const palette = colors[scheme];
   const card = shadows.card[scheme];
   const pop = shadows.pop;
@@ -95,6 +97,7 @@ export function makeTheme(scheme: ColorScheme, wide: boolean): Theme {
     scheme,
     colors: palette,
     wide,
+    step,
     text: (token, opts = {}) => {
       const t: { fontSize: number; lineHeight: number; fontWeight?: number; letterSpacing?: number } = scale[token];
       const weight = (opts.weight ?? t.fontWeight ?? 400) as FontWeight;
@@ -112,15 +115,20 @@ export function makeTheme(scheme: ColorScheme, wide: boolean): Theme {
   };
 }
 
-// Made once, so a theme is a stable object (safe in memo and effect deps).
-const THEMES: Record<ColorScheme, [phone: Theme, wide: Theme]> = {
-  light: [makeTheme('light', false), makeTheme('light', true)],
-  dark: [makeTheme('dark', false), makeTheme('dark', true)],
-};
+// Made once, so a theme is a stable object (safe in memo and effect deps). One per width
+// band: phone, tablet text below md, tablet text at md and up, desktop.
+const themes = (scheme: ColorScheme) => [
+  makeTheme(scheme, false, 'phone'),
+  makeTheme(scheme, false, 'tablet'),
+  makeTheme(scheme, true, 'tablet'),
+  makeTheme(scheme, true, 'desktop'),
+] as const;
+const THEMES = { light: themes('light'), dark: themes('dark') };
 
 /** The theme for the system colour scheme (light when the system doesn't say) and width. */
 export function useTheme(): Theme {
   const scheme: ColorScheme = useColorScheme() === 'dark' ? 'dark' : 'light';
-  const wide = useWindowDimensions().width >= breakpoints.md;
-  return THEMES[scheme][wide ? 1 : 0];
+  const { width } = useWindowDimensions();
+  const band = width >= breakpoints.desktop ? 3 : width >= breakpoints.md ? 2 : width >= breakpoints.tablet ? 1 : 0;
+  return THEMES[scheme][band];
 }

@@ -309,7 +309,7 @@
   --tracking-tight: -0.01em; /* serif titles */
   --tracking-caps: 0.08em; /* caps labels */
 
-  /* The scale, phone first (< 48rem); the display sizes step up below. Sizes in rem so they
+  /* The scale, phone first (< 43.75rem); the display sizes step up below. Sizes in rem so they
      follow the reader's browser setting. Display and title are set in font-serif. */
   --text-*: initial;
   --text-display-xl: 2rem; /* 32/40, hub heroes, one per page at most */
@@ -351,8 +351,8 @@
   --radius-card: 6px; /* cards, panels */
 }
 
-/* Desktop steps of the display sizes; 15px and under keep their size. */
-@media (width >= 48rem) {
+/* Tablet and desktop steps of the display sizes (from 700px); 15px and under keep their size. */
+@media (width >= 43.75rem) {
   :root {
     --text-display-xl: 2.75rem;
     --text-display-xl--line-height: 3.25rem;
@@ -381,6 +381,7 @@
    variables are emitted. */
 @theme {
   --spacing: 0.25rem;
+  --breakpoint-md: 48rem; /* the phone/desktop layout split (theme.wide on native) */
   --spacing-control-y: 0.5rem; /* 8px: button, select padding top/bottom */
   --spacing-control-x: 1rem; /* 16px: button padding left/right */
   --spacing-pill-y: 0.125rem; /* 2px */
