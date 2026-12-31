@@ -95,7 +95,7 @@ export function VotesScreen(props: VotesParams) {
       {!loading && (
         <>
           <MarginCard known={v.marginRows} chambers={v.chambers} houseMissing={houseTotal - houseLoaded} demoKey={demoKey} wantAll={v.wantAll} onLoadAll={v.loadAllHouse} onSelect={v.open} />
-          <PartyLineCard points={v.points} total={v.rows.length} mapAll={v.mapAll} mapping={v.mapping} demoKey={demoKey} onMapAll={v.mapEveryVote} onSelect={v.openHref} />
+          <PartyLineCard points={v.points} total={v.mapTotal} mapAll={v.mapAll} mapping={v.mapping} demoKey={demoKey} onMapAll={v.mapEveryVote} onSelect={v.openHref} />
           {sort === 'margin' && (demoKey ? houseTotal > 0 : houseLoaded < houseTotal) ? (
             <Text token="small" tone="muted">
               {demoKey

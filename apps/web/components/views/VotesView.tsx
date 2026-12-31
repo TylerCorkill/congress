@@ -79,7 +79,7 @@ export function VotesView(props: VotesParams) {
             onLoadAll={v.loadAllHouse}
             onSelect={v.open}
           />
-          <PartyLineCard points={v.points} total={v.rows.length} mapAll={v.mapAll} mapping={v.mapping} demoKey={demoKey} onMapAll={v.mapEveryVote} onSelect={v.openHref} />
+          <PartyLineCard points={v.points} total={v.mapTotal} mapAll={v.mapAll} mapping={v.mapping} demoKey={demoKey} onMapAll={v.mapEveryVote} onSelect={v.openHref} />
           {sort === 'margin' && (demoKey ? houseTotal > 0 : houseLoaded < houseTotal) && (
             <p className="m-0 text-small text-muted">
               {demoKey

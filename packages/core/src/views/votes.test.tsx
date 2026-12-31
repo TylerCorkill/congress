@@ -235,3 +235,180 @@ describe('useVotesView', () => {
     expect(result.current.pageHref(0)).toBe('/votes?congress=118');
   });
 });
+
+describe('useVotesView: the "This year" frame, failures and filters', () => {
+  const houseVotes = () => list(1, houseVoteListItem(), houseVoteListItemAmendment({ startDate: '2025-07-09T12:00:00-04:00' }));
+  const both = () => ({ [`${H}/1`]: houseVotes(), ...detailRoutes(1), ...senateRoutes(1) });
+  const ready = async (sp: Record<string, string> = {}, config?: { demoKey: boolean }) => {
+    const r = renderHookWithStore(() => useVotesView(params({ session: '1', ...sp })), config ? { config } : {});
+    await waitFor(() => expect(r.result.current.loading).toBe(false));
+    return r;
+  };
+
+  test('counts and the latest date come from the lists alone, whatever the filters', async () => {
+    clock(firstYear);
+    stub = stubFetch(both());
+    const release = stub.hold();
+    const { result } = renderHookWithStore(() => useVotesView(params({ session: '1', result: 'failed' })));
+    expect(result.current.thisYear).toEqual({ title: 'This year' });
+    expect(result.current.countLine).toBe('');
+    release();
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    expect(result.current.thisYear).toEqual({ title: 'This year', house: 2, senate: 2, latest: 'Jul 15' });
+    expect(stub.callsTo(`${H}/1`)).toHaveLength(1);
+    expect(stub.callsTo(`/api/votes/senate/${C}/1`)).toHaveLength(1);
+  });
+
+  test('one chamber gives that chamber alone', async () => {
+    clock(firstYear);
+    stub = stubFetch(both());
+    expect((await ready({ chamber: 'house' })).result.current.thisYear).toEqual({ title: 'This year', house: 2, latest: 'Jul 9' });
+    expect((await ready({ chamber: 'senate' })).result.current.thisYear).toEqual({ title: 'This year', senate: 2, latest: 'Jul 15' });
+  });
+
+  test('a failed list gives no count and no latest date', async () => {
+    clock(firstYear);
+    stub = stubFetch({ ...both(), [`/api/votes/senate/${C}/1`]: { status: 500, body: { error: 'x' } } });
+    const a = await ready();
+    await waitFor(() => expect(a.result.current.thisYear).toEqual({ title: 'This year', house: 2 }));
+    stub.restore();
+    stub = stubFetch({ ...both(), [`${H}/1`]: { status: 500, body: { error: 'x' } } });
+    const b = await ready();
+    expect(b.result.current.thisYear).toEqual({ title: 'This year', senate: 2 });
+  });
+
+  test('empty lists count 0 with no latest date; a past session is titled by its year', async () => {
+    stub = stubFetch({ '/api/cg/house-vote/118/1': { body: houseVotesEnvelope([]) }, '/api/votes/senate/118/1': { body: senateVoteListEmpty() } });
+    const { result } = renderHookWithStore(() => useVotesView(parseVotesParams({ congress: '118', session: '1' })));
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    expect(result.current.thisYear).toEqual({ title: '2023', house: 0, senate: 0 });
+  });
+
+  test('the demo key counts from pagination.count and gives no latest date for a part of the list', async () => {
+    clock(firstYear);
+    stub = stubFetch({
+      ...both(),
+      [`${H}/1`]: { body: houseVotesEnvelope([houseVoteListItem({ congress: C })], { pagination: { count: 355, next: 'x' } as never }) },
+    });
+    const { result } = await ready({}, { demoKey: true });
+    expect(result.current.thisYear).toEqual({ title: 'This year', house: 355, senate: 2 });
+    expect(stub.callsTo(`${H}/1`)).toHaveLength(1);
+  });
+
+  test('the map before, while and after loading; failures, then a retry', async () => {
+    clock(firstYear);
+    let up = false;
+    const down = { status: 500, body: { error: 'x' } };
+    stub = stubFetch({
+      ...both(),
+      [`${H}/1/191`]: () => (up ? { body: houseVoteEnvelope() } : down),
+      [`/api/vote/senate/${C}/1/371`]: () => (up ? { body: rollCall({ members: [voteMember({ party: 'D' })] }) } : down),
+    });
+    const { result } = await ready();
+    await waitFor(() => expect(result.current.failedCount).toBe(1));
+    expect(result.current.mapAll).toBe(false);
+    expect(result.current.mapping).toBe(false);
+    const release = stub.hold(/api\/vote\/senate/);
+    act(() => result.current.mapEveryVote());
+    expect(result.current.mapping).toBe(true);
+    release();
+    await waitFor(() => expect(result.current.mapping).toBe(false));
+    // House 191 and Senate 371 failed; House 190 and Senate 372 have dots.
+    expect(result.current.failedCount).toBe(2);
+    expect(result.current.points).toHaveLength(2);
+    expect(result.current.mapTotal).toBe(4);
+
+    up = true;
+    const before = stub.callsTo(`${H}/1/190`).length;
+    act(() => result.current.retry());
+    await waitFor(() => expect(result.current.points).toHaveLength(3));
+    expect(result.current.failedCount).toBe(0);
+    expect(stub.callsTo(`${H}/1/190`)).toHaveLength(before);
+    // Senate 371 has no Republican vote: no dot, and it leaves the total.
+    await waitFor(() => expect(result.current.mapTotal).toBe(3));
+  });
+
+  test('a retry that fails again is counted again; pull to refresh retries too', async () => {
+    clock(firstYear);
+    stub = stubFetch({ ...both(), [`${H}/1/191`]: { status: 500, body: { error: 'x' } } });
+    const { result } = await ready({ chamber: 'house' });
+    act(() => result.current.loadAllHouse());
+    const calls = () => stub.callsTo(`${H}/1/191`).length;
+    await waitFor(() => expect(result.current.failedCount).toBe(1));
+    expect(calls()).toBe(1);
+    act(() => result.current.retry());
+    await waitFor(() => expect(calls()).toBe(2));
+    await waitFor(() => expect(result.current.failedCount).toBe(1));
+    act(() => result.current.refresh());
+    await waitFor(() => expect(calls()).toBe(3));
+  });
+
+  test('a change of Congress, session or chamber reuses no details and starts no map requests', async () => {
+    clock(secondYear);
+    const routes = {
+      ...both(),
+      [`${H}/2`]: list(2, houseVoteListItem()),
+      ...detailRoutes(2),
+      ...senateRoutes(2),
+      '/api/cg/house-vote/118/1': { body: houseVotesEnvelope([houseVoteListItem({ congress: 118, sessionNumber: 1 })]) },
+      '/api/cg/house-vote/118/1/190': { status: 404, body: {} },
+      '/api/votes/senate/118/1': { body: senateVoteList() },
+    };
+    stub = stubFetch(routes);
+    const { result, rerender } = renderHookWithStore((sp: Record<string, string>) => useVotesView(parseVotesParams(sp)), { initialProps: { congress: String(C), session: '1' } });
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    act(() => {
+      result.current.mapEveryVote();
+      result.current.loadAllHouse();
+    });
+    await waitFor(() => expect(result.current.points.length).toBeGreaterThan(0));
+    const senateCalls = () => stub.callsTo(/api\/vote\/senate/).length;
+    const before = senateCalls();
+    for (const next of [{ congress: String(C), session: '2' }, { congress: String(C), session: '2', chamber: 'senate' }, { congress: '118', session: '1' }]) {
+      rerender(next);
+      expect(result.current.mapAll).toBe(false);
+      expect(result.current.wantAll).toBe(false);
+      await waitFor(() => expect(result.current.loading).toBe(false));
+    }
+    await waitFor(() => expect(stub.callsTo('/api/cg/house-vote/118/1/190')).toHaveLength(1));
+    // 118th, House 190: the current Congress's detail for the same roll call isn't used.
+    await waitFor(() => expect(result.current.failedCount).toBe(1));
+    expect(result.current.points).toEqual([]);
+    expect(senateCalls()).toBe(before);
+  });
+
+  test('setChamber keeps Congress, session, result and sort, and resets the page', async () => {
+    stub = stubFetch({ '/api/cg/house-vote/118/2': { body: houseVotesEnvelope([]) }, '/api/votes/senate/118/2': { body: senateVoteListEmpty() } });
+    const { result, navigator } = renderHookWithStore(() => useVotesView(parseVotesParams({ congress: '118', session: '2', result: 'passed', sort: 'margin', offset: '50' })));
+    act(() => result.current.setChamber('house'));
+    expect(navigator.push).toHaveBeenLastCalledWith('/votes?chamber=house&congress=118&session=2&result=passed&sort=margin', { scroll: false });
+    expect(result.current.listHeading).toBe('Closest votes');
+    expect(result.current.intro).toContain('closest first');
+  });
+
+  test('the page filter and the count line', async () => {
+    clock(firstYear);
+    stub = stubFetch(both());
+    const { result } = await ready({ chamber: 'senate' });
+    expect(result.current.listHeading).toBe('Latest votes');
+    expect(result.current.isFiltered).toBe(false);
+    expect(result.current.countLine).toBe(`Showing 2 of 2 votes in the ${C}th Congress, 1st session`);
+    act(() => result.current.setPageFilter(' big beautiful '));
+    expect(result.current.isFiltered).toBe(true);
+    expect(result.current.shown.map((r) => r.roll)).toEqual([371]);
+    expect(result.current.countLine).toBe('1 match on this page');
+    act(() => result.current.setPageFilter('senate vote'));
+    expect(result.current.countLine).toBe('2 matches on this page');
+    act(() => result.current.setPageFilter('zzz'));
+    expect(result.current.countLine).toBe('Nothing on this page matches. Try a shorter word.');
+    const failed = await ready({ chamber: 'senate', result: 'passed' });
+    expect(failed.result.current.isFiltered).toBe(true);
+    expect(failed.result.current.countLine).toContain('matching votes');
+  });
+});
+
+test('a House list with no pagination counts its items', async () => {
+  stub = stubFetch({ '/api/cg/house-vote/118/1': { body: { houseRollCallVotes: [{ congress: 118, sessionNumber: 1, rollCallNumber: 1, startDate: '' }] } }, '/api/cg/house-vote/118/1/1': { status: 500, body: {} } });
+  const { result } = renderHookWithStore(() => useVotesView(parseVotesParams({ congress: '118', session: '1', chamber: 'house' })));
+  await waitFor(() => expect(result.current.thisYear).toEqual({ title: '2023', house: 1 }));
+});

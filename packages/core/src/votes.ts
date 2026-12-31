@@ -130,6 +130,10 @@ export type VoteRow = {
   no?: number;
 };
 
+const SHORT_DAY = { timeZone: 'UTC', month: 'short', day: 'numeric' } as const;
+/** "Dec 11" from YYYY-MM-DD; '' for no date. */
+export const shortDay = (ymd: string) => (ymd ? new Date(`${ymd}T12:00:00Z`).toLocaleDateString('en-US', SHORT_DAY) : '');
+
 export const voteKey = (r: { chamber: string; session: number; roll: number }) => `${r.chamber[0]}${r.session}-${r.roll}`;
 
 // Passed or failed, from the result text of either chamber ("Agreed to", "Cloture Motion

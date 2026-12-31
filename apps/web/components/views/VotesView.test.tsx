@@ -31,6 +31,7 @@ const vm = (over: Partial<VM> = {}): VM => {
     loading: false,
     errors: [],
     rows,
+    mapTotal: rows.length,
     filtered: rows,
     sorted: rows,
     page: rows,
