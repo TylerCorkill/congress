@@ -1,9 +1,13 @@
 import { describe, expect, jest, test } from '@jest/globals';
 import {
-  collectionCrumbs, committeeItems, congressCrumb, firstDate, legItems, opts, refetchAll, run, sectionCrumbs, sub0, textFormats, treatyItems, uniqActions,
+  collectionCrumbs, committeeItems, committeePast, congressCrumb, firstDate, legItems, opts, refetchAll, run, sectionCrumbs, sub0, textFormats, treatyItems, uniqActions,
 } from './details';
 import type { AppDispatch } from '../store';
 import { COLLECTIONS } from './collections';
+
+test('a committee tab past its last record', () => {
+  expect(committeePast('reports')).toBe('There are no reports on this page.');
+});
 
 test('constants and opts', () => {
   expect(sub0).toEqual({ subscribe: false });
