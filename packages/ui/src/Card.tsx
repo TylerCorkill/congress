@@ -45,27 +45,23 @@ export function Facts({ children, className }: FactsProps) {
   return <div className={cx('mt-3 flex flex-wrap gap-x-5.5 gap-y-1.5 text-body text-muted', className)}>{children}</div>;
 }
 
-// A status line in a box. warning: demo key, partial data; danger: failed actions; info: tips.
-const noticeTones: Record<NoticeTone, string> = {
-  info: 'bg-accent-soft text-accent',
-  warning: 'bg-warning-soft text-warning',
-  danger: 'bg-danger-soft text-danger',
-  success: 'bg-success-soft text-success',
-};
-export function Notice({ tone = 'info', children, className }: NoticeProps) {
+// A message in an outlined box. No status colour: a bold title and the strong outline set it
+// apart. An urgent one is an alert, any other a status.
+export function Notice({ tone, urgent = tone === 'danger', title, action, children, className }: NoticeProps) {
   return (
-    <div role={tone === 'danger' ? 'alert' : 'status'} className={cx('rounded-control px-3.5 py-2.5 text-body', noticeTones[tone], className)}>
-      {children}
+    <div role={urgent ? 'alert' : 'status'} className={cx('flex flex-col items-start gap-2 border border-line-strong bg-surface px-5 py-4 text-body text-ink', className)}>
+      {title ? <div className="font-bold">{title}</div> : null}
+      {hasBody(children) ? <div className="max-w-[38em]">{children}</div> : null}
+      {action ? <div className="mt-2">{action}</div> : null}
     </div>
   );
 }
 
-// A failed load, in place of the content.
-export function ErrorBox({ children }: ErrorBoxProps) {
+// A failed load, in place of the content: an urgent Notice.
+export function ErrorBox({ title, action, children }: ErrorBoxProps) {
   return (
-    <div role="alert" className="px-4 py-10 text-center text-danger">
-      <span aria-hidden="true">⚠ </span>
+    <Notice urgent title={title} action={action} className="m-4">
       {children}
-    </div>
+    </Notice>
   );
 }

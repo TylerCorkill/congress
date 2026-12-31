@@ -3,10 +3,9 @@ import { cardClass } from './classes';
 import { hasBody, hasValue, type CardProps, type ErrorBoxProps, type FactProps, type FactsProps, type NoticeProps, type NoticeTone, type SectionProps } from './Card.types';
 import { boxChildren, inText, Text } from './native/Text';
 import { useTheme } from './native/theme';
-import type { ColorToken } from './tokens.generated';
 
 // Native Card, Section, Facts/Fact, Notice and ErrorBox (Card.tsx): the same surfaces,
-// borders, radii, insets and tones from the tokens. Strings inside them are wrapped in
+// borders, radii and insets from the tokens. Strings inside them are wrapped in
 // a Text of the right style, so <Notice>Demo key</Notice> works as on the web.
 export { cardClass };
 export type { CardProps, ErrorBoxProps, FactProps, FactsProps, NoticeProps, NoticeTone, SectionProps };
@@ -63,38 +62,28 @@ export function Facts({ children, style }: FactsProps & Styled) {
   return <View style={[{ marginTop: 12, flexDirection: 'row', flexWrap: 'wrap', columnGap: 22, rowGap: 6 }, style]}>{children}</View>;
 }
 
-const NOTICE: Record<NoticeTone, [bg: ColorToken, fg: ColorToken]> = {
-  info: ['accentSoft', 'accent'],
-  warning: ['warningSoft', 'warning'],
-  danger: ['dangerSoft', 'danger'],
-  success: ['successSoft', 'success'],
-};
-
-/** A status line in a box (danger is announced as an alert). */
-export function Notice({ tone = 'info', children, style }: NoticeProps & Styled) {
+/** A message in an outlined box, with no status colour; an urgent one is announced as an alert. */
+export function Notice({ tone, urgent = tone === 'danger', title, action, children, style }: NoticeProps & Styled) {
   const t = useTheme();
-  const [bg, fg] = NOTICE[tone];
   return (
     <View
-      accessibilityRole={tone === 'danger' ? 'alert' : 'summary'}
-      accessibilityLiveRegion={tone === 'danger' ? 'assertive' : 'polite'}
-      style={[{ borderRadius: t.radii.control, paddingHorizontal: 14, paddingVertical: 10, backgroundColor: t.colors[bg] }, style]}
+      accessibilityRole={urgent ? 'alert' : 'summary'}
+      accessibilityLiveRegion={urgent ? 'assertive' : 'polite'}
+      style={[{ alignItems: 'flex-start', gap: 8, borderWidth: 1, borderColor: t.colors.borderStrong, backgroundColor: t.colors.surface, paddingHorizontal: 20, paddingVertical: 16 }, style]}
     >
-      {inText(children, { tone: fg })}
+      {title ? <Text weight={700}>{title}</Text> : null}
+      {/* 646: the web's 38em reading width at the 17px body size */}
+      {hasBody(children) ? <View style={{ maxWidth: 646 }}>{inText(children)}</View> : null}
+      {action ? <View style={{ marginTop: 8 }}>{action}</View> : null}
     </View>
   );
 }
 
-/** A failed load, in place of the content. */
-export function ErrorBox({ children, style }: ErrorBoxProps & Styled) {
+/** A failed load, in place of the content: an urgent Notice. */
+export function ErrorBox({ title, action, children, style }: ErrorBoxProps & Styled) {
   return (
-    <View accessibilityRole="alert" accessibilityLiveRegion="assertive" style={[{ paddingHorizontal: 16, paddingVertical: 40 }, style]}>
-      <Text tone="danger" style={{ textAlign: 'center' }}>
-        <Text tone="danger" hidden>
-          ⚠{' '}
-        </Text>
-        {children}
-      </Text>
-    </View>
+    <Notice urgent title={title} action={action} style={[{ margin: 16 }, style]}>
+      {children}
+    </Notice>
   );
 }

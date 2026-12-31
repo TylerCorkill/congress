@@ -19,11 +19,22 @@ export type SectionProps = { title: ReactNode; aside?: ReactNode; children?: Rea
 export type FactProps = { name: string; children?: ReactNode };
 export type FactsProps = { children: ReactNode; className?: string };
 
-/** warning: demo key, partial data · danger: failed actions · info: tips · success. */
+/** What a notice is about. None changes its colour; `danger` makes it urgent. */
 export type NoticeTone = 'info' | 'warning' | 'danger' | 'success';
-export type NoticeProps = { tone?: NoticeTone; children: ReactNode; className?: string };
+export type NoticeProps = {
+  tone?: NoticeTone;
+  /** A bold line over the text. */
+  title?: string;
+  /** Announced to screen readers at once (an alert); defaults to `tone === 'danger'`. */
+  urgent?: boolean;
+  /** A button or link under the text. */
+  action?: ReactNode;
+  children?: ReactNode;
+  /** Web only (Tailwind classes). */
+  className?: string;
+};
 
-export type ErrorBoxProps = { children: ReactNode };
+export type ErrorBoxProps = { children: ReactNode; title?: string; action?: ReactNode };
 
 /** Whether a Section has a body to show (it renders nothing otherwise). */
 export const hasBody = (children: ReactNode) => !(children == null || children === false || children === '');
