@@ -22,6 +22,8 @@ import {
   Pill,
   ProgressBar,
   RadioGroup,
+  RecordList,
+  RecordRow,
   SearchField,
   Section,
   SegmentedControl,
@@ -51,6 +53,7 @@ import * as PagerStories from '@congress/ui/stories/Pager';
 import * as PaginationStories from '@congress/ui/stories/Pagination';
 import * as PartyVoteTableStories from '@congress/ui/stories/PartyVoteTable';
 import * as PillStories from '@congress/ui/stories/Pill';
+import * as RecordListStories from '@congress/ui/stories/RecordList';
 import * as ShareBarsStories from '@congress/ui/stories/ShareBars';
 import * as StateTileMapStories from '@congress/ui/stories/StateTileMap';
 import * as TextFieldStories from '@congress/ui/stories/TextField';
@@ -379,6 +382,14 @@ function Presentational() {
         </Row>
       </Group>
       <Group fill title="LoadingRows" stories={LoadingRowsStories as StoryModule} />
+      <Group fill title="RecordList / RecordRow" stories={RecordListStories as StoryModule}>
+        <Text token="small" tone="muted">
+          RecordRow on its own:
+        </Text>
+        <View role="list">
+          <RecordRow number="H.R. 11270" title="Farm, Food, and National Security Act of 2026" href="/bill/119/hr/11270" meta="Glenn Thompson (R-PA)" status="Passed House" date="Dec 11" />
+        </View>
+      </Group>
       <Group fill title="DivergingBars" stories={DivergingBarsStories as StoryModule}>
         <DivergingBars rows={DIVERGING} leftLabel="Democrats" rightLabel="Republicans" middleLabel="Area" leftColor="var(--c-D)" rightColor="var(--c-R)" caption="Bills by party" />
       </Group>

@@ -51,6 +51,10 @@ export type { RecordHeroProps } from './RecordHero';
 export { DetailLayout, FactList, Frame, RecordSection, shownFacts } from './RecordPage';
 export type { DetailLayoutProps, Fact as RecordFact, FactListProps, FrameProps, RecordSectionProps } from './RecordPage';
 
+// record lists (React Aria on the web)
+export { RecordList, RecordRow } from './RecordList';
+export type { ListRecord, RecordListProps, RecordRowProps, StatusLayout } from './RecordList';
+
 // loading placeholder rows: presentational
 export { LoadingRows } from './LoadingRows';
 export type { LoadingRowsProps } from './LoadingRows';

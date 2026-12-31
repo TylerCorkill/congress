@@ -52,7 +52,9 @@ export function FactList({ facts }: FactListProps) {
 export function DetailLayout({ children, aside }: DetailLayoutProps) {
   return (
     <div className="grid grid-cols-1 items-start gap-10 desktop:gap-16 desktop:has-[>[data-aside]:not(:empty)]:grid-cols-[minmax(0,1fr)_350px]">
-      <div className="flex min-w-0 flex-col gap-10 desktop:gap-12">{children}</div>
+      <div data-beside={hasContent(aside) || undefined} className="flex min-w-0 flex-col gap-10 desktop:gap-12">
+        {children}
+      </div>
       {hasContent(aside) && (
         <div data-aside="" className="grid grid-cols-1 items-start gap-8 empty:hidden tablet:grid-cols-2 tablet:*:only:col-span-full desktop:grid-cols-1">
           {aside}
