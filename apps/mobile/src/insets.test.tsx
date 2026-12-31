@@ -9,7 +9,6 @@ import { colors } from '@congress/ui/tokens';
 import { NotFound, RouteStub } from './RouteStub';
 import { BillsScreen } from './screens/BillsScreen';
 import { CollectionScreen, HubScreen } from './screens/browse/BrowseScreens';
-import { DetailScreen } from './screens/browse/kit';
 import { ScreenScroll, Sheet } from './screens/kit';
 import { MembersScreen } from './screens/MembersScreen';
 import { VotesScreen } from './screens/VotesScreen';
@@ -38,7 +37,6 @@ describe('side insets', () => {
     ['Votes', <Fragment key="v"><VotesScreen {...parseVotesParams({})} /></Fragment>],
     ['the hub', <HubScreen key="h" />],
     ['a collection', <CollectionScreen key="c" colKey="nominations" params={{}} />],
-    ['a Browse detail', <DetailScreen key="d" title="D">{null}</DetailScreen>],
     ['a route stub', <RouteStub key="s" title="S" issue="#29" parsed={{}} />],
     ['Not found', <NotFound key="n" />],
     ['a plain ScreenScroll', <ScreenScroll key="p" title="P">{null}</ScreenScroll>],

@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useCommunication } from '@congress/core/browse/communication';
+import { COMM_WORDS, useCommunication } from '@congress/core/browse/communication';
 import { DetailLayout, RecordHero, RecordList, RecordSection, Frame } from '@congress/ui';
 import { VoteBody } from '../../views/votes/parts';
 import { Main } from './shared';
@@ -26,7 +26,7 @@ export function CommunicationView({ prefix, congress, type, number }: { prefix: 
                 <>
                   <GlanceFrame facts={page.facts} />
                   {record && (
-                    <Frame title="In the Record">
+                    <Frame title={COMM_WORDS.record}>
                       <p className="m-0 text-center">
                         <Link href={record.href} className={`inline-flex min-h-11 items-center ${link}`}>
                           {record.label}
@@ -37,11 +37,11 @@ export function CommunicationView({ prefix, congress, type, number }: { prefix: 
                 </>
               }
             >
-              <RecordSection title="What it says">
+              <RecordSection title={COMM_WORDS.text}>
                 {page.text ? <p className="m-0 max-w-[38em] font-serif text-reading wrap-anywhere">{page.text}</p> : <p className="m-0 text-muted">{page.noText}</p>}
               </RecordSection>
               {page.requirements.length > 0 && (
-                <RecordSection title="Reporting requirement">
+                <RecordSection title={COMM_WORDS.requirement}>
                   <ul className="m-0 flex list-none flex-col gap-2 p-0">
                     {page.requirements.map((r) => (
                       <li key={r.href}>
@@ -54,7 +54,7 @@ export function CommunicationView({ prefix, congress, type, number }: { prefix: 
                 </RecordSection>
               )}
               {page.documents.length > 0 && (
-                <RecordSection title="House documents">
+                <RecordSection title={COMM_WORDS.documents}>
                   <ul className="m-0 flex list-none flex-col gap-2 p-0 wrap-anywhere">
                     {page.documents.map((d, i) => (
                       <li key={i}>{d}</li>
@@ -63,7 +63,7 @@ export function CommunicationView({ prefix, congress, type, number }: { prefix: 
                 </RecordSection>
               )}
               {sameDay.length > 0 && (
-                <RecordSection title="Received the same day">
+                <RecordSection title={COMM_WORDS.sameDay}>
                   <RecordList records={sameDay} />
                 </RecordSection>
               )}

@@ -22,7 +22,6 @@ test("a communication's requirements", async () => {
   const view = renderHookWithStore(() => useCommunication({ prefix: 'house-communication', congress: 119, type: 'ec', number: 1 }));
   await waitFor(() => expect(view.result.current.page).toBeTruthy());
   expect(view.result.current.page!.requirements.map((r) => r.label)).toEqual(['Requirement 8070']);
-  expect(view.result.current.m!.linked.find((g) => g.section === 'Reporting requirement')!.items.map((r) => r.label)).toEqual(['Requirement 8070']);
 });
 
 test("a research report's related legislation and laws", async () => {

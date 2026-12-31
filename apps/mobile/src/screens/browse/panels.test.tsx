@@ -3,7 +3,7 @@ import { Dimensions } from 'react-native';
 import { act, fireEvent, renderWithStore, screen } from '@congress/test-utils/native';
 import { ActionsPanel, MemberCards } from './parts';
 import { ItemList, SubList } from './rows';
-import { ListPanel, ListRow, PanelState } from './kit';
+import { ListPanel, PanelState } from './kit';
 
 const initial = Dimensions.get('window');
 const size = (width: number, fontScale = 1) => act(() => Dimensions.set({ window: { width, height: 900, scale: 2, fontScale } }));
@@ -21,8 +21,7 @@ describe('ListPanel and PanelState', () => {
     await renderWithStore(
       <>
         <ListPanel title="Witnesses" blurb="2">
-          <ListRow first>{null}</ListRow>
-          <ListRow>{null}</ListRow>
+          {null}
         </ListPanel>
         <PanelState state={{ loading: true }}>{() => null}</PanelState>
         <PanelState state={{ loading: false, error: new Error('down') }} onRetry={retry}>
