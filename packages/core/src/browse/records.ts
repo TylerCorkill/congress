@@ -4,10 +4,10 @@ import { useMemo, useState } from 'react';
 import * as G from '@congress/api/generated';
 import { congressApi as api } from '@congress/api/generated';
 import { RECORD_SECTIONS } from '../charts/viz';
-import { useRefresh } from '../fetching';
+import { useAsync, useRefresh } from '../fetching';
 import { day, join, lc, legLabel, longDay, ordinal, safeUrl, uniqBy } from '../format';
-import { apiHref, legHref, withParams } from '../routes';
-import { useDemoKey } from '../store';
+import { apiHref, collectionHref, legHref, withParams } from '../routes';
+import { useAppDispatch, useDemoKey, type AppDispatch } from '../store';
 import { houseCommRows } from './collections';
 import { opts, refetchAll, run, sectionCrumbs, useAll, type Fact, type RecordGroup } from './details';
 import { pageNum } from './record';
@@ -141,7 +141,8 @@ export type RecordSectionCard = {
   text: { url: string; label: string }[];
 };
 
-export function recordSectionCards(rows: SectionRow[]): RecordSectionCard[] {
+// A Record's sections with the parts of each merged: the first start page, the last end page.
+function mergeSections(rows: SectionRow[]) {
   const groups = new Map<string, { key: RecordSectionKey | null; name: string; start?: string | number; end?: string | number; pages: number; links: RecordTextLink[] }>();
   for (const s of rows) {
     const key = recordSectionKey(s.name);
@@ -152,25 +153,106 @@ export function recordSectionCards(rows: SectionRow[]): RecordSectionCard[] {
     g.links.push(...(s.text || []).filter((t) => safeUrl(t.url)));
     groups.set(id, g);
   }
-  const list = [...groups.values()];
+  return [...groups.values()];
+}
+
+const pdfAndText = (links: RecordTextLink[]) => {
+  const pdf = uniqBy(links.filter(isPdf), (t) => t.url);
+  const text = uniqBy(
+    links.filter((t) => !isPdf(t)),
+    (t) => t.url,
+  );
+  return {
+    pdf: pdf.map((t, i) => ({ url: t.url!, label: `PDF${pdf.length > 1 ? ` ${i + 1}` : ''}` })),
+    text: text.map((t, i) => ({ url: t.url!, label: `Text${text.length > 1 ? ` ${i + 1}` : ''}` })),
+  };
+};
+
+export function recordSectionCards(rows: SectionRow[]): RecordSectionCard[] {
+  const list = mergeSections(rows);
   const max = Math.max(1, ...list.map((g) => g.pages));
-  return list.map((g) => {
-    const pdf = uniqBy(g.links.filter(isPdf), (t) => t.url);
-    const text = uniqBy(
-      g.links.filter((t) => !isPdf(t)),
-      (t) => t.url,
-    );
+  return list.map((g) => ({
+    key: g.key,
+    name: g.name,
+    range: pageRange(g.start, g.end),
+    pages: g.pages,
+    share: g.pages / max,
+    color: g.key ? SECTION_META[g.key].color : 'var(--c-other)',
+    ...pdfAndText(g.links),
+  }));
+}
+
+// ---------- Bound Record day ----------
+
+export const BOUND_DAY_WORDS = {
+  holds: 'What the volume holds',
+  glance: 'At a glance',
+  nearby: 'Nearby',
+  all: 'All bound volumes',
+};
+
+/** A part of a day as the bound volume holds it. */
+export type BoundPart = {
+  name: string;
+  /** "2102 to 2137", or one page. */
+  range: string;
+  /** "36 pages"; '' when the pages aren't known. */
+  count: string;
+  /** The PDF the name links to. */
+  href: string | null;
+  /** The part's files. A lone PDF has no url of its own: the name is its link. */
+  files: { label: string; url?: string }[];
+};
+
+const span = (from?: string | number, to?: string | number) => (from ? `${from}${to && to !== from ? ` to ${to}` : ''}` : '');
+
+export function boundParts(rows: SectionRow[]): BoundPart[] {
+  return mergeSections(rows).map((g) => {
+    const { pdf, text } = pdfAndText(g.links);
     return {
-      key: g.key,
-      name: g.name,
-      range: pageRange(g.start, g.end),
-      pages: g.pages,
-      share: g.pages / max,
-      color: g.key ? SECTION_META[g.key].color : 'var(--c-other)',
-      pdf: pdf.map((t, i) => ({ url: t.url!, label: `PDF${pdf.length > 1 ? ` ${i + 1}` : ''}` })),
-      text: text.map((t, i) => ({ url: t.url!, label: `Text${text.length > 1 ? ` ${i + 1}` : ''}` })),
+      name: g.key === 'house' ? 'House of Representatives' : g.name,
+      range: span(g.start, g.end),
+      count: g.pages ? `${g.pages.toLocaleString('en-US')} page${g.pages === 1 ? '' : 's'}` : '',
+      href: pdf[0]?.url ?? null,
+      files: pdf.length === 1 && !text.length ? [{ label: pdf[0].label }] : [...pdf, ...text],
     };
   });
+}
+
+// The lowest to the highest page of the Senate, House and Extensions parts. The Daily
+// Digest is numbered on its own.
+function boundPages(rows: SectionRow[]) {
+  const parts = rows.filter((s) => ['senate', 'house', 'ext'].includes(recordSectionKey(s.name)!));
+  const pages = parts.flatMap((s) => [s.startPage, s.endPage]).filter((p) => pageNum(p));
+  pages.sort((a, b) => pageNum(a) - pageNum(b));
+  return span(pages[0], pages[pages.length - 1]);
+}
+
+const SESSIONS = ['First', 'Second', 'Third', 'Fourth'];
+
+/** How many days away "Nearby" looks, each way. */
+export const NEARBY_DAYS = 4;
+
+const boundHref = (date: Date) => `/bound-congressional-record/${date.getUTCFullYear()}/${date.getUTCMonth() + 1}/${date.getUTCDate()}`;
+
+// The nearest day before (step -1) or after (step 1) that the bound Record has, one day
+// lookup at a time. A lookup that fails ends the search: a day further off might then not
+// be the nearest. The month endpoint can't be used (it returns HTTP 500).
+async function nearestDay(dispatch: AppDispatch, date: { year: number; month: number; day: number }, step: -1 | 1, signal: AbortSignal) {
+  for (let i = 1; i <= NEARBY_DAYS && !signal.aborted; i++) {
+    const d = new Date(Date.UTC(date.year, date.month - 1, date.day + i * step));
+    try {
+      const res = await run<G.GetBoundCongressionalRecordsByYearMonthAndDayApiResponse>(
+        dispatch,
+        api.endpoints.getBoundCongressionalRecordsByYearMonthAndDay.initiate({ year: d.getUTCFullYear(), month: d.getUTCMonth() + 1, day: d.getUTCDate() }, opts()),
+      );
+      if (res.boundCongressionalRecord?.length) return { label: longDay(d.toISOString()), href: boundHref(d) };
+    } catch (e) {
+      // "Not found" is a day without a record.
+      if ((e as { status?: unknown }).status !== 404) return null;
+    }
+  }
+  return null;
 }
 
 export function useDailyRecord({ volume, issue }: { volume: number; issue: number }) {
@@ -260,6 +342,8 @@ export function useDailyRecord({ volume, issue }: { volume: number; issue: numbe
 }
 
 export function useBoundRecord({ year, month, day: dd }: { year: number; month: number; day: number }) {
+  const demoKey = useDemoKey();
+  const dispatch = useAppDispatch();
   const q = G.useGetBoundCongressionalRecordsByYearMonthAndDayQuery({ year, month, day: dd });
   const rows = q.data?.boundCongressionalRecord;
   const first = rows?.[0];
@@ -268,8 +352,25 @@ export function useBoundRecord({ year, month, day: dd }: { year: number; month: 
     const sections = rows.flatMap((r) =>
       (r.sections || []).map((s) => ({ ...s, text: (s as { text?: RecordTextLink[] }).text || (/digest/i.test(String(s.name)) ? r.dailyDigest?.text : null) })),
     );
+    const volume = first.volumeNumber ? String(first.volumeNumber) : '';
+    const congress = first.congress ? ordinal(Number(first.congress)) : '';
+    const session = Number(first.sessionNumber) || 0;
+    const sessionWord = SESSIONS[session - 1];
     return {
       first,
+      /** The title band: the line above the date and the sentence under it. */
+      band: {
+        number: `Congressional Record${volume && `, Volume ${volume}`}`,
+        status: congress ? `${congress} Congress${session ? (sessionWord ? `, ${sessionWord.toLowerCase()} session` : `, session ${session}`) : ''}` : undefined,
+      },
+      parts: boundParts(sections),
+      /** "At a glance"; an empty value is left out. */
+      glance: [
+        { label: 'Volume', value: volume },
+        { label: 'Congress', value: congress },
+        { label: 'Session', value: session ? (sessionWord ?? String(session)) : '' },
+        { label: 'Pages', value: boundPages(sections) },
+      ],
       crumbs: sectionCrumbs('bound-record', [[longDay(first.date), null]]),
       eyebrow: `Bound Congressional Record · Volume ${first.volumeNumber}`,
       title: longDay(first.date),
@@ -279,5 +380,15 @@ export function useBoundRecord({ year, month, day: dd }: { year: number; month: 
       apiPath: `bound-congressional-record/${year}/${month}/${dd}`,
     };
   }, [rows, first, year, month, dd]);
-  return { q, m, refreshing: q.isFetching && !q.isLoading, refresh: () => refetchAll(q) };
+  // The neighbouring days: not looked for in demo mode, or before the day itself is here.
+  const nearby = useAsync(
+    async (signal) => {
+      const date = { year, month, day: dd };
+      const [previous, next] = await Promise.all([nearestDay(dispatch, date, -1, signal), nearestDay(dispatch, date, 1, signal)]);
+      return { previous, next };
+    },
+    [year, month, dd],
+    !demoKey && !!first,
+  );
+  return { q, m, nearby: [nearby.data?.previous, nearby.data?.next].filter((x) => !!x), allHref: collectionHref('bound-record'), refreshing: q.isFetching && !q.isLoading, refresh: () => refetchAll(q) };
 }
