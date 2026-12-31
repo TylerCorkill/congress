@@ -11,7 +11,7 @@
 //   Oregon · OR                                      members by state
 //   Warren                                           members by name
 
-import { AMDT_LABEL, STATES, TYPE_LABEL, ordinal, type BillType } from './format';
+import { AMDT_LABEL, STATES, TYPE_LABEL, congressFirstYear, ordinal, type BillType } from './format';
 import { amendmentHref, apiHref, billHref, memberHref, voteHref, withParams } from './routes';
 
 export type AmendmentType = 'hamdt' | 'samdt' | 'suamdt';
@@ -48,9 +48,9 @@ const URL_AMDT: Record<string, AmendmentType> = { 'house-amendment': 'hamdt', 's
 const validCongress = (c: number, ctx: SearchContext) => Number.isInteger(c) && c >= 1 && c <= ctx.current;
 
 // The session a roll call number is read in: the current one for the current Congress
-// (by the calendar year), else both.
+// (its second starts with its second year), else both.
 function sessions(congress: number, ctx: SearchContext): number[] {
-  if (congress === ctx.current) return [ctx.year % 2 ? 1 : 2];
+  if (congress === ctx.current) return [ctx.year > congressFirstYear(congress) ? 2 : 1];
   return [1, 2];
 }
 

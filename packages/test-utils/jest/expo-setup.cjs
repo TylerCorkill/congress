@@ -41,6 +41,7 @@ jest.mock('expo-constants', () => ({
 }));
 
 // expo-router: hooks return plain, mutable stubs (import `router`/`useLocalSearchParams` from 'expo-router' and set them per test).
+// Virtual: packages/ui runs this setup too, and may not have expo-router installed.
 jest.mock('expo-router', () => {
   const React = require('react');
   const { View } = require('react-native');
@@ -76,4 +77,4 @@ jest.mock('expo-router', () => {
     Drawer: Object.assign(passthrough, { Screen: () => null }),
     ErrorBoundary: () => null,
   };
-});
+}, { virtual: true });

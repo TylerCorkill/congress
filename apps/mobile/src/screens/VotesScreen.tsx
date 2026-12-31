@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { FlatList, RefreshControl, StyleSheet, View } from 'react-native';
 import { Stack } from 'expo-router';
 import { CHAMBER_COLOR, partyLinePoints, voteMarginBars } from '@congress/core/charts/browse';
-import { CURRENT_CONGRESS, day, legLabel } from '@congress/core/format';
+import { currentCongress, day, legLabel } from '@congress/core/format';
 import { useNavigator } from '@congress/core/nav';
 import { voteHref, votesHref } from '@congress/core/routes';
 import { useVotesView, type PartyLinePoint, type VotesParams } from '@congress/core/views/votes';
@@ -38,7 +38,7 @@ export function VotesScreen(props: VotesParams) {
             ['senate', 'Senate'],
           ]}
           value={v.chamber || 'all'}
-          onChange={(c) => nav.push(votesHref({ chamber: c === 'all' ? '' : c, congress: v.congress === CURRENT_CONGRESS ? '' : v.congress }), { scroll: false })}
+          onChange={(c) => nav.push(votesHref({ chamber: c === 'all' ? '' : c, congress: v.congress === currentCongress() ? '' : v.congress }), { scroll: false })}
         />
         <View style={{ flexDirection: t.wide ? 'row' : 'column', gap: 12 }}>
           <View style={{ flex: t.wide ? 1 : undefined }}>

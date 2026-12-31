@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import { congressApi, useGetHouseVotesByCongressAndSessionQuery } from '@congress/api/generated';
 import type * as G from '@congress/api/generated';
 import { allPages, toError, useAsync, useKeyedPool, useNow, useRefresh, useThrottled } from '../fetching';
-import { CURRENT_CONGRESS, congressFirstYear, ordinal, partyKey } from '../format';
+import { currentCongress, congressFirstYear, ordinal, partyKey } from '../format';
 import { useNavigator } from '../nav';
 import type { VotesParams } from '../routeParams';
 import { voteHref, withParams } from '../routes';
@@ -101,7 +101,7 @@ export function useVotesView({ chamber, congress, session: sessionParam, result,
   const wantSenate = chamber !== 'house';
 
   // Default session: the later one once its year has begun, unless it has no votes yet.
-  const dflt = congress < CURRENT_CONGRESS || now >= Date.UTC(congressFirstYear(congress) + 1, 0, 3) ? 2 : 1;
+  const dflt = congress < currentCongress() || now >= Date.UTC(congressFirstYear(congress) + 1, 0, 3) ? 2 : 1;
   const probe = sessionParam === 0 && dflt === 2;
   const senate2 = useGetSenateVoteListQuery({ congress, session: 2 }, { skip: !probe || !wantSenate });
   const house2 = useGetHouseVotesByCongressAndSessionQuery({ congress, session: 2, limit: 1 }, { skip: !probe || !wantHouse });
@@ -192,7 +192,7 @@ export function useVotesView({ chamber, congress, session: sessionParam, result,
   const points = useMemo(() => partyLinePoints(houseDetails, houseByKey, shownSenateRows, senateSplits), [houseDetails, houseByKey, shownSenateRows, senateSplits]);
   const mapping = mapAll && (shownSenateRows.some((r) => !senateSplits.has(voteKey(r))) || [...houseByKey.keys()].some((k) => !houseDetails.has(k)));
 
-  const base = { chamber, congress: congress === CURRENT_CONGRESS ? '' : congress, session: sessionParam || '', result, sort };
+  const base = { chamber, congress: congress === currentCongress() ? '' : congress, session: sessionParam || '', result, sort };
   const go = (o: Record<string, unknown>) => nav.push(withParams('/votes', { ...base, ...o }), { scroll: false });
   const pageHref = (o: number) => withParams('/votes', { ...base, offset: o || '' });
 

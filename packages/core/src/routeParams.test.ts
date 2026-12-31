@@ -1,6 +1,6 @@
 import { describe, expect, test } from '@jest/globals';
 import { FIRST_CONGRESS } from './fingerprint';
-import { CURRENT_CONGRESS } from './format';
+import { currentCongress } from './format';
 import {
   parseAmendmentRoute, parseBillRoute, parseBillsParams, parseBoundRecordRoute, parseCollectionRoute, parseCommitteeMeetingRoute,
   parseCommitteePrintRoute, parseCommitteeReportRoute, parseCommitteeRoute, parseCommunicationRoute, parseCongressParam, parseCrsReportRoute,
@@ -10,7 +10,7 @@ import {
 
 describe('parseBillsParams', () => {
   test('defaults', () => {
-    expect(parseBillsParams({})).toEqual({ congress: CURRENT_CONGRESS, chamber: '', type: '', sort: '', offset: 0, from: '', to: '', limit: 50 });
+    expect(parseBillsParams({})).toEqual({ congress: currentCongress(), chamber: '', type: '', sort: '', offset: 0, from: '', to: '', limit: 50 });
   });
   test('a full query', () => {
     expect(parseBillsParams({ congress: '117', chamber: 'HOUSE', type: 'SJRES', sort: 'x', offset: '100', from: '2024-01-02', to: '2024-13-45', limit: '100' })).toEqual({
@@ -24,13 +24,13 @@ describe('parseBillsParams', () => {
 
 describe('parseMembersParams', () => {
   test('defaults', () => {
-    expect(parseMembersParams({})).toEqual({ state: '', chamber: '', party: '', status: '', congress: CURRENT_CONGRESS, offset: 0 });
+    expect(parseMembersParams({})).toEqual({ state: '', chamber: '', party: '', status: '', congress: currentCongress(), offset: 0 });
   });
   test.each([
     [{ state: 'or', chamber: 'senate', party: 'd', current: 'true', congress: '118', offset: '5' }, { state: 'OR', chamber: 'senate', party: 'D', status: 'current', congress: 118, offset: 5 }],
-    [{ state: 'ZZ', chamber: 'both', party: 'X', current: 'false', congress: '9999' }, { state: '', chamber: '', party: '', status: 'former', congress: CURRENT_CONGRESS, offset: 0 }],
-    [{ chamber: 'house', party: 'I', current: 'all' }, { state: '', chamber: 'house', party: 'I', status: 'all', congress: CURRENT_CONGRESS, offset: 0 }],
-    [{ current: 'maybe' }, { state: '', chamber: '', party: '', status: '', congress: CURRENT_CONGRESS, offset: 0 }],
+    [{ state: 'ZZ', chamber: 'both', party: 'X', current: 'false', congress: '9999' }, { state: '', chamber: '', party: '', status: 'former', congress: currentCongress(), offset: 0 }],
+    [{ chamber: 'house', party: 'I', current: 'all' }, { state: '', chamber: 'house', party: 'I', status: 'all', congress: currentCongress(), offset: 0 }],
+    [{ current: 'maybe' }, { state: '', chamber: '', party: '', status: '', congress: currentCongress(), offset: 0 }],
   ])('%j', (sp, out) => {
     expect(parseMembersParams(sp)).toEqual(out);
   });
@@ -39,8 +39,8 @@ describe('parseMembersParams', () => {
 describe('parseVotesParams', () => {
   test('defaults', () => {
     const r = parseVotesParams({});
-    expect(r).toMatchObject({ chamber: '', congress: CURRENT_CONGRESS, session: 0, result: '', sort: '', offset: 0 });
-    expect(JSON.parse(r.key)).toEqual({ chamber: '', congress: CURRENT_CONGRESS, session: 0, result: '', sort: '' });
+    expect(r).toMatchObject({ chamber: '', congress: currentCongress(), session: 0, result: '', sort: '', offset: 0 });
+    expect(JSON.parse(r.key)).toEqual({ chamber: '', congress: currentCongress(), session: 0, result: '', sort: '' });
   });
   test('valid values; the key leaves out the offset', () => {
     const a = parseVotesParams({ chamber: 'senate', session: '2', result: 'passed', sort: 'margin', offset: '50', congress: '116' });
@@ -48,21 +48,21 @@ describe('parseVotesParams', () => {
     expect(parseVotesParams({ chamber: 'senate', session: '2', result: 'passed', sort: 'margin', offset: '0', congress: '116' }).key).toBe(a.key);
   });
   test('invalid values are dropped', () => {
-    expect(parseVotesParams({ chamber: 'x', session: '3', result: 'tied', sort: 'date', congress: '99999' })).toMatchObject({ chamber: '', session: 0, result: '', sort: '', congress: CURRENT_CONGRESS });
+    expect(parseVotesParams({ chamber: 'x', session: '3', result: 'tied', sort: 'date', congress: '99999' })).toMatchObject({ chamber: '', session: 0, result: '', sort: '', congress: currentCongress() });
     expect(parseVotesParams({ result: 'failed', session: '1', chamber: 'house' })).toMatchObject({ result: 'failed', session: 1, chamber: 'house' });
   });
 });
 
 describe('parseCongressParam / parseSearchParams', () => {
   test.each([
-    ['117', 117], [String(FIRST_CONGRESS), FIRST_CONGRESS], [String(CURRENT_CONGRESS + 1), CURRENT_CONGRESS], [String(FIRST_CONGRESS - 1), CURRENT_CONGRESS],
-    ['1.5', CURRENT_CONGRESS], ['abc', CURRENT_CONGRESS], ['', CURRENT_CONGRESS], [null, CURRENT_CONGRESS], [undefined, CURRENT_CONGRESS],
+    ['117', 117], [String(FIRST_CONGRESS), FIRST_CONGRESS], [String(currentCongress() + 1), currentCongress()], [String(FIRST_CONGRESS - 1), currentCongress()],
+    ['1.5', currentCongress()], ['abc', currentCongress()], ['', currentCongress()], [null, currentCongress()], [undefined, currentCongress()],
   ])('%s', (v, out) => {
     expect(parseCongressParam(v)).toBe(out);
   });
   test('parseSearchParams trims q to 300 characters', () => {
     expect(parseSearchParams({ q: 'x'.repeat(400), congress: '117' })).toEqual({ q: 'x'.repeat(300), congress: 117 });
-    expect(parseSearchParams({})).toEqual({ q: '', congress: CURRENT_CONGRESS });
+    expect(parseSearchParams({})).toEqual({ q: '', congress: currentCongress() });
   });
 });
 
@@ -81,7 +81,7 @@ describe('parseFingerprintRoute', () => {
     [{ congress: 'abc' }, {}],
     [{ congress: '1.5' }, {}],
     [{ congress: String(FIRST_CONGRESS - 1) }, {}],
-    [{ congress: String(CURRENT_CONGRESS + 1) }, {}],
+    [{ congress: String(currentCongress() + 1) }, {}],
     [{ congress: '117' }, { party: 'X' }],
     [{ congress: '117' }, { state: 'ZZ' }],
     [{ congress: '117' }, { chamber: 'joint' }],

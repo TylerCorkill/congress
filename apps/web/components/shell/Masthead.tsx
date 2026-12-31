@@ -6,7 +6,7 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useState } from 'react';
 import { Button, Dialog, Modal, ModalOverlay } from 'react-aria-components';
 import { SearchField, Select } from '@congress/ui';
-import { CURRENT_CONGRESS, congressFirstYear, ordinal } from '@congress/core/format';
+import { congressesSince, congressFirstYear, currentCongress, ordinal } from '@congress/core/format';
 import { SECTIONS, activeTab, sectionOf, type Section } from '@congress/core/sections';
 import { parseCongressParam } from '@congress/core/routeParams';
 import { withParams } from '@congress/core/routes';
@@ -16,7 +16,6 @@ import { useDemoKey } from '@congress/core/store';
 // the Congress picker. Under 48rem it folds into the wordmark, a Demo pill, a search link
 // and a menu button that opens PhoneMenu.
 
-const CONGRESSES = Array.from({ length: CURRENT_CONGRESS - 92 }, (_, i) => CURRENT_CONGRESS - i);
 const congressLabel = (c: number) => `${ordinal(c)} (${congressFirstYear(c)}–${congressFirstYear(c) + 2})`;
 const focus = 'outline-hidden focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-solid focus-visible:outline-gold-rule';
 
@@ -49,7 +48,7 @@ function useCongressPicker() {
       const params = Object.fromEntries(sp);
       delete params.offset;
       delete params.page;
-      router.push(withParams(pathname, { ...params, congress: Number(c) === CURRENT_CONGRESS ? '' : c }));
+      router.push(withParams(pathname, { ...params, congress: Number(c) === currentCongress() ? '' : c }));
       return;
     }
     const first = section?.tabs.find((t) => t.byCongress) ?? SECTIONS[0].tabs[0];
@@ -67,7 +66,7 @@ function CongressSelect({ tone }: { tone: 'navy' | 'default' }) {
       aria-label={tone === 'navy' ? 'Congress' : undefined}
       tone={tone}
       className={tone === 'navy' ? 'w-44' : ''}
-      options={CONGRESSES.map((c) => ({ id: String(c), label: congressLabel(c) }))}
+      options={congressesSince(93).map((c) => ({ id: String(c), label: congressLabel(c) }))}
       value={String(congress)}
       onChange={pick}
     />

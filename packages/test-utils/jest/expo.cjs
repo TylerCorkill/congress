@@ -8,7 +8,11 @@ const path = require('node:path');
 const { tzSetup } = require('./shared.cjs');
 
 module.exports = {
-  preset: 'jest-expo/ios',
+  // npm may install a package inside the workspace that uses it instead of at the root (it depends on the lockfile), so
+  // the preset is found from here, not from the package under test, and expo-setup.cjs's mocks also look in that
+  // package's own node_modules (expo-router is only a dependency of the mobile app).
+  preset: require.resolve('jest-expo/ios/jest-preset'),
+  modulePaths: ['<rootDir>/node_modules'],
   setupFiles: [tzSetup],
   setupFilesAfterEnv: [path.join(__dirname, 'expo-setup.cjs')],
   // jest-expo's list plus the Redux packages: under the `react-native` export condition they resolve to ESM-only builds.

@@ -3,7 +3,7 @@ import { FlatList, Pressable, RefreshControl, ScrollView, View } from 'react-nat
 import { Stack } from 'expo-router';
 import { HUB, useCollectionView } from '@congress/core/browse/collection';
 import { listRows } from '@congress/core/browse/rows';
-import { CURRENT_CONGRESS, congressFirstYear, lc, ordinal } from '@congress/core/format';
+import { congressesSince, congressFirstYear, currentCongress, lc, ordinal } from '@congress/core/format';
 import { useNavigator } from '@congress/core/nav';
 import { sectionOfCollection } from '@congress/core/sections';
 import { useDemoKey } from '@congress/core/store';
@@ -122,7 +122,7 @@ export function CollectionScreen({ colKey, params }: { colKey: string; params: R
   const Viz = COLLECTION_VIZ[colKey];
   const rows = q.data ? listRows(v.shownItems, col, v.details, demoKey, v.filter) : [];
   const nav = { scroll: false } as const;
-  const congresses = col.minCongress ? Array.from({ length: CURRENT_CONGRESS - col.minCongress + 1 }, (_, i) => CURRENT_CONGRESS - i) : [];
+  const congresses = col.minCongress ? congressesSince(col.minCongress) : [];
   const subLabel = col.sub?.options.find(([id]) => id === sub)?.[1];
 
   const filters = (
@@ -148,7 +148,7 @@ export function CollectionScreen({ colKey, params }: { colKey: string; params: R
           label="Congress"
           options={congresses.map((c) => ({ id: String(c), label: `${ordinal(c)} (${congressFirstYear(c)}–${congressFirstYear(c) + 2})` }))}
           value={String(congress)}
-          onChange={(c) => navigator.push(v.hrefWith({ congress: Number(c) === CURRENT_CONGRESS ? '' : c, offset: '' }), nav)}
+          onChange={(c) => navigator.push(v.hrefWith({ congress: Number(c) === currentCongress() ? '' : c, offset: '' }), nav)}
         />
       )}
       <SearchField label="Filter this page" value={v.filter} onChange={v.setFilter} placeholder="Search this page…" autoComplete="off" />

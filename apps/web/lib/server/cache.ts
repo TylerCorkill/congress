@@ -8,6 +8,7 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import { currentCongress } from '@congress/core/format';
 import type { Fetched } from './http';
 
 export const MINUTE = 60e3;
@@ -16,9 +17,6 @@ export const DAY = 24 * HOUR;
 
 export const cacheDir = () =>
   process.env.CONGRESS_CACHE_DIR || (process.env.VERCEL ? path.join(tmpdir(), 'congress-api') : path.join('.next', 'cache', 'congress-api'));
-
-/** The Congress sitting now (@congress/core/format CURRENT_CONGRESS, but read from the clock on each call). */
-export const currentCongress = () => Math.floor((new Date(Date.now()).getUTCFullYear() - 1789) / 2) + 1;
 
 /** How long a congress.gov response (or an aggregate built from them, keyed by its own path) stays fresh, in ms. */
 export function ttlFor(apiPath: string): number {

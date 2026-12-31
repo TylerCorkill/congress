@@ -4,9 +4,11 @@ import { act, fireEvent, renderWithStore, screen, waitFor } from '@congress/test
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import { pressInAll, scrollAndRefresh, tapAll } from '@congress/test-utils/fixtures/mobile-helpers';
 import { memberListItem, memberListItemHouse, memberListItemSparse, membersEnvelope } from '@congress/test-utils/fixtures/members';
-import { CURRENT_CONGRESS as C } from '@congress/core/format';
+import { currentCongress } from '@congress/core/format';
 import { parseMembersParams } from '@congress/core/routeParams';
 import { MembersScreen } from './MembersScreen';
+
+const C = currentCongress();
 
 let stub: FetchStub;
 afterEach(() => {

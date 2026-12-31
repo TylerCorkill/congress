@@ -3,14 +3,14 @@ import { act, waitFor } from '@testing-library/react';
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import { renderHookWithStore } from '@congress/test-utils/render';
 import { memberListItem, memberListItemHouse, memberListItemSparse, membersEnvelope } from '@congress/test-utils/fixtures/members';
-import { CURRENT_CONGRESS, ordinal } from '../format';
+import { currentCongress, ordinal } from '../format';
 import { parseMembersParams } from '../routeParams';
 import { useMembersView } from './members';
 
 let stub: FetchStub;
 afterEach(() => stub?.restore());
 
-const C = CURRENT_CONGRESS;
+const C = currentCongress();
 const params = (sp: Record<string, string> = {}) => parseMembersParams(sp);
 const all = [memberListItem(), memberListItemHouse(), memberListItemSparse()];
 

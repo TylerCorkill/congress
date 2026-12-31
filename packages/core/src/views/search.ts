@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { congressApi, useGetBillQuery } from '@congress/api/generated';
 import { billStage, sponsorName, sponsorTag } from '../bills';
 import { allPages, useAsync, useNow } from '../fetching';
-import { CURRENT_CONGRESS, day, displayName, partyKey, stateCode } from '../format';
+import { currentCongress, day, displayName, partyKey, stateCode } from '../format';
 import { useNavigator } from '../nav';
 import { memberHref, searchHref } from '../routes';
 import { directHref, parseQuery, type Reading } from '../search';
@@ -33,7 +33,7 @@ export const SEARCH_EXAMPLES: { ex: string[]; what: string }[] = [
 export function useSearch({ q, congress }: { q: string; congress: number }) {
   const nav = useNavigator();
   const now = useNow();
-  const readings = useMemo(() => parseQuery(q, { congress, current: CURRENT_CONGRESS, year: new Date(now).getFullYear() }), [q, congress, now]);
+  const readings = useMemo(() => parseQuery(q, { congress, current: currentCongress(), year: new Date(now).getFullYear() }), [q, congress, now]);
   const direct = directHref(readings);
   // The search box's text.
   const [value, setValue] = useState(q);

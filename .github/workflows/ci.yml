@@ -72,7 +72,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup
-      - run: npx playwright install --with-deps chromium
+      # From the package that depends on it: npm may not install it at the root.
+      - run: npm exec -w @congress/ui -- playwright install --with-deps chromium
       - run: npm run build:storybook
       - name: Serve Storybook
         working-directory: packages/ui

@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import { getApiOrigin } from '@congress/api/base';
 import { useAsync, useNow } from '../fetching';
 import { areaName, cut, FIRST_CONGRESS, PASSED, reachOf, stateName, type Fingerprint, type FPItem, type FPPending, type FPScope } from '../fingerprint';
-import { congressFirstYear, CURRENT_CONGRESS, ordinal, PARTY_NAME, type PartyKey } from '../format';
+import { congressesSince, congressFirstYear, currentCongress, ordinal, PARTY_NAME, type PartyKey } from '../format';
 import { useNavigator } from '../nav';
 import type { FingerprintParams } from '../routeParams';
 import { withParams } from '../routes';
@@ -93,7 +93,7 @@ export function useFingerprintView({ congress, scope, area, offset }: Fingerprin
   const sName = state ? stateName(state) : '';
   const crumbs: Crumb[] = [
     ['Members', '/members'],
-    ['Fingerprints', party || state || congress !== CURRENT_CONGRESS ? `/fingerprint/${CURRENT_CONGRESS}` : null],
+    ['Fingerprints', party || state || congress !== currentCongress() ? `/fingerprint/${currentCongress()}` : null],
     [cName, party || state ? withParams(`/fingerprint/${congress}`, { chamber }) : null],
     ...(state ? ([[sName, party ? withParams(`/fingerprint/${congress}`, { state, chamber }) : null]] as Crumb[]) : []),
     ...(party ? ([[PARTY_NAME[party], null]] as Crumb[]) : []),
@@ -118,17 +118,17 @@ export function useFingerprintView({ congress, scope, area, offset }: Fingerprin
           eyebrow: [cName, PARTY_NAME[party], chamberName].filter(Boolean).join(' · '),
           title: `${ADJ[party]} fingerprint`,
           blurb: `Bills and resolutions with a ${ADJ[party]} sponsor in the ${chamberName ? `${chamberName} of the ` : ''}${cName}.`,
-          action: [`Open ${ADJ[party]} members`, withParams('/members', { party, chamber, congress: congress === CURRENT_CONGRESS ? '' : congress, current: congress === CURRENT_CONGRESS ? '' : 'all' })],
+          action: [`Open ${ADJ[party]} members`, withParams('/members', { party, chamber, congress: congress === currentCongress() ? '' : congress, current: congress === currentCongress() ? '' : 'all' })],
         }
       : {
           eyebrow: [`${cName} · ${years}`, chamberName].filter(Boolean).join(' · '),
           title: 'Legislative fingerprint',
           blurb: `Every bill and resolution introduced in the ${chamberName ? `${chamberName} in the ` : ''}${cName}, by policy area, sponsor party and state.`,
-          action: ['Open the bills list', withParams('/', { congress: congress === CURRENT_CONGRESS ? '' : congress })],
+          action: ['Open the bills list', withParams('/', { congress: congress === currentCongress() ? '' : congress })],
         };
 
   // ---------- scope choices ----------
-  const congresses = Array.from({ length: CURRENT_CONGRESS - FIRST_CONGRESS + 1 }, (_, i) => CURRENT_CONGRESS - i);
+  const congresses = congressesSince(FIRST_CONGRESS);
   const congressOptions = congresses.map((c) => ({ id: String(c), label: `${ordinal(c)} Congress (${congressFirstYear(c)}–${congressFirstYear(c) + 2})` }));
 
   // ---------- totals and the picked area (once loaded) ----------
@@ -143,7 +143,7 @@ export function useFingerprintView({ congress, scope, area, offset }: Fingerprin
           const whose = chamberName ? `the ${chamberName}’s` : 'the Congress’s';
           const who = party ? PARTY_NAME[party] : 'Members';
           const kpis: [n: string, label: string, sub: string][] = [
-            [total.toLocaleString(), 'Bills and resolutions', party || state ? `${pct(total, congressBills.length)} of ${whose}` : congress === CURRENT_CONGRESS ? 'introduced so far' : 'introduced'],
+            [total.toLocaleString(), 'Bills and resolutions', party || state ? `${pct(total, congressBills.length)} of ${whose}` : congress === currentCongress() ? 'introduced so far' : 'introduced'],
             [
               sponsors.toLocaleString(),
               `${who} who sponsored`,

@@ -1,6 +1,6 @@
 import { COLLECTION_KEYS } from './browse/keys';
 import { FIRST_CONGRESS, type FPChamber, type FPParty, type FPScope } from './fingerprint';
-import { type BillChamber, type BillType, CURRENT_CONGRESS, isBillChamber, isBillType, PAGE_SIZE, STATES, typeInChamber } from './format';
+import { type BillChamber, type BillType, currentCongress, isBillChamber, isBillType, PAGE_SIZE, STATES, typeInChamber } from './format';
 import { num, str, validId, type SearchParams } from './params';
 
 // What every route accepts: its path params and query, validated and parsed into a view's
@@ -28,7 +28,7 @@ export function parseBillsParams(sp: SearchParams): BillsParams {
   const chamber = isBillChamber(c) ? c : ('' as const);
   const type = str(sp, 'type').toLowerCase();
   return {
-    congress: num(sp, 'congress', CURRENT_CONGRESS),
+    congress: num(sp, 'congress', currentCongress()),
     chamber,
     type: chamber ? typeInChamber(type, chamber) : type,
     sort: str(sp, 'sort'),
@@ -55,7 +55,7 @@ export function parseMembersParams(sp: SearchParams): MembersParams {
     chamber: chamber === 'house' || chamber === 'senate' ? chamber : '',
     party: (['D', 'R', 'I'].includes(party) ? party : '') as MemberParty,
     status: current === 'true' ? 'current' : current === 'false' ? 'former' : current === 'all' ? 'all' : '',
-    congress: Math.min(num(sp, 'congress', CURRENT_CONGRESS), CURRENT_CONGRESS),
+    congress: Math.min(num(sp, 'congress', currentCongress()), currentCongress()),
     offset: num(sp, 'offset'),
   };
 }
@@ -70,7 +70,7 @@ export function parseVotesParams(sp: SearchParams): VotesParams & { key: string 
   const result = str(sp, 'result');
   const props = {
     chamber: (chamber === 'house' || chamber === 'senate' ? chamber : '') as VotesParams['chamber'],
-    congress: Math.min(num(sp, 'congress', CURRENT_CONGRESS), CURRENT_CONGRESS),
+    congress: Math.min(num(sp, 'congress', currentCongress()), currentCongress()),
     session: session === 1 || session === 2 ? session : 0,
     result: result === 'passed' || result === 'failed' ? result : '',
     sort: str(sp, 'sort') === 'margin' ? 'margin' : '',
@@ -82,7 +82,7 @@ export function parseVotesParams(sp: SearchParams): VotesParams & { key: string 
 // current one.
 export function parseCongressParam(value: string | null | undefined): number {
   const c = Number(value);
-  return Number.isInteger(c) && c >= FIRST_CONGRESS && c <= CURRENT_CONGRESS ? c : CURRENT_CONGRESS;
+  return Number.isInteger(c) && c >= FIRST_CONGRESS && c <= currentCongress() ? c : currentCongress();
 }
 
 // /search?q=&congress=: "go to a record" (the API has no full-text search). congress is the
@@ -97,7 +97,7 @@ export type FingerprintParams = { congress: number; scope: FPScope; area: string
 export function parseFingerprintRoute(p: PathParams, sp: SearchParams): (FingerprintParams & { key: string }) | null {
   const c = p1(p, 'congress');
   const congress = Number(c);
-  if (!/^\d+$/.test(c) || congress < FIRST_CONGRESS || congress > CURRENT_CONGRESS) return null;
+  if (!/^\d+$/.test(c) || congress < FIRST_CONGRESS || congress > currentCongress()) return null;
   const party = str(sp, 'party').toUpperCase();
   const state = str(sp, 'state').toUpperCase();
   const chamber = str(sp, 'chamber').toLowerCase();

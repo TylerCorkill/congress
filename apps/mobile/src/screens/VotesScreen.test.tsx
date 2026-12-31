@@ -5,9 +5,11 @@ import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import { pressInAll, scrollAndRefresh, tapAll } from '@congress/test-utils/fixtures/mobile-helpers';
 import { houseVoteEnvelope, houseVoteListItem, houseVoteListItemAmendment, houseVoteListItemSparse, houseVotesEnvelope } from '@congress/test-utils/fixtures/houseVotes';
 import { rollCall, voteMember, senateVoteList, senateVoteListItem } from '@congress/test-utils/fixtures/senate';
-import { CURRENT_CONGRESS as C } from '@congress/core/format';
+import { currentCongress } from '@congress/core/format';
 import { parseVotesParams } from '@congress/core/routeParams';
 import { VotesScreen } from './VotesScreen';
+
+const C = currentCongress();
 
 jest.mock('~/charts', () => require('@congress/test-utils/fixtures/mobile-stubs').stubCharts(jest.requireActual('~/charts')));
 

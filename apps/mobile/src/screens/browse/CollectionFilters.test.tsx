@@ -3,7 +3,7 @@ import { afterEach, describe, expect, jest, test } from '@jest/globals';
 import { Dimensions, Pressable, type ScaledSize } from 'react-native';
 import { fireEvent, renderWithStore, screen, waitFor } from '@congress/test-utils/native';
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
-import { CURRENT_CONGRESS as C } from '@congress/core/format';
+import { currentCongress } from '@congress/core/format';
 import { CollectionScreen } from './BrowseScreens';
 
 // A collection's filters: the segmented sub-filter, the Congress picker and the header pieces that depend on the section.
@@ -12,6 +12,8 @@ jest.mock('@congress/core/sections', () => {
   return { ...actual, sectionOfCollection: jest.fn(actual.sectionOfCollection) };
 });
 import { sectionOfCollection } from '@congress/core/sections';
+
+const C = currentCongress();
 
 let stub: FetchStub;
 afterEach(() => {

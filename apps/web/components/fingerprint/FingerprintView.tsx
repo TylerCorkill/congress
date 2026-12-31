@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useEffect, useRef, type ReactNode } from 'react';
 import { Button, ComboBox, LinkButton, Pagination, Party, ProgressBar, SegmentedControl, Select } from '@congress/ui';
 import type { FPBill } from '@congress/core/fingerprint';
-import { CURRENT_CONGRESS, displayName, fmtDate, label as billLabel, PAGE_SIZE, PARTY_NAME, STATES, type PartyKey } from '@congress/core/format';
+import { currentCongress, displayName, fmtDate, label as billLabel, PAGE_SIZE, PARTY_NAME, STATES, type PartyKey } from '@congress/core/format';
 import { billHref, memberHref } from '@congress/core/routes';
 import { useFingerprintView, type FingerprintParams } from '@congress/core/views/fingerprint';
 import { BillStage } from '../bills';
@@ -137,7 +137,7 @@ export function FingerprintView(props: FingerprintParams) {
           )}
           {progress && (
             <p className="m-0 text-small text-muted">
-              The first load of a Congress reads every member’s sponsored legislation from congress.gov, which can take ten minutes; you can leave this page and come back. After that it’s cached on the server ({congress === CURRENT_CONGRESS ? 'for a day' : 'for 30 days'}).
+              The first load of a Congress reads every member’s sponsored legislation from congress.gov, which can take ten minutes; you can leave this page and come back. After that it’s cached on the server ({congress === currentCongress() ? 'for a day' : 'for 30 days'}).
             </p>
           )}
         </Panel>

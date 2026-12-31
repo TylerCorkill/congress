@@ -5,7 +5,7 @@ import { congressApi, useGetMembersByStateCodeQuery } from '@congress/api/genera
 import type { MemberListItem } from '@congress/api/types';
 import { allPages, useAsync, useRefresh } from '../fetching';
 import { FIRST_CONGRESS } from '../fingerprint';
-import { CURRENT_CONGRESS, congressFirstYear, ordinal, PAGE_SIZE, PARTY_NAME, partyKey, STATES } from '../format';
+import { currentCongress, congressFirstYear, ordinal, PAGE_SIZE, PARTY_NAME, partyKey, STATES } from '../format';
 import { useNavigator } from '../nav';
 import type { MemberStatus, MembersParams } from '../routeParams';
 import { memberHref, withParams } from '../routes';
@@ -46,7 +46,7 @@ export function useMembersView({ state, chamber, party, status: statusParam, con
   // The "Go to Bioguide ID" field.
   const [bio, setBio] = useState('');
   // A past Congress's list would be mostly former members, so it shows everyone by default.
-  const status: Exclude<MemberStatus, ''> = statusParam || (state || congress === CURRENT_CONGRESS ? 'current' : 'all');
+  const status: Exclude<MemberStatus, ''> = statusParam || (state || congress === currentCongress() ? 'current' : 'all');
 
   // A state's current delegation fits in one page (California: 54). currentMember=false
   // lists current and former members alike; "Former" is filtered below.
@@ -85,7 +85,7 @@ export function useMembersView({ state, chamber, party, status: statusParam, con
   }, [loaded, status, chamber, party, state, congress]);
   const page = list.slice(offset, offset + PAGE_SIZE);
 
-  const base = { state, chamber, party, current: currentParam(statusParam), congress: congress === CURRENT_CONGRESS ? '' : congress };
+  const base = { state, chamber, party, current: currentParam(statusParam), congress: congress === currentCongress() ? '' : congress };
   const href = (o: Record<string, unknown>) => withParams('/members', { ...base, ...o });
   const go = (o: Record<string, unknown>) => nav.push(href({ ...o, offset: '' }), { scroll: false });
 

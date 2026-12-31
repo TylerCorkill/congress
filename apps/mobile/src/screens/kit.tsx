@@ -5,7 +5,7 @@ import { Stack, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { citationSegments } from '@congress/core/citations';
 import { useNavigator } from '@congress/core/nav';
-import { CURRENT_CONGRESS, congressFirstYear, ordinal } from '@congress/core/format';
+import { congressesSince, congressFirstYear, currentCongress, ordinal } from '@congress/core/format';
 import { withParams } from '@congress/core/routes';
 import { useDemoKey, useFetchedAt, useLastFetched, useRateLimit } from '@congress/core/store';
 import type { Chip, Crumb, LinkedGroup } from '@congress/core/ui';
@@ -452,16 +452,15 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
 
 // The web masthead's Congress picker, for the lists that take ?congress= (Bills, Members,
 // Votes) and Search: keeps the other params, drops the paging.
-const CONGRESSES = Array.from({ length: CURRENT_CONGRESS - 92 }, (_, i) => CURRENT_CONGRESS - i);
 export function CongressPicker({ path, congress }: { path: string; congress: number }) {
   const nav = useNavigator();
   const sp = useLocalSearchParams<Record<string, string>>();
   return (
     <Select
       label="Congress"
-      options={CONGRESSES.map((c) => ({ id: String(c), label: `${ordinal(c)} (${congressFirstYear(c)}–${congressFirstYear(c) + 2})` }))}
+      options={congressesSince(93).map((c) => ({ id: String(c), label: `${ordinal(c)} (${congressFirstYear(c)}–${congressFirstYear(c) + 2})` }))}
       value={String(congress)}
-      onChange={(c) => nav.push(withParams(path, { ...sp, offset: '', congress: Number(c) === CURRENT_CONGRESS ? '' : c }), { scroll: false })}
+      onChange={(c) => nav.push(withParams(path, { ...sp, offset: '', congress: Number(c) === currentCongress() ? '' : c }), { scroll: false })}
     />
   );
 }

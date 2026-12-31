@@ -2,7 +2,7 @@
 
 import { useCallback, useMemo, useState } from 'react';
 import { useAsync, useRefresh } from '../fetching';
-import { CURRENT_CONGRESS, lc, ordinal, PAGE_SIZE } from '../format';
+import { currentCongress, lc, ordinal, PAGE_SIZE } from '../format';
 import { useNavigator, type NavigateOptions } from '../nav';
 import { withParams } from '../routes';
 import { SECTIONS, sectionOfCollection, type SectionTab } from '../sections';
@@ -50,7 +50,7 @@ export function useCollectionView(colKey: string, params: Record<string, string>
   const nav = useNavigator();
   const dispatch = useAppDispatch();
   const asked = Number(params.congress);
-  const wanted = Number.isInteger(asked) && asked >= 1 && asked <= CURRENT_CONGRESS ? asked : CURRENT_CONGRESS;
+  const wanted = Number.isInteger(asked) && asked >= 1 && asked <= currentCongress() ? asked : currentCongress();
   const congress = col.minCongress ? Math.max(wanted, col.minCongress) : 0;
   const sub = col.sub && col.sub.options.some(([v]) => v === params[col.sub!.param]) ? params[col.sub.param] : '';
   const offset = Number(params.offset) || 0;
@@ -62,7 +62,7 @@ export function useCollectionView(colKey: string, params: Record<string, string>
   const [clearSignal, setClearSignal] = useState(0);
 
   const hrefWith = (o: Record<string, unknown>) =>
-    withParams(`/browse/${colKey}`, { congress: congress && congress !== CURRENT_CONGRESS ? congress : '', ...(col.sub ? { [col.sub.param]: sub } : {}), ...o });
+    withParams(`/browse/${colKey}`, { congress: congress && congress !== currentCongress() ? congress : '', ...(col.sub ? { [col.sub.param]: sub } : {}), ...o });
 
   const [n, bump] = useRefresh();
   const q = useAsync(() => col.list(dispatch, { congress, sub, offset, limit: size, force: n > 0 }), [colKey, congress, sub, offset, size, n]);

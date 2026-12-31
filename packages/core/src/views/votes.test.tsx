@@ -4,7 +4,7 @@ import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import { renderHookWithStore } from '@congress/test-utils/render';
 import { houseVoteEnvelope, houseVoteListItem, houseVoteListItemAmendment, houseVoteListItemSparse, houseVotesEnvelope } from '@congress/test-utils/fixtures/houseVotes';
 import { rollCall, voteMember, senateVoteList, senateVoteListEmpty } from '@congress/test-utils/fixtures/senate';
-import { CURRENT_CONGRESS, congressFirstYear } from '../format';
+import { currentCongress, congressFirstYear } from '../format';
 import { parseVotesParams } from '../routeParams';
 import { useVotesView, VOTES_PAGE } from './votes';
 
@@ -14,7 +14,7 @@ afterEach(() => {
   jest.useRealTimers();
 });
 
-const C = CURRENT_CONGRESS;
+const C = currentCongress();
 const params = (sp: Record<string, string> = {}) => parseVotesParams({ congress: String(C), ...sp });
 // Fake only the clock (Date), so waitFor and timers keep working.
 const clock = (ms: number) =>

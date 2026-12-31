@@ -3,7 +3,7 @@ import { act, waitFor } from '@testing-library/react';
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import { renderHookWithStore } from '@congress/test-utils/render';
 import { billDetail, billDetailSparse, billEnvelope, billListItem, billListItemSparse, billsEnvelope } from '@congress/test-utils/fixtures/bills';
-import { CURRENT_CONGRESS } from '../format';
+import { currentCongress } from '../format';
 import { parseBillsParams } from '../routeParams';
 import { useBillsView } from './bills';
 
@@ -11,7 +11,7 @@ let stub: FetchStub;
 afterEach(() => stub?.restore());
 
 const params = (sp: Record<string, string> = {}) => parseBillsParams(sp);
-const C = CURRENT_CONGRESS;
+const C = currentCongress();
 
 const items = [
   billListItem({ number: '1', latestAction: { actionDate: '2025-01-01', text: 'Older action' } }),

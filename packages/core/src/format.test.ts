@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, jest, test } from '@jest/globals';
 import {
-  AMDT_LABEL, BILL_TYPES, CURRENT_CONGRESS, DAY_MS, PARTY_NAME, STATES, TYPE_LABEL, TYPE_NAME, amdtLabel, clip, congressFirstYear, congressStart, dateTime,
+  AMDT_LABEL, BILL_TYPES, DAY_MS, PARTY_NAME, STATES, TYPE_LABEL, TYPE_NAME, amdtLabel, clip, congressesSince, congressFirstYear, congressStart, currentCongress, dateTime,
   day, daysBetween, displayName, fmtDate, fmtDay, fmtMonthDay, isBillChamber, isBillType, join, label, lc, legLabel, longDay, median, ordinal, partyKey,
   plural, safeUrl, stateCode, stripTags, toT, todayIso, typeInChamber, uniqBy,
 } from './format';
@@ -9,25 +9,25 @@ afterEach(() => {
   jest.useRealTimers();
 });
 
-describe('CURRENT_CONGRESS (computed at module load)', () => {
-  const at = async (iso: string) => {
-    jest.useFakeTimers({ now: new Date(iso) });
-    let value = 0;
-    await jest.isolateModulesAsync(async () => {
-      value = (await import('./format')).CURRENT_CONGRESS;
-    });
-    return value;
-  };
+describe('currentCongress', () => {
   test.each([
-    ['2025-01-02T12:00:00Z', 119],
-    ['2026-12-31T12:00:00Z', 119],
-    ['2027-06-01T12:00:00Z', 120],
-    ['2023-01-01T12:00:00Z', 118],
-  ])('%s is the %ith Congress', async (iso, c) => {
-    expect(await at(iso)).toBe(c);
+    ['2026-01-01T12:00:00Z', 119],
+    ['2026-01-04T12:00:00Z', 119],
+    ['2026-12-31T23:59:59Z', 119],
+    ['2027-01-01T00:00:00Z', 119],
+    ['2027-01-03T16:59:59Z', 119], // 11:59:59 Eastern
+    ['2027-01-03T17:00:00Z', 120], // noon Eastern
+    ['2027-01-04T12:00:00Z', 120],
+    ['2027-12-31T12:00:00Z', 120],
+    ['2028-01-01T12:00:00Z', 120],
+  ])('%s is in the %ith Congress', (iso, c) => {
+    expect(currentCongress(Date.parse(iso))).toBe(c);
   });
-  test('the statically imported value is a plausible Congress', () => {
-    expect(CURRENT_CONGRESS).toBeGreaterThanOrEqual(119);
+  test('reads the clock on each call, so a running server moves on by itself', () => {
+    jest.useFakeTimers({ now: new Date('2027-01-03T16:59:59Z') });
+    expect([currentCongress(), congressesSince(118)]).toEqual([119, [119, 118]]);
+    jest.setSystemTime(new Date('2027-01-03T17:00:00Z'));
+    expect([currentCongress(), congressesSince(118)]).toEqual([120, [120, 119, 118]]);
   });
 });
 

@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { cacheDir, cached, currentCongress, DAY, HOUR, MINUTE, readCached, ttlFor } from './cache';
+import { cacheDir, cached, DAY, HOUR, MINUTE, readCached, ttlFor } from './cache';
 import { serverTest } from './testkit';
 
 const t = serverTest();
@@ -32,11 +32,11 @@ describe('ttlFor', () => {
   });
 });
 
-test('currentCongress', () => {
-  jest.useFakeTimers({ now: new Date('2025-01-03T12:00:00Z') });
-  expect(currentCongress()).toBe(119);
-  jest.setSystemTime(new Date('2027-01-01T00:00:00Z'));
-  expect(currentCongress()).toBe(120);
+test('a fingerprint keeps its short life until the next Congress starts', () => {
+  jest.useFakeTimers({ now: new Date('2027-01-02T12:00:00Z') });
+  expect(ttlFor('fingerprint/v3/119')).toBe(DAY);
+  jest.setSystemTime(new Date('2027-01-03T17:00:00Z'));
+  expect(ttlFor('fingerprint/v3/119')).toBe(30 * DAY);
 });
 
 describe('cacheDir', () => {
