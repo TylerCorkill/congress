@@ -82,7 +82,7 @@ export function Pagination({
           <Text token="control" tone="muted">
             Per page
           </Text>
-          <Select aria-label="Results per page" options={sizes.map((n) => ({ id: String(n), label: String(n) }))} value={String(size)} onChange={(v) => onSizeChange(Number(v))} triggerStyle={{ paddingHorizontal: 12 }} />
+          <Select aria-label="Results per page" options={sizes.map((n) => ({ id: String(n), label: String(n) }))} value={String(size)} onChange={(v) => onSizeChange(Number(v))} />
         </View>
       )}
     </View>

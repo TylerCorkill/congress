@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
+import { screen, userEvent, within } from 'storybook/test';
 import { ComboBox, Select, type Option } from './Select';
 
 const meta = {
@@ -69,3 +70,29 @@ function ComboDemo() {
   return <ComboBox label="State" options={states} value={v} onChange={setV} placeholder="Type a state…" className="w-64" />;
 }
 export const Combo: Story = { args, render: () => <ComboDemo /> };
+
+export const Navy: Story = {
+  args,
+  render: () => (
+    <div className="flex flex-wrap gap-3 bg-navy p-4">
+      <Select tone="navy" label="Congress" options={congresses} value="119" onChange={() => {}} className="w-64" />
+      <Select tone="navy" aria-label="State" options={states} value={null} onChange={() => {}} placeholder="Choose a state…" className="w-64" />
+    </div>
+  ),
+};
+
+const long: Option<string>[] = [
+  { id: 'a', label: 'All committees' },
+  { id: 'b', label: 'Committee on Commerce, Science, and Transportation: Subcommittee on Consumer Protection, Technology, and Data Privacy' },
+  { id: 'c', label: 'Committee on the Judiciary', disabled: true },
+];
+export const LongOption: Story = { args, render: () => <SelectDemo label="Committee" options={long} initial="b" /> };
+
+export const OpenList: Story = {
+  args,
+  render: () => <SelectDemo label="Committee" options={long} initial="a" />,
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole('button', { name: /Committee/ }));
+    await screen.findByRole('listbox');
+  },
+};

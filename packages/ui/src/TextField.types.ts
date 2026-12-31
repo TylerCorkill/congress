@@ -6,7 +6,7 @@ import type { FieldTone } from './classes';
 // the web props accept these.
 
 export type FieldProps = {
-  /** Visible caps label; give aria-label instead when there is none. */
+  /** Visible label; give aria-label instead when there is none. */
   label?: ReactNode;
   description?: ReactNode;
   placeholder?: string;

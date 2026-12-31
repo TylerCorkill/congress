@@ -12,9 +12,9 @@ import {
   Select as RACSelect,
   SelectValue,
 } from 'react-aria-components';
-import { Check, ChevronDown } from './icons';
+import { ChevronDown } from './icons';
 import type { Option, PickerProps } from './Select.types';
-import { cx, fieldBox, fieldBoxFor, fieldLabel, fieldLabelFor, focusRing, focusRingFor, inputFocus, listItem, popover } from './styles';
+import { cx, fieldBox, fieldBoxFor, fieldLabel, fieldLabelFor, focusRingFor, focusRingInset, inputFocus, listItem, popover } from './styles';
 
 export type { Option, PickerProps };
 
@@ -29,12 +29,7 @@ function OptionList<K extends string>({ options }: { options: Option<K>[] }) {
       <ListBox items={options.map((o) => ({ ...o, id: enc(o.id)! }))} className="outline-hidden">
         {(o) => (
           <ListBoxItem id={o.id} textValue={o.label} className={listItem}>
-            {({ isSelected }) => (
-              <>
-                <span className="flex-1">{o.label}</span>
-                {isSelected && <Check />}
-              </>
-            )}
+            {o.label}
           </ListBoxItem>
         )}
       </ListBox>
@@ -55,7 +50,7 @@ export function Select<K extends string>({ label, options, value, onChange, plac
       disabledKeys={disabledKeys(options)}
       placeholder={placeholder}
       isDisabled={isDisabled}
-      className={cx('flex flex-col gap-1', className)}
+      className={cx('flex flex-col gap-2', className)}
     >
       {label && <Label className={fieldLabelFor(tone)}>{label}</Label>}
       <Button className={`${fieldBoxFor(tone)} flex cursor-pointer items-center gap-2 text-left ${focusRingFor(tone)}`}>
@@ -78,12 +73,12 @@ export function ComboBox<K extends string>({ label, options, value, onChange, pl
       disabledKeys={disabledKeys(options)}
       isDisabled={isDisabled}
       menuTrigger="focus"
-      className={cx('flex flex-col gap-1', className)}
+      className={cx('flex flex-col gap-2', className)}
     >
       {label && <Label className={fieldLabel}>{label}</Label>}
       <div className="relative flex">
-        <Input placeholder={placeholder} className={`${fieldBox} ${inputFocus} w-full pr-9`} />
-        <Button className={`absolute inset-y-0 right-0 flex w-9 cursor-pointer items-center justify-center rounded-r-control border-0 bg-transparent text-muted ${focusRing}`}>
+        <Input placeholder={placeholder} className={`${fieldBox} ${inputFocus} w-full pr-12`} />
+        <Button className={`absolute inset-y-0 right-0 flex w-11 cursor-pointer items-center justify-center border-0 bg-transparent text-muted data-disabled:cursor-default ${focusRingInset}`}>
           <ChevronDown />
         </Button>
       </div>
