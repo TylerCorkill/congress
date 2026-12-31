@@ -30,7 +30,7 @@ export function CommitteeScreen({ chamber, code, tab: tabParam, offset }: { cham
               m.parent && (
                 <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 6 }}>
                   <Text tone="muted">Subcommittee of</Text>
-                  <LinkText href={m.parent.href} token="body">
+                  <LinkText href={m.parent.href} token="body" inline>
                     {m.parent.label}
                   </LinkText>
                 </View>
