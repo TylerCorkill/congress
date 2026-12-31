@@ -1,6 +1,8 @@
-import { View, type StyleProp, type ViewStyle } from 'react-native';
+import { useEffect } from 'react';
+import { AccessibilityInfo, Platform, View, type StyleProp, type ViewStyle } from 'react-native';
 import { cardClass } from './classes';
 import { hasBody, hasValue, type CardProps, type ErrorBoxProps, type FactProps, type FactsProps, type NoticeProps, type NoticeTone, type SectionProps } from './Card.types';
+import { textOf } from './native/label';
 import { boxChildren, inText, Text } from './native/Text';
 import { useTheme } from './native/theme';
 
@@ -65,6 +67,11 @@ export function Facts({ children, style }: FactsProps & Styled) {
 /** A message in an outlined box, with no status colour; an urgent one is announced as an alert. */
 export function Notice({ tone, urgent = tone === 'danger', title, action, children, style }: NoticeProps & Styled) {
   const t = useTheme();
+  // accessibilityLiveRegion is Android only; VoiceOver is told directly.
+  const announcement = urgent ? [textOf(title), textOf(children)].filter(Boolean).join(', ') : '';
+  useEffect(() => {
+    if (announcement && Platform.OS === 'ios') AccessibilityInfo.announceForAccessibility(announcement);
+  }, [announcement]);
   return (
     <View
       accessibilityRole={urgent ? 'alert' : 'summary'}
