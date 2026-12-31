@@ -77,7 +77,7 @@ export function stateTiles(fp: Fingerprint, members: FPMember[], bills: FPBill[]
     const people = served.get(code) || 0;
     const per = people ? n / people : null;
     const value = measure === 'per' ? per : people ? n : null;
-    const text = value == null ? undefined : measure === 'per' ? (per! >= 10 ? Math.round(per!).toString() : per!.toFixed(1)) : n.toLocaleString();
+    const text = value == null ? undefined : measure === 'per' ? per!.toFixed(1) : n.toLocaleString();
     const label = people
       ? `${stateName(code)}: ${n.toLocaleString()} bill${n === 1 ? '' : 's'} from ${people} ${people === 1 ? one : who}, ${(n / people).toFixed(1)} per member`
       : `${stateName(code)}: ${none}`;

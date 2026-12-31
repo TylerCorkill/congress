@@ -9,6 +9,7 @@ import {
   fingerprintTiles,
   fingerprintTitle,
   independentsNote,
+  memberBillsLine,
   outcomeCounts,
   partyLinkLabel,
   sectionWords,
@@ -190,6 +191,8 @@ describe('the sections below', () => {
     expect(both.members).toMatchObject({ title: 'Texas Republicans', empty: 'No members listed yet.' });
   });
   test('links, independents, filters and the last line', () => {
+    expect(memberBillsLine(1, 'Senate')).toBe('1 bill, Senate');
+    expect(memberBillsLine(1200, 'House, At-large')).toBe('1,200 bills, House, At-large');
     expect(partyLinkLabel('D')).toBe('Democrats’ fingerprint');
     expect(independentsNote(1)).toBe('Independents sponsored 1 bill, not shown here.');
     expect(independentsNote(1200)).toBe('Independents sponsored 1,200 bills, not shown here.');

@@ -103,7 +103,7 @@ describe('stateTiles', () => {
     expect(get(tiles, 'NY')).toMatchObject({ value: 1, text: '1.0', label: 'New York: 1 bill from 1 member, 1.0 per member' });
     expect(get(tiles, 'TX')).toMatchObject({ value: null, text: undefined, label: 'Texas: no members in the delegation' });
     const solo = stateTiles(fp(bills), [MEMBERS[0]], bills, '', 'per', href);
-    expect(get(solo, 'CA')).toMatchObject({ value: 14, text: '14' });
+    expect(get(solo, 'CA')).toMatchObject({ value: 14, text: '14.0' });
   });
 
   test('a new Congress whose member list is still filling in says "listed yet", not "none"', () => {
