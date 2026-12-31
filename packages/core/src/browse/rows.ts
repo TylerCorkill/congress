@@ -81,6 +81,23 @@ export function listRows<T, D>(items: T[], cfg: RowConfig<T, D>, details: Map<st
   return needle ? rows.filter(({ r }) => rowText(r).includes(needle)) : rows;
 }
 
+/** A row as the record list draws it (ListRecord in @congress/ui): the same fields on the web and on phones. */
+export const recordOf = ({ k, r, pending }: ListRow) => {
+  const loading = pending && !r.title;
+  return {
+    key: k,
+    number: r.num || '',
+    // while the detail is on its way, a row without a title of its own goes by its number
+    title: r.title || r.fallback || (loading && r.num) || 'Untitled',
+    href: r.href || undefined,
+    meta: r.line || undefined,
+    status: r.status || undefined,
+    date: r.date || undefined,
+    testID: 'collection-row',
+    loading,
+  };
+};
+
 // ---------- shared meta lines ----------
 
 // "Jan 3, 2025 · Referred to committee": a latest action as a meta line (none without text).

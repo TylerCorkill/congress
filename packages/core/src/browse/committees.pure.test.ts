@@ -8,12 +8,16 @@ describe('committeeBillRows', () => {
     expect(committeeBillRows.keyOf?.(b, 0)).toBe('119-hr-12');
     expect(committeeBillRows.enrich?.(b)).toEqual(expect.any(Function));
   });
+  test('a row without a Congress has no line', () => {
+    expect(committeeBillRows.row({ type: 'S', number: '1' }).line).toBeUndefined();
+  });
   test('row', () => {
     const b = { congress: 119, type: 'HR', number: '12', relationshipType: 'Referred to', actionDate: '2025-02-03T00:00:00Z' };
     expect(committeeBillRows.row(b, { bill: { title: 'T' } })).toEqual({
       href: '/bill/119/hr/12', num: 'H.R. 12', title: 'T', meta: 'Referred to · Feb 3, 2025 · 119th Congress',
+      line: '119th Congress', status: 'Referred to', date: expect.stringMatching(/^Feb 3/),
     });
-    expect(committeeBillRows.row({ congress: 119, type: 'S', number: '1' })).toEqual({ href: '/bill/119/s/1', num: 'S. 1', title: undefined, meta: '119th Congress' });
+    expect(committeeBillRows.row({ congress: 119, type: 'S', number: '1' })).toEqual({ href: '/bill/119/s/1', num: 'S. 1', title: undefined, meta: '119th Congress', line: '119th Congress', date: '' });
   });
 });
 

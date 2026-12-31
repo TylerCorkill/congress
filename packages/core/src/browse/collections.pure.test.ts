@@ -269,11 +269,11 @@ describe('reports', () => {
     const r = { congress: 119, type: 'HRPT', number: 5, part: 2, citation: 'H. Rept. 119-5' };
     const associatedBill = [{ type: 'HRES', number: '1700' }, { type: 'HR', number: '1' }, { type: 'HR', number: '1' }];
     expect(c.row(r, { committeeReports: [{ title: 'T', issueDate: '2025-02-03', committees: [{ name: 'A' }, { name: 'B' }], isConferenceReport: true, associatedBill }] })).toEqual({
-      href: '/committee-report/119/hrpt/5', num: 'H. Rept. 119-5', title: 'T', line: 'Accompanies H.Res. 1700 and H.R. 1, conference report, part 2', date: 'Feb 3, 2025', meta: 'Feb 3, 2025 · A, B · part 2', side: [{ label: 'Conference' }],
+      href: '/committee-report/119/hrpt/5', num: 'H. Rept. 119-5', title: 'T', fallback: 'Report 5', line: 'Accompanies H.Res. 1700 and H.R. 1, conference report, part 2', date: 'Feb 3, 2025', meta: 'Feb 3, 2025 · A, B · part 2', side: [{ label: 'Conference' }],
     });
   });
   test('row without detail', () => {
-    expect(c.row({ congress: 119, type: 'SRPT', number: 5, part: 1 })).toMatchObject({ title: undefined, meta: '', side: [], line: '', date: '' });
+    expect(c.row({ congress: 119, type: 'SRPT', number: 5, part: 1 })).toMatchObject({ title: undefined, fallback: 'Report 5', meta: '', side: [], line: '', date: '' });
     expect(c.row({ congress: 119, type: 'HRPT', number: 5 }, { committeeReports: [{ isConferenceReport: true }] }).line).toBe('Conference report');
   });
   test('shared with reportRows', () => {
@@ -390,10 +390,10 @@ describe('requirements', () => {
     expect(c.keyOf?.({ number: 8070 }, 0)).toBe('8070');
     expect(c.enrich?.({ number: 8070 })).toEqual(expect.any(Function));
     expect(c.row({ number: 8070 }, { houseRequirement: { nature: 'Some nature', submittingAgency: 'Agency', frequency: 'Annual', activeRecord: true } })).toEqual({
-      href: '/house-requirement/8070', num: '8070', title: 'Some nature', line: 'Agency', status: 'Active', meta: 'Agency · Annual', side: [],
+      href: '/house-requirement/8070', num: '8070', title: 'Some nature', fallback: 'Requirement 8070', line: 'Agency', status: 'Active', meta: 'Agency · Annual', side: [],
     });
     expect(c.row({ number: 1 }, { houseRequirement: { activeRecord: false } })).toMatchObject({ status: 'Inactive', side: [{ label: 'Inactive' }] });
-    expect(c.row({ number: 1 })).toMatchObject({ title: undefined, meta: '', side: [], line: undefined, status: undefined });
+    expect(c.row({ number: 1 })).toMatchObject({ title: undefined, fallback: 'Requirement 1', meta: '', side: [], line: undefined, status: undefined });
   });
 });
 

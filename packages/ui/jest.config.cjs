@@ -41,6 +41,7 @@ module.exports = {
     '!src/SegmentedControl.types.ts',
     '!src/Select.types.ts',
     '!src/StateTileMap.types.ts',
+    '!src/PageTitle.types.ts',
     '!src/StatTiles.types.ts',
     '!src/TextField.types.ts',
     '!src/Tooltip.types.ts',
