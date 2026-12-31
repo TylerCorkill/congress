@@ -61,6 +61,11 @@ describe('billRowMeta', () => {
     [{ sponsor: { ...sponsor, middleName: 'W.' }, supporters: 1 }, 'Glenn W. Thompson (R-PA), 1 supporter'],
     [{ sponsor: { fullName: 'Rep. Thompson, Glenn [R-PA-15]' }, supporters: 1234 }, 'Rep. Thompson, Glenn (R-PA), 1,234 supporters'],
     [{ sponsor: { firstName: 'Only', fullName: 'Committee on Rules' }, supporters: 0 }, 'Committee on Rules'],
+    [{ sponsor: { ...sponsor, firstName: 'EDDIE', lastName: 'JOHNSON', fullName: 'Rep. Johnson, Eddie Bernice [D-TX-30]', party: 'D', state: 'TX' }, supporters: 0 }, 'Eddie Bernice Johnson (D-TX)'],
+    [{ sponsor: { firstName: 'DONALD', lastName: 'PAYNE', fullName: 'Rep. Payne, Donald M., Jr. [D-NJ-10]' }, supporters: 0 }, 'Donald M. Payne, Jr. (D-NJ)'],
+    [{ sponsor: { firstName: 'JANE', lastName: 'DOE' }, supporters: 0 }, 'JANE DOE'],
+    [{ sponsor: { firstName: 'JANE', lastName: 'DOE', fullName: 'Rep. Jane Doe' }, supporters: 0 }, 'Jane Doe'],
+    [{ sponsor: { firstName: 'J. D.', lastName: 'Vance', fullName: 'Sen. Vance, J. D. [R-OH]', party: 'R', state: 'OH' }, supporters: 0 }, 'J. D. Vance (R-OH)'],
     [{ supporters: 3 }, '3 supporters'],
     [{ supporters: 0 }, ''],
   ])('%j', (detail, out) => {

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from '@jest/globals';
 import userEvent from '@testing-library/user-event';
-import { renderWithStore, screen, waitFor, within } from '@congress/test-utils/render';
+import { act, renderWithStore, screen, waitFor, within } from '@congress/test-utils/render';
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import { billDetail, billDetailSparse, billEnvelope, billListItem, billListItemSparse, billsEnvelope } from '@congress/test-utils/fixtures/bills';
 import { currentCongress } from '@congress/core/format';
@@ -11,6 +11,16 @@ let stub: FetchStub;
 afterEach(() => stub?.restore());
 
 const params = (over: Partial<BillsParams> = {}): BillsParams => ({ congress: 119, chamber: '', type: '', sort: '', offset: 0, from: '', to: '', limit: 50, ...over });
+
+const more = () => screen.getByRole('button', { name: /^More filters/ });
+const openMore = async (user: ReturnType<typeof userEvent.setup>) => {
+  await user.click(more());
+  return within(screen.getByRole('group', { name: 'More filters' }));
+};
+const pick = async (user: ReturnType<typeof userEvent.setup>, select: RegExp, option: RegExp | string) => {
+  await user.click(within(screen.getByRole('group', { name: 'More filters' })).getByRole('button', { name: select }));
+  await user.click(await screen.findByRole('option', { name: option }));
+};
 
 const listRoutes = () => ({
   '/api/cg/bill/119': { body: billsEnvelope([billListItem(), billListItemSparse()], { pagination: { count: 120 } }) },
@@ -102,7 +112,7 @@ describe('BillsView', () => {
     stub = stubFetch(listRoutes());
     renderWithStore(<BillsView {...params()} />);
     await screen.findAllByText('A bill with little data');
-    const box = screen.getAllByRole('searchbox', { name: 'Filter this page' })[0];
+    const box = screen.getByRole('searchbox', { name: 'Filter this page' });
     await user.type(box, 'little data');
     expect(screen.queryByText('One Big Beautiful Bill Act')).toBeNull();
     await user.clear(box);
@@ -131,10 +141,13 @@ describe('BillsView', () => {
     unmount();
     renderWithStore(<BillsView {...params({ type: 'law' })} />);
     await screen.findAllByText('A law');
-    expect(screen.getAllByText('The laws list has no date filter.').length).toBeGreaterThan(0);
+    const panel = await openMore(userEvent.setup());
+    expect(panel.getByText('The laws list has no date filter.')).toBeInTheDocument();
+    expect(panel.getByLabelText('Updated from')).toBeDisabled();
+    expect(panel.getByLabelText('Updated to')).toBeDisabled();
   });
 
-  test('chips and Clear filters reflect the active filters', async () => {
+  test('chips and Clear reflect the active filters', async () => {
     stub = stubFetch({ '/api/cg/bill/118/hr': { body: billsEnvelope([billListItem({ congress: 118 })]) }, '/api/cg/bill/118/hr/1': { body: billEnvelope() } });
     renderWithStore(<BillsView {...params({ congress: 118, type: 'hr', from: '2024-01-02', to: '2024-03-04', sort: 'action' })} />);
     await screen.findAllByText('One Big Beautiful Bill Act');
@@ -142,7 +155,7 @@ describe('BillsView', () => {
     expect(screen.getByRole('link', { name: /Remove filter House bills/ })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Remove filter Updated since/ })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Remove filter Updated until/ })).toBeInTheDocument();
-    expect(screen.getAllByRole('link', { name: 'Clear filters' })[0]).toHaveAttribute('href', '/?congress=118');
+    expect(screen.getByRole('link', { name: 'Clear' })).toHaveAttribute('href', '/?congress=118');
   });
 
   test('changing the chamber, type, sort and page size navigates', async () => {
@@ -150,20 +163,56 @@ describe('BillsView', () => {
     stub = stubFetch(listRoutes());
     const { navigator } = renderWithStore(<BillsView {...params()} />);
     await screen.findAllByText('One Big Beautiful Bill Act');
+    const from = within(screen.getByRole('radiogroup', { name: 'From' }));
 
-    await user.click(screen.getAllByRole('radio', { name: 'House' })[0]);
+    await user.click(from.getByRole('radio', { name: 'House' }));
     expect(navigator.push).toHaveBeenLastCalledWith('/?chamber=house&type=hr', { scroll: false });
     // choosing the same chamber again does nothing
     navigator.push.mockClear();
-    await user.click(screen.getAllByRole('radio', { name: 'Both' })[0]);
+    await user.click(from.getByRole('radio', { name: 'Both' }));
     expect(navigator.push).not.toHaveBeenCalled();
 
-    await user.click(screen.getAllByRole('radio', { name: /Became law/ })[0]);
+    await openMore(user);
+    await pick(user, /Type$/, 'Became law');
     expect(navigator.push).toHaveBeenLastCalledWith('/?type=law', { scroll: false });
-
-    await user.click(screen.getAllByRole('button', { name: /Sort/ })[0]);
-    await user.click(await screen.findByRole('option', { name: /^Least recently updated/ }));
+    await pick(user, /Sort$/, /^Least recently updated/);
     expect(navigator.push).toHaveBeenLastCalledWith('/?sort=updated-asc', { scroll: false });
+    await pick(user, /Per page$/, '20');
+    expect(navigator.push).toHaveBeenLastCalledWith('/?limit=20', { scroll: false });
+    await pick(user, /Congress$/, new RegExp(`^${currentCongress() - 1}`));
+    expect(navigator.push).toHaveBeenLastCalledWith(`/?congress=${currentCongress() - 1}`, { scroll: false });
+  });
+
+  test('every address parameter is shown by its control', async () => {
+    const user = userEvent.setup();
+    stub = stubFetch({ '/api/cg/bill/118/hjres': { body: billsEnvelope([billListItem({ congress: 118, type: 'HJRES' })], { pagination: { count: 100 } }) } });
+    renderWithStore(
+      <BillsView {...params({ congress: 118, chamber: 'house', type: 'hjres', sort: 'action', from: '2024-01-02', to: '2024-03-04', limit: 20, offset: 20 })} />,
+      { config: { demoKey: true } },
+    );
+    await screen.findAllByText('One Big Beautiful Bill Act');
+    expect(screen.getByRole('radio', { name: 'House' })).toBeChecked();
+    const panel = await openMore(user);
+    expect(panel.getByRole('button', { name: /Type$/ })).toHaveTextContent('Joint resolutions (H.J.Res.)');
+    expect(panel.getByLabelText('Updated from')).toHaveValue('2024-01-02');
+    expect(panel.getByLabelText('Updated to')).toHaveValue('2024-03-04');
+    expect(panel.getByRole('button', { name: /Sort$/ })).toHaveTextContent('Latest action, newest');
+    expect(panel.getByRole('button', { name: /Per page$/ })).toHaveTextContent('20');
+    expect(panel.getByRole('button', { name: /Congress$/ })).toHaveTextContent('118th');
+    expect(screen.getByRole('link', { name: 'Previous page' })).toHaveAttribute(
+      'href',
+      '/?congress=118&chamber=house&type=hjres&sort=action&from=2024-01-02&to=2024-03-04&limit=20',
+    );
+  });
+
+  test('on the demo key the supporters sort is offered, disabled, with its reason', async () => {
+    const user = userEvent.setup();
+    stub = stubFetch(listRoutes());
+    renderWithStore(<BillsView {...params()} />, { config: { demoKey: true } });
+    await screen.findAllByText('One Big Beautiful Bill Act');
+    const panel = await openMore(user);
+    await user.click(panel.getByRole('button', { name: /Sort$/ }));
+    expect(await screen.findByRole('option', { name: 'Most supporters (this page) (needs API key)' })).toHaveAttribute('aria-disabled', 'true');
   });
 
   test('applying a date range navigates (on blur or Enter)', async () => {
@@ -171,13 +220,12 @@ describe('BillsView', () => {
     stub = stubFetch(listRoutes());
     const { navigator } = renderWithStore(<BillsView {...params()} />);
     await screen.findAllByText('One Big Beautiful Bill Act');
-    const [from] = screen.getAllByLabelText('From');
-    await user.type(from, '2025-01-02');
+    const panel = await openMore(user);
+    await user.type(panel.getByLabelText('Updated from'), '2025-01-02');
     await user.tab();
     expect(navigator.push).toHaveBeenLastCalledWith('/?from=2025-01-02', { scroll: false });
     navigator.push.mockClear();
-    const [to] = screen.getAllByLabelText('To');
-    await user.type(to, '2025-02-03{Enter}');
+    await user.type(panel.getByLabelText('Updated to'), '2025-02-03{Enter}');
     expect(navigator.push).toHaveBeenCalledWith('/?from=2025-01-02&to=2025-02-03', { scroll: false });
   });
 
@@ -186,35 +234,62 @@ describe('BillsView', () => {
     stub = stubFetch(listRoutes());
     const { navigator } = renderWithStore(<BillsView {...params()} />);
     await screen.findAllByText('One Big Beautiful Bill Act');
-    await user.click(screen.getAllByLabelText('From')[0]);
+    const panel = await openMore(user);
+    await user.click(panel.getByLabelText('Updated from'));
     await user.tab();
     expect(navigator.push).not.toHaveBeenCalled();
   });
 
-  test('the phone Filters dialog opens with the filters, shows the active count, and closes', async () => {
-    const user = userEvent.setup();
-    stub = stubFetch({ '/api/cg/bill/119/hr': { body: billsEnvelope([billListItem()]) }, '/api/cg/bill/119/hr/1': { body: billEnvelope() } });
-    renderWithStore(<BillsView {...params({ type: 'hr' })} />);
-    await screen.findAllByText('One Big Beautiful Bill Act');
-    const open = screen.getByRole('button', { name: /^Filters/ });
-    expect(within(open).getByText('1')).toBeInTheDocument();
-    await user.click(open);
-    const dialog = await screen.findByRole('dialog', { name: 'Filters' });
-    expect(within(dialog).getByRole('radio', { name: /House bills|Bills/ })).toBeInTheDocument();
-    await user.click(within(dialog).getByRole('button', { name: 'Done' }));
-    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
-  });
-
-  test('the Filters button has no count with no filters; a different page size is offered', async () => {
+  test('"More filters" opens and closes by keyboard, reports it, and stays open as the list reloads', async () => {
     const user = userEvent.setup();
     stub = stubFetch(listRoutes());
-    const { navigator } = renderWithStore(<BillsView {...params({ congress: currentCongress() })} />);
+    const { rerender } = renderWithStore(<BillsView {...params()} />);
     await screen.findAllByText('One Big Beautiful Bill Act');
-    expect(within(screen.getByRole('button', { name: /^Filters/ })).queryByText('active')).toBeNull();
-    const perPage = within(screen.getByRole('complementary', { name: 'Filters' })).getByRole('button', { name: /Per page/ });
-    await user.click(perPage);
-    await user.click(await screen.findByRole('option', { name: '20' }));
-    expect(navigator.push).toHaveBeenLastCalledWith(expect.stringContaining('limit=20'), { scroll: false });
+    // one set of filters, and it starts closed
+    expect(screen.queryByRole('group', { name: 'More filters' })).toBeNull();
+    expect(screen.queryByRole('complementary')).toBeNull();
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(screen.getAllByRole('searchbox', { name: 'Filter this page' })).toHaveLength(1);
+    expect(more()).toHaveAttribute('aria-expanded', 'false');
+    act(() => more().focus());
+    await user.keyboard('{Enter}');
+    expect(more()).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('group', { name: 'More filters' })).toHaveAttribute('id', more().getAttribute('aria-controls'));
+    rerender(<BillsView {...params({ from: '2025-01-01' })} />);
+    expect(more()).toHaveAttribute('aria-expanded', 'true');
+    // the date boxes follow the address
+    expect(screen.getByLabelText('Updated from')).toHaveValue('2025-01-01');
+    act(() => more().focus());
+    await user.keyboard(' ');
+    expect(screen.queryByRole('group', { name: 'More filters' })).toBeNull();
+  });
+
+  test.each([
+    ['nothing', {}, 'More filters'],
+    ['a chamber and its own first type', { chamber: 'house', type: 'hr' }, 'More filters'],
+    ['another type of a chamber', { chamber: 'house', type: 'hres' }, 'More filters, 1 on'],
+    ['a sort and a page size', { sort: 'action', limit: 20 }, 'More filters, 2 on'],
+    ['everything', { congress: 118, type: 'hr', sort: 'action', limit: 100, from: '2024-01-01', to: '2024-02-01' }, 'More filters, 6 on'],
+    ['laws, which take no dates', { type: 'law', from: '2024-01-01', to: '2024-02-01' }, 'More filters, 1 on'],
+  ] as const)('the button counts %s', (_, over, name) => {
+    stub = stubFetch();
+    renderWithStore(<BillsView {...params(over)} />);
+    expect(more()).toHaveAccessibleName(name);
+  });
+
+  test('"Clear" goes to the plain list for the Congress and empties the search', async () => {
+    const user = userEvent.setup();
+    stub = stubFetch(listRoutes());
+    renderWithStore(<BillsView {...params()} />);
+    await screen.findAllByText('One Big Beautiful Bill Act');
+    expect(screen.queryByRole('link', { name: 'Clear' })).toBeNull();
+    const box = screen.getByRole('searchbox', { name: 'Filter this page' });
+    await user.type(box, 'little');
+    const clear = screen.getByRole('link', { name: 'Clear' });
+    expect(clear).toHaveAttribute('href', '/');
+    await user.click(clear);
+    expect(box).toHaveValue('');
+    expect(screen.queryByRole('link', { name: 'Clear' })).toBeNull();
   });
 });
 
@@ -256,7 +331,7 @@ describe('BillsView: the count line, loading and paging', () => {
     });
     renderWithStore(<BillsView {...params()} />);
     await screen.findByText(/Jodey C. Arrington/);
-    const box = screen.getAllByRole('searchbox', { name: 'Filter this page' })[0];
+    const box = screen.getByRole('searchbox', { name: 'Filter this page' });
     const region = screen.getAllByRole('status')[0];
     for (const [typed, title] of [
       ['it became law', 'One Big Beautiful Bill Act'], // the sentence
@@ -333,25 +408,5 @@ describe('BillsView: the count line, loading and paging', () => {
     expect(screen.getByRole('link', { name: 'Next page' })).toHaveAttribute('href', '/?congress=118&type=hr&sort=action&limit=20&offset=40');
     expect(screen.getByRole('link', { name: 'what this Congress works on' })).toHaveAttribute('href', '/fingerprint/118');
     expect(screen.getAllByRole('link', { name: 'Open this list on congress.gov' })).toHaveLength(1);
-  });
-});
-
-// The Congress picker's options are named "119th (2025–2027)".
-const congressOption = (c: number) => screen.getByRole('option', { name: new RegExp(`^${c}(st|nd|rd|th) `) });
-
-describe('BillsView: the Congress picker', () => {
-  test('is first in the filter panel and in the phone filter dialog', async () => {
-    const user = userEvent.setup();
-    const now = currentCongress();
-    stub = stubFetch({ [`/api/cg/bill/${now}`]: { body: billsEnvelope([]) } });
-    const { navigator } = renderWithStore(<BillsView {...params({ congress: now })} />);
-    const panel = screen.getByRole('complementary', { name: 'Filters' });
-    expect(within(panel).getAllByRole('button')[0]).toHaveAccessibleName(/Congress$/);
-    await user.click(screen.getByRole('button', { name: /^Filters/ }));
-    const dialog = screen.getByRole('dialog', { name: 'Filters' });
-    await user.click(within(dialog).getByRole('button', { name: /Congress$/ }));
-    await user.click(congressOption(now - 1));
-    expect(navigator.push).toHaveBeenCalledWith(`/?congress=${now - 1}`, { scroll: false });
-    expect(screen.getByRole('dialog', { name: 'Filters' })).toBeInTheDocument();
   });
 });

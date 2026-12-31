@@ -23,11 +23,27 @@ export const supportersText = (n: number | null) =>
 
 const count = (n: number) => n.toLocaleString('en-US');
 
+// "Rep. Johnson, Eddie Bernice [D-TX-30]" -> "Eddie Bernice Johnson"; a suffix stays last.
+function readingName(s: SponsorLike): string {
+  const [last, first, ...suffix] = sponsorName(s)
+    .replace(/^(?:Rep|Sen|Del|Res\. ?Comm|Resident Commissioner)\.?\s+/, '')
+    .split(/,\s*/);
+  return [first ? `${first} ${last}` : last, ...suffix].join(', ');
+}
+
+// First, middle and last; fullName's where those are missing or all capitals ("EDDIE JOHNSON").
+function rowName(s: SponsorLike): string {
+  const { firstName, middleName, lastName } = s;
+  if (!firstName || !lastName) return sponsorName(s);
+  if (s.fullName && !/\p{Ll}/u.test(`${firstName}${lastName}`)) return readingName(s);
+  return [firstName, middleName, lastName].filter(Boolean).join(' ');
+}
+
 /** The line under a list row's title: "Glenn Thompson (R-PA), 12 supporters". */
 export function billRowMeta({ sponsor, supporters }: { sponsor?: SponsorLike; supporters: number }): string {
   let who = '';
   if (sponsor) {
-    const name = sponsor.firstName && sponsor.lastName ? [sponsor.firstName, sponsor.middleName, sponsor.lastName].filter(Boolean).join(' ') : sponsorName(sponsor);
+    const name = rowName(sponsor);
     // party and state, no district
     const tag = sponsorTag(sponsor).split('-').slice(0, 2).join('-');
     who = tag ? `${name} (${tag})` : name;
