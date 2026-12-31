@@ -12,7 +12,7 @@ import { keepTags, Text, useTheme } from '@congress/ui/native';
 import { RowLink } from '../kit';
 
 // The state, party and comparison sections of /fingerprint/{congress}, and a state's
-// members (apps/web/components/fingerprint/panels.tsx is the website's). Which sections,
+// members (the website draws its own in apps/web/components/fingerprint/). Which sections,
 // in what order and with what words come from useFingerprintView; the rows from
 // @congress/core/charts/fingerprint.
 

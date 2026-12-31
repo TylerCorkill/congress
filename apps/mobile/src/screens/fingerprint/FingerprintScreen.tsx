@@ -3,13 +3,13 @@ import { AccessibilityInfo, Pressable, View } from 'react-native';
 import { toError } from '@congress/core/fetching';
 import { monthBuckets, NO_AREA } from '@congress/core/fingerprint';
 import { FAILED_TITLE, KEY_TITLE, SHOW_ALL, SHOW_FEWER, SUBJECTS_SHOWN } from '@congress/core/fingerprintWords';
-import { currentCongress, PAGE_SIZE, PARTY_NAME } from '@congress/core/format';
+import { currentCongress, PAGE_SIZE } from '@congress/core/format';
 import { useFingerprintView, type FingerprintParams } from '@congress/core/views/fingerprint';
 import { BarList, Button, ComboBox, LinkButton, Loading, Notice, Pager, ProgressBar, RecordList, RecordSection, Select, StatTiles, type ListRecord } from '@congress/ui';
 import { keepTags, MIN_TOUCH, Text, useLargeText, useTheme } from '@congress/ui/native';
 import { MonthBars } from '~/charts';
 import { ago, KeyRequired, NothingYet, PageHeader, Panel, ScreenScroll, useClock, useKeepPlace, useOpen, useScrollTo } from '../kit';
-import { ByParty, Compare, Delegation, ShareOfAreas, StateMap } from './panels';
+import { FingerprintMembers, FingerprintSections } from './sections';
 
 // /fingerprint/{congress}?party=&state=&chamber=&area=&offset=: the legislative
 // fingerprint of a whole Congress, a party, a state's delegation, or a party within a
@@ -46,7 +46,6 @@ function Filters({ v }: { v: V }) {
 
 function FingerprintBody({ v }: { v: V }) {
   const { congress, scope, demo, q, progress, head, title, sentence, cName } = v;
-  const { party, state } = scope;
   const t = useTheme();
   const clock = useClock();
   const scrollTo = useScrollTo();
@@ -140,8 +139,7 @@ function FingerprintBody({ v }: { v: V }) {
       </>
     );
 
-  const { fp, members, bills, congressBills, total, tiles, summary, empty, subjects, stages, items, list, words, partyBase } = v.view;
-  const stateHref = (s: string) => v.href({ state: s, area: '', offset: 0 });
+  const { total, tiles, summary, empty, subjects, stages, items, list } = v.view;
 
   return (
     <>
@@ -159,22 +157,8 @@ function FingerprintBody({ v }: { v: V }) {
         )}
       </View>
 
-      <View ref={sectionsRef} collapsable={false} style={{ gap: 18 }}>
-        {!party && !state && (
-          <>
-            <ByParty fp={fp} bills={bills} partyHref={(p) => v.href({ party: p, area: '', offset: 0 })} />
-            <StateMap fp={fp} members={members} bills={bills} party="" stateHref={stateHref} />
-          </>
-        )}
-        {party && !state && (
-          <>
-            <ShareOfAreas fp={fp} party={party} bills={bills} all={congressBills} />
-            <StateMap fp={fp} members={members} bills={bills} party={party} stateHref={stateHref} />
-          </>
-        )}
-        {state ? (
-          <Compare fp={fp} title={words.compare.title} who={words.compare.who} against={words.compare.against} bills={bills} base={partyBase} />
-        ) : null}
+      <View ref={sectionsRef} collapsable={false}>
+        <FingerprintSections view={v.view} scope={scope} href={v.href} />
       </View>
 
       <View ref={listRef} collapsable={false}>
@@ -196,7 +180,7 @@ function FingerprintBody({ v }: { v: V }) {
         ) : null}
       </View>
 
-      {state ? <Delegation fp={fp} title={party ? `${v.sName} ${PARTY_NAME[party]}` : 'Delegation'} members={members} bills={bills} /> : null}
+      <FingerprintMembers view={v.view} />
 
       <View ref={standingRef} collapsable={false}>
         {total ? <Standing stages={stages} items={items} congress={congress} now={v.now} /> : null}
