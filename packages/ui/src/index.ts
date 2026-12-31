@@ -64,6 +64,10 @@ export type { ActionListProps, ListAction } from './ActionList';
 export { ProgressSteps } from './ProgressSteps';
 export type { ProgressStep, ProgressStepsProps } from './ProgressSteps';
 
+// counts as bars
+export { BarList } from './BarList';
+export type { BarItem, BarListProps } from './BarList';
+
 // loading placeholder rows: presentational
 export { LoadingRows } from './LoadingRows';
 export type { LoadingRowsProps } from './LoadingRows';
