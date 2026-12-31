@@ -32,7 +32,7 @@ const routes = (count = 120) => ({
   [`/api/cg/bill/${C}`]: ({ query }: { query: URLSearchParams }) => ({ body: billsEnvelope(items, { pagination: { count: query.get('limit') === '1' ? 20654 : count } }) }),
   [`/api/cg/bill/${C}/hr`]: { body: billsEnvelope(items) },
   [`/api/cg/law/${C}`]: ({ query }: { query: URLSearchParams }) => ({ body: billsEnvelope([billListItem()], { pagination: { count: query.get('limit') === '1' ? 162 : 1 } }) }),
-  [`/api/cg/bill/${C}/hr/1`]: { body: billEnvelope(billDetail({ cosponsors: { count: 3, countIncludingWithdrawnCosponsors: 3, url: '' } })) },
+  [`/api/cg/bill/${C}/hr/1`]: { body: billEnvelope(billDetail({ laws: undefined, cosponsors: { count: 3, countIncludingWithdrawnCosponsors: 3, url: '' } })) },
   [`/api/cg/bill/${C}/hr/2`]: { body: billEnvelope(billDetailSparse({ sponsors: undefined })) },
   [`/api/cg/bill/${C}/s/3`]: { status: 500, body: { error: 'x' } },
 });

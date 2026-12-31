@@ -147,9 +147,21 @@ export function lawsBorneOut<L>(laws: readonly L[] | undefined, actions: readonl
   return actions.length && !actions.some((a) => isLaw(readWording(a.text ?? '', type)?.outcome)) ? undefined : laws;
 }
 
+// Nothing a new law goes through reads as these.
+const BEFORE_ENACTMENT: Outcome[] = ['introduced', 'referred', 'referredSeveral'];
+
+/**
+ * The law numbers a row, with no history, can trust: none when its latest action can't follow
+ * enactment (H.R. 766 of the 119th carries S. 766's number, and was only sent to a committee).
+ */
+export function rowLaws<L>(laws: readonly L[] | undefined, latestAction: SentenceAction | null | undefined, type: string): readonly L[] | undefined {
+  const outcome = readWording(latestAction?.text ?? '', type)?.outcome;
+  return outcome && BEFORE_ENACTMENT.includes(outcome) ? undefined : laws;
+}
+
 /** For list rows: from the latest action alone. It may say less than billStatus, never otherwise. */
 export function rowStatus(bill: StatusBill, latestAction: SentenceAction | null | undefined): BillStatus | null {
-  if (bill.laws?.length) return plain('It became law.');
+  if (rowLaws(bill.laws, latestAction, bill.type)?.length) return plain('It became law.');
   if (!latestAction?.text?.trim()) return introduced(bill, {});
   const a = actionSentence(latestAction, bill)!;
   if (!a.plain) return { text: a.text, plain: false };

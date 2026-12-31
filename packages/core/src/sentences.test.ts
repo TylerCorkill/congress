@@ -1,6 +1,6 @@
 import { describe, expect, it } from '@jest/globals';
 import { ACTION_EXAMPLES, HISTORY_EXAMPLES, OFFICIAL } from './sentences.examples';
-import { actionSentence, billStatus, lawsBorneOut, rowStatus, withDate } from './sentences';
+import { actionSentence, billStatus, lawsBorneOut, rowLaws, rowStatus, withDate } from './sentences';
 import { showsAmendment } from './wordings';
 
 const NOW = new Date('2026-12-31T12:00:00Z');
@@ -365,5 +365,24 @@ describe('what the rest of the history changes', () => {
     expect(lawsBorneOut([1], [], 'hr')).toEqual([1]);
     expect(lawsBorneOut([1], [{ text: 'Became Private Law No: 116-1.' }], 'hr')).toEqual([1]);
     expect(lawsBorneOut([1], [{ text: 'Introduced in House' }, {}], 'hr')).toBeUndefined();
+  });
+});
+
+describe('a row’s law number (H.R. 766 of the 119th)', () => {
+  const bill = { type: 'hr', congress: 119, currentCongress: 119, laws: [{}] };
+
+  it.each([
+    'Referred to the House Committee on Energy and Commerce.',
+    'Referred to the Committee on Ways and Means, and in addition to the Committee on Rules, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned.',
+    'Introduced in House',
+  ])('is not trusted after "%s"', (text) => {
+    expect(rowLaws(bill.laws, { text }, 'hr')).toBeUndefined();
+    expect(rowStatus(bill, { text })?.text).not.toBe('It became law.');
+  });
+
+  it('is trusted after anything that may follow enactment, or with no latest action', () => {
+    for (const latest of [{ text: 'Star Print ordered on report 119-147.' }, { text: 'Referred to the Subcommittee on Health.' }, {}, null]) {
+      expect(rowStatus(bill, latest)?.text).toBe('It became law.');
+    }
   });
 });

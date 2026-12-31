@@ -1193,7 +1193,7 @@ export const HISTORY_EXAMPLES: HistoryExample[] = [
       { date: '2025-01-28', code: '1000', text: 'Introduced in House' },
     ],
     sentence: 'The House sent it to the Committee on Energy and Commerce on January\u00a028, 2025.',
-    row: 'It became law.',
+    row: 'The House sent it to the Committee on Energy and Commerce.',
     stage: 'Committee',
   },
   // CR-96: the House sent it back, so it is not on its way there.

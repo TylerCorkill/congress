@@ -207,7 +207,7 @@ function LinkRow({ href, lead, text, sub, aside }: { href: string | null; lead: 
 
 // A bill number in one Congress, looked up for its title, sponsor and stage.
 function BillLookup({ r, congress }: { r: Extract<Reading, { kind: 'bill' }>; congress: number }) {
-  const { q, bill, missing, status } = useBillLookup(r, congress);
+  const { q, bill, missing, law, status } = useBillLookup(r, congress);
   if (q.isLoading) return <LinkRow href={null} lead={ordinal(congress)} text={<span className="text-muted">Looking up {citation(r)}…</span>} />;
   if (!bill)
     return (
@@ -223,17 +223,17 @@ function BillLookup({ r, congress }: { r: Extract<Reading, { kind: 'bill' }>; co
       href={hrefOf(r, congress)}
       lead={ordinal(congress)}
       text={bill.title || label(r.type, r.number)}
-      sub={<BillMeta bill={bill} status={status} />}
+      sub={<BillMeta bill={bill} law={law} status={status} />}
     />
   );
 }
 
 // Under a found bill's title: the sponsor, what happened in words, a law's number and the
 // date. Official wording stands on its own lines, so that only it is cut short.
-function BillMeta({ bill, status }: { bill: NonNullable<ReturnType<typeof useBillLookup>['bill']>; status: ReturnType<typeof useBillLookup>['status'] }) {
+function BillMeta({ bill, law, status }: { bill: NonNullable<ReturnType<typeof useBillLookup>['bill']>; law: string | undefined; status: ReturnType<typeof useBillLookup>['status'] }) {
   const s = bill.sponsors?.[0];
   const sponsor = s && `${sponsorName(s)} (${sponsorTag(s)})`;
-  const after = [bill.laws?.map((l) => `${l.type} ${l.number}`).join(', '), day(bill.latestAction?.actionDate)];
+  const after = [law, day(bill.latestAction?.actionDate)];
   if (status && !status.plain)
     return (
       <span className="flex flex-col wrap-anywhere">
