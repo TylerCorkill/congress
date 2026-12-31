@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { renderWithStore, screen, waitFor, within } from '@congress/test-utils/render';
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import { billDetail, billDetailSparse, billEnvelope, billListItem, billListItemSparse, billsEnvelope } from '@congress/test-utils/fixtures/bills';
-import { CURRENT_CONGRESS } from '@congress/core/format';
+import { currentCongress } from '@congress/core/format';
 import type { BillsParams } from '@congress/core/routeParams';
 import { BillsView } from './BillsView';
 
@@ -180,7 +180,7 @@ describe('BillsView', () => {
   test('the Filters button has no count with no filters; a different page size is offered', async () => {
     const user = userEvent.setup();
     stub = stubFetch(listRoutes());
-    const { navigator } = renderWithStore(<BillsView {...params({ congress: CURRENT_CONGRESS })} />);
+    const { navigator } = renderWithStore(<BillsView {...params({ congress: currentCongress() })} />);
     await screen.findAllByText('One Big Beautiful Bill Act');
     expect(within(screen.getByRole('button', { name: /^Filters/ })).queryByText('active')).toBeNull();
     const perPage = screen.getByRole('button', { name: /Results per page/ });

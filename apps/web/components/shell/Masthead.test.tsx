@@ -2,7 +2,7 @@ import { afterEach, describe, expect, jest, test } from '@jest/globals';
 import userEvent from '@testing-library/user-event';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { renderHookWithStore, renderWithStore, screen, within } from '@congress/test-utils/render';
-import { CURRENT_CONGRESS } from '@congress/core/format';
+import { currentCongress } from '@congress/core/format';
 import { Masthead, Seal, useCongressParam } from './Masthead';
 
 const at = (path: string, query = '') => {
@@ -33,7 +33,7 @@ describe('Seal / useCongressParam', () => {
     at('/', 'congress=118');
     expect(renderHookWithStore(() => useCongressParam()).result.current).toBe(118);
     at('/');
-    expect(renderHookWithStore(() => useCongressParam()).result.current).toBe(CURRENT_CONGRESS);
+    expect(renderHookWithStore(() => useCongressParam()).result.current).toBe(currentCongress());
   });
 });
 
@@ -84,7 +84,7 @@ describe('Masthead', () => {
     at('/', 'congress=118');
     const user = userEvent.setup();
     renderWithStore(<Masthead />);
-    await pickCongress(user, new RegExp(`^${CURRENT_CONGRESS}`));
+    await pickCongress(user, new RegExp(`^${currentCongress()}`));
     expect(useTestRouter().push).toHaveBeenCalledWith('/');
   });
 

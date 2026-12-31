@@ -4,7 +4,7 @@ import { useMemo } from 'react';
 import * as G from '@congress/api/generated';
 import { congressApi as api } from '@congress/api/generated';
 import { useRefresh } from '../fetching';
-import { CURRENT_CONGRESS, dateTime, day, join, lc, legLabel, ordinal, safeUrl } from '../format';
+import { currentCongress, dateTime, day, join, lc, legLabel, ordinal, safeUrl } from '../format';
 import { apiHref, collectionHref, legHref, withParams } from '../routes';
 import type { AppDispatch } from '../store';
 import type { Tag } from '../ui';
@@ -113,7 +113,7 @@ export function useCommittee({ chamber, code, tab: tabParam }: { chamber: Chambe
       {
         section: 'Meetings and hearings',
         items: [
-          { label: `${who} committee meetings, ${ordinal(CURRENT_CONGRESS)} Congress`, href: collectionHref('meetings', chamberFilter) },
+          { label: `${who} committee meetings, ${ordinal(currentCongress())} Congress`, href: collectionHref('meetings', chamberFilter) },
           { label: `${who} published hearings`, href: collectionHref('hearings', chamberFilter) },
         ],
       },

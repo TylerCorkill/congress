@@ -43,9 +43,19 @@ export const STATES: Record<string, string> = {
 };
 export const stateCode = (name?: string) => Object.keys(STATES).find((k) => STATES[k] === name) || '';
 
-export const CURRENT_CONGRESS = Math.floor((new Date().getFullYear() - 1789) / 2) + 1;
 export const PAGE_SIZE = 50;
 export const congressFirstYear = (c: number) => 1789 + 2 * (c - 1);
+/** The Congress sitting now. A new one starts at noon Eastern (17:00 UTC) on January 3 of an odd year, so until
+ *  then it's still the last one. Read on each call: a server or an open app can outlive a Congress. */
+export const currentCongress = (now = Date.now()) => {
+  const c = Math.floor((new Date(now).getUTCFullYear() - 1789) / 2) + 1;
+  return now < Date.UTC(congressFirstYear(c), 0, 3, 17) ? c - 1 : c;
+};
+/** Every Congress from the current one back to `first`, for the pickers. */
+export const congressesSince = (first: number) => {
+  const current = currentCongress();
+  return Array.from({ length: current - first + 1 }, (_, i) => current - i);
+};
 
 export const lc = (s: unknown) => String(s ?? '').toLowerCase();
 export const label = (type: unknown, number: unknown) =>

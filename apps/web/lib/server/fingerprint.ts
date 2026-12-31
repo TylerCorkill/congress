@@ -8,9 +8,9 @@
 // The shape is Fingerprint in @congress/core/fingerprint; bump FINGERPRINT_VERSION when it
 // or the way it's built changes.
 import { FIRST_CONGRESS, type FPBill, type FPMember, type Fingerprint } from '@congress/core/fingerprint';
-import { congressFirstYear, partyKey, stateCode } from '@congress/core/format';
+import { congressFirstYear, currentCongress, partyKey, stateCode } from '@congress/core/format';
 import { stageFromLatest } from '@congress/core/status';
-import { cached, currentCongress, readCached, ttlFor } from './cache';
+import { cached, readCached, ttlFor } from './cache';
 import { congressApiWith, isDemoKey } from './congress';
 import { HttpError } from './errors';
 import type { Fetched, FingerprintPending } from './http';

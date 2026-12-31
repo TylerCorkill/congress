@@ -5,7 +5,7 @@ import { congressApi, useGetBillsByCongressAndBillTypeQuery, useGetBillsByCongre
 import type { BillDetail, BillListItem } from '@congress/api/types';
 import type { SponsorLike } from '../bills';
 import { usePooledDetails } from '../fetching';
-import { type BillChamber, CURRENT_CONGRESS, fmtDate, isBillChamber, isBillType, label, ordinal, PAGE_SIZE, TYPE_LABEL, TYPE_NAME, typeInChamber } from '../format';
+import { type BillChamber, currentCongress, fmtDate, isBillChamber, isBillType, label, ordinal, PAGE_SIZE, TYPE_LABEL, TYPE_NAME, typeInChamber } from '../format';
 import type { BillsParams } from '../routeParams';
 import { useNavigator } from '../nav';
 import { withParams } from '../routes';
@@ -97,7 +97,7 @@ export function useBillsView({ congress, chamber, type, sort: sortParam, offset,
   const [q, setQ] = useState('');
 
   // The current filters as URL params (defaults left out).
-  const params = { congress: congress === CURRENT_CONGRESS ? '' : congress, chamber, type, sort: sort === 'updated' ? '' : sort, from, to, limit: limit === PAGE_SIZE ? '' : limit };
+  const params = { congress: congress === currentCongress() ? '' : congress, chamber, type, sort: sort === 'updated' ? '' : sort, from, to, limit: limit === PAGE_SIZE ? '' : limit };
   const hrefWith = (o: Record<string, unknown>) => withParams('/', { ...params, offset: '', ...o });
   const go = (o: Record<string, unknown>) => nav.push(hrefWith(o), { scroll: false });
   const pageHref = (o: number) => withParams('/', { ...params, offset: o || '' });
@@ -145,7 +145,7 @@ export function useBillsView({ congress, chamber, type, sort: sortParam, offset,
 
   // Active filters, each a chip that drops it.
   const chips: Chip[] = [];
-  if (congress !== CURRENT_CONGRESS) chips.push({ label: `${ordinal(congress)} Congress`, href: hrefWith({ congress: '' }) });
+  if (congress !== currentCongress()) chips.push({ label: `${ordinal(congress)} Congress`, href: hrefWith({ congress: '' }) });
   // A chamber always comes with one of its own types, whose chip names the chamber too
   // ("House joint resolutions"), so it gets no chip of its own; removing the type chip
   // clears both (House + Bills would just be the House default again).

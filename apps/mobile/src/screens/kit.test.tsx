@@ -42,7 +42,7 @@ import {
   useScrollTo,
 } from './kit';
 import { renderHookWithStore } from '@congress/test-utils/native';
-import { CURRENT_CONGRESS, ordinal } from '@congress/core/format';
+import { currentCongress, ordinal } from '@congress/core/format';
 import { pressInAll } from '@congress/test-utils/fixtures/mobile-helpers';
 import { useTheme } from '~/theme';
 
@@ -370,19 +370,19 @@ describe('filters', () => {
 
   test('CongressPicker keeps params, resets paging and drops the param for the current Congress', async () => {
     jest.mocked(useLocalSearchParams).mockReturnValue({ chamber: 'house', offset: '40' } as never);
-    const older = CURRENT_CONGRESS - 1;
-    const { navigator } = await renderWithStore(<CongressPicker path="/" congress={CURRENT_CONGRESS} />);
+    const older = currentCongress() - 1;
+    const { navigator } = await renderWithStore(<CongressPicker path="/" congress={currentCongress()} />);
     await fireEvent.press(screen.getByRole('combobox'));
     await fireEvent.press(screen.getByText(new RegExp(`^${ordinal(older)}`)));
     expect(navigator.push).toHaveBeenCalledWith(`/?chamber=house&congress=${older}`, { scroll: false });
   });
 
   test('CongressPicker: the current Congress drops the param', async () => {
-    jest.mocked(useLocalSearchParams).mockReturnValue({ chamber: 'house', congress: String(CURRENT_CONGRESS + 1) } as never);
+    jest.mocked(useLocalSearchParams).mockReturnValue({ chamber: 'house', congress: String(currentCongress() + 1) } as never);
     // a value not in the list opens it from the top
-    const { navigator } = await renderWithStore(<CongressPicker path="/" congress={CURRENT_CONGRESS + 1} />);
+    const { navigator } = await renderWithStore(<CongressPicker path="/" congress={currentCongress() + 1} />);
     await fireEvent.press(screen.getByRole('combobox'));
-    await fireEvent.press(screen.getByText(new RegExp(`^${ordinal(CURRENT_CONGRESS)}`)));
+    await fireEvent.press(screen.getByText(new RegExp(`^${ordinal(currentCongress())}`)));
     expect(navigator.push).toHaveBeenLastCalledWith('/?chamber=house', { scroll: false });
   });
 });

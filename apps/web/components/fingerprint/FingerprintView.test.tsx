@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { renderWithStore, screen, waitFor, within } from '@congress/test-utils/render';
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import { fingerprint, fingerprintPending, fpBill } from '@congress/test-utils/fixtures/fingerprint';
-import { CURRENT_CONGRESS } from '@congress/core/format';
+import { currentCongress } from '@congress/core/format';
 import * as chrome from '../shell/Chrome';
 import type { FingerprintParams } from '@congress/core/routeParams';
 import { FingerprintView } from './FingerprintView';
@@ -225,8 +225,8 @@ describe('FingerprintView', () => {
   });
 
   test('the current Congress is cached for a day; no clock yet means no "updated" text', async () => {
-    stub = stubFetch({ [`/api/fingerprint/${CURRENT_CONGRESS}`]: { status: 202, body: fingerprintPending() } });
-    const first = renderWithStore(<FingerprintView {...params(CURRENT_CONGRESS)} />);
+    stub = stubFetch({ [`/api/fingerprint/${currentCongress()}`]: { status: 202, body: fingerprintPending() } });
+    const first = renderWithStore(<FingerprintView {...params(currentCongress())} />);
     expect(await screen.findByText(/for a day/)).toBeInTheDocument();
     first.unmount();
     stub.restore();

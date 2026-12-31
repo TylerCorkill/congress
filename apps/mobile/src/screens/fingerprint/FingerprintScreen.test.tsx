@@ -4,7 +4,7 @@ import { act, fireEvent, renderWithStore, screen, waitFor } from '@congress/test
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import { pressInAll, scrollAndRefresh, tapAll } from '@congress/test-utils/fixtures/mobile-helpers';
 import { fingerprint, fingerprintEmpty, fingerprintPending, fpBill, fpMember } from '@congress/test-utils/fixtures/fingerprint';
-import { CURRENT_CONGRESS } from '@congress/core/format';
+import { currentCongress } from '@congress/core/format';
 import type { FPScope } from '@congress/core/fingerprint';
 import { FingerprintScreen } from './FingerprintScreen';
 
@@ -77,10 +77,10 @@ describe('FingerprintScreen', () => {
 
   test('delegation on a tablet draws bars; an empty scope says so', async () => {
     wide();
-    stub = stubFetch({ '/api/fingerprint/105': { body: fingerprint({ members: [fpMember({ state: 'OR' })], bills: [] }) }, [`/api/fingerprint/${CURRENT_CONGRESS}`]: { body: fingerprintEmpty() } });
+    stub = stubFetch({ '/api/fingerprint/105': { body: fingerprint({ members: [fpMember({ state: 'OR' })], bills: [] }) }, [`/api/fingerprint/${currentCongress()}`]: { body: fingerprintEmpty() } });
     await renderWithStore(<FingerprintScreen {...props(105, { state: 'OR' })} />);
     await screen.findByLabelText('Totals');
-    await renderWithStore(<FingerprintScreen {...props(CURRENT_CONGRESS)} />);
+    await renderWithStore(<FingerprintScreen {...props(currentCongress())} />);
     expect(await screen.findByText('No bills or resolutions in this scope.')).toBeTruthy();
   });
 

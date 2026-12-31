@@ -5,10 +5,12 @@ import { stubFetch, type FetchStub, type StubRoutes } from '@congress/test-utils
 import { pressInAll, scrollAndRefresh, tapAll } from '@congress/test-utils/fixtures/mobile-helpers';
 import { houseVoteDetail, houseVoteEnvelope, houseVoteListItem, houseVotesEnvelope } from '@congress/test-utils/fixtures/houseVotes';
 import { senateVoteList, senateVoteListItem } from '@congress/test-utils/fixtures/senate';
-import { CURRENT_CONGRESS as C } from '@congress/core/format';
+import { currentCongress } from '@congress/core/format';
 import { CollectionScreen, HubScreen } from './BrowseScreens';
 import { ItemList, RowView, rowLabel, SubList } from './rows';
 import { ActionsPanel, MemberCards, TextPanel } from './parts';
+
+const C = currentCongress();
 
 jest.mock('~/charts', () => require('@congress/test-utils/fixtures/mobile-stubs').stubCharts(jest.requireActual('~/charts')));
 

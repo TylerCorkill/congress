@@ -5,8 +5,10 @@ import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import { pressInAll, tapAll } from '@congress/test-utils/fixtures/mobile-helpers';
 import { billDetail, billEnvelope } from '@congress/test-utils/fixtures/bills';
 import { memberListItem, memberListItemHouse, memberListItemSparse, membersEnvelope } from '@congress/test-utils/fixtures/members';
-import { CURRENT_CONGRESS as C } from '@congress/core/format';
+import { currentCongress } from '@congress/core/format';
 import { SearchScreen } from './SearchScreen';
+
+const C = currentCongress();
 
 let stub: FetchStub;
 afterEach(() => {

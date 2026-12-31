@@ -4,7 +4,7 @@ import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import { renderHookWithStore } from '@congress/test-utils/render';
 import { fingerprint, fingerprintEmpty, fingerprintPending, fpMember } from '@congress/test-utils/fixtures/fingerprint';
 import type { FPScope } from '../fingerprint';
-import { CURRENT_CONGRESS } from '../format';
+import { currentCongress } from '../format';
 import { loadFingerprint, useFingerprintView } from './fingerprint';
 
 let stub: FetchStub;
@@ -87,7 +87,7 @@ describe('useFingerprintView', () => {
     expect(result.current.head.title).toBe('Legislative fingerprint');
     expect(result.current.head.action).toEqual(['Open the bills list', '/?congress=109']);
     expect(result.current.scopeLabel).toBe('Whole Congress');
-    expect(result.current.crumbs).toEqual([['Members', '/members'], ['Fingerprints', `/fingerprint/${CURRENT_CONGRESS}`], ['109th Congress', null]]);
+    expect(result.current.crumbs).toEqual([['Members', '/members'], ['Fingerprints', `/fingerprint/${currentCongress()}`], ['109th Congress', null]]);
     await waitFor(() => expect(result.current.view).toBeTruthy());
     const v = result.current.view!;
     expect(v.total).toBe(6);
@@ -97,12 +97,12 @@ describe('useFingerprintView', () => {
     expect(v.picked).toBeNull();
     expect(v.partyBase).toBe(v.congressBills);
     expect(result.current.at).toBeGreaterThan(0);
-    expect(result.current.congressOptions[0]?.id).toBe(String(CURRENT_CONGRESS));
+    expect(result.current.congressOptions[0]?.id).toBe(String(currentCongress()));
   });
 
   test('the current Congress reads "introduced so far" and drops the congress param', async () => {
-    stub = stubFetch({ [`/api/fingerprint/${CURRENT_CONGRESS}`]: { body: fingerprint() } });
-    const { result } = renderHookWithStore(() => useFingerprintView(props(CURRENT_CONGRESS)));
+    stub = stubFetch({ [`/api/fingerprint/${currentCongress()}`]: { body: fingerprint() } });
+    const { result } = renderHookWithStore(() => useFingerprintView(props(currentCongress())));
     await waitFor(() => expect(result.current.view).toBeTruthy());
     expect(result.current.view?.kpis[0]?.[2]).toBe('introduced so far');
     expect(result.current.head.action[1]).toBe('/');
@@ -126,10 +126,10 @@ describe('useFingerprintView', () => {
 
   test('a party in the current Congress links to current members', async () => {
     stub = stubFetch({});
-    const { result } = renderHookWithStore(() => useFingerprintView(props(CURRENT_CONGRESS, { party: 'D' })));
+    const { result } = renderHookWithStore(() => useFingerprintView(props(currentCongress(), { party: 'D' })));
     await settled({ result });
     expect(result.current.head.action[1]).toBe('/members?party=D');
-    expect(result.current.head.blurb).toContain(`with a Democratic sponsor in the ${CURRENT_CONGRESS}`);
+    expect(result.current.head.blurb).toContain(`with a Democratic sponsor in the ${currentCongress()}`);
   });
 
   test('a state and a state party; delegation wording', async () => {

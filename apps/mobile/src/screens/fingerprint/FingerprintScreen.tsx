@@ -1,7 +1,7 @@
 import { useEffect, useRef, type ComponentRef, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import type { FPBill, FPMember } from '@congress/core/fingerprint';
-import { CURRENT_CONGRESS, displayName, fmtDate, label as billLabel, PAGE_SIZE, PARTY_NAME, STATES, type PartyKey } from '@congress/core/format';
+import { currentCongress, displayName, fmtDate, label as billLabel, PAGE_SIZE, PARTY_NAME, STATES, type PartyKey } from '@congress/core/format';
 import { billHref } from '@congress/core/routes';
 import { useFingerprintView, type FingerprintParams } from '@congress/core/views/fingerprint';
 import { Button, ComboBox, LinkButton, Loading, Pagination, Party, ProgressBar, SegmentedControl, Select } from '@congress/ui';
@@ -154,7 +154,7 @@ function FingerprintBody({ v, area }: { v: ReturnType<typeof useFingerprintView>
           )}
           {progress ? (
             <Text token="small" tone="muted">
-              The first load of a Congress reads every member’s sponsored legislation from congress.gov, which can take ten minutes; you can leave this screen and come back. After that it’s cached on the server ({congress === CURRENT_CONGRESS ? 'for a day' : 'for 30 days'}).
+              The first load of a Congress reads every member’s sponsored legislation from congress.gov, which can take ten minutes; you can leave this screen and come back. After that it’s cached on the server ({congress === currentCongress() ? 'for a day' : 'for 30 days'}).
             </Text>
           ) : null}
         </Panel>

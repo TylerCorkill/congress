@@ -92,6 +92,8 @@ describe('parseQuery: roll calls', () => {
   test('plain roll or vote: both chambers, current session by year', () => {
     expect(parseQuery('roll 369', ctx)).toEqual([vote('House', 1, 369, false), vote('Senate', 1, 369, false)]);
     expect(parseQuery('vote 5', ctxEven)).toEqual([vote('House', 2, 5, false), vote('Senate', 2, 5, false)]);
+    // January 1 to 3, 2027: still the 119th's second session.
+    expect(parseQuery('vote 5', { ...ctxEven, year: 2027 })).toEqual([vote('House', 2, 5, false), vote('Senate', 2, 5, false)]);
     expect(parseQuery('roll call no. 12', ctx)).toHaveLength(2);
   });
   test('chamber-specific wording', () => {

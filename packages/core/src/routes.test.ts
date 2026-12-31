@@ -1,5 +1,5 @@
 import { describe, expect, test } from '@jest/globals';
-import { CURRENT_CONGRESS } from './format';
+import { currentCongress } from './format';
 import {
   amendmentHref, apiHref, billHref, collectionHref, houseVoteHref, legHref, memberHref, searchHref, senateVoteHref, voteHref, votesHref, withParams,
 } from './routes';
@@ -38,7 +38,7 @@ describe('record hrefs', () => {
   });
   test('searchHref leaves out the current Congress', () => {
     expect(searchHref('hr 1')).toBe('/search?q=hr+1');
-    expect(searchHref('hr 1', CURRENT_CONGRESS)).toBe('/search?q=hr+1');
+    expect(searchHref('hr 1', currentCongress())).toBe('/search?q=hr+1');
     expect(searchHref('hr 1', 117)).toBe('/search?q=hr+1&congress=117');
   });
   test('collectionHref', () => {
