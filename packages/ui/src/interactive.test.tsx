@@ -116,6 +116,8 @@ describe('Pagination', () => {
     expect(screen.getByRole('link', { name: 'Previous' })).toHaveAttribute('href', '/p?offset=80');
     expect(screen.getByRole('link', { name: 'Next' })).toHaveAttribute('href', '/p?offset=120');
     const p7 = screen.getByRole('link', { name: 'Page 7' });
+    expect(p7).toHaveClass('rounded-none', 'border-line-strong', 'bg-surface');
+    expect(screen.getByText('6', { selector: '[aria-current="page"]' })).toHaveClass('rounded-none', 'border-accent!', 'text-body-strong', 'bg-surface');
     expect(p7).toHaveAttribute('href', '/p?offset=120');
     await user.click(p7);
     expect(navigate).toHaveBeenCalledWith('/p?offset=120', { scroll: false });
