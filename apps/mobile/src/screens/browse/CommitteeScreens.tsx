@@ -1,11 +1,16 @@
-import { View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { committeeSubList, useCommittee, useHearing, useMeeting, usePrint, useReport, type CommitteeTab } from '@congress/core/browse/committees';
 import type { Chamber } from '@congress/core/browse/details';
+import { splitColumns } from '@congress/core/memberList';
 import { useNavigator } from '@congress/core/nav';
-import { Pill, Tab, TabList, TabPanel, Tabs } from '@congress/ui';
-import { Text, useTheme } from '@congress/ui/native';
-import { ExtLinks } from '~/components/common';
-import { AsideCard, Breadcrumbs, DetailHeader, DetailLayout, FactList, LinkedRecords, LinkText, ListPanel, ListRow, Main, NothingPublished, OpenOn, Panel, PanelHead, SourceCard, StatTiles, Tags } from './kit';
+import { DetailLayout as RecordLayout, Pill, RecordHero, RecordSection, StatTiles as Counts, Tab, TabList, TabPanel, Tabs } from '@congress/ui';
+import { MIN_TOUCH, Text, useFocusRing, useLargeText, useTheme } from '@congress/ui/native';
+import { ExtLinks, openExternal } from '~/components/common';
+import { Breadcrumbs, DetailHeader, DetailLayout, FactList, LinkedRecords, LinkText, ListPanel, ListRow, Main, NothingPublished, OpenOn, Panel, PanelHead, SourceCard, Tags } from './kit';
+import { FrameLink } from '../bill/frames';
+import { ScreenScroll, SourceCard as Source, useOpen } from '../kit';
+import { VoteBody } from '../votes/RollCallScreens';
+import { GlanceFrame, LinksFrame, Main as RecordMain } from './pageParts';
 import { TextPanel } from './parts';
 import { SubList } from './rows';
 import type { MeetingChamber } from '@congress/core/routeParams';
@@ -14,117 +19,126 @@ import type { MeetingChamber } from '@congress/core/routeParams';
 
 // /committee/{chamber}/{code}?tab=&offset=
 export function CommitteeScreen({ chamber, code, tab: tabParam, offset }: { chamber: Chamber; code: string; tab: string; offset: number }) {
-  const t = useTheme();
-  const nav = useNavigator();
   const v = useCommittee({ chamber, code, tab: tabParam });
-  const pickTab = (k: string) => nav.push(v.hrefFor(k), { scroll: false });
+  const nav = useNavigator();
+  const title = code.toUpperCase();
   return (
-    <Main q={{ ...v.q, data: v.m }} msg="Loading committee…" notFound="Committee not found." title={code.toUpperCase()} refreshing={v.refreshing} onRefresh={v.refresh}>
-      {({ tabs, tab, about, ...m }) => (
-        <>
-          <Breadcrumbs items={m.crumbs} />
-          <DetailHeader
-            eyebrow={m.eyebrow}
-            status={m.former && <Pill tone="bad">Former committee</Pill>}
-            title={m.title}
-            sub={
-              m.parent && (
-                <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 6 }}>
-                  <Text tone="muted">Subcommittee of</Text>
-                  <LinkText href={m.parent.href} token="body" inline>
-                    {m.parent.label}
-                  </LinkText>
-                </View>
-              )
-            }
-            actions={<OpenOn url={m.website} label="Committee website" />}
-          />
-          <DetailLayout
-            aside={
-              <>
-                {m.subcommittees.length > 0 && (
-                  <AsideCard title="Subcommittees">
-                    {m.subcommittees.map((s) => (
-                      <LinkText key={s.key} href={s.href}>
-                        {s.label}
-                      </LinkText>
-                    ))}
-                  </AsideCard>
-                )}
-                {(about.established || about.authority || about.formerNames.length > 0) && (
-                  <AsideCard title="About">
-                    {about.established ? (
-                      <Text token="control">
-                        <Text token="control" tone="muted">
-                          Established{' '}
-                        </Text>
-                        {about.established}
-                      </Text>
-                    ) : null}
-                    {about.authority ? (
-                      <Text token="control">
-                        <Text token="control" tone="muted">
-                          Authority{' '}
-                        </Text>
-                        {about.authority}
-                      </Text>
-                    ) : null}
-                    {about.formerNames.length > 0 && (
-                      <>
-                        <Text token="control" tone="muted">
-                          Former names
-                        </Text>
-                        {about.formerNames.map((h, i) => (
-                          <View key={i}>
-                            <Text token="control">{h.name}</Text>
-                            <Text token="small" tone="muted">
-                              {h.dates}
-                            </Text>
+    <RecordMain q={{ ...v.q, data: v.m }} msg="Loading committee…" notFound="Committee not found." header={title} refreshing={v.refreshing} onRefresh={v.refresh}>
+      {(m) => (
+        <ScreenScroll
+          title={title}
+          refreshing={v.refreshing}
+          onRefresh={v.refresh}
+          band={<RecordHero number={m.bandLabel} title={m.title} status={m.sentence} actions={m.parent && <ParentLink {...m.parent} />} />}
+        >
+          <VoteBody>
+            {/* A tile and a tab change the list in place: one Back leaves the committee. */}
+            <Counts items={m.counts.map((c) => ({ label: c.label, value: c.count, href: v.hrefFor(c.key) }))} routerOptions={{ scroll: false }} />
+            <RecordLayout
+              aside={
+                <>
+                  <GlanceFrame
+                    facts={m.glance.map((f) => {
+                      // The committee's own site opens outside the app.
+                      const site = f.label === 'Website' ? f.links?.[0] : undefined;
+                      return site ? { label: f.label, value: <FrameLink text={site.label} onPress={() => openExternal(site.href!)} external /> } : f;
+                    })}
+                  />
+                  <LinksFrame title="Related" groups={[{ items: m.linked.filter((g) => g.section !== 'Parent committee').flatMap((g) => g.items) }]} />
+                </>
+              }
+            >
+              {m.tab ? (
+                <RecordSection title="Before the committee">
+                  <Tabs selectedKey={m.tab} onSelectionChange={(k) => nav.push(v.hrefFor(String(k)), { scroll: false })}>
+                    <TabList aria-label="Committee records" style={{ marginHorizontal: -8 }}>
+                      {m.tabs.map((x) => (
+                        <Tab key={x.key} id={x.key} count={x.count.toLocaleString()}>
+                          {x.label}
+                        </Tab>
+                      ))}
+                    </TabList>
+                    {m.tabs.map((x) => (
+                      <TabPanel key={x.key} id={x.key}>
+                        {m.tab === x.key && (
+                          <View style={{ gap: 8, paddingTop: 12 }}>
+                            {x.key !== 'nominations' && (
+                              <Text token="small" tone="muted">
+                                {m.newestNote}
+                              </Text>
+                            )}
+                            <CommitteeSubList key={`${x.key}-${v.n}`} tab={x.key} chamber={chamber} code={code} offset={offset} n={v.n} hrefFor={v.hrefFor} />
                           </View>
-                        ))}
-                      </>
-                    )}
-                  </AsideCard>
-                )}
-                <LinkedRecords groups={m.linked} />
-                <SourceCard apiPath={m.apiPath} />
-              </>
-            }
-          >
-            {tabs.length > 0 && <StatTiles tiles={tabs.map((x) => ({ n: x.count.toLocaleString(), label: x.label, onPress: () => pickTab(x.key) }))} />}
-            {tab ? (
-              <Panel padded={false}>
-                <Tabs selectedKey={tab} onSelectionChange={(k) => pickTab(String(k))}>
-                  <TabList aria-label="Committee records">
-                    {tabs.map((x) => (
-                      <Tab key={x.key} id={x.key} count={x.count.toLocaleString()}>
-                        {x.label}
-                      </Tab>
+                        )}
+                      </TabPanel>
                     ))}
-                  </TabList>
-                  {tabs.map((x) => (
-                    <TabPanel key={x.key} id={x.key}>
-                      {tab !== 'nominations' && (
-                        <Text token="small" tone="muted" style={{ paddingHorizontal: t.spacing.card, paddingTop: 12 }}>
-                          {v.oldestNote}
-                        </Text>
-                      )}
-                      {tab === x.key && (
-                        <View style={{ paddingHorizontal: t.spacing.group, paddingBottom: 12 }}>
-                          <CommitteeSubList key={`${tab}-${v.n}`} tab={tab} chamber={chamber} code={code} offset={offset} n={v.n} hrefFor={v.hrefFor} />
-                        </View>
-                      )}
-                    </TabPanel>
-                  ))}
-                </Tabs>
-              </Panel>
-            ) : (
-              <NothingPublished what={v.empty} />
-            )}
-          </DetailLayout>
-        </>
+                  </Tabs>
+                </RecordSection>
+              ) : (
+                <Text tone="muted">{v.empty}</Text>
+              )}
+            </RecordLayout>
+            {m.subcommittees.length > 0 && <Subcommittees list={m.subcommittees} note={m.subcommitteesNote} />}
+            {m.formerNames.length > 0 && <FormerNames list={m.formerNames} />}
+            <Source apiPath={m.apiPath} framed={false} />
+          </VoteBody>
+        </ScreenScroll>
       )}
-    </Main>
+    </RecordMain>
+  );
+}
+
+// The parent committee, in the title band.
+function ParentLink({ label, href }: { label: string; href: string }) {
+  const open = useOpen();
+  const focus = useFocusRing();
+  return (
+    <Pressable accessibilityRole="link" onPress={() => open(href)} {...focus.handlers} style={({ pressed }) => [{ minHeight: MIN_TOUCH, justifyContent: 'center' }, pressed && { opacity: 0.6 }, focus.ring]}>
+      <Text tone="onMasthead" style={{ textDecorationLine: 'underline', textAlign: 'center' }}>
+        Parent committee: {label}
+      </Text>
+    </Pressable>
+  );
+}
+
+// One column on a phone and with large text, two from 700, three from 1100; read down.
+function Subcommittees({ list, note }: { list: { key: string; label: string; href?: string | null }[]; note: string }) {
+  const t = useTheme();
+  const open = useOpen();
+  const large = useLargeText();
+  const columns = splitColumns(list, large || t.step === 'phone' ? 1 : t.step === 'tablet' ? 2 : 3);
+  return (
+    <RecordSection title="Subcommittees" note={note}>
+      <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 48 }}>
+        {columns.map((column, i) => (
+          <View key={i} style={{ flex: 1 }}>
+            {column.map((s) => (
+              <View key={s.key} style={{ borderBottomWidth: 1, borderBottomColor: t.colors.border, paddingVertical: 2, justifyContent: 'center', minHeight: MIN_TOUCH }}>
+                {s.href ? <FrameLink text={s.label} onPress={() => open(s.href!)} row /> : <Text>{s.label}</Text>}
+              </View>
+            ))}
+          </View>
+        ))}
+      </View>
+    </RecordSection>
+  );
+}
+
+function FormerNames({ list }: { list: { name: string; dates: string }[] }) {
+  const t = useTheme();
+  return (
+    <RecordSection title="Former names">
+      <View style={{ borderBottomWidth: 1, borderBottomColor: t.colors.border }}>
+        {list.map((n, i) => (
+          <View key={i} style={{ borderTopWidth: 1, borderTopColor: t.colors.border, paddingVertical: 12 }}>
+            <Text token="item" family="serif">
+              {n.name}
+            </Text>
+            {n.dates ? <Text tone="muted">{n.dates}</Text> : null}
+          </View>
+        ))}
+      </View>
+    </RecordSection>
   );
 }
 

@@ -16,7 +16,7 @@ import { useSideInsets } from '~/insets';
 
 // Native page building blocks for the Browse screens: the counterparts of
 // apps/web/components/page.tsx (Breadcrumbs, DetailHeader, Panel, FactList,
-// LinkedRecords, SourceCard, ProgressStrip, StatTiles, ChartCard, KeyRequired, ...),
+// LinkedRecords, SourceCard, ProgressStrip, ChartCard, KeyRequired, ...),
 // drawn from the theme. Their data comes from the @congress/core/browse hooks.
 
 /** Open an href: an app path through the Navigator, an http(s) URL in the browser sheet. */
@@ -388,45 +388,6 @@ export function SourceCard({ apiPath }: { apiPath: string }) {
         </Text>
       ) : null}
     </Panel>
-  );
-}
-
-// ---------- figures ----------
-
-/** Big numbers in tiles; a tile with href is a link. */
-export function StatTiles({ tiles }: { tiles: { n: string; label: string; href?: string; onPress?: () => void }[] }) {
-  const t = useTheme();
-  const go = useGo();
-  return (
-    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
-      {tiles.map((x, i) => (
-        <Pressable
-          key={i}
-          disabled={!x.href && !x.onPress}
-          accessibilityRole={x.href || x.onPress ? 'link' : undefined}
-          accessibilityLabel={`${x.n} ${x.label}`}
-          onPress={() => (x.onPress ? x.onPress() : go(x.href))}
-          style={({ pressed }) => ({
-            flexGrow: 1,
-            flexBasis: 140,
-            backgroundColor: pressed ? t.colors.surface2 : t.colors.surface,
-            borderColor: t.colors.border,
-            borderWidth: 1,
-            borderRadius: t.radii.card,
-            paddingHorizontal: t.spacing.group,
-            paddingVertical: 14,
-            gap: 2,
-          })}
-        >
-          <Text token="figure" num>
-            {x.n}
-          </Text>
-          <Text token="control" tone="muted">
-            {x.label}
-          </Text>
-        </Pressable>
-      ))}
-    </View>
   );
 }
 

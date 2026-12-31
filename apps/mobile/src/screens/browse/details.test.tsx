@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, jest, test } from '@jest/globals';
 import { Dimensions, type ScaledSize } from 'react-native';
+import * as WebBrowser from 'expo-web-browser';
 import { act, fireEvent, renderWithStore, screen, waitFor } from '@congress/test-utils/native';
 import { stubFetch, type FetchStub, type StubRoutes } from '@congress/test-utils/fetchStub';
 import { pressInAll, scrollAndRefresh, tapAll } from '@congress/test-utils/fixtures/mobile-helpers';
@@ -18,6 +19,7 @@ afterEach(() => {
   jest.restoreAllMocks();
 });
 
+const openBrowser = jest.spyOn(WebBrowser, 'openBrowserAsync');
 const wide = () => jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 1024, height: 768, scale: 2, fontScale: 1 } as ScaledSize);
 const sweep = async () => {
   await pressInAll(screen, fireEvent as never);
@@ -150,50 +152,105 @@ const committeeRoutes = (): StubRoutes => ({
 });
 
 describe('CommitteeScreen', () => {
-  test('tabs, subcommittees, about and former', async () => {
+  const bare = { history: [], parent: undefined, subcommittees: [], bills: { count: 0 }, reports: { count: 0 }, nominations: { count: 0 }, communications: { count: 0 }, committeeWebsiteUrl: undefined, isCurrent: true };
+  const window = (width: number, fontScale = 1) => jest.spyOn(Dimensions, 'get').mockReturnValue({ width, height: 900, scale: 2, fontScale } as ScaledSize);
+  const show = (props: Partial<{ tab: string; offset: number }> = {}) => renderWithStore(<CommitteeScreen chamber="house" code="hswm00" tab="" offset={0} {...props} />);
+
+  test('the band, the counts, the records, the frames, the subcommittees and former names, in order', async () => {
     stub = stubFetch(committeeRoutes());
     const release = stub.hold();
-    const { navigator } = await renderWithStore(<CommitteeScreen chamber="house" code="hswm00" tab="bills" offset={0} />);
+    const { navigator } = await show();
     expect(screen.getByText('Loading committee…')).toBeTruthy();
+    expect(screen.getByRole('header', { name: 'Committee' })).toBeTruthy();
     release();
-    expect(await screen.findByText('Former committee')).toBeTruthy();
-    expect(screen.getAllByText('Parent')[0]).toHaveStyle({ textDecorationLine: 'underline' });
+    expect(await screen.findByRole('header', { name: 'Committee on Ways and Means' })).toBeTruthy();
+    expect(screen.getByText('House subcommittee')).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Parent committee: Parent' })).toBeTruthy();
+    const headers = screen.getAllByRole('header').map((h) => h.props.children);
+    const order = ['Before the committee', 'At a glance', 'Related', 'Subcommittees', 'Former names'];
+    expect(headers.filter((h) => order.includes(h as string))).toEqual(order);
+    expect(screen.getByText('Current and past.')).toBeTruthy();
+    expect(screen.getByText('Newest first.')).toBeTruthy();
+    expect(screen.getByText('Ways and Means')).toBeTruthy();
     await waitFor(() => expect(screen.getAllByTestId('collection-row').length).toBeGreaterThan(0));
+
+    // tiles and tabs change the list in place, without a new screen
+    for (const name of ['Bills referred: 3', 'Communications: 1', 'Nominations: 1', 'Reports: 2']) {
+      expect(screen.getByRole('link', { name })).toBeTruthy();
+    }
+    await fireEvent.press(screen.getByRole('link', { name: 'Reports: 2' }));
+    expect(navigator.push).toHaveBeenLastCalledWith('/committee/house/hswm00?tab=reports', { scroll: false });
+    await fireEvent.press(screen.getByTestId('tab-nominations'));
+    expect(navigator.push).toHaveBeenLastCalledWith('/committee/house/hswm00?tab=nominations', { scroll: false });
+    await fireEvent.press(screen.getByRole('link', { name: 'Older' }));
+    expect(navigator.push).toHaveBeenLastCalledWith(expect.stringContaining('offset=50'), { scroll: false });
+
+    await fireEvent.press(screen.getByRole('link', { name: 'Parent committee: Parent' }));
+    expect(navigator.push).toHaveBeenLastCalledWith('/committee/house/hspa00', undefined);
+    await fireEvent.press(screen.getByRole('link', { name: 'Health' }));
+    expect(navigator.push).toHaveBeenLastCalledWith('/committee/house/hswm01', undefined);
+    await fireEvent.press(screen.getByRole('link', { name: 'waysandmeans.house.gov' }));
+    expect(openBrowser).toHaveBeenCalledWith('https://waysandmeans.house.gov');
     await sweep();
-    expect(navigator.push).toHaveBeenCalled();
   });
 
-  test.each(['reports', 'nominations', 'communications'])('the %s tab on a tablet', async (tab) => {
-    wide();
+  test.each(['reports', 'nominations', 'communications'])('the %s tab', async (tab) => {
+    window(820);
     stub = stubFetch(committeeRoutes());
-    await renderWithStore(<CommitteeScreen chamber="house" code="hswm00" tab={tab} offset={0} />);
-    await screen.findByText('Former committee');
+    await show({ tab });
     await waitFor(() => expect(screen.getAllByTestId('collection-row').length).toBeGreaterThan(0));
+    // nominations come newest first from the API, and are not paged back from the end
+    expect(screen.queryByText('Newest first.') !== null).toBe(tab !== 'nominations');
   });
 
   test.each([
-    ['an authority but no start date', { officialName: 'Committee on Ways and Means', establishingAuthority: 'H. Res. 5' }, /Authority/, /Established/],
-    ['a start date but no authority', { officialName: 'Committee on Ways and Means', startDate: '2023-01-03' }, /Established/, /Authority/],
-  ])('the About card for a committee with %s shows only that fact', async (_name, history, shown, hidden) => {
-    stub = stubFetch({ [C]: { body: committee({ history: [history], parent: undefined, subcommittees: [] }) } });
-    await renderWithStore(<CommitteeScreen chamber="house" code="hswm00" tab="" offset={0} />);
-    expect(await screen.findByText('About')).toBeTruthy();
-    expect(screen.getByText(shown)).toBeTruthy();
-    expect(screen.queryByText(hidden)).toBeNull();
+    [320, 1],
+    [390, 1.3],
+    [390, 2],
+    [820, 1],
+    [820, 2],
+    [1100, 1],
+    [1100, 1.3],
+  ])('at %i wide and text size %f the page draws whole', async (width, fontScale) => {
+    window(width, fontScale);
+    stub = stubFetch(committeeRoutes());
+    await show({ tab: 'bills' });
+    expect(await screen.findByRole('header', { name: 'Former names' })).toBeTruthy();
+    expect(screen.getByRole('header', { name: 'At a glance' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Health' })).toBeTruthy();
   });
 
-  test('a committee with no records or about; failing; missing', async () => {
-    stub = stubFetch({ [C]: { body: committee({ history: [], parent: undefined, subcommittees: [], bills: { count: 0 }, reports: { count: 0 }, nominations: { count: 0 }, communications: { count: 0 }, committeeWebsiteUrl: undefined, isCurrent: true }) } });
-    await renderWithStore(<CommitteeScreen chamber="house" code="hswm00" tab="" offset={0} />);
-    await waitFor(() => expect(screen.queryByText('Loading committee…')).toBeNull());
+  test('a standing committee with no parent, website or records says so, with no tiles or tabs', async () => {
+    stub = stubFetch({ [C]: { body: committee({ ...bare, history: [{ officialName: 'Committee on Ways and Means' }] }) } });
+    await show();
+    expect(await screen.findByRole('header', { name: 'Committee on Ways and Means' })).toBeTruthy();
+    expect(screen.queryByRole('link', { name: /Parent committee/ })).toBeNull();
+    expect(screen.queryByTestId('tab-bills')).toBeNull();
+    expect(screen.queryByRole('header', { name: 'Before the committee' })).toBeNull();
+    expect(screen.queryByRole('header', { name: 'Subcommittees' })).toBeNull();
+    expect(screen.queryByRole('header', { name: 'Former names' })).toBeNull();
+  });
+
+  test('a former name without dates, and a subcommittee with no page, are words', async () => {
+    stub = stubFetch({ [C]: { body: committee({ ...bare, subcommittees: [{ systemCode: 'x', name: 'Unlinked' }], history: [{ officialName: 'Committee on Ways and Means' }, { officialName: 'Old name' }] }) } });
+    await show();
+    expect(await screen.findByText('Old name')).toBeTruthy();
+    expect(screen.queryByRole('link', { name: 'Unlinked' })).toBeNull();
+    expect(screen.getByText('Unlinked')).toBeTruthy();
+  });
+
+  test('a failure offers to try again; a missing committee says so', async () => {
+    let asked = 0;
+    stub = stubFetch({ [C]: () => (asked++ ? { body: committee() } : { status: 500, body: { error: 'committees down' } }) });
+    const failed = await show();
+    expect(await screen.findByText('committees down')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'Try again' }));
+    expect(await screen.findByRole('header', { name: 'Committee on Ways and Means' })).toBeTruthy();
+    await failed.unmount();
     stub.restore();
-    stub = stubFetch({ [C]: { status: 500, body: { error: 'x' } } });
-    await renderWithStore(<CommitteeScreen chamber="house" code="hswm00" tab="" offset={0} />);
-    await waitFor(() => expect(screen.queryByText('Loading committee…')).toBeNull());
-    stub.restore();
-    stub = stubFetch({ [`${C}`]: { body: {} } });
-    await renderWithStore(<CommitteeScreen chamber="house" code="hswm00" tab="" offset={0} />);
-    await waitFor(() => expect(screen.queryByText('Loading committee…')).toBeNull());
+    stub = stubFetch({ [C]: { body: {} } });
+    await show();
+    expect(await screen.findByText('Committee not found.')).toBeTruthy();
   });
 });
 
