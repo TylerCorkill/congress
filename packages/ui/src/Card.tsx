@@ -49,7 +49,7 @@ export function Facts({ children, className }: FactsProps) {
 // apart. An urgent one is an alert, any other a status.
 export function Notice({ tone, urgent = tone === 'danger', title, action, children, className }: NoticeProps) {
   return (
-    <div role={urgent ? 'alert' : 'status'} className={cx('flex flex-col items-start gap-2 border border-line-strong bg-surface px-5 py-4 text-body text-ink', className)}>
+    <div role={urgent ? 'alert' : 'status'} className={cx('flex flex-col items-start gap-2 border border-line-strong bg-surface px-5 py-4 text-body wrap-anywhere text-ink', className)}>
       {title ? <div className="font-bold">{title}</div> : null}
       {hasBody(children) ? <div className="max-w-[38em]">{children}</div> : null}
       {action ? <div className="mt-2">{action}</div> : null}
