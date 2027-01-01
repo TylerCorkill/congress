@@ -228,6 +228,18 @@ describe('NominationsViz', () => {
     expect(router.push).toHaveBeenCalledWith('/vote/senate/119/1/5');
   });
 
+  test('over three ways to group, a Select in place of the radios', async () => {
+    const user = userEvent.setup();
+    const p = pipeline({ splits: [['stage', 'Stage'], ['kind', 'Kind'], ['org', 'Organization'], ['state', 'State']] });
+    set(vizHooks.useNominationPipeline, p);
+    set(vizHooks.useNominationMargins, margins());
+    renderWithStore(<NominationsViz {...base} />, { config: { demoKey: false } });
+    expect(screen.queryByRole('radio')).toBeNull();
+    await user.click(screen.getByRole('button', { name: /Group nominations by/ }));
+    await user.click(screen.getByRole('option', { name: 'Kind' }));
+    expect(p.setSplit).toHaveBeenCalledWith('kind');
+  });
+
   test('choosing the chosen stage again unpicks it, and nothing scrolls', async () => {
     const user = userEvent.setup();
     const p = pipeline({ picked: 'a', pick: jest.fn<(k: string) => boolean>(() => false) });

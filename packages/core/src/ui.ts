@@ -1,7 +1,7 @@
 // Plain-data shapes the view-models hand to the apps' render components. Each app draws
 // them its own way (apps/web/components/page.tsx on the web).
 
-/** A status tag's tone, the same names as @congress/ui's PillTone. */
+/** A record's status tone. */
 export type Tone = 'neutral' | 'passed' | 'president' | 'law' | 'bad';
 /** A status tag: its text and tone. */
 export type Tag = { label: string; tone?: Tone };

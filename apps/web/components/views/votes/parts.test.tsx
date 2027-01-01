@@ -4,7 +4,7 @@ import { act, render, screen } from '@congress/test-utils/render';
 import { renderToString } from 'react-dom/server';
 import { houseVote355Members, voteMember } from '@congress/test-utils/fixtures/senate';
 import { crossedSet, type VoteMember } from '@congress/core/votes';
-import { MemberVoteList, ResultPill, RollNav, VoteActions, VoteOverview, VotePending } from './parts';
+import { MemberVoteList, RollNav, VoteActions, VoteOverview, VotePending } from './parts';
 
 const members = [
   voteMember(),
@@ -14,18 +14,6 @@ const members = [
   voteMember({ name: 'Warren', party: 'D', state: 'MA', vote: 'Not Voting', lisId: 'S366', bioguideId: undefined }),
   voteMember({ name: 'NoIds', party: 'D', state: 'ZZ', vote: 'No', lisId: undefined, bioguideId: undefined }),
 ];
-
-describe('ResultPill', () => {
-  test.each([
-    ['Rejected', false, 'rejected'],
-    ['Agreed to', false, 'agreed'],
-    ['Agreed to', true, 'agreed'],
-    ['Cloture Pending', false, 'pending'],
-  ])('%s (strong=%s)', (result, strong) => {
-    render(<ResultPill result={result} strong={strong} />);
-    expect(screen.getByText(result)).toBeInTheDocument();
-  });
-});
 
 describe('RollNav', () => {
   test('previous only after the first roll, next only before the last', () => {

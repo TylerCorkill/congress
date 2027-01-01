@@ -5,7 +5,7 @@ import { NOMINATION_PIPELINE, useMeetingsViz, useNominationMargins, useNominatio
 import { useNavigator } from '@congress/core/nav';
 import { useDemoKey } from '@congress/core/store';
 import { toError } from '@congress/core/fetching';
-import { BarList, Button, ErrorBox as ErrorMessage, Loading, MeetingCalendar, RecordSection, SegmentedControl, Select, type ListRecord } from '@congress/ui';
+import { BarList, Button, ErrorBox as ErrorMessage, Loading, MeetingCalendar, RecordSection, RadioGroup, Select, type ListRecord } from '@congress/ui';
 import { Text } from '@congress/ui/native';
 import { MarginsChart, RecordChart, TableToggle } from '~/charts';
 import { KeyRequired, NeedsKey } from '../kit';
@@ -80,7 +80,7 @@ function NominationPipeline({ congress, total, showItems, clearSignal }: Pick<Vi
           {v.splits.length > 3 ? (
             <Select label="Group nominations by" options={v.splits.map(([id, label]) => ({ id, label }))} value={v.split} onChange={v.setSplit} />
           ) : (
-            <SegmentedControl aria-label="Group nominations by" options={v.splits} value={v.split} onChange={v.setSplit} />
+            <RadioGroup label="Group nominations by" options={v.splits} value={v.split} onChange={v.setSplit} />
           )}
           {/* Choosing a stage lists its nominations below; choosing it again puts the page back. */}
           <BarList label="Nominations by stage" style={{ maxWidth: 720 }} items={v.bars} selected={picked} onSelect={(id) => v.pick(id ?? picked!)} />

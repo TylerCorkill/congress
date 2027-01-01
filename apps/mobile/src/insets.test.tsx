@@ -7,7 +7,7 @@ import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import { parseBillsParams, parseMembersParams, parseVotesParams } from '@congress/core/routeParams';
 import { colors } from '@congress/ui/tokens';
 import { measureTop } from './insets';
-import { NotFound, RouteStub } from './RouteStub';
+import { NotFound } from './RouteStub';
 import { BillsScreen } from './screens/BillsScreen';
 import { CollectionScreen, HubScreen } from './screens/browse/BrowseScreens';
 import { ScreenScroll, Sheet } from './screens/kit';
@@ -38,7 +38,6 @@ describe('side insets', () => {
     ['Votes', <Fragment key="v"><VotesScreen {...parseVotesParams({})} /></Fragment>],
     ['the hub', <HubScreen key="h" />],
     ['a collection', <CollectionScreen key="c" colKey="nominations" params={{}} />],
-    ['a route stub', <RouteStub key="s" title="S" issue="#29" parsed={{}} />],
     ['Not found', <NotFound key="n" />],
     ['a plain ScreenScroll', <ScreenScroll key="p" title="P">{null}</ScreenScroll>],
   ])('%s keeps clear of them', async (_name, el) => {

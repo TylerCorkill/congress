@@ -25,7 +25,7 @@ import {
   useMemberMatches,
   useSearch,
 } from '@congress/core/views/search';
-import { Button, DetailLayout, Frame, LoadingRows, Notice, PageTitle, Party, RecordList, RecordSection, SearchField, type ListRecord } from '@congress/ui';
+import { Button, DetailLayout, Frame, LoadingRows, Notice, PageTitle, partyOf, RecordList, RecordSection, SearchField, type ListRecord } from '@congress/ui';
 import { MIN_TOUCH, Text, useTheme } from '@congress/ui/native';
 import { useAnnounce } from '~/announce';
 import { useKeptUnder } from '~/navigation';
@@ -37,6 +37,7 @@ import { CongressPicker, NothingYet, ScreenScroll, TextLink, useOpen } from './k
 // apps/web/components/views/SearchView.tsx. One record with its Congress opens directly.
 
 const testID = 'search-row';
+const PARTY_TONE = { D: 'dem', R: 'rep', I: 'ind' } as const;
 
 export function SearchScreen(props: { q: string; congress: number }) {
   const t = useTheme();
@@ -248,7 +249,7 @@ function MemberMatches({ name, congress, q }: { name: string; congress: number; 
                 testID,
                 meta: (
                   <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
-                    {m.partyWord ? <Party party={m.party}>{m.partyWord}</Party> : null}
+                    {m.partyWord ? <Text weight={700} tone={PARTY_TONE[partyOf(m.party)]}>{m.partyWord}</Text> : null}
                     <Text tone="muted">{m.place}</Text>
                   </View>
                 ),

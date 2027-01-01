@@ -4,8 +4,8 @@ import Link from 'next/link';
 import { useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 import {
-  Button, DetailLayout, FactList, Frame, LinkButton, LoadingRows, Notice, PartyVoteTable, Pill, RadioGroup, RecordHero, RecordSection, SearchField, Select,
-  VoteTotals, cx, shownFacts, type PillTone,
+  Button, DetailLayout, FactList, Frame, LinkButton, LoadingRows, Notice, PartyVoteTable, RadioGroup, RecordHero, RecordSection, SearchField, Select,
+  VoteTotals, cx, shownFacts,
 } from '@congress/ui';
 import { toError } from '@congress/core/fetching';
 import { partyKey, safeUrl, type PartyKey } from '@congress/core/format';
@@ -23,22 +23,13 @@ import {
   type VoteChoice,
 } from '@congress/core/memberList';
 import { memberHref } from '@congress/core/routes';
-import { voteOutcome, type PartyTotals, type VoteCast, type VoteFact, type VoteMember } from '@congress/core/votes';
+import { type PartyTotals, type VoteCast, type VoteFact, type VoteMember } from '@congress/core/votes';
 import { RefreshNotice } from '../../refreshFailed';
 
 // Pieces shared by the roll-call pages (/vote/senate/..., /house-vote/...) and the Votes list.
 
 // The keyboard ring of a plain link, as the library's controls draw it.
 const linkRing = 'focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-solid focus-visible:outline-accent';
-
-// ---------- results and measures ----------
-
-// Result pill: tone "passed" (accent) in lists, "law" (success) on a roll call's own page.
-export function ResultPill({ result, strong = false }: { result: string; strong?: boolean }) {
-  const o = voteOutcome(result);
-  const tone: PillTone = o === 'failed' ? 'bad' : o === 'passed' ? (strong ? 'law' : 'passed') : 'neutral';
-  return <Pill tone={tone}>{result}</Pill>;
-}
 
 // ---------- header actions ----------
 
