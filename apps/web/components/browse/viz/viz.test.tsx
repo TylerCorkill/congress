@@ -3,9 +3,9 @@ import userEvent from '@testing-library/user-event';
 import { renderWithStore, screen } from '@congress/test-utils/render';
 import * as vizHooks from '@congress/core/browse/viz';
 import type { VizProps } from '@congress/core/browse/viz';
-import { HouseVotesViz, MeetingsViz, NominationsViz, RecordViz } from './index';
+import { MeetingsViz, NominationsViz, RecordViz } from './index';
 import { DataTableToggle } from '../../charts/core';
-import { ChartSection, NeedKey, VizCard } from './shared';
+import { ChartSection, NeedKey } from './shared';
 import * as recordExports from './record';
 
 const { router } = jest.requireMock<{ router: { push: jest.Mock } }>('next/navigation');
@@ -16,10 +16,8 @@ jest.mock('@congress/core/browse/viz', () => ({
   useNominationPipeline: jest.fn(),
   useNominationMargins: jest.fn(),
   useRecordViz: jest.fn(),
-  useHouseVotesViz: jest.fn(),
 }));
 jest.mock('../../charts/viz', () => ({
-  PartyMap: ({ points, onSelect }: { points: unknown[]; onSelect: (i: number) => void }) => <button onClick={() => onSelect(0)}>party map {points.length}</button>,
   MarginsChart: ({ votes, onSelect }: { votes: unknown[]; onSelect: (i: number) => void }) => <button onClick={() => onSelect(0)}>margins {votes.length}</button>,
   RecordChart: ({ issues, onSelect }: { issues: unknown[]; onSelect: (i: number) => void }) => <button onClick={() => onSelect(0)}>record chart {issues.length}</button>,
 }));
@@ -37,14 +35,8 @@ beforeEach(() => {
 });
 
 describe('shared', () => {
-  test('VizCard with and without a status or actions; NeedKey', () => {
-    const { rerender } = renderWithStore(<VizCard title="T" blurb="B">kid</VizCard>);
-    expect(screen.getByText('kid')).toBeInTheDocument();
-    rerender(<VizCard title="T" blurb="B" status="3 of 4" actions={<button>Go</button>}>kid</VizCard>);
-    expect(screen.getByText('3 of 4')).toBeInTheDocument();
-    rerender(<VizCard title="T" blurb="B" actions={<button>Go</button>}>kid</VizCard>);
-    expect(screen.getByRole('button', { name: 'Go' })).toBeInTheDocument();
-    rerender(<NeedKey />);
+  test('NeedKey says a key is needed', () => {
+    renderWithStore(<NeedKey />);
     expect(screen.getByText(/needs a congress.gov API key/)).toBeInTheDocument();
   });
 
@@ -94,28 +86,6 @@ describe('shared', () => {
   test('record re-exports the page helpers', () => {
     expect(typeof recordExports.pageNum).toBe('function');
     expect(typeof recordExports.recordPages).toBe('function');
-  });
-});
-
-describe('HouseVotesViz', () => {
-  const v = (over = {}) => ({ title: 'Party lines', blurb: 'b', demoKey: false, status: '3 mapped', canMapAll: true, mapping: false, mapLabel: 'Map all', mapAll: jest.fn(), points: [{ href: '/house-vote/119/1/1' }], label: 'lbl', ...over });
-
-  test('draws the map, maps all and opens a vote', async () => {
-    const user = userEvent.setup();
-    const model = v();
-    set(vizHooks.useHouseVotesViz, model);
-    renderWithStore(<HouseVotesViz {...base} />);
-    await user.click(screen.getByRole('button', { name: 'Map all' }));
-    expect(model.mapAll).toHaveBeenCalled();
-    await user.click(screen.getByRole('button', { name: 'party map 1' }));
-    expect(router.push).toHaveBeenCalledWith('/house-vote/119/1/1');
-  });
-
-  test('demo key needs a key; nothing to map hides the button', () => {
-    set(vizHooks.useHouseVotesViz, v({ demoKey: true, canMapAll: false }));
-    renderWithStore(<HouseVotesViz {...base} />);
-    expect(screen.getByText(/needs a congress.gov API key/)).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Map all' })).toBeNull();
   });
 });
 

@@ -20,35 +20,6 @@ export function useGo() {
   };
 }
 
-/** A surface card. */
-export function Panel({ children }: { children: ReactNode }) {
-  const t = useTheme();
-  return (
-    <View
-      style={[
-        { backgroundColor: t.colors.surface, borderColor: t.colors.border, borderWidth: 1, borderRadius: t.radii.card, overflow: 'hidden', padding: t.spacing.group, gap: 12 },
-        t.shadow.card,
-      ]}
-    >
-      {children}
-    </View>
-  );
-}
-
-/** A card's title row: heading and muted blurb. */
-export function PanelHead({ title, blurb }: { title: string; blurb: string }) {
-  return (
-    <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', columnGap: 12, rowGap: 6 }}>
-      <Text token="heading" accessibilityRole="header">
-        {title}
-      </Text>
-      <Text token="small" tone="muted">
-        {blurb}
-      </Text>
-    </View>
-  );
-}
-
 /** A request that failed, with a way to try it again when there is one. */
 export function Failed({ error, onRetry }: { error: unknown; onRetry?: () => void }) {
   return (

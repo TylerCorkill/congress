@@ -1,8 +1,7 @@
 import { describe, expect, jest, test } from '@jest/globals';
 import { currentCongress } from '../format';
-import { STATE_GRID, type Fingerprint, type FPBill, type FPItem, type FPMember } from '../fingerprint';
+import { STATE_GRID, type Fingerprint, type FPBill, type FPMember } from '../fingerprint';
 import {
-  areaTiles,
   byPartyRows,
   compareBlurb,
   compareLineNote,
@@ -31,30 +30,9 @@ const bill = (m: number, area: number): FPBill => ({ member: m, type: 'hr', numb
 const times = (n: number, b: FPBill) => Array.from({ length: n }, () => b);
 const fp = (bills: FPBill[]): Fingerprint => ({ congress: 119, members: MEMBERS, areas: AREAS, bills });
 
-describe('areaTiles', () => {
-  const items: FPItem[] = [
-    { area: 'Health', stage: 'Introduced', introduced: '', party: 'D' },
-    { area: 'Health', stage: 'Introduced', introduced: '', party: 'R' },
-    { area: 'Health', stage: 'Introduced', introduced: '', party: 'I' },
-    { area: 'Defense', stage: 'Introduced', introduced: '', party: 'D' },
-  ];
-  test('without a split', () => {
-    const tiles = areaTiles(items, { scopeNote: 'all bills' });
-    expect(tiles.map((t) => [t.key, t.n, t.split])).toEqual([['Health', 3, undefined], ['Defense', 1, undefined]]);
-    expect(tiles[0].tip).toEqual([{ head: [{ b: 'Health' }] }, { text: '3 bills · 75% of all bills' }, { hint: 'Click to list them' }]);
-    expect(tiles[1].tip[1]).toEqual({ text: '1 bill · 25% of all bills' });
-  });
-  test('with a party split, Independents only when there are some', () => {
-    const tiles = areaTiles(items, { split: true, scopeNote: 'x' });
-    expect(tiles[0].split).toEqual({ D: 1, R: 1, I: 1 });
-    expect(tiles[0].tip[2]).toEqual({ text: 'D 1 · R 1 · I 1' });
-    expect(tiles[1].tip[2]).toEqual({ text: 'D 1 · R 0' });
-  });
-  test('no items', () => expect(areaTiles([], { scopeNote: 'x' })).toEqual([]));
-  test('percentages guard an empty scope', () => {
-    expect(PARTY_COLOR.D).toBe('var(--c-D)');
-    expect(sharePct(0.256)).toBe('26%');
-  });
+test('party colours and whole percentages', () => {
+  expect(PARTY_COLOR.D).toBe('var(--c-D)');
+  expect(sharePct(0.256)).toBe('26%');
 });
 
 describe('byPartyRows', () => {

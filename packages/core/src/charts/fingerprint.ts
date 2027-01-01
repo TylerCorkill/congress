@@ -1,29 +1,12 @@
-import { areaCounts, memberListFilling, NO_AREA, STATE_GRID, stateName, type Fingerprint, type FPBill, type FPItem, type FPMember } from '../fingerprint';
+import { memberListFilling, NO_AREA, STATE_GRID, stateName, type Fingerprint, type FPBill, type FPMember } from '../fingerprint';
 import { PARTY_NAME, PARTY_ONE, type PartyKey } from '../format';
-import type { Tile } from './viz';
 
 // The legislative fingerprint's chart data, shared by a member's page and the group pages
-// (/fingerprint/{congress}): the treemap's tiles and the panels' rows (by party, share of
+// (/fingerprint/{congress}): the panels' rows (by party, share of
 // each area, by state, delegation, comparison). The counting is in ../fingerprint.ts.
 
 export const PARTY_COLOR: Record<PartyKey, string> = { D: 'var(--c-D)', R: 'var(--c-R)', I: 'var(--c-I)' };
 export const sharePct = (f: number) => `${Math.round(f * 100)}%`;
-const pctOf = (n: number, total: number) => `${Math.round((n / Math.max(1, total)) * 100)}%`;
-
-export function areaTiles(items: FPItem[], { split = false, scopeNote }: { split?: boolean; scopeNote: string }): Tile[] {
-  return areaCounts(items).map(([name, c]) => ({
-    key: name,
-    name,
-    n: c.n,
-    split: split ? { D: c.D, R: c.R, I: c.I } : undefined,
-    tip: [
-      { head: [{ b: name }] },
-      { text: `${c.n.toLocaleString()} bill${c.n === 1 ? '' : 's'} · ${pctOf(c.n, items.length)} of ${scopeNote}` },
-      ...(split ? [{ text: `D ${c.D.toLocaleString()} · R ${c.R.toLocaleString()}${c.I ? ` · I ${c.I.toLocaleString()}` : ''}` }] : []),
-      { hint: 'Click to list them' },
-    ],
-  }));
-}
 
 // Bill counts by policy area name, "No policy area yet" left out.
 function byArea(fp: Fingerprint, bills: FPBill[]) {

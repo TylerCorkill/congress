@@ -2,7 +2,7 @@
 
 import type { ComponentType } from 'react';
 import type { VizProps } from './viz';
-import { HouseVotesViz, MeetingsViz, NominationsViz, RecordViz } from './viz';
+import { MeetingsViz, NominationsViz, RecordViz } from './viz';
 
 // The collections registry is @congress/core/browse/collections (list calls, sub-filters,
 // rows, enrichment); the web adds each collection's charts here.
@@ -14,7 +14,6 @@ const viz = <T, D>(c: ComponentType<VizProps<T, D>>) => c as unknown as Viz;
 
 // Charts above a collection's list, by collection key.
 export const COLLECTION_VIZ: Record<string, Viz> = {
-  'house-votes': viz(HouseVotesViz),
   nominations: viz(NominationsViz),
   meetings: viz(MeetingsViz),
   'daily-record': viz(RecordViz),
