@@ -17,10 +17,10 @@ const contrast = (a: string, b: string) => {
 
 type Pairs = [on: ColorToken[], fg: ColorToken[]];
 const pages: ColorToken[] = ['bg', 'surface'];
-// Body text and meaning carried by text color, including the old names still in use. The
+// Body text and meaning carried by text color. The
 // party names of PartySplit are on a Frame's `surface`.
 const TEXT: Pairs[] = [
-  [pages, ['text', 'muted', 'accent', 'dem', 'rep', 'ind', 'yes', 'no', 'gold', 'success', 'warning', 'danger']],
+  [pages, ['text', 'muted', 'accent', 'dem', 'rep', 'ind', 'yes', 'no']],
   [['button', 'buttonHover', 'accent'], ['onButton']],
   [['masthead', 'band'], ['onMasthead']],
   [['scale2'], ['text', 'muted', 'accent']],
@@ -30,7 +30,7 @@ const TEXT: Pairs[] = [
   [['border'], ['text']], // avatar initials
 ];
 // Control outlines and chart marks.
-const SHAPES: Pairs[] = [[pages, ['borderStrong', 'mark', 'text', 'cD', 'cR', 'cI', 'cPass', 'cFail', 'cOther', 'cHouse']]];
+const SHAPES: Pairs[] = [[pages, ['borderStrong', 'mark', 'text', 'dem', 'rep', 'ind']]];
 
 const cases = (pairs: Pairs[]) => pairs.flatMap(([on, fg]) => fg.flatMap((f) => on.map((b) => [f, b] as const)));
 

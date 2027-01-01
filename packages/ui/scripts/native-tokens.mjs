@@ -2,14 +2,11 @@
 // which stays the single source of truth. React Native has no CSS variables and its
 // support for oklch() varies by version, so the native app reads plain values from here:
 //
-// - ramps: every --color-<ramp>-<step> converted from OKLCH to sRGB hex, gamut mapped the
-//   way CSS Color 4 does it (lower the chroma at the same lightness and hue until the colour
-//   is within a just-noticeable difference of its clipped sRGB version);
-// - colors.light / colors.dark: the semantic tokens (--bg, --accent, --c-D, ...) resolved
-//   through var() to hex, camelCased (surface-2 -> surface2, c-D -> cD);
+// - colors.light / colors.dark: the semantic tokens (--bg, --accent, ...) resolved through
+//   var() to hex, camelCased (on-button -> onButton);
 // - type: the text-* scale in px for a 16px root, for phones, tablets and desktops (the
 //   @media (width >= ...) blocks; unitless line heights and var() aliases resolved per step);
-// - fontWeights, tracking (em), radii, spacing (px), shadows, breakpoints, fonts.
+// - fontWeights, spacing (px), breakpoints, fonts.
 //
 // The work is in tokensFromCss.ts (tested by Jest); this file only reads and writes.
 // Run by `npm run codegen` (turbo `codegen` task of @congress/ui), or directly:

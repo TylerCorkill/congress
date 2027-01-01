@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, jest, test } from '@jest/globals';
 import { Dimensions, useColorScheme } from 'react-native';
 import { renderHook } from '@congress/test-utils/native';
-import { breakpoints, colors, ramps, type } from '../tokens.generated';
+import { breakpoints, colors, type } from '../tokens.generated';
 import { FACES, face, LARGE_TEXT, makeTheme, maxScale, MIN_TOUCH, num, resolveColor, slopFor, useLargeText, useTheme } from './theme';
 
 jest.mock('react-native/Libraries/Utilities/useColorScheme', () => ({ __esModule: true, default: jest.fn(() => 'light') }));
@@ -44,19 +44,14 @@ describe('constants and helpers', () => {
 });
 
 describe('resolveColor', () => {
-  test('finds the new roles and the old names in both themes', () => {
+  test('finds the roles in both themes', () => {
     for (const p of [colors.light, colors.dark]) {
       expect(resolveColor('var(--mark)', p)).toBe(p.mark);
       expect(resolveColor('var(--scale-3)', p)).toBe(p.scale3);
       expect(resolveColor('var(--on-scale-low)', p)).toBe(p.onScaleLow);
       expect(resolveColor('var(--color-on-masthead)', p)).toBe(p.onMasthead);
       expect(resolveColor('var(--button-hover)', p)).toBe(p.buttonHover);
-      expect(resolveColor('var(--navy)', p)).toBe(p.masthead);
-      expect(resolveColor('var(--on-accent)', p)).toBe(p.onButton);
-      expect(resolveColor('var(--gold)', p)).toBe(p.accent);
-      expect(resolveColor('var(--danger-soft)', p)).toBe(p.bg);
       expect(resolveColor('var(--yes)', p)).toBe(p.yes);
-      expect(p.yes).not.toBe(p.success);
     }
   });
 
@@ -64,19 +59,7 @@ describe('resolveColor', () => {
   test('passes plain colours through', () => {
     expect(resolveColor('#fff', p)).toBe('#fff');
   });
-  test('resolves ramp steps', () => {
-    expect(resolveColor('var(--color-blue-600)', p)).toBe(ramps.blue['600']);
-  });
-  test('an unknown ramp step or ramp falls back to the css text', () => {
-    expect(resolveColor('var(--color-blue-999)', p)).toBe('var(--color-blue-999)');
-    expect(resolveColor('var(--color-nope-100)', p)).toBe('var(--color-nope-100)');
-  });
-  test('resolves white', () => {
-    expect(resolveColor('var(--color-white)', p)).toBe(ramps.white);
-  });
-  test('resolves semantic tokens, with utility aliases and a fallback', () => {
-    expect(resolveColor('var(--surface-2)', p)).toBe(p.surface2);
-    expect(resolveColor('var(--c-D)', p)).toBe(p.cD);
+  test('resolves utility aliases, and gives an unknown name back', () => {
     expect(resolveColor('var(--color-ink)', p)).toBe(p.text);
     expect(resolveColor('var(--line-strong)', p)).toBe(p.borderStrong);
     expect(resolveColor('var(--color-line)', p)).toBe(p.border);
@@ -107,17 +90,10 @@ describe('makeTheme', () => {
     expect(t.text('body', { family: 'serif', italic: true }).fontFamily).toBe('LibreCaslonText_400Regular_Italic');
   });
 
-  test('the card shadow exists in light and not in dark', () => {
-    expect(makeTheme('light', false).shadow.card.boxShadow).toBeTruthy();
-    expect(makeTheme('dark', false).shadow.card).toEqual({});
-    expect(makeTheme('dark', false).cardShadow).toBeNull();
-    expect(makeTheme('dark', false).shadow.pop.boxShadow).toBeTruthy();
-  });
-
   test('focus ring uses the scheme accent; color() resolves against the palette', () => {
     const d = makeTheme('dark', false);
     expect(d.focusRing).toEqual({ outlineWidth: 3, outlineStyle: 'solid', outlineColor: colors.dark.accent, outlineOffset: 3 });
-    expect(d.color('var(--c-D)')).toBe(colors.dark.cD);
+    expect(d.color('var(--dem)')).toBe(colors.dark.dem);
     expect(d.scheme).toBe('dark');
   });
 });
@@ -155,14 +131,13 @@ describe('useTheme', () => {
   });
 
   test.each([
-    [390, 28, 24],
-    [820, 32, 24],
-    [1360, 36, 24],
-  ])('at %ipx: text() of a new style and of an old name', async (width, displaySm, title) => {
+    [390, 28],
+    [820, 32],
+    [1360, 36],
+  ])('at %ipx: text() of a style', async (width, displaySm) => {
     setWindow(width);
     const { result } = await renderHook(() => useTheme());
     expect(result.current.text('displaySm')).toMatchObject({ fontSize: displaySm, lineHeight: Math.round(displaySm * 122) / 100, letterSpacing: Math.round(displaySm * -2) / 100 });
-    expect(result.current.text('title')).toEqual({ fontSize: title, lineHeight: 30, letterSpacing: -0.48, fontFamily: FACES.sans[400] });
   });
 
   test('the md breakpoint is the layout split', () => {
