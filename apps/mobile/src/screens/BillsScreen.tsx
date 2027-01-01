@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ComponentRef, type ReactNode } from 'react';
-import { FlatList, Pressable, RefreshControl, useWindowDimensions, View } from 'react-native';
+import { FlatList, Pressable, RefreshControl, useWindowDimensions, View, type LayoutChangeEvent } from 'react-native';
 import { Stack } from 'expo-router';
 import type { BillsParams } from '@congress/core/routeParams';
 import { BILL_LIMITS, billSortOptions, billTypeOptions, useBillsView, type BillsChamber, type BillsView } from '@congress/core/views/bills';
@@ -12,6 +12,7 @@ import { hideChartTip } from '~/charts';
 import { openExternal } from '~/components/common';
 import { CongressPicker, DemoBanner, FilterChips, FilterGroup, FilterPanel, FiltersButton, Footer, NothingYet, PageHeader, Sheet, STACK_FROM, TextLink } from './kit';
 import { useSideInsets } from '~/insets';
+import { FrontLeadStory, FrontStories } from './FrontPage';
 import { useKeepRow, VIEWABLE } from './keepRow';
 
 export { FOLLOW_MS, ROW_SETTLE_MS } from './keepRow';
@@ -20,9 +21,16 @@ export { FOLLOW_MS, ROW_SETTLE_MS } from './keepRow';
 // the web page says (apps/web/components/views/BillsView.tsx): the title, the "This Congress
 // so far" frame on the first page (beside the title from 1100), "Filter this page" and the
 // chamber (side by side from 700), the other filters in a sheet, chips that drop them, the
-// count line, the library's record rows with status sentences, and the pager. The list stays
+// count line, the library's record rows with status sentences, and the pager. With a front page
+// (useBillsView's `frontPage`, ./FrontPage.tsx), its lead takes the title's place and the other
+// stories follow the frame, all in the list's header; one that arrives, or that a filter takes
+// away, leaves the reader where they were. The list stays
 // virtualized: everything above the rows is its header. A change of width keeps the row at
 // the top of the screen there.
+
+// Holds the first row on screen still when what is above it changes (VirtualizedList counts
+// the header itself).
+const FIRST_ROW = { minIndexForVisible: 0 };
 
 export function BillsScreen({ params }: { params: BillsParams }) {
   const t = useTheme();
@@ -38,6 +46,15 @@ export function BillsScreen({ params }: { params: BillsParams }) {
   const listRef = useRef<FlatList<BillsView['rows'][number]>>(null);
   useEffect(() => listRef.current?.scrollToOffset({ offset: 0, animated: false }), [offset]);
   useAnnounce(v.countLine);
+  const { lead, more, loading: frontLoading, refetch: refetchFront } = v.frontPage;
+  // The front page comes in above the rows after they do: a reader who has scrolled stays on them.
+  const [moved, setMoved] = useState(false);
+  // It belongs to the unfiltered first page. A filter takes it from above the controls and
+  // clearing brings it back: either way the controls stay where they were on the screen.
+  const onFrontPage = offset === 0 && chips.length === 0;
+  const scrollY = useRef(0);
+  const filtered = JSON.stringify([params.congress, params.chamber, params.type, params.sort, params.from, params.to]);
+  const controls = useRef<{ y: number; shown: boolean; filtered: string }>(undefined);
   const keep = useKeepRow(listRef, v.body === 'list' ? rows.length : 0);
 
   const { fontScale } = useWindowDimensions();
@@ -55,14 +72,23 @@ export function BillsScreen({ params }: { params: BillsParams }) {
   else if (v.body === 'counting') empty = <LoadingRows rows={6} label={v.countingText} />;
   else if (v.body === 'empty') empty = v.notYet ? <NothingYet {...v.notYet} /> : <Empty>{v.needle ? 'No bills on this page match.' : 'No bills match these filters.'}</Empty>;
 
+  const onControlsLayout = (e: LayoutChangeEvent) => {
+    const { y } = e.nativeEvent.layout;
+    const was = controls.current;
+    const shown = !!lead;
+    controls.current = { y, shown, filtered };
+    // Not a late arrival (the list holds its own place then) nor a new page (that starts at the top).
+    if (was && was.shown !== shown && was.filtered !== filtered && scrollY.current > 0) {
+      listRef.current?.scrollToOffset({ offset: Math.max(0, scrollY.current + y - was.y), animated: false });
+    }
+  };
+
   const header = (
     <View style={{ gap: 16, paddingBottom: 12 }} onLayout={keep.onHeaderLayout}>
       <DemoBanner />
       {/* The same two children at every width, so a rotation redraws nothing from scratch. */}
-      <View style={beside ? { flexDirection: 'row', alignItems: 'flex-start', gap: 64 } : { gap: 16 }}>
-        <View style={beside && { flex: 1 }}>
-          <PageHeader title="Bills" />
-        </View>
+      <View style={beside ? { flexDirection: 'row', alignItems: 'flex-start', gap: 64 } : { flexDirection: 'column', alignItems: 'stretch', gap: 16 }}>
+        <View style={beside && { flex: 1 }}>{lead ? <FrontLeadStory lead={lead} /> : <PageHeader title="Bills" />}</View>
         {soFar && (
           <View style={beside && { width: 350 }}>
             <Frame title={soFar.title}>
@@ -71,6 +97,10 @@ export function BillsScreen({ params }: { params: BillsParams }) {
           </View>
         )}
       </View>
+      {frontLoading && <LoadingRows rows={3} label="Loading recent votes and laws" />}
+      {more.length > 0 && <FrontStories stories={more} across={across} />}
+      {/* Marks where the controls start, taking no room of its own. */}
+      <View testID="bills-controls" collapsable={false} style={{ height: 0, marginBottom: -16 }} onLayout={onControlsLayout} />
       <Text token="section" family="serif" accessibilityRole="header">
         Latest on bills
       </Text>
@@ -116,14 +146,22 @@ export function BillsScreen({ params }: { params: BillsParams }) {
         hideChartTip();
         keep.onScrollBeginDrag();
       }}
-      onScroll={keep.onScroll}
+      onScroll={(e) => {
+        scrollY.current = e.nativeEvent.contentOffset.y;
+        setMoved(scrollY.current > 0);
+        keep.onScroll(e);
+      }}
+      maintainVisibleContentPosition={moved && onFrontPage ? FIRST_ROW : undefined}
       onContentSizeChange={keep.onContentSizeChange}
       scrollEventThrottle={100}
       onViewableItemsChanged={keep.onViewableItemsChanged}
       viewabilityConfig={VIEWABLE}
       onScrollToIndexFailed={keep.onScrollToIndexFailed}
       keyboardShouldPersistTaps="handled"
-      refreshControl={<RefreshControl refreshing={query.isFetching && !!query.currentData} onRefresh={() => void query.refetch()} tintColor={t.colors.accent} colors={[t.colors.accent]} />}
+      refreshControl={<RefreshControl refreshing={query.isFetching && !!query.currentData} onRefresh={() => {
+        void query.refetch();
+        refetchFront();
+      }} tintColor={t.colors.accent} colors={[t.colors.accent]} />}
       ListHeaderComponent={header}
       ListEmptyComponent={empty ? <View>{empty}</View> : undefined}
       ListFooterComponent={

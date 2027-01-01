@@ -2,10 +2,11 @@ import { afterEach, beforeEach, describe, expect, jest, test } from '@jest/globa
 import { AccessibilityInfo, Dimensions, FlatList, Platform, StyleSheet, type ScaledSize } from 'react-native';
 import * as WebBrowser from 'expo-web-browser';
 import { act, fireEvent, renderWithStore, screen, waitFor } from '@congress/test-utils/native';
-import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
+import { stubFetch, type FetchStub, type StubRoutes } from '@congress/test-utils/fetchStub';
 import { holdDate } from '@congress/test-utils/clock';
 import { pressInAll, scrollAndRefresh } from '@congress/test-utils/fixtures/mobile-helpers';
-import { billDetail, billDetailSparse, billEnvelope, billListItem, billListItemSparse, billsEnvelope } from '@congress/test-utils/fixtures/bills';
+import { billDetail, billDetailSparse, billEnvelope, billListItem, billListItemSparse, billsEnvelope, decemberWeekLaws } from '@congress/test-utils/fixtures/bills';
+import { decemberWeekRoutes } from '@congress/test-utils/fixtures/frontPage';
 import { congressFirstYear, fmtDate, ordinal } from '@congress/core/format';
 import { parseBillsParams } from '@congress/core/routeParams';
 import { BillsScreen } from './BillsScreen';
@@ -518,5 +519,230 @@ describe('BillsScreen', () => {
     scroll.mockClear();
     await view.rerender(<BillsScreen params={params({ offset: '20' })} />);
     expect(scroll).toHaveBeenCalledWith({ offset: 0, animated: false });
+  });
+});
+
+describe('BillsScreen, the front page', () => {
+  const LAWS = `/api/cg/law/${C}`;
+  const HOUSE = `/api/cg/house-vote/${C}/2`;
+  const SENATE = `/api/votes/senate/${C}/2`;
+  const FARM = 'House passes the Farm, Food, and National Security Act of 2026, 376\u00a0to\u00a043';
+  const BOXING = 'Muhammad Ali American Boxing Revival Act of 2026 becomes law';
+  // The week of December 11, 2026 over the list's own routes.
+  const week = (over: StubRoutes = {}): StubRoutes => ({ ...routes(), ...decemberWeekRoutes(), ...over });
+  const quiet = { [LAWS]: { body: {} }, [HOUSE]: { body: {} }, [SENATE]: { body: { votes: [] } } };
+
+  beforeEach(() => holdDate(Date.parse('2026-12-12T12:00:00-05:00')));
+  const open = async (sp: Record<string, string> = {}, options?: Parameters<typeof renderWithStore>[1], over?: StubRoutes) => {
+    stub = stubFetch(week(over));
+    return renderWithStore(<BillsScreen params={params(sp)} />, options);
+  };
+  const ids = (testID: string) => screen.queryAllByTestId(testID);
+  const link = (name: string | RegExp) => screen.getByRole('link', { name });
+  // the stories' container: the parent of the first story under the lead
+  const across = (name: string) => {
+    let n = link(name) as unknown as { props: { style?: unknown }; parent: unknown };
+    const direction = () => (StyleSheet.flatten(n.props.style as never) as { flexDirection?: string } | undefined)?.flexDirection;
+    while (!direction()) n = n.parent as typeof n;
+    return direction();
+  };
+
+  test('a vote leads in the title\u2019s place: headline, split, meta and counts by party, then the frame and three more', async () => {
+    phone();
+    const { navigator } = await open();
+    await screen.findByTestId('front-page-lead');
+    expect(screen.queryByRole('header', { name: 'Bills' })).toBeNull();
+    expect(screen.getByText('Every Democrat who voted said yes. One in five Republicans who voted said no.', { normalizer: (x) => x.replace(/\u00a0/g, ' ') })).toBeTruthy();
+    expect(screen.getByText('H.R.\u00a011270, December\u00a011')).toBeTruthy();
+    expect(screen.getByLabelText('Votes by party')).toBeTruthy();
+    const order = spoken().filter((w) => /^(link|header)/.test(w)).map((w) => w.replace(/\u00a0/g, ' '));
+    expect(order.slice(0, 6)).toEqual([
+      'link House passes the Farm, Food, and National Security Act of 2026, 376 to 43',
+      'header This Congress so far',
+      'link Senate agrees to House changes to H.R. 1520, 82 to 14',
+      `link ${BOXING}`,
+      'link House agrees to H.Con.Res. 126, 213 to 208',
+      'header Latest on bills',
+    ]);
+    // one link each, 44pt tall, opening the bill; text without a size limit
+    const lead = link(FARM);
+    expect(StyleSheet.flatten(lead.props.style)).toMatchObject({ minHeight: 44 });
+    expect(screen.getByText(FARM).props.maxFontSizeMultiplier).toBe(0);
+    await fireEvent(lead, 'pressIn');
+    await fireEvent.press(lead);
+    expect(navigator.push).toHaveBeenCalledWith('/bill/119/hr/11270');
+    await fireEvent.press(link(BOXING));
+    expect(navigator.push).toHaveBeenLastCalledWith('/bill/119/hr/4624');
+    expect(across(BOXING)).toBe('column');
+    await pressInAll(screen, fireEvent as never);
+  });
+
+  test('a new law leads with no table, and one more story does not stretch', async () => {
+    await sized(820);
+    // two laws and no votes
+    await open({}, undefined, { ...quiet, [LAWS]: { body: billsEnvelope(decemberWeekLaws.slice(-2)) } });
+    await screen.findByTestId('front-page-lead');
+    expect(screen.queryByLabelText('Votes by party')).toBeNull();
+    expect(screen.getAllByText(/becomes law$/)).toHaveLength(2);
+    // the one other story keeps to its column of three
+    let row: { props: { style?: unknown }; parent: unknown };
+    const style = () => StyleSheet.flatten(row.props.style as never) as { flexDirection?: string } | undefined;
+    const links = screen.getAllByRole('link', { name: /becomes law$/ });
+    row = links[1] as unknown as typeof row;
+    while (style()?.flexDirection !== 'row') row = row.parent as typeof row;
+    expect((row as unknown as { children: unknown[] }).children).toHaveLength(3);
+  });
+
+  test.each([
+    [320, 1, 'column'],
+    [390, 1, 'column'],
+    [700, 1, 'row'],
+    [1099, 1, 'row'],
+    [1180, 1, 'row'],
+    [820, 1.5, 'column'],
+  ])('at %d wide and font scale %d the stories are a %s', async (width, fontScale, direction) => {
+    await sized(width, fontScale);
+    await open();
+    await screen.findByTestId('front-page-lead');
+    expect(across(BOXING)).toBe(direction);
+  });
+
+  test('a rotation takes the stories from one column to three and back', async () => {
+    await sized(390);
+    await open();
+    await screen.findByTestId('front-page-lead');
+    await sized(844);
+    expect(across(BOXING)).toBe('row');
+    await sized(390);
+    expect(across(BOXING)).toBe('column');
+  });
+
+  test('the largest text, and 320pt with larger text, give the table a block per party', async () => {
+    // the column heads, which a table of one block per party doesn't have
+    const columns = () => screen.queryByText('Party', { includeHiddenElements: true });
+    await sized(320);
+    await open();
+    await screen.findByTestId('front-page-lead');
+    expect(columns()).toBeTruthy();
+    await sized(320, 1.3);
+    expect(columns()).toBeNull();
+    await sized(390, 1.3);
+    expect(columns()).toBeTruthy();
+    await sized(390, 3.1);
+    expect(columns()).toBeNull();
+    expect(screen.getByText(FARM).props.numberOfLines).toBeUndefined();
+  });
+
+  test('loading rows until the stories arrive together; the list does not wait', async () => {
+    stub = stubFetch(week());
+    const release = stub.hold(HOUSE);
+    await renderWithStore(<BillsScreen params={params()} />);
+    expect((await screen.findAllByTestId('bill-row')).length).toBe(3);
+    expect(screen.getByText('Loading recent votes and laws')).toBeTruthy();
+    expect(screen.getByRole('header', { name: 'Bills' })).toBeTruthy();
+    release();
+    await screen.findByTestId('front-page-lead');
+    expect(screen.queryByText('Loading recent votes and laws')).toBeNull();
+  });
+
+  test.each([
+    ['a quiet week', {}, undefined, quiet],
+    ['a failed request', {}, undefined, { [HOUSE]: { status: 500, body: { error: 'x' } } }],
+    ['the demo key', {}, { config: { demoKey: true } }, undefined],
+    ['a filter', { chamber: 'house' }, undefined, undefined],
+    ['a later page', { offset: '50' }, undefined, undefined],
+  ])('%s leaves the screen as it was', async (_name, sp, options, over) => {
+    await open(sp as Record<string, string>, options, over);
+    await screen.findAllByTestId('bill-row');
+    await waitFor(() => expect(screen.queryByText('Loading recent votes and laws')).toBeNull());
+    expect(ids('front-page-lead')).toHaveLength(0);
+    expect(screen.getByRole('header', { name: 'Bills' })).toBeTruthy();
+    expect(screen.queryByRole('link', { name: BOXING })).toBeNull();
+  });
+
+  const list = () => screen.getByTestId('bills-list');
+  const scrolled = (y: number) => fireEvent.scroll(list(), { nativeEvent: { contentOffset: { x: 0, y }, contentSize: { width: 390, height: 4000 }, layoutMeasurement: { width: 390, height: 900 } } });
+  const held = () => list().props.maintainVisibleContentPosition as unknown;
+  const controlsAt = (y: number) => fireEvent(screen.getByTestId('bills-controls'), 'layout', { nativeEvent: { layout: { x: 0, y, width: 358, height: 0 } } });
+
+  test('pull to refresh reads it again and keeps it on screen, even if that fails', async () => {
+    await open();
+    await screen.findByTestId('front-page-lead');
+    await screen.findAllByTestId('bill-row');
+    const refresh = () => screen.container.queryAll((i) => !!(i.props.refreshControl as unknown))[0].props.refreshControl as { props: { onRefresh: () => void } };
+    const before = stub.callsTo(LAWS).length;
+    stub.set(week({ [HOUSE]: { status: 500, body: { error: 'x' } } }));
+    const release = stub.hold(HOUSE);
+    await act(async () => refresh().props.onRefresh());
+    await waitFor(() => expect(stub.callsTo(LAWS).length).toBeGreaterThan(before));
+    expect(screen.getByTestId('front-page-lead')).toBeTruthy();
+    expect(screen.queryByText('Loading recent votes and laws')).toBeNull();
+    release();
+    await act(async () => {});
+    expect(screen.getByTestId('front-page-lead')).toBeTruthy();
+    expect(link(BOXING)).toBeTruthy();
+  });
+
+  test('arriving late, it leaves a reader who has scrolled where they were, and Back finds them there', async () => {
+    const toOffset = jest.spyOn(FlatList.prototype, 'scrollToOffset').mockImplementation(() => {});
+    stub = stubFetch(week());
+    const release = stub.hold(HOUSE);
+    const { navigator } = await renderWithStore(<BillsScreen params={params()} />);
+    await screen.findAllByTestId('bill-row');
+    toOffset.mockClear();
+    await controlsAt(300);
+    // at the top, the lead takes its place there
+    expect(held()).toBeUndefined();
+    await scrolled(900);
+    // further down, the list holds the first row where it is (1: it counts its header)
+    expect(held()).toEqual({ minIndexForVisible: 1 });
+    release();
+    await screen.findByTestId('front-page-lead');
+    await controlsAt(1500);
+    expect(held()).toEqual({ minIndexForVisible: 1 });
+    // no scroll of our own: the list has already kept the place
+    expect(toOffset).not.toHaveBeenCalled();
+    // to a bill and Back: the screen stays as it was, and nothing moves it
+    await fireEvent.press(link(BOXING));
+    expect(navigator.push).toHaveBeenCalled();
+    expect(toOffset).not.toHaveBeenCalled();
+    await scrolled(0);
+    expect(held()).toBeUndefined();
+  });
+
+  test('a filter takes it away and clearing brings it back with the controls where they were', async () => {
+    const toOffset = jest.spyOn(FlatList.prototype, 'scrollToOffset').mockImplementation(() => {});
+    const view = await open();
+    await screen.findByTestId('front-page-lead');
+    await screen.findAllByTestId('bill-row');
+    await controlsAt(1500);
+    await scrolled(1400);
+    toOffset.mockClear();
+    await view.rerender(<BillsScreen params={params({ chamber: 'house' })} />);
+    expect(ids('front-page-lead')).toHaveLength(0);
+    expect(held()).toBeUndefined();
+    await controlsAt(300);
+    expect(toOffset).toHaveBeenLastCalledWith({ offset: 200, animated: false });
+    await scrolled(200);
+    await view.rerender(<BillsScreen params={params()} />);
+    await screen.findByTestId('front-page-lead');
+    await controlsAt(1500);
+    expect(toOffset).toHaveBeenLastCalledWith({ offset: 1400, animated: false });
+    // a rotation is the row keeper's, and a new page starts at the top
+    toOffset.mockClear();
+    await controlsAt(900);
+    await view.rerender(<BillsScreen params={params({ offset: '50' })} />);
+    toOffset.mockClear();
+    await controlsAt(300);
+    expect(toOffset).not.toHaveBeenCalled();
+    // at the top nothing is moved
+    await view.rerender(<BillsScreen params={params()} />);
+    await screen.findByTestId('front-page-lead');
+    await controlsAt(900);
+    await scrolled(0);
+    toOffset.mockClear();
+    await view.rerender(<BillsScreen params={params({ chamber: 'senate' })} />);
+    await controlsAt(300);
+    expect(toOffset).not.toHaveBeenCalled();
   });
 });
