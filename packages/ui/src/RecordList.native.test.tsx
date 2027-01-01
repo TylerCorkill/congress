@@ -4,6 +4,7 @@ import { fireEvent, renderWithStore, screen } from '@congress/test-utils/native'
 import { RecordList, RecordRow } from './RecordList.native';
 import { DetailLayout } from './RecordPage.native';
 import { LoadingRows } from './LoadingRows.native';
+import { Text } from './native/Text';
 
 const setWindow = (width: number, fontScale = 1) => Dimensions.set({ window: { width, height: 800, scale: 2, fontScale } });
 type Node = { props: Record<string, unknown> };
@@ -162,5 +163,14 @@ describe('party tags', () => {
     expect(screen.getByText('(I-\u2060VT)')).toBeTruthy();
     await renderWithStore(<RecordRow {...full} meta={['Angus King (I-ME)', <View key="v" />]} />);
     expect(screen.getByText('Angus King (I-\u2060ME)')).toBeTruthy();
+  });
+});
+
+describe('a sentence that is cut short', () => {
+  test('is not nested in another Text, where numberOfLines would do nothing', async () => {
+    await renderWithStore(<RecordRow {...full} statusLayout="sentence" status={<Text numberOfLines={2}>Official wording.</Text>} />);
+    let outer = screen.getByText('Official wording.').parent;
+    while (outer && outer.type !== 'Text') outer = outer.parent;
+    expect(outer).toBeNull();
   });
 });
