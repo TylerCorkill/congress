@@ -76,7 +76,7 @@ function PartyBars({ counts, total }: { counts: Partial<Record<PartyKey, number>
   const { label, rows } = partyBars(counts, total);
   return (
     <div className="flex flex-col gap-2.5">
-      <div role="img" aria-label={label} className="flex h-3.5 gap-0.5 overflow-hidden">
+      <div role="img" aria-label={label} className="flex h-3.5 gap-0.5 overflow-hidden forced-color-adjust-none">
         {rows.map((r) => (
           <span key={r.party} className={PARTY_BG[r.party]} style={{ width: `${r.share * 100}%` }} />
         ))}
@@ -84,7 +84,7 @@ function PartyBars({ counts, total }: { counts: Partial<Record<PartyKey, number>
       {rows.map((r) => (
         <div key={r.party} className="grid grid-cols-[110px_minmax(0,1fr)_40px] items-center gap-2.5 text-small">
           <span>{r.name}</span>
-          <span className="flex h-2.5" aria-hidden="true">
+          <span className="flex h-2.5 forced-color-adjust-none" aria-hidden="true">
             <span className={PARTY_BG[r.party]} style={{ width: `${r.of * 100}%` }} />
           </span>
           <span className="num text-right text-muted">{r.n}</span>

@@ -26,7 +26,7 @@ const toneOf = (step: number) => STEPS[step] ?? PLAIN;
 export function StateTileMap({ tiles, unit, numbers = true, routerOptions, className, 'aria-label': ariaLabel }: StateTileMapProps) {
   const { stepOf, legend } = stateScale(tiles);
   const tile =
-    'relative flex size-full flex-col items-center justify-center border border-mark text-chart leading-tight font-bold no-underline tablet:text-caption';
+    'relative flex size-full forced-color-adjust-none flex-col items-center justify-center border border-mark text-chart leading-tight font-bold no-underline tablet:text-caption';
   return (
     <div className={cx('flex min-w-0 flex-col gap-3', className)}>
       <ul aria-label={ariaLabel} className="m-0 grid w-full max-w-[880px] list-none grid-cols-12 gap-1 p-0">
@@ -66,7 +66,7 @@ export function StateTileMap({ tiles, unit, numbers = true, routerOptions, class
         <ul aria-label="Legend" className="m-0 flex list-none flex-wrap gap-x-5 gap-y-2 p-0">
           {legend.map(({ step, label }) => (
             <li key={step} className="num flex items-center gap-2">
-              <span aria-hidden="true" className={cx('size-3.5 flex-none border border-mark', toneOf(step))} />
+              <span aria-hidden="true" className={cx('size-3.5 flex-none border border-mark forced-color-adjust-none', toneOf(step))} />
               {label}
             </li>
           ))}

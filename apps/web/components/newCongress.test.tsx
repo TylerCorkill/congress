@@ -78,7 +78,8 @@ describe('a Congress that has only just begun', () => {
 
   test('a browse collection: no chart left loading', async () => {
     renderWithStore(<CollectionView colKey="meetings" params={{}} />);
-    expect(await screen.findByText('No committee meetings found for the 120th Congress yet.')).toBeInTheDocument();
+    // under the list, and said in the status line
+    expect(await screen.findAllByText('No committee meetings found for the 120th Congress yet.')).toHaveLength(2);
     expect(back()).toHaveAttribute('href', '/browse/meetings?congress=119');
     expect(screen.queryByText('Committee calendar')).toBeNull();
   });

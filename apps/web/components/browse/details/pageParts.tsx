@@ -14,7 +14,8 @@ import { Part, type PartState } from '../../refreshFailed';
 // The pieces the nomination, treaty and amendment pages are built from, over the `page` data
 // of their @congress/core/browse hooks.
 
-const link = 'underline underline-offset-4';
+// Alone in a rail, so a full target below 700.
+const link = 'underline underline-offset-4 max-tablet:inline-flex max-tablet:min-h-11 max-tablet:min-w-6 max-tablet:items-center';
 
 /** The controls under the band's sentence. */
 export function HeroActions({ site }: { site?: string | null }) {

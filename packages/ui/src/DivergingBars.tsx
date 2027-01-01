@@ -46,7 +46,7 @@ export function DivergingBars({ rows, leftLabel, rightLabel, middleLabel = '', l
               <td role="cell" className="py-2.5 @max-xl:p-0">
                 <span className="flex items-center gap-2">
                   {count(r.left, 'text-right')}
-                  <span className="flex h-3.5 min-w-0 flex-1 justify-end">{bar(r.left, leftColor)}</span>
+                  <span className="flex h-3.5 min-w-0 flex-1 justify-end forced-color-adjust-none">{bar(r.left, leftColor)}</span>
                 </span>
               </td>
               <th role="rowheader" scope="row" className="px-3 py-2.5 text-center font-normal wrap-anywhere @max-xl:order-first @max-xl:col-span-2 @max-xl:px-0 @max-xl:pt-0 @max-xl:pb-1">
@@ -54,7 +54,7 @@ export function DivergingBars({ rows, leftLabel, rightLabel, middleLabel = '', l
               </th>
               <td role="cell" className="py-2.5 @max-xl:p-0">
                 <span className="flex items-center gap-2">
-                  <span className="flex h-3.5 min-w-0 flex-1">{bar(r.right, rightColor)}</span>
+                  <span className="flex h-3.5 min-w-0 flex-1 forced-color-adjust-none">{bar(r.right, rightColor)}</span>
                   {count(r.right, 'text-left')}
                 </span>
               </td>

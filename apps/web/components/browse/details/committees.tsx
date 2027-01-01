@@ -83,7 +83,7 @@ export function CommitteeView({ chamber, code, tab: tabParam, offset }: { chambe
                         ? {
                             label: f.label,
                             value: (
-                              <a href={site.href!} target="_blank" rel="noopener" className={`wrap-anywhere ${underlined}`}>
+                              <a href={site.href!} target="_blank" rel="noopener" className={`wrap-anywhere ${underlined} max-tablet:inline-flex max-tablet:min-h-11 max-tablet:items-center`}>
                                 {site.label}
                               </a>
                             ),
@@ -125,7 +125,7 @@ export function CommitteeView({ chamber, code, tab: tabParam, offset }: { chambe
                   {m.subcommittees.map((s) => (
                     <li key={s.key} className="break-inside-avoid border-b border-line py-2.5 wrap-anywhere">
                       {s.href ? (
-                        <Link href={s.href} className="block">
+                        <Link href={s.href} className="block max-tablet:flex max-tablet:min-h-11 max-tablet:items-center">
                           {s.label}
                         </Link>
                       ) : (

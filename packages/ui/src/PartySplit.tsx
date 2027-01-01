@@ -14,7 +14,7 @@ export function PartySplit({ counts, className }: PartySplitProps) {
   const { bar, rows } = partySplit(counts);
   return (
     <div className={cx('flex flex-col gap-3', className)}>
-      <div aria-hidden="true" className="flex h-5 gap-[3px]">
+      <div aria-hidden="true" className="flex h-5 gap-[3px] forced-color-adjust-none">
         {bar.length ? (
           bar.map((p) => <span key={p.party} className={cx('min-w-0.5', BAR[p.party])} style={{ flex: `${p.count} 1 0%` }} />)
         ) : (
