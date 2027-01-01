@@ -118,9 +118,9 @@ export function arrangeVotes(rows: VoteRow[], result: string, sort: string, offs
   return { filtered, sorted, page: sorted.slice(offset, offset + VOTES_PAGE) };
 }
 
-// The rows with a known tally, oldest first: the margin chart's bars.
+// The dated rows with a known tally, oldest first: the margin chart's bars.
 export const marginRows = (rows: VoteRow[]) =>
-  rows.filter((r) => r.yes != null && r.no != null).sort((a, b) => a.date.localeCompare(b.date) || a.chamber.localeCompare(b.chamber) || a.roll - b.roll);
+  rows.filter((r) => r.date && r.yes != null && r.no != null).sort((a, b) => a.date.localeCompare(b.date) || a.chamber.localeCompare(b.chamber) || a.roll - b.roll);
 
 /** A roll call placed by the share of each party voting Yea (the party-line map). */
 export type PartyLinePoint = {
