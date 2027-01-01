@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
-// RadioGroup's props on every platform (RadioGroup.tsx / .native.tsx): SegmentedControl's,
-// with a visible label in place of aria-label.
+// RadioGroup's props on every platform (RadioGroup.tsx / .native.tsx): a visible
+// label and two to six options.
 export type RadioGroupProps<K extends string> = {
   /** Always visible, above the options; names the group. */
   label: string;

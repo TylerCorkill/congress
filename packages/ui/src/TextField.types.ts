@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import type { FieldTone } from './classes';
 
 // TextField and SearchField props on every platform (TextField.tsx: React Aria,
 // TextField.native.tsx: TextInput). The web adds React Aria's; types.check.ts proves
@@ -33,8 +32,6 @@ export type TextFieldCommonProps = FieldProps & {
 };
 
 export type SearchFieldCommonProps = TextFieldCommonProps & {
-  /** "navy": for the masthead. */
-  tone?: FieldTone;
   /** The clear button (or Escape on the web) emptied it. */
   onClear?: () => void;
 };

@@ -1,6 +1,6 @@
 import type { ComponentProps } from 'react';
-import type { Button, LinkButton, ToggleButton } from './Button';
-import type { ButtonCommonProps, LinkButtonCommonProps, ToggleButtonCommonProps } from './Button.types';
+import type { Button, LinkButton } from './Button';
+import type { ButtonCommonProps, LinkButtonCommonProps } from './Button.types';
 import type { Checkbox, Switch } from './Checkbox';
 import type { CheckboxCommonProps, SwitchCommonProps } from './Checkbox.types';
 import type { Tab, TabList, TabPanel, Tabs } from './Tabs';
@@ -19,7 +19,6 @@ type Accepts<Props, Common extends Props> = Common;
 export type WebAcceptsCommonProps = [
   Accepts<ComponentProps<typeof Button>, ButtonCommonProps>,
   Accepts<ComponentProps<typeof LinkButton>, LinkButtonCommonProps>,
-  Accepts<ComponentProps<typeof ToggleButton>, ToggleButtonCommonProps>,
   Accepts<ComponentProps<typeof Tabs>, TabsCommonProps>,
   Accepts<ComponentProps<typeof TabList>, TabListCommonProps>,
   Accepts<ComponentProps<typeof Tab>, TabCommonProps>,

@@ -2,7 +2,7 @@
 // a web file (X.tsx: React Aria Components for the interactive ones, Tailwind classes) and
 // a native one (X.native.tsx: React Native, styled from the tokens), which Metro picks;
 // their shared props are in X.types.ts. Interactive web files are 'use client'; the
-// presentational ones (Card, Pill, ...) have no hooks and work in server components.
+// presentational ones (Notice, RecordHero, ...) have no hooks and work in server components.
 // Design tokens: ./tokens.css (@congress/ui/tokens.css) and the generated native module
 // (@congress/ui/tokens). Native-only helpers (theme, Text, Screen): @congress/ui/native.
 // Stories: *.stories.tsx, `npm run storybook`.
@@ -10,16 +10,14 @@ import './router';
 
 export type { NavigateOptions } from './router';
 export { cx } from './cx';
-export { Empty, Spacer, Stack } from './layout';
-export type { EmptyProps, StackProps } from './layout';
+export { Empty } from './layout';
+export type { EmptyProps } from './layout';
 
 // interactive (React Aria on the web)
-export { Button, LinkButton, ToggleButton, buttonClass } from './Button';
-export type { ButtonProps, ButtonVariant, LinkButtonProps, ToggleButtonProps, ToggleButtonVariant } from './Button';
+export { Button, LinkButton, buttonClass } from './Button';
+export type { ButtonProps, ButtonVariant, LinkButtonProps } from './Button';
 export { RadioGroup } from './RadioGroup';
 export type { RadioGroupProps } from './RadioGroup';
-export { SegmentedControl } from './SegmentedControl';
-export type { SegmentedControlProps } from './SegmentedControl';
 export { Tab, TabList, TabPanel, Tabs } from './Tabs';
 export { ComboBox, Select } from './Select';
 export type { Option, PickerProps } from './Select';
@@ -28,12 +26,10 @@ export type { SearchFieldProps, TextFieldProps } from './TextField';
 export { Checkbox, Switch } from './Checkbox';
 export type { CheckboxProps, SwitchProps } from './Checkbox';
 export { Tooltip } from './Tooltip';
-export { Pagination } from './Pagination';
-export type { PaginationProps } from './Pagination';
 export { Pager } from './Pager';
 export type { PagerProps } from './Pager';
-export { Loading, ProgressBar, Spinner } from './ProgressBar';
-export type { LoadingProps, ProgressBarProps, SpinnerProps } from './ProgressBar';
+export { Loading, ProgressBar } from './ProgressBar';
+export type { LoadingProps, ProgressBarProps } from './ProgressBar';
 export { StateTileMap } from './StateTileMap';
 export type { StateTile, StateTileMapProps } from './StateTileMap';
 export { StatTiles } from './StatTiles';
@@ -42,10 +38,10 @@ export { MeetingCalendar } from './MeetingCalendar';
 export type { MeetingCalendarProps } from './MeetingCalendar';
 
 // presentational
-export { Card, cardClass, ErrorBox, Fact, Facts, Notice, Section } from './Card';
-export type { CardProps, NoticeProps, NoticeTone, SectionProps } from './Card';
-export { Badge, Party, partyOf, Pill, VoteTag } from './Pill';
-export type { PartyKey, PillTone, VotePosition } from './Pill';
+export { ErrorBox, Notice } from './Notice';
+export type { ErrorBoxProps, NoticeProps, NoticeTone } from './Notice';
+export { partyOf } from './party';
+export type { PartyKey } from './party';
 export { Avatar, initials } from './Avatar';
 export type { AvatarProps } from './Avatar';
 

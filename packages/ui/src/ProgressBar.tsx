@@ -1,20 +1,12 @@
 'use client';
 
 import { Label, ProgressBar as RACProgressBar } from 'react-aria-components';
-import type { LoadingProps, ProgressBarProps, SpinnerProps } from './ProgressBar.types';
+import type { LoadingProps, ProgressBarProps } from './ProgressBar.types';
 import { cx } from './styles';
 
-export type { LoadingProps, ProgressBarProps, SpinnerProps };
+export type { LoadingProps, ProgressBarProps };
 
-// Loading states are still: nothing spins. An indeterminate progressbar that is its words.
-// Give a label when no visible text says what is loading.
-export function Spinner({ label = 'Loading', className }: SpinnerProps) {
-  return (
-    <RACProgressBar isIndeterminate aria-label={label} className={cx('inline-block text-muted', className)}>
-      {label}
-    </RACProgressBar>
-  );
-}
+// Loading states are still: nothing spins.
 
 // A loading message; it names the progress bar.
 export function Loading({ msg = 'Loading…' }: LoadingProps) {

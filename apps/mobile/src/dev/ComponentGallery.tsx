@@ -2,45 +2,29 @@ import { createContext, isValidElement, use, useState, type ComponentType, type 
 import { ScrollView, View } from 'react-native';
 import {
   Avatar,
-  Badge,
   Button,
-  Card,
   Checkbox,
   ComboBox,
   DivergingBars,
   Empty,
   ErrorBox,
-  Fact,
-  Facts,
   LinkButton,
   Loading,
-  LoadingRows,
   Notice,
-  Pager,
-  Party,
   PartyVoteTable,
-  Pill,
   ProgressBar,
-  ProgressSteps,
   RadioGroup,
-  RecordList,
   RecordRow,
   SearchField,
-  Section,
-  SegmentedControl,
   Select,
   ShareBars,
-  Spinner,
-  Stack,
   Switch,
   Tab,
   TabList,
   TabPanel,
   Tabs,
   TextField,
-  ToggleButton,
   Tooltip,
-  VoteTag,
   VoteList,
   type Option,
 } from '@congress/ui';
@@ -52,16 +36,14 @@ import * as BarListStories from '@congress/ui/stories/BarList';
 import * as RecordHeroStories from '@congress/ui/stories/RecordHero';
 import * as AvatarStories from '@congress/ui/stories/Avatar';
 import * as ButtonStories from '@congress/ui/stories/Button';
-import * as CardStories from '@congress/ui/stories/Card';
+import * as NoticeStories from '@congress/ui/stories/Notice';
 import * as CheckboxStories from '@congress/ui/stories/Checkbox';
 import * as DivergingBarsStories from '@congress/ui/stories/DivergingBars';
 import * as LoadingRowsStories from '@congress/ui/stories/LoadingRows';
 import * as MeetingCalendarStories from '@congress/ui/stories/MeetingCalendar';
 import * as PagerStories from '@congress/ui/stories/Pager';
-import * as PaginationStories from '@congress/ui/stories/Pagination';
 import * as PartySplitStories from '@congress/ui/stories/PartySplit';
 import * as PartyVoteTableStories from '@congress/ui/stories/PartyVoteTable';
-import * as PillStories from '@congress/ui/stories/Pill';
 import * as RecordListStories from '@congress/ui/stories/RecordList';
 import * as ShareBarsStories from '@congress/ui/stories/ShareBars';
 import * as StateTileMapStories from '@congress/ui/stories/StateTileMap';
@@ -174,8 +156,6 @@ const STATES: Option<string>[] = [
 
 function Interactive() {
   const t = useTheme();
-  const [toggle, setToggle] = useState(false);
-  const [star, setStar] = useState(true);
   const [seg, setSeg] = useState<'all' | 'yes' | 'no'>('all');
   const [party, setParty] = useState<'' | 'D'>('');
   const [tab, setTab] = useState<string | number>('actions');
@@ -203,15 +183,6 @@ function Interactive() {
             {'congress.gov ↗\uFE0E'}
           </LinkButton>
         </Row>
-        <Row>
-          <ToggleButton isSelected={toggle} onChange={setToggle}>
-            Crossed party
-          </ToggleButton>
-          <ToggleButton variant="icon" aria-label="Track this bill" isSelected={star} onChange={setStar}>
-            ★
-          </ToggleButton>
-          <ToggleButton isDisabled>Disabled</ToggleButton>
-        </Row>
       </Group>
       <Group title="RadioGroup">
         <RadioGroup
@@ -234,20 +205,8 @@ function Interactive() {
           onChange={setParty}
         />
       </Group>
-      <Group title="SegmentedControl">
-        <SegmentedControl
-          aria-label="Votes"
-          options={[
-            ['all', 'All'],
-            ['yes', 'Yes'],
-            ['no', 'No'],
-          ]}
-          value={seg}
-          onChange={setSeg}
-        />
-      </Group>
       <Group title="Tabs">
-        <Card>
+        <View style={{ borderWidth: 1, borderColor: t.colors.border }}>
           <Tabs selectedKey={tab} onSelectionChange={setTab} disabledKeys={['text']}>
             <TabList aria-label="Bill">
               <Tab id="actions" count={82}>
@@ -269,7 +228,7 @@ function Interactive() {
               </TabPanel>
             ))}
           </Tabs>
-        </Card>
+        </View>
       </Group>
       <Group title="Select / ComboBox">
         <Select label="Congress" options={CONGRESSES} value={congress} onChange={setCongress} />
@@ -277,16 +236,10 @@ function Interactive() {
         <ComboBox label="State" options={STATES} value={state} onChange={setState} placeholder="Filter states" />
         {/* v8 ignore next -- a disabled Select never calls onChange; the handler is required by the props */}
         <Select label="Disabled" options={CONGRESSES} value="119" onChange={() => {}} isDisabled />
-        <View style={{ backgroundColor: t.colors.navy, padding: 12, borderRadius: 6 }}>
-          <Select tone="navy" label="Congress" options={CONGRESSES} value={congress} onChange={setCongress} />
-        </View>
       </Group>
       <Group fill title="TextField / SearchField" stories={TextFieldStories as StoryModule}>
         <TextField label="Go to bill" placeholder="e.g. HR 1, S. 5" description="A bill number in any form." />
         <SearchField label="Search" placeholder="Bills, members, votes" value={q} onChange={setQ} />
-        <View style={{ backgroundColor: t.colors.navy, padding: 12, borderRadius: 6 }}>
-          <SearchField tone="navy" aria-label="Search" placeholder="Search congress.gov" />
-        </View>
       </Group>
       <Group title="Checkbox / Switch" stories={CheckboxStories as StoryModule}>
         <Checkbox isSelected={checked} onChange={setChecked}>
@@ -313,12 +266,7 @@ function Interactive() {
         </Row>
       </Group>
       <Group fill title="Pager" stories={PagerStories as StoryModule} />
-      <Group fill title="Pagination" stories={PaginationStories as StoryModule} />
-      <Group title="Loading / Spinner / ProgressBar">
-        <Row>
-          <Spinner />
-          <Spinner label="Loading votes" />
-        </Row>
+      <Group title="Loading / ProgressBar">
         <Loading msg="Loading bills…" />
         <ProgressBar label="Counting supporters…" value={12} max={50} valueLabel="12 of 50" />
         <ProgressBar label="Done" value={100} />
@@ -337,54 +285,12 @@ const DIVERGING = [
 function Presentational() {
   return (
     <>
-      <Group fill title="Card / Section / Facts / Notice / ErrorBox" stories={CardStories as StoryModule}>
-        <Section title="Sponsor" aside={<Button variant="quiet">Hide</Button>}>
-          <Text>Rep. DeFazio, Peter A. [D-OR-4]</Text>
-          <Facts>
-            <Fact name="Introduced">Jan 3, 2025</Fact>
-            <Fact name="Cosponsors">0</Fact>
-            <Fact name="Committees">2</Fact>
-            <Fact name="Hidden" />
-          </Facts>
-        </Section>
+      <Group fill title="Notice / ErrorBox / Empty" stories={NoticeStories as StoryModule}>
         <Notice>Tip: tap a bar to see its numbers.</Notice>
-        <Notice tone="warning">The server is on the shared DEMO_KEY: supporter counts are skipped.</Notice>
+        <Notice title="Limited data">The server is on the shared DEMO_KEY: supporter counts are skipped.</Notice>
         <Notice tone="danger">Couldn’t load cosponsors (429).</Notice>
-        <Notice tone="success">Saved.</Notice>
-        <Card>
-          <ErrorBox>Couldn’t load the bill.</ErrorBox>
-        </Card>
-        <Card>
-          <Empty>No bills match.</Empty>
-        </Card>
-        <Stack>
-          <Card padded>
-            <Text>Stack item 1</Text>
-          </Card>
-          <Card padded>
-            <Text>Stack item 2</Text>
-          </Card>
-        </Stack>
-      </Group>
-      <Group title="Pill / Party / VoteTag / Badge" stories={PillStories as StoryModule}>
-        <Row>
-          <Pill>Introduced</Pill>
-          <Pill tone="passed">Passed House</Pill>
-          <Pill tone="president">To President</Pill>
-          <Pill tone="law">Became law</Pill>
-          <Pill tone="bad">Vetoed</Pill>
-        </Row>
-        <Row>
-          <Party party="D">D-OR</Party>
-          <Party party="Republican">R-TX</Party>
-          <Party party="I" />
-          <VoteTag vote="Yes" />
-          <VoteTag vote="No" />
-          <VoteTag vote="Present" />
-          <VoteTag vote="Not Voting" />
-          <Badge>3</Badge>
-          <Badge>12</Badge>
-        </Row>
+        <ErrorBox>Couldn’t load the bill.</ErrorBox>
+        <Empty>No bills match.</Empty>
       </Group>
       <Group title="Avatar" stories={AvatarStories as StoryModule}>
         <Row>

@@ -1,12 +1,11 @@
 import { countOf } from './Tabs.types';
 import { describe, expect, test } from '@jest/globals';
-import { buttonClass, cardClass, fieldBoxFor, fieldLabelFor, fieldBox, fieldLabel } from './classes';
+import { buttonClass } from './classes';
 import { cx } from './cx';
 import { initials, AVATAR_PX } from './Avatar.types';
 import { barMax, barWidth } from './DivergingBars.types';
-import { hasBody, hasValue } from './Card.types';
-import { pageList } from './Pagination.types';
-import { partyOf } from './Pill.types';
+import { hasBody } from './Notice.types';
+import { partyOf } from './party';
 import { shareAt, sharePct } from './ShareBars.types';
 
 describe('classes and cx', () => {
@@ -17,13 +16,6 @@ describe('classes and cx', () => {
     expect(buttonClass()).toBe(buttonClass('secondary'));
     expect(buttonClass('primary')).toContain('bg-button');
     expect(buttonClass('quiet')).toContain('text-accent');
-    expect(cardClass).toContain('rounded-card');
-  });
-  test('field helpers pick the navy variants', () => {
-    expect(fieldBoxFor()).toBe(fieldBox);
-    expect(fieldBoxFor('navy')).toContain('bg-navy-field');
-    expect(fieldLabelFor()).toBe(fieldLabel);
-    expect(fieldLabelFor('navy')).toContain('text-on-navy-muted');
   });
 });
 
@@ -43,20 +35,11 @@ describe('types helpers', () => {
     expect(barMax([])).toBe(1);
     expect(barMax([{ key: 'a', label: 'A', left: 3, right: 7 }])).toBe(7);
   });
-  test('hasBody / hasValue', () => {
+  test('hasBody', () => {
     expect(hasBody(null)).toBe(false);
     expect(hasBody(false)).toBe(false);
     expect(hasBody('')).toBe(false);
     expect(hasBody('x')).toBe(true);
-    expect(hasValue(0)).toBe(true);
-    expect(hasValue('')).toBe(false);
-    expect(hasValue('a')).toBe(true);
-  });
-  test('pageList covers gaps of one and many', () => {
-    expect(pageList(1, 1)).toEqual([1]);
-    expect(pageList(3, 5)).toEqual([1, 2, 3, 4, 5]);
-    expect(pageList(4, 6)).toEqual([1, 2, 3, 4, 5, 6]);
-    expect(pageList(1, 10)).toEqual([1, 2, 0, 10]);
   });
   test('partyOf', () => {
     expect(partyOf('Democratic')).toBe('D');

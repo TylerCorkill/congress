@@ -3,11 +3,9 @@ import { describe, expect, jest, test } from '@jest/globals';
 import userEvent from '@testing-library/user-event';
 import { RouterProvider } from 'react-aria-components';
 import { render, screen, within } from '@congress/test-utils/render';
-import { Button, LinkButton, ToggleButton } from './Button';
+import { Button, LinkButton } from './Button';
 import { Checkbox, Switch } from './Checkbox';
-import { Pagination } from './Pagination';
-import { Loading, ProgressBar, Spinner } from './ProgressBar';
-import { SegmentedControl } from './SegmentedControl';
+import { Loading, ProgressBar } from './ProgressBar';
 import { ComboBox, Select } from './Select';
 import { Tab, TabList, TabPanel, Tabs } from './Tabs';
 import { SearchField, TextField } from './TextField';
@@ -51,23 +49,6 @@ describe('Button family', () => {
     expect(navigate).toHaveBeenCalledWith('/members', { scroll: false });
   });
 
-  test('ToggleButton toggles in both variants', async () => {
-    const user = userEvent.setup();
-    const onChange = jest.fn();
-    const { rerender } = render(<ToggleButton onChange={onChange}>Crossed</ToggleButton>);
-    const b = screen.getByRole('button', { name: 'Crossed' });
-    expect(b).toHaveAttribute('aria-pressed', 'false');
-    await user.click(b);
-    expect(onChange).toHaveBeenCalledWith(true);
-    expect(b).toHaveAttribute('aria-pressed', 'true');
-    expect(b).toHaveAttribute('data-selected', 'true');
-    rerender(
-      <ToggleButton variant="icon" aria-label="Star" className="c">
-        *
-      </ToggleButton>,
-    );
-    expect(screen.getByRole('button', { name: 'Star' })).toHaveClass('c', 'min-h-11');
-  });
 });
 
 describe('Checkbox and Switch', () => {
@@ -151,73 +132,9 @@ describe('Checkbox and Switch', () => {
   });
 });
 
-describe('Pagination', () => {
-  const hrefFor = (o: number) => `/p?offset=${o}`;
-  test('numbered middle page: numbers, gaps, current page, links', async () => {
-    const user = userEvent.setup();
-    const navigate = jest.fn();
-    render(withRouter(navigate, <Pagination offset={100} size={20} total={1234} hrefFor={hrefFor} className="pg" />));
-    const nav = screen.getByRole('navigation', { name: 'Pages' });
-    expect(nav).toHaveClass('pg');
-    expect(nav).toHaveTextContent('101–120 of 1,234');
-    expect(nav).toHaveTextContent('Page 6');
-    expect(screen.getByText('6', { selector: '[aria-current="page"]' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Previous' })).toHaveAttribute('href', '/p?offset=80');
-    expect(screen.getByRole('link', { name: 'Next' })).toHaveAttribute('href', '/p?offset=120');
-    const p7 = screen.getByRole('link', { name: 'Page 7' });
-    expect(p7).toHaveClass('rounded-none', 'border-line-strong', 'bg-surface');
-    expect(screen.getByText('6', { selector: '[aria-current="page"]' })).toHaveClass('rounded-none', 'border-accent!', 'text-body-strong', 'bg-surface');
-    expect(p7).toHaveAttribute('href', '/p?offset=120');
-    await user.click(p7);
-    expect(navigate).toHaveBeenCalledWith('/p?offset=120', { scroll: false });
-    expect(nav.querySelectorAll('[aria-hidden="true"]').length).toBeGreaterThan(0);
-  });
-  test('first page: previous disabled; last page: next disabled', () => {
-    const { rerender } = render(withRouter(jest.fn(), <Pagination offset={0} size={20} total={50} hrefFor={hrefFor} aria-label="Bills pages" />));
-    expect(screen.getByRole('navigation', { name: 'Bills pages' })).toBeInTheDocument();
-    expect(screen.getByText('Previous')).not.toHaveAttribute('href');
-    expect(screen.getByText('Previous')).toHaveAttribute('aria-disabled', 'true');
-    rerender(withRouter(jest.fn(), <Pagination offset={40} size={20} total={50} hrefFor={hrefFor} />));
-    expect(screen.getByText('Next')).toHaveAttribute('aria-disabled', 'true');
-    expect(screen.getByRole('link', { name: 'Previous' })).toHaveAttribute('href', '/p?offset=20');
-    expect(screen.getByRole('navigation')).toHaveTextContent('41–50 of 50');
-  });
-  test('previous clamps at 0', () => {
-    render(withRouter(jest.fn(), <Pagination offset={5} size={20} total={50} hrefFor={hrefFor} />));
-    expect(screen.getByRole('link', { name: 'Previous' })).toHaveAttribute('href', '/p?offset=0');
-  });
-  test('not numbered, custom labels; empty and single-page lists', () => {
-    const { rerender } = render(withRouter(jest.fn(), <Pagination offset={20} size={20} total={100} hrefFor={hrefFor} numbered={false} labels={['Newer', 'Older']} />));
-    expect(screen.getByRole('link', { name: 'Newer' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Older' })).toBeInTheDocument();
-    expect(screen.queryByRole('link', { name: /Page \d/ })).toBeNull();
-    rerender(withRouter(jest.fn(), <Pagination offset={0} size={20} total={0} hrefFor={hrefFor} />));
-    expect(screen.getByRole('navigation')).not.toHaveTextContent('of');
-    expect(screen.queryByText(/Page 1/)).toBeNull();
-    rerender(withRouter(jest.fn(), <Pagination offset={0} size={20} total={10} hrefFor={hrefFor} />));
-    expect(screen.queryByText(/Page 1/)).toBeNull();
-    expect(screen.queryByText('1', { selector: '[aria-current="page"]' })).toBeNull();
-  });
-  test('per-page select calls onSizeChange', async () => {
-    const user = userEvent.setup();
-    const onSizeChange = jest.fn();
-    const { rerender } = render(withRouter(jest.fn(), <Pagination offset={0} size={20} total={100} hrefFor={hrefFor} sizes={[20, 50]} onSizeChange={onSizeChange} />));
-    await user.click(screen.getByRole('button', { name: /Results per page/ }));
-    await user.click(await screen.findByRole('option', { name: '50' }));
-    expect(onSizeChange).toHaveBeenCalledWith(50);
-    rerender(withRouter(jest.fn(), <Pagination offset={0} size={20} total={100} hrefFor={hrefFor} sizes={[20, 50]} />));
-    expect(screen.queryByText('Per page')).toBeNull();
-  });
-});
-
 describe('Progress', () => {
-  test('Spinner and Loading', () => {
-    const { rerender } = render(<Spinner className="s" />);
-    expect(screen.getByRole('progressbar', { name: 'Loading' })).toHaveClass('s', 'text-muted');
-    expect(screen.getByRole('progressbar')).toHaveTextContent('Loading');
-    rerender(<Spinner label="Fetching" />);
-    expect(screen.getByRole('progressbar', { name: 'Fetching' })).toBeInTheDocument();
-    rerender(<Loading />);
+  test('Loading', () => {
+    const { rerender } = render(<Loading />);
     expect(screen.getByRole('progressbar', { name: 'Loading…' })).toBeInTheDocument();
     rerender(<Loading msg="Counting" />);
     expect(screen.getByRole('progressbar', { name: 'Counting' })).toHaveTextContent('Counting');
@@ -238,41 +155,6 @@ describe('Progress', () => {
     expect(fill).toHaveClass('bg-mark');
     expect(fill.parentElement).toHaveClass('h-2', 'bg-line');
     expect(container.innerHTML).not.toMatch(/rounded|transition/);
-  });
-});
-
-describe('SegmentedControl', () => {
-  test('picks an option by click and keyboard', async () => {
-    const user = userEvent.setup();
-    const onChange = jest.fn();
-    const Wrapper = () => {
-      const [v, setV] = useState<'a' | 'b' | 'c'>('a');
-      return (
-        <SegmentedControl
-          aria-label="Split"
-          className="seg"
-          options={[['a', 'All'], ['b', 'Yes'], ['c', 'No']]}
-          value={v}
-          onChange={(k) => {
-            onChange(k);
-            setV(k);
-          }}
-        />
-      );
-    };
-    render(<Wrapper />);
-    const group = screen.getByRole('radiogroup', { name: 'Split' });
-    expect(group).not.toHaveClass('rounded-control');
-    expect(within(group).getByRole('radio', { name: 'All' })).toHaveClass('min-h-11', 'data-selected:font-bold', 'data-selected:border-b-accent', 'data-hovered:underline');
-    expect(within(group).getByRole('radio', { name: 'All' })).toBeChecked();
-    await user.click(within(group).getByRole('radio', { name: 'Yes' }));
-    expect(onChange).toHaveBeenCalledWith('b');
-    expect(within(group).getByRole('radio', { name: 'Yes' })).toBeChecked();
-    // One option stays selected: pressing it again doesn't deselect.
-    await user.click(within(group).getByRole('radio', { name: 'Yes' }));
-    expect(within(group).getByRole('radio', { name: 'Yes' })).toBeChecked();
-    await user.keyboard('{ArrowRight}{Enter}');
-    expect(onChange).toHaveBeenLastCalledWith('c');
   });
 });
 
@@ -325,13 +207,12 @@ describe('Select and ComboBox', () => {
     expect(selected).toHaveClass('min-h-11');
     expect(selected.querySelector('svg')).toBeNull();
   });
-  test('Select: placeholder with null value, navy tone, disabled, aria-label', () => {
-    const { rerender } = render(<Select aria-label="Pick" options={options} value={null} onChange={jest.fn()} placeholder="Choose" tone="navy" className="sel" />);
+  test('Select: placeholder with null value, disabled, aria-label', () => {
+    const { rerender } = render(<Select aria-label="Pick" options={options} value={null} onChange={jest.fn()} placeholder="Choose" className="sel" />);
     const trigger = screen.getByRole('button', { name: /Pick/ });
     expect(trigger).toHaveTextContent('Choose');
-    expect(trigger).toHaveClass('bg-navy-field', 'data-focus-visible:outline-on-masthead');
-    expect(trigger).not.toHaveClass('data-focus-visible:outline-(color:--focus-ring,var(--accent))');
-    rerender(<Select label="Chamber" options={options} value="hr" onChange={jest.fn()} tone="navy" isDisabled />);
+    expect(trigger).toHaveClass('bg-surface', 'data-focus-visible:outline-(color:--focus-ring,var(--accent))');
+    rerender(<Select label="Chamber" options={options} value="hr" onChange={jest.fn()} isDisabled />);
     expect(screen.getByRole('button', { name: /Chamber/ })).toBeDisabled();
   });
   test('Select: choosing the selected option is not a change', async () => {
@@ -529,7 +410,7 @@ describe('TextField and SearchField', () => {
     rerender(<TextField aria-label="Plain" />);
     expect(screen.getByRole('textbox', { name: 'Plain' })).toBeInTheDocument();
   });
-  test('SearchField: clear button and Escape, navy tone, description', async () => {
+  test('SearchField: clear button and Escape, description', async () => {
     const user = userEvent.setup();
     const onClear = jest.fn();
     const { rerender } = render(<SearchField label="Search" description="Find" placeholder="q" size={10} onClear={onClear} className="sf" inputClassName="in" />);
@@ -545,12 +426,6 @@ describe('TextField and SearchField', () => {
     expect(onClear).toHaveBeenCalledTimes(1);
     await user.type(input, 'x{Escape}');
     expect(input).toHaveValue('');
-    rerender(<SearchField aria-label="Masthead" tone="navy" label="Nav" />);
-    expect(screen.getByRole('searchbox', { name: /Nav/ })).toHaveClass('bg-navy-field', 'data-focused:outline-on-masthead');
-    expect(screen.getByRole('searchbox', { name: /Nav/ })).not.toHaveClass('data-focused:outline-(color:--focus-ring,var(--accent))');
-    // The clear button is hidden while empty, but keeps the masthead's ring.
-    expect(screen.getByRole('button', { name: 'Clear', hidden: true })).toHaveClass('data-focus-visible:outline-on-masthead');
-    expect(screen.getByText('Nav')).toHaveClass('text-on-navy-muted');
     rerender(<SearchField aria-label="Plain" />);
     expect(screen.getByRole('searchbox', { name: 'Plain' })).toBeInTheDocument();
   });

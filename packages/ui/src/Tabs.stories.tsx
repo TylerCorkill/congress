@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import type { Key } from 'react-aria-components';
-import { Card } from './Card';
 import { Tab, TabList, TabPanel, Tabs } from './Tabs';
 
 const meta = {
@@ -22,7 +21,7 @@ type Story = StoryObj<typeof meta>;
 function Demo({ disabled = [] as string[] }) {
   const [tab, setTab] = useState<Key>('actions');
   return (
-    <Card className="max-w-xl">
+    <div className="max-w-xl border border-line">
       <Tabs selectedKey={tab} onSelectionChange={setTab} disabledKeys={disabled}>
         <TabList aria-label="Bill">
           <Tab id="actions" count={82}>
@@ -40,7 +39,7 @@ function Demo({ disabled = [] as string[] }) {
           </TabPanel>
         ))}
       </Tabs>
-    </Card>
+    </div>
   );
 }
 

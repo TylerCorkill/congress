@@ -4,7 +4,7 @@ import type { ReactElement, ReactNode } from 'react';
 import { Tooltip as RACTooltip, TooltipTrigger, type TooltipProps as RACTooltipProps } from 'react-aria-components';
 
 // A short hint on a control, shown on hover (after a delay) and on keyboard focus, hidden
-// with Escape. The trigger must be a React Aria control (Button, ToggleButton, Link) so
+// with Escape. The trigger must be a React Aria control (Button, Link) so
 // it can be focused and described. Charts keep their own tooltip (components/charts).
 //
 //   <Tooltip content="Mark as seen"><Button variant="quiet">✓ Seen</Button></Tooltip>

@@ -9,7 +9,7 @@ const meta = {
     docs: {
       description: {
         component:
-          '"Page 3 of 1,033" with "Previous page" and "Next page" text links that keep the scroll position. A link with nowhere to go is left out, and nothing renders when everything fits on one page. Takes the same `offset`, `size`, `total` and `hrefFor` as `Pagination`. **Keyboard:** Tab moves through the links.',
+          '"Page 3 of 1,033" with "Previous page" and "Next page" text links that keep the scroll position. A link with nowhere to go is left out, and nothing renders when everything fits on one page. Takes `offset`, `size`, `total` and `hrefFor`. **Keyboard:** Tab moves through the links.',
       },
     },
   },

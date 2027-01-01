@@ -43,7 +43,6 @@ function Field({ search, ...props }: SearchFieldProps & { search?: boolean }) {
     autoFocus,
     autoComplete,
     'aria-label': ariaLabel,
-    tone = 'default',
     style,
     keyboardType,
     autoCapitalize,
@@ -60,17 +59,17 @@ function Field({ search, ...props }: SearchFieldProps & { search?: boolean }) {
   return (
     <View style={[{ gap: 8 }, style]}>
       {label != null && (
-        <RNText style={fieldLabel(t, tone)} maxFontSizeMultiplier={maxScale.control} importantForAccessibility="no" accessibilityElementsHidden>
+        <RNText style={fieldLabel(t)} maxFontSizeMultiplier={maxScale.control} importantForAccessibility="no" accessibilityElementsHidden>
           {label}
         </RNText>
       )}
-      <View style={[fieldBox(t, tone, isDisabled), { paddingHorizontal: 0, gap: 0 }, focused && focusedField(t, tone, ringColor)]}>
+      <View style={[fieldBox(t, isDisabled), { paddingHorizontal: 0, gap: 0 }, focused && focusedField(t, ringColor)]}>
         <TextInput
           value={text}
           onChangeText={set}
           onSubmitEditing={() => onSubmit?.(text)}
           placeholder={placeholder}
-          placeholderTextColor={fieldPlaceholder(t, tone)}
+          placeholderTextColor={fieldPlaceholder(t)}
           editable={!isDisabled && !isReadOnly}
           autoFocus={autoFocus}
           autoComplete={autoCompleteOf(autoComplete)}
@@ -86,7 +85,7 @@ function Field({ search, ...props }: SearchFieldProps & { search?: boolean }) {
           maxFontSizeMultiplier={maxScale.control}
           selectionColor={t.colors.accent}
           testID={testID}
-          style={[inputText(t, tone, isDisabled), { flex: 1, minHeight: FIELD_HEIGHT - 2, paddingHorizontal: 12, paddingVertical: 8 }]}
+          style={[inputText(t, isDisabled), { flex: 1, minHeight: FIELD_HEIGHT - 2, paddingHorizontal: 12, paddingVertical: 8 }]}
         />
         {search && text !== '' && !isDisabled && (
           <Pressable
@@ -100,7 +99,7 @@ function Field({ search, ...props }: SearchFieldProps & { search?: boolean }) {
           >
             <RNText
               maxFontSizeMultiplier={maxScale.control}
-              style={[t.text('small'), { color: tone === 'navy' ? t.colors.onNavyMuted : t.colors.accent, textDecorationLine: 'underline' }]}
+              style={[t.text('small'), { color: t.colors.accent, textDecorationLine: 'underline' }]}
             >
               Clear
             </RNText>
