@@ -49,7 +49,7 @@ describe('amendments', () => {
     expect(c.keyOf?.({ congress: 119, type: 'SAMDT', number: '12' }, 0)).toBe('119-samdt-12');
   });
   test('every row loads its detail, for what it amends', () => {
-    expect(c.enrich?.({ description: 'd' })).toEqual(expect.any(Function));
+    expect(c.enrich?.({ congress: 119, type: 'SAMDT', number: 2, description: 'd' })).toEqual(expect.any(Function));
     expect(c.enrich?.({ congress: 119, type: 'SAMDT', number: 1 })).toEqual(expect.any(Function));
   });
   test('the line says what it amends, unless the title does', () => {
@@ -480,5 +480,29 @@ describe('report and print rows', () => {
     const report = COLLECTIONS.reports!.row({ congress: 119, type: 'HRPT', number: 5, citation: 'H. Rept. 119-5' } as never, { committeeReports: [{ title: 'THE CLEAN WATER ACT OF 2025' }] } as never);
     const print = COLLECTIONS.prints!.row({ congress: 119, chamber: 'House', jacketNumber: 12 } as never, { committeePrint: [{ title: 'ORGANIZATIONAL MEETING' }] } as never);
     expect([report.title, print.title]).toEqual(['The Clean Water Act of 2025', 'Organizational Meeting']);
+  });
+});
+
+describe('records with fields missing', () => {
+  const shown = (r: ReturnType<(typeof C)[string]['row']>) => [r.num, r.title, r.fallback, r.line, r.status, r.date, r.match].join(' | ');
+
+  test.each(Object.keys(COLLECTIONS))('%s: an empty record says nothing made up, opens nothing and asks for nothing', (key) => {
+    const c = C[key]!;
+    const r = c.row({});
+    expect(shown(r)).not.toMatch(/undefined|NaN|null|Invalid/);
+    expect(r.href ?? null).toBeNull();
+    expect(c.enrich?.({}) ?? null).toBeNull();
+  });
+  test('rows without a number or a name still have their own keys', () => {
+    expect([C.requirements!.keyOf?.({}, 0), C.requirements!.keyOf?.({}, 1)]).toEqual(['row-0', 'row-1']);
+    expect([C.congresses!.keyOf?.({}, 0), C.congresses!.keyOf?.({}, 1)]).toEqual(['row-0', 'row-1']);
+  });
+  test('each part there is stays', () => {
+    expect(C['bound-record']!.row({ date: '2024-01-03' })).toMatchObject({ href: '/bound-congressional-record/2024/1/3', num: undefined, line: '' });
+    expect(C['bound-record']!.row({ volumeNumber: 170, sessionNumber: 1 })).toMatchObject({ href: null, num: 'Vol. 170', title: undefined, line: 'Session 1' });
+    expect(C['bound-record']!.row({ date: 'soon', congress: 118 })).toMatchObject({ href: null, line: '118th Congress' });
+    expect(C.congresses!.row({ startYear: '1789' }).num).toBe('1789');
+    expect(C.congresses!.row({ name: 'A Congress', endYear: '1791' }).match).toBe('A Congress 1791');
+    expect(C['daily-record']!.row({ volumeNumber: 170 })).toMatchObject({ href: null, num: 'Vol. 170' });
   });
 });

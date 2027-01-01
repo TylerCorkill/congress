@@ -286,6 +286,15 @@ describe('useMeetingsViz', () => {
     expect(result.current.pickedList).toEqual([]);
   });
 
+  test('a record without the ids its page needs has no row', async () => {
+    stub = stubFetch();
+    const bare = { committeeMeeting: { eventId: '9', date: new Date(Date.now() + 86400e3).toISOString() } } as unknown as MeetingDetail;
+    const details = new Map([['9', bare]]);
+    const { result } = renderHookWithStore(() => useMeetingsViz({ congress: 119, sub: '', details }));
+    await waitFor(() => expect(result.current.waiting).toBe(false));
+    expect(result.current.upcoming).toEqual([]);
+  });
+
   test('waits for the rows\u2019 records, then says when there are none', async () => {
     stub = stubFetch();
     const items = [one('1')] as unknown as Parameters<typeof useMeetingsViz>[0]['items'];

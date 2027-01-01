@@ -97,6 +97,12 @@ describe('parseCollectionRoute', () => {
       colKey: 'amendments', params: { congress: '117', type: 'a', empty: '' }, key: 'amendments?congress=117&type=a&empty=',
     });
   });
+  test('an offset that is no offset becomes one, or goes', () => {
+    const offset = (o: string) => parseCollectionRoute({ key: 'amendments' }, { offset: o })!.params.offset;
+    expect(offset('100')).toBe('100');
+    expect(offset('1.5')).toBe('1');
+    for (const o of ['-20', '0', 'nope', '', 'Infinity', '0.5']) expect(offset(o)).toBeUndefined();
+  });
   test('unknown key', () => {
     expect(parseCollectionRoute({ key: 'nope' }, {})).toBeNull();
     expect(parseCollectionRoute({}, {})).toBeNull();
