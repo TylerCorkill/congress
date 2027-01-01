@@ -5,7 +5,7 @@ tags: [smoke]
 ---
 - runFlow: subflows/launch.yaml
 - tapOn: Search
-- tapOn: Record number, member or state
+- tapOn: Bill number, words in a title, or a member
 - inputText: HR 1
 - tapOn:
     id: search-go
