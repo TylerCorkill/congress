@@ -19,6 +19,7 @@ export const BILLS_NAME = 'Bills';
 export const MEMBERS_NAME = 'Members';
 export const VOTES_NAME = 'Votes';
 export const HUB_NAME = 'All collections';
+export const PRIVACY_NAME = 'Privacy';
 export const NOT_FOUND_NAME = 'Page not found';
 
 // The Browse lists' own titles (browse/collections, which is client code); a test keeps
@@ -43,7 +44,12 @@ export const COLLECTION_NAMES: Record<string, string> = {
   congresses: 'Congresses',
 };
 
-export const searchName = ({ q, show }: { q: string; show?: 'titles' }) => (!q ? 'Search' : show ? `Bills matching “${q}”` : `Search: ${q}`);
+export const SEARCH_NAME = 'Search';
+const SEARCH_FOR = 'Search: ';
+const MATCHING = 'Bills matching “';
+export const searchName = ({ q, show }: { q: string; show?: 'titles' }) => (!q ? SEARCH_NAME : show ? `${MATCHING}${q}”` : `${SEARCH_FOR}${q}`);
+/** A page's title without what was typed: what usage counts may be told (apps/web/lib/analytics.ts). */
+export const untypedTitle = (title: string) => (title.startsWith(SEARCH_FOR) || title.startsWith(MATCHING) ? pageTitle(SEARCH_NAME) : title);
 
 /** "H.R. 1, 119th Congress", then the bill's title once it is known. */
 export function billName({ congress, type, number }: Pick<R.BillParams, 'congress' | 'type' | 'number'>, title?: string) {

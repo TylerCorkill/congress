@@ -79,10 +79,12 @@ describe('MemberView', () => {
   test('choosing a bar lists its bills; again, or Show all, brings the list back', async () => {
     const user = userEvent.setup();
     stub = stubFetch(routes());
-    renderWithStore(<MemberView {...props()} />);
+    const { track } = renderWithStore(<MemberView {...props()} />);
     const taxation = await findBar('Taxation');
     expect(taxation).toHaveAttribute('aria-pressed', 'false');
     await user.click(taxation);
+    // the chart, never the subject
+    expect(track.mock.calls).toEqual([['chart', { chart: 'policy-areas', action: 'open' }]]);
     // the reader is taken to the list's note
     const note = screen.getByText('2 bills and resolutions on Taxation from the 118th to the 119th Congress.');
     expect(note).toHaveFocus();

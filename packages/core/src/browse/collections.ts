@@ -20,6 +20,9 @@ const chamberOf = (s: unknown) => lc(s) as Chamber;
 export type ListArgs = { congress: number; sub: string; offset: number; limit: number; force?: boolean };
 export type ListResult<T> = { items: T[]; total: number };
 
+/** The URL param a collection's sub-filter writes. */
+export type SubParam = 'chamber' | 'session' | 'type' | 'year';
+
 export type Collection<T = unknown, D = unknown> = RowConfig<T, D> & {
   title: string;
   blurb: string;
@@ -28,7 +31,7 @@ export type Collection<T = unknown, D = unknown> = RowConfig<T, D> & {
   /** The matching page on congress.gov (header link); congress.gov's home when unset. */
   site?: string;
   minCongress?: number; // has a Congress filter, from this Congress on
-  sub?: { param: string; name: string; options: [string, string][] };
+  sub?: { param: SubParam; name: string; options: [string, string][] };
   pageSize?: number;
   /** The page shows all of the collection, however many requests that takes: no count, no pager. */
   whole?: boolean;
@@ -85,7 +88,7 @@ export async function wholeList(col: Collection, dispatch: AppDispatch, a: Omit<
   if (!isCounted(first)) uncounted.add(result);
   return result;
 }
-const chamberSub = (extra: [string, string][] = []) => ({ param: 'chamber', name: 'Chamber', options: [['', 'Both chambers'], ['house', 'House'], ['senate', 'Senate'], ...extra] as [string, string][] });
+const chamberSub = (extra: [string, string][] = []): NonNullable<Collection['sub']> => ({ param: 'chamber', name: 'Chamber', options: [['', 'Both chambers'], ['house', 'House'], ['senate', 'Senate'], ...extra] as [string, string][] });
 const sub0 = { subscribe: false } as const;
 const o = (force?: boolean) => ({ subscribe: false, forceRefetch: !!force }) as const;
 

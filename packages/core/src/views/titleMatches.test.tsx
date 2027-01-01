@@ -2,6 +2,8 @@ import { afterEach, beforeEach, describe, expect, jest, test } from '@jest/globa
 import { act, waitFor } from '@testing-library/react';
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import { renderHookWithStore } from '@congress/test-utils/render';
+import type { Track } from '../analytics';
+import { makeStore } from '../store';
 import { holdDate } from '@congress/test-utils/clock';
 import { billDetail, billEnvelope } from '@congress/test-utils/fixtures/bills';
 import { useTitleMatches, type TitleMatchesView } from './search';
@@ -227,5 +229,33 @@ describe('useTitleMatches', () => {
     rerender({ q: 'farm', congress: 119, show: 'titles', offset: 999 });
     await waitFor(() => expect((result.current as Of<'ready'>).head?.pager?.offset).toBe(100));
     expect(asked().slice(-2)).toEqual([`${SEARCH_PATH}119?q=farm&offset=999&limit=50`, `${SEARCH_PATH}119?q=farm&offset=100&limit=50`]);
+  });
+});
+
+describe('the load-error event of a title search', () => {
+  const failures = () => {
+    const track = jest.fn<Track>();
+    return { track, store: makeStore({ config: { demoKey: false } }, track) };
+  };
+
+  test.each([
+    ['a refusal keeps its status', { status: 503, body: { error: 'down' } }, 503],
+    ['an unreadable reply keeps its status', { text: 'not json' }, 200],
+  ])('%s', async (_, reply, status) => {
+    stub = stubFetch({ [SEARCH]: reply });
+    const { track, store } = failures();
+    const { result } = renderHookWithStore(() => useTitleMatches({ q: 'farm', congress: 119 }), { store });
+    await reach(result, 'failed');
+    expect(track.mock.calls).toEqual([['load-error', { endpoint: 'bill-titles', status }]]);
+  });
+
+  test('leaving before the answer sends nothing', async () => {
+    stub = stubFetch({ [SEARCH]: { status: 500, body: { error: 'x' } } });
+    const release = stub.hold();
+    const { track, store } = failures();
+    const { unmount } = renderHookWithStore(() => useTitleMatches({ q: 'farm', congress: 119 }), { store });
+    unmount();
+    await act(async () => release());
+    expect(track).not.toHaveBeenCalled();
   });
 });

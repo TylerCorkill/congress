@@ -2,6 +2,8 @@
 // pages, plus the route heads of the detail pages that belong to it. The masthead, the
 // section tab row, the phone menu, breadcrumbs and the "All collections" hub read this.
 
+import type { CollectionKey } from './browse/keys';
+
 export type SectionTab = {
   label: string;
   /** Path (and fixed query, e.g. /votes?chamber=house) of the list page. */
@@ -9,7 +11,7 @@ export type SectionTab = {
   /** Hub card text. */
   blurb: string;
   /** The Browse collection key behind this tab, if any. */
-  collection?: string;
+  collection?: CollectionKey;
   /** Whether the tab's list takes ?congress= (the list's Congress picker writes it). */
   byCongress?: boolean;
   /** First path segments of the record pages that belong to this list. */
@@ -28,7 +30,7 @@ export type Section = {
 
 export type SectionKey = 'bills' | 'members' | 'votes' | 'committees' | 'senate' | 'record';
 
-const col = (key: string, label: string, blurb: string, byCongress = true, records?: string[]): SectionTab => ({
+const col = (key: CollectionKey, label: string, blurb: string, byCongress = true, records?: string[]): SectionTab => ({
   label,
   href: `/browse/${key}`,
   blurb,

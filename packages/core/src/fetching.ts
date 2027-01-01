@@ -37,6 +37,24 @@ export async function pool<T>(list: T[], n: number, fn: (x: T) => Promise<void>,
   );
 }
 
+// For a load that bypasses the store: a reply's JSON. A refusal throws the server's own
+// words, and that or a body that can't be read carries the HTTP status.
+export async function readJson<T>(res: Response): Promise<T> {
+  if (!res.ok) {
+    const body = (await res.json().catch(() => ({}))) as { error?: string };
+    throw Object.assign(new Error(body.error || `Request failed (${res.status})`), { status: res.status });
+  }
+  return res.json().then(
+    (body) => body as T,
+    (e: unknown) => {
+      throw Object.assign(toError(e), { status: res.status });
+    },
+  );
+}
+
+// The status for the `load-error` event: what readJson puts on the error.
+export const statusOf = (e: unknown) => (typeof e === 'object' && e !== null && 'status' in e && typeof e.status === 'number' ? e.status : 'network');
+
 export type AsyncState<T> = {
   data: T | undefined;
   error: Error | undefined;

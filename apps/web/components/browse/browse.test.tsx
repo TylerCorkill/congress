@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, test } from '@jest/globals';
 import userEvent from '@testing-library/user-event';
 import { renderWithStore, screen, within } from '@congress/test-utils/render';
+import type { CollectionKey } from '@congress/core/browse/keys';
 import { currentCongress } from '@congress/core/format';
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import * as collectionHooks from '@congress/core/browse/collection';
@@ -178,7 +179,7 @@ describe('CollectionView', () => {
     pageHref: (o: number) => `/browse/house-votes?offset=${o}`,
     ...over,
   });
-  const show = (v: object, key = 'house-votes') => {
+  const show = (v: object, key: CollectionKey = 'house-votes') => {
     useView.mockReturnValue(v as never);
     return renderWithStore(<CollectionView colKey={key} params={{}} />);
   };
@@ -218,7 +219,7 @@ describe('CollectionView', () => {
     const user = userEvent.setup();
     const options = [['', 'All types'], ['a', 'One'], ['b', 'Two'], ['c', 'Three'], ['d', 'Four']];
     const v = view({ clamped: true, paged: false, col: col({ site: undefined, note: undefined, sub: { name: 'Type', param: 'type', options } }) });
-    show(v, 'bills');
+    show(v, 'amendments');
     expect(screen.getByText(/congress.gov has house votes from the 118th Congress on/)).toBeInTheDocument();
     expect(screen.queryByText('the chart')).toBeNull();
     expect(screen.queryByRole('link', { name: 'Next page' })).toBeNull();
@@ -321,7 +322,7 @@ describe('CollectionView: the Congress picker', () => {
     expect(screen.getByText(/from the 100th Congress on, so this shows the 100th/)).toBeInTheDocument();
   });
 
-  test.each(['daily-record', 'bound-record', 'crs', 'requirements', 'congresses'])('%s has no picker', (key) => {
+  test.each(['daily-record', 'bound-record', 'crs', 'requirements', 'congresses'] as const)('%s has no picker', (key) => {
     renderWithStore(<CollectionView colKey={key} params={{}} />);
     expect(screen.queryByRole('button', { name: /Congress$/ })).toBeNull();
   });

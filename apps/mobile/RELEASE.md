@@ -152,7 +152,7 @@ no ads, no tracking.
 **Keywords (iOS, 100 chars):** congress,bill,senate,house,vote,legislation,representative,senator,law,government
 
 **Support URL / Marketing URL:** the web app's URL. **Privacy policy URL:** required by both
-stores: publish the privacy text below on the website (e.g. `/privacy`) and link it.
+stores: `https://www.congress.report/privacy`.
 
 **Screenshots:** from the iOS Simulator (6.9" iPhone, 13" iPad) and an Android emulator:
 Bills list, a bill (progress and actions), a roll call, a member, the Browse hub; light
@@ -165,13 +165,20 @@ can't change them.
 
 ## Privacy
 
-**Privacy policy (text):** The Congress app does not collect, store or share personal
-information. It has no accounts, no analytics, no advertising and no tracking. To show
-congressional data, the app requests public records from our server, which fetches them
-from the Library of Congress's congress.gov API and senate.gov; these requests contain only
-what is being looked up (for example a bill number), and the server keeps no record of who
-asked beyond standard, short-lived web server logs used for rate limiting and abuse
-prevention. Nothing is stored on your device except a temporary cache of public data.
+The privacy policy is the website's `/privacy` page (`apps/web/app/privacy/page.tsx`), at
+`https://www.congress.report/privacy`. The text below is that page's mobile part, word for
+word. The two texts change together.
+
+**Privacy policy (text):** The Congress app has no analytics, no accounts, no ads and no
+tracking. To show records, it asks our server, which gets them from congress.gov and
+senate.gov. Each request contains what you are looking up and the app's version. Our server
+and its host, Vercel, see your IP address. We use it to limit how many requests one address
+can make. It can appear in server logs, which are kept for a short time.
+
+Photos of members load directly from GitHub and congress.gov, and the app checks Expo's
+update service for new versions, sending a random ID made for your installation. Those
+services see your IP address. On your device, the app saves a temporary copy of public data,
+that ID and any update it downloads.
 
 **App Store privacy label (App Privacy):** "Data Not Collected". Tracking: No.
 (No third-party SDKs that collect data: no analytics, crash reporting or ads.)

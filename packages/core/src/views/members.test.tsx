@@ -294,3 +294,41 @@ describe('matchesMember', () => {
     expect(matchesMember(memberListItem({ name: undefined, state: undefined }), 'x')).toBe(false);
   });
 });
+
+describe('useMembersView filter events', () => {
+  const filter = (name: string) => ['filter', { list: 'members', name }];
+  const view = (sp: Record<string, string> = {}) => {
+    stub = stubFetch({});
+    return renderHookWithStore(() => useMembersView(params(sp)));
+  };
+
+  test('one event per control, without the value, sent before the address changes', () => {
+    const { result, navigator, track } = view();
+    expect(track).not.toHaveBeenCalled();
+    act(() => result.current.setState('WA'));
+    expect(track).toHaveBeenLastCalledWith('filter', { list: 'members', name: 'state' });
+    expect(track.mock.invocationCallOrder[0]!).toBeLessThan(navigator.push.mock.invocationCallOrder[0]!);
+    act(() => result.current.setChamber('house'));
+    act(() => result.current.setParty('R'));
+    act(() => result.current.setStatus('former'));
+    expect(track.mock.calls).toEqual(['state', 'chamber', 'party', 'status'].map(filter));
+  });
+
+  test('choosing what a control already shows sends nothing, defaults included', () => {
+    const { result, navigator, track } = view();
+    act(() => result.current.setState(''));
+    act(() => result.current.setChamber('all'));
+    act(() => result.current.setParty('all'));
+    act(() => result.current.setStatus('current'));
+    expect(track).not.toHaveBeenCalled();
+    expect(navigator.push).toHaveBeenCalledTimes(4);
+  });
+
+  test('the name box sends one text event, without the text', () => {
+    const { result, track } = view();
+    act(() => result.current.setSearch(''));
+    expect(track).not.toHaveBeenCalled();
+    for (const s of ['s', 'sm', '', 'j']) act(() => result.current.setSearch(s));
+    expect(track.mock.calls).toEqual([filter('text')]);
+  });
+});

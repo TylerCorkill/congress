@@ -20,6 +20,15 @@ describe('page titles', () => {
     expect(t.searchName({ q: 'water', show: 'titles' })).toBe('Bills matching “water”');
   });
 
+  test('a title without the words searched for; any other stays', () => {
+    for (const q of ['water', 'a “quoted” | word', 'Search: x']) {
+      for (const show of [undefined, 'titles'] as const) expect(t.untypedTitle(t.pageTitle(t.searchName({ q, show })))).toBe('Search | Congress');
+    }
+    for (const name of [t.searchName({ q: '' }), t.BILLS_NAME, t.PRIVACY_NAME, t.billName({ congress: 119, type: 'hr', number: 1 }, 'Search: the Act')]) {
+      expect(t.untypedTitle(t.pageTitle(name))).toBe(t.pageTitle(name));
+    }
+  });
+
   test('a bill and a member, before and after their names are known', () => {
     const bill = { congress: 119, type: 'hr', number: 1 } as const;
     expect(t.billName(bill)).toBe('H.R. 1, 119th Congress');

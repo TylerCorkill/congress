@@ -26,6 +26,7 @@ import {
   searchSections,
   TITLE_SEARCH_LABEL,
   useBillLookup,
+  useFoundEvent,
   useMemberMatches,
   useSearch,
   useTitleMatches,
@@ -55,6 +56,7 @@ export function SearchView(props: Props) {
   const name = readings[0]?.kind === 'member' ? readings[0].name : '';
   // with titles to search too, what the page says of members depends on both
   const members = useMemberMatches(name, congress, !!name && !demoKey && !titles.full);
+  useFoundEvent({ q, congress, readings, members, titles });
   const noMember = !!name && !demoKey && !members.loading && !members.error && !members.notYet && !members.total;
   // "Read as a member's name." is wrong about words that only bills have
   const readAs = readings.length > 0 && !(noMember && titles.state === 'ready' && titles.total > 0);
@@ -93,7 +95,7 @@ export function SearchView(props: Props) {
               Search
             </Button>
           </div>
-          <CongressPicker congress={congress} className="min-w-45" />
+          <CongressPicker list="search" congress={congress} className="min-w-45" />
           {q && readAs && <ReadAs readings={readings} congress={congress} listed={s.listed} />}
         </form>
       </div>

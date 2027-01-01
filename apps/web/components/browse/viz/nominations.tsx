@@ -2,6 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import type * as G from '@congress/api/generated';
+import { useTrack } from '@congress/core/analytics';
 import { NOMINATION_PIPELINE, useNominationMargins, useNominationPipeline } from '@congress/core/browse/viz';
 import { useDemoKey } from '@congress/core/store';
 import { MarginsChart } from '../../charts/viz';
@@ -37,7 +38,10 @@ export function NominationsViz({ congress, total, showItems, clearSignal }: VizP
 function NominationPipeline({ congress, total, showItems, clearSignal }: Pick<VizProps<NominationItem, unknown>, 'congress' | 'total' | 'showItems' | 'clearSignal'>) {
   const v = useNominationPipeline({ congress, total, showItems, clearSignal });
   const { q, picked } = v;
+  const track = useTrack();
+  // Its bars are buttons, not SceneSvg's marks, so this sends the chart event itself.
   const pick = (k: string) => {
+    track('chart', { chart: 'nomination-stages', action: 'open' });
     if (v.pick(k)) document.getElementById('items')?.scrollIntoView({ block: 'start' });
   };
 
@@ -62,7 +66,7 @@ function NominationPipeline({ congress, total, showItems, clearSignal }: Pick<Vi
               {/* Choosing a stage lists its nominations below; choosing it again puts the page back. */}
               <BarList label="Nominations by stage" className="max-w-180" items={v.bars} selected={picked} onSelect={(id) => pick(id ?? picked!)} />
               <div>
-                <DataTableToggle table={v.table} />
+                <DataTableToggle name="nomination-stages" table={v.table} />
               </div>
             </>
           )

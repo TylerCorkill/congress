@@ -14,7 +14,9 @@ jest.mock('react-native-safe-area-context', () => {
 
 import { router, Stack } from 'expo-router';
 import { act, fireEvent, renderRouter, screen } from 'expo-router/testing-library';
+import { makeStore } from '@congress/core/store';
 import { useSearch } from '@congress/core/views/search';
+import { Provider } from 'react-redux';
 import SearchRoute from '../../app/(tabs)/(bills,members,votes,browse,search)/search';
 import TabsLayout from '../../app/(tabs)/_layout';
 import { deepLinkHref, ExpoNavigatorProvider, openDeepLink, useKeptUnder } from '../../src/navigation';
@@ -40,6 +42,7 @@ const shared = require('../../app/(tabs)/(bills,members,votes,browse,search)/_la
 
 // Like AppProviders: nothing until /api/config is in, then the providers and the Stack at once.
 function Root() {
+  const [store] = useState(() => makeStore({ config: { demoKey: false } }));
   const [ready, setReady] = useState(false);
   useEffect(() => {
     const t = setTimeout(() => setReady(true), 200);
@@ -47,11 +50,13 @@ function Root() {
   }, []);
   if (!ready) return <Text>Connecting</Text>;
   return (
-    <ExpoNavigatorProvider>
-      <Stack screenOptions={{ headerShown: false }}>
-        <Stack.Screen name="(tabs)" />
-      </Stack>
-    </ExpoNavigatorProvider>
+    <Provider store={store}>
+      <ExpoNavigatorProvider>
+        <Stack screenOptions={{ headerShown: false }}>
+          <Stack.Screen name="(tabs)" />
+        </Stack>
+      </ExpoNavigatorProvider>
+    </Provider>
   );
 }
 const page = (name: string) => {

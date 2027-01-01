@@ -18,6 +18,7 @@ import {
   RefreshButton,
   SourceCard,
 } from './page';
+import { TrackProvider, type Track } from '@congress/core/analytics';
 import { fetchedAt } from '@congress/core/store/configSlice';
 
 describe('headers', () => {
@@ -45,6 +46,10 @@ describe('headers', () => {
 
 describe('header actions', () => {
   describe('CopyLink', () => {
+    const renderWithTracker = (ui: React.ReactElement) => {
+      const track = jest.fn<Track>();
+      return { track, ...render(<TrackProvider track={track}>{ui}</TrackProvider>) };
+    };
     beforeEach(() => {
       jest.useFakeTimers();
     });
@@ -59,9 +64,10 @@ describe('header actions', () => {
       const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
       // userEvent.setup() installs its own clipboard: replace it afterwards.
       Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
-      render(<CopyLink />);
+      const { track } = renderWithTracker(<CopyLink />);
       await user.click(screen.getByRole('button'));
       expect(writeText).toHaveBeenCalledWith(location.href);
+      expect(track.mock.calls).toEqual([['copy-link']]);
       // on the button, and in a status line beside it that was there before
       await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Copied'));
       expect(screen.getByRole('button')).toHaveTextContent('Copied');
@@ -78,13 +84,14 @@ describe('header actions', () => {
       const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
       // userEvent.setup() installs its own clipboard: replace it afterwards.
       Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
-      render(<CopyLink />);
+      const { track } = renderWithTracker(<CopyLink />);
       await user.click(screen.getByRole('button'));
       expect(screen.getByText('Copy link')).toBeInTheDocument();
       // @ts-expect-error simulate no clipboard
       delete navigator.clipboard;
       await user.click(screen.getByRole('button'));
       expect(screen.getByText('Copy link')).toBeInTheDocument();
+      expect(track).not.toHaveBeenCalled();
     });
   });
 
@@ -305,17 +312,29 @@ describe('CongressPicker', () => {
     const user = userEvent.setup();
     const now = currentCongress();
     at('/members', `state=OR&party=D&offset=50&page=2&congress=${now}`);
-    const { navigator } = renderWithStore(<CongressPicker congress={now} />);
+    const { navigator, track } = renderWithStore(<CongressPicker list="members" congress={now} />);
     await user.click(picker());
     await user.click(option(now - 1));
+    // the list and the control, never the Congress picked; before the address changes
+    expect(track.mock.calls).toEqual([['filter', { list: 'members', name: 'congress' }]]);
+    expect(track.mock.invocationCallOrder[0]!).toBeLessThan(navigator.push.mock.invocationCallOrder[0]!);
     expect(navigator.push).toHaveBeenCalledWith(`/members?state=OR&party=D&congress=${now - 1}`, { scroll: false });
+  });
+
+  test('choosing the Congress already shown sends nothing', async () => {
+    const user = userEvent.setup();
+    const now = currentCongress();
+    const { track } = renderWithStore(<CongressPicker list="votes" congress={now} />);
+    await user.click(picker());
+    await user.click(option(now));
+    expect(track).not.toHaveBeenCalled();
   });
 
   test('the current Congress leaves the address', async () => {
     const user = userEvent.setup();
     const now = currentCongress();
     at('/votes', `session=2&congress=${now - 1}&offset=25`);
-    const { navigator } = renderWithStore(<CongressPicker congress={now - 1} />);
+    const { navigator } = renderWithStore(<CongressPicker list="members" congress={now - 1} />);
     await user.click(picker());
     await user.click(option(now));
     expect(navigator.push).toHaveBeenCalledWith('/votes?session=2', { scroll: false });
@@ -324,7 +343,7 @@ describe('CongressPicker', () => {
   test('can be chosen with the keyboard, and is at least 48px tall', async () => {
     const user = userEvent.setup();
     const now = currentCongress();
-    const { navigator } = renderWithStore(<CongressPicker congress={now} />);
+    const { navigator } = renderWithStore(<CongressPicker list="members" congress={now} />);
     await user.tab();
     expect(picker()).toHaveFocus();
     await user.keyboard('{Enter}');
@@ -337,7 +356,7 @@ describe('CongressPicker', () => {
   test('offers the first Congress onwards, newest first, with their years', async () => {
     const user = userEvent.setup();
     const now = currentCongress();
-    renderWithStore(<CongressPicker congress={now} first={now - 2} />);
+    renderWithStore(<CongressPicker list="members" congress={now} first={now - 2} />);
     await user.click(picker());
     expect(options()).toHaveLength(3);
     expect(options()[0]).toMatch(new RegExp(`^${now}\\D+ \\(\\d{4}–\\d{4}\\)`));
@@ -346,14 +365,14 @@ describe('CongressPicker', () => {
   test('a Congress before the range or after the current one joins the options', async () => {
     const user = userEvent.setup();
     const now = currentCongress();
-    const { unmount } = renderWithStore(<CongressPicker congress={82} />);
+    const { unmount } = renderWithStore(<CongressPicker list="members" congress={82} />);
     expect(picker()).toHaveTextContent('82nd (1951–1953)');
     await user.click(picker());
     expect(options()).toHaveLength(now - 93 + 2);
     expect(options().at(-1)).toContain('82nd');
     await user.keyboard('{Escape}');
     unmount();
-    renderWithStore(<CongressPicker congress={now + 1} />);
+    renderWithStore(<CongressPicker list="members" congress={now + 1} />);
     await user.click(picker());
     expect(options()[0]).toMatch(new RegExp(`^${now + 1}`));
   });

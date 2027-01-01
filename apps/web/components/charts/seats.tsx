@@ -20,7 +20,7 @@ export function SeatChart({ members }: { members: VoteMember[] }) {
   });
   return (
     <div className="seat-chart">
-      <ChartFrame draw={(w) => <SceneSvg scene={seatScene(rows, w)} />} table={() => seatTable(rows)} />
+      <ChartFrame name="vote-seats" draw={(w) => <SceneSvg name="vote-seats" scene={seatScene(rows, w)} />} table={() => seatTable(rows)} />
       <Legend items={legend} />
     </div>
   );

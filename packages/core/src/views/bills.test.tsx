@@ -307,3 +307,45 @@ describe('useBillsView: one list\u2019s rows and count never show under another'
     await waitFor(() => expect(result.current.stale).toBe(false));
   });
 });
+
+describe('useBillsView filter events', () => {
+  const filter = (name: string) => ['filter', { list: 'bills', name }];
+  const view = (sp: Record<string, string> = {}) => {
+    stub = stubFetch({});
+    return renderHookWithStore(() => useBillsView(params(sp)));
+  };
+
+  test('one event per control, sent before the address changes', () => {
+    const { result, navigator, track } = view({ chamber: 'house', type: 'hr' });
+    expect(track).not.toHaveBeenCalled();
+    act(() => result.current.setType('hjres'));
+    expect(track).toHaveBeenLastCalledWith('filter', { list: 'bills', name: 'type' });
+    expect(track.mock.invocationCallOrder[0]!).toBeLessThan(navigator.push.mock.invocationCallOrder[0]!);
+    act(() => result.current.setSort('updated-asc'));
+    act(() => result.current.setLimit(20));
+    act(() => result.current.setRange({ from: '2025-01-01', to: '' }));
+    act(() => result.current.setChamber('senate'));
+    expect(track.mock.calls).toEqual(['type', 'sort', 'page-size', 'dates', 'chamber'].map(filter));
+  });
+
+  test('choosing what a control already shows sends nothing, defaults included', () => {
+    const { result, navigator, track } = view({ sort: 'nope' });
+    act(() => result.current.setChamber('both'));
+    act(() => result.current.setType(''));
+    act(() => result.current.setSort('updated'));
+    act(() => result.current.setLimit(50));
+    act(() => result.current.setRange({ from: '', to: '' }));
+    expect(track).not.toHaveBeenCalled();
+    // The controls still do what they did.
+    expect(navigator.push).toHaveBeenCalledTimes(3);
+  });
+
+  test('"Filter this page" sends one text event, without the text', () => {
+    const { result, track } = view();
+    act(() => result.current.setQ(''));
+    expect(track).not.toHaveBeenCalled();
+    for (const s of ['t', 'ta', 'tax', '', 'h']) act(() => result.current.setQ(s));
+    expect(track.mock.calls).toEqual([filter('text')]);
+    expect(result.current.q).toBe('h');
+  });
+});

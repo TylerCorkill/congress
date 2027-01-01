@@ -16,6 +16,7 @@ import {
   type CommitteeTab,
   type Witness,
 } from '@congress/core/browse/committees';
+import { useTrack } from '@congress/core/analytics';
 import { committeePast } from '@congress/core/browse/details';
 import type { ReadLink } from '@congress/core/browse/committeeSentences';
 import type { Chamber, RecordLink } from '@congress/core/browse/details';
@@ -50,6 +51,7 @@ const underlined = 'underline underline-offset-4';
 
 export function CommitteeView({ chamber, code, tab: tabParam, offset }: { chamber: Chamber; code: string; tab: string; offset: number }) {
   const router = useRouter();
+  const track = useTrack();
   const { q, m, hrefFor, empty } = useCommittee({ chamber, code, tab: tabParam });
   return (
     <Main q={{ ...q, data: m }} msg="Loading committee…" notFound="Committee not found.">
@@ -98,7 +100,14 @@ export function CommitteeView({ chamber, code, tab: tabParam, offset }: { chambe
               {m.tab ? (
                 <div id="activity" className="scroll-mt-4">
                   <Section title="Before the committee">
-                    <Tabs selectedKey={m.tab} onSelectionChange={(k) => router.push(hrefFor(String(k)), { scroll: false })}>
+                    <Tabs
+                      selectedKey={m.tab}
+                      onSelectionChange={(k) => {
+                        const picked = m.tabs.find((t) => t.key === k)?.key;
+                        if (picked && picked !== m.tab) track('tab', { page: 'committee', tab: picked });
+                        router.push(hrefFor(String(k)), { scroll: false });
+                      }}
+                    >
                       <TabList aria-label="Committee records" className="px-0!">
                         {m.tabs.map((t) => (
                           <Tab key={t.key} id={t.key} count={t.count.toLocaleString()}>

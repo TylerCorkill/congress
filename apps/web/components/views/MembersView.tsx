@@ -185,7 +185,7 @@ function MemberFilters({ v, status, keep }: { v: View; status: MembersParams['st
         value={v.status}
         onChange={v.setStatus}
       />
-      <CongressPicker congress={v.congress} />
+      <CongressPicker list="members" congress={v.congress} />
       <form
         className="flex min-w-0 flex-wrap items-end gap-3"
         onSubmit={(e) => {

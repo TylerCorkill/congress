@@ -7,6 +7,7 @@ import { HUB, HUB_PAGE, useCollectionView, useHubCounts } from '@congress/core/b
 import { Button, CountList, Frame, LoadingRows, Notice, Pager, PageTitle, RadioGroup, RecordList, SearchField, Select } from '@congress/ui';
 import { Empty, NothingYet } from '../ui';
 import { useKeptFocus } from '../keepFocus';
+import type { CollectionKey } from '@congress/core/browse/keys';
 import { CongressPicker, ListPage } from '../page';
 import { COLLECTION_VIZ } from './collections';
 import { CommitteeColumns, CongressGrid, MeetingDays, SummaryGrid } from './layouts';
@@ -42,7 +43,7 @@ const link =
 
 // One collection's list: its name and a sentence, the charts, then the filters, the count
 // line, a page of records and the pager.
-export function CollectionView({ colKey, params }: { colKey: string; params: Record<string, string> }) {
+export function CollectionView({ colKey, params }: { colKey: CollectionKey; params: Record<string, string> }) {
   const v = useCollectionView(colKey, params);
   useDocumentTitle(pageTitle(COLLECTION_NAMES[colKey]));
   const { col, congress, sub, q, subset, stale } = v;
@@ -91,7 +92,7 @@ export function CollectionView({ colKey, params }: { colKey: string; params: Rec
                 onChange={(k) => v.pickSub(k, { scroll: false })}
               />
             ))}
-          {col.minCongress && <CongressPicker congress={congress} first={col.minCongress} className="min-w-[180px] max-tablet:w-full" />}
+          {col.minCongress && <CongressPicker list={colKey} congress={congress} first={col.minCongress} className="min-w-[180px] max-tablet:w-full" />}
         </div>
         <div className={v.countLine || subset ? 'flex flex-wrap items-center gap-x-6 gap-y-1' : 'sr-only'}>
           <p ref={line} tabIndex={-1} role="status" className="num m-0 text-muted empty:sr-only">

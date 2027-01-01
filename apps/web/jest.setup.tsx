@@ -1,7 +1,7 @@
 // Shared Next.js mocks for the web app's tests (loaded by jest.config.cjs after the jsdom preset's setup).
 // Override per test with jest.mocked(useRouter).mockReturnValue(...) or jest.spyOn.
 import { jest } from '@jest/globals';
-import type { AnchorHTMLAttributes, FormHTMLAttributes, ReactNode } from 'react';
+import type { AnchorHTMLAttributes, FormHTMLAttributes, ImgHTMLAttributes, ReactNode } from 'react';
 
 jest.mock('next/navigation', () => {
   const router = { push: jest.fn(), replace: jest.fn(), back: jest.fn(), forward: jest.fn(), refresh: jest.fn(), prefetch: jest.fn() };
@@ -35,6 +35,14 @@ jest.mock('next/form', () => {
   const React = jest.requireActual<typeof import('react')>('react');
   const Form = ({ children, ...rest }: FormHTMLAttributes<HTMLFormElement> & { children?: ReactNode }) => React.createElement('form', rest, children);
   return { __esModule: true, default: Form };
+});
+
+// A stand-in for the injected <script>: fireEvent.load(it) runs onReady, fireEvent.error(it) onError.
+jest.mock('next/script', () => {
+  const React = jest.requireActual<typeof import('react')>('react');
+  const Script = ({ src, strategy, onReady, ...rest }: ImgHTMLAttributes<HTMLImageElement> & { strategy?: string; onReady?: () => void }) =>
+    React.createElement('img', { ...rest, alt: '', 'data-testid': 'next-script', 'data-src': src, 'data-strategy': strategy, onLoad: () => onReady?.() });
+  return { __esModule: true, default: Script };
 });
 
 jest.mock('next/font/google', () => {

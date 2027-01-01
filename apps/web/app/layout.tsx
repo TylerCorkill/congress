@@ -10,6 +10,7 @@ import { DemoBanner, Footer, SectionTabs } from '@/components/shell/Chrome';
 import { pageFrame } from '@/components/shell/frame';
 import { LegacyHashRedirect } from '@/components/LegacyHashRedirect';
 import { TooltipLayer } from '@/components/charts/tooltip';
+import type { AnalyticsSettings } from '@/lib/analytics';
 
 // Design system fonts (self-hosted by next/font). tokens.css builds --font-sans and
 // --font-serif on these variables.
@@ -18,6 +19,13 @@ const serif = Libre_Caslon_Text({ subsets: ['latin'], weight: '400', style: ['no
 
 // The API routes (lib/server) read the same variable: unset and DEMO_KEY are both the demo.
 const isDemoKey = () => (process.env.CONGRESS_API_KEY || 'DEMO_KEY') === 'DEMO_KEY';
+
+// Umami is on only when a website ID is set, so other copies of this app send nothing.
+function analyticsSettings(): AnalyticsSettings | undefined {
+  const websiteId = process.env.UMAMI_WEBSITE_ID?.trim();
+  if (!websiteId) return undefined;
+  return { websiteId, scriptUrl: process.env.UMAMI_SCRIPT_URL?.trim() || 'https://stats.corkill.io/c.js' };
+}
 
 export const metadata: Metadata = {
   title: 'Congress',
@@ -35,13 +43,13 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  // Read the key at request time, not build time.
+  // Read the key and the analytics settings at request time, not build time.
   await connection();
   const demoKey = isDemoKey();
   return (
     <html lang="en" className={`${sans.variable} ${serif.variable}`}>
       <body>
-        <Providers config={{ demoKey }}>
+        <Providers config={{ demoKey }} analytics={analyticsSettings()}>
           <LegacyHashRedirect />
           {/* Above the masthead, so the tabs touch both it and a page's title band. */}
           <DemoBanner />

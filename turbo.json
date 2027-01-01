@@ -74,6 +74,8 @@
       ],
       "passThroughEnv": [
         "PORT",
+        "UMAMI_WEBSITE_ID",
+        "UMAMI_SCRIPT_URL",
         "EXPO_PUBLIC_*"
       ],
       "cache": false,

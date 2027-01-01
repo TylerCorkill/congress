@@ -1,17 +1,18 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { getApiOrigin } from '@congress/api/base';
 import { congressApi, useGetBillQuery } from '@congress/api/generated';
+import { useTrack, type SearchResult } from '../analytics';
 import { billListRow, billRowMeta, billStage, sponsorName, sponsorTag, withStatus, type BillLike, type SponsorLike } from '../bills';
 import { rowLaws } from '../sentences';
-import { allPages, sleep, toError, useAsync, useNow, usePooledDetails } from '../fetching';
+import { allPages, readJson, sleep, statusOf, toError, useAsync, useNow, usePooledDetails } from '../fetching';
 import { FIRST_CONGRESS, type FPPending } from '../fingerprint';
 import { currentCongress, day, displayName, isBillType, ordinal, partyKey, stateCode } from '../format';
 import { useNavigator } from '../nav';
 import { hasHouseVotes, memberHref, searchHref } from '../routes';
 import { citation, directHref, hrefOf, parseQuery, type Reading } from '../search';
-import { useAppDispatch, useDemoKey } from '../store';
+import { loadFailed, useAppDispatch, useAppSelector, useAppStore, useDemoKey, type RootState } from '../store';
 import { notYet, previousCongress, type PreviousLink } from '../newCongress';
 import { fold } from '../text';
 import { searchesTitles } from '../titleSearch';
@@ -123,6 +124,44 @@ export const demoBillRow = (r: Extract<Reading, { kind: 'bill' }>, congress: num
   meta: 'Details are skipped on the demo key.',
 });
 
+// Each search (a query in a Congress) sends one `search` event, once its result is known;
+// never the text. The ref holds the last search sent, so re-renders and strict mode don't
+// send it again. No result yet means nothing is sent (and nothing ever is, if left first).
+function useSearchEvent() {
+  const track = useTrack();
+  const sent = useRef('');
+  return useCallback(
+    (q: string, congress: number, kind: Reading['kind'] | undefined, result: SearchResult | undefined) => {
+      const search = JSON.stringify([q, congress]);
+      if (!result || sent.current === search) return;
+      sent.current = search;
+      track('search', { kind: kind ?? 'unknown', result });
+    },
+    [track],
+  );
+}
+
+// What came of looking a bill number up in the recent congresses: the answers to the rows'
+// useBillLookup requests, read from the store (this makes no request).
+function billResult(state: RootState, r: Extract<Reading, { kind: 'bill' }>, congress: number): SearchResult | undefined {
+  const answers = recentCongresses(congress).map((c) => congressApi.endpoints.getBill.select({ congress: c, billType: r.type, billNumber: r.number })(state));
+  if (answers.some((a) => a.data?.bill)) return 'listed';
+  if (!answers.every((a) => a.isSuccess || a.isError)) return undefined;
+  return answers.some((a) => a.isError && (a.error as { status?: unknown }).status !== 404) ? 'error' : 'none';
+}
+
+// The result of a search as useSearch knows it; undefined while it isn't known, when
+// nothing was typed, and for a name or words (useFoundEvent sends those).
+function searchResult(state: RootState, q: string, congress: number, readings: Reading[], demoKey: boolean): SearchResult | undefined {
+  if (!q.trim()) return undefined;
+  const first = readings[0];
+  if (!first || first.kind === 'member') return undefined;
+  if (first.kind === 'external') return 'none';
+  if (directHref(readings)) return 'opened';
+  // A bill that isn't opened has no Congress. On the demo key its rows aren't looked up.
+  return first.kind === 'bill' && !demoKey ? billResult(state, first, congress) : 'listed';
+}
+
 export function useSearch({ q, congress }: { q: string; congress: number }) {
   const nav = useNavigator();
   const now = useNow();
@@ -130,6 +169,17 @@ export function useSearch({ q, congress }: { q: string; congress: number }) {
   const direct = directHref(readings);
   // The search box's text.
   const [value, setValue] = useState(q);
+
+  const store = useAppStore();
+  const demoKey = useDemoKey();
+  const send = useSearchEvent();
+  const result = useAppSelector((state) => searchResult(state, q, congress, readings, demoKey));
+  // Above the replace below: the event has to be sent while the page is still /search.
+  useEffect(() => {
+    // Read the store again: after Back a failed lookup is still there on render, though the
+    // rows (whose effects run before this one) are already asking again.
+    send(q, congress, readings[0]?.kind, searchResult(store.getState(), q, congress, readings, demoKey));
+  }, [result, q, congress, readings, demoKey, store, send]);
 
   // One record with its Congress: go straight there (replace, so Back skips the search).
   useEffect(() => {
@@ -265,25 +315,17 @@ type TitlePage = {
 // One page of matches, asking again every 2 seconds while the server reads the Congress's
 // list. An offset past the end is the last page's.
 async function loadTitles(q: string, congress: number, offset: number, limit: number, signal: AbortSignal, onProgress: (p: FPPending) => void): Promise<TitlePage & { offset: number }> {
-  for (let from = offset; ; ) {
-    const query = new URLSearchParams({ q, offset: String(from), limit: String(limit) });
-    const res = await fetch(`${getApiOrigin()}/api/search/bills/${congress}?${query}`, { signal });
-    if (res.status === 202) {
-      onProgress((await res.json()) as FPPending);
-      await sleep(2000, signal);
-      continue;
-    }
-    if (!res.ok) {
-      const body = (await res.json().catch(() => ({}))) as { error?: string };
-      throw new Error(body.error || `Request failed (${res.status})`);
-    }
-    const page = (await res.json()) as TitlePage;
-    if (from && from >= page.total) {
-      from = Math.max(0, Math.floor((page.total - 1) / limit) * limit);
-      continue;
-    }
-    return { ...page, offset: from };
+  const ask = (from: number) => fetch(`${getApiOrigin()}/api/search/bills/${congress}?${new URLSearchParams({ q, offset: String(from), limit: String(limit) })}`, { signal });
+  let res = await ask(offset);
+  while (res.status === 202) {
+    onProgress(await readJson<FPPending>(res));
+    await sleep(2000, signal);
+    res = await ask(offset);
   }
+  const page = await readJson<TitlePage>(res);
+  if (!offset || offset < page.total) return { ...page, offset };
+  const last = Math.max(0, Math.floor((page.total - 1) / limit) * limit);
+  return loadTitles(q, congress, last, limit, signal, onProgress);
 }
 
 export type TitlePager = { offset: number; size: number; total: number; hrefFor: (offset: number) => string };
@@ -349,10 +391,14 @@ export function useTitleMatches({ q, congress, show, offset = 0, active = true }
     };
     loadTitles(query, congress, from, limit, ctrl.signal, (progress) => keep({ progress })).then(
       (page) => keep({ page }),
-      (e) => keep({ error: toError(e).message }),
+      (e: unknown) => {
+        // This load bypasses the store: report it there. Leaving it midway isn't a failure.
+        if (!ctrl.signal.aborted) dispatch(loadFailed({ endpoint: 'bill-titles', status: statusOf(e) }));
+        keep({ error: toError(e).message });
+      },
     );
     return () => ctrl.abort();
-  }, [ask, search, key, query, congress, from, limit]);
+  }, [ask, search, key, query, congress, from, limit, dispatch]);
 
   // The page last answered for this search: it holds the count while another page loads.
   const [last, setLast] = useState<TitleAnswer>();
@@ -423,4 +469,43 @@ export function useTitleMatches({ q, congress, show, offset = 0, active = true }
     all: !full && page.total > TITLES_SHOWN ? { label: `All ${number(page.total)} bills`, href: searchHref(query, congress, {}) } : undefined,
     none,
   };
+}
+
+/**
+ * The `search` event of a name or of words, whose result is the members and the bill titles
+ * they match; useSearch sends every other search's. Either having a match is enough to send
+ * it; otherwise it waits for both. None on the demo key, which looks up neither, and none for
+ * a page of the full list, which is the same search.
+ */
+export function useFoundEvent({
+  q,
+  congress,
+  readings,
+  members,
+  titles,
+}: {
+  q: string;
+  congress: number;
+  readings: Reading[];
+  members: Pick<ReturnType<typeof useMemberMatches>, 'loading' | 'error' | 'total'>;
+  titles: TitleMatchesView;
+}) {
+  const send = useSearchEvent();
+  const demoKey = useDemoKey();
+  const kind = readings[0]?.kind;
+  const ours = !!q.trim() && (!kind || kind === 'member') && !titles.full && !(demoKey && (kind || titles.state !== 'off'));
+  const result = ours ? foundResult(kind ? memberResult(members) : 'none', titleResult(titles)) : undefined;
+  useEffect(() => {
+    send(q, congress, kind, result);
+  }, [q, congress, kind, result, send]);
+}
+
+const memberResult = (m: { loading: boolean; error?: Error; total: number }): SearchResult | undefined =>
+  m.loading ? undefined : m.error ? 'error' : m.total ? 'listed' : 'none';
+const titleResult = (t: TitleMatchesView): SearchResult | undefined =>
+  t.state === 'off' ? 'none' : t.state === 'failed' ? 'error' : t.state === 'ready' ? (t.total ? 'listed' : 'none') : undefined;
+function foundResult(...results: (SearchResult | undefined)[]): SearchResult | undefined {
+  if (results.includes('listed')) return 'listed';
+  if (results.includes(undefined)) return undefined;
+  return results.includes('error') ? 'error' : 'none';
 }

@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, jest, test } from '@jest/globals';
 import { Dimensions, FlatList } from 'react-native';
 import { act, fireEvent, renderWithStore, screen, waitFor } from '@congress/test-utils/native';
+import type { CollectionKey } from '@congress/core/browse/keys';
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import { currentCongress } from '@congress/core/format';
 import { COLLECTIONS } from '@congress/core/browse/collections';
@@ -35,7 +36,7 @@ const titles = () => screen.queryAllByTestId('collection-row').map(words);
 const list = () => screen.getByTestId('collection-list');
 const items = () => list().props.data as LayoutItem[];
 const filter = (text: string, label = 'Filter this page') => fireEvent.changeText(screen.getByLabelText(label), text);
-const open = (key: string, opts?: Parameters<typeof renderWithStore>[1]) => renderWithStore(<CollectionScreen colKey={key} params={{}} />, opts);
+const open = (key: CollectionKey, opts?: Parameters<typeof renderWithStore>[1]) => renderWithStore(<CollectionScreen colKey={key} params={{}} />, opts);
 
 const committee = (systemCode: string, name: string, chamber: string, committeeTypeCode = 'Standing', parent?: string) => ({
   systemCode,

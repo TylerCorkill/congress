@@ -26,7 +26,7 @@ export { OUTCOMES, type AmendmentMark, type DayActions, type Outcome, type Progr
 export const AmendmentLegend = () => <Legend items={legendOf(AMENDMENT_LEGEND)} />;
 
 export function ProgressChart(props: ProgressProps) {
-  return <ChartFrame draw={(w) => <SceneSvg scene={progressScene(props, w)} />} table={() => progressTable(props)} />;
+  return <ChartFrame name="bill-progress" draw={(w) => <SceneSvg name="bill-progress" scene={progressScene(props, w)} />} table={() => progressTable(props)} />;
 }
 
 // No legend: each line is named and counted at its right end.
@@ -34,9 +34,10 @@ export function SupportChart(props: SupportProps) {
   if (!props.events.length) return null;
   return (
     <ChartFrame
+      name="bill-support"
       draw={(w) => {
         const scene = supportScene(props, w);
-        return scene && <SceneSvg scene={scene} />;
+        return scene && <SceneSvg name="bill-support" scene={scene} />;
       }}
       table={() => supportTable(props)}
     />
@@ -47,7 +48,7 @@ export function VoteChart({ votes, onSelect }: { votes: VoteChartRow[]; onSelect
   return (
     <>
       <Legend items={legendOf(voteLegend({ votes }))} />
-      <ChartFrame draw={(w) => <SceneSvg scene={voteScene({ votes }, w)} onPick={onSelect} />} table={() => voteTable({ votes })} />
+      <ChartFrame name="bill-votes" draw={(w) => <SceneSvg name="bill-votes" scene={voteScene({ votes }, w)} onPick={onSelect} />} table={() => voteTable({ votes })} />
     </>
   );
 }

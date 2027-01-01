@@ -17,7 +17,7 @@ describe('appSiteAssociation', () => {
     }
   });
 
-  test('every page but the API, assets and these files', async () => {
+  test('every page but the API, assets, these files and the privacy page', async () => {
     process.env.APPLE_TEAM_ID = ' ABCDE12345 ';
     const r = await read(wellKnown(appSiteAssociation));
     expect(r.status).toBe(200);
@@ -28,7 +28,7 @@ describe('appSiteAssociation', () => {
         details: [
           {
             appIDs: ['ABCDE12345.io.github.tylercorkill.congress'],
-            components: [{ '/': '/api/*', exclude: true }, { '/': '/_next/*', exclude: true }, { '/': '/.well-known/*', exclude: true }, { '/': '*' }],
+            components: [{ '/': '/api/*', exclude: true }, { '/': '/_next/*', exclude: true }, { '/': '/.well-known/*', exclude: true }, { '/': '/privacy', exclude: true }, { '/': '*' }],
           },
         ],
       },

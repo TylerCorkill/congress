@@ -132,6 +132,9 @@ export function Footer() {
           <Link href="/browse" className={footerLink}>
             All collections
           </Link>
+          <Link href="/privacy" className={footerLink}>
+            Privacy
+          </Link>
           <a href="https://api.congress.gov/" target="_blank" rel="noopener" className={footerLink}>
             API documentation
           </a>

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { congressApi } from '@congress/api/generated';
 import type { MemberListItem } from '@congress/api/types';
+import { useTrack, useTrackText, type FilterName } from '../analytics';
 import { allPages, useAsync, useRefresh } from '../fetching';
 import type { StateTileData } from '../charts/fingerprint';
 import { FIRST_CONGRESS, STATE_GRID, stateName } from '../fingerprint';
@@ -65,6 +66,8 @@ const currentParam = (s: string) => (s === 'current' ? 'true' : s === 'former' ?
 export function useMembersView({ state, chamber, party, status: statusParam, q, congress, offset }: MembersParams) {
   const nav = useNavigator();
   const dispatch = useAppDispatch();
+  const track = useTrack();
+  const trackText = useTrackText('members');
   // The "Go to Bioguide ID" field.
   const [bio, setBio] = useState('');
   // A past Congress's list would be mostly former members, so it shows everyone by default.
@@ -120,6 +123,11 @@ export function useMembersView({ state, chamber, party, status: statusParam, q, 
   const base = { state, chamber, party, current: currentParam(statusParam), q, congress: congress === currentCongress() ? '' : congress };
   const href = (o: Record<string, unknown>) => withParams('/members', { ...base, ...o });
   const go = (o: Record<string, unknown>) => nav.push(href({ ...o, offset: '' }), { scroll: false });
+  // Send `filter` before the address changes, unless the control already shows the value.
+  const choose = (name: FilterName, value: string, shown: string, o: Record<string, unknown>) => {
+    if (value !== shown) track('filter', { list: 'members', name });
+    go(o);
+  };
 
   // The name field. `sent` is the search typing last put in the address, `seen` the address's.
   const [typed, setTyped] = useState({ text: q, seen: q, sent: q });
@@ -208,15 +216,18 @@ export function useMembersView({ state, chamber, party, status: statusParam, q, 
     href,
     pageHref: (o: number) => href({ offset: o || '' }),
     clearHref: withParams('/members', { congress: base.congress }),
-    setState: (s: string) => go({ state: s }),
-    setChamber: (c: string) => go({ chamber: c === 'all' ? '' : c }),
-    setParty: (p: string) => go({ party: p === 'all' ? '' : p }),
-    setStatus: (s: string) => go({ current: currentParam(s) }),
+    setState: (s: string) => choose('state', s, state, { state: s }),
+    setChamber: (c: string) => choose('chamber', c, chamber || 'all', { chamber: c === 'all' ? '' : c }),
+    setParty: (p: string) => choose('party', p, party || 'all', { party: p === 'all' ? '' : p }),
+    setStatus: (s: string) => choose('status', s, status, { current: currentParam(s) }),
     /** The name field's text; typing puts it in the address after a short pause. */
     search: typed.text,
     /** Send the field's text again if the address doesn't have it (a screen shown again). */
     resendSearch,
-    setSearch: (text: string) => setTyped((s) => ({ ...s, text })),
+    setSearch: (text: string) => {
+      trackText(text);
+      setTyped((s) => ({ ...s, text }));
+    },
     bio,
     setBio,
     /** Reload the list past the proxy's cache. */

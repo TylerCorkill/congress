@@ -66,9 +66,10 @@ describe('FingerprintView', () => {
     const user = userEvent.setup();
     const c = fresh();
     stub = serve(c);
-    const { navigator, unmount } = renderWithStore(<FingerprintView {...params(c)} />);
+    const { navigator, track, unmount } = renderWithStore(<FingerprintView {...params(c)} />);
     await screen.findByRole('region', { name: 'Totals' });
     await user.click(bar('Taxation'));
+    expect(track.mock.calls).toEqual([['chart', { chart: 'policy-areas', action: 'open' }]]);
     expect(navigator.push).toHaveBeenLastCalledWith(`/fingerprint/${c}?area=Taxation`, { scroll: false });
     unmount();
     const chosen = renderWithStore(<FingerprintView {...params(c, { area: 'Taxation' })} />);

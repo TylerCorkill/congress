@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { useTrack } from '@congress/core/analytics';
 import { fingerprintName, pageTitle } from '@congress/core/pageTitles';
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { BarList, Button, ComboBox, ErrorBox, LinkButton, LoadingRows, Notice, Pager, ProgressBar, RecordList, Select, StatTiles, type ListRecord } from '@congress/ui';
@@ -183,6 +184,7 @@ function Bills({ v, view }: { v: View; view: Loaded }) {
   // Focus follows the chosen subject: to its bills when it is chosen (or named by the address
   // the page opened on) and when their page changes, and back to its bar when the list goes
   // (Close, or the Back button).
+  const track = useTrack();
   const bars = useRef<HTMLDivElement>(null);
   const listSection = useRef<HTMLElement>(null);
   const toList = useRef(true);
@@ -213,7 +215,9 @@ function Bills({ v, view }: { v: View; view: Loaded }) {
     target?.focus();
   });
 
+  // Its bars are buttons, not SceneSvg's marks, so this sends the chart event itself.
   const choose = (id: string | null) => {
+    track('chart', { chart: 'policy-areas', action: 'open' });
     setAll(open);
     toList.current = !!id;
     v.selectArea(id);

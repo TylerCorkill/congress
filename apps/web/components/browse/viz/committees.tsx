@@ -1,6 +1,7 @@
 'use client';
 
 import type * as G from '@congress/api/generated';
+import { useTrack } from '@congress/core/analytics';
 import { useMeetingsViz } from '@congress/core/browse/viz';
 import { meetingCalendarTable } from '@congress/core/charts/browse';
 import { Button, ErrorBox as ErrorMessage, MeetingCalendar, Tooltip, type ListRecord } from '@congress/ui';
@@ -35,6 +36,12 @@ function Meetings({ heading, records, empty }: { heading: string; records: ListR
 
 export function MeetingsViz({ congress, sub, items, details }: VizProps<MeetingItem, MeetingDetail>) {
   const v = useMeetingsViz({ congress, sub, items, details });
+  const track = useTrack();
+  // Its days are buttons, not SceneSvg's marks, so this sends the chart event itself.
+  const pick = (day: Parameters<typeof v.setPicked>[0]) => {
+    track('chart', { chart: 'meeting-calendar', action: 'open' });
+    v.setPicked(day);
+  };
   const cal = { strips: v.strips, start: v.start, weeks: v.weeks, today: v.today };
   // No count before the first meeting arrives: "0 meetings loaded" would read as a result.
   return (
@@ -70,8 +77,8 @@ export function MeetingsViz({ congress, sub, items, details }: VizProps<MeetingI
                 <>
                   <Meetings heading="Coming up" records={v.upcoming} empty={v.noneUpcoming} />
                   <div>
-                    <MeetingCalendar {...cal} selected={v.picked} onSelect={v.setPicked} />
-                    <DataTableToggle table={() => meetingCalendarTable(cal)} />
+                    <MeetingCalendar {...cal} selected={v.picked} onSelect={pick} />
+                    <DataTableToggle name="meeting-calendar" table={() => meetingCalendarTable(cal)} />
                   </div>
                   {v.picked && <Meetings heading={v.pickedTitle} records={v.pickedList} />}
                 </>

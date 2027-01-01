@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { useEffect, useId, useState, type ReactNode } from 'react';
 import { Button, Select, cx } from '@congress/ui';
+import { useTrack, type FilterList } from '@congress/core/analytics';
 import { FIRST_CONGRESS } from '@congress/core/fingerprint';
 import { congressesSince, congressFirstYear, currentCongress, ordinal } from '@congress/core/format';
 import { useNavigator } from '@congress/core/nav';
@@ -39,6 +40,7 @@ export function ListHeader({ title, blurb, children }: { title: string; blurb?: 
 // ---------- header actions ----------
 
 export function CopyLink() {
+  const track = useTrack();
   const [copied, setCopied] = useState(false);
   useEffect(() => {
     if (!copied) return;
@@ -49,7 +51,13 @@ export function CopyLink() {
     <>
       <Button
         onPress={() => {
-          navigator.clipboard?.writeText(location.href).then(() => setCopied(true), () => {});
+          navigator.clipboard?.writeText(location.href).then(
+            () => {
+              track('copy-link');
+              setCopied(true);
+            },
+            () => {},
+          );
         }}
       >
         {copied ? 'Copied' : 'Copy link'}
@@ -104,9 +112,11 @@ const congressLabel = (c: number) => `${ordinal(c)} (${congressFirstYear(c)}–$
 // The Congress choice of a list that takes ?congress=. A change keeps the other filters,
 // drops the paging and leaves the scroll where it is; the current Congress is left out of
 // the address. `congress` is the one the page shows: the address can name one before
-// `first` or after today's, which then joins the options.
-export function CongressPicker({ congress, first = FIRST_CONGRESS, className }: { congress: number; first?: number; className?: string }) {
+// `first` or after today's, which then joins the options. `list` is what usage events call
+// the list (@congress/core/analytics).
+export function CongressPicker({ list, congress, first = FIRST_CONGRESS, className }: { list: FilterList; congress: number; first?: number; className?: string }) {
   const nav = useNavigator();
+  const track = useTrack();
   const pathname = usePathname();
   const sp = useSearchParams();
   const options = congressesSince(first);
@@ -118,6 +128,7 @@ export function CongressPicker({ congress, first = FIRST_CONGRESS, className }: 
       options={options.sort((a, b) => b - a).map((c) => ({ id: String(c), label: congressLabel(c) }))}
       value={String(congress)}
       onChange={(c) => {
+        if (Number(c) !== congress) track('filter', { list, name: 'congress' });
         const params = Object.fromEntries(sp);
         delete params.offset;
         delete params.page;

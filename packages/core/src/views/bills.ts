@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { congressApi, useGetBillsByCongressAndBillTypeQuery, useGetBillsByCongressQuery, useGetLawsByCongressQuery } from '@congress/api/generated';
 import type { BillDetail, BillListItem } from '@congress/api/types';
+import { useTrack, useTrackText, type FilterName } from '../analytics';
 import { billCountLine, billListRow, billRowMeta, countingSupportersText, withStatus, type BillLike, type SponsorLike } from '../bills';
 import { useNow, usePooledDetails } from '../fetching';
 import { useFrontPage } from './frontPage';
@@ -96,7 +97,17 @@ export function useBillsView({ congress, chamber, type, sort: sortParam, offset,
   const sort = BILL_SORTS[sortParam] ? sortParam : 'updated';
   const cfg = BILL_SORTS[sort];
   // "Filter this page": matches the loaded page only.
-  const [q, setQ] = useState('');
+  const [q, setText] = useState('');
+  const track = useTrack();
+  const trackText = useTrackText('bills');
+  // Each control sends `filter` before the address changes; choosing what it shows doesn't.
+  const filtered = (name: FilterName, changed: boolean) => {
+    if (changed) track('filter', { list: 'bills', name });
+  };
+  const setQ = (s: string) => {
+    trackText(s);
+    setText(s);
+  };
 
   // What Congress just did, above the unfiltered first page only (it loads nothing elsewhere).
   const frontPage = useFrontPage({ congress, chamber, type, sort, offset, from, to, limit });
@@ -109,6 +120,7 @@ export function useBillsView({ congress, chamber, type, sort: sortParam, offset,
   // Pick a chamber: Both keeps the type; House or Senate keep the kind of measure.
   const setChamber = (c: BillsChamber) => {
     if (c === (chamber || 'both')) return;
+    filtered('chamber', true);
     go(isBillChamber(c) ? { chamber: c, type: typeInChamber(type, c) } : { chamber: '' });
   };
 
@@ -248,12 +260,23 @@ export function useBillsView({ congress, chamber, type, sort: sortParam, offset,
     pageHref,
     go,
     setChamber,
-    setType: (t: string) => go({ type: t }),
-    setSort: (s: string) => go({ sort: s === 'updated' ? '' : s }),
-    setLimit: (n: number) => go({ limit: n === PAGE_SIZE ? '' : n }),
+    setType: (t: string) => {
+      filtered('type', t !== type);
+      go({ type: t });
+    },
+    setSort: (s: string) => {
+      filtered('sort', s !== sort);
+      go({ sort: s === 'updated' ? '' : s });
+    },
+    setLimit: (n: number) => {
+      filtered('page-size', n !== limit);
+      go({ limit: n === PAGE_SIZE ? '' : n });
+    },
     /** Apply a date range (YYYY-MM-DD or ''); a no-op when it hasn't changed. */
     setRange: (range: { from: string; to: string }) => {
-      if (range.from !== from || range.to !== to) go({ from: range.from, to: range.to });
+      if (range.from === from && range.to === to) return;
+      filtered('dates', true);
+      go({ from: range.from, to: range.to });
     },
   };
 }

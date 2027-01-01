@@ -1,11 +1,13 @@
 import { afterEach, describe, expect, jest, test } from '@jest/globals';
 import { waitFor } from '@testing-library/react';
+import { createAsyncThunk } from '@reduxjs/toolkit';
 import { congressApi } from '@congress/api/generated';
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import { renderHookWithStore } from '@congress/test-utils/render';
 import { billEnvelope } from '@congress/test-utils/fixtures/bills';
 import { rollCall, senateVoteList } from '@congress/test-utils/fixtures/senate';
-import { makeStore, useDemoKey, useFetchedAt, useGetSenateVoteListQuery, useGetSenateVoteQuery, useLastFetched, useRateLimit } from './index';
+import type { Track } from '../analytics';
+import { loadFailed, makeStore, pageChanged, senateApi, useDemoKey, useFetchedAt, useGetSenateVoteListQuery, useGetSenateVoteQuery, useLastFetched, useRateLimit } from './index';
 
 let stub: FetchStub;
 afterEach(() => {
@@ -68,6 +70,103 @@ describe('responseMeta', () => {
     const store = makeStore({ config: { demoKey: true } });
     store.dispatch({ type: 'unrelated' });
     expect(store.getState().config.demoKey).toBe(true);
+  });
+});
+
+describe('usage events', () => {
+  const tracked = () => {
+    const track = jest.fn<Track>();
+    return { track, store: makeStore({ config: { demoKey: false } }, track) };
+  };
+  const getBill = (store: ReturnType<typeof makeStore>, billNumber = 1) =>
+    store.dispatch(congressApi.endpoints.getBill.initiate({ ...bill, billNumber }, { forceRefetch: true, subscribe: false }));
+
+  test('a 404 sends the endpoint and status, never the record; another endpoint sends its own', async () => {
+    stub = stubFetch({});
+    const { track, store } = tracked();
+    await getBill(store, 4321);
+    expect(track.mock.calls).toEqual([['load-error', { endpoint: 'getBill', status: 404 }]]);
+    await store.dispatch(senateApi.endpoints.getSenateVote.initiate({ congress: 119, session: 1, roll: 5 }, { subscribe: false }));
+    expect(track).toHaveBeenCalledTimes(2);
+    expect(track).toHaveBeenLastCalledWith('load-error', { endpoint: 'getSenateVote', status: 404 });
+  });
+
+  test('once per endpoint and status until the page changes', async () => {
+    stub = stubFetch({});
+    const { track, store } = tracked();
+    await Promise.all(Array.from({ length: 20 }, (_, i) => getBill(store, i + 1)));
+    expect(track.mock.calls).toEqual([['load-error', { endpoint: 'getBill', status: 404 }]]);
+    stub.set({ '/api/cg/bill/119/hr/99': { status: 500, body: { error: 'boom' } } });
+    await getBill(store, 99);
+    expect(track).toHaveBeenCalledTimes(2);
+    expect(track).toHaveBeenLastCalledWith('load-error', { endpoint: 'getBill', status: 500 });
+    store.dispatch(pageChanged());
+    await getBill(store, 2);
+    expect(track).toHaveBeenCalledTimes(3);
+    expect(track).toHaveBeenLastCalledWith('load-error', { endpoint: 'getBill', status: 404 });
+  });
+
+  test('a network failure sends network', async () => {
+    stub = stubFetch({ '/api/cg/bill/119/hr/1': { error: new TypeError('offline') } });
+    const { track, store } = tracked();
+    await getBill(store);
+    expect(track.mock.calls).toEqual([['load-error', { endpoint: 'getBill', status: 'network' }]]);
+  });
+
+  test.each([502, 200])('an unreadable reply with status %i sends that status', async (status) => {
+    stub = stubFetch({ '/api/cg/bill/119/hr/1': { status, text: '<html>not json</html>', headers: { 'Content-Type': 'text/html' } } });
+    const { track, store } = tracked();
+    const r = await getBill(store);
+    expect(r.error).toMatchObject({ status: 'PARSING_ERROR' });
+    expect(track.mock.calls).toEqual([['load-error', { endpoint: 'getBill', status }]]);
+  });
+
+  test('a cancelled or skipped request sends nothing', async () => {
+    stub = stubFetch({ '/api/cg/bill/119/hr/1': { body: billEnvelope() } });
+    const release = stub.hold();
+    const { track, store } = tracked();
+    const first = getBill(store);
+    const skipped = store.dispatch(congressApi.endpoints.getBill.initiate(bill, { subscribe: false }));
+    first.abort();
+    release();
+    await Promise.all([first, skipped]);
+    expect(track).not.toHaveBeenCalled();
+  });
+
+  test('a rejection that is not an API request sends nothing', async () => {
+    stub = stubFetch();
+    const { track, store } = tracked();
+    const other = createAsyncThunk('other/load', (_, { rejectWithValue }) => rejectWithValue('no'));
+    await store.dispatch(other());
+    expect(track).not.toHaveBeenCalled();
+  });
+
+  test('one rate-limit per limited period, and no load-error', async () => {
+    fakeNow();
+    stub = stubFetch({ '/api/cg/bill/119/hr/1': { status: 429, headers: { 'Retry-After': '30' }, body: { error: 'x' } } });
+    const { track, store } = tracked();
+    await getBill(store);
+    jest.setSystemTime(1_010_000);
+    await getBill(store);
+    expect(track.mock.calls).toEqual([['rate-limit']]);
+    // The later 429 still moves the banner's time.
+    expect(store.getState().config.rateLimitedUntil).toBe(1_040_000);
+    jest.setSystemTime(1_040_000);
+    await getBill(store);
+    expect(track.mock.calls).toEqual([['rate-limit'], ['rate-limit']]);
+  });
+
+  test('loadFailed follows the once-per-page rule, and does nothing without a tracker', () => {
+    stub = stubFetch();
+    const { track, store } = tracked();
+    const failed = loadFailed({ endpoint: 'fingerprint', status: 429 });
+    store.dispatch(failed);
+    store.dispatch(failed);
+    expect(track.mock.calls).toEqual([['load-error', { endpoint: 'fingerprint', status: 429 }]]);
+    store.dispatch(pageChanged());
+    store.dispatch(failed);
+    expect(track).toHaveBeenCalledTimes(2);
+    expect(() => makeStore({ config: { demoKey: false } }).dispatch(failed)).not.toThrow();
   });
 });
 

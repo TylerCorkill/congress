@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { congressApi } from '@congress/api/generated';
+import { useTrack, useTrackText } from '../analytics';
 import { pool, useAsync, useNow, useRefresh } from '../fetching';
 import { currentCongress, lc, ordinal, PAGE_SIZE } from '../format';
 import { useNavigator, type NavigateOptions } from '../nav';
@@ -11,6 +12,7 @@ import { SECTIONS, type SectionKey, type SectionTab } from '../sections';
 import { useAppDispatch, useDemoKey, type AppDispatch } from '../store';
 import { COLLECTIONS, isCounted, wholeList, type Collection } from './collections';
 import { committeeColumns, meetingDays } from './groups';
+import type { CollectionKey } from './keys';
 import { keyFor, listRows, recordOf, useRowDetails } from './rows';
 import { previousCongress } from '../newCongress';
 
@@ -119,10 +121,12 @@ export function collectionCountLine({ nouns: [one, many], shown, total, matches,
 // One list page per collection (#4 CollectionList / PhoneCollection): the sub-filter,
 // "Filter this page", the page of items with their details, and a subset a chart can swap
 // in. The Congress comes from ?congress= (the list's Congress picker writes it).
-export function useCollectionView(colKey: string, params: Record<string, string>) {
+export function useCollectionView(colKey: CollectionKey, params: Record<string, string>) {
   const col = COLLECTIONS[colKey] as Collection;
   const nav = useNavigator();
   const dispatch = useAppDispatch();
+  const track = useTrack();
+  const trackText = useTrackText(colKey);
   const asked = Number(params.congress);
   const wanted = Number.isInteger(asked) && asked >= 1 && asked <= currentCongress() ? asked : currentCongress();
   const congress = col.minCongress ? Math.max(wanted, col.minCongress) : 0;
@@ -137,7 +141,13 @@ export function useCollectionView(colKey: string, params: Record<string, string>
   const [local, setLocal] = useState<{ view: string; filter: string; subset: { items: unknown[]; note: string } | null; all: boolean }>(fresh);
   if (local.view !== view) setLocal(fresh);
   const { filter, subset, all } = local.view === view ? local : fresh;
-  const setFilter = useCallback((filter: string) => setLocal((l) => ({ ...l, filter })), []);
+  const setFilter = useCallback(
+    (filter: string) => {
+      trackText(filter);
+      setLocal((l) => ({ ...l, filter }));
+    },
+    [trackText],
+  );
   const setSubset = useCallback((subset: { items: unknown[]; note: string } | null) => setLocal((l) => ({ ...l, subset })), []);
   // Bumped when the list drops a chart's subset, so the chart unpicks too.
   const [clearSignal, setClearSignal] = useState(0);
@@ -235,7 +245,10 @@ export function useCollectionView(colKey: string, params: Record<string, string>
     clamped: !!col.minCongress && wanted < col.minCongress,
     /** Short choices (chamber, session) suit a segmented control; long ones (type, year) a select. */
     segmented: !!col.sub && col.sub.options.length <= 4 && ['chamber', 'session'].includes(col.sub.param),
-    pickSub: (v: string, opts?: NavigateOptions) => nav.push(hrefWith({ [col.sub!.param]: v, offset: '' }), opts),
+    pickSub: (v: string, opts?: NavigateOptions) => {
+      if (v !== sub) track('filter', { list: colKey, name: col.sub!.param });
+      nav.push(hrefWith({ [col.sub!.param]: v, offset: '' }), opts);
+    },
     /** This collection's page with other params (the Congress picker: { congress, offset: '' }). */
     hrefWith,
     paged: !col.whole && !subset && (listTotal > size || offset > 0),

@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { congressApi, useGetHouseVotesByCongressAndSessionQuery } from '@congress/api/generated';
 import type * as G from '@congress/api/generated';
+import { useTrack, useTrackText, type FilterName } from '../analytics';
 import { previousCongress, type NotYet } from '../newCongress';
 import { allPages, toError, useAsync, useKeyedPool, useNow, useRefresh, useThrottled } from '../fetching';
 import { currentCongress, congressFirstYear, ordinal, partyKey } from '../format';
@@ -176,6 +177,8 @@ export function useVotesView({ chamber, congress, session: sessionParam, result,
   const nav = useNavigator();
   const dispatch = useAppDispatch();
   const demoKey = useDemoKey();
+  const track = useTrack();
+  const trackText = useTrackText('votes');
   const now = useNow();
   const [pageFilter, setPageFilter] = useState('');
   // Bumped to try the failed lookups again.
@@ -302,6 +305,14 @@ export function useVotesView({ chamber, congress, session: sessionParam, result,
   const base = { chamber, congress: congress === currentCongress() ? '' : congress, session: sessionParam || '', result, sort };
   const go = (o: Record<string, unknown>) => nav.push(withParams('/votes', { ...base, ...o }), { scroll: false });
   const pageHref = (o: number) => withParams('/votes', { ...base, offset: o || '' });
+  // What the Result and Sort controls show: anything else in the address reads as the default.
+  const shownResult = result === 'passed' || result === 'failed' ? result : '';
+  const shownSort = sort === 'margin' ? 'margin' : '';
+  // Send `filter` before the address changes, unless the control already shows the value.
+  const choose = (name: FilterName, value: string, shown: string, o: Record<string, unknown>) => {
+    if (value !== shown) track('filter', { list: 'votes', name });
+    go(o);
+  };
 
   const senateLoading = wantSenate && !senateList && !senate.error;
   const loading = (wantHouse && house.loading) || senateLoading;
@@ -352,7 +363,6 @@ export function useVotesView({ chamber, congress, session: sessionParam, result,
   });
   const needle = pageFilter.trim();
   const items = needle ? listRows.filter((r) => matchesFilter(needle, [r.number, r.title, r.question, r.result])) : listRows;
-  const resultFilter = result === 'passed' || result === 'failed' ? result : '';
   // Nothing to count over an empty or failed list: the list's own message says so.
   const countLine = loading || noVotes || !page.length
     ? ''
@@ -360,7 +370,7 @@ export function useVotesView({ chamber, congress, session: sessionParam, result,
       ? items.length
         ? VOTES_TEXT.matches(items.length)
         : VOTES_TEXT.noMatches
-      : `Showing ${page.length.toLocaleString()} of ${count(sorted.length, resultFilter ? 'matching vote' : 'vote')} in the ${ordinal(congress)} Congress, ${ordinal(session)} session`;
+      : `Showing ${page.length.toLocaleString()} of ${count(sorted.length, shownResult ? 'matching vote' : 'vote')} in the ${ordinal(congress)} Congress, ${ordinal(session)} session`;
 
   // No roll call at all in this session of the current Congress: it, or the Congress, may
   // only just have begun.
@@ -380,8 +390,8 @@ export function useVotesView({ chamber, congress, session: sessionParam, result,
     congress,
     session,
     notYet: nothingYet,
-    result: resultFilter,
-    sort: sort === 'margin' ? 'margin' : '',
+    result: shownResult,
+    sort: shownSort,
     offset,
     pageSize: VOTES_PAGE,
     demoKey,
@@ -395,9 +405,12 @@ export function useVotesView({ chamber, congress, session: sessionParam, result,
     /** The page's rows as the list shows them, less those the page filter leaves out. */
     items,
     pageFilter,
-    setPageFilter,
+    setPageFilter: (text: string) => {
+      trackText(text);
+      setPageFilter(text);
+    },
     /** A result filter or a page filter is set (the chamber and the sort don't count). */
-    isFiltered: !!resultFilter || !!needle,
+    isFiltered: !!shownResult || !!needle,
     countLine,
     ...votesHeadings(sort, chamber, congress),
     /** There can be no votes here (House only, before the 115th): no charts, `emptyText` says why. */
@@ -425,10 +438,10 @@ export function useVotesView({ chamber, congress, session: sessionParam, result,
     /** Votes whose detail or party split failed to load. */
     failedCount,
     retry,
-    setChamber: (c: string) => go({ chamber: c, offset: '' }),
-    setSession: (s: string) => go({ session: s, offset: '' }),
-    setResult: (r: string) => go({ result: r, offset: '' }),
-    setSort: (s: string) => go({ sort: s, offset: '' }),
+    setChamber: (c: string) => choose('chamber', c, chamber, { chamber: c, offset: '' }),
+    setSession: (s: string) => choose('session', s, String(session), { session: s, offset: '' }),
+    setResult: (r: string) => choose('result', r, shownResult, { result: r, offset: '' }),
+    setSort: (s: string) => choose('sort', s, shownSort, { sort: s, offset: '' }),
     pageHref,
     open: (r: VoteRow) => nav.push(voteHref(r.chamber, r.congress, r.session, r.roll)),
     openHref: (href: string) => nav.push(href),

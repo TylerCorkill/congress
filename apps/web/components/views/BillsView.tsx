@@ -161,7 +161,7 @@ function BillFilters({ v, keep }: { v: ReturnType<typeof useBillsView>; keep: Ke
       </form>
       <Select label="Sort" options={billSortOptions(v.demoKey)} value={sort} onChange={v.setSort} />
       <Select label="Per page" options={BILL_LIMITS.map((n) => ({ id: String(n), label: String(n) }))} value={String(limit)} onChange={(n) => v.setLimit(Number(n))} />
-      <CongressPicker congress={congress} />
+      <CongressPicker list="bills" congress={congress} />
       {noDates && <span className="text-small text-muted">The laws list has no date filter.</span>}
     </MoreFilters>
   );

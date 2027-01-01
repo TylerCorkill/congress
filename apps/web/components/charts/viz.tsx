@@ -63,7 +63,7 @@ export function PartyMap({
   return (
     <>
       <Legend items={legendOf(legend)} />
-      <ChartFrame draw={(w) => <SceneSvg scene={partyMapScene({ points, label }, w)} onPick={onSelect} />} table={() => partyMapTable({ points })} />
+      <ChartFrame name="party-map" draw={(w) => <SceneSvg name="party-map" scene={partyMapScene({ points, label }, w)} onPick={onSelect} />} table={() => partyMapTable({ points })} />
     </>
   );
 }
@@ -71,7 +71,7 @@ export function PartyMap({
 // ---------- roll-call margins ----------
 
 export function MarginBars({ bars, onSelect, label }: { bars: MarginBar[]; onSelect: (i: number) => void; label?: string }) {
-  return <ChartFrame draw={(w) => <SceneSvg scene={marginBarsScene({ bars, label }, w)} onPick={onSelect} />} table={() => marginBarsTable({ bars })} />;
+  return <ChartFrame name="vote-margins" draw={(w) => <SceneSvg name="vote-margins" scene={marginBarsScene({ bars, label }, w)} onPick={onSelect} />} table={() => marginBarsTable({ bars })} />;
 }
 
 // ---------- labelled bars ----------
@@ -105,7 +105,7 @@ export function MarginsChart({ votes, start, end, onSelect }: { votes: MarginVot
   return (
     <>
       <Legend items={legendOf(MARGINS_LEGEND)} />
-      <ChartFrame draw={(w) => <SceneSvg scene={marginsScene({ votes, start, end }, w)} onPick={onSelect} />} table={() => marginsTable({ votes })} />
+      <ChartFrame name="nomination-votes" draw={(w) => <SceneSvg name="nomination-votes" scene={marginsScene({ votes, start, end }, w)} onPick={onSelect} />} table={() => marginsTable({ votes })} />
     </>
   );
 }
@@ -116,7 +116,7 @@ export function RecordChart({ issues, onSelect }: { issues: RecordIssueBar[]; on
   return (
     <>
       <Legend items={legendOf(RECORD_LEGEND)} />
-      <ChartFrame draw={(w) => <SceneSvg scene={recordScene({ issues }, w)} onPick={onSelect} />} table={() => recordTable({ issues })} />
+      <ChartFrame name="record-pages" draw={(w) => <SceneSvg name="record-pages" scene={recordScene({ issues }, w)} onPick={onSelect} />} table={() => recordTable({ issues })} />
     </>
   );
 }
@@ -124,11 +124,11 @@ export function RecordChart({ issues, onSelect }: { issues: RecordIssueBar[]; on
 // ---------- monthly counts ----------
 
 export function MonthBars({ months }: { months: { t: number; n: number }[] }) {
-  return <ChartFrame draw={(w) => <SceneSvg scene={monthBarsScene({ months }, w)} />} table={() => monthBarsTable({ months })} />;
+  return <ChartFrame name="bills-by-month" draw={(w) => <SceneSvg name="bills-by-month" scene={monthBarsScene({ months }, w)} />} table={() => monthBarsTable({ months })} />;
 }
 
 // ---------- counts per Congress ----------
 
 export function CongressBars({ rows, onPick }: { rows: { congress: number; n: number }[]; onPick?: (congress: number) => void }) {
-  return <ChartFrame draw={(w) => <SceneSvg scene={congressBarsScene({ rows, pickable: !!onPick }, w)} onPick={onPick} />} table={() => congressBarsTable({ rows })} />;
+  return <ChartFrame name="bills-by-congress" draw={(w) => <SceneSvg name="bills-by-congress" scene={congressBarsScene({ rows, pickable: !!onPick }, w)} onPick={onPick} />} table={() => congressBarsTable({ rows })} />;
 }

@@ -70,9 +70,9 @@ describe('shared', () => {
   test('ChartSection shows the table button, which opens and closes by mouse and keyboard', async () => {
     const user = userEvent.setup();
     const table = () => ({ caption: 'Pages per issue', columns: ['Issue'], rows: [['No. 5']] });
-    renderWithStore(
+    const { track } = renderWithStore(
       <ChartSection title="Pages" blurb="How long.">
-        <DataTableToggle table={table} />
+        <DataTableToggle name="record-pages" table={table} />
       </ChartSection>,
     );
     const button = screen.getByRole('button', { name: 'Show data table', expanded: false });
@@ -81,6 +81,8 @@ describe('shared', () => {
     expect(screen.getByRole('table', { name: 'Pages per issue' })).toBeInTheDocument();
     await user.keyboard('{Enter}');
     expect(screen.queryByRole('table')).toBeNull();
+    // opening it counts, closing it doesn't
+    expect(track.mock.calls).toEqual([['chart', { chart: 'record-pages', action: 'table' }]]);
   });
 
   test('record re-exports the page helpers', () => {
@@ -150,17 +152,19 @@ describe('MeetingsViz', () => {
 
   test('coming up and the calendar, a chosen day, filling in and the table', async () => {
     const user = userEvent.setup();
-    const { model } = show();
+    const { model, track } = show();
     expect(screen.getByRole('heading', { level: 3, name: 'Coming up' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Markup' })).toHaveAttribute('href', '/committee-meeting/119/house/1');
     expect(screen.queryByTestId('collection-row')).toBeNull();
     expect(statuses()).toEqual([]);
     await user.click(screen.getByRole('button', { name: /^House, Tuesday, March 4, 1 meeting/ }));
     expect(model.setPicked).toHaveBeenCalledWith(expect.objectContaining({ strip: 'House', t: day }));
+    expect(track.mock.calls).toEqual([['chart', { chart: 'meeting-calendar', action: 'open' }]]);
     await user.click(screen.getByRole('button', { name: 'Fill in' }));
     expect(model.fillIn).toHaveBeenCalled();
     await user.click(screen.getByRole('button', { name: 'Show data table' }));
     expect(screen.getByRole('table', { name: 'Committee meetings per day (days with meetings)' })).toBeInTheDocument();
+    expect(track).toHaveBeenLastCalledWith('chart', { chart: 'meeting-calendar', action: 'table' });
   });
 
   test('the chosen day is listed under its own heading and read out, as is the count after a fill', () => {
@@ -213,13 +217,17 @@ describe('NominationsViz', () => {
     items.id = 'items';
     items.scrollIntoView = jest.fn();
     document.body.appendChild(items);
-    renderWithStore(<NominationsViz {...base} />, { config: { demoKey: false } });
+    const { track } = renderWithStore(<NominationsViz {...base} />, { config: { demoKey: false } });
     await user.click(screen.getByRole('button', { name: /^In committee ?, 5/ }));
     expect(p.pick).toHaveBeenCalledWith('a');
+    expect(track.mock.calls).toEqual([['chart', { chart: 'nomination-stages', action: 'open' }]]);
+    expect(track.mock.invocationCallOrder[0]).toBeLessThan(p.pick.mock.invocationCallOrder[0]);
     expect(items.scrollIntoView).toHaveBeenCalledWith({ block: 'start' });
     expect(screen.queryByRole('button', { name: /Withdrawn/ })).toBeNull();
     await user.click(screen.getByRole('button', { name: 'Show data table' }));
     expect(screen.getByRole('table', { name: 'Nominations by where they stand' })).toBeInTheDocument();
+    expect(track).toHaveBeenLastCalledWith('chart', { chart: 'nomination-stages', action: 'table' });
+    expect(track).toHaveBeenCalledTimes(2);
     await user.click(screen.getByRole('radio', { name: 'Kind' }));
     expect(p.setSplit).toHaveBeenCalledWith('kind');
     expect(screen.getByText('The summary.')).toBeInTheDocument();
@@ -245,9 +253,11 @@ describe('NominationsViz', () => {
     const p = pipeline({ picked: 'a', pick: jest.fn<(k: string) => boolean>(() => false) });
     set(vizHooks.useNominationPipeline, p);
     set(vizHooks.useNominationMargins, margins({ summary: '' }));
-    renderWithStore(<NominationsViz {...base} />, { config: { demoKey: false } });
+    const { track } = renderWithStore(<NominationsViz {...base} />, { config: { demoKey: false } });
     await user.click(screen.getByRole('button', { name: /^In committee ?, 5/, pressed: true }));
     expect(p.pick).toHaveBeenCalledWith('a');
+    // still a click on a mark
+    expect(track.mock.calls).toEqual([['chart', { chart: 'nomination-stages', action: 'open' }]]);
     expect(screen.queryByText('The summary.')).toBeNull();
   });
 

@@ -4,8 +4,10 @@ import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import { renderHookWithStore } from '@congress/test-utils/render';
 import { holdDate } from '@congress/test-utils/clock';
 import { fingerprint, fingerprintEmpty, fingerprintPending, fpMember } from '@congress/test-utils/fixtures/fingerprint';
+import type { Track } from '../analytics';
 import type { FPScope } from '../fingerprint';
 import { currentCongress } from '../format';
+import { makeStore, pageChanged } from '../store';
 import { loadFingerprint, useFingerprintView } from './fingerprint';
 
 let stub: FetchStub;
@@ -323,5 +325,105 @@ describe('useFingerprintView', () => {
           expect(v.partyCounts.D + v.partyCounts.R + v.partyCounts.I).toBe(v.total);
           r.unmount();
         }
+  });
+});
+
+describe('useFingerprintView filter events', () => {
+  test('each control sends its name once when it changes, and nothing for the value shown', () => {
+    stub = stubFetch({});
+    const { result, track, navigator } = renderHookWithStore(() => useFingerprintView(props(119, { state: 'TX' })), { config: { demoKey: true } });
+    act(() => {
+      result.current.go({ congress: 119 });
+      result.current.go({ state: 'TX' });
+      result.current.go({ party: '' });
+      result.current.go({ chamber: '' });
+      result.current.pickArea('Health');
+    });
+    expect(track).not.toHaveBeenCalled();
+    // Choosing the value shown still does what the control did.
+    expect(navigator.push).toHaveBeenCalledTimes(5);
+    for (const [change, name] of [[{ congress: 118 }, 'congress'], [{ state: '' }, 'state'], [{ party: 'D' }, 'party'], [{ chamber: 'senate' }, 'chamber']] as const) {
+      track.mockClear();
+      act(() => result.current.go(change));
+      expect(track.mock.calls).toEqual([['filter', { list: 'fingerprint', name }]]);
+    }
+  });
+
+  test('the event is sent before the address changes', () => {
+    stub = stubFetch({});
+    const { result, track, navigator } = renderHookWithStore(() => useFingerprintView(props(119)), { config: { demoKey: true } });
+    act(() => result.current.go({ party: 'R' }));
+    expect(track.mock.invocationCallOrder[0]).toBeLessThan(navigator.push.mock.invocationCallOrder[0]!);
+  });
+});
+
+describe('useFingerprintView load errors', () => {
+  const failures = () => {
+    const track = jest.fn<Track>();
+    return { track, store: makeStore({ config: { demoKey: false } }, track) };
+  };
+  const event = (status: number | 'network') => ['load-error', { endpoint: 'fingerprint', status }];
+
+  test('a failure is sent once per status on a page, and again on the next', async () => {
+    stub = stubFetch({ '/api/fingerprint/70': { status: 500, body: { error: 'oops' } } });
+    const { track, store } = failures();
+    const { result } = renderHookWithStore(() => useFingerprintView(props(70)), { store });
+    const retry = async () => {
+      act(() => result.current.retry());
+      await settled({ result });
+    };
+    await settled({ result });
+    expect(result.current.q.error?.message).toBe('oops');
+    await retry();
+    expect(track.mock.calls).toEqual([event(500)]);
+    store.dispatch(pageChanged());
+    await retry();
+    expect(stub.calls).toHaveLength(3);
+    expect(track.mock.calls).toEqual([event(500), event(500)]);
+  });
+
+  test.each([
+    ['a network failure', 71, { error: new TypeError('offline') }, 'network'],
+    ['a 429, which is not a rate-limit', 72, { status: 429, body: { error: 'slow' } }, 429],
+    ['an unreadable reply', 73, { text: '<html></html>' }, 200],
+    ['an unreadable 202', 74, { status: 202, text: '<html></html>' }, 202],
+  ] as const)('%s', async (_, congress, reply, status) => {
+    stub = stubFetch({ [`/api/fingerprint/${congress}`]: reply });
+    const { track, store } = failures();
+    const { result } = renderHookWithStore(() => useFingerprintView(props(congress)), { store });
+    await settled({ result });
+    expect(result.current.q.error).toBeDefined();
+    expect(track.mock.calls).toEqual([event(status)]);
+  });
+
+  test.each([
+    [75, { body: fingerprint() }, []],
+    [76, { status: 502, body: { error: 'bad' } }, [event(502)]],
+  ])('a 202 then a reply (Congress %i)', async (congress, reply, sent) => {
+    jest.useFakeTimers();
+    let n = 0;
+    stub = stubFetch({ [`/api/fingerprint/${congress}`]: () => (++n < 2 ? { status: 202, body: fingerprintPending() } : reply) });
+    const { track, store } = failures();
+    const { result } = renderHookWithStore(() => useFingerprintView(props(congress)), { store });
+    await act(async () => {
+      await jest.advanceTimersByTimeAsync(2500);
+    });
+    expect(result.current.q.loading).toBe(false);
+    expect(track.mock.calls).toEqual(sent);
+  });
+
+  test('leaving midway sends nothing', async () => {
+    jest.useFakeTimers();
+    stub = stubFetch({ '/api/fingerprint/77': { status: 202, body: fingerprintPending() } });
+    const { track, store } = failures();
+    const { unmount } = renderHookWithStore(() => useFingerprintView(props(77)), { store });
+    await act(async () => {
+      await jest.advanceTimersByTimeAsync(100);
+    });
+    unmount();
+    await act(async () => {
+      await jest.advanceTimersByTimeAsync(5000);
+    });
+    expect(track).not.toHaveBeenCalled();
   });
 });

@@ -139,7 +139,7 @@ function VoteFilters({ v, session, keep }: { v: View; session: number; keep: Kee
         )
       }
     >
-      <CongressPicker congress={v.congress} />
+      <CongressPicker list="votes" congress={v.congress} />
       <RadioGroup
         label="Session"
         options={[

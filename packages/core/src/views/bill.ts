@@ -16,6 +16,7 @@ import {
 } from '@congress/api/generated';
 import type { BillAction, BillAmendment, BillCosponsor, BillDetail } from '@congress/api/types';
 import { billAmendmentOutcome, rowName, sponsorName, sponsorTag, stageText, type AmendmentOutcome, type SponsorLike } from '../bills';
+import { useTrack } from '../analytics';
 import { chartRow, type VoteChartRow } from '../charts/bill';
 import { allPages, toError, useAsync, useKeyedPool, useNow, useRefresh } from '../fetching';
 import { amdtLabel, clip, currentCongress, day, label, legLabel, ordinal, partyKey, safeUrl, STATES, type BillType } from '../format';
@@ -468,6 +469,7 @@ export function useBillPage({
   const dispatch = useAppDispatch();
   const demoKey = useDemoKey();
   const nav = useNavigator();
+  const track = useTrack();
   // With the story, ?tab=actions and ?tab=votes name a section of the page.
   const section = story && (asked === 'actions' || asked === 'votes') ? asked : undefined;
   // The tab an address without one opens; it adds nothing to the address.
@@ -639,7 +641,9 @@ export function useBillPage({
     tab,
     tabHref,
     setTab: (t: BillTab) => {
-      if (t !== tab) nav.push(tabHref(t), { scroll: false });
+      if (t === tab) return;
+      track('tab', { page: 'bill', tab: t });
+      nav.push(tabHref(t), { scroll: false });
     },
     facts,
     records,

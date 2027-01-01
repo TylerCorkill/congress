@@ -1,6 +1,7 @@
 'use client';
 
 import { createContext, useContext, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { useTrack, type ChartName } from '@congress/core/analytics';
 import type { DataTable, LegendItem } from '@congress/core/charts/scene';
 import { Button } from '@congress/ui';
 import { hideTip, showTip } from './tooltip';
@@ -40,33 +41,39 @@ export const ShownTables = createContext(false);
 // A chart frame: a full-width div that renders `draw(width)` once it has a width. With
 // `table`, a "Show data table" button follows the chart: visually hidden until it has
 // keyboard focus (unless ShownTables is on), and screen readers reach it after the image.
-export function ChartFrame({ draw, table, className = '' }: { draw: (w: number) => ReactNode; table?: () => DataTable; className?: string }) {
+// `name` is what usage events call the chart (@congress/core/analytics).
+export function ChartFrame({ name, draw, table, className = '' }: { name: ChartName; draw: (w: number) => ReactNode; table?: () => DataTable; className?: string }) {
   const [ref, w] = useWidth<HTMLDivElement>();
   return (
     <div ref={ref} className={`chart ${className}`}>
       {w > 0 && draw(w)}
-      {w > 0 && table && <DataTableToggle table={table} />}
+      {w > 0 && table && <DataTableToggle name={name} table={table} />}
     </div>
   );
 }
 
 // The button and table on their own, for a drawing that has no ChartFrame.
-export function DataTableToggle({ table }: { table: () => DataTable }) {
+export function DataTableToggle({ name, table }: { name: ChartName; table: () => DataTable }) {
   const shown = useContext(ShownTables);
+  const track = useTrack();
   const [open, setOpen] = useState(false);
+  const toggle = () => {
+    if (!open) track('chart', { chart: name, action: 'table' });
+    setOpen(!open);
+  };
   const t = open ? table() : null;
   const text = open ? 'Hide data table' : 'Show data table';
   return (
     <>
       {shown ? (
-        <Button variant="quiet" className="mt-1 -ml-2.25" aria-expanded={open} onPress={() => setOpen(!open)}>
+        <Button variant="quiet" className="mt-1 -ml-2.25" aria-expanded={open} onPress={toggle}>
           {text}
         </Button>
       ) : (
         <button
           type="button"
           aria-expanded={open}
-          onClick={() => setOpen(!open)}
+          onClick={toggle}
           className={`focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-solid focus-visible:outline-accent ${open ? 'mt-2' : 'sr-only focus-visible:not-sr-only focus-visible:mt-2'}`}
         >
           {text}

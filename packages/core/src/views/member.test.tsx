@@ -328,3 +328,30 @@ describe('a picked list goes with its tab and Congress', () => {
     }
   });
 });
+
+describe('useMember tab events', () => {
+  const view = (o: Parameters<typeof params>[0] = {}) => {
+    stub = stubFetch({ [M]: { body: memberEnvelope() }, [`${M}/sponsored-legislation`]: { body: sponsoredEnvelope() } });
+    return renderHookWithStore(() => useMember(params(o)));
+  };
+
+  test('choosing the other tab sends one event before the address changes; the open one sends none', () => {
+    const { result, navigator, track } = view();
+    act(() => result.current.setTab('sponsored'));
+    expect(track).not.toHaveBeenCalled();
+    expect(navigator.push).toHaveBeenCalledTimes(1);
+    act(() => result.current.setTab('cosponsored'));
+    expect(track.mock.calls).toEqual([['tab', { page: 'member', tab: 'cosponsored' }]]);
+    expect(track.mock.invocationCallOrder[0]!).toBeLessThan(navigator.push.mock.invocationCallOrder[1]!);
+  });
+
+  test('a picked policy area shows Sponsored, whatever the address says', () => {
+    const { result, track } = view({ tab: 'cosponsored' });
+    act(() => result.current.pick('Taxation', [sponsoredItem()], 'note'));
+    act(() => result.current.setTab('sponsored'));
+    expect(track).not.toHaveBeenCalled();
+    act(() => result.current.pick('Taxation', [sponsoredItem()], 'note'));
+    act(() => result.current.setTab('cosponsored'));
+    expect(track.mock.calls).toEqual([['tab', { page: 'member', tab: 'cosponsored' }]]);
+  });
+});

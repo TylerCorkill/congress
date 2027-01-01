@@ -2,7 +2,8 @@
 
 import { useMemo, useState } from 'react';
 import { getApiOrigin } from '@congress/api/base';
-import { sleep, useAsync, useNow } from '../fetching';
+import { useTrack } from '../analytics';
+import { readJson, sleep, statusOf, useAsync, useNow } from '../fetching';
 import { areaName, cut, FIRST_CONGRESS, memberListFilling, PASSED, reachOf, stateName, type Fingerprint, type FPItem, type FPPending, type FPScope } from '../fingerprint';
 import { byPartyRows, delegationRows } from '../charts/fingerprint';
 import { congressesSince, congressFirstYear, currentCongress, displayName, label, listDate, ordinal, PAGE_SIZE, PARTY_NAME, plural, STATES, type PartyKey } from '../format';
@@ -30,7 +31,7 @@ import {
 import { useNavigator } from '../nav';
 import type { FingerprintParams } from '../routeParams';
 import { billHref, memberHref, withParams } from '../routes';
-import { useDemoKey } from '../store';
+import { loadFailed, useAppDispatch, useDemoKey } from '../store';
 import type { Crumb } from '../ui';
 import { notYet } from '../newCongress';
 
@@ -55,23 +56,18 @@ export async function loadFingerprint(
 ): Promise<{ data: Fingerprint; at: number }> {
   const hit = loaded.get(congress);
   if (hit && !fresh) return hit;
-  for (let first = true; ; first = false) {
-    // No cache: 'no-store' here: browsers then send Cache-Control: no-cache. The route
-    // answers no-store anyway, and rebuilds only on ?fresh=1.
-    const res = await fetch(`${getApiOrigin()}/api/fingerprint/${congress}${fresh && first ? '?fresh=1' : ''}`, { signal });
-    if (res.status === 202) {
-      onProgress?.((await res.json()) as FPPending);
-      await sleep(2000, signal);
-      continue;
-    }
-    if (!res.ok) {
-      const body = (await res.json().catch(() => ({}))) as { error?: string };
-      throw new Error(body.error || `Request failed (${res.status})`);
-    }
-    const out = { data: (await res.json()) as Fingerprint, at: Number(res.headers.get('X-Fetched-At')) || Date.now() };
-    loaded.set(congress, out);
-    return out;
+  // No cache: 'no-store' here: browsers then send Cache-Control: no-cache. The route
+  // answers no-store anyway, and rebuilds only on ?fresh=1.
+  const ask = (query = '') => fetch(`${getApiOrigin()}/api/fingerprint/${congress}${query}`, { signal });
+  let res = await ask(fresh ? '?fresh=1' : '');
+  while (res.status === 202) {
+    onProgress?.(await readJson<FPPending>(res));
+    await sleep(2000, signal);
+    res = await ask();
   }
+  const out = { data: await readJson<Fingerprint>(res), at: Number(res.headers.get('X-Fetched-At')) || Date.now() };
+  loaded.set(congress, out);
+  return out;
 }
 
 export { PARTY_ADJ } from '../fingerprintWords';
@@ -82,19 +78,36 @@ type ScopeHref = Partial<FPScope & { congress: number; area: string; offset: num
 export function useFingerprintView({ congress, scope, area, offset }: FingerprintParams) {
   const demo = useDemoKey();
   const nav = useNavigator();
+  const track = useTrack();
+  const dispatch = useAppDispatch();
   const now = useNow();
   const { party, state, chamber } = scope;
   const [run, setRun] = useState({ n: 0, fresh: false });
   const [heard, setHeard] = useState<{ of: number; progress: FPPending } | null>(null);
   // Progress is a Congress's own: the view stays when the Congress is changed.
   const progress = heard?.of === congress ? heard.progress : null;
-  const q = useAsync((signal) => loadFingerprint(congress, { fresh: run.fresh, signal, onProgress: (p) => setHeard({ of: congress, progress: p }) }), [congress, run.n], !demo);
+  const q = useAsync(
+    (signal) =>
+      loadFingerprint(congress, { fresh: run.fresh, signal, onProgress: (p) => setHeard({ of: congress, progress: p }) }).catch((e: unknown) => {
+        // This load bypasses the store: report it there. Leaving it midway isn't a failure.
+        if (!signal.aborted) dispatch(loadFailed({ endpoint: 'fingerprint', status: statusOf(e) }));
+        throw e;
+      }),
+    [congress, run.n],
+    !demo,
+  );
 
   const href = (o: ScopeHref = {}) => {
     const c = o.congress ?? congress;
     return withParams(`/fingerprint/${c}`, { party, state, chamber, ...o, congress: '', offset: o.offset || '' });
   };
-  const go = (o: Partial<FPScope & { congress: number }>) => nav.push(href({ ...o, area: '', offset: 0 }), { scroll: false });
+  // The scope controls' change: the event names the control, never the value picked.
+  const go = (o: Partial<FPScope & { congress: number }>) => {
+    const shown = { congress, ...scope };
+    const name = (['congress', 'state', 'party', 'chamber'] as const).find((k) => o[k] !== undefined && o[k] !== shown[k]);
+    if (name) track('filter', { list: 'fingerprint', name });
+    nav.push(href({ ...o, area: '', offset: 0 }), { scroll: false });
+  };
 
   const fp = q.data?.data;
   const view = useMemo(() => {

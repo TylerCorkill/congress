@@ -534,3 +534,42 @@ describe('useVotesView: an empty or failed list', () => {
     expect(result.current.errors).toEqual([]);
   });
 });
+
+describe('useVotesView filter events', () => {
+  const filter = (name: string) => ['filter', { list: 'votes', name }];
+  const view = (sp: Record<string, string> = {}) => {
+    clock(firstYear);
+    stub = stubFetch({ [`${H}/1`]: list(1), ...detailRoutes(1), ...senateRoutes(1) });
+    return renderHookWithStore(() => useVotesView(params(sp)));
+  };
+
+  test('one event per control, sent before the address changes', () => {
+    const { result, navigator, track } = view();
+    expect(track).not.toHaveBeenCalled();
+    act(() => result.current.setSession('2'));
+    expect(track).toHaveBeenLastCalledWith('filter', { list: 'votes', name: 'session' });
+    expect(track.mock.invocationCallOrder[0]!).toBeLessThan(navigator.push.mock.invocationCallOrder[0]!);
+    act(() => result.current.setResult('failed'));
+    act(() => result.current.setSort('margin'));
+    act(() => result.current.setChamber('house'));
+    expect(track.mock.calls).toEqual(['session', 'result', 'sort', 'chamber'].map(filter));
+  });
+
+  test('choosing what a control already shows sends nothing, defaults included', () => {
+    const { result, navigator, track } = view({ result: 'bogus', sort: 'bogus' });
+    act(() => result.current.setSession('1'));
+    act(() => result.current.setResult(''));
+    act(() => result.current.setSort(''));
+    act(() => result.current.setChamber(''));
+    expect(track).not.toHaveBeenCalled();
+    expect(navigator.push).toHaveBeenCalledTimes(4);
+  });
+
+  test('the page filter box sends one text event, without the text', () => {
+    const { result, track } = view();
+    act(() => result.current.setPageFilter(''));
+    expect(track).not.toHaveBeenCalled();
+    for (const s of ['s', 'sm', '', 'j']) act(() => result.current.setPageFilter(s));
+    expect(track.mock.calls).toEqual([filter('text')]);
+  });
+});

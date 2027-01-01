@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, test } from '@jest/globals';
 import userEvent from '@testing-library/user-event';
-import { render, screen, within } from '@congress/test-utils/render';
+import { render, renderWithStore, screen, within } from '@congress/test-utils/render';
 import { houseVote355Members, senateVote301, voteMember } from '@congress/test-utils/fixtures/senate';
 import { seatScene, seatTable } from '@congress/core/charts/seats';
 import { partyTotalsOf, type VoteMember } from '@congress/core/votes';
@@ -42,7 +42,7 @@ describe('SeatChart', () => {
   test('the data table button follows the image and opens by keyboard', async () => {
     const user = userEvent.setup();
     const members = senateVote301().members;
-    render(<SeatChart members={members} />);
+    const { track } = renderWithStore(<SeatChart members={members} />);
     const button = screen.getByRole('button', { name: 'Show data table' });
     expect(screen.getByRole('img').compareDocumentPosition(button) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     await user.tab();
@@ -51,6 +51,7 @@ describe('SeatChart', () => {
     const table = screen.getByRole('table', { name: seatTable(partyTotalsOf(members)).caption });
     expect(within(table).getByRole('row', { name: /Total/ })).toHaveTextContent('Total51463');
     expect(button).toHaveAttribute('aria-expanded', 'true');
+    expect(track.mock.calls).toEqual([['chart', { chart: 'vote-seats', action: 'table' }]]);
   });
 
   test.each([

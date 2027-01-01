@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import { FlatList, Pressable, RefreshControl, ScrollView, useWindowDimensions, View } from 'react-native';
 import { Stack } from 'expo-router';
 import { HUB, HUB_PAGE, useCollectionView, useHubCounts } from '@congress/core/browse/collection';
+import type { CollectionKey } from '@congress/core/browse/keys';
 import { congressesSince, congressFirstYear, currentCongress, lc, ordinal } from '@congress/core/format';
 import { useNavigator } from '@congress/core/nav';
 import { sectionOfCollection } from '@congress/core/sections';
@@ -62,7 +63,7 @@ export function HubScreen() {
 }
 
 /** The section's list tabs (the web's SectionTabs), the current one marked. */
-function SectionTabs({ colKey }: { colKey: string }) {
+function SectionTabs({ colKey }: { colKey: CollectionKey }) {
   const open = useOpen();
   const section = sectionOfCollection(colKey);
   if (!section || section.tabs.length < 2) return null;
@@ -83,7 +84,7 @@ function SectionTabs({ colKey }: { colKey: string }) {
 // sentence, the charts (behind a button on a phone), "Filter this page" with the other
 // filters in a sheet, the count line, the record rows, the pager and the way to the list
 // on congress.gov. The list stays virtualized: everything above the rows is its header.
-export function CollectionScreen({ colKey, params }: { colKey: string; params: Record<string, string> }) {
+export function CollectionScreen({ colKey, params }: { colKey: CollectionKey; params: Record<string, string> }) {
   const t = useTheme();
   const sides = useSideInsets();
   const navigator = useNavigator();

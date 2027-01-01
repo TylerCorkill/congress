@@ -8,6 +8,7 @@ import type { billListRow } from '@congress/core/bills';
 import { toError } from '@congress/core/fetching';
 import { NO_AREA } from '@congress/core/fingerprint';
 import type { PartyKey } from '@congress/core/format';
+import { useTrack } from '@congress/core/analytics';
 import { memberName, pageTitle } from '@congress/core/pageTitles';
 import { FILTER_PAGE, SUBJECTS_SHOWN, termFacts, useMember, useMemberFingerprint, type MemberFact, type MemberParams, type MemberTab } from '@congress/core/views/member';
 import { StandingCharts } from '../fingerprint/shared';
@@ -271,6 +272,7 @@ function Subjects({
   const f = useMemberFingerprint({ id, total, state, party, fp, refreshKey });
   const { q, usable, congress, subjects, noArea } = f;
   const [open, setOpen] = useState(false);
+  const track = useTrack();
   const bars = useRef<HTMLDivElement>(null);
 
   if (q.loading || q.error || !usable.length)
@@ -311,7 +313,11 @@ function Subjects({
           label="Bills by policy area"
           items={(open ? subjects : subjects.slice(0, SUBJECTS_SHOWN)).map((s) => ({ id: s.label, label: s.label, value: s.count }))}
           selected={picked}
-          onSelect={choose}
+          // Its bars are buttons, not SceneSvg's marks, so this sends the chart event itself.
+          onSelect={(id) => {
+            track('chart', { chart: 'policy-areas', action: 'open' });
+            choose(id);
+          }}
           className="w-full"
         />
         {!open && subjects.length > SUBJECTS_SHOWN && <Button onPress={showSubjects}>Show all subjects</Button>}

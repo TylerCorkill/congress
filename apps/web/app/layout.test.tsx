@@ -7,13 +7,27 @@ import RootLayout, { metadata } from './layout';
 import { pageBox, pageFrame } from '@/components/shell/frame';
 
 const KEY = process.env.CONGRESS_API_KEY;
+const UMAMI = { id: process.env.UMAMI_WEBSITE_ID, url: process.env.UMAMI_SCRIPT_URL };
+const setEnv = (name: string, value: string | undefined) => {
+  if (value === undefined) delete process.env[name];
+  else process.env[name] = value;
+};
 beforeEach(() => {
   jest.mocked(connection).mockClear();
+  delete process.env.UMAMI_WEBSITE_ID;
+  delete process.env.UMAMI_SCRIPT_URL;
 });
 afterEach(() => {
   if (KEY === undefined) delete process.env.CONGRESS_API_KEY;
   else process.env.CONGRESS_API_KEY = KEY;
+  setEnv('UMAMI_WEBSITE_ID', UMAMI.id);
+  setEnv('UMAMI_SCRIPT_URL', UMAMI.url);
 });
+
+async function drawBody() {
+  const el = (await RootLayout({ children: <p>child</p> })) as ReactElement<{ children: ReactElement<{ children: ReactElement }> }>;
+  return render(el.props.children.props.children);
+}
 
 async function demoKeyFor(env: string | undefined) {
   if (env === undefined) delete process.env.CONGRESS_API_KEY;
@@ -90,6 +104,26 @@ describe('RootLayout', () => {
     for (const inner of [notice.parentElement, masthead.firstElementChild, screen.getByRole('contentinfo').firstElementChild]) {
       expect(inner).toHaveClass(...pageBox.split(' '));
     }
+  });
+
+  test.each([undefined, '', '  '])('no analytics when the website ID is %p', async (id) => {
+    setEnv('UMAMI_WEBSITE_ID', id);
+    process.env.UMAMI_SCRIPT_URL = 'https://stats.example/c.js';
+    await drawBody();
+    expect(screen.queryByTestId('next-script')).not.toBeInTheDocument();
+  });
+
+  test.each([
+    [undefined, 'https://stats.corkill.io/c.js'],
+    [' ', 'https://stats.corkill.io/c.js'],
+    ['https://stats.example/c.js', 'https://stats.example/c.js'],
+  ])('with a website ID and script address %p, the script is there once', async (url, src) => {
+    process.env.UMAMI_WEBSITE_ID = ' site-id ';
+    setEnv('UMAMI_SCRIPT_URL', url);
+    await drawBody();
+    expect(screen.getAllByTestId('next-script')).toHaveLength(1);
+    expect(screen.getByTestId('next-script')).toHaveAttribute('data-src', src);
+    expect(screen.getByTestId('next-script')).toHaveAttribute('data-website-id', 'site-id');
   });
 
   test('metadata names the site', () => {

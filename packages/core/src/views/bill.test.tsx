@@ -781,3 +781,13 @@ describe('billActionRows: a failed override from two sources (H.R. 131 of the 11
     expect(rows[0].official ?? rows[0].text).toBe(vote);
   });
 });
+
+test('choosing a bill tab sends one tab event before the address changes; the open tab sends none', () => {
+  stub = stubFetch(pageRoutes());
+  const { result, track, navigator } = renderHookWithStore(() => useBillPage({ bill, actions, arg, refreshKey: 0 }), { config: { demoKey: true } });
+  act(() => result.current.setTab('actions'));
+  expect(track).not.toHaveBeenCalled();
+  act(() => result.current.setTab('text'));
+  expect(track.mock.calls).toEqual([['tab', { page: 'bill', tab: 'text' }]]);
+  expect(track.mock.invocationCallOrder[0]!).toBeLessThan(navigator.push.mock.invocationCallOrder[0]!);
+});

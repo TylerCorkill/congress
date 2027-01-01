@@ -8,7 +8,7 @@ test('SECTION indexes every section by key', () => {
 });
 
 test('every collection tab names a real collection, and every collection but house-votes has a tab', () => {
-  const tabbed = SECTIONS.flatMap((s) => s.tabs.flatMap((t) => (t.collection ? [t.collection] : [])));
+  const tabbed: string[] = SECTIONS.flatMap((s) => s.tabs.flatMap((t) => (t.collection ? [t.collection] : [])));
   for (const k of tabbed) expect(Object.keys(COLLECTIONS)).toContain(k);
   expect(Object.keys(COLLECTIONS).filter((k) => !tabbed.includes(k))).toEqual(['house-votes']);
 });
