@@ -3,12 +3,12 @@
 import Link from 'next/link';
 import { useRef } from 'react';
 import { flushSync } from 'react-dom';
-import { BOUND_DAY_WORDS, CRS_WORDS, DAILY_WORDS, REQUIREMENT_WORDS, useBoundRecord, useCrsReport, useDailyRecord, useRequirement, type BoundPart, type CrsOther, type DailyArticle } from '@congress/core/browse/records';
+import { BOUND_DAY_WORDS, CRS_WORDS, DAILY_WORDS, REQUIREMENT_WORDS, useBoundRecord, useCrsReport, useDailyRecord, useRequirement, type BoundPart, type DailyArticle } from '@congress/core/browse/records';
 import { toError } from '@congress/core/fetching';
 import { linkCitations } from '@/lib/citations';
 import { SafeHtml } from '../../ui';
 import { CopyLink, SourceCard } from '../../page';
-import { DetailLayout as Layout, Button, Frame, LinkButton, LoadingRows, Notice, RecordHero, RecordSection, RadioGroup, SearchField, StatTiles, cx } from '@congress/ui';
+import { DetailLayout as Layout, Button, Frame, LinkButton, LoadingRows, Notice, RecordHero, RecordList, RecordSection, RadioGroup, SearchField, StatTiles, cx } from '@congress/ui';
 import { VoteBody } from '../../views/votes/parts';
 import { Held } from '../../keepFocus';
 import { Main, SubList } from './shared';
@@ -46,33 +46,6 @@ export function RequirementView({ number, offset }: { number: number; offset: nu
 }
 
 // ---------- CRS report ----------
-
-// One of the other reports: its number, title and type, then its status and date.
-function ReportRow({ report }: { report: CrsOther }) {
-  const facts = [report.status, report.date].filter(Boolean);
-  return (
-    <li className="grid grid-cols-1 items-start gap-x-5 gap-y-1 border-t border-line py-4 tablet:grid-cols-[8.125rem_minmax(0,1fr)_9.375rem]">
-      <span className="num text-muted">{report.number}</span>
-      <span className="min-w-0 wrap-anywhere">
-        <span className="block font-serif text-item">
-          <Link href={report.href} className="-my-2.5 inline-block py-2.5 text-ink underline underline-offset-4">
-            {report.title}
-          </Link>
-        </span>
-        <span className="block text-muted">{report.type}</span>
-      </span>
-      {/* One line on a phone ("Active, Dec 30"), two beside the title from 700px. */}
-      <span className="num flex flex-wrap tablet:flex-col">
-        {facts.map((f, i) => (
-          <span key={f} className={i ? 'text-muted' : undefined}>
-            {f}
-            {i < facts.length - 1 && <span className="tablet:hidden">,&nbsp;</span>}
-          </span>
-        ))}
-      </span>
-    </li>
-  );
-}
 
 export function CrsView({ id }: { id: string }) {
   const { q, m, others, allHref } = useCrsReport({ id });
@@ -140,11 +113,7 @@ export function CrsView({ id }: { id: string }) {
               )}
               {others.length > 0 && (
                 <RecordSection title={CRS_WORDS.others}>
-                  <ul className="m-0 list-none border-b border-line p-0">
-                    {others.map((r) => (
-                      <ReportRow key={r.href} report={r} />
-                    ))}
-                  </ul>
+                  <RecordList records={others.map((r) => ({ key: r.href, number: r.number, title: r.title, href: r.href, meta: r.type, status: r.status, date: r.date }))} />
                 </RecordSection>
               )}
             </Layout>

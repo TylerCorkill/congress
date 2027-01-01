@@ -51,7 +51,7 @@ describe('MemberView', () => {
     const release = stub.hold();
     renderWithStore(<MemberView {...props()} />);
     expect(screen.getByRole('status')).toHaveTextContent('Loading member…');
-    expect(screen.queryByRole('heading', { level: 1 })).toBeNull();
+    expect(screen.getByRole('heading', { level: 1, name: 'Member' })).toBeInTheDocument();
     release();
     expect(await screen.findByRole('heading', { level: 1, name: 'Ron Wyden' })).toBeInTheDocument();
     expect(screen.getByRole('img', { name: 'Portrait of Ron Wyden' })).toBeInTheDocument();
@@ -332,6 +332,7 @@ describe('MemberView', () => {
     stub = stubFetch({ [M]: { status: 404, body: { error: 'Member not found' } } });
     renderWithStore(<MemberView {...props()} />);
     expect(await screen.findByRole('alert')).toHaveTextContent(/Member not found/);
+    expect(screen.getAllByRole('heading', { level: 1 }).map((h) => h.textContent)).toEqual(['Member']);
     expect(screen.queryByRole('button', { name: 'Try again' })).toBeNull();
   });
 
@@ -346,6 +347,7 @@ describe('MemberView', () => {
     stub = stubFetch({ [M]: { status: 500, body: { error: 'member down' } } });
     renderWithStore(<MemberView {...props()} />);
     expect(await screen.findByRole('alert')).toHaveTextContent(/This member can’t be shown.*member down/);
+    expect(screen.getAllByRole('heading', { level: 1 }).map((h) => h.textContent)).toEqual(['Member']);
     const before = stub.calls.length;
     await user.click(screen.getByRole('button', { name: 'Try again' }));
     await waitFor(() => expect(stub.calls.length).toBeGreaterThan(before));

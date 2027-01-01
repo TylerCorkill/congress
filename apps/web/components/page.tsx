@@ -384,8 +384,8 @@ export function MoreFilters({ shown, summary, count = 0, children }: { shown: Re
 }
 
 // "Filtered by [Texas ×] [Senate ×]": each chip is a link that drops it.
-export function FilterChips({ chips, clear, aside, className, keep }: { chips: { label: string; href: string }[]; clear?: ReactNode; aside?: ReactNode; className?: string; keep?: Keep }) {
-  if (!chips.length && !clear && !aside) return null;
+export function FilterChips({ chips, clear, className, keep }: { chips: { label: string; href: string }[]; clear?: ReactNode; className?: string; keep?: Keep }) {
+  if (!chips.length && !clear) return null;
   return (
     <div className={cx('flex flex-wrap items-center gap-2 text-control', className)}>
       {chips.length > 0 && <span className="text-muted">Filtered by</span>}
@@ -405,7 +405,6 @@ export function FilterChips({ chips, clear, aside, className, keep }: { chips: {
         </Link>
       ))}
       {clear}
-      {aside && <span className="ml-auto">{aside}</span>}
     </div>
   );
 }

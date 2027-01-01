@@ -38,7 +38,9 @@ export function MemberScreen(props: MemberParams) {
               portrait={{ url: member.photo, name: member.name }}
               actions={<LinkButton href={`https://www.congress.gov/member/${id}`}>Open on congress.gov</LinkButton>}
             />
-          ) : undefined
+          ) : (
+            <RecordHero title="Member" />
+          )
         }
         onRefresh={v.refresh}
         refreshing={v.refreshing}

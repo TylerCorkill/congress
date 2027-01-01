@@ -231,6 +231,17 @@ describe('progressScene / progressTable', () => {
 });
 
 describe('supportData / partyBars', () => {
+  test('a cosponsor with no name is counted, never "undefined"', () => {
+    const on = '2025-02-01';
+    const tip = (cosponsors: BillCosponsor[]) => {
+      const props = supportData(bill({ sponsors: [], introducedDate: '2025-01-01', latestAction: { actionDate: '2025-03-01' } }), cosponsors);
+      return JSON.stringify(supportScene(props, 800)!.scrub!.points.map((p) => p.tip));
+    };
+    expect(tip([{ sponsorshipDate: on }, { sponsorshipDate: on }])).toContain('"+2 joined"');
+    expect(tip([{ lastName: 'Echo', sponsorshipDate: on }, { sponsorshipDate: on }])).toContain('+2 joined: Echo and 1 more');
+    expect(tip([{ sponsorshipDate: on }])).not.toContain('undefined');
+  });
+
   const co = (o: Record<string, unknown>) => o as unknown as BillCosponsor;
   test('counts, events, bipartisan', () => {
     const d = supportData(

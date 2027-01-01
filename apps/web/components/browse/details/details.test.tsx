@@ -495,6 +495,8 @@ describe('Record pages', () => {
     expect(screen.getByText('Public Law 119-1')).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Empty group' })).toBeNull();
     expect(screen.getByRole('heading', { name: 'Other reports' })).toBeInTheDocument();
+    // the other record pages' rows: a title underlines only under the pointer
+    expect(screen.getAllByRole('link', { name: 'Another' })[0]).toHaveClass('no-underline');
     expect(screen.getAllByRole('link', { name: 'Another' })[0]).toHaveAttribute('href', '/crsreport/R2');
     expect(screen.getByRole('link', { name: 'All CRS reports' })).toHaveAttribute('href', '/browse/crs');
     unmount();

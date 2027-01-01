@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { View } from 'react-native';
 import { uniqActions } from '@congress/core/browse/details';
-import { day, join, PARTY_ONE, partyKey, STATES } from '@congress/core/format';
+import { day, join, PARTY_ONE, partyKey, STATES, personName } from '@congress/core/format';
 import { splitColumns } from '@congress/core/memberList';
 import { memberHref } from '@congress/core/routes';
 import { ActionList, Empty } from '@congress/ui';
@@ -66,9 +66,10 @@ export function MemberCards({ list = [] }: { list?: PersonRef[] }) {
   const t = useTheme();
   const large = useLargeText();
   const count = t.step === 'phone' || large ? 1 : 2;
-  const rows = list.map((c, i) => ({
+  // a member with no name has nothing to link: left out
+  const rows = list.filter(personName).map((c, i) => ({
     key: `${c.bioguideId}-${i}`,
-    name: String(c.fullName || `${c.firstName} ${c.lastName}`).replace(/\s*\[.*\]$/, ''),
+    name: personName(c),
     href: memberHref(c.bioguideId),
     party: partyKey(c.party),
     // A record with no party says nothing, not "Independent".

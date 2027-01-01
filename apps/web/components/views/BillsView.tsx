@@ -2,12 +2,13 @@
 
 import Link from 'next/link';
 import { useState, type ReactNode } from 'react';
-import { CountList, Empty, Frame, LoadingRows, Pager, RadioGroup, RecordList, SearchField, Select, type ListRecord } from '@congress/ui';
+import { Button, CountList, Empty, ErrorBox, Frame, LoadingRows, Pager, RadioGroup, RecordList, SearchField, Select, type ListRecord } from '@congress/ui';
 import { BILL_LIMITS, billSortOptions, billTypeOptions, useBillsView, type BillsChamber, type BillsParams } from '@congress/core/views/bills';
 import { useCongressCounts } from '@congress/core/views/congressCounts';
-import { keepOnClick, useKeptFocus, type Keep } from '../keepFocus';
+import { toError } from '@congress/core/fetching';
+import { keepOnClick, useKeptFocus, useLandFocus, type Keep } from '../keepFocus';
 import { CongressPicker, FilterChips, ListPage, MoreFilters, PageHeader } from '../page';
-import { ErrorBox, PreviousLink } from '../ui';
+import { PreviousLink } from '../ui';
 
 // The Bills list. Data, params and filters come from useBillsView (@congress/core/views/bills).
 
@@ -20,6 +21,8 @@ export function BillsView(props: BillsParams) {
   const soFar = useCongressCounts(congress, { skip: offset > 0 });
   // Chips, "Clear", the pager's end links and the way back a Congress all take themselves away.
   const { ref: line, keep } = useKeptFocus<HTMLParagraphElement>(offset);
+  // "Try again" goes with the error it is in.
+  const land = useLandFocus(v.body === 'loading');
   const records: ListRecord[] = rows.map(({ status, ...row }) => ({
     ...row,
     testID: 'bill-row',
@@ -31,7 +34,7 @@ export function BillsView(props: BillsParams) {
   const nothing = v.body === 'empty' ? (v.notYet?.words ?? (v.needle ? 'No bills on this page match.' : 'No bills match these filters.')) : '';
   let body: ReactNode = null;
   if (v.body === 'loading') body = <LoadingRows rows={6} label="Loading bills…" />;
-  else if (v.body === 'error') body = <ErrorBox error={query.error} />;
+  else if (v.body === 'error') body = <ErrorBox action={<Button onPress={land(() => void query.refetch())}>Try again</Button>}>{toError(query.error).message}</ErrorBox>;
   else if (v.body === 'counting') body = <LoadingRows rows={6} label={v.countingText} />;
   else if (v.body === 'list') body = <RecordList records={records} statusLayout="sentence" />;
   else if (v.notYet) body = <PreviousLink to={v.notYet.previous} keep={keep} />;
@@ -84,7 +87,7 @@ const dateBox =
 
 // Search and chamber above the list; type, dates, sort, page size and Congress under "More filters".
 function BillFilters({ v, keep }: { v: ReturnType<typeof useBillsView>; keep: Keep }) {
-  const { congress, chamber, type, from, to, sort, limit, q, setQ, chips, url } = v;
+  const { congress, chamber, type, from, to, sort, limit, q, setQ, chips } = v;
   // Dates apply on blur or Enter: a date input reports every keystroke of the year as a date.
   // The boxes follow the address when it changes (a chip, Clear, Back) without remounting.
   // A box typed in since keeps its words: the change may be an earlier date arriving late.
@@ -115,8 +118,7 @@ function BillFilters({ v, keep }: { v: ReturnType<typeof useBillsView>; keep: Ke
       }
       summary={
         <FilterChips
-          // only the desktop's address box: nothing to space out on a phone
-          className={!chips.length && !v.resetHref ? 'w-full max-md:hidden' : 'w-full'}
+          className="w-full"
           chips={chips}
           keep={keep}
           clear={
@@ -125,11 +127,6 @@ function BillFilters({ v, keep }: { v: ReturnType<typeof useBillsView>; keep: Ke
                 Clear
               </Link>
             )
-          }
-          aside={
-            <code className="rounded-control bg-surface-2 px-2 py-1 text-small break-all text-muted max-md:hidden" title="This list's URL">
-              {url}
-            </code>
           }
         />
       }

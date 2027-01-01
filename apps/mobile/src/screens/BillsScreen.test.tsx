@@ -189,6 +189,15 @@ describe('BillsScreen', () => {
     expect(await screen.findByText('No bills match these filters.')).toBeTruthy();
   });
 
+  test('a failed list can be tried again', async () => {
+    stub = stubFetch({ [`/api/cg/bill/${C}`]: { status: 500, body: { error: 'boom' } } });
+    await renderWithStore(<BillsScreen params={params()} />);
+    await screen.findByText(/boom/);
+    stub.set(routes());
+    await fireEvent.press(screen.getByRole('button', { name: 'Try again' }));
+    expect((await screen.findAllByTestId('bill-row')).length).toBeGreaterThan(0);
+  });
+
   test('one bill and fifty', async () => {
     for (const n of [1, 50]) {
       stub = stubFetch({ ...routes(), [`/api/cg/bill/${C}`]: { body: billsEnvelope(Array.from({ length: n }, (_, i) => billListItem({ number: String(i + 1) })), { pagination: { count: n } }) } });

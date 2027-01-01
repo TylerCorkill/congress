@@ -46,7 +46,6 @@ describe('useBillsView', () => {
     expect(result.current.chamber).toBe('both');
     expect(result.current.sort).toBe('updated');
     expect(result.current.resetHref).toBeUndefined();
-    expect(result.current.url).toBe('/');
     expect(result.current.siteHref).toContain('congress.gov/search');
     await waitFor(() => expect(result.current.details.size).toBe(3));
     expect(result.current.details.get(`${C}-hr-1`)).toMatchObject({ supporters: 4 });
@@ -207,7 +206,6 @@ describe('useBillsView', () => {
     expect(result.current.resetHref).toBe('/?congress=118');
     expect(result.current.pageHref(0)).toBe('/?congress=118&sort=updated-asc&limit=20');
     expect(result.current.pageHref(40)).toContain('offset=40');
-    expect(result.current.url).toContain('offset=20');
     await waitFor(() => expect(result.current.body).toBe('empty'));
   });
 

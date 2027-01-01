@@ -363,8 +363,8 @@ export function SourceCard({ apiPath, senate = false, framed = true }: { apiPath
 // ---------- filters ----------
 
 // "Filtered by [119th Congress Remove] [House bills Remove]": each chip drops its filter.
-export function FilterChips({ chips, aside }: { chips: Chip[]; aside?: ReactNode }) {
-  if (!chips.length && !aside) return null;
+export function FilterChips({ chips }: { chips: Chip[] }) {
+  if (!chips.length) return null;
   return (
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
       {chips.length > 0 && (
@@ -375,7 +375,6 @@ export function FilterChips({ chips, aside }: { chips: Chip[]; aside?: ReactNode
       {chips.map((c) => (
         <FilterChip key={c.label} chip={c} />
       ))}
-      {aside ? <View style={{ marginLeft: 'auto' }}>{aside}</View> : null}
     </View>
   );
 }

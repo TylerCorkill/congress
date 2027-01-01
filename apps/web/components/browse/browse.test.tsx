@@ -129,6 +129,10 @@ describe('MemberCards and MeetingStatusPill', () => {
     expect(screen.queryByText('Independent')).toBeNull();
     expect(screen.getByText(/withdrew/)).toBeInTheDocument();
     expect(screen.getByText('ZZ')).toBeInTheDocument();
+    // half a name is a name; none is left out
+    rerender(<MemberCards list={[{ bioguideId: 'E1', lastName: 'Echo' }, { bioguideId: 'F1', party: 'D', state: 'OR' }]} />);
+    expect(screen.getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(['/member/E1']);
+    expect(screen.queryByText(/undefined/)).toBeNull();
     rerender(<MemberCards />);
     expect(screen.queryByRole('link')).toBeNull();
     rerender(<MeetingStatusPill s="Cancelled" />);

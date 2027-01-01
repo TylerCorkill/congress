@@ -354,6 +354,7 @@ describe('MemberScreen', () => {
     stub = stubFetch({ [M]: { status: 404, body: { error: 'nope' } } });
     await renderWithStore(<MemberScreen {...props()} />);
     await text('Member not found');
+    expect(screen.getByRole('header', { name: 'Member' })).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'Try again' })).toBeNull();
   });
 
@@ -367,6 +368,7 @@ describe('MemberScreen', () => {
     stub = stubFetch({ [M]: { status: 500, body: { error: 'member down' } } });
     await renderWithStore(<MemberScreen {...props()} />);
     await text('This member can’t be shown');
+    expect(screen.getByRole('header', { name: 'Member' })).toBeTruthy();
     const before = stub.calls.length;
     await fireEvent.press(screen.getByRole('button', { name: 'Try again' }));
     await waitFor(() => expect(stub.calls.length).toBeGreaterThan(before));

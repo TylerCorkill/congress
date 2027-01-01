@@ -4,11 +4,12 @@ import { Stack } from 'expo-router';
 import type { BillsParams } from '@congress/core/routeParams';
 import { BILL_LIMITS, billSortOptions, billTypeOptions, useBillsView, type BillsChamber, type BillsView } from '@congress/core/views/bills';
 import { useCongressCounts } from '@congress/core/views/congressCounts';
-import { Button, CountList, Empty, Frame, LoadingRows, Pager, RadioGroup, RecordRow, SearchField, Select, TextField } from '@congress/ui';
+import { toError } from '@congress/core/fetching';
+import { Button, CountList, Empty, ErrorBox, Frame, LoadingRows, Pager, RadioGroup, RecordRow, SearchField, Select, TextField } from '@congress/ui';
 import { MIN_TOUCH, Screen, StackRows, Text, useLargeText, useTheme } from '@congress/ui/native';
 import { useAnnounce } from '~/announce';
 import { hideChartTip } from '~/charts';
-import { ErrorBox, openExternal } from '~/components/common';
+import { openExternal } from '~/components/common';
 import { CongressPicker, DemoBanner, FilterChips, FilterGroup, FilterPanel, FiltersButton, Footer, NothingYet, PageHeader, Sheet, STACK_FROM, TextLink } from './kit';
 import { useSideInsets } from '~/insets';
 import { useKeepRow, VIEWABLE } from './keepRow';
@@ -50,7 +51,7 @@ export function BillsScreen({ params }: { params: BillsParams }) {
 
   let empty: ReactNode = null;
   if (v.body === 'loading') empty = <LoadingRows rows={6} label="Loading bills…" />;
-  else if (v.body === 'error') empty = <ErrorBox error={query.error} />;
+  else if (v.body === 'error') empty = <ErrorBox action={<Button onPress={() => void query.refetch()}>Try again</Button>}>{toError(query.error).message}</ErrorBox>;
   else if (v.body === 'counting') empty = <LoadingRows rows={6} label={v.countingText} />;
   else if (v.body === 'empty') empty = v.notYet ? <NothingYet {...v.notYet} /> : <Empty>{v.needle ? 'No bills on this page match.' : 'No bills match these filters.'}</Empty>;
 

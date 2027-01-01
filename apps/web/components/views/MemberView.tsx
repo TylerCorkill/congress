@@ -49,18 +49,24 @@ export function MemberView(props: MemberParams) {
 
   if (v.status === 'loading')
     return (
-      <VoteBody>
-        <LoadingRows label="Loading member…" />
-      </VoteBody>
+      <>
+        <RecordHero title="Member" />
+        <VoteBody>
+          <LoadingRows label="Loading member…" />
+        </VoteBody>
+      </>
     );
   if (!v.member) {
     const missing = typeof v.error === 'string' || ('status' in v.error && v.error.status === 404);
     return (
-      <VoteBody>
-        <Notice urgent title={missing ? 'Member not found' : 'This member can’t be shown'} action={!missing && <Button onPress={land(v.refresh)}>Try again</Button>}>
-          {toError(v.error).message}
-        </Notice>
-      </VoteBody>
+      <>
+        <RecordHero title="Member" />
+        <VoteBody>
+          <Notice urgent title={missing ? 'Member not found' : 'This member can’t be shown'} action={!missing && <Button onPress={land(v.refresh)}>Try again</Button>}>
+            {toError(v.error).message}
+          </Notice>
+        </VoteBody>
+      </>
     );
   }
 
