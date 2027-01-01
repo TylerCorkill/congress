@@ -140,7 +140,7 @@ describe('useBillsView', () => {
     expect(result.current.shown).toHaveLength(1);
     act(() => result.current.setQ('the house passed it'));
     expect(result.current.shown).toHaveLength(1);
-    expect(stub.calls.map((c) => c.path)).toEqual([`/api/cg/bill/${C}`, `/api/cg/bill/${C}/hr/1`]);
+    expect(stub.calls.map((c) => c.path).filter((p) => p.startsWith('/api/cg/bill/'))).toEqual([`/api/cg/bill/${C}`, `/api/cg/bill/${C}/hr/1`]);
   });
 
   // Latest actions as congress.gov writes them, on bills whose detail carries a law number.

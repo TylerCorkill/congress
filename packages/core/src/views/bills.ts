@@ -5,6 +5,7 @@ import { congressApi, useGetBillsByCongressAndBillTypeQuery, useGetBillsByCongre
 import type { BillDetail, BillListItem } from '@congress/api/types';
 import { billCountLine, billListRow, billRowMeta, countingSupportersText, withStatus, type BillLike, type SponsorLike } from '../bills';
 import { useNow, usePooledDetails } from '../fetching';
+import { useFrontPage } from './frontPage';
 import { type BillChamber, currentCongress, fmtDate, isBillChamber, isBillType, label, ordinal, PAGE_SIZE, TYPE_LABEL, TYPE_NAME, typeInChamber } from '../format';
 import type { BillsParams } from '../routeParams';
 import { useNavigator } from '../nav';
@@ -96,6 +97,9 @@ export function useBillsView({ congress, chamber, type, sort: sortParam, offset,
   const cfg = BILL_SORTS[sort];
   // "Filter this page": matches the loaded page only.
   const [q, setQ] = useState('');
+
+  // What Congress just did, above the unfiltered first page only (it loads nothing elsewhere).
+  const frontPage = useFrontPage({ congress, chamber, type, sort, offset, from, to, limit });
 
   // The current filters as URL params (defaults left out).
   const params = { congress: congress === currentCongress() ? '' : congress, chamber, type, sort: sort === 'updated' ? '' : sort, from, to, limit: limit === PAGE_SIZE ? '' : limit };
@@ -220,6 +224,7 @@ export function useBillsView({ congress, chamber, type, sort: sortParam, offset,
     offset,
     limit,
     demoKey,
+    frontPage,
     /** congress.gov's page for this list. */
     siteHref: congressGovList(congress, type),
     q,
