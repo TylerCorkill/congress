@@ -9,7 +9,7 @@ import { congressesSince, congressFirstYear, currentCongress, ordinal } from '@c
 import { withParams } from '@congress/core/routes';
 import { useDemoKey, useFetchedAt, useLastFetched, useRateLimit } from '@congress/core/store';
 import type { Chip, Crumb, LinkedGroup } from '@congress/core/ui';
-import { Button, Empty, LinkButton, Notice, Select } from '@congress/ui';
+import { Button, LinkButton, Notice, Select } from '@congress/ui';
 import { MIN_TOUCH, Screen, Text, useTheme, type TextProps, useFocusRing, maxScale } from '@congress/ui/native';
 import type { ColorToken, TypeToken } from '@congress/ui/tokens';
 import { ChartToggle, hideChartTip } from '~/charts';
@@ -37,9 +37,13 @@ export function PreviousLink({ to }: { to: { label: string; href: string } }) {
 }
 export function NothingYet({ words, previous }: { words: string; previous: { label: string; href: string } }) {
   return (
-    <View style={{ gap: 8 }}>
-      <Empty>{words}</Empty>
-      <PreviousLink to={previous} />
+    // Both against the left edge, like the list they stand in for.
+    <View style={{ gap: 8, paddingVertical: 32, alignItems: 'flex-start' }}>
+      <Text tone="muted">{words}</Text>
+      {/* The quiet button's own padding taken back, so its words line up. */}
+      <View style={{ marginLeft: -8 }}>
+        <PreviousLink to={previous} />
+      </View>
     </View>
   );
 }
