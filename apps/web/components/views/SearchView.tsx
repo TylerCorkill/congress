@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { pageTitle, searchName } from '@congress/core/pageTitles';
 import { Fragment, useEffect, useRef } from 'react';
 import { Button, DetailLayout, Frame, LoadingRows, Notice, PageTitle, Pager, RecordList, RecordSection, SearchField, cx, partyOf, type ListRecord } from '@congress/ui';
 import { toError } from '@congress/core/fetching';
@@ -33,6 +34,7 @@ import {
 import { Held, keepOnClick, keptRing, useKeptFocus } from '../keepFocus';
 import { CongressPicker, ListPage } from '../page';
 import { NothingYet } from '../ui';
+import { useDocumentTitle } from '../useDocumentTitle';
 
 // /search?q=: the query is read as the records it could name (@congress/core/search), and,
 // when it reads as a member, a state or nothing, matched against bill titles. The readings, the
@@ -48,6 +50,7 @@ export function SearchView(props: Props) {
   const s = useSearch(props);
   const { q, congress, readings, direct, value, setValue } = s;
   const titles = useTitleMatches(props);
+  useDocumentTitle(pageTitle(searchName(props)));
   const demoKey = useDemoKey();
   const name = readings[0]?.kind === 'member' ? readings[0].name : '';
   // with titles to search too, what the page says of members depends on both

@@ -226,6 +226,16 @@ describe('useFingerprintView', () => {
     expect(result.current.view).toBeTruthy();
   });
 
+  test("one Congress's progress is not shown for the next, which the view stays for", async () => {
+    stub = stubFetch({ '/api/fingerprint/108': { status: 202, body: fingerprintPending({ done: 7, total: 9 }) } });
+    stub.hold('/api/fingerprint/107');
+    const { result, rerender, unmount } = renderHookWithStore((congress: number) => useFingerprintView(props(congress)), { initialProps: 108 });
+    await waitFor(() => expect(result.current.progress).toMatchObject({ done: 7 }));
+    rerender(107);
+    expect(result.current.progress).toBeNull();
+    unmount();
+  });
+
   test('navigator actions', async () => {
     stub = stubFetch({ '/api/fingerprint/117': { body: fingerprint() } });
     const { result, navigator } = renderHookWithStore(() => useFingerprintView(props(117, { state: 'TX', chamber: 'house' }, 'Health', 100)));

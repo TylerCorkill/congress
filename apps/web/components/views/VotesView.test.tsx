@@ -125,7 +125,9 @@ describe('VotesView', () => {
 
   test('loading: placeholders for the list and the margins, and no pager; the filters stay', () => {
     show({ loading: true, countLine: '', sort: 'margin', houseLoaded: 0 });
-    expect(screen.getByText('Loading roll calls…')).toBeInTheDocument();
+    // said once: by the count line, not by the rows' own label
+    expect(screen.getAllByRole('status').filter((e) => e.textContent === 'Loading roll calls…')).toHaveLength(1);
+    expect(screen.getAllByText('Loading roll calls…')).toHaveLength(2);
     expect(screen.getByText('Loading tallies…')).toBeInTheDocument();
     expect(screen.queryByTestId('vote-row')).toBeNull();
     expect(screen.queryByText(/sort by margin/)).toBeNull();

@@ -16,6 +16,12 @@ describe('LoadingRows', () => {
     expect(container.innerHTML).not.toContain('animate-');
   });
 
+  test('silent, the label is shown and not announced', () => {
+    render(<LoadingRows label="Loading bills" silent />);
+    expect(screen.getByText('Loading bills')).toBeInTheDocument();
+    expect(screen.queryByRole('status')).toBeNull();
+  });
+
   test('a custom number of rows; the bar widths repeat', () => {
     const { container } = render(<LoadingRows rows={8} label="Loading" />);
     expect(rows(container)).toHaveLength(8);

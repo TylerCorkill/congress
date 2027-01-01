@@ -36,7 +36,9 @@ describe('FingerprintView', () => {
     const c = fresh();
     stub = serve(c);
     renderWithStore(<FingerprintView {...params(c)} />);
-    expect(screen.getByText('Loading the fingerprint…')).toBeInTheDocument();
+    // said by the status line; under the rows it is only shown
+    expect(screen.getByRole('status')).toHaveTextContent('Loading the fingerprint…');
+    expect(screen.getAllByText('Loading the fingerprint…')).toHaveLength(2);
     const totals = await screen.findByRole('region', { name: 'Totals' });
     expect(screen.getByRole('heading', { level: 1, name: `What the ${ordinal(c)} Congress worked on` })).toBeInTheDocument();
     expect(screen.getByText(`Every bill and resolution introduced in the ${ordinal(c)} Congress, sorted by subject, state and party.`)).toBeInTheDocument();
@@ -55,6 +57,9 @@ describe('FingerprintView', () => {
     expect(stages.map((li) => li.textContent?.replace(/, \d+$/, ''))).toEqual(['Introduced only', 'In committee', 'Passed a chamber', 'Became law']);
     expect(screen.getByRole('heading', { name: 'Introduced per month' })).toBeInTheDocument();
     expect(screen.getByRole('img', { name: 'Bills introduced per month' })).toBeInTheDocument();
+    // the answer is said, and the tab is named for the choice
+    expect(screen.getByRole('status')).toHaveTextContent('6 bills and resolutions');
+    expect(document.title).toBe(`What the ${ordinal(c)} Congress worked on | Congress`);
   });
 
   test('choosing a subject asks for its address, and choosing it again clears it', async () => {
@@ -321,7 +326,7 @@ describe('FingerprintView', () => {
     const c = fresh();
     stub = serve(c);
     renderWithStore(scoped(c, { state: 'WY' }));
-    expect(await screen.findByText('No bills or resolutions for this choice.')).toBeInTheDocument();
+    await waitFor(() => expect(screen.getAllByText('No bills or resolutions for this choice.')).toHaveLength(2));
     expect(screen.queryByRole('heading', { level: 2 })).toBeNull();
   });
 
@@ -329,7 +334,7 @@ describe('FingerprintView', () => {
     const c = fresh();
     stub = serve(c);
     renderWithStore(<FingerprintView {...params(c, { scope: { party: 'D', state: 'TX', chamber: 'house' } })} />);
-    expect(await screen.findByText('No bills or resolutions for this choice.')).toBeInTheDocument();
+    await waitFor(() => expect(screen.getAllByText('No bills or resolutions for this choice.')).toHaveLength(2));
     expect(within(screen.getByRole('region', { name: 'Totals' })).getAllByRole('definition').map((d) => d.textContent)).toEqual(['0', '0', '0', '0']);
     expect(screen.queryByRole('list', { name: 'Where they stand' })).toBeNull();
     expect(screen.queryByRole('heading', { name: 'By subject' })).toBeNull();
@@ -393,7 +398,7 @@ describe('FingerprintView', () => {
     const c = fresh();
     stub = stubFetch({ [`/api/fingerprint/${c}`]: { status: 202, body: fingerprintPending({ done: 0, total: 0 }) } });
     const { unmount } = renderWithStore(<FingerprintView {...params(c)} />);
-    expect(await screen.findByText('Listing the members of this Congress…')).toBeInTheDocument();
+    await waitFor(() => expect(screen.getAllByText('Listing the members of this Congress…')).toHaveLength(2));
     unmount();
   });
 
@@ -436,7 +441,7 @@ describe('FingerprintView', () => {
   test('a new Congress with nothing yet leads to the one before', async () => {
     stub = stubFetch({ [`/api/fingerprint/${currentCongress()}`]: { body: fingerprintEmpty({ congress: currentCongress() }) } });
     renderWithStore(<FingerprintView {...params(currentCongress())} />);
-    expect(await screen.findByText(`congress.gov lists no bills or resolutions for the ${ordinal(currentCongress())} Congress yet.`)).toBeInTheDocument();
+    expect(await screen.findAllByText(`congress.gov lists no bills or resolutions for the ${ordinal(currentCongress())} Congress yet.`)).toHaveLength(2);
     expect(screen.getByRole('link', { name: `See the ${ordinal(currentCongress() - 1)} Congress` })).toBeInTheDocument();
     expect(screen.queryByRole('region', { name: 'Totals' })).toBeNull();
   });

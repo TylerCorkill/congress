@@ -109,7 +109,7 @@ export function MemberVoteList({ members, note }: { members: VoteMember[]; note?
       <p role="status" className="num m-0 text-small text-muted">
         {countLine(shown, list)}
       </p>
-      <div ref={listRef} aria-live="off" className="flex flex-col gap-8 empty:hidden">
+      <div ref={listRef} className="flex flex-col gap-8 empty:hidden">
         {groups.map((g) =>
           g.heading ? (
             <section key={g.key} aria-label={g.heading} className="flex flex-col gap-2">

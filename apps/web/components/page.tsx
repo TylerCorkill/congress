@@ -29,7 +29,7 @@ export function ListPage({ children }: { children: ReactNode }) {
 export function ListHeader({ title, blurb, children }: { title: string; blurb?: ReactNode; children?: ReactNode }) {
   return (
     <div className="flex flex-col items-start gap-3.5 tablet:gap-4 desktop:gap-4.5">
-      <h1 className="m-0 text-display">{title}</h1>
+      <h1 className="m-0 text-display text-balance wrap-break-word">{title}</h1>
       {blurb && <p className="m-0 max-w-[38em] font-serif text-lede text-pretty">{blurb}</p>}
       {children}
     </div>
@@ -46,13 +46,19 @@ export function CopyLink() {
     return () => clearTimeout(t);
   }, [copied]);
   return (
-    <Button
-      onPress={() => {
-        navigator.clipboard?.writeText(location.href).then(() => setCopied(true), () => {});
-      }}
-    >
-      <span aria-live="polite">{copied ? 'Copied' : 'Copy link'}</span>
-    </Button>
+    <>
+      <Button
+        onPress={() => {
+          navigator.clipboard?.writeText(location.href).then(() => setCopied(true), () => {});
+        }}
+      >
+        {copied ? 'Copied' : 'Copy link'}
+      </Button>
+      {/* Beside the button, and always there: a button's own words aren't announced as they change. */}
+      <span role="status" className="sr-only">
+        {copied ? 'Copied' : ''}
+      </span>
+    </>
   );
 }
 
@@ -122,14 +128,26 @@ export function CongressPicker({ congress, first = FIRST_CONGRESS, className }: 
 }
 
 // A list's filters above it: the ones always showing, what is on (chips), then "More
-// filters", which opens the rest in place. It starts closed and only its button toggles it;
+// filters", which opens the rest in place. It starts closed; its button toggles it and Escape closes it;
 // the panel stays mounted, so what is typed in it is kept. `count` is how many of the
 // settings inside aren't their default.
 export function MoreFilters({ shown, summary, count = 0, children }: { shown: ReactNode; summary?: ReactNode; count?: number; children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const id = useId();
   return (
-    <div className="flex min-w-0 flex-col items-start gap-4">
+    <div
+      className="flex min-w-0 flex-col items-start gap-4"
+      // Escape from the button or the panel closes it. A list that is open over the panel is
+      // drawn elsewhere in the page, so its Escape closes only the list.
+      onKeyDown={(e) => {
+        if (e.key !== 'Escape' || !open || e.defaultPrevented) return;
+        const toggle = e.currentTarget.querySelector<HTMLElement>(`[aria-controls="${id}"]`)!;
+        const panel = document.getElementById(id)!;
+        if (e.target !== toggle && !panel.contains(e.target as Node)) return;
+        setOpen(false);
+        toggle.focus();
+      }}
+    >
       <div className="flex w-full min-w-0 flex-wrap items-end gap-x-12 gap-y-4">{shown}</div>
       {summary}
       <Button aria-expanded={open} aria-controls={id} onPress={() => setOpen(!open)}>

@@ -85,6 +85,12 @@
     outline: 2px solid var(--accent);
     outline-offset: 1px;
   }
+  /* A link with no ring of its own gets the system's; --focus-ring is set on dark bands.
+     Utilities (the masthead, footer and rows) win over this layer. */
+  a:focus-visible {
+    outline: 3px solid var(--focus-ring, var(--accent));
+    outline-offset: 3px;
+  }
 }
 
 /* ---------- reused primitives ---------- */

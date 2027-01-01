@@ -71,7 +71,7 @@ describe('a Congress that has only just begun', () => {
 
   test('the fingerprint: no zeroes', async () => {
     renderWithStore(<FingerprintView congress={120} scope={{ party: '', state: '', chamber: '' }} area="" offset={0} />);
-    expect(await screen.findByText('congress.gov lists no bills or resolutions for the 120th Congress yet.')).toBeInTheDocument();
+    expect(await screen.findAllByText('congress.gov lists no bills or resolutions for the 120th Congress yet.')).toHaveLength(2);
     expect(back()).toHaveAttribute('href', '/fingerprint/119');
     expect(screen.queryByText('of 0 who served')).toBeNull();
   });

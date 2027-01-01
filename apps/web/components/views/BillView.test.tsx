@@ -113,6 +113,7 @@ describe('BillView', () => {
     expect(screen.getByText('Loading H.R. 1')).toBeInTheDocument();
     release();
     expect(await screen.findByRole('heading', { level: 1, name: 'One Big Beautiful Bill Act' })).toBeInTheDocument();
+    expect(document.title).toBe('H.R. 1, 119th Congress: One Big Beautiful Bill Act | Congress');
     expect(screen.queryByRole('navigation', { name: 'Breadcrumb' })).toBeNull();
     expect(screen.getByRole('link', { name: 'Open on congress.gov' })).toHaveAttribute('href', 'https://www.congress.gov/bill/119th-congress/house-bill/1');
     expect(await screen.findByText('It became law.')).toBeInTheDocument();

@@ -51,9 +51,11 @@ describe('MemberView', () => {
     const release = stub.hold();
     renderWithStore(<MemberView {...props()} />);
     expect(screen.getByRole('status')).toHaveTextContent('Loading member…');
+    expect(document.title).toMatch(/^Member \w+ \| Congress$/);
     expect(screen.getByRole('heading', { level: 1, name: 'Member' })).toBeInTheDocument();
     release();
     expect(await screen.findByRole('heading', { level: 1, name: 'Ron Wyden' })).toBeInTheDocument();
+    expect(document.title).toBe('Ron Wyden | Congress');
     expect(screen.getByRole('img', { name: 'Portrait of Ron Wyden' })).toBeInTheDocument();
     expect(screen.getByText('Senator, Oregon')).toBeInTheDocument();
     expect(screen.getByText('Democratic, in the Senate since 2025')).toBeInTheDocument();
@@ -219,6 +221,21 @@ describe('MemberView', () => {
     rerender(<MemberView {...props({ offset: 50 })} />);
     expect(tab).toHaveFocus();
   }, 15_000);
+
+  test('a list still being read is said by a line that was there before', async () => {
+    const user = userEvent.setup();
+    stub = stubFetch(routes());
+    const { rerender } = renderWithStore(<MemberView {...props()} />);
+    await screen.findByRole('heading', { level: 1, name: 'Ron Wyden' });
+    const release = stub.hold();
+    await user.click(screen.getByRole('tab', { name: /Cosponsored/ }));
+    rerender(<MemberView {...props({ tab: 'cosponsored' })} />);
+    const [line, rows] = await screen.findAllByText('Loading bills…');
+    expect(line).toHaveAttribute('role', 'status');
+    expect(rows).not.toHaveAttribute('role');
+    release();
+    await waitFor(() => expect(line).toBeEmptyDOMElement());
+  });
 
   test('the Cosponsored tab lists their cosponsored bills', async () => {
     stub = stubFetch(routes());

@@ -19,7 +19,7 @@ const house = { item: [{ chamber: 'House of Representatives', startYear: 2025 }]
 const serve = (members: unknown[], path = PATH) => (stub = stubFetch({ [path]: { body: membersEnvelope(members as never[]) } }));
 const row = (name: string) => screen.getByRole('link', { name }).closest('li')!;
 const count = () => screen.getByRole('status');
-const loaded = () => waitFor(() => expect(screen.queryByText('Loading members…')).toBeNull());
+const loaded = () => waitFor(() => expect(screen.queryAllByText('Loading members…')).toHaveLength(0));
 
 describe('MembersView', () => {
   test('lists every name as a link, with party, state and seat in words', async () => {
@@ -48,7 +48,9 @@ describe('MembersView', () => {
     serve([current()]);
     const release = stub.hold();
     renderWithStore(<MembersView {...params()} />);
-    expect(screen.getByText('Loading members…')).toBeInTheDocument();
+    // said once: by the count line, not by the rows' own label
+    expect(screen.getAllByRole('status').filter((e) => e.textContent === 'Loading members…')).toHaveLength(1);
+    expect(screen.getAllByText('Loading members…')).toHaveLength(2);
     expect(screen.getByRole('list', { name: 'Members by state' })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'By party' })).toBeNull();
     expect(screen.queryByText(/people|one person/)).toBeNull();

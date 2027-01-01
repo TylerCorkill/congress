@@ -45,7 +45,7 @@ describe('the Daily Record issue page', () => {
     expect(screen.getByRole('link', { name: 'Previous issue' })).toHaveAttribute('href', '/daily-congressional-record/172/187');
     expect(await screen.findByRole('link', { name: 'Next issue' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'PDF, Senate' })).toHaveAttribute('href', 'https://x.gov/s.pdf');
-    expect(await screen.findByRole('status')).toHaveTextContent('Showing 24 of 244 articles');
+    expect(await screen.findByText('Showing 24 of 244 articles')).toHaveAttribute('role', 'status');
     expect(rows()).toHaveLength(24);
     expect(within(rows()[0]!).getByRole('link', { name: 'H.R. 1' })).toHaveAttribute('href', '/bill/119/hr/1');
     expect(within(rows()[0]!).getByRole('link', { name: 'PDF, Consideration of H.R. 1 by the Senate Section' })).toHaveAttribute('href', 'https://x.gov/S0.pdf');
@@ -54,10 +54,10 @@ describe('the Daily Record issue page', () => {
     expect(rows()[24]).toHaveFocus();
     expect(screen.queryByRole('button', { name: /Show all/ })).toBeNull();
     await user.click(screen.getByRole('radio', { name: 'House' }));
-    expect(screen.getByRole('status')).toHaveTextContent('44 matches');
+    expect(screen.getByText('44 matches', { exact: false })).toHaveAttribute('role', 'status');
     expect(rows()).toHaveLength(24);
     await user.type(screen.getByRole('searchbox', { name: 'Search titles' }), 'zebra');
-    expect(screen.getByRole('status')).toHaveTextContent('Nothing matches. Try a shorter word.');
+    expect(screen.getByText('Nothing matches. Try a shorter word.')).toHaveAttribute('role', 'status');
     expect(screen.queryByRole('list', { name: 'Articles' })).toBeNull();
   });
 

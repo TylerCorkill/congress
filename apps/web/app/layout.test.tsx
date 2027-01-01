@@ -39,7 +39,8 @@ describe('RootLayout', () => {
     expect(html.props.lang).toBe('en');
     expect(html.props.className).toContain('font-mock');
     render(html.props.children.props.children);
-    expect(screen.getByText('child').closest('main')).toHaveAttribute('aria-live', 'polite');
+    // not a live region: it would read out every page that loads
+    expect(screen.getByText('child').closest('main')).not.toHaveAttribute('aria-live');
     expect(screen.getByRole('banner')).toBeInTheDocument();
     expect(screen.getByRole('status')).toHaveTextContent('Demo key.');
     expect(screen.getByText('All collections')).toBeInTheDocument();
