@@ -19,6 +19,7 @@
     "build": "turbo run build",
     "start": "npm run start -w @congress/web",
     "lint": "turbo run lint",
+    "old-names": "node packages/eslint-config/old-names/report.cjs",
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
     "test:coverage": "turbo run test:coverage && node scripts/coverage-summary.mjs",

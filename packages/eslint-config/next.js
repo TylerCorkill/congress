@@ -3,10 +3,12 @@
 import { defineConfig, globalIgnores } from 'eslint/config';
 import nextVitals from 'eslint-config-next/core-web-vitals';
 import nextTs from 'eslint-config-next/typescript';
+import oldNames from './old-names/index.cjs';
 
 export default defineConfig([
   ...nextVitals,
   ...nextTs,
+  oldNames.oldNamesConfig,
   {
     rules: {
       // Member photos come from an external host with no fixed sizes; plain <img> is intended.

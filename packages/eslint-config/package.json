@@ -3,13 +3,17 @@
   "version": "0.0.0",
   "private": true,
   "license": "AGPL-3.0-or-later",
-  "description": "Shared ESLint flat configs: next (Next.js core-web-vitals + TypeScript), react-library, core (react-library plus the platform rules of @congress/core), and react-native (apps/mobile)",
+  "description": "Shared ESLint flat configs: next (Next.js core-web-vitals + TypeScript), react-library, core (react-library plus the platform rules of @congress/core), and react-native (apps/mobile); all warn on old design names (./old-names)",
   "type": "module",
   "exports": {
     "./next": "./next.js",
     "./react-library": "./react-library.js",
     "./core": "./core.js",
-    "./react-native": "./react-native.js"
+    "./react-native": "./react-native.js",
+    "./old-names": {
+      "types": "./old-names/index.d.ts",
+      "default": "./old-names/index.cjs"
+    }
   },
   "dependencies": {
     "eslint-config-next": "16.5.3"
