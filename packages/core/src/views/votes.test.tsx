@@ -4,7 +4,7 @@ import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import { renderHookWithStore } from '@congress/test-utils/render';
 import { houseVoteEnvelope, houseVoteListItem, houseVoteListItemAmendment, houseVoteListItemSparse, houseVotesEnvelope } from '@congress/test-utils/fixtures/houseVotes';
 import { rollCall, voteMember, senateVoteList, senateVoteListEmpty } from '@congress/test-utils/fixtures/senate';
-import { currentCongress, congressFirstYear } from '../format';
+import { currentCongress, congressFirstYear, ordinal } from '../format';
 import { parseVotesParams } from '../routeParams';
 import { HOUSE_VOTES_SINCE, useVotesView, VOTES_PAGE } from './votes';
 
@@ -392,7 +392,7 @@ describe('useVotesView: the "This year" frame, failures and filters', () => {
     const { result } = await ready({ chamber: 'senate' });
     expect(result.current.listHeading).toBe('Latest votes');
     expect(result.current.isFiltered).toBe(false);
-    expect(result.current.countLine).toBe(`Showing 2 of 2 votes in the ${C}th Congress, 1st session`);
+    expect(result.current.countLine).toBe(`Showing 2 of 2 votes in the ${ordinal(C)} Congress, 1st session`);
     act(() => result.current.setPageFilter(' jane roe '));
     expect(result.current.isFiltered).toBe(true);
     expect(result.current.items.map((r) => r.roll)).toEqual([372]);

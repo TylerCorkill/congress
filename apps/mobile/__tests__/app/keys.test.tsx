@@ -20,12 +20,12 @@ describe('route keys', () => {
       '/api/cg/nomination/119': { body: { nominations: [{ congress: 119, number: 1, citation: 'PN1', description: 'First page row' }], pagination: { count: 300, next: 'x' } } },
     });
     const Route = require(`${R}/browse/[key]`).default;
-    params({ key: 'nominations' });
+    params({ key: 'nominations', congress: '119' });
     const view = await renderWithStore(<Route />);
     expect(await screen.findByText(/First page row/)).toBeTruthy();
     await fireEvent.press(screen.getByTestId('filters-button'));
     const release = stub.hold();
-    params({ key: 'nominations', offset: '20' });
+    params({ key: 'nominations', congress: '119', offset: '20' });
     await view.rerender(<Route />);
     expect(screen.getByRole('button', { name: 'Done' })).toBeTruthy();
     expect(screen.getByText(/First page row/)).toBeTruthy();

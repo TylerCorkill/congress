@@ -234,7 +234,7 @@ describe('VotesScreen', () => {
   test('empty lists, and no tallies yet', async () => {
     stub = stubFetch({ [`${H}/2`]: { body: houseVotesEnvelope([]) }, [`/api/votes/senate/${C}/2`]: { body: { votes: [] } } });
     await renderWithStore(<VotesScreen {...params()} />);
-    expect(await screen.findByText(/^No roll calls in the 2nd session of the \d+th Congress yet\.$/)).toBeTruthy();
+    expect(await screen.findByText(/^No roll calls in the 2nd session of the \d+(st|nd|rd|th) Congress yet\.$/)).toBeTruthy();
     // nothing voted on: no chart sections to offer
     expect(screen.queryByText('Margin of each vote')).toBeNull();
   });
