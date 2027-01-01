@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { StateTileMap, type StateTile } from './StateTileMap';
 
-// The app's grid (apps/web/lib/fingerprint.ts STATE_GRID), with sample values.
+// The app's grid (STATE_GRID in @congress/core/fingerprint), with sample values.
 const GRID: Record<string, [number, number]> = {
   AK: [1, 1], ME: [12, 1], VT: [11, 2], NH: [12, 2],
   WA: [2, 3], ID: [3, 3], MT: [4, 3], ND: [5, 3], MN: [6, 3], IL: [7, 3], WI: [8, 3], MI: [9, 3], NY: [10, 3], RI: [11, 3], MA: [12, 3],

@@ -20,7 +20,7 @@ const longFact = [
   { label: 'Identifier', value: 'CRPT-119hrpt1234567890-pt2-errata-supplemental-views-of-the-minority' },
 ];
 
-// Placeholder until the vote page brings the real table.
+// Stands in for the vote page's table.
 const table = (
   <table className="w-full text-caption">
     <thead>

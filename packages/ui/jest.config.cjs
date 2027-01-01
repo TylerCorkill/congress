@@ -38,7 +38,6 @@ module.exports = {
     '!src/layout.types.ts',
     '!src/ProgressBar.types.ts',
     '!src/RadioGroup.types.ts',
-    '!src/SegmentedControl.types.ts',
     '!src/Select.types.ts',
     '!src/StateTileMap.types.ts',
     '!src/PageTitle.types.ts',

@@ -17,7 +17,7 @@ export type TextProps = {
   family?: FontFamily;
   /** Overrides the token's weight. */
   weight?: FontWeight;
-  /** A semantic colour token (text, muted, accent, danger, onAccent, dem, ...). */
+  /** A semantic colour token (text, muted, accent, onButton, dem, ...). */
   tone?: ColorToken;
   /** Tabular lining figures (the web's `num`). */
   num?: boolean;

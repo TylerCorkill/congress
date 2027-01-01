@@ -7,7 +7,7 @@ const { RULE, scanCss } = require('./index.cjs');
 
 const root = path.resolve(__dirname, '../../..');
 const PACKAGES = ['apps/web', 'apps/mobile', 'packages/ui', 'packages/core'];
-const STYLESHEETS = { 'apps/web': ['app/globals.css'], 'packages/ui': ['.storybook/preview.css'] };
+const STYLESHEETS = { 'apps/web': ['app/globals.css'], 'packages/ui': ['.storybook/preview.css', 'src/tokens.css'] };
 
 async function main() {
   /** `{pkg, file, line, name, message}` for every old name found. */
