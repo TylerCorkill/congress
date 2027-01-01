@@ -1,111 +1,17 @@
 /* ---------- Congress design system tokens; imported by apps/web/app/globals.css ----------
    Source: the "Congress App Design System" canvas (issue #2). Layers:
-   1. Ramps: seven 11-step OKLCH ramps that replace Tailwind's default palette (bg-blue-700, ...).
-   2. Semantic tokens: the Marble (light) and Charcoal (dark) color roles as hex (--accent,
-      --surface, ...), the old names as aliases of them, and the chart marks.
-   3. The Tailwind theme: semantic colors as utilities (bg-surface, text-muted, border-line, ...),
-      fonts, the type scale (text-display, text-body, ...; three widths), weights, tracking, radii and shadows.
-   Components use the semantic tokens; reach for a ramp step only when no token fits. */
+   1. Semantic tokens: the Marble (light) and Charcoal (dark) color roles as hex (--accent,
+      --surface, ...).
+   2. The Tailwind theme: semantic colors as utilities (bg-surface, text-muted, border-line, ...),
+      fonts, the type scale (text-display, text-body, ...; three widths), weights and spacing.
+   Corners are square and nothing casts a shadow. */
 
-/* ---------- 1. ramps (static: the semantic tokens below reference every step) ---------- */
+/* Tailwind's own palette goes: only the colors named below exist. */
 @theme static {
   --color-*: initial;
-  --color-white: #fff;
-
-  /* slate with a navy cast: surfaces, borders, text. 850 is an extra dark-mode layer. */
-  --color-neutral-50: oklch(97% 0.003 264.5);
-  --color-neutral-100: oklch(94.5% 0.007 260.7);
-  --color-neutral-200: oklch(88.1% 0.012 259.8);
-  --color-neutral-300: oklch(80% 0.019 261.3);
-  --color-neutral-400: oklch(73.9% 0.024 260.7);
-  --color-neutral-500: oklch(65.1% 0.025 260.7);
-  --color-neutral-600: oklch(52.9% 0.034 262.4);
-  --color-neutral-700: oklch(46.5% 0.03 261);
-  --color-neutral-800: oklch(33.1% 0.035 260.1);
-  --color-neutral-850: oklch(26% 0.033 261.6);
-  --color-neutral-900: oklch(21.8% 0.034 261.5);
-  --color-neutral-950: oklch(17.7% 0.025 262.1);
-
-  /* federal blue: accent, navy masthead, Democrats, passed marks */
-  --color-blue-50: oklch(97.5% 0.012 259.8);
-  --color-blue-100: oklch(94.6% 0.026 259);
-  --color-blue-200: oklch(88.4% 0.055 260.3);
-  --color-blue-300: oklch(81.5% 0.089 260);
-  --color-blue-400: oklch(74.6% 0.128 259.9);
-  --color-blue-500: oklch(66.4% 0.175 260.1);
-  --color-blue-600: oklch(53.4% 0.175 260.2);
-  --color-blue-700: oklch(47% 0.161 260);
-  --color-blue-800: oklch(41.1% 0.131 259.8);
-  --color-blue-900: oklch(30.1% 0.079 259.4);
-  --color-blue-950: oklch(24.6% 0.06 259.5);
-
-  /* Republicans, danger, No votes */
-  --color-red-50: oklch(97.5% 0.012 23.7);
-  --color-red-100: oklch(94.5% 0.028 23.1);
-  --color-red-200: oklch(88.6% 0.06 26);
-  --color-red-300: oklch(81.6% 0.102 25.4);
-  --color-red-400: oklch(74.6% 0.153 25.2);
-  --color-red-500: oklch(66.6% 0.18 24.8);
-  --color-red-600: oklch(53.6% 0.181 24.8);
-  --color-red-700: oklch(47.1% 0.166 25);
-  --color-red-800: oklch(40.9% 0.135 25);
-  --color-red-900: oklch(30.1% 0.08 25.3);
-  --color-red-950: oklch(24.5% 0.063 25.7);
-
-  /* success, Yes votes, became law */
-  --color-green-50: oklch(97.4% 0.021 156.8);
-  --color-green-100: oklch(94.6% 0.037 156.4);
-  --color-green-200: oklch(88.5% 0.062 155.7);
-  --color-green-300: oklch(81.5% 0.094 155.7);
-  --color-green-400: oklch(74.5% 0.114 156.1);
-  --color-green-500: oklch(66.5% 0.13 155.9);
-  --color-green-600: oklch(53.5% 0.126 156.1);
-  --color-green-700: oklch(47.1% 0.113 156);
-  --color-green-800: oklch(40.9% 0.097 156.2);
-  --color-green-900: oklch(29.9% 0.058 156);
-  --color-green-950: oklch(24.6% 0.046 155.7);
-
-  /* ornament only: eyebrows, the masthead rule, the seal, starred */
-  --color-gold-50: oklch(97.5% 0.02 84.6);
-  --color-gold-100: oklch(94.4% 0.035 82.9);
-  --color-gold-200: oklch(88.6% 0.06 84.5);
-  --color-gold-300: oklch(81.5% 0.09 84);
-  --color-gold-400: oklch(74.4% 0.11 83.8);
-  --color-gold-500: oklch(66.5% 0.125 83.8);
-  --color-gold-600: oklch(53.5% 0.107 84.5);
-  --color-gold-700: oklch(47% 0.096 83.8);
-  --color-gold-800: oklch(41% 0.083 84.9);
-  --color-gold-900: oklch(30% 0.056 83.9);
-  --color-gold-950: oklch(24.4% 0.043 83.1);
-
-  /* warning, failed marks, House in chamber charts */
-  --color-orange-50: oklch(97.6% 0.015 61.3);
-  --color-orange-100: oklch(94.5% 0.033 57.1);
-  --color-orange-200: oklch(88.5% 0.072 57.7);
-  --color-orange-300: oklch(81.5% 0.108 58.2);
-  --color-orange-400: oklch(74.6% 0.132 58.1);
-  --color-orange-500: oklch(66.4% 0.15 57.8);
-  --color-orange-600: oklch(53.4% 0.125 57.8);
-  --color-orange-700: oklch(47.1% 0.112 58);
-  --color-orange-800: oklch(41.1% 0.096 58.6);
-  --color-orange-900: oklch(30% 0.067 58.5);
-  --color-orange-950: oklch(24.6% 0.053 56.8);
-
-  /* Independents and the President pill */
-  --color-purple-50: oklch(97.5% 0.013 295.3);
-  --color-purple-100: oklch(94.4% 0.03 296.2);
-  --color-purple-200: oklch(88.4% 0.062 296.3);
-  --color-purple-300: oklch(81.4% 0.102 296.2);
-  --color-purple-400: oklch(74.6% 0.145 295.9);
-  --color-purple-500: oklch(66.6% 0.164 295.9);
-  --color-purple-600: oklch(53.6% 0.164 296);
-  --color-purple-700: oklch(46.9% 0.153 295.8);
-  --color-purple-800: oklch(41.1% 0.124 296.1);
-  --color-purple-900: oklch(30.1% 0.073 296.4);
-  --color-purple-950: oklch(24.6% 0.058 295.2);
 }
 
-/* ---------- 2. semantic tokens: Marble (light), then Charcoal (dark) ----------
+/* ---------- 1. semantic tokens: Marble (light), then Charcoal (dark) ----------
    Hex in lowercase (the native generator rejects uppercase). */
 :root {
   /* surfaces and text */
@@ -140,41 +46,6 @@
   --ind: #6442a5;
   --yes: #046d3f;
   --no: #7a1f4b;
-  /* Old names, kept until the redesign's cleanup (CR 4.4): each points at a role above, so
-     they follow the dark blocks by themselves. Don't use them in new code. */
-  --navy: var(--masthead);
-  --on-navy: var(--on-masthead);
-  --on-navy-muted: var(--on-masthead);
-  --navy-line: var(--on-masthead);
-  --navy-field: var(--band);
-  --on-accent: var(--on-button);
-  --gold: var(--accent);
-  --success: var(--text);
-  --warning: var(--text);
-  --danger: var(--text);
-  --accent-soft: var(--scale-2);
-  --surface-2: var(--bg);
-  --gold-soft: var(--bg);
-  --success-soft: var(--bg);
-  --warning-soft: var(--bg);
-  --danger-soft: var(--bg);
-  --dem-soft: var(--bg);
-  --rep-soft: var(--bg);
-  --ind-soft: var(--bg);
-  --yes-soft: var(--bg);
-  --no-soft: var(--bg);
-  /* chart marks: blue, red and purple only for parties; passed is text, failed is mark, the
-     Senate is text and the House mark. Aliases, so they follow the dark blocks by themselves. */
-  --c-D: var(--dem);
-  --c-R: var(--rep);
-  --c-I: var(--ind);
-  --c-pass: var(--text);
-  --c-other: var(--mark);
-  --c-fail: var(--mark);
-  --c-house: var(--mark);
-  --c-ext: var(--scale-3);
-  /* elevation: gone in dark mode, where --border separates surfaces */
-  --shadow: 0 1px 2px rgb(17 26 43 / 0.06);
   color-scheme: light;
 }
 
@@ -209,7 +80,6 @@
     --ind: #b598fd;
     --yes: #6bc28e;
     --no: #e078a8;
-    --shadow: none;
     color-scheme: dark;
   }
 }
@@ -241,25 +111,18 @@
   --ind: #b598fd;
   --yes: #6bc28e;
   --no: #e078a8;
-  --shadow: none;
   color-scheme: dark;
 }
 
-/* ---------- 3. Tailwind theme ---------- */
-/* Semantic colors as utilities: bg-surface, text-muted, border-line, bg-danger-soft text-danger, ... */
+/* ---------- 2. Tailwind theme ---------- */
+/* Semantic colors as utilities: bg-surface, text-muted, border-line, ... */
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
-  --color-surface-2: var(--surface-2);
   --color-line: var(--border);
   --color-line-strong: var(--border-strong);
   --color-ink: var(--text);
   --color-muted: var(--muted);
-  --color-navy: var(--navy);
-  --color-on-navy: var(--on-navy);
-  --color-on-navy-muted: var(--on-navy-muted);
-  --color-navy-field: var(--navy-field);
-  --color-navy-line: var(--navy-line);
   --color-gold-rule: var(--gold-rule);
   --color-button: var(--button);
   --color-button-hover: var(--button-hover);
@@ -276,33 +139,16 @@
   --color-on-scale-low: var(--on-scale-low);
   --color-on-scale-high: var(--on-scale-high);
   --color-accent: var(--accent);
-  --color-accent-soft: var(--accent-soft);
-  --color-on-accent: var(--on-accent);
-  --color-gold: var(--gold);
-  --color-gold-soft: var(--gold-soft);
-  --color-success: var(--success);
-  --color-success-soft: var(--success-soft);
-  --color-warning: var(--warning);
-  --color-warning-soft: var(--warning-soft);
-  --color-danger: var(--danger);
-  --color-danger-soft: var(--danger-soft);
   --color-dem: var(--dem);
-  --color-dem-soft: var(--dem-soft);
   --color-rep: var(--rep);
-  --color-rep-soft: var(--rep-soft);
   --color-ind: var(--ind);
-  --color-ind-soft: var(--ind-soft);
   --color-yes: var(--yes);
-  --color-yes-soft: var(--yes-soft);
   --color-no: var(--no);
-  --color-no-soft: var(--no-soft);
 
   --shadow-*: initial;
-  --shadow-card: var(--shadow);
-  --shadow-pop: 0 6px 20px rgb(17 26 42 / 0.18); /* tooltips, menus */
 }
 
-/* Type, weights, tracking, radii. Static so the base styles in globals.css can use the
+/* Type and weights. Static so the base styles in globals.css can use the
    variables directly. Kept from Tailwind's defaults on purpose: spacing, breakpoints (md =
    48rem is the design system's phone/desktop split), containers, leading, blur, easing,
    animations, drop/inset/text shadows. */
@@ -317,13 +163,9 @@
 
   --font-weight-*: initial;
   --font-weight-normal: 400; /* body, summaries */
-  --font-weight-medium: 500; /* list titles, buttons */
-  --font-weight-semibold: 600; /* headings, labels, figures */
-  --font-weight-bold: 700; /* rare: party tags, unread badge */
+  --font-weight-bold: 700;
 
   --tracking-*: initial;
-  --tracking-tight: -0.01em; /* serif titles */
-  --tracking-caps: 0.08em; /* caps labels */
 
   /* The scale, phone first (< 43.75rem); the tablet and desktop steps are below. Sizes in rem so
      they follow the reader's browser setting. The family and italic named in a comment are the
@@ -401,36 +243,7 @@
   --text-chart--line-height: 1.2;
   --text-chart--font-weight: 400;
   --text-chart--letter-spacing: 0;
-  /* Old names, kept until the redesign's cleanup (CR 4.4). Don't use them in new code. */
-  --text-display-xl: var(--text-display-md);
-  --text-display-xl--line-height: var(--text-display-md--line-height);
-  --text-display-xl--font-weight: var(--text-display-md--font-weight);
-  --text-display-xl--letter-spacing: var(--text-display-md--letter-spacing);
-  --text-title: var(--text-panel);
-  --text-title--line-height: var(--text-panel--line-height);
-  --text-title--font-weight: var(--text-panel--font-weight);
-  --text-title--letter-spacing: var(--text-panel--letter-spacing);
-  --text-heading: var(--text-body-strong);
-  --text-heading--line-height: var(--text-body-strong--line-height);
-  --text-heading--font-weight: var(--text-body-strong--font-weight);
-  --text-heading--letter-spacing: var(--text-body-strong--letter-spacing);
-  --text-body-lg: var(--text-body);
-  --text-body-lg--line-height: var(--text-body--line-height);
-  --text-body-lg--font-weight: var(--text-body--font-weight);
-  --text-body-lg--letter-spacing: var(--text-body--letter-spacing);
-  --text-control: var(--text-small);
-  --text-control--line-height: var(--text-small--line-height);
-  --text-control--font-weight: var(--text-small--font-weight);
-  --text-control--letter-spacing: var(--text-small--letter-spacing);
-  --text-label: 0.8125rem; /* 13px, caps: field labels, table heads, eyebrows */
-  --text-label--line-height: 1.35;
-  --text-label--font-weight: 700;
-  --text-label--letter-spacing: 0.08em;
-
   --radius-*: initial;
-  --radius-tag: 3px; /* party tags, vote tags */
-  --radius-control: 4px; /* buttons, inputs, selects, segments, notices */
-  --radius-card: 6px; /* cards, panels */
 }
 
 /* Tablet step (from 700px). Line heights are unitless and aliases follow, so only sizes change. */
@@ -478,15 +291,8 @@
   --breakpoint-md: 48rem; /* the phone/desktop layout split (theme.wide on native) */
   --breakpoint-tablet: 43.75rem; /* tablet: variant, 700px: the type scale's first step */
   --breakpoint-desktop: 68.75rem; /* desktop: variant, 1100px: the type scale's second step */
-  --spacing-control-y: 0.5rem; /* 8px: button, select padding top/bottom */
   --spacing-control-x: 1rem; /* 16px: button padding left/right */
-  --spacing-pill-y: 0.125rem; /* 2px */
-  --spacing-pill-x: 0.625rem; /* 10px */
-  --spacing-tag-y: 0.125rem; /* 2px: party and vote tags */
-  --spacing-tag-x: 0.375rem; /* 6px */
   --spacing-stack: 0.5rem; /* 8px: items in a tight stack */
   --spacing-card: 1rem; /* 16px: card and list-row inset */
-  --spacing-group: 1.25rem; /* 20px: between groups inside a card */
-  --spacing-card-lg: 1.5rem; /* 24px: large card inset */
   --spacing-section: 2rem; /* 32px: between page sections */
 }

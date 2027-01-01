@@ -1,5 +1,5 @@
 import { useColorScheme, useWindowDimensions, type TextStyle, type ViewStyle } from 'react-native';
-import { breakpoints, colors, radii, ramps, shadows, spacing, type, type ColorScheme, type Palette, type TypeToken } from '../tokens.generated';
+import { breakpoints, colors, spacing, type, type ColorScheme, type Palette, type TypeToken } from '../tokens.generated';
 
 // The native theme: the design tokens (@congress/ui/tokens, generated from tokens.css) for
 // the system colour scheme and the window width, plus the font faces. Every native
@@ -77,12 +77,7 @@ export type Theme = {
   step: keyof typeof type;
   /** A text-* token as a React Native text style, in the token's weight unless given one. */
   text: (token: TypeToken, opts?: { family?: FontFamily; weight?: FontWeight; italic?: boolean }) => TextStyle;
-  radii: typeof radii;
   spacing: typeof spacing;
-  /** shadow-card as a style (nothing in dark mode). */
-  cardShadow: (typeof shadows.card)[ColorScheme];
-  /** shadow-card / shadow-pop as React Native styles. */
-  shadow: { card: ViewStyle; pop: ViewStyle };
   /** The keyboard focus ring (focusRing on the web): 3px accent outline, 3px out (set outlineOffset: -3 where a container clips it). */
   focusRing: ViewStyle;
   /** A CSS colour as the web components take it ('var(--c-D)', '#fff') in this scheme. */
@@ -93,17 +88,11 @@ const VAR = /^var\(\s*--([a-z0-9-]+)\s*(?:,[^)]*)?\)$/i;
 const camel = (s: string) => s.replace(/-([a-z0-9])/gi, (_, c: string) => c.toUpperCase());
 const UTILITY_ALIASES: Record<string, string> = { border: 'border', text: 'text', line: 'border', 'line-strong': 'borderStrong', ink: 'text' };
 
-/** Resolve a CSS colour: var(--token) / var(--color-blue-600) to hex; anything else as is. */
+/** Resolve a CSS colour: var(--token) / var(--color-token) to hex; anything else as is. */
 export function resolveColor(css: string, palette: Palette): string {
   const m = VAR.exec(css.trim());
   if (!m) return css;
   const name = m[1];
-  const ramp = /^color-([a-z]+)-(\d+)$/.exec(name);
-  if (ramp) {
-    const r = (ramps as Record<string, unknown>)[ramp[1]];
-    if (r && typeof r === 'object') return (r as Record<string, string>)[ramp[2]] ?? css;
-  }
-  if (name === 'color-white') return ramps.white;
   const key = camel(UTILITY_ALIASES[name.replace(/^color-/, '')] ?? name.replace(/^color-/, ''));
   return (palette as Record<string, string>)[key] ?? css;
 }
@@ -111,8 +100,6 @@ export function resolveColor(css: string, palette: Palette): string {
 export function makeTheme(scheme: ColorScheme, wide: boolean, step: Theme['step'] = wide ? 'tablet' : 'phone'): Theme {
   const scale = type[step];
   const palette = colors[scheme];
-  const card = shadows.card[scheme];
-  const pop = shadows.pop;
   return {
     scheme,
     colors: palette,
@@ -123,13 +110,7 @@ export function makeTheme(scheme: ColorScheme, wide: boolean, step: Theme['step'
       const weight = (opts.weight ?? t.fontWeight) as FontWeight;
       return { fontSize: t.fontSize, lineHeight: t.lineHeight, letterSpacing: t.letterSpacing, ...face(opts.family, weight, opts.italic) };
     },
-    radii,
     spacing,
-    cardShadow: card,
-    shadow: {
-      card: card ? { boxShadow: card.boxShadow } : {},
-      pop: { boxShadow: pop.boxShadow },
-    },
     focusRing: { outlineWidth: 3, outlineStyle: 'solid', outlineColor: palette.accent, outlineOffset: 3 },
     color: (css) => resolveColor(css, palette),
   };

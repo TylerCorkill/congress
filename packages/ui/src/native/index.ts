@@ -1,9 +1,9 @@
 // @congress/ui/native: what native screens draw with besides the components (import
 // those from @congress/ui, which resolves to the *.native.tsx files under Metro).
 //
-//   const t = useTheme();                       // colours, type, radii, spacing for the scheme
+//   const t = useTheme();                       // colours, type, spacing for the scheme
 //   <Text token="small" tone="muted" num>…</Text>
-//   <View style={{ backgroundColor: t.colors.surface, borderRadius: t.radii.card }} />
+//   <View style={{ backgroundColor: t.colors.surface, padding: t.spacing.card }} />
 //
 // React Native only: never import it from web code.
 export { FACES, face, LARGE_TEXT, makeTheme, maxScale, MIN_TOUCH, num, resolveColor, slopFor, useLargeText, useTheme } from './theme';
