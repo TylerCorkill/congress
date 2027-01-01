@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
+import { REFRESH_FAILED } from '@congress/core/fetching';
 import { useNomination, useTreaty } from '@congress/core/browse/senate';
 import { Button, DetailLayout, Frame, LoadingRows, Notice, ProgressSteps, RecordHero, RecordSection, cx, type ProgressStep } from '@congress/ui';
 import { SafeHtml } from '../../ui';
@@ -42,7 +43,7 @@ export function NominationView({ congress, id }: { congress: number; id: string 
                 {(page.showNominees || several) && (
                   <RecordSection title="Nominees">
                     <PanelState state={positions} onRetry={refresh}>
-                      {(keep) => <Nominees positions={nominees} onRetry={keep(refresh)} />}
+                      {(keep) => <Nominees positions={nominees} onRetry={keep(positions.retry!)} />}
                     </PanelState>
                   </RecordSection>
                 )}
@@ -66,8 +67,8 @@ function Progress({ loading, steps, label }: { loading: boolean; steps: Progress
 function Failures({ list }: { list: ReturnType<typeof useNomination>['failures'] }) {
   return list.map((f) => (
     <Frame key={f.title} title={f.title}>
-      <PanelState state={{ loading: false, error: f.error }} onRetry={f.retry}>
-        {/* v8 ignore next -- the state is a failure, so there is never a body to draw */}
+      {/* What was read before is listed elsewhere on the page. */}
+      <PanelState state={{ loading: false, error: f.error, data: f.kept || undefined }} onRetry={f.retry}>
         {() => null}
       </PanelState>
     </Frame>
@@ -123,15 +124,12 @@ function Nominees({ positions, onRetry }: { positions: ReturnType<typeof useNomi
         <div key={i} className="flex min-w-0 flex-col gap-2 wrap-anywhere">
           <h3 className="m-0 font-sans text-body-strong">{p.title}</h3>
           {p.sub && <p className="m-0 text-small text-muted">{p.sub}</p>}
-          {p.failed ? (
-            <Notice urgent action={<Button onPress={onRetry}>Try again</Button>}>
+          {p.failed && (
+            <Notice urgent title={p.people.length ? REFRESH_FAILED : undefined} action={<Button onPress={onRetry}>Try again</Button>}>
               The names could not be loaded.
             </Notice>
-          ) : p.people.length ? (
-            <Names people={p.people} cut={p.cut} />
-          ) : (
-            <p className="m-0 text-muted">No names are listed.</p>
           )}
+          {p.people.length ? <Names people={p.people} cut={p.cut} /> : !p.failed && <p className="m-0 text-muted">No names are listed.</p>}
         </div>
       ))}
     </div>

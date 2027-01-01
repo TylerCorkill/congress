@@ -3,13 +3,13 @@
 import Link from 'next/link';
 import { Fragment, type ReactNode } from 'react';
 import type { RecordGroup } from '@congress/core/browse/details';
-import { toError } from '@congress/core/fetching';
 import type { PageHistory, PageLink } from '@congress/core/browse/recordPage';
 import { safeUrl } from '@congress/core/format';
-import { ActionList, Button, FactList, Frame, LinkButton, LoadingRows, Notice, RecordSection } from '@congress/ui';
+import { ActionList, FactList, Frame, LinkButton, RecordSection } from '@congress/ui';
 import { linkCitations } from '@/lib/citations';
 import { CopyLink, SourceCard } from '../../page';
 import { Held, type Keep } from '../../keepFocus';
+import { Part, type PartState } from '../../refreshFailed';
 
 // The pieces the nomination, treaty and amendment pages are built from, over the `page` data
 // of their @congress/core/browse hooks.
@@ -104,36 +104,34 @@ export function LinksFrame({ title, groups }: { title: string; groups: LinkGroup
 export const linkGroups = (groups: RecordGroup[]): LinkGroup[] => groups.map((g) => ({ heading: g.section, items: g.items }));
 
 /** What happened, newest first: rows while the actions load, and a way to try again. */
-export function History({ title, state, history, congress, onRetry }: { title: string; state: { loading: boolean; error?: unknown }; history: PageHistory[]; congress: number; onRetry: () => void }) {
-  let body: (keep: Keep) => ReactNode = () => null;
-  if (state.loading) body = () => <LoadingRows label={`Loading ${title.toLowerCase()}`} />;
-  else if (state.error)
-    body = (keep) => (
-      <Notice urgent action={<Button onPress={keep(onRetry)}>Try again</Button>}>
-        {toError(state.error).message}
-      </Notice>
-    );
-  else if (history.length)
-    body = () => (
-      <ActionList
-        actions={history.map((h) => ({
-          date: h.date,
-          text: (
-            <>
-              {linkCitations(h.text, congress, h.isoDate)}
-              {h.vote && (
-                <>
-                  {' '}
-                  <Link href={h.vote.href} className="whitespace-nowrap">
-                    {h.vote.label}
-                  </Link>
-                </>
-              )}
-            </>
-          ),
-          official: h.official && linkCitations(h.official, congress, h.isoDate),
-        }))}
-      />
+export function History({ title, state, history, congress, onRetry }: { title: string; state: PartState & { retry?: () => void }; history: PageHistory[]; congress: number; onRetry: () => void }) {
+  const body = (keep: Keep) =>
+    !state.loading && !state.error && !history.length ? null : (
+      <Part state={state} keep={keep} label={`Loading ${title.toLowerCase()}`} onRetry={state.retry ?? onRetry}>
+        {() =>
+          (
+            <ActionList
+              actions={history.map((h) => ({
+                date: h.date,
+                text: (
+                  <>
+                    {linkCitations(h.text, congress, h.isoDate)}
+                    {h.vote && (
+                      <>
+                        {' '}
+                        <Link href={h.vote.href} className="whitespace-nowrap">
+                          {h.vote.label}
+                        </Link>
+                      </>
+                    )}
+                  </>
+                ),
+                official: h.official && linkCitations(h.official, congress, h.isoDate),
+              }))}
+            />
+          )
+        }
+      </Part>
     );
   // round the section, which goes when a second try turns out to have no history
   return <Held>{(keep) => <RecordSection title={title}>{body(keep)}</RecordSection>}</Held>;

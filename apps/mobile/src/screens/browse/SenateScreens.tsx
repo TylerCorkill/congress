@@ -1,5 +1,6 @@
 import { memo, useEffect, useState } from 'react';
 import { Pressable, View } from 'react-native';
+import { REFRESH_FAILED } from '@congress/core/fetching';
 import { useNomination, useTreaty } from '@congress/core/browse/senate';
 import { splitColumns } from '@congress/core/memberList';
 import { Button, DetailLayout, Frame, LoadingRows, Notice, ProgressSteps, RecordHero, RecordSection, type ProgressStep } from '@congress/ui';
@@ -7,7 +8,7 @@ import { MIN_TOUCH, Text, useLargeText, useTheme } from '@congress/ui/native';
 import { SafeHtml } from '~/components/SafeHtml';
 import { ScreenScroll, useOpen } from '../kit';
 import { VoteBody } from '../votes/RollCallScreens';
-import { Failed, PanelState } from './kit';
+import { PanelState } from './kit';
 import { GlanceFrame, HeroActions, History, linkGroups, LinksFrame, Main, PageEnd } from './pageParts';
 import { RollCallsPanel } from './RollCalls';
 
@@ -44,7 +45,7 @@ export function NominationScreen({ congress, id }: { congress: number; id: strin
                 {(page.showNominees || several) && (
                   <RecordSection title="Nominees">
                     <PanelState state={positions} onRetry={refresh}>
-                      {() => <Nominees positions={nominees} onRetry={refresh} />}
+                      {() => <Nominees positions={nominees} onRetry={positions.retry!} />}
                     </PanelState>
                   </RecordSection>
                 )}
@@ -64,7 +65,10 @@ export function NominationScreen({ congress, id }: { congress: number; id: strin
 function Failures({ list }: { list: ReturnType<typeof useNomination>['failures'] }) {
   return list.map((f) => (
     <Frame key={f.title} title={f.title}>
-      <Failed error={f.error} onRetry={f.retry} />
+      {/* What was read before is listed elsewhere on the screen. */}
+      <PanelState state={{ loading: false, error: f.error, data: f.kept || undefined }} onRetry={f.retry}>
+        {() => null}
+      </PanelState>
     </Frame>
   ));
 }
@@ -121,10 +125,11 @@ function Nominees({ positions, onRetry }: { positions: Position[]; onRetry: () =
               </Text>
             ) : null}
             {p.failed ? (
-              <Notice urgent action={<Button onPress={onRetry}>Try again</Button>}>
+              <Notice urgent title={p.people.length ? REFRESH_FAILED : undefined} action={<Button onPress={onRetry}>Try again</Button>}>
                 The names could not be loaded.
               </Notice>
-            ) : p.people.length ? (
+            ) : null}
+            {p.people.length ? (
               // Keyed: Android keeps the old widths when the number of columns changes with a rotation.
               <View key={count} style={{ flexDirection: 'row', alignItems: 'flex-start', gap: t.spacing.unit * 6 }}>
                 {columns.map((column, c) => (
@@ -135,7 +140,7 @@ function Nominees({ positions, onRetry }: { positions: Position[]; onRetry: () =
                   </View>
                 ))}
               </View>
-            ) : (
+            ) : p.failed ? null : (
               <Text tone="muted">No names are listed.</Text>
             )}
           </View>

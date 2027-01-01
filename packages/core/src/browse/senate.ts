@@ -51,11 +51,18 @@ const byNewest = <A extends { actionDate?: string }>(list: readonly A[]) => [...
 const NOMINEE_PAGES = 40;
 
 /** A linked list that did not load: what it lists, why, and another try at it alone. */
-export type ListFailure = { title: string; error: unknown; retry: () => void };
+export type ListFailure = { title: string; error: unknown; retry: () => void; /** What was read before is still on the page. */ kept: boolean };
 
-// A list the API has none of (404) is no list: only a request that failed is one to tell of.
+// A list the API has none of (404) is no list: only a request that failed is one to tell of,
+// whether it was being read for the first time or again.
 const listFailure = (title: string, q: { isError: boolean; data?: unknown; error?: unknown; refetch: () => unknown }): ListFailure[] =>
-  q.isError && !q.data && (q.error as { status?: unknown }).status !== 404 ? [{ title, error: q.error, retry: () => void q.refetch() }] : [];
+  q.isError && (q.error as { status?: unknown }).status !== 404 ? [{ title, error: q.error, retry: () => void q.refetch(), kept: q.data !== undefined }] : [];
+
+type LoadedPosition = NonNullable<NonNullable<G.GetNominationByCongressAndNumberApiResponse['nomination']>['nominees']>[number] & {
+  list: NonNullable<G.GetNomineesForNominationPositionApiResponse['nominees']>;
+  failed: boolean;
+  more: boolean;
+};
 
 export function useNomination({ congress, id }: { congress: number; id: string }) {
   const arg = { congress, nominationNumber: id };
@@ -75,11 +82,11 @@ export function useNomination({ congress, id }: { congress: number; id: string }
   const dispatch = useAppDispatch();
   // Every name, a position's pages one after another and six positions at a time.
   const positions = useAsync(
-    async (signal) => {
+    async (signal, kept: LoadedPosition[] | undefined) => {
       // positions only loads when the nomination has nominees (the `enabled` flag below), so the fallback never applies.
       /* v8 ignore next */
       const list = nom?.nominees || [];
-      const load = async (p: (typeof list)[number]) => {
+      const load = async (p: (typeof list)[number]): Promise<LoadedPosition> => {
         // whether the last page read says there is another
         let more = false;
         try {
@@ -94,7 +101,9 @@ export function useNomination({ congress, id }: { congress: number; id: string }
           );
           return { ...p, list: names, failed: false, more };
         } catch {
-          return { ...p, list: [], failed: true, more: false };
+          // names read before stay when reading them again fails
+          const last = kept?.find((x) => x.ordinal === p.ordinal);
+          return { ...p, list: last?.list ?? [], failed: true, more: last?.more ?? false };
         }
       };
       const loaded = new Array<Awaited<ReturnType<typeof load>>>(list.length);
@@ -190,7 +199,7 @@ export function useNomination({ congress, id }: { congress: number; id: string }
   /** The nominees under each position ("Named in the description above" when none are listed). */
   const nominees = (positions.data || []).map((p) => ({
     title: p.positionTitle || 'Position',
-    /** Its names didn't load (refresh tries again). */
+    /** Its names didn't load, or didn't load again (`people` are then the ones read before). */
     failed: p.failed,
     /** It has more names than were read. */
     cut: p.more,

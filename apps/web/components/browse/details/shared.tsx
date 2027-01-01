@@ -15,7 +15,7 @@ import { VoteBreakdown } from '../../votes';
 import { VoteBody } from '../../views/votes/parts';
 import { ItemList } from '../common';
 import { Held, useKeptFocus, useLandFocus, type Keep } from '../../keepFocus';
-import { KeptRecord } from '../../refreshFailed';
+import { KeptRecord, Part, type PartState } from '../../refreshFailed';
 
 // Helpers shared by the Browse detail pages: breadcrumbs, load states, panels, paged sub-lists.
 // Routes mirror the congress.gov API path (app/nomination/[congress]/[id], ...), so apiHref() links straight here.
@@ -78,9 +78,14 @@ export function ListPanel({ title, aside, children, id }: { title: string; aside
   );
 }
 
-// A panel's body while its sub-list loads or after it failed.
-export function PanelState({ state, onRetry, children }: { state: { loading: boolean; error?: unknown }; onRetry?: () => void; children: (keep: Keep) => ReactNode }) {
-  return <Held>{(keep) => (state.loading ? <LoadingRows label="Loading…" /> : state.error ? <Failed error={state.error} onRetry={onRetry && keep(onRetry)} /> : children(keep))}</Held>;
+// A panel's body while its sub-list loads or after it failed. "Try again" reads that list
+// alone when the list can (`state.retry`), else what `onRetry` does.
+export function PanelState({ state, onRetry, children }: { state: PartState & { retry?: () => void }; onRetry?: () => void; children: (keep: Keep) => ReactNode }) {
+  return (
+    <Part state={state} onRetry={state.retry ?? onRetry}>
+      {children}
+    </Part>
+  );
 }
 
 type ActionItem = {
@@ -214,12 +219,9 @@ export function SubList<T, D>({
   const { q, items, details, total, pageSize, pagerLabels } = useSubList({ fetchPage, cfg, oldestFirst, offset, deps, refresh: (refresh ?? 0) + retries });
   return (
     <Held moved={offset}>
-      {(keep) =>
-        q.loading ? (
-          <LoadingRows label="Loading…" />
-        ) : q.error ? (
-          <Failed error={q.error} onRetry={keep(() => setRetries((n) => n + 1))} />
-        ) : (
+      {(keep) => (
+        <Part state={q} keep={keep} onRetry={() => setRetries((n) => n + 1)}>
+          {() => (
           <div className="flex min-w-0 flex-col gap-4">
             {/* a panel is narrow beside the page's aside, so the list takes its narrow columns (data-beside) */}
             {past && !items.length ? (
@@ -232,8 +234,9 @@ export function SubList<T, D>({
             {/* draws nothing for a single page; past the last one it leads back */}
             <Pager offset={offset} size={pageSize} total={total} hrefFor={hrefFor} labels={pagerLabels} />
           </div>
-        )
-      }
+          )}
+        </Part>
+      )}
     </Held>
   );
 }

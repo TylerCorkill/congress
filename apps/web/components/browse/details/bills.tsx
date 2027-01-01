@@ -69,7 +69,7 @@ export function AmendmentView({ congress, type, number }: { congress: number; ty
               )}
               {!!m.a.textVersions?.count && (
                 <RecordSection title="Text versions">
-                  <PanelState state={{ loading: text.isLoading, error: text.error }} onRetry={refresh}>
+                  <PanelState state={{ loading: text.isLoading, error: text.error, data: text.data, retry: () => void text.refetch() }}>
                     {() => (
                       <ul className="m-0 list-none p-0">
                         {(text.data?.textVersions || []).map((v, i) => (

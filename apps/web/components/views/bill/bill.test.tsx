@@ -223,7 +223,7 @@ describe('SummariesTab and TextTab', () => {
 });
 
 describe('RelatedTab', () => {
-  const q = (over = {}) => ({ data: undefined, isLoading: false, isFetching: false, error: undefined, ...over });
+  const q = (over = {}) => ({ data: undefined, isLoading: false, isFetching: false, error: undefined, refetch: () => {}, ...over });
   test('count zero, loading, fetching without data, error', () => {
     const { rerender } = renderWithStore(<RelatedTab count={0} query={q()} congress={119} />);
     expect(screen.getByText('No related bills.')).toBeInTheDocument();

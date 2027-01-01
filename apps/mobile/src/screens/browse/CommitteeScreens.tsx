@@ -28,6 +28,7 @@ import { ScreenScroll, SourceCard as Source, useOpen } from '../kit';
 import { VoteBody } from '../votes/RollCallScreens';
 import { GlanceFrame, HeroActions, linkGroups, LinksFrame, Main as RecordMain } from './pageParts';
 import { SubList } from './rows';
+import { Part } from '../refreshFailed';
 
 // The Committees section's detail screens (web: components/browse/details/committees.tsx).
 
@@ -166,21 +167,21 @@ function ReadIt({ title = 'Read it', links, text }: { title?: string; links: Rea
   if (text?.isLoading) return null;
   return (
     <RecordSection title={title}>
-      {text?.error ? (
-        <Notice urgent title="The text can’t be shown" action={<Button onPress={() => void text.refetch()}>Try again</Button>}>
-          {toError(text.error).message}
-        </Notice>
-      ) : links.length ? (
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
-          {links.map((l, i) => (
-            <LinkButton key={`${l.label}-${l.url}`} variant={i ? 'secondary' : 'primary'} href={l.url}>
-              {l.label}
-            </LinkButton>
-          ))}
-        </View>
-      ) : (
-        <Text tone="muted">{NO_RECORD_TEXT}</Text>
-      )}
+      <Part state={{ loading: false, error: text?.error, data: links.length ? links : undefined }} title="The text can’t be shown" onRetry={text && (() => void text.refetch())}>
+        {() =>
+          links.length ? (
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
+              {links.map((l, i) => (
+                <LinkButton key={`${l.label}-${l.url}`} variant={i ? 'secondary' : 'primary'} href={l.url}>
+                  {l.label}
+                </LinkButton>
+              ))}
+            </View>
+          ) : (
+            <Text tone="muted">{NO_RECORD_TEXT}</Text>
+          )
+        }
+      </Part>
     </RecordSection>
   );
 }
@@ -399,14 +400,16 @@ export function HearingScreen({ congress, chamber, jacket }: { congress: number;
           }
         >
           <ReadIt title="Read the transcript" links={m.readLinks} />
-          {failed ? (
+          {failed && !failed.kept ? (
             <RecordSection title="Witnesses">
               <Notice urgent title="The witnesses can’t be shown" action={<Button onPress={failed.retry}>Try again</Button>}>
                 {toError(failed.error).message}
               </Notice>
             </RecordSection>
           ) : (
-            <Witnesses list={m.witnesses} />
+            <Part state={{ loading: false, error: failed?.error, data: m.witnesses }} onRetry={failed?.retry}>
+              {() => <Witnesses list={m.witnesses} />}
+            </Part>
           )}
         </Page>
       )}

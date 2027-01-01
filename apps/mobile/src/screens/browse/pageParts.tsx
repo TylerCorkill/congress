@@ -3,12 +3,12 @@ import { View } from 'react-native';
 import type { RecordGroup } from '@congress/core/browse/details';
 import type { PageHistory, PageLink } from '@congress/core/browse/recordPage';
 import { safeUrl } from '@congress/core/format';
-import { ActionList, Button, FactList, Frame, LoadingRows, Notice, RecordHero, RecordSection } from '@congress/ui';
+import { ActionList, Button, FactList, Frame, Notice, RecordHero, RecordSection } from '@congress/ui';
 import { MIN_TOUCH, Text, useTheme } from '@congress/ui/native';
 import { openExternal } from '~/components/common';
 import { FrameLink } from '../bill/frames';
 import { CitedText, ScreenScroll, SourceCard, useOpen } from '../kit';
-import { KeptRecord } from '../refreshFailed';
+import { KeptRecord, Part, type PartState } from '../refreshFailed';
 import { VoteBody } from '../votes/RollCallScreens';
 import { Failed } from './kit';
 
@@ -148,31 +148,34 @@ export function LinksFrame({ title, groups }: { title: string; groups: LinkGroup
 export const linkGroups = (groups: RecordGroup[]): LinkGroup[] => groups.map((g) => ({ heading: g.section, items: g.items }));
 
 /** What happened, newest first: rows while the actions load, and a way to try again. */
-export function History({ title, state, history, congress, onRetry }: { title: string; state: { loading: boolean; error?: unknown }; history: PageHistory[]; congress: number; onRetry: () => void }) {
+export function History({ title, state, history, congress, onRetry }: { title: string; state: PartState & { retry?: () => void }; history: PageHistory[]; congress: number; onRetry: () => void }) {
   const open = useOpen();
-  let body: ReactNode = null;
-  if (state.loading) body = <LoadingRows label={`Loading ${title.toLowerCase()}`} />;
-  else if (state.error) body = <Failed error={state.error} onRetry={onRetry} />;
-  else if (history.length)
-    body = (
-      <ActionList
-        actions={history.map((h) => ({
-          date: h.date,
-          text: (
-            <Text token="reading" family="serif">
-              <CitedText text={h.text} congress={congress} date={h.isoDate} token="reading" family="serif" />
-              {h.vote ? ' ' : null}
-              {h.vote ? (
-                <Text token="reading" family="serif" tone="accent" accessibilityRole="link" onPress={() => open(h.vote!.href)} style={{ textDecorationLine: 'underline' }}>
-                  {/* No-break spaces: "Senate vote 274" stays together. */}
-                  {h.vote.label.replace(/ /g, '\u00a0')}
-                </Text>
-              ) : null}
-            </Text>
-          ),
-          official: h.official ? <CitedText text={h.official} congress={congress} date={h.isoDate} token="small" tone="muted" /> : undefined,
-        }))}
-      />
+  const body =
+    !state.loading && !state.error && !history.length ? null : (
+      <Part state={state} label={`Loading ${title.toLowerCase()}`} onRetry={state.retry ?? onRetry}>
+        {() =>
+          (
+            <ActionList
+              actions={history.map((h) => ({
+                date: h.date,
+                text: (
+                  <Text token="reading" family="serif">
+                    <CitedText text={h.text} congress={congress} date={h.isoDate} token="reading" family="serif" />
+                    {h.vote ? ' ' : null}
+                    {h.vote ? (
+                      <Text token="reading" family="serif" tone="accent" accessibilityRole="link" onPress={() => open(h.vote!.href)} style={{ textDecorationLine: 'underline' }}>
+                        {/* No-break spaces: "Senate vote 274" stays together. */}
+                        {h.vote.label.replace(/ /g, '\u00a0')}
+                      </Text>
+                    ) : null}
+                  </Text>
+                ),
+                official: h.official ? <CitedText text={h.official} congress={congress} date={h.isoDate} token="small" tone="muted" /> : undefined,
+              }))}
+            />
+          )
+        }
+      </Part>
     );
   return <RecordSection title={title}>{body}</RecordSection>;
 }

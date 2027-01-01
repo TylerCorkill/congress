@@ -3,9 +3,9 @@ import { View } from 'react-native';
 import { useSubList } from '@congress/core/browse/details';
 import { listRows, recordOf, type RowConfig } from '@congress/core/browse/rows';
 import { useDemoKey, type AppDispatch } from '@congress/core/store';
-import { Empty, LoadingRows, Pager, RecordList } from '@congress/ui';
+import { Empty, Pager, RecordList } from '@congress/ui';
 import { Text } from '@congress/ui/native';
-import { Failed } from './kit';
+import { Part } from '../refreshFailed';
 
 // Records as a plain list: what the record screens' sub-lists draw (the web's ItemList in
 // components/browse/common.tsx). A collection's own screen takes its rows, filtered, from
@@ -34,13 +34,16 @@ export function SubList<T, D>(props: {
   // "Try again" loads the page again, like a refresh.
   const [retries, setRetries] = useState(0);
   const { q, items, details, total, pageSize, pagerLabels } = useSubList({ ...props, refresh: (props.refresh ?? 0) + retries });
-  if (q.loading) return <LoadingRows label="Loading…" />;
-  if (q.error) return <Failed error={q.error} onRetry={() => setRetries((n) => n + 1)} />;
-  return (
+  const list = () => (
     <View style={{ gap: 16 }}>
       {props.past && !items.length ? <Text tone="muted">{total ? props.past : props.empty}</Text> : <ItemList items={items} cfg={props.cfg} details={details} empty={props.empty} />}
       {/* draws nothing when the list fits one page; past the end it leads back */}
       <Pager offset={props.offset} size={pageSize} total={total} hrefFor={props.hrefFor} labels={pagerLabels} />
     </View>
+  );
+  return (
+    <Part state={q} onRetry={() => setRetries((n) => n + 1)}>
+      {list}
+    </Part>
   );
 }

@@ -391,6 +391,16 @@ describe("useHearing's witnesses", () => {
     expect(result.current.m?.witnesses).toHaveLength(2);
   });
 
+  test('a meeting that cannot be read again says so, and keeps its witnesses', async () => {
+    stub = stubFetch({ [H]: hearing(link), [M]: { body: { committeeMeeting: { witnesses: [{ name: 'A' }] } } } });
+    const { result } = render();
+    await waitFor(() => expect(result.current.m?.witnesses).toHaveLength(1));
+    stub.set({ [M]: { status: 500, body: { error: 'x' } } });
+    act(() => result.current.refresh());
+    await waitFor(() => expect(result.current.witnessesFailed).toMatchObject({ kept: true }));
+    expect(result.current.m?.witnesses).toHaveLength(1);
+  });
+
   test('the hearing shows before the meeting answers', async () => {
     stub = stubFetch({ [H]: hearing(link), [M]: { body: { committeeMeeting: { witnesses: [{ name: 'A' }] } } } });
     const release = stub.hold(M);

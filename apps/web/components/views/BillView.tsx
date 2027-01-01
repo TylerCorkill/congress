@@ -62,6 +62,7 @@ export function BillView(props: BillParams) {
         actions={b.actions}
         actionsStatus={b.actionsStatus}
         actionsError={b.actionsError}
+        retryActions={b.retryActions}
         arg={b.arg}
         refreshKey={b.refreshKey}
         busy={b.busy}
@@ -76,6 +77,7 @@ function BillPage({
   actions: loaded,
   actionsStatus,
   actionsError,
+  retryActions,
   arg,
   refreshKey,
   busy,
@@ -87,6 +89,7 @@ function BillPage({
   actions: BillAction[] | undefined;
   actionsStatus: 'loading' | 'error' | 'ready';
   actionsError: unknown;
+  retryActions: () => void;
   arg: BillArg;
   refreshKey: number;
   busy: boolean;
@@ -143,12 +146,12 @@ function BillPage({
         <DetailLayout
           aside={v.facts.length || v.records.length ? <BillFrames facts={v.facts} records={v.records} tab={v.tab} setTab={v.setTab} /> : undefined}
         >
-          <WouldSection would={would} summariesHref={v.tabHref('summaries')} tab={v.tab} setTab={v.setTab} onRetry={onRefresh} />
+          <WouldSection would={v.tab === 'summaries' ? { ...would, refreshError: undefined } : would} summariesHref={v.tabHref('summaries')} tab={v.tab} setTab={v.setTab} onRetry={onRefresh} />
           <div id="bill-votes" className="scroll-mt-4 empty:hidden">
-            <VoteSection section={voteSection} unrecorded={unrecorded} status={actionsStatus} error={actionsError} onRetry={onRefresh} open={open} setOpen={setOpen} />
+            <VoteSection section={voteSection} unrecorded={unrecorded} status={actionsStatus} error={actionsError} onRetry={retryActions} open={open} setOpen={setOpen} />
           </div>
           <div id="bill-actions" className="scroll-mt-4">
-            <StorySection status={actionsStatus} error={actionsError} onRetry={onRefresh} steps={v.steps} stepsLabel={`Progress of ${name}`} rows={rows} congress={congress}>
+            <StorySection status={actionsStatus} error={actionsError} onRetry={retryActions} steps={v.steps} stepsLabel={`Progress of ${name}`} rows={rows} congress={congress}>
               <ProgressCard bill={bill} actions={uniqActions} stages={v.stages} progress={v.progress} amendments={amendmentsQ} />
             </StorySection>
           </div>

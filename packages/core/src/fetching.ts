@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Pagination } from '@congress/api/types';
 
 // Walk congress.gov pagination (250 per page, up to maxPages) through a generated
@@ -37,35 +37,52 @@ export async function pool<T>(list: T[], n: number, fn: (x: T) => Promise<void>,
   );
 }
 
-export type AsyncState<T> = { data: T | undefined; error: Error | undefined; loading: boolean; refreshing?: boolean };
+export type AsyncState<T> = {
+  data: T | undefined;
+  error: Error | undefined;
+  loading: boolean;
+  refreshing?: boolean;
+  /** Runs the load again, for a "Try again" beside what failed. */
+  retry?: () => void;
+};
+
+type Done<T> = { key: string; run: string; data?: T; error?: Error };
 
 // Run an async loader when deps change; a newer run (or unmount) aborts the older
 // one, so a stale result never lands. Replaces the old alive() checks.
 //
-// deps name what is loaded. `refresh` (useRefresh) loads the same thing again: what was
-// loaded stays, with `refreshing` true, until the new result is in. It never goes in deps,
-// and nothing is kept when deps change, so one page's data can't show on another.
-export function useAsync<T>(load: (signal: AbortSignal) => Promise<T>, deps: unknown[], enabled = true, refresh = 0): AsyncState<T> {
+// deps name what is loaded. `refresh` (useRefresh) and `retry` load the same thing again: what
+// was loaded stays, with `refreshing` true, until the new result is in, and stays after it if
+// that load fails (with the `error` beside it). Neither goes in deps, and nothing is kept when
+// deps change, so one page's data can't show on another. The loader is also given what is
+// kept, for one that loads in parts and can fail in one of them.
+export function useAsync<T>(load: (signal: AbortSignal, kept: T | undefined) => Promise<T>, deps: unknown[], enabled = true, refresh = 0): AsyncState<T> {
   // Results are tagged with the deps they were loaded for; anything else is loading.
   const key = JSON.stringify(deps);
-  const [done, setDone] = useState<{ key: string; refresh: number; data?: T; error?: Error } | null>(null);
+  const [done, setDone] = useState<Done<T> | null>(null);
+  const [retries, setRetries] = useState(0);
+  const run = `${refresh}.${retries}`;
   const loadRef = useRef(load);
+  const doneRef = useRef(done);
   useEffect(() => {
     loadRef.current = load;
+    doneRef.current = done;
   });
   useEffect(() => {
     if (!enabled) return;
     const ctrl = new AbortController();
-    loadRef.current(ctrl.signal).then(
-      (data) => !ctrl.signal.aborted && setDone({ key, refresh, data }),
-      (error) => !ctrl.signal.aborted && setDone({ key, refresh, error: toError(error) }),
+    const kept = doneRef.current?.key === key ? doneRef.current.data : undefined;
+    loadRef.current(ctrl.signal, kept).then(
+      (data) => !ctrl.signal.aborted && setDone({ key, run, data }),
+      (error) => !ctrl.signal.aborted && setDone({ key, run, data: kept, error: toError(error) }),
     );
     return () => ctrl.abort();
-  }, [enabled, key, refresh]);
-  if (!enabled) return { data: undefined, error: undefined, loading: false, refreshing: false };
-  // An error is not kept over a refresh: that is the load being tried again.
-  const current = done?.key === key && (done.refresh === refresh || !done.error) ? done : null;
-  return { data: current?.data, error: current?.error, loading: !current, refreshing: !!current && current.refresh !== refresh };
+  }, [enabled, key, run]);
+  const retry = useCallback(() => setRetries((n) => n + 1), []);
+  if (!enabled) return { data: undefined, error: undefined, loading: false, refreshing: false, retry };
+  // With nothing kept, an error does not last over another run: that is the load being tried again.
+  const current = done?.key === key && (done.run === run || !done.error || done.data !== undefined) ? done : null;
+  return { data: current?.data, error: current?.error, loading: !current, refreshing: !!current && current.run !== run, retry };
 }
 
 // The time when the component mounted (render must stay pure, so not Date.now()).

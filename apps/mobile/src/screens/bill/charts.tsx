@@ -57,7 +57,8 @@ export function ProgressCard({
         <LoadingRows label="Loading amendments…" />
       ) : (
         <>
-          {q.error ? <Notice urgent>{toError(q.error).message}</Notice> : null}
+          {/* With marks from an earlier read, the Amendments tab says the refresh failed. */}
+          {q.error && !q.data ? <Notice urgent>{toError(q.error).message}</Notice> : null}
           {p.amendments.length > 0 ? <AmendmentLegend /> : null}
           <ProgressChart rows={p.rows} actions={p.actions} amendments={p.amendments} />
           {!amendments.length && amendmentCount > 0 && demoKey ? <Note>Amendment marks need an API key; the Amendments tab lists them.</Note> : null}
@@ -81,7 +82,7 @@ export function CosponsorSupport({ bill, cosponsorCount, state: q }: { bill: Bil
   const demoKey = useDemoKey();
   const sponsor = bill.sponsors?.[0];
   if (!sponsor && !cosponsorCount) return null;
-  if (!demoKey && (q.loading || q.error)) return null;
+  if (!demoKey && (q.loading || (q.error && !q.data))) return null;
   return (
     <View style={{ gap: 16 }}>
       <View>

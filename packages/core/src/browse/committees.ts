@@ -580,6 +580,6 @@ export function useHearing({ congress, chamber, jacket }: { congress: number; ch
     };
   }, [h, witnessList, congress, chamber, jacket, now]);
   // A linked meeting that failed to load is not one with no witnesses.
-  const witnessesFailed = meeting.isError && !meeting.currentData ? { error: meeting.error, retry: () => void meeting.refetch() } : undefined;
+  const witnessesFailed = meeting.isError ? { error: meeting.error, retry: () => void meeting.refetch(), kept: !!meeting.currentData } : undefined;
   return { q, m, witnessesFailed, refreshing: q.isFetching && !q.isLoading, refresh: () => refetchAll(q, meeting) };
 }

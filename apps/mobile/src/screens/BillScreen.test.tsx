@@ -659,10 +659,7 @@ describe('BillScreen summaries', () => {
 });
 
 describe('BillScreen after a refresh that failed', () => {
-  test.each([
-    ['the bill', P],
-    ['its actions', `${P}/actions`],
-  ])('keeps the bill when %s cannot be read again, says so, and trying again clears it', async (_, path) => {
+  test.each([['the bill', P]])('keeps the bill when %s cannot be read again, says so, and trying again clears it', async (_, path) => {
     stub = stubFetch(routes());
     await renderWithStore(<BillScreen {...props} />);
     await screen.findByText('At a glance');
@@ -674,5 +671,33 @@ describe('BillScreen after a refresh that failed', () => {
     stub.set(routes());
     await fireEvent.press(screen.getAllByRole('button', { name: 'Try again' })[0]);
     await waitFor(() => expect(screen.queryByText('Couldn’t refresh')).toBeNull());
+  });
+});
+
+describe('BillScreen after one part could not be read again', () => {
+  test.each([
+    ['cosponsors', 'cosponsors', 'Rep. A'],
+    ['amendments', 'amendments', 'Adds a thing'],
+    ['summaries', 'summaries', 'Latest'],
+    ['text', 'text', 'Enrolled'],
+    ['relatedbills', 'related', 'Identical bill'],
+    ['actions', undefined, /Became Public Law No/],
+  ] as const)('%s: its rows stay and it alone says so, with its own Try again', async (path, tab, row) => {
+    stub = stubFetch(routes());
+    await renderWithStore(<BillScreen {...props} tab={tab} />);
+    await waitFor(() => expect(screen.queryAllByText(row, { exact: false }).length).toBeGreaterThan(0));
+    await wait(100);
+    stub.set({ [`${P}/${path}`]: { status: 500, body: { error: 'Part is down' } } });
+    await scrollAndRefresh(screen, act);
+    expect(await screen.findByText('Part is down')).toBeTruthy();
+    await wait(100);
+    expect(screen.getAllByText('Couldn’t refresh')).toHaveLength(1);
+    expect(screen.queryAllByText(row, { exact: false }).length).toBeGreaterThan(0);
+    stub.set({ [`${P}/${path}`]: routes()[`${P}/${path}`] });
+    await wait(50);
+    const before = stub.callsTo(P).length;
+    await fireEvent.press(screen.getByRole('button', { name: 'Try again' }));
+    await waitFor(() => expect(screen.queryByText('Couldn’t refresh')).toBeNull());
+    expect(stub.callsTo(P).length).toBe(before);
   });
 });
