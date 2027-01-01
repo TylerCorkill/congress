@@ -7,10 +7,9 @@ import { ActionList, Button, FactList, Frame, Notice, RecordHero, RecordSection 
 import { MIN_TOUCH, Text, useTheme } from '@congress/ui/native';
 import { openExternal } from '~/components/common';
 import { FrameLink } from '../bill/frames';
-import { CitedText, ScreenScroll, SourceCard, useOpen } from '../kit';
+import { CitedText, Failed, ScreenScroll, SourceCard, useOpen } from '../kit';
 import { KeptRecord, Part, type PartState } from '../refreshFailed';
 import { VoteBody } from '../votes/RollCallScreens';
-import { Failed } from './kit';
 
 // The pieces the record pages are built from (the web's details/pageParts.tsx, and Main from
 // details/shared.tsx), over the `page` data of the @congress/core/browse hooks. A screen built
@@ -188,7 +187,7 @@ export function PageEnd({ more, apiPath }: { more: PageLink; apiPath: string }) 
       <View style={{ minHeight: MIN_TOUCH, alignItems: 'flex-start', justifyContent: 'center' }}>
         <FrameLink text={more.label} onPress={() => open(more.href)} row />
       </View>
-      <SourceCard apiPath={apiPath} framed={false} />
+      <SourceCard apiPath={apiPath} />
     </View>
   );
 }

@@ -224,7 +224,7 @@ function BillBody({ bill, actions, actionsStatus, actionsError, retryActions, ar
             {busy ? 'Refreshing…' : 'Refresh'}
           </Button>
         </View>
-        <SourceCard apiPath={v.apiPath} framed={false} />
+        <SourceCard apiPath={v.apiPath} />
       </VoteBody>
     </StackRows>
   );

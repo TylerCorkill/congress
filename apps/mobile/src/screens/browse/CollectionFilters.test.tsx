@@ -98,7 +98,7 @@ describe('CollectionScreen filters', () => {
     await fireEvent.press(tabs[0]);
     expect(navigator.push).not.toHaveBeenCalled();
     await fireEvent.press(tabs[1]);
-    expect(navigator.push).toHaveBeenCalledWith(expect.stringMatching(/^\/browse\//));
+    expect(navigator.push).toHaveBeenCalledWith(expect.stringMatching(/^\/browse\//), undefined);
   });
 
   test('a long sub-filter is a list to pick from, a short one in the sheet; Done closes it', async () => {
@@ -117,7 +117,7 @@ describe('CollectionScreen filters', () => {
     stub = stubFetch({ 're:^/api/cg/amendment/': { body: { amendments: [], pagination: { count: 0 } } } });
     const { navigator } = await renderWithStore(<CollectionScreen colKey="amendments" params={{}} />);
     await fireEvent.press(screen.getByRole('tab', { name: 'Bills' }));
-    expect(navigator.push).toHaveBeenLastCalledWith('/');
+    expect(navigator.push).toHaveBeenLastCalledWith('/', undefined);
   });
 
   test('a collection with no section has no section tabs and no section in its eyebrow', async () => {
