@@ -319,3 +319,25 @@ describe('frontPageHeadline', () => {
     expect(frontPageHeadline(moment({ date: '2026-12-28' }), '', at('2027-01-02')).meta).toBe('H.R.\u00a01234, December\u00a028,\u00a02026');
   });
 });
+
+describe('a tie the Senate passes', () => {
+  const now = at('2026-12-12');
+  const tied = (over: Partial<VoteRow> = {}) => frontPageMoments([], [], [senateVote({ issue: 'S. 2', yes: 50, no: 50, ...over })], now)[0];
+  const head = (m: Moment, title?: string) => frontPageHeadline(m, title, now).headline.replaceAll('\u00a0', ' ');
+
+  test('says the Vice President broke it, keeping the counts', () => {
+    expect(head(tied(), 'Farm Act')).toBe('Senate passes the Farm Act, 50 to 50, with the Vice President breaking the tie');
+    expect(head(tied())).toBe('Senate passes S. 2, 50 to 50, with the Vice President breaking the tie');
+    const concur = tied({ question: 'On the Motion', title: 'Motion to Concur in the House Amendment to S. 2' });
+    expect(head(concur)).toBe('Senate agrees to House changes to S. 2, 50 to 50, with the Vice President breaking the tie');
+  });
+
+  test('a name that would pass 110 characters with it gives way to the number', () => {
+    const title = 'Agricultural Research and Rural Opportunity Act of 2026';
+    expect(head(tied({ yes: 51, no: 49 }), title)).toBe(`Senate passes the ${title}, 51 to 49`);
+    const h = frontPageHeadline(tied(), title, now);
+    expect(head(tied(), title)).toBe('Senate passes S. 2, 50 to 50, with the Vice President breaking the tie');
+    expect(h.detail).toBe(title);
+    expect(h.headline.length).toBeLessThanOrEqual(110);
+  });
+});
