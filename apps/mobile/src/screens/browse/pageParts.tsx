@@ -8,6 +8,7 @@ import { MIN_TOUCH, Text, useTheme } from '@congress/ui/native';
 import { openExternal } from '~/components/common';
 import { FrameLink } from '../bill/frames';
 import { CitedText, ScreenScroll, SourceCard, useOpen } from '../kit';
+import { KeptRecord } from '../refreshFailed';
 import { VoteBody } from '../votes/RollCallScreens';
 import { Failed } from './kit';
 
@@ -41,7 +42,12 @@ export function Main<T>({
   onRefresh?: () => void;
   children: (d: T) => ReactNode;
 }) {
-  if (!q.isLoading && !q.error && q.data) return <>{children(q.data)}</>;
+  if (!q.isLoading && q.data)
+    return (
+      <KeptRecord error={q.error} onRetry={q.refetch && (() => void q.refetch!())}>
+        {children(q.data)}
+      </KeptRecord>
+    );
   const kind = /^(.+) not found\.$/.exec(notFound)?.[1];
   const heading = title ?? kind ?? 'Record';
   return (

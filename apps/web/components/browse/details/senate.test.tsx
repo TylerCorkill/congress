@@ -147,6 +147,41 @@ describe('NominationView', () => {
   });
 });
 
+describe('NominationView with a long list of names', () => {
+  const many = (total: number, next = false) => ({
+    ...nomRoutes({ nominees: [{ ordinal: 1, positionTitle: 'Captain', organization: 'Army' }] }),
+    [`${N}/1`]: { body: { nominees: Array.from({ length: total }, (_, i) => ({ lastName: `Name ${i + 1}` })), ...(next ? { pagination: { next: 'more' } } : {}) } },
+  });
+  const names = () => screen.queryAllByText(/^Name \d+$/);
+
+  test('draws the first 100, then all of them on request, with the count in both states', async () => {
+    nom(many(150));
+    expect(await screen.findByText('Showing 100 of 150 names')).toBeInTheDocument();
+    expect(names()).toHaveLength(100);
+    await userEvent.setup().click(screen.getByRole('button', { name: 'Show all 150' }));
+    expect(screen.getByText('Showing 150 of 150 names')).toBeInTheDocument();
+    expect(names()).toHaveLength(150);
+    expect(screen.queryByRole('button', { name: /^Show / })).toBeNull();
+    // the button is gone: focus moves to the first name it added
+    expect(screen.getByText('Name 101').closest('li')).toHaveFocus();
+  });
+
+  test('100 names need no count and no button', async () => {
+    nom(many(100));
+    expect(await screen.findByText('Name 100')).toBeInTheDocument();
+    expect(screen.queryByText(/^Showing /)).toBeNull();
+    expect(screen.queryByRole('button', { name: /^Show / })).toBeNull();
+  });
+
+  test('a list longer than what was read says so, and claims no more', async () => {
+    // a page that always has another: 40 pages of 3 names
+    nom(many(3, true));
+    expect(await screen.findByText('Showing 100 of the first 120 names')).toBeInTheDocument();
+    await userEvent.setup().click(screen.getByRole('button', { name: 'Show the first 120' }));
+    expect(screen.getByText('Showing 120 of the first 120 names')).toBeInTheDocument();
+  });
+});
+
 const T = '/api/cg/treaty/119/2';
 const record = (over: object = {}) => ({
   treaty: [

@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useMemo, useRef } from 'react';
+import { useMemo } from 'react';
 import { Button, CountList, DetailLayout, Empty, Frame, LoadingRows, Notice, Pager, RadioGroup, RecordSection, SearchField, Select, VoteList } from '@congress/ui';
 import { currentCongress } from '@congress/core/format';
 import { withParams } from '@congress/core/routes';
@@ -9,8 +9,9 @@ import type { VoteListRow } from '@congress/core/votes';
 import { useVotesView, VOTES_TEXT, type VotesParams } from '@congress/core/views/votes';
 import { CHAMBER_COLOR, CHAMBER_MAP_LEGEND, partyLinePoints, voteMarginBars, votesMapLabel } from '@congress/core/charts/browse';
 import { MarginBars, PartyMap } from '../charts/viz';
+import { Held, keepOnClick, keptRing, useKeptFocus, type Keep } from '../keepFocus';
 import { ChartFigure, CongressPicker, KeyRequired, LegendItems, ListHeader, ListPage, MoreFilters } from '../page';
-import { NothingYet } from '../ui';
+import { PreviousLink } from '../ui';
 
 // /votes: House and Senate roll calls of one session. The data, the words and the actions
 // come from useVotesView (@congress/core/views/votes), which the phone app draws too: the
@@ -30,18 +31,15 @@ export function VotesView(props: VotesParams) {
     ['Latest', latest],
   ];
   const counts = known.flatMap(([label, value]) => (value === undefined ? [] : [{ label, value }]));
-  // The notice's button goes away when pressed, so focus moves to the list's count line.
-  const line = useRef<HTMLParagraphElement>(null);
-  const retryLists = () => {
-    line.current!.focus();
-    v.refresh();
-  };
+  // The notice's button, "Clear filters", the pager's end links and the way back a Congress all
+  // go away when pressed, so focus moves to the list's count line.
+  const { ref: line, keep } = useKeptFocus<HTMLParagraphElement>(v.offset);
 
   return (
     <ListPage>
       <ListHeader title="Votes" blurb={v.intro} />
       {errors.map((e) => (
-        <Notice key={e} tone="danger" action={<Button onPress={retryLists}>{VOTES_TEXT.retry}</Button>}>
+        <Notice key={e} tone="danger" action={<Button onPress={keep(v.refresh)}>{VOTES_TEXT.retry}</Button>}>
           {e}
         </Notice>
       ))}
@@ -71,19 +69,22 @@ export function VotesView(props: VotesParams) {
       )}
 
       <RecordSection title={v.listHeading}>
-        <VoteFilters v={v} session={props.session} />
+        <VoteFilters v={v} session={props.session} keep={keep} />
         {/* Always here, so that a screen reader hears it change. */}
-        <p ref={line} tabIndex={-1} role="status" className="num m-0 text-muted empty:sr-only">
-          {v.countLine}
+        <p ref={line} tabIndex={-1} role="status" className={`num m-0 text-muted empty:sr-only ${keptRing}`}>
+          {/* An empty list's words are here: the line keeps the focus, so it has to show something. */}
+          {loading || v.page.length ? v.countLine : (v.notYet?.words ?? v.emptyText)}
         </p>
         {loading ? (
           <LoadingRows rows={6} label="Loading roll calls…" />
         ) : v.page.length ? (
           <VoteList votes={v.items.map(listVote)} />
-        ) : v.notYet ? (
-          <NothingYet {...v.notYet} />
         ) : (
-          <Empty>{v.emptyText}</Empty>
+          v.notYet && (
+            <div>
+              <PreviousLink to={v.notYet.previous} keep={keep} />
+            </div>
+          )
         )}
         {!loading && <Pager offset={v.offset} size={v.pageSize} total={v.sorted.length} hrefFor={v.pageHref} />}
       </RecordSection>
@@ -113,7 +114,7 @@ const listVote = (r: VoteListRow) => ({
 // ---------- filters ----------
 
 // The page filter and chamber show; Congress, session, result and sort are under "More filters".
-function VoteFilters({ v, session }: { v: View; session: number }) {
+function VoteFilters({ v, session, keep }: { v: View; session: number; keep: Keep }) {
   // How many of the settings inside aren't their default.
   const count = [v.congress !== currentCongress(), !!session, !!v.result, !!v.sort].filter(Boolean).length;
   return (
@@ -127,7 +128,7 @@ function VoteFilters({ v, session }: { v: View; session: number }) {
       }
       summary={
         count > 0 && (
-          <Link href={withParams('/votes', { chamber: v.chamber })} scroll={false} className="inline-flex min-h-11 items-center underline underline-offset-4">
+          <Link href={withParams('/votes', { chamber: v.chamber })} scroll={false} onClick={keepOnClick(keep)} className="inline-flex min-h-11 items-center underline underline-offset-4">
             Clear filters
           </Link>
         )
@@ -174,11 +175,7 @@ function PartyLine({ v }: { v: View }) {
   const points = useMemo(() => partyLinePoints(v.points), [v.points]);
   // Both buttons here go away when pressed, so focus moves to the line that says where the
   // map is. It is always there, so that a screen reader hears it change.
-  const state = useRef<HTMLParagraphElement>(null);
-  const keepFocus = (act: () => void) => () => {
-    state.current!.focus();
-    act();
-  };
+  const { ref: state, keep } = useKeptFocus<HTMLParagraphElement>();
   return (
     <RecordSection title="Where the parties split">
       {v.demoKey ? (
@@ -186,15 +183,15 @@ function PartyLine({ v }: { v: View }) {
       ) : (
         <div className="flex min-w-0 flex-col items-start gap-3">
           <p className="m-0 text-muted">{VOTES_TEXT.mapText}</p>
-          <p ref={state} tabIndex={-1} aria-live="polite" className="num m-0 text-small text-muted focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-solid focus-visible:outline-accent">
+          <p ref={state} tabIndex={-1} aria-live="polite" className={`num m-0 text-small text-muted ${keptRing}`}>
             {v.mapAll ? VOTES_TEXT.mapProgress(points.length, v.mapTotal) : VOTES_TEXT.mapNote}
           </p>
           {!v.mapAll && (
-            <Button variant="primary" onPress={keepFocus(v.mapEveryVote)} isDisabled={v.loading}>
+            <Button variant="primary" onPress={keep(v.mapEveryVote)} isDisabled={v.loading}>
               {VOTES_TEXT.mapButton}
             </Button>
           )}
-          {v.failedCount > 0 && <Notice action={<Button onPress={keepFocus(v.retry)}>{VOTES_TEXT.retry}</Button>}>{VOTES_TEXT.failed(v.failedCount)}</Notice>}
+          {v.failedCount > 0 && <Notice action={<Button onPress={keep(v.retry)}>{VOTES_TEXT.retry}</Button>}>{VOTES_TEXT.failed(v.failedCount)}</Notice>}
           {v.mapAll && points.length > 0 && (
             <div className="w-full min-w-0">
               <PartyMap points={points} legend={CHAMBER_MAP_LEGEND} label={votesMapLabel(points.length)} onSelect={(i) => v.openHref(points[i].href)} />
@@ -219,19 +216,23 @@ function Margins({ v }: { v: View }) {
       {v.loading ? (
         <LoadingRows rows={2} label="Loading tallies…" />
       ) : bars.length ? (
+        <Held className="gap-3">
+          {(keep) => (
         <>
           <MarginBars bars={bars} onSelect={(i) => v.open(known[i])} label={`${bars.length} roll calls by date; bar height is Yes minus No, colored by chamber`} />
           {houseMissing > 0 && !v.demoKey && (
             <p className="m-0 flex flex-wrap items-center gap-3 text-small text-muted">
               {houseMissing.toLocaleString()} House roll calls not charted yet: their tallies load with each vote’s detail.
               {!v.wantAll && (
-                <Button variant="quiet" onPress={v.loadAllHouse}>
+                <Button variant="quiet" onPress={keep(v.loadAllHouse)}>
                   Load every House tally
                 </Button>
               )}
             </p>
           )}
         </>
+          )}
+        </Held>
       ) : v.demoKey ? (
         <KeyRequired what="Charting House margins" />
       ) : (

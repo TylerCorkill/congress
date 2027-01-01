@@ -239,6 +239,8 @@ export function useMember({ id, tab, offset, fp }: MemberParams) {
     demoKey,
     status,
     error: memberQ.error || 'Member not found.',
+    /** A refresh failed: the member and the list on screen are the last ones read. */
+    refreshError: m ? memberQ.error || (listQ.currentData ? listQ.error : undefined) : undefined,
     listQ,
     stale,
     tabHref,

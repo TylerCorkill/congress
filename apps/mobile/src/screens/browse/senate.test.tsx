@@ -245,6 +245,17 @@ const tRoutes = (over: object = {}): StubRoutes => ({
   [`${T}/committees`]: { body: { treatyCommittees: [{ name: 'Committee on Foreign Relations' }] } },
 });
 
+describe('NominationScreen with more names than were read', () => {
+  test('says these are only the first ones', async () => {
+    // a page that always has another: 40 pages of 1 name
+    await nom({
+      ...nomRoutes({ nominees: [{ ordinal: 1, positionTitle: 'Captain' }] }),
+      [`${N}/1`]: { body: { nominees: [{ lastName: 'West' }], pagination: { next: 'more' } } },
+    });
+    expect(await screen.findByText('Showing the first 40 names', {}, { timeout: 15_000 })).toBeTruthy();
+  });
+});
+
 describe('TreatyScreen', () => {
   test('failed committees say so, with another try', async () => {
     stub = stubFetch({ ...tRoutes(), [`${T}/committees`]: { status: 500, body: { error: 'congress.gov is down' } } });
