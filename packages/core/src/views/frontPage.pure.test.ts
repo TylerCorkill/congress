@@ -1,10 +1,10 @@
 import { describe, expect, test } from '@jest/globals';
 import type { BillListItem } from '@congress/api/types';
-import { billListItem, decemberWeekLaws } from '@congress/test-utils/fixtures/bills';
+import { billListItem, decemberWeekLaws, decemberWeekVotedBills } from '@congress/test-utils/fixtures/bills';
 import { decemberWeekHouseVotes } from '@congress/test-utils/fixtures/houseVotes';
 import { decemberWeekSenateVotes } from '@congress/test-utils/fixtures/senate';
 import { houseVoteRow, senateVoteRow, type VoteRow } from '../votes';
-import { frontPageMoments, type Moment } from './frontPage';
+import { frontPageHeadline, frontPageMoments, type Moment } from './frontPage';
 
 const house = decemberWeekHouseVotes.map((v) => houseVoteRow(v, v));
 const senate = decemberWeekSenateVotes.map((v) => senateVoteRow(119, 2, v));
@@ -197,5 +197,125 @@ describe('order and limits', () => {
 
   test('a quiet week', () => {
     expect(frontPageMoments([], [], [], at('2026-12-12'))).toEqual([]);
+  });
+});
+
+describe('frontPageHeadline', () => {
+  const now = at('2026-12-12');
+  const moment = (over: Partial<Exclude<Moment, { kind: 'law' }>> = {}): Moment => ({
+    kind: 'passage',
+    bill: { congress: 119, type: 'hr', number: 1234 },
+    date: '2026-12-11',
+    chamber: 'House',
+    session: 2,
+    roll: 1,
+    yes: 290,
+    no: 130,
+    ...over,
+  });
+  const lawMade: Moment = { kind: 'law', bill: { congress: 119, type: 's', number: 9 }, date: '2026-12-11', law: '119-1' };
+  // No-break spaces read as ordinary ones, to keep the expectations legible.
+  const plain = (s: string) => s.replace(/\u00a0/g, ' ');
+  const head = (m: Moment, title?: string) => plain(frontPageHeadline(m, title, now).headline);
+
+  test('the week of December 11, 2026', () => {
+    const titles = new Map([...decemberWeekLaws, ...decemberWeekVotedBills].map((b) => [`${b.type?.toLowerCase()}/${b.number}`, b.title]));
+    const stories = frontPageMoments(decemberWeekLaws, house, senate, now).map((m) => frontPageHeadline(m, titles.get(`${m.bill.type}/${m.bill.number}`), now));
+    expect(stories.map((s) => [plain(s.headline), s.detail, plain(s.meta)])).toEqual([
+      ['House passes the Farm, Food, and National Security Act of 2026, 376 to 43', undefined, 'H.R. 11270, December 11'],
+      [
+        'Senate agrees to House changes to H.R. 1520, 82 to 14',
+        'Further Continuing Appropriations, Legislative Branch, Military Construction and Veterans Affairs, and Extensions Act, 2027',
+        'H.R. 1520, December 11',
+      ],
+      ['Muhammad Ali American Boxing Revival Act of 2026 becomes law', undefined, 'H.R. 4624, December 10'],
+      [
+        'House agrees to H.Con.Res. 126, 213 to 208',
+        'Directing the President, pursuant to section 5(c) of the War Powers Resolution, to remove United States Armed Forces from hostilities with Iran.',
+        'H.Con.Res. 126, December 10',
+      ],
+    ]);
+  });
+
+  test.each([
+    ['passage', 'House', 'House passes the Farm Act, 290 to 130'],
+    ['passage', 'Senate', 'Senate passes the Farm Act, 290 to 130'],
+    ['agreement', 'House', 'House agrees to Senate changes to the Farm Act, 290 to 130'],
+    ['agreement', 'Senate', 'Senate agrees to House changes to the Farm Act, 290 to 130'],
+    ['override', 'House', 'House votes to override the veto of the Farm Act, 290 to 130'],
+    ['override', 'Senate', 'Senate votes to override the veto of the Farm Act, 290 to 130'],
+  ] as const)('%s in the %s', (kind, chamber, words) => {
+    expect(head(moment({ kind, chamber }), 'Farm Act')).toBe(words);
+  });
+
+  test('a concurrent resolution is agreed to, in either chamber', () => {
+    const bill = { congress: 119, type: 'sconres' as const, number: 4 };
+    expect(head(moment({ bill, chamber: 'Senate' }), 'A concurrent resolution about a thing.')).toBe('Senate agrees to S.Con.Res. 4, 290 to 130');
+  });
+
+  test('a new law has its name first, with no "the"', () => {
+    expect(head(lawMade, 'Skills-Based Federal Contracting Act of 2025.')).toBe('Skills-Based Federal Contracting Act of 2025 becomes law');
+    expect(head(lawMade)).toBe('S. 9 becomes law');
+  });
+
+  test.each(['Farm Act', 'Farm Act.', 'Rocky Act II', 'Farm Act of 2026', 'Farm Act, 2027', 'Farm Act for Fiscal Year 2027', 'Farm Act II of 2026'])(
+    '"%s" is a name',
+    (title) => {
+      expect(head(moment(), title)).toBe(`House passes the ${title.replace(/\.$/, '')}, 290 to 130`);
+      expect(frontPageHeadline(moment(), title, now).detail).toBeUndefined();
+    },
+  );
+
+  test.each([
+    'Farm Bill',
+    'Farm Act Amendments',
+    'Farm Act of the Year',
+    'Impact',
+    'To amend the Farm Act',
+    'A bill to repeal the Farm Act',
+    'A joint resolution to end the Farm Act',
+    'A concurrent resolution on the Farm Act',
+    'An Act to amend the Farm Act',
+    'Making appropriations under the Farm Act',
+    'Providing for consideration of the Farm Act',
+    'Directing a report on the Farm Act',
+    'Expressing support for the Farm Act',
+    'Disapproving a rule under the Farm Act',
+  ])('"%s" is not: the number, with the title below', (title) => {
+    expect(head(moment(), title)).toBe('House passes H.R. 1234, 290 to 130');
+    expect(frontPageHeadline(moment(), title, now).detail).toBe(title);
+  });
+
+  test('a name of 60 characters is used, one of 61 is not', () => {
+    const sixty = `${'x'.repeat(56)} Act`;
+    expect(head(moment(), `${sixty}.`)).toContain(sixty);
+    expect(head(moment(), `y${sixty}`)).toBe('House passes H.R. 1234, 290 to 130');
+  });
+
+  test('a headline over 110 characters uses the number', () => {
+    const m = moment({ kind: 'override', chamber: 'Senate' });
+    const words = 'Senate votes to override the veto of the  Act, 290 to 130'.length;
+    const name = (length: number) => `${'x'.repeat(length - words)} Act`;
+    expect(head(m, name(110))).toHaveLength(110);
+    expect(head(m, name(111))).toBe('Senate votes to override the veto of H.R. 1234, 290 to 130');
+    expect(frontPageHeadline(m, name(111), now).detail).toBe(name(111));
+  });
+
+  test('"the" is not added before a name that starts with an article', () => {
+    for (const title of ['The Farm Act', 'A Better Farm Act', 'An Honest Farm Act']) expect(head(moment(), title)).toBe(`House passes ${title}, 290 to 130`);
+    expect(head(moment(), 'Andean Farm Act')).toBe('House passes the Andean Farm Act, 290 to 130');
+  });
+
+  test('no title: the number and nothing below', () => {
+    expect(frontPageHeadline(moment(), undefined, now)).toEqual({ headline: 'House passes H.R.\u00a01234, 290\u00a0to\u00a0130', meta: 'H.R.\u00a01234, December\u00a011' });
+    expect(frontPageHeadline(moment(), '', now).detail).toBeUndefined();
+  });
+
+  test('the year, read in Eastern time, shows when it is not this one', () => {
+    const meta = (time: string) => plain(frontPageHeadline(moment({ date: '2026-12-28' }), '', Date.parse(time)).meta);
+    // 03:00 on January 1 in UTC is still December 31 in Washington.
+    expect(meta('2027-01-01T03:00:00Z')).toBe('H.R. 1234, December 28');
+    expect(meta('2027-01-01T06:00:00Z')).toBe('H.R. 1234, December 28, 2026');
+    expect(frontPageHeadline(moment({ date: '2026-12-28' }), '', at('2027-01-02')).meta).toBe('H.R.\u00a01234, December\u00a028,\u00a02026');
   });
 });

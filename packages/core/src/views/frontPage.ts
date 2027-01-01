@@ -1,5 +1,6 @@
 import type { BillListItem } from '@congress/api/types';
-import { DAY_MS } from '../format';
+import { DAY_MS, label } from '../format';
+import { NB, sentenceDate } from '../voteSentences';
 import { billRef, citedBill, voteOutcome, type BillRef, type VoteRow } from '../votes';
 
 // The Bills front page's big moments: what Congress did in the last week that it can lead with.
@@ -115,4 +116,52 @@ export function frontPageMoments(laws: BillListItem[], houseVotes: VoteRow[], se
       return !bills.has(key) && !!bills.add(key);
     })
     .slice(0, MOMENTS);
+}
+
+// ---------- headlines ----------
+
+// A title is used as a bill's name when it reads as one: a short "… Act", with or without a
+// number and year after it. Anything else (an official title) is shown below the headline.
+const SHORT_TITLE = /\bAct(?: [IVXL]+)?(?: of \d{4}|, \d{4}| for Fiscal Year \d{4})?$/;
+const OFFICIAL = /^(?:To |(?:A bill|A joint resolution|A concurrent resolution|An act|Making|Providing for|Directing|Expressing|Disapproving)\b)/i;
+const LONGEST_NAME = 60;
+const LONGEST_HEADLINE = 110;
+
+function shortName(title: string): string | null {
+  const name = title.trim().replace(/\.$/, '');
+  return name.length <= LONGEST_NAME && SHORT_TITLE.test(name) && !OFFICIAL.test(name) ? name : null;
+}
+
+// What happened to `x` ("the Farm Act", "H.R. 1520"), in words that claim no more than the record.
+function sentence(m: Moment, x: string, start: string): string {
+  if (m.kind === 'law') return `${start} becomes law`;
+  const count = `${m.yes}${NB}to${NB}${m.no}`;
+  if (m.kind === 'override') return `${m.chamber} votes to override the veto of ${x}, ${count}`;
+  if (m.kind === 'agreement') return `${m.chamber} agrees to ${m.chamber === 'House' ? 'Senate' : 'House'} changes to ${x}, ${count}`;
+  return `${m.chamber} ${CONCURRENT.includes(m.bill.type) ? 'agrees to' : 'passes'} ${x}, ${count}`;
+}
+
+export type Headline = {
+  headline: string;
+  /** The bill's title in full, when the headline names it by number. */
+  detail?: string;
+  /** "H.R. 11270, December 11". */
+  meta: string;
+};
+
+/**
+ * A moment's headline from its bill's title and its vote, by fixed patterns: the same words
+ * whichever side wins. `title` is the bill's (undefined while unknown or not to be had); `now`
+ * decides, in Eastern time, whether the date needs its year.
+ */
+export function frontPageHeadline(moment: Moment, title: string | undefined, now: number): Headline {
+  const number = label(moment.bill.type, moment.bill.number).replace(' ', NB);
+  const meta = `${number}, ${sentenceDate(moment.date, new Date(now)).replace(' ', NB)}`;
+  const name = title ? shortName(title) : null;
+  if (name) {
+    const theName = /^(?:The|A|An) /.test(name) ? name : `the ${name}`;
+    const headline = sentence(moment, theName, name);
+    if (headline.length <= LONGEST_HEADLINE) return { headline, meta };
+  }
+  return { headline: sentence(moment, number, number), ...(title ? { detail: title } : {}), meta };
 }
