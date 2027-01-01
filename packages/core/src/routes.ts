@@ -21,7 +21,9 @@ export const voteHref = (chamber: string, congress: unknown, session: unknown, r
   /senate/i.test(chamber) ? senateVoteHref(congress, session, roll) : houseVoteHref(congress, session, roll);
 export const votesHref = (o: { chamber?: 'house' | 'senate' | ''; congress?: number | string; session?: number | string } = {}) => withParams('/votes', o);
 // congress: the Congress the query is read in, when not the current one.
-export const searchHref = (q: string, congress?: number) => withParams('/search', { q, congress: congress && congress !== currentCongress() ? congress : '' });
+// titles: every bill whose title matches, from `offset`, in place of the search page's sections.
+export const searchHref = (q: string, congress?: number, titles?: { offset?: number }) =>
+  withParams('/search', { q, congress: congress && congress !== currentCongress() ? congress : '', show: titles ? 'titles' : '', offset: titles?.offset || '' });
 export const collectionHref = (key: string, params: Record<string, unknown> = {}) => withParams(`/browse/${key}`, params);
 
 // A bill or amendment reference as a link target (null if it's neither).

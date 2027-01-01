@@ -134,6 +134,13 @@ export function usePooledDetails<T, D>(
 /** Over a record kept on screen because reading it again failed. */
 export const REFRESH_FAILED = 'Couldn’t refresh';
 
+/** Resolves after ms; rejects with an AbortError as soon as signal is aborted. */
+export const sleep = (ms: number, signal?: AbortSignal) =>
+  new Promise<void>((resolve, reject) => {
+    const t = setTimeout(resolve, ms);
+    signal?.addEventListener('abort', () => (clearTimeout(t), reject(Object.assign(new Error('Aborted'), { name: 'AbortError' }))), { once: true });
+  });
+
 export function toError(e: unknown): Error {
   if (e instanceof Error) return e;
   // RTK Query errors: { status, data: { error } } or { status, error }.

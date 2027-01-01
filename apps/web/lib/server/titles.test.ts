@@ -52,7 +52,7 @@ describe('title search', () => {
     await built();
     const res = await search('q=farm');
     expect(res.status).toBe(200);
-    expect(res.body).toMatchObject({ congress: 119, total: 6, closest: true });
+    expect(res.body).toMatchObject({ congress: 119, total: 6, listed: 600, closest: true });
     expect(res.body.bills).toHaveLength(6);
     expect(res.body.bills[0]).toEqual({ type: 'hr', number: '600', title: 'Farm Act 600', introducedDate: '2025-01-03', latestAction: { text: 'Referred', actionDate: '2025-01-04' } });
     expect([res.header('X-Fetched-At'), res.header('X-Cache-TTL')]).toEqual([String(Date.now()), String(DAY / 1000)]);
@@ -110,7 +110,7 @@ describe('title search', () => {
     let list: Item[] = [];
     const calls = upstream(() => list);
     const res = await ready('q=act');
-    expect(res.body).toEqual({ congress: 119, total: 0, closest: false, bills: [] });
+    expect(res.body).toEqual({ congress: 119, total: 0, listed: 0, closest: false, bills: [] });
     expect(res.header('X-Cache-TTL')).toBe(String(SHORT_TTL / 1000));
     expect(calls).toHaveLength(1);
     list = [bill(1)];

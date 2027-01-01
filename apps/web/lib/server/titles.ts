@@ -128,7 +128,8 @@ const whole = (s: string | undefined, fallback: number) => {
 };
 
 /**
- * The route's answer: a page of the bills whose titles match q (a Fetched), or a
+ * The route's answer: a page of the bills whose titles match q (a Fetched, with listed: how
+ * many bills the Congress's list holds), or a
  * FingerprintPending while the Congress's list is being read. fresh reads it again.
  */
 export async function titleSearch(
@@ -144,8 +145,9 @@ export async function titleSearch(
   if (!searchesTitles(query)) throw new HttpError(400, 'Type at least 3 letters or numbers to search titles');
   const list = await cachedOrBuilding(builds, { id: c, key: titlesKey(c), fresh: fresh === '1', keepAlive, build: (b) => buildTitles(c, b), usable });
   if (!('kind' in list)) return list;
-  const { bills, closest } = prepareTitles((list.body as TitleList).bills)(query);
+  const all = (list.body as TitleList).bills;
+  const { bills, closest } = prepareTitles(all)(query);
   const from = whole(offset, 0);
   const size = Math.min(whole(limit, MAX_RESULTS), MAX_RESULTS);
-  return { ...list, body: { congress: c, total: bills.length, closest, bills: bills.slice(from, from + size) } };
+  return { ...list, body: { congress: c, total: bills.length, listed: all.length, closest, bills: bills.slice(from, from + size) } };
 }

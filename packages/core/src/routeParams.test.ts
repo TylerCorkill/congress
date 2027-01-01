@@ -63,6 +63,8 @@ describe('parseCongressParam / parseSearchParams', () => {
   test('parseSearchParams trims q to 300 characters', () => {
     expect(parseSearchParams({ q: 'x'.repeat(400), congress: '117' })).toEqual({ q: 'x'.repeat(300), congress: 117 });
     expect(parseSearchParams({})).toEqual({ q: '', congress: currentCongress() });
+    expect(parseSearchParams({ q: 'farm', show: 'titles', offset: '50' })).toMatchObject({ show: 'titles', offset: 50 });
+    expect(parseSearchParams({ q: 'farm', show: 'other', offset: '50' })).toStrictEqual({ q: 'farm', congress: currentCongress() });
   });
 });
 
