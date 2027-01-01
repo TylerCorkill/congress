@@ -118,7 +118,7 @@ export function DemoBanner() {
 
 // The footer's links: the inset ring in the masthead's text colour.
 const footerLink =
-  'text-on-masthead underline underline-offset-4 outline-hidden focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-solid focus-visible:outline-on-masthead';
+  'max-tablet:inline-flex max-tablet:min-h-11 max-tablet:min-w-6 max-tablet:items-center text-on-masthead underline underline-offset-4 outline-hidden focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-solid focus-visible:outline-on-masthead';
 
 export function Footer() {
   const last = useLastFetched();

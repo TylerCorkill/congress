@@ -10,7 +10,8 @@ import { useOpenTab } from './openTab';
 // The frames beside the bill's story: "At a glance" (useBillPage().facts) and "Related
 // records" (useBillPage().records). Each is left out when it has nothing.
 
-const link = 'underline underline-offset-4';
+// A link of its own, not one in a sentence: 44px tall on a phone.
+const link = 'underline underline-offset-4 max-tablet:inline-flex max-tablet:min-h-11 max-tablet:min-w-6 max-tablet:items-center';
 
 export function BillFrames({ facts, records, tab, setTab }: { facts: BillFact[]; records: LinkedGroup[]; tab: BillTab; setTab: (t: BillTab) => void }) {
   // A count opens its tab.

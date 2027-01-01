@@ -67,7 +67,7 @@ export function DataTableToggle({ table }: { table: () => DataTable }) {
           type="button"
           aria-expanded={open}
           onClick={() => setOpen(!open)}
-          className={open ? 'mt-2' : 'sr-only focus-visible:not-sr-only focus-visible:mt-2'}
+          className={`focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-solid focus-visible:outline-accent ${open ? 'mt-2' : 'sr-only focus-visible:not-sr-only focus-visible:mt-2'}`}
         >
           {text}
         </button>
