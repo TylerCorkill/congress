@@ -17,20 +17,15 @@ import {
   RECORD_LEGEND,
   recordScene,
   recordTable,
-  shareBar,
-  treemapScene,
-  treemapTable,
   type BarRow,
   type MarginBar,
   type MarginVote,
   type PartyPoint,
   type RecordIssueBar,
-  type Tile,
 } from '@congress/core/charts/viz';
 import type { LegendItem } from '@congress/core/charts/scene';
 import { useTheme } from '~/theme';
 import { resolveColor } from './colors';
-import { useChartFontScale } from './draw';
 import { ChartBox, Legend, useChartWidth } from './frame';
 
 // The Browse, /votes and member/fingerprint charts on native, with the web's props
@@ -120,21 +115,6 @@ export function BarRows({ rows, selected = null, onPick, max }: { rows: BarRow[]
   );
 }
 
-export function ShareBar({ rows }: { rows: BarRow[] }) {
-  const t = useTheme();
-  return (
-    <View
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
-      style={{ flexDirection: 'row', height: 12, borderRadius: 6, overflow: 'hidden', backgroundColor: t.colors.surface2, marginTop: 8, marginBottom: 6 }}
-    >
-      {shareBar(rows).map((r) => (
-        <View key={r.key} style={{ width: `${r.share * 100}%`, backgroundColor: resolveColor(r.color, t.colors) }} />
-      ))}
-    </View>
-  );
-}
-
 // ---------- Senate vote margins ----------
 
 export function MarginsChart({ votes, start, end, onSelect }: { votes: MarginVote[]; start: number; end: number; onSelect: (i: number) => void }) {
@@ -159,16 +139,6 @@ export function RecordChart({ issues, onSelect }: { issues: RecordIssueBar[]; on
       <ChartBox scene={scene} onLayout={onLayout} onPage onPick={onSelect} table={() => recordTable({ issues })} />
     </>
   );
-}
-
-// ---------- treemap ----------
-
-export function Treemap({ tiles, selected, onPick, height, label }: { tiles: Tile[]; selected: string | null; onPick: (key: string) => void; height?: number; label?: string }) {
-  const [w, onLayout] = useChartWidth();
-  const scale = useChartFontScale();
-  // Tile names are cut at ~7px a character; larger text cuts sooner.
-  const scene = useMemo(() => (w ? treemapScene({ tiles, selected, height, label }, w, 7 * scale) : null), [tiles, selected, height, label, w, scale]);
-  return <ChartBox scene={scene} onLayout={onLayout} onPick={onPick} table={() => treemapTable({ tiles })} />;
 }
 
 // ---------- monthly counts ----------

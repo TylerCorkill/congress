@@ -3,7 +3,7 @@
 import { useState, type ReactNode } from 'react';
 import { Button, RecordSection } from '@congress/ui';
 import { ShownTables } from '../../charts/core';
-import { KeyRequired, Panel, PanelHead } from '../../page';
+import { KeyRequired } from '../../page';
 
 // Charts above a Browse collection's list. Their data (and VizProps) is
 // @congress/core/browse/viz; these draw it.
@@ -36,24 +36,4 @@ export function ChartSection({ title, blurb, status, hideable = false, children 
   );
 }
 
-// The card of the House roll call map, which nothing reaches (it goes with the old look).
-export function VizCard({ title, blurb, status, actions, children }: { title: string; blurb: string; status?: ReactNode; actions?: ReactNode; children: ReactNode }) {
-  return (
-    <Panel className="flex flex-col gap-3.5">
-      <PanelHead
-        title={title}
-        blurb={blurb}
-        aside={
-          (status || actions) && (
-            <>
-              {status && <span className="num text-small text-muted">{status}</span>}
-              {actions}
-            </>
-          )
-        }
-      />
-      {children}
-    </Panel>
-  );
-}
 export const NeedKey = () => <KeyRequired />;

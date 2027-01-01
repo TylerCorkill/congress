@@ -5,7 +5,7 @@ import * as SafeArea from 'react-native-safe-area-context';
 import { act, fireEvent, renderWithStore, screen, waitFor, within } from '@congress/test-utils/native';
 import { stubFetch, type FetchStub, type StubRoutes } from '@congress/test-utils/fetchStub';
 import { pressInAll, scrollAndRefresh, tapAll } from '@congress/test-utils/fixtures/mobile-helpers';
-import { houseVoteDetail, houseVoteEnvelope, houseVoteListItem, houseVotesEnvelope } from '@congress/test-utils/fixtures/houseVotes';
+import { houseVoteEnvelope, houseVoteListItem, houseVotesEnvelope } from '@congress/test-utils/fixtures/houseVotes';
 import { senateVoteList, senateVoteListItem } from '@congress/test-utils/fixtures/senate';
 import { currentCongress } from '@congress/core/format';
 import { COLLECTIONS } from '@congress/core/browse/collections';
@@ -279,20 +279,6 @@ describe('CollectionScreen states', () => {
 });
 
 describe('collection charts', () => {
-  test('house votes: map every vote', async () => {
-    wide();
-    const items = [houseVoteListItem({ rollCallNumber: 1 }), houseVoteListItem({ rollCallNumber: 2 })];
-    stub = stubFetch({
-      [`/api/cg/house-vote/${C}`]: { body: houseVotesEnvelope(items, { pagination: { count: 200 } }) },
-      're:^/api/cg/house-vote/\\d+/\\d/\\d+$': { body: houseVoteEnvelope(houseVoteDetail()) },
-    });
-    await renderWithStore(<CollectionScreen colKey="house-votes" params={{}} />);
-    await screen.findAllByTestId('collection-row');
-    await fireEvent.press(await screen.findByText(/Map every vote|Map all|Map the/i).catch(() => screen.getAllByRole('button')[0]));
-    await waitFor(() => expect(screen.getByTestId('chart:PartyMap')).toBeTruthy());
-    await fireEvent.press(screen.getByTestId('chart:PartyMap'));
-  });
-
   test('nominations: pipeline, split and margins; phone toggles', async () => {
     const nom = (n: number, over: object = {}) => ({ congress: C, number: n, organization: 'Judiciary', receivedDate: '2025-01-10', latestAction: { actionDate: '2025-02-10', text: 'Confirmed by the Senate.' }, nominationType: { isMilitary: false }, ...over });
     stub = stubFetch({

@@ -6,17 +6,17 @@ import type * as G from '@congress/api/generated';
 import { useNavigator } from '@congress/core/nav';
 import { useAppDispatch, useGetSenateVoteListQuery } from '@congress/core/store';
 import { allPages, pool, useAsync, useNow } from '@congress/core/fetching';
-import { congressStart, fmtDay, lc, todayIso, type PartyKey } from '@congress/core/format';
+import { congressStart, fmtDay, lc, todayIso } from '@congress/core/format';
 import { useNominationPipeline } from '@congress/core/browse/viz';
 import { useBill, useBillPage } from '@congress/core/views/bill';
 import { useMemberFingerprint } from '@congress/core/views/member';
 import { useVotesView } from '@congress/core/views/votes';
 import { useRollCall } from '@congress/core/views/rollCall';
 import type { RollCall, VoteMember, VoteRef } from '@congress/core/votes';
-import { congressBuckets, monthBuckets, reachRows, type FPItem } from '@congress/core/fingerprint';
+import { congressBuckets, monthBuckets, reachRows } from '@congress/core/fingerprint';
 import { progressData, supportData, voteChartRow } from '@congress/core/charts/bill';
-import { calMeetings, houseVotePoints, CHAMBER_COLOR, CHAMBER_MAP_LEGEND, meetingCalendar, meetingCalendarTable, nominationVotes, partyLinePoints, recordIssues, voteMarginBars, votesMapLabel, type CalMeeting } from '@congress/core/charts/browse';
-import { areaTiles, HALF_LINE_NOTE, PARTY_COLOR, type StateTileData } from '@congress/core/charts/fingerprint';
+import { calMeetings, CHAMBER_COLOR, CHAMBER_MAP_LEGEND, meetingCalendar, meetingCalendarTable, nominationVotes, partyLinePoints, recordIssues, voteMarginBars, votesMapLabel, type CalMeeting } from '@congress/core/charts/browse';
+import { HALF_LINE_NOTE, PARTY_COLOR, type StateTileData } from '@congress/core/charts/fingerprint';
 import { STATE_GRID, stateName } from '@congress/core/fingerprint';
 import type { CalendarPick } from '@congress/core/charts/viz';
 import { useTheme } from '~/theme';
@@ -35,9 +35,7 @@ import {
   ProgressChart,
   RecordChart,
   SeatChart,
-  ShareBar,
   SupportChart,
-  Treemap,
   VoteChart,
 } from '.';
 import { Legend } from './frame';
@@ -228,29 +226,6 @@ function BrowseCharts() {
   /* v8 ignore next -- the list only shows the stages, so nothing is ever picked or cleared */
   const stands = useNominationPipeline({ congress, total: 0, showItems: () => {}, clearSignal: 0 });
 
-  // house-votes: the newest 40 roll calls' details
-  const house = useAsync(
-    async (signal) => {
-      const list = (await dispatch(api.endpoints.getHouseVotesByCongress.initiate({ congress, limit: 40 }, sub0)).unwrap()).houseRollCallVotes || [];
-      const out: G.GetHouseVoteByCongressSessionAndVoteNumberApiResponse[] = [];
-      await pool(
-        list,
-        6,
-        async (v) => {
-          out.push(
-            await dispatch(
-              api.endpoints.getHouseVoteByCongressSessionAndVoteNumber.initiate({ congress, session: Number(v.sessionNumber) as 1 | 2, voteNumber: Number(v.rollCallNumber) }, sub0),
-            ).unwrap(),
-          );
-        },
-        signal,
-      );
-      return out;
-    },
-    [congress],
-  );
-  const housePoints = useMemo(() => houseVotePoints(house.data || []), [house.data]);
-
   // daily-record: the newest 20 issues
   const record = useAsync(
     async (signal) => {
@@ -308,9 +283,6 @@ function BrowseCharts() {
       <Section title="How close were the votes? (nominations)">
         {noms.length ? <MarginsChart votes={noms} start={congressStart(congress)} end={Math.min(now, congressStart(congress + 1))} onSelect={(i) => nav.push(noms[i].href)} /> : <Waiting what="Senate votes" />}
       </Section>
-      <Section title="Party-line map (house-votes)">
-        {housePoints.length ? <PartyMap points={housePoints} label="Each House roll call by the share of Democrats and Republicans voting Yea" onSelect={(i) => nav.push(housePoints[i].href)} /> : <Waiting what="House votes" />}
-      </Section>
       <Section title="Pages per issue (daily-record)">
         {issueBars.length ? <RecordChart issues={issueBars} onSelect={(i) => nav.push(issues[i].href)} /> : <Waiting what="issues" />}
       </Section>
@@ -346,25 +318,16 @@ function MemberCharts() {
   const nav = useNavigator();
   const career = useMemberFingerprint({ id: 'S000148', total: 4000, state: 'NY', party: 'D', fp: 0 });
   const one = useMemberFingerprint({ id: 'S000148', total: 4000, state: 'NY', party: 'D', fp: 118 });
-  const [picked, setPick] = useState<string | null>(null);
-  const tiles = useMemo(() => areaTiles(career.items, { scopeNote: 'all his bills' }), [career.items]);
   const reach = useMemo(() => reachRows(career.items), [career.items]);
   const congresses = useMemo(() => congressBuckets(career.items), [career.items]);
   const months = useMemo(() => (one.congress ? monthBuckets(one.items, one.congress, one.now) : []), [one.items, one.congress, one.now]);
   if (!career.items.length) return <Section title="Member fingerprint">{career.q.error ? <Txt tone="danger">{career.q.error.message}</Txt> : <Waiting what="sponsored bills" />}</Section>;
   return (
     <Section title="Member fingerprint · Schumer">
-      <Treemap tiles={tiles} selected={picked} onPick={(k) => setPick(k === picked ? null : k)} label="Bills by policy area, all congresses" />
-      {picked && (
-        <Txt token="small" tone="accent">
-          Picked: {picked}
-        </Txt>
-      )}
       <Txt token="control" weight={600}>
         Where they stand
       </Txt>
       <BarRows rows={reach} max={career.items.length} />
-      <ShareBar rows={reach} />
       <Txt token="control" weight={600}>
         Introduced per Congress
       </Txt>
@@ -380,13 +343,7 @@ function MemberCharts() {
 // ---------- group fingerprint panels (fixtures: the aggregate takes minutes to build) ----------
 
 const AREAS = ['Health', 'Armed Forces and National Security', 'Taxation', 'Crime and Law Enforcement', 'Government Operations and Politics', 'Public Lands and Natural Resources', 'Education', 'Immigration'];
-const FIX_ITEMS: FPItem[] = AREAS.flatMap((area, i) =>
-  Array.from({ length: 60 - i * 6 }, (_, k) => ({ area, stage: k % 9 === 0 ? 'Law' : 'Committee', introduced: '2023-03-01', party: (['D', 'R', 'R', 'D', 'I'] as PartyKey[])[k % 5] }) as FPItem),
-);
-
 function GroupFixtures() {
-  const nav = useNavigator();
-  const tiles = useMemo(() => areaTiles(FIX_ITEMS, { split: true, scopeNote: 'this Congress’s' }), []);
   const rows = AREAS.map((a, i) => ({ key: a, label: a, left: 300 - i * 31, right: 260 - i * 17 }));
   const share = AREAS.map((a, i) => ({ key: a, label: a, value: 0.7 - i * 0.07, mark: 0.5 }));
   const sorted = Object.keys(STATE_GRID).map((_, i) => (i * 7) % 23);
@@ -401,7 +358,6 @@ function GroupFixtures() {
   }));
   return (
     <Section title="Group fingerprint panels (fixtures)">
-      <Treemap tiles={tiles} selected={null} onPick={(k) => nav.push(`/fingerprint/119?area=${encodeURIComponent(k)}`)} height={260} label="Bills by policy area, fixture with party strips" />
       <Txt token="control" weight={600}>
         By party
       </Txt>

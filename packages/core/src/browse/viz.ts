@@ -3,9 +3,9 @@
 import { useMemo, useState } from 'react';
 import { congressApi as api } from '@congress/api/generated';
 import type * as G from '@congress/api/generated';
-import { calMeetings, houseVotePoints, marginsSummary, meetingCalendar, nominationVotes, nomSplits, nomStages, nomStagesTable, recordIssues, type CalMeeting } from '../charts/browse';
+import { calMeetings, marginsSummary, meetingCalendar, nominationVotes, nomSplits, nomStages, nomStagesTable, recordIssues, type CalMeeting } from '../charts/browse';
 import { allPages, pool, toError, useAsync, useNow, useThrottled } from '../fetching';
-import { congressStart, fmtDay, join, lc, ordinal, PAGE_SIZE, todayIso } from '../format';
+import { congressStart, fmtDay, lc, ordinal, todayIso } from '../format';
 import { useAppDispatch, useDemoKey, useGetSenateVoteListQuery } from '../store';
 import { meetingRow } from './collections';
 import { run, sub0 } from './details';
@@ -28,58 +28,6 @@ export type VizProps<T, D> = {
   /** Where the list's page starts: 0 on the newest. */
   offset?: number;
 };
-
-// ---------- House roll calls: party-line map ----------
-
-type HouseVoteDetail = G.GetHouseVoteByCongressSessionAndVoteNumberApiResponse;
-
-export function useHouseVotesViz({ congress, sub, total, details }: Pick<VizProps<unknown, HouseVoteDetail>, 'congress' | 'sub' | 'total' | 'details'>) {
-  const dispatch = useAppDispatch();
-  const demoKey = useDemoKey();
-  const [extra, setExtra] = useState<Map<string, HouseVoteDetail>>(new Map());
-  const [loadingAll, setLoadingAll] = useState<'idle' | 'loading' | 'done'>('idle');
-  const all = useThrottled(useMemo(() => [...details.values(), ...extra.values()], [details, extra]));
-  const points = useMemo(() => houseVotePoints(all), [all]);
-
-  const mapAll = async () => {
-    setLoadingAll('loading');
-    const s = Number(sub) as 1 | 2;
-    const list = await allPages(
-      (offset, limit) =>
-        run<G.GetHouseVotesByCongressApiResponse>(
-          dispatch,
-          sub
-            ? api.endpoints.getHouseVotesByCongressAndSession.initiate({ congress, session: s, offset, limit }, sub0)
-            : api.endpoints.getHouseVotesByCongress.initiate({ congress, offset, limit }, sub0),
-        ),
-      (r) => r.houseRollCallVotes,
-      { maxPages: 12 },
-    );
-    await pool(list, 6, async (v) => {
-      const d = await run<HouseVoteDetail>(
-        dispatch,
-        api.endpoints.getHouseVoteByCongressSessionAndVoteNumber.initiate({ congress, session: Number(v.sessionNumber) as 1 | 2, voteNumber: Number(v.rollCallNumber) }, sub0),
-      );
-      setExtra((m) => new Map(m).set(`${v.sessionNumber}-${v.rollCallNumber}`, d));
-    });
-    setLoadingAll('done');
-  };
-
-  return {
-    demoKey,
-    points,
-    title: 'Party-line map',
-    blurb:
-      'Each dot is a roll call, placed by the share of voting Democrats and Republicans who voted Yea. Consensus votes sit top right; party-line votes in the opposite corners. Click a dot to open it.',
-    label: 'Each House roll call by the share of Democrats and Republicans voting Yea',
-    status: demoKey ? '' : `${points.length.toLocaleString()} of ${total.toLocaleString()} mapped`,
-    /** "Map all N votes": one request per roll call. */
-    canMapAll: !demoKey && total > PAGE_SIZE && loadingAll !== 'done',
-    mapping: loadingAll === 'loading',
-    mapLabel: loadingAll === 'loading' ? 'Loading…' : `Map all ${total.toLocaleString()} votes`,
-    mapAll,
-  };
-}
 
 // ---------- nominations: pipeline + Senate vote margins ----------
 

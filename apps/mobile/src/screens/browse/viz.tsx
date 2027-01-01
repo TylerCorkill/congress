@@ -1,15 +1,14 @@
 import { useEffect, useState, type ComponentType, type ReactNode } from 'react';
 import { AccessibilityInfo, View } from 'react-native';
 import { meetingCalendarTable } from '@congress/core/charts/browse';
-import { NOMINATION_PIPELINE, useHouseVotesViz, useMeetingsViz, useNominationMargins, useNominationPipeline, useRecordViz, type VizProps } from '@congress/core/browse/viz';
+import { NOMINATION_PIPELINE, useMeetingsViz, useNominationMargins, useNominationPipeline, useRecordViz, type VizProps } from '@congress/core/browse/viz';
 import { useNavigator } from '@congress/core/nav';
 import { useDemoKey } from '@congress/core/store';
 import { toError } from '@congress/core/fetching';
 import { BarList, Button, ErrorBox as ErrorMessage, Loading, MeetingCalendar, RecordSection, SegmentedControl, Select, type ListRecord } from '@congress/ui';
-import { Text, useTheme } from '@congress/ui/native';
-import { MarginsChart, PartyMap, RecordChart, TableToggle } from '~/charts';
+import { Text } from '@congress/ui/native';
+import { MarginsChart, RecordChart, TableToggle } from '~/charts';
 import { KeyRequired, NeedsKey } from '../kit';
-import { Panel, PanelHead } from './kit';
 import { MeetingRow } from './layouts';
 
 // The charts above a Browse collection's list (the web's components/browse/viz), keyed
@@ -43,29 +42,6 @@ function ChartSection({ title, blurb, status, hideable = false, children }: { ti
       ) : null}
       {hidden ? null : <View style={{ gap: 12 }}>{children}</View>}
     </RecordSection>
-  );
-}
-
-// ---------- House roll calls ----------
-
-function HouseVotesViz({ congress, sub, total, details }: VizProps<unknown, never>) {
-  const nav = useNavigator();
-  const v = useHouseVotesViz({ congress, sub, total, details });
-  return (
-    <Panel>
-      <PanelHead title={v.title} blurb={v.blurb} />
-      {v.status ? (
-        <Text token="small" tone="muted" num>
-          {v.status}
-        </Text>
-      ) : null}
-      {v.canMapAll && (
-        <Button variant="primary" isDisabled={v.mapping} onPress={() => void v.mapAll()} style={{ alignSelf: 'flex-start' }}>
-          {v.mapLabel}
-        </Button>
-      )}
-      {v.demoKey ? <KeyRequired /> : <PartyMap points={v.points} label={v.label} onSelect={(i) => nav.push(v.points[i].href)} />}
-    </Panel>
   );
 }
 
@@ -230,7 +206,6 @@ function RecordViz({ details, offset }: VizProps<unknown, never>) {
 
 /** Charts above a collection's list, by collection key. */
 export const COLLECTION_VIZ: Record<string, Viz> = {
-  'house-votes': viz(HouseVotesViz),
   nominations: viz(NominationsViz),
   meetings: viz(MeetingsViz),
   'daily-record': viz(RecordViz),

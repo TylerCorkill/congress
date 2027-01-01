@@ -10,7 +10,6 @@ jest.mock('@congress/core/browse/viz', () => {
   const actual = jest.requireActual<typeof import('@congress/core/browse/viz')>('@congress/core/browse/viz');
   return {
     ...actual,
-    useHouseVotesViz: jest.fn(actual.useHouseVotesViz),
     useNominationPipeline: jest.fn(actual.useNominationPipeline),
     useNominationMargins: jest.fn(actual.useNominationMargins),
     useMeetingsViz: jest.fn(actual.useMeetingsViz),
@@ -28,39 +27,6 @@ const render = (key: string, over: object = {}) => {
   const Viz = COLLECTION_VIZ[key];
   return renderWithStore(<Viz {...props} {...over} />);
 };
-
-describe('House roll-call map', () => {
-  const state = (over: object = {}) => ({ title: 'Party-line map', blurb: 'Each vote a dot', status: '', canMapAll: false, mapping: false, mapLabel: 'Map every vote', mapAll: jest.fn(), demoKey: false, points: [{ href: '/house-vote/119/1/5' }], label: 'Votes', ...over });
-
-  test('a status line shows only when there is one', async () => {
-    hook('useHouseVotesViz').mockReturnValue(state({ status: '12 of 40 mapped' }));
-    await render('house-votes');
-    expect(screen.getByText('12 of 40 mapped')).toBeTruthy();
-    hook('useHouseVotesViz').mockReturnValue(state());
-    await render('house-votes');
-    expect(screen.queryByText('12 of 40 mapped')).toBeNull();
-  });
-
-  test('"Map every vote" runs the mapping and is disabled while it runs; a dot opens its vote', async () => {
-    const mapAll = jest.fn();
-    hook('useHouseVotesViz').mockReturnValue(state({ canMapAll: true, mapAll }));
-    const { navigator } = await render('house-votes');
-    await fireEvent.press(screen.getByText('Map every vote'));
-    expect(mapAll).toHaveBeenCalledTimes(1);
-    await fireEvent.press(screen.getByTestId('chart:PartyMap'));
-    expect(navigator.push).toHaveBeenCalledWith('/house-vote/119/1/5');
-    hook('useHouseVotesViz').mockReturnValue(state({ canMapAll: true, mapAll, mapping: true }));
-    await render('house-votes');
-    expect(screen.getByRole('button', { name: 'Map every vote' }).props.accessibilityState?.disabled).toBe(true);
-  });
-
-  test('on the demo key the map is replaced by a key notice', async () => {
-    hook('useHouseVotesViz').mockReturnValue(state({ demoKey: true }));
-    await render('house-votes');
-    expect(screen.queryByTestId('chart:PartyMap')).toBeNull();
-    expect(screen.getByText(/needs a congress.gov API key/)).toBeTruthy();
-  });
-});
 
 describe('nominations by stage', () => {
   const bar = (label: string, over: object = {}) => ({ id: label, label, value: 3, disabled: false, ...over });

@@ -7,7 +7,6 @@ import { countTicks, fmtUTC, g, line, pct, r1, rect, text, timeTicks, type Color
 //   barRows:          labelled horizontal bars (nomination pipeline, bill stages): plain layout data
 //   marginsScene:     Senate nomination votes by date and margin
 //   recordScene:      Congressional Record pages per issue, stacked by section
-//   treemapScene:     sponsored bills by policy area (optional party strip per tile)
 //   monthBarsScene:   a small count-per-month bar strip
 //   congressBarsScene: the same per Congress
 // Each has a *Table for the data-table fallback.
@@ -147,12 +146,6 @@ export function barRows(rows: BarRow[], max?: number) {
   const top = max ?? Math.max(1, ...rows.map((r) => r.n));
   return rows.map((r) => ({ ...r, fill: r.n ? Math.max(0.006, r.n / top) : 0 }));
 }
-/** ShareBar's segments: each row's share of the total. */
-export function shareBar(rows: BarRow[]) {
-  const total = rows.reduce((n, r) => n + r.n, 0) || 1;
-  return rows.map((r) => ({ ...r, share: r.n / total }));
-}
-
 // ---------- Senate vote margins ----------
 
 export type MarginVote = { t: number; margin: number; kind: 'confirm' | 'cloture'; passed: boolean; tip: Tip };
@@ -300,106 +293,6 @@ export function recordTable({ issues }: { issues: RecordIssueBar[] }): DataTable
     columns: ['Issue', 'Date', ...RECORD_SECTIONS.map(([, n]) => n)],
     rows: issues.map((d) => [d.label, d.short, ...RECORD_SECTIONS.map(([k]) => d.pages[k] || 0)]),
     numeric: [false, false, ...RECORD_SECTIONS.map(() => true)],
-  };
-}
-
-// ---------- treemap ----------
-
-// split: the tile's count by sponsor party, drawn as a thin D/R/I strip along its foot.
-export type Tile = { key: string; name: string; n: number; tip: Tip; split?: { D: number; R: number; I: number } };
-type Placed = Tile & { a: number; x: number; y: number; w: number; h: number };
-
-// Squarified treemap layout (Bruls et al.): items sorted by value, descending.
-export function squarify(items: Tile[], x: number, y: number, w: number, h: number): Placed[] {
-  const total = items.reduce((n, d) => n + d.n, 0) || 1;
-  let rest = items.map((d) => ({ ...d, a: (d.n / total) * w * h, x: 0, y: 0, w: 0, h: 0 }));
-  const out: Placed[] = [];
-  const worst = (row: Placed[], side: number) => {
-    const sum = row.reduce((n, d) => n + d.a, 0);
-    const max = Math.max(...row.map((d) => d.a));
-    const min = Math.min(...row.map((d) => d.a));
-    return Math.max((side * side * max) / (sum * sum), (sum * sum) / (side * side * min));
-  };
-  while (rest.length) {
-    const side = Math.min(w, h);
-    const row = [rest[0]];
-    let i = 1;
-    while (i < rest.length && worst([...row, rest[i]], side) <= worst(row, side)) row.push(rest[i++]);
-    const thick = row.reduce((n, d) => n + d.a, 0) / side;
-    let off = 0;
-    for (const d of row) {
-      const len = d.a / thick;
-      out.push(w >= h ? { ...d, x, y: y + off, w: thick, h: len } : { ...d, x: x + off, y, w: len, h: thick });
-      off += len;
-    }
-    if (w >= h) {
-      x += thick;
-      w -= thick;
-    } else {
-      y += thick;
-      h -= thick;
-    }
-    rest = rest.slice(i);
-  }
-  return out;
-}
-
-export const TREEMAP_LABEL = 'Sponsored bills by policy area';
-export type TreemapProps = { tiles: Tile[]; selected: string | null; height?: number; label?: string };
-
-// A tile's count split by party: D, R, I left to right.
-function partyStrip(x: number, y: number, w: number, split: { D: number; R: number; I: number }): Mark | null {
-  const total = split.D + split.R + split.I;
-  if (!total) return null;
-  let at = x;
-  const marks: Mark[] = [];
-  for (const p of ['D', 'R', 'I'] as const) {
-    const len = (split[p] / total) * w;
-    if (len > 0) marks.push(rect(r1(at), r1(y), r1(len), 4, { style: { fill: `var(--c-${p})` } }));
-    at += len;
-  }
-  return g(marks, { hidden: true });
-}
-
-/** Tile text: the name cut to fit `w` at ~7.5px a character, 13px bold (`charW` scales it for larger text). */
-export const fitName = (name: string, w: number, charW = 7.5) => {
-  const maxChars = Math.floor((w - 16) / charW);
-  return name.length > maxChars ? name.slice(0, maxChars - 1) + '…' : name;
-};
-
-export function treemapScene({ tiles, selected, height = 240, label = TREEMAP_LABEL }: TreemapProps, w: number, charW = 7.5): Scene<string> {
-  const rects = squarify(
-    tiles.filter((t) => t.n > 0),
-    0,
-    0,
-    w,
-    height,
-  );
-  const targets: Target<string>[] = [];
-  const marks = rects.map((r, i) => {
-    const op = 0.55 - (0.4 * i) / Math.max(1, rects.length - 1);
-    const sel = r.key === selected;
-    const inner: Mark[] = [
-      rect(r1(r.x + 1), r1(r.y + 1), r1(Math.max(0, r.w - 2)), r1(Math.max(0, r.h - 2)), {
-        rx: 4,
-        style: { fill: 'var(--mark)', fillOpacity: r1(op * 100) / 100, ...(sel ? { stroke: 'var(--text)', strokeWidth: 2 } : {}) },
-      }),
-    ];
-    const strip = r.split && r.w > 40 && r.h > 52 ? partyStrip(r.x + 9, r.y + r.h - 12, r.w - 18, r.split) : null;
-    if (strip) inner.push(strip);
-    if (r.w > 64 && r.h > 34) inner.push(text(r1(r.x + 9), r1(r.y + 19), fitName(r.name, r.w, charW), 'lbl'), text(r1(r.x + 9), r1(r.y + 34), String(r.n), 'tick', undefined, { fill: 'var(--text)' }));
-    return g(inner, { target: targets.push({ tip: r.tip, pick: r.key }) - 1 });
-  });
-  return { w, h: height, label, marks, targets };
-}
-
-export function treemapTable({ tiles }: { tiles: Tile[] }): DataTable {
-  const split = tiles.some((t) => t.split);
-  return {
-    caption: 'Bills by policy area',
-    columns: ['Policy area', 'Bills', ...(split ? ['D', 'R', 'I'] : [])],
-    rows: tiles.filter((t) => t.n > 0).map((t) => [t.name, t.n, ...(split && t.split ? [t.split.D, t.split.R, t.split.I] : split ? ['', '', ''] : [])]),
-    numeric: [false, true, ...(split ? [true, true, true] : [])],
   };
 }
 

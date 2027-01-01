@@ -230,7 +230,6 @@ describe('MemberScreen', () => {
     expect(navigator.push).toHaveBeenLastCalledWith('/fingerprint/119?state=OR&party=D', undefined);
     expect(screen.getByRole('header', { name: 'Where they stand' })).toBeTruthy();
     expect(screen.getByRole('header', { name: 'Introduced per Congress' })).toBeTruthy();
-    expect(screen.queryByTestId('chart:Treemap')).toBeNull();
   });
 
   test('the Cosponsored tab', async () => {
