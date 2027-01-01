@@ -58,6 +58,11 @@ const press = (el: Parameters<typeof fireEvent.press>[0], x: number, y: number) 
 describe('SceneView', () => {
   afterEach(() => act(() => hideChartTip()));
 
+  test('the pressable over a chart is hidden from TalkBack, which would find it nameless', async () => {
+    await render(<View testID="wrap"><SceneView scene={scene} /></View>);
+    expect(pressable().props.importantForAccessibility).toBe('no-hide-descendants');
+  });
+
   test('draws every mark kind', async () => {
     const { toJSON } = await render(<View testID="wrap"><SceneView scene={scene} /></View>);
     const json = JSON.stringify(toJSON());

@@ -78,7 +78,7 @@ export function ShareButton({ href, title, testID = 'share-button' }: { href?: s
       accessibilityLabel="Share"
       accessibilityHint="Shares a link to this page on the web"
       hitSlop={slopFor(size)}
-      style={({ pressed }) => ({ minWidth: MIN_TOUCH, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
+      style={({ pressed }) => ({ minWidth: MIN_TOUCH, minHeight: MIN_TOUCH, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
     >
       <Icon name={{ ios: 'square.and.arrow.up', android: 'share', web: 'share' }} tintColor={t.colors.onMasthead} size={size} />
     </Pressable>

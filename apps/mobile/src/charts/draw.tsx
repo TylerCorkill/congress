@@ -169,6 +169,8 @@ export function SceneView<P>({ scene, onPick, onPage = false }: { scene: Scene<P
   return (
     <Pressable
       accessible={false}
+      // Android still offers a pressable view to TalkBack, with no name: the chart's words are its sibling's
+      importantForAccessibility="no-hide-descendants"
       onPress={(e) => {
         const { locationX: x, locationY: y, pageX, pageY } = e.nativeEvent;
         if (scrub && x >= scrub.x - SLOP && x <= scrub.x + scrub.width + SLOP && y >= scrub.y && y <= scrub.y + scrub.height) {

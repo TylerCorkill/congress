@@ -84,10 +84,13 @@ export function useOpen() {
 }
 
 /** A link inside running text: accent, underlined. external adds ↗︎ and opens the browser. */
-export function TextLink({ href, children, token, weight = 500, external = false, testID }: { href: string; children: ReactNode; token?: TypeToken; weight?: TextProps['weight']; external?: boolean; testID?: string }) {
+// A link on a line of its own is a control, so it is 44 tall; one inside a sentence isn't.
+const ALONE = { alignSelf: 'flex-start', minHeight: MIN_TOUCH, paddingVertical: 10 } as const;
+
+export function TextLink({ href, children, token, weight = 500, external = false, alone = false, testID }: { href: string; children: ReactNode; token?: TypeToken; weight?: TextProps['weight']; external?: boolean; alone?: boolean; testID?: string }) {
   const open = useOpen();
   return (
-    <Text token={token} weight={weight} tone="accent" accessibilityRole="link" onPress={() => open(href)} testID={testID} style={{ textDecorationLine: 'underline' }}>
+    <Text token={token} weight={weight} tone="accent" accessibilityRole="link" onPress={() => open(href)} testID={testID} style={[{ textDecorationLine: 'underline' }, alone && ALONE]}>
       {children}
       {external ? ' ↗︎' : ''}
     </Text>
