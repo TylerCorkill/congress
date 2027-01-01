@@ -9,6 +9,7 @@ import { toError } from '@congress/core/fetching';
 import { keepOnClick, useKeptFocus, useLandFocus, type Keep } from '../keepFocus';
 import { CongressPicker, FilterChips, ListPage, MoreFilters, PageHeader } from '../page';
 import { PreviousLink } from '../ui';
+import { FrontLeadStory, FrontStories } from './bills/FrontPage';
 
 // The Bills list. Data, params and filters come from useBillsView (@congress/core/views/bills).
 
@@ -16,7 +17,7 @@ const linkRing = 'focus-visible:outline-3 focus-visible:outline-offset-3 focus-v
 
 export function BillsView(props: BillsParams) {
   const v = useBillsView(props);
-  const { congress, offset, limit, query, total, stale, rows } = v;
+  const { congress, offset, limit, query, total, stale, rows, frontPage } = v;
   // the whole Congress's totals, over the first page only
   const soFar = useCongressCounts(congress, { skip: offset > 0 });
   // Chips, "Clear", the pager's end links and the way back a Congress all take themselves away.
@@ -42,15 +43,18 @@ export function BillsView(props: BillsParams) {
 
   return (
     <ListPage>
-      {/* From 1100px the frame is top right beside the title; below, between it and the list. */}
+      {/* From 1100px the frame is top right beside the title, or beside the front page's lead,
+          which takes the title's place; below, it follows it. */}
       <div className="grid grid-cols-1 items-start gap-6 desktop:grid-cols-[minmax(0,1fr)_350px] desktop:gap-16">
-        <PageHeader title="Bills" />
+        {frontPage.lead ? <FrontLeadStory lead={frontPage.lead} /> : <PageHeader title="Bills" />}
         {soFar && (
           <Frame title={soFar.title}>
             <CountList counts={soFar.counts} />
           </Frame>
         )}
       </div>
+      {frontPage.loading && <LoadingRows rows={3} label="Loading recent votes and laws" />}
+      {frontPage.more.length > 0 && <FrontStories stories={frontPage.more} />}
 
       <section aria-label="Results" className="flex min-w-0 flex-col gap-5">
         <h2 className="text-section">Latest on bills</h2>

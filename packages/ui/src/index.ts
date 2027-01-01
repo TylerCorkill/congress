@@ -54,6 +54,7 @@ export { PageTitle } from './PageTitle';
 export type { PageTitleProps } from './PageTitle';
 export { RecordHero } from './RecordHero';
 export type { RecordHeroProps } from './RecordHero';
+export { heroTitleSize } from './RecordHero.types';
 export { CountList } from './CountList';
 export type { Count, CountListProps } from './CountList';
 export { DetailLayout, FactList, Frame, RecordSection, shownFacts } from './RecordPage';
