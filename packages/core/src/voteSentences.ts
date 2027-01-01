@@ -6,7 +6,7 @@
 import { PARTY_NAME } from './format';
 import { voteOutcome, type PartyTotals } from './votes';
 
-const NB = '\u00a0';
+export const NB = '\u00a0';
 
 export type StatusVote = {
   chamber: 'House' | 'Senate';
