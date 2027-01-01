@@ -8,7 +8,7 @@ import { useFingerprintView, type FingerprintParams } from '@congress/core/views
 import { BarList, Button, ComboBox, LinkButton, Loading, Notice, Pager, ProgressBar, RecordList, RecordSection, Select, StatTiles, type ListRecord } from '@congress/ui';
 import { keepTags, MIN_TOUCH, Text, useLargeText, useTheme } from '@congress/ui/native';
 import { MonthBars } from '~/charts';
-import { ago, KeyRequired, NothingYet, PageHeader, Panel, ScreenScroll, useClock, useKeepPlace, useOpen, useScrollTo } from '../kit';
+import { ago, KeyRequired, NothingYet, PageHeader, ScreenScroll, useClock, useKeepPlace, useOpen, useScrollTo } from '../kit';
 import { FingerprintMembers, FingerprintSections } from './sections';
 
 // /fingerprint/{congress}?party=&state=&chamber=&area=&offset=: the legislative
@@ -109,7 +109,7 @@ function FingerprintBody({ v }: { v: V }) {
     return (
       <>
         {top}
-        <Panel>
+        <View style={{ gap: 14 }}>
           {progress?.total ? (
             <ProgressBar
               label={`Building the ${cName}’s fingerprint from each member’s sponsored bills…`}
@@ -125,7 +125,7 @@ function FingerprintBody({ v }: { v: V }) {
               The first load of a Congress reads every member’s sponsored legislation from congress.gov, which can take ten minutes; you can leave this screen and come back. After that it’s cached on the server ({congress === currentCongress() ? 'for a day' : 'for 30 days'}).
             </Text>
           ) : null}
-        </Panel>
+        </View>
       </>
     );
 
@@ -133,9 +133,7 @@ function FingerprintBody({ v }: { v: V }) {
     return (
       <>
         {top}
-        <Panel>
-          <NothingYet {...v.notYet} />
-        </Panel>
+        <NothingYet {...v.notYet} />
       </>
     );
 

@@ -50,7 +50,7 @@ export function SenateVoteScreen(props: { congress: number; session: number; rol
                 <MemberVoteList key={`${props.congress}/${props.session}/${roll}`} members={data.members} note={demoKey ? 'Senators link to their member pages with an API key (matching them needs the member list).' : undefined} />
               </RecordSection>
               <VoteEnd roll={roll} last={v.last} href={v.rollHref} source={data.source} sourceLabel="Open on senate.gov" />
-              <SourceCard apiPath={v.apiPath} senate framed={false} />
+              <SourceCard apiPath={v.apiPath} senate />
             </>
           )}
         </VoteBody>
@@ -95,7 +95,7 @@ export function HouseVoteScreen(props: { congress: number; session: 1 | 2; roll:
                 )}
               </RecordSection>
               <VoteEnd roll={roll} last={h.last} href={h.rollHref} source={v.sourceDataURL} sourceLabel="Clerk XML" />
-              <SourceCard apiPath={h.apiPath} framed={false} />
+              <SourceCard apiPath={h.apiPath} />
             </>
           )}
         </VoteBody>

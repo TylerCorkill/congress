@@ -1,13 +1,12 @@
-import { useMemo } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { View } from 'react-native';
 import { uniqActions } from '@congress/core/browse/details';
 import { day, join, PARTY_ONE, partyKey, STATES, personName } from '@congress/core/format';
 import { splitColumns } from '@congress/core/memberList';
 import { memberHref } from '@congress/core/routes';
-import { ActionList, Empty } from '@congress/ui';
+import { ActionList, Empty, RecordSection } from '@congress/ui';
 import { Text, useLargeText, useTheme } from '@congress/ui/native';
-import { CitedText, RowLink } from '../kit';
-import { ListPanel, PanelState } from './kit';
+import { CitedText, PanelState, RowLink } from '../kit';
 
 // Pieces several Browse detail screens share (the web's details/shared.tsx and common.tsx).
 
@@ -19,6 +18,19 @@ type ActionItem = {
   committee?: { name?: string | null } | null;
   sourceSystem?: { name?: string | null } | null;
 };
+
+/** A section under a rule, for lists: no card. `aside` sits under the heading. */
+function ListPanel({ title, aside, children }: { title: string; aside?: ReactNode; children: ReactNode }) {
+  const t = useTheme();
+  return (
+    <View style={{ borderTopWidth: 1, borderTopColor: t.colors.borderStrong, paddingTop: 20 }}>
+      <RecordSection title={title}>
+        {aside}
+        <View>{children}</View>
+      </RecordSection>
+    </View>
+  );
+}
 
 /**
  * The Actions panel: date, then the text with its citations linked, newest first as the API gives

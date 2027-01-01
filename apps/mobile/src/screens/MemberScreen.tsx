@@ -200,7 +200,7 @@ function MemberBody({ v }: { v: V }) {
           </View>
         )}
       </DetailLayout>
-      <SourceCard apiPath={`member/${id}`} framed={false} />
+      <SourceCard apiPath={`member/${id}`} />
     </VoteBody>
   );
 }

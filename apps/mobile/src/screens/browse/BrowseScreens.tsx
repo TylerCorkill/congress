@@ -11,8 +11,7 @@ import { useAnnounce } from '~/announce';
 import { hideChartTip } from '~/charts';
 import { openExternal } from '~/components/common';
 import { useKeepRow, VIEWABLE } from '../keepRow';
-import { DemoBanner, FilterPanel, FiltersButton, Footer, NothingYet, Sheet, STACK_FROM } from '../kit';
-import { useGo } from './kit';
+import { DemoBanner, FilterPanel, FiltersButton, Footer, NothingYet, Sheet, STACK_FROM, useOpen } from '../kit';
 import { layoutItems, type LayoutItem } from './layouts';
 import { COLLECTION_VIZ } from './viz';
 import { useSideInsets } from '~/insets';
@@ -64,11 +63,11 @@ export function HubScreen() {
 
 /** The section's list tabs (the web's SectionTabs), the current one marked. */
 function SectionTabs({ colKey }: { colKey: string }) {
-  const go = useGo();
+  const open = useOpen();
   const section = sectionOfCollection(colKey);
   if (!section || section.tabs.length < 2) return null;
   return (
-    <Tabs selectedKey={colKey} onSelectionChange={(k) => go(section.tabs.find((x) => (x.collection ?? x.href) === k)!.href)}>
+    <Tabs selectedKey={colKey} onSelectionChange={(k) => open(section.tabs.find((x) => (x.collection ?? x.href) === k)!.href)}>
       <TabList aria-label={`${section.name} lists`}>
         {section.tabs.map((x) => (
           <Tab key={x.href} id={x.collection ?? x.href}>

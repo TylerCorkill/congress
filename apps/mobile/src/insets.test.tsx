@@ -6,6 +6,7 @@ import { act, renderWithStore, screen } from '@congress/test-utils/native';
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import { parseBillsParams, parseMembersParams, parseVotesParams } from '@congress/core/routeParams';
 import { colors } from '@congress/ui/tokens';
+import { measureTop } from './insets';
 import { NotFound, RouteStub } from './RouteStub';
 import { BillsScreen } from './screens/BillsScreen';
 import { CollectionScreen, HubScreen } from './screens/browse/BrowseScreens';
@@ -65,4 +66,12 @@ describe('side insets', () => {
     );
     expect(screen.getByRole('header', { name: 'Filters' }).parent!.parent).toHaveStyle(sides);
   });
+});
+
+test('measureTop gives how far down the window a mounted view starts', () => {
+  const set = jest.fn();
+  measureTop(null, set);
+  expect(set).not.toHaveBeenCalled();
+  measureTop({ measureInWindow: (done) => done(0, 108) }, set);
+  expect(set).toHaveBeenCalledWith(108);
 });

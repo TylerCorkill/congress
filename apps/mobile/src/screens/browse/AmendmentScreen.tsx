@@ -7,9 +7,8 @@ import { DetailLayout, LoadingRows, RecordHero, RecordSection, VoteTotals } from
 import { Text, useTheme } from '@congress/ui/native';
 import { ExtLinks } from '~/components/common';
 import { FrameLink } from '../bill/frames';
-import { ScreenScroll, useOpen } from '../kit';
+import { PanelState, ScreenScroll, useOpen } from '../kit';
 import { VoteBody } from '../votes/RollCallScreens';
-import { PanelState } from './kit';
 import { GlanceFrame, HeroActions, History, Main, PageEnd } from './pageParts';
 import { MemberCards } from './parts';
 import { RollCallsPanel } from './RollCalls';

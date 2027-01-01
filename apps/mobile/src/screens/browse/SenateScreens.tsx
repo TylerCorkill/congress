@@ -6,9 +6,8 @@ import { splitColumns } from '@congress/core/memberList';
 import { Button, DetailLayout, Frame, LoadingRows, Notice, ProgressSteps, RecordHero, RecordSection, type ProgressStep } from '@congress/ui';
 import { MIN_TOUCH, Text, useLargeText, useTheme } from '@congress/ui/native';
 import { SafeHtml } from '~/components/SafeHtml';
-import { ScreenScroll, useOpen } from '../kit';
+import { PanelState, ScreenScroll, useOpen } from '../kit';
 import { VoteBody } from '../votes/RollCallScreens';
-import { PanelState } from './kit';
 import { GlanceFrame, HeroActions, History, linkGroups, LinksFrame, Main, PageEnd } from './pageParts';
 import { RollCallsPanel } from './RollCalls';
 

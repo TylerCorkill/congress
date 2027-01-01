@@ -4,18 +4,20 @@ import type { ScrollViewInstance } from 'react-native';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { citationSegments } from '@congress/core/citations';
+import { toError } from '@congress/core/fetching';
 import { useNavigator } from '@congress/core/nav';
 import { congressesSince, congressFirstYear, currentCongress, ordinal } from '@congress/core/format';
 import { withParams } from '@congress/core/routes';
 import { useDemoKey, useFetchedAt, useLastFetched, useRateLimit } from '@congress/core/store';
-import type { Chip, Crumb, LinkedGroup } from '@congress/core/ui';
+import type { Chip } from '@congress/core/ui';
 import { Button, LinkButton, Notice, Select } from '@congress/ui';
 import { MIN_TOUCH, Screen, Text, useTheme, type TextProps, useFocusRing, maxScale } from '@congress/ui/native';
 import type { ColorToken, TypeToken } from '@congress/ui/tokens';
 import { ChartToggle, hideChartTip } from '~/charts';
 import { openExternal } from '~/components/common';
-import { useSideInsets } from '~/insets';
+import { measureTop, useSideInsets } from '~/insets';
 import { ShareButton, useCurrentHref } from '~/share';
+import { Part, type PartState } from './refreshFailed';
 
 // The native counterparts of the web's page primitives (apps/web/components/page.tsx) and
 // shell pieces (components/shell/Chrome.tsx: the demo / rate-limit banner, the footer's
@@ -132,19 +134,10 @@ export function RowLink({ href, label, testID, children, style, onPress }: { hre
   );
 }
 
-/** Rows in a card: dividers between, the standard inset. */
-export const rowStyle = (t: ReturnType<typeof useTheme>, first: boolean): ViewStyle => ({
-  borderTopWidth: first ? 0 : StyleSheet.hairlineWidth,
-  borderTopColor: t.colors.border,
-  paddingHorizontal: t.wide ? 24 : 20,
-  paddingVertical: 12,
-  gap: 4,
-});
-
 // ---------- headers ----------
 
 // The gold caps line over a title: "119th Congress", "H.R. 3684 · 117th Congress".
-export const Eyebrow = ({ children }: { children: ReactNode }) => (
+const Eyebrow = ({ children }: { children: ReactNode }) => (
   <Text token="label" tone="gold" caps>
     {children}
   </Text>
@@ -163,61 +156,6 @@ export function PageHeader({ eyebrow, title, blurb, actions }: { eyebrow?: React
   );
 }
 
-// "Bills / 117th Congress / H.R. 3684": the last item is the current page.
-export function Breadcrumbs({ items }: { items: Crumb[] }) {
-  const open = useOpen();
-  return (
-    <View accessibilityRole="toolbar" accessibilityLabel="Breadcrumb" style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 8, rowGap: 2 }}>
-      {items.map(([text, href], i) => {
-        const last = i === items.length - 1;
-        return (
-          <View key={i} style={{ flexDirection: 'row', gap: 8, alignItems: 'center', flexShrink: 1 }}>
-            {i > 0 && (
-              <Text token="control" tone="muted" hidden>
-                /
-              </Text>
-            )}
-            {href && !last ? (
-              <Pressable accessibilityRole="link" onPress={() => open(href)} hitSlop={10} style={{ flexShrink: 1 }}>
-                <Text token="control" tone="accent">
-                  {text}
-                </Text>
-              </Pressable>
-            ) : (
-              <Text token="control" tone={last ? 'text' : 'muted'} style={{ flexShrink: 1 }}>
-                {text}
-              </Text>
-            )}
-          </View>
-        );
-      })}
-    </View>
-  );
-}
-
-// A detail page's header: eyebrow (+ status pill), serif title, a sub line, actions.
-export function DetailHeader({ eyebrow, status, title, sub, actions, lead, size = 'lg' }: { eyebrow?: ReactNode; status?: ReactNode; title: string; sub?: ReactNode; actions?: ReactNode; lead?: ReactNode; size?: 'lg' | 'md' }) {
-  const t = useTheme();
-  return (
-    <View style={{ flexDirection: t.wide ? 'row' : 'column', gap: t.wide ? 32 : 16, alignItems: 'flex-start' }}>
-      {lead}
-      <View style={{ flex: t.wide ? 1 : undefined, gap: 10, alignSelf: 'stretch' }}>
-        {eyebrow || status ? (
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 10 }}>
-            {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
-            {status}
-          </View>
-        ) : null}
-        <Text token={size === 'md' && !t.wide ? 'title' : 'displaySm'} family="serif" accessibilityRole="header">
-          {title}
-        </Text>
-        {sub ? <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 16, rowGap: 6 }}>{sub}</View> : null}
-        {actions ? <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 6 }}>{actions}</View> : null}
-      </View>
-    </View>
-  );
-}
-
 /** The record's one outbound link (primary): opens in the in-app browser. */
 export function OpenOn({ url, label = 'Open on congress.gov' }: { url?: string | null; label?: string }) {
   if (!url || !/^https?:\/\//i.test(url)) return null;
@@ -228,126 +166,14 @@ export function OpenOn({ url, label = 'Open on congress.gov' }: { url?: string |
   );
 }
 
-// ---------- layout ----------
-
-// Main column and a rail on tablets; stacked on phones (rail after main), like the web.
-export function DetailLayout({ children, aside }: { children: ReactNode; aside?: ReactNode }) {
-  const t = useTheme();
-  if (!t.wide)
-    return (
-      <View style={{ gap: 24 }}>
-        {children}
-        {aside}
-      </View>
-    );
-  return (
-    <View style={{ flexDirection: 'row', gap: 24, alignItems: 'flex-start' }}>
-      <View style={{ flex: 1, minWidth: 0, gap: 24 }}>{children}</View>
-      {aside ? <View style={{ width: 320, gap: 16 }}>{aside}</View> : null}
-    </View>
-  );
-}
-
-// A card. padded: the standard 20 (24 on tablets) inset.
-export function Panel({ children, padded = true, style, label }: { children: ReactNode; padded?: boolean; style?: StyleProp<ViewStyle>; label?: string }) {
-  const t = useTheme();
-  return (
-    <View
-      accessibilityLabel={label}
-      style={[
-        { backgroundColor: t.colors.surface, borderColor: t.colors.border, borderWidth: StyleSheet.hairlineWidth, borderRadius: t.radii.card, overflow: 'hidden' },
-        t.shadow.card,
-        padded && { padding: t.wide ? 24 : 20, gap: 14 },
-        style,
-      ]}
-    >
-      {children}
-    </View>
-  );
-}
-
-// A card's title row: heading, a muted blurb, and extras.
-export function PanelHead({ title, blurb, aside, level = 2 }: { title: ReactNode; blurb?: ReactNode; aside?: ReactNode; level?: 2 | 3 }) {
-  return (
-    <View style={{ gap: 6 }}>
-      <Text token={level === 2 ? 'heading' : 'control'} weight={level === 3 ? 600 : undefined} accessibilityRole="header">
-        {title}
-      </Text>
-      {blurb ? (
-        <Text token="small" tone="muted">
-          {blurb}
-        </Text>
-      ) : null}
-      {aside ? <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 12 }}>{aside}</View> : null}
-    </View>
-  );
-}
-
-// The caps label strip at the top of a rail card ("LINKED RECORDS").
-export function CapsHead({ children }: { children: ReactNode }) {
-  const t = useTheme();
-  return (
-    <View style={{ backgroundColor: t.colors.surface2, paddingHorizontal: 20, paddingVertical: 14 }}>
-      <Text token="label" tone="muted" caps accessibilityRole="header">
-        {children}
-      </Text>
-    </View>
-  );
-}
-
-export function AsideCard({ title, children }: { title: ReactNode; children: ReactNode }) {
-  return (
-    <Panel padded={false}>
-      <CapsHead>{title}</CapsHead>
-      <View style={{ paddingHorizontal: 20, paddingVertical: 12, gap: 6 }}>{children}</View>
-    </Panel>
-  );
-}
-
-// "Linked records": other records this one cites, grouped by section; empty groups drop.
-export function LinkedRecords({ groups, title = 'Linked records' }: { groups: LinkedGroup[]; title?: string }) {
-  const t = useTheme();
-  const open = useOpen();
-  const shown = groups.map((g) => ({ ...g, items: g.items.filter((i) => i.label) })).filter((g) => g.items.length);
-  if (!shown.length) return null;
-  return (
-    <Panel padded={false}>
-      <CapsHead>{title}</CapsHead>
-      {shown.map((g) => (
-        <View key={g.section} style={{ borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: t.colors.border, paddingHorizontal: 20, paddingVertical: 12, gap: 6 }}>
-          <Text token="label" tone="gold">
-            {g.section}
-          </Text>
-          {g.items.map((it, i) =>
-            it.href ? (
-              <Pressable key={i} accessibilityRole="link" accessibilityHint={it.external ? 'Opens in the browser' : undefined} onPress={() => open(it.href!)} style={{ minHeight: 28, justifyContent: 'center' }}>
-                <Text token="control" tone="accent">
-                  {it.label}
-                  {it.external ? ' ↗︎' : ''}
-                </Text>
-              </Pressable>
-            ) : (
-              <Text key={i} token="control" tone="muted">
-                {it.label}
-              </Text>
-            ),
-          )}
-        </View>
-      ))}
-    </Panel>
-  );
-}
-
 const ttlText = (s: number) => (s >= 86400 ? `${Math.round(s / 86400)} day${s >= 172800 ? 's' : ''}` : s >= 3600 ? `${Math.round(s / 3600)} h` : `${Math.round(s / 60)} min`);
 
-// "Source": the API path a page shows and when it was fetched upstream. framed={false} drops
-// the card (the record pages, which have none).
-export function SourceCard({ apiPath, senate = false, framed = true }: { apiPath: string; senate?: boolean; framed?: boolean }) {
+// "Source": the API path a page shows and when it was fetched upstream.
+export function SourceCard({ apiPath, senate = false }: { apiPath: string; senate?: boolean }) {
   const f = useFetchedAt(apiPath);
   const now = useClock();
-  const Box = framed ? Panel : View;
   return (
-    <Box style={{ gap: 6 }}>
+    <View style={{ gap: 6 }}>
       <Text token="label" tone="muted" caps>
         Source
       </Text>
@@ -360,7 +186,7 @@ export function SourceCard({ apiPath, senate = false, framed = true }: { apiPath
           {f.ttl ? ` · cached ${ttlText(f.ttl)}` : ''}
         </Text>
       ) : null}
-    </Box>
+    </View>
   );
 }
 
@@ -620,6 +446,27 @@ export function NeedsKey({ what, children }: { what?: string; children: ReactNod
   return useDemoKey() ? <KeyRequired what={what} /> : <>{children}</>;
 }
 
+// ---------- loading and failure ----------
+
+/** A request that failed, with a way to try it again when there is one. */
+export function Failed({ error, onRetry }: { error: unknown; onRetry?: () => void }) {
+  return (
+    <Notice urgent action={onRetry && <Button onPress={onRetry}>Try again</Button>}>
+      {toError(error).message}
+    </Notice>
+  );
+}
+
+/** A section's body while its sub-list loads or after it failed. "Try again" reads that list
+ * alone when the list can (`state.retry`), else what `onRetry` does. */
+export function PanelState({ state, onRetry, children }: { state: PartState & { retry?: () => void }; onRetry?: () => void; children: () => ReactNode }) {
+  return (
+    <Part state={state} onRetry={state.retry ?? onRetry}>
+      {children}
+    </Part>
+  );
+}
+
 // ---------- the shell: banner and footer ----------
 
 // On every screen in demo mode, and whenever congress.gov answers 429.
@@ -758,11 +605,6 @@ function usePlace(scroll: RefObject<ScrollViewInstance | null>) {
 
 // How far the fills above and below a banded screen reach: further than any overscroll.
 const OVERSCROLL = 1000;
-
-/** Calls `set` with a view's distance from the top of the window, once it is mounted. */
-export function measureTop(view: { measureInWindow: (done: (x: number, y: number) => void) => void } | null, set: (y: number) => void) {
-  view?.measureInWindow((_x, y) => set(y));
-}
 
 // A screen: its header title (with a Share button for the page's web URL), the banner,
 // content in a scroll view with pull to refresh (a forced refetch), and the footer.

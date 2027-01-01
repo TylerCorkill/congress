@@ -121,7 +121,7 @@ export function RequirementScreen({ number, offset }: { number: number; offset: 
                 <LineLink text={REQUIREMENT_WORDS.all} href={v.allHref} />
               </RecordSection>
             </Layout>
-            <SourceCard apiPath={m.apiPath} framed={false} />
+            <SourceCard apiPath={m.apiPath} />
           </VoteBody>
         </ScreenScroll>
       )}
@@ -350,7 +350,7 @@ export function DailyRecordScreen({ volume, issue }: { volume: number; issue: nu
                 <FileRows files={m.files} />
               </RecordSection>
             )}
-            <SourceCard apiPath={m.apiPath} framed={false} />
+            <SourceCard apiPath={m.apiPath} />
           </VoteBody>
         </ScreenScroll>
       )}
@@ -440,7 +440,7 @@ export function BoundRecordScreen({ year, month, day }: { year: number; month: n
                 )}
               </RecordSection>
             </Layout>
-            <SourceCard apiPath={m.apiPath} framed={false} />
+            <SourceCard apiPath={m.apiPath} />
           </VoteBody>
         </ScreenScroll>
       )}

@@ -95,7 +95,7 @@ export function CommitteeScreen({ chamber, code, tab: tabParam, offset }: { cham
             </RecordLayout>
             {m.subcommittees.length > 0 && <Subcommittees list={m.subcommittees} note={m.subcommitteesNote} />}
             {m.formerNames.length > 0 && <FormerNames list={m.formerNames} />}
-            <Source apiPath={m.apiPath} framed={false} />
+            <Source apiPath={m.apiPath} />
           </VoteBody>
         </ScreenScroll>
       )}
@@ -206,7 +206,7 @@ function Page({ title, v, band, aside, children, apiPath }: { title: string; v: 
     <ScreenScroll title={title} refreshing={v.refreshing} onRefresh={v.refresh} band={band}>
       <VoteBody>
         <RecordLayout aside={aside}>{children}</RecordLayout>
-        <Source apiPath={apiPath} framed={false} />
+        <Source apiPath={apiPath} />
       </VoteBody>
     </ScreenScroll>
   );

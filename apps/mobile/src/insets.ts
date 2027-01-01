@@ -9,3 +9,8 @@ export function useSideInsets() {
   const { left, right } = useSafeAreaInsets();
   return { paddingLeft: left, paddingRight: right };
 }
+
+/** Calls `set` with a view's distance from the top of the window, once it is mounted. */
+export function measureTop(view: { measureInWindow: (done: (x: number, y: number) => void) => void } | null, set: (y: number) => void) {
+  view?.measureInWindow((_x, y) => set(y));
+}

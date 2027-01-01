@@ -3,7 +3,6 @@ import { Dimensions } from 'react-native';
 import { act, fireEvent, renderWithStore, screen } from '@congress/test-utils/native';
 import { ActionsPanel, MemberCards } from './parts';
 import { ItemList, SubList } from './rows';
-import { ListPanel, PanelState } from './kit';
 
 const initial = Dimensions.get('window');
 const size = (width: number, fontScale = 1) => act(() => Dimensions.set({ window: { width, height: 900, scale: 2, fontScale } }));
@@ -14,30 +13,6 @@ afterEach(async () => {
 
 const cfg = { row: (x: { n: number }) => ({ num: String(x.n), title: `Item ${x.n}` }), keyOf: (x: { n: number }) => String(x.n) } as never;
 const hrefFor = (o: number) => `/x?o=${o}`;
-
-describe('ListPanel and PanelState', () => {
-  test('a heading, the lines under it and rows; loading, a failure with and without a retry, then the content', async () => {
-    const retry = jest.fn();
-    await renderWithStore(
-      <>
-        <ListPanel title="Witnesses" blurb="2">
-          {null}
-        </ListPanel>
-        <PanelState state={{ loading: true }}>{() => null}</PanelState>
-        <PanelState state={{ loading: false, error: new Error('down') }} onRetry={retry}>
-          {() => null}
-        </PanelState>
-        <PanelState state={{ loading: false, error: new Error('gone') }}>{() => null}</PanelState>
-      </>,
-    );
-    expect(screen.getByRole('header', { name: 'Witnesses' })).toBeTruthy();
-    expect(screen.getByText('2')).toBeTruthy();
-    expect(screen.getByText('Loading…')).toBeTruthy();
-    expect(screen.getByText('gone')).toBeTruthy();
-    await fireEvent.press(screen.getByRole('button', { name: 'Try again' }));
-    expect(retry).toHaveBeenCalledTimes(1);
-  });
-});
 
 describe('SubList', () => {
   test('empty, then a full list; pages by "Next page", and by "Older" when the source runs oldest first', async () => {
