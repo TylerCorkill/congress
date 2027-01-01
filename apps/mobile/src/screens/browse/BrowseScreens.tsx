@@ -139,6 +139,11 @@ export function CollectionScreen({ colKey, params }: { colKey: string; params: R
           {(t.wide || chartsOpen) && <Viz key={`${congress}-${sub}`} congress={congress} sub={sub} offset={v.offset} total={v.total} items={v.items} details={v.pageDetails} showItems={v.showItems} clearSignal={v.clearSignal} />}
         </View>
       )}
+      {col.heading ? (
+        <Text token="section" family="serif" accessibilityRole="header">
+          {col.heading}
+        </Text>
+      ) : null}
       <View style={across ? { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end', gap: 24 } : { gap: 16 }}>
         <View style={across && { width: 300 }}>
           <SearchField label={col.filterLabel || 'Filter this page'} value={v.filter} onChange={v.setFilter} autoComplete="off" />
@@ -218,6 +223,13 @@ export function CollectionScreen({ colKey, params }: { colKey: string; params: R
       }
       ListFooterComponent={
         <View style={{ gap: 16, paddingTop: 16, borderTopWidth: ruled ? 1 : 0, borderTopColor: t.colors.border }}>
+          {!q.error && !loading && v.more && (
+            <View style={{ alignSelf: 'flex-start' }}>
+              <Button variant="primary" onPress={v.more.show}>
+                {v.more.label}
+              </Button>
+            </View>
+          )}
           {!q.error && v.paged && <Pager offset={v.offset} size={v.size} total={v.listTotal} hrefFor={v.pageHref} />}
           {col.note ? (
             <Text token="small" tone="muted">

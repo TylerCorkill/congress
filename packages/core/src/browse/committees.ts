@@ -56,7 +56,8 @@ export const committeeBillRows: RowConfig<CommitteeBillItem, G.GetBillApiRespons
     num: legLabel(b.type, b.number),
     title: d?.bill?.title,
     line: b.congress ? `${ordinal(Number(b.congress))} Congress` : undefined,
-    status: b.relationshipType,
+    // congress.gov writes "Referred To".
+    status: b.relationshipType?.replace(/\b(To|By|From|Of)\b/g, (w) => w.toLowerCase()),
     date: shortDate(b.actionDate),
   }),
 };
@@ -339,7 +340,7 @@ export function usePrint({ congress, chamber, jacket }: { congress: number; cham
 }
 
 /** A row of a print's "Other prints". */
-export type OtherPrint = { key: string; href: string; number: string; title?: string; meta: string };
+export type OtherPrint = { key: string; href: string; number: string; title?: string; meta: string; status: string };
 type PrintItem = NonNullable<G.GetCommitteePrintsByCongressApiResponse['committeePrints']>[number];
 const OTHER_PRINTS = 6;
 
@@ -374,7 +375,9 @@ export function useOtherPrints({ congress, jacket }: { congress: number; jacket:
       href: `/committee-print/${congress}/${lc(x.chamber)}/${x.jacketNumber}`,
       number: d?.citation || `Jacket ${x.jacketNumber}`,
       title: d?.title ? titleCase(d.title) : undefined,
-      meta: join(`${chamberName(x.chamber)} print`, `${ordinal(congress)} Congress`),
+      // The same two places as the print list's rows.
+      meta: `${chamberName(x.chamber)} print`,
+      status: `${ordinal(congress)} Congress`,
     };
   });
 }

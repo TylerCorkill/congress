@@ -415,6 +415,21 @@ describe('CollectionView: the pages with their own layouts', () => {
     expect(screen.queryByTestId('collection-row')).toBeNull();
   });
 
+  test('Congresses open with twenty, then all; Daily Record and Nominations head their lists', async () => {
+    const user = userEvent.setup();
+    const congresses = Array.from({ length: 21 }, (_, i) => ({ name: `${C - i}th Congress`, url: `/congress/${C - i}` }));
+    stub = stubFetch({ '/api/cg/congress': { body: { congresses, pagination: { count: 21 } } } });
+    const { unmount } = await renderWithStore(<CollectionView colKey="congresses" params={{}} />);
+    await user.click(await screen.findByRole('button', { name: 'Show all 21' }));
+    expect(screen.getAllByTestId('collection-row')).toHaveLength(21);
+    expect(screen.getByRole('status')).toHaveTextContent('Showing 21 of 21 Congresses');
+    expect(screen.getByRole('status')).toHaveFocus();
+    expect(screen.queryByRole('button', { name: /^Show all/ })).toBeNull();
+    unmount();
+    await renderWithStore(<CollectionView colKey="daily-record" params={{}} />);
+    expect(screen.getByRole('heading', { level: 2, name: 'Issues' })).toBeInTheDocument();
+  });
+
   test('Congresses: found by number or year, the current one marked, no count', async () => {
     const user = userEvent.setup();
     const congresses = [C, C - 1].map((n) => ({
@@ -430,7 +445,8 @@ describe('CollectionView: the pages with their own layouts', () => {
     expect(current).toHaveAttribute('href', `/?congress=${C}`);
     expect(current.closest('li')).toHaveTextContent('One regular sessionCurrent');
     expect(screen.queryByRole('link', { name: 'Unnumbered' })).toBeNull();
-    expect(screen.queryByText(/Showing/)).toBeNull();
+    expect(screen.getByText('Showing 3 of 3 Congresses')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /^Show all/ })).toBeNull();
     const box = screen.getByRole('searchbox', { name: 'Number or year' });
     // A session's date is not one of the Congress's years.
     await user.type(box, '1999');

@@ -94,7 +94,7 @@ describe('RecordList', () => {
 
   test.each([
     [820, [128, undefined, 130]],
-    [1200, [150, undefined, 290]],
+    [1200, [150, undefined, 330]],
   ])('at %ipt: three columns, the date muted', async (width, expected) => {
     setWindow(width);
     await renderWithStore(<RecordList records={[full]} />);

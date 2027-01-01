@@ -325,8 +325,8 @@ describe('committee pages', () => {
   test('PrintView: "Read it", other prints and what it relates to', () => {
     set(committeeHooks.usePrint, { q: ok, m: page({ bandLabel: 'House Committee Print 119-3', heading: 'Defense Act', sentence: 'Printed for the House' }), text: loadedText, readLinks: reads });
     set(committeeHooks.useOtherPrints, [
-      { key: 'house-1', href: '/committee-print/119/house/1', number: 'H. Prt. 119-40', title: 'Another print', meta: 'House print · 119th Congress' },
-      { key: 'senate-2', href: '/committee-print/119/senate/2', number: 'Jacket 2', meta: 'Senate print · 119th Congress' },
+      { key: 'house-1', href: '/committee-print/119/house/1', number: 'H. Prt. 119-40', title: 'Another print', meta: 'House print', status: '119th Congress' },
+      { key: 'senate-2', href: '/committee-print/119/senate/2', number: 'Jacket 2', meta: 'Senate print', status: '119th Congress' },
     ]);
     renderWithStore(<PrintView congress={119} chamber="house" jacket={62660} />);
     expect(headings()).toEqual(['Defense Act', 'Read it', 'Other prints', 'At a glance', 'Related', 'Associated legislation']);

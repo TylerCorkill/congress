@@ -12,7 +12,7 @@ describe('committeeBillRows', () => {
     expect(committeeBillRows.row({ type: 'S', number: '1' }).line).toBeUndefined();
   });
   test('row', () => {
-    const b = { congress: 119, type: 'HR', number: '12', relationshipType: 'Referred to', actionDate: '2025-02-03T00:00:00Z' };
+    const b = { congress: 119, type: 'HR', number: '12', relationshipType: 'Referred To', actionDate: '2025-02-03T00:00:00Z' };
     expect(committeeBillRows.row(b, { bill: { title: 'T' } })).toEqual({
       href: '/bill/119/hr/12', num: 'H.R. 12', title: 'T',
       line: '119th Congress', status: 'Referred to', date: expect.stringMatching(/^Feb 3/),

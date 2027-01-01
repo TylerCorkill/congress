@@ -233,6 +233,25 @@ describe('useCollectionView', () => {
     expect(result.current.listTotal).toBe(252);
   });
 
+  test('Congresses show the first twenty until "Show all"; a filter looks through all of them', async () => {
+    const all = Array.from({ length: 25 }, (_, i) => ({ name: `${C - i}th Congress`, startYear: String(2025 - 2 * i), url: `/congress/${C - i}` }));
+    stub = stubFetch({ '/api/cg/congress': { body: { congresses: all, pagination: { count: 25 } } } });
+    const { result } = renderHookWithStore(() => useCollectionView('congresses', {}));
+    await waitFor(() => expect(result.current.items).toHaveLength(25));
+    expect(result.current.records).toHaveLength(20);
+    expect(result.current.countLine).toBe('Showing 20 of 25 Congresses');
+    expect(result.current.more?.label).toBe('Show all 25');
+    act(() => result.current.setFilter('1977'));
+    expect(result.current.records.map((r) => r.title)).toEqual([`${C - 24}th Congress`]);
+    expect(result.current.countLine).toBe('1 match on this page');
+    expect(result.current.more).toBeNull();
+    act(() => result.current.setFilter(''));
+    act(() => result.current.more!.show());
+    expect(result.current.records).toHaveLength(25);
+    expect(result.current.countLine).toBe('Showing 25 of 25 Congresses');
+    expect(result.current.more).toBeNull();
+  });
+
   test('meetings wait for their records, then group by day; the demo key has no groups', async () => {
     stub = stubFetch({
       [`/api/cg/committee-meeting/${C}`]: { body: { committeeMeetings: [{ congress: C, chamber: 'House', eventId: '1' }], pagination: { count: 1 } } },

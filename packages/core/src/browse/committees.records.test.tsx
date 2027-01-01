@@ -258,8 +258,8 @@ describe('useOtherPrints', () => {
     expect(view.result.current).toEqual([]);
     await waitFor(() => expect(view.result.current).toHaveLength(6));
     expect(view.result.current.slice(0, 2)).toEqual([
-      { key: 'house-2', href: '/committee-print/119/house/2', number: 'H. Prt. 119-4', title: 'Organizational Meeting', meta: 'House print · 119th Congress' },
-      { key: 'senate-3', href: '/committee-print/119/senate/3', number: 'Jacket 3', title: undefined, meta: 'Senate print · 119th Congress' },
+      { key: 'house-2', href: '/committee-print/119/house/2', number: 'H. Prt. 119-4', title: 'Organizational Meeting', meta: 'House print', status: '119th Congress' },
+      { key: 'senate-3', href: '/committee-print/119/senate/3', number: 'Jacket 3', title: undefined, meta: 'Senate print', status: '119th Congress' },
     ]);
     expect(stub.callsTo(list)[0]?.query.get('limit')).toBe('7');
   });

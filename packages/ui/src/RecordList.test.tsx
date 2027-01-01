@@ -56,8 +56,8 @@ describe('RecordList', () => {
 
   test('a phrase: four columns from 1100, and the comma only on a phone', () => {
     render(<RecordList records={[full]} />);
-    expect(item()).toHaveClass('tablet:grid-cols-[128px_minmax(0,1fr)_130px]', 'desktop:grid-cols-[150px_minmax(0,1fr)_290px]');
-    expect(item().lastElementChild).toHaveClass('desktop:grid-cols-[170px_100px]');
+    expect(item()).toHaveClass('tablet:grid-cols-[128px_minmax(0,1fr)_130px]', 'desktop:grid-cols-[150px_minmax(0,1fr)_330px]');
+    expect(item().lastElementChild).toHaveClass('desktop:grid-cols-[190px_120px]');
     expect(screen.getByText(',', { exact: false, selector: 'span.tablet\\:hidden' })).toBeInTheDocument();
     expect(screen.getByText('Dec 11')).toHaveClass('tablet:text-muted', 'desktop:col-start-2');
   });

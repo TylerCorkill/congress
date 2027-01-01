@@ -132,9 +132,11 @@ export function useCollectionView(colKey: string, params: Record<string, string>
   // "Filter this page", and a subset of items a chart picked, shown in place of the page.
   // Both belong to one page of one filtering: another starts with neither.
   const view = JSON.stringify([colKey, congress, sub, offset]);
-  const [local, setLocal] = useState<{ view: string; filter: string; subset: { items: unknown[]; note: string } | null }>({ view, filter: '', subset: null });
-  if (local.view !== view) setLocal({ view, filter: '', subset: null });
-  const { filter, subset } = local.view === view ? local : { filter: '', subset: null };
+  // "Show all" belongs to them too.
+  const fresh = { view, filter: '', subset: null, all: false };
+  const [local, setLocal] = useState<{ view: string; filter: string; subset: { items: unknown[]; note: string } | null; all: boolean }>(fresh);
+  if (local.view !== view) setLocal(fresh);
+  const { filter, subset, all } = local.view === view ? local : fresh;
   const setFilter = useCallback((filter: string) => setLocal((l) => ({ ...l, filter })), []);
   const setSubset = useCallback((subset: { items: unknown[]; note: string } | null) => setLocal((l) => ({ ...l, subset })), []);
   // Bumped when the list drops a chart's subset, so the chart unpicks too.
@@ -166,16 +168,18 @@ export function useCollectionView(colKey: string, params: Record<string, string>
   const showItems = useCallback((list: unknown[] | null, note = '') => setSubset(list ? { items: list, note } : null), [setSubset]);
   const demoKey = useDemoKey();
   const needle = filter.trim();
-  const rows = listRows(listed, col, details, demoKey, needle);
+  const matched = listRows(listed, col, details, demoKey, needle);
+  // A filter looks through everything and shows every match.
+  const rows = col.first && !all && !needle ? matched.slice(0, col.first) : matched;
   const listTotal = old ? old.total : total;
   const listData = old || q.data;
   // Nothing is counted while the first page loads or after it fails: never "0".
   const countLine =
     !old && (q.loading || q.error)
       ? ''
-      : col.whole && !needle && !subset
+      : col.whole && !col.first && !needle && !subset
         ? ''
-        : collectionCountLine({ nouns: col.nouns, shown: listed.length, total: listData && isCounted(listData) ? listTotal : undefined, matches: needle ? rows.length : undefined, note: subset?.note });
+        : collectionCountLine({ nouns: col.nouns, shown: col.first ? rows.length : listed.length, total: listData && isCounted(listData) ? listTotal : undefined, matches: needle ? rows.length : undefined, note: subset?.note });
   // Meetings are grouped by the day in each one's record, so the page waits for them all.
   const awaitingDetails = colKey === 'meetings' && !demoKey && listed.some((it, i) => !details.has(keyFor(col, it, i)));
   const now = useNow();
@@ -196,6 +200,8 @@ export function useCollectionView(colKey: string, params: Record<string, string>
     /** The page's rows, filtered, as the record list draws them. */
     records: rows.map(recordOf),
     countLine,
+    /** "Show all 119", while some rows are held back. */
+    more: rows.length < matched.length ? { label: `Show all ${matched.length.toLocaleString('en-US')}`, show: () => setLocal((l) => ({ ...l, all: true })) } : null,
     /** Committees by chamber and parent (other collections: undefined). */
     columns: colKey === 'committees' ? committeeColumns(rows) : undefined,
     /** Meetings by day; undefined with the demo key, which has no records to group by. */
