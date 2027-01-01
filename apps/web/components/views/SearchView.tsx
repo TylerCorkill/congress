@@ -1,8 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { Fragment } from 'react';
-import { Button, DetailLayout, Frame, LoadingRows, Notice, PageTitle, Party, RecordList, RecordSection, SearchField, type ListRecord } from '@congress/ui';
+import { Fragment, useEffect, useRef } from 'react';
+import { Button, DetailLayout, Frame, LoadingRows, Notice, PageTitle, Party, Pager, RecordList, RecordSection, SearchField, type ListRecord } from '@congress/ui';
 import { toError } from '@congress/core/fetching';
 import { ordinal } from '@congress/core/format';
 import { citation, congressGovSearch, describe, type Reading } from '@congress/core/search';
@@ -22,30 +22,47 @@ import {
   OTHER_WAYS,
   recentCongresses,
   SEARCH_EXAMPLES,
-  SEARCH_LABEL,
   searchSections,
+  TITLE_SEARCH_LABEL,
   useBillLookup,
   useMemberMatches,
   useSearch,
+  useTitleMatches,
+  type TitleMatchesView,
 } from '@congress/core/views/search';
-import { Held, keptRing, useKeptFocus } from '../keepFocus';
+import { Held, keepOnClick, keptRing, useKeptFocus } from '../keepFocus';
 import { CongressPicker, ListPage } from '../page';
 import { NothingYet } from '../ui';
 
-// /search?q=: the API has no full-text search, so the query is read as the records it could
-// name (@congress/core/search). The readings, the direct jump, the lookups and the words come
-// from @congress/core/views/search; this draws them.
+// /search?q=: the query is read as the records it could name (@congress/core/search), and,
+// when it reads as a member, a state or nothing, matched against bill titles. The readings, the
+// direct jump, the lookups and the words come from @congress/core/views/search; this draws them.
 
 const link = 'inline-flex min-h-11 items-center text-accent underline underline-offset-4';
 
-export function SearchView(props: { q: string; congress: number }) {
+type Props = { q: string; congress: number; show?: 'titles'; offset?: number };
+type Members = ReturnType<typeof useMemberMatches>;
+
+export function SearchView(props: Props) {
   const s = useSearch(props);
   const { q, congress, readings, direct, value, setValue } = s;
+  const titles = useTitleMatches(props);
+  const demoKey = useDemoKey();
+  const name = readings[0]?.kind === 'member' ? readings[0].name : '';
+  // with titles to search too, what the page says of members depends on both
+  const members = useMemberMatches(name, congress, !!name && !demoKey && !titles.full);
+  const noMember = !!name && !demoKey && !members.loading && !members.error && !members.notYet && !members.total;
+  // "Read as a member's name." is wrong about words that only bills have
+  const readAs = readings.length > 0 && !(noMember && titles.state === 'ready' && titles.total > 0);
   const results = q ? (
     direct ? (
       <LoadingRows rows={0} label={`Opening ${citation(readings[0])}…`} />
+    ) : titles.state !== 'off' ? (
+      <Found view={titles} readings={readings} congress={congress} q={q} offset={props.offset ?? 0} members={members} noMember={noMember} />
+    ) : name ? (
+      <MemberResults members={members} congress={congress} q={q} />
     ) : readings.length ? (
-      <Results readings={readings} congress={congress} q={q} />
+      <Results readings={readings} congress={congress} />
     ) : (
       <NoMatch q={q} words={noMatch(q)} />
     )
@@ -66,14 +83,14 @@ export function SearchView(props: { q: string; congress: number }) {
           }}
         >
           <div className="flex w-full flex-wrap items-end gap-3">
-            <SearchField label={SEARCH_LABEL} className="min-w-0 flex-[1_1_14rem]" value={value} onChange={setValue} autoComplete="off" autoFocus={!q} />
+            <SearchField label={TITLE_SEARCH_LABEL} className="min-w-0 flex-[1_1_14rem]" value={value} onChange={setValue} autoComplete="off" autoFocus={!q} />
             {/* the field's 48px: the button's own padding would make it 52 */}
             <Button type="submit" variant="primary" className="min-h-12! py-2!">
               Search
             </Button>
           </div>
           <CongressPicker congress={congress} className="min-w-45" />
-          {q && readings.length > 0 && <ReadAs readings={readings} congress={congress} listed={s.listed} />}
+          {q && readAs && <ReadAs readings={readings} congress={congress} listed={s.listed} />}
         </form>
       </div>
       {q ? <DetailLayout aside={ways}>{results}</DetailLayout> : <div className="w-full max-w-xl">{ways}</div>}
@@ -125,12 +142,11 @@ function OtherWays({ hrefOf }: { hrefOf: (ex: string) => string }) {
 
 // ---------- results ----------
 
-// Bills and members are looked up; everything else is listed from the reading itself. A query
-// with a bill number, a name or a link with no page has that one reading.
-function Results({ readings, congress, q }: { readings: Reading[]; congress: number; q: string }) {
+// Bills are looked up; everything else is listed from the reading itself. A query with a bill
+// number or a link with no page has that one reading. (Names are MemberResults'.)
+function Results({ readings, congress }: { readings: Reading[]; congress: number }) {
   const first = readings[0];
   if (first.kind === 'bill') return <Bills r={first} congress={congress} />;
-  if (first.kind === 'member') return <Members name={first.name} congress={congress} q={q} />;
   if (first.kind === 'external')
     return (
       <Notice>
@@ -208,7 +224,7 @@ function BillLookup({ r, congress }: { r: BillReading; congress: number }) {
 }
 
 // The API has no name search: match the selected Congress's member list.
-function Members({ name, congress, q }: { name: string; congress: number; q: string }) {
+function MemberResults({ members, congress, q }: { members: Members; congress: number; q: string }) {
   const demoKey = useDemoKey();
   if (demoKey)
     return (
@@ -222,13 +238,14 @@ function Members({ name, congress, q }: { name: string; congress: number; q: str
         {NEEDS_KEY}
       </Notice>
     );
-  return <MemberMatches name={name} congress={congress} q={q} />;
+  return <MemberMatches members={members} congress={congress} q={q} />;
 }
 
 const HELD_SECTION = `flex min-w-0 flex-col gap-5 ${keptRing}`;
 
-function MemberMatches({ name, congress, q }: { name: string; congress: number; q: string }) {
-  const members = useMemberMatches(name, congress);
+// silent: with none, say nothing, as the bill titles under it have the answer. The element
+// stays, so focus left on it does.
+function MemberMatches({ members, congress, q, silent }: { members: Members; congress: number; q: string; silent?: boolean }) {
   const { ref, keep } = useKeptFocus<HTMLElement>();
   // The same element as the matches below, so the focus the way back leaves on it stays.
   if (members.notYet)
@@ -238,6 +255,7 @@ function MemberMatches({ name, congress, q }: { name: string; congress: number; 
       </section>
     );
   const none = !members.loading && !members.error && !members.total;
+  if (none && silent) return <section ref={ref} tabIndex={-1} className="sr-only" />;
   return (
     <section ref={ref} tabIndex={-1} className={HELD_SECTION}>
       {!none && <h2 className="m-0 font-serif text-section text-balance">{membersTitle(congress)}</h2>}
@@ -280,16 +298,136 @@ function MemberMatches({ name, congress, q }: { name: string; congress: number; 
   );
 }
 
-function NoMatch({ q, words }: { q: string; words: string }) {
+// ---------- members, a state and bill titles ----------
+
+type Titles = Exclude<TitleMatchesView, { state: 'off' }>;
+
+type FoundProps = { view: Titles; readings: Reading[]; congress: number; q: string; offset: number; members: Members; noMember: boolean };
+
+// Members (or the state's row) first, then the bills whose titles match.
+function Found({ view, readings, congress, q, offset, members, noMember }: FoundProps) {
+  const kind = readings[0]?.kind;
+  const state = kind === 'state' && !view.full && searchSections(readings, congress);
   return (
-    <Notice
-      action={
-        <a href={congressGovSearch(q)} target="_blank" rel="noopener" className={link}>
-          {congressGovLabel(q)}
-        </a>
-      }
-    >
-      {words}
-    </Notice>
+    <>
+      {kind === 'member' && !view.full && view.state !== 'needsKey' && (
+        <MemberMatches members={members} congress={congress} q={q} silent={noMember && view.state !== 'failed'} />
+      )}
+      {state &&
+        state.map((section) => (
+          <RecordSection key={section.key} title={section.title}>
+            <RecordList records={section.rows} />
+          </RecordSection>
+        ))}
+      {view.state === 'needsKey' ? (
+        // one note for members and titles both
+        <Notice
+          action={
+            kind === 'member' ? (
+              <Link href="/members" className={link}>
+                Browse members by state
+              </Link>
+            ) : kind ? undefined : (
+              <CongressGov q={q} />
+            )
+          }
+        >
+          {view.words}
+        </Notice>
+      ) : (
+        // a Congress with no members listed yet already leads to the one before
+        <TitleMatches view={view} q={q} offset={offset} alone={!view.full && (!kind || noMember)} ledBack={kind === 'member' && !view.full && !!members.notYet} />
+      )}
+    </>
   );
+}
+
+// alone: nothing else on the page matched, so "no bill" is "nothing". ledBack: the link a
+// Congress back is on the page already.
+function TitleMatches({ view, q, offset, alone, ledBack }: { view: Exclude<Titles, { state: 'needsKey' }>; q: string; offset: number; alone: boolean; ledBack: boolean }) {
+  const { ref, keep } = useKeptFocus<HTMLElement>();
+  const place = `${view.full}|${offset}`;
+  const last = useRef(place);
+  // Another page of the list: focus goes to its start, which is scrolled to if it is above.
+  useEffect(() => {
+    if (last.current === place) return;
+    last.current = place;
+    const section = ref.current!;
+    section.focus({ preventScroll: true });
+    if (section.getBoundingClientRect().top < 0) section.scrollIntoView({ block: 'start' });
+  }, [place, ref]);
+  const head = view.state === 'searching' || view.state === 'ready' ? view.head : undefined;
+  const none = view.state === 'ready' ? view.none : undefined;
+  const back = ledBack ? undefined : none?.previous;
+  const records: ListRecord[] =
+    view.state === 'ready'
+      ? view.rows.map(({ status, ...row }) => ({
+          ...row,
+          // a sentence is never cut; official wording stops at 2 lines on phones, 3 wider
+          status: status && (status.plain ? status.text : <span className="line-clamp-2 tablet:line-clamp-3">{status.text}</span>),
+        }))
+      : [];
+  return (
+    <section ref={ref} tabIndex={-1} className={HELD_SECTION}>
+      {head && (
+        <>
+          <h2 className="m-0 font-serif text-section text-balance">{head.heading}</h2>
+          <p className="m-0 text-muted">{head.note}</p>
+        </>
+      )}
+      {/* always there, so each answer is announced; the progress figures are outside it, so
+          the wait is announced once and not at every step */}
+      <div role="status" className="min-w-0 empty:sr-only">
+        {view.state === 'searching' || view.state === 'preparing' ? (
+          <p className="m-0 text-muted">{view.words}</p>
+        ) : none ? (
+          <Notice
+            action={
+              (back || alone) && (
+                <span className="flex flex-wrap gap-x-6">
+                  {back && (
+                    <Link href={back.href} onClick={keepOnClick(keep)} className={link}>
+                      {back.label}
+                    </Link>
+                  )}
+                  {alone && <CongressGov q={q} />}
+                </span>
+              )
+            }
+          >
+            {alone ? none.nothingWords : none.words}
+          </Notice>
+        ) : head ? (
+          <span className="sr-only">{head.heading}</span>
+        ) : null}
+      </div>
+      {view.state === 'preparing' && view.progress && <p className="num m-0 text-muted">{view.progress}</p>}
+      {view.state === 'failed' && (
+        <Notice urgent action={<Button onPress={keep(view.retry)}>Try again</Button>}>
+          {view.words} {view.message}
+        </Notice>
+      )}
+      <RecordList records={records} statusLayout="sentence" />
+      {view.state === 'ready' && view.all && (
+        <p className="m-0">
+          <Link href={view.all.href} className={`${link} font-bold`}>
+            {view.all.label}
+          </Link>
+        </p>
+      )}
+      {head?.pager && <Pager {...head.pager} />}
+    </section>
+  );
+}
+
+function CongressGov({ q }: { q: string }) {
+  return (
+    <a href={congressGovSearch(q)} target="_blank" rel="noopener" className={link}>
+      {congressGovLabel(q)}
+    </a>
+  );
+}
+
+function NoMatch({ q, words }: { q: string; words: string }) {
+  return <Notice action={<CongressGov q={q} />}>{words}</Notice>;
 }
