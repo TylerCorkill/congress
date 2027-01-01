@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, jest, test } from '@jest/globa
 import type { ReactElement } from 'react';
 import { render, screen } from '@congress/test-utils/render';
 import { connection } from 'next/server';
+import { colors } from '@congress/ui/tokens';
 import RootLayout, { metadata } from './layout';
 import { pageBox, pageFrame } from '@/components/shell/frame';
 
@@ -93,5 +94,16 @@ describe('RootLayout', () => {
   test('metadata names the site', () => {
     expect(metadata.title).toBe('Congress');
     expect(String(metadata.description)).toContain('congress.gov');
+  });
+
+  test('the tab icon is a square SVG in the masthead colors, safe in a data URL', () => {
+    const { icon } = metadata.icons as { icon: string };
+    expect(icon.startsWith('data:image/svg+xml,')).toBe(true);
+    // A bare # would end the URL there.
+    expect(icon).not.toContain('#');
+    const svg = decodeURIComponent(icon);
+    expect(svg).toContain(colors.light.masthead);
+    expect(svg).toContain(colors.light.goldRule);
+    expect(svg).not.toContain('rx=');
   });
 });
