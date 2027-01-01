@@ -10,7 +10,7 @@ import { NavigatorProvider, useNavigator, type Navigator } from '@congress/core/
 import { memberHref } from '@congress/core/routes';
 import { memberSeat, memberTag } from '@congress/core/views/memberWords';
 import { isCurrentMember, useMembersView, type MembersParams } from '@congress/core/views/members';
-import { Button, ComboBox, Empty, ErrorBox, Frame, Loading, Pager, PartySplit, RadioGroup, RecordSection, SearchField, StateTileMap, TextField } from '@congress/ui';
+import { Button, ComboBox, Empty, ErrorBox, Frame, Loading, Pager, PartySplit, RadioGroup, Section, SearchField, StateTileMap, TextField } from '@congress/ui';
 import { useAnnounce } from '~/announce';
 import { Text, useLargeText, useTheme, keepTags } from '@congress/ui/native';
 import { CongressPicker, FilterChips, FilterGroup, FilterPanel, FiltersButton, PageHeader, PreviousLink, RowLink, ScreenScroll, Sheet, TextLink, useKeepPlace, useScrollTo } from './kit';
@@ -61,11 +61,11 @@ export function MembersScreen({ params }: { params: MembersParams }) {
       {error ? (
         <ErrorBox action={<Button onPress={v.refresh}>Try again</Button>}>{toError(error).message}</ErrorBox>
       ) : (
-        <RecordSection title="By state">
+        <Section title="By state">
           <NavigatorProvider navigator={mapNav}>
             <StateMap tiles={v.tiles} />
           </NavigatorProvider>
-        </RecordSection>
+        </Section>
       )}
       {ready && list.length > 0 && (
         <Frame title="By party">
@@ -126,9 +126,9 @@ function ListSection({ offset, children }: { offset: number; children: ReactNode
   }, [offset, scrollTo]);
   return (
     <View ref={ref}>
-      <RecordSection title="Every member">
+      <Section title="Every member">
         <View style={{ gap: t.spacing.unit * 3 }}>{children}</View>
-      </RecordSection>
+      </Section>
     </View>
   );
 }

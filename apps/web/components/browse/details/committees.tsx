@@ -29,7 +29,7 @@ import {
   Notice,
   RecordHero,
   RecordList,
-  RecordSection,
+  Section,
   StatTiles,
   Tab,
   TabList,
@@ -97,7 +97,7 @@ export function CommitteeView({ chamber, code, tab: tabParam, offset }: { chambe
             >
               {m.tab ? (
                 <div id="activity" className="scroll-mt-4">
-                  <RecordSection title="Before the committee">
+                  <Section title="Before the committee">
                     <Tabs selectedKey={m.tab} onSelectionChange={(k) => router.push(hrefFor(String(k)), { scroll: false })}>
                       <TabList aria-label="Committee records" className="px-0!">
                         {m.tabs.map((t) => (
@@ -113,14 +113,14 @@ export function CommitteeView({ chamber, code, tab: tabParam, offset }: { chambe
                         </TabPanel>
                       ))}
                     </Tabs>
-                  </RecordSection>
+                  </Section>
                 </div>
               ) : (
                 <p className="m-0 text-muted">{empty}</p>
               )}
             </DetailLayout>
             {m.subcommittees.length > 0 && (
-              <RecordSection title="Subcommittees" note={m.subcommitteesNote}>
+              <Section title="Subcommittees" note={m.subcommitteesNote}>
                 <ul className="m-0 list-none columns-1 gap-x-12 p-0 tablet:columns-2 desktop:columns-3">
                   {m.subcommittees.map((s) => (
                     <li key={s.key} className="break-inside-avoid border-b border-line py-2.5 wrap-anywhere">
@@ -134,10 +134,10 @@ export function CommitteeView({ chamber, code, tab: tabParam, offset }: { chambe
                     </li>
                   ))}
                 </ul>
-              </RecordSection>
+              </Section>
             )}
             {m.formerNames.length > 0 && (
-              <RecordSection title="Former names">
+              <Section title="Former names">
                 <ul className="m-0 list-none border-b border-line p-0">
                   {m.formerNames.map((n, i) => (
                     <li key={i} className="border-t border-line py-3 wrap-anywhere">
@@ -146,7 +146,7 @@ export function CommitteeView({ chamber, code, tab: tabParam, offset }: { chambe
                     </li>
                   ))}
                 </ul>
-              </RecordSection>
+              </Section>
             )}
             <SourceCard apiPath={m.apiPath} />
           </VoteBody>
@@ -170,7 +170,7 @@ function ReadIt({ title = 'Read it', links, text }: { title?: string; links: Rea
     <Held>
       {(keep) =>
         text?.isLoading ? null : (
-          <RecordSection title={title}>
+          <Section title={title}>
             <Part state={{ loading: false, error: text?.error, data: links.length ? links : undefined }} title="The text can’t be shown" keep={keep} onRetry={text && (() => void text.refetch())}>
               {() =>
                 links.length ? (
@@ -186,7 +186,7 @@ function ReadIt({ title = 'Read it', links, text }: { title?: string; links: Rea
                 )
               }
             </Part>
-          </RecordSection>
+          </Section>
         )
       }
     </Held>
@@ -227,7 +227,7 @@ export function ReportView({ congress, type, number }: { congress: number; type:
             >
               <ReadIt links={readLinks} text={text} />
               {m.parts.length > 0 && (
-                <RecordSection title="Parts">
+                <Section title="Parts">
                   <ul className="m-0 list-none border-b border-line p-0">
                     {m.parts.map((p) => (
                       <li key={p.key} className="flex flex-col gap-0.5 border-t border-line py-4 wrap-anywhere">
@@ -245,7 +245,7 @@ export function ReportView({ congress, type, number }: { congress: number; type:
                       </li>
                     ))}
                   </ul>
-                </RecordSection>
+                </Section>
               )}
             </DetailLayout>
             <SourceCard apiPath={m.apiPath} />
@@ -261,9 +261,9 @@ function OtherPrints({ congress, jacket }: { congress: number; jacket: number })
   const prints = useOtherPrints({ congress, jacket });
   if (!prints.length) return null;
   return (
-    <RecordSection title="Other prints">
+    <Section title="Other prints">
       <RecordList records={prints.map((p) => ({ key: p.key, href: p.href, number: p.number, title: p.title || 'Committee print', meta: p.meta, status: p.status }))} />
-    </RecordSection>
+    </Section>
   );
 }
 
@@ -299,7 +299,7 @@ export function PrintView({ congress, chamber, jacket }: { congress: number; cha
 function Witnesses({ list }: { list: Witness[] }) {
   if (!list.length) return null;
   return (
-    <RecordSection title="Witnesses">
+    <Section title="Witnesses">
       <ul className="m-0 list-none border-b border-line p-0">
         {list.map((w, i) => (
           <li key={i} className="border-t border-line py-4 wrap-anywhere">
@@ -308,7 +308,7 @@ function Witnesses({ list }: { list: Witness[] }) {
           </li>
         ))}
       </ul>
-    </RecordSection>
+    </Section>
   );
 }
 
@@ -341,7 +341,7 @@ export function MeetingView({ congress, chamber, id }: { congress: number; chamb
               }
             >
               <Witnesses list={m.witnesses} />
-              <RecordSection title="Documents">
+              <Section title="Documents">
                 {m.docs.length ? (
                   <ul className="m-0 list-none border-b border-line p-0">
                     {m.docs.map((d, i) => (
@@ -356,8 +356,8 @@ export function MeetingView({ congress, chamber, id }: { congress: number; chamb
                 ) : (
                   <p className="m-0 text-muted">{NO_DOCUMENTS}</p>
                 )}
-              </RecordSection>
-              <RecordSection title="Video">
+              </Section>
+              <Section title="Video">
                 {m.videos.length ? (
                   <div className="flex flex-wrap gap-3">
                     {m.videos.map((v, i) => (
@@ -369,7 +369,7 @@ export function MeetingView({ congress, chamber, id }: { congress: number; chamb
                 ) : (
                   <p className="m-0 text-muted">{NO_VIDEO}</p>
                 )}
-              </RecordSection>
+              </Section>
             </DetailLayout>
             <SourceCard apiPath={m.apiPath} />
           </VoteBody>
@@ -399,11 +399,11 @@ export function HearingView({ congress, chamber, jacket }: { congress: number; c
               <Held>
                 {(keep) =>
                   witnessesFailed && !witnessesFailed.kept ? (
-                    <RecordSection title="Witnesses">
+                    <Section title="Witnesses">
                       <Notice urgent title="The witnesses can’t be shown" action={<Button onPress={keep(witnessesFailed.retry)}>Try again</Button>}>
                         {toError(witnessesFailed.error).message}
                       </Notice>
-                    </RecordSection>
+                    </Section>
                   ) : (
                     <Part state={{ loading: false, error: witnessesFailed?.error, data: m.witnesses }} keep={keep} onRetry={witnessesFailed?.retry}>
                       {() => <Witnesses list={m.witnesses} />}

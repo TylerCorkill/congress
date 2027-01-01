@@ -1,17 +1,17 @@
 import { useContext } from 'react';
 import { useWindowDimensions, View } from 'react-native';
-import { hasContent, shownFacts, type DetailLayoutProps, type Fact, type FactListProps, type FrameProps, type RecordSectionProps } from './RecordPage.types';
+import { hasContent, shownFacts, type DetailLayoutProps, type Fact, type FactListProps, type FrameProps, type SectionProps } from './RecordPage.types';
 import { BesideFrames, FrameCell } from './native/frameCell';
 import { boxChildren, inText, Text } from './native/Text';
 import { useLargeText, useTheme } from './native/theme';
 
-// Native RecordSection, Frame, FactList and DetailLayout (RecordPage.tsx), with the same
+// Native Section, Frame, FactList and DetailLayout (RecordPage.tsx), with the same
 // sizes and spacing from the tokens. DetailLayout steps at 700 and 1100 (theme.step).
 export { shownFacts };
-export type { DetailLayoutProps, Fact, FactListProps, FrameProps, RecordSectionProps };
+export type { DetailLayoutProps, Fact, FactListProps, FrameProps, SectionProps };
 
 /** A part of a record page: a header, an optional note and the content, with no card. */
-export function RecordSection({ title, note, children }: RecordSectionProps) {
+export function Section({ title, note, children }: SectionProps) {
   if (!hasContent(children)) return null;
   return (
     <View style={{ gap: 20 }}>

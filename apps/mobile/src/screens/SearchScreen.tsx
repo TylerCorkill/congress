@@ -28,7 +28,7 @@ import {
   useTitleMatches,
   type TitleMatchesView,
 } from '@congress/core/views/search';
-import { Button, DetailLayout, Frame, LinkButton, LoadingRows, Notice, PageTitle, Pager, RecordList, RecordSection, SearchField, partyOf, type ListRecord } from '@congress/ui';
+import { Button, DetailLayout, Frame, LinkButton, LoadingRows, Notice, PageTitle, Pager, RecordList, Section, SearchField, partyOf, type ListRecord } from '@congress/ui';
 import { MIN_TOUCH, Text, useTheme } from '@congress/ui/native';
 import { useAnnounce } from '~/announce';
 import { useKeptUnder } from '~/navigation';
@@ -186,9 +186,9 @@ function Results({ readings, congress }: { readings: Reading[]; congress: number
       </Notice>
     );
   return searchSections(readings, congress).map((section) => (
-    <RecordSection key={section.key} title={section.title}>
+    <Section key={section.key} title={section.title}>
       <RecordList records={section.rows.map((row) => ({ ...row, testID }))} />
-    </RecordSection>
+    </Section>
   ));
 }
 
@@ -197,7 +197,7 @@ type BillReading = Extract<Reading, { kind: 'bill' }>;
 function Bills({ r, congress }: { r: BillReading; congress: number }) {
   const demoKey = useDemoKey();
   return (
-    <RecordSection title={billSectionTitle(r)}>
+    <Section title={billSectionTitle(r)}>
       {demoKey ? (
         <RecordList records={recentCongresses(congress).map((c) => ({ ...demoBillRow(r, c), testID }))} />
       ) : (
@@ -207,7 +207,7 @@ function Bills({ r, congress }: { r: BillReading; congress: number }) {
           ))}
         </View>
       )}
-    </RecordSection>
+    </Section>
   );
 }
 
@@ -258,7 +258,7 @@ function MemberMatches({ members, congress, q, silent }: { members: Members; con
         {none ? <NoMatch q={q} words={noMemberMatch(q)} /> : null}
       </View>
       {none ? null : (
-        <RecordSection title={membersTitle(congress)}>
+        <Section title={membersTitle(congress)}>
           {/* Android reads this region when it changes. */}
           <View accessibilityLiveRegion="polite">{found ? <Text tone="muted">{found}</Text> : null}</View>
           {members.loading ? (
@@ -285,7 +285,7 @@ function MemberMatches({ members, congress, q, silent }: { members: Members; con
             />
           )}
           {members.total > members.rows.length ? <TextLink href="/members">Browse all members</TextLink> : null}
-        </RecordSection>
+        </Section>
       )}
     </View>
   );
@@ -308,9 +308,9 @@ function Found({ view, readings, congress, q, offset, members, noMember }: Found
       ) : null}
       {state
         ? state.map((section) => (
-            <RecordSection key={section.key} title={section.title}>
+            <Section key={section.key} title={section.title}>
               <RecordList records={section.rows.map((row) => ({ ...row, testID }))} />
-            </RecordSection>
+            </Section>
           ))
         : null}
       {view.state === 'needsKey' ? (

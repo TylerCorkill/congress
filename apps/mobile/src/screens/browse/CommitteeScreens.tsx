@@ -20,7 +20,7 @@ import { toError } from '@congress/core/fetching';
 import { splitColumns } from '@congress/core/memberList';
 import { useNavigator } from '@congress/core/nav';
 import type { MeetingChamber } from '@congress/core/routeParams';
-import { Button, DetailLayout as RecordLayout, LinkButton, Notice, RecordHero, RecordList, RecordSection, StatTiles, Tab, TabList, TabPanel, Tabs } from '@congress/ui';
+import { Button, DetailLayout as RecordLayout, LinkButton, Notice, RecordHero, RecordList, Section, StatTiles, Tab, TabList, TabPanel, Tabs } from '@congress/ui';
 import { MIN_TOUCH, Text, useFocusRing, useLargeText, useTheme } from '@congress/ui/native';
 import { openExternal } from '~/components/common';
 import { FrameLink } from '../bill/frames';
@@ -64,7 +64,7 @@ export function CommitteeScreen({ chamber, code, tab: tabParam, offset }: { cham
               }
             >
               {m.tab ? (
-                <RecordSection title="Before the committee">
+                <Section title="Before the committee">
                   <Tabs selectedKey={m.tab} onSelectionChange={(k) => nav.push(v.hrefFor(String(k)), { scroll: false })}>
                     <TabList aria-label="Committee records" style={{ marginHorizontal: -8 }}>
                       {m.tabs.map((x) => (
@@ -88,7 +88,7 @@ export function CommitteeScreen({ chamber, code, tab: tabParam, offset }: { cham
                       </TabPanel>
                     ))}
                   </Tabs>
-                </RecordSection>
+                </Section>
               ) : (
                 <Text tone="muted">{v.empty}</Text>
               )}
@@ -123,7 +123,7 @@ function Subcommittees({ list, note }: { list: { key: string; label: string; hre
   const large = useLargeText();
   const columns = splitColumns(list, large || t.step === 'phone' ? 1 : t.step === 'tablet' ? 2 : 3);
   return (
-    <RecordSection title="Subcommittees" note={note}>
+    <Section title="Subcommittees" note={note}>
       <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 48 }}>
         {columns.map((column, i) => (
           <View key={i} style={{ flex: 1 }}>
@@ -135,14 +135,14 @@ function Subcommittees({ list, note }: { list: { key: string; label: string; hre
           </View>
         ))}
       </View>
-    </RecordSection>
+    </Section>
   );
 }
 
 function FormerNames({ list }: { list: { name: string; dates: string }[] }) {
   const t = useTheme();
   return (
-    <RecordSection title="Former names">
+    <Section title="Former names">
       <View style={{ borderBottomWidth: 1, borderBottomColor: t.colors.border }}>
         {list.map((n, i) => (
           <View key={i} style={{ borderTopWidth: 1, borderTopColor: t.colors.border, paddingVertical: 12 }}>
@@ -153,7 +153,7 @@ function FormerNames({ list }: { list: { name: string; dates: string }[] }) {
           </View>
         ))}
       </View>
-    </RecordSection>
+    </Section>
   );
 }
 
@@ -166,7 +166,7 @@ function CommitteeSubList({ tab, chamber, code, offset, n, hrefFor }: { tab: Com
 function ReadIt({ title = 'Read it', links, text }: { title?: string; links: ReadLink[]; text?: { isLoading: boolean; error?: unknown; refetch: () => unknown } }) {
   if (text?.isLoading) return null;
   return (
-    <RecordSection title={title}>
+    <Section title={title}>
       <Part state={{ loading: false, error: text?.error, data: links.length ? links : undefined }} title="The text can’t be shown" onRetry={text && (() => void text.refetch())}>
         {() =>
           links.length ? (
@@ -182,7 +182,7 @@ function ReadIt({ title = 'Read it', links, text }: { title?: string; links: Rea
           )
         }
       </Part>
-    </RecordSection>
+    </Section>
   );
 }
 
@@ -233,7 +233,7 @@ export function ReportScreen({ congress, type, number }: { congress: number; typ
         >
           <ReadIt links={v.readLinks} text={v.text} />
           {m.parts.length > 0 && (
-            <RecordSection title="Parts">
+            <Section title="Parts">
               <Rows>
                 {m.parts.map((p) => (
                   <View key={p.key} style={{ alignItems: 'flex-start' }}>
@@ -245,7 +245,7 @@ export function ReportScreen({ congress, type, number }: { congress: number; typ
                   </View>
                 ))}
               </Rows>
-            </RecordSection>
+            </Section>
           )}
         </Page>
       )}
@@ -258,9 +258,9 @@ function OtherPrints({ congress, jacket }: { congress: number; jacket: number })
   const prints = useOtherPrints({ congress, jacket });
   if (!prints.length) return null;
   return (
-    <RecordSection title="Other prints">
+    <Section title="Other prints">
       <RecordList records={prints.map((p) => ({ key: p.key, href: p.href, number: p.number, title: p.title || 'Committee print', meta: p.meta, status: p.status }))} />
-    </RecordSection>
+    </Section>
   );
 }
 
@@ -293,7 +293,7 @@ export function PrintScreen({ congress, chamber, jacket }: { congress: number; c
 function Witnesses({ list }: { list: Witness[] }) {
   if (!list.length) return null;
   return (
-    <RecordSection title="Witnesses">
+    <Section title="Witnesses">
       <Rows>
         {list.map((w, i) => (
           <View key={i}>
@@ -304,7 +304,7 @@ function Witnesses({ list }: { list: Witness[] }) {
           </View>
         ))}
       </Rows>
-    </RecordSection>
+    </Section>
   );
 }
 
@@ -347,7 +347,7 @@ export function MeetingScreen({ congress, chamber, id }: { congress: number; cha
           }
         >
           <Witnesses list={m.witnesses} />
-          <RecordSection title="Documents">
+          <Section title="Documents">
             {m.docs.length ? (
               <Rows>
                 {m.docs.map((d, i) => (
@@ -360,8 +360,8 @@ export function MeetingScreen({ congress, chamber, id }: { congress: number; cha
             ) : (
               <Text tone="muted">{NO_DOCUMENTS}</Text>
             )}
-          </RecordSection>
-          <RecordSection title="Video">
+          </Section>
+          <Section title="Video">
             {m.videos.length ? (
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
                 {m.videos.map((x, i) => (
@@ -373,7 +373,7 @@ export function MeetingScreen({ congress, chamber, id }: { congress: number; cha
             ) : (
               <Text tone="muted">{NO_VIDEO}</Text>
             )}
-          </RecordSection>
+          </Section>
         </Page>
       )}
     </RecordMain>
@@ -401,11 +401,11 @@ export function HearingScreen({ congress, chamber, jacket }: { congress: number;
         >
           <ReadIt title="Read the transcript" links={m.readLinks} />
           {failed && !failed.kept ? (
-            <RecordSection title="Witnesses">
+            <Section title="Witnesses">
               <Notice urgent title="The witnesses can’t be shown" action={<Button onPress={failed.retry}>Try again</Button>}>
                 {toError(failed.error).message}
               </Notice>
-            </RecordSection>
+            </Section>
           ) : (
             <Part state={{ loading: false, error: failed?.error, data: m.witnesses }} onRetry={failed?.retry}>
               {() => <Witnesses list={m.witnesses} />}

@@ -1,6 +1,6 @@
 import { describe, expect, test } from '@jest/globals';
 import { render, screen } from '@congress/test-utils/render';
-import { DetailLayout, FactList, Frame, RecordSection } from './RecordPage';
+import { DetailLayout, FactList, Frame, Section } from './RecordPage';
 import { hasContent } from './RecordPage.types';
 
 test('hasContent: null, booleans, empty strings and lists of them are nothing', () => {
@@ -9,21 +9,21 @@ test('hasContent: null, booleans, empty strings and lists of them are nothing', 
   expect(hasContent([false, 'x'])).toBe(true);
 });
 
-describe('RecordSection', () => {
+describe('Section', () => {
   test('an h2, the note and the content', () => {
     render(
-      <RecordSection title="How the House voted" note="A note.">
+      <Section title="How the House voted" note="A note.">
         <p>Body</p>
-      </RecordSection>,
+      </Section>,
     );
     expect(screen.getByRole('heading', { level: 2, name: 'How the House voted' })).toHaveClass('text-section');
     expect(screen.getByText('A note.')).toHaveClass('text-muted');
     expect(screen.getByText('Body')).toBeInTheDocument();
   });
   test('no note: no empty element; no content: nothing', () => {
-    const { container, rerender } = render(<RecordSection title="T">Body</RecordSection>);
+    const { container, rerender } = render(<Section title="T">Body</Section>);
     expect(container.firstElementChild!.children).toHaveLength(1);
-    rerender(<RecordSection title="T">{false}</RecordSection>);
+    rerender(<Section title="T">{false}</Section>);
     expect(container).toBeEmptyDOMElement();
   });
 });
