@@ -11,6 +11,7 @@ import { hasHouseVotes, memberHref, searchHref } from '../routes';
 import { citation, directHref, hrefOf, parseQuery, type Reading } from '../search';
 import { useAppDispatch } from '../store';
 import { notYet } from '../newCongress';
+import { fold } from '../text';
 
 // /search?q=&congress= (params from parseSearchParams): the API has no full-text search, so
 // the query is read as the records it could name (../search). One record with its Congress
@@ -182,12 +183,6 @@ export function useBillLookup(r: Extract<Reading, { kind: 'bill' }>, congress: n
   };
   return { q, bill, missing, law, meta, stage: bill ? billStage(bill) : null, status, row, retry: q.refetch };
 }
-
-const fold = (s: string) =>
-  s
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .toLowerCase();
 
 // The API has no name search: match the Congress's member list (a few pages, cached by the
 // proxy for a day). The first 30 matches are listed.
