@@ -187,7 +187,7 @@ type Loaded = {
   refresh: number;
   lead?: FrontLead;
   more: FrontStory[];
-  /** Bill titles and the lead's counts by bill address, for a refetch that can't read them again. */
+  /** Bill titles by bill address and the lead's counts by vote, for a refetch that can't read them again. */
   titles: Record<string, string>;
   totals: Record<string, PartyTotals[]>;
 };
@@ -261,15 +261,17 @@ export function useFrontPage({ congress, chamber, type, sort, offset, from, to }
       const totals: Record<string, PartyTotals[]> = {};
       const m = moments[0];
       if (!m || m.kind === 'law') return { refresh, lead, more, titles, totals };
+      // One bill can be voted on again: counts belong to the vote, not the bill.
+      const vote = `${m.chamber}/${m.session}/${m.roll}`;
       const parties =
         m.chamber === 'House'
           ? details.find((d) => d.row.roll === m.roll)!.parties
           : await dispatch(senateApi.endpoints.getSenateVote.initiate({ congress, session, roll: m.roll }, options))
               .unwrap()
               .then((r) => partyTotalsOf(r.members))
-              .catch(() => kept?.totals[lead.href] || []);
+              .catch(() => kept?.totals[vote] || []);
       if (!parties.length) return { refresh, lead, more, titles, totals };
-      totals[lead.href] = parties;
+      totals[vote] = parties;
       return { refresh, lead: { ...lead, totals: parties, split: splitSentence(parties) }, more, titles, totals };
     },
     [congress, session],
