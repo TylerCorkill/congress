@@ -14,7 +14,7 @@ function lint(code: string, filename = 'sample.tsx') {
   const messages = linter.verify(code, config, { filename });
   return messages.map((m) => {
     if (m.fatal) throw new Error(m.message);
-    expect([m.ruleId, m.severity]).toEqual([RULE, 1]); // a warning until the slice ends
+    expect([m.ruleId, m.severity]).toEqual([RULE, 2]); // an error: lint fails
     const [, name, say] = /^Old design name `(.+?)`: (.*)\.$/.exec(m.message)!;
     return `${name}: ${say}`;
   });

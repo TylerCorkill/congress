@@ -9,7 +9,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'React Aria `TextField` and `SearchField`; replace `.field` inputs. The label is a real `<label>`; without one pass `aria-label`. **SearchField:** Escape clears it, and the "Clear" button clears it too.',
+          'React Aria `TextField` and `SearchField`. The label is a real `<label>`; without one pass `aria-label`. **SearchField:** Escape clears it, and the "Clear" button clears it too.',
       },
     },
   },

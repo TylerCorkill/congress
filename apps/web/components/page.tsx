@@ -18,7 +18,7 @@ import { keepOnClick, type Keep } from './keepFocus';
 
 // ---------- headers ----------
 
-// A redesigned list page (Bills, Members, Votes), around all it shows: 46 / 52 / 60px between
+// A list page (Bills, Members, Votes), around all it shows: 46 / 52 / 60px between
 // sections at the three widths, and what the frame's own padding lacks of 36 / 48 / 58px above
 // and 60 / 72 / 84px below.
 export function ListPage({ children }: { children: ReactNode }) {
