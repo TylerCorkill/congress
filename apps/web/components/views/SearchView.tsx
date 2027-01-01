@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { Fragment, useEffect, useRef } from 'react';
-import { Button, DetailLayout, Frame, LoadingRows, Notice, PageTitle, Party, Pager, RecordList, RecordSection, SearchField, type ListRecord } from '@congress/ui';
+import { Button, DetailLayout, Frame, LoadingRows, Notice, PageTitle, Pager, RecordList, RecordSection, SearchField, cx, partyOf, type ListRecord } from '@congress/ui';
 import { toError } from '@congress/core/fetching';
 import { ordinal } from '@congress/core/format';
 import { citation, congressGovSearch, describe, type Reading } from '@congress/core/search';
@@ -39,6 +39,7 @@ import { NothingYet } from '../ui';
 // direct jump, the lookups and the words come from @congress/core/views/search; this draws them.
 
 const link = 'inline-flex min-h-11 items-center text-accent underline underline-offset-4';
+const PARTY_TEXT = { D: 'text-dem', R: 'text-rep', I: 'text-ind' };
 
 type Props = { q: string; congress: number; show?: 'titles'; offset?: number };
 type Members = ReturnType<typeof useMemberMatches>;
@@ -278,11 +279,7 @@ function MemberMatches({ members, congress, q, silent }: { members: Members; con
             href: m.href,
             meta: (
               <>
-                {m.partyWord && (
-                  <Party party={m.party} className="mr-2">
-                    {m.partyWord}
-                  </Party>
-                )}
+                {m.partyWord && <span className={cx('mr-2 font-bold', PARTY_TEXT[partyOf(m.party)])}>{m.partyWord}</span>}
                 {m.place}
               </>
             ),

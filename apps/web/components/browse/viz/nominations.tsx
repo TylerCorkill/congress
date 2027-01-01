@@ -6,7 +6,7 @@ import { NOMINATION_PIPELINE, useNominationMargins, useNominationPipeline } from
 import { useDemoKey } from '@congress/core/store';
 import { MarginsChart } from '../../charts/viz';
 import { toError } from '@congress/core/fetching';
-import { BarList, Button, ErrorBox as ErrorMessage, SegmentedControl } from '@congress/ui';
+import { BarList, Button, ErrorBox as ErrorMessage, RadioGroup, Select } from '@congress/ui';
 import { DataTableToggle } from '../../charts/core';
 import { Loading } from '../../ui';
 import { KeyRequired } from '../../page';
@@ -54,7 +54,11 @@ function NominationPipeline({ congress, total, showItems, clearSignal }: Pick<Vi
             <p className="m-0 text-muted">{v.empty}</p>
           ) : (
             <>
-              <SegmentedControl aria-label="Group nominations by" className="flex-wrap self-start" options={v.splits} value={v.split} onChange={v.setSplit} />
+              {v.splits.length > 3 ? (
+                <Select label="Group nominations by" className="max-w-100" options={v.splits.map(([id, label]) => ({ id, label }))} value={v.split} onChange={v.setSplit} />
+              ) : (
+                <RadioGroup label="Group nominations by" options={v.splits} value={v.split} onChange={v.setSplit} />
+              )}
               {/* Choosing a stage lists its nominations below; choosing it again puts the page back. */}
               <BarList label="Nominations by stage" className="max-w-180" items={v.bars} selected={picked} onSelect={(id) => pick(id ?? picked!)} />
               <div>

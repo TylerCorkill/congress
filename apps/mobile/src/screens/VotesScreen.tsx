@@ -5,7 +5,7 @@ import { currentCongress } from '@congress/core/format';
 import { withParams } from '@congress/core/routes';
 import { useVotesView, VOTES_TEXT, type VotesParams } from '@congress/core/views/votes';
 import type { VoteListRow, VoteRow } from '@congress/core/votes';
-import { Button, DetailLayout, Empty, FactList, Frame, Loading, Notice, Pager, RecordSection, SearchField, SegmentedControl, Select, shownFacts, VoteList } from '@congress/ui';
+import { Button, DetailLayout, Empty, FactList, Frame, Loading, Notice, Pager, RadioGroup, RecordSection, SearchField, Select, shownFacts, VoteList } from '@congress/ui';
 import { Text, useTheme } from '@congress/ui/native';
 import { MarginBars, PartyMap } from '~/charts';
 import { ChartFigure, CongressPicker, FilterGroup, FilterPanel, FiltersButton, KeyRequired, LegendItems, NothingYet, PageHeader, ScreenScroll, Sheet, useKeepPlace, useScrollTo } from './kit';
@@ -70,15 +70,12 @@ export function VotesScreen(props: VotesParams) {
       )}
       <ListSection title={v.listHeading} offset={v.offset}>
         <SearchField label={VOTES_TEXT.filterLabel} value={v.pageFilter} onChange={v.setPageFilter} />
-        <View style={{ gap: 6 }}>
-          <Text token="bodyStrong">{VOTES_TEXT.chamberLabel}</Text>
-          <SegmentedControl
-            aria-label={VOTES_TEXT.chamberLabel}
-            options={VOTES_TEXT.chambers.map(([key, label]): [string, string] => [key, label])}
-            value={v.chamber}
-            onChange={v.setChamber}
-          />
-        </View>
+        <RadioGroup
+          label={VOTES_TEXT.chamberLabel}
+          options={VOTES_TEXT.chambers.map(([key, label]): [string, string] => [key, label])}
+          value={v.chamber}
+          onChange={v.setChamber}
+        />
         <View style={{ flexDirection: 'row' }}>
           <FiltersButton ref={filtersButton} count={active} onPress={() => setSheet(true)} />
         </View>
@@ -151,17 +148,15 @@ function VoteFilters({ v, clearHref }: { v: View_; clearHref?: string }) {
   return (
     <FilterPanel clearHref={clearHref}>
       <CongressPicker path="/votes" congress={v.congress} />
-      <FilterGroup legend="Session">
-        <SegmentedControl
-          aria-label="Session"
-          options={[
-            ['1', '1st session'],
-            ['2', '2nd session'],
-          ]}
-          value={String(v.session) as '1' | '2'}
-          onChange={v.setSession}
-        />
-      </FilterGroup>
+      <RadioGroup
+        label="Session"
+        options={[
+          ['1', '1st session'],
+          ['2', '2nd session'],
+        ]}
+        value={String(v.session) as '1' | '2'}
+        onChange={v.setSession}
+      />
       <Select
         label="Result"
         options={[

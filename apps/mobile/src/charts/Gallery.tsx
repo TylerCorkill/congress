@@ -20,7 +20,7 @@ import { HALF_LINE_NOTE, PARTY_COLOR, type StateTileData } from '@congress/core/
 import { STATE_GRID, stateName } from '@congress/core/fingerprint';
 import type { CalendarPick } from '@congress/core/charts/viz';
 import { useTheme } from '~/theme';
-import { BarList, Button, Card, DivergingBars, MeetingCalendar, ShareBars, StateTileMap } from '@congress/ui';
+import { BarList, Button, DivergingBars, MeetingCalendar, ShareBars, StateTileMap } from '@congress/ui';
 import { Screen, Text as Txt } from '@congress/ui/native';
 import {
   AmendmentLegend,
@@ -50,12 +50,12 @@ type SectionKey = 'bill' | 'votes' | 'browse' | 'member' | 'fingerprint';
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <Card padded style={{ gap: 8 }}>
+    <View style={{ gap: 8 }}>
       <Txt token="heading" accessibilityRole="header">
         {title}
       </Txt>
       {children}
-    </Card>
+    </View>
   );
 }
 const Waiting = ({ what }: { what: string }) => <Txt tone="muted">Loading {what}…</Txt>;

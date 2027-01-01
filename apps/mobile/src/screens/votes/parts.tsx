@@ -3,21 +3,14 @@ import { StyleSheet, View } from 'react-native';
 import { partyKey } from '@congress/core/format';
 import { COLUMNS, countLine, FIRST_ROWS, firstRows, GROUPINGS, isCandidateVote, memberList, partyState, splitColumns, voteChoices, voteWord, type MemberGrouping, type VoteChoice } from '@congress/core/memberList';
 import { memberHref } from '@congress/core/routes';
-import { voteOutcome, type VoteMember } from '@congress/core/votes';
-import { Button, LinkButton, Pill, RadioGroup, SearchField, Select, type PillTone } from '@congress/ui';
+import { type VoteMember } from '@congress/core/votes';
+import { Button, LinkButton, RadioGroup, SearchField, Select } from '@congress/ui';
 import { MIN_TOUCH, Text, useLargeText, useTheme } from '@congress/ui/native';
 import { useAnnounce } from '~/announce';
 import { RowLink } from '../kit';
 
 // Pieces shared by the roll-call screens (/vote/senate/..., /house-vote/...), the bill's
 // Votes tab (apps/web/components/views/votes/parts.tsx).
-
-// Result pill: "law" (success) when it passed.
-export function ResultPill({ result }: { result: string }) {
-  const o = voteOutcome(result);
-  const tone: PillTone = o === 'failed' ? 'bad' : o === 'passed' ? 'law' : 'neutral';
-  return <Pill tone={tone}>{result}</Pill>;
-}
 
 // "Vote 313" / "Vote 315" around this roll call. last: the session's highest roll, when known.
 export function RollNav({ roll, last, href }: { roll: number; last?: number; href: (roll: number) => string }) {

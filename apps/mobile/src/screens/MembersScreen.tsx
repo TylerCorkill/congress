@@ -10,7 +10,7 @@ import { NavigatorProvider, useNavigator, type Navigator } from '@congress/core/
 import { memberHref } from '@congress/core/routes';
 import { memberSeat, memberTag } from '@congress/core/views/memberWords';
 import { isCurrentMember, useMembersView, type MembersParams } from '@congress/core/views/members';
-import { Button, ComboBox, Empty, ErrorBox, Frame, Loading, Pager, PartySplit, RecordSection, SearchField, SegmentedControl, StateTileMap, TextField } from '@congress/ui';
+import { Button, ComboBox, Empty, ErrorBox, Frame, Loading, Pager, PartySplit, RadioGroup, RecordSection, SearchField, StateTileMap, TextField } from '@congress/ui';
 import { useAnnounce } from '~/announce';
 import { Text, useLargeText, useTheme, keepTags } from '@congress/ui/native';
 import { CongressPicker, FilterChips, FilterGroup, FilterPanel, FiltersButton, PageHeader, PreviousLink, RowLink, ScreenScroll, Sheet, TextLink, useKeepPlace, useScrollTo } from './kit';
@@ -169,43 +169,37 @@ function MemberFilters({ v, onGo }: { v: View_; onGo: () => void }) {
             placeholder="Choose a state…"
           />
         </FilterGroup>
-        <FilterGroup legend="Chamber">
-          <SegmentedControl
-            aria-label="Chamber"
-            options={[
-              ['all', 'Both'],
-              ['house', 'House'],
-              ['senate', 'Senate'],
-            ]}
-            value={v.chamber || 'all'}
-            onChange={v.setChamber}
-          />
-        </FilterGroup>
-        <FilterGroup legend="Party">
-          <SegmentedControl
-            aria-label="Party"
-            options={[
-              ['all', 'All'],
-              ['D', 'Dem.'],
-              ['R', 'Rep.'],
-              ['I', 'Ind.'],
-            ]}
-            value={v.party || 'all'}
-            onChange={v.setParty}
-          />
-        </FilterGroup>
-        <FilterGroup legend="Serving">
-          <SegmentedControl
-            aria-label="Current or former members"
-            options={[
-              ['current', 'Current'],
-              ['former', 'Former'],
-              ['all', 'All'],
-            ]}
-            value={v.status}
-            onChange={v.setStatus}
-          />
-        </FilterGroup>
+        <RadioGroup
+          label="Chamber"
+          options={[
+            ['all', 'Both'],
+            ['house', 'House'],
+            ['senate', 'Senate'],
+          ]}
+          value={v.chamber || 'all'}
+          onChange={v.setChamber}
+        />
+        <RadioGroup
+          label="Party"
+          options={[
+            ['all', 'All'],
+            ['D', 'Dem.'],
+            ['R', 'Rep.'],
+            ['I', 'Ind.'],
+          ]}
+          value={v.party || 'all'}
+          onChange={v.setParty}
+        />
+        <RadioGroup
+          label="Current or former"
+          options={[
+            ['current', 'Current'],
+            ['former', 'Former'],
+            ['all', 'All'],
+          ]}
+          value={v.status}
+          onChange={v.setStatus}
+        />
       </FilterPanel>
       <FilterPanel>
         <TextField
