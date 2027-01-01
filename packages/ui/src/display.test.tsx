@@ -97,6 +97,10 @@ describe('Card pieces', () => {
       expect(screen.queryByRole('alert')).toBeNull();
     }
   });
+  test('a word too long for the box breaks, rather than widening the page', () => {
+    render(<Notice>{'x'.repeat(300)}</Notice>);
+    expect(screen.getByRole('status')).toHaveClass('wrap-anywhere');
+  });
   test.each([
     ['urgent', <Notice key="u" urgent>bad</Notice>],
     ['the danger tone', <Notice key="d" tone="danger">bad</Notice>],

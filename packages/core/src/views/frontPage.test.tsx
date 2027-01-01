@@ -8,7 +8,7 @@ import { stubFetch, type FetchStub, type StubRoutes } from '@congress/test-utils
 import { billsEnvelope, decemberWeekLaws } from '@congress/test-utils/fixtures/bills';
 import { decemberWeekRoutes } from '@congress/test-utils/fixtures/frontPage';
 import { houseVotesEnvelope } from '@congress/test-utils/fixtures/houseVotes';
-import { decemberWeekSenateVotes, rollCall, voteMember } from '@congress/test-utils/fixtures/senate';
+import { decemberWeekSenateVotes, rollCall, senateVoteList, voteMember } from '@congress/test-utils/fixtures/senate';
 import { renderHookWithStore } from '@congress/test-utils/render';
 import { parseBillsParams } from '../routeParams';
 import { senateApi } from '../store/senateApi';
@@ -242,6 +242,20 @@ describe('useFrontPage', () => {
     await waitFor(() => expect(stub.callsTo(ROLL)).toHaveLength(1));
     await act(async () => {});
     expect(r.result.current.lead).toEqual(first.lead);
+  });
+  test('a refetch never gives a newer vote the older vote’s counts', async () => {
+    const r = start(senateOnly({ [ROLL]: { body: rollCall({ members }) } }));
+    await loaded(r);
+    // The Senate votes on the same bill again, and that vote's members can't be read.
+    const old = decemberWeekSenateVotes.find((v) => v.roll === 305)!;
+    stub.set({
+      [SENATE_LIST]: { body: senateVoteList({ votes: [{ ...old, roll: 330, yeas: 70, nays: 30 }, ...decemberWeekSenateVotes] }) },
+      '/api/vote/senate/119/2/330': { status: 500, body: { error: 'x' } },
+    });
+    act(() => r.result.current.refetch());
+    await waitFor(() => expect(plain(r.result.current.lead?.headline)).toContain('70 to 30'));
+    expect(r.result.current.lead).not.toHaveProperty('totals');
+    expect(r.result.current.lead).not.toHaveProperty('split');
   });
 });
 
