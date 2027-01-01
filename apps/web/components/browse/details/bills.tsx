@@ -5,7 +5,7 @@ import { day } from '@congress/core/format';
 import { useAmendment } from '@congress/core/browse/amendment';
 import { useCitedRollCall } from '@congress/core/browse/details';
 import type { VoteRef } from '@congress/core/votes';
-import { DetailLayout, LoadingRows, RecordHero, RecordSection, VoteTotals } from '@congress/ui';
+import { DetailLayout, LoadingRows, RecordHero, Section, VoteTotals } from '@congress/ui';
 import { ExtLinks } from '../../ui';
 import { VoteBody } from '../../views/votes/parts';
 import { MemberCards } from '../common';
@@ -25,31 +25,31 @@ export function AmendmentView({ congress, type, number }: { congress: number; ty
           <VoteBody>
             <DetailLayout aside={<GlanceFrame facts={page.facts} />}>
               {page.would.length > 0 && (
-                <RecordSection title="What it would do">
+                <Section title="What it would do">
                   {page.would.map((x) => (
                     <p key={x} className="m-0 max-w-[38em] font-serif text-reading wrap-anywhere">
                       {x}
                     </p>
                   ))}
-                </RecordSection>
+                </Section>
               )}
               {page.vote && (
-                <RecordSection title="The vote">
+                <Section title="The vote">
                   <DecidingVote vref={page.vote} note={page.voteNote} />
-                </RecordSection>
+                </Section>
               )}
               {/* Every other recorded vote. Nothing until the actions say there is one. */}
               <RollCallsPanel title={page.vote ? 'Other recorded votes' : 'The vote'} refs={page.otherVotes} />
               <History title="How it got here" state={actions} history={page.history} congress={congress} onRetry={refresh} />
               {!!m.a.cosponsors?.count && (
-                <RecordSection title="Cosponsors">
+                <Section title="Cosponsors">
                   <PanelState state={cosponsors} onRetry={refresh}>
                     {() => <MemberCards list={cosponsors.data} />}
                   </PanelState>
-                </RecordSection>
+                </Section>
               )}
               {!!m.a.amendmentsToAmendment?.count && (
-                <RecordSection title="Amendments to this amendment">
+                <Section title="Amendments to this amendment">
                   <PanelState state={amendments} onRetry={refresh}>
                     {() => (
                       <ul className="m-0 list-none p-0">
@@ -65,10 +65,10 @@ export function AmendmentView({ congress, type, number }: { congress: number; ty
                       </ul>
                     )}
                   </PanelState>
-                </RecordSection>
+                </Section>
               )}
               {!!m.a.textVersions?.count && (
-                <RecordSection title="Text versions">
+                <Section title="Text versions">
                   <PanelState state={{ loading: text.isLoading, error: text.error, data: text.data, retry: () => void text.refetch() }}>
                     {() => (
                       <ul className="m-0 list-none p-0">
@@ -82,7 +82,7 @@ export function AmendmentView({ congress, type, number }: { congress: number; ty
                       </ul>
                     )}
                   </PanelState>
-                </RecordSection>
+                </Section>
               )}
             </DetailLayout>
             <PageEnd more={page.more} apiPath={m.apiPath} />

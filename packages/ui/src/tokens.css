@@ -1,5 +1,5 @@
 /* ---------- Congress design system tokens; imported by apps/web/app/globals.css ----------
-   Source: the "Congress App Design System" canvas (issue #2). Layers:
+   Source: the Congress design system (issue #2). Layers:
    1. Semantic tokens: the Marble (light) and Charcoal (dark) color roles as hex (--accent,
       --surface, ...).
    2. The Tailwind theme: semantic colors as utilities (bg-surface, text-muted, border-line, ...),
@@ -191,7 +191,7 @@
   --text-section--line-height: 1.22;
   --text-section--font-weight: 400;
   --text-section--letter-spacing: -0.02em;
-  --text-panel: 1.5rem; /* 24px: serif: panel and card titles */
+  --text-panel: 1.5rem; /* 24px: serif: panel titles */
   --text-panel--line-height: 1.25;
   --text-panel--font-weight: 400;
   --text-panel--letter-spacing: -0.02em;

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, type ReactNode } from 'react';
-import { Button, RecordSection } from '@congress/ui';
+import { Button, Section } from '@congress/ui';
 import { ShownTables } from '../../charts/core';
 import { KeyRequired } from '../../page';
 
@@ -15,7 +15,7 @@ export type { VizProps } from '@congress/core/browse/viz';
 export function ChartSection({ title, blurb, status, hideable = false, children }: { title: string; blurb: string; status?: ReactNode; hideable?: boolean; children: ReactNode }) {
   const [hidden, setHidden] = useState(false);
   return (
-    <RecordSection title={title} note={blurb}>
+    <Section title={title} note={blurb}>
       {(status || hideable) && (
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
           {!hidden && status && <span className="num text-small text-muted">{status}</span>}
@@ -32,7 +32,7 @@ export function ChartSection({ title, blurb, status, hideable = false, children 
           <div className="on-page flex min-w-0 flex-col gap-3.5">{children}</div>
         </ShownTables>
       )}
-    </RecordSection>
+    </Section>
   );
 }
 

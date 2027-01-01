@@ -1,4 +1,5 @@
 import { describe, expect, test } from '@jest/globals';
+import { CHART_COLORS, COLORS } from '@congress/eslint-config/old-names';
 import { DAY_MS, fmtDay, toT } from '../format';
 import { calendarGrid, meetingCalendarTable, recordIssues } from './browse';
 import { STATE_STEPS } from './fingerprint';
@@ -63,7 +64,7 @@ const record = () => recordScene({ issues }, 600);
 
 describe('collection charts use only the neutral roles', () => {
   test('the list holds no party, vote or old name', () => {
-    for (const name of ['dem', 'rep', 'ind', 'yes', 'no', 'c-D', 'c-R', 'c-pass', 'c-fail', 'navy', 'gold', 'success', 'danger', 'surface-2']) expect(allowed(`var(--${name})`)).toBe(false);
+    for (const name of ['dem', 'rep', 'ind', 'yes', 'no', ...Object.keys({ ...COLORS, ...CHART_COLORS })]) expect(allowed(`var(--${name})`)).toBe(false);
     expect(allowed('#c03033')).toBe(false);
   });
 

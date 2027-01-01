@@ -46,9 +46,9 @@ describe('Text', () => {
     Dimensions.set({ window });
   });
 
-  test('token, tone, family, weight, num and caps', async () => {
+  test('token, tone, family, weight and num', async () => {
     await render(
-      <Text token="panel" tone="muted" family="serif" weight={700} num caps style={{ marginTop: 3 }}>
+      <Text token="panel" tone="muted" family="serif" weight={700} num style={{ marginTop: 3 }}>
         Title
       </Text>,
     );
@@ -56,7 +56,6 @@ describe('Text', () => {
     expect(style.color).toBe(colors.light.muted);
     expect(style.fontFamily).toBe(FACES.serif[700]);
     expect(style.fontVariant).toEqual(['tabular-nums', 'lining-nums']);
-    expect(style.textTransform).toBe('uppercase');
     expect(style.marginTop).toBe(3);
   });
 

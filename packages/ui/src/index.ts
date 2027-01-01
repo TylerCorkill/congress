@@ -53,8 +53,8 @@ export type { RecordHeroProps } from './RecordHero';
 export { heroTitleSize } from './RecordHero.types';
 export { CountList } from './CountList';
 export type { Count, CountListProps } from './CountList';
-export { DetailLayout, FactList, Frame, RecordSection, shownFacts } from './RecordPage';
-export type { DetailLayoutProps, Fact as RecordFact, FactListProps, FrameProps, RecordSectionProps } from './RecordPage';
+export { DetailLayout, FactList, Frame, Section, shownFacts } from './RecordPage';
+export type { DetailLayoutProps, Fact as RecordFact, FactListProps, FrameProps, SectionProps } from './RecordPage';
 
 // record lists (React Aria on the web)
 export { RecordList, RecordRow } from './RecordList';

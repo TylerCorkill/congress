@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { pageTitle, VOTES_NAME } from '@congress/core/pageTitles';
 import { useMemo } from 'react';
-import { Button, CountList, DetailLayout, Empty, Frame, LoadingRows, Notice, Pager, RadioGroup, RecordSection, SearchField, Select, VoteList } from '@congress/ui';
+import { Button, CountList, DetailLayout, Empty, Frame, LoadingRows, Notice, Pager, RadioGroup, Section, SearchField, Select, VoteList } from '@congress/ui';
 import { currentCongress } from '@congress/core/format';
 import { withParams } from '@congress/core/routes';
 import type { VoteListRow } from '@congress/core/votes';
@@ -73,7 +73,7 @@ export function VotesView(props: VotesParams) {
         </DetailLayout>
       )}
 
-      <RecordSection title={v.listHeading}>
+      <Section title={v.listHeading}>
         <VoteFilters v={v} session={props.session} keep={keep} />
         {/* Always here, so that a screen reader hears it change. */}
         <p ref={line} tabIndex={-1} role="status" className={`num m-0 text-muted ${words ? '' : 'sr-only'} ${keptRing}`}>
@@ -92,7 +92,7 @@ export function VotesView(props: VotesParams) {
           )
         )}
         {!loading && <Pager offset={v.offset} size={v.pageSize} total={v.sorted.length} hrefFor={v.pageHref} />}
-      </RecordSection>
+      </Section>
       <p className="m-0 text-small text-muted">{VOTES_TEXT.source}</p>
     </ListPage>
   );
@@ -182,7 +182,7 @@ function PartyLine({ v }: { v: View }) {
   // map is. It is always there, so that a screen reader hears it change.
   const { ref: state, keep } = useKeptFocus<HTMLParagraphElement>();
   return (
-    <RecordSection title="Where the parties split">
+    <Section title="Where the parties split">
       {v.demoKey ? (
         <KeyRequired what="The party-line map" />
       ) : (
@@ -204,7 +204,7 @@ function PartyLine({ v }: { v: View }) {
           )}
         </div>
       )}
-    </RecordSection>
+    </Section>
   );
 }
 

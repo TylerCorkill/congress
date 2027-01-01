@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { DetailLayout, FactList, Frame, RecordSection } from './RecordPage';
+import { DetailLayout, FactList, Frame, Section } from './RecordPage';
 
 const facts = [
   {
@@ -20,7 +20,7 @@ const longFact = [
   { label: 'Identifier', value: 'CRPT-119hrpt1234567890-pt2-errata-supplemental-views-of-the-minority' },
 ];
 
-// Placeholder until the vote page brings the real table.
+// Stands in for the vote page's table.
 const table = (
   <table className="w-full text-caption">
     <thead>
@@ -53,12 +53,12 @@ const atAGlance = (
 );
 const sections = (
   <>
-    <RecordSection title="How the House voted" note="Every Democrat who voted said yes. One in five Republicans who voted said no.">
+    <Section title="How the House voted" note="Every Democrat who voted said yes. One in five Republicans who voted said no.">
       <p className="m-0">376 yes, 43 no.</p>
-    </RecordSection>
-    <RecordSection title="How each member voted">
+    </Section>
+    <Section title="How each member voted">
       <p className="m-0">431 members.</p>
-    </RecordSection>
+    </Section>
   </>
 );
 
@@ -74,7 +74,7 @@ const meta = {
       </>
     ),
   },
-  parameters: { docs: { description: { component: 'The pieces of a record page: `RecordSection`, `Frame`, `FactList` and `DetailLayout` (a 350px aside from 1100px; below it the frames drop under the sections, two across from 700px).' } } },
+  parameters: { docs: { description: { component: 'The pieces of a record page: `Section`, `Frame`, `FactList` and `DetailLayout` (a 350px aside from 1100px; below it the frames drop under the sections, two across from 700px).' } } },
 } satisfies Meta<typeof DetailLayout>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -83,11 +83,11 @@ export const Layout: Story = {};
 export const OneFrame: Story = { args: { aside: atAGlance } };
 export const NoAside: Story = { args: { aside: undefined } };
 export const EmptyAside: Story = { args: { aside: <Frame title="Nothing to show">{null}</Frame> } };
-export const Section: Story = {
+export const WithNote: Story = {
   render: () => (
-    <RecordSection title="How the House voted" note="A note under the heading.">
+    <Section title="How the House voted" note="A note under the heading.">
       <p className="m-0">The content follows with no card.</p>
-    </RecordSection>
+    </Section>
   ),
 };
 export const DoubleRuledFrame: Story = { render: () => <div className="max-w-sm">{byParty}</div> };

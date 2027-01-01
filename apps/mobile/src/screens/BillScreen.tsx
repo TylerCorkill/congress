@@ -15,7 +15,7 @@ import {
   type BillTab,
 } from '@congress/core/views/bill';
 import { MORE_ABOUT } from '@congress/core/views/billWords';
-import { Button, DetailLayout, LoadingRows, Notice, ProgressSteps, RecordHero, RecordSection, Tab, TabList, TabPanel, Tabs } from '@congress/ui';
+import { Button, DetailLayout, LoadingRows, Notice, ProgressSteps, RecordHero, Section, Tab, TabList, TabPanel, Tabs } from '@congress/ui';
 import { StackRows } from '@congress/ui/native';
 import { CosponsorSupport, ProgressCard } from './bill/charts';
 import { billFrames } from './bill/frames';
@@ -186,7 +186,7 @@ function BillBody({ bill, actions, actionsStatus, actionsError, retryActions, ar
         </DetailLayout>
 
         <View ref={tabsRef} collapsable={false}>
-          <RecordSection title={MORE_ABOUT}>
+          <Section title={MORE_ABOUT}>
             <Tabs selectedKey={v.tab} onSelectionChange={(k) => v.setTab(k as BillTab)}>
               {/* The first tab starts at the page's edge. */}
               <TabList aria-label={`${name} sections`} style={{ marginHorizontal: -8 }}>
@@ -215,7 +215,7 @@ function BillBody({ bill, actions, actionsStatus, actionsError, retryActions, ar
                 <RelatedTab count={relatedCount} query={relatedQ} congress={congress} />
               </TabPanel>
             </Tabs>
-          </RecordSection>
+          </Section>
         </View>
 
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 12 }}>

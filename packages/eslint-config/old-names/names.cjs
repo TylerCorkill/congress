@@ -1,6 +1,6 @@
 // The design names the "Marble and Charcoal" redesign replaced, each with what to use
 // instead. One list for the lint rule (rule.cjs), the CSS checks and `npm run old-names`.
-// They still work as aliases in packages/ui/src/tokens.css until slice 4.4 deletes them.
+// This is the only place that still names the old design.
 
 const map = (names, message) => Object.fromEntries(names.map((n) => [n, typeof message === 'function' ? message(n) : message]));
 const use = (name) => `use \`${name}\``;

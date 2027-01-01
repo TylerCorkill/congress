@@ -10,7 +10,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'React Aria `Tabs`; replaces `.tabs`. **Keyboard:** Tab focuses the selected tab, ←/→ move between tabs and select them, Home/End jump to the ends, Tab again moves into the panel. A count follows the label after a comma; a long strip scrolls sideways and brings the selected tab into view. Control `selectedKey` from state or the URL; only the selected `TabPanel` renders.',
+          'React Aria `Tabs`. **Keyboard:** Tab focuses the selected tab, ←/→ move between tabs and select them, Home/End jump to the ends, Tab again moves into the panel. A count follows the label after a comma; a long strip scrolls sideways and brings the selected tab into view. Control `selectedKey` from state or the URL; only the selected `TabPanel` renders.',
       },
     },
   },

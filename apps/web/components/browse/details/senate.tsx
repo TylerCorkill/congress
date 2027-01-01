@@ -5,7 +5,7 @@ import { useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { REFRESH_FAILED } from '@congress/core/fetching';
 import { useNomination, useTreaty } from '@congress/core/browse/senate';
-import { Button, DetailLayout, Frame, LoadingRows, Notice, ProgressSteps, RecordHero, RecordSection, cx, type ProgressStep } from '@congress/ui';
+import { Button, DetailLayout, Frame, LoadingRows, Notice, ProgressSteps, RecordHero, Section, cx, type ProgressStep } from '@congress/ui';
 import { SafeHtml } from '../../ui';
 import { VoteBody } from '../../views/votes/parts';
 import { Main, PanelState, RollCallsPanel } from './shared';
@@ -36,16 +36,16 @@ export function NominationView({ congress, id }: { congress: number; id: string 
               >
                 <Progress loading={actions.loading} steps={page.steps} label="Nomination progress" />
                 {page.position && (
-                  <RecordSection title="The position">
+                  <Section title="The position">
                     <p className="m-0 max-w-[38em] font-serif text-reading wrap-anywhere">{page.position}</p>
-                  </RecordSection>
+                  </Section>
                 )}
                 {(page.showNominees || several) && (
-                  <RecordSection title="Nominees">
+                  <Section title="Nominees">
                     <PanelState state={positions} onRetry={refresh}>
                       {(keep) => <Nominees positions={nominees} onRetry={keep(positions.retry!)} />}
                     </PanelState>
-                  </RecordSection>
+                  </Section>
                 )}
                 <RollCallsPanel title="The vote" refs={refs} />
                 <History title="What the Senate did" state={actions} history={page.history} congress={congress} onRetry={refresh} />
@@ -60,7 +60,7 @@ export function NominationView({ congress, id }: { congress: number; id: string 
 }
 
 function Progress({ loading, steps, label }: { loading: boolean; steps: ProgressStep[]; label: string }) {
-  return <RecordSection title="Progress">{loading ? <LoadingRows label="Loading progress" /> : <ProgressSteps steps={steps} aria-label={label} />}</RecordSection>;
+  return <Section title="Progress">{loading ? <LoadingRows label="Loading progress" /> : <ProgressSteps steps={steps} aria-label={label} />}</Section>;
 }
 
 // The lists beside the page that did not load: the rest of the page stays.
@@ -160,21 +160,21 @@ export function TreatyView({ congress, number, suffix }: { congress: number; num
               >
                 <Progress loading={actions.loading} steps={page.steps} label="Treaty progress" />
                 {m.formal && (
-                  <RecordSection title="Formal title">
+                  <Section title="Formal title">
                     <p className="m-0 max-w-[38em] font-serif text-reading wrap-anywhere">{m.formal}</p>
-                  </RecordSection>
+                  </Section>
                 )}
                 {m.resolution && <Resolution html={m.resolution} long={m.resolutionLong} />}
                 <RollCallsPanel title="The vote" refs={refs} />
                 <History title="What the Senate did" state={actions} history={page.history} congress={m.actionsCongress} onRetry={refresh} />
                 {terms.length > 0 && (
-                  <RecordSection title="Index terms">
+                  <Section title="Index terms">
                     <ul className="m-0 list-none p-0">
                       {terms.map((x, i) => (
                         <li key={i}>{x}</li>
                       ))}
                     </ul>
-                  </RecordSection>
+                  </Section>
                 )}
               </DetailLayout>
               <PageEnd more={page.more} apiPath={m.apiPath} />
@@ -213,7 +213,7 @@ function Parts({ parts }: { parts: { key: string; label: string; href: string; c
 function Resolution({ html, long }: { html: string; long: boolean }) {
   const [open, setOpen] = useState(false);
   return (
-    <RecordSection title="Resolution of ratification">
+    <Section title="Resolution of ratification">
       <div id="resolution" className={cx('min-w-0 font-serif wrap-anywhere', long && !open && 'max-h-40 overflow-hidden')}>
         <SafeHtml html={html} />
       </div>
@@ -222,6 +222,6 @@ function Resolution({ html, long }: { html: string; long: boolean }) {
           {open ? 'Show less' : 'Show all'}
         </Button>
       )}
-    </RecordSection>
+    </Section>
   );
 }

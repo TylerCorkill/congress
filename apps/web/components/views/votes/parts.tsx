@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 import {
-  Button, DetailLayout, FactList, Frame, LinkButton, LoadingRows, Notice, PartyVoteTable, RadioGroup, RecordHero, RecordSection, SearchField, Select,
+  Button, DetailLayout, FactList, Frame, LinkButton, LoadingRows, Notice, PartyVoteTable, RadioGroup, RecordHero, Section, SearchField, Select,
   VoteTotals, cx, shownFacts,
 } from '@congress/ui';
 import { toError } from '@congress/core/fetching';
@@ -71,7 +71,7 @@ const VOTE_TONE: Record<VoteCast, string> = { Yes: 'text-yes', No: 'text-no', Pr
 /**
  * Every member's vote: a "Name or state" search, the vote choice, grouping, and the first
  * 60, 40 or 20 rows (desktop, tablet, phone) until "Show all". It draws no title: put it in a
- * RecordSection. Its logic and wording are @congress/core/memberList.
+ * Section. Its logic and wording are @congress/core/memberList.
  */
 export function MemberVoteList({ members, note }: { members: VoteMember[]; note?: ReactNode }) {
   const [query, setQuery] = useState('');
@@ -255,11 +255,11 @@ export function VoteOverview({
   if (!yes && !no) return <div className="grid grid-cols-1 items-start gap-8 tablet:grid-cols-2">{frames}</div>;
   return (
     <DetailLayout aside={frames}>
-      <RecordSection title={`How the ${chamber} voted`}>
+      <Section title={`How the ${chamber} voted`}>
         {split && <p className="m-0 max-w-[38em] font-serif text-standfirst text-pretty">{split}</p>}
         <VoteTotals yes={yes} no={no} />
         {children}
-      </RecordSection>
+      </Section>
     </DetailLayout>
   );
 }
