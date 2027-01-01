@@ -120,7 +120,7 @@ export function delegationRows(fp: Fingerprint, members: FPMember[], bills: FPBi
         topArea,
         tag: [m.party, m.state, m.chamber === 'House' && m.district ? m.district : null].filter(Boolean).join('-'),
         seat: [...place, ...most].join(' · '),
-        /** `seat` with commas, for the redesigned lists. */
+        /** `seat` with commas, for the lists. */
         line: [...place, ...most].join(', '),
       };
     })

@@ -176,7 +176,7 @@ export function useFingerprintView({ congress, scope, area, offset }: Fingerprin
             ? bills.filter((b) => areaName(fp, b) === picked).sort((a, b) => b.introduced.localeCompare(a.introduced) || Number(b.number) - Number(a.number))
             : [];
 
-          // ---------- the redesigned page ----------
+          // ---------- the page ----------
           const current = currentCongress();
           const filling = memberListFilling(fp);
           const sponsorList = bills.map((b) => fp.members[b.member]!);
@@ -264,7 +264,7 @@ export function useFingerprintView({ congress, scope, area, offset }: Fingerprin
     crumbs,
     head,
     congressOptions,
-    /** The redesigned page's title and the sentence under it (the link under them is head.action). */
+    /** The page's title and the sentence under it (the link under them is head.action). */
     title: fingerprintTitle(congress, scope, currentCongress()),
     sentence: fingerprintSentence(congress, scope),
     /** Its four filters' choices; '' is every one. */

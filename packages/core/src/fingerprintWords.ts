@@ -2,7 +2,7 @@ import { areaCounts, NO_AREA, PASSED, reachOf, reachRows, stateName, type FPCham
 import { congressFirstYear, ordinal, PARTY_NAME, PARTY_ONE, plural, type PartyKey } from './format';
 import type { Stage } from './status';
 
-// The words and rows of the redesigned fingerprint page (/fingerprint/{congress}), by fixed
+// The words and rows of the fingerprint page (/fingerprint/{congress}), by fixed
 // rules, so the web and the phone say the same. Pure; useFingerprintView returns them.
 
 export const PARTY_ADJ: Record<PartyKey, string> = { D: 'Democratic', R: 'Republican', I: 'Independent' };
