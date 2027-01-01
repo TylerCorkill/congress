@@ -188,8 +188,8 @@ export function useBillLookup(r: Extract<Reading, { kind: 'bill' }>, congress: n
 }
 
 // The API has no name search: match the Congress's member list (a few pages, cached by the
-// proxy for a day). The first 30 matches are listed.
-export function useMemberMatches(name: string, congress: number) {
+// proxy for a day). The first 30 matches are listed. Nothing is loaded unless enabled.
+export function useMemberMatches(name: string, congress: number, enabled = true) {
   const dispatch = useAppDispatch();
   const [attempt, setAttempt] = useState(0);
   const members = useAsync(
@@ -200,7 +200,7 @@ export function useMemberMatches(name: string, congress: number) {
         { maxPages: 4, signal },
       ),
     [congress],
-    true,
+    enabled,
     attempt,
   );
   const words = fold(name).split(/[\s,.]+/).filter(Boolean);

@@ -17,6 +17,15 @@ afterEach(() => {
   jest.useRealTimers();
 });
 
+const titleBill = (n: number, title = `Farm Act ${n}`) => ({
+  type: 'hr',
+  number: String(n),
+  title,
+  introducedDate: '2025-03-01',
+  latestAction: { text: 'Referred to the House Committee on Agriculture.', actionDate: '2026-07-23' },
+});
+const titlePage = (bills: ReturnType<typeof titleBill>[], total = bills.length) => ({ congress: 119, total, listed: 20000, closest: total > 0, bills });
+
 const main = () => screen.getByRole('heading', { level: 1, name: 'Search' });
 const row = (name: string | RegExp) => screen.getByRole('link', { name }).closest('li')!;
 
@@ -25,7 +34,7 @@ describe('SearchView', () => {
     stub = stubFetch();
     renderWithStore(<SearchView q="" congress={119} />);
     expect(main()).toBeInTheDocument();
-    expect(screen.getByRole('searchbox', { name: 'Record number, member or state' })).toHaveFocus();
+    expect(screen.getByRole('searchbox', { name: 'Bill number, words in a title, or a member' })).toHaveFocus();
     expect(screen.getByRole('button', { name: 'Search' })).toHaveClass('min-h-12!', 'py-2!'); // as tall as the field
     expect(screen.getByRole('heading', { name: 'Other ways in' })).toBeInTheDocument();
     for (const f of SEARCH_EXAMPLES) expect(screen.getByText(f.what)).toBeInTheDocument();
@@ -169,7 +178,10 @@ describe('SearchView', () => {
 
   test('a failed member list can be tried again', async () => {
     let asked = 0;
-    stub = stubFetch({ '/api/cg/member/congress/119': () => (asked++ ? { body: membersEnvelope([memberListItem()]) } : { status: 500, body: { error: 'members down' } }) });
+    stub = stubFetch({
+      '/api/cg/member/congress/119': () => (asked++ ? { body: membersEnvelope([memberListItem()]) } : { status: 500, body: { error: 'members down' } }),
+      '/api/search/bills/119': { body: titlePage([]) },
+    });
     const user = userEvent.setup();
     renderWithStore(<SearchView q="wyden" congress={119} />);
     expect(await screen.findByRole('alert')).toHaveTextContent('members down');
@@ -188,7 +200,7 @@ describe('SearchView', () => {
   test('the demo key cannot search names', () => {
     stub = stubFetch();
     renderWithStore(<SearchView q="wyden" congress={119} />, { config: { demoKey: true } });
-    expect(screen.getByText('Searching members by name needs a congress.gov API key.')).toBeInTheDocument();
+    expect(screen.getByText('Searching members and bill titles needs a congress.gov API key.')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Browse members by state' })).toHaveAttribute('href', '/members');
     expect(stub.calls).toHaveLength(0);
   });
@@ -222,5 +234,189 @@ describe('SearchView: the Congress picker', () => {
     // The page is keyed on q alone, so the new Congress arrives as a prop.
     rerender(<SearchView q="" congress={now - 1} />);
     expect(screen.getByRole('searchbox')).toHaveValue('hr 1');
+  });
+});
+
+// Bill titles, under the members or in their place.
+describe('SearchView: bill titles', () => {
+  const TITLES = '/api/search/bills/119';
+  const MEMBERS = '/api/cg/member/congress/119';
+  const sponsored = { body: billEnvelope(billDetail({ sponsors: [{ firstName: 'Glenn', lastName: 'Thompson', party: 'R', state: 'PA' }] })) };
+  const members = { body: membersEnvelope([memberListItem()]) };
+  const scrolled = jest.fn();
+  beforeEach(() => {
+    Element.prototype.scrollIntoView = scrolled;
+    scrolled.mockClear();
+  });
+
+  test('words only bills have: the count, the Congress, the rows and the link to all', async () => {
+    const long = `To amend the Egg Products Inspection Act ${'to protect the sale of eggs '.repeat(12)}and for other purposes.`;
+    stub = stubFetch({
+      [TITLES]: { body: titlePage([titleBill(1), titleBill(2, long)], 185) },
+      [MEMBERS]: members,
+      '/api/cg/bill/119/hr/1': sponsored,
+      // a bill with no sponsor
+      '/api/cg/bill/119/hr/2': { body: billEnvelope(billDetail({ sponsors: [] })) },
+    });
+    renderWithStore(<SearchView q="farm" congress={119} />);
+    expect(await screen.findByRole('heading', { name: '185 bills match' })).toBeInTheDocument();
+    expect(screen.getByText('From the 119th Congress, newest first after the closest match.')).toBeInTheDocument();
+    expect(await screen.findByText('Glenn Thompson (R-PA)')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Farm Act 1' })).toHaveAttribute('href', '/bill/119/hr/1');
+    expect(row('Farm Act 1')).toHaveTextContent(/H\.R\. 1.*committee.*Jul 23/i);
+    // never cut
+    expect(screen.getByRole('link', { name: long })).toBeInTheDocument();
+    expect(row(long)).not.toHaveTextContent('Glenn');
+    expect(screen.getByRole('link', { name: 'All 185 bills' })).toHaveAttribute('href', '/search?q=farm&show=titles');
+    // a name no member has: nothing is said of members
+    await waitFor(() => expect(screen.queryByText(/Read as/)).toBeNull());
+    expect(screen.queryByText(/No members match/)).toBeNull();
+    expect(screen.queryByRole('heading', { name: 'Members of the 119th Congress' })).toBeNull();
+    expect(screen.queryByRole('navigation', { name: 'Pages' })).toBeNull();
+  });
+
+  test('members first, without waiting for the bills', async () => {
+    stub = stubFetch({ [TITLES]: { body: titlePage([titleBill(1, 'Wyden Post Office Act')]) }, [MEMBERS]: members, '/api/cg/bill/119/hr/1': sponsored });
+    const release = stub.hold(TITLES);
+    renderWithStore(<SearchView q="wyden" congress={119} />);
+    const member = await screen.findByRole('link', { name: 'Ron Wyden' });
+    expect(screen.getByText('Searching bill titles…')).toBeInTheDocument();
+    release();
+    const bill = await screen.findByRole('link', { name: 'Wyden Post Office Act' });
+    expect(member.compareDocumentPosition(bill) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.getByRole('heading', { name: '1 bill matches' })).toBeInTheDocument();
+    expect(screen.getByText(/Read as/)).toBeInTheDocument();
+  });
+
+  test('members but no bill: the line and the Congress before, under them', async () => {
+    stub = stubFetch({ [TITLES]: { body: titlePage([]) }, [MEMBERS]: members });
+    renderWithStore(<SearchView q="wyden" congress={119} />);
+    expect(await screen.findByText('No bill titles in the 119th Congress match “wyden”.')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Search the 118th Congress' })).toHaveAttribute('href', '/search?q=wyden&congress=118');
+    expect(screen.queryByRole('link', { name: /Search congress.gov/ })).toBeNull();
+  });
+
+  test('neither: one message, with what to try', async () => {
+    stub = stubFetch({ [TITLES]: { body: titlePage([]) }, [MEMBERS]: members });
+    renderWithStore(<SearchView q="zzzqqq" congress={119} />);
+    expect(await screen.findByText('Nothing matches “zzzqqq” in the 119th Congress. Try fewer words, a bill number or a member’s name.')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Search the 118th Congress' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Search congress.gov for “zzzqqq”' })).toBeInTheDocument();
+    expect(screen.queryByText(/No members match|No bill titles/)).toBeNull();
+  });
+
+  test('a state name: its row, then the bills', async () => {
+    stub = stubFetch({ [TITLES]: { body: titlePage([titleBill(1, 'Oregon Trail Act')]) }, '/api/cg/bill/119/hr/1': sponsored });
+    renderWithStore(<SearchView q="Oregon" congress={119} />);
+    const bill = await screen.findByRole('link', { name: 'Oregon Trail Act' });
+    expect(screen.getByRole('link', { name: 'Members from Oregon' }).compareDocumentPosition(bill) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(stub.callsTo(MEMBERS)).toHaveLength(0);
+  });
+
+  test('preparing: heard once, with the figures outside what is announced', async () => {
+    let asked = 0;
+    stub = stubFetch({ [TITLES]: () => ({ status: 202, body: { building: true, done: 250 * ++asked, total: 21054 } }) });
+    renderWithStore(<SearchView q="clean air act 2026" congress={119} />);
+    const words = 'Gathering bill titles for the 119th Congress. This can take up to a minute.';
+    const first = await screen.findByText('250 of 21,054');
+    const region = screen.getByText(words).closest('[role="status"]')!;
+    expect(region).toHaveTextContent(words);
+    expect(region).not.toContainElement(first);
+    const text = region.textContent;
+    expect(await screen.findByText('500 of 21,054', {}, { timeout: 5000 })).toBeInTheDocument();
+    expect(region.textContent).toBe(text);
+    expect(screen.queryByText(/bills? match/)).toBeNull();
+  });
+
+  test('failed: the reason and a way to try again; the members stay', async () => {
+    let down = true;
+    stub = stubFetch({ [TITLES]: () => (down ? { status: 500, body: { error: 'titles down' } } : { body: titlePage([]) }), [MEMBERS]: members });
+    const user = userEvent.setup();
+    renderWithStore(<SearchView q="zzzqqq" congress={119} />);
+    expect(await screen.findByRole('alert')).toHaveTextContent('Bill titles could not be searched. titles down');
+    expect(await screen.findByText('No members match “zzzqqq”. Try a last name or a state.')).toBeInTheDocument();
+    down = false;
+    await user.click(screen.getByRole('button', { name: 'Try again' }));
+    expect(await screen.findByText(/^Nothing matches “zzzqqq” in the 119th Congress/)).toBeInTheDocument();
+    expect(document.activeElement).not.toBe(document.body);
+  });
+
+  test.each([
+    ['wyden', 'Searching members and bill titles needs a congress.gov API key.', 'Browse members by state'],
+    ['clean air act 2026', 'Searching bill titles needs a congress.gov API key.', 'Search congress.gov for “clean air act 2026”'],
+    ['Oregon', 'Searching bill titles needs a congress.gov API key.', 'Members from Oregon'],
+  ])('no key: one note for "%s"', (q, words, name) => {
+    stub = stubFetch();
+    renderWithStore(<SearchView q={q} congress={119} />, { config: { demoKey: true } });
+    expect(screen.getByText(words)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name })).toBeInTheDocument();
+    expect(screen.queryByText(/Searching members by name/)).toBeNull();
+    expect(stub.calls).toHaveLength(0);
+  });
+
+  test('the full list: every match with the pager, and another page starts at its top', async () => {
+    stub = stubFetch({
+      [TITLES]: ({ query }) => ({ body: titlePage([titleBill(Number(query.get('offset')) + 1)], 120) }),
+      [MEMBERS]: members,
+      're:^/api/cg/bill/': sponsored,
+    });
+    const { rerender } = renderWithStore(<SearchView q="farm" congress={119} show="titles" offset={0} />);
+    expect(await screen.findByRole('link', { name: 'Farm Act 1' })).toBeInTheDocument();
+    expect(screen.getByRole('navigation', { name: 'Pages' })).toHaveTextContent('Page 1 of 3');
+    expect(screen.getByRole('link', { name: 'Next page' })).toHaveAttribute('href', '/search?q=farm&show=titles&offset=50');
+    expect(screen.queryByRole('link', { name: 'All 120 bills' })).toBeNull();
+    expect(stub.callsTo(MEMBERS)).toHaveLength(0);
+
+    const release = stub.hold(TITLES);
+    const top = jest.spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue({ top: -900 } as DOMRect);
+    rerender(<SearchView q="farm" congress={119} show="titles" offset={50} />);
+    // the count and the pager stay, the other page's rows do not
+    expect(screen.getByRole('heading', { name: '120 bills match' })).toBeInTheDocument();
+    expect(screen.getByRole('navigation', { name: 'Pages' })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Farm Act 1' })).toBeNull();
+    expect(scrolled).toHaveBeenCalledTimes(1);
+    expect(document.activeElement).toContainElement(screen.getByRole('heading', { name: '120 bills match' }));
+    top.mockReturnValue({ top: 20 } as DOMRect);
+    release();
+    expect(await screen.findByRole('link', { name: 'Farm Act 51' })).toBeInTheDocument();
+    rerender(<SearchView q="farm" congress={119} show="titles" offset={100} />);
+    expect(scrolled).toHaveBeenCalledTimes(1);
+    top.mockRestore();
+  });
+
+  test('a full list of nothing offers only the Congress before', async () => {
+    stub = stubFetch({ [TITLES]: { body: titlePage([]) } });
+    renderWithStore(<SearchView q="farm" congress={119} show="titles" />);
+    expect(await screen.findByText('No bill titles in the 119th Congress match “farm”.')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Search the 118th Congress' })).toHaveAttribute('href', '/search?q=farm&congress=118&show=titles');
+  });
+
+  test('official wording stands where there is no sentence for it', async () => {
+    const odd = { ...titleBill(1), latestAction: { text: 'Something nobody has worded before.', actionDate: '2026-07-23' } };
+    stub = stubFetch({ [TITLES]: { body: titlePage([odd]) }, '/api/cg/bill/119/hr/1': sponsored });
+    renderWithStore(<SearchView q="farm" congress={119} />);
+    expect(await screen.findByText('Something nobody has worded before.')).toHaveClass('line-clamp-2');
+  });
+
+  // congress.gov's records, and so title search, start at the 93rd
+  test('before the 93rd there are members only', async () => {
+    stub = stubFetch({ '/api/cg/member/congress/92': members });
+    renderWithStore(<SearchView q="wyden" congress={92} />);
+    expect(await screen.findByRole('link', { name: 'Ron Wyden' })).toBeInTheDocument();
+    expect(screen.queryByText(/bill titles/i)).toBeNull();
+  });
+
+  test('before the 93rd, without a key', () => {
+    stub = stubFetch();
+    renderWithStore(<SearchView q="wyden" congress={92} />, { config: { demoKey: true } });
+    expect(screen.getByText('Searching members by name needs a congress.gov API key.')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Browse members by state' })).toBeInTheDocument();
+  });
+
+  test('the 93rd has none before it', async () => {
+    stub = stubFetch({ '/api/search/bills/93': { body: titlePage([]) }, '/api/cg/member/congress/93': members });
+    renderWithStore(<SearchView q="zzzqqq" congress={93} />);
+    expect(await screen.findByText(/^Nothing matches “zzzqqq” in the 93rd Congress/)).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /Search the/ })).toBeNull();
   });
 });
