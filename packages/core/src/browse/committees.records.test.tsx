@@ -344,9 +344,9 @@ describe('useMeeting', () => {
     });
     const release = stub.hold('/api/cg/committee/house/hlzs00');
     const m = await model(useIt);
-    expect(names(m())).toEqual(['HLZS00', 'Named', 'HSXX00', '']);
+    expect(names(m())).toEqual(['HLZS00', 'Named', 'HSXX00']);
     release();
-    await waitFor(() => expect(names(m())).toEqual(['Select Committee on Zeal', 'Named', 'HSXX00', '']));
+    await waitFor(() => expect(names(m())).toEqual(['Select Committee on Zeal', 'Named', 'HSXX00']));
   });
 
   test('with the demo key the code stays, unasked', async () => {

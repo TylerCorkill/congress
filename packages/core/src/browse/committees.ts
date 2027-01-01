@@ -171,7 +171,7 @@ export function useCommittee({ chamber, code, tab: tabParam }: { chamber: Chambe
       subcommitteesNote: 'Current and past.',
       title: name,
       parent: c.parent ? { label: c.parent.name || '', href: apiHref(c.parent.url) || '#' } : null,
-      subcommittees: (c.subcommittees || []).map((s) => ({ key: String(s.systemCode), label: s.name || '', href: apiHref(s.url) })),
+      subcommittees: (c.subcommittees || []).flatMap((s) => (s.name ? [{ key: String(s.systemCode), label: s.name, href: apiHref(s.url) }] : [])),
       linked,
       tabs,
       tab,
@@ -386,7 +386,8 @@ const videoSite = (url: unknown) => (/youtube/i.test(String(url)) ? 'YouTube' : 
 /** A witness as a meeting lists them: the name, then position and organization. */
 export type Witness = { name: string; role: string };
 const witnessRows = (list: { name?: string; position?: string; organization?: string }[] = []): Witness[] =>
-  list.map((w) => ({ name: w.name || '', role: join(w.position, w.organization) }));
+  // one that says nothing would be an empty row
+  list.map((w) => ({ name: w.name?.trim() || '', role: join(w.position?.trim(), w.organization?.trim()) })).filter((w) => w.name || w.role);
 
 /** The meeting a hearing links to, read from the link's own url (not from the hearing); null: none. */
 export function meetingArg(url?: string): { congress: number; chamber: Chamber; eventId: string } | null {

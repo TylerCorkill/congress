@@ -92,7 +92,9 @@ export function useNomination({ congress, id }: { congress: number; id: string }
             },
             { maxPages: NOMINEE_PAGES, signal },
           );
-          return { ...p, list: names, failed: false, more };
+          // a nominee with nothing to say would be an empty row
+          const said = names.filter((x) => [x.firstName, x.middleName, x.lastName, x.suffix, x.state, x.effectiveDate, x.predecessorName].some(Boolean));
+          return { ...p, list: said, failed: false, more };
         } catch {
           return { ...p, list: [], failed: true, more: false };
         }
@@ -167,7 +169,7 @@ export function useNomination({ congress, id }: { congress: number; id: string }
     const cmtes = committees.data?.committees || [];
     const hearingList = hearings.data?.hearings || [];
     const linked: RecordGroup[] = [
-      { section: 'Committees', items: cmtes.map((c) => ({ label: c.name || '', href: apiHref(c.url) })) },
+      { section: 'Committees', items: cmtes.flatMap((c) => (c.name ? [{ label: c.name, href: apiHref(c.url) }] : [])) },
       {
         section: 'Hearings',
         items: hearingList.map((h) => {
@@ -308,7 +310,7 @@ export function useTreaty({ congress, number, suffix }: { congress: number; numb
     const isReport = (d: RelatedDoc) => /committee-report/.test(String(d.url));
     const docItem = (d: RelatedDoc): RecordLink => ({ label: join(d.citation || d.name || 'Document', d.title), href: apiHref(d.url) });
     const linked: RecordGroup[] = [
-      { section: 'Committees', items: (committees.data?.treatyCommittees || []).map((c) => ({ label: c.name || '', href: apiHref(c.url) })) },
+      { section: 'Committees', items: (committees.data?.treatyCommittees || []).flatMap((c) => (c.name ? [{ label: c.name, href: apiHref(c.url) }] : [])) },
       { section: 'Reports', items: docs.filter(isReport).map(docItem) },
       { section: 'Related documents', items: docs.filter((d) => !isReport(d)).map(docItem) },
     ];

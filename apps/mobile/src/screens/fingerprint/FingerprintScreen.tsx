@@ -76,7 +76,7 @@ function FingerprintBody({ v }: { v: V }) {
         title={title}
         blurb={sentence}
         actions={
-          <LinkButton variant="quiet" href={head.action[1]}>
+          <LinkButton variant="quiet" href={head.action[1]} style={QUIET}>
             {head.action[0]}
           </LinkButton>
         }
@@ -192,7 +192,7 @@ function FingerprintBody({ v }: { v: V }) {
           {v.builtFrom(v.at ? ago(v.at, clock) : '')}
         </Text>
         <View style={{ alignSelf: 'flex-start' }}>
-          <Button variant="quiet" onPress={v.rebuild}>
+          <Button variant="quiet" onPress={v.rebuild} style={QUIET}>
             Rebuild
           </Button>
         </View>
@@ -200,6 +200,9 @@ function FingerprintBody({ v }: { v: V }) {
     </>
   );
 }
+
+// A quiet button's padding and border: pulled left by it, its words start with the text above.
+const QUIET = { marginLeft: -9 };
 
 // A bar for each policy area; one tap lists its bills below, a second clears them.
 function Subjects({ subjects, picked, onSelect }: { subjects: Loaded['subjects']; picked: string | null; onSelect: V['selectArea'] }) {
@@ -212,7 +215,7 @@ function Subjects({ subjects, picked, onSelect }: { subjects: Loaded['subjects']
           {open ? note.areasOpen : note.areas}
         </Text>
         {note.noArea ? (
-          <Button variant="quiet" onPress={() => onSelect(picked === NO_AREA ? null : NO_AREA)}>
+          <Button variant="quiet" onPress={() => onSelect(picked === NO_AREA ? null : NO_AREA)} style={QUIET}>
             {note.noArea.text}
           </Button>
         ) : null}

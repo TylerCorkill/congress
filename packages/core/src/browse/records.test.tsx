@@ -420,7 +420,7 @@ describe('useCrsReport, the rebuilt page', () => {
     const { result } = load();
     await waitFor(() => expect(result.current.m).toBeTruthy());
     const m = result.current.m!;
-    expect(m.band).toEqual({ number: 'CRS Report R1', status: 'Published December\u00a030' });
+    expect(m.band).toEqual({ number: 'CRS Report R1', status: 'Published December\u00a030.' });
     expect(m.read.map((f) => f.label)).toEqual(['Read the report', 'Open the PDF', 'EPUB', 'Open the file']);
     expect(m.glance.map((f) => [f.label, f.values.map((v) => v.text).join(', ')])).toEqual([
       ['Number', 'R1'],
@@ -442,10 +442,10 @@ describe('useCrsReport, the rebuilt page', () => {
     });
     const a = load();
     await waitFor(() => expect(a.result.current.m).toBeTruthy());
-    expect(a.result.current.m!.band.status).toBe('Published June\u00a03, 2024 · Archived');
+    expect(a.result.current.m!.band.status).toBe('Published June\u00a03, 2024. Archived.');
     const b = load('R2');
     await waitFor(() => expect(b.result.current.m).toBeTruthy());
-    expect(b.result.current.m!.band).toEqual({ number: 'CRS Post R2', status: 'Withdrawn' });
+    expect(b.result.current.m!.band).toEqual({ number: 'CRS Post R2', status: 'Withdrawn.' });
     const c = load('R3');
     await waitFor(() => expect(c.result.current.m).toBeTruthy());
     expect(c.result.current.m!.band.status).toBeUndefined();

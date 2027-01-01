@@ -117,7 +117,7 @@ describe('useCommittee', () => {
     await waitFor(() => expect(a.result.current.m).toBeTruthy());
     expect(a.result.current.m?.title).toBe('Library Name');
     expect(a.result.current.m?.parent?.label).toBe('');
-    expect(a.result.current.m?.subcommittees[0]?.label).toBe('');
+    expect(a.result.current.m?.subcommittees).toEqual([]);
     const b = renderHookWithStore(() => useCommittee({ chamber: 'house', code: 'b', tab: '' }));
     await waitFor(() => expect(b.result.current.m).toBeTruthy());
     expect(b.result.current.m?.title).toBe('Named');
@@ -247,7 +247,7 @@ describe('useMeeting', () => {
       ],
       witnessDocuments: [{ url: 'https://x.gov/w%20one.pdf', documentType: 'Statement', format: 'PDF' }, { url: 'https://x.gov/', documentType: 'Bio' }],
       videos: [{ url: 'https://youtube.com/watch' }, { url: 'https://senate.gov/v' }, { url: 'https://house.gov/v' }, { url: 'https://other.org/v' }, { url: 'javascript:x' }],
-      witnesses: [{ name: 'Jane', position: 'CEO', organization: 'Org' }, {}],
+      witnesses: [{ name: 'Jane', position: 'CEO', organization: 'Org' }, {}, { name: ' ', position: '' }, { organization: 'Guild' }],
       relatedItems: {
         bills: [{ congress: 119, type: 'HR', number: '1' }],
         nominations: [{ number: '12', part: '3', congress: 119, url: 'https://api.congress.gov/v3/nomination/119/12-3?format=json' }, { number: '13', part: '0' }],
@@ -266,7 +266,7 @@ describe('useMeeting', () => {
     expect(m.docs.map((d) => d.label)).toEqual(['Doc A', 'Bill', 'Statement', 'Bio']);
     expect(m.docs[2]?.sub).toContain('w one.pdf');
     expect(m.videos.map((v) => v.label)).toEqual(['YouTube', 'Senate.gov', 'House.gov', 'congress.gov']);
-    expect(m.witnesses).toEqual([{ name: 'Jane', role: 'CEO · Org' }, { name: '', role: '' }]);
+    expect(m.witnesses).toEqual([{ name: 'Jane', role: 'CEO · Org' }, { name: '', role: 'Guild' }]);
     expect(m.linked.find((g) => g.section === 'Related nominations')?.items.map((i) => i.label)).toEqual(['PN12-3', 'PN13']);
     expect(m.linked.find((g) => g.section === 'Hearing transcript')?.items.map((i) => i.href)).toEqual(['/hearing/119/house/50', '/hearing/119/house/51']);
     expect(m.apiPath).toBe('committee-meeting/119/house/123');
@@ -278,6 +278,13 @@ describe('useMeeting', () => {
     stub = stubFetch({ [M]: { body: { committeeMeeting: { chamber: 'House' } } } });
     const { result } = renderHookWithStore(() => useMeeting({ congress: 119, chamber: 'house', id: '123' }));
     await waitFor(() => expect(result.current.m).toBeTruthy());
+  });
+
+  test('witnesses who say nothing are no witnesses', async () => {
+    stub = stubFetch({ [M]: { body: { committeeMeeting: { chamber: 'House', witnesses: [{}, { name: '' }] } } } });
+    const { result } = renderHookWithStore(() => useMeeting({ congress: 119, chamber: 'house', id: '123' }));
+    await waitFor(() => expect(result.current.m).toBeTruthy());
+    expect(result.current.m!.witnesses).toEqual([]);
   });
 
   test('a location with only an address', async () => {

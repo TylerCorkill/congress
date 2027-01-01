@@ -150,11 +150,14 @@ export const congressCrumb = (colKey: string, congress: number): Crumb => [`${or
 
 type CommitteeRef = { url?: string; name?: string; systemCode?: string; chamber?: string; referralDate?: string; activities?: { name?: string; date?: string }[] };
 export const committeeItems = (list: CommitteeRef[] = []): RecordLink[] =>
-  list.map((c) => ({
-    href: apiHref(c.url),
-    label: c.name || String(c.systemCode || '').toUpperCase(),
-    sub: join(c.chamber, c.referralDate && `referred ${day(c.referralDate)}`, ...(c.activities || []).map((a) => `${a.name} · ${day(a.date)}`)),
-  }));
+  list
+    .map((c) => ({
+      href: apiHref(c.url),
+      label: c.name || String(c.systemCode || '').toUpperCase(),
+      sub: join(c.chamber, c.referralDate && `referred ${day(c.referralDate)}`, ...(c.activities || []).map((a) => `${a.name} · ${day(a.date)}`)),
+    }))
+    // one with no name or code would be an empty row
+    .filter((c) => c.label);
 
 /** What a committee's tab says when the address is past its last record (the tab's key is the noun). */
 export const committeePast = (tab: 'bills' | 'reports' | 'nominations' | 'communications') => `There are no ${tab} on this page.`;
