@@ -104,7 +104,7 @@ export function keepTags(node: ReactNode): ReactNode {
   return Array.isArray(kids) ? cloneElement(node, undefined, ...kids.map(keepTags)) : cloneElement(node, undefined, keepTags(kids));
 }
 
-/** Children of a container (Frame, RecordSection): left as they are unless some are bare strings, which inText() wraps. */
+/** Children of a container (Frame, Section): left as they are unless some are bare strings, which inText() wraps. */
 export function boxChildren(children: ReactNode, props: Omit<TextProps, 'children'> = {}): ReactNode {
   const parts = Children.toArray(children);
   return parts.some((c) => typeof c === 'string' || typeof c === 'number') ? inText(children, props) : children;

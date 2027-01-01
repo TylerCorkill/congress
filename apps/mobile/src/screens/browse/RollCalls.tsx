@@ -3,7 +3,7 @@ import { View } from 'react-native';
 import { useCitedRollCall } from '@congress/core/browse/details';
 import { safeUrl } from '@congress/core/format';
 import type { VoteRef } from '@congress/core/votes';
-import { Button, LoadingRows, Notice, PartyVoteTable, RecordSection, VoteTotals } from '@congress/ui';
+import { Button, LoadingRows, Notice, PartyVoteTable, Section, VoteTotals } from '@congress/ui';
 import { Text, useTheme } from '@congress/ui/native';
 import { openExternal } from '~/components/common';
 import { RowLink } from '../kit';
@@ -81,12 +81,12 @@ function OfficialLink({ url, label }: { url?: string; label: string }) {
 export function RollCallsPanel({ title, refs, note }: { title: string; refs: VoteRef[]; note?: string }) {
   if (!refs.length) return null;
   return (
-    <RecordSection title={title} note={note}>
+    <Section title={title} note={note}>
       <View style={{ gap: 20 }}>
         {refs.map((v, i) => (
           <RollCallSummary key={`${v.chamber}-${v.session}-${v.roll}`} vref={v} first={i === 0} />
         ))}
       </View>
-    </RecordSection>
+    </Section>
   );
 }

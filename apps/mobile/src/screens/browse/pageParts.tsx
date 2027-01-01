@@ -3,7 +3,7 @@ import { View } from 'react-native';
 import type { RecordGroup } from '@congress/core/browse/details';
 import type { PageHistory, PageLink } from '@congress/core/browse/recordPage';
 import { safeUrl } from '@congress/core/format';
-import { ActionList, Button, FactList, Frame, Notice, RecordHero, RecordSection } from '@congress/ui';
+import { ActionList, Button, FactList, Frame, Notice, RecordHero, Section } from '@congress/ui';
 import { MIN_TOUCH, Text, useTheme } from '@congress/ui/native';
 import { openExternal } from '~/components/common';
 import { FrameLink } from '../bill/frames';
@@ -176,7 +176,7 @@ export function History({ title, state, history, congress, onRetry }: { title: s
         }
       </Part>
     );
-  return <RecordSection title={title}>{body}</RecordSection>;
+  return <Section title={title}>{body}</Section>;
 }
 
 /** The end of the page: the way to the rest of its kind, then where it came from. */

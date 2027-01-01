@@ -1,12 +1,12 @@
-import { hasContent, shownFacts, type DetailLayoutProps, type Fact, type FactListProps, type FrameProps, type RecordSectionProps } from './RecordPage.types';
+import { hasContent, shownFacts, type DetailLayoutProps, type Fact, type FactListProps, type FrameProps, type SectionProps } from './RecordPage.types';
 
 // The pieces of a record page below its band. Presentational: no React Aria, no hooks.
 // Native: RecordPage.native.tsx.
 export { shownFacts };
-export type { DetailLayoutProps, Fact, FactListProps, FrameProps, RecordSectionProps };
+export type { DetailLayoutProps, Fact, FactListProps, FrameProps, SectionProps };
 
 /** A part of a record page: an h2, an optional note and the content, with no card. */
-export function RecordSection({ title, note, children }: RecordSectionProps) {
+export function Section({ title, note, children }: SectionProps) {
   if (!hasContent(children)) return null;
   return (
     <section className="flex min-w-0 flex-col gap-5">

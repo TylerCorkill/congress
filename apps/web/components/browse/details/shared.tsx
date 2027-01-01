@@ -9,7 +9,7 @@ import type { RowConfig } from '@congress/core/browse/rows';
 import type { VoteRef } from '@congress/core/votes';
 import { linkCitations } from '@/lib/citations';
 import { toError } from '@congress/core/fetching';
-import { ActionList, Button, LoadingRows, Notice, Pager, PartyVoteTable, RecordHero, RecordSection, VoteTotals } from '@congress/ui';
+import { ActionList, Button, LoadingRows, Notice, Pager, PartyVoteTable, RecordHero, Section, VoteTotals } from '@congress/ui';
 import { Empty } from '../../ui';
 import { MemberVoteList, VoteBody } from '../../views/votes/parts';
 import { ItemList } from '../common';
@@ -69,10 +69,10 @@ export function Main<T>({
 export function ListPanel({ title, aside, children, id }: { title: string; aside?: ReactNode; children: ReactNode; id?: string }) {
   return (
     <div id={id} className="min-w-0 border-t border-line-strong pt-5">
-      <RecordSection title={title}>
+      <Section title={title}>
         {aside ? <div className="text-small text-muted">{aside}</div> : null}
         <div className="min-w-0">{children}</div>
-      </RecordSection>
+      </Section>
     </div>
   );
 }
@@ -181,13 +181,13 @@ function RollCallSummary({ vref }: { vref: VoteRef }) {
 export function RollCallsPanel({ title, refs, note }: { title: string; refs: VoteRef[]; note?: string }) {
   if (!refs.length) return null;
   return (
-    <RecordSection title={title} note={note}>
+    <Section title={title} note={note}>
       <div className="flex min-w-0 flex-col gap-5">
         {refs.map((v) => (
           <RollCallSummary key={`${v.chamber}-${v.session}-${v.roll}`} vref={v} />
         ))}
       </div>
-    </RecordSection>
+    </Section>
   );
 }
 

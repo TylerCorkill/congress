@@ -5,7 +5,7 @@ import { monthBuckets, NO_AREA } from '@congress/core/fingerprint';
 import { FAILED_TITLE, KEY_TITLE, SHOW_ALL, SHOW_FEWER, SUBJECTS_SHOWN } from '@congress/core/fingerprintWords';
 import { currentCongress, PAGE_SIZE } from '@congress/core/format';
 import { useFingerprintView, type FingerprintParams } from '@congress/core/views/fingerprint';
-import { BarList, Button, ComboBox, LinkButton, Loading, Notice, Pager, ProgressBar, RecordList, RecordSection, Select, StatTiles, type ListRecord } from '@congress/ui';
+import { BarList, Button, ComboBox, LinkButton, Loading, Notice, Pager, ProgressBar, RecordList, Section, Select, StatTiles, type ListRecord } from '@congress/ui';
 import { keepTags, MIN_TOUCH, Text, useLargeText, useTheme } from '@congress/ui/native';
 import { MonthBars } from '~/charts';
 import { ago, KeyRequired, NothingYet, PageHeader, ScreenScroll, useClock, useKeepPlace, useOpen, useScrollTo } from '../kit';
@@ -91,9 +91,9 @@ function FingerprintBody({ v }: { v: V }) {
     return (
       <>
         {top}
-        <RecordSection title={KEY_TITLE}>
+        <Section title={KEY_TITLE}>
           <KeyRequired what="The legislative fingerprint of a Congress" />
-        </RecordSection>
+        </Section>
       </>
     );
   if (q.error)
@@ -161,7 +161,7 @@ function FingerprintBody({ v }: { v: V }) {
 
       <View ref={listRef} collapsable={false}>
         {list ? (
-          <RecordSection title={list.title}>
+          <Section title={list.title}>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 12 }}>
               <View ref={countRef} accessible style={{ flexGrow: 1, flexShrink: 1 }}>
                 <Text tone="muted" num>
@@ -174,7 +174,7 @@ function FingerprintBody({ v }: { v: V }) {
             </View>
             <RecordList records={records(list.rows)} />
             <Pager offset={v.offset} size={PAGE_SIZE} total={list.total} hrefFor={(o) => v.href({ area: list.title, offset: o })} />
-          </RecordSection>
+          </Section>
         ) : null}
       </View>
 
@@ -207,7 +207,7 @@ function Subjects({ subjects, picked, onSelect }: { subjects: Loaded['subjects']
   const [open, setOpen] = useState(subjects.startOpen);
   const { note } = subjects;
   return (
-    <RecordSection title="By subject">
+    <Section title="By subject">
       <View style={{ gap: 4, alignItems: 'flex-start' }}>
         <Text token="small" tone="muted">
           {open ? note.areasOpen : note.areas}
@@ -226,7 +226,7 @@ function Subjects({ subjects, picked, onSelect }: { subjects: Loaded['subjects']
           </View>
         ) : null}
       </View>
-    </RecordSection>
+    </Section>
   );
 }
 
@@ -235,14 +235,14 @@ function Standing({ stages, items, congress, now }: { stages: Loaded['stages']; 
   const months = useMemo(() => monthBuckets(items, congress, now), [items, congress, now]);
   return (
     <View style={{ gap: 28 }}>
-      <RecordSection title="Where they stand">
+      <Section title="Where they stand">
         <View style={{ maxWidth: 720 }}>
           <BarList label="Where they stand" items={stages} />
         </View>
-      </RecordSection>
-      <RecordSection title="Introduced per month">
+      </Section>
+      <Section title="Introduced per month">
         <MonthBars months={months} />
-      </RecordSection>
+      </Section>
     </View>
   );
 }

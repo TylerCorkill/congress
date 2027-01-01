@@ -13,7 +13,7 @@ import { FILTER_PAGE, SUBJECTS_SHOWN, termFacts, useMember, useMemberFingerprint
 import { StandingCharts } from '../fingerprint/shared';
 import { useKeptFocus, useLandFocus } from '../keepFocus';
 import {
-  BarList, Button, DetailLayout, FactList, Frame, LinkButton, LoadingRows, Notice, Pager, partyOf, RecordHero, RecordList, RecordSection, Select, Tab as TabItem, TabList, TabPanel,
+  BarList, Button, DetailLayout, FactList, Frame, LinkButton, LoadingRows, Notice, Pager, partyOf, RecordHero, RecordList, Section, Select, Tab as TabItem, TabList, TabPanel,
   Tabs, type ListRecord,
 } from '@congress/ui';
 import { KeyRequired, SourceCard } from '../page';
@@ -120,7 +120,7 @@ export function MemberView(props: MemberParams) {
       />
       <VoteBody>
         <DetailLayout aside={frames}>
-          <RecordSection title="Legislation">
+          <Section title="Legislation">
             {/* Always here: a tab or a page that has to be read says so. */}
             <p role="status" className="sr-only">
               {!filtered && listQ.isFetching && !listQ.data ? 'Loading bills…' : ''}
@@ -177,12 +177,12 @@ export function MemberView(props: MemberParams) {
                 ))}
               </Tabs>
             </div>
-          </RecordSection>
+          </Section>
           {sponsoredCount > 0 &&
             (demoKey ? (
-              <RecordSection title={SUBJECTS_TITLE}>
+              <Section title={SUBJECTS_TITLE}>
                 <KeyRequired what={SUBJECTS_TITLE} />
-              </RecordSection>
+              </Section>
             ) : (
               <Subjects
                 id={id}
@@ -275,9 +275,9 @@ function Subjects({
 
   if (q.loading || q.error || !usable.length)
     return q.loading || q.error ? (
-      <RecordSection title={SUBJECTS_TITLE}>
+      <Section title={SUBJECTS_TITLE}>
         {q.loading ? <Loading msg={total > 500 ? `Loading ${total.toLocaleString()} sponsored items…` : 'Loading sponsored bills…'} /> : <ErrorBox error={q.error} />}
-      </RecordSection>
+      </Section>
     ) : null;
 
   const choose = (area: string | null) => {
@@ -292,7 +292,7 @@ function Subjects({
   };
 
   return (
-    <RecordSection title={SUBJECTS_TITLE}>
+    <Section title={SUBJECTS_TITLE}>
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <p className="m-0 text-small text-muted">{open ? f.noteAll : f.note}</p>
         {noArea.count > 0 && (
@@ -332,6 +332,6 @@ function Subjects({
         </p>
       )}
       <StandingCharts items={f.items} congress={congress} now={f.now} onCongress={usable.length > 1 ? onCongress : undefined} />
-    </RecordSection>
+    </Section>
   );
 }
