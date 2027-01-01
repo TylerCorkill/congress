@@ -149,9 +149,9 @@ stores: publish the privacy text below on the website (e.g. `/privacy`) and link
 **Screenshots:** from the iOS Simulator (6.9" iPhone, 13" iPad) and an Android emulator:
 Bills list, a bill (progress and actions), a roll call, a member, the Browse hub; light
 mode, plus one dark. `xcrun simctl io <device> screenshot file.png`;
-`adb exec-out screencap -p > file.png`. Icon and splash: `assets/` (placeholders drawn by
-`scripts/placeholder-assets.swift` from the design tokens; replace with final art at the
-same sizes: 1024×1024 icon without transparency for iOS).
+`adb exec-out screencap -p > file.png`. Icon: `assets/icon.png` (1024×1024, no
+transparency, as iOS wants) and `assets/adaptive-icon.png` (Android's foreground), drawn by
+`scripts/app-assets.swift` from the design tokens. Splash: `assets/splash-icon.png`.
 
 ## Privacy
 
