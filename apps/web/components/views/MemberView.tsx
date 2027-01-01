@@ -212,6 +212,8 @@ const records = (rows: ReturnType<typeof billListRow>[]): ListRecord[] =>
 const RING = 'focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-solid focus-visible:outline-accent';
 const PARTY_TEXT = { D: 'text-dem', R: 'text-rep', I: 'text-ind' };
 const factLink = 'underline underline-offset-4';
+// The same for a link that stands alone: 44px tall on a phone.
+const aloneLink = `${factLink} max-tablet:inline-flex max-tablet:min-h-11 max-tablet:min-w-6 max-tablet:items-center`;
 
 // An "At a glance" value: the party as its tag, a link where there is somewhere to go.
 function FactValue({ label, value, href }: MemberFact) {
@@ -219,12 +221,12 @@ function FactValue({ label, value, href }: MemberFact) {
   if (!href) return value;
   if (href.startsWith('/'))
     return (
-      <Link href={href} className={factLink}>
+      <Link href={href} className={aloneLink}>
         {value}
       </Link>
     );
   return (
-    <a href={href} className={factLink} {...(href.startsWith('tel:') ? {} : { target: '_blank', rel: 'noopener' })}>
+    <a href={href} className={aloneLink} {...(href.startsWith('tel:') ? {} : { target: '_blank', rel: 'noopener' })}>
       {value}
     </a>
   );

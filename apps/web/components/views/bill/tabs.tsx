@@ -25,7 +25,8 @@ import { SafeHtml } from '../../ui';
 // The bill page's tab panels: hairlines between rows, words rather than tags. The rows'
 // words are @congress/core/views/bill's.
 
-const link = 'underline underline-offset-4';
+// A link of its own, not one in a sentence: 44px tall on a phone.
+const link = 'underline underline-offset-4 max-tablet:inline-flex max-tablet:min-h-11 max-tablet:min-w-6 max-tablet:items-center';
 const row = 'flex flex-col gap-1 border-t border-line py-4 first:border-t-0 first:pt-0';
 const list = 'm-0 list-none p-0';
 

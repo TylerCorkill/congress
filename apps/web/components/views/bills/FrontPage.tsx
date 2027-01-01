@@ -34,18 +34,20 @@ export function FrontLeadStory({ lead }: { lead: FrontLead }) {
 /** Up to three more, in three columns from 700px: one or two don't stretch across. */
 export function FrontStories({ stories }: { stories: FrontStory[] }) {
   return (
-    <div className="grid grid-cols-1 items-start gap-10 tablet:grid-cols-3">
+    <ul className="m-0 grid list-none grid-cols-1 items-start gap-10 p-0 tablet:grid-cols-3">
       {stories.map((story) => (
-        <article key={story.href} className="flex min-w-0 flex-col gap-2.5 border-t border-ink pt-5">
-          <h2 className="m-0 font-serif text-panel text-balance wrap-break-word">
-            <Link href={story.href} className={link}>
-              {story.headline}
-            </Link>
-          </h2>
-          {story.detail && <p className={official}>{story.detail}</p>}
-          <p className={meta}>{story.meta}</p>
-        </article>
+        <li key={story.href} className="min-w-0">
+          <article className="flex min-w-0 flex-col gap-2.5 border-t border-ink pt-5">
+            <h2 className="m-0 font-serif text-panel text-balance wrap-break-word">
+              <Link href={story.href} className={`${link} max-tablet:inline-flex max-tablet:min-h-11 max-tablet:min-w-6 max-tablet:items-center`}>
+                {story.headline}
+              </Link>
+            </h2>
+            {story.detail && <p className={official}>{story.detail}</p>}
+            <p className={meta}>{story.meta}</p>
+          </article>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }

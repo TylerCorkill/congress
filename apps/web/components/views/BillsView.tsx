@@ -75,7 +75,7 @@ export function BillsView(props: BillsParams) {
             </Link>
             , by subject, state and party.
           </p>
-          <a href={v.siteHref} target="_blank" rel="noopener" className={linkRing}>
+          <a href={v.siteHref} target="_blank" rel="noopener" className={`${linkRing} max-tablet:inline-flex max-tablet:min-h-11 max-tablet:min-w-6 max-tablet:items-center`}>
             Open this list on congress.gov
           </a>
         </div>

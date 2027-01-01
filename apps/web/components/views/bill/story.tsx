@@ -199,7 +199,13 @@ function committeeLinks(committees: BillActionRow['committees']): ReactNode {
   return committees.map((c, i) => (
     <span key={i}>
       {i > 0 && ', '}
-      {c.href ? <Link href={c.href}>{c.name}</Link> : c.name}
+      {c.href ? (
+        <Link href={c.href} className="max-tablet:inline-flex max-tablet:min-h-11 max-tablet:min-w-6 max-tablet:items-center">
+          {c.name}
+        </Link>
+      ) : (
+        c.name
+      )}
     </span>
   ));
 }
