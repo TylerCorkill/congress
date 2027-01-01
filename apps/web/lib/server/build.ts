@@ -35,8 +35,9 @@ export async function cachedOrBuilding(builds: Builds, { id, key, fresh, keepAli
     b.error = undefined;
     throw e;
   }
+  const life = (builtAt: number) => ttlFor(key, builtAt);
   if (!fresh) {
-    const found = await readCached(key, ttlFor(key));
+    const found = await readCached(key, life);
     const hit = found && usable(found);
     if (hit) return hit;
     // Another request may have started a build while the cache was read.
@@ -45,7 +46,7 @@ export async function cachedOrBuilding(builds: Builds, { id, key, fresh, keepAli
   const state = b;
   Object.assign(state, { running: true, done: 0, total: 0 });
   keepAlive(
-    cached(key, ttlFor(key), true, () => build(state)).then(
+    cached(key, life, true, () => build(state)).then(
       () => Object.assign(state, { running: false }),
       (error: unknown) => Object.assign(state, { running: false, error }),
     ),

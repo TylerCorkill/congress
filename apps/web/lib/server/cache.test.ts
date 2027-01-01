@@ -41,6 +41,14 @@ test('a fingerprint keeps its short life until the next Congress starts', () => 
   expect(ttlFor('fingerprint/v3/119')).toBe(30 * DAY);
 });
 
+test('a list built before its Congress ended keeps its short life after it', () => {
+  jest.useFakeTimers({ now: new Date('2027-01-20T12:00:00Z') });
+  for (const key of ['fingerprint/v3/119', 'titles/v1/119']) {
+    expect(ttlFor(key, Date.parse('2027-01-02T12:00:00Z'))).toBe(DAY);
+    expect(ttlFor(key, Date.parse('2027-01-03T17:00:00Z'))).toBe(30 * DAY);
+  }
+});
+
 describe('cacheDir', () => {
   test('CONGRESS_CACHE_DIR, else the temp dir on Vercel, else .next/cache', () => {
     expect(cacheDir()).toBe(t.dir());
