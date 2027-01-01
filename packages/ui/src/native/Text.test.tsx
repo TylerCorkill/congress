@@ -48,7 +48,7 @@ describe('Text', () => {
 
   test('token, tone, family, weight, num and caps', async () => {
     await render(
-      <Text token="title" tone="muted" family="serif" weight={700} num caps style={{ marginTop: 3 }}>
+      <Text token="panel" tone="muted" family="serif" weight={700} num caps style={{ marginTop: 3 }}>
         Title
       </Text>,
     );
@@ -156,9 +156,9 @@ describe('inText', () => {
   });
 
   test('other elements stand on their own, strings around them are wrapped', async () => {
-    await render(<View>{inText(['before', <View key="v" testID="box" />, 'after'], { tone: 'danger' })}</View>);
+    await render(<View>{inText(['before', <View key="v" testID="box" />, 'after'], { tone: 'muted' })}</View>);
     expect(screen.getByTestId('box')).toBeTruthy();
-    expect(StyleSheet.flatten(screen.getByText('before').props.style).color).toBe(colors.light.danger);
+    expect(StyleSheet.flatten(screen.getByText('before').props.style).color).toBe(colors.light.muted);
     expect(screen.getByText('after')).toBeTruthy();
   });
 });
@@ -170,8 +170,8 @@ describe('boxChildren', () => {
   });
 
   test('passes its props to the wrapping Text', async () => {
-    await render(<View>{boxChildren('x', { tone: 'danger' })}</View>);
-    expect(StyleSheet.flatten(screen.getByText('x').props.style).color).toBe(colors.light.danger);
+    await render(<View>{boxChildren('x', { tone: 'muted' })}</View>);
+    expect(StyleSheet.flatten(screen.getByText('x').props.style).color).toBe(colors.light.muted);
   });
 
   test('wraps bare strings and numbers', async () => {

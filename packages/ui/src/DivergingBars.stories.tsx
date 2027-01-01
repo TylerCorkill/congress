@@ -21,8 +21,8 @@ const meta = {
     leftLabel: 'Democrats',
     rightLabel: 'Republicans',
     middleLabel: 'Policy area',
-    leftColor: 'var(--c-D)',
-    rightColor: 'var(--c-R)',
+    leftColor: 'var(--dem)',
+    rightColor: 'var(--rep)',
     caption: 'Bills sponsored by Democrats and Republicans in the largest policy areas',
   },
   parameters: {

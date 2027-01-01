@@ -15,18 +15,18 @@ const rows = [
 describe('ShareBars', () => {
   test('phone: each row reads as label and number', async () => {
     setWindow(390);
-    await render(<ShareBars rows={rows} color="var(--c-R)" lineNote="The line marks half." barLabel="Oregon" style={{ marginTop: 1 }} />);
+    await render(<ShareBars rows={rows} color="var(--rep)" lineNote="The line marks half." barLabel="Oregon" style={{ marginTop: 1 }} />);
     expect(screen.getByLabelText('Health: 54%')).toBeTruthy();
     expect(screen.getByLabelText('Defense: 1 of 5')).toBeTruthy();
     expect(screen.getByText('54%')).toBeTruthy();
     const json = JSON.stringify(screen.toJSON());
-    expect(json).toContain(colors.light.cR);
+    expect(json).toContain(colors.light.rep);
     expect(json).toContain('"width":"54%"');
     expect(json).toContain('"left":"50%"');
     expect(screen.getByLabelText('The line marks half.')).toBeTruthy();
     expect(screen.getByLabelText('Oregon')).toBeTruthy();
     expect(json).not.toContain('borderRadius');
-    expect(json).not.toContain(colors.light.surface2);
+    expect(json).not.toContain(colors.light.bg);
   });
 
   test('wide: label, bar and number in a row; scale rescales widths', async () => {

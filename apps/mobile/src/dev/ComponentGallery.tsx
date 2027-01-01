@@ -115,12 +115,12 @@ function Group({ title, stories, fill, children }: { title: string; stories?: St
   if (only && !only.some((o) => title.toLowerCase().startsWith(o.toLowerCase()))) return null;
   return (
     <View style={{ gap: 12, paddingVertical: 16, borderTopWidth: 1, borderTopColor: t.colors.border }}>
-      <Text token="title" family="serif" accessibilityRole="header">
+      <Text token="panel" family="serif" accessibilityRole="header">
         {title}
       </Text>
       {stories && (
         <>
-          <Text token="label" tone="muted" caps>
+          <Text token="small" tone="muted">
             Stories
           </Text>
           <Stories mod={stories} fill={fill} />
@@ -128,7 +128,7 @@ function Group({ title, stories, fill, children }: { title: string; stories?: St
       )}
       {children && (
         <>
-          <Text token="label" tone="muted" caps>
+          <Text token="small" tone="muted">
             Native
           </Text>
           {children}
@@ -310,7 +310,7 @@ function Presentational() {
         </View>
       </Group>
       <Group fill title="DivergingBars" stories={DivergingBarsStories as StoryModule}>
-        <DivergingBars rows={DIVERGING} leftLabel="Democrats" rightLabel="Republicans" middleLabel="Area" leftColor="var(--c-D)" rightColor="var(--c-R)" caption="Bills by party" />
+        <DivergingBars rows={DIVERGING} leftLabel="Democrats" rightLabel="Republicans" middleLabel="Area" leftColor="var(--dem)" rightColor="var(--rep)" caption="Bills by party" />
       </Group>
       <Group fill title="ShareBars" stories={ShareBarsStories as StoryModule}>
         <ShareBars
@@ -319,7 +319,7 @@ function Presentational() {
           lineNote="The line marks the share for the whole Congress."
           scale={0.2}
           rows={[
-            { key: 'h', label: 'Health', value: 0.12, mark: 0.09, text: <Text token="control" tone="muted" num>12% vs 9%</Text> },
+            { key: 'h', label: 'Health', value: 0.12, mark: 0.09, text: <Text token="small" tone="muted" num>12% vs 9%</Text> },
             { key: 'a', label: 'Armed Forces and National Security', value: 0.08, mark: 0.1 },
           ]}
         />

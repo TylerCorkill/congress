@@ -119,7 +119,7 @@ describe('Checkbox and Switch', () => {
     await user.keyboard(' ');
     expect(screen.getByRole('switch')).toBeChecked();
     expect(control('switch')).toHaveClass('bg-accent');
-    expect(thumb()).toHaveClass('bg-on-accent', 'translate-x-4');
+    expect(thumb()).toHaveClass('bg-on-button', 'translate-x-4');
     expect(control('switch').outerHTML).not.toMatch(/transition|rounded/);
     rerender(
       <Switch isSelected isDisabled>

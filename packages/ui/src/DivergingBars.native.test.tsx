@@ -11,7 +11,7 @@ const rows = [
   { key: 'health', label: 'Health', left: 12, right: 8 },
   { key: 'tax', label: 'Taxes', left: 0, right: 1500 },
 ];
-const props = { rows, leftLabel: 'Democrats', rightLabel: 'Republicans', leftColor: 'var(--c-D)', rightColor: '#ff0000', caption: 'Bills by area' };
+const props = { rows, leftLabel: 'Democrats', rightLabel: 'Republicans', leftColor: 'var(--dem)', rightColor: '#ff0000', caption: 'Bills by area' };
 
 describe('DivergingBars (phone)', () => {
   test('each row is one element reading both counts', async () => {
@@ -26,7 +26,7 @@ describe('DivergingBars (phone)', () => {
     setWindow(390);
     await render(<DivergingBars {...props} middleLabel="Area" />);
     const json = JSON.stringify(screen.toJSON());
-    expect(json).toContain(colors.light.cD);
+    expect(json).toContain(colors.light.dem);
     // three bars: Taxes has no Democrats
     expect(json.split('"minWidth":2,')).toHaveLength(4);
     expect(json).toContain(`"width":"${(12 / 1500) * 100}%"`);

@@ -28,7 +28,7 @@
   h2,
   h3 {
     margin: 0;
-    font-weight: 600;
+    font-weight: 700;
   }
   h1,
   h2 {
@@ -36,8 +36,8 @@
     font-weight: 400;
   }
   h2 {
-    font-size: var(--text-title);
-    line-height: var(--text-title--line-height);
-    letter-spacing: var(--text-title--letter-spacing);
+    font-size: var(--text-panel);
+    line-height: var(--text-panel--line-height);
+    letter-spacing: var(--text-panel--letter-spacing);
   }
 }

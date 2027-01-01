@@ -144,7 +144,7 @@ describe('Select sheet', () => {
     await render(<Select label="State" options={options} value="or" onChange={() => {}} />);
     await fireEvent.press(screen.getByRole('combobox'));
     await hold(screen.getByLabelText('Washington'));
-    expect(flat(screen.getByLabelText('Washington')).backgroundColor).toBe(colors.light.surface2);
+    expect(flat(screen.getByLabelText('Washington')).backgroundColor).toBe(colors.light.bg);
   });
 
   test('without a label or aria-label the sheet has an empty title', async () => {

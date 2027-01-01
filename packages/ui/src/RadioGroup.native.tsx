@@ -32,7 +32,7 @@ function Option({ text, selected, onPress }: { text: RadioGroupProps<string>['op
                 justifyContent: 'center',
                 borderWidth: selected ? 2 : 1,
                 borderColor: selected ? t.colors.accent : t.colors.borderStrong,
-                backgroundColor: pressed ? t.colors.surface2 : t.colors.surface,
+                backgroundColor: pressed ? t.colors.bg : t.colors.surface,
               },
               focus.ring,
             ]}

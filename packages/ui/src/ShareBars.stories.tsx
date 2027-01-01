@@ -29,7 +29,7 @@ const compare = [
 const meta = {
   title: 'Charts/ShareBars',
   component: ShareBars,
-  args: { rows: party, color: 'var(--c-D)', lineNote: 'The line marks half.' },
+  args: { rows: party, color: 'var(--dem)', lineNote: 'The line marks half.' },
   parameters: {
     docs: {
       description: {
@@ -49,7 +49,7 @@ export const Comparison: Story = {
 };
 
 export const NoMarks: Story = {
-  args: { rows: party.map((r) => ({ ...r, mark: undefined })), color: 'var(--c-R)' },
+  args: { rows: party.map((r) => ({ ...r, mark: undefined })), color: 'var(--rep)' },
 };
 
 export const TinyAndZero: Story = {

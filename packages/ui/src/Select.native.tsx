@@ -78,7 +78,7 @@ function OptionRow<K extends string>({ option, selected, onPick }: { option: Opt
           paddingHorizontal: 12,
           borderLeftWidth: 3,
           borderLeftColor: selected ? t.colors.accent : 'transparent',
-          backgroundColor: pressed ? t.colors.surface2 : 'transparent',
+          backgroundColor: pressed ? t.colors.bg : 'transparent',
         },
         focus.ring && { ...focus.ring, outlineOffset: -3 },
       ]}
@@ -134,7 +134,7 @@ function Sheet<K extends string>({
             }}
           >
             <View style={{ flexDirection: 'row', alignItems: 'center', paddingLeft: 16, paddingRight: 4, paddingTop: 8, minHeight: 52 }}>
-              <Text token="heading" accessibilityRole="header" style={{ flex: 1 }} numberOfLines={1}>
+              <Text token="bodyStrong" accessibilityRole="header" style={{ flex: 1 }} numberOfLines={1}>
                 {title}
               </Text>
               <Pressable accessibilityRole="button" accessibilityLabel="Close" onPress={onClose} style={{ width: MIN_TOUCH, height: MIN_TOUCH, alignItems: 'center', justifyContent: 'center' }}>
