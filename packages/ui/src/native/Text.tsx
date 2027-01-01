@@ -21,8 +21,6 @@ export type TextProps = {
   tone?: ColorToken;
   /** Tabular lining figures (the web's `num`). */
   num?: boolean;
-  /** Upper case with caps tracking (the web's `uppercase` on text-label). */
-  caps?: boolean;
   numberOfLines?: number;
   selectable?: boolean;
   accessibilityRole?: AccessibilityRole;
@@ -36,7 +34,7 @@ export type TextProps = {
 } & Pick<RNTextProps, 'onPress' | 'ellipsizeMode' | 'testID'>;
 
 /** Text in a type token and a semantic colour: `<Text token="small" tone="muted">`. */
-export function Text({ token = 'body', family, weight, tone = 'text', num, caps, hidden, maxFontSizeMultiplier, style, children, ...rest }: TextProps) {
+export function Text({ token = 'body', family, weight, tone = 'text', num, hidden, maxFontSizeMultiplier, style, children, ...rest }: TextProps) {
   const t = useTheme();
   const type = t.text(token, { family, weight });
   // Android 14+ scales large sizes less than small ones, so at large text a line height grows
@@ -52,7 +50,7 @@ export function Text({ token = 'body', family, weight, tone = 'text', num, caps,
         maxFontSizeMultiplier={maxFontSizeMultiplier ?? textCap(type.fontSize!, t.step)}
         accessibilityElementsHidden={hidden}
         importantForAccessibility={hidden ? 'no-hide-descendants' : undefined}
-        style={[type, { color: t.colors[tone] }, num && numStyle, caps && { textTransform: 'uppercase' }, ownLines && { lineHeight: undefined }, style]}
+        style={[type, { color: t.colors[tone] }, num && numStyle, ownLines && { lineHeight: undefined }, style]}
       >
         {children}
       </RNText>
