@@ -326,13 +326,9 @@ describe('filters', () => {
   test('FilterChips: links that remove a filter; nothing when empty', () => {
     const { container, rerender } = render(<FilterChips chips={[]} />);
     expect(container).toBeEmptyDOMElement();
-    rerender(<FilterChips chips={[{ label: 'House bills', href: '/?chamber=' }]} aside={<span>aside</span>} className="x" />);
+    rerender(<FilterChips chips={[{ label: 'House bills', href: '/?chamber=' }]} className="x" />);
     expect(screen.getByText('Filtered by')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Remove filter House bills' })).toHaveAttribute('href', '/?chamber=');
-    expect(screen.getByText('aside')).toBeInTheDocument();
-    rerender(<FilterChips chips={[]} aside={<span>just aside</span>} />);
-    expect(screen.queryByText('Filtered by')).toBeNull();
-    expect(screen.getByText('just aside')).toBeInTheDocument();
   });
 });
 

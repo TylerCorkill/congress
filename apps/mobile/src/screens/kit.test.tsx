@@ -319,24 +319,20 @@ describe('SourceCard', () => {
 });
 
 describe('filters', () => {
-  test('FilterChips: chips drop their filter; nothing without chips or aside', async () => {
+  test('FilterChips: chips drop their filter; nothing without chips', async () => {
     const { navigator } = await renderWithStore(
       <FilterChips
         chips={[
           { label: '119th Congress', href: '/?x=1' },
           { label: 'House', href: '/' },
         ]}
-        aside={<RNText>count</RNText>}
       />,
     );
     await fireEvent.press(screen.getByLabelText('Remove filter House'));
     expect(navigator.push).toHaveBeenCalledWith('/', { scroll: false });
-    expect(screen.getByText('count')).toBeTruthy();
     expect(screen.getByText('Filtered by')).toBeTruthy();
     const none = await renderWithStore(<FilterChips chips={[]} />);
     expect(none.toJSON()).toBeNull();
-    await renderWithStore(<FilterChips chips={[]} aside={<RNText>only aside</RNText>} />);
-    expect(screen.getByText('only aside')).toBeTruthy();
   });
 
   test('FilterGroup and FilterPanel with Clear filters', async () => {

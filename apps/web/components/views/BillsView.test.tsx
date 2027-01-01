@@ -107,6 +107,33 @@ describe('BillsView', () => {
     expect(screen.queryByRole('link', { name: 'Next' })).toBeNull();
   });
 
+  test('a failed list can be tried again, and focus stays on the page', async () => {
+    const user = userEvent.setup();
+    stub = stubFetch({ '/api/cg/bill/119': { status: 500, body: { error: 'upstream exploded' } } });
+    renderWithStore(
+      <main>
+        <BillsView {...params()} />
+      </main>,
+    );
+    // held, so the loading rows are seen in the error's place
+    const again = async () => {
+      const release = stub.hold();
+      await user.click(screen.getByRole('button', { name: 'Try again' }));
+      await screen.findByText('Loading bills…');
+      release();
+    };
+    await screen.findByRole('button', { name: 'Try again' });
+    await again();
+    // failed again: the new error has the focus
+    await waitFor(() => expect(screen.getByRole('alert')).toHaveFocus());
+    stub.set(listRoutes());
+    await again();
+    expect((await screen.findAllByTestId('bill-row')).length).toBe(2);
+    await waitFor(() => expect(screen.getByRole('heading', { level: 1, name: 'Bills' })).toHaveFocus());
+    // and the list has no box with its own address
+    expect(screen.queryByTitle(/list's URL/)).toBeNull();
+  });
+
   test('an empty list says nothing matches; the page filter narrows rows', async () => {
     stub = stubFetch({ '/api/cg/bill/119': { body: billsEnvelope([]) } });
     renderWithStore(<BillsView {...params({ from: '2025-02-01' })} />);

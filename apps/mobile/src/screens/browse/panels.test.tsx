@@ -139,6 +139,13 @@ describe('MemberCards', () => {
     expect(screen.getByRole('link', { name: 'Rep. Z, ZZ' })).toBeTruthy();
   });
 
+  test('half a name is a name; a member with none is left out', async () => {
+    await renderWithStore(<MemberCards list={[{ bioguideId: 'E', lastName: 'Echo' }, { bioguideId: 'F', party: 'D', state: 'OR' }]} />);
+    expect(screen.getAllByRole('link')).toHaveLength(1);
+    expect(screen.getByRole('link', { name: 'Echo' })).toBeTruthy();
+    expect(screen.queryByText(/undefined/)).toBeNull();
+  });
+
   test('nobody draws no names', async () => {
     await renderWithStore(<MemberCards />);
     expect(screen.queryByRole('link')).toBeNull();

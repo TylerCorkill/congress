@@ -192,3 +192,7 @@ export const median = (xs: number[]) => {
   return s.length % 2 ? s[(s.length - 1) / 2] : Math.round((s[s.length / 2 - 1] + s[s.length / 2]) / 2);
 };
 export const daysBetween = (a: unknown, b: unknown) => Math.round((toT(b) - toT(a)) / DAY_MS);
+
+/** A person's name, without a trailing "[D-OR-3]". '' when the record has no name at all. */
+export const personName = (p: { fullName?: string; firstName?: string; lastName?: string }) =>
+  String(p.fullName || [p.firstName, p.lastName].filter(Boolean).join(' ')).replace(/\s*\[.*\]$/, '');

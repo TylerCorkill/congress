@@ -180,9 +180,6 @@ export function useBillsView({ congress, chamber, type, sort: sortParam, offset,
   if (type) chips.push({ label: type === 'law' ? 'Became law' : `${TYPE_NAME[type] ?? type} (${TYPE_LABEL[type] ?? type})`, href: hrefWith({ type: '', chamber: '' }) });
   if (from && type !== 'law') chips.push({ label: `Updated since ${fmtDate(from)}`, href: hrefWith({ from: '' }) });
   if (to && type !== 'law') chips.push({ label: `Updated until ${fmtDate(to)}`, href: hrefWith({ to: '' }) });
-  // This list's own URL.
-  const url = withParams('/', { ...params, offset: offset || '' });
-
   // How many of the settings under the web's "More filters" aren't their default. A chamber's
   // own first type is its default, and the laws list takes no dates.
   const defaultType = isBillChamber(chamber) ? typeInChamber('', chamber) : '';
@@ -238,7 +235,6 @@ export function useBillsView({ congress, chamber, type, sort: sortParam, offset,
     countLine: stale ? settled : line,
     countingText: countingSupportersText(counted, bills.length),
     chips,
-    url,
     moreCount,
     resetHref,
     body,

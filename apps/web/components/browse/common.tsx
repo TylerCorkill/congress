@@ -2,7 +2,7 @@
 
 import { RecordList } from '@congress/ui';
 import { useDemoKey } from '@congress/core/store';
-import { PARTY_ONE, STATES, day, join, partyKey } from '@congress/core/format';
+import { PARTY_ONE, STATES, day, join, partyKey, personName } from '@congress/core/format';
 import { memberHref } from '@congress/core/routes';
 import { listRows, meetingStatusTone, recordOf, type RowConfig } from '@congress/core/browse/rows';
 import { NameColumns } from '../NameColumns';
@@ -26,9 +26,10 @@ type PersonRef = { bioguideId?: string; fullName?: string; firstName?: string; l
 export function MemberCards({ list = [] }: { list?: PersonRef[] }) {
   return (
     <NameColumns
-      rows={list.map((c, i) => ({
+      // a member with no name has nothing to link: left out
+      rows={list.filter(personName).map((c, i) => ({
         key: `${c.bioguideId}-${i}`,
-        name: String(c.fullName || `${c.firstName} ${c.lastName}`).replace(/\s*\[.*\]$/, ''),
+        name: personName(c),
         href: memberHref(c.bioguideId),
         party: partyKey(c.party),
         // A record with no party says nothing, not "Independent".

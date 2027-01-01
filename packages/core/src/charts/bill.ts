@@ -1,5 +1,5 @@
 import type { BillAction, BillAmendment, BillCosponsor, BillDetail } from '@congress/api/types';
-import { AMDT_LABEL, DAY_MS, fmtDay, partyKey, PARTY_NAME, plural, toT, type PartyKey } from '../format';
+import { AMDT_LABEL, DAY_MS, fmtDay, partyKey, PARTY_NAME, plural, toT, type PartyKey, personName } from '../format';
 import { milestonesFromActions, SHORT_STAGE, type Progress, type Stage } from '../status';
 import type { RollCall } from '../votes';
 import { billAmendmentOutcome } from '../bills';
@@ -297,7 +297,7 @@ export function supportData(bill: BillDetail, cosponsors: BillCosponsor[]) {
   const events: SupportEvent[] = [];
   if (sponsor && bill.introducedDate) events.push({ t: toT(bill.introducedDate), party: partyKey(sponsor.party), delta: 1, name: `${sponsor.fullName} (sponsor)`, sponsor: true });
   for (const c of cosponsors) {
-    const ev = { party: partyKey(c.party), name: c.fullName || `${c.firstName} ${c.lastName}` };
+    const ev = { party: partyKey(c.party), name: personName(c) };
     if (c.sponsorshipDate) events.push({ ...ev, t: toT(c.sponsorshipDate), delta: 1 });
     if (c.sponsorshipWithdrawnDate) events.push({ ...ev, t: toT(c.sponsorshipWithdrawnDate), delta: -1 });
   }
@@ -406,8 +406,13 @@ export function supportScene(props: SupportProps, w: number, textScale = 1): Sce
     ...labels.map((l) => g([line(w - R + 6, w - R + 16, l.y, l.y, 'key', { stroke: partyColor(l.p) }), text(w - R + 20, l.y + 4, `${PARTY_SHORT[l.p]} ${final[l.p]}`, 'lbl')])),
   ];
 
-  const who = (list: SupportEvent[], verb: string): Tip =>
-    list.length ? [{ text: `${verb} ${list.slice(0, 4).map((e) => e.name).join('; ')}${list.length > 4 ? ` and ${list.length - 4} more` : ''}`, muted: true }] : [];
+  // The verb already says how many: those with no name are only part of "and N more".
+  const who = (list: SupportEvent[], verb: string): Tip => {
+    const names = list.map((e) => e.name).filter(Boolean).slice(0, 4);
+    const rest = list.length - names.length;
+    const text = names.length ? `${verb} ${names.join('; ')}${rest ? ` and ${rest} more` : ''}` : verb.replace(/:$/, '');
+    return list.length ? [{ text, muted: true }] : [];
+  };
 
   return {
     w,
