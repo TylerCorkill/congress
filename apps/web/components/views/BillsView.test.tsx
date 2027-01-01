@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { act, fireEvent, renderWithStore, screen, waitFor, within } from '@congress/test-utils/render';
 import { stubFetch, type FetchStub, type StubRoutes } from '@congress/test-utils/fetchStub';
 import { holdDate } from '@congress/test-utils/clock';
+import { decemberWeekRoutes } from '@congress/test-utils/fixtures/frontPage';
 import { billDetail, billDetailSparse, billEnvelope, billListItem, billListItemSparse, billsEnvelope } from '@congress/test-utils/fixtures/bills';
 import { currentCongress } from '@congress/core/format';
 import type { BillsParams } from '@congress/core/routeParams';
@@ -517,5 +518,76 @@ describe('BillsView: the date boxes and a late navigation', () => {
     view.rerender(<BillsView {...params({ from: '2025-03-03', to: '2025-06-01' })} />);
     view.rerender(<BillsView {...params({ from: '2025-03-03' })} />);
     expect(to).toHaveValue('');
+  });
+});
+
+describe('the front page above the list', () => {
+  const week = () => ({ ...decemberWeekRoutes(), ...listRoutes() });
+  const h1 = () => screen.getAllByRole('heading', { level: 1 });
+  const inDecember = (now = '2026-12-12T12:00:00-05:00') => jest.setSystemTime(Date.parse(now));
+  const lead = /^House passes the Farm, Food, and National Security Act of 2026, 376/;
+
+  test('the lead takes the title’s place, with more stories under it', async () => {
+    inDecember();
+    stub = stubFetch(week());
+    const release = stub.hold(/house-vote|law|votes\/senate/);
+    renderWithStore(<BillsView {...params()} />);
+    // the list doesn't wait, and the page keeps its title meanwhile
+    expect(await screen.findAllByText('One Big Beautiful Bill Act')).not.toHaveLength(0);
+    expect(screen.getByText('Loading recent votes and laws')).toBeInTheDocument();
+    expect(h1().map((h) => h.textContent)).toEqual(['Bills']);
+    release();
+    expect(await screen.findByRole('link', { name: lead })).toHaveAttribute('href', '/bill/119/hr/11270');
+    expect(h1()).toHaveLength(1);
+    expect(h1()[0]).toHaveTextContent(lead);
+    expect(screen.queryByText('Loading recent votes and laws')).toBeNull();
+    expect(screen.getByRole('heading', { level: 2, name: 'Latest on bills' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /^Senate agrees to House changes to H.R.\s1520/ })).toHaveAttribute('href', '/bill/119/hr/1520');
+    expect(screen.getByRole('row', { name: /^Total/ })).toHaveTextContent('37643');
+  });
+
+  test.each([
+    ['a quiet week', {}, '2026-12-30T12:00:00-05:00'],
+    ['a failed request', { '/api/cg/law/119': { status: 500, body: { error: 'x' } } }, undefined],
+  ])('%s: the page starts at the title, with no message', async (_, over, now) => {
+    inDecember(now);
+    stub = stubFetch({ ...week(), ...over });
+    renderWithStore(<BillsView {...params()} />);
+    await waitFor(() => expect(screen.queryByText('Loading recent votes and laws')).toBeNull());
+    expect(h1().map((h) => h.textContent)).toEqual(['Bills']);
+    expect(screen.queryByRole('table')).toBeNull();
+    expect(screen.queryByRole('alert')).toBeNull();
+  });
+
+  test('the demo key: no loading rows and no front page', () => {
+    inDecember();
+    stub = stubFetch(week());
+    renderWithStore(<BillsView {...params()} />, { config: { demoKey: true } });
+    expect(screen.queryByText('Loading recent votes and laws')).toBeNull();
+    expect(h1().map((h) => h.textContent)).toEqual(['Bills']);
+  });
+
+  test.each<[string, Partial<BillsParams>]>([
+    ['chamber', { chamber: 'house', type: 'hr' }],
+    ['type', { type: 'hr' }],
+    ['dates', { from: '2026-01-01' }],
+    ['a later page', { offset: 50 }],
+    ['sort', { sort: 'action' }],
+    ['another Congress', { congress: 118 }],
+  ])('%s removes it, and clearing brings it back without loading it again', async (_, over) => {
+    inDecember();
+    stub = stubFetch(week());
+    const view = renderWithStore(<BillsView {...params()} />);
+    await screen.findByRole('link', { name: lead });
+    const requests = () => stub.calls.filter((c) => /house-vote|law\/119|votes\/senate/.test(c.path)).length;
+    const before = requests();
+    view.rerender(<BillsView {...params(over)} />);
+    expect(screen.queryByRole('link', { name: lead })).toBeNull();
+    expect(h1().map((h) => h.textContent)).toEqual(['Bills']);
+    view.rerender(<BillsView {...params()} />);
+    expect(screen.getByRole('link', { name: lead })).toBeInTheDocument();
+    expect(h1()).toHaveLength(1);
+    await act(async () => {});
+    expect(requests()).toBe(before);
   });
 });
