@@ -1,6 +1,7 @@
-// Draws the app icon (icon.png) and the Android adaptive-icon foreground (adaptive-icon.png)
-// into apps/mobile/assets/: the wordmark's capital C in Libre Caslon Text over the
-// masthead's double rule, on the masthead colour. splash-icon.png is not drawn here.
+// Draws the app's art into apps/mobile/assets/ in Libre Caslon Text over the masthead's
+// double rule: the app icon (icon.png) and the Android adaptive-icon foreground
+// (adaptive-icon.png), the wordmark's capital C; and the splash image (splash-icon.png),
+// the whole word, transparent so app.config.ts can put it on the masthead colour.
 //
 //   swift apps/mobile/scripts/app-assets.swift   (macOS, from the repo root, after npm install)
 
@@ -29,6 +30,11 @@ let capHeight: CGFloat = 400
 let gapBelowC: CGFloat = 64 // from the C's lowest point to the rule
 let ruleLine: CGFloat = 24 // each of the two lines, and the space between them
 let ruleWidth: CGFloat = 440
+// The splash: the word across most of the canvas, the rule as wide as the word.
+let splashWordWidth: CGFloat = 0.9
+let tracking: CGFloat = -0.03 // em, the wordmark's
+let splashGap: CGFloat = 24 // from the foot of the g to the rule
+let splashRuleLine: CGFloat = 8 // each of the two lines, and the space between them
 // Android may cut an adaptive icon to a circle 625 of these pixels across.
 let adaptiveScale: CGFloat = 0.8
 
@@ -49,10 +55,22 @@ guard CTFontGetGlyphsForCharacters(font, &character, &glyph, 1), let letter = CT
 else { fail("\(fontName) has no C") }
 let ink = letter.boundingBoxOfPath
 
+func write(_ context: CGContext, _ name: String) {
+  let file = assets.appendingPathComponent(name)
+  guard let image = context.makeImage(), let png = CGImageDestinationCreateWithURL(file as CFURL, "public.png" as CFString, 1, nil)
+  else { fail("can't write \(name)") }
+  CGImageDestinationAddImage(png, image, nil)
+  if !CGImageDestinationFinalize(png) { fail("can't write \(name)") }
+}
+
+func canvasContext(_ alpha: CGImageAlphaInfo) -> CGContext {
+  CGContext(data: nil, width: canvas, height: canvas, bitsPerComponent: 8, bytesPerRow: 0, space: srgb, bitmapInfo: alpha.rawValue)!
+}
+
 // scale: 1 for the icon; background: nil leaves the canvas transparent.
 func draw(_ name: String, scale: CGFloat, background: CGColor?) {
   let alpha: CGImageAlphaInfo = background == nil ? .premultipliedLast : .noneSkipLast
-  let context = CGContext(data: nil, width: canvas, height: canvas, bitsPerComponent: 8, bytesPerRow: 0, space: srgb, bitmapInfo: alpha.rawValue)!
+  let context = canvasContext(alpha)
   let size = CGFloat(canvas)
   if let background {
     context.setFillColor(background)
@@ -73,14 +91,54 @@ func draw(_ name: String, scale: CGFloat, background: CGColor?) {
   context.addPath(letter)
   context.setFillColor(onMasthead)
   context.fillPath()
+  write(context, name)
+}
 
-  let file = assets.appendingPathComponent(name)
-  guard let image = context.makeImage(), let png = CGImageDestinationCreateWithURL(file as CFURL, "public.png" as CFString, 1, nil)
-  else { fail("can't write \(name)") }
-  CGImageDestinationAddImage(png, image, nil)
-  if !CGImageDestinationFinalize(png) { fail("can't write \(name)") }
+// The wordmark as one outline, set with its own letter spacing and the font's kerning.
+func wordmark(_ word: String) -> CGPath {
+  let size: CGFloat = 1000
+  let set = CTFontCreateWithFontDescriptor(descriptor, size, nil)
+  let attributes: [CFString: Any] = [kCTFontAttributeName: set, kCTTrackingAttributeName: tracking * size]
+  let line = CTLineCreateWithAttributedString(CFAttributedStringCreate(nil, word as CFString, attributes as CFDictionary)!)
+  let path = CGMutablePath()
+  for run in CTLineGetGlyphRuns(line) as! [CTRun] {
+    for i in 0..<CTRunGetGlyphCount(run) {
+      var glyph = CGGlyph()
+      var at = CGPoint.zero
+      CTRunGetGlyphs(run, CFRange(location: i, length: 1), &glyph)
+      CTRunGetPositions(run, CFRange(location: i, length: 1), &at)
+      if let letter = CTFontCreatePathForGlyph(set, glyph, nil) {
+        path.addPath(letter, transform: CGAffineTransform(translationX: at.x, y: at.y))
+      }
+    }
+  }
+  return path
+}
+
+func drawSplash(_ name: String) {
+  let context = canvasContext(.premultipliedLast)
+  let size = CGFloat(canvas)
+  let word = wordmark("Congress")
+  let ink = word.boundingBoxOfPath
+  let width = (size * splashWordWidth).rounded()
+  let scale = width / ink.width
+  let x = ((size - width) / 2).rounded()
+  let height = 3 * splashRuleLine + splashGap + ink.height * scale
+  let bottom = ((size - height) / 2).rounded()
+  context.setFillColor(goldRule)
+  for y in [bottom, bottom + 2 * splashRuleLine] {
+    context.fill(CGRect(x: x, y: y, width: width, height: splashRuleLine))
+  }
+  // ink.minY is the foot of the g.
+  context.translateBy(x: x - ink.minX * scale, y: bottom + 3 * splashRuleLine + splashGap - ink.minY * scale)
+  context.scaleBy(x: scale, y: scale)
+  context.addPath(word)
+  context.setFillColor(onMasthead)
+  context.fillPath()
+  write(context, name)
 }
 
 try! FileManager.default.createDirectory(at: assets, withIntermediateDirectories: true)
 draw("icon.png", scale: 1, background: masthead)
 draw("adaptive-icon.png", scale: adaptiveScale, background: nil)
+drawSplash("splash-icon.png")

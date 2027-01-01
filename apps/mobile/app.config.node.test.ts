@@ -44,6 +44,18 @@ describe('app.config', () => {
     expect(c.android?.adaptiveIcon).toEqual({ foregroundImage: './assets/adaptive-icon.png', backgroundColor: colors.light.masthead });
   });
 
+  test('the splash: the wordmark on the masthead colour of each theme', () => {
+    expect(plugin(configWith({}), 'expo-splash-screen')).toEqual([
+      'expo-splash-screen',
+      {
+        image: './assets/splash-icon.png',
+        imageWidth: 160,
+        backgroundColor: colors.light.masthead,
+        dark: { image: './assets/splash-icon.png', backgroundColor: colors.dark.masthead },
+      },
+    ]);
+  });
+
   test('no origin: cleartext allowed, no links, updates off', () => {
     const c = configWith({});
     expect(c.ios?.infoPlist?.NSAppTransportSecurity).toEqual({ NSAllowsArbitraryLoads: true, NSAllowsLocalNetworking: true });
