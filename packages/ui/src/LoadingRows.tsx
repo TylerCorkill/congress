@@ -6,7 +6,7 @@ export type { LoadingRowsProps };
 
 // Still placeholder rows in the shape of a record list (number, title and meta line, date),
 // with the label under them. Nothing moves. Presentational: no React Aria, no hooks.
-export function LoadingRows({ rows = 4, label, className }: LoadingRowsProps) {
+export function LoadingRows({ rows = 4, label, silent, className }: LoadingRowsProps) {
   return (
     <div className={cx('min-w-0', className)}>
       {Array.from({ length: rows }, (_, i) => (
@@ -19,7 +19,7 @@ export function LoadingRows({ rows = 4, label, className }: LoadingRowsProps) {
           <span className="block h-4 w-18 bg-line" />
         </div>
       ))}
-      <p role="status" className={cx('m-0 text-body text-muted', rows > 0 && 'mt-4')}>
+      <p role={silent ? undefined : 'status'} className={cx('m-0 text-body text-muted', rows > 0 && 'mt-4')}>
         {label}
       </p>
     </div>

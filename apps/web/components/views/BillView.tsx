@@ -18,8 +18,10 @@ import {
 } from '@congress/core/views/bill';
 import { MORE_ABOUT } from '@congress/core/views/billWords';
 import { Held } from '../keepFocus';
+import { billName, pageTitle } from '@congress/core/pageTitles';
 import { CopyLink, RefreshButton, SourceCard } from '../page';
 import { useLandFocus } from '../keepFocus';
+import { useDocumentTitle } from '../useDocumentTitle';
 import { KeptRecord } from '../refreshFailed';
 import { CosponsorSupport, ProgressCard } from './bill/charts';
 import { BillFrames } from './bill/frames';
@@ -122,6 +124,9 @@ function BillPage({
       heading.focus({ preventScroll: true });
     }
   }, [section, settled]);
+
+  // the tab's name now that the bill's title is known
+  useDocumentTitle(pageTitle(billName({ congress, type, number: Number(bill.number) }, bill.title)));
 
   const site = safeUrl(v.siteHref);
   return (

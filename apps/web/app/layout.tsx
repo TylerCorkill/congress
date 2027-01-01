@@ -50,7 +50,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <Masthead />
             <SectionTabs />
           </Suspense>
-          <main className={`flex-1 ${pageFrame}`} aria-live="polite">
+          <main className={`flex-1 ${pageFrame}`}>
             {children}
           </main>
           <Footer />

@@ -4,6 +4,8 @@ export type LoadingRowsProps = {
   rows?: number;
   /** Shown under the rows and announced: "Loading bills". */
   label: string;
+  /** Web only: no live region, because a status line on the page says the label. */
+  silent?: boolean;
   /** Web only (Tailwind classes). */
   className?: string;
 };

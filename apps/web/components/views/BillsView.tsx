@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { BILLS_NAME, pageTitle } from '@congress/core/pageTitles';
 import { useState, type ReactNode } from 'react';
 import { Button, CountList, Empty, ErrorBox, Frame, LoadingRows, PageTitle, Pager, RadioGroup, RecordList, SearchField, Select, type ListRecord } from '@congress/ui';
 import { BILL_LIMITS, billSortOptions, billTypeOptions, useBillsView, type BillsChamber, type BillsParams } from '@congress/core/views/bills';
@@ -10,6 +11,7 @@ import { keepOnClick, useKeptFocus, useLandFocus, type Keep } from '../keepFocus
 import { CongressPicker, FilterChips, ListPage, MoreFilters } from '../page';
 import { PreviousLink } from '../ui';
 import { FrontLeadStory, FrontStories } from './bills/FrontPage';
+import { useDocumentTitle } from '../useDocumentTitle';
 
 // The Bills list. Data, params and filters come from useBillsView (@congress/core/views/bills).
 
@@ -18,6 +20,8 @@ const linkRing = 'focus-visible:outline-3 focus-visible:outline-offset-3 focus-v
 export function BillsView(props: BillsParams) {
   const v = useBillsView(props);
   const { congress, offset, limit, query, total, stale, rows, frontPage } = v;
+  // Ours as well as the route's, which is gone for a moment on a change of the query.
+  useDocumentTitle(pageTitle(BILLS_NAME));
   // the whole Congress's totals, over the first page only
   const soFar = useCongressCounts(congress, { skip: offset > 0 });
   // Chips, "Clear", the pager's end links and the way back a Congress all take themselves away.
@@ -33,10 +37,14 @@ export function BillsView(props: BillsParams) {
   // An empty list's words are in the count line, which keeps the focus and so has to show something.
   // A page filter that matches nothing has its own count, and the words go below it.
   const nothing = v.body === 'empty' ? (v.notYet?.words ?? (v.needle ? 'No bills on this page match.' : 'No bills match these filters.')) : '';
+  // The count line stays on the page, so it says what is being waited for when it has nothing
+  // else to say; the rows' own label is then silent, or it would be said twice.
+  const words = v.countLine || nothing;
+  const waiting = v.body === 'loading' ? 'Loading bills…' : v.body === 'counting' ? v.countingText : '';
   let body: ReactNode = null;
-  if (v.body === 'loading') body = <LoadingRows rows={6} label="Loading bills…" />;
+  if (v.body === 'loading') body = <LoadingRows rows={6} label="Loading bills…" silent={!words} />;
   else if (v.body === 'error') body = <ErrorBox action={<Button onPress={land(() => void query.refetch())}>Try again</Button>}>{toError(query.error).message}</ErrorBox>;
-  else if (v.body === 'counting') body = <LoadingRows rows={6} label={v.countingText} />;
+  else if (v.body === 'counting') body = <LoadingRows rows={6} label={v.countingText} silent={!words} />;
   else if (v.body === 'list') body = <RecordList records={records} statusLayout="sentence" />;
   else if (v.notYet) body = <PreviousLink to={v.notYet.previous} keep={keep} />;
   else if (v.countLine) body = <Empty>{nothing}</Empty>;
@@ -59,8 +67,8 @@ export function BillsView(props: BillsParams) {
       <section aria-label="Results" className="flex min-w-0 flex-col gap-5">
         <h2 className="text-section">Latest on bills</h2>
         <BillFilters v={v} keep={keep} />
-        <p ref={line} tabIndex={-1} role="status" className={`num m-0 text-muted empty:sr-only ${linkRing}`}>
-          {v.countLine || nothing}
+        <p ref={line} tabIndex={-1} role="status" className={`num m-0 text-muted ${words ? '' : 'sr-only'} ${linkRing}`}>
+          {words || waiting}
         </p>
         {/* While the next page or filter loads, the previous rows stay, dimmed. */}
         <div aria-busy={stale || undefined} className={stale ? 'opacity-60' : 'empty:hidden'}>

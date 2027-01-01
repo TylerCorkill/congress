@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, jest, test } from '@jest/globals';
 import userEvent from '@testing-library/user-event';
-import { act, render, renderWithStore, screen } from '@congress/test-utils/render';
+import { Select } from '@congress/ui';
+import { act, render, renderWithStore, screen, waitFor } from '@congress/test-utils/render';
 import { usePathname, useSearchParams, type ReadonlyURLSearchParams } from 'next/navigation';
 import { currentCongress } from '@congress/core/format';
 import {
@@ -20,6 +21,11 @@ import {
 import { fetchedAt } from '@congress/core/store/configSlice';
 
 describe('headers', () => {
+  test("ListHeader's title is balanced over its lines and breaks a word too long for one", () => {
+    render(<ListHeader title="What this Congress works on" />);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveClass('text-balance', 'wrap-break-word');
+  });
+
   test('ListPage holds a list page, and ListHeader its title in the display size', () => {
     const { rerender } = render(<ListHeader title="Votes" />);
     expect(screen.getByRole('heading', { level: 1, name: 'Votes' })).toHaveClass('text-display');
@@ -56,9 +62,13 @@ describe('header actions', () => {
       render(<CopyLink />);
       await user.click(screen.getByRole('button'));
       expect(writeText).toHaveBeenCalledWith(location.href);
-      expect(await screen.findByText('Copied')).toBeInTheDocument();
+      // on the button, and in a status line beside it that was there before
+      await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Copied'));
+      expect(screen.getByRole('button')).toHaveTextContent('Copied');
+      expect(screen.getByRole('status')).not.toContainElement(screen.getByRole('button'));
       act(() => void jest.advanceTimersByTime(2000));
-      expect(screen.getByText('Copy link')).toBeInTheDocument();
+      expect(screen.getByRole('button')).toHaveTextContent('Copy link');
+      expect(screen.getByRole('status')).toBeEmptyDOMElement();
     });
 
     test('a refused copy leaves the label alone; no clipboard does nothing', async () => {
@@ -133,6 +143,52 @@ describe('SourceCard', () => {
 });
 
 describe('filters', () => {
+  test("Escape closes MoreFilters and puts focus back on its button; an open list's closes only the list", async () => {
+    const user = userEvent.setup();
+    render(
+      <MoreFilters shown={<input aria-label="Name" />}>
+        <Select label="Kind" options={[{ id: '', label: 'Any' }, { id: 'a', label: 'One' }]} value="" onChange={() => {}} />
+        <input aria-label="From" />
+      </MoreFilters>,
+    );
+    const toggle = screen.getByRole('button', { name: 'More filters' });
+    const expanded = () => toggle.getAttribute('aria-expanded');
+
+    // nothing to close
+    toggle.focus();
+    await user.keyboard('{Escape}');
+    expect(expanded()).toBe('false');
+
+    await user.click(toggle);
+    await user.keyboard('{Escape}');
+    expect(expanded()).toBe('false');
+    expect(toggle).toHaveFocus();
+
+    await user.click(toggle);
+    await user.click(screen.getByRole('textbox', { name: 'From' }));
+    await user.keyboard('a');
+    expect(expanded()).toBe('true');
+    await user.keyboard('{Escape}');
+    expect(expanded()).toBe('false');
+    expect(toggle).toHaveFocus();
+
+    await user.click(toggle);
+    await user.click(screen.getByRole('button', { name: /Kind/ }));
+    expect(screen.getByRole('listbox')).toBeInTheDocument();
+    await user.keyboard('{Escape}');
+    await waitFor(() => expect(screen.queryByRole('listbox')).toBeNull());
+    expect(expanded()).toBe('true');
+    await waitFor(() => expect(screen.getByRole('button', { name: /Kind/ })).toHaveFocus());
+    await user.keyboard('{Escape}');
+    expect(expanded()).toBe('false');
+
+    // a field outside the panel keeps its own Escape
+    await user.click(toggle);
+    await user.click(screen.getByRole('textbox', { name: 'Name' }));
+    await user.keyboard('{Escape}');
+    expect(expanded()).toBe('true');
+  });
+
   test('MoreFilters keeps the shown controls out and the rest behind its button', async () => {
     const user = userEvent.setup();
     render(

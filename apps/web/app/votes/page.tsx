@@ -1,6 +1,10 @@
+import type { Metadata } from 'next';
 import { VotesView } from '@/components/views/VotesView';
 import type { SearchParams } from '@congress/core/params';
 import { parseVotesParams } from '@congress/core/routeParams';
+import { VOTES_NAME, pageTitle } from '@congress/core/pageTitles';
+
+export const metadata: Metadata = { title: pageTitle(VOTES_NAME) };
 
 // /votes?chamber=house|senate&congress=&session=&result=&sort=&offset=
 export default async function VotesPage({ searchParams }: { searchParams: Promise<SearchParams> }) {

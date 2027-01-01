@@ -8,6 +8,7 @@ import type { billListRow } from '@congress/core/bills';
 import { toError } from '@congress/core/fetching';
 import { NO_AREA } from '@congress/core/fingerprint';
 import type { PartyKey } from '@congress/core/format';
+import { memberName, pageTitle } from '@congress/core/pageTitles';
 import { FILTER_PAGE, SUBJECTS_SHOWN, termFacts, useMember, useMemberFingerprint, type MemberFact, type MemberParams, type MemberTab } from '@congress/core/views/member';
 import { StandingCharts } from '../fingerprint/shared';
 import { useKeptFocus, useLandFocus } from '../keepFocus';
@@ -18,6 +19,7 @@ import {
 import { KeyRequired, SourceCard } from '../page';
 import { Empty, ErrorBox, Loading } from '../ui';
 import { KeptRecord } from '../refreshFailed';
+import { useDocumentTitle } from '../useDocumentTitle';
 import { VoteBody } from './votes/parts';
 
 // A member's page. The member, their lists and the fingerprint's data come from useMember /
@@ -46,6 +48,9 @@ export function MemberView(props: MemberParams) {
     // Next frame: coming from the other tab, its panel is still on the page during this commit.
     if (note) requestAnimationFrame(() => note.scrollIntoView({ block: 'start' }));
   }, []);
+
+  // the tab's name once the member's is known
+  useDocumentTitle(pageTitle(memberName(id, v.member?.name)));
 
   if (v.status === 'loading')
     return (
@@ -116,6 +121,10 @@ export function MemberView(props: MemberParams) {
       <VoteBody>
         <DetailLayout aside={frames}>
           <RecordSection title="Legislation">
+            {/* Always here: a tab or a page that has to be read says so. */}
+            <p role="status" className="sr-only">
+              {!filtered && listQ.isFetching && !listQ.data ? 'Loading bills…' : ''}
+            </p>
             <div ref={listRef} tabIndex={-1} className={`min-w-0 ${RING}`}>
               <Tabs selectedKey={filtered ? 'sponsored' : tab} onSelectionChange={(k) => v.setTab(k as MemberTab)}>
                 <TabList aria-label="Legislation">
@@ -138,7 +147,7 @@ export function MemberView(props: MemberParams) {
                         <RecordList records={records(filtered.rows.slice(0, filtered.shown))} statusLayout="sentence" />
                         {filtered.rows.length > filtered.shown && (
                           <div className="flex flex-wrap items-center gap-3 py-4">
-                            <span className="num text-muted">
+                            <span role="status" className="num text-muted">
                               Showing {filtered.shown.toLocaleString()} of {filtered.rows.length.toLocaleString()}
                             </span>
                             <Button className="ml-auto" onPress={() => showMore(filtered.shown, filtered.rows.length)}>
@@ -148,7 +157,7 @@ export function MemberView(props: MemberParams) {
                         )}
                       </>
                     ) : listQ.isFetching && !listQ.data ? (
-                      <LoadingRows rows={6} label="Loading bills…" />
+                      <LoadingRows rows={6} label="Loading bills…" silent />
                     ) : listQ.error && !listQ.currentData ? (
                       <Notice urgent title="These bills can’t be shown" action={<Button onPress={keep(() => void listQ.refetch())}>Try again</Button>}>
                         {toError(listQ.error).message}

@@ -85,8 +85,10 @@ export function useFingerprintView({ congress, scope, area, offset }: Fingerprin
   const now = useNow();
   const { party, state, chamber } = scope;
   const [run, setRun] = useState({ n: 0, fresh: false });
-  const [progress, setProgress] = useState<FPPending | null>(null);
-  const q = useAsync((signal) => loadFingerprint(congress, { fresh: run.fresh, signal, onProgress: setProgress }), [congress, run.n], !demo);
+  const [heard, setHeard] = useState<{ of: number; progress: FPPending } | null>(null);
+  // Progress is a Congress's own: the view stays when the Congress is changed.
+  const progress = heard?.of === congress ? heard.progress : null;
+  const q = useAsync((signal) => loadFingerprint(congress, { fresh: run.fresh, signal, onProgress: (p) => setHeard({ of: congress, progress: p }) }), [congress, run.n], !demo);
 
   const href = (o: ScopeHref = {}) => {
     const c = o.congress ?? congress;
@@ -101,7 +103,7 @@ export function useFingerprintView({ congress, scope, area, offset }: Fingerprin
     const congressBills = cut(fp, { party: '', state: '', chamber }).bills;
     const items: FPItem[] = bills.map((b) => ({ area: areaName(fp, b), stage: b.stage, introduced: b.introduced, party: fp.members[b.member].party }));
     return { members, bills, congressBills, items };
-  }, [fp, scope]); // eslint-disable-line react-hooks/exhaustive-deps -- scope is fixed for this view (keyed)
+  }, [fp, scope]); // eslint-disable-line react-hooks/exhaustive-deps -- chamber is part of scope
 
   // ---------- header ----------
   const cName = `${ordinal(congress)} Congress`;
@@ -283,7 +285,7 @@ export function useFingerprintView({ congress, scope, area, offset }: Fingerprin
     pickArea: (k: string) => nav.push(href({ area: loadedView?.picked === k ? '' : k, offset: 0 }), { scroll: false }),
     retry: () => setRun((r) => ({ n: r.n + 1, fresh: false })),
     rebuild: () => {
-      setProgress(null);
+      setHeard(null);
       setRun((r) => ({ n: r.n + 1, fresh: true }));
     },
   };

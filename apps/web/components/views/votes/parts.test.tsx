@@ -114,7 +114,7 @@ describe('MemberVoteList', () => {
   ];
 
   test('lists everyone by last name with links where the Bioguide ID is known', () => {
-    const { container } = show(small, 'a note');
+    show(small, 'a note');
     expect(names()).toEqual(['Nanette Barragán', 'John Cornyn', 'Ted Cruz', 'Rand Paul', 'Bernie Sanders', 'No Ids']);
     expect(screen.getByRole('link', { name: 'John Cornyn' })).toHaveAttribute('href', '/member/C001056');
     expect(screen.queryByRole('link', { name: 'Rand Paul' })).toBeNull();
@@ -124,7 +124,8 @@ describe('MemberVoteList', () => {
     expect(status()).toHaveTextContent('Showing 6 of 6 members');
     expect(screen.getByText('a note')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Show all/ })).toBeNull();
-    expect(container.querySelector('[aria-live="off"]')).toContainElement(rows()[0]);
+    // the names are read when reached, not when the list changes
+    expect(rows()[0].closest('[aria-live], [role="status"]')).toBeNull();
     expect(screen.getByRole('list')).toHaveClass('columns-1', 'tablet:columns-2', 'desktop:columns-3');
   });
 

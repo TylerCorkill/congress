@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { fingerprintName, pageTitle } from '@congress/core/pageTitles';
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { BarList, Button, ComboBox, ErrorBox, LinkButton, LoadingRows, Notice, Pager, ProgressBar, RecordList, Select, StatTiles, type ListRecord } from '@congress/ui';
 import { monthBuckets, NO_AREA, type FPChamber, type FPParty } from '@congress/core/fingerprint';
@@ -14,6 +15,7 @@ import { ListHeader, ListPage } from '../page';
 import { ago, useClock } from '../shell/Chrome';
 import { NothingYet } from '../ui';
 import { ByParty, Compare, Delegation, Section, ShareOfAreas, StateMap } from './panels';
+import { useDocumentTitle } from '../useDocumentTitle';
 
 // /fingerprint/{congress}?party=&state=&chamber=&area=&offset=: what a whole Congress, a party,
 // a state's delegation or a party within a state works on. The data and words come from
@@ -29,6 +31,7 @@ const sectionTitle = 'm-0 text-section';
 
 export function FingerprintView(props: FingerprintParams) {
   const v = useFingerprintView(props);
+  useDocumentTitle(pageTitle(fingerprintName(props)));
   // "Try again" and "Rebuild" go with what they were under, until the Congress is read again.
   const land = useLandFocus(!v.q.error && (v.q.loading || !v.view));
 
@@ -40,6 +43,7 @@ export function FingerprintView(props: FingerprintParams) {
         </Link>
       </ListHeader>
       <Filters v={v} />
+      <Status v={v} />
       <Body v={v} land={land} />
     </ListPage>
   );
@@ -57,9 +61,27 @@ function Filters({ v }: { v: View }) {
   );
 }
 
+const waitingWords = (v: View) =>
+  v.progress?.total ? `Building the ${v.cName}’s fingerprint from each member’s sponsored bills…` : v.progress ? 'Listing the members of this Congress…' : 'Loading the fingerprint…';
+
+// Always on the page, so a change of the filters is heard: what is being waited for (not each
+// step of it), then how many bills the choice has, or why there are none.
+function Status({ v }: { v: View }) {
+  let words = '';
+  if (!v.demo && !v.q.error) {
+    if (v.q.loading || !v.view) words = waitingWords(v);
+    else words = v.notYet?.words ?? v.view.empty ?? `${v.view.tiles[0].value} bills and resolutions`;
+  }
+  return (
+    <p role="status" className="sr-only">
+      {words}
+    </p>
+  );
+}
+
 // Under the filters: why there is nothing to show yet, or the page.
 function Body({ v, land }: { v: View; land: Keep }) {
-  const { demo, q, progress, cName, congress } = v;
+  const { demo, q, progress, congress } = v;
   if (demo)
     return (
       <Notice
@@ -84,13 +106,13 @@ function Body({ v, land }: { v: View; land: Keep }) {
       <div className="flex min-w-0 flex-col gap-4">
         {progress?.total ? (
           <ProgressBar
-            label={`Building the ${cName}’s fingerprint from each member’s sponsored bills…`}
+            label={waitingWords(v)}
             value={progress.done}
             max={progress.total}
             valueLabel={`${progress.done.toLocaleString()} of ${progress.total.toLocaleString()} members`}
           />
         ) : (
-          <LoadingRows rows={6} label={progress ? 'Listing the members of this Congress…' : 'Loading the fingerprint…'} />
+          <LoadingRows rows={6} label={waitingWords(v)} silent />
         )}
         {progress && (
           <p className="m-0 text-small text-muted">
@@ -101,7 +123,7 @@ function Body({ v, land }: { v: View; land: Keep }) {
       </div>
     );
   if (v.notYet) return <NothingYet {...v.notYet} />;
-  return <Loaded v={v} view={v.view} land={land} />;
+  return <Loaded key={`${v.congress}|${v.scope.party}|${v.scope.state}|${v.scope.chamber}`} v={v} view={v.view} land={land} />;
 }
 
 function Loaded({ v, view, land }: { v: View; view: Loaded; land: Keep }) {
