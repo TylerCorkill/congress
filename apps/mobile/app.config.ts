@@ -96,8 +96,8 @@ const appConfig = ({ config }: ConfigContext): ExpoConfig => ({
       {
         image: './assets/splash-icon.png',
         imageWidth: 160,
-        backgroundColor: colors.light.navy,
-        dark: { image: './assets/splash-icon.png', backgroundColor: colors.dark.navy },
+        backgroundColor: colors.light.masthead,
+        dark: { image: './assets/splash-icon.png', backgroundColor: colors.dark.masthead },
       },
     ],
     ['expo-build-properties', { android: { usesCleartextTraffic: cleartext } }],

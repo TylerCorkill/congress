@@ -151,7 +151,9 @@ Bills list, a bill (progress and actions), a roll call, a member, the Browse hub
 mode, plus one dark. `xcrun simctl io <device> screenshot file.png`;
 `adb exec-out screencap -p > file.png`. Icon: `assets/icon.png` (1024×1024, no
 transparency, as iOS wants) and `assets/adaptive-icon.png` (Android's foreground), drawn by
-`scripts/app-assets.swift` from the design tokens. Splash: `assets/splash-icon.png`.
+`scripts/app-assets.swift` from the design tokens, which also draws the splash,
+`assets/splash-icon.png`. A new icon or splash needs a new build: an over-the-air update
+can't change them.
 
 ## Privacy
 
