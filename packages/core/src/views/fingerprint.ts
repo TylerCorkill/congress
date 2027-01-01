@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { getApiOrigin } from '@congress/api/base';
-import { useAsync, useNow } from '../fetching';
+import { sleep, useAsync, useNow } from '../fetching';
 import { areaName, cut, FIRST_CONGRESS, memberListFilling, PASSED, reachOf, stateName, type Fingerprint, type FPItem, type FPPending, type FPScope } from '../fingerprint';
 import { byPartyRows, delegationRows } from '../charts/fingerprint';
 import { congressesSince, congressFirstYear, currentCongress, displayName, label, listDate, ordinal, PAGE_SIZE, PARTY_NAME, plural, STATES, type PartyKey } from '../format';
@@ -45,12 +45,6 @@ export type { FingerprintParams } from '../routeParams';
 // One aggregate per Congress for the session: the views remount on every scope change
 // (they're keyed on it), and the payload is a few MB.
 const loaded = new Map<number, { data: Fingerprint; at: number }>();
-
-const sleep = (ms: number, signal?: AbortSignal) =>
-  new Promise<void>((resolve, reject) => {
-    const t = setTimeout(resolve, ms);
-    signal?.addEventListener('abort', () => (clearTimeout(t), reject(Object.assign(new Error('Aborted'), { name: 'AbortError' }))), { once: true });
-  });
 
 // Load a Congress's aggregate from the web app's /api/fingerprint/{c}, polling while the
 // server builds it (onProgress gets each 202). fresh asks the server to rebuild it from

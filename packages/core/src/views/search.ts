@@ -1,17 +1,20 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import { getApiOrigin } from '@congress/api/base';
 import { congressApi, useGetBillQuery } from '@congress/api/generated';
-import { billRowMeta, billStage, sponsorName, sponsorTag, withStatus, type BillLike } from '../bills';
+import { billListRow, billRowMeta, billStage, sponsorName, sponsorTag, withStatus, type BillLike, type SponsorLike } from '../bills';
 import { rowLaws } from '../sentences';
-import { allPages, toError, useAsync, useNow } from '../fetching';
-import { currentCongress, day, displayName, ordinal, partyKey, stateCode } from '../format';
+import { allPages, sleep, toError, useAsync, useNow, usePooledDetails } from '../fetching';
+import { FIRST_CONGRESS, type FPPending } from '../fingerprint';
+import { currentCongress, day, displayName, isBillType, ordinal, partyKey, stateCode } from '../format';
 import { useNavigator } from '../nav';
 import { hasHouseVotes, memberHref, searchHref } from '../routes';
 import { citation, directHref, hrefOf, parseQuery, type Reading } from '../search';
-import { useAppDispatch } from '../store';
-import { notYet } from '../newCongress';
+import { useAppDispatch, useDemoKey } from '../store';
+import { notYet, previousCongress, type PreviousLink } from '../newCongress';
 import { fold } from '../text';
+import { searchesTitles } from '../titleSearch';
 
 // /search?q=&congress= (params from parseSearchParams): the API has no full-text search, so
 // the query is read as the records it could name (../search). One record with its Congress
@@ -224,4 +227,200 @@ export function useMemberMatches(name: string, congress: number) {
   // No member list at all is not the same as no match in it.
   const nothingYet = members.data && !members.data.length ? notYet('members', congress, (c) => searchHref(name, c)) : null;
   return { loading: members.loading, error: members.error, total: matches.length, rows, notYet: nothingYet, retry: () => setAttempt((n) => n + 1) };
+}
+
+// ---------- bill titles ----------
+// The server holds each Congress's titles (/api/search/bills/{congress}); what matches, and
+// in what order, is ../titleSearch's. Both apps draw what useTitleMatches returns.
+
+/** The field's label where titles are searched. */
+export const TITLE_SEARCH_LABEL = 'Bill number, words in a title, or a member';
+/** Matches on the search page, and on a page of the full list (&show=titles). */
+export const TITLES_SHOWN = 12;
+export const TITLES_PAGE = 50;
+export const TITLES_SEARCHING = 'Searching bill titles…';
+export const TITLES_FAILED = 'Bill titles could not be searched.';
+
+const number = (n: number) => n.toLocaleString('en-US');
+export const titlesCount = (total: number) => (total === 1 ? '1 bill matches' : `${number(total)} bills match`);
+export function titlesOrder(total: number, closest: boolean, congress: number): string {
+  const from = `From the ${ordinal(congress)} Congress`;
+  if (total === 1) return `${from}.`;
+  return `${from}, newest first${closest ? ' after the closest match' : ''}.`;
+}
+export const titlesPreparing = (congress: number) => `Gathering bill titles for the ${ordinal(congress)} Congress. This can take up to a minute.`;
+export const titlesNeedKey = (name: boolean) => `Searching ${name ? 'members and ' : ''}bill titles needs a congress.gov API key.`;
+export const noTitleMatch = (q: string, congress: number) => `No bill titles in the ${ordinal(congress)} Congress match “${q}”.`;
+export const nothingMatches = (q: string, congress: number) =>
+  `Nothing matches “${q}” in the ${ordinal(congress)} Congress. Try fewer words, a bill number or a member’s name.`;
+
+/** The route's 200. listed: the bills in the Congress's list, matching or not. */
+type TitlePage = {
+  total: number;
+  listed: number;
+  closest: boolean;
+  bills: { type: string; number: string; title: string; introducedDate: string; latestAction: { text: string; actionDate: string } | null }[];
+};
+
+// One page of matches, asking again every 2 seconds while the server reads the Congress's
+// list. An offset past the end is the last page's.
+async function loadTitles(q: string, congress: number, offset: number, limit: number, signal: AbortSignal, onProgress: (p: FPPending) => void): Promise<TitlePage & { offset: number }> {
+  for (let from = offset; ; ) {
+    const query = new URLSearchParams({ q, offset: String(from), limit: String(limit) });
+    const res = await fetch(`${getApiOrigin()}/api/search/bills/${congress}?${query}`, { signal });
+    if (res.status === 202) {
+      onProgress((await res.json()) as FPPending);
+      await sleep(2000, signal);
+      continue;
+    }
+    if (!res.ok) {
+      const body = (await res.json().catch(() => ({}))) as { error?: string };
+      throw new Error(body.error || `Request failed (${res.status})`);
+    }
+    const page = (await res.json()) as TitlePage;
+    if (from && from >= page.total) {
+      from = Math.max(0, Math.floor((page.total - 1) / limit) * limit);
+      continue;
+    }
+    return { ...page, offset: from };
+  }
+}
+
+export type TitlePager = { offset: number; size: number; total: number; hrefFor: (offset: number) => string };
+/** The count, the sentence under it and, in the full list, its pager. */
+type TitleHead = { heading: string; note: string; pager?: TitlePager };
+export type TitleRow = ReturnType<typeof billListRow> & {
+  /** The sponsor; none until it is looked up, or if the lookup fails or the bill has none. */
+  meta?: string;
+  /** The sponsor is still coming. */
+  loading: boolean;
+};
+export type TitleNone = {
+  /** Under members (or a state) that did match. */
+  words: string;
+  /** When nothing else matched either. */
+  nothingWords: string;
+  /** The same search one Congress back; none at the 93rd. */
+  previous?: PreviousLink;
+};
+
+/** full: the &show=titles list, which stands in place of the page's other sections. */
+export type TitleMatchesView =
+  | { state: 'off'; full: false }
+  | { state: 'needsKey'; full: boolean; words: string }
+  /** Asked, no answer yet. head: kept from the page before of the same search. */
+  | { state: 'searching'; full: boolean; words: string; head?: TitleHead }
+  /** progress: "1,250 of 21,054", apart from words so that only those are announced. */
+  | { state: 'preparing'; full: boolean; words: string; progress?: string }
+  | { state: 'failed'; full: boolean; words: string; message: string; retry: () => void }
+  | { state: 'ready'; full: boolean; total: number; head?: TitleHead; rows: TitleRow[]; all?: { label: string; href: string }; none?: TitleNone };
+
+type TitleAnswer = { search: string; key: string; page?: TitlePage & { offset: number }; error?: string; progress?: FPPending };
+
+/**
+ * The bills whose titles match q, when q reads as a member, a state or nothing; off for a
+ * record or a query too short. active: false stops asking (a screen under another one) and
+ * keeps what has arrived.
+ */
+export function useTitleMatches({ q, congress, show, offset = 0, active = true }: { q: string; congress: number; show?: 'titles'; offset?: number; active?: boolean }): TitleMatchesView {
+  const demoKey = useDemoKey();
+  const dispatch = useAppDispatch();
+  const now = useNow();
+  const query = q.trim();
+  const readings = parseQuery(query, { congress, current: currentCongress(), year: new Date(now).getFullYear() });
+  const wanted = congress >= FIRST_CONGRESS && searchesTitles(query) && readings.every((r) => r.kind === 'member' || r.kind === 'state');
+  const full = wanted && show === 'titles';
+  const limit = full ? TITLES_PAGE : TITLES_SHOWN;
+  const from = full ? offset : 0;
+
+  // What is kept says which search it answers, so it is never drawn under another one.
+  const search = `${congress}|${query}`;
+  const key = `${search}|${from}|${limit}`;
+  const [answer, setAnswer] = useState<TitleAnswer>({ search: '', key: '' });
+  const current = answer.key === key ? answer : undefined;
+  const answered = !!current && (!!current.page || current.error !== undefined);
+  const ask = wanted && !demoKey && active && !answered;
+
+  useEffect(() => {
+    if (!ask) return;
+    const ctrl = new AbortController();
+    const keep = (a: Partial<TitleAnswer>) => {
+      if (!ctrl.signal.aborted) setAnswer({ search, key, ...a });
+    };
+    loadTitles(query, congress, from, limit, ctrl.signal, (progress) => keep({ progress })).then(
+      (page) => keep({ page }),
+      (e) => keep({ error: toError(e).message }),
+    );
+    return () => ctrl.abort();
+  }, [ask, search, key, query, congress, from, limit]);
+
+  // The page last answered for this search: it holds the count while another page loads.
+  const [last, setLast] = useState<TitleAnswer>();
+  if (current?.page && current !== last) setLast(current);
+
+  const page = current?.page;
+  const items = page?.bills ?? [];
+  const billKey = (b: TitlePage['bills'][number]) => `${congress}-${b.type}-${b.number}`;
+  const details = usePooledDetails<TitlePage['bills'][number], { sponsor?: SponsorLike; laws?: unknown[] }>(
+    items,
+    billKey,
+    async (b) => {
+      if (!isBillType(b.type)) throw new Error('Not a bill');
+      const { bill } = await dispatch(congressApi.endpoints.getBill.initiate({ congress, billType: b.type, billNumber: Number(b.number) }, { subscribe: false })).unwrap();
+      return { sponsor: bill?.sponsors?.[0], laws: bill?.laws };
+    },
+    items.length > 0,
+  );
+
+  if (!wanted) return { state: 'off', full: false };
+  if (demoKey) return { state: 'needsKey', full, words: titlesNeedKey(readings.some((r) => r.kind === 'member')) };
+  const head = (p: TitlePage & { offset: number }): TitleHead => ({
+    heading: titlesCount(p.total),
+    note: titlesOrder(p.total, p.closest, congress),
+    pager: full && p.total > TITLES_PAGE ? { offset: p.offset, size: TITLES_PAGE, total: p.total, hrefFor: (o) => searchHref(query, congress, { offset: o }) } : undefined,
+  });
+  if (current?.error !== undefined)
+    return {
+      state: 'failed',
+      full,
+      words: TITLES_FAILED,
+      message: current.error,
+      // with the failure forgotten, it is asked again
+      retry: () => setAnswer({ search: '', key: '' }),
+    };
+  if (!page) {
+    const progress = current?.progress;
+    if (progress) return { state: 'preparing', full, words: titlesPreparing(congress), progress: progress.total ? `${number(progress.done)} of ${number(progress.total)}` : undefined };
+    const before = full && last?.search === search && last.page?.total ? head(last.page) : undefined;
+    return { state: 'searching', full, words: TITLES_SEARCHING, head: before };
+  }
+
+  const rows = items.map((b) => {
+    const d = details.get(billKey(b));
+    const row = billListRow(withStatus({ ...b, congress, latestAction: b.latestAction ?? undefined, laws: d?.laws }), now);
+    return { ...row, meta: (d && billRowMeta({ sponsor: d.sponsor, supporters: 0 })) || undefined, loading: d === undefined };
+  });
+  let none: TitleNone | undefined;
+  if (!page.total) {
+    const back = congress > FIRST_CONGRESS ? congress - 1 : 0;
+    const elsewhere = (c: number) => searchHref(query, c, full ? {} : undefined);
+    // A Congress that has just begun may have no bills at all: that is not "no match".
+    const empty = page.listed ? null : notYet('bills', congress, elsewhere);
+    none = empty
+      ? { words: empty.words, nothingWords: empty.words, previous: previousCongress(congress, elsewhere) }
+      : {
+          words: noTitleMatch(query, congress),
+          nothingWords: nothingMatches(query, congress),
+          previous: back ? { label: `Search the ${ordinal(back)} Congress`, href: elsewhere(back) } : undefined,
+        };
+  }
+  return {
+    state: 'ready',
+    full,
+    total: page.total,
+    head: page.total ? head(page) : undefined,
+    rows,
+    all: !full && page.total > TITLES_SHOWN ? { label: `All ${number(page.total)} bills`, href: searchHref(query, congress, {}) } : undefined,
+    none,
+  };
 }

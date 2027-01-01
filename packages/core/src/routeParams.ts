@@ -87,8 +87,13 @@ export function parseCongressParam(value: string | null | undefined): number {
 }
 
 // /search?q=&congress=: "go to a record" (the API has no full-text search). congress is the
-// Congress unqualified numbers are read in.
-export const parseSearchParams = (sp: SearchParams) => ({ q: str(sp, 'q').slice(0, 300), congress: parseCongressParam(str(sp, 'congress')) });
+// Congress unqualified numbers are read in. &show=titles&offset= is the full list of the bills
+// whose titles match (useTitleMatches).
+export const parseSearchParams = (sp: SearchParams): { q: string; congress: number; show?: 'titles'; offset?: number } => ({
+  q: str(sp, 'q').slice(0, 300),
+  congress: parseCongressParam(str(sp, 'congress')),
+  ...(str(sp, 'show') === 'titles' ? { show: 'titles' as const, offset: num(sp, 'offset') } : {}),
+});
 
 export type FingerprintParams = { congress: number; scope: FPScope; area: string; offset: number };
 
