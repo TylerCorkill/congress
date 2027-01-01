@@ -8,6 +8,7 @@ import { DataTableToggle } from '../../charts/core';
 import { Loading } from '../../ui';
 import { KeyRequired } from '../../page';
 import { MeetingRow } from '../layouts';
+import { Held } from '../../keepFocus';
 import { ChartSection, type VizProps } from './shared';
 
 // ---------- committee meetings: calendar ----------
@@ -42,11 +43,14 @@ export function MeetingsViz({ congress, sub, items, details }: VizProps<MeetingI
         <KeyRequired />
       ) : (
         // the section's own gap between the button, "Coming up" and the calendar
-        <div className="flex min-w-0 flex-col gap-5">
-            {v.fillError && <ErrorMessage action={<Button onPress={v.fillIn}>Try again</Button>}>{v.fillError.message}</ErrorMessage>}
+        // The fill button and "Try again" go once the meetings are in.
+        <Held className="gap-5">
+          {(keep) => (
+            <>
+            {v.fillError && <ErrorMessage action={<Button onPress={keep(v.fillIn)}>Try again</Button>}>{v.fillError.message}</ErrorMessage>}
             {v.canFill && !v.fillError && (
               <Tooltip content={v.fillHint}>
-                <Button variant="primary" isDisabled={v.filling} onPress={v.fillIn} className="self-start">
+                <Button variant="primary" isDisabled={v.filling} onPress={keep(v.fillIn)} className="self-start">
                   {v.fillLabel}
                 </Button>
               </Tooltip>
@@ -72,7 +76,9 @@ export function MeetingsViz({ congress, sub, items, details }: VizProps<MeetingI
                 {v.picked && <Meetings heading={v.pickedTitle} records={v.pickedList} />}
               </>
             )}
-        </div>
+            </>
+          )}
+        </Held>
       )}
     </ChartSection>
   );

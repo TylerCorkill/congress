@@ -10,6 +10,7 @@ import { BarList, Button, ErrorBox as ErrorMessage, SegmentedControl } from '@co
 import { DataTableToggle } from '../../charts/core';
 import { Loading } from '../../ui';
 import { KeyRequired } from '../../page';
+import { Held } from '../../keepFocus';
 import { ChartSection, type VizProps } from './shared';
 
 // ---------- nominations: pipeline + Senate vote margins ----------
@@ -42,10 +43,13 @@ function NominationPipeline({ congress, total, showItems, clearSignal }: Pick<Vi
 
   return (
     <ChartSection title={v.title} blurb={v.blurb} status={!q.error && !v.empty && v.legend} hideable={!v.empty}>
-      {q.loading ? (
+      {/* "Try again" goes while the stages load. */}
+      <Held className="gap-3.5">
+        {(keep) =>
+      q.loading ? (
         <Loading msg={v.loadingMsg} />
       ) : q.error ? (
-        <ErrorMessage action={<Button onPress={v.retry}>Try again</Button>}>{toError(q.error).message}</ErrorMessage>
+        <ErrorMessage action={<Button onPress={keep(v.retry)}>Try again</Button>}>{toError(q.error).message}</ErrorMessage>
       ) : v.empty ? (
         <p className="m-0 text-muted">{v.empty}</p>
       ) : (
@@ -57,7 +61,9 @@ function NominationPipeline({ congress, total, showItems, clearSignal }: Pick<Vi
             <DataTableToggle table={v.table} />
           </div>
         </>
-      )}
+      )
+        }
+      </Held>
     </ChartSection>
   );
 }
@@ -66,10 +72,16 @@ function NominationMargins({ congress }: { congress: number }) {
   const router = useRouter();
   const v = useNominationMargins({ congress });
   const { votes } = v;
-  const again = <Button onPress={v.retry} isDisabled={v.retrying}>Try again</Button>;
   return (
     <ChartSection title={v.title} blurb={v.blurb} status={!v.loading && votes.length > 0 && v.count} hideable={votes.length > 0}>
-      {v.loading ? (
+      <Held className="gap-3.5">
+        {(keep) => {
+          const again = (
+            <Button onPress={keep(v.retry)} isDisabled={v.retrying}>
+              Try again
+            </Button>
+          );
+          return v.loading ? (
         <Loading msg="Loading Senate votes…" />
       ) : v.error ? (
         <ErrorMessage action={again}>{toError(v.error).message}</ErrorMessage>
@@ -85,7 +97,9 @@ function NominationMargins({ congress }: { congress: number }) {
             !v.missing && <p className="m-0 px-4 py-6 text-center text-control text-muted">{v.empty}</p>
           )}
         </>
-      )}
+      );
+        }}
+      </Held>
     </ChartSection>
   );
 }

@@ -28,7 +28,7 @@ import {
   useMemberMatches,
   useSearch,
 } from '@congress/core/views/search';
-import { Held, useKeptFocus } from '../keepFocus';
+import { Held, keptRing, useKeptFocus } from '../keepFocus';
 import { CongressPicker, ListPage } from '../page';
 import { NothingYet } from '../ui';
 
@@ -225,13 +225,21 @@ function Members({ name, congress, q }: { name: string; congress: number; q: str
   return <MemberMatches name={name} congress={congress} q={q} />;
 }
 
+const HELD_SECTION = `flex min-w-0 flex-col gap-5 ${keptRing}`;
+
 function MemberMatches({ name, congress, q }: { name: string; congress: number; q: string }) {
   const members = useMemberMatches(name, congress);
   const { ref, keep } = useKeptFocus<HTMLElement>();
-  if (members.notYet) return <NothingYet {...members.notYet} />;
+  // The same element as the matches below, so the focus the way back leaves on it stays.
+  if (members.notYet)
+    return (
+      <section ref={ref} tabIndex={-1} className={HELD_SECTION}>
+        <NothingYet {...members.notYet} keep={keep} />
+      </section>
+    );
   const none = !members.loading && !members.error && !members.total;
   return (
-    <section ref={ref} tabIndex={-1} className="flex min-w-0 flex-col gap-5 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-solid focus-visible:outline-accent">
+    <section ref={ref} tabIndex={-1} className={HELD_SECTION}>
       {!none && <h2 className="m-0 font-serif text-section text-balance">{membersTitle(congress)}</h2>}
       {/* the region stays, so the count or "no match" is announced when it arrives */}
       <div role="status" className={none ? undefined : 'm-0 text-muted empty:sr-only'}>

@@ -6,6 +6,7 @@ import { sanitize } from '@/lib/sanitize';
 import { safeUrl, uniqBy } from '@congress/core/format';
 import { toError } from '@congress/core/fetching';
 import { Empty, ErrorBox as ErrorMessage, LinkButton } from '@congress/ui';
+import type { Keep } from './keepFocus';
 
 // Small app-aware building blocks. The app-independent ones come from @congress/ui
 // (components, Storybook) and are re-exported here; page layout pieces (headers, rails,
@@ -14,18 +15,19 @@ export { Avatar, Empty, Fact, Facts, Loading, Pagination, Party, Pill, Section, 
 
 // An empty list of the current Congress, which may only just have begun (core newCongress):
 // the words, then the way to the one before.
-export function PreviousLink({ to }: { to: { label: string; href: string } }) {
+// `keep` moves focus off the link, which goes with the empty list it is under.
+export function PreviousLink({ to, keep }: { to: { label: string; href: string }; keep?: Keep }) {
   return (
-    <LinkButton variant="quiet" href={to.href} routerOptions={{ scroll: false }}>
+    <LinkButton variant="quiet" href={to.href} routerOptions={{ scroll: false }} onPress={keep?.(() => {})}>
       {to.label}
     </LinkButton>
   );
 }
-export function NothingYet({ words, previous }: { words: string; previous: { label: string; href: string } }) {
+export function NothingYet({ words, previous, keep }: { words: string; previous: { label: string; href: string }; keep?: Keep }) {
   return (
     <div className="flex flex-col items-start gap-2">
       <Empty>{words}</Empty>
-      <PreviousLink to={previous} />
+      <PreviousLink to={previous} keep={keep} />
     </div>
   );
 }

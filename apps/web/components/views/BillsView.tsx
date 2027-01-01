@@ -5,6 +5,7 @@ import { useState, type ReactNode } from 'react';
 import { CountList, Empty, Frame, LoadingRows, Pager, RadioGroup, RecordList, SearchField, Select, type ListRecord } from '@congress/ui';
 import { BILL_LIMITS, billSortOptions, billTypeOptions, useBillsView, type BillsChamber, type BillsParams } from '@congress/core/views/bills';
 import { useCongressCounts } from '@congress/core/views/congressCounts';
+import { keepOnClick, useKeptFocus, type Keep } from '../keepFocus';
 import { CongressPicker, FilterChips, ListPage, MoreFilters, PageHeader } from '../page';
 import { ErrorBox, NothingYet } from '../ui';
 
@@ -17,6 +18,8 @@ export function BillsView(props: BillsParams) {
   const { congress, offset, limit, query, total, stale, rows } = v;
   // the whole Congress's totals, over the first page only
   const soFar = useCongressCounts(congress, { skip: offset > 0 });
+  // Chips, "Clear", the pager's end links and the way back a Congress all take themselves away.
+  const { ref: line, keep } = useKeptFocus<HTMLParagraphElement>(offset);
   const records: ListRecord[] = rows.map(({ status, ...row }) => ({
     ...row,
     testID: 'bill-row',
@@ -27,7 +30,7 @@ export function BillsView(props: BillsParams) {
   if (v.body === 'loading') body = <LoadingRows rows={6} label="Loading bills…" />;
   else if (v.body === 'error') body = <ErrorBox error={query.error} />;
   else if (v.body === 'counting') body = <LoadingRows rows={6} label={v.countingText} />;
-  else if (v.body === 'empty') body = v.notYet ? <NothingYet {...v.notYet} /> : <Empty>{v.needle ? 'No bills on this page match.' : 'No bills match these filters.'}</Empty>;
+  else if (v.body === 'empty') body = v.notYet ? <NothingYet {...v.notYet} keep={keep} /> : <Empty>{v.needle ? 'No bills on this page match.' : 'No bills match these filters.'}</Empty>;
   else body = <RecordList records={records} statusLayout="sentence" />;
 
   return (
@@ -44,8 +47,8 @@ export function BillsView(props: BillsParams) {
 
       <section aria-label="Results" className="flex min-w-0 flex-col gap-5">
         <h2 className="text-section">Latest on bills</h2>
-        <BillFilters v={v} />
-        <p role="status" className="num m-0 text-muted empty:hidden">
+        <BillFilters v={v} keep={keep} />
+        <p ref={line} tabIndex={-1} role="status" className={`num m-0 text-muted empty:sr-only ${linkRing}`}>
           {v.countLine}
         </p>
         {/* While the next page or filter loads, the previous rows stay, dimmed. */}
@@ -76,7 +79,7 @@ const dateBox =
   'min-h-12 w-full min-w-0 border border-line-strong bg-surface px-3 text-body text-ink focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-solid focus-visible:outline-accent disabled:border-dashed disabled:text-muted';
 
 // Search and chamber above the list; type, dates, sort, page size and Congress under "More filters".
-function BillFilters({ v }: { v: ReturnType<typeof useBillsView> }) {
+function BillFilters({ v, keep }: { v: ReturnType<typeof useBillsView>; keep: Keep }) {
   const { congress, chamber, type, from, to, sort, limit, q, setQ, chips, url } = v;
   // Dates apply on blur or Enter: a date input reports every keystroke of the year as a date.
   // The boxes follow the address when it changes (a chip, Clear, Back) without remounting.
@@ -111,9 +114,10 @@ function BillFilters({ v }: { v: ReturnType<typeof useBillsView> }) {
           // only the desktop's address box: nothing to space out on a phone
           className={!chips.length && !v.resetHref ? 'w-full max-md:hidden' : 'w-full'}
           chips={chips}
+          keep={keep}
           clear={
             v.resetHref && (
-              <Link href={v.resetHref} scroll={false} onClick={() => setQ('')} className={`inline-flex min-h-11 items-center underline underline-offset-4 ${linkRing}`}>
+              <Link href={v.resetHref} scroll={false} onClick={keepOnClick(keep, () => setQ(''))} className={`inline-flex min-h-11 items-center underline underline-offset-4 ${linkRing}`}>
                 Clear
               </Link>
             )

@@ -10,6 +10,7 @@ import { useNavigator } from '@congress/core/nav';
 import { withParams } from '@congress/core/routes';
 import { useDemoKey, useFetchedAt } from '@congress/core/store';
 import { ago, useClock } from './shell/Chrome';
+import { keepOnClick, type Keep } from './keepFocus';
 
 // Page building blocks from the #4 designs (Congress App — Navigation & UI). Every page is
 // a header (list: PageHeader; detail: Breadcrumbs + DetailHeader), then cards. Detail pages
@@ -382,7 +383,7 @@ export function MoreFilters({ shown, summary, count = 0, children }: { shown: Re
 }
 
 // "Filtered by [Texas ×] [Senate ×]": each chip is a link that drops it.
-export function FilterChips({ chips, clear, aside, className }: { chips: { label: string; href: string }[]; clear?: ReactNode; aside?: ReactNode; className?: string }) {
+export function FilterChips({ chips, clear, aside, className, keep }: { chips: { label: string; href: string }[]; clear?: ReactNode; aside?: ReactNode; className?: string; keep?: Keep }) {
   if (!chips.length && !clear && !aside) return null;
   return (
     <div className={cx('flex flex-wrap items-center gap-2 text-control', className)}>
@@ -393,6 +394,7 @@ export function FilterChips({ chips, clear, aside, className }: { chips: { label
           href={c.href}
           aria-label={`Remove filter ${c.label}`}
           scroll={false}
+          onClick={keepOnClick(keep)}
           className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line-strong bg-surface pr-2.5 pl-3.5 text-small text-ink hover:bg-surface-2 hover:no-underline focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-solid focus-visible:outline-accent"
         >
           {c.label}
