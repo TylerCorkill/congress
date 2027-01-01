@@ -3,6 +3,7 @@
 
 import { PARTY_NAME, partyKey, STATES } from './format';
 import { byLastName, crossedSet, type VoteCast, type VoteMember } from './votes';
+import { fold as foldText } from './text';
 
 export type VoteChoice = 'all' | VoteCast | 'crossed';
 export type MemberGrouping = 'none' | 'state' | 'party' | 'vote';
@@ -57,13 +58,7 @@ export function voteChoices(members: VoteMember[]): [VoteChoice, string][] {
 }
 
 /** No accents or case, and a straight apostrophe: what name searches compare. */
-export const fold = (s: string) =>
-  s
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/\u2019/g, "'")
-    .toLowerCase()
-    .trim();
+export const fold = (s: string) => foldText(s).replace(/\u2019/g, "'").trim();
 
 /**
  * "Name or state". Up to two letters match a state code exactly ("TX") or the start of a name;
