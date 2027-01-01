@@ -1,10 +1,18 @@
-import type { BillListItem } from '@congress/api/types';
-import { DAY_MS, label } from '../format';
-import { NB, sentenceDate } from '../voteSentences';
-import { billRef, citedBill, voteOutcome, type BillRef, type VoteRow } from '../votes';
+'use client';
 
-// The Bills front page's big moments: what Congress did in the last week that it can lead with.
-// Chosen by fixed rules from new laws and roll calls; anything the rules don't name is left out.
+import { congressApi } from '@congress/api/generated';
+import type { BillListItem } from '@congress/api/types';
+import { allPages, useAsync, useNow, useRefresh } from '../fetching';
+import { congressFirstYear, currentCongress, DAY_MS, label } from '../format';
+import type { BillsParams } from '../routeParams';
+import { billHref } from '../routes';
+import { senateApi, useAppDispatch, useDemoKey } from '../store';
+import { NB, sentenceDate, splitSentence } from '../voteSentences';
+import { billRef, citedBill, houseParties, houseVoteRow, partyTotalsOf, senateVoteRow, voteOutcome, type BillRef, type PartyTotals, type VoteRow } from '../votes';
+
+// The Bills front page: what Congress did in the last week that the page can lead with.
+// The moments are chosen by fixed rules from new laws and roll calls (anything the rules don't
+// name is left out), headlined by fixed patterns, and loaded by useFrontPage.
 
 export type MomentBill = BillRef & { congress: number };
 
@@ -94,7 +102,7 @@ function order(a: Moment, b: Moment): number {
 export const MOMENTS = 4;
 
 /** The Eastern-time day of `now`, and the day six before it, as YYYY-MM-DD. */
-function week(now: number): [string, string] {
+function weekOf(now: number): [string, string] {
   const today = new Date(now).toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
   return [new Date(Date.parse(`${today}T12:00:00Z`) - 6 * DAY_MS).toISOString().slice(0, 10), today];
 }
@@ -105,7 +113,7 @@ function week(now: number): [string, string] {
  * from their detail (the list alone has no question or counts). Empty for a quiet week.
  */
 export function frontPageMoments(laws: BillListItem[], houseVotes: VoteRow[], senateVotes: VoteRow[], now: number): Moment[] {
-  const [first, last] = week(now);
+  const [first, last] = weekOf(now);
   const found = [...laws.map(lawMoment), ...[...houseVotes, ...senateVotes].map(voteMoment)]
     .filter((m): m is Moment => !!m && m.date >= first && m.date <= last)
     .sort(order);
@@ -164,4 +172,110 @@ export function frontPageHeadline(moment: Moment, title: string | undefined, now
     if (headline.length <= LONGEST_HEADLINE) return { headline, meta };
   }
   return { headline: sentence(moment, number, number), ...(title ? { detail: title } : {}), meta };
+}
+
+// ---------- the front page's data ----------
+
+export type FrontStory = Headline & { href: string };
+/** The first story; one that was a vote also has its counts by party and a sentence on them. */
+export type FrontLead = FrontStory & { totals?: PartyTotals[]; split?: string };
+/** No `lead` means there is nothing to show: loading, a quiet week, a failure, or not this page. */
+export type FrontPage = { loading: boolean; lead?: FrontLead; more: FrontStory[]; refetch: () => void };
+
+type Loaded = {
+  /** The refetch it answers. */
+  refresh: number;
+  lead?: FrontLead;
+  more: FrontStory[];
+  /** Bill titles and the lead's counts by bill address, for a refetch that can't read them again. */
+  titles: Record<string, string>;
+  totals: Record<string, PartyTotals[]>;
+};
+
+/**
+ * The front page above the unfiltered first page of the current Congress's bills; on any other
+ * page, and with the demo key, it sends nothing. It is an extra: a failure shows no message and
+ * no front page, except that a failed refetch keeps the one already loaded. Stories arrive all
+ * at once. Coming back from a filtered page loads nothing again.
+ */
+export function useFrontPage({ congress, chamber, type, sort, offset, from, to }: BillsParams): FrontPage {
+  const dispatch = useAppDispatch();
+  const demoKey = useDemoKey();
+  const mounted = useNow();
+  const [refresh, refetch] = useRefresh();
+  const enabled = !demoKey && congress === currentCongress() && !chamber && !type && !from && !to && !offset && (!sort || sort === 'updated');
+  // As the Votes page picks it: the second session once its year has begun.
+  const session: 1 | 2 = mounted >= Date.UTC(congressFirstYear(congress) + 1, 0, 3) ? 2 : 1;
+
+  const { data, loading } = useAsync<Loaded>(
+    async (signal, kept) => {
+      if (kept && kept.refresh === refresh) return kept;
+      const options = { subscribe: false, forceRefetch: refresh > 0 } as const;
+      const now = Date.now();
+      const [first] = weekOf(now);
+      const [laws, house, senate] = await Promise.all([
+        dispatch(congressApi.endpoints.getLawsByCongress.initiate({ congress, sort: 'updateDate desc', limit: 250 }, options)).unwrap(),
+        // The list isn't in date order: the newest votes can be on any page.
+        allPages(
+          (o, l) => dispatch(congressApi.endpoints.getHouseVotesByCongressAndSession.initiate({ congress, session, offset: o, limit: l }, options)).unwrap(),
+          (r) => r.houseRollCallVotes,
+          { signal },
+        ),
+        dispatch(senateApi.endpoints.getSenateVoteList.initiate({ congress, session }, options)).unwrap(),
+      ]);
+
+      // The list has no question or counts: read each vote that could be a moment.
+      const passed = house.filter((v) => {
+        const bill = billRef(v.legislationType, v.legislationNumber);
+        return bill && !SIMPLE.includes(bill.type) && voteOutcome(v.result) === 'passed' && String(v.startDate).slice(0, 10) >= first;
+      });
+      const details = await Promise.all(
+        passed.map(async (v) => {
+          const arg = { congress, session, voteNumber: Number(v.rollCallNumber) };
+          const { houseRollCallVote } = await dispatch(congressApi.endpoints.getHouseVoteByCongressSessionAndVoteNumber.initiate(arg, options)).unwrap();
+          return { row: houseVoteRow(v, houseRollCallVote), parties: houseParties(houseRollCallVote?.votePartyTotal) };
+        }),
+      );
+      const moments = frontPageMoments(
+        laws.bills || [],
+        details.map((d) => d.row),
+        senate.votes.map((v) => senateVoteRow(congress, session, v)),
+        now,
+      );
+
+      const titles: Record<string, string> = {};
+      const stories: FrontStory[] = await Promise.all(
+        moments.map(async (m) => {
+          const href = billHref(congress, m.bill.type, m.bill.number);
+          const arg = { congress, billType: m.bill.type, billNumber: m.bill.number };
+          const title = await dispatch(congressApi.endpoints.getBill.initiate(arg, options))
+            .unwrap()
+            .then((r) => r.bill?.title)
+            .catch(() => kept?.titles[href]);
+          if (title) titles[href] = title;
+          return { ...frontPageHeadline(m, title, now), href };
+        }),
+      );
+
+      const [lead, ...more] = stories;
+      const totals: Record<string, PartyTotals[]> = {};
+      const m = moments[0];
+      if (!m || m.kind === 'law') return { refresh, lead, more, titles, totals };
+      const parties =
+        m.chamber === 'House'
+          ? details.find((d) => d.row.roll === m.roll)!.parties
+          : await dispatch(senateApi.endpoints.getSenateVote.initiate({ congress, session, roll: m.roll }, options))
+              .unwrap()
+              .then((r) => partyTotalsOf(r.members))
+              .catch(() => kept?.totals[lead.href] || []);
+      if (!parties.length) return { refresh, lead, more, titles, totals };
+      totals[lead.href] = parties;
+      return { refresh, lead: { ...lead, totals: parties, split: splitSentence(parties) }, more, titles, totals };
+    },
+    [congress, session],
+    enabled,
+    refresh,
+  );
+
+  return { loading: enabled && loading, lead: data?.lead, more: data?.more ?? [], refetch };
 }
