@@ -395,7 +395,7 @@ describe('both chambers', () => {
     await renderWithStore(el, { config: { demoKey: true } });
     expect(await screen.findByLabelText('Name or state')).toBeTruthy();
     expect(screen.getByRole('header', { name: 'How each member voted' })).toBeTruthy();
-    const choices = screen.getAllByRole('radio').map((r) => String(r.props.accessibilityLabel).replace(/ \d+$/, ''));
+    const choices = screen.getAllByRole('radio').map((r) => String(r.props.accessibilityLabel).replace(/,? \d+$/, ''));
     expect(choices.filter((c) => c !== 'Present')).toEqual(['All', 'Yes', 'No', 'Not voting', 'Crossed party']);
     await fireEvent.press(screen.getByRole('combobox', { name: 'Group by' }));
     for (const name of ['None', 'State', 'Party', 'Vote']) expect(screen.getByRole('button', { name })).toBeTruthy();
