@@ -75,8 +75,9 @@ const routes = {
 const LINK = '/search?q=Treaty%20Doc.%20117-1';
 const QUERY = 'box:Treaty Doc. 117-1';
 const tick = () => act(async () => void jest.advanceTimersByTime(1000));
+let routed: Awaited<ReturnType<typeof renderRouter>>;
 const open = async (initialUrl: string) => {
-  await renderRouter(routes as never, { initialUrl });
+  routed = await renderRouter(routes as never, { initialUrl });
   await tick();
   await tick();
 };
@@ -85,7 +86,7 @@ const run = async (fn: () => void) => {
   await tick();
   await tick();
 };
-const at = () => [screen.getPathname(), (screen.getSegments() as string[])[1]];
+const at = () => [routed.getPathname(), (routed.getSegments() as string[])[1]];
 const pressSearchTab = () => run(() => void fireEvent.press(screen.getAllByLabelText(/^Search/)[0]!));
 
 // Back shows the search with its query, which doesn't open the record again, and the tab works.
@@ -95,7 +96,7 @@ async function backToTheSearch() {
   expect(screen.getByText(QUERY)).toBeTruthy();
   expect(screen.getByText('kept')).toBeTruthy();
   await pressSearchTab();
-  expect(screen.getPathname()).toBe('/search');
+  expect(routed.getPathname()).toBe('/search');
 }
 
 describe('a link to a search that opens one record', () => {
