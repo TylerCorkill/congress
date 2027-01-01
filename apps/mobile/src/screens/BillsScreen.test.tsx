@@ -564,10 +564,10 @@ describe('BillsScreen, the front page', () => {
       'link House agrees to H.Con.Res. 126, 213 to 208',
       'header Latest on bills',
     ]);
-    // one link each, 44pt tall, opening the bill; text without a size limit
+    // one link each, 44pt tall, opening the bill; text stops at the usual cap, or words break
     const lead = link(FARM);
     expect(StyleSheet.flatten(lead.props.style)).toMatchObject({ minHeight: 44 });
-    expect(screen.getByText(FARM).props.maxFontSizeMultiplier).toBe(0);
+    expect(screen.getByText(FARM).props.maxFontSizeMultiplier).toBeGreaterThan(1);
     await fireEvent(lead, 'pressIn');
     await fireEvent.press(lead);
     expect(navigator.push).toHaveBeenCalledWith('/bill/119/hr/11270');

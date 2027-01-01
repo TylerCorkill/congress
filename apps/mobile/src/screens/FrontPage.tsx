@@ -10,8 +10,6 @@ import { STACK_FROM } from './kit';
 // (apps/web/components/views/bills/FrontPage.tsx). Its data and words come from useFrontPage
 // (@congress/core/views/frontPage), through useBillsView.
 
-// Headlines grow with the system text size without a limit (0: React Native's "no cap").
-const UNLIMITED = 0;
 // Under this width the party table's columns can't hold "Not voting" at a larger text size.
 const NARROW = 360;
 
@@ -26,7 +24,7 @@ function Headline({ story, token }: { story: FrontStory; token: TypeToken }) {
       {...focus.handlers}
       style={({ pressed }) => [{ minHeight: MIN_TOUCH, justifyContent: 'center', opacity: pressed ? 0.6 : 1 }, focus.ring]}
     >
-      <Text token={token} family="serif" maxFontSizeMultiplier={UNLIMITED}>
+      <Text token={token} family="serif">
         {story.headline}
       </Text>
     </Pressable>

@@ -116,7 +116,8 @@ export function RecordRow({
       <View style={columns && { flex: 1, minWidth: 0 }}>
         <RowTitle title={title} href={href} testID={testID} />
         {loading ? <Text tone="muted">{LOADING_DETAILS}</Text> : hasContent(meta) && <View>{inText(keepTags(meta), { tone: 'muted' })}</View>}
-        {sentence && hasStatus && <View style={{ marginTop: 3 }}>{inText(status)}</View>}
+        {/* a Text stays its own paragraph: nested in another, its numberOfLines would do nothing */}
+        {sentence && hasStatus && <View style={{ marginTop: 3 }}>{isValidElement(status) && status.type === Text ? status : inText(status)}</View>}
       </View>
       {(phrase || date) && <View style={columns ? { width: columns[1], paddingTop: pad } : { marginTop: 4 }}>{third()}</View>}
     </View>

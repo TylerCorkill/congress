@@ -37,7 +37,7 @@ describe('route keys', () => {
     const Route = require(`${R}/search`).default;
     params({ q: '' });
     const view = await renderWithStore(<Route />);
-    const box = () => screen.getByLabelText('Record number, member or state');
+    const box = () => screen.getByLabelText('Bill number, words in a title, or a member');
     await fireEvent.changeText(box(), 'typed');
     params({ q: '', congress: '118' });
     await view.rerender(<Route />);
