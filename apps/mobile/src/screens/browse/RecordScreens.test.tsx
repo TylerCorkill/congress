@@ -436,7 +436,7 @@ describe('CrsScreen', () => {
     const { navigator } = await renderWithStore(<CrsScreen id="R1" />);
     expect(await screen.findByRole('header', { name: 'A report on reports' })).toBeTruthy();
     expect(screen.getByText('CRS Report R1')).toBeTruthy();
-    expect(screen.getByText('Published January 1, 2025 · Archived')).toBeTruthy();
+    expect(screen.getByText('Published January 1, 2025. Archived.')).toBeTruthy();
     expect(screen.getByText('What it found')).toBeTruthy();
     expect(screen.getByText('Taxes')).toBeTruthy();
     expect(await screen.findByRole('header', { name: 'Other reports' })).toBeTruthy();

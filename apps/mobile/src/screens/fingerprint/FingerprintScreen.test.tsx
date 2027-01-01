@@ -36,6 +36,13 @@ function measured(y = 500) {
 }
 const wait = (ms: number) => act(() => new Promise<void>((done) => setTimeout(done, ms)));
 type Navigator = { push: jest.Mock; replace: jest.Mock };
+// A quiet button is pulled left by its own padding, so its words start with the text above.
+const pulledBack = (...buttons: { props: { style?: unknown } }[]) => {
+  for (const { props } of buttons) {
+    const style = typeof props.style === 'function' ? props.style({ pressed: false }) : props.style;
+    expect(StyleSheet.flatten(style as never)).toMatchObject({ marginLeft: -9 });
+  }
+};
 const lastPush = (n: unknown) => String((n as Navigator).push.mock.calls.at(-1)?.[0]);
 const bars = (label: string) => within(screen.getByLabelText(label)).queryAllByRole('togglebutton').map((b) => b.props.accessibilityLabel as string);
 const choose = async (field: string, option: string) => {
@@ -84,6 +91,7 @@ describe('FingerprintScreen', () => {
     expect(screen.getByTestId('chart:MonthBars')).toBeTruthy();
     expect(screen.queryByTestId('chart:Treemap')).toBeNull();
     expect(screen.queryByTestId('bill-row')).toBeNull();
+    pulledBack(screen.getByRole('link', { name: 'Open the bills list' }), screen.getByRole('button', { name: 'Rebuild' }));
     expect(screen.getByText('By party')).toBeTruthy();
     expect(screen.getByText('By state')).toBeTruthy();
     await sweep();
@@ -154,7 +162,8 @@ describe('FingerprintScreen', () => {
   test('bills with no area have a way to them, and a way back', async () => {
     stub = stubFetch({ '/api/fingerprint/114': { body: fingerprint() } });
     const { navigator, rerender } = await renderWithStore(<FingerprintScreen {...props(114)} />);
-    await fireEvent.press(await screen.findByRole('button', { name: '1 bill has no area yet.' }));
+    pulledBack(await screen.findByRole('button', { name: '1 bill has no area yet.' }));
+    await fireEvent.press(screen.getByRole('button', { name: '1 bill has no area yet.' }));
     const href = lastPush(navigator);
     expect(href).toContain('area=');
     await rerender(<FingerprintScreen {...props(114, {}, new URLSearchParams(href.split('?')[1]).get('area')!)} />);

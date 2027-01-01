@@ -49,7 +49,7 @@ const nomRoutes = () => ({
       ],
     },
   },
-  [`${N}/1`]: { body: { nominees: [{ prefix: 'Hon.', firstName: 'Jane', middleName: 'Q', lastName: 'Roe', suffix: 'Jr.', state: 'OH', effectiveDate: '2025-03-02', predecessorName: 'John Doe' }, { firstName: 'Solo' }, { firstName: 'Far', state: 'ZZ' }] } },
+  [`${N}/1`]: { body: { nominees: [{ prefix: 'Hon.', firstName: 'Jane', middleName: 'Q', lastName: 'Roe', suffix: 'Jr.', state: 'OH', effectiveDate: '2025-03-02', predecessorName: 'John Doe' }, { firstName: 'Solo' }, {}, { prefix: 'Mr.' }, { firstName: 'Far', state: 'ZZ' }] } },
   [`${N}/2`]: { status: 500, body: { error: 'x' } },
 });
 
@@ -61,7 +61,7 @@ describe('useNomination', () => {
     await waitFor(() => expect(result.current.m).toBeTruthy());
     await waitFor(() => expect(result.current.refs.length).toBe(3));
     await waitFor(() => expect(result.current.nominees).toHaveLength(2));
-    await waitFor(() => expect(result.current.m?.linked[0]?.items).toHaveLength(2));
+    await waitFor(() => expect(result.current.m?.linked[0]?.items).toHaveLength(1));
     await waitFor(() => expect(result.current.m?.linked[1]?.items).toHaveLength(4));
     const m = result.current.m!;
     expect(m.site).toBe('https://www.congress.gov/nomination/119th-congress/1272');
@@ -81,6 +81,19 @@ describe('useNomination', () => {
       ],
     });
     expect(result.current.nominees[1]).toEqual({ title: 'Position', sub: '', people: [], failed: true });
+  });
+
+  test('committees with no name are left out', async () => {
+    stub = stubFetch({
+      [N]: { body: nomination({ nominees: undefined, committees: { count: 1 } }) },
+      [`${N}/committees`]: { body: { committees: [{ url: 'https://api.congress.gov/v3/committee/senate/ssju00' }] } },
+      [`${N}/actions`]: { body: { actions: [] } },
+      [`${N}/hearings`]: { body: {} },
+    });
+    const { result } = renderHookWithStore(() => useNomination({ congress: 119, id: '1272-5' }));
+    await waitFor(() => expect(stub.callsTo(`${N}/committees`)).toHaveLength(1));
+    await waitFor(() => expect(result.current.m).toBeTruthy());
+    expect(result.current.m!.linked[0]).toEqual({ section: 'Committees', items: [] });
   });
 
   test('with no nominees or committees, neither is asked for', async () => {
@@ -134,7 +147,7 @@ describe('useNomination', () => {
     stub.restore();
     stub = stubFetch(nomRoutes());
     await act(async () => result.current.failures[0]!.retry());
-    await waitFor(() => expect(result.current.m?.linked[0]?.items).toHaveLength(2));
+    await waitFor(() => expect(result.current.m?.linked[0]?.items).toHaveLength(1));
     expect(result.current.failures.map((f) => f.title)).toEqual(['Hearings']);
     expect(stub.callsTo(`${N}/hearings`).length).toBeLessThanOrEqual(before);
     expect(stub.callsTo(`${N}/hearings`)).toHaveLength(0);
@@ -153,7 +166,7 @@ describe('useNomination', () => {
   test('refresh refetches the nomination, committees and hearings', async () => {
     stub = stubFetch(nomRoutes());
     const { result } = renderHookWithStore(() => useNomination({ congress: 119, id: '1272-5' }));
-    await waitFor(() => expect(result.current.m?.linked[0]?.items).toHaveLength(2));
+    await waitFor(() => expect(result.current.m?.linked[0]?.items).toHaveLength(1));
     await waitFor(() => expect(result.current.nominees).toHaveLength(2));
     act(() => result.current.refresh());
     await waitFor(() => expect(stub.callsTo(N)).toHaveLength(2));
@@ -218,7 +231,7 @@ describe('useTreaty', () => {
     expect(result.current.m).toBeUndefined();
     await waitFor(() => expect(result.current.m).toBeTruthy());
     await waitFor(() => expect(result.current.refs).toHaveLength(2));
-    await waitFor(() => expect(result.current.m?.linked[0]?.items).toHaveLength(2));
+    await waitFor(() => expect(result.current.m?.linked[0]?.items).toHaveLength(1));
     const m = result.current.m!;
     expect(m.formal).toBe('The Formal Title');
     expect(m.parts.map((p) => [p.key, p.label, p.current])).toEqual([['', 'Whole document', true], ['A', 'Part A', false], ['B', 'Part B', false]]);

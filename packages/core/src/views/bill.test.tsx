@@ -88,7 +88,7 @@ const bill = billDetail({
 const pageRoutes = () => ({
   [`${P}/cosponsors`]: { body: { cosponsors: [{ bioguideId: 'A' }], pagination: { count: 1 } } },
   [`${P}/amendments`]: { body: { amendments: [{ number: '1' }], pagination: { count: 1 } } },
-  [`${P}/committees`]: { body: { committees: [{ chamber: 'House', name: 'Ways and Means', url: 'https://api.congress.gov/v3/committee/house/hswm00?format=json' }] } },
+  [`${P}/committees`]: { body: { committees: [{ chamber: 'House', name: 'Ways and Means', url: 'https://api.congress.gov/v3/committee/house/hswm00?format=json' }, { chamber: 'House' }] } },
   [`${P}/relatedbills`]: {
     body: {
       relatedBills: [
@@ -155,7 +155,8 @@ describe('useBillPage', () => {
     await waitFor(() => expect(result.current.facts.find((f) => f.label === 'Committee')).toMatchObject({ value: 'Ways and Means', href: '/committee/house/hswm00' }));
     await waitFor(() => expect(result.current.relatedQ.data).toBeTruthy());
     const l = Object.fromEntries(result.current.records.map((g) => [g.section, g.items]));
-    expect(l['Committees']?.[0]?.label).toBe('House · Ways and Means');
+    // the one with no name is left out
+    expect(l['Committees']?.map((c) => c.label)).toEqual(['House · Ways and Means']);
     expect(l['Committee reports']?.map((i) => i.label)).toEqual(['H. Rept. 119-106']);
     expect(l['CBO cost estimates']?.map((i) => i.label)).toEqual(['Estimate for H.R. 1 · May 1, 2025', 'Cost estimate']);
     expect(l['Related bills']?.map((i) => i.label)).toEqual(['S. 3 · Identical bill', 'H.R. 4 (118th)']);
@@ -482,7 +483,7 @@ describe('the words of the story', () => {
     expect(passed.text).not.toBe(passed.official);
     expect(odd.text).toBe('Something nobody has words for.');
     expect(odd.official).toBeUndefined();
-    expect(odd.committees).toEqual([{ name: '', href: null }]);
+    expect(odd.committees).toEqual([]);
     expect(empty).toMatchObject({ date: '', isoDate: '', text: '', committees: [] });
   });
 });

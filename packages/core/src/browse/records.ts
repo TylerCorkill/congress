@@ -156,7 +156,7 @@ export function useCrsReport({ id }: { id: string }) {
       /** The title band: the line above the title and the sentence under it. */
       band: {
         number: `CRS ${type} ${id}`,
-        status: [published && `Published ${published}`, inactive].filter(Boolean).join(' · ') || undefined,
+        status: [published && `Published ${published}.`, inactive && `${inactive}.`].filter(Boolean).join(' ') || undefined,
       },
       /** The buttons of "Read it". */
       read: crsFiles(r.formats || []),

@@ -119,6 +119,11 @@ describe('DetailLayout', () => {
     expect(flat(aside).flexDirection).toBeUndefined();
     expect(flat(frame).flexGrow).toBeUndefined();
   });
+  test('stacked with no sections: the frames are the only child, with no gap over them', async () => {
+    await render(<DetailLayout aside={<Frame title="By party">Table</Frame>}>{null}</DetailLayout>);
+    const aside = screen.getByRole('header').parent!.parent!.parent!;
+    expect(aside.parent!.children).toEqual([aside]);
+  });
   test('tablet: frames in a wrapping row, each growing', async () => {
     width(820);
     await page();

@@ -67,13 +67,15 @@ describe('record item lists', () => {
       committeeItems([
         { url: 'https://api.congress.gov/v3/committee/senate/ssju00', name: 'Judiciary', chamber: 'Senate', referralDate: '2025-01-03', activities: [{ name: 'Referred to', date: '2025-01-03' }] },
         { systemCode: 'hsag00' },
+        // nothing to call it: no row
+        { chamber: 'House' },
       ]),
     ).toEqual([
       { href: '/committee/senate/ssju00', label: 'Judiciary', sub: 'Senate · referred Jan 3, 2025 · Referred to · Jan 3, 2025' },
       { href: null, label: 'HSAG00', sub: '' },
     ]);
     expect(committeeItems()).toEqual([]);
-    expect(committeeItems([{}])[0].label).toBe('');
+    expect(committeeItems([{}])).toEqual([]);
   });
   test('legItems', () => {
     expect(
