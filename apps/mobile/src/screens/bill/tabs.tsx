@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import type { GetBillRelatedBillsApiResponse, GetBillSummariesApiArg, GetBillTextsApiArg } from '@congress/api/generated';
 import type { BillAmendment, BillCosponsor } from '@congress/api/types';
-import { toError, type AsyncState } from '@congress/core/fetching';
+import type { AsyncState } from '@congress/core/fetching';
 import {
   billAmendmentRows,
   billCosponsorView,
@@ -16,11 +16,12 @@ import {
   type CosponsorRow,
 } from '@congress/core/views/bill';
 import { BILL_TAB_WORDS as WORDS, FROM_CRS, SHOW_COSPONSORS } from '@congress/core/views/billWords';
-import { LoadingRows, Notice, RadioGroup, RecordList } from '@congress/ui';
+import { Notice, RadioGroup, RecordList } from '@congress/ui';
 import { keepTags, MIN_TOUCH, Text, useLargeText, useTheme } from '@congress/ui/native';
 import { openExternal } from '~/components/common';
 import { SafeHtml } from '~/components/SafeHtml';
 import { CitedText, RowLink, useOpen } from '../kit';
+import { Part } from '../refreshFailed';
 import { LineLink } from './story';
 
 // The bill screen's tab panels (apps/web/components/views/bill/tabs.tsx): hairlines between
@@ -34,12 +35,6 @@ function useRowLine() {
 }
 
 const Empty = ({ children }: { children: ReactNode }) => <Notice>{children}</Notice>;
-const Failed = ({ title, error }: { title: string; error: unknown }) => (
-  <Notice urgent title={title}>
-    {toError(error).message}
-  </Notice>
-);
-
 // ---------- cosponsors ----------
 
 function Cosponsor({ c }: { c: CosponsorRow }) {
@@ -69,11 +64,9 @@ export function CosponsorsTab({ count, state: q }: { count: number; state: Async
   const large = useLargeText();
   const [filter, setFilter] = useState<CosponsorFilter>('all');
   if (count === 0) return <Empty>{WORDS.cosponsors.empty}</Empty>;
-  if (q.loading) return <LoadingRows label={WORDS.cosponsors.loading} />;
-  if (q.error) return <Failed title={WORDS.cosponsors.failed} error={q.error} />;
   const view = billCosponsorView(q.data ?? [], filter);
   const columns = large || t.step === 'phone' ? 1 : t.step === 'tablet' ? 2 : 3;
-  return (
+  const body = () => (
     <View style={{ gap: 16 }}>
       <RadioGroup label={SHOW_COSPONSORS} options={view.filters} value={filter} onChange={setFilter} />
       <Text weight={700} accessibilityRole="header">
@@ -92,6 +85,11 @@ export function CosponsorsTab({ count, state: q }: { count: number; state: Async
       )}
     </View>
   );
+  return (
+    <Part state={q} title={WORDS.cosponsors.failed} label={WORDS.cosponsors.loading} onRetry={q.retry}>
+      {body}
+    </Part>
+  );
 }
 
 // ---------- amendments ----------
@@ -101,11 +99,9 @@ export function AmendmentsTab({ count, state: q, congress }: { count: number; st
   const open = useOpen();
   const line = useRowLine();
   if (!count) return <Empty>{WORDS.amendments.empty}</Empty>;
-  if (q.loading) return <LoadingRows label={WORDS.amendments.loading} />;
-  if (q.error) return <Failed title={WORDS.amendments.failed} error={q.error} />;
   const rows = billAmendmentRows(q.data ?? [], congress);
   const short = shownOfLine(rows.length, count);
-  return (
+  const body = () => (
     <View>
       {rows.map((a, i) => (
         <View key={a.key} style={[line(i === 0), { gap: 4 }]}>
@@ -129,6 +125,11 @@ export function AmendmentsTab({ count, state: q, congress }: { count: number; st
       ) : null}
     </View>
   );
+  return (
+    <Part state={q} title={WORDS.amendments.failed} label={WORDS.amendments.loading} onRetry={q.retry}>
+      {body}
+    </Part>
+  );
 }
 
 // ---------- summaries ----------
@@ -137,11 +138,8 @@ export function SummariesTab({ arg }: { arg: GetBillSummariesApiArg }) {
   const t = useTheme();
   const { q, list } = useBillSummaries(arg);
   const [openIdx, setOpenIdx] = useState<Set<number>>(new Set());
-  if (q.isLoading) return <LoadingRows label={WORDS.summaries.loading} />;
-  if (q.error) return <Failed title={WORDS.summaries.failed} error={q.error} />;
-  if (!list.length) return <Empty>{WORDS.summaries.empty}</Empty>;
   const [latest, ...older] = list;
-  return (
+  const body = () => !latest ? <Empty>{WORDS.summaries.empty}</Empty> : (
     <View style={{ gap: 16 }}>
       <Text token="small" tone="muted">
         {summaryHeading(latest)}. {FROM_CRS}
@@ -170,6 +168,11 @@ export function SummariesTab({ arg }: { arg: GetBillSummariesApiArg }) {
       })}
     </View>
   );
+  return (
+    <Part state={{ loading: q.isLoading, error: q.error, data: q.data }} title={WORDS.summaries.failed} label={WORDS.summaries.loading} onRetry={() => void q.refetch()}>
+      {body}
+    </Part>
+  );
 }
 
 // ---------- text ----------
@@ -177,10 +180,7 @@ export function SummariesTab({ arg }: { arg: GetBillSummariesApiArg }) {
 export function TextTab({ arg, refreshKey }: { arg: GetBillTextsApiArg; refreshKey?: number }) {
   const line = useRowLine();
   const { q, list } = useBillTexts(arg, refreshKey);
-  if (q.isLoading) return <LoadingRows label={WORDS.text.loading} />;
-  if (q.error) return <Failed title={WORDS.text.failed} error={q.error} />;
-  if (!list.length) return <Empty>{WORDS.text.empty}</Empty>;
-  return (
+  const body = () => !list.length ? <Empty>{WORDS.text.empty}</Empty> : (
     <View>
       {billTextRows(list).map((v, i) => (
         <View key={i} style={[line(i === 0), { gap: 4 }]}>
@@ -211,6 +211,11 @@ export function TextTab({ arg, refreshKey }: { arg: GetBillTextsApiArg; refreshK
       ))}
     </View>
   );
+  return (
+    <Part state={{ loading: q.isLoading, error: q.error, data: q.data }} title={WORDS.text.failed} label={WORDS.text.loading} onRetry={() => void q.refetch()}>
+      {body}
+    </Part>
+  );
 }
 
 // ---------- related bills ----------
@@ -221,13 +226,11 @@ export function RelatedTab({
   congress,
 }: {
   count: number;
-  query: { data?: GetBillRelatedBillsApiResponse; isLoading: boolean; isFetching: boolean; error?: unknown };
+  query: { data?: GetBillRelatedBillsApiResponse; isLoading: boolean; isFetching: boolean; error?: unknown; refetch: () => unknown };
   congress: number;
 }) {
   if (!count) return <Empty>{WORDS.related.empty}</Empty>;
-  if (q.isLoading || (q.isFetching && !q.data)) return <LoadingRows label={WORDS.related.loading} />;
-  if (q.error) return <Failed title={WORDS.related.failed} error={q.error} />;
-  return (
+  const body = () => (
     <RecordList
       statusLayout="sentence"
       records={billRelatedRows(q.data?.relatedBills ?? [], congress).map((r) => ({
@@ -242,5 +245,10 @@ export function RelatedTab({
         testID: 'bill-row',
       }))}
     />
+  );
+  return (
+    <Part state={{ loading: q.isLoading || (q.isFetching && !q.data), error: q.error, data: q.data }} title={WORDS.related.failed} label={WORDS.related.loading} onRetry={() => void q.refetch()}>
+      {body}
+    </Part>
   );
 }

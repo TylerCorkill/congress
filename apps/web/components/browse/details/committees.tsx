@@ -38,6 +38,7 @@ import {
 } from '@congress/ui';
 import { VoteBody } from '../../views/votes/parts';
 import { Held } from '../../keepFocus';
+import { Part } from '../../refreshFailed';
 import { Main, SubList } from './shared';
 import { GlanceFrame, linkGroups, LinksFrame } from './pageParts';
 
@@ -170,21 +171,21 @@ function ReadIt({ title = 'Read it', links, text }: { title?: string; links: Rea
       {(keep) =>
         text?.isLoading ? null : (
           <RecordSection title={title}>
-            {text?.error ? (
-              <Notice urgent title="The text can’t be shown" action={<Button onPress={keep(() => void text.refetch())}>Try again</Button>}>
-                {toError(text.error).message}
-              </Notice>
-            ) : links.length ? (
-              <div className="flex flex-wrap gap-3">
-                {links.map((l, i) => (
-                  <LinkButton key={`${l.label}-${l.url}`} variant={i ? 'secondary' : 'primary'} href={l.url} target="_blank" rel="noopener">
-                    {l.label}
-                  </LinkButton>
-                ))}
-              </div>
-            ) : (
-              <p className="m-0 text-muted">{NO_RECORD_TEXT}</p>
-            )}
+            <Part state={{ loading: false, error: text?.error, data: links.length ? links : undefined }} title="The text can’t be shown" keep={keep} onRetry={text && (() => void text.refetch())}>
+              {() =>
+                links.length ? (
+                  <div className="flex flex-wrap gap-3">
+                    {links.map((l, i) => (
+                      <LinkButton key={`${l.label}-${l.url}`} variant={i ? 'secondary' : 'primary'} href={l.url} target="_blank" rel="noopener">
+                        {l.label}
+                      </LinkButton>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="m-0 text-muted">{NO_RECORD_TEXT}</p>
+                )
+              }
+            </Part>
           </RecordSection>
         )
       }
@@ -397,14 +398,16 @@ export function HearingView({ congress, chamber, jacket }: { congress: number; c
               <ReadIt title="Read the transcript" links={m.readLinks} />
               <Held>
                 {(keep) =>
-                  witnessesFailed ? (
+                  witnessesFailed && !witnessesFailed.kept ? (
                     <RecordSection title="Witnesses">
                       <Notice urgent title="The witnesses can’t be shown" action={<Button onPress={keep(witnessesFailed.retry)}>Try again</Button>}>
                         {toError(witnessesFailed.error).message}
                       </Notice>
                     </RecordSection>
                   ) : (
-                    <Witnesses list={m.witnesses} />
+                    <Part state={{ loading: false, error: witnessesFailed?.error, data: m.witnesses }} keep={keep} onRetry={witnessesFailed?.retry}>
+                      {() => <Witnesses list={m.witnesses} />}
+                    </Part>
                   )
                 }
               </Held>

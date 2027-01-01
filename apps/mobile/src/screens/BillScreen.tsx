@@ -57,6 +57,7 @@ export function BillScreen(props: BillParams) {
         actions={b.actions}
         actionsStatus={b.actionsStatus}
         actionsError={b.actionsError}
+        retryActions={b.retryActions}
         arg={b.arg}
         refreshKey={b.refreshKey}
         busy={b.busy}
@@ -72,6 +73,7 @@ type PageProps = {
   actions: BillAction[] | undefined;
   actionsStatus: 'loading' | 'error' | 'ready';
   actionsError: unknown;
+  retryActions: () => void;
   arg: BillArg;
   refreshKey: number;
   busy: boolean;
@@ -106,7 +108,7 @@ function BillPage(props: PageProps) {
 type Ref_ = RefObject<ComponentRef<typeof View> | null>;
 
 // Inside ScreenScroll, which is what can scroll to a section.
-function BillBody({ bill, actions, actionsStatus, actionsError, arg, refreshKey, busy, onRefresh, v }: PageProps & { actions: BillAction[]; v: ReturnType<typeof useBillPage> }) {
+function BillBody({ bill, actions, actionsStatus, actionsError, retryActions, arg, refreshKey, busy, onRefresh, v }: PageProps & { actions: BillAction[]; v: ReturnType<typeof useBillPage> }) {
   const { congress, type, name, cosponsorCount, amendmentCount, relatedCount, cosponsorsQ, amendmentsQ, relatedQ, uniqActions, votes, section } = v;
   const would = useWhatItWouldDo(bill, arg, refreshKey);
   // ?tab=votes opens the other votes; after that the button decides.
@@ -162,19 +164,19 @@ function BillBody({ bill, actions, actionsStatus, actionsError, arg, refreshKey,
         <DetailLayout aside={billFrames({ facts: v.facts, records: v.records, openTab })}>
           {would.status !== 'none' && (
             <View ref={wouldRef} collapsable={false}>
-              <WouldSection would={would} onSummaries={() => openTab('summaries')} onRetry={onRefresh} />
+              <WouldSection would={v.tab === 'summaries' ? { ...would, refreshError: undefined } : would} onSummaries={() => openTab('summaries')} onRetry={onRefresh} />
             </View>
           )}
           {(actionsStatus !== 'ready' || voteSection.chosen || unrecorded) && (
             <View ref={votesRef} collapsable={false}>
-              <VoteSection section={voteSection} unrecorded={unrecorded} status={actionsStatus} error={actionsError} onRetry={onRefresh} open={open} setOpen={setOpen} scrollTo={goTo} />
+              <VoteSection section={voteSection} unrecorded={unrecorded} status={actionsStatus} error={actionsError} onRetry={retryActions} open={open} setOpen={setOpen} scrollTo={goTo} />
             </View>
           )}
           <View ref={actionsRef} collapsable={false}>
             <StorySection
               status={actionsStatus}
               error={actionsError}
-              onRetry={onRefresh}
+              onRetry={retryActions}
               rows={rows}
               congress={congress}
               before={<ProgressSteps steps={v.steps} aria-label={`Progress of ${name}`} />}

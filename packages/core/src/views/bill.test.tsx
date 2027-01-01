@@ -262,6 +262,23 @@ const fail = { status: 500, body: { error: 'bad' } };
 describe('useWhatItWouldDo', () => {
   const render = (bill = farm, config?: { demoKey: boolean }) => renderHookWithStore((key: number) => useWhatItWouldDo(bill, farmArg, key), { initialProps: 0, ...(config ? { config } : {}) });
 
+  test.each([
+    ['summary', farm, `${F}/summaries`, summaries()],
+    ['official title', { ...farm, summaries: undefined }, `${F}/titles`, titles()],
+  ] as const)('a %s that cannot be read again stays, with a way to ask for it alone', async (_name, bill, path, ok) => {
+    stub = stubFetch({ [path]: ok });
+    const { result, rerender } = render(bill);
+    await waitFor(() => expect(result.current.status).toBe('ready'));
+    const text = result.current.text;
+    stub.set({ [path]: fail });
+    rerender(1);
+    await waitFor(() => expect(result.current.refreshError).toBeTruthy());
+    expect(result.current).toMatchObject({ status: 'ready', text });
+    stub.set({ [path]: ok });
+    act(() => result.current.retry!());
+    await waitFor(() => expect(result.current.refreshError).toBeUndefined());
+  });
+
   test('the newest summary; titles are not asked for', async () => {
     stub = stubFetch({ [`${F}/summaries`]: summaries([{ updateDate: '2000-01-01', text: '<p>Old.</p>' }, hr11270Summary]) });
     const { result, rerender } = render();

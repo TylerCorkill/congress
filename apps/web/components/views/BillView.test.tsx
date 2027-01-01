@@ -586,7 +586,7 @@ describe('BillView after a failed request', () => {
     await waitFor(() => expect(screen.queryByText('Couldn’t refresh')).toBeNull());
   });
 
-  test('so does a refresh whose actions fail', async () => {
+  test('a refresh whose actions fail says so beside the history, not over the page', async () => {
     const user = userEvent.setup();
     stub = stubFetch(routes());
     renderWithStore(<BillView {...props} />);
@@ -604,5 +604,44 @@ describe('BillView after a failed request', () => {
     stub.set(routes());
     await userEvent.setup().click(button);
     expect(await screen.findByRole('button', { name: 'Refresh' })).toBeInTheDocument();
+  });
+});
+
+describe('BillView after one part could not be read again', () => {
+  test.each([
+    ['cosponsors', 'cosponsors', /Rep\. Co, Casey|Casey Co/],
+    ['amendments', 'amendments', 'To amend things'],
+    ['summaries', 'summaries', 'Latest words'],
+    ['text', 'text', 'Enrolled Bill'],
+    ['relatedbills', 'related', 'A related bill'],
+    ['actions', undefined, /Became Public Law/],
+  ] as const)('%s: its rows stay and it alone says so, with its own Try again', async (path, tab, row) => {
+    const user = userEvent.setup();
+    const all = routes({
+      [B]: { body: billEnvelope(billDetail({ relatedBills: { count: 1, url: '' } })) },
+      [`${B}/summaries`]: { body: { summaries: [{ updateDate: '2025-03-01', actionDate: '2025-03-01', actionDesc: 'Passed', text: '<p>Latest words</p>' }] } },
+      [`${B}/text`]: { body: { textVersions: [{ type: 'Enrolled Bill', date: '2025-07-01', formats: [{ type: 'PDF', url: 'https://www.congress.gov/x.pdf' }] }] } },
+      [`${B}/relatedbills`]: { body: { relatedBills: [{ congress: 119, type: 'S', number: 3, title: 'A related bill' }] } },
+    });
+    stub = stubFetch(all);
+    renderWithStore(<BillView {...props} tab={tab} />);
+    await screen.findAllByText(row);
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Refresh' })).toBeEnabled());
+    stub.set({ [`${B}/${path}`]: { status: 500, body: { error: 'Part is down' } } });
+    await user.click(screen.getByRole('button', { name: 'Refresh' }));
+    await waitFor(() => expect(screen.getAllByText('Part is down').length).toBeGreaterThan(0));
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Refresh' })).toBeEnabled());
+    expect(screen.getAllByText('Couldn’t refresh')).toHaveLength(1);
+    expect(screen.getAllByText(row).length).toBeGreaterThan(0);
+    stub.set({ [`${B}/${path}`]: all[`${B}/${path}`]! });
+    const before = stub.callsTo(B).length;
+    // one place holds the keyboard for the button, not one inside another
+    const held = screen.getByRole('button', { name: 'Try again' }).closest('[tabindex="-1"]') as HTMLElement;
+    expect(held.parentElement!.closest('[tabindex="-1"]')).toBeNull();
+    await user.click(screen.getByRole('button', { name: 'Try again' }));
+    await waitFor(() => expect(screen.queryByText('Couldn’t refresh')).toBeNull());
+    expect(held).toHaveFocus();
+    // only the part was read again
+    expect(stub.callsTo(B).length).toBe(before);
   });
 });

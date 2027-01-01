@@ -2,14 +2,14 @@ import { memo, useEffect, useState } from 'react';
 import { Pressable, View, type ViewStyle } from 'react-native';
 import { COMM_WORDS, useCommunication } from '@congress/core/browse/communication';
 import { BOUND_DAY_WORDS, CRS_WORDS, DAILY_WORDS, REQUIREMENT_WORDS, useBoundRecord, useCrsReport, useDailyRecord, useRequirement, type BoundPart, type DailyArticle } from '@congress/core/browse/records';
-import { Button, DetailLayout as Layout, Frame, LinkButton, LoadingRows, Notice, RadioGroup, RecordHero, RecordList, RecordSection, SearchField, StatTiles } from '@congress/ui';
+import { Button, DetailLayout as Layout, Frame, LinkButton, Notice, RadioGroup, RecordHero, RecordList, RecordSection, SearchField, StatTiles } from '@congress/ui';
 import { MIN_TOUCH, Text, useLargeText, useTheme } from '@congress/ui/native';
 import { openExternal } from '~/components/common';
 import { SafeHtml } from '~/components/SafeHtml';
 import { FrameLink } from '../bill/frames';
 import { CitedText, ScreenScroll, SourceCard, useOpen } from '../kit';
 import { VoteBody } from '../votes/RollCallScreens';
-import { Failed } from './kit';
+import { Part } from '../refreshFailed';
 import { GlanceFrame, Main, PageEnd } from './pageParts';
 import { SubList } from './rows';
 
@@ -315,11 +315,9 @@ export function DailyRecordScreen({ volume, issue }: { volume: number; issue: nu
               </View>
             ) : null}
             <RecordSection title={DAILY_WORDS.articles}>
-              {articles.loading ? (
-                <LoadingRows label="Loading articles…" />
-              ) : articles.error ? (
-                <Failed error={articles.error} onRetry={v.retry} />
-              ) : !v.hasArticles ? (
+              <Part state={articles} label="Loading articles…" onRetry={v.retry}>
+                {() =>
+                  !v.hasArticles ? (
                 <Notice>{DAILY_WORDS.none}</Notice>
               ) : (
                 <View style={{ gap: 20 }}>
@@ -343,7 +341,9 @@ export function DailyRecordScreen({ volume, issue }: { volume: number; issue: nu
                     </View>
                   ) : null}
                 </View>
-              )}
+              )
+                }
+              </Part>
             </RecordSection>
             {m.files.length > 0 && (
               <RecordSection title={DAILY_WORDS.files}>

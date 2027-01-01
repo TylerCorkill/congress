@@ -47,7 +47,8 @@ export function ProgressCard({
         <Loading msg="Loading amendments…" />
       ) : (
         <>
-          {q.error && <ErrorBox error={q.error} />}
+          {/* With marks from an earlier read, the Amendments tab says the refresh failed. */}
+          {q.error && !q.data && <ErrorBox error={q.error} />}
           {datedAmdts.length > 0 && <AmendmentLegend />}
           <ProgressChart rows={p.rows} actions={p.actions} amendments={datedAmdts} />
           {!amendments.length && amendmentCount > 0 && demoKey && !q.loading && (
@@ -98,7 +99,7 @@ export function CosponsorSupport({ bill, cosponsorCount, state: q }: { bill: Bil
   const demoKey = useDemoKey();
   const sponsor = bill.sponsors?.[0];
   if (!sponsor && !cosponsorCount) return null;
-  if (!demoKey && (q.loading || q.error)) return null;
+  if (!demoKey && (q.loading || (q.error && !q.data))) return null;
   return (
     <div className="on-page flex min-w-0 flex-col gap-4">
       <div>

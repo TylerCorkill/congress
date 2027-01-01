@@ -2,9 +2,10 @@ import { type ReactNode } from 'react';
 import { View } from 'react-native';
 import { toError } from '@congress/core/fetching';
 import { useNavigator } from '@congress/core/nav';
-import { Button, LoadingRows, Notice, RecordSection } from '@congress/ui';
+import { Button, Notice, RecordSection } from '@congress/ui';
 import { Text, useTheme } from '@congress/ui/native';
 import { openExternal } from '~/components/common';
+import { Part, type PartState } from '../refreshFailed';
 
 // Building blocks of the Browse screens' lists and charts. A record page's own pieces are in
 // pageParts.tsx, the shared ones in ../kit.tsx.
@@ -75,9 +76,12 @@ export function ListPanel({ title, aside, blurb, children }: { title: string; as
   );
 }
 
-/** A panel's body while its sub-list loads or after it failed. */
-export function PanelState({ state, onRetry, children }: { state: { loading: boolean; error?: unknown }; onRetry?: () => void; children: () => ReactNode }) {
-  if (state.loading) return <LoadingRows label="Loading…" />;
-  if (state.error) return <Failed error={state.error} onRetry={onRetry} />;
-  return <>{children()}</>;
+/** A panel's body while its sub-list loads or after it failed. "Try again" reads that list
+ * alone when the list can (`state.retry`), else what `onRetry` does. */
+export function PanelState({ state, onRetry, children }: { state: PartState & { retry?: () => void }; onRetry?: () => void; children: () => ReactNode }) {
+  return (
+    <Part state={state} onRetry={state.retry ?? onRetry}>
+      {children}
+    </Part>
+  );
 }

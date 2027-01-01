@@ -4,13 +4,12 @@ import Link from 'next/link';
 import { useRef } from 'react';
 import { flushSync } from 'react-dom';
 import { BOUND_DAY_WORDS, CRS_WORDS, DAILY_WORDS, REQUIREMENT_WORDS, useBoundRecord, useCrsReport, useDailyRecord, useRequirement, type BoundPart, type DailyArticle } from '@congress/core/browse/records';
-import { toError } from '@congress/core/fetching';
 import { linkCitations } from '@/lib/citations';
 import { SafeHtml } from '../../ui';
 import { CopyLink, SourceCard } from '../../page';
-import { DetailLayout as Layout, Button, Frame, LinkButton, LoadingRows, Notice, RecordHero, RecordList, RecordSection, RadioGroup, SearchField, StatTiles, cx } from '@congress/ui';
+import { DetailLayout as Layout, Button, Frame, LinkButton, Notice, RecordHero, RecordList, RecordSection, RadioGroup, SearchField, StatTiles, cx } from '@congress/ui';
 import { VoteBody } from '../../views/votes/parts';
-import { Held } from '../../keepFocus';
+import { Part } from '../../refreshFailed';
 import { Main, SubList } from './shared';
 import { GlanceFrame, HeroActions, PageEnd } from './pageParts';
 
@@ -194,15 +193,9 @@ export function RecordView({ volume, issue }: { volume: number; issue: number })
               </p>
             )}
             <RecordSection title={DAILY_WORDS.articles}>
-              <Held>
-                {(keep) =>
-                  articles.loading ? (
-                <LoadingRows label="Loading articles…" />
-              ) : articles.error ? (
-                <Notice urgent action={<Button onPress={keep(v.retry)}>Try again</Button>}>
-                  {toError(articles.error).message}
-                </Notice>
-              ) : !v.hasArticles ? (
+              <Part state={articles} label="Loading articles…" onRetry={v.retry}>
+                {() =>
+                  !v.hasArticles ? (
                 <Notice>{DAILY_WORDS.none}</Notice>
               ) : (
                 <div className="flex min-w-0 flex-col gap-5">
@@ -230,7 +223,7 @@ export function RecordView({ volume, issue }: { volume: number; issue: number })
                   )}
                 </div>)
                 }
-              </Held>
+              </Part>
             </RecordSection>
             {m.files.length > 0 && (
               <RecordSection title={DAILY_WORDS.files}>

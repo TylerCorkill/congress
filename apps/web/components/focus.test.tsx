@@ -195,8 +195,12 @@ describe('a bill', () => {
     // the actions arrive with no vote among them, so "The vote" and its button are gone
     failing = false;
     await press(1);
-    await gone();
+    await waitFor(() => expect(screen.getAllByRole('button', { name: 'Try again' })).toHaveLength(1));
     expect(focused()).toHaveAttribute('id', 'bill-votes');
+    // the actions alone were read again: "What it would do" is asked for by its own button
+    await press(0);
+    await gone();
+    expect(focused()).toHaveTextContent('It does a thing.');
   });
 });
 

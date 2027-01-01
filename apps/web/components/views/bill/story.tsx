@@ -42,6 +42,8 @@ import { VoteChart } from '../../charts/billCharts';
 import { KeyRequired } from '../../page';
 import { Loading } from '../../ui';
 import { useOpenTab } from './openTab';
+import type { Keep } from '../../keepFocus';
+import { Part } from '../../refreshFailed';
 
 // The bill page's three sections: "What it would do", "The vote" and "How it got here". What
 // they say and when comes from @congress/core/views/bill.
@@ -63,22 +65,28 @@ export function WouldSection({
   tab,
   setTab,
   onRetry,
+  keep,
 }: {
   would: WhatItWouldDo;
   summariesHref: string;
   tab: BillTab;
   setTab: (t: BillTab) => void;
   onRetry: () => void;
+  /** Holds the keyboard's place round the section, which a second try can leave empty. */
+  keep?: Keep;
 }) {
   const open = useOpenTab(tab, setTab);
   if (would.status === 'none') return null;
   return (
     <RecordSection title={BILL_SECTIONS.would}>
-      {would.status === 'loading' ? (
-        <LoadingRows label={sectionLoading(BILL_SECTIONS.would)} />
-      ) : would.status === 'error' ? (
-        <Failed title={SUMMARY_FAILED} error={would.error} onRetry={onRetry} />
-      ) : (
+      <Part
+        state={{ loading: would.status === 'loading', error: would.status === 'error' ? would.error : would.refreshError, data: would.status === 'ready' ? would.text : undefined }}
+        title={SUMMARY_FAILED}
+        label={sectionLoading(BILL_SECTIONS.would)}
+        onRetry={would.retry ?? onRetry}
+        keep={keep}
+      >
+        {() => (
         <div className="flex flex-col gap-3">
           <p className="m-0 max-w-[38em] font-serif text-reading wrap-break-word text-pretty">{would.text}</p>
           <p className="m-0 text-small text-muted">{WOULD_SOURCE[would.source!]}</p>
@@ -88,7 +96,8 @@ export function WouldSection({
             </Link>
           )}
         </div>
-      )}
+        )}
+      </Part>
     </RecordSection>
   );
 }
@@ -200,6 +209,7 @@ export function StorySection({
   stepsLabel,
   rows,
   congress,
+  keep,
   children,
 }: {
   status: 'loading' | 'error' | 'ready';
@@ -209,17 +219,15 @@ export function StorySection({
   stepsLabel: string;
   rows: BillActionRow[];
   congress: number;
+  keep?: Keep;
   /** After the list: the progress and amendments chart. */
   children?: ReactNode;
 }) {
   const [all, setAll] = useState(false);
   return (
     <RecordSection title={BILL_SECTIONS.story}>
-      {status === 'loading' ? (
-        <LoadingRows label={sectionLoading(BILL_SECTIONS.story)} />
-      ) : status === 'error' ? (
-        <Failed title={ACTIONS_FAILED} error={error} onRetry={onRetry} />
-      ) : (
+      <Part state={{ loading: status === 'loading', error, data: status === 'ready' || undefined }} title={ACTIONS_FAILED} label={sectionLoading(BILL_SECTIONS.story)} onRetry={onRetry} keep={keep}>
+        {() => (
         <div className="flex min-w-0 flex-col gap-6">
           <ProgressSteps steps={steps} aria-label={stepsLabel} />
           {rows.length ? (
@@ -242,7 +250,8 @@ export function StorySection({
           )}
           {children}
         </div>
-      )}
+        )}
+      </Part>
     </RecordSection>
   );
 }

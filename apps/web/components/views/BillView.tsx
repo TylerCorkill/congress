@@ -63,6 +63,7 @@ export function BillView(props: BillParams) {
         actions={b.actions}
         actionsStatus={b.actionsStatus}
         actionsError={b.actionsError}
+        retryActions={b.retryActions}
         arg={b.arg}
         refreshKey={b.refreshKey}
         busy={b.busy}
@@ -77,6 +78,7 @@ function BillPage({
   actions: loaded,
   actionsStatus,
   actionsError,
+  retryActions,
   arg,
   refreshKey,
   busy,
@@ -88,6 +90,7 @@ function BillPage({
   actions: BillAction[] | undefined;
   actionsStatus: 'loading' | 'error' | 'ready';
   actionsError: unknown;
+  retryActions: () => void;
   arg: BillArg;
   refreshKey: number;
   busy: boolean;
@@ -145,13 +148,13 @@ function BillPage({
           aside={v.facts.length || v.records.length ? <BillFrames facts={v.facts} records={v.records} tab={v.tab} setTab={v.setTab} /> : undefined}
         >
           {/* Each section's "Try again" goes once it loads, and a section can have nothing left to show. */}
-          <Held>{(keep) => <WouldSection would={would} summariesHref={v.tabHref('summaries')} tab={v.tab} setTab={v.setTab} onRetry={keep(onRefresh)} />}</Held>
+          <Held>{(keep) => <WouldSection would={v.tab === 'summaries' ? { ...would, refreshError: undefined } : would} summariesHref={v.tabHref('summaries')} tab={v.tab} setTab={v.setTab} onRetry={onRefresh} keep={keep} />}</Held>
           <Held id="bill-votes" className="scroll-mt-4">
-            {(keep) => <VoteSection section={voteSection} unrecorded={unrecorded} status={actionsStatus} error={actionsError} onRetry={keep(onRefresh)} open={open} setOpen={setOpen} />}
+            {(keep) => <VoteSection section={voteSection} unrecorded={unrecorded} status={actionsStatus} error={actionsError} onRetry={keep(retryActions)} open={open} setOpen={setOpen} />}
           </Held>
           <Held id="bill-actions" className="scroll-mt-4">
             {(keep) => (
-              <StorySection status={actionsStatus} error={actionsError} onRetry={keep(onRefresh)} steps={v.steps} stepsLabel={`Progress of ${name}`} rows={rows} congress={congress}>
+              <StorySection status={actionsStatus} error={actionsError} onRetry={retryActions} keep={keep} steps={v.steps} stepsLabel={`Progress of ${name}`} rows={rows} congress={congress}>
                 <ProgressCard bill={bill} actions={uniqActions} stages={v.stages} progress={v.progress} amendments={amendmentsQ} />
               </StorySection>
             )}

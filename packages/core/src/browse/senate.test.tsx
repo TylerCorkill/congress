@@ -303,3 +303,30 @@ describe('useTreaty', () => {
     expect(result.current.m).toBeUndefined();
   });
 });
+
+describe('useNomination after a refresh that partly fails', () => {
+  test('a position keeps the names read before, and a list of committees is told of with what is kept', async () => {
+    const names = (first: string) => ({ body: { nominees: [{ firstName: first }] } });
+    stub = stubFetch({ ...nomRoutes(), [`${N}/1`]: names('Jane'), [`${N}/2`]: { status: 500, body: { error: 'x' } } });
+    const { result } = renderHookWithStore(() => useNomination({ congress: 119, id: '1272-5' }));
+    await waitFor(() => expect(result.current.nominees).toHaveLength(2));
+    await waitFor(() => expect(result.current.m!.linked[0]!.items).toHaveLength(1));
+    const down = { status: 500, body: { error: 'down' } };
+    stub.set({ [`${N}/1`]: down, [`${N}/committees`]: down });
+    act(() => {
+      result.current.positions.retry!();
+      result.current.refresh();
+    });
+    await waitFor(() => expect(result.current.nominees[0]!.failed).toBe(true));
+    expect(result.current.nominees[0]!.people.map((p) => p.name)).toEqual(['Jane']);
+    expect(result.current.nominees[1]).toMatchObject({ failed: true, people: [] });
+    await waitFor(() => expect(result.current.failures).toMatchObject([{ title: 'Committees', kept: true }]));
+  });
+});
+
+test('a position of 1,000 or more says its number with a comma', async () => {
+  stub = stubFetch({ ...nomRoutes(), [N]: { body: nomination({ nominees: [{ ordinal: 1, nomineeCount: 5000 }] }) } });
+  const { result } = renderHookWithStore(() => useNomination({ congress: 119, id: '1272-5' }));
+  await waitFor(() => expect(result.current.nominees).toHaveLength(1));
+  expect(result.current.nominees[0]!.sub).toBe('5,000 nominees');
+});

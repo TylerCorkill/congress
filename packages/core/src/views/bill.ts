@@ -186,6 +186,9 @@ export type WhatItWouldDo = {
   text?: string;
   /** The summary is cut short, or is one of several: link to the Summaries tab. */
   more: boolean;
+  /** With the status 'ready', a refresh failed: the text is the last one read. */
+  refreshError?: unknown;
+  retry?: () => void;
 };
 
 // Refetch a query (past the proxy's cache) each time the page is refreshed.
@@ -218,7 +221,8 @@ export function useWhatItWouldDo(bill: BillDetail, arg: BillArg, refreshKey = 0)
   useRefetchOn(refreshKey, titles);
 
   if (demoKey) return { status: 'none', more: false };
-  if (excerpt?.text) return { status: 'ready', source: 'crs', text: excerpt.text, more: excerpt.more || list!.length > 1 };
+  const stale = (q: { isError: boolean; error?: unknown; refetch: () => unknown }) => (q.isError ? { refreshError: q.error, retry: () => void q.refetch() } : {});
+  if (excerpt?.text) return { status: 'ready', source: 'crs', text: excerpt.text, more: excerpt.more || list!.length > 1, ...stale(summaries) };
   if (!noSummary) return summaries.isError && !summaries.isFetching ? { status: 'error', error: toError(summaries.error), more: false } : { status: 'loading', more: false };
   const loaded = titles.currentData;
   if (!loaded) {
@@ -226,7 +230,7 @@ export function useWhatItWouldDo(bill: BillDetail, arg: BillArg, refreshKey = 0)
     return bill.title ? { status: 'ready', source: 'display-title', text: bill.title, more: false } : { status: 'none', more: false };
   }
   const official = officialTitle(loaded.titles);
-  return official && !sameText(official, bill.title ?? '') ? { status: 'ready', source: 'official-title', text: official, more: false } : { status: 'none', more: false };
+  return official && !sameText(official, bill.title ?? '') ? { status: 'ready', source: 'official-title', text: official, more: false, ...stale(titles) } : { status: 'none', more: false };
 }
 
 // ---------- the vote to show ----------
@@ -397,10 +401,7 @@ export function useBill({ congress, type, number }: BillParams) {
     true,
     refreshKey,
   );
-  // Keep showing the last actions while a refresh reloads them.
-  const [kept, setKept] = useState<BillAction[]>();
-  if (actionsQ.data && actionsQ.data !== kept) setKept(actionsQ.data);
-  const actions = actionsQ.data ?? kept;
+  const actions = actionsQ.data;
 
   const bill = billQ.data?.bill;
   const status: 'loading' | 'error' | 'ready' =
@@ -415,10 +416,12 @@ export function useBill({ congress, type, number }: BillParams) {
     actions,
     /** The actions alone, for a page that shows the bill before they arrive. */
     actionsStatus: (actions ? 'ready' : actionsQ.error ? 'error' : 'loading') as 'loading' | 'error' | 'ready',
+    /** With the status 'ready', a refresh of the actions failed. */
     actionsError: actionsQ.error,
     refreshKey,
-    /** A refresh failed: the bill and its actions on screen are the last ones read. */
-    refreshError: bill && actions ? billQ.error || actionsQ.error : undefined,
+    /** A refresh failed: the bill on screen is the last one read. */
+    refreshError: bill ? billQ.error : undefined,
+    retryActions: actionsQ.retry!,
     busy: billQ.isFetching || actionsQ.loading || !!actionsQ.refreshing,
     onRefresh: () => {
       refresh();
