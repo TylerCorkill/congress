@@ -43,7 +43,7 @@ export const fingerprintGET = (req: Request, congress: string, keepAlive: (p: Pr
 /**
  * The bills of a Congress whose titles match ?q=, a page at a time (?offset=, ?limit= up to 50):
  * {congress, total, closest, bills}, or 202 {building, done, total} while the Congress's list is
- * being read (titles.ts). Only ?fresh=1 reads it again.
+ * being read (titles.ts). Only ?fresh=1 reads it again before it expires, and not within half an hour.
  */
 export const titleSearchGET = (req: Request, congress: string, keepAlive: (p: Promise<unknown>) => void) =>
   serve(req, async () => titleSearch(int(congress), parseQuery(search(req)), keepAlive));

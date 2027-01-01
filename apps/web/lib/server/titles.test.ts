@@ -100,10 +100,35 @@ describe('title search', () => {
     later(1);
     expect((await search('q=act')).status).toBe(202);
     await built();
+    later(SHORT_TTL);
     expect((await search('q=act&fresh=1')).status).toBe(202);
     await built();
     expect(calls).toHaveLength(6);
     expect((await ready('q=act', '118')).header('X-Cache-TTL')).toBe(String((30 * DAY) / 1000));
+  });
+
+  test('?fresh=1 is ignored while the list is under half an hour old', async () => {
+    const calls = upstream(() => [bill(1)]);
+    await ready('q=act');
+    later(SHORT_TTL - 1);
+    expect((await search('q=act&fresh=1')).status).toBe(200);
+    expect(building).toHaveLength(0);
+    expect(calls).toHaveLength(2);
+    later(1);
+    expect((await search('q=act&fresh=1')).status).toBe(202);
+    await built();
+    expect(calls).toHaveLength(4);
+  });
+
+  test('a past Congress’s list from before it ended is read once more', async () => {
+    const calls = upstream(() => [bill(1)]);
+    await ready('q=act');
+    jest.setSystemTime(Date.UTC(2027, 0, 5));
+    expect((await search('q=act')).status).toBe(202);
+    await built();
+    later(29 * DAY);
+    expect((await search('q=act')).status).toBe(200);
+    expect(calls).toHaveLength(4);
   });
 
   test('an empty Congress, kept only half an hour', async () => {

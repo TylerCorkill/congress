@@ -8,7 +8,7 @@ import { FIRST_CONGRESS } from '@congress/core/fingerprint';
 import { currentCongress } from '@congress/core/format';
 import { prepareTitles, searchesTitles } from '@congress/core/titleSearch';
 import { cachedOrBuilding, newBuilds, type Build } from './build';
-import { MINUTE } from './cache';
+import { MINUTE, readCached } from './cache';
 import { isDemoKey } from './congress';
 import { HttpError } from './errors';
 import { throttled } from './fingerprint';
@@ -130,7 +130,8 @@ const whole = (s: string | undefined, fallback: number) => {
 /**
  * The route's answer: a page of the bills whose titles match q (a Fetched, with listed: how
  * many bills the Congress's list holds), or a
- * FingerprintPending while the Congress's list is being read. fresh reads it again.
+ * FingerprintPending while the Congress's list is being read. fresh reads it again, unless it
+ * was read within SHORT_TTL.
  */
 export async function titleSearch(
   c: number,
@@ -143,7 +144,10 @@ export async function titleSearch(
   }
   const query = q.slice(0, MAX_QUERY);
   if (!searchesTitles(query)) throw new HttpError(400, 'Type at least 3 letters or numbers to search titles');
-  const list = await cachedOrBuilding(builds, { id: c, key: titlesKey(c), fresh: fresh === '1', keepAlive, build: (b) => buildTitles(c, b), usable });
+  // Anyone can ask for ?fresh=1, and a list costs some 85 of the key's requests: not within
+  // SHORT_TTL of the last one.
+  const again = fresh === '1' && !(await readCached(titlesKey(c), SHORT_TTL));
+  const list = await cachedOrBuilding(builds, { id: c, key: titlesKey(c), fresh: again, keepAlive, build: (b) => buildTitles(c, b), usable });
   if (!('kind' in list)) return list;
   const all = (list.body as TitleList).bills;
   const { bills, closest } = prepareTitles(all)(query);
