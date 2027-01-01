@@ -430,3 +430,23 @@ describe('MemberScreen details', () => {
     expect(navigator.push).toHaveBeenLastCalledWith(expect.not.stringContaining('fp='), expect.anything());
   });
 });
+
+describe('MemberScreen after a refresh that failed', () => {
+  test.each([
+    ['the member', M],
+    ['the list', `${M}/sponsored-legislation`],
+  ])('keeps the page when %s cannot be read again, says so, and trying again clears it', async (_, path) => {
+    stub = stubFetch(routes());
+    await renderWithStore(<MemberScreen {...props()} />);
+    await waitFor(() => expect(screen.getAllByTestId('bill-row').length).toBeGreaterThan(0));
+    stub.set({ [path]: { status: 500, body: { error: 'Upstream is down' } } });
+    await scrollAndRefresh(screen, act);
+    expect(await screen.findByText('Couldn’t refresh')).toBeTruthy();
+    expect(screen.getByText('At a glance')).toBeTruthy();
+    expect(screen.getAllByTestId('bill-row').length).toBeGreaterThan(0);
+    expect(screen.queryByText('These bills can’t be shown')).toBeNull();
+    stub.set(routes());
+    await fireEvent.press(screen.getAllByRole('button', { name: 'Try again' })[0]);
+    await waitFor(() => expect(screen.queryByText('Couldn’t refresh')).toBeNull());
+  });
+});

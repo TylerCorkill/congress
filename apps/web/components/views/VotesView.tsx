@@ -11,7 +11,7 @@ import { CHAMBER_COLOR, CHAMBER_MAP_LEGEND, partyLinePoints, voteMarginBars, vot
 import { MarginBars, PartyMap } from '../charts/viz';
 import { Held, keepOnClick, keptRing, useKeptFocus, type Keep } from '../keepFocus';
 import { ChartFigure, CongressPicker, KeyRequired, LegendItems, ListHeader, ListPage, MoreFilters } from '../page';
-import { NothingYet } from '../ui';
+import { PreviousLink } from '../ui';
 
 // /votes: House and Senate roll calls of one session. The data, the words and the actions
 // come from useVotesView (@congress/core/views/votes), which the phone app draws too: the
@@ -72,16 +72,19 @@ export function VotesView(props: VotesParams) {
         <VoteFilters v={v} session={props.session} keep={keep} />
         {/* Always here, so that a screen reader hears it change. */}
         <p ref={line} tabIndex={-1} role="status" className={`num m-0 text-muted empty:sr-only ${keptRing}`}>
-          {v.countLine}
+          {/* An empty list's words are here: the line keeps the focus, so it has to show something. */}
+          {loading || v.page.length ? v.countLine : (v.notYet?.words ?? v.emptyText)}
         </p>
         {loading ? (
           <LoadingRows rows={6} label="Loading roll calls…" />
         ) : v.page.length ? (
           <VoteList votes={v.items.map(listVote)} />
-        ) : v.notYet ? (
-          <NothingYet {...v.notYet} keep={keep} />
         ) : (
-          <Empty>{v.emptyText}</Empty>
+          v.notYet && (
+            <div>
+              <PreviousLink to={v.notYet.previous} keep={keep} />
+            </div>
+          )
         )}
         {!loading && <Pager offset={v.offset} size={v.pageSize} total={v.sorted.length} hrefFor={v.pageHref} />}
       </RecordSection>

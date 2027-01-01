@@ -17,6 +17,7 @@ import {
 } from '@congress/ui';
 import { KeyRequired, SourceCard } from '../page';
 import { Empty, ErrorBox, Loading } from '../ui';
+import { KeptRecord } from '../refreshFailed';
 import { VoteBody } from './votes/parts';
 
 // A member's page. The member, their lists and the fingerprint's data come from useMember /
@@ -94,7 +95,7 @@ export function MemberView(props: MemberParams) {
     ) : undefined;
 
   return (
-    <>
+    <KeptRecord error={v.refreshError} onRetry={v.refresh}>
       <RecordHero
         number={seat}
         title={name}
@@ -142,7 +143,7 @@ export function MemberView(props: MemberParams) {
                       </>
                     ) : listQ.isFetching && !listQ.data ? (
                       <LoadingRows rows={6} label="Loading bills…" />
-                    ) : listQ.error ? (
+                    ) : listQ.error && !listQ.currentData ? (
                       <Notice urgent title="These bills can’t be shown" action={<Button onPress={keep(() => void listQ.refetch())}>Try again</Button>}>
                         {toError(listQ.error).message}
                       </Notice>
@@ -184,7 +185,7 @@ export function MemberView(props: MemberParams) {
         </DetailLayout>
         <SourceCard apiPath={`member/${id}`} />
       </VoteBody>
-    </>
+    </KeptRecord>
   );
 }
 

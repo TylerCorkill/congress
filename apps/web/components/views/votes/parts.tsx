@@ -24,6 +24,7 @@ import {
 } from '@congress/core/memberList';
 import { memberHref } from '@congress/core/routes';
 import { voteOutcome, type PartyTotals, type VoteCast, type VoteFact, type VoteMember } from '@congress/core/votes';
+import { RefreshNotice } from '../../refreshFailed';
 
 // Pieces shared by the roll-call pages (/vote/senate/..., /house-vote/...) and the Votes list.
 
@@ -206,7 +207,12 @@ export function VoteActions({ roll, last, href, source, sourceLabel }: { roll: n
 
 // Everything under the band, spaced as on every record page (on top of <main>'s own gap).
 export function VoteBody({ children }: { children: ReactNode }) {
-  return <div className="flex flex-col gap-11.5 pt-3 pb-3 tablet:gap-13 tablet:pt-6 tablet:pb-6 desktop:gap-15 desktop:pt-8.5 desktop:pb-9">{children}</div>;
+  return (
+    <div className="flex flex-col gap-11.5 pt-3 pb-3 tablet:gap-13 tablet:pt-6 tablet:pb-6 desktop:gap-15 desktop:pt-8.5 desktop:pb-9">
+      <RefreshNotice />
+      {children}
+    </div>
+  );
 }
 
 // "How the House voted" (split sentence, totals, then children: the seat chart's place)

@@ -9,6 +9,7 @@ import { SeatChart } from '../../charts/seats';
 import { SourceCard } from '../../page';
 import { MemberVoteList, VoteActions, VoteBody, VoteOverview, VotePending } from '../../views/votes/parts';
 import { Held, useLandFocus } from '../../keepFocus';
+import { KeptRecord } from '../../refreshFailed';
 
 // Votes section detail pages: House roll calls (Senate roll calls: components/views/SenateVoteView.tsx).
 // Routes mirror the congress.gov API path (app/nomination/[congress]/[id], ...), so apiHref() links straight here.
@@ -36,7 +37,7 @@ export function HouseVoteView(props: { congress: number; session: 1 | 2; roll: n
   }
 
   return (
-    <>
+    <KeptRecord error={h.q.error} onRetry={h.q.refetch}>
       <RecordHero
         number={number}
         title={h.title}
@@ -53,18 +54,19 @@ export function HouseVoteView(props: { congress: number; session: 1 | 2; roll: n
           <Held>
             {(keep) =>
               members.isLoading ? (
-            <LoadingRows label="Loading how members voted" />
-          ) : members.data ? (
-            <MemberVoteList key={h.apiPath} members={members.data.members} />
-          ) : (
-            <Notice urgent title="Member votes can’t be shown" action={<Button onPress={keep(() => void members.refetch())}>Try again</Button>}>
-              {toError(members.error || 'Member votes unavailable.').message}
-            </Notice>)
+                <LoadingRows label="Loading how members voted" />
+              ) : members.data ? (
+                <MemberVoteList key={h.apiPath} members={members.data.members} />
+              ) : (
+                <Notice urgent title="Member votes can’t be shown" action={<Button onPress={keep(() => void members.refetch())}>Try again</Button>}>
+                  {toError(members.error || 'Member votes unavailable.').message}
+                </Notice>
+              )
             }
           </Held>
         </RecordSection>
         <SourceCard apiPath={h.apiPath} />
       </VoteBody>
-    </>
+    </KeptRecord>
   );
 }

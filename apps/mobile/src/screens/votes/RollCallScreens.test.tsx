@@ -467,3 +467,24 @@ describe('parts', () => {
   });
 
 });
+
+describe('a roll call after a refresh that failed', () => {
+  const down = { status: 500, body: { error: 'Upstream is down' } };
+  const S = '/api/vote/senate/119/2/301';
+  const H = '/api/cg/house-vote/119/2/355';
+  test.each([
+    ['Senate', S, senateVote301(), <SenateVoteScreen key="s" congress={119} session={2} roll={301} />],
+    ['House', H, houseVoteEnvelope(houseVote355()), <HouseVoteScreen key="h" congress={119} session={2} roll={355} />],
+  ])('%s: the vote stays, it says so, and trying again clears it', async (chamber, path, body, screenOf) => {
+    stub = stubFetch({ [path]: { body } });
+    await renderWithStore(screenOf, { config: { demoKey: true } });
+    await screen.findByText(`How the ${chamber} voted`);
+    stub.set({ [path]: down });
+    await scrollAndRefresh(screen, act);
+    expect(await screen.findByText('Couldn’t refresh')).toBeTruthy();
+    expect(screen.getByText(`How the ${chamber} voted`)).toBeTruthy();
+    stub.set({ [path]: { body } });
+    await fireEvent.press(screen.getAllByRole('button', { name: 'Try again' })[0]);
+    await waitFor(() => expect(screen.queryByText('Couldn’t refresh')).toBeNull());
+  });
+});

@@ -4,6 +4,7 @@ import { act, renderWithStore, screen, within } from '@congress/test-utils/rende
 import { rollCall } from '@congress/test-utils/fixtures/senate';
 import * as detailHooks from '@congress/core/browse/details';
 import type { RowConfig } from '@congress/core/browse/rows';
+import { VoteBody } from '../../views/votes/parts';
 import { ActionsPanel, ListPanel, Main, PanelState, RollCallsPanel, SubList } from './shared';
 
 jest.mock('@congress/core/browse/details', () => ({
@@ -257,5 +258,21 @@ describe('SubList', () => {
     expect(screen.queryByText('Item 10')).toBeNull();
     expect(screen.getByRole('link', { name: 'Older' })).toHaveAttribute('href', '/p?o=50');
     expect(screen.queryByRole('link', { name: 'Newer' })).toBeNull();
+  });
+});
+
+describe('Main after a refresh that failed', () => {
+  test('keeps the record, says so and offers to try again', async () => {
+    const refetch = jest.fn();
+    renderWithStore(
+      <Main q={{ isLoading: false, data: 'the record', error: { status: 500, data: { error: 'Upstream is down' } }, refetch }} msg="m" notFound="Nope">
+        {(d) => <VoteBody>{d}</VoteBody>}
+      </Main>,
+    );
+    expect(screen.getByText('the record')).toBeInTheDocument();
+    expect(screen.getByRole('alert')).toHaveTextContent('Couldn’t refresh');
+    expect(screen.getByRole('alert')).toHaveTextContent('Upstream is down');
+    await userEvent.setup().click(screen.getByRole('button', { name: 'Try again' }));
+    expect(refetch).toHaveBeenCalled();
   });
 });

@@ -12,6 +12,7 @@ import { useAppDispatch } from '../store';
 import { treatyHref } from './collections';
 import { firstDate, opts, refetchAll, run, useAll, type RecordGroup, type RecordLink } from './details';
 import { factDate, pageFacts, pageHistory, stepDate, type PageStep } from './recordPage';
+import type { Pagination } from '@congress/api/types';
 
 // The Senate section's detail pages: /nomination/{congress}/{id} and
 // /treaty/{congress}/{number}[/{suffix}] (#4 NominationDetail, Treaty). Web views:
@@ -79,16 +80,21 @@ export function useNomination({ congress, id }: { congress: number; id: string }
       /* v8 ignore next */
       const list = nom?.nominees || [];
       const load = async (p: (typeof list)[number]) => {
+        // whether the last page read says there is another
+        let more = false;
         try {
           const names = await allPages(
             (offset, limit) =>
               run<G.GetNomineesForNominationPositionApiResponse>(dispatch, api.endpoints.getNomineesForNominationPosition.initiate({ ...arg, ordinal: Number(p.ordinal), offset, limit }, opts(n))),
-            (r) => r.nominees,
+            (r) => {
+              more = !!(r.pagination as Pagination | undefined)?.next;
+              return r.nominees;
+            },
             { maxPages: NOMINEE_PAGES, signal },
           );
-          return { ...p, list: names, failed: false };
+          return { ...p, list: names, failed: false, more };
         } catch {
-          return { ...p, list: [], failed: true };
+          return { ...p, list: [], failed: true, more: false };
         }
       };
       const loaded = new Array<Awaited<ReturnType<typeof load>>>(list.length);
@@ -186,6 +192,8 @@ export function useNomination({ congress, id }: { congress: number; id: string }
     title: p.positionTitle || 'Position',
     /** Its names didn't load (refresh tries again). */
     failed: p.failed,
+    /** It has more names than were read. */
+    cut: p.more,
     sub: join(p.organization, Number(p.nomineeCount) > 1 && `${p.nomineeCount} nominees`),
     people: p.list.map((x) => ({
       name: [x.prefix, x.firstName, x.middleName, x.lastName, x.suffix].filter(Boolean).join(' '),

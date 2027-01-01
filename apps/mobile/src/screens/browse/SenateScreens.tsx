@@ -115,6 +115,11 @@ function Nominees({ positions, onRetry }: { positions: Position[]; onRetry: () =
                 {p.sub}
               </Text>
             ) : null}
+            {p.cut ? (
+              <Text token="small" tone="muted">
+                Showing the first {p.people.length.toLocaleString('en-US')} names
+              </Text>
+            ) : null}
             {p.failed ? (
               <Notice urgent action={<Button onPress={onRetry}>Try again</Button>}>
                 The names could not be loaded.

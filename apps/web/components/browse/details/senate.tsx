@@ -1,7 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { useNomination, useTreaty } from '@congress/core/browse/senate';
 import { Button, DetailLayout, Frame, LoadingRows, Notice, ProgressSteps, RecordHero, RecordSection, cx, type ProgressStep } from '@congress/ui';
 import { SafeHtml } from '../../ui';
@@ -74,6 +75,47 @@ function Failures({ list }: { list: ReturnType<typeof useNomination>['failures']
 }
 
 // The names under each position.
+// A military list runs to thousands of names, and drawing 10,000 of them holds up the page for
+// a fifth of a second on a fast computer and most of one on a slow phone: the first 100 come first.
+const FIRST_NAMES = 100;
+
+function Names({ people, cut }: { people: ReturnType<typeof useNomination>['nominees'][number]['people']; cut: boolean }) {
+  const [all, setAll] = useState(false);
+  const list = useRef<HTMLUListElement>(null);
+  const shown = all ? people : people.slice(0, FIRST_NAMES);
+  const total = `${cut ? 'the first ' : ''}${people.length.toLocaleString('en-US')}`;
+  // The button goes away when pressed, so the focus moves on to the first name it adds.
+  const showAll = () => {
+    flushSync(() => setAll(true));
+    (list.current!.children[FIRST_NAMES] as HTMLElement).focus();
+  };
+  return (
+    <>
+      {(cut || people.length > FIRST_NAMES) && (
+        <p role="status" className="m-0 text-muted">
+          Showing {shown.length.toLocaleString('en-US')} of {total} names
+        </p>
+      )}
+      <ul ref={list} className="m-0 list-none columns-1 gap-x-12 p-0 tablet:columns-2">
+        {shown.map((x, j) => (
+          // focusable from code only, for "Show all"
+          <li key={j} tabIndex={-1} className="break-inside-avoid border-b border-line py-2">
+            <span className="block font-serif text-item">{x.name}</span>
+            {(x.where || x.vice) && <span className="block text-small text-muted">{[x.where, x.vice].filter(Boolean).join(' · ')}</span>}
+          </li>
+        ))}
+      </ul>
+      {shown.length < people.length && (
+        <p className="m-0">
+          <Button variant="primary" onPress={showAll}>
+            Show {cut ? '' : 'all '}{total}
+          </Button>
+        </p>
+      )}
+    </>
+  );
+}
+
 function Nominees({ positions, onRetry }: { positions: ReturnType<typeof useNomination>['nominees']; onRetry: () => void }) {
   return (
     <div className="flex min-w-0 flex-col gap-8">
@@ -86,14 +128,7 @@ function Nominees({ positions, onRetry }: { positions: ReturnType<typeof useNomi
               The names could not be loaded.
             </Notice>
           ) : p.people.length ? (
-            <ul className="m-0 list-none columns-1 gap-x-12 p-0 tablet:columns-2">
-              {p.people.map((x, j) => (
-                <li key={j} className="break-inside-avoid border-b border-line py-2">
-                  <span className="block font-serif text-item">{x.name}</span>
-                  {(x.where || x.vice) && <span className="block text-small text-muted">{[x.where, x.vice].filter(Boolean).join(' · ')}</span>}
-                </li>
-              ))}
-            </ul>
+            <Names people={p.people} cut={p.cut} />
           ) : (
             <p className="m-0 text-muted">No names are listed.</p>
           )}

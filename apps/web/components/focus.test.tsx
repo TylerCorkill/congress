@@ -8,6 +8,7 @@ import { fingerprint } from '@congress/test-utils/fixtures/fingerprint';
 import { houseVoteEnvelope, houseVoteListItem, houseVoteMembersEnvelope, houseVotesEnvelope } from '@congress/test-utils/fixtures/houseVotes';
 import { memberEnvelope, memberListItem, membersEnvelope, sponsoredEnvelope, sponsoredItem } from '@congress/test-utils/fixtures/members';
 import { rollCall, senateVoteList, senateVoteListEmpty } from '@congress/test-utils/fixtures/senate';
+import { congressApi } from '@congress/api/generated';
 import { currentCongress, ordinal } from '@congress/core/format';
 import { parseBillsParams, parseMembersParams, parseVotesParams } from '@congress/core/routeParams';
 import type { SearchParams } from '@congress/core/params';
@@ -90,7 +91,9 @@ describe('Bills', () => {
     press(await screen.findByRole('link', { name: before }));
     view.rerender(<BillsView {...parseBillsParams({ congress: String(C - 1) })} />);
     await screen.findByText('No bills match these filters.');
+    // that Congress has nothing either: the focused line says so, where it can be seen
     expect(focused()).toHaveAttribute('role', 'status');
+    expect(focused()).toHaveTextContent('No bills match these filters.');
   });
 });
 
@@ -244,6 +247,8 @@ describe('Votes', () => {
     press(await screen.findByRole('link', { name: before }));
     view.rerender(votes({ congress: String(C - 1) }));
     expect(focused()).toHaveAttribute('role', 'status');
+    // that Congress has nothing either: the focused line says so, where it can be seen
+    await waitFor(() => expect(focused()).toHaveTextContent('No roll calls match.'));
   });
 });
 
@@ -255,6 +260,24 @@ describe('Search', () => {
     view.rerender(<SearchView q="wyden" congress={C - 1} />);
     await screen.findByRole('heading', { name: /Members/ });
     expect(focused()).toHaveTextContent('Members of the');
+  });
+});
+
+describe('a record kept through a failed refresh', () => {
+  test('"Try again" in its notice keeps the focus under the title', async () => {
+    let calls = 0;
+    const M = '/api/cg/member/W000779';
+    stub = stubFetch({
+      [M]: () => (++calls === 2 ? down : { body: memberEnvelope() }),
+      [`${M}/sponsored-legislation`]: { body: sponsoredEnvelope([sponsoredItem()]) },
+    });
+    const view = renderWithStore(<MemberView id="W000779" tab="sponsored" offset={0} fp={0} />);
+    await screen.findAllByTestId('bill-row');
+    void view.store.dispatch(congressApi.endpoints.getMemberByBioguideId.initiate({ bioguideId: 'W000779' }, { forceRefetch: true }));
+    await screen.findByText('Couldn’t refresh');
+    await tryAgain();
+    await gone();
+    focused();
   });
 });
 

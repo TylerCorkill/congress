@@ -1,6 +1,8 @@
 import { afterAll, afterEach, beforeAll, describe, expect, jest, test } from '@jest/globals';
 import userEvent from '@testing-library/user-event';
-import { renderWithStore, screen, waitFor, within } from '@congress/test-utils/render';
+import { act, renderWithStore, screen, waitFor, within } from '@congress/test-utils/render';
+import { congressApi } from '@congress/api/generated';
+import { senateApi } from '@congress/core/store/senateApi';
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import { rollCall, senateVote301, senateVoteList, senateVoteListItem, voteMember } from '@congress/test-utils/fixtures/senate';
 import { billDetail, billEnvelope } from '@congress/test-utils/fixtures/bills';
@@ -53,6 +55,17 @@ const band = () => screen.getByRole('heading', { level: 1 }).closest('[data-band
 // `yes` Republicans and `no` Democrats.
 const split = (yes: number, no: number) =>
   Array.from({ length: yes + no }, (_, i) => voteMember({ name: `S${i}`, lastName: `S${i}`, lisId: `S${i}`, bioguideId: undefined, party: i < yes ? 'R' : 'D', vote: i < yes ? 'Yes' : 'No' }));
+
+// Asks again for everything the page has asked for, past the cache, as a refetch does.
+const again = (store: ReturnType<typeof renderWithStore>['store']) =>
+  act(async () => {
+    for (const api of [congressApi, senateApi]) {
+      for (const q of Object.values(store.getState()[api.reducerPath].queries)) {
+        const endpoint = api.endpoints[q!.endpointName as never] as unknown as { initiate: (a: unknown, o: object) => Parameters<typeof store.dispatch>[0] };
+        store.dispatch(endpoint.initiate(q!.originalArgs, { forceRefetch: true, subscribe: false }));
+      }
+    }
+  });
 
 describe('SenateVoteView', () => {
   test('a confirmation: band, actions, totals, seats, parties, facts, members and source', async () => {
@@ -174,5 +187,21 @@ describe('SenateVoteView', () => {
     stub = stubFetch({ [VOTE]: { body: senateVote301() }, [MENU]: { body: senateVoteList() } });
     await user.click(screen.getByRole('button', { name: 'Try again' }));
     expect(await ready()).toBeInTheDocument();
+  });
+});
+
+describe('SenateVoteView after a refresh that failed', () => {
+  test('keeps the vote, says so, and trying again clears it', async () => {
+    const { store } = show();
+    await ready();
+    stub.set({ [VOTE]: { status: 500, body: { error: 'Upstream is down' } } });
+    await again(store);
+    expect(await screen.findByText('Couldn’t refresh')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'How the Senate voted' })).toBeInTheDocument();
+    stub.set({ [VOTE]: { body: senateVote301() } });
+    await userEvent.setup().click(screen.getByRole('button', { name: 'Try again' }));
+    await waitFor(() => expect(screen.queryByText('Couldn’t refresh')).toBeNull());
+    // the button is gone: focus is not dropped on the page
+    await waitFor(() => expect(document.body).not.toHaveFocus());
   });
 });
