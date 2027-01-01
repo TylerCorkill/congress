@@ -31,21 +31,21 @@ describe('party map', () => {
   const points = [
     { d: 0.9, r: 0.9, passed: true, tip: tip('a') },
     { d: 0.1, r: 0.9, passed: false, tip: tip('b') },
-    { d: 0.9, r: 0.1, passed: true, tip: tip('c'), color: 'red' },
+    { d: 0.9, r: 0.1, passed: true, tip: tip('c') },
     { d: 0.1, r: 0.1, passed: false, tip: tip('d') },
     { d: 0.2, r: 0.2, passed: false, tip: tip('e') },
   ];
   const dots = (sc: { marks: Mark[] }) => flat(sc.marks).flatMap((m) => (m.kind === 'circle' ? [m] : []));
-  test('scene: failed drawn last, the caller’s colour and shape, text by default', () => {
-    const sc = partyMapScene({ points: [points[0]!, points[1]!, { ...points[2]!, shape: 'ring' }, { ...points[3]!, color: 'blue', shape: 'solid' }] }, 600);
+  test('scene: failed drawn last, the caller’s shape, in the text colour', () => {
+    const sc = partyMapScene({ points: [points[0]!, points[1]!, { ...points[2]!, shape: 'ring' }, points[3]!] }, 600);
     expect(sc.label).toBe('Each roll call by the share of Democrats and Republicans voting Yea');
     expect([sc.w, sc.h]).toEqual([600, 26 + 430]);
     expect(sc.targets.map((t) => t.pick)).toEqual([0, 2, 1, 3]);
     expect(dots(sc).map((d) => d.style)).toEqual([
       { fill: 'var(--text)', fillOpacity: 0.32, stroke: 'var(--text)', strokeOpacity: 0.7, strokeWidth: 1 },
-      { fill: 'red', fillOpacity: 0, stroke: 'red', strokeWidth: 1.5 },
+      { fill: 'var(--text)', fillOpacity: 0, stroke: 'var(--text)', strokeWidth: 1.5 },
       { fill: 'var(--text)', fillOpacity: 0.32, stroke: 'var(--text)', strokeOpacity: 0.7, strokeWidth: 1 },
-      { fill: 'blue', fillOpacity: 0.7 },
+      { fill: 'var(--text)', fillOpacity: 0.32, stroke: 'var(--text)', strokeOpacity: 0.7, strokeWidth: 1 },
     ]);
     expect(dots(sc)[0]!.r).toBe(4.5);
   });

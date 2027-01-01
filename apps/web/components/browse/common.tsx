@@ -4,9 +4,9 @@ import { RecordList } from '@congress/ui';
 import { useDemoKey } from '@congress/core/store';
 import { PARTY_ONE, STATES, day, join, partyKey, personName } from '@congress/core/format';
 import { memberHref } from '@congress/core/routes';
-import { listRows, meetingStatusTone, recordOf, type RowConfig } from '@congress/core/browse/rows';
+import { listRows, recordOf, type RowConfig } from '@congress/core/browse/rows';
 import { NameColumns } from '../NameColumns';
-import { Empty, Pill } from '../ui';
+import { Empty } from '../ui';
 
 // The web rendering of a Browse list's rows. The rows themselves (RowModel, RowConfig,
 // useRowDetails and the status helpers) are plain data in @congress/core/browse/rows.
@@ -19,7 +19,7 @@ export function ItemList<T, D>({ items, cfg, details, empty = 'Nothing found.' }
   return records.length ? <RecordList records={records} /> : <Empty>{empty}</Empty>;
 }
 
-// ---------- shared row/card pieces ----------
+// ---------- people ----------
 
 type PersonRef = { bioguideId?: string; fullName?: string; firstName?: string; lastName?: string; state?: string; district?: number; party?: string; sponsorshipDate?: string; sponsorshipWithdrawnDate?: string };
 /** Members by name in columns: the party beside the name, then the state and when they joined or withdrew. */
@@ -43,6 +43,3 @@ export function MemberCards({ list = [] }: { list?: PersonRef[] }) {
   );
 }
 
-// ---------- status pills ----------
-
-export const MeetingStatusPill = ({ s }: { s?: string }) => <Pill tone={meetingStatusTone(s)}>{s}</Pill>;

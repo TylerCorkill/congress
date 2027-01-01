@@ -11,7 +11,6 @@ import {
   marginsTable,
   monthBarsScene,
   monthBarsTable,
-  PARTY_MAP_LEGEND,
   partyMapScene,
   partyMapTable,
   RECORD_LEGEND,
@@ -37,19 +36,18 @@ export function PartyMap({
   points,
   onSelect,
   label,
-  legend = PARTY_MAP_LEGEND,
+  legend,
 }: {
   points: PartyPoint[];
   onSelect: (i: number) => void;
   label?: string;
-  /** Legend items; null hides it (when the screen shows its own). */
-  legend?: LegendItem[] | null;
+  legend: LegendItem[];
 }) {
   const [w, onLayout] = useChartWidth();
   const scene = useMemo(() => (w ? partyMapScene({ points, label }, w) : null), [points, label, w]);
   return (
     <>
-      {legend && <Legend items={legend} />}
+      <Legend items={legend} />
       <ChartBox scene={scene} onLayout={onLayout} onPick={onSelect} table={() => partyMapTable({ points })} />
     </>
   );

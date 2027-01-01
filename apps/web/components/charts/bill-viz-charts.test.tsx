@@ -78,26 +78,24 @@ describe('bill charts', () => {
 });
 
 describe('Browse charts', () => {
-  test('PartyMap with and without a legend', async () => {
+  test('PartyMap: the caller’s legend, a click and the table', async () => {
     const onSelect = jest.fn();
     const points = [
       { d: 0.9, r: 0.9, passed: true, tip },
       { d: 0.1, r: 0.8, passed: false, tip },
     ];
     const user = userEvent.setup();
-    const { container, rerender } = render(<PartyMap points={points} onSelect={onSelect} label="Map" />);
+    const { container } = render(<PartyMap points={points} onSelect={onSelect} label="Map" legend={[{ color: 'var(--text)', text: 'Senate' }]} />);
     expect(screen.getByRole('img', { name: 'Map' })).toBeInTheDocument();
     expect(container.querySelector('.chart-legend')).not.toBeNull();
     fireEvent.click(screen.getByRole('img').querySelector('[style*="cursor"]')!);
     expect(onSelect).toHaveBeenCalled();
     expect(await table(user)).toBeInTheDocument();
-    rerender(<PartyMap points={points} onSelect={onSelect} legend={null} />);
-    expect(container.querySelector('.chart-legend')).toBeNull();
   });
 
   test('PartyMap: a click in a crowded corner opens a vote', () => {
     const onSelect = jest.fn();
-    render(<PartyMap points={Array.from({ length: 40 }, (_, i) => ({ d: 1, r: 1 - (i % 4) / 100, passed: true, tip }))} onSelect={onSelect} />);
+    render(<PartyMap points={Array.from({ length: 40 }, (_, i) => ({ d: 1, r: 1 - (i % 4) / 100, passed: true, tip }))} onSelect={onSelect} legend={[]} />);
     const dots = screen.getByRole('img').querySelectorAll('circle');
     expect(dots).toHaveLength(40);
     fireEvent.click(dots[dots.length - 1]!);

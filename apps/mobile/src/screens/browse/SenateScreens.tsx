@@ -49,7 +49,7 @@ export function NominationScreen({ congress, id }: { congress: number; id: strin
                     </PanelState>
                   </RecordSection>
                 )}
-                <RollCallsPanel title="The vote" refs={refs} loading={actions.loading} />
+                <RollCallsPanel title="The vote" refs={refs} />
                 <History title="What the Senate did" state={actions} history={page.history} congress={congress} onRetry={refresh} />
               </DetailLayout>
               <PageEnd more={page.more} apiPath={m.apiPath} />
@@ -196,7 +196,7 @@ export function TreatyScreen({ congress, number, suffix }: { congress: number; n
                   </RecordSection>
                 ) : null}
                 {m.resolution ? <Resolution html={m.resolution} long={m.resolutionLong} /> : null}
-                <RollCallsPanel title="The vote" refs={refs} loading={actions.loading} />
+                <RollCallsPanel title="The vote" refs={refs} />
                 <History title="What the Senate did" state={actions} history={page.history} congress={m.actionsCongress} onRetry={refresh} />
                 {terms.length > 0 && (
                   <RecordSection title="Index terms">

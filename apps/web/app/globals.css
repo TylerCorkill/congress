@@ -90,55 +90,6 @@
 /* ---------- reused primitives ---------- */
 @layer components {
 
-  /* bill / record list rows */
-  .bill-item {
-    display: grid;
-    grid-template-columns: 96px 1fr auto;
-    gap: 4px 16px;
-    padding: 14px 16px;
-    border-top: 1px solid var(--border);
-    align-items: start;
-  }
-  .bill-item:first-child {
-    border-top: none;
-  }
-  .bill-item:hover {
-    background: var(--surface-2);
-  }
-  .bill-item.doc-item {
-    grid-template-columns: 150px 1fr auto;
-  }
-  .bill-num {
-    font-weight: 700;
-    font-variant-numeric: tabular-nums lining-nums;
-    color: var(--accent);
-  }
-  .bill-title {
-    font-weight: 500;
-    color: var(--text);
-    display: block;
-  }
-
-  .person {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 9px 12px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-card);
-    font-size: var(--text-body);
-    color: var(--text);
-  }
-  a.person:hover {
-    text-decoration: none;
-    border-color: var(--accent);
-  }
-  .people {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 8px;
-  }
-
   .legend {
     display: flex;
     gap: 16px;
@@ -186,39 +137,6 @@
     width: 14px;
     height: 14px;
     margin: 0;
-  }
-
-  /* roll-call tally */
-  .tally {
-    width: 100%;
-    border-collapse: collapse;
-    font-variant-numeric: tabular-nums lining-nums;
-    margin: 4px 0 14px;
-  }
-  .tally th,
-  .tally td {
-    text-align: right;
-    padding: 6px 10px;
-    border-bottom: 1px solid var(--border);
-  }
-  .tally th:first-child,
-  .tally td:first-child {
-    text-align: left;
-  }
-  .tally th {
-    color: var(--muted);
-    font-weight: 600;
-    font-size: var(--text-label);
-    line-height: var(--text-label--line-height);
-    text-transform: uppercase;
-    letter-spacing: var(--tracking-caps);
-  }
-  .tally tr:last-child td {
-    border-bottom: none;
-    font-weight: 700;
-  }
-  .tally.plain tr:last-child td {
-    font-weight: inherit;
   }
 
   .summary {
@@ -407,13 +325,6 @@
   }
 
   @media (width < 48rem) {
-    .bill-item,
-    .bill-item.doc-item {
-      grid-template-columns: 1fr auto;
-    }
-    .bill-item .bill-num {
-      grid-column: 1 / -1;
-    }
     .bar-rows {
       grid-template-columns: minmax(0, 1fr) minmax(60px, 35%) max-content;
     }

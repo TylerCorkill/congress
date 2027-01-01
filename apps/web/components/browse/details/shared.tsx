@@ -11,8 +11,7 @@ import { linkCitations } from '@/lib/citations';
 import { toError } from '@congress/core/fetching';
 import { ActionList, Button, LoadingRows, Notice, Pager, PartyVoteTable, RecordHero, RecordSection, VoteTotals } from '@congress/ui';
 import { Empty } from '../../ui';
-import { VoteBreakdown } from '../../votes';
-import { VoteBody } from '../../views/votes/parts';
+import { MemberVoteList, VoteBody } from '../../views/votes/parts';
 import { ItemList } from '../common';
 import { Held, useKeptFocus, useLandFocus, type Keep } from '../../keepFocus';
 import { KeptRecord, Part, type PartState } from '../../refreshFailed';
@@ -166,7 +165,7 @@ function RollCallSummary({ vref }: { vref: VoteRef }) {
           <Button variant="quiet" className="-mx-2 self-start" onPress={() => setOpen((o) => !o)} aria-expanded={open}>
             {open ? 'Hide how each member voted' : 'How each member voted'}
           </Button>
-          {open && <VoteBreakdown data={data} />}
+          {open && <MemberVoteList members={data.members} />}
           {safeUrl(data.source) && (
             <a href={data.source} target="_blank" rel="noopener" className="self-start text-small underline underline-offset-4">
               Official roll call ↗
@@ -179,11 +178,15 @@ function RollCallSummary({ vref }: { vref: VoteRef }) {
 }
 
 // The roll calls a record's actions cite; nothing while there are none.
-export function RollCallsPanel({ title, refs, loading, note }: { title: string; refs: VoteRef[]; loading: boolean; note?: string }) {
-  if (!loading && !refs.length) return null;
+export function RollCallsPanel({ title, refs, note }: { title: string; refs: VoteRef[]; note?: string }) {
+  if (!refs.length) return null;
   return (
     <RecordSection title={title} note={note}>
-      {loading ? <LoadingRows label="Loading the roll calls…" /> : <div className="flex min-w-0 flex-col gap-5">{refs.map((v) => <RollCallSummary key={`${v.chamber}-${v.session}-${v.roll}`} vref={v} />)}</div>}
+      <div className="flex min-w-0 flex-col gap-5">
+        {refs.map((v) => (
+          <RollCallSummary key={`${v.chamber}-${v.session}-${v.roll}`} vref={v} />
+        ))}
+      </div>
     </RecordSection>
   );
 }

@@ -78,19 +78,15 @@ function OfficialLink({ url, label }: { url?: string; label: string }) {
 }
 
 /** The roll calls a record cites; nothing while there are none. */
-export function RollCallsPanel({ title, refs, loading, note }: { title: string; refs: VoteRef[]; loading: boolean; note?: string }) {
-  if (!loading && !refs.length) return null;
+export function RollCallsPanel({ title, refs, note }: { title: string; refs: VoteRef[]; note?: string }) {
+  if (!refs.length) return null;
   return (
     <RecordSection title={title} note={note}>
-      {loading ? (
-        <LoadingRows label="Loading the roll calls…" />
-      ) : (
-        <View style={{ gap: 20 }}>
-          {refs.map((v, i) => (
-            <RollCallSummary key={`${v.chamber}-${v.session}-${v.roll}`} vref={v} first={i === 0} />
-          ))}
-        </View>
-      )}
+      <View style={{ gap: 20 }}>
+        {refs.map((v, i) => (
+          <RollCallSummary key={`${v.chamber}-${v.session}-${v.roll}`} vref={v} first={i === 0} />
+        ))}
+      </View>
     </RecordSection>
   );
 }

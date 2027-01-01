@@ -108,10 +108,10 @@ test('a cited roll call keeps focus', async () => {
   const cited = (over: object) => set(detailHooks.useCitedRollCall, { href: '/vote', title: 'Senate vote 1', tally: undefined, parties: [], neither: '', failure: 'Could not load it.', retry, ...over });
   cited({ error: 'x', isLoading: false });
   const vref = { chamber: 'Senate', congress: 119, session: 1, roll: 1 } as const;
-  const view = renderWithStore(<RollCallsPanel title="Votes" refs={[vref]} loading={false} />);
+  const view = renderWithStore(<RollCallsPanel title="Votes" refs={[vref]} />);
   await press();
   cited({ isLoading: true });
-  view.rerender(<RollCallsPanel title="Votes" refs={[vref]} loading={false} />);
+  view.rerender(<RollCallsPanel title="Votes" refs={[vref]} />);
   expect(focused()).toHaveTextContent('Senate vote 1');
 });
 

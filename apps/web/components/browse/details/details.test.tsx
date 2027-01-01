@@ -7,7 +7,6 @@ import * as committeeHooks from '@congress/core/browse/committees';
 import * as detailHooks from '@congress/core/browse/details';
 import * as recordHooks from '@congress/core/browse/records';
 import { BoundRecordView, CommitteeView, CommunicationView, CrsView, HearingView, MeetingView, PrintView, ReportView, RequirementView } from './index';
-import { factItems, linkedGroups, linkedItem, withSub } from './recordParts';
 
 jest.mock('@congress/core/browse/communication', () => ({ ...jest.requireActual<object>('@congress/core/browse/communication'), useCommunication: jest.fn() }));
 jest.mock('@congress/core/browse/committees', () => ({
@@ -51,15 +50,6 @@ beforeEach(() => mocks.forEach((m) => m.mockReset()));
 
 const set = (fn: unknown, value: unknown) => (fn as jest.Mock).mockReturnValue(value);
 const ok = { isLoading: false, error: undefined };
-
-describe('recordParts', () => {
-  test('helpers build labels, groups and facts', () => {
-    expect(withSub('A')).toBe('A');
-    expect(linkedItem({ label: 'A', sub: 'b', href: '/a' }).href).toBe('/a');
-    expect(linkedGroups([{ section: 'S', items: [{ label: 'A', href: '/a' }] }])[0].section).toBe('S');
-    expect(factItems([{ k: 'a', v: 'b', href: '/x' }, { k: 'c', v: 'd' }])).toHaveLength(2);
-  });
-});
 
 describe('CommunicationView', () => {
   const page = (over = {}) => ({
