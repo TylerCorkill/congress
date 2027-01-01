@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { View } from 'react-native';
+import { Platform, View } from 'react-native';
 import { Image } from 'expo-image';
 import { hasActions, heroTitleSize, portraitAlt, type RecordHeroProps } from './RecordHero.types';
 import { FocusRingColor } from './native/ringColor';
@@ -16,6 +16,10 @@ const PORTRAIT = { phone: 130, tablet: 150, desktop: 170 } as const;
 export function RecordHero({ portrait, ...props }: RecordHeroProps) {
   return portrait?.url ? <PortraitBand key={portrait.url} {...props} url={portrait.url} name={portrait.name} /> : <Band {...props} />;
 }
+
+// Android cuts the serif's descenders off where a line height is tighter than the font's own,
+// as the title's is. The font's own line height keeps them.
+const ownLines = () => (Platform.OS === 'android' ? ({ lineHeight: undefined } as const) : null);
 
 // Holds the one bit of state, so a band without a portrait has none.
 function PortraitBand({ url, name, ...props }: Omit<RecordHeroProps, 'portrait'> & { url: string; name: string }) {
@@ -58,7 +62,7 @@ function Band({ number, title, status, actions, picture }: Omit<RecordHeroProps,
             {number}
           </Text>
         ) : null}
-        <Text token={size} family="serif" tone="onMasthead" accessibilityRole="header" style={{ maxWidth: em(size, 24), textAlign }}>
+        <Text token={size} family="serif" tone="onMasthead" accessibilityRole="header" style={[{ maxWidth: em(size, 24), textAlign }, ownLines()]}>
           {title}
         </Text>
         {status ? (

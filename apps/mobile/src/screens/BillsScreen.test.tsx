@@ -193,7 +193,10 @@ describe('BillsScreen', () => {
   test('a failed list can be tried again', async () => {
     stub = stubFetch({ [`/api/cg/bill/${C}`]: { status: 500, body: { error: 'boom' } } });
     await renderWithStore(<BillsScreen params={params()} />);
-    await screen.findByText(/boom/);
+    // the box sits on the list's gutters, not 16 further in
+    let box = (await screen.findByText(/boom/)).parent;
+    while (box && box.props.accessibilityRole !== 'alert') box = box.parent;
+    expect(box).toHaveStyle({ margin: 0 });
     stub.set(routes());
     await fireEvent.press(screen.getByRole('button', { name: 'Try again' }));
     expect((await screen.findAllByTestId('bill-row')).length).toBeGreaterThan(0);

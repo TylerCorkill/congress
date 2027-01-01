@@ -96,6 +96,8 @@ describe('ShareButton', () => {
     const spy = shareSpy().mockResolvedValue({ action: Share.sharedAction, activityType: undefined });
     await render(<ShareButton href="/bill/119/hr/1" title="HR 1" />);
     expect(screen.getByLabelText('Share')).toBeTruthy();
+    // 44 both ways, not by hit slop alone: Android clips slop to the header's own box
+    expect(screen.getByTestId('share-button')).toHaveStyle({ minWidth: 44, minHeight: 44 });
     await fireEvent.press(screen.getByTestId('share-button'));
     expect(spy).toHaveBeenCalledWith({ url: 'https://api.example.com/bill/119/hr/1', title: 'HR 1' }, expect.anything());
   });

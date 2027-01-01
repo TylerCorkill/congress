@@ -238,7 +238,7 @@ function MemberResults({ members, congress, q }: { members: Members; congress: n
   const demoKey = useDemoKey();
   if (demoKey)
     return (
-      <Notice action={<TextLink href="/members">Browse members by state</TextLink>}>{NEEDS_KEY}</Notice>
+      <Notice action={<TextLink href="/members" alone>Browse members by state</TextLink>}>{NEEDS_KEY}</Notice>
     );
   return <MemberMatches members={members} congress={congress} q={q} />;
 }
@@ -284,7 +284,7 @@ function MemberMatches({ members, congress, q, silent }: { members: Members; con
               }))}
             />
           )}
-          {members.total > members.rows.length ? <TextLink href="/members">Browse all members</TextLink> : null}
+          {members.total > members.rows.length ? <TextLink href="/members" alone>Browse all members</TextLink> : null}
         </Section>
       )}
     </View>
@@ -318,7 +318,7 @@ function Found({ view, readings, congress, q, offset, members, noMember }: Found
         <Notice
           action={
             kind === 'member' ? (
-              <TextLink href="/members">Browse members by state</TextLink>
+              <TextLink href="/members" alone>Browse members by state</TextLink>
             ) : kind ? undefined : (
               <CongressGov q={q} />
             )
@@ -419,7 +419,7 @@ function TitleMatches({ view, q, offset, alone, ledBack }: { view: Exclude<Title
 }
 
 function CongressGov({ q }: { q: string }) {
-  return <TextLink href={congressGovSearch(q)}>{congressGovLabel(q)}</TextLink>;
+  return <TextLink href={congressGovSearch(q)} alone>{congressGovLabel(q)}</TextLink>;
 }
 
 function NoMatch({ q, words }: { q: string; words: string }) {

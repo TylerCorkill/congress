@@ -32,6 +32,9 @@ export { FOLLOW_MS, ROW_SETTLE_MS } from './keepRow';
 // the header itself).
 const FIRST_ROW = { minIndexForVisible: 0 };
 
+// the list already has its gutters; the box's own margin would set it in twice
+const IN_PAGE = { margin: 0 };
+
 export function BillsScreen({ params }: { params: BillsParams }) {
   const t = useTheme();
   const sides = useSideInsets();
@@ -68,7 +71,7 @@ export function BillsScreen({ params }: { params: BillsParams }) {
 
   let empty: ReactNode = null;
   if (v.body === 'loading') empty = <LoadingRows rows={6} label="Loading bills…" />;
-  else if (v.body === 'error') empty = <ErrorBox action={<Button onPress={() => void query.refetch()}>Try again</Button>}>{toError(query.error).message}</ErrorBox>;
+  else if (v.body === 'error') empty = <ErrorBox style={IN_PAGE} action={<Button onPress={() => void query.refetch()}>Try again</Button>}>{toError(query.error).message}</ErrorBox>;
   else if (v.body === 'counting') empty = <LoadingRows rows={6} label={v.countingText} />;
   else if (v.body === 'empty') empty = v.notYet ? <NothingYet {...v.notYet} /> : <Empty>{v.needle ? 'No bills on this page match.' : 'No bills match these filters.'}</Empty>;
 

@@ -48,7 +48,8 @@ describe('MembersScreen', () => {
     expect(screen.getByText(`The one person serving in the ${ordinal(C)} Congress.`)).toBeTruthy();
     expect(screen.getByText('Showing 1 of 1 member')).toBeTruthy();
     expect(screen.getByText('By party')).toBeTruthy();
-    expect(screen.getByTestId('fingerprint-link')).toBeTruthy();
+    // on a line of its own, so it is a control of the full height
+    expect(screen.getByTestId('fingerprint-link')).toHaveStyle({ minHeight: 44 });
     expect(rows[0].props.accessibilityRole).toBe('link');
     expect(rows[0].props.accessibilityLabel).toBe('Ron Wyden, Democratic, Oregon, Senator');
     // The word joiner: the tag doesn't break at its hyphen.

@@ -52,14 +52,15 @@ export function MembersScreen({ params }: { params: MembersParams }) {
         blurb={ready ? v.intro || undefined : undefined}
         actions={
           v.fingerprint && (
-            <TextLink href={v.fingerprint.href} token="small" testID="fingerprint-link">
+            <TextLink href={v.fingerprint.href} token="small" alone testID="fingerprint-link">
               {v.fingerprint.label}
             </TextLink>
           )
         }
       />
       {error ? (
-        <ErrorBox action={<Button onPress={v.refresh}>Try again</Button>}>{toError(error).message}</ErrorBox>
+        // the page already has its gutters; the box's own margin would set it in twice
+        <ErrorBox style={{ margin: 0 }} action={<Button onPress={v.refresh}>Try again</Button>}>{toError(error).message}</ErrorBox>
       ) : (
         <Section title="By state">
           <NavigatorProvider navigator={mapNav}>
