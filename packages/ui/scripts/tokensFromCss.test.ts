@@ -100,13 +100,13 @@ describe('the other tokens', () => {
   });
 
   test('colours, utility aliases, weights, fonts and spacing', () => {
-    const theme = `${THEME} --font-weight-bold: 700; --font-sans: var(--font-x, 'Public Sans'), Roboto,; --leading-none: 1;`;
+    const theme = `${THEME} --font-weight-bold: 700; --font-sans: var(--font-x, 'Libre Caslon Text'), Roboto,; --leading-none: 1;`;
     const t = parseTokens(css({ theme, light: '--text: #1b55b3; --on-button: var(--text); color-scheme: light;' }));
     expect(t.colors.light).toEqual({ text: '#1b55b3', onButton: '#1b55b3' });
     expect(t.colors.dark).toEqual({ text: '#ffffff', onButton: '#ffffff' });
     expect(t.utilityAliases).toEqual({ ink: 'text' });
     expect(t.fontWeights).toEqual({ bold: 700 });
-    expect(t.fonts.sans).toEqual(['Public Sans', 'Roboto']);
+    expect(t.fonts.sans).toEqual(['Libre Caslon Text', 'Roboto']);
     expect(t.spacing).toEqual({ unit: 4, cardLg: 24 });
   });
 

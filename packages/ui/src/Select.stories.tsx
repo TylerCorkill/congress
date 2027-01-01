@@ -10,7 +10,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'React Aria `Select` and `ComboBox` with a `Popover` + `ListBox`; replace the native `<select>` filters. **Keyboard (Select):** Space, Enter or ↑/↓ open it, typing jumps to a match, Enter selects, Escape closes. **Keyboard (ComboBox):** type to filter, ↓ opens, Enter selects, Escape restores. `\'\'` is a valid option id (an "All" choice).',
+          'React Aria `Select` and `ComboBox` with a `Popover` + `ListBox`. **Keyboard (Select):** Space, Enter or ↑/↓ open it, typing jumps to a match, Enter selects, Escape closes. **Keyboard (ComboBox):** type to filter, ↓ opens, Enter selects, Escape restores. `\'\'` is a valid option id (an "All" choice).',
       },
     },
   },

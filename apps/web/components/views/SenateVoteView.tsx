@@ -1,7 +1,7 @@
 'use client';
 
 import { useSenateVote } from '@congress/core/views/senateVote';
-import { RecordHero, RecordSection } from '@congress/ui';
+import { RecordHero, Section } from '@congress/ui';
 import { SeatChart } from '../charts/seats';
 import { useLandFocus } from '../keepFocus';
 import { SourceCard } from '../page';
@@ -40,13 +40,13 @@ export function SenateVoteView(props: { congress: number; session: number; roll:
         <VoteOverview chamber="Senate" split={v.splitSentence} parties={v.parties} facts={v.facts}>
           <SeatChart members={data.members} />
         </VoteOverview>
-        <RecordSection title="How each member voted">
+        <Section title="How each member voted">
           <MemberVoteList
             key={v.apiPath}
             members={data.members}
             note={demoKey ? 'Senators link to their member pages with an API key (matching them needs the member list).' : undefined}
           />
-        </RecordSection>
+        </Section>
         <SourceCard apiPath={v.apiPath} senate />
       </VoteBody>
     </KeptRecord>

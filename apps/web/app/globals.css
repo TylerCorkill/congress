@@ -37,7 +37,7 @@
     margin: 0;
     font-weight: 700;
   }
-  /* h1: the thing a page is about; h2: page sections; h3: card and chart titles */
+  /* h1: the thing a page is about; h2: page sections; h3: panel and chart titles */
   h1,
   h2 {
     font-family: var(--font-serif);
@@ -258,7 +258,7 @@
     stroke: var(--surface);
     stroke-width: 2;
   }
-  /* a chart on the page background, not on a card */
+  /* a chart on the page background */
   .on-page .chart .dot {
     stroke: var(--bg);
   }

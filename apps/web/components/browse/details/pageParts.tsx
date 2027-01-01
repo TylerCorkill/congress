@@ -5,7 +5,7 @@ import { Fragment, type ReactNode } from 'react';
 import type { RecordGroup } from '@congress/core/browse/details';
 import type { PageHistory, PageLink } from '@congress/core/browse/recordPage';
 import { safeUrl } from '@congress/core/format';
-import { ActionList, FactList, Frame, LinkButton, RecordSection } from '@congress/ui';
+import { ActionList, FactList, Frame, LinkButton, Section } from '@congress/ui';
 import { linkCitations } from '@/lib/citations';
 import { CopyLink, SourceCard } from '../../page';
 import { Held, type Keep } from '../../keepFocus';
@@ -135,7 +135,7 @@ export function History({ title, state, history, congress, onRetry }: { title: s
       </Part>
     );
   // round the section, which goes when a second try turns out to have no history
-  return <Held>{(keep) => <RecordSection title={title}>{body(keep)}</RecordSection>}</Held>;
+  return <Held>{(keep) => <Section title={title}>{body(keep)}</Section>}</Held>;
 }
 
 /** The end of the page: the way to the rest of its kind, then where it came from. */

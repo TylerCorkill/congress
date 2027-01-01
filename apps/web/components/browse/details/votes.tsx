@@ -4,7 +4,7 @@ import { useHouseVote } from '@congress/core/views/houseVote';
 import { toError } from '@congress/core/fetching';
 import { clerkVoteHref, hasHouseVotes } from '@congress/core/routes';
 import { OFFICIAL_ROLL_CALL } from '@congress/core/views/billWords';
-import { Button, LoadingRows, Notice, RecordHero, RecordSection } from '@congress/ui';
+import { Button, LoadingRows, Notice, RecordHero, Section } from '@congress/ui';
 import { SeatChart } from '../../charts/seats';
 import { SourceCard } from '../../page';
 import { MemberVoteList, VoteActions, VoteBody, VoteOverview, VotePending } from '../../views/votes/parts';
@@ -50,7 +50,7 @@ export function HouseVoteView(props: { congress: number; session: 1 | 2; roll: n
           {/* The member panel below reports loading and errors. */}
           {members.data && <SeatChart members={members.data.members} />}
         </VoteOverview>
-        <RecordSection title="How each member voted">
+        <Section title="How each member voted">
           <Held>
             {(keep) =>
               members.isLoading ? (
@@ -64,7 +64,7 @@ export function HouseVoteView(props: { congress: number; session: 1 | 2; roll: n
               )
             }
           </Held>
-        </RecordSection>
+        </Section>
         <SourceCard apiPath={h.apiPath} />
       </VoteBody>
     </KeptRecord>

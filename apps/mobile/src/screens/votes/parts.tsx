@@ -38,7 +38,7 @@ const VOTE_TONE = { Yes: 'yes', No: 'no', Present: 'muted', 'Not Voting': 'muted
 /**
  * Every member's vote: a "Name or state" search, the vote choice, grouping, and the first 20, 40
  * or 60 rows (phone, from 700, from 1100) until "Show all". The names read down one, two or three
- * columns, one with large text. It draws no title: put it in a RecordSection. Its logic and wording are
+ * columns, one with large text. It draws no title: put it in a Section. Its logic and wording are
  * @congress/core/memberList (the web's MemberVoteList).
  */
 export function MemberVoteList({ members, note }: { members: VoteMember[]; note?: ReactNode }) {

@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { pageTitle, searchName } from '@congress/core/pageTitles';
 import { Fragment, useEffect, useRef } from 'react';
-import { Button, DetailLayout, Frame, LoadingRows, Notice, PageTitle, Pager, RecordList, RecordSection, SearchField, cx, partyOf, type ListRecord } from '@congress/ui';
+import { Button, DetailLayout, Frame, LoadingRows, Notice, PageTitle, Pager, RecordList, Section, SearchField, cx, partyOf, type ListRecord } from '@congress/ui';
 import { toError } from '@congress/core/fetching';
 import { ordinal } from '@congress/core/format';
 import { citation, congressGovSearch, describe, type Reading } from '@congress/core/search';
@@ -161,9 +161,9 @@ function Results({ readings, congress }: { readings: Reading[]; congress: number
       </Notice>
     );
   return searchSections(readings, congress).map((section) => (
-    <RecordSection key={section.key} title={section.title}>
+    <Section key={section.key} title={section.title}>
       <RecordList records={section.rows} />
-    </RecordSection>
+    </Section>
   ));
 }
 
@@ -172,7 +172,7 @@ type BillReading = Extract<Reading, { kind: 'bill' }>;
 function Bills({ r, congress }: { r: BillReading; congress: number }) {
   const demoKey = useDemoKey();
   return (
-    <RecordSection title={billSectionTitle(r)}>
+    <Section title={billSectionTitle(r)}>
       {demoKey ? (
         <RecordList records={recentCongresses(congress).map((c) => demoBillRow(r, c))} />
       ) : (
@@ -183,7 +183,7 @@ function Bills({ r, congress }: { r: BillReading; congress: number }) {
           ))}
         </div>
       )}
-    </RecordSection>
+    </Section>
   );
 }
 
@@ -315,9 +315,9 @@ function Found({ view, readings, congress, q, offset, members, noMember }: Found
       )}
       {state &&
         state.map((section) => (
-          <RecordSection key={section.key} title={section.title}>
+          <Section key={section.key} title={section.title}>
             <RecordList records={section.rows} />
-          </RecordSection>
+          </Section>
         ))}
       {view.state === 'needsKey' ? (
         // one note for members and titles both

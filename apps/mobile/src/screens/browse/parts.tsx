@@ -4,7 +4,7 @@ import { uniqActions } from '@congress/core/browse/details';
 import { day, join, PARTY_ONE, partyKey, STATES, personName } from '@congress/core/format';
 import { splitColumns } from '@congress/core/memberList';
 import { memberHref } from '@congress/core/routes';
-import { ActionList, Empty, RecordSection } from '@congress/ui';
+import { ActionList, Empty, Section } from '@congress/ui';
 import { Text, useLargeText, useTheme } from '@congress/ui/native';
 import { CitedText, PanelState, RowLink } from '../kit';
 
@@ -24,10 +24,10 @@ function ListPanel({ title, aside, children }: { title: string; aside?: ReactNod
   const t = useTheme();
   return (
     <View style={{ borderTopWidth: 1, borderTopColor: t.colors.borderStrong, paddingTop: 20 }}>
-      <RecordSection title={title}>
+      <Section title={title}>
         {aside}
         <View>{children}</View>
-      </RecordSection>
+      </Section>
     </View>
   );
 }

@@ -3,7 +3,7 @@ import { Pressable, View } from 'react-native';
 import { REFRESH_FAILED } from '@congress/core/fetching';
 import { useNomination, useTreaty } from '@congress/core/browse/senate';
 import { splitColumns } from '@congress/core/memberList';
-import { Button, DetailLayout, Frame, LoadingRows, Notice, ProgressSteps, RecordHero, RecordSection, type ProgressStep } from '@congress/ui';
+import { Button, DetailLayout, Frame, LoadingRows, Notice, ProgressSteps, RecordHero, Section, type ProgressStep } from '@congress/ui';
 import { MIN_TOUCH, Text, useLargeText, useTheme } from '@congress/ui/native';
 import { SafeHtml } from '~/components/SafeHtml';
 import { PanelState, ScreenScroll, useOpen } from '../kit';
@@ -35,18 +35,18 @@ export function NominationScreen({ congress, id }: { congress: number; id: strin
               >
                 <Progress loading={actions.loading} steps={page.steps} label="Nomination progress" />
                 {page.position ? (
-                  <RecordSection title="The position">
+                  <Section title="The position">
                     <Text token="reading" family="serif">
                       {page.position}
                     </Text>
-                  </RecordSection>
+                  </Section>
                 ) : null}
                 {(page.showNominees || several) && (
-                  <RecordSection title="Nominees">
+                  <Section title="Nominees">
                     <PanelState state={positions} onRetry={refresh}>
                       {() => <Nominees positions={nominees} onRetry={positions.retry!} />}
                     </PanelState>
-                  </RecordSection>
+                  </Section>
                 )}
                 <RollCallsPanel title="The vote" refs={refs} />
                 <History title="What the Senate did" state={actions} history={page.history} congress={congress} onRetry={refresh} />
@@ -73,7 +73,7 @@ function Failures({ list }: { list: ReturnType<typeof useNomination>['failures']
 }
 
 function Progress({ loading, steps, label }: { loading: boolean; steps: ProgressStep[]; label: string }) {
-  return <RecordSection title="Progress">{loading ? <LoadingRows label="Loading progress" /> : <ProgressSteps steps={steps} aria-label={label} />}</RecordSection>;
+  return <Section title="Progress">{loading ? <LoadingRows label="Loading progress" /> : <ProgressSteps steps={steps} aria-label={label} />}</Section>;
 }
 
 type Position = ReturnType<typeof useNomination>['nominees'][number];
@@ -188,23 +188,23 @@ export function TreatyScreen({ congress, number, suffix }: { congress: number; n
               >
                 <Progress loading={actions.loading} steps={page.steps} label="Treaty progress" />
                 {m.formal ? (
-                  <RecordSection title="Formal title">
+                  <Section title="Formal title">
                     <Text token="reading" family="serif">
                       {m.formal}
                     </Text>
-                  </RecordSection>
+                  </Section>
                 ) : null}
                 {m.resolution ? <Resolution html={m.resolution} long={m.resolutionLong} /> : null}
                 <RollCallsPanel title="The vote" refs={refs} />
                 <History title="What the Senate did" state={actions} history={page.history} congress={m.actionsCongress} onRetry={refresh} />
                 {terms.length > 0 && (
-                  <RecordSection title="Index terms">
+                  <Section title="Index terms">
                     <View>
                       {terms.map((x, i) => (
                         <Text key={i}>{x}</Text>
                       ))}
                     </View>
-                  </RecordSection>
+                  </Section>
                 )}
               </DetailLayout>
               <PageEnd more={page.more} apiPath={m.apiPath} />
@@ -245,7 +245,7 @@ function Parts({ parts }: { parts: { key: string; label: string; href: string; c
 function Resolution({ html, long }: { html: string; long: boolean }) {
   const [open, setOpen] = useState(false);
   return (
-    <RecordSection title="Resolution of ratification">
+    <Section title="Resolution of ratification">
       <View testID="resolution" style={long && !open ? { maxHeight: 160, overflow: 'hidden' } : { maxHeight: undefined, overflow: 'visible' }}>
         <SafeHtml html={html} family="serif" />
       </View>
@@ -254,6 +254,6 @@ function Resolution({ html, long }: { html: string; long: boolean }) {
           {open ? 'Show less' : 'Show all'}
         </Button>
       )}
-    </RecordSection>
+    </Section>
   );
 }
