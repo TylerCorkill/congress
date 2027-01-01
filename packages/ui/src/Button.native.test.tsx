@@ -1,7 +1,7 @@
 import { describe, expect, jest, test } from '@jest/globals';
-import { Linking, StyleSheet, Text } from 'react-native';
+import { Linking, StyleSheet } from 'react-native';
 import { fireEvent, renderWithStore, screen } from '@congress/test-utils/native';
-import { Button, LinkButton, ToggleButton, buttonLook } from './Button.native';
+import { Button, LinkButton, buttonLook } from './Button.native';
 import { colors } from './tokens.generated';
 import { makeTheme, MIN_TOUCH } from './native/theme';
 
@@ -208,98 +208,5 @@ describe('LinkButton', () => {
     expect(flat(screen.getByTestId('l')).outlineWidth).toBeUndefined();
     await hold(screen.getByTestId('l'));
     expect(flat(screen.getByText('X')).color).toBe(colors.light.text);
-  });
-});
-
-describe('ToggleButton', () => {
-  test('selected and disabled: dashed, with no bar', async () => {
-    await renderWithStore(
-      <ToggleButton isDisabled defaultSelected>
-        S
-      </ToggleButton>,
-    );
-    expect(flat(screen.getByRole('togglebutton')).borderStyle).toBe('dashed');
-    expect(flat(screen.getByRole('togglebutton')).borderBottomWidth).toBeUndefined();
-  });
-
-  test('uncontrolled: toggles and reports; on is bold with an accent outline and bottom bar', async () => {
-    const onChange = jest.fn();
-    await renderWithStore(<ToggleButton onChange={onChange}>Star</ToggleButton>);
-    const b = screen.getByRole('togglebutton');
-    expect(b.props.accessibilityState.checked).toBe(false);
-    expect(flat(screen.getByText('Star')).fontFamily).toBe('Karla_400Regular');
-    await fireEvent.press(b);
-    expect(onChange).toHaveBeenLastCalledWith(true);
-    expect(screen.getByRole('togglebutton').props.accessibilityState.checked).toBe(true);
-    expect(flat(screen.getByRole('togglebutton'))).toMatchObject({ backgroundColor: colors.light.surface, borderColor: colors.light.accent, borderBottomWidth: 4, paddingBottom: 9 });
-    expect(flat(screen.getByText('Star'))).toMatchObject({ fontFamily: 'Karla_700Bold', color: colors.light.text });
-    await fireEvent.press(screen.getByRole('togglebutton'));
-    expect(onChange).toHaveBeenLastCalledWith(false);
-  });
-
-  test('defaultSelected starts on', async () => {
-    await renderWithStore(<ToggleButton defaultSelected>On</ToggleButton>);
-    expect(screen.getByRole('togglebutton').props.accessibilityState.checked).toBe(true);
-  });
-
-  test('controlled: follows isSelected', async () => {
-    const onChange = jest.fn();
-    const { rerender } = await renderWithStore(
-      <ToggleButton isSelected={false} onChange={onChange}>
-        C
-      </ToggleButton>,
-    );
-    await fireEvent.press(screen.getByRole('togglebutton'));
-    expect(onChange).toHaveBeenCalledWith(true);
-    expect(screen.getByRole('togglebutton').props.accessibilityState.checked).toBe(false);
-    await rerender(
-      <ToggleButton isSelected onChange={onChange}>
-        C
-      </ToggleButton>,
-    );
-    expect(screen.getByRole('togglebutton').props.accessibilityState.checked).toBe(true);
-  });
-
-  test('works without onChange', async () => {
-    await renderWithStore(<ToggleButton>No handler</ToggleButton>);
-    await fireEvent.press(screen.getByRole('togglebutton'));
-    expect(screen.getByRole('togglebutton').props.accessibilityState.checked).toBe(true);
-  });
-
-  test('icon variant: the quiet look, a bar when on', async () => {
-    await renderWithStore(
-      <ToggleButton variant="icon" defaultSelected aria-label="Pin" testID="i">
-        <Text>★</Text>
-      </ToggleButton>,
-    );
-    const b = screen.getByRole('togglebutton', { name: 'Pin' });
-    expect(flat(b)).toMatchObject({ minWidth: MIN_TOUCH, minHeight: MIN_TOUCH, backgroundColor: 'transparent', borderColor: 'transparent', borderBottomColor: colors.light.accent, borderBottomWidth: 4 });
-  });
-
-  test('disabled, hint, long press, focus ring', async () => {
-    const onChange = jest.fn();
-    const onLongPress = jest.fn();
-    await renderWithStore(
-      <ToggleButton isDisabled onChange={onChange} onLongPress={onLongPress} accessibilityHint="h">
-        D
-      </ToggleButton>,
-    );
-    const b = screen.getByRole('togglebutton');
-    expect(b.props.accessibilityState.disabled).toBe(true);
-    expect(flat(b).borderStyle).toBe('dashed');
-    expect(flat(screen.getByText('D')).color).toBe(colors.light.muted);
-    expect(b.props.accessibilityHint).toBe('h');
-    await fireEvent.press(b);
-    expect(onChange).not.toHaveBeenCalled();
-  });
-
-  test('focus ring and pressed state', async () => {
-    await renderWithStore(<ToggleButton>F</ToggleButton>);
-    await fireEvent(screen.getByRole('togglebutton'), 'focus');
-    expect(flat(screen.getByRole('togglebutton')).outlineWidth).toBe(3);
-    await fireEvent(screen.getByRole('togglebutton'), 'blur');
-    expect(flat(screen.getByRole('togglebutton')).outlineWidth).toBeUndefined();
-    await hold(screen.getByRole('togglebutton'));
-    expect(flat(screen.getByText('F')).textDecorationLine).toBe('underline');
   });
 });

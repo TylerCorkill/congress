@@ -1,23 +1,8 @@
 import { describe, expect, test } from '@jest/globals';
 import { StyleSheet } from 'react-native';
 import { render, screen } from '@congress/test-utils/native';
-import { Loading, ProgressBar, Spinner } from './ProgressBar.native';
+import { Loading, ProgressBar } from './ProgressBar.native';
 import { colors } from './tokens.generated';
-
-describe('Spinner', () => {
-  test('a progressbar named Loading by default, or by label', async () => {
-    await render(
-      <>
-        <Spinner />
-        <Spinner label="Fetching bills" />
-      </>,
-    );
-    expect(screen.getByLabelText('Loading').props.accessibilityRole).toBe('progressbar');
-    expect(screen.getByLabelText('Fetching bills')).toBeTruthy();
-    expect(screen.getByText('Fetching bills')).toBeTruthy();
-    expect(JSON.stringify(screen.toJSON())).not.toContain('ActivityIndicator');
-  });
-});
 
 describe('Loading', () => {
   test('busy progressbar named by its message', async () => {

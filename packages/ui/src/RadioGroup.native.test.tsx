@@ -45,7 +45,7 @@ describe('RadioGroup', () => {
   test('pressed state and a focus ring around the circle', async () => {
     await render(<RadioGroup label="l" options={options} value="" onChange={() => {}} />);
     await hold(radio('Yes 376'));
-    expect(circle('Yes 376').backgroundColor).toBe(colors.light.surface2);
+    expect(circle('Yes 376').backgroundColor).toBe(colors.light.bg);
     await fireEvent(radio('Yes 376'), 'focus');
     expect(circle('Yes 376').outlineWidth).toBe(3);
     expect(flat(radio('Yes 376')).outlineWidth).toBeUndefined();

@@ -26,7 +26,7 @@ export function Checkbox({ className, children, ...props }: CheckboxProps) {
             aria-hidden="true"
             className={cx(
               'flex size-4.5 shrink-0 items-center justify-center border',
-              isDisabled ? disabled : isSelected || isIndeterminate ? 'border-accent bg-accent text-on-accent' : 'border-line-strong bg-surface',
+              isDisabled ? disabled : isSelected || isIndeterminate ? 'border-accent bg-accent text-on-button' : 'border-line-strong bg-surface',
               ring,
             )}
           >
@@ -50,7 +50,7 @@ export function Switch({ className, children, ...props }: SwitchProps) {
             aria-hidden="true"
             className={cx('flex h-5 w-9 shrink-0 items-center border px-0.5', isDisabled ? disabled : isSelected ? 'border-accent bg-accent' : 'border-line-strong bg-surface', ring)}
           >
-            <span className={cx('size-3.5', isDisabled ? 'bg-muted' : isSelected ? 'bg-on-accent' : 'bg-line-strong', isSelected && 'translate-x-4')} />
+            <span className={cx('size-3.5', isDisabled ? 'bg-muted' : isSelected ? 'bg-on-button' : 'bg-line-strong', isSelected && 'translate-x-4')} />
           </span>
           {children}
         </>

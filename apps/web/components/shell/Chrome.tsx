@@ -127,7 +127,7 @@ export function Footer() {
     <footer className="bg-masthead text-on-masthead">
       <div className={`${pageBox} flex flex-wrap justify-between gap-x-10 gap-y-3 py-8 text-small`}>
         <p className="m-0 max-w-[38em]">Records come from congress.gov, senate.gov and the Clerk of the House. This is not a government website.</p>
-        <div className="flex flex-wrap items-start gap-x-6 gap-y-3">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 max-tablet:gap-y-0 tablet:items-start">
           {last != null && now != null && <span>Fetched {ago(last, now)}</span>}
           <Link href="/browse" className={footerLink}>
             All collections

@@ -83,16 +83,6 @@ export const ComboNoMatches: Story = {
 };
 export const ComboDisabled: Story = { args, render: () => <ComboBox label="State" options={states} value="OR" onChange={() => {}} isDisabled className="w-64" /> };
 
-export const Navy: Story = {
-  args,
-  render: () => (
-    <div className="flex flex-wrap gap-3 bg-navy p-4">
-      <Select tone="navy" label="Congress" options={congresses} value="119" onChange={() => {}} className="w-64" />
-      <Select tone="navy" aria-label="State" options={states} value={null} onChange={() => {}} placeholder="Choose a state…" className="w-64" />
-    </div>
-  ),
-};
-
 const long: Option<string>[] = [
   { id: 'a', label: 'All committees' },
   { id: 'b', label: 'Committee on Commerce, Science, and Transportation: Subcommittee on Consumer Protection, Technology, and Data Privacy' },

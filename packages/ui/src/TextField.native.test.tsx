@@ -117,13 +117,6 @@ describe('TextField', () => {
     expect(screen.getByLabelText('C').props.autoComplete).toBeUndefined();
   });
 
-  test('the navy tone uses the masthead field colours', async () => {
-    await render(<SearchField aria-label="N" tone="navy" label="Nav" />);
-    expect(JSON.stringify(screen.toJSON())).toContain(colors.light.navyField);
-    expect(screen.getByLabelText('N').props.placeholderTextColor).toBe(colors.light.onNavyMuted);
-    await fireEvent(screen.getByLabelText('N'), 'focus');
-    expect(JSON.stringify(screen.toJSON())).toContain(`"outlineColor":"${colors.light.onMasthead}"`);
-  });
 });
 
 describe('SearchField', () => {
@@ -145,7 +138,7 @@ describe('SearchField', () => {
   test('the clear button appears with text and clears it', async () => {
     const onChange = jest.fn();
     const onClear = jest.fn();
-    await render(<SearchField aria-label="Search" defaultValue="tax" onChange={onChange} onClear={onClear} tone="navy" />);
+    await render(<SearchField aria-label="Search" defaultValue="tax" onChange={onChange} onClear={onClear} />);
     await fireEvent.press(screen.getByLabelText('Clear'));
     expect(onChange).toHaveBeenCalledWith('');
     expect(onClear).toHaveBeenCalled();

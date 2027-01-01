@@ -70,7 +70,7 @@ export function Checkbox({ isSelected, defaultSelected, onChange, isIndeterminat
   const t = useTheme();
   const [on, toggle] = useToggle(isSelected, defaultSelected, onChange);
   const filled = !isDisabled && (on || isIndeterminate);
-  const mark = isDisabled ? t.colors.muted : t.colors.onAccent;
+  const mark = isDisabled ? t.colors.muted : t.colors.onButton;
   return (
     <Row
       role="checkbox"
@@ -129,7 +129,7 @@ export function Switch({ isSelected, defaultSelected, onChange, isDisabled, chil
             justifyContent: 'center',
           }}
         >
-          <View style={{ width: 14, height: 14, backgroundColor: isDisabled ? t.colors.muted : on ? t.colors.onAccent : t.colors.borderStrong, transform: [{ translateX: on ? 16 : 0 }] }} />
+          <View style={{ width: 14, height: 14, backgroundColor: isDisabled ? t.colors.muted : on ? t.colors.onButton : t.colors.borderStrong, transform: [{ translateX: on ? 16 : 0 }] }} />
         </View>
       }
     >

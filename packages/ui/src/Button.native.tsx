@@ -1,16 +1,16 @@
-import { useState, type ComponentRef, type Ref } from 'react';
+import type { ComponentRef, Ref } from 'react';
 import { Linking, Pressable, type StyleProp, type TextStyle, type View, type ViewStyle } from 'react-native';
 import { useNavigator } from '@congress/core/nav';
 import { buttonClass } from './classes';
-import type { ButtonCommonProps, ButtonVariant, LinkButtonCommonProps, ToggleButtonCommonProps, ToggleButtonVariant } from './Button.types';
+import type { ButtonCommonProps, ButtonVariant, LinkButtonCommonProps } from './Button.types';
 import { label } from './native/label';
 import { useFocusRing } from './native/Text';
-import { face, maxScale, MIN_TOUCH, slopFor, useTheme, type Theme } from './native/theme';
+import { maxScale, MIN_TOUCH, slopFor, useTheme, type Theme } from './native/theme';
 
-// Native Button, LinkButton and ToggleButton: Pressable with the web variants' colours
+// Native Button and LinkButton: Pressable with the web variants' colours
 // (Button.tsx / classes.ts), square, at least 44pt, pressed and disabled states,
 // and the matching accessibility role and state.
-export type { ButtonVariant, ToggleButtonVariant };
+export type { ButtonVariant };
 export { buttonClass };
 
 type NativeExtras = {
@@ -23,7 +23,6 @@ type NativeExtras = {
 /** `ref` reaches the button's view, to move screen reader focus to it. */
 export type ButtonProps = ButtonCommonProps & NativeExtras & { ref?: Ref<ComponentRef<typeof View>> };
 export type LinkButtonProps = LinkButtonCommonProps & NativeExtras;
-export type ToggleButtonProps = ToggleButtonCommonProps & NativeExtras;
 
 type Look = { box: ViewStyle; pressed: ViewStyle; text: TextStyle; pressedText?: TextStyle; slop?: ReturnType<typeof slopFor> };
 
@@ -139,42 +138,6 @@ export function LinkButton({ variant = 'secondary', href, routerOptions, isDisab
       style={({ pressed }) => [look.box, pressed && look.pressed, disabled && off.box, focus.ring, style]}
     >
       {({ pressed }) => label(children, [look.text, pressed && look.pressedText, disabled && off.text], maxScale.control, WRAP)}
-    </Pressable>
-  );
-}
-
-/** An on/off button, bold with an accent bar along the bottom when on: secondary shape (button) or the quiet look (icon). */
-export function ToggleButton({ variant = 'button', isSelected, defaultSelected = false, onChange, isDisabled, children, style, testID, onLongPress, accessibilityHint, 'aria-label': ariaLabel }: ToggleButtonProps) {
-  const t = useTheme();
-  const focus = useFocusRing();
-  const [own, setOwn] = useState(defaultSelected);
-  const on = isSelected ?? own;
-  const { look, off } = useLook(variant === 'icon' ? 'quiet' : 'secondary');
-  const bar = on && !isDisabled;
-  // The 1px outline plus a 3px bar; the bottom padding gives up the 3px, so the height holds.
-  const onBox: ViewStyle =
-    variant === 'icon'
-      ? { borderBottomWidth: 4, borderBottomColor: t.colors.accent, paddingBottom: 1 }
-      : { borderColor: t.colors.accent, borderBottomWidth: 4, paddingBottom: t.spacing.unit * 3 - 3 };
-  const weight = face('sans', on ? 700 : 400);
-  return (
-    <Pressable
-      accessibilityRole="togglebutton"
-      accessibilityLabel={ariaLabel}
-      accessibilityState={{ checked: on, disabled: !!isDisabled }}
-      accessibilityHint={accessibilityHint}
-      onLongPress={onLongPress}
-      disabled={isDisabled}
-      onPress={() => {
-        setOwn(!on);
-        onChange?.(!on);
-      }}
-      hitSlop={look.slop}
-      testID={testID}
-      {...focus.handlers}
-      style={({ pressed }) => [look.box, bar && onBox, pressed && look.pressed, isDisabled && off.box, focus.ring, style]}
-    >
-      {({ pressed }) => label(children, [look.text, weight, pressed && look.pressedText, isDisabled && off.text], maxScale.control, WRAP)}
     </Pressable>
   );
 }

@@ -51,8 +51,8 @@ const items = [
 describe('collection charts drawn by components use only the neutral roles', () => {
   test('the check sees a party class, a vote class and an old name', () => {
     const div = document.createElement('div');
-    div.innerHTML = '<span class="bg-dem data-selected:border-rep text-yes bg-navy text-ink bg-[#fff]" style="color: red"></span>';
-    expect(outside(div)).toEqual(['bg-dem', 'data-selected:border-rep', 'text-yes', 'bg-navy', 'bg-[#fff]', 'color: red']);
+    div.innerHTML = '<span class="bg-dem data-selected:border-rep text-yes bg-masthead text-ink bg-[#fff]" style="color: red"></span>';
+    expect(outside(div)).toEqual(['bg-dem', 'data-selected:border-rep', 'text-yes', 'bg-masthead', 'bg-[#fff]', 'color: red']);
   });
 
   test('the nomination stages, with a choice made', async () => {

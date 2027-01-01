@@ -2,14 +2,11 @@ import type { ReactNode } from 'react';
 import type { ButtonVariant } from './classes';
 import type { NavigateOptions } from './router';
 
-// Props every platform's Button, LinkButton and ToggleButton take (Button.tsx: React Aria,
+// Props every platform's Button and LinkButton take (Button.tsx: React Aria,
 // Button.native.tsx: Pressable). Each platform adds its own (React Aria's on the web,
 // `style` on native); types.check.ts proves the web props accept these.
 
 export type { ButtonVariant };
-
-/** button: secondary shape, accent outline and bar when on (a filter) · icon: the quiet look, a bar when on. */
-export type ToggleButtonVariant = 'button' | 'icon';
 
 type Common = {
   children?: ReactNode;
@@ -36,11 +33,4 @@ export type LinkButtonCommonProps = Common & {
   /** "_blank" for external links on the web. */
   target?: string;
   rel?: string;
-};
-
-export type ToggleButtonCommonProps = Common & {
-  variant?: ToggleButtonVariant;
-  isSelected?: boolean;
-  defaultSelected?: boolean;
-  onChange?: (isSelected: boolean) => void;
 };

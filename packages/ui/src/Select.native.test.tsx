@@ -62,13 +62,6 @@ describe('Select trigger', () => {
     expect(screen.queryByText('Washington')).toBeNull();
   });
 
-  test('navy tone uses the masthead field', async () => {
-    await render(<Select aria-label="S" tone="navy" options={options} value="or" onChange={() => {}} />);
-    expect(flat(screen.getByRole('combobox')).backgroundColor).toBe(colors.light.navyField);
-    await fireEvent(screen.getByRole('combobox'), 'focus');
-    expect(flat(screen.getByRole('combobox')).outlineColor).toBe(colors.light.onMasthead);
-  });
-
   test('pressed and focused states', async () => {
     await render(<Select aria-label="S" options={options} value="or" onChange={() => {}} />);
     await hold(screen.getByRole('combobox'));
@@ -151,7 +144,7 @@ describe('Select sheet', () => {
     await render(<Select label="State" options={options} value="or" onChange={() => {}} />);
     await fireEvent.press(screen.getByRole('combobox'));
     await hold(screen.getByLabelText('Washington'));
-    expect(flat(screen.getByLabelText('Washington')).backgroundColor).toBe(colors.light.surface2);
+    expect(flat(screen.getByLabelText('Washington')).backgroundColor).toBe(colors.light.bg);
   });
 
   test('without a label or aria-label the sheet has an empty title', async () => {

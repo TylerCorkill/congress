@@ -9,9 +9,9 @@ jest.mock('@congress/ui/stories/Avatar', () => {
   const React = require('react');
   return { __esModule: true, default: { title: 'Avatar', component: () => null, args: {} }, OnlyRender: { render: () => null }, Dom: { args: { x: React.createElement('div') } } };
 });
-jest.mock('@congress/ui/stories/Pill', () => {
+jest.mock('@congress/ui/stories/Notice', () => {
   const deep = { a: { b: { c: { d: { e: { f: { g: { h: 1 } } } } } } } };
-  return { __esModule: true, default: { title: 'Pill', component: () => null, args: {} }, Deep: { args: { deep } } };
+  return { __esModule: true, default: { title: 'Notice', component: () => null, args: {} }, Deep: { args: { deep } } };
 });
 
 describe('ComponentGallery', () => {

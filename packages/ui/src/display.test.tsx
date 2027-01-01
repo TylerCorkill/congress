@@ -3,9 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { RouterProvider } from 'react-aria-components';
 import { fireEvent, render, screen, within } from '@congress/test-utils/render';
 import { Avatar } from './Avatar';
-import { Badge, Party, VoteTag, Pill } from './Pill';
-import { Card, ErrorBox, Fact, Facts, Notice, Section } from './Card';
-import { Empty, Spacer, Stack } from './layout';
+import { Empty } from './layout';
 import { Check, ChevronDown, Close } from './icons';
 import { DivergingBars } from './DivergingBars';
 import { ShareBars } from './ShareBars';
@@ -27,142 +25,15 @@ describe('Avatar', () => {
   });
 });
 
-describe('Pill family', () => {
-  test('Party, VoteTag, Badge', () => {
-    const { container, rerender } = render(<Party party="Democratic" />);
-    expect(screen.getByText('Democratic')).toHaveClass('text-dem');
-    rerender(<Party party="R">Rep</Party>);
-    expect(screen.getByText('Rep')).toHaveClass('text-rep');
-    rerender(<Party party={null} />);
-    expect(container.firstElementChild).toHaveClass('text-ind');
-    rerender(<VoteTag vote="Yes" />);
-    expect(screen.getByText('Yes')).toHaveClass('text-yes');
-    rerender(<VoteTag vote="Not Voting">Absent</VoteTag>);
-    expect(screen.getByText('Absent')).toHaveClass('text-muted');
-    rerender(<Badge className="extra">3</Badge>);
-    expect(screen.getByText('3')).toHaveClass('extra');
-    rerender(<Pill>Plain</Pill>);
-    expect(screen.getByText('Plain')).toHaveClass('text-muted');
-  });
-});
-
-describe('Card pieces', () => {
-  test('Card as element, padded, id', () => {
-    const { container } = render(
-      <Card as="section" padded id="c" className="x">
-        hi
-      </Card>,
-    );
-    const el = container.firstElementChild!;
-    expect(el.tagName).toBe('SECTION');
-    expect(el).toHaveAttribute('id', 'c');
-    expect(el).toHaveClass('px-4.5', 'x');
-  });
-  test('Card default is an unpadded div', () => {
-    const { container } = render(<Card>hi</Card>);
-    expect(container.firstElementChild!.tagName).toBe('DIV');
-    expect(container.firstElementChild).not.toHaveClass('px-4.5');
-  });
-  test('Section renders title and aside, or nothing', () => {
-    const { container, rerender } = render(
-      <Section title="T" aside={<i>aside</i>} id="s">
-        body
-      </Section>,
-    );
-    expect(screen.getByRole('heading', { name: 'T' })).toBeInTheDocument();
-    expect(screen.getByText('aside')).toBeInTheDocument();
-    rerender(<Section title="T">{null}</Section>);
-    expect(container).toBeEmptyDOMElement();
-  });
-  test('Facts and Fact', () => {
-    const { container } = render(
-      <Facts className="f">
-        <Fact name="Votes">0</Fact>
-        <Fact name="Empty">{''}</Fact>
-      </Facts>,
-    );
-    expect(container.firstElementChild).toHaveClass('f');
-    expect(screen.getByText('0')).toBeInTheDocument();
-    expect(container).not.toHaveTextContent('Empty');
-  });
-  test('an ordinary notice is a status, whatever its tone, with no colour of its own', () => {
-    const { rerender } = render(<Notice>info</Notice>);
-    for (const tone of [undefined, 'info', 'warning', 'success'] as const) {
-      rerender(
-        <Notice tone={tone} className="n">
-          t
-        </Notice>,
-      );
-      expect(screen.getByRole('status')).toHaveClass('border-line-strong', 'bg-surface', 'text-ink', 'n');
-      expect(screen.queryByRole('alert')).toBeNull();
-    }
-  });
-  test('a word too long for the box breaks, rather than widening the page', () => {
-    render(<Notice>{'x'.repeat(300)}</Notice>);
-    expect(screen.getByRole('status')).toHaveClass('wrap-anywhere');
-  });
-  test.each([
-    ['urgent', <Notice key="u" urgent>bad</Notice>],
-    ['the danger tone', <Notice key="d" tone="danger">bad</Notice>],
-    ['an ErrorBox', <ErrorBox key="e">bad</ErrorBox>],
-  ])('%s is exactly one alert, with no live region inside', (_name, el) => {
-    const { container } = render(el);
-    expect(screen.getAllByRole('alert')).toHaveLength(1);
-    expect(screen.queryByRole('status')).toBeNull();
-    expect(container.querySelectorAll('[role], [aria-live]')).toHaveLength(1);
-    expect(screen.getByRole('alert')).toHaveTextContent('bad');
-    expect(screen.getByRole('alert')).toHaveClass('text-ink', 'bg-surface');
-  });
-  test('urgent overrides the tone', () => {
-    render(
-      <Notice tone="danger" urgent={false}>
-        calm
-      </Notice>,
-    );
-    expect(screen.getByRole('status')).toHaveTextContent('calm');
-    expect(screen.queryByRole('alert')).toBeNull();
-  });
-  test('the title is bold above the text, the action under it', () => {
-    render(
-      <Notice title="Heads up" action={<button type="button">Go</button>}>
-        body
-      </Notice>,
-    );
-    const box = screen.getByRole('status');
-    expect([...box.children].map((c) => c.textContent)).toEqual(['Heads up', 'body', 'Go']);
-    expect(screen.getByText('Heads up')).toHaveClass('font-bold');
-  });
-  test('a title alone draws no empty body', () => {
-    render(<Notice title="Only a title" />);
-    expect(screen.getByRole('status').children).toHaveLength(1);
-  });
-  test('ErrorBox takes a title and an action, left-aligned with room around it', () => {
-    render(
-      <ErrorBox title="Could not load" action={<button type="button">Try again</button>}>
-        Failed
-      </ErrorBox>,
-    );
-    const box = screen.getByRole('alert');
-    expect(box).toHaveClass('m-4', 'items-start');
-    expect(box).toHaveTextContent('Could not loadFailedTry again');
-    expect(box).not.toHaveTextContent('⚠');
-  });
-});
-
 describe('layout, icons, styles', () => {
-  test('layout primitives', () => {
+  test('Empty', () => {
     const { container } = render(
       <>
-        <Stack className="s">a</Stack>
-        <Stack>b</Stack>
         <Empty className="e">c</Empty>
         <Empty>d</Empty>
-        <Spacer />
       </>,
     );
-    expect(container.querySelector('.s')).toHaveClass('flex-col');
     expect(container.querySelector('.e')).toHaveClass('text-muted');
-    expect(container.querySelector('span.flex-1')).toBeInTheDocument();
   });
   test('icons are decorative svgs', () => {
     const { container } = render(

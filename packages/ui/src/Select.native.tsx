@@ -28,13 +28,13 @@ function Trigger<K extends string>({
   const t = useTheme();
   const focus = useFocusRing();
   const ringColor = useContext(FocusRingColor);
-  const { label, options, value, placeholder, isDisabled, tone = 'default', 'aria-label': ariaLabel, style } = props;
+  const { label, options, value, placeholder, isDisabled, 'aria-label': ariaLabel, style } = props;
   const selected = options.find((o) => o.id === value);
   const name = ariaLabel ?? (textOf(label) || undefined);
   return (
     <View style={[{ gap: 8 }, style]}>
       {label != null && (
-        <RNText style={fieldLabel(t, tone)} maxFontSizeMultiplier={maxScale.control} importantForAccessibility="no" accessibilityElementsHidden>
+        <RNText style={fieldLabel(t)} maxFontSizeMultiplier={maxScale.control} importantForAccessibility="no" accessibilityElementsHidden>
           {label}
         </RNText>
       )}
@@ -47,12 +47,12 @@ function Trigger<K extends string>({
         disabled={isDisabled}
         onPress={onOpen}
         {...focus.handlers}
-        style={({ pressed }) => [fieldBox(t, tone, isDisabled), pressed && { opacity: 0.75 }, focus.focused && fieldRing(t, tone, ringColor)]}
+        style={({ pressed }) => [fieldBox(t, isDisabled), pressed && { opacity: 0.75 }, focus.focused && fieldRing(t, ringColor)]}
       >
-        <RNText numberOfLines={1} maxFontSizeMultiplier={maxScale.control} style={[fieldText(t, tone, isDisabled), { flex: 1 }, !selected && { color: fieldPlaceholder(t, tone) }]}>
+        <RNText numberOfLines={1} maxFontSizeMultiplier={maxScale.control} style={[fieldText(t, isDisabled), { flex: 1 }, !selected && { color: fieldPlaceholder(t) }]}>
           {selected?.label ?? placeholder ?? ''}
         </RNText>
-        <ChevronDown color={tone === 'navy' ? t.colors.onNavyMuted : t.colors.muted} />
+        <ChevronDown color={t.colors.muted} />
       </Pressable>
     </View>
   );
@@ -78,7 +78,7 @@ function OptionRow<K extends string>({ option, selected, onPick }: { option: Opt
           paddingHorizontal: 12,
           borderLeftWidth: 3,
           borderLeftColor: selected ? t.colors.accent : 'transparent',
-          backgroundColor: pressed ? t.colors.surface2 : 'transparent',
+          backgroundColor: pressed ? t.colors.bg : 'transparent',
         },
         focus.ring && { ...focus.ring, outlineOffset: -3 },
       ]}
@@ -134,7 +134,7 @@ function Sheet<K extends string>({
             }}
           >
             <View style={{ flexDirection: 'row', alignItems: 'center', paddingLeft: 16, paddingRight: 4, paddingTop: 8, minHeight: 52 }}>
-              <Text token="heading" accessibilityRole="header" style={{ flex: 1 }} numberOfLines={1}>
+              <Text token="bodyStrong" accessibilityRole="header" style={{ flex: 1 }} numberOfLines={1}>
                 {title}
               </Text>
               <Pressable accessibilityRole="button" accessibilityLabel="Close" onPress={onClose} style={{ width: MIN_TOUCH, height: MIN_TOUCH, alignItems: 'center', justifyContent: 'center' }}>

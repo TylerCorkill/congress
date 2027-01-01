@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Button, ToggleButton } from './Button';
+import { Button } from './Button';
 import { Tooltip } from './Tooltip';
 
 const meta = {
@@ -24,9 +24,9 @@ export const OnIconButton: Story = {
   args: {
     content: 'Stop tracking',
     children: (
-      <ToggleButton variant="icon" aria-label="Track this bill" defaultSelected>
+      <Button variant="quiet" aria-label="Track this bill">
         ★
-      </ToggleButton>
+      </Button>
     ),
   },
 };
