@@ -115,7 +115,7 @@ export function CollectionView({ colKey, params }: { colKey: string; params: Rec
             ) : (
               <RecordList records={v.records} />
             )}
-            {!stale && !v.records.length && !v.filter.trim() && (v.previous ? <NothingYet words={v.empty} previous={v.previous} /> : <Empty>{v.empty}</Empty>)}
+            {!stale && !v.records.length && !v.filter.trim() && (v.previous ? <NothingYet words={v.empty} previous={v.previous} keep={keepFocus} /> : <Empty>{v.empty}</Empty>)}
           </div>
         )}
         {!q.error && v.paged && <Pager offset={v.offset} size={v.size} total={v.listTotal} hrefFor={v.pageHref} />}

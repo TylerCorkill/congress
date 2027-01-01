@@ -1,17 +1,12 @@
 'use client';
 
 import { usePooledDetails } from '../fetching';
-import { day, lc } from '../format';
+import { lc } from '../format';
 import { useAppDispatch, useDemoKey, type AppDispatch } from '../store';
 import type { Tag, Tone } from '../ui';
 
 // One list row on a Browse page (and the detail pages' sub-lists), as plain data: each app
 // draws it (apps/web/components/browse/common.tsx ItemList on the web).
-
-/** A run of row text: plain, or bold. */
-export type Run = string | { bold: string };
-/** A row's meta line(s): one plain line, or several lines of runs. */
-export type RowMeta = string | Run[][];
 
 export type RowModel = {
   href?: string | null;
@@ -26,12 +21,8 @@ export type RowModel = {
   status?: string | null;
   /** The row's date as shown ("Dec 11"; the year only when it isn't this year's). */
   date?: string | null;
-  /** The old mixed line and tags, drawn until the lists move to line, status and date. */
-  meta?: RowMeta | null;
-  /** Status tags on the right (phones: beside the number). */
-  side?: Tag[];
-  /** Extra text the "Filter this page" box should match (meta that isn't one plain line). */
-  search?: (string | null | undefined)[];
+  /** More words the "Filter this page" box should match, which the row doesn't show. */
+  search?: (string | false | 0 | null | undefined)[];
   /** All the text the filter matches, in place of the fields above. */
   match?: string;
   // What ./groups groups by.
@@ -56,7 +47,7 @@ export type RowConfig<T, D = unknown> = {
 export const keyFor = <T, D>(cfg: RowConfig<T, D>, it: T, i: number) => (cfg.keyOf ? cfg.keyOf(it, i) : String(i));
 
 // The text "Filter this page" matches a row against.
-export const rowText = (r: RowModel) => lc(r.match ?? [r.num || '', r.title || r.fallback, r.line, r.status, r.date, typeof r.meta === 'string' ? r.meta : '', ...(r.search || [])].join(' '));
+export const rowText = (r: RowModel) => lc(r.match ?? [r.num, r.title || r.fallback, r.line, r.status, r.date, ...(r.search || [])].filter(Boolean).join(' '));
 
 // Fetch each row's detail (6 at a time; skipped on the DEMO_KEY). Returns the map.
 export function useRowDetails<T, D>(items: T[], cfg: RowConfig<T, D>): Map<string, D | null> {
@@ -109,31 +100,11 @@ export const recordOf = ({ k, r, pending }: ListRow) => {
   };
 };
 
-// ---------- shared meta lines ----------
-
-// "Jan 3, 2025 · Referred to committee": a latest action as a meta line (none without text).
-export const latestLine = (a?: { actionDate?: string; text?: string } | null): Run[] => (a?.text ? [{ bold: day(a.actionDate) }, ` · ${a.text}`] : []);
-// Meta lines from strings and run lists, the empty ones left out.
-export const lines = (...parts: (string | Run[] | null | undefined | false)[]): Run[][] =>
-  parts.filter((p): p is string | Run[] => !!p && (typeof p === 'string' || p.length > 0)).map((p) => (typeof p === 'string' ? [p] : p));
-
 // ---------- status helpers ----------
 
-export function nominationStatus(n: { latestAction?: { text?: string } | null }): [string, Tone] {
-  const t = n.latestAction?.text || '';
-  if (/confirmed/i.test(t)) return ['Confirmed', 'law'];
-  if (/withdraw/i.test(t)) return ['Withdrawn', 'bad'];
-  if (/returned to the president/i.test(t)) return ['Returned', 'bad'];
-  if (/rejected|failed/i.test(t)) return ['Rejected', 'bad'];
-  if (/reported|placed on .*calendar|discharged/i.test(t)) return ['On calendar', 'passed'];
-  return ['In committee', 'neutral'];
-}
 export const nominationId = (n: { url?: string; number?: number | string; partNumber?: string | number }) =>
   String(n.url || '').match(/nomination\/\d+\/([^?/]+)/)?.[1] || `${n.number}${Number(n.partNumber) ? '-' + Number(n.partNumber) : ''}`;
 export const meetingStatusTone = (s?: string): Tone => (/cancel|postpone/i.test(s || '') ? 'bad' : /resched/i.test(s || '') ? 'president' : 'neutral');
 export const meetingStatusTag = (s?: string): Tag => ({ label: s || '', tone: meetingStatusTone(s) });
-export const amendmentOutcome = (text = ''): [string, Tone] | null =>
-  /not agreed|failed|rejected|tabled|fell|ruled out of order|withdrawn/i.test(text) ? ['Rejected', 'bad'] : /agreed to|adopted/i.test(text) ? ['Adopted', 'law'] : null;
 export const cmteNames = (list?: { name?: string }[]) => (list || []).map((c) => c.name).filter(Boolean).join(', ');
-export const voteResultTone = (r?: string): Tone => (/pass|agreed/i.test(r || '') ? 'law' : /fail/i.test(r || '') ? 'bad' : 'neutral');
 export { treatyHref } from '../routes';

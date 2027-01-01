@@ -12,6 +12,11 @@ describe('label', () => {
     expect(StyleSheet.flatten(node.props.style).color).toBe('red');
   });
 
+  test('lines 0 lets a label wrap', async () => {
+    await render(<View>{label('Open on congress.gov', {}, 1.4, 0)}</View>);
+    expect(screen.getByText('Open on congress.gov').props.numberOfLines).toBe(0);
+  });
+
   test('nothing renders nothing', () => {
     expect(label(undefined, {})).toBeNull();
     expect(label([], {})).toBeNull();

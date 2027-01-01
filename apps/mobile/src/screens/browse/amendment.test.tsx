@@ -155,6 +155,14 @@ describe('AmendmentScreen', () => {
     expect(screen.queryByRole('button', { name: 'Open on congress.gov' })).toBeNull();
   });
 
+  test('with no sections, the facts follow the band with one gap', async () => {
+    const U = '/api/cg/amendment/119/suamdt/12';
+    await show({ [U]: { body: amendment({ purpose: undefined, actions: undefined, latestAction: undefined }) } }, { congress: 119, type: 'suamdt', number: '12' });
+    const aside = (await screen.findByRole('header', { name: 'At a glance' })).parent!.parent!.parent!;
+    expect(headers()).toEqual(expect.not.arrayContaining(ALL.slice(0, -1)));
+    expect(aside.parent!.children).toEqual([aside]);
+  });
+
   test('loading, then a failed history with another try', async () => {
     stub = stubFetch(routes({}, [], { [`${S}/actions`]: { status: 500, body: { error: 'no actions' } } }));
     const releaseRecord = stub.hold(S);

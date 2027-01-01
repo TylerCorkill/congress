@@ -5,8 +5,9 @@ import { congressApi } from '@congress/api/generated';
 import { pool, useAsync, useNow, useRefresh } from '../fetching';
 import { currentCongress, lc, ordinal, PAGE_SIZE } from '../format';
 import { useNavigator, type NavigateOptions } from '../nav';
+import { num } from '../params';
 import { withParams } from '../routes';
-import { SECTIONS, sectionOfCollection, type SectionKey, type SectionTab } from '../sections';
+import { SECTIONS, type SectionKey, type SectionTab } from '../sections';
 import { useAppDispatch, useDemoKey, type AppDispatch } from '../store';
 import { COLLECTIONS, isCounted, wholeList, type Collection } from './collections';
 import { committeeColumns, meetingDays } from './groups';
@@ -126,7 +127,7 @@ export function useCollectionView(colKey: string, params: Record<string, string>
   const wanted = Number.isInteger(asked) && asked >= 1 && asked <= currentCongress() ? asked : currentCongress();
   const congress = col.minCongress ? Math.max(wanted, col.minCongress) : 0;
   const sub = col.sub && col.sub.options.some(([v]) => v === params[col.sub!.param]) ? params[col.sub.param] : '';
-  const offset = col.whole ? 0 : Number(params.offset) || 0;
+  const offset = col.whole ? 0 : num(params, 'offset');
   const size = col.pageSize || PAGE_SIZE;
   // "Filter this page", and a subset of items a chart picked, shown in place of the page.
   // Both belong to one page of one filtering: another starts with neither.
@@ -178,7 +179,6 @@ export function useCollectionView(colKey: string, params: Record<string, string>
   // Meetings are grouped by the day in each one's record, so the page waits for them all.
   const awaitingDetails = colKey === 'meetings' && !demoKey && listed.some((it, i) => !details.has(keyFor(col, it, i)));
   const now = useNow();
-  const section = sectionOfCollection(colKey);
   // Nothing of this kind in the current Congress: the one before, if the collection has it.
   const nothing = !q.loading && !q.error && !subset && !total && !items.length && !offset && congress === currentCongress() && congress > col.minCongress!;
   const previous = nothing ? previousCongress(congress, (c) => hrefWith({ congress: c, offset: '' })) : null;
@@ -221,8 +221,8 @@ export function useCollectionView(colKey: string, params: Record<string, string>
     },
     filter,
     setFilter,
-    eyebrow: [section?.name, congress && `${ordinal(congress)} Congress`].filter(Boolean).join(' · '),
-    empty: subset ? 'Nothing here.' : `No ${lc(col.title)} found${congress ? ` for the ${ordinal(congress)} Congress` : ''}${previous ? ' yet' : ''}.`,
+    // Past the first page, no rows is not "none found": the pager leads back.
+    empty: subset ? 'Nothing here.' : offset && !items.length ? 'There is nothing on this page.' : `No ${lc(col.title)} found${congress ? ` for the ${ordinal(congress)} Congress` : ''}${previous ? ' yet' : ''}.`,
     /** "See the 119th Congress", under an empty list of the current one. */
     previous,
     /** The collection starts later than the Congress asked for, so it shows its first. */

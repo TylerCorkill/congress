@@ -17,6 +17,7 @@ import {
   type BillTab,
 } from '@congress/core/views/bill';
 import { MORE_ABOUT } from '@congress/core/views/billWords';
+import { Held } from '../keepFocus';
 import { CopyLink, RefreshButton, SourceCard } from '../page';
 import { useLandFocus } from '../keepFocus';
 import { KeptRecord } from '../refreshFailed';
@@ -146,15 +147,18 @@ function BillPage({
         <DetailLayout
           aside={v.facts.length || v.records.length ? <BillFrames facts={v.facts} records={v.records} tab={v.tab} setTab={v.setTab} /> : undefined}
         >
-          <WouldSection would={v.tab === 'summaries' ? { ...would, refreshError: undefined } : would} summariesHref={v.tabHref('summaries')} tab={v.tab} setTab={v.setTab} onRetry={onRefresh} />
-          <div id="bill-votes" className="scroll-mt-4 empty:hidden">
-            <VoteSection section={voteSection} unrecorded={unrecorded} status={actionsStatus} error={actionsError} onRetry={retryActions} open={open} setOpen={setOpen} />
-          </div>
-          <div id="bill-actions" className="scroll-mt-4">
-            <StorySection status={actionsStatus} error={actionsError} onRetry={retryActions} steps={v.steps} stepsLabel={`Progress of ${name}`} rows={rows} congress={congress}>
-              <ProgressCard bill={bill} actions={uniqActions} stages={v.stages} progress={v.progress} amendments={amendmentsQ} />
-            </StorySection>
-          </div>
+          {/* Each section's "Try again" goes once it loads, and a section can have nothing left to show. */}
+          <Held>{(keep) => <WouldSection would={v.tab === 'summaries' ? { ...would, refreshError: undefined } : would} summariesHref={v.tabHref('summaries')} tab={v.tab} setTab={v.setTab} onRetry={onRefresh} keep={keep} />}</Held>
+          <Held id="bill-votes" className="scroll-mt-4">
+            {(keep) => <VoteSection section={voteSection} unrecorded={unrecorded} status={actionsStatus} error={actionsError} onRetry={keep(retryActions)} open={open} setOpen={setOpen} />}
+          </Held>
+          <Held id="bill-actions" className="scroll-mt-4">
+            {(keep) => (
+              <StorySection status={actionsStatus} error={actionsError} onRetry={retryActions} keep={keep} steps={v.steps} stepsLabel={`Progress of ${name}`} rows={rows} congress={congress}>
+                <ProgressCard bill={bill} actions={uniqActions} stages={v.stages} progress={v.progress} amendments={amendmentsQ} />
+              </StorySection>
+            )}
+          </Held>
         </DetailLayout>
 
         <div id="bill-tabs" className="scroll-mt-4">

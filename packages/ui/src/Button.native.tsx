@@ -28,9 +28,13 @@ export type ToggleButtonProps = ToggleButtonCommonProps & NativeExtras;
 type Look = { box: ViewStyle; pressed: ViewStyle; text: TextStyle; pressedText?: TextStyle; slop?: ReturnType<typeof slopFor> };
 
 const UNDERLINED: TextStyle = { textDecorationLine: 'underline' };
+// A label too long for its button wraps, as it does on the web: at large text on a narrow
+// phone "Open on congress.gov" was cut off. It needs to shrink, the button being a row.
+const WRAPPED: TextStyle = { flexShrink: 1, textAlign: 'center' };
+const WRAP = 0;
 
 export function buttonLook(t: Theme, variant: ButtonVariant): Look {
-  const text = t.text('bodyStrong');
+  const text = { ...t.text('bodyStrong'), ...WRAPPED };
   const box: ViewStyle = {
     flexDirection: 'row',
     alignItems: 'center',
@@ -98,7 +102,7 @@ export function Button({ variant = 'secondary', isDisabled, onPress, onLongPress
       {...focus.handlers}
       style={({ pressed }) => [look.box, pressed && look.pressed, isDisabled && off.box, focus.ring, style]}
     >
-      {({ pressed }) => label(children, [look.text, pressed && look.pressedText, isDisabled && off.text], maxScale.control)}
+      {({ pressed }) => label(children, [look.text, pressed && look.pressedText, isDisabled && off.text], maxScale.control, WRAP)}
     </Pressable>
   );
 }
@@ -134,7 +138,7 @@ export function LinkButton({ variant = 'secondary', href, routerOptions, isDisab
       {...focus.handlers}
       style={({ pressed }) => [look.box, pressed && look.pressed, disabled && off.box, focus.ring, style]}
     >
-      {({ pressed }) => label(children, [look.text, pressed && look.pressedText, disabled && off.text], maxScale.control)}
+      {({ pressed }) => label(children, [look.text, pressed && look.pressedText, disabled && off.text], maxScale.control, WRAP)}
     </Pressable>
   );
 }
@@ -170,7 +174,7 @@ export function ToggleButton({ variant = 'button', isSelected, defaultSelected =
       {...focus.handlers}
       style={({ pressed }) => [look.box, bar && onBox, pressed && look.pressed, isDisabled && off.box, focus.ring, style]}
     >
-      {({ pressed }) => label(children, [look.text, weight, pressed && look.pressedText, isDisabled && off.text], maxScale.control)}
+      {({ pressed }) => label(children, [look.text, weight, pressed && look.pressedText, isDisabled && off.text], maxScale.control, WRAP)}
     </Pressable>
   );
 }

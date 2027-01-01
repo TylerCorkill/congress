@@ -99,7 +99,7 @@ const crs: RecordPageCase = {
     },
     '/api/cg/crsreport': { body: { CRSReports: [{ id: 'R2', title: 'Another report', contentType: 'Reports', status: 'Active', publishDate: '2025-01-02' }] } },
   },
-  words: ['CRS Report R1', 'A report on reports', 'Published January 3, 2025', 'Read the report', 'What it found', 'Taxes', 'H.R. 1', 'A bill', 'Other reports', 'Another report'],
+  words: ['CRS Report R1', 'A report on reports', 'Published January 3, 2025.', 'Read the report', 'What it found', 'Taxes', 'H.R. 1', 'A bill', 'Other reports', 'Another report'],
   glance: ['Number', 'R1', 'Published', 'January 3, 2025', 'Updated', 'February 4, 2025', 'Version', '3', 'Type', 'Report', 'Status', 'Active', 'Authors', 'A. Writer'],
   last: 'Another report',
 };

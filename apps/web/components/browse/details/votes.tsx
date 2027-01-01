@@ -8,7 +8,7 @@ import { Button, LoadingRows, Notice, RecordHero, RecordSection } from '@congres
 import { SeatChart } from '../../charts/seats';
 import { SourceCard } from '../../page';
 import { MemberVoteList, VoteActions, VoteBody, VoteOverview, VotePending } from '../../views/votes/parts';
-import { Held } from '../../keepFocus';
+import { Held, useLandFocus } from '../../keepFocus';
 import { KeptRecord } from '../../refreshFailed';
 
 // Votes section detail pages: House roll calls (Senate roll calls: components/views/SenateVoteView.tsx).
@@ -19,6 +19,8 @@ const NO_HOUSE_VOTES = 'The congress.gov API has House roll calls from the 115th
 export function HouseVoteView(props: { congress: number; session: 1 | 2; roll: number }) {
   const h = useHouseVote(props);
   const { number, vote: v, members } = h;
+  // "Try again" goes with the page it was on.
+  const land = useLandFocus(h.status === 'loading');
 
   if (h.status === 'loading' || !v) {
     // The source has no House votes before the 115th Congress.
@@ -28,7 +30,7 @@ export function HouseVoteView(props: { congress: number; session: 1 | 2; roll: n
         number={number}
         loading={h.status === 'loading'}
         error={none ? NO_HOUSE_VOTES : h.error}
-        onRetry={none ? undefined : h.q.refetch}
+        onRetry={none ? undefined : land(() => void h.q.refetch())}
         actions={<VoteActions roll={h.roll} last={h.last} href={h.rollHref} source={none ? clerkVoteHref(props.congress, props.session, h.roll) : undefined} sourceLabel={OFFICIAL_ROLL_CALL} />}
       />
     );
@@ -52,13 +54,14 @@ export function HouseVoteView(props: { congress: number; session: 1 | 2; roll: n
           <Held>
             {(keep) =>
               members.isLoading ? (
-            <LoadingRows label="Loading how members voted" />
-          ) : members.data ? (
-            <MemberVoteList key={h.apiPath} members={members.data.members} />
-          ) : (
-            <Notice urgent title="Member votes can’t be shown" action={<Button onPress={keep(() => void members.refetch())}>Try again</Button>}>
-              {toError(members.error || 'Member votes unavailable.').message}
-            </Notice>)
+                <LoadingRows label="Loading how members voted" />
+              ) : members.data ? (
+                <MemberVoteList key={h.apiPath} members={members.data.members} />
+              ) : (
+                <Notice urgent title="Member votes can’t be shown" action={<Button onPress={keep(() => void members.refetch())}>Try again</Button>}>
+                  {toError(members.error || 'Member votes unavailable.').message}
+                </Notice>
+              )
             }
           </Held>
         </RecordSection>

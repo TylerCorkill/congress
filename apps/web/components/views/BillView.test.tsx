@@ -577,7 +577,7 @@ describe('BillView after a failed request', () => {
     const release = stub.hold(B);
     await user.click(screen.getByRole('button', { name: 'Refresh' }));
     // no second refresh while one is under way
-    expect(screen.getByRole('button', { name: 'Refreshing…' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Refreshing…' })).toHaveAttribute('aria-disabled', 'true');
     release();
     expect(await screen.findByText('Couldn’t refresh')).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(title!);
@@ -635,8 +635,12 @@ describe('BillView after one part could not be read again', () => {
     expect(screen.getAllByText(row).length).toBeGreaterThan(0);
     stub.set({ [`${B}/${path}`]: all[`${B}/${path}`]! });
     const before = stub.callsTo(B).length;
+    // one place holds the keyboard for the button, not one inside another
+    const held = screen.getByRole('button', { name: 'Try again' }).closest('[tabindex="-1"]') as HTMLElement;
+    expect(held.parentElement!.closest('[tabindex="-1"]')).toBeNull();
     await user.click(screen.getByRole('button', { name: 'Try again' }));
     await waitFor(() => expect(screen.queryByText('Couldn’t refresh')).toBeNull());
+    expect(held).toHaveFocus();
     // only the part was read again
     expect(stub.callsTo(B).length).toBe(before);
   });

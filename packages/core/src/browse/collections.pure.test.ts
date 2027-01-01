@@ -17,7 +17,6 @@ describe('registry', () => {
     const c = C[key];
     expect(c.title).toBeTruthy();
     expect(c.blurb).toBeTruthy();
-    expect(c.head).toHaveLength(3);
     expect(typeof c.list).toBe('function');
     expect(typeof c.row).toBe('function');
     if (c.sub) {
@@ -50,7 +49,7 @@ describe('amendments', () => {
     expect(c.keyOf?.({ congress: 119, type: 'SAMDT', number: '12' }, 0)).toBe('119-samdt-12');
   });
   test('every row loads its detail, for what it amends', () => {
-    expect(c.enrich?.({ description: 'd' })).toEqual(expect.any(Function));
+    expect(c.enrich?.({ congress: 119, type: 'SAMDT', number: 2, description: 'd' })).toEqual(expect.any(Function));
     expect(c.enrich?.({ congress: 119, type: 'SAMDT', number: 1 })).toEqual(expect.any(Function));
   });
   test('the line says what it amends, unless the title does', () => {
@@ -71,9 +70,7 @@ describe('amendments', () => {
       line: undefined,
       status: 'Agreed to',
       date: 'Feb 3, 2025',
-      meta: [[{ bold: 'Feb 3, 2025' }, ' · On agreeing to the amendment Agreed to by voice vote.']],
       search: [undefined, 'On agreeing to the amendment Agreed to by voice vote.'],
-      side: [{ label: 'Adopted', tone: 'law' }],
     });
   });
   test('row titles fall through purpose, detail purpose, detail description, then the target', () => {
@@ -87,11 +84,9 @@ describe('amendments', () => {
     expect(c.row(a, { amendment: {} }).title).toBeNull();
     expect(c.row(a).title).toBeNull();
   });
-  test('row with a sponsor and a rejected outcome', () => {
-    const r = c.row({ congress: 119, type: 'SAMDT', number: '5', latestAction: { actionDate: '2025-02-03', text: 'Motion to table agreed to; amendment not agreed to' } }, { amendment: { sponsors: [{ fullName: 'Sen. X' }] } });
-    expect(r.meta).toEqual([['Sen. X'], [{ bold: 'Feb 3, 2025' }, ' · Motion to table agreed to; amendment not agreed to']]);
-    expect(r.side).toEqual([{ label: 'Rejected', tone: 'bad' }]);
-    expect(c.row({ congress: 119, type: 'SAMDT', number: '5' }).side).toEqual([]);
+  test('the sponsor is matched by the filter', () => {
+    const r = c.row({ congress: 119, type: 'SAMDT', number: '5' }, { amendment: { sponsors: [{ fullName: 'Sen. X' }] } });
+    expect(r.search).toEqual(['Sen. X', undefined]);
   });
 });
 
@@ -107,7 +102,6 @@ describe('summaries', () => {
       line: 'Some text',
       status: 'Introduced',
       date: 'Jan 3, 2025',
-      meta: [[{ bold: 'Introduced' }, ' · Jan 3, 2025'], ['Some text']],
       search: ['Introduced', ' Some    text  '],
     });
   });
@@ -115,7 +109,6 @@ describe('summaries', () => {
     const r = c.row({});
     expect(r.title).toBeUndefined();
     expect(r).toMatchObject({ line: '', status: undefined, date: '' });
-    expect(r.meta).toEqual([[{ bold: '' }, ' · '], ['']]);
   });
 });
 
@@ -136,16 +129,13 @@ describe('house-votes', () => {
       num: 'Roll 7',
       title: 'On Passage',
       fallback: 'Yea-and-Nay',
-      meta: 'H.R. 3 · Feb 3, 2025, 10:00 AM ET · Yea-and-Nay',
-      search: ['H.R. 3', 'Yea-and-Nay'],
-      side: [{ label: 'Passed', tone: 'law' }],
+      search: ['H.R. 3', 'Feb 3, 2025, 10:00 AM ET', 'Yea-and-Nay'],
     });
   });
   test('row without legislation, detail or result', () => {
     const r = c.row({ congress: 119, sessionNumber: 1, rollCallNumber: 7 });
     expect(r.title).toBeUndefined();
-    expect(r.side).toEqual([{ label: '', tone: 'neutral' }]);
-    expect(r.search).toEqual([undefined, undefined]);
+    expect(r.search).toEqual([undefined, '', undefined]);
   });
 });
 
@@ -161,17 +151,13 @@ describe('nominations', () => {
       line: 'Army',
       status: 'Confirmed',
       date: 'Feb 4, 2025',
-      meta: [['Army · received Feb 3, 2025'], [{ bold: 'Feb 4, 2025' }, ' · Confirmed']],
       search: ['Army', 'Confirmed'],
-      side: [{ label: 'Confirmed', tone: 'law' }],
     });
   });
   test('military and sparse rows', () => {
     const r = c.row({ congress: 119, number: 9, nominationType: { isMilitary: true } });
     expect(r.num).toBe('PN9');
     expect(r).toMatchObject({ title: 'Nomination', line: 'military', status: undefined, date: '' });
-    expect(r.side).toEqual([{ label: 'Military' }, { label: 'In committee', tone: 'neutral' }]);
-    expect(r.meta).toEqual([]);
     expect(c.row({ congress: 119, number: 9, organization: 'Coast Guard', nominationType: { isMilitary: true }, latestAction: { actionDate: '2026-02-04', text: 'Considered by Senate.' } })).toMatchObject({
       title: 'Coast Guard nominations, list of officers',
       line: 'Coast Guard, military',
@@ -209,15 +195,14 @@ describe('treaties', () => {
       line: 'Trade',
       status: 'In force',
       date: 'Jan 1, 2025',
-      meta: 'Trade · transmitted Jan 3, 2025 · France, Spain',
-      side: [{ label: 'In force', tone: 'law' }],
+      search: expect.arrayContaining(['Trade', 'transmitted Jan 3, 2025', 'France, Spain']),
     });
   });
   test('row falls back to the first title, or nothing', () => {
     const t = { congressReceived: 117, number: 1 };
     expect(c.row(t, { treaty: [{ titles: [{ titleType: 'Long', title: 'First' }] }] }).title).toBe('First');
     const r = c.row(t);
-    expect(r).toMatchObject({ num: 'Treaty Doc. 117-1', title: undefined, meta: '', side: [], line: undefined, status: 'Received', date: '' });
+    expect(r).toMatchObject({ num: 'Treaty Doc. 117-1', title: undefined, line: undefined, status: 'Received', date: '' });
   });
   test('"not yet published" only after a detail loaded with no title', () => {
     const t = { congressReceived: 119, number: 9, topic: 'Taxation', transmittedDate: '2026-09-14T00:00:00Z' };
@@ -245,11 +230,10 @@ describe('committees', () => {
   test('key and row', () => {
     expect(c.keyOf?.({ systemCode: 'ssju00' }, 0)).toBe('ssju00');
     expect(c.row({ chamber: 'Senate', systemCode: 'ssju00', name: 'Judiciary', committeeTypeCode: 'Standing' })).toEqual({
-      href: '/committee/senate/ssju00', num: 'Senate', title: 'Judiciary', line: undefined, meta: 'Standing', chamber: 'Senate', standing: true,
+      href: '/committee/senate/ssju00', num: 'Senate', title: 'Judiciary', line: undefined, search: expect.arrayContaining(['Standing']), chamber: 'Senate', standing: true,
     });
     expect(c.row({ chamber: 'Senate', name: 'Finance Committee', parent: { name: 'Judiciary Committee' } })).toMatchObject({ title: 'Finance', line: 'Subcommittee of Judiciary' });
     expect(c.row({ chamber: 'Joint' }).title).toBe('');
-    expect(c.row({ chamber: 'House', systemCode: 'hsju01', name: 'Sub', parent: { name: 'Judiciary' } }).meta).toBe('Subcommittee of Judiciary');
   });
   test('sortPage: chamber, then parents before subcommittees, then name', () => {
     const rows = [
@@ -279,11 +263,11 @@ describe('reports', () => {
     const r = { congress: 119, type: 'HRPT', number: 5, part: 2, citation: 'H. Rept. 119-5' };
     const associatedBill = [{ type: 'HRES', number: '1700' }, { type: 'HR', number: '1' }, { type: 'HR', number: '1' }];
     expect(c.row(r, { committeeReports: [{ title: 'T', issueDate: '2025-02-03', committees: [{ name: 'A' }, { name: 'B' }], isConferenceReport: true, associatedBill }] })).toEqual({
-      href: '/committee-report/119/hrpt/5', num: 'H. Rept. 119-5', title: 'T', fallback: 'Report 5', line: 'Accompanies H.Res. 1700 and H.R. 1, conference report, part 2', date: 'Feb 3, 2025', meta: 'Feb 3, 2025 · A, B · part 2', side: [{ label: 'Conference' }],
+      href: '/committee-report/119/hrpt/5', num: 'H. Rept. 119-5', title: 'T', fallback: 'Report 5', line: 'Accompanies H.Res. 1700 and H.R. 1, conference report, part 2', date: 'Feb 3, 2025', search: expect.arrayContaining(['Feb 3, 2025', 'A, B', 'part 2']),
     });
   });
   test('row without detail', () => {
-    expect(c.row({ congress: 119, type: 'SRPT', number: 5, part: 1 })).toMatchObject({ title: undefined, fallback: 'Report 5', meta: '', side: [], line: '', date: '' });
+    expect(c.row({ congress: 119, type: 'SRPT', number: 5, part: 1 })).toMatchObject({ title: undefined, fallback: 'Report 5', line: '', date: '' });
     expect(c.row({ congress: 119, type: 'HRPT', number: 5 }, { committeeReports: [{ isConferenceReport: true }] }).line).toBe('Conference report');
   });
   test('shared with reportRows', () => {
@@ -300,9 +284,9 @@ describe('prints', () => {
   test('row with and without detail', () => {
     const p = { congress: 119, chamber: 'House', jacketNumber: 12 };
     expect(c.row(p, { committeePrint: [{ citation: '119-1', title: 'T', committees: [{ name: 'A' }], associatedBills: [{ type: 'HR', number: 1 }, { type: 'S', number: 2 }] }] })).toEqual({
-      href: '/committee-print/119/house/12', num: '119-1', title: 'T', fallback: 'Jacket 12', line: 'House', date: '119th Congress', meta: 'A · H.R. 1, S. 2',
+      href: '/committee-print/119/house/12', num: '119-1', title: 'T', fallback: 'Jacket 12', line: 'House', date: '119th Congress', search: expect.arrayContaining(['A', 'H.R. 1, S. 2']),
     });
-    expect(c.row(p, { committeePrint: [{}] })).toMatchObject({ num: 'House print', meta: '' });
+    expect(c.row(p, { committeePrint: [{}] })).toMatchObject({ num: 'House print' });
     expect(c.row(p)).toMatchObject({ num: 'House print', title: undefined, line: 'House' });
     expect(c.row({ jacketNumber: 1 }).date).toBeUndefined();
   });
@@ -326,11 +310,9 @@ describe('meetings', () => {
       date: 'Mar 4, 2025',
       day: '2025-03-04',
       at: Date.parse('2025-03-04T15:00:00Z'),
-      search: ['House'],
-      meta: 'Mar 4, 2025, 10:00 AM ET · Hearing · A',
-      side: [{ label: 'Cancelled', tone: 'bad' }],
+      search: ['House', 'Mar 4, 2025, 10:00 AM ET', 'Hearing', 'A'],
     });
-    expect(c.row(m)).toMatchObject({ num: undefined, title: undefined, meta: '', side: [{ label: '', tone: 'neutral' }], line: '', status: undefined, date: '' });
+    expect(c.row(m)).toMatchObject({ num: undefined, title: undefined, line: '', status: undefined, date: '' });
     const status = (meetingStatus: string) => c.row(m, { committeeMeeting: { type: 'Markup', meetingStatus } }).status;
     expect(['Postponed', 'Rescheduled', 'Cancelled', 'Scheduled'].map(status)).toEqual(['Postponed', 'Rescheduled', 'Canceled', 'Markup']);
     // Late evening in Washington is still that day.
@@ -347,12 +329,11 @@ describe('hearings', () => {
   test('row', () => {
     const h = { congress: 119, chamber: 'Senate', jacketNumber: 9, number: 4 };
     expect(c.row(h, { hearing: { citation: 'S. Hrg. 119-1', title: 'T', dates: [{ date: '2025-01-03' }, { date: '2025-01-04' }], committees: [{ name: 'A' }] } })).toEqual({
-      href: '/hearing/119/senate/9', num: 'S. Hrg. 119-1', title: 'T', fallback: 'Jacket 9', line: 'Senate, jacket 9', date: 'Jan 4, 2025', meta: 'Jan 3, 2025, Jan 4, 2025 · A',
+      href: '/hearing/119/senate/9', num: 'S. Hrg. 119-1', title: 'T', fallback: 'Jacket 9', line: 'Senate, jacket 9', date: 'Jan 4, 2025', search: expect.arrayContaining(['Jan 3, 2025, Jan 4, 2025', 'A']),
     });
     expect(c.row(h)).toMatchObject({ num: 'Senate #4', line: 'Senate, jacket 9', date: '' });
     expect(c.row({ chamber: 'House' }, { hearing: { dates: [{}] } })).toMatchObject({ line: 'House', date: '' });
     expect(c.row({ ...h, number: undefined }).num).toBe('Senate');
-    expect(c.row(h, { hearing: {} }).meta).toBe('');
   });
 });
 
@@ -375,8 +356,7 @@ describe('communications', () => {
       line: 'Secretary, Agency, rulemaking',
       status: 'A',
       date: 'Feb 1, 2025',
-      meta: 'Agency · received Feb 1, 2025 · referred Feb 3, 2025 · A',
-      side: [{ label: 'Rulemaking' }],
+      search: expect.arrayContaining(['Agency', 'received Feb 1, 2025', 'referred Feb 3, 2025', 'A']),
     });
     expect(c.row(item, { committees })).toMatchObject({ line: '', status: 'Health, Education, Labor, and Pensions; Finance', date: 'Feb 3, 2025' });
   });
@@ -384,11 +364,9 @@ describe('communications', () => {
     const r = houseCommRows.row;
     const item = { congress: 119, communicationType: { code: 'PM' }, number: 5 };
     expect(r(item, { abstract: 'Abs', isRulemaking: true }).title).toBe('Abs');
-    expect(r(item, { isRulemaking: true }).side).toEqual([{ label: 'Rulemaking' }]);
-    expect(r(item, { isRulemaking: 'False' }).side).toEqual([]);
     expect(r(item, {}).title).toBe('');
     const bare = r({ congress: 119, number: 5 });
-    expect(bare).toMatchObject({ num: '5', title: undefined, meta: '', side: [], line: '', status: '', date: '' });
+    expect(bare).toMatchObject({ num: '5', title: undefined, line: '', status: '', date: '' });
   });
   test('sub filters', () => {
     expect(C['house-communications'].sub?.options.map((o) => o[0])).toEqual(['', 'ec', 'pm', 'ml', 'pt']);
@@ -402,10 +380,10 @@ describe('requirements', () => {
     expect(c.keyOf?.({ number: 8070 }, 0)).toBe('8070');
     expect(c.enrich?.({ number: 8070 })).toEqual(expect.any(Function));
     expect(c.row({ number: 8070 }, { houseRequirement: { nature: 'Some nature', submittingAgency: 'Agency', frequency: 'Annual', activeRecord: true } })).toEqual({
-      href: '/house-requirement/8070', num: '8070', title: 'Some nature', fallback: 'Requirement 8070', line: 'Agency', status: 'Active', meta: 'Agency · Annual', side: [],
+      href: '/house-requirement/8070', num: '8070', title: 'Some nature', fallback: 'Requirement 8070', line: 'Agency', status: 'Active', search: expect.arrayContaining(['Agency', 'Annual']),
     });
-    expect(c.row({ number: 1 }, { houseRequirement: { activeRecord: false } })).toMatchObject({ status: 'Inactive', side: [{ label: 'Inactive' }] });
-    expect(c.row({ number: 1 })).toMatchObject({ title: undefined, fallback: 'Requirement 1', meta: '', side: [], line: undefined, status: undefined });
+    expect(c.row({ number: 1 }, { houseRequirement: { activeRecord: false } })).toMatchObject({ status: 'Inactive' });
+    expect(c.row({ number: 1 })).toMatchObject({ title: undefined, fallback: 'Requirement 1', line: undefined, status: undefined });
   });
 });
 
@@ -419,12 +397,11 @@ describe('daily-record', () => {
     const r = { volumeNumber: 171, issueNumber: 5, issueDate: '2025-01-03T00:00:00', congress: '119', sessionNumber: 1 };
     const issue = { fullIssue: { sections: [{ name: 'Senate', startPage: 'S1', endPage: 'S10' }, { name: 'House', startPage: 'H1', endPage: 'H5' }] } };
     expect(c.row(r, { issue })).toEqual({
-      href: '/daily-congressional-record/171/5', num: 'Vol. 171, No. 5', title: 'Friday, January 3, 2025', line: 'House 5 pages, Senate 10 pages', meta: '119th Congress, session 1 · 15 pages',
+      href: '/daily-congressional-record/171/5', num: 'Vol. 171, No. 5', title: 'Friday, January 3, 2025', line: 'House 5 pages, Senate 10 pages', search: expect.arrayContaining(['119th Congress, session 1', '15 pages']),
     });
     const one = { fullIssue: { sections: [{ name: 'House', startPage: 'H1', endPage: 'H1' }] } };
     expect(c.row(r, { issue: one }).line).toBe('House 1 page');
-    expect(c.row(r)).toMatchObject({ meta: '119th Congress, session 1', line: '' });
-    expect(c.row(r, { issue: { fullIssue: {} } }).meta).toBe('119th Congress, session 1');
+    expect(c.row(r)).toMatchObject({ search: expect.arrayContaining(['119th Congress, session 1']), line: '' });
   });
 });
 
@@ -433,7 +410,7 @@ describe('bound-record', () => {
   test('key and row', () => {
     expect(c.keyOf?.({ date: '1995-03-07', volumeNumber: 141 }, 3)).toBe('1995-03-07-141-3');
     expect(c.row({ date: '1995-03-07', volumeNumber: 141, congress: 104, sessionNumber: 1 })).toEqual({
-      href: '/bound-congressional-record/1995/3/7', num: 'Vol. 141', title: 'Tuesday, March 7, 1995', line: '104th Congress, session 1', meta: '104th Congress, session 1',
+      href: '/bound-congressional-record/1995/3/7', num: 'Vol. 141', title: 'Tuesday, March 7, 1995', line: '104th Congress, session 1',
     });
   });
   test('year options are computed at load, newest completed year first', async () => {
@@ -454,10 +431,9 @@ describe('crs', () => {
   test('key and row', () => {
     expect(c.keyOf?.({ id: 'R47175' }, 0)).toBe('R47175');
     expect(c.row({ id: 'R47175', title: 'T', contentType: 'Reports', publishDate: '2025-01-03', version: 2, status: 'Archived' })).toEqual({
-      href: '/crsreport/R47175', num: 'R47175', title: 'T', line: 'Report', status: 'Archived', date: 'Jan 3, 2025', meta: 'Reports · published Jan 3, 2025 · version 2', side: [{ label: 'Archived' }],
+      href: '/crsreport/R47175', num: 'R47175', title: 'T', line: 'Report', status: 'Archived', date: 'Jan 3, 2025', search: expect.arrayContaining(['Reports', 'published Jan 3, 2025', 'version 2']),
     });
-    expect(c.row({ id: 'X', status: 'Active' }).side).toEqual([]);
-    expect(c.row({ id: 'X' })).toMatchObject({ meta: '', side: [], line: undefined, status: undefined, date: '' });
+    expect(c.row({ id: 'X' })).toMatchObject({ line: undefined, status: undefined, date: '' });
   });
 });
 
@@ -486,11 +462,10 @@ describe('congresses', () => {
       status: 'Current',
       // "Number or year" matches these alone, not the sessions' dates.
       match: '119th Congress 2025 to 2027',
-      meta: 'Session 1: Jan 3, 2025 – Dec 31, 2025 · Session 2 (special): Jan 3, 2026 – present',
     });
   });
   test('a row with no parsable URL or sessions', () => {
-    expect(c.row({ name: 'x' })).toMatchObject({ href: null, meta: '', line: '', status: undefined });
+    expect(c.row({ name: 'x' })).toMatchObject({ href: null, line: '', status: undefined });
     // Each chamber lists its own sessions; old Congresses had more than two.
     const sessions = [1, 2, 3].flatMap((number) => [{ number, type: 'R', chamber: 'House' }, { number, type: 'R', chamber: 'Senate' }]);
     expect(c.row({ name: 'x', url: '/congress/1', sessions })).toMatchObject({ line: 'Three regular sessions', status: undefined });
@@ -505,5 +480,29 @@ describe('report and print rows', () => {
     const report = COLLECTIONS.reports!.row({ congress: 119, type: 'HRPT', number: 5, citation: 'H. Rept. 119-5' } as never, { committeeReports: [{ title: 'THE CLEAN WATER ACT OF 2025' }] } as never);
     const print = COLLECTIONS.prints!.row({ congress: 119, chamber: 'House', jacketNumber: 12 } as never, { committeePrint: [{ title: 'ORGANIZATIONAL MEETING' }] } as never);
     expect([report.title, print.title]).toEqual(['The Clean Water Act of 2025', 'Organizational Meeting']);
+  });
+});
+
+describe('records with fields missing', () => {
+  const shown = (r: ReturnType<(typeof C)[string]['row']>) => [r.num, r.title, r.fallback, r.line, r.status, r.date, r.match].join(' | ');
+
+  test.each(Object.keys(COLLECTIONS))('%s: an empty record says nothing made up, opens nothing and asks for nothing', (key) => {
+    const c = C[key]!;
+    const r = c.row({});
+    expect(shown(r)).not.toMatch(/undefined|NaN|null|Invalid/);
+    expect(r.href ?? null).toBeNull();
+    expect(c.enrich?.({}) ?? null).toBeNull();
+  });
+  test('rows without a number or a name still have their own keys', () => {
+    expect([C.requirements!.keyOf?.({}, 0), C.requirements!.keyOf?.({}, 1)]).toEqual(['row-0', 'row-1']);
+    expect([C.congresses!.keyOf?.({}, 0), C.congresses!.keyOf?.({}, 1)]).toEqual(['row-0', 'row-1']);
+  });
+  test('each part there is stays', () => {
+    expect(C['bound-record']!.row({ date: '2024-01-03' })).toMatchObject({ href: '/bound-congressional-record/2024/1/3', num: undefined, line: '' });
+    expect(C['bound-record']!.row({ volumeNumber: 170, sessionNumber: 1 })).toMatchObject({ href: null, num: 'Vol. 170', title: undefined, line: 'Session 1' });
+    expect(C['bound-record']!.row({ date: 'soon', congress: 118 })).toMatchObject({ href: null, line: '118th Congress' });
+    expect(C.congresses!.row({ startYear: '1789' }).num).toBe('1789');
+    expect(C.congresses!.row({ name: 'A Congress', endYear: '1791' }).match).toBe('A Congress 1791');
+    expect(C['daily-record']!.row({ volumeNumber: 170 })).toMatchObject({ href: null, num: 'Vol. 170' });
   });
 });

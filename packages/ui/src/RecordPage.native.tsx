@@ -89,9 +89,12 @@ export function DetailLayout({ children, aside }: DetailLayoutProps) {
   const across = step === 'tablet' && !large;
   return (
     <View style={beside ? { flexDirection: 'row', alignItems: 'flex-start', gap: 64 } : { gap: 40 }}>
-      <BesideFrames.Provider value={hasContent(aside)}>
-        <View style={[{ gap: beside ? 48 : 40 }, beside && { flex: 1, minWidth: 0 }]}>{children}</View>
-      </BesideFrames.Provider>
+      {/* Stacked, a column with nothing in it would still add its gap above the frames. */}
+      {(beside || hasContent(children)) && (
+        <BesideFrames.Provider value={hasContent(aside)}>
+          <View style={[{ gap: beside ? 48 : 40 }, beside && { flex: 1, minWidth: 0 }]}>{children}</View>
+        </BesideFrames.Provider>
+      )}
       {hasContent(aside) && (
         <FrameCell.Provider value={across}>
           {/* Android keeps the old layout when flexDirection changes (a rotation left the next section drawn over the

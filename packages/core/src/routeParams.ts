@@ -113,6 +113,10 @@ export function parseCollectionRoute(p: PathParams, sp: SearchParams): { colKey:
   const colKey = p1(p, 'key');
   if (!COLLECTION_KEYS.includes(colKey)) return null;
   const params = Object.fromEntries(Object.keys(sp).map((k) => [k, str(sp, k)]));
+  // ?offset= goes to congress.gov: a whole number of records, or nothing.
+  const offset = num(sp, 'offset');
+  if (offset) params.offset = String(offset);
+  else delete params.offset;
   return { colKey, params, key: `${colKey}?${new URLSearchParams(params)}` };
 }
 

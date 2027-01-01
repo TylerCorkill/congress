@@ -9,6 +9,7 @@ import { currentCongress, PAGE_SIZE, type PartyKey } from '@congress/core/format
 import { toError } from '@congress/core/fetching';
 import { useFingerprintView, type FingerprintParams } from '@congress/core/views/fingerprint';
 import { MonthBars } from '../charts/viz';
+import { useLandFocus, type Keep } from '../keepFocus';
 import { ListHeader, ListPage } from '../page';
 import { ago, useClock } from '../shell/Chrome';
 import { NothingYet } from '../ui';
@@ -28,6 +29,8 @@ const sectionTitle = 'm-0 text-section';
 
 export function FingerprintView(props: FingerprintParams) {
   const v = useFingerprintView(props);
+  // "Try again" and "Rebuild" go with what they were under, until the Congress is read again.
+  const land = useLandFocus(!v.q.error && (v.q.loading || !v.view));
 
   return (
     <ListPage>
@@ -37,7 +40,7 @@ export function FingerprintView(props: FingerprintParams) {
         </Link>
       </ListHeader>
       <Filters v={v} />
-      <Body v={v} />
+      <Body v={v} land={land} />
     </ListPage>
   );
 }
@@ -55,7 +58,7 @@ function Filters({ v }: { v: View }) {
 }
 
 // Under the filters: why there is nothing to show yet, or the page.
-function Body({ v }: { v: View }) {
+function Body({ v, land }: { v: View; land: Keep }) {
   const { demo, q, progress, cName, congress } = v;
   if (demo)
     return (
@@ -72,7 +75,7 @@ function Body({ v }: { v: View }) {
     );
   if (q.error)
     return (
-      <ErrorBox title={FAILED_TITLE} action={<Button onPress={v.retry}>Try again</Button>}>
+      <ErrorBox title={FAILED_TITLE} action={<Button onPress={land(v.retry)}>Try again</Button>}>
         {toError(q.error).message}
       </ErrorBox>
     );
@@ -98,10 +101,10 @@ function Body({ v }: { v: View }) {
       </div>
     );
   if (v.notYet) return <NothingYet {...v.notYet} />;
-  return <Loaded v={v} view={v.view} />;
+  return <Loaded v={v} view={v.view} land={land} />;
 }
 
-function Loaded({ v, view }: { v: View; view: Loaded }) {
+function Loaded({ v, view, land }: { v: View; view: Loaded; land: Keep }) {
   const clock = useClock();
   return (
     <>
@@ -115,7 +118,7 @@ function Loaded({ v, view }: { v: View; view: Loaded }) {
       <p className="m-0 flex flex-wrap items-center gap-x-4 text-small text-muted">
         <span>{v.builtFrom(v.at && clock ? ago(v.at, clock) : '')}</span>
         {/* pulled back by the quiet button's padding, so its words line up with the sentence above */}
-        <Button variant="quiet" className="-ml-2.25" onPress={v.rebuild}>
+        <Button variant="quiet" className="-ml-2.25" onPress={land(v.rebuild)}>
           Rebuild
         </Button>
       </p>

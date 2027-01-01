@@ -10,6 +10,7 @@ import { BarList, Button, ErrorBox as ErrorMessage, SegmentedControl } from '@co
 import { DataTableToggle } from '../../charts/core';
 import { Loading } from '../../ui';
 import { KeyRequired } from '../../page';
+import { Held } from '../../keepFocus';
 import { ChartSection, type VizProps } from './shared';
 
 // ---------- nominations: pipeline + Senate vote margins ----------
@@ -42,22 +43,27 @@ function NominationPipeline({ congress, total, showItems, clearSignal }: Pick<Vi
 
   return (
     <ChartSection title={v.title} blurb={v.blurb} status={!q.error && !v.empty && v.legend} hideable={!v.empty}>
-      {q.loading ? (
-        <Loading msg={v.loadingMsg} />
-      ) : q.error ? (
-        <ErrorMessage action={<Button onPress={v.retry}>Try again</Button>}>{toError(q.error).message}</ErrorMessage>
-      ) : v.empty ? (
-        <p className="m-0 text-muted">{v.empty}</p>
-      ) : (
-        <>
-          <SegmentedControl aria-label="Group nominations by" className="flex-wrap self-start" options={v.splits} value={v.split} onChange={v.setSplit} />
-          {/* Choosing a stage lists its nominations below; choosing it again puts the page back. */}
-          <BarList label="Nominations by stage" className="max-w-180" items={v.bars} selected={picked} onSelect={(id) => pick(id ?? picked!)} />
-          <div>
-            <DataTableToggle table={v.table} />
-          </div>
-        </>
-      )}
+      {/* "Try again" goes while the stages load. */}
+      <Held className="gap-3.5">
+        {(keep) =>
+          q.loading ? (
+            <Loading msg={v.loadingMsg} />
+          ) : q.error ? (
+            <ErrorMessage action={<Button onPress={keep(v.retry)}>Try again</Button>}>{toError(q.error).message}</ErrorMessage>
+          ) : v.empty ? (
+            <p className="m-0 text-muted">{v.empty}</p>
+          ) : (
+            <>
+              <SegmentedControl aria-label="Group nominations by" className="flex-wrap self-start" options={v.splits} value={v.split} onChange={v.setSplit} />
+              {/* Choosing a stage lists its nominations below; choosing it again puts the page back. */}
+              <BarList label="Nominations by stage" className="max-w-180" items={v.bars} selected={picked} onSelect={(id) => pick(id ?? picked!)} />
+              <div>
+                <DataTableToggle table={v.table} />
+              </div>
+            </>
+          )
+        }
+      </Held>
     </ChartSection>
   );
 }
@@ -66,26 +72,34 @@ function NominationMargins({ congress }: { congress: number }) {
   const router = useRouter();
   const v = useNominationMargins({ congress });
   const { votes } = v;
-  const again = <Button onPress={v.retry} isDisabled={v.retrying}>Try again</Button>;
   return (
     <ChartSection title={v.title} blurb={v.blurb} status={!v.loading && votes.length > 0 && v.count} hideable={votes.length > 0}>
-      {v.loading ? (
-        <Loading msg="Loading Senate votes…" />
-      ) : v.error ? (
-        <ErrorMessage action={again}>{toError(v.error).message}</ErrorMessage>
-      ) : (
-        <>
-          {v.missing && <ErrorMessage action={again}>{v.missing}</ErrorMessage>}
-          {votes.length ? (
-            <>
-              {v.summary && <p className="m-0 text-control">{v.summary}</p>}
-              <MarginsChart votes={votes} start={v.start} end={v.end} onSelect={(i) => router.push(votes[i].href)} />
-            </>
+      <Held className="gap-3.5">
+        {(keep) => {
+          const again = (
+            <Button onPress={keep(v.retry)} isDisabled={v.retrying}>
+              Try again
+            </Button>
+          );
+          return v.loading ? (
+            <Loading msg="Loading Senate votes…" />
+          ) : v.error ? (
+            <ErrorMessage action={again}>{toError(v.error).message}</ErrorMessage>
           ) : (
-            !v.missing && <p className="m-0 px-4 py-6 text-center text-control text-muted">{v.empty}</p>
-          )}
-        </>
-      )}
+            <>
+              {v.missing && <ErrorMessage action={again}>{v.missing}</ErrorMessage>}
+              {votes.length ? (
+                <>
+                  {v.summary && <p className="m-0 text-control">{v.summary}</p>}
+                  <MarginsChart votes={votes} start={v.start} end={v.end} onSelect={(i) => router.push(votes[i].href)} />
+                </>
+              ) : (
+                !v.missing && <p className="m-0 px-4 py-6 text-center text-control text-muted">{v.empty}</p>
+              )}
+            </>
+          );
+        }}
+      </Held>
     </ChartSection>
   );
 }

@@ -1,0 +1,49 @@
+# Browse hub → committees → the first committee → its first record → back.
+# Whichever come first are opened: nothing here names a committee or a record.
+appId: io.github.tylercorkill.congress
+name: Browse to a committee to one of its records
+tags: [smoke]
+---
+- runFlow: subflows/launch.yaml
+- tapOn: Browse
+- scrollUntilVisible:
+    element:
+      id: collection-committees
+    direction: DOWN
+    timeout: 30000
+- tapOn:
+    id: collection-committees
+- extendedWaitUntil:
+    visible:
+      id: collection-row
+    timeout: 60000
+- scrollUntilVisible:
+    element:
+      id: collection-row
+      index: 0
+    direction: DOWN
+    centerElement: true
+- tapOn:
+    id: collection-row
+    index: 0
+# The committee: a back button, and its bills, reports and other records as rows below.
+- runFlow: subflows/at-detail.yaml
+- scrollUntilVisible:
+    element:
+      id: collection-row
+    direction: DOWN
+    centerElement: true
+    timeout: 60000
+- tapOn:
+    id: collection-row
+    index: 0
+- runFlow: subflows/at-detail.yaml
+- runFlow: subflows/back.yaml
+- extendedWaitUntil:
+    visible:
+      id: collection-row
+    timeout: 60000
+- runFlow: subflows/back.yaml
+- assertVisible:
+    id: collection-row
+    index: 0

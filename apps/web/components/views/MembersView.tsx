@@ -9,6 +9,7 @@ import { NO_MATCH } from '@congress/core/memberList';
 import { memberHref } from '@congress/core/routes';
 import { memberSeat, memberTag } from '@congress/core/views/memberWords';
 import { isCurrentMember, useMembersView, type MembersParams } from '@congress/core/views/members';
+import { keepOnClick, useKeptFocus, useLandFocus, type Keep } from '../keepFocus';
 import { NameColumns } from '../NameColumns';
 import { CongressPicker, FilterChips, ListHeader, ListPage, MoreFilters } from '../page';
 import { PreviousLink } from '../ui';
@@ -26,6 +27,10 @@ export function MembersView(props: MembersParams) {
   const { loading, error, list, page } = v;
   const listHeading = useRef<HTMLHeadingElement>(null);
   const ready = !loading && !error;
+  // The error goes with its button, and the map takes its place.
+  const land = useLandFocus(loading);
+  // Chips, "Clear", the pager's end links and the way back a Congress all take themselves away.
+  const { ref: line, keep } = useKeptFocus<HTMLParagraphElement>(v.offset);
 
   return (
     <ListPage>
@@ -40,7 +45,7 @@ export function MembersView(props: MembersParams) {
 
       {/* One error covers the map and the list. */}
       {error ? (
-        <ErrorBox action={<Button onPress={v.refresh}>Try again</Button>}>{toError(error).message}</ErrorBox>
+        <ErrorBox action={<Button onPress={land(v.refresh)}>Try again</Button>}>{toError(error).message}</ErrorBox>
       ) : (
         // From 1100px "By party" is beside the map; below, under it. The map keeps its width
         // while the frame is hidden.
@@ -76,13 +81,13 @@ export function MembersView(props: MembersParams) {
         <h2 id="every-member" ref={listHeading} tabIndex={-1} className={cx('m-0 text-section', focus)}>
           Every member
         </h2>
-        <MemberFilters v={v} status={props.status} />
-        <p role="status" className="num m-0 text-small text-muted empty:hidden">
+        <MemberFilters v={v} status={props.status} keep={keep} />
+        <p ref={line} tabIndex={-1} role="status" className={cx('num m-0 text-small text-muted empty:sr-only', focus)}>
           {ready ? (list.length ? v.countText : (v.notYet?.words ?? NO_MATCH)) : ''}
         </p>
         {ready && v.notYet && (
           <div>
-            <PreviousLink to={v.notYet.previous} />
+            <PreviousLink to={v.notYet.previous} keep={keep} />
           </div>
         )}
         <div aria-live="off" className="flex flex-col gap-5 empty:hidden">
@@ -113,7 +118,7 @@ export function MembersView(props: MembersParams) {
 
 // Name, state, chamber and party above the list; current or former, the Congress and the
 // Bioguide ID under "More filters".
-function MemberFilters({ v, status }: { v: View; status: MembersParams['status'] }) {
+function MemberFilters({ v, status, keep }: { v: View; status: MembersParams['status']; keep: Keep }) {
   const moreCount = (status ? 1 : 0) + (v.congress === currentCongress() ? 0 : 1);
   return (
     <MoreFilters
@@ -157,8 +162,9 @@ function MemberFilters({ v, status }: { v: View; status: MembersParams['status']
           <FilterChips
             className="w-full"
             chips={v.chips}
+            keep={keep}
             clear={
-              <Link href={v.clearHref} scroll={false} className="inline-flex min-h-11 items-center underline underline-offset-4">
+              <Link href={v.clearHref} scroll={false} onClick={keepOnClick(keep)} className="inline-flex min-h-11 items-center underline underline-offset-4">
                 Clear
               </Link>
             }

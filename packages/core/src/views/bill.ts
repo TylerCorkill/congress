@@ -600,7 +600,7 @@ export function useBillPage({
 
   // "Related records": what the facts and the page's votes don't already show.
   const linked: LinkedGroup[] = [
-    { section: 'Committees', items: committees.map((c) => ({ label: [c.chamber, c.name].filter(Boolean).join(' · '), href: apiHref(c.url) })) },
+    { section: 'Committees', items: committees.filter((c) => c.name).map((c) => ({ label: [c.chamber, c.name].filter(Boolean).join(' · '), href: apiHref(c.url) })) },
     { section: 'Committee reports', items: (bill.committeeReports ?? []).map((r) => ({ label: String(r.citation ?? ''), href: apiHref(r.url) })) },
     {
       section: 'Related bills',
@@ -777,7 +777,7 @@ export function billActionRows(actions: BillAction[], bill: { type: string; cong
       text: said?.text ?? '',
       ...(said?.plain ? { official: a.text } : {}),
       chamber: actionChamber(a),
-      committees: (a.committees ?? []).map((c) => ({ name: c.name ?? '', href: apiHref(c.url) })),
+      committees: (a.committees ?? []).flatMap((c) => (c.name ? [{ name: c.name, href: apiHref(c.url) }] : [])),
     };
     const at = rows.findIndex((r) => sameEvent(r, row));
     if (at < 0) rows.push(row);

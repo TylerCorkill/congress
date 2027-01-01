@@ -3,6 +3,7 @@ import { Platform, Pressable, Share } from 'react-native';
 import { useGlobalSearchParams, usePathname, useSegments } from 'expo-router';
 import { slopFor, MIN_TOUCH } from '@congress/ui/native';
 import { API_ORIGIN } from './config';
+import { FROM_LINK } from './navigation';
 import { Icon } from './symbol';
 import { useTheme } from './theme';
 
@@ -55,7 +56,7 @@ export function useCurrentHref(): string {
   const pathParams = new Set(segments.map((s) => s.match(/^\[(?:\.\.\.)?(.+)\]$/)?.[1]).filter(Boolean));
   const query = new URLSearchParams();
   for (const [k, v] of Object.entries(params)) {
-    if (pathParams.has(k) || v === undefined) continue;
+    if (pathParams.has(k) || k === FROM_LINK || v === undefined) continue;
     for (const one of Array.isArray(v) ? v : [v]) query.append(k, one);
   }
   const qs = query.toString();

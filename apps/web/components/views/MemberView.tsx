@@ -10,6 +10,7 @@ import { NO_AREA } from '@congress/core/fingerprint';
 import type { PartyKey } from '@congress/core/format';
 import { FILTER_PAGE, SUBJECTS_SHOWN, termFacts, useMember, useMemberFingerprint, type MemberFact, type MemberParams, type MemberTab } from '@congress/core/views/member';
 import { StandingCharts } from '../fingerprint/shared';
+import { useKeptFocus, useLandFocus } from '../keepFocus';
 import {
   BarList, Button, DetailLayout, FactList, Frame, LinkButton, LoadingRows, Notice, Pager, partyOf, RecordHero, RecordList, RecordSection, Select, Tab as TabItem, TabList, TabPanel,
   Tabs, type ListRecord,
@@ -25,7 +26,10 @@ import { VoteBody } from './votes/parts';
 export function MemberView(props: MemberParams) {
   const v = useMember(props);
   const { id, tab, offset, fp, demoKey, listQ, filtered } = v;
-  const listRef = useRef<HTMLDivElement>(null);
+  // "Try again" over the list goes with its notice: focus stays on the tabs and their list.
+  const { ref: listRef, keep } = useKeptFocus<HTMLDivElement>();
+  // The member's own goes with the whole page.
+  const land = useLandFocus(v.status === 'loading');
   const shownOffset = useRef(offset);
 
   // The pager's link goes away on the first and last pages: keep focus where the pager is.
@@ -34,7 +38,7 @@ export function MemberView(props: MemberParams) {
     shownOffset.current = offset;
     // Looked up here: a tab left behind can clear a ref after the new tab's pager has set it.
     if (document.activeElement === document.body) listRef.current?.querySelector<HTMLElement>('[data-pager]')?.focus();
-  }, [offset]);
+  }, [offset, listRef]);
 
   // A chosen subject's list is above the bars: take the reader up to its note, at once.
   const jumpTo = useCallback((note: HTMLParagraphElement | null) => {
@@ -53,7 +57,7 @@ export function MemberView(props: MemberParams) {
     const missing = typeof v.error === 'string' || ('status' in v.error && v.error.status === 404);
     return (
       <VoteBody>
-        <Notice urgent title={missing ? 'Member not found' : 'This member can’t be shown'} action={!missing && <Button onPress={v.refresh}>Try again</Button>}>
+        <Notice urgent title={missing ? 'Member not found' : 'This member can’t be shown'} action={!missing && <Button onPress={land(v.refresh)}>Try again</Button>}>
           {toError(v.error).message}
         </Notice>
       </VoteBody>
@@ -106,7 +110,7 @@ export function MemberView(props: MemberParams) {
       <VoteBody>
         <DetailLayout aside={frames}>
           <RecordSection title="Legislation">
-            <div ref={listRef} className="min-w-0">
+            <div ref={listRef} tabIndex={-1} className={`min-w-0 ${RING}`}>
               <Tabs selectedKey={filtered ? 'sponsored' : tab} onSelectionChange={(k) => v.setTab(k as MemberTab)}>
                 <TabList aria-label="Legislation">
                   {TABS.map(([t, label]) => (
@@ -140,7 +144,7 @@ export function MemberView(props: MemberParams) {
                     ) : listQ.isFetching && !listQ.data ? (
                       <LoadingRows rows={6} label="Loading bills…" />
                     ) : listQ.error && !listQ.currentData ? (
-                      <Notice urgent title="These bills can’t be shown" action={<Button onPress={listQ.refetch}>Try again</Button>}>
+                      <Notice urgent title="These bills can’t be shown" action={<Button onPress={keep(() => void listQ.refetch())}>Try again</Button>}>
                         {toError(listQ.error).message}
                       </Notice>
                     ) : (
