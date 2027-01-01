@@ -89,7 +89,6 @@ describe('FingerprintScreen', () => {
     expect(screen.getByLabelText('Where they stand')).toBeTruthy();
     expect(screen.getByText('Introduced per month')).toBeTruthy();
     expect(screen.getByTestId('chart:MonthBars')).toBeTruthy();
-    expect(screen.queryByTestId('chart:Treemap')).toBeNull();
     expect(screen.queryByTestId('bill-row')).toBeNull();
     pulledBack(screen.getByRole('link', { name: 'Open the bills list' }), screen.getByRole('button', { name: 'Rebuild' }));
     expect(screen.getByText('By party')).toBeTruthy();

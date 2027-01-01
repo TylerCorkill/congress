@@ -10,7 +10,7 @@ import { hideChartTip, showChartTip, useChartId, useChartTip } from './tip';
 // Draws a chart Scene (@congress/core/charts/scene) with react-native-svg: the same marks
 // the web draws as <svg> (apps/web/components/charts/draw.tsx), with the web's .chart
 // class styles (app/globals.css) as CLASS_STYLES. Marks render once per scene/scheme (a
-// memoised tree, no handler per mark, so heatmaps and treemaps with hundreds of marks stay
+// memoised tree, no handler per mark, so charts with hundreds of marks stay
 // cheap); a single Pressable over the chart hit-tests a tap against the targets' shapes
 // and shows the tip (./tip.tsx).
 

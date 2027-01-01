@@ -48,7 +48,14 @@ const routes = (): StubRoutes => ({
 });
 
 describe('ChartGallery', () => {
-  test.each(['bill', 'votes', 'browse', 'member', 'fingerprint'])('the %s section with data', async (only) => {
+  // Its panels are the library's own (@congress/ui), not ~/charts, so there is no chart stub to press.
+  test('the fingerprint section draws its fixture panels', async () => {
+    await renderWithStore(<ChartGallery only="fingerprint" />);
+    expect(screen.getByRole('header', { name: 'Group fingerprint panels (fixtures)' })).toBeTruthy();
+    await tapAll(screen, fireEvent as never);
+  });
+
+  test.each(['bill', 'votes', 'browse', 'member'])('the %s section with data', async (only) => {
     stub = stubFetch(routes());
     await renderWithStore(<ChartGallery only={only} />);
     await waitFor(() => expect(screen.getAllByTestId(/^chart:/).length).toBeGreaterThan(0), { timeout: 4000 });

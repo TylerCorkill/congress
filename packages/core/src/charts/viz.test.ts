@@ -5,7 +5,6 @@ import {
   barRows,
   congressBarsScene,
   congressBarsTable,
-  fitName,
   marginBarsScene,
   marginBarsTable,
   MARGINS_LEGEND,
@@ -19,13 +18,8 @@ import {
   recordScene,
   recordTable,
   RECORD_LEGEND,
-  shareBar,
-  squarify,
-  treemapScene,
-  treemapTable,
   type BarRow,
   type RecordIssueBar,
-  type Tile,
 } from './viz';
 
 const T = (d: string) => Date.parse(d + 'T00:00:00Z');
@@ -125,10 +119,6 @@ describe('bar rows', () => {
     expect(barRows(rows, 1000).map((r) => r.fill)).toEqual([0.05, 0.006, 0]);
     expect(barRows([])).toEqual([]);
     expect(barRows([{ key: 'a', label: 'A', n: 0, color: 'x' }])[0].fill).toBe(0);
-  });
-  test('shareBar', () => {
-    expect(shareBar(rows).map((r) => r.share)).toEqual([50 / 51, 1 / 51, 0]);
-    expect(shareBar([{ key: 'a', label: 'A', n: 0, color: 'x' }])[0].share).toBe(0);
   });
 });
 
@@ -246,69 +236,6 @@ describe('record', () => {
       { color: 'var(--text)', text: 'Senate', shape: 'square' },
       { color: 'var(--mark)', text: 'House', shape: 'square' },
     ]);
-  });
-});
-
-describe('squarify', () => {
-  const tile = (key: string, n: number, split?: Tile['split']): Tile => ({ key, name: key, n, tip: tip(key), split });
-  test('fills the box with areas proportional to value (landscape)', () => {
-    const out = squarify([tile('a', 6), tile('b', 6), tile('c', 4), tile('d', 3), tile('e', 2), tile('f', 2), tile('g', 1)], 0, 0, 600, 400);
-    expect(out).toHaveLength(7);
-    expect(out.reduce((n, p) => n + p.w * p.h, 0)).toBeCloseTo(600 * 400);
-    const a = out.find((p) => p.key === 'a')!;
-    expect(a.w * a.h).toBeCloseTo((6 / 24) * 600 * 400);
-    for (const p of out) {
-      expect(p.x).toBeGreaterThanOrEqual(-1e-9);
-      expect(p.x + p.w).toBeLessThanOrEqual(600 + 1e-9);
-      expect(p.y + p.h).toBeLessThanOrEqual(400 + 1e-9);
-    }
-  });
-  test('portrait box, empty list and zero totals', () => {
-    const out = squarify([tile('a', 5), tile('b', 3), tile('c', 1)], 0, 0, 100, 300);
-    expect(out.reduce((n, p) => n + p.w * p.h, 0)).toBeCloseTo(100 * 300);
-    expect(squarify([], 0, 0, 10, 10)).toEqual([]);
-    expect(squarify([tile('a', 0)], 0, 0, 10, 10)[0]).toMatchObject({ a: 0 });
-  });
-});
-
-describe('treemap', () => {
-  const tile = (key: string, n: number, split?: Tile['split']): Tile => ({ key, name: `${key} policy area name`, n, tip: tip(key), split });
-  test('fitName', () => {
-    expect(fitName('Short', 200)).toBe('Short');
-    expect(fitName('A very long policy area name', 100)).toBe('A very lon…');
-    expect(fitName('A very long policy area name', 100, 14)).toBe('A ver…');
-  });
-  test('scene: labels, strips, selection, small tiles, zero tiles dropped', () => {
-    const tiles = [tile('big', 60, { D: 30, R: 20, I: 0 }), tile('mid', 30, { D: 0, R: 0, I: 0 }), tile('small', 1), tile('tiny', 1), tile('zero', 0)];
-    const sc = treemapScene({ tiles, selected: 'mid' }, 600);
-    expect(sc.h).toBe(240);
-    expect(sc.label).toBe('Sponsored bills by policy area');
-    expect(sc.targets.map((t) => t.pick)).toEqual(['big', 'mid', 'small', 'tiny']);
-    const outlines = flat(sc.marks).filter((m) => m.kind === 'rect' && m.style?.stroke === 'var(--text)');
-    expect(outlines).toHaveLength(1);
-    // D and R segments only (I is zero); the empty split draws none.
-    const strips = sc.marks.flatMap((m) => (m.kind === 'g' ? m.marks.filter((c) => c.kind === 'g' && c.hidden) : []));
-    expect(strips).toHaveLength(1);
-    expect(strips[0].kind === 'g' && strips[0].marks).toHaveLength(2);
-    expect(texts(sc.marks)).toEqual(expect.arrayContaining(['60']));
-    expect(texts(sc.marks).filter((t) => t === '1')).toHaveLength(0);
-    // Every tile is mark at its opacity step, and the count is fully opaque.
-    const tileFills = flat(sc.marks).flatMap((m) => (m.kind === 'rect' && m.rx === 4 ? [m.style] : []));
-    expect(tileFills.map((s) => s?.fill)).toEqual(Array(4).fill('var(--mark)'));
-    expect(flat(sc.marks).flatMap((m) => (m.kind === 'text' && m.cls === 'tick' ? [m.style] : []))[0]).toEqual({ fill: 'var(--text)' });
-  });
-  test('scene: a single tile, custom height and label', () => {
-    const sc = treemapScene({ tiles: [tile('one', 5)], selected: null, height: 100, label: 'L' }, 300, 9);
-    expect(sc).toMatchObject({ h: 100, label: 'L' });
-    expect(sc.marks).toHaveLength(1);
-    expect(treemapScene({ tiles: [], selected: null }, 300).marks).toEqual([]);
-  });
-  test('table with and without party splits', () => {
-    expect(treemapTable({ tiles: [tile('a', 3), tile('z', 0)] })).toMatchObject({ columns: ['Policy area', 'Bills'], rows: [['a policy area name', 3]], numeric: [false, true] });
-    const t = treemapTable({ tiles: [tile('a', 3, { D: 1, R: 2, I: 0 }), tile('b', 2)] });
-    expect(t.columns).toEqual(['Policy area', 'Bills', 'D', 'R', 'I']);
-    expect(t.rows).toEqual([['a policy area name', 3, 1, 2, 0], ['b policy area name', 2, '', '', '']]);
-    expect(t.numeric).toEqual([false, true, true, true, true]);
   });
 });
 

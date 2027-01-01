@@ -28,7 +28,7 @@ describe('collections', () => {
 
   test('the real registry has the four charts', () => {
     const real = jest.requireActual<typeof import('./collections')>('./collections');
-    expect(Object.keys(real.COLLECTION_VIZ).sort()).toEqual(['daily-record', 'house-votes', 'meetings', 'nominations']);
+    expect(Object.keys(real.COLLECTION_VIZ).sort()).toEqual(['daily-record', 'meetings', 'nominations']);
   });
 });
 

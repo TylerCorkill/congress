@@ -1,9 +1,8 @@
 import type * as G from '@congress/api/generated';
 import { recordPages } from '../browse/record';
-import { dateTime, DAY_MS, daysBetween, day, fmtDay, join, lc, legLabel, longDay, median, toT } from '../format';
-import { houseVoteHref } from '../routes';
+import { DAY_MS, daysBetween, day, fmtDay, join, lc, legLabel, longDay, median, toT } from '../format';
 import type { SenateVoteList } from '../votes';
-import { houseShares, voteOutcome, type VoteRow } from '../votes';
+import type { VoteRow } from '../votes';
 import type { PartyLinePoint } from '../views/votes';
 import type { CalendarMeeting, CalendarProps, CalendarStrip, MarginBar, MarginVote, PartyPoint, RecordIssueBar } from './viz';
 import { nominationStage } from '../browse/outcomes';
@@ -56,47 +55,6 @@ export const partyLinePoints = (data: PartyLinePoint[]): (PartyPoint & { href: s
       },
     ],
   }));
-
-// ---------- house-votes collection: party-line map ----------
-
-type HouseVoteDetail = G.GetHouseVoteByCongressSessionAndVoteNumberApiResponse;
-
-/** One point per House roll call detail (deduplicated; quorum calls etc. left out). */
-export function houseVotePoints(details: Iterable<HouseVoteDetail | null | undefined>): (PartyPoint & { href: string })[] {
-  const seen = new Set<string>();
-  const out: (PartyPoint & { href: string })[] = [];
-  for (const d of details) {
-    const v = d?.houseRollCallVote;
-    if (!v) continue;
-    const k = `${v.sessionNumber}-${v.rollCallNumber}`;
-    if (seen.has(k)) continue;
-    seen.add(k);
-    const { D, R, d: sd, r: sr } = houseShares(v.votePartyTotal);
-    if (sd == null || sr == null) continue; // quorum calls etc.
-    const leg = v.legislationType ? legLabel(v.legislationType, v.legislationNumber) : '';
-    out.push({
-      d: sd,
-      r: sr,
-      passed: voteOutcome(v.result) !== 'failed',
-      color: voteOutcome(v.result) !== 'failed' ? 'var(--c-pass)' : 'var(--c-fail)',
-      shape: 'solid',
-      href: houseVoteHref(v.congress, v.sessionNumber, v.rollCallNumber),
-      tip: [
-        { head: [{ b: `Roll ${v.rollCallNumber} · ${dateTime(v.startDate)}` }] },
-        { text: join(v.voteQuestion, leg) },
-        { text: String(v.result ?? ''), muted: true },
-        {
-          table: [
-            ['var(--c-R)', 'Republicans', `${R?.yeaTotal}–${R?.nayTotal}`, `${Math.round(sr * 100)}% yea`],
-            ['var(--c-D)', 'Democrats', `${D?.yeaTotal}–${D?.nayTotal}`, `${Math.round(sd * 100)}% yea`],
-          ],
-        },
-        { hint: 'Click to open' },
-      ],
-    });
-  }
-  return out;
-}
 
 // ---------- nominations: pipeline and Senate vote margins ----------
 

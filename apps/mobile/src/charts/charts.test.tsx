@@ -15,9 +15,7 @@ import {
   PartyMap,
   ProgressChart,
   RecordChart,
-  ShareBar,
   SupportChart,
-  Treemap,
   VoteChart,
 } from './index';
 
@@ -45,8 +43,8 @@ jest.mock('@congress/core/charts/viz', () => {
   const fns = (names: string[], make: unknown) => Object.fromEntries(names.map((n) => [n, jest.fn(make as never)]));
   return {
     ...actual,
-    ...fns(['partyMapScene', 'marginBarsScene', 'marginsScene', 'recordScene', 'treemapScene', 'monthBarsScene', 'congressBarsScene'], (_d: unknown, w: number) => scene(w)),
-    ...fns(['partyMapTable', 'marginBarsTable', 'marginsTable', 'recordTable', 'treemapTable', 'monthBarsTable', 'congressBarsTable'], table),
+    ...fns(['partyMapScene', 'marginBarsScene', 'marginsScene', 'recordScene', 'monthBarsScene', 'congressBarsScene'], (_d: unknown, w: number) => scene(w)),
+    ...fns(['partyMapTable', 'marginBarsTable', 'marginsTable', 'recordTable', 'monthBarsTable', 'congressBarsTable'], table),
   };
 });
 
@@ -164,10 +162,6 @@ describe('viz charts', () => {
     await measured(<RecordChart issues={[]} onSelect={jest.fn()} />, 'viz table row');
   });
 
-  test('Treemap', async () => {
-    await measured(<Treemap tiles={[]} selected={null} onPick={jest.fn()} height={100} label="l" />, 'viz table row');
-  });
-
   test('MonthBars', async () => {
     await measured(<MonthBars months={[]} />, 'viz table row');
   });
@@ -199,8 +193,4 @@ describe('bar views', () => {
     expect(screen.getByRole('button', { name: 'Beta: 0', selected: true })).toBeTruthy();
   });
 
-  test('ShareBar draws a segment per row', async () => {
-    const { toJSON } = await render(<ShareBar rows={rows} />);
-    expect(toJSON()).toBeTruthy();
-  });
 });

@@ -7,7 +7,6 @@ import {
   CHAMBER_COLOR,
   CHAMBER_MAP_LEGEND,
   votesMapLabel,
-  houseVotePoints,
   marginsSummary,
   CALENDAR_RANGES,
   calendarGrid,
@@ -29,7 +28,6 @@ import {
 
 // Loosely typed inputs: these functions read a handful of fields of large generated types.
 const cast = <T>(v: unknown) => v as T;
-type Args<F> = F extends (...a: infer A) => unknown ? A : never;
 
 const row = (o: Partial<VoteRow> = {}): VoteRow => ({ chamber: 'House', congress: 119, session: 1, roll: 5, date: '2025-01-06', question: 'On Passage', issue: '', title: '', result: 'Passed', ...o });
 
@@ -59,56 +57,6 @@ describe('rollCallTip / voteMarginBars / partyLinePoints', () => {
         ['var(--c-D)', 'Democrats', '48–2', '96% yea'],
       ],
     });
-  });
-});
-
-describe('houseVotePoints', () => {
-  const vote = (o: Record<string, unknown> = {}) => ({
-    houseRollCallVote: {
-      congress: 119,
-      sessionNumber: 1,
-      rollCallNumber: 7,
-      startDate: '2025-01-06T20:30:00Z',
-      voteQuestion: 'On Motion',
-      result: 'Passed',
-      legislationType: 'HR',
-      legislationNumber: '12',
-      votePartyTotal: [
-        { party: { type: 'D' }, yeaTotal: 200, nayTotal: 10 },
-        { voteParty: 'R', yeaTotal: 5, nayTotal: 205 },
-      ],
-      ...o,
-    },
-  });
-  test('skips missing, duplicate and quorum calls', () => {
-    const details = [
-      cast<Args<typeof houseVotePoints>[0] extends Iterable<infer D> ? D : never>(vote()),
-      null,
-      undefined,
-      cast<never>({}),
-      cast<never>(vote()), // duplicate session-roll
-      cast<never>(vote({ rollCallNumber: 8, votePartyTotal: [] })), // quorum call
-      cast<never>(vote({ rollCallNumber: 9, result: 'Failed', legislationType: undefined })),
-    ];
-    const pts = houseVotePoints(details);
-    expect(pts).toHaveLength(2);
-    expect(pts[0]).toMatchObject({ d: 200 / 210, r: 5 / 210, passed: true, href: '/house-vote/119/1/7' });
-    expect(pts[0].tip[0]).toEqual({ head: [{ b: expect.stringMatching(/^Roll 7 · Jan 6, 2025, 3:30 PM ET$/) }] });
-    expect(pts[0].tip[1]).toEqual({ text: 'On Motion · H.R. 12' });
-    expect(pts[0].tip[3]).toEqual({
-      table: [
-        ['var(--c-R)', 'Republicans', '5–205', '2% yea'],
-        ['var(--c-D)', 'Democrats', '200–10', '95% yea'],
-      ],
-    });
-    expect(pts[1]).toMatchObject({ passed: false, href: '/house-vote/119/1/9' });
-    expect(pts[1].tip[1]).toEqual({ text: 'On Motion' });
-  });
-  test('missing result text and an empty list', () => {
-    const [p] = houseVotePoints([cast<never>(vote({ result: undefined }))]);
-    expect(p.tip[2]).toEqual({ text: '', muted: true });
-    expect(p.passed).toBe(true);
-    expect(houseVotePoints([])).toEqual([]);
   });
 });
 

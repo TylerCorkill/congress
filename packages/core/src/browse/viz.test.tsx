@@ -2,61 +2,12 @@ import { afterEach, describe, expect, jest, test } from '@jest/globals';
 import { act, waitFor } from '@testing-library/react';
 import { stubFetch, type FetchStub } from '@congress/test-utils/fetchStub';
 import { renderHookWithStore } from '@congress/test-utils/render';
-import { houseVoteDetail, houseVoteEnvelope, houseVoteListItem, houseVotesEnvelope } from '@congress/test-utils/fixtures/houseVotes';
 import { senateVoteList, senateVoteListItem } from '@congress/test-utils/fixtures/senate';
-import { PAGE_SIZE } from '../format';
 import { calendarGrid } from '../charts/browse';
-import { useHouseVotesViz, useMeetingsViz, useNominationMargins, useNominationPipeline, useRecordViz } from './viz';
+import { useMeetingsViz, useNominationMargins, useNominationPipeline, useRecordViz } from './viz';
 
 let stub: FetchStub;
 afterEach(() => stub?.restore());
-
-describe('useHouseVotesViz', () => {
-  const detail = houseVoteEnvelope();
-  const base = { congress: 119, sub: '', total: 3, details: new Map([['a', detail], ['b', null]]) as Map<string, typeof detail | null> };
-
-  test('plots the details it was given; mapping is offered only for long lists with a key', async () => {
-    stub = stubFetch();
-    const { result } = renderHookWithStore(() => useHouseVotesViz(base));
-    await waitFor(() => expect(result.current.points).toHaveLength(1));
-    expect(result.current.status).toBe('1 of 3 mapped');
-    expect(result.current.canMapAll).toBe(false);
-    expect(result.current.mapping).toBe(false);
-    expect(result.current.mapLabel).toBe('Map all 3 votes');
-    expect(result.current.title).toBe('Party-line map');
-    const long = renderHookWithStore(() => useHouseVotesViz({ ...base, total: PAGE_SIZE + 1 }));
-    expect(long.result.current.canMapAll).toBe(true);
-    const demo = renderHookWithStore(() => useHouseVotesViz({ ...base, total: PAGE_SIZE + 1 }), { config: { demoKey: true } });
-    expect(demo.result.current.canMapAll).toBe(false);
-    expect(demo.result.current.status).toBe('');
-  });
-
-  test.each([
-    ['both sessions', '', '/api/cg/house-vote/119'],
-    ['one session', '2', '/api/cg/house-vote/119/2'],
-  ])('map all (%s) loads every list page and each roll call', async (_n, sub, listPath) => {
-    const items = [houseVoteListItem({ rollCallNumber: 1, sessionNumber: Number(sub) || 1 }), houseVoteListItem({ rollCallNumber: 2, sessionNumber: Number(sub) || 1 })];
-    stub = stubFetch({
-      [listPath]: { body: houseVotesEnvelope(items) },
-      're:^/api/cg/house-vote/119/\\d/\\d$': { body: houseVoteEnvelope(houseVoteDetail({ sessionNumber: Number(sub) || 1 })) },
-    });
-    const { result } = renderHookWithStore(() => useHouseVotesViz({ ...base, sub, total: 100, details: new Map() }));
-    expect(result.current.canMapAll).toBe(true);
-    let p!: Promise<void>;
-    act(() => {
-      p = result.current.mapAll();
-    });
-    expect(result.current.mapLabel).toBe('Loading…');
-    expect(result.current.mapping).toBe(true);
-    await act(async () => {
-      await p;
-    });
-    expect(result.current.mapping).toBe(false);
-    expect(result.current.canMapAll).toBe(false);
-    expect(stub.callsTo(/house-vote\/119\/\d\/\d$/)).toHaveLength(2);
-    await waitFor(() => expect(result.current.points.length).toBeGreaterThan(0));
-  });
-});
 
 const nom = (over: object = {}) => ({
   congress: 119,

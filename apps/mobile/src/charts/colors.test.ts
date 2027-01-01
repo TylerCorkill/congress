@@ -1,6 +1,4 @@
 import { describe, expect, test } from '@jest/globals';
-import { treemapScene } from '@congress/core/charts/viz';
-import type { Mark } from '@congress/core/charts/scene';
 import { resolveColor as resolveNative } from '@congress/ui/native';
 import { colors, ramps } from '@congress/ui/tokens';
 import { resolveColor } from './colors';
@@ -66,25 +64,5 @@ describe.each(['light', 'dark'] as const)('%s chart colors', (scheme) => {
     const hex = resolveColor(v, q)!;
     expect(hex).toMatch(/^#[0-9a-f]{6}$/);
     expect(resolveNative(v, q)).toBe(hex);
-  });
-
-  test('text on every treemap tile is at least 4.5:1', () => {
-    const luminance = (rgb: number[]) => {
-      const [r, g, b] = rgb.map((v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4));
-      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-    };
-    const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
-    const flat = (marks: Mark[]): Mark[] => marks.flatMap((m) => (m.kind === 'g' ? flat(m.marks) : [m]));
-    const tiles = Array.from({ length: 12 }, (_, i) => ({ key: `${i}`, name: `Area ${i}`, n: 12 - i, tip: [] }));
-    const fills = flat(treemapScene({ tiles, selected: null }, 900).marks).flatMap((m) => (m.kind === 'rect' && m.style?.fill ? [m.style] : []));
-    expect(fills).toHaveLength(12);
-    for (const under of [q.surface, q.bg]) {
-      for (const { fill, fillOpacity = 1 } of fills) {
-        const over = rgb(resolveColor(fill, q)!);
-        const tile = rgb(under).map((c, i) => c + (over[i] - c) * fillOpacity);
-        const [hi, lo] = [luminance(rgb(q.text)), luminance(tile)].sort((a, b) => b - a);
-        expect((hi + 0.05) / (lo + 0.05)).toBeGreaterThanOrEqual(4.5);
-      }
-    }
   });
 });

@@ -17,15 +17,11 @@ import {
   RECORD_LEGEND,
   recordScene,
   recordTable,
-  shareBar,
-  treemapScene,
-  treemapTable,
   type BarRow,
   type MarginBar,
   type MarginVote,
   type PartyPoint,
   type RecordIssueBar,
-  type Tile,
 } from '@congress/core/charts/viz';
 import type { LegendItem } from '@congress/core/charts/scene';
 import { ChartFrame, Legend, legendOf } from './core';
@@ -35,10 +31,8 @@ import { SceneSvg } from './draw';
 //   PartyMap:        roll calls by share of each party voting Yea
 //   MarginBars:      roll calls in date order, bar height = Yes minus No
 //   BarRows:         labelled horizontal bars (nomination pipeline, bill stages)
-//   ShareBar:        one 100% bar split by row
 //   MarginsChart:    Senate nomination votes by date and margin
 //   RecordChart:     Congressional Record pages per issue, stacked by section
-//   Treemap:         sponsored bills by policy area (optional party strip per tile)
 //   MonthBars:       a small count-per-month bar strip
 //   CongressBars:    the same per Congress
 // They re-render as their data props grow (the charts fill in as details arrive).
@@ -52,7 +46,6 @@ export {
   type PartyPoint,
   type RecordIssueBar,
   type RecordPages,
-  type Tile,
 } from '@congress/core/charts/viz';
 
 // ---------- party-line map ----------
@@ -108,16 +101,6 @@ export function BarRows({ rows, selected = null, onPick, max }: { rows: BarRow[]
   );
 }
 
-export function ShareBar({ rows }: { rows: BarRow[] }) {
-  return (
-    <div className="breakdown" aria-hidden="true">
-      {shareBar(rows).map((r) => (
-        <span key={r.key} style={{ width: `${r.share * 100}%`, background: r.color }} />
-      ))}
-    </div>
-  );
-}
-
 // ---------- Senate vote margins ----------
 
 export function MarginsChart({ votes, start, end, onSelect }: { votes: MarginVote[]; start: number; end: number; onSelect: (i: number) => void }) {
@@ -138,24 +121,6 @@ export function RecordChart({ issues, onSelect }: { issues: RecordIssueBar[]; on
       <ChartFrame draw={(w) => <SceneSvg scene={recordScene({ issues }, w)} onPick={onSelect} />} table={() => recordTable({ issues })} />
     </>
   );
-}
-
-// ---------- treemap ----------
-
-export function Treemap({
-  tiles,
-  selected,
-  onPick,
-  height,
-  label,
-}: {
-  tiles: Tile[];
-  selected: string | null;
-  onPick: (key: string) => void;
-  height?: number;
-  label?: string;
-}) {
-  return <ChartFrame draw={(w) => <SceneSvg scene={treemapScene({ tiles, selected, height, label }, w)} onPick={onPick} />} table={() => treemapTable({ tiles })} />;
 }
 
 // ---------- monthly counts ----------

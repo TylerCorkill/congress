@@ -5,7 +5,7 @@ import userEvent from '@testing-library/user-event';
 import { fireEvent, render, screen } from '@congress/test-utils/render';
 import type { Tip } from '@congress/core/charts/scene';
 import { AmendmentLegend, ProgressChart, SupportChart, VoteChart } from './billCharts';
-import { BarRows, CongressBars, MarginBars, MarginsChart, MonthBars, PartyMap, RecordChart, ShareBar, Treemap } from './viz';
+import { BarRows, CongressBars, MarginBars, MarginsChart, MonthBars, PartyMap, RecordChart } from './viz';
 
 const DAY = 86_400_000;
 const T0 = Date.UTC(2024, 0, 1);
@@ -131,13 +131,6 @@ describe('Browse charts', () => {
     expect(screen.getByText('Alpha')).toBeInTheDocument();
   });
 
-  test('ShareBar draws a segment per row', () => {
-    const { container } = render(<ShareBar rows={[{ key: 'a', label: 'A', n: 3, color: 'red' }, { key: 'b', label: 'B', n: 1, color: 'blue' }]} />);
-    const spans = container.querySelectorAll('.breakdown span');
-    expect(spans[0]).toHaveStyle({ width: '75%' });
-    expect(spans[1]).toHaveStyle({ width: '25%' });
-  });
-
   test('MarginsChart', async () => {
     const onSelect = jest.fn();
     const user = userEvent.setup();
@@ -163,28 +156,6 @@ describe('Browse charts', () => {
     render(<RecordChart onSelect={onSelect} issues={[{ label: 'Vol 170 No 1', short: '1', date: '2025-01-03', pages: { senate: 10, house: 20, ext: 5, digest: 3 }, tip }, { label: 'Vol 170 No 2', short: '2', date: '2025-01-04', pages: { senate: 0, house: 0, ext: 0, digest: 0 }, tip }]} />);
     fireEvent.click(screen.getByRole('img').querySelector('[style*="cursor"]')!);
     expect(onSelect).toHaveBeenCalled();
-    expect(await table(user)).toBeInTheDocument();
-  });
-
-  test('Treemap', async () => {
-    const onPick = jest.fn();
-    const user = userEvent.setup();
-    render(
-      <Treemap
-        selected="health"
-        onPick={onPick}
-        height={200}
-        label="Policy areas"
-        tiles={[
-          { key: 'health', name: 'Health', n: 50, tip, split: { D: 20, R: 20, I: 10 } },
-          { key: 'tax', name: 'Taxation', n: 30, tip },
-          { key: 'defense', name: 'Defense', n: 10, tip, split: { D: 0, R: 0, I: 0 } },
-        ]}
-      />,
-    );
-    expect(screen.getByRole('img', { name: 'Policy areas' })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('img').querySelector('[style*="cursor"]')!);
-    expect(onPick).toHaveBeenCalled();
     expect(await table(user)).toBeInTheDocument();
   });
 
