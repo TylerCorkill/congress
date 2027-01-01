@@ -4,11 +4,12 @@ import { Text as RNText, type StyleProp, type TextStyle } from 'react-native';
 // React Native has no inherited text colour: a control's label text has to be in a Text
 // with the control's style. Strings and numbers become one Text; elements (icons, a
 // <Text> of the caller's) stay as they are.
-export function label(children: ReactNode, style: StyleProp<TextStyle>, maxFontSizeMultiplier?: number): ReactNode {
+/** `lines` caps a string label (0: no cap, it wraps). */
+export function label(children: ReactNode, style: StyleProp<TextStyle>, maxFontSizeMultiplier?: number, lines = 1): ReactNode {
   const parts = Children.toArray(children);
   if (parts.every((c) => typeof c === 'string' || typeof c === 'number'))
     return parts.length ? (
-      <RNText style={style} maxFontSizeMultiplier={maxFontSizeMultiplier} numberOfLines={1}>
+      <RNText style={style} maxFontSizeMultiplier={maxFontSizeMultiplier} numberOfLines={lines}>
         {parts.join('')}
       </RNText>
     ) : null;

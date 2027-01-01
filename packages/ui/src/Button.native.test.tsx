@@ -139,6 +139,14 @@ describe('Button', () => {
 });
 
 describe('LinkButton', () => {
+  // At 320dp and the largest text "Open on congress.gov" doesn't fit one line.
+  test('a long label wraps rather than being cut off', async () => {
+    await renderWithStore(<LinkButton href="https://www.congress.gov/">Open on congress.gov</LinkButton>);
+    const text = screen.getByText('Open on congress.gov');
+    expect(text.props.numberOfLines).toBe(0);
+    expect(StyleSheet.flatten(text.props.style)).toMatchObject({ flexShrink: 1, textAlign: 'center' });
+  });
+
   test('an app path goes through the navigator with routerOptions', async () => {
     const { navigator } = await renderWithStore(
       <LinkButton href="/members" routerOptions={{ scroll: false }}>
