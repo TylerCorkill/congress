@@ -7,7 +7,7 @@ import { hideTip, showTip } from './tooltip';
 
 // Shared plumbing for the hand-written SVG charts (no chart library). The geometry is in
 // @congress/core/charts/* (shared with the native app); draw.tsx turns it into <svg>.
-// Colors come from the --c-D / --c-R / --c-I, --yes / --no tokens in app/globals.css.
+// Colors come from the --dem / --rep / --ind, --yes / --no tokens in app/globals.css.
 
 export { countTicks, r1, timeTicks } from '@congress/core/charts/scene';
 
@@ -73,13 +73,13 @@ export function DataTableToggle({ table }: { table: () => DataTable }) {
         </button>
       )}
       {t && (
-        <div className="mt-2 max-h-80 overflow-auto rounded-control border border-line" tabIndex={0} role="region" aria-label={t.caption}>
+        <div className="mt-2 max-h-80 overflow-auto border border-line" tabIndex={0} role="region" aria-label={t.caption}>
           <table className="w-full border-collapse text-small">
             <caption className="sr-only">{t.caption}</caption>
             <thead>
               <tr>
                 {t.columns.map((c, i) => (
-                  <th key={i} scope="col" className={`sticky top-0 bg-surface-2 px-3 py-1.5 font-semibold ${t.numeric?.[i] ? 'text-right' : 'text-left'}`}>
+                  <th key={i} scope="col" className={`sticky top-0 bg-bg px-3 py-1.5 font-bold ${t.numeric?.[i] ? 'text-right' : 'text-left'}`}>
                     {c}
                   </th>
                 ))}

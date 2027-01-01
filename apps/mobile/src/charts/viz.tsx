@@ -73,7 +73,7 @@ export function BarRows({ rows, selected = null, onPick, max }: { rows: BarRow[]
     <View style={{ gap: 8, marginTop: 12 }}>
       {barRows(rows, max).map((r) => {
         const on = selected === r.key;
-        const label = <Text style={[t.text('body', onPick ? { weight: 500 } : undefined), { color: onPick ? t.colors.accent : t.colors.text }]}>{r.label}</Text>;
+        const label = <Text style={[t.text('body'), { color: onPick ? t.colors.accent : t.colors.text }]}>{r.label}</Text>;
         return (
           <View key={r.key} style={{ gap: 2 }} accessible={!onPick} accessibilityLabel={`${r.label}: ${r.n.toLocaleString()}${r.note ? `, ${r.note}` : ''}`}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
@@ -90,8 +90,7 @@ export function BarRows({ rows, selected = null, onPick, max }: { rows: BarRow[]
                       justifyContent: 'center',
                       paddingHorizontal: 8,
                       marginLeft: -8,
-                      borderRadius: t.radii.control,
-                      backgroundColor: on ? t.colors.accentSoft : pressed ? t.colors.surface2 : 'transparent',
+                      backgroundColor: on ? t.colors.scale2 : pressed ? t.colors.bg : 'transparent',
                     })}
                   >
                     {label}
@@ -100,10 +99,10 @@ export function BarRows({ rows, selected = null, onPick, max }: { rows: BarRow[]
                   label
                 )}
               </View>
-              <View style={{ width: '35%', minWidth: 60, height: 12, borderRadius: 6, overflow: 'hidden', backgroundColor: t.colors.surface2 }}>
-                <View style={{ width: `${r.fill * 100}%`, height: '100%', borderRadius: 6, backgroundColor: resolveColor(r.color, t.colors) }} />
+              <View style={{ width: '35%', minWidth: 60, height: 12, overflow: 'hidden', backgroundColor: t.colors.bg }}>
+                <View style={{ width: `${r.fill * 100}%`, height: '100%', backgroundColor: resolveColor(r.color, t.colors) }} />
               </View>
-              <Text style={[t.text('body', { weight: 600 }), { color: t.colors.text, width: valueWidth, textAlign: 'right', fontVariant: ['tabular-nums'] }]}>{r.n.toLocaleString()}</Text>
+              <Text style={[t.text('body', { weight: 700 }), { color: t.colors.text, width: valueWidth, textAlign: 'right', fontVariant: ['tabular-nums'] }]}>{r.n.toLocaleString()}</Text>
             </View>
             {r.note ? <Text style={[t.text('small'), { color: t.colors.muted }]}>{r.note}</Text> : null}
           </View>

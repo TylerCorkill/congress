@@ -111,11 +111,11 @@ function NominationMargins({ congress }: { congress: number }) {
           {v.missing ? <ErrorMessage action={again}>{v.missing}</ErrorMessage> : null}
           {votes.length ? (
             <>
-              {v.summary ? <Text token="control">{v.summary}</Text> : null}
+              {v.summary ? <Text token="small">{v.summary}</Text> : null}
               <MarginsChart votes={votes} start={v.start} end={v.end} onSelect={(i) => nav.push(votes[i].href)} />
             </>
           ) : v.missing ? null : (
-            <Text token="control" tone="muted" style={{ textAlign: 'center', paddingVertical: 24 }}>
+            <Text token="small" tone="muted" style={{ textAlign: 'center', paddingVertical: 24 }}>
               {v.empty}
             </Text>
           )}

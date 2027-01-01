@@ -51,7 +51,7 @@ type SectionKey = 'bill' | 'votes' | 'browse' | 'member' | 'fingerprint';
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <View style={{ gap: 8 }}>
-      <Txt token="heading" accessibilityRole="header">
+      <Txt token="bodyStrong" accessibilityRole="header">
         {title}
       </Txt>
       {children}
@@ -83,7 +83,7 @@ const BILL = { congress: 118, type: 'hr' as const, number: 82 };
 
 function BillCharts() {
   const b = useBill(BILL);
-  if (b.status !== 'ready' || !b.bill || !b.actions) return <Section title="Bill">{b.status === 'error' ? <Txt tone="danger">Bill failed to load</Txt> : <Waiting what="H.R. 82" />}</Section>;
+  if (b.status !== 'ready' || !b.bill || !b.actions) return <Section title="Bill">{b.status === 'error' ? <Txt>Bill failed to load</Txt> : <Waiting what="H.R. 82" />}</Section>;
   return <BillReady bill={b.bill} actions={b.actions} arg={b.arg} refreshKey={b.refreshKey} />;
 }
 
@@ -127,11 +127,11 @@ function BillReady(props: Parameters<typeof useBillPage>[0]) {
       <Section title="Cosponsor support">
         {s ? (
           <>
-            <Txt token="control" weight={600}>
+            <Txt token="small" weight={700}>
               Support by party
             </Txt>
             <PartyBars counts={s.counts} total={s.supporters.length} />
-            <Txt token="control" weight={600}>
+            <Txt token="small" weight={700}>
               Support over time
             </Txt>
             <SupportChart events={s.events} start={s.start} end={s.end} />
@@ -297,7 +297,7 @@ function BrowseCharts() {
         )}
         {picked && (
           <View style={{ gap: 4 }}>
-            <Txt token="heading">
+            <Txt token="bodyStrong">
               {picked.strip} · {fmtDay(picked.t)}
             </Txt>
             {picked.list.map((m) => (
@@ -321,18 +321,18 @@ function MemberCharts() {
   const reach = useMemo(() => reachRows(career.items), [career.items]);
   const congresses = useMemo(() => congressBuckets(career.items), [career.items]);
   const months = useMemo(() => (one.congress ? monthBuckets(one.items, one.congress, one.now) : []), [one.items, one.congress, one.now]);
-  if (!career.items.length) return <Section title="Member fingerprint">{career.q.error ? <Txt tone="danger">{career.q.error.message}</Txt> : <Waiting what="sponsored bills" />}</Section>;
+  if (!career.items.length) return <Section title="Member fingerprint">{career.q.error ? <Txt>{career.q.error.message}</Txt> : <Waiting what="sponsored bills" />}</Section>;
   return (
     <Section title="Member fingerprint · Schumer">
-      <Txt token="control" weight={600}>
+      <Txt token="small" weight={700}>
         Where they stand
       </Txt>
       <BarRows rows={reach} max={career.items.length} />
-      <Txt token="control" weight={600}>
+      <Txt token="small" weight={700}>
         Introduced per Congress
       </Txt>
       <CongressBars rows={congresses} onPick={(c) => nav.push(`/member/S000148?fp=${c}`)} />
-      <Txt token="control" weight={600}>
+      <Txt token="small" weight={700}>
         Introduced per month (118th)
       </Txt>
       {months.length ? <MonthBars months={months} /> : <Waiting what="the 118th" />}
@@ -358,15 +358,15 @@ function GroupFixtures() {
   }));
   return (
     <Section title="Group fingerprint panels (fixtures)">
-      <Txt token="control" weight={600}>
+      <Txt token="small" weight={700}>
         By party
       </Txt>
       <DivergingBars rows={rows} leftLabel="Democrats" rightLabel="Republicans" middleLabel="Policy area" leftColor={PARTY_COLOR.D} rightColor={PARTY_COLOR.R} caption="Fixture: bills by party" />
-      <Txt token="control" weight={600}>
+      <Txt token="small" weight={700}>
         Share of each area
       </Txt>
       <ShareBars rows={share} color={PARTY_COLOR.D} lineNote={HALF_LINE_NOTE} />
-      <Txt token="control" weight={600}>
+      <Txt token="small" weight={700}>
         By state
       </Txt>
       <StateTileMap tiles={stateTiles} aria-label="States" unit="bills per member" />

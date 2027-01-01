@@ -15,7 +15,7 @@ import type { DataTable, LegendItem, Tip } from './scene';
 
 // ---------- /votes: margins and the party-line map, coloured by chamber ----------
 
-export const CHAMBER_COLOR = { Senate: 'var(--c-pass)', House: 'var(--c-house)' } as const;
+export const CHAMBER_COLOR = { Senate: 'var(--text)', House: 'var(--mark)' } as const;
 
 /** The /votes party-line map's key: every dot is the text colour, so chambers differ by shape. */
 export const CHAMBER_MAP_LEGEND: LegendItem[] = [
@@ -49,8 +49,8 @@ export const partyLinePoints = (data: PartyLinePoint[]): (PartyPoint & { href: s
       { hint: 'Click to open' },
       {
         table: [
-          ['var(--c-R)', 'Republicans', `${p.R[0]}–${p.R[1]}`, `${Math.round(p.r * 100)}% yea`],
-          ['var(--c-D)', 'Democrats', `${p.D[0]}–${p.D[1]}`, `${Math.round(p.d * 100)}% yea`],
+          ['var(--rep)', 'Republicans', `${p.R[0]}–${p.R[1]}`, `${Math.round(p.r * 100)}% yea`],
+          ['var(--dem)', 'Democrats', `${p.D[0]}–${p.D[1]}`, `${Math.round(p.d * 100)}% yea`],
         ],
       },
     ],

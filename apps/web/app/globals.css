@@ -35,7 +35,7 @@
   h2,
   h3 {
     margin: 0;
-    font-weight: 600;
+    font-weight: 700;
   }
   /* h1: the thing a page is about; h2: page sections; h3: card and chart titles */
   h1,
@@ -49,13 +49,13 @@
     letter-spacing: var(--text-display-sm--letter-spacing);
   }
   h2 {
-    font-size: var(--text-title);
-    line-height: var(--text-title--line-height);
-    letter-spacing: var(--text-title--letter-spacing);
+    font-size: var(--text-panel);
+    line-height: var(--text-panel--line-height);
+    letter-spacing: var(--text-panel--letter-spacing);
   }
   h3 {
-    font-size: var(--text-heading);
-    line-height: var(--text-heading--line-height);
+    font-size: var(--text-body-strong);
+    line-height: var(--text-body-strong--line-height);
   }
   code {
     font-family: var(--font-mono);
@@ -65,21 +65,20 @@
      themselves, so these rules skip them. */
   button:not([data-rac]) {
     font: inherit;
-    font-size: var(--text-control);
-    font-weight: 500;
+    font-size: var(--text-small);
+    font-weight: 400;
     cursor: pointer;
     border: 1px solid var(--border-strong);
     background: var(--surface);
     color: var(--text);
     padding: 7px 14px;
-    border-radius: var(--radius-control);
     display: inline-flex;
     align-items: center;
     gap: 6px;
     white-space: nowrap;
   }
   button:not([data-rac]):hover {
-    background: var(--surface-2);
+    background: var(--bg);
   }
   button:not([data-rac]):focus-visible {
     outline: 2px solid var(--accent);
@@ -107,7 +106,6 @@
     display: inline-block;
     width: 10px;
     height: 10px;
-    border-radius: 3px;
     margin-right: 6px;
     vertical-align: -1px;
   }
@@ -181,25 +179,23 @@
     padding: 4px 8px;
     margin-left: -8px;
     color: var(--accent);
-    font-weight: 500;
+    font-weight: 400;
   }
   button.bar-label:hover {
-    background: var(--surface-2);
+    background: var(--bg);
   }
   button.bar-label.active {
-    background: var(--accent-soft);
+    background: var(--scale-2);
   }
   .bar-track {
     display: block;
     height: 12px;
-    background: var(--surface-2);
-    border-radius: 6px;
+    background: var(--bg);
     overflow: hidden;
   }
   .bar-fill {
     display: block;
     height: 100%;
-    border-radius: 6px;
   }
 
   /* hand-written SVG charts */
@@ -212,7 +208,7 @@
     display: block;
     overflow: visible;
     font-size: var(--text-chart);
-    font-weight: 500;
+    font-weight: 400;
     font-variant-numeric: tabular-nums lining-nums;
     touch-action: pan-y;
   }
@@ -296,8 +292,6 @@
     background: var(--surface);
     color: var(--text);
     border: 1px solid var(--border);
-    border-radius: var(--radius-card);
-    box-shadow: var(--shadow-pop);
     padding: 8px 10px;
     font-size: var(--text-small);
     line-height: var(--text-small--line-height);

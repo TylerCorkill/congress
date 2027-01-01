@@ -31,7 +31,7 @@ const times = (n: number, b: FPBill) => Array.from({ length: n }, () => b);
 const fp = (bills: FPBill[]): Fingerprint => ({ congress: 119, members: MEMBERS, areas: AREAS, bills });
 
 test('party colours and whole percentages', () => {
-  expect(PARTY_COLOR.D).toBe('var(--c-D)');
+  expect(PARTY_COLOR.D).toBe('var(--dem)');
   expect(sharePct(0.256)).toBe('26%');
 });
 
